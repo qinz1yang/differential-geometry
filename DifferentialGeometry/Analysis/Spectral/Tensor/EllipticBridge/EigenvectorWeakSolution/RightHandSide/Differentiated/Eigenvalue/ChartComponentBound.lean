@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.HigherOrderSobolevBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Energy.OrderDependentBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.SharpSobolevBounds
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -132,31 +133,6 @@ private lemma exists_ofReal_mul_pow_succ_bound
     fun i => ofReal_mul_pow_succ_bound hC (hx i) (hA i) (hB i)⟩
 
 omit [CompleteSpace E] in
-private lemma tensorResolventEigenvalue_inv_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 ≤ (i.fst.val)⁻¹ := by
-  classical
-  have hμ_unit : i.fst.val ∈ Set.Ioc (0 : ℝ) 1 := by
-    have h_norm :
-        ‖tensorResolventEigenbasisVec (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M)
-            g r s) i‖ = 1 :=
-      (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
-        (g := g) (r := r) (s := s)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s)).norm_eq_one i
-    exact tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i)
-      (by
-        intro h_zero
-        rw [h_zero, norm_zero] at h_norm
-        exact one_ne_zero h_norm.symm)
-  exact le_of_lt (inv_pos.mpr hμ_unit.1)
-
-omit [CompleteSpace E] in
 theorem eigenvectorChartRHSDiff_eLpNorm_le_chartcpt
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
@@ -279,7 +255,7 @@ theorem eigenvectorChartRHSDiff_eLpNorm_le_chartcpt
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖ := by
   exact exists_ofReal_mul_pow_succ_bound
-    (tensorResolventEigenvalue_inv_nonneg (I := I) (M := M) g r s)
+    (sharpDiff_eigen_inv_nn (I := I) (M := M) g r s)
     (eigenvectorChartRHSDiff_eLpNorm_le_uniform (I := I) (M := M)
       g r s α P₀ m l h_pou)
     (diffRHSAggregate_le_energy_perK (I := I) (M := M)

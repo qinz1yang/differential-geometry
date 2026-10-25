@@ -12,16 +12,6 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-theorem tendstoUniformlyOn_prodMk {α β β' ι : Type*} [PseudoMetricSpace β]
-    [PseudoMetricSpace β'] {p : Filter ι} {F : ι → α → β} {f : α → β} {G : ι → α → β'}
-    {g : α → β'} {s : Set α} (hF : TendstoUniformlyOn F f p s) (hG : TendstoUniformlyOn G g p s) :
-    TendstoUniformlyOn (fun i x => (F i x, G i x)) (fun x => (f x, g x)) p s := by
-  rw [Metric.tendstoUniformlyOn_iff] at hF hG ⊢
-  intro ε hε
-  filter_upwards [hF ε hε, hG ε hε] with i hi hi' x hx
-  rw [Prod.dist_eq]
-  exact max_lt (hi x hx) (hi' x hx)
-
 theorem exists_C1_subseq_limit_of_christoffel_tendsto
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {K : Set F} (hK : IsCompact K) (Γ : ℕ → F → F →L[ℝ] F →L[ℝ] F)

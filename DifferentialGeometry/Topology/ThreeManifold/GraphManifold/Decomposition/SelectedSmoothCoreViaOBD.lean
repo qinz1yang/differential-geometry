@@ -16,11 +16,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem image_frontier_of_isOpenEmbedding {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] [T2Space Y] {ι : X → Y} (hι : Topology.IsOpenEmbedding ι) {A : Set X}
-    (hA : IsCompact A) : ι '' frontier A = frontier (ι '' A) :=
-  DifferentialGeometry.Topology.Embedding.image_frontier_of_isOpenEmbedding_of_isCompact hι hA
-
 variable {X : Type v} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold (𝓡 3) ∞ X]
   {A : Set X} {W : CompactCarrier.{u}}
 
@@ -105,7 +100,7 @@ theorem pieceBoundary_pieceVia [T2Space X] (Q : SelectedSmoothCore74.{u, v} A)
     (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) (hιo : Topology.IsOpenEmbedding ι) :
     Decomposition.pieceBoundary (Q.pieceVia ι hι hιb hιi Ψ) = frontier (Ψ '' (ι '' A)) := by
   refine (Q.solid.pieceBoundary_toPieceVia ι hι hιb hιi Ψ).trans ?_
-  rw [image_frontier_of_isOpenEmbedding hιo Q.solid.isCompact]
+  rw [Embedding.image_frontier_of_isOpenEmbedding_of_isCompact hιo Q.solid.isCompact]
   exact Ψ.toHomeomorph.image_frontier _
 
 end SelectedSmoothCore74

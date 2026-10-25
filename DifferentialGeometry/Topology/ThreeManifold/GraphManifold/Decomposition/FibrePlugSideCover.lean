@@ -47,7 +47,7 @@ theorem boundedPlugSideSolid_lift_cover (t : Bool) {z : ℂ} (hz : ‖z‖ ≤ 3
     change (2 : ℝ) • (1 / 2 : ℝ) • z = z
     rw [smul_smul]
     norm_num
-  have e2 : q.2 ^ (E.boundedSplitCharts h hlin).e₀ = w := zpow_zpow_unit he₀ w
+  have e2 : q.2 ^ (E.boundedSplitCharts h hlin).e₀ = w := AnnulusStraightening.zpow_sign_zpow_sign he₀ w
   rw [e1, e2]
   rfl
 
@@ -123,7 +123,7 @@ theorem boundedPlugSideHost_lift_cover (t : Bool) {z : ℂ} (hz : z ∈ planarMo
         rw [hpt, hostChart_hostInv]
       have e2 : E.boundedPlugSideFibre h hlin q = ν := by
         unfold boundedPlugSideFibre
-        rw [hu, hθ, zpow_zpow_unit he₁, mul_comm ν, mul_inv_cancel_left]
+        rw [hu, hθ, AnnulusStraightening.zpow_sign_zpow_sign he₁, mul_comm ν, mul_inv_cancel_left]
       rw [e1, e2]
       rfl
 
@@ -167,7 +167,7 @@ theorem boundedPlugSideLift_mem_side (hn : E.toTorus.pairing.count = 1) (t : Boo
     rw [ite_eq_left h32]
     apply (E.fibrePlug_solid_side_iff h hlin hn
       (clampDisc ((2 : ℝ) • q.1), q.2 ^ (E.boundedSplitCharts h hlin).e₀) t).mpr
-    rw [zpow_zpow_unit (E.boundedSplitCharts h hlin).he₀]
+    rw [AnnulusStraightening.zpow_sign_zpow_sign (E.boundedSplitCharts h hlin).he₀]
     rw [E.boundedPlugSideLevel_of_le h t (by linarith)] at hl
     have hR : 2 ≤ vRadius (E.boundedPlugSideHost h) (2 * ‖q.1‖) :=
       two_le_vRadius _ (by positivity) (by linarith)

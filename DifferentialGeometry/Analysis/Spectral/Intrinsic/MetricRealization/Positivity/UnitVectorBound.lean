@@ -40,7 +40,7 @@ import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
 import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Geometry.TensorField.Product.Basis
 import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
-import DifferentialGeometry.Tensor.Multilinear.BilinearForm
+import DifferentialGeometry.Analysis.Multilinear.BilinearForm
 
 set_option autoImplicit false
 

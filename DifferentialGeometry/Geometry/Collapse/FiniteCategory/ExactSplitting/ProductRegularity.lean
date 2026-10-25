@@ -124,17 +124,11 @@ theorem splittingProductDiffeomorph_metric
   rw [hmap]
   exact splittingProductMap_metric g hr hnorm e
 
-private theorem realProductFinal_enorm : ∀ (x : ℝ) (v : TangentSpace 𝓘(ℝ, ℝ) x),
-    ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (realFrameMetric.inner x v v)) := by
-  intro x v
-  change ‖(v : ℝ)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (v : ℝ) v))
-  rw [← norm_eq_sqrt_real_inner, ← ofReal_norm]
-
 local instance realProductFinalDimension : NeZero (Module.finrank ℝ ℝ) :=
   ⟨by rw [Module.finrank_self]; decide⟩
 
 def realProductDiffeomorph :=
-  splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realProductFinal_enorm
+  splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrame_enorm
     realFrameSplitting.{0}
 
 end DifferentialGeometry.Geometry.ExactSplitting

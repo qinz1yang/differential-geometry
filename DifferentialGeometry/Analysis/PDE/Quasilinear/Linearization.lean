@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 import Mathlib.MeasureTheory.Constructions.UnitInterval
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Analysis.Elliptic.QuasilinearLinearization
 
 set_option autoImplicit false
 
@@ -105,7 +106,6 @@ private theorem graph_jet_integral_difference
   exact (congrArg (fun T : GraphJet →L[ℝ] ℝ => T (q₁ - q₂))
     (graph_jet_partial_derivative hD hR (hsegment t ht'))).symm
 
-
 private theorem graph_jet_segment_integrable
     {D : Set (ℂ × GraphJet)} (hD : IsOpen D)
     {R : ℂ × GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
@@ -128,18 +128,6 @@ private theorem graph_jet_segment_integrable
       fderiv ℝ (fun q => R (y, q)) ((1 - t) • q₂ + t • q₁) v) (uIcc (0 : ℝ) 1) := by
     simpa only [uIcc_of_le zero_le_one] using hc'
   exact hc''.intervalIntegrable
-
-private theorem graph_real_covector_coordinates (ell : ℂ →L[ℝ] ℝ) :
-    ell = ell 1 • Complex.reCLM + ell Complex.I • Complex.imCLM := by
-  ext z
-  have hz : z = z.re • (1 : ℂ) + z.im • Complex.I := by
-    apply Complex.ext <;> simp
-  calc
-    ell z = ell (z.re • (1 : ℂ) + z.im • Complex.I) := congrArg ell hz
-    _ = (ell 1 • Complex.reCLM + ell Complex.I • Complex.imCLM) z := by
-      simp only [map_add, map_smul, add_apply, smul_apply,
-        Complex.reCLM_apply, Complex.imCLM_apply, smul_eq_mul]
-      ring
 
 private theorem graph_jet_difference_coefficients
     {D : Set (ℂ × GraphJet)} (hD : IsOpen D)
@@ -189,7 +177,6 @@ private theorem graph_jet_difference_coefficients
       ell Complex.I * (∫ t in (0 : ℝ)..1, T t (0, Complex.imCLM)) +
       (q₁.1 - q₂.1) * (∫ t in (0 : ℝ)..1, T t (1, 0)) = _
   ring
-
 
 theorem exists_linearized_quasilinear_equation
     {O : Set ℂ} (hO : IsOpen O) {h₁ h₂ : ℂ → ℝ}

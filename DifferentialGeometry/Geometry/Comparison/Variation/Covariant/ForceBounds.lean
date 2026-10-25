@@ -26,22 +26,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem sqrt_le_of_sq_le_mul {q A : Real}
+theorem sqrt_le_of_sq_le_mul {q A : Real}
     (hq : 0 ≤ q) (hA : 0 ≤ A) (h : q ^ 2 ≤ A * q) : q ≤ A := by
   rcases hq.eq_or_lt with hq0 | hqpos
   · rw [← hq0]
     exact hA
   · exact le_of_mul_le_mul_right (by simpa [pow_two] using h) hqpos
-
-omit [FiniteDimensional Real E] [CompleteSpace E]
-  [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · rw [hv]
-    simp
-  · exact (g.pos x v hv).le
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 private theorem riemannOp_le_of_curvDerivNorm_zero
@@ -61,7 +51,7 @@ private theorem riemannOp_le_of_curvDerivNorm_zero
   have hA : 0 ≤ A := by
     dsimp only [A]
     positivity
-  have hRR : 0 ≤ g.inner x R R := inner_self_nonneg (I := I) g x R
+  have hRR : 0 ≤ g.inner x R R := metric_inner_self_nonneg (I := I) g x R
   have hbound := curv_apply_le (I := I) (M := M) g 0 x
     (vec4 (I := I) X Y Z R)
   rw [curvZero_apply, abs_of_nonneg hRR] at hbound
@@ -105,7 +95,7 @@ private theorem nablaRiemannOp_le_of_curvDerivNorm_one
   have hA : 0 ≤ A := by
     dsimp only [A]
     positivity
-  have hRR : 0 ≤ g.inner x R R := inner_self_nonneg (I := I) g x R
+  have hRR : 0 ≤ g.inner x R R := metric_inner_self_nonneg (I := I) g x R
   have hbound := curv_apply_le (I := I) (M := M) g 1 x
     (vec5 (I := I) D X Y Z R)
   rw [curvOne_apply, abs_of_nonneg hRR] at hbound

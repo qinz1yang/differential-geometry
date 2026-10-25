@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -44,7 +45,7 @@ theorem normalized_low_collar_clauses (g : SmoothRiemannianMetric I M)
     (hcore : ∀ x ∈ ball p (20 * (Δ * ρ p)), infDist x A < 41 / 4 * (Δ * ρ p) →
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞
         (fun y => Δ * DifferentialGeometry.Analysis.edgeSublevelProfile (F y / ρ y / Δ)) x) :
-    (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
     letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
     letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -192,7 +193,7 @@ theorem exists_edge_full_collar_family_with_low_collar_smoothing {β γ : ℝ} (
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ P, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
-        (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+        (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -218,7 +219,7 @@ theorem exists_edge_full_collar_family_with_low_collar_smoothing {β γ : ℝ} (
             ≤ 100 * Δ * Λ) ∧
         ∀ x ∈ ball p (20 * Δ), infDist x A < 41 / 4 * Δ →
           ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ (fun x => F x / ρ p) (fun x => ρ x / ρ p)) x) ∧
-        (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+        (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

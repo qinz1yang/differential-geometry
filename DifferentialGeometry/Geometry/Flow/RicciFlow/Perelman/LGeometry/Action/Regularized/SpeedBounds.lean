@@ -69,16 +69,6 @@ theorem hasDerivAt_lRegularizedSpeedSq
   rw [hsymm, hforce] at hinner
   simpa only [A] using hinner.congr_deriv (by ring)
 
-private theorem speedDeriv_le
-    {s R G K U P Q : Real} (hs : |s| ≤ R) (hR : 0 ≤ R)
-    (hG : 0 ≤ G) (hU : 0 ≤ U)
-    (hP : |P| ≤ G * Real.sqrt U) (hQ : |Q| ≤ K * U) :
-    |4 * s ^ 2 * P - 4 * s * Q| ≤
-      (1 + 2 * G * R ^ 2 + 4 * K * R) * U +
-        (1 + 2 * G * R ^ 2) :=
-  DifferentialGeometry.Analysis.Calculus.abs_four_mul_sq_mul_sub_four_mul_mul_le
-    hs hR hG hU hP hQ
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
@@ -128,7 +118,7 @@ theorem lRegularizedSpeedSq_le_of_gradient_ricci_bounds
     simpa only [U, U'] using
       hasDerivAt_lRegularizedSpeedSq (I := I) S hS T halpha (hJ hs)
   · intro s hs
-    apply speedDeriv_le (hsR s hs) hR hG
+    apply Analysis.Calculus.abs_four_mul_sq_mul_sub_four_mul_mul_le (hsR s hs) hR hG
       (lRegularizedSpeedSq_nonneg (I := I) S T alpha s)
       (hgrad s hs) (hric s hs)
 

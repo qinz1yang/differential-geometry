@@ -112,14 +112,9 @@ theorem collapseMap_retained {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
   rw [collapseMap_apply, collapseRadius_eq_conformalRadius (by linarith),
     max_eq_right (conformalRadius_pos _).le, conformalRadius_cylindrical hq]
 
-theorem insertionCylinder_le_openCylinder {A B : ℝ} (hAB : 2 * A < B) :
-    insertionCylinder A B ≤ DifferentialGeometry.Geometry.Neck.openCylinder B := by
-  intro q hq
-  constructor <;> linarith [hq.1, hq.2]
-
 theorem collapseMap_insertionMap {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (q : insertionCylinder A B) :
-    collapseMap hA hAB (Opens.inclusion (insertionCylinder_le_openCylinder hAB) q) =
+    collapseMap hA hAB (Opens.inclusion (insertionCylinder_le_original hAB) q) =
       insertionMap hA hAB q := by
   apply Subtype.ext
   rw [collapseMap_apply, insertionMap_apply]

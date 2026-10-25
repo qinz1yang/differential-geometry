@@ -143,7 +143,7 @@ theorem convexOn_busemann_intrinsicGeodesic
   let u : TangentSpace I q := L⁻¹ • v
   have hu : g.inner q u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self]
     have hsq : g.inner q v v = L ^ 2 := (Real.sq_sqrt (gInner_self_nonneg g q v)).symm
     rw [hsq, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
   have hLu : L • u = v := by simp [u, smul_smul, hL.ne']
@@ -251,7 +251,7 @@ theorem isCompact_rayBusemannSublevel
       (isClosed_rayBusemannSublevel p k) (rayBusemannSublevel_mono p (le_of_not_ge hk))
 
 omit [ConnectedSpace M] in
-private theorem geodesicSegment_eqOn_intrinsic
+theorem geodesicSegment_eqOn_intrinsic
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {gamma : ℝ → M} {a b : ℝ} (hab : a < b)
     (hgeo : Geodesic.IsGeodesicOn (I := I) g gamma (Icc a b))

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.FirstDerivative
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -83,34 +84,6 @@ private lemma contDiffOn_comp_extChartAt_symm_goodSet
     hF.comp (hsymm_on.mono hsub) hmaps
   exact contMDiffOn_iff_contDiffOn.mp hcomp
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma reprT_contDiffOn_goodSet
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (T : SmoothCcTensor g r s) :
-    ContDiffOn ℝ ∞
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
-  classical
-  let e := trivializationAt (TensorRSModel r s ℝ E)
-    (fun x : M => TensorRSSpace r s I x) α
-  have hbase : e.baseSet = (chartAt H α).source := by
-    change (trivializationAt E (TangentSpace I) α).baseSet ∩
-          (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-    rw [Set.inter_self]
-    rfl
-  have h_good_eq_source :
-      chartLeviCivitaGoodSet (I := I) α = (chartAt H α).source := by
-    rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α,
-      extChartAt_source_eq_chartAt_source (I := I)]
-  apply contDiffOn_comp_extChartAt_symm_goodSet (I := I) α
-  refine (contMDiffOn_linearMapAt_section (I := I) e
-    (fun x : M => T.toSection x) T.toSection.contMDiff).mono ?_
-  intro x hx
-  rw [h_good_eq_source] at hx
-  rwa [← hbase] at hx
-
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma fderiv_reprT_differentiableAt_chart_point
@@ -133,7 +106,7 @@ private lemma fderiv_reprT_differentiableAt_chart_point
       (tensorRSChartESectionRepr (I := I) r s α
         (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    reprT_contDiffOn_goodSet (I := I) (M := M) g r s α T
+    R_contDiffOn_goodSet (I := I) (M := M) g r s α T
   have h_le : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by rw [ENat.coe_top_add_one]
   have hfd_cd : ContDiffOn ℝ ∞
       (fderiv ℝ (tensorRSChartESectionRepr (I := I) r s α

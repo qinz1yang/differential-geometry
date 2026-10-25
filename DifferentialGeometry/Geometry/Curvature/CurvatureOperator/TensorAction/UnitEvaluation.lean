@@ -47,14 +47,6 @@ private local instance tensor0SModelNormedSpace_local {s : ℕ} :
 private local instance tensor0SModelNormedAddCommGroup_local {s : ℕ} :
     NormedAddCommGroup (Tensor0SModel s ℝ E) := inferInstance
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
-private lemma metric_inner_self_nonneg' (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] in
 private lemma exists_smooth_tensor0S_section_eq (t : ℕ) (x : M) (T₀ : Tensor0SSpace t I x) :
@@ -349,9 +341,9 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
     rw [← hnorm_sq] at hg
     have hbound : ‖riemannOp (cov := LeviCivita (I := I) g) x v w (m s)‖ ^ 2 ≤ Kbase := by
       refine le_trans hg ?_
-      have hvv' : 0 ≤ g.inner x v v := metric_inner_self_nonneg' (I := I) g x v
-      have hww' : 0 ≤ g.inner x w w := metric_inner_self_nonneg' (I := I) g x w
-      have hmm' : 0 ≤ g.inner x (m s) (m s) := metric_inner_self_nonneg' (I := I) g x (m s)
+      have hvv' : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) g x v
+      have hww' : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) g x w
+      have hmm' : 0 ≤ g.inner x (m s) (m s) := metric_inner_self_nonneg (I := I) g x (m s)
       calc Kbase * g.inner x v v * g.inner x w w * g.inner x (m s) (m s)
           ≤ Kbase * 1 * 1 * 1 := by
             apply mul_le_mul

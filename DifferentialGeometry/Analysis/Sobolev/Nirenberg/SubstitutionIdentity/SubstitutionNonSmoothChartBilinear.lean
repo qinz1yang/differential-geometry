@@ -80,59 +80,6 @@ lemma nirenbergTestFunction_tsupport_in_chartTarget
   (nirenbergTestFunction_tsupport_in_thickening (E := E) k h hη_support_in_K_0
       u).trans h_thick
 
-omit [NeZero (Module.finrank ℝ E)] in
-lemma weightedInvGramOnEuclid_bounded_on_compact
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |weightedInvGramOnEuclid (I := I) g α i j y| ≤ C := by
-  classical
-  by_cases hK_empty : K = ∅
-  · refine ⟨0, le_refl _, ?_⟩
-    intro y hy
-    rw [hK_empty] at hy
-    exact absurd hy (Set.notMem_empty y)
-  have h_pull : ContinuousOn (weightedInvGramOnEuclid (I := I) g α i j)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j).continuousOn
-  have h_pull_K : ContinuousOn (weightedInvGramOnEuclid (I := I) g α i j) K :=
-    h_pull.mono hK_in
-  have h_abs_K : ContinuousOn
-      (fun y => |weightedInvGramOnEuclid (I := I) g α i j y|) K :=
-    continuous_abs.comp_continuousOn h_pull_K
-  have hKne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hK_empty
-  obtain ⟨y_max, _hy_max, h_max_eq⟩ := hK.exists_isMaxOn hKne h_abs_K
-  refine ⟨|weightedInvGramOnEuclid (I := I) g α i j y_max|, abs_nonneg _, ?_⟩
-  intro y hy
-  exact h_max_eq hy
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma densityOnEuclid_bounded_above_on_compact
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {K : Set EuclN} (hK : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, densityOnEuclid (I := I) g α y ≤ C := by
-  classical
-  by_cases hK_empty : K = ∅
-  · refine ⟨0, le_refl _, ?_⟩
-    intro y hy
-    rw [hK_empty] at hy
-    exact absurd hy (Set.notMem_empty y)
-  have h_cont : ContinuousOn (densityOnEuclid (I := I) g α)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (densityOnEuclid_contDiffOn (I := I) g α).continuousOn
-  have h_cont_K : ContinuousOn (densityOnEuclid (I := I) g α) K :=
-    h_cont.mono hK_in
-  have hKne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hK_empty
-  obtain ⟨y_max, hy_max, h_max_eq⟩ := hK.exists_isMaxOn hKne h_cont_K
-  set C : ℝ := densityOnEuclid (I := I) g α y_max with hC_def
-  have hC_nn : 0 ≤ C :=
-    le_of_lt (densityOnEuclid_pos (I := I) g α (hK_in hy_max))
-  refine ⟨C, hC_nn, ?_⟩
-  intro y hy
-  exact h_max_eq hy
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma cthickening_compact_of_compact
     {h : ℝ} {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0) :
@@ -488,13 +435,6 @@ lemma fChart_aestronglyMeasurable_restrict_K_0
     hK_0_compact hK_0_in).aestronglyMeasurable
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma densityOnEuclid_continuousOn_chartTarget
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ContinuousOn (densityOnEuclid (I := I) g α)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  (densityOnEuclid_contDiffOn (I := I) g α).continuousOn
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma weightedInvGramOnEuclid_continuousOn_chartTarget
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -507,7 +447,7 @@ lemma densityOnEuclid_continuousOn_K_0
     (g : SmoothRiemannianMetric I M) (α : M)
     {K_0 : Set EuclN} (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContinuousOn (densityOnEuclid (I := I) g α) K_0 :=
-  (densityOnEuclid_continuousOn_chartTarget (I := I) g α).mono hK_0_in
+  (densityOnEuclid_continuousOn (I := I) g α).mono hK_0_in
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma weightedInvGramOnEuclid_continuousOn_K_0

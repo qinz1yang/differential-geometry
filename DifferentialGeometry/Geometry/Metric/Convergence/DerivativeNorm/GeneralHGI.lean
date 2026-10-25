@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Rest
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -65,21 +66,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem codRestr_mdiffAt
-    {A B : Type*} [TopologicalSpace A] [ChartedSpace H A]
-    [TopologicalSpace B] [ChartedSpace H B]
-    {W : Opens B} {f : A → B} (hmem : ∀ y, f y ∈ W) {x : A}
-    (hf : ContMDiffAt I I (∞ : WithTop ℕ∞) f x) :
-    ContMDiffAt I I (∞ : WithTop ℕ∞) (fun y => (⟨f y, hmem y⟩ : W)) x := by
-  rw [contMDiffAt_iff] at hf ⊢
-  obtain ⟨hcont, hdiff⟩ := hf
-  refine ⟨Topology.IsInducing.subtypeVal.continuousAt_iff.mpr
-    (by simpa [Function.comp_def] using hcont), ?_⟩
-  convert hdiff using 2
-  funext y
-  rfl
 
 def nestedOpen {U V : Opens M} : Opens U :=
   ⟨Subtype.val ⁻¹' (V : Set M), V.isOpen.preimage continuous_subtype_val⟩
@@ -166,32 +152,6 @@ theorem restrictSubset_pull
     flatNested_mfderiv (I := I)]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem norm_eq_of_pull
-    {P Q : Type*} [TopologicalSpace P] [ChartedSpace H P]
-    [TopologicalSpace Q] [ChartedSpace H Q]
-    [IsManifold I ∞ P] [IsManifold I ∞ Q]
-    [T2Space P]
-    [T2Space Q]
-    [IsManifold I 1 P] [IsManifold I 2 P]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) P]
-    [IsManifold I 1 Q] [IsManifold I 2 Q]
-    [IsManifold I ((∞ : WithTop ℕ∞) + 1) Q]
-    (A B C : SmoothRiemannianMetric I P)
-    (gk gInf gRef : SmoothRiemannianMetric I Q)
-    (F : P ≃ₘ⟮I, I⟯ Q)
-    (hA : A = Diffeomorph.pullbackMetric (I := I) gk F)
-    (hB : B = Diffeomorph.pullbackMetric (I := I) gInf F)
-    (hC : C = Diffeomorph.pullbackMetric (I := I) gRef F)
-    (a : Nat) (x : P) :
-    metricDerivNorm (I := I) a A B C x =
-      metricDerivNorm (I := I) a gk gInf gRef (F x) := by
-  subst A
-  subst B
-  subst C
-  exact metricDerivNorm_pullback (E := E) (H := H) (I := I)
-    (M := P) (N := Q) gk gInf gRef F a x
-
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem metricDerivNorm_flat
@@ -259,7 +219,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-private theorem metricDerivNorm_eq_of_partialDiffeomorph_inner_of_sigmaCompact
+theorem metricDerivNorm_eq_of_partialDiffeomorph_inner_of_sigmaCompact
     (Phi : PartialDiffeomorph I J M N ∞) {U : TopologicalSpace.Opens M}
     [SigmaCompactSpace U] (hU : (U : Set M) ⊆ Phi.source)
     (gk gInf gRef : SmoothRiemannianMetric J N)

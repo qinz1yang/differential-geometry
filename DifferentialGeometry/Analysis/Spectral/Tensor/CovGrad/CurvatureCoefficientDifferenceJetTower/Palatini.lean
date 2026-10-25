@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Sectio
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredTensors
 import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.CovariantDerivativeFrameSum
 import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_zero_eq_unitZeroSec
   exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq
@@ -216,7 +217,7 @@ private lemma palatini_raisedLowered_toModel
       (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
         (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)).toSection x)
       (unitTensor (I := I) (M := M) x)) om]
-  rw [interiorProduct_toModel_eval_pal (I := I) (M := M) 3 x
+  rw [DifferentialGeometry.Analysis.Sobolev.interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) 3 x
     (inverseMetricSharpFib (I := I) g₀ x om) _ v]
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
@@ -598,7 +599,7 @@ lemma slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (g₀ : SmoothRiemann
               (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x)
             (unitTensor (I := I) (M := M) x))) om) from rfl]
   rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
-  rw [interiorProduct_toModel_eval_pal (I := I) (M := M) 1 x
+  rw [DifferentialGeometry.Analysis.Sobolev.interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) 1 x
     (inverseMetricSharpFib (I := I) g₀ x om) _ w]
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -787,17 +788,6 @@ lemma riemannG1LoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianM
   rw [ccTensorBilinSymm_symm (I := I) g₀ T x (mt 1)
     (riemannOp (LeviCivita (I := I) g₁) x (mt 0) (mt 2) (mt 3))]
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma riemannianFiberNormSq_eq_sum_componentSq_of_horth_pt
-    (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (S : TensorRSSpace r s I x)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (hn : n = Module.finrank ℝ E)
-    (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ r s x S =
-      ∑ K : Fin r → Fin n, ∑ J : Fin s → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g₀ x r s S n e K J) ^ 2 := by
-  exact DifferentialGeometry.Analysis.Sobolev.Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
-    (I := I) (M := M) g₀ r s x S e hn horth
-
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma fiberNormSqComponent_zero_toModel_pt
@@ -826,7 +816,7 @@ lemma riemannianFiberNormSq_ccTensor02Symm_zero_le_of_ball (g₀ : SmoothRiemann
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hrepr, _hsum⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_horth_pt (I := I) (M := M) g₀ 0 2 x
+  rw [Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame (I := I) (M := M) g₀ 0 2 x
     ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) e hnE horth]
   have hcomp : ∀ (K : Fin 0 → Fin n) (J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
@@ -835,7 +825,7 @@ lemma riemannianFiberNormSq_ccTensor02Symm_zero_le_of_ball (g₀ : SmoothRiemann
     have hval : fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
         ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) n e K J =
         ccTensorBilinSymm (I := I) g₀ T x (e (J 0)) (e (J 1)) := by
-      rw [fiberNormSqComponent_zero_toModel_pt (I := I) (M := M) g₀ 2 x
+      rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.fiberNormSqComponent_zero_toModel_pt (I := I) (M := M) g₀ 2 x
         (ccTensor02Symm (I := I) (M := M) g₀ T) e K J]
       rw [show Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -1012,7 +1002,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
     rfl
   rw [hsubsec]
   refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 1 (3 + i) x _ _) ?_
-  rw [riemannianFiberNormSq_neg_pt (I := I) (M := M) g₀ 1 (3 + i) x]
+  rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_neg_fib (I := I) (M := M) g₀ 1 (3 + i) x]
   rw [hrs_eq (Equiv.swap (1 : Fin 3) 2), hrs_eq (finRotate 3)]
   have hDQsec : (iteratedCovGrad (I := I) g₀ 1 3 i DQ).toSection x =
       (iteratedCovGrad (I := I) g₀ 1 3 i
@@ -1025,7 +1015,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
       ((iteratedCovGrad (I := I) g₀ 1 3 i
         (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀))).toSection x) ≤
       CA (i + 1) * WW := by
-    rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 1 2 i
+    rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 1 2 i
       (connectionDifferenceSection (I := I) g₁ g₀) x]
     refine le_trans (hCA g₁ T htie hδ_le hδ0 hbound (i + 1) x) ?_
     exact mul_le_mul_of_nonneg_left (hgsum_le_WW (i + 3) (le_refl _)) (hCA_nn (i + 1))
@@ -1202,22 +1192,6 @@ lemma linearMap_trace_eq_orthoFrame_inner_sum (g₀ : SmoothRiemannianMetric I M
   exact trace_eq_ortho_sum (I := I) (M := M) g₀ x G
     (fun i => smoothOrthoFrame (I := I) g₀ x i x)
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g₀ x i j)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma interiorProduct_toModel_eval_lc (s : ℕ) (x : M) (v : TangentSpace I x)
-    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
-    Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) w =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) w) := by
-  have h1 : Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) =
-      Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) s
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
-        (Tensor0SSpace.toModel D) := rfl
-  rw [h1]
-  rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma toModel_om_eval_lc (x : M) (om : Tensor0SSpace 1 I x) (V : E) :
@@ -1403,7 +1377,7 @@ theorem slotInsert_ricMixedSharp_sub_ricEndoRaised_eq_raise_doubleTrace
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) W2).toSection x)
           (unitTensor (I := I) (M := M) x)) from
     cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
-  rw [interiorProduct_toModel_eval_lc (I := I) (M := M) (0 + 1) x
+  rw [DifferentialGeometry.Analysis.Sobolev.interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) (0 + 1) x
     (inverseMetricSharpFib (I := I) g₀ x om) _ m]
   rw [show Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -1480,7 +1454,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ricciMixedSharpBackgroundDifferenc
         ((iteratedCovGrad (I := I) g₀ 4 2 (m + 1)
           (cometricDoubleTraceField (I := I) g₀ 2)).toSection x) = 0 := by
     intro m
-    rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 4 2 m
+    rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 4 2 m
       (cometricDoubleTraceField (I := I) g₀ 2) x]
     rw [show covGrad (I := I) (M := M) g₀ 4 2 (cometricDoubleTraceField (I := I) g₀ 2) =
         (0 : SmoothCcTensor g₀ 4 3) from
@@ -1691,7 +1665,7 @@ theorem exists_ricEndoBackgroundDifferenceField_covariant_jet_bound
   obtain ⟨CD, hCD_nn, hCD⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
       (I := I) (M := M) g₀ hδ₀
-  obtain ⟨cbg, hcbg_nn, hcbg⟩ := exists_backgroundJet_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 1 1
+  obtain ⟨cbg, hcbg_nn, hcbg⟩ := DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound (I := I) (M := M) g₀ 1 1
     (slotInsertEndoCc (I := I) (M := M) g₀ 0 (ricEndoRaisedField (I := I) (M := M) g₀))
   refine ⟨fun i => 2 * CL i + 2 * (operatorFieldApplicationGdiag (E := E) i *
       ∑ j ∈ Finset.range (i + 1), (2 * CL j + 2 * cbg j) *

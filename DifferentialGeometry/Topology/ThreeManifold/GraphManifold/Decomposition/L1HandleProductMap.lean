@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductRotation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
 import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 
 set_option autoImplicit false
 
@@ -34,19 +35,10 @@ theorem handleProfileMix_one (hP₀1 : P₀ 1 = 1) (hP₁1 : P₁ 1 = 1) (b : �
   simp only [handleProfileMix, hP₀1, hP₁1]
   ring
 
-theorem convex_comb_pos {b x y : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hx : 0 < x) (hy : 0 < y) :
-    0 < (1 - b) * x + b * y := by
-  rcases eq_or_lt_of_le hb0 with h | h
-  · rw [← h]
-    linarith
-  · have h1 : 0 ≤ (1 - b) * x := mul_nonneg (by linarith) hx.le
-    have h2 : 0 < b * y := mul_pos h hy
-    linarith
-
 theorem handleProfileMix_pos {b : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
     (hP₀pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₀ s) (hP₁pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₁ s) :
     ∀ s, 0 ≤ s → s ≤ 1 → 0 < handleProfileMix P₀ P₁ b s := fun s hs hs' =>
-  convex_comb_pos hb0 hb1 (hP₀pos s hs hs') (hP₁pos s hs hs')
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_comb_pos hb0 hb1 (hP₀pos s hs hs') (hP₁pos s hs hs')
 
 theorem handleProfileMix_mono (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁) {b : ℝ}
     (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
@@ -68,7 +60,7 @@ theorem handleProfileMix_mono (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff 
         b * deriv (fun r : ℝ => r * P₁ (r ^ 2)) r) r :=
     (hd0.const_mul (1 - b)).add (hd1.const_mul b)
   rw [e, hsum.deriv]
-  exact convex_comb_pos hb0 hb1 (hP₀mono r hr hr') (hP₁mono r hr hr')
+  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_comb_pos hb0 hb1 (hP₀mono r hr hr') (hP₁mono r hr hr')
 
 end Mix
 
@@ -171,7 +163,7 @@ theorem handleProductMap_surjOn (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDif
     SurjOn (handleProductMap A₀ α P₀ P₁ β φ) (closedBall 0 1 ×ˢ Icc 0 1)
       (closedBall 0 1 ×ˢ Icc 0 1) := by
   rw [handleProductMap_eq_radial]
-  exact DifferentialGeometry.Analysis.surjOn_radial_profile_cylinder
+  exact DifferentialGeometry.Analysis.surjOn_radialProfile
       (rot := handleProductRotation A₀ α)
       hP₀ hP₁ hP₀1 hP₁1 hφ hφ0 hφ1
 

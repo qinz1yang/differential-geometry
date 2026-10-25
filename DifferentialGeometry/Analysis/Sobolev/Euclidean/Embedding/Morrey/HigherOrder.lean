@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
 import DifferentialGeometry.Analysis.Calculus.UniformLimit
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
 noncomputable section
 
@@ -18,27 +20,6 @@ namespace EuclideanMorrey
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma euclideanSpace_coord_abs_le_norm (v : E) (i : Fin d) :
-    |v i| ≤ ‖v‖ := by
-  classical
-  have h_sq : (v i) ^ 2 ≤ ∑ j : Fin d, (v j) ^ 2 := by
-    have h_nn : ∀ j : Fin d, 0 ≤ (v j) ^ 2 := fun j => sq_nonneg _
-    have h_single : (v i) ^ 2 = ∑ j ∈ ({i} : Finset (Fin d)), (v j) ^ 2 := by simp
-    rw [h_single]
-    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
-      (fun j _ _ => h_nn j)
-  have h_sqrt_le : Real.sqrt ((v i) ^ 2) ≤ Real.sqrt (∑ j : Fin d, (v j) ^ 2) :=
-    Real.sqrt_le_sqrt h_sq
-  have h_sqrt_sq : Real.sqrt ((v i) ^ 2) = |v i| := Real.sqrt_sq_eq_abs _
-  have h_norm_eq : ‖v‖ = Real.sqrt (∑ j : Fin d, (v j) ^ 2) := by
-    rw [EuclideanSpace.norm_eq v]
-    congr 1
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [Real.norm_eq_abs, sq_abs]
-  rw [h_norm_eq, ← h_sqrt_sq]
-  exact h_sqrt_le
 
 private def basisTuple {m : ℕ} (α : Fin m → Fin d) : Fin m → E :=
   fun i => EuclideanSpace.single (α i) 1
@@ -141,7 +122,7 @@ private theorem opNorm_le_sum_basis
             (Finset.prod_nonneg (fun j hj => abs_nonneg _)) (norm_nonneg _)
     apply hprod
     intro i _
-    exact euclideanSpace_coord_abs_le_norm (v i) (α i)
+    exact euclidean_coord_le_norm (v i) (α i)
   refine le_trans (Finset.sum_le_sum (fun α _ => h_each α)) ?_
   rw [← Finset.sum_mul]
 
@@ -414,131 +395,6 @@ theorem smooth_morrey_iteratedFDeriv_bound_uniform
     exact mul_le_mul_of_nonneg_left h_Nm_plus_Nm1_le_total hN_C₀_nn
   exact le_trans h_step1 h_step2
 
-omit [NeZero d] in
-private theorem exists_smooth_cutoff_outer
-    {x₀ : E} {R : ℝ} (hR : 0 < R) :
-    ∃ η : E → ℝ,
-      ContDiff ℝ (⊤ : ℕ∞) η ∧
-      HasCompactSupport η ∧
-      Set.range η ⊆ Set.Icc (0 : ℝ) 1 ∧
-      (∀ x ∈ Metric.closedBall x₀ (3 * R / 4), η x = 1) ∧
-      tsupport η ⊆ Metric.closedBall x₀ (7 * R / 8) := by
-  classical
-  have hδ_pos : (0 : ℝ) < R / 16 := by linarith
-  have hclosed_R34 : IsClosed (Metric.closedBall x₀ (3 * R / 4)) :=
-    Metric.isClosed_closedBall
-  have hopen_R78 : IsOpen (Metric.thickening (R / 16) (Metric.closedBall x₀ (3 * R / 4))) :=
-    isOpen_thickening
-  have hRsub : Metric.closedBall x₀ (3 * R / 4) ⊆
-      Metric.thickening (R / 16) (Metric.closedBall x₀ (3 * R / 4)) :=
-    Metric.self_subset_thickening hδ_pos _
-  rcases exists_contMDiff_support_eq_eq_one_iff
-      (I := modelWithCornersSelf ℝ E)
-      (s := Metric.thickening (R / 16) (Metric.closedBall x₀ (3 * R / 4)))
-      (t := Metric.closedBall x₀ (3 * R / 4))
-      hopen_R78 hclosed_R34 hRsub with
-    ⟨η, hη_smooth, hη_range, hη_support, hη_one_iff⟩
-  have h_support_in_closedBall :
-      tsupport η ⊆ Metric.closedBall x₀ (7 * R / 8) := by
-    have hRR_le : 3 * R / 4 + R / 16 ≤ 7 * R / 8 := by linarith
-    have h_closed : IsClosed (Metric.closedBall x₀ (7 * R / 8)) :=
-      Metric.isClosed_closedBall
-    rw [tsupport, hη_support]
-    refine closure_minimal ?_ h_closed
-    intro y hy
-    rw [Metric.mem_thickening_iff] at hy
-    rcases hy with ⟨z, hz_mem, hyz⟩
-    rw [Metric.mem_closedBall] at hz_mem ⊢
-    calc dist y x₀ ≤ dist y z + dist z x₀ := dist_triangle _ _ _
-      _ ≤ R / 16 + 3 * R / 4 := by
-          have hyz_le : dist y z ≤ R / 16 := le_of_lt hyz
-          linarith
-      _ ≤ 7 * R / 8 := by linarith
-  refine ⟨η, contMDiff_iff_contDiff.mp hη_smooth, ?_, hη_range, ?_, h_support_in_closedBall⟩
-  · refine HasCompactSupport.of_support_subset_isCompact
-      (isCompact_closedBall (x := x₀) (7 * R / 8)) ?_
-    exact (subset_tsupport _).trans h_support_in_closedBall
-  · intro x hx
-    exact (hη_one_iff x).1 hx
-
-omit [NeZero d] in
-private theorem exists_smooth_cutoff_smaller
-    {x₀ : E} {R : ℝ} (hR : 0 < R) :
-    ∃ ψ : E → ℝ,
-      ContDiff ℝ (⊤ : ℕ∞) ψ ∧
-      HasCompactSupport ψ ∧
-      Set.range ψ ⊆ Set.Icc (0 : ℝ) 1 ∧
-      (∀ x ∈ Metric.closedBall x₀ (R / 4), ψ x = 1) ∧
-      tsupport ψ ⊆ Metric.closedBall x₀ (R / 3) := by
-  classical
-  have hδ_pos : (0 : ℝ) < R / 24 := by linarith
-  have hclosed : IsClosed (Metric.closedBall x₀ (R / 4)) := Metric.isClosed_closedBall
-  have hopen_thick : IsOpen (Metric.thickening (R / 24) (Metric.closedBall x₀ (R / 4))) :=
-    isOpen_thickening
-  have hsub : Metric.closedBall x₀ (R / 4) ⊆
-      Metric.thickening (R / 24) (Metric.closedBall x₀ (R / 4)) :=
-    Metric.self_subset_thickening hδ_pos _
-  rcases exists_contMDiff_support_eq_eq_one_iff
-      (I := modelWithCornersSelf ℝ E)
-      (s := Metric.thickening (R / 24) (Metric.closedBall x₀ (R / 4)))
-      (t := Metric.closedBall x₀ (R / 4))
-      hopen_thick hclosed hsub with
-    ⟨ψ, hψ_smooth, hψ_range, hψ_support, hψ_one_iff⟩
-  have h_support_in_closedBall :
-      tsupport ψ ⊆ Metric.closedBall x₀ (R / 3) := by
-    have h_closed_R3 : IsClosed (Metric.closedBall x₀ (R / 3)) := Metric.isClosed_closedBall
-    rw [tsupport, hψ_support]
-    refine closure_minimal ?_ h_closed_R3
-    intro y hy
-    rw [Metric.mem_thickening_iff] at hy
-    rcases hy with ⟨z, hz_mem, hyz⟩
-    rw [Metric.mem_closedBall] at hz_mem ⊢
-    calc dist y x₀ ≤ dist y z + dist z x₀ := dist_triangle _ _ _
-      _ ≤ R / 24 + R / 4 := by
-          have hyz_le : dist y z ≤ R / 24 := le_of_lt hyz
-          linarith
-      _ ≤ R / 3 := by linarith
-  refine ⟨ψ, contMDiff_iff_contDiff.mp hψ_smooth, ?_, hψ_range, ?_, h_support_in_closedBall⟩
-  · refine HasCompactSupport.of_support_subset_isCompact
-      (isCompact_closedBall (x := x₀) (R / 3)) ?_
-    exact (subset_tsupport _).trans h_support_in_closedBall
-  · intro x hx
-    exact (hψ_one_iff x).1 hx
-
-omit [NeZero d] in
-private lemma exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_compact : HasCompactSupport η)
-    (m : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : E, ∀ j ≤ m, ‖iteratedFDeriv ℝ j η x‖ ≤ C := by
-  classical
-  have h_per_j : ∀ j, ∃ Cj : ℝ, 0 ≤ Cj ∧
-      ∀ x : E, ‖iteratedFDeriv ℝ j η x‖ ≤ Cj := by
-    intro j
-    have h_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun x => iteratedFDeriv ℝ j η x) := by
-      have h := hη.iteratedFDeriv_right' (m := (⊤ : ℕ∞)) (i := j)
-      simpa using h
-    have h_support : HasCompactSupport (fun x => iteratedFDeriv ℝ j η x) :=
-      hη_compact.iteratedFDeriv (𝕜 := ℝ) j
-    obtain ⟨M, hM⟩ := h_support.exists_bound_of_continuous h_smooth.continuous
-    refine ⟨max 0 M, le_max_left _ _, ?_⟩
-    intro x
-    exact (hM x).trans (le_max_right _ _)
-  let Cj : ℕ → ℝ := fun j => Classical.choose (h_per_j j)
-  have hCj_nn : ∀ j, 0 ≤ Cj j := fun j => (Classical.choose_spec (h_per_j j)).1
-  have hCj_bound : ∀ j, ∀ x : E, ‖iteratedFDeriv ℝ j η x‖ ≤ Cj j := fun j =>
-    (Classical.choose_spec (h_per_j j)).2
-  have h_nonempty : (Finset.range (m + 1)).Nonempty :=
-    ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ _)⟩
-  let C : ℝ := (Finset.range (m + 1)).sup' h_nonempty Cj
-  have hC_ge : ∀ j ∈ Finset.range (m + 1), Cj j ≤ C := fun j hj =>
-    Finset.le_sup' Cj hj
-  have hC_nn : 0 ≤ C :=
-    le_trans (hCj_nn 0) (hC_ge 0 (Finset.mem_range.mpr (Nat.zero_lt_succ _)))
-  refine ⟨C, hC_nn, ?_⟩
-  intro x j hj
-  have hj_mem : j ∈ Finset.range (m + 1) := Finset.mem_range.mpr (Nat.lt_succ_of_le hj)
-  exact le_trans (hCj_bound j x) (hC_ge j hj_mem)
-
 private theorem smooth_compactSupport_pair_iteratedFDeriv_bound
     {p : ℝ} (hp : (d : ℝ) < p)
     {x₀ : E} {R : ℝ} (hR : 0 < R) (m : ℕ) :
@@ -698,7 +554,7 @@ private theorem exists_smooth_approx_seq_of_memWkp
   have hp_top : ENNReal.ofReal p ≠ ⊤ := ENNReal.ofReal_ne_top
   have hΩ_open : IsOpen (Metric.ball x₀ R) := Metric.isOpen_ball
   obtain ⟨χ, hχ_smooth, hχ_compact, hχ_range, hχ_one, hχ_support⟩ :=
-    exists_smooth_cutoff_outer (x₀ := x₀) hR
+    exists_smooth_cutoff_ball (x₀ := x₀) hR
   obtain ⟨Cχ, hCχ_nn, hCχ_bound⟩ :=
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hχ_smooth hχ_compact (m + 1)
   have hv_W : MemWkp (d := d) (m + 1) (ENNReal.ofReal p) (fun x => χ x * u x)
@@ -1025,7 +881,7 @@ theorem morrey_iteratedFDeriv_representative
     hφ_smooth, hφ_compact, hφ_support, hφ_close⟩ :=
     exists_smooth_approx_seq_of_memWkp (d := d) hp hR m hu
   obtain ⟨ψ, hψ_smooth, hψ_compact, _hψ_range, hψ_one, hψ_support⟩ :=
-    exists_smooth_cutoff_smaller (x₀ := x₀) hR
+    exists_smooth_cutoff_inner (x₀ := x₀) hR
   have hψ_support_ball : tsupport ψ ⊆ Metric.ball x₀ (R / 2) := by
     refine hψ_support.trans ?_
     intro z hz; rw [Metric.mem_closedBall] at hz; rw [Metric.mem_ball]; linarith

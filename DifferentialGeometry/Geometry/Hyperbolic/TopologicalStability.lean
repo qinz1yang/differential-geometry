@@ -519,14 +519,6 @@ open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
 private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (by decide) Δ
 
-private theorem selected_pair_preserved (Λ : Subgroup (PO 3 1))
-    (a b : BoundaryH 3) (γ : CuspCrossSections.endStabilizer (by decide) Λ {a, b}) :
-    (poBoundaryMulAction (by decide)).smul (γ : PO 3 1) a ∈ ({a, b} : Set (BoundaryH 3)) ∧
-    (poBoundaryMulAction (by decide)).smul (γ : PO 3 1) b ∈ ({a, b} : Set (BoundaryH 3)) := by
-  have he := (ElementaryEnds.mem_setStabilizer (by decide) {a, b} γ).mp γ.property.2
-  exact ⟨he.subset (mem_image_of_mem _ (by simp)),
-    he.subset (mem_image_of_mem _ (by simp))⟩
-
 variable {Γ Λ : Subgroup (PO 3 1)} [DiscreteTopology Γ] [DiscreteTopology Λ]
   {r s : ℝ} (D : FiniteCuspTruncation (by decide) Γ r)
   (E : FiniteCuspTruncation (by decide) Λ s)
@@ -547,7 +539,7 @@ local notation "AP" => fun p : Pairs => CuspCrossSections.endStabilizer (by deci
 local notation "AS" => fun p : Pairs =>
   {z : MulAction.orbitRel.Quotient (AP p) (HUpper 3) //
     AxisGeometry.quotientAxisDistance 2 (AP p) (Prod.fst (Subtype.val p)) (Prod.snd (Subtype.val p)) (Subtype.property p)
-      (selected_pair_preserved Λ (Prod.fst (Subtype.val p)) (Prod.snd (Subtype.val p))) z = Real.arsinh 1}
+      (pair_stabilizer_preserves Λ (Prod.fst (Subtype.val p)) (Prod.snd (Subtype.val p))) z = Real.arsinh 1}
 
 variable [IsCancelSMul Λ (HUpper 3)]
 
@@ -588,8 +580,6 @@ open ProjectiveOrthogonalGroup (PO)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 local notation "B₃" => HyperbolicBoundary.BoundaryH 3
-
-private theorem quarter_curvature_neg : (-1 / 4 : ℝ) < 0 := by norm_num
 
 universe u v
 
@@ -638,7 +628,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := 𝓡 3)
   let _ : SecondCountableTopology E₃ := ModelWithCorners.secondCountableTopology (𝓡 3)
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact E₃ M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_curvature_neg) g
+  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
   let ĝ := UniversalCover.liftedMetric (I := 𝓡 3) gN
   let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold (𝓡 3) 1 (UniversalCover M) :=
@@ -657,30 +647,30 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
       (finCongr (show Module.finrank ℝ (TangentSpace (𝓡 3) (UniversalCover.basePoint (X := M))) = 3 from
         finrank_euclideanSpace_fin))
   let i := b.repr.symm
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) quarter_curvature_neg o hsec i
+  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) quarter_negative o hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
     (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
   let hΓ : IsDiscrete (SetLike.coe σ.range) :=
-    (exists_normalizedUniversalCoverThinRegionCharts g hg (-1 / 4) quarter_curvature_neg o hsec i).choose
+    (exists_normalizedUniversalCoverThinRegionCharts g hg (-1 / 4) quarter_negative o hsec i).choose
   let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
   let _ : DiscreteTopology σ.range := isDiscrete_iff_discreteTopology.mp hΓ
   let _ : IsCancelSMul σ.range H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
-      g hg (-1 / 4) quarter_curvature_neg o hsec i
-  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_curvature_neg o hsec i
-  let eSource := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) quarter_curvature_neg o hsec i
+      g hg (-1 / 4) quarter_negative o hsec i
+  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative o hsec i
+  let eSource := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) quarter_negative o hsec i
   obtain ⟨hfd, hcov⟩ := hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover
-    g hg (-1 / 4) quarter_curvature_neg o hsec hvol i
+    g hg (-1 / 4) quarter_negative o hsec hvol i
   let _ : MeasureTheory.HasFundamentalDomain σ.range (PO 3 1) := hfd
   let D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σ.range r :=
     Classical.choice (CuspTruncation.exists_finite_cusp_truncation
       (by decide) (by decide) σ.range hΓ hcov hr hrε (hgeometry σ.range hΓ))
   let e (ξ : D.centers) := normalizedUniversalCoverCuspCylinderMap
-    g hg (-1 / 4) quarter_curvature_neg o hsec i D ξ
+    g hg (-1 / 4) quarter_negative o hsec i D ξ
   have hfinite (ξ : D.centers) : riemannianVolumeMeasure (𝓡 3) M g (Set.range (e ξ)) ≠ ⊤ :=
     (lt_of_le_of_lt (MeasureTheory.measure_mono (Set.subset_univ _)) hvol).ne
   obtain ⟨T, hT, hthin⟩ := exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximation
-    g hg (-1 / 4) quarter_curvature_neg o hsec i D hfinite r hr hr1
+    g hg (-1 / 4) quarter_negative o hsec i D hfinite r hr hr1
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace (𝓡 3) M
   let _ : T3Space M := inferInstance
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
@@ -704,7 +694,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   let _ : LocallyPathConnectedSpace N := ChartedSpace.locallyPathConnectedSpace E₃ N
   let _ : SemilocallySimplyConnectedSpace N := manifold_semilocallySimplyConnectedSpace (I := 𝓡 3)
   let _ : SecondCountableTopology N := ChartedSpace.secondCountable_of_sigmaCompact E₃ N
-  let gTargetN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_curvature_neg) h
+  let gTargetN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) h
   let ĝTarget := UniversalCover.liftedMetric (I := 𝓡 3) gTargetN
   let hĝTarget : RiemannianMetricComplete ĝTarget := UniversalCover.liftedMetric_complete gTargetN (hh.scaleMetric _ _)
   let _ : IsManifold (𝓡 3) 1 (UniversalCover N) :=
@@ -723,20 +713,20 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
       (finCongr (show Module.finrank ℝ (TangentSpace (𝓡 3) (UniversalCover.basePoint (X := N))) = 3 from
         finrank_euclideanSpace_fin))
   let iTarget := bTarget.repr.symm
-  let ρTarget := normalizedUniversalCoverDeckRepresentation h hh (-1 / 4) quarter_curvature_neg oTarget hsecN iTarget
+  let ρTarget := normalizedUniversalCoverDeckRepresentation h hh (-1 / 4) quarter_negative oTarget hsecN iTarget
   let σTarget := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
     (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρTarget
   let hΛ : IsDiscrete (SetLike.coe σTarget.range) :=
-    (exists_normalizedUniversalCoverThinRegionCharts h hh (-1 / 4) quarter_curvature_neg oTarget hsecN iTarget).choose
+    (exists_normalizedUniversalCoverThinRegionCharts h hh (-1 / 4) quarter_negative oTarget hsecN iTarget).choose
   let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σTarget.range
   let _ : DiscreteTopology σTarget.range := isDiscrete_iff_discreteTopology.mp hΛ
   let _ : IsCancelSMul σTarget.range H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
-      h hh (-1 / 4) quarter_curvature_neg oTarget hsecN iTarget
-  let pHTarget := normalizedUniversalCoverProjection h hh (-1 / 4) quarter_curvature_neg oTarget hsecN iTarget
-  let eTarget := normalizedUniversalCoverProjectiveQuotientHomeomorph h hh (-1 / 4) quarter_curvature_neg oTarget hsecN iTarget
+      h hh (-1 / 4) quarter_negative oTarget hsecN iTarget
+  let pHTarget := normalizedUniversalCoverProjection h hh (-1 / 4) quarter_negative oTarget hsecN iTarget
+  let eTarget := normalizedUniversalCoverProjectiveQuotientHomeomorph h hh (-1 / 4) quarter_negative oTarget hsecN iTarget
   obtain ⟨hfdTarget, hcovTarget⟩ := hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover
-    h hh (-1 / 4) quarter_curvature_neg oTarget hsecN hvolN iTarget
+    h hh (-1 / 4) quarter_negative oTarget hsecN hvolN iTarget
   let _ : MeasureTheory.HasFundamentalDomain σTarget.range (PO 3 1) := hfdTarget
   let E : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σTarget.range r :=
     Classical.choice (CuspTruncation.exists_finite_cusp_truncation
@@ -750,7 +740,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   have hthickNative : ∀ S : Set B₃,
       Φ o ∉ pHTarget '' OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r S := by
     apply not_mem_image_thinRegion_of_forall_deck_displacement_gt
-      h hh (-1 / 4) quarter_curvature_neg oTarget hsecN iTarget (Φ o) δ₀ r hrδ
+      h hh (-1 / 4) quarter_negative oTarget hsecN iTarget (Φ o) δ₀ r hrδ
     have hlong := hthickness N h hh Φ hsecN (n + 1) δ (hδsmall.trans (by norm_num)) hbaseApprox
     simpa only [neg_div, neg_neg] using hlong
   let QSource := MulAction.orbitRel.Quotient σ.range H₃
@@ -775,7 +765,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
     apply hthickNative S
     refine ⟨z, hz, ?_⟩
     have hrep := normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk
-      h hh (-1 / 4) quarter_curvature_neg oTarget hsecN iTarget z
+      h hh (-1 / 4) quarter_negative oTarget hsecN iTarget z
     change eTarget (Quotient.mk (MulAction.orbitRel σTarget.range H₃) z) = pHTarget z at hrep
     calc
       pHTarget z = eTarget (Quotient.mk (MulAction.orbitRel σTarget.range H₃) z) := hrep.symm
@@ -804,9 +794,9 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   let _ : ∀ c, TopologicalSpace (TgtSection c) := CuspTruncation.FiniteCuspTruncation.selectedSectionTopologicalSpace E
   let targetChart := CuspTruncation.FiniteCuspTruncation.selectedChart E
   have hrepSource (z : H₃) : eSource (Quotient.mk (MulAction.orbitRel σ.range H₃) z) = pH z :=
-    normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) quarter_curvature_neg o hsec i z
+    normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) quarter_negative o hsec i z
   have hrepTarget (z : H₃) : eTarget (Quotient.mk (MulAction.orbitRel σTarget.range H₃) z) = pHTarget z :=
-    normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk h hh (-1 / 4) quarter_curvature_neg oTarget hsecN iTarget z
+    normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk h hh (-1 / 4) quarter_negative oTarget hsecN iTarget z
   have happrox (ξ : D.centers) (c : C ξ) : PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g (e ξ (c, d)) 9) (n + 1) δ g h :=
     hΦ.mono (hballs ξ c) le_rfl le_rfl

@@ -225,15 +225,6 @@ theorem not_endChartTipSide_le_transverseScale {g : SmoothRiemannianMetric I3 W}
       _ = (3 / 4) * (d i * Real.sqrt (metricScalarAt g (ray.point (d i)))) := by ring
   linarith
 
-private theorem div_sqrt_lt_mul_of_scaled {L eta s d : ℝ} (hs : 0 < s) (hd : 0 < d)
-    (h : L / Real.sqrt (s * d ^ 2) < eta) : L / Real.sqrt s < d * eta := by
-  have hsqrt : Real.sqrt (s * d ^ 2) = Real.sqrt s * d := by
-    rw [Real.sqrt_mul hs.le, Real.sqrt_sq hd.le]
-  rw [hsqrt] at h
-  have hne : Real.sqrt s ≠ 0 := by positivity
-  calc L / Real.sqrt s = d * (L / (Real.sqrt s * d)) := by field_simp
-    _ < d * eta := mul_lt_mul_of_pos_left h hd
-
 omit [SigmaCompactSpace W] in
 theorem endChartSectionSubendCapture_of_subendRadialNesting
     {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
@@ -267,7 +258,7 @@ theorem endChartSectionSubendCapture_of_subendRadialNesting
     rwa [heq] at hdiv
   have hdiam : transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (e / 4) :=
-    div_sqrt_lt_mul_of_scaled hspos hdpos hspread
+    div_sqrt_lt_mul hspos hdpos hspread
   have hjout' : ∀ x : W, x ∈ H.subend j →
       dist (x : UniformSpace.Completion W) H.endpoint < (1 + e / 2) * d i := hjout
   refine ⟨j, fun x hx => ?_, fun hx p => ?_⟩

@@ -160,7 +160,6 @@ theorem flow_add (c : Fin P.cutCount ⊕ T.OwnedSide i) (a b : ℝ) (x : T.compo
   · exact (MobiusCore.cutLift F P c).flow_add a b x
   · exact (MobiusCore.bottomLift F P _ _).flow_add a b x
 
-
 include hSc in
 theorem mob_collar (m : P.pieces.MI) (t v : Circle) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
     Wd.map S hδ hδ1 hδ0 (.inr (.inl (m, (S.externalSide e₀).1)))
@@ -251,7 +250,7 @@ theorem injOn_toSide (w : P.pieces.Side) :
       rw [mobiusExternalCollar_source]
       exact halfSpaceScale_mem hδ hδ1 hq
     have h'' := mobiusExternalCollar.injOn (hm p hp) (hm p' hp') h'
-    refine Prod.ext (Prod.mk.inj h'').1 (halfSpace_ext ?_)
+    refine Prod.ext (Prod.mk.inj h'').1 (Manifold.OneManifold.coord_injective ?_)
     have e := congrArg (fun q : EuclideanHalfSpace 1 => q.val 0) (Prod.mk.inj h'').2
     simp only [halfSpaceScale_coord] at e
     exact mul_left_cancel₀ hδ.ne' e
@@ -315,7 +314,7 @@ theorem gseam_neg (a : P.pieces.MI × Fin S.seamCount) (t : Torus) (s : ℝ) (hs
   rw [shrink_collar_halfPoint]
   have e : halfSpacePoint (-(δ * s)) (neg_nonneg.2 (mul_nonpos_of_nonneg_of_nonpos hδ.le hs)) =
       halfSpacePoint (δ * -s) (mul_nonneg hδ.le (neg_nonneg.2 hs)) :=
-    halfSpace_ext (by change -(δ * s) = δ * -s; ring)
+    Manifold.OneManifold.coord_injective (by change -(δ * s) = δ * -s; ring)
   rw [e]
 
 theorem gseam_pos (a : P.pieces.MI × Fin S.seamCount) (t : Torus) (s : ℝ) (hs : 0 ≤ s)

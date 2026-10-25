@@ -95,24 +95,4 @@ theorem hceil_of_outerSupply_P6HC2_CHN {P : OrientedThreeStage.{u}} {g : P.Metri
   rw [hRdef k]
   exact h
 
-theorem hdeltaq_of_scrsPlus_P6HC2_CHN {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
-      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
-      ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
-        (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
-      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
-        (T.block j) (T.lookahead j) (T.request j)) →
-      LongTime.SameConstructionRetentionSupplyPlus T →
-      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
-        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
-      2 ≤ pB.modelOrder →
-      Tendsto q.delta atTop (𝓝 0) := by
-  intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-  obtain ⟨F₀, q₀, -, -, ⟨-, hq₀, -⟩, -, -, ⟨-, -, hδ₀⟩, -⟩ := id hS
-  refine hδ₀.congr' ?_
-  filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
-  rw [(hq t ht).1, (hq₀ t ht).1]
 end DifferentialGeometry.RicciFlow.Surgery.Topology

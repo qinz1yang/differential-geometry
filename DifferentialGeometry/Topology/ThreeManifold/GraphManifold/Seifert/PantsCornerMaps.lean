@@ -99,7 +99,7 @@ theorem det_fderiv_eq_of_partials {F : ℂ → ℂ} {z Dx Dy : ℂ} (hF : Differ
     (hx : HasDerivAt (fun t : ℝ => F (z + t)) Dx 0)
     (hy : HasDerivAt (fun t : ℝ => F (z + t * Complex.I)) Dy 0) :
     (fderiv ℝ F z).det = Dx.re * Dy.im - Dy.re * Dx.im := by
-  rw [ContinuousLinearMap.det, LinearMap.det_complex]
+  rw [ContinuousLinearMap.det, Geometry.complex_linearMap_det]
   change (fderiv ℝ F z 1).re * (fderiv ℝ F z Complex.I).im -
     (fderiv ℝ F z Complex.I).re * (fderiv ℝ F z 1).im = _
   rw [fderiv_apply_one_of_hasDerivAt hF hx, fderiv_apply_I_of_hasDerivAt hF hy]

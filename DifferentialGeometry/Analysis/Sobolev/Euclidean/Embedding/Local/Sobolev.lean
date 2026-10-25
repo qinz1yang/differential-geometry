@@ -293,7 +293,7 @@ private theorem smooth_iteratedFDeriv_norm_eLpNorm_ball_ne_top
     exact hM z hz'
 
 omit [NeZero d] in
-private theorem eLpNorm_iteratedFDeriv_smul_le
+theorem eLpNorm_iteratedFDeriv_smul_le
     {x₀ : EuN} {R : ℝ}
     {χ f : EuN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     {Cχ : ℝ} (hCχ : 0 ≤ Cχ) (j : ℕ)
@@ -308,7 +308,7 @@ private theorem eLpNorm_iteratedFDeriv_smul_le
   exact DifferentialGeometry.Analysis.Calculus.eLpNorm_iteratedFDeriv_mul_le
     hχ hf hCχ j hχ_bound
 
-private theorem scalar_smooth_localBall_L2_pointwise_embedding_supercritical
+theorem scalar_smooth_localBall_L2_pointwise_embedding_supercritical
     (m : ℕ) (hdm : (d : ℝ) < 2 * m)
     {x₀ : EuN} {R : ℝ} (hR : 0 < R) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -595,7 +595,6 @@ private theorem scalar_smooth_localBall_L2_pointwise_embedding_supercritical
             (eLpNorm (fun z => ‖iteratedFDeriv ℝ j f z‖) 2
               (volume.restrict (Metric.ball x₀ R))).toReal := by
         rw [hT_def, hΩ_def]
-
 
 theorem exists_local_pointwise_sup_bound_of_iterated_eLpNorm
     {m : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

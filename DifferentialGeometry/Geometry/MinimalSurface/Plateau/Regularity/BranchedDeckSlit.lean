@@ -13,20 +13,6 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-private theorem range_le_of_not_surjective_coprod
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    (D₁ D₂ : ℂ →L[ℝ] E) (hd3 : Module.finrank ℝ E = 3)
-    (hD₁ : Function.Injective D₁)
-    (hnot : ¬ Function.Surjective (D₁.coprod (-D₂))) :
-    LinearMap.range D₂.toLinearMap ≤ LinearMap.range D₁.toLinearMap := by
-  have hdim : Module.finrank ℝ E = Module.finrank ℝ ℂ + 1 := by
-    rw [hd3, Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-  have hnot' : ¬ Function.Surjective ((D₁ : ℂ →ₗ[ℝ] E).coprod (-(D₂ : ℂ →ₗ[ℝ] E))) := by
-    change ¬ Function.Surjective (D₁.coprod (-D₂))
-    exact hnot
-  simpa only using LinearMap.range_le_of_not_surjective_coprod (W := ℂ) (E := E) hdim hD₁ hnot'
-
 private theorem comp_eq_of_not_transverse_of_projection_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]

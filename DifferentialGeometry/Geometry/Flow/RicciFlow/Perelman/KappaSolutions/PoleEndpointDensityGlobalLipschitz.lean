@@ -24,6 +24,8 @@ import DifferentialGeometry.Geometry.Operator.Gradient.ChartFamilyIdentification
 import DifferentialGeometry.Geometry.Operator.GradientPullback
 import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 import DifferentialGeometry.Topology.Manifold.CompactChartNeighborhood
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartResidualTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityGlobalIntegrability
 
 section
 
@@ -33,20 +35,6 @@ open DifferentialGeometry.Tensor.Coordinates (scalarOnE)
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry.Measure
-
-private theorem locallyLipschitzOn_slice
-    {P X F : Type*} [PseudoEMetricSpace P] [PseudoEMetricSpace X] [PseudoEMetricSpace F]
-    {S : Set P} {T : Set X} {f : P × X → F}
-    (hf : LocallyLipschitzOn (S ×ˢ T) f) {t : P} (ht : t ∈ S) :
-    LocallyLipschitzOn T (fun x => f (t, x)) := by
-  intro x hx
-  obtain ⟨K, V, hV, hK⟩ := hf (show (t, x) ∈ S ×ˢ T from ⟨ht, hx⟩)
-  have hpair : Tendsto (fun y : X => (t, y)) (𝓝[T] x) (𝓝[S ×ˢ T] (t, x)) := by
-    apply (continuous_const.prodMk continuous_id).continuousWithinAt.tendsto_nhdsWithin
-    exact fun _ hy => ⟨ht, hy⟩
-  refine ⟨K, (fun y : X => (t, y)) ⁻¹' V, hpair hV, ?_⟩
-  intro y hy z hz
-  simpa only [Prod.edist_eq, edist_self, zero_max] using hK hy hz
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -99,32 +87,6 @@ private theorem locallyLipschitzOn_chart_mul
   exact hmul.comp (hrhoL.restrict.prodMk hψ.restrict)
 
 omit [IsManifold I ∞ M] in
-private theorem contDiffOn_scalarOnE_prod
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    {k : WithTop ℕ∞} [IsManifold I k M]
-    (alpha : M) {f : P × M → ℝ} {s : Set P}
-    (hf : ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, ℝ) k f (s ×ˢ univ)) :
-    ContDiffOn ℝ k
-      (fun z : P × E => scalarOnE (I := I) alpha (fun x => f (z.1, x)) z.2)
-      (s ×ˢ (extChartAt I alpha).target) := by
-  have hfst : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) 𝓘(ℝ, P) k
-      (fun z : P × E => z.1) (s ×ˢ (extChartAt I alpha).target) := contMDiffOn_fst
-  have hsnd : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) I k
-      (fun z : P × E => (extChartAt I alpha).symm z.2)
-      (s ×ˢ (extChartAt I alpha).target) := by
-    refine (contMDiffOn_extChartAt_symm (I := I) alpha).comp contMDiffOn_snd ?_
-    exact fun _ hz => hz.2
-  have hpair := hfst.prodMk hsnd
-  have hcomp := hf.comp hpair (fun _ hz => ⟨hz.1, mem_univ _⟩)
-  have hcont : ContDiffOn ℝ k
-      (fun z : P × E => f (z.1, (extChartAt I alpha).symm z.2))
-      (s ×ˢ (extChartAt I alpha).target) := by
-    rw [← contMDiffOn_iff_contDiffOn, modelWithCornersSelf_prod,
-      ← chartedSpaceSelf_prod]
-    exact hcomp
-  exact hcont
-
-omit [IsManifold I ∞ M] in
 private theorem locallyLipschitzOn_chart_prod_of_contMDiff
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [IsManifold I 1 M] [I.Boundaryless]
@@ -162,59 +124,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem mvfderiv_eq_zero_of_notMem_tsupport
-    {f : M → ℝ} {x : M} (hx : x ∉ tsupport f) : mvfderiv I f x = 0 := by
-  have heq : f =ᶠ[𝓝 x] fun _ => (0 : ℝ) :=
-    notMem_tsupport_iff_eventuallyEq.mp hx
-  have hd := heq.mfderiv_eq (I := I) (I' := 𝓘(ℝ, ℝ))
-  simp only [mfderiv_const] at hd
-  rw [mvfderiv, hd]
-  ext v
-  change NormedSpace.fromTangentSpace (𝕜 := ℝ) (f x) 0 = 0
-  exact map_zero _
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem time_spatial_residual_eq_zero_of_notMem_tsupport
-    (u ψ : ℝ × M → ℝ) (V : (t : ℝ) → (x : M) → TangentSpace I x)
-    {z : ℝ × M} (hz : z ∉ tsupport ψ) :
-    u z * (deriv (fun t => ψ (t, z.2)) z.1 +
-      mvfderiv I (fun x => ψ (z.1, x)) z.2 (V z.1 z.2)) = 0 := by
-  have ht : z.1 ∉ tsupport (fun t => ψ (t, z.2)) := by
-    intro h
-    apply hz
-    exact tsupport_comp_subset_preimage (f := fun t => (t, z.2)) ψ
-      (continuous_id.prodMk continuous_const) h
-  have hx : z.2 ∉ tsupport (fun x => ψ (z.1, x)) := by
-    intro h
-    apply hz
-    exact tsupport_comp_subset_preimage (f := fun x => (z.1, x)) ψ
-      (continuous_const.prodMk continuous_id) h
-  rw [deriv_of_notMem_tsupport ht, mvfderiv_eq_zero_of_notMem_tsupport hx]
-  simp only [zero_apply, zero_add, mul_zero]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem tsupport_time_spatial_residual_subset
-    (u ψ : ℝ × M → ℝ) (V : (t : ℝ) → (x : M) → TangentSpace I x) :
-    tsupport (fun z : ℝ × M => u z * (deriv (fun t => ψ (t, z.2)) z.1 +
-      mvfderiv I (fun x => ψ (z.1, x)) z.2 (V z.1 z.2))) ⊆ tsupport ψ := by
-  apply closure_minimal _ (isClosed_tsupport ψ)
-  intro z hz
-  by_contra hnot
-  exact hz (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hnot)
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem hasCompactSupport_time_spatial_residual_slice
-    [T2Space M] (u ψ : ℝ × M → ℝ)
-    (V : (t : ℝ) → (x : M) → TangentSpace I x) (hψ : HasCompactSupport ψ) (t : ℝ) :
-    HasCompactSupport (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
-      mvfderiv I (fun y => ψ (t, y)) x (V t x))) := by
-  apply HasCompactSupport.of_support_subset_isCompact (hψ.image continuous_snd)
-  intro x hx
-  exact ⟨(t, x), by
-    by_contra hn
-    exact hx (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem tsupport_time_spatial_residual_slice_subset
     [T2Space M] (u ψ : ℝ × M → ℝ)
     (V : (t : ℝ) → (x : M) → TangentSpace I x) (hψ : HasCompactSupport ψ) (t : ℝ) :
@@ -225,12 +134,6 @@ private theorem tsupport_time_spatial_residual_slice_subset
   exact ⟨(t, x), by
     by_contra hn
     exact hx (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
-
-private theorem inner_gradientFun_eq_mvfderiv
-    (g : SmoothRiemannianMetric I M) (f ψ : M → ℝ) (x : M) :
-    g.inner x (gradientFun g f x) (gradientFun g ψ x) =
-      mvfderiv I ψ x (gradientFun g f x) := by
-  rw [g.symm, inner_gradientFun]
 
 end DifferentialGeometry.Geometry.Operator
 
@@ -249,110 +152,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-private theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
-    (g : ℝ → SmoothRiemannianMetric I M) (α : M)
-    (u f ψ : ℝ × M → ℝ) {S : Set ℝ} {W : Set E}
-    (hS : IsOpen S) (hW : IsOpen W) (hWt : W ⊆ (extChartAt I α).target)
-    (hψc : HasCompactSupport ψ)
-    (hψs : Prod.snd '' tsupport ψ ⊆ (chartAt H α).source)
-    (hψW : ∀ z ∈ tsupport ψ, extChartAt I α z.2 ∈ W)
-    (hf : LocallyLipschitzOn (S ×ˢ W)
-      (fun z : ℝ × E => f (z.1, (extChartAt I α).symm z.2)))
-    (hψ : LocallyLipschitzOn (S ×ˢ W)
-      (fun z : ℝ × E => ψ (z.1, (extChartAt I α).symm z.2)))
-    (hi : ∀ᵐ t ∂μ, t ∈ S → Integrable
-      (fun y => chartDensity (g t) α ((extChartAt I α).symm y) *
-        (u (t, (extChartAt I α).symm y) *
-          (deriv (fun s => ψ (s, (extChartAt I α).symm y)) t +
-            chartGradientBilin (g t) α ((extChartAt I α).symm y)
-              (fderiv ℝ (fun v : E => f (t, (extChartAt I α).symm v)) y)
-              (fderiv ℝ (fun v : E => ψ (t, (extChartAt I α).symm v)) y))))
-      ((modelHaar (E := E)).restrict W)) :
-    ∀ᵐ t ∂μ, t ∈ S →
-      Integrable (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
-        (g t).inner x (gradientFun (g t) (fun y => f (t, y)) x)
-          (gradientFun (g t) (fun y => ψ (t, y)) x)))
-        (riemannianVolumeMeasure (I := I) (M := M) (g t)) ∧
-      (∫ x, u (t, x) * (deriv (fun s => ψ (s, x)) t +
-        (g t).inner x (gradientFun (g t) (fun y => f (t, y)) x)
-          (gradientFun (g t) (fun y => ψ (t, y)) x))
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) =
-      ∫ y in W, chartDensity (g t) α ((extChartAt I α).symm y) *
-        (u (t, (extChartAt I α).symm y) *
-          (deriv (fun s => ψ (s, (extChartAt I α).symm y)) t +
-            chartGradientBilin (g t) α ((extChartAt I α).symm y)
-              (fderiv ℝ (fun v : E => f (t, (extChartAt I α).symm v)) y)
-              (fderiv ℝ (fun v : E => ψ (t, (extChartAt I α).symm v)) y)))
-        ∂modelHaar := by
-  let R : ℝ × M → ℝ := fun z => u z * (deriv (fun t => ψ (t, z.2)) z.1 +
-    (g z.1).inner z.2 (gradientFun (g z.1) (fun y => f (z.1, y)) z.2)
-      (gradientFun (g z.1) (fun y => ψ (z.1, y)) z.2))
-  let V : (t : ℝ) → (x : M) → TangentSpace I x :=
-    fun t x => gradientFun (g t) (fun y => f (t, y)) x
-  have hR (t : ℝ) : (fun x => R (t, x)) =
-      fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
-        mvfderiv I (fun y => ψ (t, y)) x (V t x)) := by
-    funext x
-    dsimp only [R]
-    rw [inner_gradientFun_eq_mvfderiv]
-  have hRc (t : ℝ) : HasCompactSupport (fun x => R (t, x)) := by
-    rw [hR t]
-    exact hasCompactSupport_time_spatial_residual_slice u ψ V hψc t
-  have hRs (t : ℝ) : tsupport (fun x => R (t, x)) ⊆ (chartAt H α).source := by
-    rw [hR t]
-    exact (tsupport_time_spatial_residual_slice_subset u ψ V hψc t).trans hψs
-  have hgrad := ae_chartGradientBilin_fderiv_eq_inner_gradientFun_family
-    (μ := μ) (ν := modelHaar (E := E))
-    (f := fun t x => f (t, x)) (h := fun t x => ψ (t, x)) g α hS hW hWt hf hψ
-  filter_upwards [Measure.ae_ae_of_ae_prod hgrad, hi] with t hgt hit ht
-  have hzero (y : E) (hy : y ∈ (extChartAt I α).target \ W) :
-      chartDensity (g t) α ((extChartAt I α).symm y) *
-        R (t, (extChartAt I α).symm y) = 0 := by
-    have hn : (t, (extChartAt I α).symm y) ∉ tsupport ψ := by
-      intro hz
-      apply hy.2
-      simpa only [(extChartAt I α).right_inv hy.1] using hψW _ hz
-    have hz := time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn
-    rw [← congrFun (hR t) ((extChartAt I α).symm y)] at hz
-    rw [hz, mul_zero]
-  have hEq : (fun y => chartDensity (g t) α ((extChartAt I α).symm y) *
-      R (t, (extChartAt I α).symm y)) =ᵐ[(modelHaar (E := E)).restrict W]
-      (fun y => chartDensity (g t) α ((extChartAt I α).symm y) *
-        (u (t, (extChartAt I α).symm y) *
-          (deriv (fun s => ψ (s, (extChartAt I α).symm y)) t +
-            chartGradientBilin (g t) α ((extChartAt I α).symm y)
-              (fderiv ℝ (fun v : E => f (t, (extChartAt I α).symm v)) y)
-              (fderiv ℝ (fun v : E => ψ (t, (extChartAt I α).symm v)) y)))) := by
-    filter_upwards [ae_restrict_of_ae hgt, ae_restrict_mem hW.measurableSet]
-      with y hy hyW
-    dsimp only [R]
-    rw [hy ⟨ht, hyW⟩]
-  have hIntW : IntegrableOn (fun y => chartDensity (g t) α ((extChartAt I α).symm y) *
-      R (t, (extChartAt I α).symm y)) W (modelHaar (E := E)) :=
-    (hit ht).congr hEq.symm
-  have hIntT := hIntW.of_forall_sdiff_eq_zero
-    (measurableSet_extChartAt_target (I := I) α) hzero
-  have hLocal : Integrable (fun x => R (t, x)) (chartLocalMeasure (g t) α) := by
-    apply (integrable_chartLocalMeasure_iff (g t) α).mpr
-    simpa only [IntegrableOn, smul_eq_mul] using hIntT
-  have hIntrinsic : Integrable (fun x => R (t, x))
-      (riemannianVolumeMeasure (I := I) (M := M) (g t)) :=
-    (integrable_riemannianVolumeMeasure_iff_chartLocalMeasure_of_tsupport_subset
-      (g t) α (hRc t) (by simpa only [extChartAt_source] using hRs t)).mpr hLocal
-  have hcoord := integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
-    (g t) α (hRc t) (hRs t) hLocal.aestronglyMeasurable
-  refine ⟨hIntrinsic, ?_⟩
-  calc
-    (∫ x, R (t, x) ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) =
-        ∫ y in (extChartAt I α).target,
-          chartDensity (g t) α ((extChartAt I α).symm y) *
-            R (t, (extChartAt I α).symm y) ∂modelHaar := hcoord
-    _ = ∫ y in W, chartDensity (g t) α ((extChartAt I α).symm y) *
-          R (t, (extChartAt I α).symm y) ∂modelHaar :=
-      (setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-        (measurableSet_extChartAt_target (I := I) α) hWt hzero)
-    _ = _ := integral_congr_ae hEq
 
 private theorem integrable_and_integral_nonneg_of_ae_spatial_integral_eq
     {T X Y : Type*} [MeasurableSpace T] [mX : MeasurableSpace X] [MeasurableSpace Y]

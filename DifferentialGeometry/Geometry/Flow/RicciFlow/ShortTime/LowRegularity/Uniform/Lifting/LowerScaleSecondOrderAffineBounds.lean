@@ -75,7 +75,7 @@ theorem secondOrderAction_ladder_affine_uniform
   have hε : 0 ≤ K * (δ / (1 - δ) ^ 2 + R) :=
     mul_nonneg hK (add_nonneg (div_nonneg hδ0 (sq_nonneg _)) hR0)
   obtain ⟨Cop, hCop, hop⟩ :=
-    operatorFieldApplication_cap_hs_affine_le (I := I) (M := M) g 3 (by omega)
+    exists_operatorFieldApplication_tame_bound (I := I) (M := M) g 3 (by omega)
       (K * (δ / (1 - δ) ^ 2 + R)) hε Kc hKc_nn
   refine ⟨Cop, hCop, ?_⟩
   intro T hT hδ hδZ hT2 m

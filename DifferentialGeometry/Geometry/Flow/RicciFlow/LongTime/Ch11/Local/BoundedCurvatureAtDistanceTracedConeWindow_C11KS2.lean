@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedCone
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceBoundedThreshold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 
 set_option autoImplicit false
 
@@ -31,46 +33,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
-
-private theorem scaleMetric_mul_eq_age_C11KS2 {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
-    scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  simp only [scaleMetric_inner]
-  rw [habc]
-  ring
-
-private theorem isCompact_closedBall_of_lt_dist_puncture_age_C11KS2 {W : Type*} [MetricSpace W]
-    {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
-    (hcover : Metric.closedBall q d ⊆
-      insert q (range (fun z : W => (z : UniformSpace.Completion W))))
-    (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
-    (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
-    IsCompact (Metric.closedBall x r) := by
-  let K := Metric.closedBall (x : UniformSpace.Completion W) r
-  have hKd : K ⊆ Metric.closedBall q d := by
-    intro z hz
-    have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-    change dist z q ≤ d
-    linarith [dist_triangle z (x : UniformSpace.Completion W) q]
-  have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
-  have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
-    intro z hz
-    rcases hcover (hKd hz) with hzq | hzr
-    · exfalso
-      have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-      rw [hzq, dist_comm] at hz'
-      linarith
-    · exact hzr
-  have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
-    ext z
-    simp only [K, mem_preimage, Metric.mem_closedBall, UniformSpace.Completion.dist_eq]
-  rw [← hpre]
-  exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-    hKr).mpr hKc
 
 private theorem riemannianBallOf_scaleMetric_subset_of_le_age_C11KS2 {N : Type*}
     [TopologicalSpace N]
@@ -276,7 +238,7 @@ theorem
   let Fcmp := fun m => inc.trans (F.partialDiffeomorph (k m))
   let Gcmp := fun m => scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
     (Pl.metric.restrictOpen W)
-  have hHeq (m : ℕ) := scaleMetric_mul_eq_age_C11KS2 (L (f (k m))).metric
+  have hHeq (m : ℕ) := scaleMetric_mul_eq (L (f (k m))).metric
     (lt_of_lt_of_le zero_lt_one (hqk1 m)) (hQpos (f (k m))) (zero_lt_one.trans_le (hQ₂ m))
     (hQ₂eq m)
   have hcapture (m : ℕ) : riemannianClosedBallOf
@@ -501,19 +463,6 @@ private theorem punctured_cone_rescaled_distance_bounds_age_C11KS2 {A Q d c B : 
     have := Real.le_sqrt_of_sq_le hup
     linarith only [this]
 
-private theorem sectional_nonnegative_of_curvature_operator_age_C11KS2 {N : Type*}
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric ThreeModel N)
-    (hnonneg : ∀ z : N, metricAlgebraicCurvatureTensorAt g z ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) : SecLower g 0 univ := by
-  intro z _ v w
-  have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-    g z (by simp [ThreeSpace])).mp (hnonneg z) v w
-  have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
-    funext i
-    fin_cases i <;> rfl
-  simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using h
-
 open RetainedCoreHistory in
 theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains_age
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -650,7 +599,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains_ag
         (div_nonneg (mul_nonneg (by norm_num) hR₀.le) hsR.le), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture_age_C11KS2 hK hcover (xW' n)
+    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
       (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdelta])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
@@ -669,7 +618,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains_ag
       (RealTimeInterval.closed (-tau) 0 (by linarith only [htau])) := { base.metric := g }
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ := by
     intro t ht
-    exact sectional_nonnegative_of_curvature_operator_age_C11KS2 (g t) (hnonneg t ht)
+    exact secLower_zero_of_nonnegative_curvatureOperator (g t) (hnonneg t ht)
   have hmetric0 : ∀ a b : V, edist a b = riemannianEDistOf (S.base.metric 0) a b := by
     intro a b
     change edist a b = riemannianEDistOf (g 0) a b

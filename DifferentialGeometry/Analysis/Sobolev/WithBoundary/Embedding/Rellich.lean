@@ -184,7 +184,7 @@ private lemma exists_diagonal_chart_rellich_subseq
   exact ⟨φ, hφ, fun α hα => hP α hα⟩
 
 omit [IsManifold I_hs ∞ M] [T2Space M] [CompactSpace M] in
-private lemma chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
+lemma chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
     (α : M) (f : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
         (I := I_hs) (M := M) α f =

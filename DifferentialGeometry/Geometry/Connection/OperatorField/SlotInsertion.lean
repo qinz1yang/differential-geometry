@@ -141,7 +141,7 @@ lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz_of_connection
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] [T2Space M] in
-private theorem endoApplySection_contMDiff_aux
+theorem endoApplySection_contMDiff_aux
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
     (Y : ContMDiffSection I E ∞ (fun y : M => TangentSpace I y)) :
@@ -168,7 +168,7 @@ theorem endoCovariantDerivativeOf_apply
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] [T2Space M] in
-private lemma curry_slotInsertEndoFib_zero_aux (s : ℕ) (x : M)
+lemma curry_slotInsertEndoFib_zero_aux (s : ℕ) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) (A : Tensor0SSpace (s + 1) I x) :
     tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
         (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A) =
@@ -310,8 +310,6 @@ theorem tensorRSCovariantDerivative_endoSlotZeroSection
   rw [tensor0S_curry_apply_eval]
   congr 1
   rw [Fin.cons_zero, Fin.update_cons_zero]
-
-
 
 end Connection
 end Geometry

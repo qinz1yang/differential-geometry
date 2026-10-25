@@ -151,6 +151,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePu
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.ODE.RiccatiComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialNoncollapsingBridge
 
 set_option autoImplicit false
 
@@ -164,15 +165,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem barrier_from_top {f θ : ℝ → ℝ} {a b M β C : ℝ} (hab : a ≤ b) (hC : 0 < C)
-    (hβ : 0 < β) (hβM : β * M < 1) (hcont : ContinuousOn f (Icc a b))
-    (hdiff : ∀ t ∈ Ioo a b, DifferentiableAt ℝ f t)
-    (hP2 : ∀ t ∈ Ioo a b, θ t < f t → |derivWithin f (Iic t) t| ≤ C * f t ^ 2)
-    (hθ : ∀ t ∈ Ioo a b, θ t ≤ M) (hden : 0 < β - 2 * C * (b - a)) (hb : f b < β⁻¹) :
-    ∀ t ∈ Icc a b, f t ≤ (β - 2 * C * (b - t))⁻¹ :=
-  DifferentialGeometry.Analysis.ODE.le_inv_sub_of_derivWithin_le_sq hab hC hβ hβM hcont hdiff
-    hP2 hθ hden hb
 
 theorem closed_scalar_continuousWithinAt {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) (y : P.Carrier) {c : ℝ} (hc : c ∈ Icc a b) :
@@ -249,7 +241,7 @@ theorem top_stage_barrier (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ 
       have hd : t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon := by
         simpa [ObservedHistory.stageDomain] using ht
       rw [hm] at hy ⊢
-      have hbar := barrier_from_top (f := fun v => (H.finalSlab h).flow.scalar v y) (θ := θ)
+      have hbar := Analysis.ODE.le_inv_sub_of_derivWithin_le_sq (f := fun v => (H.finalSlab h).flow.scalar v y) (θ := θ)
         (a := max a0 (H.time (Fin.last H.eventCount))) (b := (u : ℝ)) (M := M) (β := β) (C := C)
         (max_le ha0u hlt.le) hC hβ hβM
         (fun v hv => (closed_scalar_continuousWithinAt (H.finalSlab h) y
@@ -275,11 +267,11 @@ theorem top_stage_barrier (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ 
       have hd : t ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
         simpa [ObservedHistory.stageDomain] using ht
       rw [hm] at hy ⊢
-      have hbar := barrier_from_top
+      have hbar := Analysis.ODE.le_inv_sub_of_derivWithin_le_sq
         (f := fun v => (H.event i).incoming.flow.scalar v y) (θ := θ)
         (a := max a0 (H.time i.castSucc)) (b := (u : ℝ)) (M := M) (β := β) (C := C)
         (max_le ha0u hlt.le) hC hβ hβM
-        (fun v hv => (scalar_continuousWithinAt_Ico (H.event i).incoming y
+        (fun v hv => (OrientedThreeStage.IncomingSlab.continuousWithinAt_scalar_time (H.event i).incoming y
           ⟨(le_max_right _ _).trans hv.1, lt_of_le_of_lt hv.2 hnext⟩).mono
           (Icc_subset_Ico_right hnext |>.trans (Ico_subset_Ico_left (le_max_right _ _))))
         (fun v hv => ((H.event i).incoming.hasDerivAt_scalar_scalarEvolutionRate

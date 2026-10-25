@@ -19,23 +19,14 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
-    [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
-private theorem contMDiff_rpow_of_pos
-    {f : C^∞⟮I, M; Real⟯} {p : Real} (hpos : ∀ y : M, 0 < f y) :
-    ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => f y ^ p) := by
-  intro y
-  exact (Real.contDiffAt_rpow_const_of_ne (p := p) (hpos y).ne').comp_contMDiffAt
-    (f.contMDiff.contMDiffAt)
-
 noncomputable def reciprocalPotentialBarrier
     (f : C^∞⟮I, M; Real⟯) (hpos : ∀ y : M, 0 < f y) :
     C^∞⟮I, M; Real⟯ :=
   ⟨fun y : M => f y ^ (-1 : Real) +
       (Module.finrank Real E : Real) * f y ^ (-2 : Real),
-    (contMDiff_rpow_of_pos (I := I) (p := (-1 : Real)) hpos).add
+    (contMDiff_rpow_const_of_pos (I := I) (p := (-1 : Real)) hpos).add
       (contMDiff_const.mul
-        (contMDiff_rpow_of_pos (I := I) (p := (-2 : Real)) hpos))⟩
+        (contMDiff_rpow_const_of_pos (I := I) (p := (-2 : Real)) hpos))⟩
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalizedGradientRicciSoliton_weightedLaplacian_rpow_at
@@ -222,13 +213,13 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_inv
     (h : normalizedGradientRicciSoliton (I := I) g f)
     (hpos : ∀ y : M, 0 < f y) (x : M) :
     let u : C^∞⟮I, M; 𝓘(Real, Real), Real⟯ :=
-      ⟨fun y : M => f y ^ (-1 : Real), contMDiff_rpow_of_pos (I := I) hpos⟩
+      ⟨fun y : M => f y ^ (-1 : Real), contMDiff_rpow_const_of_pos (I := I) hpos⟩
     weightedLaplacian (I := I) g f u x =
       f x ^ (-1 : Real) - (Module.finrank Real E : Real) / 2 * f x ^ (-2 : Real) +
         2 * g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) *
           f x ^ (-3 : Real) := by
   let u : C^∞⟮I, M; 𝓘(Real, Real), Real⟯ :=
-    ⟨fun y : M => f y ^ (-1 : Real), contMDiff_rpow_of_pos (I := I) hpos⟩
+    ⟨fun y : M => f y ^ (-1 : Real), contMDiff_rpow_const_of_pos (I := I) hpos⟩
   change weightedLaplacian (I := I) g f u x = _
   have hbridge : laplacian (I := I) (LeviCivita (I := I) g) g u x = ΔG g u x :=
     laplacian_levi_eq (I := I) g u.contMDiff x
@@ -242,13 +233,13 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_inv_sq
     (h : normalizedGradientRicciSoliton (I := I) g f)
     (hpos : ∀ y : M, 0 < f y) (x : M) :
     let u : C^∞⟮I, M; 𝓘(Real, Real), Real⟯ :=
-      ⟨fun y : M => f y ^ (-2 : Real), contMDiff_rpow_of_pos (I := I) hpos⟩
+      ⟨fun y : M => f y ^ (-2 : Real), contMDiff_rpow_const_of_pos (I := I) hpos⟩
     weightedLaplacian (I := I) g f u x =
       2 * f x ^ (-2 : Real) - (Module.finrank Real E : Real) * f x ^ (-3 : Real) +
         6 * g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) *
           f x ^ (-4 : Real) := by
   let u : C^∞⟮I, M; 𝓘(Real, Real), Real⟯ :=
-    ⟨fun y : M => f y ^ (-2 : Real), contMDiff_rpow_of_pos (I := I) hpos⟩
+    ⟨fun y : M => f y ^ (-2 : Real), contMDiff_rpow_const_of_pos (I := I) hpos⟩
   change weightedLaplacian (I := I) g f u x = _
   have hbridge : laplacian (I := I) (LeviCivita (I := I) g) g u x = ΔG g u x :=
     laplacian_levi_eq (I := I) g u.contMDiff x

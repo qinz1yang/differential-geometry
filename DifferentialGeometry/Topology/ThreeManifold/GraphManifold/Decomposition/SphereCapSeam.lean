@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBallCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapQuotient
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
 
 set_option autoImplicit false
 
@@ -23,26 +25,6 @@ local instance sphereCapSeamBallSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
 
-private theorem sphereCapHalfLift_continuous : Continuous halfSpaceOneLift := by
-  have he : halfSpaceOneLift = fun t : ℝ =>
-      halfSpaceOneHomeomorph.symm ⟨max 0 t, le_max_left 0 t⟩ :=
-    funext halfSpaceOneLift_eq
-  rw [he]
-  exact halfSpaceOneHomeomorph.symm.continuous.comp
-    ((continuous_const.max continuous_id).subtype_mk (fun t => le_max_left 0 t))
-
-private theorem sphereCapHalfLift_zero : halfSpaceOneLift 0 = halfZero :=
-  (halfSpaceOneLift_coord halfZero).trans rfl
-
-private theorem sphereCapHalfLift_halfPoint (s : ℝ) (hs : 0 ≤ s) :
-    halfSpaceOneLift s = halfSpacePoint s hs :=
-  (halfPoint_eq_self (halfSpaceOneLift s) hs (max_eq_left hs).symm).symm
-
-private theorem sphereCapHalfLift_nonpos {s : ℝ} (h : halfSpaceOneLift s = halfZero) : s ≤ 0 := by
-  have hc := congrArg (fun p : EuclideanHalfSpace 1 => p.val 0) h
-  change max s 0 = 0 at hc
-  exact (le_max_left s 0).trans hc.le
-
 def sphereCapSignedDomain : Opens (ClosureSphere.{u} × ℝ) :=
   ⟨sphereSignedCollarSource, isOpen_univ.prod isOpen_Ioo⟩
 
@@ -54,7 +36,7 @@ def sphereCapSeamMap (i : Fin B.sphereCount) (p : sphereCapSignedDomain.{u}) :
 theorem sphereCapSeamMap_zero (i : Fin B.sphereCount) (z : ClosureSphere.{u}) :
     B.sphereCapSeamMap i ⟨(z, 0), by constructor <;> norm_num⟩ =
       B.sphereCapCore (B.sphereMap i z) := by
-  simp only [sphereCapSeamMap, le_refl, ↓reduceIte, sphereCapHalfLift_zero]
+  simp only [sphereCapSeamMap, le_refl, ↓reduceIte, Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero]
   rfl
 
 private theorem sphereCapSeam_core_source (i : Fin B.sphereCount)
@@ -80,18 +62,18 @@ theorem sphereCapSeamMap_continuous (i : Fin B.sphereCount) :
       B.sphereCapCore (B.sphere i (p.val.1, halfSpaceOneLift p.val.2))) :=
     B.sphereCapCore.continuous.comp
       ((B.sphere i).toOpenPartialHomeomorph.continuousOn.comp_continuous
-      (hz.prodMk (sphereCapHalfLift_continuous.comp hs)) (B.sphereCapSeam_core_source i))
+      (hz.prodMk (continuous_lift.comp hs)) (B.sphereCapSeam_core_source i))
   have hb : Continuous (fun p : sphereCapSignedDomain.{u} =>
       B.sphereCapBall i (sphereCapBallCollar (p.val.1, halfSpaceOneLift (-p.val.2)))) :=
     (B.sphereCapBall i).continuous.comp
       (sphereCapBallCollar.toOpenPartialHomeomorph.continuousOn.comp_continuous
-      (hz.prodMk (sphereCapHalfLift_continuous.comp hs.neg)) sphereCapSeam_ball_source)
+      (hz.prodMk (continuous_lift.comp hs.neg)) sphereCapSeam_ball_source)
   apply Continuous.if ?_ hc hb
   intro p hp
   have hbd := hs.frontier_preimage_subset (Ici (0 : ℝ)) hp
   have hzero : p.val.2 = 0 := by
     simpa only [mem_preimage, frontier_Ici, mem_singleton_iff, Function.comp_apply] using hbd
-  rw [hzero, neg_zero, sphereCapHalfLift_zero, sphereCapBallCollar_zero]
+  rw [hzero, neg_zero, Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, sphereCapBallCollar_zero]
   exact B.sphereCap_attachment i p.val.1
 
 private theorem sphereCapSeam_cross (i : Fin B.sphereCount)
@@ -139,14 +121,14 @@ theorem sphereCapSeamMap_injective (i : Fin B.sphereCount) :
         (sphereCapSeam_ball_source q) he
       have hzero : halfSpaceOneLift (-q.val.2) = halfZero :=
         (congrArg Prod.snd h.1).symm.trans h.2
-      exact (hq (neg_nonpos.mp (sphereCapHalfLift_nonpos hzero))).elim
+      exact (hq (neg_nonpos.mp (TorusPairing.surgeryHalfLift_nonpos hzero))).elim
   · by_cases hq : 0 ≤ q.val.2
     · simp only [sphereCapSeamMap, hp, hq, ↓reduceIte] at he
       have h := B.sphereCapSeam_cross i (B.sphereCapSeam_core_source i q)
         (sphereCapSeam_ball_source p) he.symm
       have hzero : halfSpaceOneLift (-p.val.2) = halfZero :=
         (congrArg Prod.snd h.1).symm.trans h.2
-      exact (hp (neg_nonpos.mp (sphereCapHalfLift_nonpos hzero))).elim
+      exact (hp (neg_nonpos.mp (TorusPairing.surgeryHalfLift_nonpos hzero))).elim
     · simp only [sphereCapSeamMap, hp, hq, ↓reduceIte] at he
       have h := sphereCapBallCollar.injOn (sphereCapSeam_ball_source p)
         (sphereCapSeam_ball_source q) (B.sphereCapBall_injective i he)
@@ -285,12 +267,12 @@ theorem sphereCapSeamCoordinates_fold (i : Fin B.sphereCount) {x : SphereCapCut 
     by_cases hv0 : v.2.val 0 = 0
     · have hvz : v.2 = halfZero := by
         rw [← halfSpaceOneLift_coord v.2, hv0]
-        exact sphereCapHalfLift_zero
+        exact Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero
       have hve : (v.1, halfZero) = v := Prod.ext rfl hvz.symm
       change (if 0 ≤ -v.2.val 0 then
         B.sphereCapCore (B.sphere i (v.1, halfSpaceOneLift (-v.2.val 0))) else
         B.sphereCapBall i (sphereCapBallCollar (v.1, halfSpaceOneLift (-(-v.2.val 0))))) = _
-      rw [hv0, neg_zero, ite_eq_left le_rfl, sphereCapHalfLift_zero]
+      rw [hv0, neg_zero, ite_eq_left le_rfl, Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero]
       change B.sphereCapCore (B.sphereMap i v.1) = _
       rw [B.sphereCap_attachment i v.1]
       have he : closureSphereToBall v.1 = x.2 :=
@@ -446,7 +428,7 @@ theorem sphereCapSignedSeam_positive (i : Fin B.sphereCount) (z : ClosureSphere.
     B.sphereCapSignedSeam i (z, s) =
       B.sphereCapCore (B.sphere i (z, halfSpacePoint s hs)) := by
   rw [B.sphereCapSignedSeam_apply i (z, s) ⟨trivial, by linarith, hs1⟩]
-  simp only [sphereCapSeamMap, hs, ↓reduceIte, sphereCapHalfLift_halfPoint s hs]
+  simp only [sphereCapSeamMap, hs, ↓reduceIte, TorusPairing.surgeryHalfLift_halfPoint s hs]
 
 theorem sphereCapSignedSeam_negative (i : Fin B.sphereCount) (z : ClosureSphere.{u})
     (s : ℝ) (hs : s ≤ 0) (hs1 : -1 < s) :
@@ -460,6 +442,6 @@ theorem sphereCapSignedSeam_negative (i : Fin B.sphereCount) (z : ClosureSphere.
     simpa only [neg_zero, halfZero] using (sphereCapBallCollar_zero z).symm
   · rw [B.sphereCapSignedSeam_apply i (z, s) ⟨trivial, hs1, hs.trans_lt zero_lt_one⟩]
     simp only [sphereCapSeamMap, hn, ↓reduceIte,
-      sphereCapHalfLift_halfPoint (-s) (neg_nonneg.mpr hs)]
+      TorusPairing.surgeryHalfLift_halfPoint (-s) (neg_nonneg.mpr hs)]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

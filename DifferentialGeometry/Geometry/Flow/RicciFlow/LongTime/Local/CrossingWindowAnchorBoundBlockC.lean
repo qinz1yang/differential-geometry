@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
 
 set_option autoImplicit false
 
@@ -10,25 +12,9 @@ open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.scaleMetric_restrictOpen
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.riemannianBallOf_scaleMetric_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpen ObservedHistory.riemannianBallOf_scaleMetric_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 universe u
-
-private theorem lt_ofReal_div_of_ofReal_mul_lt_bC_P6L2 {a b : ℝ} (ha : 0 < a) {d : ENNReal}
-    (h : ENNReal.ofReal a * d < ENNReal.ofReal b) : d < ENNReal.ofReal (b / a) := by
-  have hd : d ≠ ⊤ := by
-    rintro rfl
-    rw [ENNReal.mul_top (ENNReal.ofReal_pos.mpr ha).ne'] at h
-    exact (not_top_lt h)
-  rw [← ENNReal.ofReal_toReal hd, ← ENNReal.ofReal_mul ha.le] at h
-  obtain ⟨h1, hb⟩ := (ENNReal.ofReal_lt_ofReal_iff').mp h
-  rw [← ENNReal.ofReal_toReal hd]
-  refine (ENNReal.ofReal_lt_ofReal_iff' ).mpr ⟨?_, div_pos hb ha⟩
-  rw [lt_div_iff₀ ha]
-  linarith
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -118,7 +104,7 @@ theorem survivor_blocks_scalar_le_at_distance_block
   have hd : riemannianEDistOf ((Hs n).stageMetric j.val v) (fs j z) (fs j x) <
       ENNReal.ofReal (max Dd 1 / Real.sqrt (R n)) := by
     rw [hs1, edistOf_scale] at hzx
-    have h1 := lt_ofReal_div_of_ofReal_mul_lt_bC_P6L2 (Real.sqrt_pos.mpr hR0) hzx
+    have h1 := lt_ofReal_div_of_ofReal_mul_lt (Real.sqrt_pos.mpr hR0) hzx
     have h2 := edistOf_le_of_quad_of_localDiffeomorph
       (localPullMetric ((Hs n).stageMetric j.val v) (fs j) (hfs j))
       ((Hs n).stageMetric j.val v) (fs j) (hfs j) one_pos

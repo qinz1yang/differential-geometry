@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Interpolation
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -310,7 +311,7 @@ theorem LowerScaleActionCoefficients.firstOrderCoefficientDifference_firstOrderA
     LowerScaleActionCoefficients.firstOrderAction, operatorFieldApplication_sub_left]
   module
 
-private theorem firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
+theorem firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
     (W : SmoothCcTensor g 0 2) :
@@ -428,22 +429,6 @@ theorem firstOrderActionSecondToFirstOrder_apply_ccTensorToHs
   apply LinearMap.extendOfNorm_eq hdense2
   exact ⟨Cs * Real.sqrt Q, hspec A Q hQ hact⟩
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem covariantJetNormSq_iteratedCovGrad_one_le
-    (g : SmoothRiemannianMetric I M) {s : ℕ}
-    (W : SmoothCcTensor g 0 s) :
-    covariantJetNormSq (I := I) (M := M) g 1
-        (iteratedCovGrad (I := I) g 0 s 1 W) ≤
-      covariantJetNormSq (I := I) (M := M) g 2 W := by
-  have h0 := iteratedCovGrad_comp_norm (I := I) (M := M) g s 1 0 W
-  have h1 := iteratedCovGrad_comp_norm (I := I) (M := M) g s 1 1 W
-  unfold covariantJetNormSq
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-    Nat.reduceAdd] at h0 h1 ⊢
-  rw [h0, h1]
-  nlinarith [sq_nonneg ‖W‖]
-
 theorem exists_firstOrderActionSecondToFirstOrder_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -455,9 +440,9 @@ theorem exists_firstOrderActionSecondToFirstOrder_difference_bound
         ‖A.firstOrderActionSecondToFirstOrder (I := I) (M := M) -
             B.firstOrderActionSecondToFirstOrder (I := I) (M := M)‖ ≤ C * (R0 + R1) := by
   obtain ⟨C0, hC0, happ0⟩ :=
-    operator_field_composition_h1_h2_to_h1_bound (I := I) (M := M) hDim g 0 2 2
+    exists_sobolev_norm_comp_le_of_h1_h2 (I := I) (M := M) hDim g 0 2 2
   obtain ⟨C1, hC1, happ1⟩ :=
-    operator_field_composition_h2_h1_to_h1_bound (I := I) (M := M) hDim g 0 3 2
+    exists_sobolev_norm_comp_le_of_h2_h1 (I := I) (M := M) hDim g 0 3 2
   obtain ⟨Cs, hCs, hspec⟩ :=
     exists_firstOrderAction_secondToFirstOrder_spectralSobolev_bound (I := I) (M := M) g
   let Ca : ℝ := 2 * (C0 + C1)
@@ -499,7 +484,7 @@ theorem exists_firstOrderActionSecondToFirstOrder_difference_bound
         covariantJetNormSq (I := I) (M := M) g 1
             (iteratedCovGrad (I := I) g 0 2 1 W) ≤ S ^ 2 := by
       rw [hSsq]
-      exact covariantJetNormSq_iteratedCovGrad_one_le (I := I) (M := M) g W
+      exact grad_jet_one_le_two (I := I) (M := M) g W
     have hY0 :
         ‖(⟨Y0⟩ : SmoothCcTensorH1 g 0 2)‖ ≤
           C0 * R0 * S := by
@@ -534,7 +519,7 @@ theorem exists_firstOrderActionSecondToFirstOrder_difference_bound
     have hsq := pow_le_pow_left₀
       (norm_nonneg (⟨Y0 + Y1⟩ : SmoothCcTensorH1 g 0 2))
       hsum 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 2 (Y0 + Y1)] at hsq
+    rw [h1_norm_sq_jet (I := I) (M := M) g 0 2 (Y0 + Y1)] at hsq
     have hjet :
         covariantJetNormSq (I := I) (M := M) g 1 (Y0 + Y1) ≤
           (Ca * R * S) ^ 2 := by

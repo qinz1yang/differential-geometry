@@ -15,25 +15,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem exists_grid_le {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ : v ≤ σ) :
-    ∃ j : ℕ, v ≤ σ - j * β / R ∧ σ - j * β / R - v ≤ β / R := by
-  have h0 : 0 ≤ (σ - v) * R / β := div_nonneg (mul_nonneg (by linarith) hR.le) hβ.le
-  refine ⟨⌊(σ - v) * R / β⌋₊, ?_, ?_⟩
-  · have h := Nat.floor_le h0
-    have h1 : (⌊(σ - v) * R / β⌋₊ : ℝ) * β ≤ (σ - v) * R := by rwa [le_div_iff₀ hβ] at h
-    have h2 : (⌊(σ - v) * R / β⌋₊ : ℝ) * β / R ≤ σ - v := by
-      rw [div_le_iff₀ hR]
-      linarith
-    linarith
-  · have h := Nat.lt_floor_add_one ((σ - v) * R / β)
-    have h1 : (σ - v) * R < (⌊(σ - v) * R / β⌋₊ + 1) * β := by rwa [div_lt_iff₀ hβ] at h
-    have h2 : σ - v < (⌊(σ - v) * R / β⌋₊ + 1) * β / R := by
-      rw [lt_div_iff₀ hR]
-      linarith
-    have h3 : ((⌊(σ - v) * R / β⌋₊ : ℝ) + 1) * β / R =
-        (⌊(σ - v) * R / β⌋₊ : ℝ) * β / R + β / R := by ring
-    linarith
-
 theorem hballT_grid_of_depthInduction {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M Qb β : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     {pT : (H.stageAt Tn).Carrier}
@@ -77,7 +58,7 @@ theorem hballT_grid_of_depthInduction {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
         (A.point (H.activeStage v) (H.activeStage_mono hav)
           (H.activeStage_mono hvσ)) ≤ 2 * (Qb * R) := by
   intro v hav hvσ hgoodV
-  obtain ⟨j, hj1, hj2⟩ := exists_grid_le hβ hR (show (v : ℝ) ≤ σ from hvσ)
+  obtain ⟨j, hj1, hj2⟩ := Analysis.ODE.exists_grid_le hβ hR (show (v : ℝ) ≤ σ from hvσ)
   have hv0 : (0 : ℝ) ≤ v := v.2.1
   have hjnn : 0 ≤ (j : ℝ) * β / R := by positivity
   let w : Icc (0 : ℝ) H.horizon := ⟨(σ : ℝ) - j * β / R, hv0.trans hj1, by linarith [σ.2.2]⟩

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 import DifferentialGeometry.Geometry.Metric.CurveEnergy
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
@@ -67,7 +68,7 @@ theorem exists_minimal_displacement_geodesic
     have hvv : g.inner p v v = L ^ 2 := by
       rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hnorm]
       rfl
-    rw [gInner_smul_self, hvv, ← mul_pow, inv_mul_cancel₀ (ne_of_gt hL), one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, ← mul_pow, inv_mul_cancel₀ (ne_of_gt hL), one_pow]
   have hspeed (t : ℝ) : g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)
       (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1 :=
     (intrinsicGeodesic_speedSq_eq (I := I) g hcompat p w t).trans hw

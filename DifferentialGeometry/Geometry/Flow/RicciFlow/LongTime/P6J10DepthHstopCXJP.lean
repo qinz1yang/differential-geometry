@@ -19,21 +19,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-private theorem activeStage_eq_of_mem_CXJF2b (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
-    H.activeStage v = e.castSucc :=
-  H.activeStage_eq_of_mem_slab e v h1 h2
-
-private theorem lt_time_succ_of_le_castSucc_CXJF25 (H : ObservedHistory.{u})
-    (v : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (h : H.activeStage v ≤ e.castSucc) :
-    (v : ℝ) < H.time e.succ :=
-  H.lt_time_succ_of_le_castSucc v e h
-
-private theorem activeStage_eq_of_mem_CXJF25 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
-    H.activeStage v = e.castSucc :=
-  H.activeStage_eq_of_mem_slab e v h1 h2
-
 theorem hRicC_scalC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb K ℓ : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT : (KH.toHistory.stageAt
@@ -179,7 +164,7 @@ theorem hRicC_scalC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   rcases Fin.eq_castSucc_or_eq_last k with ⟨e, rfl⟩ | rfl
   · have hte := hnext e rfl
     have hact : KH.toHistory.activeStage tI = e.castSucc :=
-      activeStage_eq_of_mem_CXJF2b KH.toHistory e tI hkt.le hte
+      activeStage_eq_of_slab KH.toHistory e tI hkt.le hte
     have hxR : (KH.toHistory.event e).incoming.flow.scalar t (A.point e.castSucc hka hkσ) ≤
         2 * (Qb * R) := by
       have h := hceilk e.castSucc hact hka hkσ
@@ -356,7 +341,7 @@ theorem hprotC_scalC
   intro e h1 h2 h3 h4 he hgoodE b
   have hτσ : KH.toHistory.time e.succ ≤ σ :=
     (KH.toHistory.time_strictMono.monotone h4).trans (KH.toHistory.activeStage_time_le σ)
-  have haτ : (a : ℝ) < KH.toHistory.time e.succ := lt_time_succ_of_le_castSucc_CXJF25 KH.toHistory
+  have haτ : (a : ℝ) < KH.toHistory.time e.succ := LongTime.lt_time_succ_of_activeStage_le KH.toHistory
     a e h3
   let τI : Icc (0 : ℝ) KH.toHistory.horizon := ⟨KH.toHistory.time e.succ, KH.toHistory.time_nonneg
     _, hτσ.trans σ.2.2⟩
@@ -367,7 +352,7 @@ theorem hprotC_scalC
     · have hlt : KH.toHistory.time e.succ < KH.toHistory.time e2.succ := by
         rw [he2]
         exact KH.toHistory.time_strictMono e2.castSucc_lt_succ
-      exact (activeStage_eq_of_mem_CXJF25 KH.toHistory e2 τI (by rw [← he2]) hlt).trans he2.symm
+      exact (activeStage_eq_of_slab KH.toHistory e2 τI (by rw [← he2]) hlt).trans he2.symm
     · rw [hl]
       exact KH.toHistory.activeStage_eq_last_of_time_last_le τI (by rw [← hl])
   have key : ∀ (m : Fin (KH.toHistory.eventCount + 1)) (hm : KH.toHistory.activeStage τI = m)

@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -158,21 +159,6 @@ theorem compRestrict_pde
   · exact congrArg (fun z : ℝ => (-2 : ℝ) * z)
       (DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen (I := I) (g t) (connectedComponentOpen (I := I) p) x v w)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem metric_ext
-    (g h : SmoothRiemannianMetric I M)
-    (hinner : ∀ (x : M) (v w : TangentSpace I x),
-      g.inner x v w = h.inner x v w) :
-    g = h := by
-  obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g
-  obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := h
-  have hi : i₁ = i₂ :=
-    funext fun x => ContinuousLinearMap.ext fun v =>
-      ContinuousLinearMap.ext fun w => hinner x v w
-  subst hi
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [CompactSpace M] in
 theorem eq_of_compRestrict
@@ -180,7 +166,7 @@ theorem eq_of_compRestrict
     (hcomp : ∀ p : M,
       compRestrict (I := I) g₁ p t = compRestrict (I := I) g₂ p t) :
     g₁ t = g₂ t := by
-  apply metric_ext (I := I)
+  apply DeTurck.RicciLinearization.riemannianMetric_eq_of_inner (I := I)
   intro x v w
   have hx := congrArg
     (fun k : SmoothRiemannianMetric I (connectedComponentOpen (I := I) x) =>

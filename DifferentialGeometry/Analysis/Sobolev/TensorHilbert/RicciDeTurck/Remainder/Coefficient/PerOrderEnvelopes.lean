@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifferenc
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.JetTower
 import DifferentialGeometry.Analysis.Calculus.Inequalities
 import DifferentialGeometry.Geometry.Connection.Koszul
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -48,17 +49,6 @@ section L2OutputBounds
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem
     Icc_subset_metricPerturbationPathDomain metricPerturbationPathDomain)
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
-private theorem iteratedCovGrad_smul_real (g : SmoothRiemannianMetric I M) (r s j : ℕ) (c : ℝ)
-    (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
 
 private theorem diagonalProductTerm_scalar_integral_le
     {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α)
@@ -353,95 +343,6 @@ private theorem diagonalProductTerm_scalar_integral_le
             _ = Mbar ^ (7 * i) := e3
             _ ≤ (i : ℝ) * Mbar ^ (7 * i) := e5
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem diagonalProductTerm_integral_le
-    (g₀ : SmoothRiemannianMetric I M)
-    (P : SmoothCcTensor g₀ 0 2)
-    {R : ℝ} (hR : 0 ≤ R)
-    (i : ℕ) (hi1 : 1 ≤ i)
-    {Λ : ℝ} (hΛ_nn : 0 ≤ Λ)
-    (hΛsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x (P.toSection x) ≤ Λ ^ 2)
-    (hNi : ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ≤ R)
-    {C : ℝ} (hC_nn : 0 ≤ C)
-    (hGNP : ∀ j : ℕ, 0 < j → j < i →
-      (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) ^ ((i : ℝ) / (j : ℝ))
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ ((j : ℝ) / (i : ℝ)) ≤
-        C * Λ ^ (2 * (1 - (j : ℝ) / (i : ℝ))) * R ^ (2 * (j : ℝ) / (i : ℝ)))
-    (n : ℕ) (hn_le : n ≤ i) (e : Fin n → ℕ) (he : ∑ m, e m = i) :
-    MeasureTheory.Integrable
-        (fun x => ∏ m : Fin n,
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
-        (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
-      (∫ x, ∏ m : Fin n,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
-        (i : ℝ) * (max Λ (max R (max C 1))) ^ (7 * i) := by
-  classical
-  let : MeasurableSpace E := borel E
-  have : BorelSpace E := ⟨rfl⟩
-  let : MeasurableSpace M := borel M
-  have : BorelSpace M := ⟨rfl⟩
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
-  set μ : MeasureTheory.Measure M := riemannianVolumeMeasure (I := I) (M := M) g₀ with hμ
-  have : IsFiniteMeasure μ := by rw [hμ]; infer_instance
-  have hnn : ∀ (j : ℕ) (x : M),
-      0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x) :=
-    fun j x => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
-  have hcont : ∀ j : ℕ, Continuous (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) := by
-    intro j
-    have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M)
-      (iteratedCovGrad (I := I) g₀ 0 2 j P)
-    refine hc.congr (fun x => ?_)
-    rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x),
-      ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M)
-        (iteratedCovGrad (I := I) g₀ 0 2 j P) x]
-  have hint : ∀ j : ℕ, MeasureTheory.Integrable
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) μ := by
-    intro j
-    rw [hμ]
-    exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ 0 (2 + j)
-      (iteratedCovGrad (I := I) g₀ 0 2 j P)
-  have hint_rpow : ∀ (j : ℕ) (p : ℝ), 0 ≤ p → MeasureTheory.Integrable
-      (fun x => (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) ^ p) μ := by
-    intro j p hp
-    have hcp : Continuous (fun x => (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) ^ p) :=
-      (hcont j).rpow_const (fun x => Or.inr hp)
-    exact hcp.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hint_prod : MeasureTheory.Integrable
-      (fun x => ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) μ := by
-    have hcp : Continuous (fun x => ∏ m : Fin n,
-        riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) :=
-      continuous_finsetProd Finset.univ (fun m _ => hcont (e m))
-    exact hcp.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hintFi : (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x) ∂μ) ≤ R ^ 2 := by
-    have heq : (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x) ∂μ) =
-        ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2 := by
-      rw [SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g₀ 0 2 i P), hμ]
-      exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i)
-        ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection)).symm
-    rw [heq]
-    exact pow_le_pow_left₀ (norm_nonneg _) hNi 2
-  refine ⟨hint_prod, ?_⟩
-  exact diagonalProductTerm_scalar_integral_le μ
-    (fun j x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x))
-    hnn hint hint_rpow hR i hi1 hΛ_nn hΛsup hintFi hC_nn hGNP n hn_le e he hint_prod
-
 theorem diagonalProductGrid_riemannianFiberNormSq_integral_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :
@@ -586,7 +487,7 @@ theorem diagonalProductGrid_riemannianFiberNormSq_integral_ballUniform
         intro n hn e he
         have hn_le : n ≤ i := by have := Finset.mem_range.mp hn; omega
         have hsum_e : ∑ m, e m = i := Finset.Nat.mem_antidiagonalTuple.mp he
-        have hres := diagonalProductTerm_integral_le (I := I) (M := M) g₀ P hR i hi1 hLam_nn hΛsup
+        have hres := CurvatureCoefficientDifferenceJetTower.curvDiffGrid_productTerm_integral_le (I := I) (M := M) g₀ P hR i hi1 hLam_nn hΛsup
           hNi (hCgn_nn i) hGNP n hn_le e hsum_e
         simpa only [hGfun] using hres
       have hgrid_int : MeasureTheory.Integrable (fun x => ∑ n ∈ Finset.range (i + 1),
@@ -750,7 +651,7 @@ theorem inverseMetricDifferenceSlotCoefficient_metricPerturbationPath_perOrder_l
         = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
           + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
+        iteratedCovGrad_add, iteratedCovGrad_smul, iteratedCovGrad_smul]
     rw [heq]
     calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
@@ -766,76 +667,6 @@ theorem inverseMetricDifferenceSlotCoefficient_metricPerturbationPath_perOrder_l
       _ = R := by ring
   exact hK (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) (convexPerturbation (I := I) g₀ T T' s)
     hδP_le hδP htie hPball i hi
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem continuous_riemannianFiberNormSq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    Continuous (fun x => riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)) := by
-  have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M) S
-  refine hc.congr (fun x => ?_)
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (S.toSection x),
-    ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M) S x]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem real_holder_two_nonneg
-    (g : SmoothRiemannianMetric I M) (φ ψ : M → ℝ)
-    (hφc : Continuous φ) (hψc : Continuous ψ)
-    (hφ0 : ∀ x, 0 ≤ φ x) (hψ0 : ∀ x, 0 ≤ ψ x)
-    {p q : ℝ} (hpq : p.HolderConjugate q) :
-    ∫ x, φ x * ψ x ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
-      (∫ x, φ x ^ p ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ^ (1 / p) *
-      (∫ x, ψ x ^ q ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ^ (1 / q) := by
-  let : MeasurableSpace E := borel E
-  have : BorelSpace E := ⟨rfl⟩
-  let : MeasurableSpace M := borel M
-  have : BorelSpace M := ⟨rfl⟩
-  set μ : MeasureTheory.Measure M := riemannianVolumeMeasure (I := I) (M := M) g with hμ
-  have : IsFiniteMeasure μ :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
-  have hp_pos : 0 < p := hpq.left_pos
-  have hq_pos : 0 < q := hpq.right_pos
-  have hφm : AEMeasurable (fun x => ENNReal.ofReal (φ x)) μ :=
-    (hφc.measurable.ennreal_ofReal).aemeasurable
-  have hψm : AEMeasurable (fun x => ENNReal.ofReal (ψ x)) μ :=
-    (hψc.measurable.ennreal_ofReal).aemeasurable
-  have hint_prod : Integrable (fun x => φ x * ψ x) μ :=
-    (hφc.mul hψc).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hint_φp : Integrable (fun x => φ x ^ p) μ :=
-    ((hφc.rpow_const (fun x => Or.inr hp_pos.le)).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _))
-  have hint_ψq : Integrable (fun x => ψ x ^ q) μ :=
-    ((hψc.rpow_const (fun x => Or.inr hq_pos.le)).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _))
-  have hφp0 : ∀ x, 0 ≤ φ x ^ p := fun x => Real.rpow_nonneg (hφ0 x) _
-  have hψq0 : ∀ x, 0 ≤ ψ x ^ q := fun x => Real.rpow_nonneg (hψ0 x) _
-  have hIφp_nn : 0 ≤ ∫ x, φ x ^ p ∂μ := integral_nonneg hφp0
-  have hIψq_nn : 0 ≤ ∫ x, ψ x ^ q ∂μ := integral_nonneg hψq0
-  have hHolder := ENNReal.lintegral_mul_le_Lp_mul_Lq (μ := μ) hpq hφm hψm
-  have hLHS_lint : (∫⁻ x, ((fun x => ENNReal.ofReal (φ x)) * (fun x => ENNReal.ofReal (ψ x))) x ∂μ)
-      = ENNReal.ofReal (∫ x, φ x * ψ x ∂μ) := by
-    rw [ofReal_integral_eq_lintegral_ofReal hint_prod
-      (Eventually.of_forall (fun x => mul_nonneg (hφ0 x) (hψ0 x)))]
-    refine lintegral_congr_ae (Eventually.of_forall (fun x => ?_))
-    simp only [Pi.mul_apply]
-    rw [ENNReal.ofReal_mul (hφ0 x)]
-  have hφp_pt : ∀ x, (ENNReal.ofReal (φ x)) ^ p = ENNReal.ofReal (φ x ^ p) :=
-    fun x => ENNReal.ofReal_rpow_of_nonneg (hφ0 x) hp_pos.le
-  have hψq_pt : ∀ x, (ENNReal.ofReal (ψ x)) ^ q = ENNReal.ofReal (ψ x ^ q) :=
-    fun x => ENNReal.ofReal_rpow_of_nonneg (hψ0 x) hq_pos.le
-  have hφp_lint : (∫⁻ x, (ENNReal.ofReal (φ x)) ^ p ∂μ) = ENNReal.ofReal (∫ x, φ x ^ p ∂μ) := by
-    rw [ofReal_integral_eq_lintegral_ofReal hint_φp (Eventually.of_forall hφp0)]
-    exact lintegral_congr_ae (Eventually.of_forall hφp_pt)
-  have hψq_lint : (∫⁻ x, (ENNReal.ofReal (ψ x)) ^ q ∂μ) = ENNReal.ofReal (∫ x, ψ x ^ q ∂μ) := by
-    rw [ofReal_integral_eq_lintegral_ofReal hint_ψq (Eventually.of_forall hψq0)]
-    exact lintegral_congr_ae (Eventually.of_forall hψq_pt)
-  rw [hLHS_lint, hφp_lint, hψq_lint] at hHolder
-  rw [ENNReal.ofReal_rpow_of_nonneg hIφp_nn (by positivity),
-    ENNReal.ofReal_rpow_of_nonneg hIψq_nn (by positivity),
-    ← ENNReal.ofReal_mul (by positivity)] at hHolder
-  have hrhs_nn : 0 ≤ (∫ x, φ x ^ p ∂μ) ^ (1 / p) * (∫ x, ψ x ^ q ∂μ) ^ (1 / q) := by positivity
-  exact (ENNReal.ofReal_le_ofReal_iff hrhs_nn).mp hHolder
 
 noncomputable def gnGridCoeff
     (g : SmoothRiemannianMetric I M) (m : ℕ) : ℝ :=
@@ -960,9 +791,9 @@ theorem grid_rs_bound
         (iteratedCovGrad (I := I) g r₂ s₂ b T),
       ← Integral.L2.SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g r₂ s₂ b T)]
   have hSj_cont : ∀ a, Continuous (Sj a) := fun a => by
-    rw [hSj]; exact continuous_riemannianFiberNormSq g r₁ (s₁ + a) _
+    rw [hSj]; exact Tensor.continuous_riemannianFiberNormSq_section g r₁ (s₁ + a) _
   have hTj_cont : ∀ b, Continuous (Tj b) := fun b => by
-    rw [hTj]; exact continuous_riemannianFiberNormSq g r₂ (s₂ + b) _
+    rw [hTj]; exact Tensor.continuous_riemannianFiberNormSq_section g r₂ (s₂ + b) _
   have hSj_nn : ∀ a x, 0 ≤ Sj a x := fun a x => by
     rw [hSj]; exact riemannianFiberNormSq_nonneg (I := I) (M := M) g r₁ (s₁ + a) x _
   have hTj_nn : ∀ b x, 0 ≤ Tj b x := fun b x => by
@@ -1080,7 +911,7 @@ theorem grid_rs_bound
           rw [hp, hq, inv_div, inv_div, ← add_div,
             show (i : ℝ) + l = (m : ℝ) by push_cast [hm]; ring]
           exact div_self (ne_of_gt hm_posR)
-        have hHolder := real_holder_two_nonneg g (Sj i) (Tj l)
+        have hHolder := mixed_real_holder_two_nonneg g (Sj i) (Tj l)
           (hSj_cont i) (hTj_cont l) (hSj_nn i) (hTj_nn l) hpq
         have h1p : (1 : ℝ) / p = wi := by rw [hp, one_div_div, hwi]
         have h1q : (1 : ℝ) / q = wl := by rw [hq, one_div_div, hwl]
@@ -1345,9 +1176,9 @@ theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
         (iteratedCovGrad (I := I) g r₂ s₂ b T),
       ← Integral.L2.SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g r₂ s₂ b T)]
   have hSj_cont : ∀ a, Continuous (Sj a) := fun a => by
-    rw [hSj]; exact continuous_riemannianFiberNormSq g r₁ (s₁ + a) _
+    rw [hSj]; exact Tensor.continuous_riemannianFiberNormSq_section g r₁ (s₁ + a) _
   have hTj_cont : ∀ b, Continuous (Tj b) := fun b => by
-    rw [hTj]; exact continuous_riemannianFiberNormSq g r₂ (s₂ + b) _
+    rw [hTj]; exact Tensor.continuous_riemannianFiberNormSq_section g r₂ (s₂ + b) _
   have hSj_nn : ∀ a x, 0 ≤ Sj a x := fun a x => by
     rw [hSj]; exact riemannianFiberNormSq_nonneg (I := I) (M := M) g r₁ (s₁ + a) x _
   have hTj_nn : ∀ b x, 0 ≤ Tj b x := fun b x => by
@@ -1467,7 +1298,7 @@ theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
           rw [hp, hq, inv_div, inv_div, ← add_div,
             show (i : ℝ) + l = (m : ℝ) by push_cast [hm]; ring]
           exact div_self (ne_of_gt hm_posR)
-        have hHolder := real_holder_two_nonneg g (Sj i) (Tj l)
+        have hHolder := mixed_real_holder_two_nonneg g (Sj i) (Tj l)
           (hSj_cont i) (hTj_cont l) (hSj_nn i) (hTj_nn l) hpq
         have h1p : (1 : ℝ) / p = wi := by rw [hp, one_div_div, hwi]
         have h1q : (1 : ℝ) / q = wl := by rw [hq, one_div_div, hwl]
@@ -1673,7 +1504,7 @@ private lemma raisedKoszul_norm_eq_of_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 �
   rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb] at hsqrt
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma raisedKoszul_norm_iteratedCovGrad_eq_koszul
+lemma raisedKoszul_norm_iteratedCovGrad_eq_koszul
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w) (n : ℕ) :

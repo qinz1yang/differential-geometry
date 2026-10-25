@@ -8,7 +8,7 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private theorem boundaryHomeomorph_mul_apply (f g : Hyperboloid E ≃ᵢ Hyperboloid E)
+theorem boundaryHomeomorph_mul_apply (f g : Hyperboloid E ≃ᵢ Hyperboloid E)
     (ξ : Metric.sphere (0 : E) 1) :
     boundaryHomeomorph (f * g) ξ = boundaryHomeomorph f (boundaryHomeomorph g ξ) := by
   change boundaryHomeomorph (g.trans f) ξ = _

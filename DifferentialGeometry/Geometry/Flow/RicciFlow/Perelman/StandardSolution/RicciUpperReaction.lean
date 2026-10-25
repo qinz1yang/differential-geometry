@@ -46,23 +46,6 @@ private theorem raw_reaction_of_realization
   rw [Tensor02ReactionAt.toRawSymm_eval_of_bilin
     N t g A x hbilin v w, hident]
 
-private theorem upper_bound_reaction_diagonal
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (Ric : Tensor02At (I := I) (M := M) x)
-    (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) g x basis)
-    (r1 r2 r3 : ℝ)
-    (hdiag : ∀ i j : Fin 3,
-      Ric (vec2 (I := I) (basis i) (basis j)) =
-        ricciDiag3 r1 r2 r3 i j) :
-    ricciUpperBoundReactAt g
-        (((1 / 2 : ℝ) * metricTracePair0SAt g Ric) •
-          metricTensorField g x - Ric)
-        (vec2 (I := I) (basis 0) (basis 0)) =
-      2 * (r1 - r2) * (r1 - r3) :=
-  DifferentialGeometry.Geometry.Curvature.ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
-    g x Ric basis horth r1 r2 r3 hdiag
-
 theorem ricci_upper_bound_reaction_in_eigenframe
     {D : RealTimeInterval} [T2Space M]
     (S : SolutionOn (I := I) (M := M) D)
@@ -110,7 +93,7 @@ theorem ricci_upper_bound_reaction_in_eigenframe
     simp only [SolutionOn.family_metric, SolutionOn.ricci,
       SolutionFamily.ricci_apply, SolutionOn.ricciAt]
   rw [hraw, hA]
-  exact upper_bound_reaction_diagonal
+  exact ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
     (S.base.metric t) x (S.ricciAt t x) basis horth r1 r2 r3 hdiag
 
 theorem exists_ordered_ricci_frame_upper_bound_reaction

@@ -42,18 +42,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 section MainBound
 
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma eigenIdx_val_pos
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val := by
-  obtain ⟨u, hu_mem, hu_ne⟩ := i.fst.hasEigenvalue.exists_hasEigenvector
-  have hu_in : u ∈ tensorResolventEigenspace
-      (I := I) (M := M) g r s i.fst.val := hu_mem
-  exact (tensorResolvent_eigenvalue_mem_unit_interval
-    (I := I) (M := M) g r s hu_in hu_ne).1
-
 end MainBound
 
 section MainResults
@@ -453,7 +441,7 @@ private lemma eigenvectorChartWeightedDivergence_wkpNorm_le
       (fun y => ∑ l : Fin (Module.finrank ℝ E),
         weightedGradCoeffDivLimit (I := I) (M := M)
           g r s i α P₀ l y) Ω :=
-    MemWkp.finset_sum (by norm_num) hΩ_open
+    Sobolev.Euclidean.memWkp_finset_sum (by norm_num) hΩ_open
       (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
       (fun l => weightedGradCoeffDivLimit (I := I) (M := M)
         g r s i α P₀ l)

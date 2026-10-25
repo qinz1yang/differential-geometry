@@ -223,7 +223,7 @@ theorem isCompact_arc : IsCompact c.arc ∧ c.arc ⊆ f ⁻¹' Ioo a' b' := by
       (b : EuclideanSpace ℝ (Fin (n - k))), a = 0 ∨ b = 0 →
       morseNorm n (recombine hk a b) = ‖a‖ + ‖b‖ := by
     intro k hk a b hab
-    have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq hk a b
+    have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine hk a b
     have h0 : 0 ≤ morseNorm n (recombine hk a b) := ModelField.morseNorm_nonneg _
     rcases hab with rfl | rfl
     · rw [norm_zero, zero_add]
@@ -566,9 +566,9 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
   set u := negPart c.dq.hk y with hudef
   have hyu : y = recombine c.dq.hk u 0 := by
     rw [← hv]; exact (DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose c.dq.hk y).symm
-  have hmn0 : 0 ≤ morseNorm n y := le_trans (norm_nonneg _) (DifferentialGeometry.Topology.Morse.CellAttachment.norm_negPart_le_morseNorm c.dq.hk y)
+  have hmn0 : 0 ≤ morseNorm n y := le_trans (norm_nonneg _) (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_norm_le_morseNorm c.dq.hk y)
   have hmn : morseNorm n y < c.D.rm q hq := by nlinarith only [hy, hmn0, hrmqpos]
-  have hurm : ‖u‖ < c.D.rm q hq := lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.CellAttachment.norm_negPart_le_morseNorm c.dq.hk y) hmn
+  have hurm : ‖u‖ < c.D.rm q hq := lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_norm_le_morseNorm c.dq.hk y) hmn
   have hupos : 0 < ‖u‖ := norm_pos_iff.2 hu
   set e := ‖u‖⁻¹ • u with hedef
   have he : ‖e‖ = 1 := by

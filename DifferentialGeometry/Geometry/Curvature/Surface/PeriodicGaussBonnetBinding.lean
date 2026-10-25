@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
+import DifferentialGeometry.Geometry.Curvature.Surface.GeodesicParallelCoordinates
 
 set_option autoImplicit false
 
@@ -19,17 +21,6 @@ section Cover
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 3 M] {n : ℕ∞ω}
-
-private theorem coefficientSectional_congr_of_eventuallyEq
-    {b c : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (h : b =ᶠ[𝓝 x] c) (v w : E) :
-    DifferentialGeometry.Analysis.coefficientSectional b x v w =
-      DifferentialGeometry.Analysis.coefficientSectional c x v w := by
-  have hG : DifferentialGeometry.Analysis.coefficientGram b =ᶠ[𝓝 x]
-      DifferentialGeometry.Analysis.coefficientGram c :=
-    h.mono fun y hy => congrArg (DifferentialGeometry.Analysis.coefficientGramCLM E) hy
-  unfold DifferentialGeometry.Analysis.coefficientSectional
-    DifferentialGeometry.Analysis.coefficientRm04
-  rw [DifferentialGeometry.Analysis.jet2_congr_of_eventuallyEq hG, h.eq_of_nhds]
 
 theorem sectionalCurvature_comp_eq_coefficientSectional
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
@@ -80,7 +71,7 @@ theorem sectionalCurvature_comp_eq_coefficientSectional
     exact h
   rw [sectionalCurvature_eq_coefficientSectional k hn e hp, hinv v, hinv w]
   rw [show e (f y) = y from hey]
-  exact coefficientSectional_congr_of_eventuallyEq hcoef v w
+  exact DifferentialGeometry.Analysis.coefficientSectional_congr_of_eventuallyEq' hcoef v w
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I 3 M] in
 private theorem mfderiv_add_period {f : E → M} (hf : ContMDiff 𝓘(ℝ, E) I 1 f) {w : E}
@@ -148,24 +139,6 @@ section Torus
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem injective_mfderiv_coe_comp (L : E →L[ℝ] ℝ) (y : E) :
-    ∀ u u', mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u =
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u' → L u = L u' := by
-  have hc : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y) :=
-    AddCircle.contMDiff_coe.mdifferentiable (by simp) (L y)
-  have hl : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y :=
-    (L.contDiff (n := 1)).contMDiff.mdifferentiable (by simp) y
-  have hcomp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y =
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y)).comp
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y) :=
-    mfderiv_comp (f := fun z => L z) (g := fun t : ℝ => (t : AddCircle (1 : ℝ))) y hc hl
-  have hL : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y = L := by
-    rw [mfderiv_eq_fderiv]
-    exact L.fderiv
-  intro u u' h
-  rw [hcomp, hL] at h
-  exact (AddCircle.bijective_mfderiv_coe (L y)).1 h
-
 private theorem linearIndependent_standard_preimages (T : E ≃L[ℝ] ℝ × ℝ) :
     LinearIndependent ℝ ![T.symm (1, 0), T.symm (0, 1)] := by
   refine LinearIndependent.pair_iff.mpr fun s t hst => ?_
@@ -196,10 +169,10 @@ private theorem injective_mfderiv_addCircle_pair (T : E ≃L[ℝ] ℝ × ℝ) (y
         (((T z).2 : ℝ) : AddCircle (1 : ℝ)))) y) := by
   intro u u' h
   rw [mfderiv_prodMk h₁ h₂] at h
-  have e1 := injective_mfderiv_coe_comp
+  have e1 := DifferentialGeometry.Geometry.FlatSurface.injective_mfderiv_coe_comp
     ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp (T : E →L[ℝ] ℝ × ℝ)) y u u'
     (congrArg Prod.fst h)
-  have e2 := injective_mfderiv_coe_comp
+  have e2 := DifferentialGeometry.Geometry.FlatSurface.injective_mfderiv_coe_comp
     ((ContinuousLinearMap.snd ℝ ℝ ℝ).comp (T : E →L[ℝ] ℝ × ℝ)) y u u'
     (congrArg Prod.snd h)
   exact T.injective (Prod.ext e1 e2)

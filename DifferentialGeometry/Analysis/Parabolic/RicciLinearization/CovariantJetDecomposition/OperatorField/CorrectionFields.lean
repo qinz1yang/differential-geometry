@@ -46,24 +46,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-lemma operatorFieldApplication_zero_left_local (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (W : SmoothCcTensor g 0 r) :
-    operatorFieldApply (I := I) (M := M) g r s (0 : SmoothCcTensor g r s) W =
-      (0 : SmoothCcTensor g 0 s) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [operatorFieldApplication_toSection]
-  rw [show ((0 : SmoothCcTensor g r s).toSection x : Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x)
-    =
-      (0 : Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x) from rfl]
-  rw [ContinuousLinearMap.zero_comp]
-  rw [show ((0 : SmoothCcTensor g 0 s).toSection x : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x)
-    =
-      (0 : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x) from rfl]
-
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
@@ -469,22 +451,13 @@ theorem exists_correctionFieldChristoffelConst (g₀ : SmoothRiemannianMetric I 
   · exact fun s => rfl
   · exact fun s => rfl
 
-theorem exists_orderZero_firstOrder_correctionFields (g₀ : SmoothRiemannianMetric I M)
-    (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ') :
-    ∃ (C0 : ℝ → SmoothCcTensor g₀ 2 2) (C1 : ℝ → SmoothCcTensor g₀ 3 2),
-      correctionFieldDataSpec (I := I) (M := M) g₀ T T' hδ hδ' C0 C1 :=
-  exists_correctionFieldChristoffelConst (I := I) (M := M) g₀ T T' hδ hδ'
-
 noncomputable def linearizedRicciOrderZeroCorrectionField (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ') :
     ℝ → SmoothCcTensor g₀ 2 2 :=
-  (exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose
+  (exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose
 
 noncomputable def linearizedRicciFirstOrderCorrectionField (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -492,7 +465,7 @@ noncomputable def linearizedRicciFirstOrderCorrectionField (g₀ : SmoothRiemann
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ') :
     ℝ → SmoothCcTensor g₀ 3 2 :=
-  (exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose_spec.choose
+  (exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose_spec.choose
 
 def linearizedRicciOrderZeroField (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -517,7 +490,7 @@ theorem linearizedRicci_orderZeroField_jointSmooth (g₀ : SmoothRiemannianMetri
       δ') :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
       (linearizedRicciOrderZeroField (I := I) g₀ T T' hδ hδ') (δ := δ) (δ' := δ') :=
-  (exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec.1
+  (exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec.1
 
 theorem linearizedRicci_firstOrderField_jointSmooth (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -526,7 +499,7 @@ theorem linearizedRicci_firstOrderField_jointSmooth (g₀ : SmoothRiemannianMetr
       δ') :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 3
       (linearizedRicciFirstOrderField (I := I) g₀ T T' hδ hδ') (δ := δ) (δ' := δ') :=
-  (exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec.2.1
+  (exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec.2.1
 
 theorem ricciCovariantTermBaseFields_lichnerowicz_uniform_riemannianFiberNormSq_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -688,7 +661,7 @@ theorem exists_orderZero_firstOrder_correctionField_riemannianFiberNormSq_ballUn
   obtain ⟨hbase0, _hbase2⟩ := hbase T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x
   have harm1' := harm1 T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x
   obtain ⟨_hj0, _hj1, hbound, _hident⟩ :=
-    (exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec
+    (exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec
   obtain ⟨hb0, hb1⟩ := (hbound ha_super hR hδ₀ hδ_le hδ'_le hTball hT'ball).1 s hs x
   have harm1sqrt_nn : 0 ≤ Real.sqrt Λarm1 := Real.sqrt_nonneg _
   constructor
@@ -697,7 +670,7 @@ theorem exists_orderZero_firstOrder_correctionField_riemannianFiberNormSq_ballUn
         Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
             ((linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s).toSection x)) +
           Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-            (((exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose s).toSection
+            (((exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose s).toSection
               x)) := by
       let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 2 2 I b) :=
         Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 2 2
@@ -706,14 +679,14 @@ theorem exists_orderZero_firstOrder_correctionField_riemannianFiberNormSq_ballUn
         ← norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x _]
       have hfield_eq : (linearizedRicciOrderZeroField (I := I) g₀ T T' hδ hδ' s).toSection x =
           (linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s).toSection x +
-            ((exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose s).toSection x := by
+            ((exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose s).toSection x := by
         rw [linearizedRicciOrderZeroField, linearizedRicciOrderZeroCorrectionField,
           SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
       rw [hfield_eq]
       exact norm_add_le _ _
     refine le_trans htri ?_
     have hcorr0 : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        (((exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose s).toSection x)) ≤
+        (((exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose s).toSection x)) ≤
         correctionFieldChristoffelBound (I := I) (M := M) g₀ a R δ₀ := hb0
     linarith [hbase0, hcorr0, harm1sqrt_nn]
   · have htri : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
@@ -721,7 +694,7 @@ theorem exists_orderZero_firstOrder_correctionField_riemannianFiberNormSq_ballUn
         Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
             ((linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s).toSection x)) +
           Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
-            (((exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose_spec.choose
+            (((exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose_spec.choose
               s).toSection
               x)) := by
       let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 3 2 I b) :=
@@ -731,7 +704,7 @@ theorem exists_orderZero_firstOrder_correctionField_riemannianFiberNormSq_ballUn
         ← norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x _]
       have hfield_eq : (linearizedRicciFirstOrderField (I := I) g₀ T T' hδ hδ' s).toSection x =
           (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s).toSection x +
-            ((exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose_spec.choose
+            ((exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose_spec.choose
               s).toSection x := by
         rw [linearizedRicciFirstOrderField, linearizedRicciFirstOrderCorrectionField,
           SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
@@ -742,7 +715,7 @@ theorem exists_orderZero_firstOrder_correctionField_riemannianFiberNormSq_ballUn
         ((linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s).toSection x)) ≤
         Real.sqrt Λarm1 := Real.sqrt_le_sqrt harm1'
     have hcorr1 : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
-        (((exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose_spec.choose s).toSection
+        (((exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose_spec.choose s).toSection
           x)) ≤
         correctionFieldChristoffelBound (I := I) (M := M) g₀ a R δ₀ := hb1
     linarith [hbase1', hcorr1, hΛCbase_nn]

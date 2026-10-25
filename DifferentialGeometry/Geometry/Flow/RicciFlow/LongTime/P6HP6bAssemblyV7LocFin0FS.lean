@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncanonicalAlterna
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelCtimeSelA6K
 
 set_option autoImplicit false
 
@@ -237,7 +238,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11fin0_hcap_hcol
         mul_pos (mul_pos hcp hr) (pow_pos (show (0 : ℝ) < 3 by norm_num) j)])
   have hanti := hOS.1
   have hCtt : Γf.Ctime ≤ p6CtimeHN.{u} Γ :=
-    (DifferentialGeometry.RicciFlow.LongTime.ctime_le_p6Ctime_of_fine hfine).trans
+    (DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime hfine).trans
       (DifferentialGeometry.RicciFlow.LongTime.p6Ctime_le_p6CtimeHN.{u} Γ)
   have hC2pos : (0 : ℝ) ≤ C2P6.{u} p6X2HN.{u} Γ := by
     have h1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6Bad.{u} Γ

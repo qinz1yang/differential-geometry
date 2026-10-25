@@ -27,20 +27,20 @@ def standardCapL : ℝ := standardCapA0 + 1
 theorem standardCapL_eq_transitionEnd :
     standardCapL = DifferentialGeometry.RicciFlow.StandardCap.transitionEnd := rfl
 
-private theorem standardCapRho_eq_expNegInvGlue (r : ℝ) : standardCapRho r = expNegInvGlue r := by
+theorem standardCapRho_eq_expNegInvGlue (r : ℝ) : standardCapRho r = expNegInvGlue r := by
   by_cases hr : r ≤ 0
   · simp [standardCapRho, expNegInvGlue, hr]
   · simp only [standardCapRho, expNegInvGlue, ite_eq_right hr]
     congr 1
     ring
 
-private theorem standardCapEta_eq_smoothTransition (x : ℝ) :
+theorem standardCapEta_eq_smoothTransition (x : ℝ) :
     standardCapEta x = Real.smoothTransition (1 - x) := by
   simp only [standardCapEta, Real.smoothTransition, standardCapRho_eq_expNegInvGlue,
     sub_sub_cancel]
   rw [add_comm]
 
-private theorem standardCapAngle_eq (r : ℝ) :
+theorem standardCapAngle_eq (r : ℝ) :
     standardCapAngle r = DifferentialGeometry.RicciFlow.StandardCap.angle r := by
   have h1 : (∫ u in (0 : ℝ)..r, standardCapEta (u - standardCapA0)) =
       (∫ u in (0 : ℝ)..r,
@@ -60,7 +60,7 @@ private theorem standardCapAngle_eq (r : ℝ) :
   simp only [standardCapAngle, DifferentialGeometry.RicciFlow.StandardCap.angle, one_div]
   rw [h1]
 
-private theorem standardCapWarp_eq_warpingFunction (r : ℝ) :
+theorem standardCapWarp_eq_warpingFunction (r : ℝ) :
     standardCapWarp r = DifferentialGeometry.RicciFlow.StandardCap.warpingFunction r := by
   simp only [standardCapWarp, DifferentialGeometry.RicciFlow.StandardCap.warpingFunction,
     standardCapAngle_eq]

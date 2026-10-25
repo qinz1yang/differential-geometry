@@ -13,7 +13,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 theorem surjective_base_differential_example :
     Surjective fun v : E2 => fun _ : Unit => fderiv ℝ (fun x : E2 => x 0) 0 v := by
-  refine surjective_base_differential (I := (𝓡 2).prod (𝓡 1)) (M := E2 × Circle)
+  refine Geometry.surjective_fderiv_of_surjective_mfderiv_comp (I := (𝓡 2).prod (𝓡 1)) (M := E2 × Circle)
     (fun _ q => q.1 0) (fun _ x => x 0) id IsSmoothEmbedding.id (by simp) (0 : E2) (1 : Circle)
     (fun _ => (EuclideanSpace.proj (0 : Fin 2) : E2 →L[ℝ] ℝ).differentiableAt)
     (fun _ _ _ => rfl) ?_

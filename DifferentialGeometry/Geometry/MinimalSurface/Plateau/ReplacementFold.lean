@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFold
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 
 set_option autoImplicit false
 noncomputable section
@@ -14,28 +16,6 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
-
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
-private theorem replacement_fold_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
-    (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
-      (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z) := by
-  have hd := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
-  ext w
-  simpa only [ContinuousLinearMap.comp_apply] using!
-    congrArg (fun D : ℂ →L[ℝ] E => D w) hd
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem replacement_fold_conormal_congr
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F G : ℂ → M} {H : Set ℂ}
-    (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
-    (inwardConormalWithin g F H z : E) = (inwardConormalWithin g G H z : E) := by
-  let Q : M → (ℂ →L[ℝ] E) → E := fun q D =>
-    (Real.sqrt (g.inner q (D 1) (D 1)) *
-      tangentTwoJacobian g (x := q) (D 1) (D Complex.I))⁻¹ •
-      (g.inner q (D 1) (D 1) • D Complex.I - g.inner q (D 1) (D Complex.I) • D 1)
-  have h := congrArg₂ Q (heq hz) (replacement_fold_mfderivWithin_congr heq hz)
-  simpa only [Q, inwardConormalWithin, gramWithin, densityWithin, partialWithin] using! h
 
 theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
@@ -117,7 +97,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
   have hi₁ : ∀ z ∈ closedHalfDisk 0 R, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension vχ) (closedHalfDisk 0 R) z) := by
     intro z hz
-    have hD := replacement_fold_mfderivWithin_congr (E := E) heq₁ hz
+    have hD := seam_mfderivWithin_congr (E := E) heq₁ hz
     intro a b hab
     apply hiInner z hz
     exact (congrArg (fun D : ℂ →L[ℝ] E => D a) hD).symm.trans
@@ -126,7 +106,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension vχ ∘ conj)
         (closedHalfDisk 0 R) z) := by
     intro z hz
-    have hD := replacement_fold_mfderivWithin_congr (E := E) heq₂ hz
+    have hD := seam_mfderivWithin_congr (E := E) heq₂ hz
     intro a b hab
     apply hiOuter z hz
     exact (congrArg (fun D : ℂ →L[ℝ] E => D a) hD).symm.trans
@@ -140,8 +120,8 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
     change (fun a b : E => a + b)
       (inwardConormalWithin g (diskExtension vχ) (closedHalfDisk 0 R) 0)
       (inwardConormalWithin g (diskExtension vχ ∘ conj) (closedHalfDisk 0 R) 0) ≠ 0
-    rw [replacement_fold_conormal_congr g heq₁ hzero,
-      replacement_fold_conormal_congr g heq₂ hzero]
+    rw [slit_fold_conormal_congr g heq₁ hzero,
+      slit_fold_conormal_congr g heq₂ hzero]
     exact hnonzero
   have hvχW : diskExtension vχ 0 ∈ interior W := by
     rw [heq₁ hzero]

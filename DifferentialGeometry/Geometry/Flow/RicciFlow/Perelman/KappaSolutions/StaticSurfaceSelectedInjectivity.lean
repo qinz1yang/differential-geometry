@@ -186,7 +186,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))) := by
   classical
-  let hscale := exists_uniform_local_jacobi_scale
+  let hscale := Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale
     (Module.finrank ℝ E) (R := (1 / 2 : ℝ)) (K := 4) (by norm_num) (by norm_num)
   let rJ : ℝ := hscale.choose
   have hrJ : 0 < rJ := hscale.choose_spec.1

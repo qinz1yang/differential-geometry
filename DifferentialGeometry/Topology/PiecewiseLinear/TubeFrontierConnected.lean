@@ -5,63 +5,11 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
 import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
+import DifferentialGeometry.Geometry.Fibration.PuncturedTotalSpace
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-theorem isConnected_compl_interior_of_isConnected_frontier {X : Type*} [TopologicalSpace X]
-    [ConnectedSpace X] {F : Set X} (hF : IsConnected (frontier F)) :
-    IsConnected (interior F)ᶜ := by
-  have hZ : (interior F)ᶜ = Fᶜ ∪ frontier F := by
-    rw [← closure_compl, closure_eq_self_union_frontier, frontier_compl]
-  have hfrZ : frontier F ⊆ (interior F)ᶜ := fun x hx hxi => hx.2 hxi
-  refine ⟨hF.nonempty.mono hfrZ, ?_⟩
-  rw [isPreconnected_iff_subset_of_disjoint_closed]
-  intro u v hu hv hZuv hZdis
-  have hkey : ∀ u v : Set X, IsClosed u → IsClosed v → (interior F)ᶜ ⊆ u ∪ v →
-      (interior F)ᶜ ∩ (u ∩ v) = ∅ → frontier F ⊆ u → (interior F)ᶜ ⊆ u := by
-    intro u v hu hv hZuv hZdis hfru
-    have hQ : IsClopen ((interior F)ᶜ ∩ v) := by
-      refine ⟨isOpen_interior.isClosed_compl.inter hv, ?_⟩
-      rw [isOpen_iff_forall_mem_open]
-      rintro y ⟨hyZ, hyv⟩
-      have hyu : y ∉ u := fun hyu =>
-        (Set.eq_empty_iff_forall_notMem.mp hZdis) y ⟨hyZ, hyu, hyv⟩
-      have hyfr : y ∉ frontier F := fun hyfr => hyu (hfru hyfr)
-      have hycl : y ∉ closure F := by
-        intro hycl
-        rw [hZ] at hyZ
-        rcases hyZ with hyF | hyF
-        · exact hyfr ⟨hycl, fun hyi => hyF (interior_subset hyi)⟩
-        · exact hyfr hyF
-      refine ⟨(closure F)ᶜ ∩ uᶜ, fun z hz => ?_, isClosed_closure.isOpen_compl.inter
-        hu.isOpen_compl, hycl, hyu⟩
-      have hzZ : z ∈ (interior F)ᶜ := fun hzi => hz.1 (subset_closure (interior_subset hzi))
-      exact ⟨hzZ, (hZuv hzZ).resolve_left hz.2⟩
-    rcases isClopen_iff.mp hQ with hQe | hQu
-    · intro z hz
-      by_contra hzu
-      have hzv : z ∈ v := (hZuv hz).resolve_left hzu
-      have hmem : z ∈ (interior F)ᶜ ∩ v := ⟨hz, hzv⟩
-      rw [hQe] at hmem
-      exact hmem
-    · exfalso
-      obtain ⟨y, hy⟩ := hF.nonempty
-      have hyQ : y ∈ (interior F)ᶜ ∩ v := by
-        rw [hQu]
-        exact mem_univ y
-      exact (Set.eq_empty_iff_forall_notMem.mp hZdis) y ⟨hfrZ hy, hfru hy, hyQ.2⟩
-  have hfr := isPreconnected_iff_subset_of_disjoint_closed.mp hF.isPreconnected u v hu hv
-    (hfrZ.trans hZuv) (by
-      rw [Set.eq_empty_iff_forall_notMem]
-      rintro y ⟨hy, hyuv⟩
-      exact (Set.eq_empty_iff_forall_notMem.mp hZdis) y ⟨hfrZ hy, hyuv⟩)
-  rcases hfr with hfru | hfrv
-  · exact Or.inl (hkey u v hu hv hZuv hZdis hfru)
-  · refine Or.inr (hkey v u hv hu (fun z hz => (hZuv hz).symm) ?_ hfrv)
-    rw [inter_comm v u]
-    exact hZdis
 
 section TubeFrontier
 
@@ -150,7 +98,7 @@ theorem IsHandleDecompositionOfTube.isConnected_compl_interior
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (hconn : IsConnected K.space) : IsConnected (interior N')ᶜ := by
   have ht := hd.tube
-  apply isConnected_compl_interior_of_isConnected_frontier
+  apply Geometry.Fibration.isConnected_compl_openTube
   rw [ht.frontier_eq_image_frontier]
   exact (ht.isConnected_frontier hconn).image h
     (ht.continuousOn.mono (ht.isClosed.frontier_subset))

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ApplyInput
 import DifferentialGeometry.Analysis.Multilinear.Contraction.ProductRules
-import DifferentialGeometry.Tensor.Coordinates.CurvatureAction
+import DifferentialGeometry.Analysis.Multilinear.Coordinates.CurvatureAction
 
 set_option autoImplicit false
 

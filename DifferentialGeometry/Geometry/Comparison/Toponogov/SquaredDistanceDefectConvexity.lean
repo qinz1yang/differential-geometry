@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
 import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
 import DifferentialGeometry.Geometry.Metric.CurveEnergy
+import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
 
 set_option autoImplicit false
 
@@ -106,23 +107,6 @@ theorem riemannianDistance_le_sub_of_unitSpeed
     ENNReal.toReal_nonneg
   have hsubNonneg : 0 ≤ t - s := sub_nonneg.mpr hst
   exact (sq_le_sq₀ hdistNonneg hsubNonneg).mp (by simpa [pow_two] using hsq)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [CompleteSpace E]
-    [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem riemannianDistance_comm
-    (g : SmoothRiemannianMetric I M) (x y : M) :
-    riemannianDistance (I := I) g x y =
-      riemannianDistance (I := I) g y x := by
-  unfold riemannianDistance
-  let : RiemannianBundle (fun z : M ↦ TangentSpace I z) :=
-    ⟨g.toRiemannianMetric⟩
-  change (Manifold.riemannianEDist I x y).toReal =
-    (Manifold.riemannianEDist I y x).toReal
-  rw [Manifold.riemannianEDist_comm]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]

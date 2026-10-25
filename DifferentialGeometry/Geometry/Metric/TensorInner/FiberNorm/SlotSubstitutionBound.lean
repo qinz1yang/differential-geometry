@@ -165,7 +165,7 @@ lemma toModel_update_sum_slot (s : ℕ) (x : M) (A0 : Tensor0SSpace s I x) (k : 
     m k (a j) (e j)
 
 omit [FiniteDimensional ℝ E] in
-private lemma gFrame_gram_sum_sq (g : SmoothRiemannianMetric I M) (x : M)
+lemma gFrame_gram_sum_sq (g : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (d : Fin n → ℝ)
     (horth : ∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) :
     g.inner x (∑ j, d j • e j) (∑ l, d l • e l) = ∑ j, d j ^ 2 := by

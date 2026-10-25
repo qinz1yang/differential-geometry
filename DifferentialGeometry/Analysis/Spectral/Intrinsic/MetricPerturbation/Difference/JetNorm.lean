@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.TensorFields
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
 import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
-import DifferentialGeometry.Bundle.Riemannian.NormContinuity
+import DifferentialGeometry.Topology.VectorBundle.Riemannian.NormContinuity
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -295,7 +295,7 @@ theorem ricciTensor_gradFun_eq_frame_sum_riemannSec [I.Boundaryless]
   have h_grad_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y
         (gradFun (I := I) g f y)) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    gradFun_contMDiff_total (I := I) g hf
   have hbasisSum := ricciTensor_apply_smooth_basisSum (I := I) g
     (Y := w) (Z := fun y => gradFun (I := I) g f y)
     (B := B) hw h_grad_smooth hB x hBx
@@ -425,7 +425,7 @@ theorem inner_cov_gradFun_eq_abstractHessian [I.Boundaryless]
   have h_grad_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y
         (gradFun (I := I) g f y)) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    gradFun_contMDiff_total (I := I) g hf
   have h_grad_at : MDiffAt (T% (fun b => gradFun (I := I) g f b)) x :=
     (h_grad_smooth x).mdifferentiableAt (by simp)
   have hY_at : MDiffAt (T% Y) x := (hY x).mdifferentiableAt (by simp)
@@ -516,7 +516,7 @@ theorem inner_riemannSec_gradFun_skew_symm [I.Boundaryless]
           (riemannSec (LeviCivita (I := I) g) B w B x) := by
   have h := riemannSec_metric_skew (I := I) g (X := B) (Y := w)
     (Z := fun b => gradFun (I := I) g f b) (W := B) (x := x) hB hw
-    (gradFun_contMDiff_total_section (I := I) g hf) hB
+    (gradFun_contMDiff_total (I := I) g hf) hB
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in

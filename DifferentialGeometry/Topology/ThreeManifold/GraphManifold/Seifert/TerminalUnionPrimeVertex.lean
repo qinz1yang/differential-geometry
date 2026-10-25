@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
+import DifferentialGeometry.Topology.VanKampen.Generation
 
 set_option autoImplicit false
 
@@ -179,12 +180,6 @@ end Circle
 section Cover
 variable {X : Type u} [TopologicalSpace X]
 
-theorem mapOfEq_rfl' {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] (f : C(Y, Z))
-    (y : Y) : FundamentalGroup.mapOfEq f (rfl : f y = f y) = FundamentalGroup.map f y := by
-  ext p
-  rw [FundamentalGroup.mapOfEq_apply]
-  exact Path.Homotopic.Quotient.cast_rfl_rfl _
-
 theorem commute_of_openCover (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
     (hcov : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
     [PathConnectedSpace ↑(U ∩ V)] (c : FundamentalGroup ↑(U ∩ V) x)
@@ -205,11 +200,11 @@ theorem commute_of_openCover (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
   have hφ0 : φ false c = FundamentalGroup.map (interToLeft U V) x c := by
     change FundamentalGroup.mapOfEq (interToLeft U V)
       (rfl : interToLeft U V x = interToLeft U V x) c = _
-    rw [mapOfEq_rfl']
+    rw [mapOfEq_rfl]
   have hφ1 : φ true c = FundamentalGroup.map (interToRight U V) x c := by
     change FundamentalGroup.mapOfEq (interToRight U V)
       (rfl : interToRight U V x = interToRight U V x) c = _
-    rw [mapOfEq_rfl']
+    rw [mapOfEq_rfl]
   have hof : ∀ i a, Monoid.PushoutI.of (φ := φ) i a * Monoid.PushoutI.base φ c =
       Monoid.PushoutI.base φ c * Monoid.PushoutI.of (φ := φ) i a := by
     intro i a
@@ -339,7 +334,7 @@ theorem fibreClass_commute_of_fillingCount_eq_zero (h0 : d.fillingCount = 0)
   let e := B.productToCarrier.continuous.homeoOfEquivCompactToT2
     (f := Equiv.ofBijective _
       ⟨B.productToCarrier_injective h0, B.productToCarrier_surjective h0⟩)
-  exact commute_map_of_surjective _ p (bijective_map_homeomorph e p).2 _
+  exact commute_map_of_surjective _ p (bijective_fundamentalGroupMap_homeomorph e p).2 _
     (commute_turnLoop _ p) g
 
 theorem exists_fibreClass_commute_of_fillingCount_eq_one (h1 : d.fillingCount = 1) :
@@ -393,7 +388,7 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_one (h1 : d.fillingCount = 
   have hcomp : fR.comp incl = ContinuousMap.id _ := ContinuousMap.ext fun q => hfRx q _
   have hid : Function.Bijective (FundamentalGroup.map (fR.comp incl) p₀) := by
     rw [hcomp]
-    exact bijective_map_homeomorph (Homeomorph.refl _) p₀
+    exact bijective_fundamentalGroupMap_homeomorph (Homeomorph.refl _) p₀
   rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
   have hincl : Function.Bijective (FundamentalGroup.map incl p₀) :=
     (Function.Bijective.of_comp_iff' (hfRb _) _).mp hid

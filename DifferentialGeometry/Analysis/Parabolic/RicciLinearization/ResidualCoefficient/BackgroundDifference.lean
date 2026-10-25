@@ -9,6 +9,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.UnitEvaluation
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Identity
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.InverseMetricQuadraticResidual
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -98,26 +99,6 @@ private lemma toModel_slotSwapFib_pair (x : M) (D : Tensor0SBundle.Tensor0SSpace
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma unitModel_sub_local (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : SmoothCcTensor g 0 s) (x : M) :
-    unitModel (I := I) (M := M) g s (A - B) x =
-      unitModel (I := I) (M := M) g s A x - unitModel (I := I) (M := M) g s B x := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    sub_apply, Tensor0SBundle.Tensor0SSpace.toModel_sub]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_add_local (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : SmoothCcTensor g 0 s) (x : M) :
-    unitModel (I := I) (M := M) g s (A + B) x =
-      unitModel (I := I) (M := M) g s A x + unitModel (I := I) (M := M) g s B x := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-    add_apply, Tensor0SBundle.Tensor0SSpace.toModel_add]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 private lemma unitModel_smul_local (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ)
     (A : SmoothCcTensor g 0 s) (x : M) :
     unitModel (I := I) (M := M) g s (c • A) x =
@@ -125,72 +106,6 @@ private lemma unitModel_smul_local (g : SmoothRiemannianMetric I M) (s : ℕ) (c
   simp only [unitModel]
   rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
     smul_apply, Tensor0SBundle.Tensor0SSpace.toModel_smul]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private theorem orthoFrame_basis_at_center (g : SmoothRiemannianMetric I M) (x : M) :
-    ∃ bse : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x),
-      ∀ i, bse i = smoothOrthoFrame (I := I) g x i x := by
-  classical
-  have horth : ∀ a b : Fin (Module.finrank ℝ E),
-      g.inner x (smoothOrthoFrame (I := I) g x a x)
-        (smoothOrthoFrame (I := I) g x b x) = if a = b then 1 else 0 :=
-    fun a b => smoothOrthoFrame_orthonormal_at_center (I := I) g x a b
-  have he_li : LinearIndependent ℝ
-      (fun i => smoothOrthoFrame (I := I) g x i x) := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g.inner x (smoothOrthoFrame (I := I) g x k x)
-        (∑ j ∈ fs, c j • smoothOrthoFrame (I := I) g x j x) = 0 := by
-      rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g.inner x (smoothOrthoFrame (I := I) g x k x)
-        (c j • smoothOrthoFrame (I := I) g x j x) =
-        c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [(g.inner x (smoothOrthoFrame (I := I) g x k x)).map_smul (c j),
-        smul_eq_mul, horth k j]
-    rw [Finset.sum_congr rfl h_pull, Finset.sum_eq_single_of_mem k hk_mem] at h_zero
-    · rwa [ite_eq_left rfl, mul_one] at h_zero
-    · intro j _ hjk
-      rw [ite_eq_right (fun h => hjk h.symm), mul_zero]
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) = Module.finrank ℝ E :=
-    Fintype.card_fin _
-  exact ⟨basisOfLinearIndependentOfCardEqFinrank he_li hcard,
-    fun i => congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i⟩
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private theorem orthoFrame_expansion_at_center (g : SmoothRiemannianMetric I M)
-    (x : M) (u : TangentSpace I x) :
-    u = ∑ i : Fin (Module.finrank ℝ E),
-      g.inner x u (smoothOrthoFrame (I := I) g x i x) •
-        smoothOrthoFrame (I := I) g x i x := by
-  classical
-  obtain ⟨bse, hbse⟩ := orthoFrame_basis_at_center (I := I) (M := M) g x
-  have horth : ∀ a b : Fin (Module.finrank ℝ E),
-      g.inner x (smoothOrthoFrame (I := I) g x a x)
-        (smoothOrthoFrame (I := I) g x b x) = if a = b then 1 else 0 :=
-    fun a b => smoothOrthoFrame_orthonormal_at_center (I := I) g x a b
-  have hcoeff : ∀ j : Fin (Module.finrank ℝ E),
-      g.inner x u (smoothOrthoFrame (I := I) g x j x) = bse.repr u j := by
-    intro j
-    rw [g.symm x u (smoothOrthoFrame (I := I) g x j x)]
-    conv_lhs => rw [← bse.sum_repr u]
-    rw [map_sum]
-    rw [Finset.sum_congr rfl (fun i (_ : i ∈ Finset.univ) => by
-      rw [(g.inner x (smoothOrthoFrame (I := I) g x j x)).map_smul (bse.repr u i),
-        smul_eq_mul, hbse i, horth j i])]
-    rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
-    · rw [ite_eq_left rfl, mul_one]
-    · intro i _ hij
-      rw [ite_eq_right (fun h => hij h.symm), mul_zero]
-  calc u = ∑ i : Fin (Module.finrank ℝ E), bse.repr u i • bse i := (bse.sum_repr u).symm
-    _ = ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x u (smoothOrthoFrame (I := I) g x i x) •
-          smoothOrthoFrame (I := I) g x i x := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [hcoeff i, hbse i]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -204,19 +119,19 @@ private lemma inverseMetricSharpKoszul_eq_connectionDifference (g₀ g₁ : Smoo
   rw [inverseMetricSharpFib_inner (I := I) g₁ x _ z, cotangentToDualLinear_apply,
     koszulCovGradCovec_dual_apply (I := I) (M := M) g₀ g₁ X Y x z]
 
-private lemma vec2_upd_zero {F : Type*} (a b z : F) :
+lemma vec2_upd_zero {F : Type*} (a b z : F) :
     Function.update ![a, b] 0 z = ![z, b] := by
   funext k
   fin_cases k <;> simp [Function.update]
 
-private lemma vec2_upd_one {F : Type*} (a b z : F) :
+lemma vec2_upd_one {F : Type*} (a b z : F) :
     Function.update ![a, b] 1 z = ![a, z] := by
   funext k
   fin_cases k <;> simp [Function.update]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0sCLM_ext_unit {s : ℕ} {x : M}
+lemma tensor0sCLM_ext_unit {s : ℕ} {x : M}
     {φ ψ : Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace s I x}
     (h : φ (unitZeroSec (I := I) (M := M) x) = ψ (unitZeroSec (I := I) (M := M) x)) :
     φ = ψ := by
@@ -226,7 +141,7 @@ private lemma tensor0sCLM_ext_unit {s : ℕ} {x : M}
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma coefficient_eq_unitScalarRSLift (g₀ : SmoothRiemannianMetric I M)
+lemma coefficient_eq_unitScalarRSLift (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (x : M) :
     (P.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x) =
       unitScalarRSLift (I := I) (M := M) x
@@ -1036,11 +951,11 @@ private lemma unitModel_smul_apply_local (g : SmoothRiemannianMetric I M) (s : �
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_sub_apply_local (g : SmoothRiemannianMetric I M) (s : ℕ)
+lemma unitModel_sub_apply_local (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A B : SmoothCcTensor g 0 s) (x : M) (v : Fin s → E) :
     unitModel (I := I) (M := M) g s (A - B) x v =
       unitModel (I := I) (M := M) g s A x v - unitModel (I := I) (M := M) g s B x v := by
-  rw [unitModel_sub_local, sub_apply]
+  rw [unitModel_sub, sub_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma sharpRaisedKoszulVec_eq_connectionDifference (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -1201,7 +1116,7 @@ private lemma metric_eq_self_add_zero_symm (g₀ : SmoothRiemannianMetric I M) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma zero_tensor_bilinear_symm (g₀ : SmoothRiemannianMetric I M) :
+lemma zero_tensor_bilinear_symm (g₀ : SmoothRiemannianMetric I M) :
     ∀ (x : M) (v w : TangentSpace I x),
       smoothCcTensorBilinForm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) x v w =
         smoothCcTensorBilinForm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) x w v := by
@@ -1267,9 +1182,9 @@ private lemma residualCoefficient_combination_apply (g₀ : SmoothRiemannianMetr
     operatorFieldApplication_sub_left (I := I) (M := M) g₀ 2 2,
     operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2,
     operatorFieldApplication_smul_left (I := I) (M := M) g₀ 2 2]
-  rw [unitModel_add_local (I := I) (M := M) g₀ 2, add_apply,
-    unitModel_sub_local (I := I) (M := M) g₀ 2, sub_apply,
-    unitModel_add_local (I := I) (M := M) g₀ 2, add_apply,
+  rw [unitModel_add (I := I) (M := M) g₀ 2, add_apply,
+    unitModel_sub (I := I) (M := M) g₀ 2, sub_apply,
+    unitModel_add (I := I) (M := M) g₀ 2, add_apply,
     unitModel_smul_apply_local (I := I) (M := M) g₀ 2]
 
 omit [SigmaCompactSpace M] in
@@ -1303,12 +1218,12 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
             (iteratedCovGrad (I := I) g₀ 0 2 2 P) := by
   classical
   have hccTensor02Symm : ccTensor02Symm (I := I) (M := M) g₀ P = P :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g₀ P hPsymm
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g₀ P hPsymm
   refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
   refine ContinuousMultilinearMap.ext (fun v => ?_)
   rw [unitModel_smul_apply_local (I := I) (M := M) g₀ 2 (1 / 2 : ℝ) _ x v,
     unitModel_sub_apply_local (I := I) (M := M) g₀ 2 _ _ x v]
-  rw [unitModel_add_local (I := I) (M := M) g₀ 2 _ _ x, add_apply,
+  rw [unitModel_add (I := I) (M := M) g₀ 2 _ _ x, add_apply,
     residualCoefficient_combination_apply (I := I) (M := M) g₀]
   rw [ricciOrderZeroRiemannCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ g₁ W x v,
     ricciOrderZeroRiemannCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ g₀ W x v]

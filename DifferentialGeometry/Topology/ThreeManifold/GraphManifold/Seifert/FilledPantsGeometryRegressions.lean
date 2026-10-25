@@ -12,38 +12,17 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem planarOpen_three_iff (u : ℂ) : u ∈ planarOpen 3 ↔ planarFunction 3 u < 0 := by
-  constructor
-  · intro hu
-    have h1 := chartPlanarInterior_hole_lt hu (1 : Fin 3) (by decide)
-    have h2 := chartPlanarInterior_hole_lt hu (2 : Fin 3) (by decide)
-    have e1 : u - ((planarCenter 3 (1 : Fin 3) : ℝ) : ℂ) = u - 3 / 2 := by
-      simp only [planarCenter]
-      norm_num
-    have e2 : u - ((planarCenter 3 (2 : Fin 3) : ℝ) : ℂ) = u + 3 / 2 := by
-      simp only [planarCenter]
-      norm_num
-    rw [e1] at h1
-    rw [e2] at h2
-    exact (planarFunction_three_neg_iff u).2 ⟨chartPlanarInterior_lt hu, h1, h2⟩
-  · intro hu
-    have ho : IsOpen {w : ℂ | planarFunction 3 w < 0} :=
-      isOpen_lt (contDiff_planarFunction 3).continuous continuous_const
-    have hs : {w : ℂ | planarFunction 3 w < 0} ⊆ planarModel 3 := fun w hw =>
-      (planarFunction_nonpos_iff (Or.inr rfl) w).1 (le_of_lt hw)
-    exact interior_maximal hs ho hu
-
 variable {W : CompactCarrier.{u}} {d : SeifertData}
 
 theorem planarFunction_neg_of_mem_planarOpen (hk : d.k = 3) {u : ℂ} (hu : u ∈ planarOpen d.k) :
     planarFunction 3 u < 0 := by
   rw [hk] at hu
-  exact (planarOpen_three_iff u).1 hu
+  exact (ConeFilling.chartPlanarOpen_three_iff u).1 hu
 
 theorem mem_planarOpen_of_planarFunction_neg (hk : d.k = 3) {u : ℂ}
     (hu : planarFunction 3 u < 0) : u ∈ planarOpen d.k := by
   rw [hk]
-  exact (planarOpen_three_iff u).2 hu
+  exact (ConeFilling.chartPlanarOpen_three_iff u).2 hu
 
 namespace SeifertBlockCharts
 

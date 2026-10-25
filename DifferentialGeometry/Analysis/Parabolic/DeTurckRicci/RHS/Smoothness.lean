@@ -233,18 +233,6 @@ theorem combine_smoothness_of_summands
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem linearity_in_second_derivatives
-    (g_bg g : SmoothRiemannianMetric I M)
-    (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun x : M =>
-        deTurckRicciRHS (I := I) g_bg g x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
-      (chartAt H α).source :=
-  combine_smoothness_of_summands (I := I) g_bg g α i j
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
 theorem deTurckRicciRHS_isSmoothQuasilinear [I.Boundaryless]
     (g_bg : SmoothRiemannianMetric I M) :
     QuasiLinear.IsSmoothQuasilinearMetricRHS (I := I)

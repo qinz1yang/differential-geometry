@@ -224,7 +224,7 @@ private theorem prospective_final_metric_inner
 
 end ObservedHistory
 
-private theorem first_le_stage_of_time_lt
+theorem first_le_stage_of_time_lt
     {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} {a : ℝ}
     (hstart : H.time first ≤ a) (j : Fin H.eventCount)
     (ha : a < H.time j.succ) : first ≤ j.castSucc := by

@@ -88,15 +88,6 @@ private theorem exists_model_radius_end_buffer {B : Set halfTurnQuotient}
   obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hpre
   exact ⟨δ, hδ, fun p hp hpBd => hUB ⟨hball hp, hpBd⟩⟩
 
-private theorem scale_dist_core_le {r : ℝ} (hr : 0 ≤ r) {p : ℝ × ℝ}
-    (hp : p ∈ spliceSquare) (t : ℝ) :
-    dist ((r * p.1, r * p.2), t) ((0, 0), t) ≤ r := by
-  have hx : |p.1| ≤ 1 := abs_le.mpr (mem_spliceSquare.mp hp).1
-  have hy : |p.2| ≤ 1 := abs_le.mpr (mem_spliceSquare.mp hp).2
-  simp only [Prod.dist_eq, Real.dist_eq, sub_zero, sub_self, abs_zero,
-    abs_mul, abs_of_nonneg hr, max_le_iff]
-  exact ⟨⟨by nlinarith, by nlinarith⟩, hr⟩
-
 theorem twistedStripCell_exists_tube_end_buffer_lt {B : Set halfTurnQuotient}
     (hB : ∀ z ∈ Set.range twistedStripCell.boundary,
       B ∈ 𝓝[frontier twistedStripSide] z) {ε : ℝ} (hε : 0 < ε) :

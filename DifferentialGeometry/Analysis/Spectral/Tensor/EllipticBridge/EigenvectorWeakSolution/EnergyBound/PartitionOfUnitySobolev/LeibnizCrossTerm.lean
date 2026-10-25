@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartComponentSobolevBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.ComponentNormComparison
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound.CutoffChartComponentMemWkp
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.WeakPartials
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -37,18 +38,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma eigenIdx_val_pos
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val := by
-  obtain ⟨u, hu_mem, hu_ne⟩ := i.fst.hasEigenvalue.exists_hasEigenvector
-  have hu_in : u ∈ tensorResolventEigenspace
-      (I := I) (M := M) g r s i.fst.val := hu_mem
-  exact (tensorResolvent_eigenvalue_mem_unit_interval
-    (I := I) (M := M) g r s hu_in hu_ne).1
 
 open Analysis.Laplacian.SmoothFChartResidualBilinearBound
 
@@ -101,7 +90,7 @@ lemma covGradPouLeibnizCrossLimit_memWkp_and_wkpNorm_le
       (chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯).contMDiff hpou_support
   have hpou_pushed_cs : HasCompactSupport
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-    chartPushedRaw_smooth_hasCompactSupport_local
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
       (I := I) (M := M) hpou_support
   have hmult_smooth : ContDiff ℝ ∞
       (euclidPartial (E := E) k
@@ -349,7 +338,7 @@ lemma covGradPouLeibnizCrossLimit_wkpNorm_le_uniform
       (chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯).contMDiff hpou_support
   have hpou_pushed_cs : HasCompactSupport
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-    chartPushedRaw_smooth_hasCompactSupport_local
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
       (I := I) (M := M) hpou_support
   have hmult_smooth : ContDiff ℝ ∞
       (euclidPartial (E := E) k

@@ -16,8 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private exists_minimizingArm_of_edist_ne_top from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_minimizingArm_of_edist_ne_top)
 
 universe u
 

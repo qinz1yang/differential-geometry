@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
 import Mathlib.Analysis.InnerProductSpace.NormDet
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ theorem det_fderiv_of_hasDerivAt {f : ℂ → ℂ} {z d : ℂ} (h : HasDerivAt f
     (fderiv ℝ f z).det = normSq d := by
   have hF : HasFDerivAt f ((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) d).restrictScalars ℝ)
       z := h.hasFDerivAt.restrictScalars ℝ
-  rw [hF.fderiv, ContinuousLinearMap.det, LinearMap.det_complex]
+  rw [hF.fderiv, ContinuousLinearMap.det, Geometry.complex_linearMap_det]
   simp only [ContinuousLinearMap.coe_restrictScalars',
     ContinuousLinearMap.coe_coe, ContinuousLinearMap.smulRight_apply,
     one_apply_eq_self, smul_eq_mul, one_mul, mul_re, mul_im, I_re, I_im, normSq_apply]
@@ -53,19 +54,11 @@ theorem coneApexOne_refl_one (p : ℕ) (z : ℂ) :
     σ.coneApexOne p (σ.refl 1 z) = conj (σ.coneApexOne p z) := by
   simp [coneApexOne, coneDisc_vertexOne_refl_one, map_ofNat]
 
-theorem exp_two_mul_pow_eq_one {θ : ℝ} {p : ℕ} (h : θ * p = Real.pi) :
-    exp (2 * θ * I) ^ p = 1 := by
-  rw [← Complex.exp_nat_mul, show (p : ℂ) * (2 * θ * I) = (2 * Real.pi * I) * 1 by
-    rw [← h]
-    push_cast
-    ring]
-  exact Complex.exp_int_mul_two_pi_mul_I 1 ▸ by simp
-
 theorem coneApexOne_refl_two {p : ℕ} (hθ : σ.θ₁ * p = Real.pi) {z : ℂ} (hz : 0 < z.im) :
     σ.coneApexOne p (σ.refl 2 z) = conj (σ.coneApexOne p z) := by
   have hc : z ≠ σ.centre := sub_ne_zero.1 (σ.centre_ne hz)
   simp only [coneApexOne, σ.coneDisc_vertexOne_refl_two hc, mul_pow,
-    exp_two_mul_pow_eq_one hθ, one_mul, map_add, map_div₀, map_pow, map_ofNat]
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_pow_eq_one hθ, one_mul, map_add, map_div₀, map_pow, map_ofNat]
 
 theorem coneApexOne_rotate {p : ℕ} (hθ : σ.θ₁ * p = Real.pi) {z : ℂ} (hz : 0 < z.im) :
     σ.coneApexOne p (σ.refl 1 (σ.refl 2 z)) = σ.coneApexOne p z := by

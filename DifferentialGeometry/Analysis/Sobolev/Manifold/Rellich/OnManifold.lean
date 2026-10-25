@@ -31,32 +31,10 @@ private noncomputable def chartCompactM (α : M) :
         : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
 
 omit [I.Boundaryless] in
-private lemma extChartAt_image_tsupport_pou_compact_subset_target (α : M) :
-    IsCompact ((extChartAt I α) ''
-        (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ))) ∧
-      (extChartAt I α) ''
-        (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
-        (extChartAt I α).target := by
-  have hsubord :
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).IsSubordinate
-        (fun α : M => (chartAt H α).source) :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate (I := I) (M := M)
-  have hsupp_sub : tsupport
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
-      (chartAt H α).source := hsubord α
-  exact image_extChartAt_tsupport_compact_subset_target
-    (I := I) (M := M)
-    (u := ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
-      : M → ℝ))
-    (α := α) hsupp_sub
-
-omit [I.Boundaryless] in
 private lemma chartCompactM_isCompact (α : M) :
     IsCompact (chartCompactM (I := I) (M := M) α) := by
   unfold chartCompactM
-  exact (extChartAt_image_tsupport_pou_compact_subset_target
+  exact (extChartAt_image_tsupport_pou_compact
     (I := I) (M := M) α).1.image (toEuclidean (E := E)).continuous
 
 omit [I.Boundaryless] in
@@ -65,7 +43,7 @@ private lemma chartCompactM_subset_chartTargetEuclid (α : M) :
   unfold chartCompactM chartTargetEuclid
   rintro y ⟨z, hz, rfl⟩
   refine ⟨z, ?_, rfl⟩
-  exact (extChartAt_image_tsupport_pou_compact_subset_target
+  exact (extChartAt_image_tsupport_pou_compact
     (I := I) (M := M) α).2 hz
 
 private noncomputable def chartThickeningRadiusM (α : M) : ℝ :=
@@ -177,34 +155,6 @@ private lemma chartPushedRaw_pou_mul_tsupport_subset_chartNeighborhoodM
     exact h_compact_closed.closure_subset_iff.mpr h_support_sub
   exact h_tsupp_sub.trans (chartCompactM_subset_chartNeighborhoodM (I := I) (M := M) α)
 
-omit [I.Boundaryless] in
-private lemma chartPushedRaw_pou_mul_hasCompactSupport_aux
-    (α : M) (u : M → ℝ) :
-    HasCompactSupport (chartPushedRaw (I := I) (M := M) α
-      (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x)) := by
-  have h_support_sub :
-      Function.support (chartPushedRaw (I := I) (M := M) α
-        (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆
-        chartCompactM (I := I) (M := M) α := by
-    intro y hy
-    by_contra hcontra
-    apply hy
-    exact chartPushedRaw_pou_mul_eq_zero_off_chartCompactM
-      (I := I) (M := M) α u hcontra
-  have h_compact_closed : IsClosed (chartCompactM (I := I) (M := M) α) :=
-    (chartCompactM_isCompact (I := I) (M := M) α).isClosed
-  have h_tsupp_sub :
-      tsupport (chartPushedRaw (I := I) (M := M) α
-        (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆
-        chartCompactM (I := I) (M := M) α := by
-    rw [tsupport]
-    exact h_compact_closed.closure_subset_iff.mpr h_support_sub
-  exact (chartCompactM_isCompact (I := I) (M := M) α).of_isClosed_subset
-    isClosed_closure h_tsupp_sub
-
 private lemma memW1p_chartPushedRaw_pou_mul_chartNeighborhoodM
     {p : ℝ≥0∞}
     {u : M → ℝ}
@@ -247,7 +197,7 @@ private lemma memW01p_chartPushedRaw_pou_mul_chartNeighborhoodM
     (I := I) (M := M) hu α
   have h_support := chartPushedRaw_pou_mul_tsupport_subset_chartNeighborhoodM
     (I := I) (M := M) α u
-  have h_compact := chartPushedRaw_pou_mul_hasCompactSupport_aux
+  have h_compact := chartPushedRaw_pou_mul_hasCompactSupport
     (I := I) (M := M) α u
   exact DeGiorgi.memW01p_of_memW1p_of_tsupport_subset
     (chartNeighborhoodM_isOpen (I := I) (M := M) α) hp_one h_w1p h_compact h_support

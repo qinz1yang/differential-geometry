@@ -405,7 +405,7 @@ theorem chartPhase_eventually_of_geodesicOn
   have hγ_contAt : ContinuousAt γ t :=
     (hγ_cont t htO).continuousAt hO_nhds
   have hev_first : ∀ᶠ s in 𝓝 t, HasDerivAt w (deriv w s) s :=
-    Geodesic.hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt (I := I) g q
+    Geodesic.hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq (I := I) g q
       hγ_contAt (hsrc t htO) (hgeo t htO)
   have hgeo_ev : ∀ᶠ s in 𝓝 t, Geodesic.HasGeodesicEquationAt (I := I) g γ s := by
     filter_upwards [hO_nhds] with s hs; exact hgeo s hs
@@ -417,7 +417,7 @@ theorem chartPhase_eventually_of_geodesicOn
         (- Geodesic.chartChristoffelContraction (I := I) g q (deriv w s) (deriv w s)
             (w s)) s := by
     filter_upwards [hsrc_ev, hgeo_ev, hcontAt_ev] with s hsrcs hgeos hcs
-    exact Geodesic.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity (I := I) g q
+    exact Geodesic.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g q
       hcs hsrcs hgeos
   filter_upwards [hev_first, hev_second, hsrc_ev] with s hf hsd hsrcs
   refine ⟨?_, ?_⟩

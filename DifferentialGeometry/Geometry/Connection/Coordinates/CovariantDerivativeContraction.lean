@@ -37,7 +37,7 @@ private theorem natAdd_append {p q : ℕ} (aPart : Fin p → Idx) (bPart : Fin q
     (j : Fin q) : (Fin.append aPart bPart) (Fin.natAdd p j) = bPart j := by
   simp [Fin.append_right]
 
-private theorem castAdd_ne_natAdd {p q : ℕ} (i : Fin p) (j : Fin q) :
+theorem castAdd_ne_natAdd {p q : ℕ} (i : Fin p) (j : Fin q) :
     Fin.castAdd q i ≠ Fin.natAdd p j := by
   intro h
   have hv := congrArg Fin.val h
@@ -90,7 +90,7 @@ private theorem tail_snoc_cons {p : ℕ} (d : Idx) (Y : Fin p → Idx) (c : Idx)
   · rw [Fin.succ_last, Fin.snoc_last, Fin.snoc_last]
 
 omit [Fintype Idx] [DecidableEq Idx] in
-private theorem update_snoc_last {p : ℕ} (Y : Fin p → Idx) (c a : Idx) :
+theorem update_snoc_last {p : ℕ} (Y : Fin p → Idx) (c a : Idx) :
     Function.update (Fin.snoc Y c : Fin (p + 1) → Idx) (Fin.last p) a =
       (Fin.snoc Y a : Fin (p + 1) → Idx) := by
   funext i
@@ -99,7 +99,7 @@ private theorem update_snoc_last {p : ℕ} (Y : Fin p → Idx) (c a : Idx) :
   · rw [Function.update_self, Fin.snoc_last]
 
 omit [Fintype Idx] [DecidableEq Idx] in
-private theorem update_snoc_castSucc {p : ℕ} (Y : Fin p → Idx) (c a : Idx) (j : Fin p) :
+theorem update_snoc_castSucc {p : ℕ} (Y : Fin p → Idx) (c a : Idx) (j : Fin p) :
     Function.update (Fin.snoc Y c : Fin (p + 1) → Idx) (Fin.castSucc j) a =
       (Fin.snoc (Function.update Y j a) c : Fin (p + 1) → Idx) := by
   funext i

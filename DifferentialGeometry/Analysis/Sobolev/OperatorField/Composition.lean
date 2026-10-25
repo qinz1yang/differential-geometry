@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H1L6
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.ApplicationJetWindow
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -203,7 +204,7 @@ theorem exists_sobolev_norm_comp_le (g : SmoothRiemannianMetric I M) (p r c : �
         rw [hA2, hB2]; ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-private theorem grad_inner_eq
+theorem grad_inner_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     tensorL2Inner (I := I) (M := M) g r (s + 1)
@@ -225,7 +226,7 @@ private theorem grad_inner_eq
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem h1_norm_sq_jet
+theorem h1_norm_sq_jet
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖(⟨S⟩ : SmoothCcTensorH1 g r s)‖ ^ 2 =
@@ -236,7 +237,6 @@ private theorem h1_norm_sq_jet
     ← grad_inner_eq (I := I) (M := M) g r s S,
     ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
       (covGrad (I := I) (M := M) g r s S)]
-
 
 private noncomputable def rsFiberFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -265,40 +265,6 @@ private theorem fiber_rs_nonneg
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
-private theorem tensor_l2_sq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) :
-    tensorL2Norm (I := I) (M := M) g r s S.toFun ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have hfun : S.toFun = fun x =>
-      TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-        (r := r) (s := s) (x := x) (S.toSection x) := rfl
-  rw [hfun]
-  exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
-    (I := I) (M := M) g r s _
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] in
-private theorem normSq_le_int
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (C : SmoothCcTensor g r s) (F : M → ℝ)
-    (hF : Integrable F (riemannianVolumeMeasure (I := I) (M := M) g))
-    (hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g r s x
-        (C.toSection x) ≤ F x) :
-    ‖C‖ ^ 2 ≤ ∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) C,
-    tensor_l2_sq (I := I) (M := M) g r s C]
-  have hint : Integrable
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g r s x
-        (C.toSection x))
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g r s C
-  exact integral_mono hint hF (fun x => hpt x)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] in
 private theorem fiber_rs_lp2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -323,7 +289,7 @@ private theorem fiber_rs_lp2
   simp_rw [hpoint]
   rw [show ((2 : ENNReal).toReal)⁻¹ = (1 / 2 : ℝ) by norm_num,
     ← Real.sqrt_eq_rpow]
-  rw [← tensor_l2_sq (I := I) (M := M) g r s S,
+  rw [← tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s S,
     Real.sqrt_sq (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun),
     ← SmoothCcTensor.norm_def (I := I) (M := M) S]
 
@@ -388,99 +354,6 @@ private theorem rsFiber3_le_6
     show 1 / (3 : ℝ≥0∞).toReal - 1 / (6 : ℝ≥0∞).toReal =
       (1 / 6 : ℝ) by norm_num] at hreal
   simpa only [V, mul_comm] using hreal
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem rs_l2_right
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ)
-    (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r)
-    (B : ℝ) (hB : 0 ≤ B)
-    (hW : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g p r x
-        (W.toSection x) ≤ B ^ 2) :
-    ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ≤ ‖Φ‖ * B := by
-  classical
-  set F : M → ℝ := fun x => B ^ 2 *
-    riemannianFiberNormSq (I := I) (M := M) g r c x
-      (Φ.toSection x) with hF_def
-  have hF_int : Integrable F
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hF_def]
-    exact (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g r c Φ).const_mul _
-  have hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g p c x
-          ((ccOperatorFieldComp (I := I) (M := M) g p r c Φ W).toSection x) ≤ F x := by
-    intro x
-    rw [operatorFieldComposition_toSection]
-    refine le_trans (riemannianFiberNormSq_compRS_le_mul
-      (I := I) (M := M) g p r c x (Φ.toSection x) (W.toSection x)) ?_
-    rw [hF_def]
-    calc
-      riemannianFiberNormSq (I := I) (M := M) g r c x (Φ.toSection x) *
-          riemannianFiberNormSq (I := I) (M := M) g p r x (W.toSection x)
-          ≤ riemannianFiberNormSq (I := I) (M := M) g r c x
-              (Φ.toSection x) * B ^ 2 :=
-        mul_le_mul_of_nonneg_left (hW x)
-          (riemannianFiberNormSq_nonneg (I := I) (M := M) g r c x _)
-      _ = B ^ 2 * riemannianFiberNormSq (I := I) (M := M) g r c x
-          (Φ.toSection x) := by ring
-  have hsq : ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ^ 2 ≤
-      ‖Φ‖ ^ 2 * B ^ 2 := by
-    have h1 := normSq_le_int
-      (I := I) (M := M) g p c
-      (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) F hF_int hpt
-    rw [hF_def, integral_const_mul] at h1
-    have hbridge :=
-      tensor_l2_sq
-        (I := I) (M := M) g r c Φ
-    rw [← hbridge, ← SmoothCcTensor.norm_def (I := I) (M := M)] at h1
-    nlinarith [h1]
-  have hrhs : 0 ≤ ‖Φ‖ * B := mul_nonneg (norm_nonneg _) hB
-  refine le_of_sq_le_sq ?_ hrhs
-  rw [mul_pow]
-  exact hsq
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem rs_l2_left
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ)
-    (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r)
-    (A : ℝ) (hA : 0 ≤ A)
-    (hΦ : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g r c x
-        (Φ.toSection x) ≤ A ^ 2) :
-    ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ≤ A * ‖W‖ := by
-  classical
-  set F : M → ℝ := fun x => A ^ 2 *
-    riemannianFiberNormSq (I := I) (M := M) g p r x
-      (W.toSection x) with hF_def
-  have hF_int : Integrable F
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hF_def]
-    exact (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g p r W).const_mul _
-  have hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g p c x
-          ((ccOperatorFieldComp (I := I) (M := M) g p r c Φ W).toSection x) ≤ F x := by
-    intro x
-    rw [operatorFieldComposition_toSection]
-    refine le_trans (riemannianFiberNormSq_compRS_le_mul
-      (I := I) (M := M) g p r c x (Φ.toSection x) (W.toSection x)) ?_
-    rw [hF_def]
-    exact mul_le_mul_of_nonneg_right (hΦ x)
-      (riemannianFiberNormSq_nonneg (I := I) (M := M) g p r x _)
-  have hsq : ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ^ 2 ≤
-      A ^ 2 * ‖W‖ ^ 2 := by
-    have h1 := normSq_le_int
-      (I := I) (M := M) g p c
-      (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) F hF_int hpt
-    rw [hF_def, integral_const_mul] at h1
-    have hbridge := tensor_l2_sq (I := I) (M := M) g p r W
-    rw [← hbridge, ← SmoothCcTensor.norm_def (I := I) (M := M)] at h1
-    exact h1
-  have hrhs : 0 ≤ A * ‖W‖ := mul_nonneg hA (norm_nonneg _)
-  refine le_of_sq_le_sq ?_ hrhs
-  rw [mul_pow]
-  exact hsq
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem rs_l6_l3_l2
@@ -549,7 +422,6 @@ private theorem rs_l6_l3_l2
     toReal_eLpNorm] at hreal
   rw [← fiber_rs_lp2 (I := I) (M := M) g p c Y]
   exact hreal
-
 
 theorem exists_sobolev_norm_comp_le_of_h1_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -651,7 +523,7 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
     rw [rsFiber_slotExtend (I := I) (M := M) g r c Φ 6]
     exact mul_le_mul_of_nonneg_left hΦ6' (Real.sqrt_nonneg _)
   have hY0 : ‖Y‖ ≤ Cpt * A * B := by
-    have h0 := rs_l2_right
+    have h0 := operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_right
       (I := I) (M := M) g p r c Φ W
       (Cpt * B) (mul_nonneg hCpt hB) hWsup
     dsimp [Y]
@@ -663,7 +535,7 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
   have hcross :
       ‖ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
           (covGrad (I := I) (M := M) g r c Φ) W‖ ≤ Cpt * A * B := by
-    have hc := rs_l2_right
+    have hc := operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_right
       (I := I) (M := M) g p r (c + 1)
       (covGrad (I := I) (M := M) g r c Φ) W
       (Cpt * B) (mul_nonneg hCpt hB) hWsup
@@ -722,7 +594,6 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
     _ ≤ ‖Y‖ + ‖covGrad (I := I) (M := M) g p c Y‖ := hYH1
     _ ≤ Cpt * A * B + (Cpt + Ks) * A * B := add_le_add hY0 hY1
     _ = K * A * B := by dsimp [K]; ring
-
 
 private theorem composition_h2_bound_of_embedding_bounds
     (g : SmoothRiemannianMetric I M) (p r c : ℕ)
@@ -849,7 +720,7 @@ private theorem composition_h2_bound_of_embedding_bounds
           simp only [sd, Real.sq_sqrt hfr]]
         ring
   have hY0 : ‖Y‖ ≤ Cpt * A * B := by
-    have h0 := rs_l2_left
+    have h0 := operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g p r c Φ W
       (Cpt * A) (mul_nonneg hCpt hA) hΦsup
     dsimp only [Y]
@@ -874,7 +745,7 @@ private theorem composition_h2_bound_of_embedding_bounds
       ‖ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
           (slotExtend (I := I) (M := M) g r c Φ) GW‖ ≤
         Kslot * A * B := by
-    have hs := rs_l2_left
+    have hs := operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g p (r + 1) (c + 1)
       (slotExtend (I := I) (M := M) g r c Φ) GW
       (sd * (Cpt * A))

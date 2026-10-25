@@ -15,9 +15,6 @@ open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private exists_riemannianEDistOf_lt_of_mem_Icc_scalar from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
-
 universe u
 
 namespace RetainedCoreHistory

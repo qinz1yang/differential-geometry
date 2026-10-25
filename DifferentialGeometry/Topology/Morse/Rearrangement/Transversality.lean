@@ -4,9 +4,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm
-  morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split
-  recombine recombine_decompose morseNorm_recombine_sq)
+open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine recombine_decompose morseNorm_sq_recombine)
 
 noncomputable section
 
@@ -1001,10 +999,10 @@ theorem contDiff_toE : ContDiff ℝ ∞ e.toE := (EuclideanSpace.equiv (Fin e.k)
 
 theorem negPart_sphereParam (ε : ℝ) (w : Fin e.k → ℝ) :
     negPart e.hk (e.sphereParam ε w) = (Real.sqrt (2 * ε) / ‖e.toE w‖) • e.toE w :=
-  ModelField.negPart_recombine e.hk _ _
+  Morse.CellAttachment.negPart_recombine e.hk _ _
 
 theorem posPart_sphereParam (ε : ℝ) (w : Fin e.k → ℝ) : posPart e.hk (e.sphereParam ε w) = 0 :=
-  ModelField.posPart_recombine e.hk _ _
+  Morse.CellAttachment.posPart_recombine e.hk _ _
 
 theorem sphereParam_mem_leftModelSphere {ε : ℝ} (hε : 0 ≤ ε) {w : Fin e.k → ℝ} (hw : w ≠ 0) :
     e.sphereParam ε w ∈ e.leftModelSphere ε := by
@@ -1064,17 +1062,17 @@ theorem exists_near_rightModelSphere {p : M} (d : MorseNormalChart I f p) {ε δ
       linarith only [hs2, ht, hv2, sq_nonneg ‖negPart d.hk y‖]
     exact (sq_le_sq₀ hs0.le ht0).1 hsq
   have htpos : 0 < t := hs0.trans_le hts
-  refine ⟨recombine d.hk 0 ((s / t) • posPart d.hk y), ⟨ModelField.negPart_recombine _ _ _, ?_⟩, ?_⟩
-  · rw [ModelField.posPart_recombine, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
+  refine ⟨recombine d.hk 0 ((s / t) • posPart d.hk y), ⟨Morse.CellAttachment.negPart_recombine _ _ _, ?_⟩, ?_⟩
+  · rw [Morse.CellAttachment.posPart_recombine, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
       mul_pow, div_pow, ← ht, hs2]
     field_simp
   · have hneg : negPart d.hk (y - recombine d.hk 0 ((s / t) • posPart d.hk y)) = negPart d.hk y := by
       rw [← ModelField.negPartL_apply, map_sub, ModelField.negPartL_apply, ModelField.negPartL_apply,
-        ModelField.negPart_recombine, sub_zero]
+        Morse.CellAttachment.negPart_recombine, sub_zero]
     have hpos : posPart d.hk (y - recombine d.hk 0 ((s / t) • posPart d.hk y)) =
         (1 - s / t) • posPart d.hk y := by
       rw [← ModelField.posPartL_apply, map_sub, ModelField.posPartL_apply, ModelField.posPartL_apply,
-        ModelField.posPart_recombine, sub_smul, one_smul]
+        Morse.CellAttachment.posPart_recombine, sub_smul, one_smul]
     rw [morseNorm_sq_eq_negPart_add_posPart d.hk, hneg, hpos, norm_smul, Real.norm_eq_abs,
       mul_pow, sq_abs, ← ht]
     have h1 : (1 - s / t) ^ 2 * t ^ 2 = (t - s) ^ 2 := by field_simp
@@ -1110,17 +1108,17 @@ theorem exists_near_leftModelSphere {ε δ : ℝ} (hε : 0 < ε)
       linarith only [hs2, ht, hu2, sq_nonneg ‖posPart e.hk y‖]
     exact (sq_le_sq₀ hs0.le ht0).1 hsq
   have htpos : 0 < t := hs0.trans_le hts
-  refine ⟨recombine e.hk ((s / t) • negPart e.hk y) 0, ⟨ModelField.posPart_recombine _ _ _, ?_⟩, ?_⟩
-  · rw [ModelField.negPart_recombine, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
+  refine ⟨recombine e.hk ((s / t) • negPart e.hk y) 0, ⟨Morse.CellAttachment.posPart_recombine _ _ _, ?_⟩, ?_⟩
+  · rw [Morse.CellAttachment.negPart_recombine, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
       mul_pow, div_pow, ← ht, hs2]
     field_simp
   · have hpos : posPart e.hk (y - recombine e.hk ((s / t) • negPart e.hk y) 0) = posPart e.hk y := by
       rw [← ModelField.posPartL_apply, map_sub, ModelField.posPartL_apply, ModelField.posPartL_apply,
-        ModelField.posPart_recombine, sub_zero]
+        Morse.CellAttachment.posPart_recombine, sub_zero]
     have hneg : negPart e.hk (y - recombine e.hk ((s / t) • negPart e.hk y) 0) =
         (1 - s / t) • negPart e.hk y := by
       rw [← ModelField.negPartL_apply, map_sub, ModelField.negPartL_apply, ModelField.negPartL_apply,
-        ModelField.negPart_recombine, sub_smul, one_smul]
+        Morse.CellAttachment.negPart_recombine, sub_smul, one_smul]
     rw [morseNorm_sq_eq_negPart_add_posPart e.hk, hneg, hpos, norm_smul, Real.norm_eq_abs,
       mul_pow, sq_abs, ← ht]
     have h1 : (1 - s / t) ^ 2 * t ^ 2 = (t - s) ^ 2 := by field_simp

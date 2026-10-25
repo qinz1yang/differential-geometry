@@ -40,40 +40,6 @@ private noncomputable def pointInnerRight
   map_zero' := tensorInnerPointwise_zero_right (I := I) (M := M) g r s x S
   map_add' := tensorInnerPointwise_add_right (I := I) (M := M) g r s x S
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] in
-private theorem l2_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S₁ S₂ T : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s (S₁.toFun - S₂.toFun) T.toFun =
-      tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun -
-        tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun := by
-  unfold tensorL2Inner
-  rw [← MeasureTheory.integral_sub
-    (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₁ T)
-    (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₂ T)]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  change tensorInnerPointwise (I := I) (M := M) g r s x
-      (S₁.toFun x - S₂.toFun x) (T.toFun x) = _
-  exact map_sub (pointInnerLeft (I := I) (M := M) g r s x (T.toFun x))
-    (S₁.toFun x) (S₂.toFun x)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] in
-private theorem l2_sub_right_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S T₁ T₂ : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s S.toFun (T₁.toFun - T₂.toFun) =
-      tensorL2Inner (I := I) (M := M) g r s S.toFun T₁.toFun -
-        tensorL2Inner (I := I) (M := M) g r s S.toFun T₂.toFun := by
-  unfold tensorL2Inner
-  rw [← MeasureTheory.integral_sub
-    (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S T₁)
-    (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S T₂)]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  change tensorInnerPointwise (I := I) (M := M) g r s x
-      (S.toFun x) (T₁.toFun x - T₂.toFun x) = _
-  exact map_sub (pointInnerRight (I := I) (M := M) g r s x (S.toFun x))
-    (T₁.toFun x) (T₂.toFun x)
-
 omit [CompactSpace M] in
 theorem oneMinusConnLapSmooth_l2Inner_selfAdjoint
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) :
@@ -90,9 +56,9 @@ theorem oneMinusConnLapSmooth_l2Inner_selfAdjoint
     unfold oneMinusConnLapSmooth
     rw [SmoothCcTensor.toFun_sub]
   rw [hTfun, hvfun,
-    l2_sub_left_cc (I := I) (M := M) g r s T
+    l2Inner_sub_left_cc (I := I) (M := M) g r s T
       (rawTensorConnLapSmooth (I := I) g r s T) v,
-    l2_sub_right_cc (I := I) (M := M) g r s T v
+    l2Inner_sub_right_cc (I := I) (M := M) g r s T v
       (rawTensorConnLapSmooth (I := I) g r s v)]
   rw [rawTensorConnLapSmooth_l2Inner_selfAdjoint (I := I) (M := M) g r s T v]
 
@@ -112,7 +78,7 @@ theorem oneMinusConnLapSmooth_l2Inner_eq_add_covGrad
   have hgreen := tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
     (I := I) (M := M) g r s A B
   rw [hAfun,
-    l2_sub_left_cc (I := I) (M := M) g r s A
+    l2Inner_sub_left_cc (I := I) (M := M) g r s A
       (rawTensorConnLapSmooth (I := I) g r s A) B,
     hgreen]
   ring

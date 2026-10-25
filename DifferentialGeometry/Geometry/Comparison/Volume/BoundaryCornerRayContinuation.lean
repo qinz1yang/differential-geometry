@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -186,7 +187,7 @@ theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
       (fun i => F₀ i 0) (fun i j => hONΓ i j) (fun i => hnormal i)
   have hVdiff (i : ι) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) :
       DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) Γ (V i) t) t :=
-    chartRepAt_differentiableAt_of_total_contMDiffAt
+    differentiableAt_chartRepAt_of_contMDiffAt_two
       ((hVsm i t ht).of_le (by norm_num))
   let s₁ : ℝ := min r₁ T
   have hs₁ : 0 < s₁ := lt_min hr₁ hT
@@ -206,7 +207,7 @@ theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
       fun q hq => ⟨hq.1, by linarith [hq.2, ht.2]⟩
     have hF₀diff : ∀ q ∈ Icc (0 : ℝ) t,
         DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) Γ (F₀ i) q) q := fun q hq =>
-      chartRepAt_differentiableAt_of_total_contMDiffAt
+      differentiableAt_chartRepAt_of_contMDiffAt_two
         ((hF₀bundleΓ i q (hsub q hq)).of_le (by norm_num))
     have hF₀parΓ : ∀ q ∈ Icc (0 : ℝ) t, covDerivAlong g Γ (F₀ i) q = 0 := by
       intro q hq
@@ -294,12 +295,10 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem cornerRayCont_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem exists_boundary_corner_ray_frame (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      cornerRayCont_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -442,7 +441,7 @@ theorem exists_boundary_corner_ray_frame (g : SmoothRiemannianMetric I M) (p : M
                             (curveVelocity (I := 𝓘(ℝ, E))
                               (fun q => boundaryPhasePoint k σ v q) r) = 0))) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    cornerRayCont_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Immersion
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
+import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartAtlasBCF
 
 set_option autoImplicit false
 
@@ -164,12 +165,6 @@ section Atlas
 variable {Base : Type*} [TopologicalSpace Base] {C : Set Base}
   [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base]
 
-theorem val_symm_of_mem_range {x : EuclideanSpace ℝ (Fin 1)} (hx : x ∈ range (𝓡∂ 1)) :
-    ((𝓡∂ 1).symm x).val = x := by
-  obtain ⟨p, rfl⟩ := hx
-  rw [ModelWithCorners.left_inv]
-  rfl
-
 theorem contDiffOn_halfChart_transition
     {ψ₁ ψ₂ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1))}
     (h₁ : ψ₁ ∈ IsManifold.maximalAtlas (𝓡 1) ∞ Base)
@@ -189,7 +184,7 @@ theorem contDiffOn_halfChart_transition
     exact contMDiffOn_iff_contDiffOn.mp h
   refine (hg.mono ?_).congr ?_
   · rintro x ⟨hx, hxr⟩
-    have hval := val_symm_of_mem_range hxr
+    have hval := HalfChart.val_symm_of_mem_range hxr
     have h1 : ((𝓡∂ 1).symm x) ∈ (halfChart ψ₁ hψ₁ y₀).target := hx.1
     have h2 : (((halfChart ψ₁ hψ₁ y₀).symm ((𝓡∂ 1).symm x) : C) : Base) ∈ ψ₂.source := hx.2
     have h1' : ((𝓡∂ 1).symm x).val ∈ ψ₁.target := h1
@@ -200,7 +195,7 @@ theorem contDiffOn_halfChart_transition
     rw [mem_preimage, ← this]
     exact h2
   · rintro x ⟨hx, hxr⟩
-    have hval := val_symm_of_mem_range hxr
+    have hval := HalfChart.val_symm_of_mem_range hxr
     have h1 : ((𝓡∂ 1).symm x) ∈ (halfChart ψ₁ hψ₁ y₀).target := hx.1
     have h2 : (((halfChart ψ₁ hψ₁ y₀).symm ((𝓡∂ 1).symm x) : C) : Base) ∈ ψ₂.source := hx.2
     have hs := halfChart_symm_val (y₀ := y₀) (hψ := hψ₁) h1
@@ -264,7 +259,7 @@ theorem isImmersion_val :
   have hz' : z ∈ (𝓡∂ 1).symm ⁻¹' (chartAt (EuclideanHalfSpace 1) x).target ∩ range (𝓡∂ 1) := by
     rwa [OpenPartialHomeomorph.extend_target] at hz
   have hzr : z ∈ range (𝓡∂ 1) := hz'.2
-  have hval := val_symm_of_mem_range hzr
+  have hval := HalfChart.val_symm_of_mem_range hzr
   have htgt : ((𝓡∂ 1).symm z).val ∈ (adaptedChart hadapt x).target := hz'.1
   rw [hval] at htgt
   have hs := halfChart_symm_val (y₀ := x) (hψ := adaptedChart_iff_EIM hadapt x) hz'.1

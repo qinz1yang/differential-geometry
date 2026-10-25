@@ -770,7 +770,7 @@ end
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood_aux
+theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood_aux
     (g₁ g_bg : SmoothRiemannianMetric I M) (x₀ : M)
     {y : M} (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
     connectionDifferenceCovDerivBiContrFib (I := I) g₁ g_bg y =
@@ -825,17 +825,6 @@ private theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood
-    (g₁ g_bg : SmoothRiemannianMetric I M) (x₀ : M)
-    {y : M} (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
-    connectionDifferenceCovDerivBiContrFib (I := I) g₁ g_bg y =
-      connectionDifferenceCovDerivBiContrFibFixedFrame (I := I) g₁ g_bg
-        (smoothOrthoFrame (I := I) g₁ x₀) y :=
-  deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood_aux
-    (I := I) g₁ g_bg x₀ hy
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
 theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff (g₁ g_bg : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
@@ -855,7 +844,7 @@ theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff (g₁ g_bg 
   exact congrArg (TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
     (E := fun z : M => TensorRSSpace 2 2 I z) y)
     (congrArg TensorRSSpace.ofCLM
-      (deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood (I := I) g₁ g_bg x₀ hy))
+      (deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood_aux (I := I) g₁ g_bg x₀ hy))
 
 def deTurckVectorFieldCovariantDerivativeEndomorphism (g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=

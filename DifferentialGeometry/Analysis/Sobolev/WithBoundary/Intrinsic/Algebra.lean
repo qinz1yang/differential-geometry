@@ -303,16 +303,6 @@ private lemma pou_mul_subset_chart_source_local
   exact h1.trans (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M β)
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private lemma contDiffOn_chartSmoothExt_local_formula
-    (α : M) {f : M → ℝ} (hf : ContMDiff I_hs 𝓘(ℝ, ℝ) ∞ f) :
-    ContDiffOn ℝ ∞
-        (fun y : EuclideanSpace ℝ (Fin n) => f ((extChartAt I_hs α).symm y))
-        (extChartAt I_hs α).target := by
-  classical
-  exact DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
-    (I := I_hs) α hf
-
-omit [T2Space M] [SigmaCompactSpace M] in
 private lemma contDiffAt_chartSmoothExt_local_of_mem_interior_target
     (α : M) {f : M → ℝ} (hf : ContMDiff I_hs 𝓘(ℝ, ℝ) ∞ f)
     {y : EuclideanSpace ℝ (Fin n)}
@@ -325,7 +315,7 @@ private lemma contDiffAt_chartSmoothExt_local_of_mem_interior_target
     apply DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace_isOpen
     exact chartTargetEuclid_isHalfSpaceRelOpen (n := n) (M := M) α
   have hy_target : y ∈ (extChartAt I_hs α).target := hy.1
-  have hContDiffOn := contDiffOn_chartSmoothExt_local_formula (n := n) (M := M) α hf
+  have hContDiffOn := contDiffOn_chartSmoothExt_formula (n := n) (M := M) α hf
   have h_within : ContDiffWithinAt ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin n) => f ((extChartAt I_hs α).symm y))
       (extChartAt I_hs α).target y := hContDiffOn y hy_target

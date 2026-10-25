@@ -922,7 +922,7 @@ theorem hrestP_of_jointPrefix_bad_no :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
   intro hkerJ hkerF hkerF8
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ :=
-      hrerunE8'_of_hgapJ8_no.{u} hkerJ
+      false_of_jointPrefix_eventRerun8_no.{u} hkerJ
   obtain ⟨epsW, hepsW, hF⟩ := false_of_jointPrefix_no.{u} hkerF
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
@@ -948,7 +948,7 @@ theorem hrestP_of_jointPrefix_bad_no :
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all le_rfl hηs hcb hcb le_rfl hg
   have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_no hkerF8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  have hF8 := false_of_jointPrefix_finalRerun8_no hkerF8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
   exact hrestP_of_slots_P6HP3 (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
@@ -1857,7 +1857,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_no :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
   intro hkerJ hkerFx hkerF8
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ :=
-      hrerunE8'_of_hgapJ8_no.{u} hkerJ
+      false_of_jointPrefix_eventRerun8_no.{u} hkerJ
   obtain ⟨hepsW, hF⟩ := false_of_jointPrefix_coarse_no.{u} hkerFx
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
@@ -1883,7 +1883,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_no :
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all le_rfl hηs hcb hcb le_rfl hg
   have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_no hkerF8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  have hF8 := false_of_jointPrefix_finalRerun8_no hkerF8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
   exact hrestP_of_slots_P6HP3 (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
@@ -2805,7 +2805,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_no :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
   intro hkerJ hkerFx hkerF8
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ :=
-      hrerunE8'_of_hgapJ8_no.{u} hkerJ
+      false_of_jointPrefix_eventRerun8_no.{u} hkerJ
   obtain ⟨hepsW, hF⟩ := false_of_jointPrefix_coarse_no.{u} hkerFx
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
@@ -2831,7 +2831,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_no :
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all le_rfl hηs hcb hcb le_rfl hg
   have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_no hkerF8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  have hF8 := false_of_jointPrefix_finalRerun8_no hkerF8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
   exact hrestP_of_slots_gate_P6F4 (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)

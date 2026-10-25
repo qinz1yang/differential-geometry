@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelProfile
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
 
 set_option autoImplicit false
 
@@ -167,12 +168,6 @@ theorem injective_fderiv_modelGraphMap {φ : ModelSpace → ℝ} {φ' : ModelSpa
     rfl
   · exact absurd h hφ0
 
-theorem isInvertible_of_injective {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] {A : E →L[ℝ] E} (hA : Injective A) : A.IsInvertible :=
-  ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr hA)
-    (LinearMap.range_eq_top.mpr
-      (LinearMap.surjective_of_injective (f := (A : E →ₗ[ℝ] E)) hA)), rfl⟩
-
 theorem isLocalDiffeomorphOn_of_injective_fderiv {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f : E → E} {S : Set E} (hS : IsOpen S)
     (hf : ContDiffOn ℝ ∞ f S) (hd : ∀ x ∈ S, Injective (fderiv ℝ f x)) :
@@ -180,6 +175,6 @@ theorem isLocalDiffeomorphOn_of_injective_fderiv {E : Type*} [NormedAddCommGroup
   apply hf.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hS (by simp)
   intro x hx
   rw [mfderiv_eq_fderiv]
-  exact isInvertible_of_injective (hd x hx)
+  exact DifferentialGeometry.Geometry.Collapse.FiniteCategory.isInvertible_of_injective_endo (hd x hx)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

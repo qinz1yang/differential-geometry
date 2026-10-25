@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
 import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
+import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
 
 set_option autoImplicit false
 
@@ -53,21 +54,16 @@ section Calculus
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-private theorem fderiv_apply_const' {L : E → F →L[ℝ] G} {y : E} (hL : DifferentiableAt ℝ L y)
-    (u : F) (w : E) : fderiv ℝ (fun z => L z u) y w = fderiv ℝ L y w u := by
-  rw [fderiv_clm_apply hL (differentiableAt_const u)]
-  simp
-
 private theorem fderiv_apply₂ {L : E → E →L[ℝ] E →L[ℝ] G} {y : E}
     (hL : DifferentiableAt ℝ L y) (u v w : E) :
     fderiv ℝ (fun z => L z u v) y w = fderiv ℝ L y w u v := by
-  rw [fderiv_apply_const' (hL.clm_apply (differentiableAt_const u)) v w,
-    fderiv_apply_const' hL u w]
+  rw [Calculus.fderiv_clm_apply_const (hL.clm_apply (differentiableAt_const u)) v w,
+    Calculus.fderiv_clm_apply_const hL u w]
 
 private theorem fderiv_apply₃ {L : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] G} {y : E}
     (hL : DifferentiableAt ℝ L y) (u v t w : E) :
     fderiv ℝ (fun z => L z u v t) y w = fderiv ℝ L y w u v t := by
-  rw [fderiv_apply_const' ((hL.clm_apply (differentiableAt_const u)).clm_apply
+  rw [Calculus.fderiv_clm_apply_const ((hL.clm_apply (differentiableAt_const u)).clm_apply
       (differentiableAt_const v)) t w, fderiv_apply₂ hL u v w]
 
 private theorem hasDerivAt_line {φ : E → ℝ} {y : E} (hφ : DifferentiableAt ℝ φ y) (w : E) :
@@ -200,7 +196,7 @@ private theorem coefficientRm04_eq_jet (hE : Module.finrank ℝ E = 2)
       (hΓd.clm_apply (differentiableAt_const u)).clm_apply (differentiableAt_const v)
     have hl : fderiv ℝ (fun z => b z (Γ z u v) t) y X =
         b y (fderiv ℝ Γ y X u v) t + fderiv ℝ b y X (Γ y u v) t := by
-      rw [fderiv_apply_const' ((hbd y).clm_apply hΓuv) t X, fderiv_clm_apply (hbd y) hΓuv]
+      rw [Calculus.fderiv_clm_apply_const ((hbd y).clm_apply hΓuv) t X, fderiv_clm_apply (hbd y) hΓuv]
       simp only [_root_.add_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.flip_apply]
       rw [fderiv_apply₂ hΓd u v X]

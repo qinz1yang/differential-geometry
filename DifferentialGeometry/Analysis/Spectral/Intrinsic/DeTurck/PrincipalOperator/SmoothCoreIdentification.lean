@@ -77,7 +77,7 @@ set_option backward.isDefEq.respectTransparency false in
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private lemma raise_eq_diff
+lemma raise_eq_diff
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w =
@@ -449,7 +449,7 @@ theorem lowRegularityPrincipalOperatorH2_apply_smoothCore
                           (endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
                             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
                           (iteratedCovGrad (I := I) g₀ 0 2 2 W)) = _
-                    exact operatorFieldApplication_assoc (I := I) (M := M) g₀ 4 4 2 _ _ _
+                    exact operatorFieldApply_assoc (I := I) (M := M) g₀ 4 4 2 _ _ _
         _ = principalCometricOperatorH2 (I := I) (M := M) g₀ g₁
               (ccTensorToHs (I := I) (M := M) g₀ 2 (4 : ℝ) W) := by
                     exact

@@ -923,7 +923,6 @@ private theorem anisoOn_realize_chartDeTurckRicciRHS
     (V := interior (extChartAt I α).target) (T := T) (k := k) isOpen_interior
     (subset_refl _) (fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b) g_bg i j
 
-
 end RealizedChartAtoms
 
 section IterLaplacianInduction
@@ -1547,7 +1546,7 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_oneMinusConnLapIter_pa
 
 end FiniteOrderReconJetEnergy
 
-private theorem deTurckRHSReconstructedFiniteOrderSection_pathCoeff_timeContDiff_spectralJetMass
+theorem deTurckRHSReconstructedFiniteOrderSection_pathCoeff_timeContDiff_spectralJetMass
     (g₀ g_bg : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T) (k : ℕ)
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -2054,148 +2053,6 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_eigenPairing_jointCk_t
       exact hcd.continuousOn
     exact hfinal
 
-private theorem deTurckRHSRecon_pathCoeff_finiteOrder_timeContDiff_withinMass
-    (g₀ g_bg : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T) (k : ℕ)
-    (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (F t)) δ)
-    (φ : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
-    (hφ_smooth : ∀ i, ContDiff ℝ (k : ℕ) (φ i))
-    (hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
-        tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-            (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (F t)) i = φ i t)
-    (hmodemass : ∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
-        ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
-          tensorSobolevWeight (I := I) (M := M) i σ *
-              (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
-    (∀ i, ContDiffOn ℝ (k : ℕ)
-        (fun t => tensorL2Coeff (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-          (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
-            (deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg (F t) hδ_lt (hδ t))) i)
-        (Set.Icc (0 : ℝ) T)) ∧
-    (∀ (j : ℕ), j ≤ k → ∀ (σ : ℝ), 0 ≤ σ →
-      ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
-        ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
-          tensorSobolevWeight (I := I) (M := M) i σ *
-              (iteratedDerivWithin j
-                (fun s => tensorL2Coeff (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-                  (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
-                    (deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg (F s) hδ_lt (hδ s))) i)
-                (Set.Icc (0 : ℝ) T) t) ^ 2 ≤ B i) := by
-  classical
-  obtain ⟨hjoint, hjet⟩ :=
-    deTurckRHSReconstructedFiniteOrderSection_eigenPairing_jointCk_timeJet_realization (I := I) (M := M)
-      g₀ g_bg hT k F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
-  have : IsFiniteMeasure
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      g₀
-  set μ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀
-    with hμ
-  set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
-  refine ⟨?_, ?_⟩
-  · intro i
-    set eig := Analysis.Parabolic.TensorSpectral.eigenvectorSmooth (I := I) (M := M) g₀ 0 2 i
-      with heig
-    have hcoeffInt : ∀ S : SmoothCcTensor g₀ 0 2,
-        tensorL2Coeff (I := I) (M := M) hc
-            (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) S) i =
-          ∫ x, DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x
-            (eig.toFun x) (S.toFun x) ∂μ := by
-      intro S
-      rw [tensorL2Coeff_eq_inner,
-        Analysis.Parabolic.TensorSpectral.tensorResolventHilbertEigenbasisSigma_apply,
-        ← Analysis.Parabolic.TensorSpectral.eigenvectorSmooth_toL2 (I := I) (M := M) g₀ 0 2 i,
-        ← SmoothCcTensor.toL2_apply
-          (Analysis.Parabolic.TensorSpectral.eigenvectorSmooth (I := I) (M := M) g₀ 0 2 i),
-        SmoothCcTensor.inner_toL2, SmoothCcTensor.inner_def]
-      rfl
-    refine ContDiffOn.congr ?_
-      (fun t _ => hcoeffInt (deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg (F t) hδ_lt (hδ t)))
-    exact contDiffOn_integral_of_jointContMDiffOn_Icc_finiteOrder μ hT k
-      (fun x t => DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M)
-        g₀ 0 2 x (eig.toFun x)
-        ((deTurckRHSReconSectionFiniteOrder (I := I) g₀ g_bg (F t) hδ_lt (hδ t)).toFun x))
-      (hjoint i)
-  · intro j hjk σ hσ
-    obtain ⟨Rjt, hRjt_coeff, hRjt_norm⟩ := hjet j hjk
-    set s : ℝ := (weylSobolevExp (E := E) : ℝ) + 1 with hs_def
-    have hs : (weylSobolevExp (E := E) : ℝ) < s := by rw [hs_def]; linarith
-    obtain ⟨κ, hκ⟩ := exists_nat_ge ((σ + s) / 2)
-    have hκ2 : σ + s ≤ ((2 * κ : ℕ) : ℝ) := by
-      push_cast
-      have : (σ + s) / 2 ≤ (κ : ℝ) := hκ
-      linarith
-    obtain ⟨t₀, ht₀_mem, ht₀_max⟩ :=
-      isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.mpr hT.le) (hRjt_norm κ)
-    set C : ℝ := ‖SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
-        (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 κ (Rjt t₀))‖ ^ 2 with hC_def
-    have hC : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
-        tensorSobolevWeight (I := I) (M := M) i ((2 * κ : ℕ) : ℝ) *
-            (tensorL2Coeff (I := I) (M := M) hc
-              (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rjt t)) i) ^ 2 ≤ C := by
-      intro i t ht
-      have hweq : tensorSobolevWeight (I := I) (M := M) i ((2 * κ : ℕ) : ℝ) *
-          (tensorL2Coeff (I := I) (M := M) hc
-            (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rjt t)) i) ^ 2 =
-          (tensorL2Coeff (I := I) (M := M) hc
-            (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
-              (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 κ (Rjt t))) i) ^ 2 := by
-        rw [tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter (I := I) (M := M)
-            g₀ hc (Rjt t) i κ,
-          mul_pow]
-        congr 1
-        unfold tensorSobolevWeight
-        rw [Real.rpow_natCast, mul_comm 2 κ, pow_mul, sq]
-      rw [hweq]
-      have hsummable := tensorL2Coeff_summable_sq (I := I) (M := M) hc
-        (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
-          (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 κ (Rjt t)))
-      have hle_tsum : (tensorL2Coeff (I := I) (M := M) hc
-            (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
-              (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 κ (Rjt t))) i) ^ 2 ≤
-          ∑' i' : TensorEigenIdx (I := I) (M := M) g₀ 0 2,
-            (tensorL2Coeff (I := I) (M := M) hc
-              (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
-                (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 κ (Rjt t))) i') ^ 2 :=
-        hsummable.le_tsum i (fun i' _ => sq_nonneg _)
-      rw [tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M) hc
-        (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
-          (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 κ (Rjt t)))] at hle_tsum
-      exact le_trans hle_tsum (ht₀_max ht)
-    refine ⟨fun i => C * tensorSobolevWeight (I := I) (M := M) i (-s),
-      (tensorEigen_summable_negpow (I := I) (M := M) g₀ s hs).mul_left C, ?_⟩
-    intro i t ht
-    rw [hRjt_coeff i t ht]
-    have hnegnn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (-s) :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i (-s)
-    have hmono : tensorSobolevWeight (I := I) (M := M) i (σ + s) ≤
-        tensorSobolevWeight (I := I) (M := M) i ((2 * κ : ℕ) : ℝ) :=
-      tensorSobolevWeight_mono (I := I) (M := M) i hκ2
-    have hadd : tensorSobolevWeight (I := I) (M := M) i σ =
-        tensorSobolevWeight (I := I) (M := M) i (-s) *
-          tensorSobolevWeight (I := I) (M := M) i (σ + s) := by
-      rw [← TensorHs.tensorSobolevWeight_add (I := I) (M := M) i (-s) (σ + s)]
-      ring_nf
-    calc tensorSobolevWeight (I := I) (M := M) i σ *
-          (tensorL2Coeff (I := I) (M := M) hc
-            (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rjt t)) i) ^ 2
-        = tensorSobolevWeight (I := I) (M := M) i (-s) *
-            (tensorSobolevWeight (I := I) (M := M) i (σ + s) *
-              (tensorL2Coeff (I := I) (M := M) hc
-                (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rjt t)) i) ^ 2) := by
-          rw [hadd]; ring
-      _ ≤ tensorSobolevWeight (I := I) (M := M) i (-s) * C := by
-          refine mul_le_mul_of_nonneg_left ?_ hnegnn
-          refine le_trans (mul_le_mul_of_nonneg_right hmono (sq_nonneg _)) ?_
-          exact hC i t ht
-      _ = C * tensorSobolevWeight (I := I) (M := M) i (-s) := by ring
-
 private theorem deTurckRemainder_pathCoeff_finiteOrder_timeContDiff_withinMass
     (g₀ g_bg : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T) (k : ℕ)
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
@@ -2232,7 +2089,7 @@ private theorem deTurckRemainder_pathCoeff_finiteOrder_timeContDiff_withinMass
   classical
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
   obtain ⟨hrecon_smooth, hrecon_mass⟩ :=
-    deTurckRHSRecon_pathCoeff_finiteOrder_timeContDiff_withinMass (I := I) (M := M)
+    deTurckRHSReconstructedFiniteOrderSection_pathCoeff_timeContDiff_spectralJetMass (I := I) (M := M)
       g₀ g_bg hT k F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
   set reconRaw : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i s => tensorL2Coeff (I := I) (M := M) hc

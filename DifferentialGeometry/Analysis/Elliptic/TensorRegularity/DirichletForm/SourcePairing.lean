@@ -242,7 +242,7 @@ private lemma sourcePairingIntegrand_continuous
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma wrappedComponentProj_F_section_eq_tensorChartComponentRaw
+lemma wrappedComponentProj_F_section_eq_tensorChartComponentRaw
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M) (b : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

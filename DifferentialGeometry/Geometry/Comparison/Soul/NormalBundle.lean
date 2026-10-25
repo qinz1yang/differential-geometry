@@ -144,7 +144,7 @@ private theorem pairing_contMDiff [I.Boundaryless] :
           TotalSpace ℝ (Bundle.Trivial M ℝ))) :=
     ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
       (b := fun z : TangentBundle I M => z.proj) (g.contMDiff.comp hb)
-      ((gradFun_contMDiff_total_section (I := I) g (D.family.contMDiff j)).comp hb)
+      ((gradFun_contMDiff_total (I := I) g (D.family.contMDiff j)).comp hb)
       contMDiff_id
   intro z
   exact (Bundle.contMDiffAt_totalSpace.mp (happ z)).2
@@ -222,7 +222,7 @@ private theorem transition_contMDiffAt [I.Boundaryless] (hB : relBoundary I S = 
     intro j
     exact D'.family.normalCoordinates_contMDiffAt hx
       (by rw [relBoundary_eq_empty_iff.mp hB]; exact hxS)
-      (gradFun_contMDiff_total_section (I := I) g (D.family.contMDiff j))
+      (gradFun_contMDiff_total (I := I) g (D.family.contMDiff j))
   exact (ContinuousLinearEquiv.piRing (𝕜 := ℝ) (E := FN)
     (Fin (Module.finrank ℝ E - maxSliceDim I S))).symm.toContinuousLinearMap.contMDiff.contMDiffAt.comp
       x hcols
@@ -353,7 +353,7 @@ theorem normalBundleInclusion_contMDiff (hEnorm : IsMetricNorm (I := I) g)
       ContMDiffAt IN 𝓘(ℝ, E) ∞
         (fun y => (eM ⟨b y, gradFun (I := I) g (D.functions j) (b y)⟩).2) z :=
     ((Bundle.contMDiffAt_totalSpace.mp
-      (gradFun_contMDiff_total_section (I := I) g (D.family.contMDiff j) (b z))).2).comp z (hb z)
+      (gradFun_contMDiff_total (I := I) g (D.family.contMDiff j) (b z))).2).comp z (hb z)
   have hsum : ContMDiffAt IN 𝓘(ℝ, E) ∞
       (fun y => ∑ j, (e y).2 j •
         (eM ⟨b y, gradFun (I := I) g (D.functions j) (b y)⟩).2) z := by

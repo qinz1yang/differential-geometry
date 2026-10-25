@@ -46,18 +46,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 section DeTurckLieConnectionDifferenceDerivativeGridBrick
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem symmC0_riemannianFiberNormSq_le (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ0 : 0 ≤ δ)
-    (hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
-        ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) ≤
-      (Module.finrank ℝ E : ℝ) ^ 2 * δ ^ 2 :=
-  riemannianFiberNormSq_ccTensor02Symm_zero_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ T hδ0 hbound x
-
 private lemma engineRem_le_deTurckLieConnectionDifferenceDerivativeGridWin (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
     ∑ k ∈ Finset.range j,
         b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤
@@ -208,9 +196,9 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
     (I := I) (M := M) g₀ hδ₀
   obtain ⟨KtopA, hKtopA_nn, KcA, hKcA_nn, hCAts⟩ :=
     connectionDifferenceSection_covariant_pointwise_tame_bound (I := I) (M := M) g₀ hδ₀
-  obtain ⟨cbg, hcbg_nn, hcbg⟩ := exists_fixedField_riemannianFiberNormSq_jet_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3
+  obtain ⟨cbg, hcbg_nn, hcbg⟩ := DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound (I := I) (M := M) g₀ 1 3
     (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀))
-  obtain ⟨cc, hcc_nn, hcc⟩ := exists_fixedField_riemannianFiberNormSq_jet_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 2
+  obtain ⟨cc, hcc_nn, hcc⟩ := DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound (I := I) (M := M) g₀ 1 2
     (connectionDifferenceSection (I := I) g_bg g₀)
   set CQ1 : ℕ → ℝ := fun j => diagonalGridGrowthFactor (E := E) j * ∑ i' ∈ Finset.range (j + 1),
     (Module.finrank ℝ E : ℝ) * CA i' *
@@ -301,7 +289,7 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
       KtopA * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
       KcA (i + 1) * W := by
-    rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 1 2 i
+    rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 1 2 i
       (connectionDifferenceSection (I := I) g₁ g₀) x]
     exact hCAts g₁ T htie hδ_le hδ0 hbound (i + 1) x
   have hA2 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (3 + i) x
@@ -333,14 +321,14 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
   have hP4_le : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (3 + i) x
       ((iteratedCovGrad (I := I) g₀ 1 3 i P4).toSection x) ≤ CQ3 i * W :=
     le_of_eq_of_le (hrs_eq (finRotate 3) Q1bg) hQ3
-  have t1 := riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i A1 A2 x
-  have t2 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i (A1 - A2) Q11 x
-  have t3 := riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i (A1 - A2 + Q11) Qbg1 x
-  have t4 := riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i (A1 - A2 + Q11 - Qbg1) P1 x
-  have t5 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i (A1 - A2 + Q11 - Qbg1 - P1) P2 x
-  have t6 := riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i
+  have t1 := DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i A1 A2 x
+  have t2 := DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i (A1 - A2) Q11 x
+  have t3 := DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i (A1 - A2 + Q11) Qbg1 x
+  have t4 := DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i (A1 - A2 + Q11 - Qbg1) P1 x
+  have t5 := DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i (A1 - A2 + Q11 - Qbg1 - P1) P2 x
+  have t6 := DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i
     (A1 - A2 + Q11 - Qbg1 - P1 + P2) P3 x
-  have t7 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i
+  have t7 := DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 3 i
     (A1 - A2 + Q11 - Qbg1 - P1 + P2 - P3) P4 x
   have hKK : deTurckLieConnectionDifferenceDerivativeKernelRaisedCc (I := I) (M := M) g₀ g₁ g_bg =
       A1 - A2 + Q11 - Qbg1 - P1 + P2 - P3 + P4 := rfl
@@ -623,7 +611,7 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
         have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (m + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (m + 1)
               (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤ b (m + 1) :=
-          DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ T (m + 1) x
+          DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T (m + 1) x
         have h2 : b (m + 1) ≤ Combinatorics.antidiagonalTupleGrid b (m + 1) :=
           single_le_antidiagonalTupleGridPartialSum b hb (m + 1) (by omega)
         have h3 : Combinatorics.antidiagonalTupleGrid b (m + 1) ≤
@@ -708,7 +696,7 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
         (2 * KcL i + 2 * diagonalGridGrowthFactor (E := E) i * cPer * KcL i + 2 * CLT i) * W := by
-    refine le_trans (riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 i
+    refine le_trans (DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 i
       (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg)
       (deTurckLieConnectionDifferenceDerivativeLoweredPerturbCc (I := I) (M := M) g₀ T g₁ g_bg) x) ?_
     have hL0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
@@ -729,7 +717,7 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
           (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg)).toSection x) :=
     riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 4) 1) (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg) i x
-  refine le_trans (riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 i
+  refine le_trans (DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 i
     (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
       (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg))
     (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg) x) ?_

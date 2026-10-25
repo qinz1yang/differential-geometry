@@ -80,7 +80,7 @@ theorem cws_uniform_of_diagonal_T_P6KT2c :
       field_simp] at h1
   have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (j n).castSucc :=
-    fun j' hj' => derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
+    fun j' hj' => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _)
       (((K n).toHistory.event j').incoming.derivativeBoundBefore_mono
         (le_min le_rfl (((K n).time_strictMono.monotone (Fin.castSucc_lt_iff_succ_le.mp hj')).trans
           ((hjt n).le.trans (htK n)))) (hslabK n j'))
@@ -88,7 +88,7 @@ theorem cws_uniform_of_diagonal_T_P6KT2c :
       (t n) :=
     ((K n).toHistory.event (j n)).incoming.derivativeBoundBefore_mono
       (le_min (htj n).le (htK n))
-      (derivativeBoundBefore_mono_qcan _ (le_max_left _ _) (hslabK n (j n)))
+      (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _) (hslabK n (j n)))
   have hbirth' : max (Q n) 1 ≤ Cb n * q :=
     (hbirth n i hi b).trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
   have hmain := h4 n (K n) (recordsK n) (hcanK n) ((le_max_left _ _).trans (hrad n))

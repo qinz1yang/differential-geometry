@@ -183,8 +183,8 @@ theorem isPreconnected_ball_of_complete (g : SmoothRiemannianMetric I M) (hEnorm
     exact ⟨{y}, singleton_subset_iff.mpr hy, rfl, rfl, isPreconnected_singleton⟩
   have hd : 0 < dist p y := dist_pos.mpr (Ne.symm hyp)
   obtain ⟨w, hw, hwend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm p y
-    (by rw [toReal_riemannianEDist_eq_dist]; exact hd)
-  rw [toReal_riemannianEDist_eq_dist] at hwend
+    (by rw [riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hd)
+  rw [riemannianEDist_toReal_eq_dist_of_isRiemannian] at hwend
   set γ := intrinsicGeodesic g hEnorm p w with hγ
   have hγc : Continuous γ := intrinsicGeodesic_continuous g hEnorm p w
   refine ⟨γ '' Icc 0 (dist p y), ?_, ⟨0, ⟨le_rfl, hd.le⟩, intrinsicGeodesic_zero g hEnorm p w⟩,
@@ -247,8 +247,8 @@ theorem exists_unit_lt_mvfderiv_of_rankOne (g : SmoothRiemannianMetric I M)
     linarith [mem_ball.mp hx]
   have hdpos : 0 < dist x x' := by linarith
   obtain ⟨w, hw, hwend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x x'
-    (by rw [toReal_riemannianEDist_eq_dist]; exact hdpos)
-  rw [toReal_riemannianEDist_eq_dist] at hwend
+    (by rw [riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hdpos)
+  rw [riemannianEDist_toReal_eq_dist_of_isRiemannian] at hwend
   have h := h19 x (_root_.Metric.ball_subset_ball hrL hx) x' hx'T hdlo w hw hwend
   refine ⟨w, hw, ?_⟩
   have hratio : (2 * L - 2 * β) / (2 * L + 3 * β) ≤

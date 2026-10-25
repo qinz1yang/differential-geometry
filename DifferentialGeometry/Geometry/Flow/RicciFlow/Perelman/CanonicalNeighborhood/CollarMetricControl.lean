@@ -75,13 +75,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collar_metric_edist_comm (g : SmoothRiemannianMetric I3 M) (x y : M) :
-    riemannianEDistOf (I := I3) g x y = riemannianEDistOf (I := I3) g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm
-
 theorem collar_axial_segment_edist_le (C : CylinderReference)
     (g : ℝ → SmoothRiemannianMetric I3 M) (F : PartialDiffeomorph IC I3 Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ}

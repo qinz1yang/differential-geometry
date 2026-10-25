@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearS
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 
 set_option autoImplicit false
 noncomputable section
@@ -67,12 +68,12 @@ def solidBasisExtension (s t : Bool) (n : ℤ) :
   contMDiff_toFun :=
     (chartContMDiffComplexMul.comp
       (((contMDiff_chartPlaneFlip s).comp contMDiff_fst).prodMk_space
-        (contMDiff_circle_coe.comp ((contMDiff_circle_zpow n).comp contMDiff_snd)))).prodMk
+        (contMDiff_circle_coe.comp ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow n).comp contMDiff_snd)))).prodMk
       ((contMDiff_chartCircleFlip t).comp contMDiff_snd)
   contMDiff_invFun :=
     ((contMDiff_chartPlaneFlip s).comp (chartContMDiffComplexMul.comp
       (contMDiff_fst.prodMk_space
-        (contMDiff_circle_coe.comp ((contMDiff_circle_zpow (-n)).comp
+        (contMDiff_circle_coe.comp ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-n)).comp
           ((contMDiff_chartCircleFlip t).comp contMDiff_snd)))))).prodMk
           ((contMDiff_chartCircleFlip t).comp contMDiff_snd)
 
@@ -778,7 +779,7 @@ theorem chartProductMap_ne (x : planarOpen 3 × Circle) : x.1.val ≠ ((3 / 2 : 
 theorem chartProductMap_rawInterior (x : planarOpen 3 × Circle) :
     (c.chartProductMap x).val ∈ interior c.filledSet := by
   have hn := (planarFunction_three_neg_iff x.1.val).mp
-    ((chartPlanarOpen_three_iff x.1.val).mp x.1.property)
+    ((_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.chartPlanarOpen_three_iff x.1.val).mp x.1.property)
   have hneg : filledFunction (c.conePoint (c.chartProductMap x).val) < 0 := by
     rw [c.chartProductMap_val, c.conePoint_coneLift _ (chartProductMap_ne x)]
     exact (filledFunction_neg_iff ((filledFunction_nonpos_iff _).mpr
@@ -852,7 +853,7 @@ theorem chartProductRegion_mem (y : c.filledSet.{u}) :
         one_lt_pow₀ ((one_lt_div₀ (by norm_num)).mpr hn) (NeZero.ne c.p)
       linarith
     have hp : c.conePoint y.val ∈ planarOpen 3 :=
-      (chartPlanarOpen_three_iff _).mpr ((planarFunction_three_neg_iff _).mpr ⟨h1, h2, h3⟩)
+      (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.chartPlanarOpen_three_iff _).mpr ((planarFunction_three_neg_iff _).mpr ⟨h1, h2, h3⟩)
     let x : planarOpen 3 × Circle := (⟨c.conePoint y.val, hp⟩, (c.coneChart y.val).2)
     refine ⟨x, Subtype.ext ?_⟩
     exact c.coneLift_coneChart y.val (ne_zero_of_three_lt hn)
@@ -1090,7 +1091,7 @@ theorem mobiusChartProductRegion_iff (y : mobiusBundleCarrier.{u}.Carrier) :
     obtain ⟨a, rfl⟩ := hx
     change mobiusPantsFold a = y at he
     rw [← he, mobiusBundleBase_mobiusPantsFold]
-    exact (planarFunction_three_neg_iff' _).mp
+    exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mp
       ((ConeFilling.productSet_isInteriorPoint_iff a).mp ((isInteriorPoint_inl_iff a).mp hi))
   · rintro ⟨h0, h1, h2⟩
     refine ⟨⟨Sum.inl (pantsOf y), ?_, ?_⟩, ?_⟩

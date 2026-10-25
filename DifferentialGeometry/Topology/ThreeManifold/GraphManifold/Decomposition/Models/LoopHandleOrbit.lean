@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleRimInverse
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcOrbit
 
 set_option autoImplicit false
 noncomputable section
@@ -7,13 +8,13 @@ open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology Diff
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem handleOrbit_chart (y : ModelSpace) :
+theorem handleOrbit_chart (y : ModelSpace) :
     loopHandleChart y = modelSphere.{0} 1 (zoneChartMap (1 / 16) 0 y) := by
   rw [loopHandleChart, modelHandleChart_apply]
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
   rw [hb, zoneSphere]
 
-private theorem handleOrbit_model_bound {y : ModelSpace}
+theorem handleOrbit_model_bound {y : ModelSpace}
     (hy : y ∈ loopHandleChart.source) : ‖(zoneChartMap (1 / 16) 0 y).1‖ ^ 2 ≤ 2 := by
   rw [loopHandleChart_source] at hy
   have hm := zoneChartMap_mem_modelSlab (by norm_num : 0 < (1 / 16 : ℝ))
@@ -23,9 +24,6 @@ private theorem handleOrbit_model_bound {y : ModelSpace}
     pow_le_pow_left₀ hn hm.1.le 2
   have h3 : ((13 : ℝ) / 10) ^ 2 ≤ 2 := by norm_num
   linarith
-
-private theorem handleOrbit_plane (θ : Circle) : modelPlaneComplex (planeOfCircle θ) = θ := by
-  rw [modelPlaneComplex, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
 
 def loopHandleRotation (y : ModelSpace) (θ : Circle) : ModelSpace :=
   (‖y.1‖ • planeOfCircle θ, y.2)
@@ -73,7 +71,7 @@ theorem loopHandleRotation_first {y : ModelSpace}
   simp only [loopHandleRotation_norm]
   change modelFirst (zoneRatio (1 / 16) ‖y.1‖ (zoneHeight ‖y.1‖ y.2) •
     (‖y.1‖ • planeOfCircle θ)) = _
-  rw [modelFirst, map_smul, map_smul, handleOrbit_plane, smul_smul, smul_smul]
+  rw [modelFirst, map_smul, map_smul, arcPlaneComplex, smul_smul, smul_smul]
   rfl
 
 theorem loopHandleRotation_second {y : ModelSpace}

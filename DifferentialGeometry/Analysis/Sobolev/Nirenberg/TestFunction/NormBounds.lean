@@ -15,18 +15,6 @@ open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem eLpNorm_translate_two_eq (k : Fin d) (h : ℝ) (u : E → ℝ) :
-    eLpNorm (translate k h u) 2 volume = eLpNorm u 2 volume := by
-  let τ : E ≃ₜ E := Homeomorph.addRight (h • EuclideanSpace.single k 1)
-  have hMP : MeasurePreserving τ volume volume := by
-    change MeasurePreserving (fun x : E => x + h • EuclideanSpace.single k 1) volume volume
-    exact measurePreserving_add_right volume _
-  change eLpNorm (u ∘ τ) 2 volume = eLpNorm u 2 volume
-  calc
-    eLpNorm (u ∘ τ) 2 volume = eLpNorm u 2 (Measure.map τ volume) :=
-      (τ.measurableEmbedding.eLpNorm_map_measure (g := u) (p := 2)).symm
-    _ = eLpNorm u 2 volume := by rw [hMP.map_eq]
-
 private theorem eLpNorm_diffQuot_le_inv
     (k : Fin d) (h : ℝ) {u : E → ℝ} :
     eLpNorm (diffQuot k h u) 2 volume ≤
@@ -37,7 +25,7 @@ private theorem eLpNorm_diffQuot_le_inv
     funext x
     simp only [diffQuot_apply_of_ne k hh, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
       translate, div_eq_mul_inv, mul_comm]
-  have hnorm := eLpNorm_translate_two_eq k h u
+  have hnorm := NirenbergTestFunction.eLpNorm_translate_eq k h u
   rw [heq, eLpNorm_const_smul, Real.enorm_eq_ofReal_abs]
   calc
     ENNReal.ofReal |h⁻¹| * eLpNorm (translate k h u - u) 2 volume ≤
@@ -274,7 +262,7 @@ theorem integral_cutoff_sq_diffQuot_le_eLpNorm_weakPartial_sq
   have hηroom : cthickening |h| (tsupport η) ⊆ Ω :=
     (cthickening_mono hh _).trans ((cthickening_subset_of_subset r
       (hηs.trans subset_closure)).trans (hroom.trans (subset_closure.trans hΩ'Ω)))
-  have hηq := memLp_cutoff_mul_diffQuot_local hΩ.measurableSet hu hη hηc k h hηroom
+  have hηq := Elliptic.memLp_cutoff_mul_diffQuot hΩ.measurableSet hu hη hηc k h hηroom
   have hdq := eLpNorm_diffQuot_le_eLpNorm_weakPartial_local hΩ hΩ' hΩ'' hΩ'c hΩ'Ω
     hΩ''c hu hg k hweak hr hroom hh
   have hnorm : eLpNorm (fun x => η x * diffQuot k h u x) 2 volume ≤

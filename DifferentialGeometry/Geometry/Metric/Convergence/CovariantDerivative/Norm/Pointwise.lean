@@ -21,7 +21,7 @@ private local instance movingNormC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-private theorem exists_compact_chart_sequence (p : M)
+theorem exists_compact_chart_sequence (p : M)
     {V : Set E} (hV : IsOpen V) (hpV : extChartAt I p p ∈ V)
     (y : ℕ → M) (hy : Tendsto y atTop (𝓝 p)) :
     ∃ (K : Set E) (z : ℕ → E), IsCompact K ∧ K ⊆ V ∧ extChartAt I p p ∈ K ∧

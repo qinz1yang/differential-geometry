@@ -117,6 +117,7 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import DifferentialGeometry.Geometry.Fibration.SaturatedTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularFibreTube
 
 set_option autoImplicit false
 
@@ -151,40 +152,6 @@ private theorem openSaturatedScaledPlane_dist (a : EuclideanSpace ℝ (Fin 2)) (
   change dist (r • Complex.orthonormalBasisOneI.repr z.down + a) a = _
   rw [dist_eq_norm, add_sub_cancel_right, norm_smul, Real.norm_eq_abs,
     abs_of_pos hr, Complex.orthonormalBasisOneI.repr.norm_map]
-
-private theorem exists_openSaturatedBaseChart (F : CircleFibration C U) :
-    ∃ b : F.base.Carrier,
-    ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
-        PlaneLift.{u} F.base.Carrier ∞,
-      {z | ‖z.down‖ ≤ 3} ⊆ β.source ∧
-      β.target ⊆ F.neighborhood b ∧
-      β.target ⊆ (SurfaceModel.model F.base.kind).interior F.base.Carrier := by
-  obtain ⟨b, hb⟩ :=
-    (DifferentialGeometry.Topology.Manifold.dense_manifold_interior
-      (I := SurfaceModel.model F.base.kind) (M := F.base.Carrier)).nonempty
-  let c := DifferentialGeometry.Manifold.interiorChart (SurfaceModel.model F.base.kind) ∞ b
-  obtain ⟨R, hR, ht, hV⟩ :=
-    DifferentialGeometry.Manifold.exists_interiorChart_closedBall_subset
-      (SurfaceModel.model F.base.kind) hb
-      ((F.neighborhood b).isOpen.mem_nhds (F.mem_neighborhood b))
-  let d := DifferentialGeometry.Topology.PartialDiffeomorph.restrict c
-    (F.neighborhood b) (F.neighborhood b).isOpen
-  let A := openSaturatedScaledPlane (c b) (R / 4) (by positivity)
-  let β := A.toPartialDiffeomorph.trans d.symm
-  refine ⟨b, β, ?_, ?_, ?_⟩
-  · intro z hz
-    have hdist : dist (A z) (c b) ≤ R := by
-      rw [openSaturatedScaledPlane_dist]
-      have h := mul_le_mul_of_nonneg_left hz (by positivity : 0 ≤ R / 4)
-      linarith
-    have hball : A z ∈ closedBall (c b) R := hdist
-    change z ∈ Set.univ ∧ A z ∈ c.target ∩ c.symm ⁻¹' (F.neighborhood b)
-    exact ⟨mem_univ z, ht hball, hV ⟨A z, hball, rfl⟩⟩
-  · intro y hy
-    exact hy.1.2
-  · intro y hy
-    exact DifferentialGeometry.Manifold.isInteriorPoint_of_mem_interiorChart_source
-      (SurfaceModel.model F.base.kind) ∞ (by simp) hy.1.1
 
 private theorem openSaturatedTube_targetInterior
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
@@ -249,7 +216,7 @@ theorem exists_openSaturatedRegularFibreTube (F : CircleFibration C U) :
         Subtype.val '' {x : U | F.projection x ∈ β '' {z | ‖z.down‖ ≤ 1}} ∧
       φ '' {p | ‖p.1.down‖ < 1} =
         Subtype.val '' {x : U | F.projection x ∈ β '' {z | ‖z.down‖ < 1}} := by
-  obtain ⟨b, β, hβ, hV, hI⟩ := exists_openSaturatedBaseChart F
+  obtain ⟨b, β, hβ, hV, hI⟩ := exists_baseTubeChart F
   let V := F.neighborhood b
   have hVne : Nonempty V := ⟨⟨b, F.mem_neighborhood b⟩⟩
   let incV := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
@@ -347,24 +314,5 @@ theorem exists_openSaturatedRegularFibreTube (F : CircleFibration C U) :
       exact ⟨fun h => ⟨h, mem_univ _⟩, And.left⟩
     rw [he]
     exact openSaturatedTube_image F β φ hφ hφU hprojection hsaturated _ hS
-
-
-theorem _root_.DifferentialGeometry.Geometry.Fibration.exists_saturated_bundleChart (F : CircleFibration C U) :
-    ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
-        PlaneLift.{u} F.base.Carrier ∞,
-    ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
-        (PlaneLift.{u} × Circle) C.Carrier ∞,
-      {z | ‖z.down‖ ≤ 3} ⊆ β.source ∧
-      φ.source = β.source ×ˢ Set.univ ∧
-      φ.target ⊆ (U ⊓ C.interior : TopologicalSpace.Opens C.Carrier) ∧
-      β.target ⊆ (SurfaceModel.model F.base.kind).interior F.base.Carrier ∧
-      (∀ (z : PlaneLift.{u}) (t : Circle), z ∈ β.source →
-        ∃ hu : φ (z, t) ∈ U, F.projection ⟨φ (z, t), hu⟩ = β z) ∧
-      φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target} ∧
-      φ '' {p | ‖p.1.down‖ ≤ 1} =
-        Subtype.val '' {x : U | F.projection x ∈ β '' {z | ‖z.down‖ ≤ 1}} ∧
-      φ '' {p | ‖p.1.down‖ < 1} =
-        Subtype.val '' {x : U | F.projection x ∈ β '' {z | ‖z.down‖ < 1}}  :=
-  F.exists_openSaturatedRegularFibreTube
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

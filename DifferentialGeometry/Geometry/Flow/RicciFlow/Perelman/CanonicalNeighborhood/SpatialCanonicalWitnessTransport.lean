@@ -471,7 +471,7 @@ private theorem scaleMetric_isometryOn (e : PartialDiffeomorph I3 I3 N M ∞)
     hiso z hz v w]
 
 omit [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N] in
-private theorem center_mem_neckWindow {eps : ℝ} (heps : 0 < eps) (c : Sphere 2) :
+theorem center_mem_neckWindow {eps : ℝ} (heps : 0 < eps) (c : Sphere 2) :
     ((c, 0) : Cylinder) ∈ (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ : Set Cylinder) :=
   ⟨trivial, neg_neg_of_pos (inv_pos.mpr heps), inv_pos.mpr heps⟩
 
@@ -899,7 +899,7 @@ theorem SpatialCanonicalAlternative.pushforward_eq_cap {x : N} {V : Set N}
   | positive whole data sec => cases heq
   | round whole data => cases heq
 
-private theorem SpatialCanonicalWitness.domain_subset_of_ball_subset {x : N}
+theorem SpatialCanonicalWitness.domain_subset_of_ball_subset {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
     (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
   have hr : 0 < W.radius :=

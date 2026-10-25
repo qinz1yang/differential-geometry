@@ -156,7 +156,7 @@ theorem exists_nocommon_radius [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hr'sq : r' ^ 2 ≤ r' := pow_le_of_le_one hr'0.le hr'1 two_ne_zero
   have hr'sqε : r' ^ 2 < ε / 2 := by linarith only [hr'sq, hr'ε4, hε]
   obtain ⟨D', hD'ch, hD'r₀, hD'rm, hD'V, φ, hφc, ⟨m, M₀, hm, hφb⟩, hφV⟩ :=
-    exists_shrinkAll_factor hfs D hr'0 hr'r₀
+    Morse.exists_shrinkAll_factor hfs D hr'0 hr'r₀
   have hmain : ∀ x (hx : x ∈ crit), c + ε ≤ f x → f x ≤ f q - ε → ∀ y, morseNorm n y < r' →
       ∀ t, D.flow t (d.χ y) ∉ (D.chart x hx).χ '' {y | morseNorm n y < r'} := by
     intro x hx hx1 hx2 y hy t hmem
@@ -570,7 +570,7 @@ theorem exists_small_partner [SigmaCompactSpace M] {p q : M}
       f y ∉ Icc (f p + ε) (f p + εp) := fun x hx hxp y hy hmem =>
     hballs x hx hxp y (hcSB x hx hy) ⟨by linarith only [hmem.1, hε0], hmem.2⟩
   have hγc : Continuous γ :=
-    (isLevelLoop_leftLoop hfs D hq hkq hεq hRq (by linarith only [hfp.1, hεp, hc1]) hc2
+    (Morse.isLevelLoop_leftLoop hfs D hq hkq hεq hRq (by linarith only [hfp.1, hεp, hc1]) hc2
       (fun y hy u hu x hx => hdesc y hy u ⟨hu.1, by linarith only [hu.2, hc1]⟩ x hx)).2.1.continuous
   obtain ⟨hfree₂ε, hmeetε⟩ := meetsRightOnce_of_le hfs D₂ hp hε0 hεp' (hr₀2sq p hp)
     (by rw [hrm2 p hp]; exact hrmp) hc1 hcb hballs2 hγc hlevγ hfree₂ hmeet2
@@ -719,7 +719,7 @@ theorem exists_fine_partner [SigmaCompactSpace M] {p q : M}
     have h3 := (hD q hq).2
     nlinarith only [h1, h2, h3, hε]
   have hlev : ∀ t, f (leftLoop D q hq hkq ε c t) = c :=
-    (isLevelLoop_leftLoop hf.smooth D hq hkq hε hRq (by linarith only [hgap1, hc1, hε, hεδ]) hc2
+    (Morse.isLevelLoop_leftLoop hf.smooth D hq hkq hε hRq (by linarith only [hgap1, hc1, hε, hεδ]) hc2
       (fun y hy s hs x hx => hdesc y hy s ⟨hs.1, by linarith only [hs.2, hc1]⟩ x hx)).2.2.2.2
   have hflow' : ∀ t, D'.flow (c - (f p + ε)) (leftLoop D q hq hkq ε c t) =
       D.flow (c - (f p + ε)) (leftLoop D q hq hkq ε c t) := by
@@ -1249,7 +1249,7 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
     exact ⟨hflev, h2.trans hflev⟩
   have hγcont : Continuous γ := by
     rw [hγ]
-    exact (isLevelLoop_leftLoop hfs D hq hkq hε hRq (by linarith only [hgap1, hδ, hc1, hε]) hc2
+    exact (Morse.isLevelLoop_leftLoop hfs D hq hkq hε hRq (by linarith only [hgap1, hδ, hc1, hε]) hc2
       (fun y hy s hs x hx => hdesc y hy s ⟨hs.1, by rw [hT]; linarith only [hs.2, hc1]⟩ x hx)).2.1.continuous
   have hfarp := hfar p hp (fun hm => by linarith only [hm.1, hδ])
   have hrmp := hD p hp
@@ -1397,7 +1397,7 @@ theorem exists_partner_of_loop [SigmaCompactSpace M] (h5 : 5 ≤ n)
     ⟨min ε ((c₃ - c₂) / 128), lt_min hε (by linarith only [hc₂₃]), min_le_left _ _, min_le_right _ _⟩
   obtain ⟨f₁, q, r, D₁, K, -, hKsub, hoff, hmod, hf₁, hcrit₁, -, -, hq_lo, hqr, hr_hi,
     -, hidxr, hidx, hch, hnew, hkq, ε', hε', hε'ε₁, hε'gap, hr₀q, hrmq, hloop, hdesc⟩ :=
-    exists_birth_along_loop h5 hf D hcrit ⟨hac₂, hc₂₃, hc₃b⟩ hband hγ hH hε₁ (by linarith only [hε₁c, hc₂₃])
+    Morse.exists_two_critical_points_along_loop h5 hf D hcrit ⟨hac₂, hc₂₃, hc₃b⟩ hband hγ hH hε₁ (by linarith only [hε₁c, hc₂₃])
   have hmodab : ModifiedWithin f a b f₁ := hmod.mono hac₂.le hc₃b.le
   have hpre : ∀ x, f₁ x ∈ Ioo a b ↔ f x ∈ Ioo a b := fun x =>
     Set.ext_iff.1 hmodab.preimage_Ioo x

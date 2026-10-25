@@ -66,16 +66,6 @@ def puncturedTriangleEdge (i : Fin 3) : C(coordinateSet ℝ (Fin 2), puncturedPl
   ⟨fun q => ⟨standardTriangleEdge i q, standardTriangleEdge_ne_zero i q⟩,
     (standardTriangleEdge i).continuous.subtype_mk _⟩
 
-private theorem triangle_simplexChain_comp {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
-    (n : ℕ) (f : C(X, Y)) (σ : C(coordinateSet ℝ (Fin (n + 1)), X)) :
-    integralSimplexChain n σ ≫ (integralSingularChainMap f).f n =
-      integralSimplexChain n (f.comp σ) :=
-  SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of X))
-    (TopCat.toSSet.obj (TopCat.of Y)) (TopCat.toSSet.map (TopCat.ofHom f))
-    integralSingularCoefficients
-    ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm
-      (σ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
-
 private def puncturedTriangleBoundaryChain : integralSingularCoefficients ⟶
     (integralSingularChains puncturedPlane.{u}).X 1 :=
   integralSimplexChain 1 (puncturedTriangleEdge 0) -
@@ -125,7 +115,7 @@ private theorem puncturedTriangleBoundaryChain_inclusion :
           integralSimplexChain 1 (standardTriangleEdge i) (ULift.up 1) :=
     congrArg (fun φ : integralSingularCoefficients ⟶
       (integralSingularChains (liftedSphereSpace.{u} 0)).X 1 => φ (ULift.up 1))
-        (triangle_simplexChain_comp 1 (singularSubspaceInclusion puncturedPlane) (puncturedTriangleEdge i))
+        (simplexChain_comp 1 (singularSubspaceInclusion puncturedPlane) (puncturedTriangleEdge i))
   change (integralSingularChainMap (singularSubspaceInclusion puncturedPlane)).f 1
     (integralSimplexChain 1 (puncturedTriangleEdge 0) (ULift.up 1) -
       integralSimplexChain 1 (puncturedTriangleEdge 1) (ULift.up 1) +
@@ -171,7 +161,7 @@ theorem triangleEdgeChain_split :
         (integralSingularChainMap (singularSubspaceInclusion puncturedPlaneNegativeRayComplement)).f 1 =
       integralChainHom 1 standardTriangleBoundaryChain.{u} := by
   rw [trianglePositiveEdgeChain, triangleNegativeEdgeChain, Preadditive.sub_comp,
-    triangle_simplexChain_comp, triangle_simplexChain_comp, triangle_simplexChain_comp]
+    simplexChain_comp, simplexChain_comp, simplexChain_comp]
   exact puncturedTriangleBoundaryChain_eq
 
 private theorem triangleVertex_mem_positive (i : Fin 2) :
@@ -253,7 +243,7 @@ theorem triangleNegativeEdgeChain_boundary :
         integralSimplexChain 1 (standardTriangleEdge 2) (ULift.up 1) :=
     congrArg (fun φ : integralSingularCoefficients ⟶
       (integralSingularChains (liftedSphereSpace.{u} 0)).X 1 => φ (ULift.up 1))
-      (triangle_simplexChain_comp 1 planeNegativeInclusion triangleNegativeEdge)
+      (simplexChain_comp 1 planeNegativeInclusion triangleNegativeEdge)
   rw [he, standardTriangleEdge_two_boundary]
   rfl
 

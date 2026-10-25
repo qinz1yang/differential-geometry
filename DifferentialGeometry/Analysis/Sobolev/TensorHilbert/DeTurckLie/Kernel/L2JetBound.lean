@@ -321,7 +321,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_metricPerturbationPath_jet
   have hδP_nn : 0 ≤ δP := le_max_right _ _
   have hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ Pc)
     δP :=
-    metricCauchySchwarzBound_mono (I := I) (M := M) g₀ _ (le_max_left _ _) hδs_raw
+    DifferentialGeometry.Analysis.Spectral.MetricRealization.metricCauchySchwarzBound_mono (I := I) (M := M) g₀ _ (le_max_left _ _) hδs_raw
   have hδP_le : δP ≤ δ₁ := by
     refine max_le ?_ hδ₁_nn
     rw [abs_of_nonneg h1ms, abs_of_nonneg hs0]
@@ -430,13 +430,6 @@ noncomputable abbrev deTurckLieConnectionDifferenceDerivativeLoweredG1 := @deTur
 noncomputable abbrev deTurckLieConnectionDifferenceDerivativeSym := @deTurckLieConnectionDifferenceDerivativeSymCc
 noncomputable abbrev deTurckLieConnectionDifferenceDerivativePairTrace := @deTurckLieConnectionDifferenceDerivativePairTraceOperator
 abbrev deTurckLieConnectionDifferenceDerivativeSigma := @deTurckLieConnectionDifferenceDerivativeInputPermutation
-
-
-theorem grid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m1 m2 m3 : ℕ)
-    (h3 : m1 + m2 ≤ m3 + 1) :
-    antidiagonalTupleGridPartialSum b m1 * antidiagonalTupleGridPartialSum b m2 ≤
-      antidiagonalTuplePairCount m1 m2 * antidiagonalTupleGridPartialSum b m3 :=
-  antidiagonalTupleGridPartialSum_mul_le b hb m1 m2 m3 h3
 
 omit [SigmaCompactSpace M] in
 theorem quad_tower

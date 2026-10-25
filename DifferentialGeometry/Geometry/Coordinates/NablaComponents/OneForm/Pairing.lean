@@ -133,7 +133,7 @@ theorem oneForm_pair_coordFrame_product_rule
       (v := X x₀) (hdiff_z j) (hdiff_α j)]
     have hzj : zfun j x₀ = z j := by
       rw [hz j]
-      exact oneForm_coordinateFrame_coeff_at_base_eq_coord (I := I) x₀ (Z x₀) j
+      exact coordinateFrameAt_coeff_eq_toBasis_coord (I := I) x₀ (Z x₀) j
     have hdzj : mvfderiv (I := I) (zfun j) x₀ (X x₀) = dz j := by
       exact (hdz j).symm
     have haj :

@@ -70,13 +70,7 @@ private def eigenvectorComp (g : SmoothRiemannianMetric I M) (r s : ℕ)
         (eigenbasisVec (I := I) (M := M) g r s i) α P₀ :
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
 
-private lemma eigenvectorComp_eq_ofCompact (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    eigenvectorComp (I := I) (M := M) g r s i α P₀ =
-      eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀ := rfl
-
-private lemma eigenvectorComp_eq_unconditional (g : SmoothRiemannianMetric I M)
+lemma eigenvectorComp_eq_ofCompact (g : SmoothRiemannianMetric I M)
     (r s : ℕ) (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
     eigenvectorComp (I := I) (M := M) g r s i α P₀ =
@@ -107,7 +101,7 @@ private lemma eigenvectorComp_wkpNorm_le_weight (g : SmoothRiemannianMetric I M)
       (I := I) (M := M) g r s (2 * k) α P₀
   refine ⟨C, hC_nn, fun i => ?_⟩
   have h := hC_bd i
-  rw [eigenvectorComp_eq_unconditional]
+  rw [eigenvectorComp_eq_ofCompact]
   have h_norm_one : ‖tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i‖ = 1 :=
     eigenbasisVec_norm_eq_one (I := I) (M := M) g r s i

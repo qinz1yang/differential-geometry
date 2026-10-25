@@ -82,7 +82,7 @@ theorem exists_wholeCap_metric_domination (A : ℝ) (hA : 0 < A) :
     2 * (metric.restrictOpen (insertionBall δ⁻¹)).inner q u u
   linarith
 
-private theorem volume_scale_factor (Q : ℝ) (hQ : 0 < Q) :
+theorem volume_scale_factor (Q : ℝ) (hQ : 0 < Q) :
     ENNReal.ofReal (Real.sqrt Q⁻¹) ^ 3 = ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)) := by
   rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _) 3]
   congr 1

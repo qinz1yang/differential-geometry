@@ -26,16 +26,6 @@ private theorem rm_sq_eq_of_open_heq_P6X3 {P : OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hx
   rfl
 
-theorem terminal_weighted_rm_sq_rescale {P : OrientedThreeStage.{u}} {a s : ℝ}
-    {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric) (c : ℝ) (hc : 0 < c) (r : ℝ)
-    (xS : (G.rescale c hc).terminalRegularOpen) (x : G.terminalRegularOpen) (hx : HEq xS x) :
-    (r / Real.sqrt c) ^ 4 * normSq0S (L.rescale c hc).metric xS 4
-        (metricRm04At (L.rescale c hc).metric xS) =
-      r ^ 4 * normSq0S L.metric x 4 (metricRm04At L.metric x) := by
-  rw [rm_sq_eq_of_open_heq_P6X3 (G.rescale_terminalRegularOpen c hc) (L.rescale c hc).metric
-    (scaleMetric c⁻¹ (inv_pos.mpr hc) L.metric) (L.rescale_metric_heq c hc) xS x hx]
-  exact DifferentialGeometry.Geometry.Curvature.weighted_rm_sq_scale_inv L.metric c hc r x
-
 theorem heq_of_opens_val {X : Type*} [TopologicalSpace X]
     {U V : TopologicalSpace.Opens X} (h : U = V) (x : U) (y : V) (hv : (x : X) = y) :
     HEq x y := by
@@ -111,7 +101,7 @@ theorem isRmControlled_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : 
   · have hf0 : K.toHistory.activeStage a ≤ i.castSucc := ha.ge.trans hf
     have hl0 : i.succ ≤ K.toHistory.activeStage t := hl.trans ht.le
     intro xS
-    refine (terminal_weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc ρ xS _
+    refine (OrientedThreeStage.IncomingSlab.TerminalLimitMetric.weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc ρ xS _
       ?_).trans_le (hρ.2 i hf0 hl0)
     exact heq_of_opens_val ((K.toHistory.event i).incoming.rescale_terminalRegularOpen c hc)
       _ _ (hpt _ _ _ hf0 _)

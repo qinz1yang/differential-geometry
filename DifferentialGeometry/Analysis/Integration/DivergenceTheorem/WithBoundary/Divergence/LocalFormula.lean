@@ -107,12 +107,12 @@ lemma partialDerivWithin_chartCoeffOnE_mul_chartDensityOnE_contDiffOn
   exact partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := i) hu hUD
 
 omit [Module.Finite ℝ E] in
-private lemma extChartAt_contMDiffOn_chartAt_source (α : M) :
+lemma extChartAt_contMDiffOn_chartAt_source (α : M) :
     ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E) (chartAt H α).source :=
   contMDiffOn_extChartAt (I := I) (x := α)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma extChartAt_mapsTo_target (α : M) :
+lemma extChartAt_mapsTo_target (α : M) :
     Set.MapsTo (extChartAt I α : M → E) (chartAt H α).source
       (extChartAt I α).target := by
   intro x hx

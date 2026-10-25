@@ -138,7 +138,7 @@ theorem riemann_covariant_variation_of_solution
         filter_upwards [hu.mem_nhds hx] with y hy
         exact hRhs s hy i j k
     exact (hmix i j k s hs x hx V).congr_deriv
-      (mvfderiv_eventuallyEq_congr (I := I) V hEq)
+      (deriv_congr_nhds (I := I) V hEq)
   have hmetricFrame :
       MetricFrameTimeRegularityInFrameOnLocal
         (I := I) S (coordInv (I := I) S x₀) gInvDt frame u :=
@@ -235,7 +235,7 @@ theorem riemann_covariant_variation_of_solution
               by
                 filter_upwards [hu.mem_nhds hx₀] with y hy
                 exact (hRhs (t : Real) hy i j k).symm
-            rw [mvfderiv_eventuallyEq_congr
+            rw [deriv_congr_nhds
               (I := I) (coordinateFrameAt (I := I) x₀ d x₀) hEq]
             simp_rw [← hRhs (t : Real) hx₀]
       _ = _ := hgamma d k i j

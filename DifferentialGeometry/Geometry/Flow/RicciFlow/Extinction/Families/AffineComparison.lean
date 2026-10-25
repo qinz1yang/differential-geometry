@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.ODE.Comparison.GapComparison
 
 noncomputable section
 
@@ -20,33 +21,20 @@ private def factor (rho : ℝ → ℝ) (s t : ℝ) : ℝ :=
 private def affine (rho : ℝ → ℝ) (s t z : ℝ) : ℝ :=
   (factor rho s t)⁻¹ * (z - 2 * Real.pi * ∫ v in s..t, factor rho s v)
 
-private theorem rho_int {rho : ℝ → ℝ} {a b s t : ℝ}
-    (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    IntervalIntegrable rho volume s t :=
-  (hc.mono (uIcc_subset_Icc hs ht)).intervalIntegrable
-
-private theorem primitive_deriv {rho : ℝ → ℝ} {a b s t : ℝ}
-    (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    HasDerivWithinAt (fun v => ∫ w in s..v, rho w) (rho t) (Icc a b) t := by
-  let : Fact (t ∈ Icc a b) := ⟨ht⟩
-  have hm : StronglyMeasurableAtFilter rho (𝓝[Icc a b] t) volume :=
-    ⟨Icc a b, self_mem_nhdsWithin, hc.aestronglyMeasurable measurableSet_Icc⟩
-  exact intervalIntegral.integral_hasDerivWithinAt_right (rho_int hc hs ht) hm (hc t ht)
-
 private theorem factor_cont {rho : ℝ → ℝ} {a b s : ℝ}
     (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) :
     ContinuousOn (factor rho s) (Icc a b) := by
   intro t ht
   change ContinuousWithinAt (fun v => Real.exp (∫ w in s..v, rho w)) (Icc a b) t
   exact Real.continuous_exp.continuousAt.comp_continuousWithinAt
-    (primitive_deriv hc hs ht).continuousWithinAt
+    (Analysis.primitive_deriv hc hs ht).continuousWithinAt
 
 private theorem factor_deriv {rho : ℝ → ℝ} {a b s t : ℝ}
     (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     HasDerivWithinAt (factor rho s) (rho t * factor rho s t) (Icc a b) t := by
   change HasDerivWithinAt (fun v => Real.exp (∫ w in s..v, rho w))
     (rho t * Real.exp (∫ w in s..t, rho w)) (Icc a b) t
-  simpa only [mul_comm] using (primitive_deriv hc hs ht).exp
+  simpa only [mul_comm] using (Analysis.primitive_deriv hc hs ht).exp
 
 private theorem factor_pos (rho : ℝ → ℝ) (s t : ℝ) : 0 < factor rho s t :=
   Real.exp_pos _
@@ -56,7 +44,7 @@ private theorem factor_cocycle {rho : ℝ → ℝ} {a b s u t : ℝ}
     (hu : u ∈ Icc a b) (ht : t ∈ Icc a b) :
     factor rho s t = factor rho s u * factor rho u t := by
   unfold factor
-  rw [← intervalIntegral.integral_add_adjacent_intervals (rho_int hc hs hu) (rho_int hc hu ht),
+  rw [← intervalIntegral.integral_add_adjacent_intervals (Analysis.rho_int hc hs hu) (Analysis.rho_int hc hu ht),
     Real.exp_add]
 
 private theorem factor_primitive_cocycle {rho : ℝ → ℝ} {a b s u t : ℝ}
@@ -65,7 +53,7 @@ private theorem factor_primitive_cocycle {rho : ℝ → ℝ} {a b s u t : ℝ}
     (∫ v in s..t, factor rho s v) = (∫ v in s..u, factor rho s v) +
       factor rho s u * ∫ v in u..t, factor rho u v := by
   rw [← intervalIntegral.integral_add_adjacent_intervals
-    (rho_int (factor_cont hc hs) hs hu) (rho_int (factor_cont hc hs) hu ht)]
+    (Analysis.rho_int (factor_cont hc hs) hs hu) (Analysis.rho_int (factor_cont hc hs) hu ht)]
   congr 1
   rw [← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
@@ -87,7 +75,7 @@ private theorem affine_deriv {rho : ℝ → ℝ} {a b s t : ℝ}
       (-2 * Real.pi - rho t * affine rho s t z) (Icc a b) t := by
   have hF := ((factor_deriv hc hs ht).inv (factor_pos rho s t).ne').mul
     ((hasDerivWithinAt_const t (Icc a b) z).sub
-      ((primitive_deriv (factor_cont hc hs) hs ht).const_mul (2 * Real.pi)))
+      ((Analysis.primitive_deriv (factor_cont hc hs) hs ht).const_mul (2 * Real.pi)))
   convert! hF using 1
   simp only [affine, Pi.inv_apply, Pi.sub_apply]
   field_simp [(factor_pos rho s t).ne']

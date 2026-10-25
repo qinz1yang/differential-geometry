@@ -74,7 +74,7 @@ theorem slim_test_of_scaled
     linarith
   have hunit : (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner x (ρ j • w₀)
       (ρ j • w₀) = 1 := by
-    rw [scaleMetric_inner, gInner_smul_self, hw₀]
+    rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   rw [slimRaw_KA3_eq L hj, slimRaw_KA3_eq L hj]
   have he : ∀ a : ℝ, a / ((ρ j)⁻¹ * dist x x') = ρ j / dist x x' * a := fun a => by
@@ -432,7 +432,7 @@ theorem slim_derivative_comparison_KA5
     obtain ⟨w₀, hw₀, h1, h2⟩ := slim_component_saturation P hi hj hs hx hxj hΔ hσs hσs12 hb
       A hA hTR
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
-    · rw [hnorm, gInner_smul_self, hw₀]
+    · rw [hnorm, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
       have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by field_simp
       rw [this, Real.sqrt_one]
     · fin_cases a

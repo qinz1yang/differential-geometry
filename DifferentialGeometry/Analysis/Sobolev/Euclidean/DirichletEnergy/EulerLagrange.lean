@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
 import DifferentialGeometry.Analysis.InnerProductSpace.Variation
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEL
 
 noncomputable section
 
@@ -14,26 +15,6 @@ variable {d : ℕ} [NeZero d] {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "Y" => Lp E 2 (volume.restrict Ω)
-
-omit [NeZero d] in
-private theorem gradLpOfWitness_add_smul {u φ : E → ℝ}
-    (hu : DeGiorgi.MemW1pWitness 2 u Ω)
-    (hφ : DeGiorgi.MemW1pWitness 2 φ Ω) (t : ℝ) :
-    DeGiorgi.gradLpOfWitness (hu.add (hφ.smul t)) =
-      DeGiorgi.gradLpOfWitness hu + t • DeGiorgi.gradLpOfWitness hφ := by
-  apply Lp.ext
-  filter_upwards [(hu.add (hφ.smul t)).weakGrad_memLp.coeFn_toLp,
-    hu.weakGrad_memLp.coeFn_toLp, hφ.weakGrad_memLp.coeFn_toLp,
-    Lp.coeFn_add (DeGiorgi.gradLpOfWitness hu) (t • DeGiorgi.gradLpOfWitness hφ),
-    Lp.coeFn_smul t (DeGiorgi.gradLpOfWitness hφ)] with x hx hu0 hφ0 ha hs
-  rw [ha]
-  simp only [Pi.add_apply]
-  rw [hs]
-  simp only [Pi.smul_apply]
-  change (hu.add (hφ.smul t)).weakGrad_memLp.toLp _ x =
-    hu.weakGrad_memLp.toLp _ x + t • hφ.weakGrad_memLp.toLp _ x
-  rw [hx, hu0, hφ0]
-  rfl
 
 theorem integral_inner_weakGrad_smoothGrad_eq_zero_of_minimizer
     (hΩ : IsOpen Ω) {u b : E → ℝ}
@@ -53,7 +34,7 @@ theorem integral_inner_weakGrad_smoothGrad_eq_zero_of_minimizer
     exact heq ▸ hv
   have hnorm (t : ℝ) : ‖DeGiorgi.gradLpOfWitness hu‖ ^ 2 ≤
       ‖DeGiorgi.gradLpOfWitness hu + t • DeGiorgi.gradLpOfWitness hφw‖ ^ 2 := by
-    rw [← gradLpOfWitness_add_smul, norm_gradLpOfWitness_sq_eq_integral,
+    rw [← gradLp_add_smul, norm_gradLpOfWitness_sq_eq_integral,
       norm_gradLpOfWitness_sq_eq_integral]
     exact hmin _ (hvariation t) (hu.add (hφw.smul t))
   have hz := DifferentialGeometry.Analysis.InnerProductSpace.inner_eq_zero_of_forall_norm_sq_le_norm_add_smul _ _ hnorm

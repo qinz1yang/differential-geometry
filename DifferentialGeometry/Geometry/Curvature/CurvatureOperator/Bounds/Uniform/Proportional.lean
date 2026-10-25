@@ -30,15 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma metric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
-
 omit [SigmaCompactSpace M] in
 theorem exists_continuous_riemannianFiberNormSq_riemannOp_tensorCov_proportional
     (g : SmoothRiemannianMetric I M) (t : ℕ) :

@@ -1166,7 +1166,7 @@ theorem gammaEvolution_l2_le
   have habs := (sq_le_sq.mp hsquares)
   simpa [abs_of_nonneg (Real.sqrt_nonneg _), abs_of_nonneg hrhs_nonneg] using habs
 
-private theorem two_sq_le (x y : Real) :
+theorem two_sq_le (x y : Real) :
     (x + y) ^ 2 <= 2 * (x ^ 2 + y ^ 2) := by
   nlinarith [sq_nonneg (x - y)]
 

@@ -470,7 +470,7 @@ private lemma sum_comp_perm
   exact Fintype.sum_equiv e (fun J => F (fun p : Fin 4 => J (σ p))) (fun J => F J)
     (by intro J; rfl)
 
-private lemma sum6_relabel
+lemma sum6_relabel
     (F : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) :
     (∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
         ∑ E : Fin 3, ∑ F0 : Fin 3, F j0 j1 j2 j3 E F0) =
@@ -527,29 +527,6 @@ private lemma sum22_mul (G : Fin 3 → Fin 3 → ℝ) (H : Fin 3 → Fin 3 → �
           rw [Finset.sum_mul]
           refine Finset.sum_congr rfl fun e0 _ => ?_
           rw [Finset.sum_mul]
-
-private lemma sum6_relabel2
-    (F : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) :
-    (∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
-        ∑ E : Fin 3, ∑ F0 : Fin 3, F j0 j1 j2 j3 E F0) =
-      (∑ A : Fin 3, ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3,
-        ∑ E : Fin 3, ∑ F1 : Fin 3, F A E B F1 C D) := by
-  classical
-  conv_lhs =>
-    enter [2]; intro j0
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro j1
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E; enter [2]; intro j1
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E
-    rw [Finset.sum_comm]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma uhlenbeckPair_ginv
@@ -818,7 +795,7 @@ private lemma uhlenbeckPair_ginv
               S.base.rm04 t x (vec4 (I := I) (f j0) (f j1) (f j2) (f j3)) *
                 P j0 a * P j2 b *
                 S.base.rm04 t x (vec4 (I := I) (f E) (f j1) (f F0) (f j3)) * P E c * P F0 d := by
-            rw [sum6_relabel2 (fun j0 j1 j2 j3 E F0 =>
+            rw [sum6_relabel (fun j0 j1 j2 j3 E F0 =>
               S.base.rm04 t x (vec4 (I := I) (f j0) (f j1) (f j2) (f j3)) *
                 P j0 a * P j2 b *
                 S.base.rm04 t x (vec4 (I := I) (f E) (f j1) (f F0) (f j3)) * P E c * P F0 d)]

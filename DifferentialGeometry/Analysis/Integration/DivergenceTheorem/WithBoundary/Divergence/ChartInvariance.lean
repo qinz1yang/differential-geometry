@@ -5,6 +5,8 @@ import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Basic.ENNReal.Basic
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.ChartLocalIbp
+import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
 
 noncomputable section
 
@@ -221,40 +223,6 @@ private lemma chartLocalMeasure_open_pos_of_interior_mem
     exact measure_eq_zero_iff_ae_notMem.mpr hyNotW
   exact (ne_of_gt hW_pos) hW_zero
 
-private lemma exists_open_neighborhood_positive
-    {f : M → ℝ} {U : Set M} (hU : IsOpen U) (hfcont : ContinuousOn f U)
-    {x : M} (hxU : x ∈ U) (hfx : 0 < f x) :
-    ∃ V : Set M, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ∀ y ∈ V, f x / 2 < f y := by
-  classical
-  have hfx2 : 0 < f x / 2 := by positivity
-  have hfcont_at : ContinuousAt f x :=
-    (hfcont x hxU).continuousAt (hU.mem_nhds hxU)
-  have hfx_lt : f x / 2 < f x := by linarith
-  obtain ⟨V₀, hV₀_nhd, hV₀⟩ : ∃ V₀ ∈ 𝓝 x, ∀ y ∈ V₀, f x / 2 < f y := by
-    have := hfcont_at.eventually (p := fun y => f x / 2 < y) ?_
-    · exact ⟨_, this, fun y hy => hy⟩
-    · exact eventually_nhds_iff.mpr ⟨Ioi (f x / 2), fun _ => id, isOpen_Ioi, hfx_lt⟩
-  rcases mem_nhds_iff.mp hV₀_nhd with ⟨W, hW_sub, hW_open, hxW⟩
-  refine ⟨W ∩ U, hW_open.inter hU, ⟨hxW, hxU⟩, Set.inter_subset_right, ?_⟩
-  intro y hy
-  exact hV₀ y (hW_sub hy.1)
-
-private lemma exists_smooth_bump_in_open [T2Space M]
-    {V : Set M} (hVopen : IsOpen V) {x : M} (hxV : x ∈ V) :
-    ∃ φ : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ φ ∧ HasCompactSupport φ ∧
-      tsupport φ ⊆ V ∧ (∀ y, 0 ≤ φ y) ∧ 0 < φ x := by
-  classical
-  have hVnhd : V ∈ 𝓝 x := hVopen.mem_nhds hxV
-  obtain ⟨f, _, hfsupp_subset⟩ :=
-    (SmoothBumpFunction.nhds_basis_tsupport (I := I) x).mem_iff.mp hVnhd
-  refine ⟨f, f.contMDiff, f.hasCompactSupport, hfsupp_subset, ?_, ?_⟩
-  · intro y; exact f.nonneg
-  · rw [f.eq_one]; exact one_pos
-
-omit [Module.Finite ℝ E] in
-private lemma isOpen_interior_M : IsOpen (I.interior M) :=
-  I.isOpen_interior (M := M) (n := ∞) (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
-
 private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
     (g : SmoothRiemannianMetric I M) (α β : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -267,7 +235,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
   set U : Set M := (chartAt H α).source ∩ (chartAt H β).source ∩ I.interior M
     with hU_def
   have hUopen : IsOpen U := by
-    refine IsOpen.inter ?_ isOpen_interior_M
+    refine IsOpen.inter ?_ Geometry.Operator.WithBoundary.isOpen_interior_M'
     exact IsOpen.inter (chartAt H α).open_source (chartAt H β).open_source
   have hxU : x ∈ U := ⟨⟨hx_α, hx_β⟩, hx_int⟩
   set Δ : M → ℝ := fun y => localDivergenceWithin (I := I) g α X y -

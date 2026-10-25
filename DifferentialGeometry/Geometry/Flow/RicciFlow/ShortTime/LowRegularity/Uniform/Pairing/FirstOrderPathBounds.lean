@@ -37,7 +37,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma two_mul_le_eps {η x y : ℝ} (hη : 0 < η) :
+lemma two_mul_le_eps {η x y : ℝ} (hη : 0 < η) :
     2 * x * y ≤ η * x ^ 2 + η⁻¹ * y ^ 2 := by
   have hinv : 0 ≤ η⁻¹ := inv_nonneg.mpr hη.le
   have hs := mul_nonneg hinv (sq_nonneg (η * x - y))

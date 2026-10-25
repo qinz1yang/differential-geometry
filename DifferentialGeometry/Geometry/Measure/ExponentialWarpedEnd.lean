@@ -16,6 +16,7 @@ import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.EuclideanHalfSpace
 import DifferentialGeometry.Geometry.Metric.WarpedProduct.ExponentialProduct
 import DifferentialGeometry.Geometry.Measure.ProductMetric
+import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 
 set_option autoImplicit false
 noncomputable section
@@ -67,22 +68,7 @@ private theorem exponential_density_pow [SigmaCompactSpace M]
     ring
   rw [hd, abs_of_pos (pow_pos (Real.exp_pos _) _)]
 
-private theorem cast_measure_apply {X : Type*} {m₁ m₂ : MeasurableSpace X}
-    (hm : m₁ = m₂) (μ : @Measure X m₁) (S : Set X) :
-    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) S = μ S := by
-  cases hm
-  rfl
-
-private theorem cast_measure_withDensity {X : Type*} {m₁ m₂ : MeasurableSpace X}
-    (hm : m₁ = m₂) (μ : @Measure X m₁) (f : X → ℝ≥0∞) :
-    (@Measure.withDensity X m₂
-        (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) f)
-      = cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm)
-          (@Measure.withDensity X m₁ μ f) := by
-  cases hm
-  rfl
-
-private theorem withDensity_prod_snd_apply_prod {A B : Type*}
+theorem withDensity_prod_snd_apply_prod {A B : Type*}
     [MeasurableSpace A] [MeasurableSpace B] (μ : Measure A) (ν : Measure B)
     [SFinite ν] (f : B → ℝ≥0∞) (hf : Measurable f)
     (s : Set A) (t : Set B) (ht : MeasurableSet t) :
@@ -156,8 +142,8 @@ theorem riemannianVolumeMeasure_exponentialWarpedEnd_prod [SigmaCompactSpace M]
   have hborel : Prod.instMeasurableSpace = borel (M × EuclideanHalfSpace 1) :=
     BorelSpace.measurable_eq (α := M × EuclideanHalfSpace 1)
   rw [hdens, SmoothRiemannianMetric.exponentialWarpedEnd_zero_eq_prod,
-    riemannianVolumeMeasure_prod, cast_measure_withDensity hborel,
-    cast_measure_apply hborel, hset,
+    riemannianVolumeMeasure_prod, RicciFlow.Perelman.KappaSolutions.cast_measure_withDensity hborel,
+    RicciFlow.Perelman.KappaSolutions.surfaceProductVolume_cast_apply hborel, hset,
     withDensity_prod_snd_apply_prod (riemannianVolumeMeasure I M g) ν fB hfB Set.univ T' hT']
   exact congrArg (fun x => riemannianVolumeMeasure I M g Set.univ * x) hmap.symm
 

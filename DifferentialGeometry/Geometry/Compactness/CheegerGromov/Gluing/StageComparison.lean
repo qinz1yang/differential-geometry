@@ -136,39 +136,6 @@ theorem exists_stage_metric
   · simpa only [V, Φ, psi, Function.comp_apply] using hconvAlpha
   · simpa only [V] using hQAlpha.2
 
-theorem of_boundedGeometryNormalChartData_exists_stage_metric
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (r : Real) :
-    ∃ (psi : Nat → Nat)
-        (gInf : LiveSlot L inp.pack r →
-          E → (E →L[Real] E →L[Real] Real)),
-      StrictMono psi ∧
-      (∀ n (alpha : LiveSlot L inp.pack r),
-        inp.decay.dist (L.φ (psi n))
-          (seqCenterD inp.decay P L (psi n) (alpha.1 : Nat))
-          (X.obj (L.φ (psi n))).basepoint <
-            L.rInf (alpha.1 : Nat) + 1) ∧
-      ∀ alpha : LiveSlot L inp.pack r,
-        let Ralpha := L.rInf (alpha.1 : Nat) + 1
-        let V := Metric.ball (0 : E) (d.phaseRadius Ralpha)
-        ContDiffOn Real (∞ : WithTop ℕ∞) (gInf alpha) V ∧
-        MapCInfConvergenceOnCompacts V
-          (fun n => d.chartMetric (L.φ (psi n))
-            (seqCenterD inp.decay P L (psi n) (alpha.1 : Nat)))
-          (gInf alpha) ∧
-        ∀ z ∈ V, ∀ v : E,
-          (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf alpha z v v ∧
-            gInf alpha z v v ≤ 2 * ‖v‖ ^ 2 := by
-  simpa only [SeqBallNormalChartData.phaseRadius,
-    BoundedGeometryNormalChartData.phaseRadius,
-    BoundedGeometryNormalChartData.chartMetric,
-    SeqBallNormalChartData.chartMetric,
-    SeqBallNormalChartData.ofBoundedGeometryNormalChartData]
-    using exists_stage_metric (I := I) inp
-      (SeqBallNormalChartData.ofBoundedGeometryNormalChartData (I := I) d) P L r
-
 def phaseK
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}

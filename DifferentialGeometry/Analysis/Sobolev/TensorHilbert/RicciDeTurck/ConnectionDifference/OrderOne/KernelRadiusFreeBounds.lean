@@ -43,20 +43,6 @@ private lemma l1IteratedCovGradSmul (g : SmoothRiemannianMetric I M) (r s j : �
   | zero => simp only [iteratedCovGrad_zero]
   | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma l1RiemannianFiberNormSqNeg (g : SmoothRiemannianMetric I M) {r s : ℕ} (l : ℕ) (x : M)
-    (X : SmoothCcTensor g r s) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + l) x
-        ((iteratedCovGrad (I := I) g r s l (-X)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + l) x
-        ((iteratedCovGrad (I := I) g r s l X).toSection x) := by
-  have hneg : (-X) = (-1 : ℝ) • X := by rw [neg_smul, one_smul]
-  rw [hneg, l1IteratedCovGradSmul, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
-    Pi.smul_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-  norm_num
-
 theorem pureAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kp : ℕ → ℝ, (∀ l, 0 ≤ Kp l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -350,7 +336,7 @@ theorem kappaAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M
       -metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg := by
     rw [metricConnectionDifferenceLoweredCoefficient_eq_neg_kappa (I := I) (M := M) g₀ g₁ g_bg, neg_neg]
   rw [hraise, hsign,
-    l1RiemannianFiberNormSqNeg (I := I) (M := M) g₀ l x (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg)]
+    riemannianFiberNormSqNegIteratedCovGrad (I := I) (M := M) g₀ l x (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg)]
   have h := hmcd g₁ P htie hδ_le hδ0 hδ hsup l x
   have hbase : (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) =
@@ -717,7 +703,7 @@ theorem lieA1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannian
   have hFneg : ∀ X : SmoothCcTensor g₀ 3 2, F (-X) = F X := by
     intro X
     simp only [hF_def]
-    exact l1RiemannianFiberNormSqNeg (I := I) (M := M) g₀ n x X
+    exact riemannianFiberNormSqNegIteratedCovGrad (I := I) (M := M) g₀ n x X
   have hFsub : ∀ X Y : SmoothCcTensor g₀ 3 2, F (X - Y) ≤ 2 * F X + 2 * F Y := by
     intro X Y
     have h := hFadd X (-Y)

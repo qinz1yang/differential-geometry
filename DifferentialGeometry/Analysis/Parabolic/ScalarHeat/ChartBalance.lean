@@ -47,7 +47,7 @@ theorem hasDerivAt_of_chart_weighted_heat_balance
   rw [heq] at hquot
   apply hquot.congr_deriv
   rw [laplacian_levi_eq (I := I) (g t) hu x,
-    voss_weyl_laplacian_formula_pointwise (I := I) (g t) α hu hx,
+    voss_weyl_laplacian_formula_of_closed (I := I) (g t) α hu hx,
     chartVossWeylLaplacian_def]
   field_simp [hρne t]
 

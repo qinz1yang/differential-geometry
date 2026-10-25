@@ -129,13 +129,6 @@ private theorem tendsto_ancient_cutoff_tensor_mass
   simp_rw [heq] at hlimit
   exact hlimit
 
-private theorem integral_subtype_comap_smul_eq_of_tsupport_subset
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {a b : ℝ} (ψ : ℝ → ℝ) (f : ℝ → F) (hs : tsupport ψ ⊆ Icc a b) :
-    (∫ t : Icc a b, ψ t • f t ∂volume.comap Subtype.val) =
-      ∫ t, ψ t • f t :=
-  DifferentialGeometry.Analysis.integral_subtype_comap_smul_eq_of_tsupport_subset ψ f hs
-
 private theorem tendsto_ancient_cutoff_defect
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p o : F.M)
     {a b : ℝ} (ha : 0 < a) (hab : a < b) {c : ℝ≥0∞}
@@ -182,7 +175,7 @@ private theorem tendsto_ancient_cutoff_defect
   have hdcc : tsupport (deriv ψ) ⊆ Icc a b := tsupport_deriv_subset.trans hψcc
   have heq (φ : ℝ → ℝ) (f : ℝ → ℝ) (hs : tsupport φ ⊆ Icc a b) :
       (∫ t : Icc a b, φ t * f t ∂μ) = ∫ t, φ t * f t := by
-    exact integral_subtype_comap_smul_eq_of_tsupport_subset φ f hs
+    exact Analysis.integral_subtype_comap_smul_eq_of_tsupport_subset φ f hs
   convert hresult using 1
   funext i
   congr 1

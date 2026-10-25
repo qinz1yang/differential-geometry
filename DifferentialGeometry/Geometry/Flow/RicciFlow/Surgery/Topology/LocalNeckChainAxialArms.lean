@@ -138,12 +138,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-private theorem pi_div_two_le_arccos_of_nonpos {z : ℝ} (hz : z ≤ 0) :
-    Real.pi / 2 ≤ Real.arccos z := by
-  refine le_of_not_gt fun hlt => ?_
-  have hpos := Real.arccos_lt_pi_div_two.mp hlt
-  linarith
-
 theorem exists_strongNeck_threshold_of_localNeckChain
     {delta : ℝ} (hdelta : 0 < delta) (hdelta1 : delta < 1 / 11)
     {kappa : ℝ} (hkappa : 0 < kappa) {rho : ℝ} (hrho : 0 < rho) {Phi : ℝ → ℝ}

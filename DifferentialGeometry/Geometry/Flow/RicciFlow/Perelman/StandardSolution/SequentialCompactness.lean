@@ -38,7 +38,7 @@ theorem exists_standard_solution_subsequence_on_shorter_interval
         (fun p : ℝ × E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
           ((F n).base.metric p.1) x p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E3 (TangentSpace (𝓡 3)) x).baseSet) :=
-    chartGram_contMDiffOn_of_cartesian (S n).val.metric (Icc 0 T)
+    contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric (S n).val.metric (Icc 0 T)
       ((S n).val.smooth.mono (prod_mono (hslab n) Subset.rfl)) x i j
   have hinitial : MetricCInfConvergenceOnCompacts (fun i => (F i).base.metric 0)
       StandardCap.metric StandardCap.metric := by

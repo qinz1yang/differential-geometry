@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma ladder_weight_natCast (g₀ : SmoothRiemannianMetric I M)
+lemma ladder_weight_natCast (g₀ : SmoothRiemannianMetric I M)
     (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) (n : ℕ) :
     tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) =
@@ -45,7 +45,6 @@ private lemma tensorL2Inner_self_eq_norm_toL2_sq (g₀ : SmoothRiemannianMetric 
     rw [SmoothCcTensor.inner_toL2]
     exact SmoothCcTensor.inner_def X X
   rw [← h1, real_inner_self_eq_norm_sq]
-
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma oneMinusConnLapSmoothIter_comp

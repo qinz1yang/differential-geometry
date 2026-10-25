@@ -89,10 +89,6 @@ theorem iUnion_convexHull_erase_pair_triangle
       rw [herase0, herase1, Finset.coe_pair, Finset.coe_pair, convexHull_pair,
         convexHull_pair, union_comm]
 
-private theorem mem_planeComplex_cells' (K : PlaneComplex) {s : Finset K.Vertex}
-    (hs : s ∈ K.simplexes) (hcard : s.card = 3) : s ∈ K.cells :=
-  Finset.mem_filter.mpr ⟨hs, hcard⟩
-
 open Classical in
 theorem planeComplexOfSimplicialComplex_eraseTriangle_support
     (K : Geometry.SimplicialComplex ℝ Plane) [Finite K.faces] (t : Finset K.vertices) :
@@ -178,7 +174,7 @@ theorem exists_isPLHomeomorphOn_eraseTriangleComplex_of_frontier_inter
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr.symm ▸ ht⟩
   have hrcard : r.card = 3 := by rw [← Finset.card_map e, hr, htcard]
   let M := (planeComplexOfSimplicialComplex K).toTriangleMesh
-  let T : M.Triangle := ⟨r, mem_planeComplex_cells' _ hrmem hrcard⟩
+  let T : M.Triangle := ⟨r, mem_planeComplex_cells _ hrmem hrcard⟩
   have hsupport : M.toPlaneComplex.support = K.space :=
     planeComplexOfSimplicialComplex_toTriangleMesh_support K hK
   have hposition : M.position '' (T.1 : Set M.Vertex) = (t : Set Plane) := by
@@ -262,7 +258,7 @@ theorem exists_isPLBall_eraseTriangleComplex_with_intersections
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht₀map.symm ▸ ht₀⟩
   have ht₀card' : t₀'.card = 3 := by rw [← Finset.card_map e, ht₀map, ht₀card]
   let M := (planeComplexOfSimplicialComplex K).toTriangleMesh
-  let T₀ : M.Triangle := ⟨t₀', mem_planeComplex_cells' _ ht₀mem ht₀card'⟩
+  let T₀ : M.Triangle := ⟨t₀', mem_planeComplex_cells _ ht₀mem ht₀card'⟩
   have hsupport : M.toPlaneComplex.support = K.space :=
     planeComplexOfSimplicialComplex_toTriangleMesh_support K hK
   have hcarrier₀ : M.triangleCarrier T₀.1 = convexHull ℝ (t₀ : Set Plane) := by
@@ -342,7 +338,7 @@ theorem exists_isPLBall_eraseTriangleComplex_with_intersections
       change r' ∈ Finset.univ.filter (fun r => r.map e ∈ K.faces)
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr'.symm ▸ hu⟩
     have hr'card : r'.card = 3 := by rw [← Finset.card_map e, hr', hucard]
-    exact ⟨⟨r', mem_planeComplex_cells' _ hr'simplex hr'card⟩, hr'⟩
+    exact ⟨⟨r', mem_planeComplex_cells _ hr'simplex hr'card⟩, hr'⟩
   let eM : M.Vertex ↪ Plane := ⟨M.position, M.position_injective⟩
   have hintercard (R : M.Triangle) :
       ((R.1.map e) ∩ t).card = (R.1 ∩ T.1).card := by

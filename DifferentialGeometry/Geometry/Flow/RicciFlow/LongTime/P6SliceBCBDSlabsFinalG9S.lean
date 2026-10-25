@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardFinalSupplyG9S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSupplyP6SB3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StayCapCeilFinalP6HK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10TopCeilingCXJF2
 
 set_option autoImplicit false
 
@@ -437,7 +438,7 @@ theorem ObservedHistory.stay_cstar_prefix_sepRhoF {eps C1' C2' : ℝ} {Ctime' : 
       hsmall
     hclock seedTrace ha₀ hpin hσT has y yG hyG L hR hgood i first hf z hz Btr v' hv1 hv2 hav hvs
     haL hRa hQbdef hTdef hguard hℓ hKℓ hℓr hKr hKC hℓρ hρL le_rfl rec' hOld' hcan' hacc hDm
-    (fun z'' hz'' A => hprotC_gen_of_ceiling K haT hsmall
+    (fun z'' hz'' A => hprotC_top_of_ceiling K haT hsmall
       hclock seedTrace hσT has y L hR hL0 hgood hQb hstep hav hvs haL hdepth (hzc z'' hz'')
       A rec' hDm (fun e he w hw => hncK e (hT₀v.trans he) w hw)
       (fun e he b hve => hscaleK e (hT₀v.trans he) b hve (hact ▸ Fin.le_last _))) hdσ hnum

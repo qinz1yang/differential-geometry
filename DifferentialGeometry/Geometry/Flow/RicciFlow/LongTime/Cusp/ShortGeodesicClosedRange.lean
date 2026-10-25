@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicD
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepShift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
 
 set_option autoImplicit false
 noncomputable section
@@ -62,7 +63,7 @@ theorem continuous_theta (k : Fin T.count) :
       T.cuspMap k (z.val.1, halfSpaceOneLift z.val.2) :=
     (T.cuspEmbedding k).contMDiff.continuous.comp
       ((continuous_fst.comp continuous_subtype_val).prodMk
-        (GraphManifold.continuous_shellLift.comp (continuous_snd.comp continuous_subtype_val)))
+        (Topology.Manifold.continuous_lift.comp (continuous_snd.comp continuous_subtype_val)))
   have hneg : Continuous fun z : thetaDom =>
       T.inclusion (T.boundary.collar k (z.val.1, halfSpaceOneLift (-z.val.2))) := by
     refine T.inclusion.continuous.comp ?_
@@ -70,7 +71,7 @@ theorem continuous_theta (k : Fin T.count) :
       (T.boundary.collar k).contMDiffOn.continuousOn
     refine hc.comp_continuous
       ((continuous_fst.comp continuous_subtype_val).prodMk
-        (GraphManifold.continuous_shellLift.comp (continuous_snd.comp continuous_subtype_val).neg))
+        (Topology.Manifold.continuous_lift.comp (continuous_snd.comp continuous_subtype_val).neg))
       fun z => ?_
     rw [T.boundary.source_eq]
     have h1 : z.val.2 < 1 := z.2.2
@@ -129,7 +130,7 @@ theorem injective_theta (k : Fin T.count) :
   classical
   have hsrc : ∀ {t : ℝ}, t < 0 → -1 < t → (halfSpaceOneLift (-t)).val 0 < 1 := by
     intro t ht h1
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith)]; linarith
+    rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith)]; linarith
   intro z z' h
   obtain ⟨⟨y1, y2⟩, hz1, hz2⟩ := z
   obtain ⟨⟨y1', y2'⟩, hz1', hz2'⟩ := z'
@@ -141,7 +142,7 @@ theorem injective_theta (k : Fin T.count) :
     have e1 : y1 = y1' := congrArg Prod.fst this
     have e2 := congrArg (fun u : EuclideanHalfSpace 1 => u.val 0) (congrArg Prod.snd this)
     change (halfSpaceOneLift y2).val 0 = (halfSpaceOneLift y2').val 0 at e2
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg h0, DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg h0'] at e2
+    rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg h0, DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg h0'] at e2
     exact Prod.ext e1 e2
   · exfalso
     rw [theta_of_nonneg T k (by exact h0), theta_of_neg T k (by exact not_le.mp h0')] at h
@@ -161,7 +162,7 @@ theorem injective_theta (k : Fin T.count) :
     have e1 : y1 = y1' := congrArg Prod.fst this
     have e2 := congrArg (fun u : EuclideanHalfSpace 1 => u.val 0) (congrArg Prod.snd this)
     change (halfSpaceOneLift (-y2)).val 0 = (halfSpaceOneLift (-y2')).val 0 at e2
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith [not_le.mp h0]), DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith [not_le.mp h0'])] at e2
+    rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith [not_le.mp h0]), DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith [not_le.mp h0'])] at e2
     exact Prod.ext e1 (by linarith)
 
 theorem exists_nhds_disjoint_boundary (k i : Fin T.count) (hik : i ≠ k) (x : Topology.Torus) :
@@ -169,7 +170,7 @@ theorem exists_nhds_disjoint_boundary (k i : Fin T.count) (hik : i ≠ k) (x : T
   classical
   have hsrc : ∀ {t : ℝ}, t < 0 → -1 < t → (halfSpaceOneLift (-t)).val 0 < 1 := by
     intro t ht h1
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith)]; linarith
+    rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith)]; linarith
   let z₀ : thetaDom := ⟨(x, 0), by constructor <;> norm_num⟩
   have hz₀ : signedCollarModel.IsInteriorPoint z₀ := BoundarylessManifold.isInteriorPoint
   have hnhds := image_interior_mem_nhds (N := H.Carrier) signedCollarModel
@@ -192,12 +193,6 @@ theorem exists_nhds_disjoint_boundary (k i : Fin T.count) (hik : i ≠ k) (x : T
       rw [theta_of_neg T k (by exact not_le.mp h0)] at h
       exact inclusion_collar_not_mem_range T k i (hsrc (not_le.mp h0) hz1)
         (lift_height_pos (by linarith [not_le.mp h0])) y1 ⟨q, h⟩
-
-theorem halfZero_of_height_zero' {u : EuclideanHalfSpace 1} (h : u.val 0 = 0) : u = halfZero := by
-  apply Subtype.ext
-  ext j
-  rw [Subsingleton.elim j 0]
-  exact h
 
 theorem inclusion_not_mem_range_of_interior (i : Fin T.count) {c : T.core.Carrier}
     (hc : T.core.model.IsInteriorPoint c) : T.inclusion c ∉ range (T.cuspMap i) := by
@@ -243,7 +238,7 @@ theorem isClosed_range_cuspMap (i : Fin T.count) : IsClosed (range (T.cuspMap i)
         exact hpi ⟨q, rfl⟩
       rcases q.2.2.eq_or_lt with h0 | hpos
       · have hq : q = (q.1, halfZero) :=
-          Prod.ext rfl (DifferentialGeometry.RicciFlow.LongTime.halfZero_of_height_zero' h0.symm)
+          Prod.ext rfl (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation.eq_halfZero_of_coord h0.symm)
         rw [hq]
         exact exists_nhds_disjoint_boundary T k i hki q.1
       · refine ⟨cuspW T k, (isOpen_cuspW T k).mem_nhds ⟨q, hpos, rfl⟩, ?_⟩

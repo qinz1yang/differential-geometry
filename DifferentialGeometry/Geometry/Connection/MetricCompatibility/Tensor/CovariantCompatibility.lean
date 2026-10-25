@@ -139,7 +139,7 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible_zero
         (Tensor0SSpace.toModel (W x))
         (Tensor0SSpace.toModel
           (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v))
-  rw [mvfderiv_mul_apply (I := I) (p := f) (q := h) hW hT v]
+  rw [DifferentialGeometry.Geometry.Connection.mvfderiv_mul_apply (I := I) (p := f) (q := h) hW hT v]
   rw [tensorInnerPointwise_0s_zero_eq_scalarFn_mul (I := I) (M := M) g
     (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v) T x,
     tensorInnerPointwise_0s_zero_eq_scalarFn_mul (I := I) (M := M) g
@@ -514,7 +514,7 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
 
 omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma linearIndependent_of_orthonormal
+lemma linearIndependent_of_orthonormal
     (g : SmoothRiemannianMetric I M) {y : M}
     (frame : Fin (Module.finrank ℝ E) → TangentSpace I y)
     (horth : ∀ a b, g.inner y (frame a) (frame b) = if a = b then 1 else 0) :
@@ -751,11 +751,11 @@ private lemma smoothOrthoFrame_connection_skew
   have hEa : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y
         (smoothOrthoFrame (I := I) g x a y)) x :=
-    (smoothOrthoFrame_smooth (I := I) g x a).contMDiffAt.mdifferentiableAt (by simp)
+    (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x a).contMDiffAt.mdifferentiableAt (by simp)
   have hEb : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y
         (smoothOrthoFrame (I := I) g x b y)) x :=
-    (smoothOrthoFrame_smooth (I := I) g x b).contMDiffAt.mdifferentiableAt (by simp)
+    (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x b).contMDiffAt.mdifferentiableAt (by simp)
   have hconst : (fun y : M => g.inner y
         (smoothOrthoFrame (I := I) g x a y)
         (smoothOrthoFrame (I := I) g x b y)) =ᶠ[nhds x]
@@ -778,7 +778,7 @@ open DifferentialGeometry.Tensor0SNabla in
 private noncomputable def smoothOrthoFrameSection
     (g : SmoothRiemannianMetric I M) (x : M) (a : Fin (Module.finrank ℝ E)) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-  ⟨smoothOrthoFrame (I := I) g x a, smoothOrthoFrame_smooth (I := I) g x a⟩
+  ⟨smoothOrthoFrame (I := I) g x a, DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x a⟩
 
 omit [CompleteSpace E] [BoundarylessManifold I M] in
 @[simp]

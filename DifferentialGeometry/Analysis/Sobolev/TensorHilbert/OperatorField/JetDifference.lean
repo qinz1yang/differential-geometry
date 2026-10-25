@@ -28,7 +28,7 @@ theorem operatorFieldComposition_sub
         ccOperatorFieldComp (I := I) (M := M) g a b c Φ₂ W₂ =
       ccOperatorFieldComp (I := I) (M := M) g a b c (Φ₁ - Φ₂) W₁ +
         ccOperatorFieldComp (I := I) (M := M) g a b c Φ₂ (W₁ - W₂) := by
-  rw [operatorFieldComposition_sub_left, operatorFieldComposition_sub_right]
+  rw [operatorFieldComposition_sub_left, ccOperatorFieldComp_sub_right]
   abel
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in

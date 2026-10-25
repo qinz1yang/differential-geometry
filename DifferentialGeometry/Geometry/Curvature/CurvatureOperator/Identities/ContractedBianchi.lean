@@ -296,49 +296,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma mdiffAt_finsetSum {ι : Type*} (t : Finset ι) (f : ι → M → ℝ) {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ) (f i) x) :
-    MDifferentiableAt I 𝓘(ℝ) (t.sum f) x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      rw [show (∅ : Finset ι).sum f = fun _ : M => (0 : ℝ) by
-        funext y
-        simp]
-      exact mdifferentiableAt_const
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(ℝ) (f i) x := hf i (by simp)
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(ℝ) (f j) x :=
-        fun j hj => hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(ℝ) (t.sum f) x := ih hft
-      simpa [Finset.sum_insert, hit] using hfi.add hsum
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma mvfderiv_finsetSum {ι : Type*} (t : Finset ι) (f : ι → M → ℝ)
-    {x : M} (v : TangentSpace I x)
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ) (f i) x) :
-    mvfderiv (I := I) (t.sum f) x v =
-      t.sum (fun i => mvfderiv (I := I) (f i) x v) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simp
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(ℝ) (f i) x := hf i (by simp)
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(ℝ) (f j) x :=
-        fun j hj => hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(ℝ) (t.sum f) x :=
-        mdiffAt_finsetSum (I := I) t f hft
-      have hstep : mvfderiv (I := I) ((insert i t).sum f) x v =
-          mvfderiv (I := I) (f i) x v + mvfderiv (I := I) (t.sum f) x v := by
-        rw [Finset.sum_insert hit]
-        have hadd := congr($(mvfderiv_add (I := I) (g := f i) (g' := t.sum f)
-          (x := x) hfi hsum) v)
-        simpa [Pi.add_apply] using hadd
-      rw [hstep, ih hft, Finset.sum_insert hit]
-
 omit [SigmaCompactSpace M] in
 theorem orthonormal_frame_correction_sum_eq_zero
     (g : SmoothRiemannianMetric I M)
@@ -481,7 +438,7 @@ theorem nablaRicci_eq_frame_trace_nablaCurvSec
         (Finset.univ : Finset (Fin (Module.finrank ℝ E))).sum
           (fun i => fun b => g.inner b (S i b) (B i b)) from by
       funext b; rw [Finset.sum_apply]]
-    rw [mvfderiv_finsetSum (I := I) _ _ (X x) (fun i _ => hmd i)]
+    rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I) _ _ (X x) (fun i _ => hmd i)]
     refine Finset.sum_congr rfl ?_
     intro i _
     have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply
@@ -668,7 +625,7 @@ theorem nablaScalar_eq_frame_trace_nablaRicci
       (Finset.univ : Finset (Fin (Module.finrank ℝ E))).sum
         (fun i => fun b => ricciTensor (I := I) g b (B i b) (B i b)) from by
     funext b; rw [Finset.sum_apply]]
-  rw [mvfderiv_finsetSum (I := I) _ _ (X x) (fun i _ => hmd i)]
+  rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I) _ _ (X x) (fun i _ => hmd i)]
   have hper : ∀ i, mvfderiv (I := I)
       (fun b => ricciTensor (I := I) g b (B i b) (B i b)) x (X x) =
       nablaRicci (I := I) g X (B i) (B i) x

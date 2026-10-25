@@ -348,7 +348,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T {eps C1' C2' : ℝ} {Cti
       linarith only [hLbig, hρg0, hDd, e1, hMC1, e2]
     have e5 : 0 ≤ L n / 4 + Dd := by linarith only [hL0, hDd]
     have e4 : 0 ≤ (L n / 4 + Dd) / Real.sqrt (R n) := div_nonneg e5 hsR.le
-    have hxG := budget_add hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
+    have hxG := Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
     exact RetainedCoreHistory.windowSeed_pointAnchor hC2 (K n) hfL (haT n)
       (hsT n) (has n) (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) (y n) hRn (hgood n) h1
       h2 hv2 (pa_q_ge hCg0 hRn) hCg0 (pa_CgL hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav
@@ -431,7 +431,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T {eps C1' C2' : ℝ} {Cti
       (hclock n) (haP n) (hpin n) (hOldX n)
       (ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_self_add.trans hdσ)) hLρ hLc hL2 hv1 hv2 hvσ
       hvtK hwinJ h1 h2 w z
-      hwseed2 (riemannianBallOf_mono _ _ hrrx hz) i first hf Btr v' hv' ha hLτ (hT₀n.trans e1)
+      hwseed2 (DifferentialGeometry.riemannianBallOf_mono _ _ hrrx hz) i first hf Btr v' hv' ha hLτ (hT₀n.trans e1)
       ((hT₀X n).trans ha) ((hRa n).trans (mul_le_mul_of_nonneg_left ha hRn.le)) hg hRx
 
 theorem ObservedHistory.hsliceR_lateHI_core_localGT
@@ -801,12 +801,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_localGT
     have h1 : (K n).toHistory.activeStage (aSeed n) ≤ Fin.last (K n).eventCount := Fin.le_last _
     have h2 : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (Tn n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono (hvt.trans (hsT n)))
-    have hs := point_heq_of_eq (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
+    have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
       ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
     have hfn : (K n).toHistory.activeStage v ≤ Fin.last (K n).eventCount := le_of_eq hlastF
     have hjσ : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (σ n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono hvt)
-    have hzj := point_heq_of_eq tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
+    have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
       (hfn.trans le_rfl) hjσ
     refine hmainF (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
       (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
@@ -860,12 +860,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_localGT
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := point_heq_of_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := point_heq_of_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   refine hmain (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
     (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)

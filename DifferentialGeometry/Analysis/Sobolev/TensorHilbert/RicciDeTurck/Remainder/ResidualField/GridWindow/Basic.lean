@@ -1895,7 +1895,7 @@ private theorem exists_riemannianFiberNormSq_iteratedCovGrad_decompositionKernel
       (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P)) l x]
     rw [riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 l
       (ccTensor02Symm (I := I) (M := M) g₀ P) x]
-    have hsymm := DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P (2 + l) x
+    have hsymm := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P (2 + l) x
     have hstep : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (2 + l)) x
         ((iteratedCovGrad (I := I) g₀ 0 2 (2 + l)
           (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x) ≤ b (2 + l) := hsymm

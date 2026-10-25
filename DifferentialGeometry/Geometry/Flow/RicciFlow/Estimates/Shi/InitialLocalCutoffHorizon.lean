@@ -16,31 +16,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private theorem curvature_norm_continuous
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    {T : ℝ} (hT : 0 < T)
-    (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (S.base.metric q.1) x₀ q.2 i j)
-        (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) (k : ℕ) (x : M) :
-    ContinuousOn (fun t => nablaKRm04NormSqIntrinsic S k t x) (Icc 0 T) := by
-  have hn : ContinuousOn
-      (fun q : ℝ × M => nablaKRm04NormSqIntrinsic S k q.1 q.2) (Icc 0 T ×ˢ univ) := by
-    have hh := (covariantRiemannNormSq_contMDiffOn S.base.metric (Icc 0 T)
-      (uniqueDiffOn_Icc hT) hgram k).continuousOn
-    apply hh.congr
-    intro q _
-    dsimp only
-    unfold nablaKRm04NormSqIntrinsic
-    rw [nablaKRm_eq_iterCov]
-    rfl
-  exact ContinuousOn.comp
-    (g := fun q : ℝ × M => nablaKRm04NormSqIntrinsic S k q.1 q.2)
-    (f := fun t : ℝ => (t,x)) hn (continuous_id.prodMk continuous_const).continuousOn
-    (fun _ ht => ⟨ht,mem_univ x⟩)
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem initial_laplacian_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T R : ℝ} (hT : 0 < T) (hR : 0 < R)
@@ -145,7 +120,7 @@ private theorem initial_curvature_derivative_bound_of_unit_curvature_bounded_hor
         ENNReal.ofReal (shiLocalRadius R k.val)} := by
     intro k
     obtain ⟨fc,hone,hsupp⟩ := exists_shiFixedCutoff_ball_error_of_curvature_continuousOn
-      S hS p hθ hslab hreg (curvature_norm_continuous S hθ hgram 1) hball (by norm_num) hsec hu
+      S hS p hθ hslab hreg (continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular S hθ hgram 1) hball (by norm_num) hsec hu
       (shiLocalRadius_pos hR _) (shiLocalRadius_succ_lt hR _) (shiLocalRadius_le hR _)
       hClap hCconn
       (hlap (shiLocalRadius R (k.val+1))

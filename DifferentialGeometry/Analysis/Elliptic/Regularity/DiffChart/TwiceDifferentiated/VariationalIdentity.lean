@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.IntegrationByParts
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.Support
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -684,11 +685,11 @@ theorem twice_differentiated_variational_identity_holds
       (fChartResidual_memW1p (I := I) (M := M) g α hu_h)
   let ψl₂ : EuclN → ℝ := fun y => (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1)
   have hψl₂_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl₂ :=
-    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l₂
+    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth l₂
   have hψl₂_cs : HasCompactSupport ψl₂ :=
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l₂
+    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs l₂
   have hψl₂_support : tsupport ψl₂ ⊆ Ω :=
-    (tsupport_fderiv_apply_single_subset ψ l₂).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_partial_subset ψ l₂).trans hψ_support
   have h_once := differentiated_variational_identity_holds
     (I := I) (M := M) g α hu_h l₁ hψl₂_smooth hψl₂_cs hψl₂_support
   have h_schwarz_A1 : ∀ y : EuclN, ∀ i j : Fin (Module.finrank ℝ E),
@@ -698,27 +699,27 @@ theorem twice_differentiated_variational_identity_holds
     intro y _ j
     change (fderiv ℝ (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single l₂ 1)) y)
         (EuclideanSpace.single j 1) = _
-    exact fderiv_apply_single_swap (ψ := ψ) hψ_smooth y j l₂
+    exact Parabolic.TensorSpectral.partial_swap (ψ := ψ) hψ_smooth y j l₂
   let ψj : Fin (Module.finrank ℝ E) → EuclN → ℝ :=
     fun j y => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
   have hψj_smooth : ∀ j, ContDiff ℝ (⊤ : ℕ∞) (ψj j) := fun j =>
-    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
+    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth j
   have hψj_cs : ∀ j, HasCompactSupport (ψj j) := fun j =>
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs j
   have hψj_support : ∀ j, tsupport (ψj j) ⊆ Ω := fun j =>
-    (tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_partial_subset ψ j).trans hψ_support
   have h_aij_contDiffOn : ∀ i j : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ (⊤ : ℕ∞) (weightedInvGramOnEuclid (I := I) g α i j) Ω :=
     fun i j => weightedInvGramOnEuclid_contDiffOn (I := I) g α i j
   have h_pair_A1 := fun (i j : Fin (Module.finrank ℝ E)) =>
-    per_pair_ibp_chosenSecond (I := I) (M := M) g α hu_h i l₁ l₂
+    cross_derivative_term_ibp_second_order_single (I := I) (M := M) g α hu_h i l₁ l₂
       (h_aij_contDiffOn i j) (hψj_smooth j) (hψj_cs j) (hψj_support j)
   have h_daij_contDiffOn : ∀ i j : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ (⊤ : ℕ∞)
         (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) Ω :=
     fun i j => weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α i j l₂
   have h_pair_A1_inner := fun (i j : Fin (Module.finrank ℝ E)) =>
-    per_pair_ibp_chosenSecond (I := I) (M := M) g α hu_h i l₁ j
+    cross_derivative_term_ibp_second_order_single (I := I) (M := M) g α hu_h i l₁ j
       (h_daij_contDiffOn i j) hψ_smooth hψ_cs hψ_support
   have h_density_contDiffOn : ContDiffOn ℝ (⊤ : ℕ∞)
       (densityOnEuclid (I := I) g α) Ω :=
@@ -959,7 +960,7 @@ theorem twice_differentiated_variational_identity_holds
         ((volume : Measure EuclN).restrict Ω) := fun i j => by
     have hh₁_cont : Continuous (ψj j) := (hψj_smooth j).continuous
     have hh₁_support : tsupport (ψj j) ⊆ K :=
-      tsupport_fderiv_apply_single_subset ψ j
+      Parabolic.TensorSpectral.tsupport_partial_subset ψ j
     exact integrable_triple (h_aij_cont_on i j) (h_chosenThird_int i l₁ l₂)
       hh₁_cont hh₁_support
   have h_sum_distrib_LHS_A1 :
@@ -1188,7 +1189,7 @@ theorem twice_differentiated_variational_identity_holds
   have h_γ_sub2_IBP : ∀ i j : Fin (Module.finrank ℝ E),
       γ_sub2 i j = -(C3 i j + C4 i j) := by
     intro i j
-    exact per_pair_ibp_chosenSecond (I := I) (M := M) g α hu_h i l₂ j
+    exact cross_derivative_term_ibp_second_order_single (I := I) (M := M) g α hu_h i l₂ j
       (h_daij_l₁_contDiffOn i j) hψ_smooth hψ_cs hψ_support
   have h_sumγ_sub1 :
       ∑ i : Fin (Module.finrank ℝ E),

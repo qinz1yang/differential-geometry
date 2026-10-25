@@ -357,25 +357,6 @@ theorem IsPLHomeomorphOn.exists_piecewiseAffineOn_inward_leftInvOn_taper_dist_lt
     · rw [hfR hx]
       simpa using hε
 
-theorem IsPLHomeomorphOn.exists_piecewiseAffineOn_inward_leftInvOn_of_disjoint
-    (hρ : IsPLHomeomorphOn ρ (B ×ˢ Icc (0 : ℝ) 1) W) (hW : IsPolyhedron W) (hR : IsPolyhedron R)
-    (hBR : Disjoint B R) (hBc : IsCompact B) (hbottom : ∀ x ∈ B, ρ (x, 0) = x) {Z : Type*}
-    [MetricSpace Z] {h : E → Z} (hh : ContinuousOn h W) {ε : ℝ} (hε : 0 < ε) :
-    ∃ f f' : E → E, IsPiecewiseAffineOn f (W ∪ R) ∧ InjOn f (W ∪ R) ∧
-      MapsTo f (W ∪ R) (W ∪ R) ∧ (∀ x ∈ W ∪ R, f x ∉ B) ∧
-      IsPiecewiseAffineOn f' (W ∪ R) ∧ MapsTo f' (W ∪ R) (W ∪ R) ∧
-      LeftInvOn f' f (W ∪ R) ∧ ∀ x ∈ W ∪ R, dist (h (f x)) (h x) < ε := by
-  obtain ⟨a, ha, haone, hheight⟩ := hρ.exists_pos_forall_le_of_disjoint hW hR hBR hbottom
-  have hgpl : IsPiecewiseAffineOn (fun _ : E => (1 : ℝ)) univ :=
-    isPiecewiseAffineOn_of_affine (AffineMap.const ℝ E (1 : ℝ)) isOpen_univ
-  have hseam : ∀ y ∈ B, ∀ t ∈ Icc (0 : ℝ) 1, ρ (y, t) ∈ R → (1 : ℝ) = 0 ∨ a ≤ t :=
-    fun y hy t ht hmem => Or.inr (hheight y hy t ht hmem)
-  obtain ⟨f, f', hfpl, hfinj, hfmap, hfB, -, -, hf'pl, hf'map, -, hinv, hdist⟩ :=
-    hρ.exists_piecewiseAffineOn_inward_leftInvOn_taper_dist_lt hW hR hBc hbottom hgpl
-      (fun _ => zero_le_one) ha haone hseam hh hε
-  refine ⟨f, f', hfpl, hfinj, hfmap, fun x hx hmem => ?_, hf'pl, hf'map, hinv, hdist⟩
-  exact one_ne_zero (hfB x hx hmem).2
-
 end Taper
 
 end DifferentialGeometry.Topology.PiecewiseLinear

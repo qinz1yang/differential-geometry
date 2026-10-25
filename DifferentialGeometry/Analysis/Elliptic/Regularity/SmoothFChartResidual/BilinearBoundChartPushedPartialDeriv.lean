@@ -107,20 +107,6 @@ private lemma chartPushedRaw_eq_zero_off_euclSupport {α : M} {u : M → ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma chartPushedRaw_smooth_hasCompactSupport_local
-    {α : M} {u : M → ℝ} (hu_support : tsupport u ⊆ (chartAt H α).source) :
-    HasCompactSupport (chartPushedRaw (I := I) (M := M) α u) := by
-  classical
-  apply HasCompactSupport.of_support_subset_isCompact
-    (euclSupport_isCompact (I := I) (M := M) (α := α) (u := u) hu_support)
-  intro y hy_support
-  by_contra hy_off
-  exact hy_support
-    (chartPushedRaw_eq_zero_off_euclSupport (I := I) (M := M)
-      (α := α) (u := u) hy_off)
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
 lemma tsupport_chartPushedRaw_subset_chartTargetEuclid
     {α : M} {u : M → ℝ} (hu_support : tsupport u ⊆ (chartAt H α).source) :
     tsupport (chartPushedRaw (I := I) (M := M) α u) ⊆
@@ -282,8 +268,8 @@ lemma partialDerivOnEuclid_ae_eq_chosenWeakPartial
       (α := α) (u := u) hu_smooth hu_support
   have hΛ_smoothTop : ContDiff ℝ (⊤ : ℕ∞) Λ := hΛ_smooth
   have hΛ_compact : HasCompactSupport Λ :=
-    chartPushedRaw_smooth_hasCompactSupport_local (I := I) (M := M)
-      (α := α) (u := u) hu_support
+    DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M)
+      (α := α) (f := u) hu_support
   have hΛ_tsupp_in_Ω : tsupport Λ ⊆ Ω :=
     tsupport_chartPushedRaw_subset_chartTargetEuclid (I := I) (M := M)
       (α := α) (u := u) hu_support

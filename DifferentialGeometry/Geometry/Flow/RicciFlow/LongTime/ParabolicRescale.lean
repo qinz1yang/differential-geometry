@@ -124,7 +124,7 @@ theorem kappaSeedWindowFwd_rescale {nr : ℝ → ℝ} {A κ T : ℝ}
           ((K.rescale c hc).toHistory.activeStage_mono hav')
           ((K.rescale c hc).toHistory.activeStage_mono hvt')) := by
       rw [K.traceOfRescaleAt_point hc hat seedTrace' _ _ _ h1' h2']
-      exact point_heq seedTrace' (K.activeStage_rescaleTime hc v).symm _ _ _ _
+      exact DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace' (K.activeStage_rescaleTime hc v).symm _ _ _ _
     exact eq_of_heq (hh.symm.trans (K.heq_castRescale hc v _).symm)
   rw [hpt] at hx'
   have hx0 : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage v) v)

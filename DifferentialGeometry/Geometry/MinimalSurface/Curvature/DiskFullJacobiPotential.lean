@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
+import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
 
 set_option autoImplicit false
 noncomputable section
@@ -8,9 +9,6 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curv
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
-
-private theorem fullJacobi_eq_zero_of_eq_neg (a : ℝ) (h : a = -a) : a = 0 := by
-  linarith only [h]
 
 private theorem fullJacobi_scalar_identity (a b r s : ℝ)
     (h : r + s = (b + s) / 2 - a / 2) :
@@ -142,7 +140,7 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
       have h := congrArg (fun v : E => B v n) hs
       change B (R n n n) n = B (-(R n n n)) n at h
       simp only [map_neg, _root_.neg_apply] at h
-      exact fullJacobi_eq_zero_of_eq_neg _ h
+      exact real_eq_zero_of_eq_neg_self _ h
     have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n :=
       (riemannOp_inner_pair_symm g (U q) (ν q) (P i) (P i) (ν q)).symm
     have hnormalRic : Ric n n = ∑ i : Fin 2, B (R n (P i) (P i)) n := by

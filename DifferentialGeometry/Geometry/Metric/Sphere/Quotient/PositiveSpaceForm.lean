@@ -188,7 +188,7 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
         ((Riemannian.Topology.UniversalCover.proj_contMDiff
           (I := 𝓡 n) (M := S.Q)).mdifferentiableAt (by simp))
         (d.contMDiff.mdifferentiableAt (by simp)),
-      (Riemannian.Topology.UniversalCover.hasMFDerivAt_proj
+      (Riemannian.Topology.UniversalCover.proj_deriv_id
         (I := 𝓡 n) (M := S.Q) (d x)).mfderiv]
     rfl
   have hcoverDeriv (u : TangentSpace (𝓡 n) x) :

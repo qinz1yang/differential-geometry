@@ -56,7 +56,7 @@ def insertionInner (A : ℝ) : Opens E3 :=
 def insertionBall (B : ℝ) : Opens E3 :=
   ⟨{x | ‖x‖ < transitionEnd + B}, isOpen_lt continuous_norm continuous_const⟩
 
-private theorem insertionCylinder_le_original {A B : ℝ} (hAB : 2 * A < B) :
+theorem insertionCylinder_le_original {A B : ℝ} (hAB : 2 * A < B) :
     insertionCylinder A B ≤ DifferentialGeometry.Geometry.Neck.openCylinder B := by
   intro q hq
   change -2 * A < q.2 ∧ q.2 < B at hq

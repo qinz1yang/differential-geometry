@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.FiniteOrderPairing
 import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivativeWithin
-import DifferentialGeometry.Bundle.Section.Evaluation
+import DifferentialGeometry.Geometry.Bundle.Section.Evaluation
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply)
 open DifferentialGeometry.Analysis.Integration DifferentialGeometry.Analysis.Sobolev.CSupTensor
@@ -155,107 +155,6 @@ private theorem vec_iteratedPartialSnd_set_contMDiffOn_Icc_finiteOrder
   exact ContMDiffOn.iterated_time_derivWithin (I := I) (F := V)
     (f := Vf) (U := U) (T := T) (N := N) (j := j) hVf
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-private theorem contMDiff_constOfIsEmpty_tensor0S_section_local :
-    ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 0 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 0 ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 0 I z) p.1
-        (Tensor0SBundle.Tensor0SSpace.ofModel
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))) := by
-  intro p₀
-  rw [Bundle.contMDiffAt_totalSpace
-    (F := Tensor0SBundle.Tensor0SModel 0 ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace 0 I z)
-    (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))]
-  refine ⟨contMDiffAt_fst, ?_⟩
-  have hconst : ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 0 ℝ E) ∞
-      (fun _ : M × ℝ =>
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ) :
-          Tensor0SBundle.Tensor0SModel 0 ℝ E)) p₀ :=
-    contMDiffAt_const
-  refine hconst.congr_of_eventuallyEq ?_
-  filter_upwards with p
-  rw [trivializationAt_tensor0SBundle_zero_fibre (I := I) (M := M)
-    (fun _ : M => Tensor0SBundle.Tensor0SSpace.ofModel
-      (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ))) p₀.1 p.1]
-  apply ContinuousMultilinearMap.ext
-  intro v
-  rw [ContinuousMultilinearMap.constOfIsEmpty_apply,
-    ContinuousMultilinearMap.constOfIsEmpty_apply]
-  rw [show ((Tensor0SBundle.Tensor0SSpace.ofModel
-      (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) :
-        Tensor0SBundle.Tensor0SSpace 0 I p.1) 0) =
-        Tensor0SBundle.Tensor0SSpace.toModel
-          (Tensor0SBundle.Tensor0SSpace.ofModel
-            (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) :
-              Tensor0SBundle.Tensor0SSpace 0 I p.1) 0 from rfl,
-    Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
-    ContinuousMultilinearMap.constOfIsEmpty_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-private theorem contMDiffWithinAt_curriedSection_prod_ofOrder_local {N : WithTop ℕ∞} {n : ℕ}
-    {s : Set (M × ℝ)} {p₀ : M × ℝ}
-    (T : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace (n + 1) I p.1)
-    (hT : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)) N
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)
-        (E := fun x : M => Tensor0SBundle.Tensor0SSpace (n + 1) I x) p.1 (T p)) s p₀) :
-    ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E)) N
-      (fun p : M × ℝ => TotalSpace.mk' (E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E)
-        (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SBundle.Tensor0SSpace n I y) p.1
-        (tensor0SCurry (I := I) (M := M) n p.1 (T p))) s p₀ := by
-  let _ : TopologicalSpace (TotalSpace (Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)
-      (fun y : M => Tensor0SBundle.Tensor0SSpace (n + 1) I y)) :=
-    tensor0SBundleTopology (n + 1)
-  rw [Bundle.contMDiffWithinAt_totalSpace
-    (F := E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E)
-    (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SBundle.Tensor0SSpace n I y)
-    (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  have hT_at := (Bundle.contMDiffWithinAt_totalSpace
-    (F := Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)
-    (E := fun y : M => Tensor0SBundle.Tensor0SSpace (n + 1) I y)
-    (IB := I) (IM := I.prod 𝓘(ℝ, ℝ))).mp hT |>.2
-  have hcurry :
-      ContMDiff 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)
-        𝓘(ℝ, E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E) N
-        (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) => E) ℝ) :=
-    ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) => E) ℝ
-      ).toContinuousLinearEquiv.toContinuousLinearMap).contMDiff
-  have hcomp := hcurry.contMDiffAt.comp_contMDiffWithinAt p₀ hT_at
-  refine hcomp.congr_of_eventuallyEq ?_ ?_
-  · have hbase : {p : M × ℝ | p.1 ∈ (trivializationAt (Tensor0SBundle.Tensor0SModel n ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace n I y) p₀.1).baseSet} ∈ nhdsWithin p₀ s := by
-      apply nhdsWithin_le_nhds
-      apply (continuous_fst.continuousAt).preimage_mem_nhds
-      exact (trivializationAt (Tensor0SBundle.Tensor0SModel n ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace n I y) p₀.1).open_baseSet.mem_nhds
-        (mem_baseSet_trivializationAt _ _ _)
-    filter_upwards [hbase] with p hb
-    have hpt := trivializationAt_homBundle_curriedSection_eq (I := I) (M := M)
-      (fun _ : M => T p) p₀.1 p.1 hb
-    change (trivializationAt (E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E)
-        (fun y : M => TangentSpace I y →L[ℝ] Tensor0SBundle.Tensor0SSpace n I y) p₀.1
-        ⟨p.1, tensor0SCurry (I := I) (M := M) n p.1 (T p)⟩).2 =
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) => E) ℝ)
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace (n + 1) I y) p₀.1 ⟨p.1, T p⟩).2)
-    exact hpt
-  · have hpt := trivializationAt_homBundle_curriedSection_eq (I := I) (M := M)
-      (fun _ : M => T p₀) p₀.1 p₀.1 (mem_baseSet_trivializationAt _ _ _)
-    change (trivializationAt (E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E)
-        (fun y : M => TangentSpace I y →L[ℝ] Tensor0SBundle.Tensor0SSpace n I y) p₀.1
-        ⟨p₀.1, tensor0SCurry (I := I) (M := M) n p₀.1 (T p₀)⟩).2 =
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) => E) ℝ)
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel (n + 1) ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace (n + 1) I y) p₀.1 ⟨p₀.1, T p₀⟩).2)
-    exact hpt
-
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -313,7 +212,7 @@ private theorem contMDiffWithinAt_section_apply_prod_ofOrder_local {N : WithTop 
       rw [huniq]
       rfl
   | n + 1, s, p₀, T, hT, v, hv => by
-    have hCurry := contMDiffWithinAt_curriedSection_prod_ofOrder_local (I := I) (M := M) T hT
+    have hCurry := contMDiffWithinAt_curriedSection_prod_ofOrder (I := I) (M := M) T hT
     have hApplied : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
         (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel n ℝ E)) N
         (fun p : M × ℝ =>
@@ -350,170 +249,6 @@ private theorem contMDiffWithinAt_section_apply_prod_ofOrder_local {N : WithTop 
       refine Fin.cases ?_ ?_ j
       · simp [Fin.cons_zero]
       · intro k; simp [Fin.cons_succ]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-private theorem chartTensorInnerPointwise_0s_jointContMDiffOn_args_ofOrder_local
-    {N : WithTop ℕ∞} (hN : N ≤ (∞ : WithTop ℕ∞))
-    (g : SmoothRiemannianMetric I M) (α : M) {T : ℝ} :
-    ∀ (n : ℕ)
-    (TT SS : M × ℝ → ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ)
-    (_hT : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
-        (fun p : M × ℝ => (TT p) (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
-        ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T))
-    (_hS : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
-        (fun p : M × ℝ => (SS p) (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
-        ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T)),
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
-        (fun p : M × ℝ =>
-          chartTensorInnerPointwise0s (I := I) (M := M) n g α p.1 (TT p) (SS p))
-        ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
-  intro n
-  induction n with
-  | zero =>
-      intro TT SS hT hS
-      have heq : (fun p : M × ℝ =>
-          chartTensorInnerPointwise0s (I := I) (M := M) 0 g α p.1 (TT p) (SS p)) =
-          fun p : M × ℝ =>
-            ((TT p) (fun i => Fin.elim0 i)) * ((SS p) (fun i => Fin.elim0 i)) := by
-        funext p
-        rw [chartTensorInnerPointwise_0s_zero]
-      rw [heq]
-      have hT0 := hT (fun i : Fin 0 => Fin.elim0 i)
-      have hS0 := hS (fun i : Fin 0 => Fin.elim0 i)
-      have hempty :
-          (fun k : Fin 0 => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((fun i : Fin 0 => Fin.elim0 i) k))
-            = (fun i : Fin 0 => (Fin.elim0 i : E)) := by
-        funext i; exact Fin.elim0 i
-      have hT_smooth :
-          ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
-            (fun p : M × ℝ => (TT p) (fun i => Fin.elim0 i))
-            ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
-        have : (fun p : M × ℝ => (TT p) (fun i : Fin 0 => Fin.elim0 i)) =
-            (fun p : M × ℝ => (TT p)
-              (fun k : Fin 0 => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((fun i : Fin 0 => Fin.elim0 i) k))) := by
-          funext p; congr 1; rw [hempty]
-        rw [this]; exact hT0
-      have hS_smooth :
-          ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
-            (fun p : M × ℝ => (SS p) (fun i => Fin.elim0 i))
-            ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
-        have : (fun p : M × ℝ => (SS p) (fun i : Fin 0 => Fin.elim0 i)) =
-            (fun p : M × ℝ => (SS p)
-              (fun k : Fin 0 => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((fun i : Fin 0 => Fin.elim0 i) k))) := by
-          funext p; congr 1; rw [hempty]
-        rw [this]; exact hS0
-      exact hT_smooth.mul hS_smooth
-  | succ n ih =>
-      intro TT SS hT hS
-      have heq : (fun p : M × ℝ =>
-          chartTensorInnerPointwise0s (I := I) (M := M) (n + 1) g α p.1 (TT p) (SS p)) =
-          fun p : M × ℝ =>
-            ∑ i : Fin (Module.finrank ℝ E),
-              ∑ j : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p.1)⁻¹ i j *
-                  chartTensorInnerPointwise0s (I := I) (M := M) n g α p.1
-                    ((TT p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                    ((SS p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := by
-        funext p
-        rw [chartTensorInnerPointwise_0s_succ]
-      rw [heq]
-      refine contMDiffOn_finsetSum (fun i _ => ?_)
-      refine contMDiffOn_finsetSum (fun j _ => ?_)
-      refine ContMDiffOn.mul ?_ ?_
-      · have hinv := chartGramMatrix_inv_entry_contMDiffOn (I := I) g α i j
-        have hbase_eq : (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
-          trivializationAt_baseSet_eq_chartAt_source (I := I) α
-        rw [hbase_eq] at hinv
-        exact (hinv.of_le hN).comp contMDiffOn_fst (fun p hp => hp.1)
-      · refine ih
-            (fun p : M × ℝ => (TT p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (fun p : M × ℝ => (SS p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
-            ?_ ?_
-        · intro ψ
-          set ψ' : Fin (n + 1) → Fin (Module.finrank ℝ E) :=
-            Fin.cons (α := fun _ => Fin (Module.finrank ℝ E)) i ψ with hψ'
-          have heq' :
-              (fun p : M × ℝ => ((TT p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                  (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)))
-                = fun p : M × ℝ =>
-                    (TT p) (fun k : Fin (n + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ' k)) := by
-            funext p
-            rw [ContinuousMultilinearMap.curryLeft_apply]
-            congr 1
-            funext k
-            refine Fin.cases ?_ ?_ k
-            · simp [hψ']
-            · intro k'; simp [hψ']
-          rw [heq']
-          exact hT ψ'
-        · intro ψ
-          set ψ' : Fin (n + 1) → Fin (Module.finrank ℝ E) :=
-            Fin.cons (α := fun _ => Fin (Module.finrank ℝ E)) j ψ with hψ'
-          have heq' :
-              (fun p : M × ℝ => ((SS p).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
-                  (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)))
-                = fun p : M × ℝ =>
-                    (SS p) (fun k : Fin (n + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ' k)) := by
-            funext p
-            rw [ContinuousMultilinearMap.curryLeft_apply]
-            congr 1
-            funext k
-            refine Fin.cases ?_ ?_ k
-            · simp [hψ']
-            · intro k'; simp [hψ']
-          rw [heq']
-          exact hS ψ'
-
-set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private theorem loweredCompose_zero_basis_eval_jointContMDiffOn_ofOrder_local
-    {N : WithTop ℕ∞} (hN : N ≤ (∞ : WithTop ℕ∞))
-    (g : SmoothRiemannianMetric I M) (α : M) {T : ℝ}
-    (Tval : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace 2 I p.1)
-    (arm : M × ℝ → Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-    (harm : ∀ p : M × ℝ,
-      arm p (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) =
-        Tensor0SBundle.Tensor0SSpace.toModel (Tval p))
-    (hTval : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) N
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1 (Tval p))
-      ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T))
-    (φ : Fin (0 + 2) → Fin (Module.finrank ℝ E)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) N
-      (fun p : M × ℝ =>
-        (loweredCompose (I := I) (M := M) g 0 2 α p.1 (arm p))
-          (fun k : Fin (0 + 2) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
-      ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
-  have heval : ∀ p : M × ℝ,
-      (loweredCompose (I := I) (M := M) g 0 2 α p.1 (arm p))
-          (fun k : Fin (0 + 2) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) =
-        Tensor0SBundle.Tensor0SSpace.eval (Tval p)
-          (fun j : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
-            (φ (Fin.natAdd 0 j)) p.1) := by
-    intro p
-    rw [loweredCompose_apply, lowerAllUpperIndices_apply, separableFormAt_zero, harm p]
-    congr 1
-  refine ContMDiffOn.congr ?_ (fun p _ => heval p)
-  have hv : ∀ j : Fin 2, ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (φ (Fin.natAdd 0 j)) p.1))
-      ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
-    intro j
-    have h := DifferentialGeometry.Geometry.Operator.chartBasisVec_jointContMDiffOn
-      (I := I) α (φ (Fin.natAdd 0 j))
-    exact h.mono (Set.prod_mono (subset_refl _) (Set.subset_univ _))
-  intro p hp
-  exact contMDiffWithinAt_section_apply_prod_ofOrder_local 2
-    (s := (chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T)
-    (p₀ := p) Tval (hTval p hp)
-    (fun j p => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (φ (Fin.natAdd 0 j)) p.1)
-    (fun j => (hv j p hp).of_le hN)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

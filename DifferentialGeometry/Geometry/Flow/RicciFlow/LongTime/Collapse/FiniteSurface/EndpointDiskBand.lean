@@ -74,7 +74,7 @@ theorem finiteSurface_endpoint_closedBall_disk (o : ManifoldOrientation (𝓡 2)
   · obtain ⟨φ⟩ := hP
     exact exists_disk_of_homeomorph_recognition φ
       (fun D' hD' hint' c' hc' hinj' hfr'' =>
-        exists_disk_of_jordan_frontier_plane hD' hint' hc' hinj' hfr'') hD hint hc hinj hfr'
+        exists_disk_of_jordan_frontier_plane_core hD' hint' hc' hinj' hfr'') hD hint hc hinj hfr'
   · obtain ⟨φ⟩ := hC
     exact exists_disk_of_homeomorph_recognition
       (φ.trans ((AddCircle.homeomorphCircle one_ne_zero).prodCongr (Homeomorph.refl ℝ)))

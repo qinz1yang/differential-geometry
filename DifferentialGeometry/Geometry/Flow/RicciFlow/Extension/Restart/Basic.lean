@@ -324,26 +324,6 @@ theorem extend_construction_of_restart
         rw [hext_eq_r s (le_of_lt hs)]
       · rw [hext_t]
 
-private theorem expBounds_of_logDiff {fa fb R : ℝ}
-    (hfa : 0 < fa) (hfb : 0 < fb) (hlog : |Real.log fb - Real.log fa| ≤ R) :
-    Real.exp (-R) * fa ≤ fb ∧ fb ≤ Real.exp R * fa := by
-  have hlow : -R ≤ Real.log fb - Real.log fa := (abs_le.mp hlog).1
-  have hhigh : Real.log fb - Real.log fa ≤ R := (abs_le.mp hlog).2
-  refine ⟨?_, ?_⟩
-  · have hlog_ratio : -R ≤ Real.log (fb / fa) := by
-      rw [Real.log_div hfb.ne' hfa.ne']; exact hlow
-    have hratio_lower : Real.exp (-R) ≤ fb / fa :=
-      (Real.le_log_iff_exp_le (div_pos hfb hfa)).mp hlog_ratio
-    calc Real.exp (-R) * fa ≤ (fb / fa) * fa :=
-          mul_le_mul_of_nonneg_right hratio_lower hfa.le
-      _ = fb := by field_simp
-  · have hlog_ratio : Real.log (fb / fa) ≤ R := by
-      rw [Real.log_div hfb.ne' hfa.ne']; exact hhigh
-    have hratio_upper : fb / fa ≤ Real.exp R :=
-      (Real.log_le_iff_le_exp (div_pos hfb hfa)).mp hlog_ratio
-    calc fb = (fb / fa) * fa := by field_simp
-      _ ≤ Real.exp R * fa := mul_le_mul_of_nonneg_right hratio_upper hfa.le
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricEquiv_of_ricBound
     (g_fam : ℝ → SmoothRiemannianMetric I M) {α omega : ℝ} (hαω : α < omega)
@@ -398,7 +378,7 @@ theorem metricEquiv_of_ricBound
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (show (0 : ℝ) ≤ s - α by linarith)]
       at hmvt
     exact hmvt
-  obtain ⟨hlo, hhi⟩ := expBounds_of_logDiff (hpos α) (hpos s) hlogdiff
+  obtain ⟨hlo, hhi⟩ := exp_bounds_of_abs_log_sub_le (hpos α) (hpos s) hlogdiff
   have hfα_nn : 0 ≤ (g_fam α).inner x v v := (hpos α).le
   have hle_exp : 2 * K * (s - α) ≤ 2 * K * (omega - α) :=
     mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg (by norm_num) hK)

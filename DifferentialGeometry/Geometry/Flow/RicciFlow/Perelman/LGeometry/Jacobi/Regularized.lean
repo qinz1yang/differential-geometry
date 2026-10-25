@@ -308,7 +308,7 @@ private theorem lRegularized_ricci_deriv
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem lRegularized_test_field
+theorem lRegularized_test_field
     (beta : Real → M) (s : Real) (hbeta : ContinuousAt beta s)
     (W0 : TangentSpace I (beta s)) :
     ∃ W : (u : Real) → TangentSpace I (beta u),

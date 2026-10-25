@@ -23,24 +23,6 @@ namespace DifferentialGeometry.Geometry.Topology
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private theorem nonpos_of_monotone_of_energy_decay
-    (B N : ℝ → ℝ → ℝ) (G : ℝ → ℝ) (s R : ℝ) (hsR : s < R)
-    (hB : ContinuousAt (B R) s) (hG : ContinuousAt G s)
-    (hmono : ∀ t S, t < R → R ≤ S → B R t ≤ B S t)
-    (hbound : ∀ t S, t < S → 0 ≤ N S t ∧ |B S t| ≤ Real.sqrt (N S t) * G t)
-    (hN : ∀ S, ContinuousOn (N S) (Iio S))
-    (henergy : ∀ a b, a ≤ b → Tendsto (fun S => ∫ t in a..b, N S t) atTop (𝓝 0)) :
-    B R s ≤ 0 :=
-  DifferentialGeometry.Analysis.nonpos_of_monotone_of_energy_decay
-    B N G s R hsR hB hG hmono hbound hN henergy
-
-private theorem bilin_eq_zero_of_nonpos_of_trace_zero
-    {V : Type*} [AddCommGroup V] [Module ℝ V] {ι : Type*} [Fintype ι]
-    (b : Module.Basis ι ℝ V) (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
-    (hs : ∀ v w, B v w = B w v) (hn : ∀ v, B v v ≤ 0)
-    (ht : ∑ i, B (b i) (b i) = 0) : B = 0 :=
-  _root_.bilin_eq_zero_of_nonpos_of_trace_zero b B hs hn ht
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -124,7 +106,7 @@ theorem lineDistanceSupport_hessian_nonpos
   let N := fun S t => chartHessFrobeniusSq (I := I) g (lineDistanceSupport eta S) (eta t)
   let G := fun t => g.inner (eta t) (X (eta t)) (X (eta t))
   have hdiag : B R s ≤ 0 := by
-    apply nonpos_of_monotone_of_energy_decay B N G s R hsR
+    apply Analysis.nonpos_of_monotone_of_energy_decay B N G s R hsR
     · obtain ⟨U, hU, hx, hf⟩ := exists_open_smooth_lineDistanceSupport (I := I)
         g hEnorm p u hu hiso s R hsR
       exact (hessian_diagonal_continuous_at_on g hU hf X hx).comp hiso.continuous.continuousAt

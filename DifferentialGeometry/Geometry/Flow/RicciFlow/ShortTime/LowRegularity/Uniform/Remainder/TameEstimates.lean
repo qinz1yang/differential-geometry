@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.DenseNonlinearity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.FirstOrderBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.Affine
 
 noncomputable section
 
@@ -33,14 +34,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private theorem smoothHs_eq_ccHs'
-    (g : SmoothRiemannianMetric I M) (sigma : ℝ)
-    (T : SmoothCcTensor g 0 2) :
-    smoothCcToTensorHs (I := I) (M := M) g sigma T =
-      ccTensorToHs (I := I) (M := M) g 2 sigma T := by
-  ext i
-  rw [smoothCcToTensorHs_coeff, ccTensorToHs_coeff]
 
 theorem smoothN_h1_uniform
     (hDim : Module.finrank ℝ E = 3)
@@ -89,13 +82,13 @@ theorem smoothN_h1_uniform
   intro g hEq hjet T T' hTsymm hT'symm hδ hδ' R hR hRρ hT2 hT2'
   have hT2c :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R := by
-    rw [← smoothHs_eq_ccHs']
+    rw [← smoothCcToTensorHs_eq_ccToHs]
     convert hT2 using 1
     rw [Nat.cast_one]
     rw [show (1 : ℝ) + 1 = 2 by norm_num]
   have hT2c' :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R := by
-    rw [← smoothHs_eq_ccHs']
+    rw [← smoothCcToTensorHs_eq_ccToHs]
     convert hT2' using 1
     rw [Nat.cast_one]
     rw [show (1 : ℝ) + 1 = 2 by norm_num]
@@ -105,7 +98,7 @@ theorem smoothN_h1_uniform
     (I := I) (M := M) g gBase 1 T T' hδ₀_lt hδ hδ₀_lt hδ']
   rw [deTurckSmoothRemainderDiff_eq_termDiff_sub_connLapDiff
     (I := I) g gBase T T' hδ₀_lt hδ hδ₀_lt hδ']
-  simp only [smoothHs_eq_ccHs']
+  simp only [smoothCcToTensorHs_eq_ccToHs]
   convert hraw using 1
   rw [Nat.cast_one]
   rw [show (1 : ℝ) + 1 = 2 by norm_num,

@@ -197,18 +197,6 @@ theorem cuspCoresDataLevel {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
   C.cuspCoresDataLevel_of_same_product hrd hrd4 hrdc hprem hθ
     (C.labelled_product_embedding_level_on_chain hrd hrd4 hrdc hprem hθ)
 
-theorem product_embedding_frozen {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
-    (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
-    (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) :
-    ∀ i : Fin S.packet.cusp.count, ∃ Φ : Torus × Icc (0 : ℝ) 1 → W.Carrier,
-      IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ ∧
-        range Φ = C.toChain.cuspCore i ∧
-        (range fun t => Φ (t, iccEnd false)) = S.packet.cusp.component i ∧
-        (range fun t => Φ (t, iccEnd true)) = C.toChain.cuspFront i :=
-  C.product_embedding_of_same_product hrd hrd4 hrdc hprem hθ
-    (C.labelled_product_embedding_on_chain hrd hrd4 hrdc hprem hθ)
-
 end BoundaryGaf02ChainE
 
 end DifferentialGeometry.Geometry.Collapse

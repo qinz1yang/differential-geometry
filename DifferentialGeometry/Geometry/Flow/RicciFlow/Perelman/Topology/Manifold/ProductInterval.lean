@@ -71,7 +71,6 @@ private theorem isClosed_prismModel (n : ℕ) : IsClosed (prismModel n) := by
   rw [heq]
   exact (((isClosed_iInter h1).inter h2).inter h3).inter h4
 
-
 private theorem prismModel_interior_nonempty (n : ℕ) :
     (interior (prismModel n)).Nonempty := by
   let y0 : Fin (n + 1) → ℝ :=
@@ -167,8 +166,6 @@ private theorem isHPolytope_prismModel (n : ℕ) : IsHPolytope (prismModel n) :=
     · simpa using h.2 1
     · simpa using h.2 2
 
-
-
 private def dropLastLinear (n : ℕ) : (Fin (n + 1) → ℝ) →ₗ[ℝ] (Fin n → ℝ) where
   toFun v i := v (Fin.castSucc i)
   map_add' v w := by
@@ -241,7 +238,6 @@ private theorem isPLHomeomorphOn_dropLast_stdSimplex (n : ℕ) :
 
 private theorem isPLBall_simplexWithOrigin (n : ℕ) : IsPLBall n (simplexWithOrigin n) :=
   (isPLBall_stdSimplex n).of_isPLHomeomorphOn (isPLHomeomorphOn_dropLast_stdSimplex n)
-
 
 private theorem isPLBall_stdSimplex_prod_unitIcc (n : ℕ) :
     IsPLBall (n + 1)
@@ -381,8 +377,6 @@ private theorem isPLBall_prod_Icc {E : Type*} [NormedAddCommGroup E] [NormedSpac
     (IsPLBall.isPolyhedron hP).isPLHomeomorphOn_id.prodMap (isPLHomeomorphOn_Icc_map hab)
   exact h01.of_isPLHomeomorphOn hmap.symm
 
-
-
 private noncomputable def bc {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (n : ℕ) (K : Geometry.SimplicialComplex ℝ E) : Set E :=
   (@boundaryComplex E _ _ (Classical.decEq E) n K).space
@@ -435,7 +429,6 @@ private theorem boundaryComplex_space_prism_succ {E : Type*} [NormedAddCommGroup
   rw [hAeq, hboundary, image_union, prodMap_image_prod, prodMap_image_prod, image_id, image_id,
     hf.image_eq, hKbd]
 
-
 theorem isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc_succ {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (n : ℕ)
     {L : Geometry.SimplicialComplex ℝ E} [Finite L.faces]
@@ -453,13 +446,6 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc_succ {E : Type*
     prod_mono (hDL.trans inter_subset_left) subset_rfl, ?_⟩
   rw [show p = (p.1, p.2) from rfl, nhdsWithin_prod_eq]
   exact Filter.prod_mem_prod hDnhds self_mem_nhdsWithin
-
-
-private theorem isPLBall_singleton {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] (p : E) : IsPLBall 0 ({p} : Set E) := by
-  simpa only [Finset.coe_singleton, convexHull_singleton] using
-    isPLBall_convexHull_of_affineIndependent ({p} : Finset E)
-      (affineIndependent_of_subsingleton ℝ _) (by simp : ({p} : Finset E).card = 0 + 1)
 
 theorem isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc_zero {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -482,7 +468,7 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc_zero {E : Type*
     exact Filter.mem_map.mpr (by
       change {x : L.space | x.1 = p0} ∈ 𝓝 ⟨p0, hp0space⟩
       exact hsub)
-  refine ⟨{p0} ×ˢ Icc a b, isPLBall_prod_Icc (isPLBall_singleton p0) hab, ?_, ?_⟩
+  refine ⟨{p0} ×ˢ Icc a b, isPLBall_prod_Icc (isPLBall_zero_singleton p0) hab, ?_, ?_⟩
   · rintro ⟨x, t⟩ ⟨hx, ht⟩
     have hx' : x = p0 := by simpa only [mem_singleton_iff] using hx
     exact ⟨hx' ▸ hp0space, ht⟩
@@ -491,7 +477,6 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc_zero {E : Type*
     have hnhds' : ({p0} : Set E) ∈ 𝓝[L.space] p.1 := by
       rwa [hp1eq]
     exact Filter.prod_mem_prod hnhds' self_mem_nhdsWithin
-
 
 open Classical in
 private theorem boundaryComplex_space_prism_zero {E : Type*} [NormedAddCommGroup E]
@@ -531,7 +516,6 @@ private theorem boundaryComplex_space_prism_zero {E : Type*} [NormedAddCommGroup
   rw [hset] at h
   simpa only [bc] using h
 
-
 private theorem boundaryComplex_zero_faces_eq_empty {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [DecidableEq E] (K : Geometry.SimplicialComplex ℝ E) :
     (boundaryComplex 0 K).faces = ∅ := by
@@ -569,7 +553,7 @@ theorem boundaryComplex_space_of_space_eq_prod_Icc_zero {E : Type*}
       exact Filter.mem_map.mpr (by
         change {x : L.space | x.1 = p0} ∈ 𝓝 ⟨p0, hp0space⟩
         exact hsub)
-    have hD : IsPLBall 0 ({p0} : Set E) := isPLBall_singleton p0
+    have hD : IsPLBall 0 ({p0} : Set E) := isPLBall_zero_singleton p0
     obtain ⟨Dc, hDcfin, hDcspace⟩ := hD.isPolyhedron.exists_simplicialComplex
     let _ : Finite Dc.faces := hDcfin.to_subtype
     have hDc : IsPLBall 0 Dc.space := hDcspace.symm ▸ hD
@@ -698,7 +682,6 @@ theorem boundaryComplex_space_of_space_eq_prod_Icc_succ {E : Type*}
       · exact ⟨le_rfl, hab.le⟩
       · exact ⟨hab.le, le_rfl⟩
     exact (key y hy t htI).mpr ht
-
 
 theorem isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}

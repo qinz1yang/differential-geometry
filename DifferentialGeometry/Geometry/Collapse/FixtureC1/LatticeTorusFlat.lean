@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 

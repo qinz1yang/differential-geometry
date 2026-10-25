@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NativeCanonicalReceiver
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventTimeTranslation
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEventMetricAlignment
 
 set_option autoImplicit false
 
@@ -27,19 +28,6 @@ private theorem affIdx_le_iff_C11RD {K J : RetainedCoreHistory.{u}} {offset : �
     affIdx_C11RD hcount j ≤ affIdx_C11RD hcount k ↔ j ≤ k := by
   change offset + j.val ≤ offset + k.val ↔ j.val ≤ k.val
   omega
-
-private theorem retained_event_incoming_heq_C11RD
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}
-    (hE : HEq E E') (t : ℝ) :
-    HEq (E.incoming.flow.base.metric t) (E'.incoming.flow.base.metric t) := by
-  cases hP
-  cases hQ
-  cases ha
-  cases hs
-  cases eq_of_heq hE
-  exact HEq.rfl
 
 private theorem aff_shift_nonneg_C11RD {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (hcount : J.eventCount = offset + K.eventCount)
@@ -107,7 +95,7 @@ private theorem aff_stageMetric_C11RD {K J : RetainedCoreHistory.{u}} {c : ℝ} 
       apply Fin.ext
       change offset + (i.val + 1) = offset + i.val + 1
       omega
-    have hmetric := retained_event_incoming_heq_C11RD
+    have hmetric := heq_retainedCoreEvent_incoming_metric
       (hstage i.castSucc) (by simpa only [hs] using hstage i.succ) (htime i.castSucc)
       (by simpa only [hs] using htime i.succ) (hevent i) (t + c)
     have key : HEq

@@ -41,7 +41,7 @@ theorem OrientedThreeStage.ClosedSlab.scaled_endpoint_edist_eq {P : OrientedThre
       ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (A.flow.base.metric s) y.val z.val := by
   rw [DifferentialGeometry.edistOf_scale, A.riemannianEDistOf_endpointTerminalLimitMetric]
 
-private theorem exists_ray_chain_times {T ρ : ℝ} (hρ : 0 < ρ) :
+theorem exists_ray_chain_times {T ρ : ℝ} (hρ : 0 < ρ) :
     ∃ N : ℕ, 0 < N ∧ T / N < ρ := by
   refine ⟨⌈T / ρ⌉₊ + 1, Nat.succ_pos _, ?_⟩
   have hN : T / ρ < (⌈T / ρ⌉₊ + 1 : ℕ) := by
@@ -52,7 +52,7 @@ private theorem exists_ray_chain_times {T ρ : ℝ} (hρ : 0 < ρ) :
   rw [div_lt_iff₀ hρ] at hN
   linarith
 
-private theorem isCompact_image_Iic_of_ray {X : Type*} [TopologicalSpace X] {rho : ℝ}
+theorem isCompact_image_Iic_of_ray {X : Type*} [TopologicalSpace X] {rho : ℝ}
     (g : C(Ico 0 rho, X)) (T : Ico 0 rho) :
     IsCompact (g '' {s : Ico 0 rho | (s : ℝ) ≤ T}) := by
   let f : Icc (0 : ℝ) (T : ℝ) → X := fun u =>
@@ -156,7 +156,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
     have := (abs_lt.mp hyX).2
     nlinarith
 
-private theorem ray_chain_step {rho T : ℝ} {N : ℕ} (hN : 0 < N) (hT : 0 ≤ T)
+theorem ray_chain_step {rho T : ℝ} {N : ℕ} (hN : 0 < N) (hT : 0 ≤ T)
     {ρ : ℝ} (hNT : T / N < ρ) (sk : ℕ → Ico 0 rho)
     (hsk : ∀ k, (sk k : ℝ) = min (k * T / N) T) (k : ℕ) (hk : k < N) :
     edist (sk k) (sk (k + 1)) < ENNReal.ofReal ρ := by

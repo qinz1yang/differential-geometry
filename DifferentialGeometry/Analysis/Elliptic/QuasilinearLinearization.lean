@@ -94,7 +94,7 @@ private theorem graph_jet_segment_integrable
     simpa only [uIcc_of_le zero_le_one] using hc'
   exact hc''.intervalIntegrable
 
-private theorem graph_real_covector_coordinates (ell : ℂ →L[ℝ] ℝ) :
+theorem graph_real_covector_coordinates (ell : ℂ →L[ℝ] ℝ) :
     ell = ell 1 • Complex.reCLM + ell Complex.I • Complex.imCLM := by
   ext z
   have hz : z = z.re • (1 : ℂ) + z.im • Complex.I := by

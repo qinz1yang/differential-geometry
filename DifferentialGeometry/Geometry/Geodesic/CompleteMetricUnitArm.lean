@@ -86,7 +86,7 @@ theorem completeMetric_exists_unit_arm [I.Boundaryless] [NeZero (Module.finrank 
     rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g x v), hvnorm, hdist]
   have hu : g.inner x u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self (I := I) g x (dist x y)⁻¹ v, hvinner,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x (dist x y)⁻¹ v, hvinner,
       ← mul_pow, inv_mul_cancel₀ hdpos.ne', one_pow]
   have hsmul : dist x y • u = v := by
     dsimp only [u]

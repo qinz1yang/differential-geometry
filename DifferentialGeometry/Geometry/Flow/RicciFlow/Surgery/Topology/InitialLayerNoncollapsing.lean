@@ -61,7 +61,7 @@ theorem exists_uniform_initial_closedSlab_ball_volume_lower_bound
 
 namespace ObservedHistory
 
-private theorem ball_volume_lower_bound_of_closedSlab_stage_zero
+theorem ball_volume_lower_bound_of_closedSlab_stage_zero
     {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
     (A : InitialIdentification P g H) {τ ρ κ : ℝ}
     (hbound : ∀ {Q : OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
@@ -149,6 +149,6 @@ theorem exists_initial_layer_noncollapsed (P₀ : OrientedThreeStage.{u}) (g₀ 
     _ ≤ ENNReal.ofReal κ * ENNReal.ofReal s ^ 3 := by
         gcongr
     _ ≤ _ := hv
-    _ ≤ _ := MeasureTheory.measure_mono (riemannianBallOf_mono _ _ (min_le_left _ _))
+    _ ≤ _ := MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ (min_le_left _ _))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

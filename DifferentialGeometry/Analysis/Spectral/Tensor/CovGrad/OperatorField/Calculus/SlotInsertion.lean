@@ -52,18 +52,6 @@ theorem endoCovariantDerivative_apply (g : SmoothRiemannianMetric I M)
     E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x)
     (LeviCivita (I := I) g) (LeviCivita (I := I) g) Λ Y x v
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [CompleteSpace E] in
-theorem endoApplySection_contMDiff
-    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
-    (Y : ContMDiffSection I E ∞ (fun y : M => TangentSpace I y)) :
-    ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y ((Λ y) (Y y))) := by
-  have hΛsm : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-      (fun y : M => TotalSpace.mk' (E →L[ℝ] E)
-        (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z) y (Λ y)) := Λ.contMDiff
-  exact ContMDiff.clm_bundle_apply (b := id) hΛsm Y.contMDiff
-
 def endoSlotZeroCcTensor (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
     SmoothCcTensor g (s + 1) (s + 1) where
@@ -161,29 +149,6 @@ lemma slotInsertEndoCc_smul (g : SmoothRiemannianMetric I M) (s : ℕ) (a : ℝ)
   rw [slotInsertEndoFib_smul_left, smul_apply]
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] in
-omit [FiniteDimensional ℝ E] in
-lemma curry_slotInsertEndoFib_zero (s : ℕ) (x : M)
-    (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) (A : Tensor0SSpace (s + 1) I x) :
-    tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-        (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A) =
-      ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) A).comp Λ := by
-  apply ContinuousLinearMap.ext
-  intro v0
-  apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).injective
-  refine ContinuousMultilinearMap.ext (fun vt => ?_)
-  change Tensor0SSpace.eval
-      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-        (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A) v0) vt =
-    Tensor0SSpace.eval
-      (((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x A).comp Λ) v0) vt
-  rw [tensor0S_curry_apply_eval, slotInsertEndoFib_apply_natural,
-    ContinuousLinearMap.comp_apply, tensor0S_curry_apply_eval]
-  congr 1
-  rw [Fin.cons_zero, Fin.update_cons_zero]
-
-omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
@@ -204,7 +169,7 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
   set SIΛ := endoSlotZeroCcTensor (I := I) (M := M) g s Λ with hSIΛ
   have hlamY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y ((Λ y) (Y y))) :=
-    endoApplySection_contMDiff (I := I) (M := M) Λ Y
+    endoApplySection_contMDiff_aux (I := I) (M := M) Λ Y
   let lamY : Cₛ^∞⟮I; E, (fun y : M => TangentSpace I y)⟯ :=
     ⟨fun y : M => (Λ y) (Y y), hlamY⟩
   have hw_at : TensorSectionMDiffAt (I := I) (s + 1) (fun y : M => w y) x :=
@@ -237,7 +202,7 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
             SIΛ.toSection y) T) =
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y T).comp (Λ y) := by
     simpa only [hSIΛ, slotInsertEndoCc_toSection] using
-      curry_slotInsertEndoFib_zero (I := I) (M := M) s y (Λ y) T
+      curry_slotInsertEndoFib_zero_aux (I := I) (M := M) s y (Λ y) T
   have hfun : (fun y : M => Tensor0SNabla.curriedSection I M
         (fun z : M => (show Tensor0SSpace (s + 1) I z →L[ℝ] Tensor0SSpace (s + 1) I z from
           SIΛ.toSection z) (w z)) y (Y y)) =

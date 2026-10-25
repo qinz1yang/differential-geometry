@@ -50,11 +50,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem riemannianBallOf_mono (g : SmoothRiemannianMetric I M) (p : M) {r r' : ℝ} (h : r ≤ r') :
-    riemannianBallOf (I := I) g p r ⊆ riemannianBallOf (I := I) g p r' :=
-  fun _ hy => lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal h)
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem sb_mono (g : SmoothRiemannianMetric I M) (x : M) {K1 K2 : ℝ} (h : K1 ≤ K2)
     (hs : SectionalBoundedBelowAt g x K2) : SectionalBoundedBelowAt g x K1 := by

@@ -137,9 +137,9 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
   have hcompΨ : mfderiv CI J f x =
       (mfderiv J J (proj : Riemannian.Topology.UniversalCover M → M) (Ψ x)).comp
         (mfderiv CI J Ψ x) :=
-    mfderiv_comp x (hasMFDerivAt_proj (I := J) (Ψ x)).mdifferentiableAt
+    mfderiv_comp x (proj_deriv_id (I := J) (Ψ x)).mdifferentiableAt
       (Ψ.mdifferentiable (by simp) x)
-  rw [(hasMFDerivAt_proj (I := J) (Ψ x)).mfderiv] at hcompΨ
+  rw [(proj_deriv_id (I := J) (Ψ x)).mfderiv] at hcompΨ
   rw [hcomp, DifferentialGeometry.Manifold.mfderiv_id_transContinuousLinearEquiv]
   have hJ := SmoothRiemannianMetric.transContinuousLinearEquiv_inner g morseEquivThree (f x)
     (mfderiv CI J f x v) (mfderiv CI J f x w)

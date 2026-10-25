@@ -6,6 +6,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.F
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedSeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreAmbient
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreComponents
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 
 set_option autoImplicit false
 
@@ -21,18 +22,12 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Connected
 
-private theorem relComponent_exists {C : CompactCarrier.{u}} (D : C.Components)
-    (x : C.Carrier) : ∃ i, x ∈ D.piece i := by
-  apply mem_iUnion.mp
-  rw [D.covers]
-  exact mem_univ x
-
 private def relComponentIndex {C : CompactCarrier.{u}} (D : C.Components)
-    (x : C.Carrier) : Fin D.count := Classical.choose (relComponent_exists D x)
+    (x : C.Carrier) : Fin D.count := Classical.choose (exists_mem_componentsPiece D x)
 
 private theorem relComponentIndex_mem {C : CompactCarrier.{u}} (D : C.Components)
     (x : C.Carrier) : x ∈ D.piece (relComponentIndex D x) :=
-  Classical.choose_spec (relComponent_exists D x)
+  Classical.choose_spec (exists_mem_componentsPiece D x)
 
 private theorem relComponentIndex_eq {C : CompactCarrier.{u}} (D : C.Components)
     {x : C.Carrier} {i : Fin D.count} (hx : x ∈ D.piece i) : relComponentIndex D x = i := by

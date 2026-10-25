@@ -184,13 +184,13 @@ private theorem screwLiftShear_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) 
   fin_cases i <;> simp [shearMap]
   ring
 
-private theorem screwLiftHyperInv_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
+theorem screwLiftHyperInv_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
     hyperboloidInv l (x + fibreShift t) = hyperboloidInv l x + fibreShift t := by
   ext i
   fin_cases i <;> simp [hyperboloidInv, hyperboloidHeight]
   ring
 
-private theorem screwLiftHyperMap_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
+theorem screwLiftHyperMap_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
     hyperboloidMap l (x + fibreShift t) = hyperboloidMap l x + fibreShift t := by
   ext i
   fin_cases i <;> simp [hyperboloidMap]
@@ -245,7 +245,7 @@ def screwDiffeomorph (θ s : ℝ) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   MulAction.smulDiffeomorph (n := ∞) (𝓡 3) (⟨1⟩ : ScrewGroup θ s)
 
-private theorem screwDiffeomorph_apply (θ s : ℝ) (x : ModelCoordinates) :
+theorem screwDiffeomorph_apply (θ s : ℝ) (x : ModelCoordinates) :
     screwDiffeomorph θ s x = planeRotation θ x + fibreShift s := by
   change planeRotation (θ * ((1 : ℤ) : ℝ)) x + fibreShift (s * ((1 : ℤ) : ℝ)) = _
   simp only [Int.cast_one, mul_one]
@@ -254,7 +254,7 @@ def fibreTranslation (s : ℝ) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   screwDiffeomorph 0 s
 
-private theorem fibreTranslation_apply (s : ℝ) (x : ModelCoordinates) :
+theorem fibreTranslation_apply (s : ℝ) (x : ModelCoordinates) :
     fibreTranslation s x = x + fibreShift s := by
   rw [fibreTranslation, screwDiffeomorph_apply]
   congr 1
@@ -294,7 +294,7 @@ theorem screwDiffeomorph_zpow (θ s : ℝ) (n : ℤ) :
   change planeRotation (θ * n) x + fibreShift (s * n) = _
   exact (screwDiffeomorph_apply (θ * n) (s * n) x).symm
 
-private theorem screwDiffeomorph_isometry (P : RadialProfile) (θ s : ℝ) :
+theorem screwDiffeomorph_isometry (P : RadialProfile) (θ s : ℝ) :
     Diffeomorph.pullbackMetric P.metric (screwDiffeomorph θ s) = P.metric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -420,13 +420,6 @@ private theorem screwGenerator_pow (p : ℕ+) (a : ℤ) (ℓ : ℝ) :
   rw [hθ, hs]
   exact screwLiftFullRotation (-a) ℓ
 
-private theorem screwLiftBezoutAlgebra {G : Type*} [Group G] (u h : G)
-    (p : ℕ+) (q a b : ℤ) (hu : u ^ (p : ℕ) = h)
-    (hpb : (p : ℤ) * b - a * q = 1) :
-    (u ^ (-q)) ^ (p : ℕ) = h ^ (-q) ∧ (u ^ (-q)) ^ a * h ^ b = u ∧
-      Subgroup.closure ({u ^ (-q), h} : Set G) = Subgroup.zpowers u :=
-  DifferentialGeometry.Topology.zpow_pair_closure_eq_zpowers u h p q a b hu hpb
-
 private theorem screwLiftClockwise (p : ℕ+) (q a b : ℤ) (ℓ : ℝ)
     (hpb : (p : ℤ) * b - a * q = 1) :
     (screwGenerator p a ℓ).toEquiv ^ (-q) =
@@ -457,7 +450,7 @@ theorem screwBezout (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
   dsimp only
   have hu := screwGenerator_pow p a ℓ
   obtain ⟨hpower, hlongitude, hsubgroup⟩ :=
-    screwLiftBezoutAlgebra (screwGenerator p a ℓ).toEquiv (fibreTranslation ℓ).toEquiv
+    Topology.zpow_pair_closure_eq_zpowers (screwGenerator p a ℓ).toEquiv (fibreTranslation ℓ).toEquiv
       p q a b hu hpb
   refine ⟨hu, hpower, hlongitude, hsubgroup, ?_⟩
   rw [screwLiftClockwise p q a b ℓ hpb, screwAt_conj]
@@ -491,7 +484,7 @@ theorem scaledScrewTubeDiffeomorph_mk (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 
     field_simp
   rw [hphase, hcircle]
 
-private theorem screwLiftDisc_phase (c : Circle) (w : ℂ) :
+theorem screwLiftDisc_phase (c : Circle) (w : ℂ) :
     discMap ((c : ℂ) * w) = (c : ℂ) * discMap w := by
   simp only [discMap, norm_mul, Circle.norm_coe, one_mul]
   rw [mul_smul_comm]
@@ -525,7 +518,7 @@ theorem screwMark_basis (p : ℕ+) (q a b : ℤ) (ℓ : ℝ)
   dsimp only
   have hu := screwGenerator_pow p a ℓ
   obtain ⟨hpower, hlongitude, hsubgroup⟩ :=
-    screwLiftBezoutAlgebra (screwGenerator p a ℓ).toEquiv (fibreTranslation ℓ).toEquiv
+    Topology.zpow_pair_closure_eq_zpowers (screwGenerator p a ℓ).toEquiv (fibreTranslation ℓ).toEquiv
       p q a b hu hpb
   refine ⟨?_, ?_, ?_, hlongitude⟩
   · ext i

@@ -16,7 +16,7 @@ lemma capPoint_boundary (P : S3) (w : Metric.sphere (0 : E3) 1) :
   have hbm : ((sphereBallChart P).boundaryMap w : S3)
       = (stereographic' 3 P).symm (-((2 : ℝ) • (w : E3))) := by
     change (sphereChartPartial P).toPartialEquiv.toFun (w : E3) = _
-    rw [sphereChartPartial_toFun]
+    rw [sphereChartPartial_apply]
   have hxne : -((2 : ℝ) • (w : E3)) ≠ 0 := by
     intro h
     have hnorm := congrArg norm h
@@ -42,7 +42,7 @@ lemma capPoint_radial (P : S3) (w : Metric.sphere (0 : E3) 1) {ρ : ℝ} (hρ : 
   have hbm : ((sphereBallChart P).radialMap w ρ hr : S3)
       = (stereographic' 3 P).symm (-((2 : ℝ) • (ρ • (w : E3)))) := by
     change (sphereChartPartial P).toPartialEquiv.toFun (ρ • (w : E3)) = _
-    rw [sphereChartPartial_toFun]
+    rw [sphereChartPartial_apply]
   have hxne : -((2 : ℝ) • (ρ • (w : E3))) ≠ 0 := by
     intro h
     have hnorm := congrArg norm h

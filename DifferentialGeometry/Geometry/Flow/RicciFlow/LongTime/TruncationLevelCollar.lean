@@ -90,7 +90,7 @@ theorem truncationAtLevel_slice_speed (T : HyperbolicTruncation H) {S : ℝ} (hS
         TangentSpace halfCollarModel (γ s))
     ((mfderiv 𝓘(ℝ, ℝ) torusModel c s 1, (0 : TangentSpace (𝓡∂ 1) (halfSpaceOneLift z))) :
         TangentSpace halfCollarModel (γ s))
-  have hz' : (γ s).2.val 0 = z := DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg hz
+  have hz' : (γ s).2.val 0 = z := DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg hz
   rw [hz'] at key
   refine key.trans ?_
   change (0 : ℝ) * 0 + _ = _

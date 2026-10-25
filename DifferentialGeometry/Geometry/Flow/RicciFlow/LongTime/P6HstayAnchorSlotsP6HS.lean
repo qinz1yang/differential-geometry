@@ -251,7 +251,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
       le_of_eq (by rw [hρgdef]; ring)
     have hzp : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t) p' z ≤
         ENNReal.ofReal (r / Real.sqrt (R k)) := le_of_lt hz
-    have hxG := DifferentialGeometry.RicciFlow.Surgery.Topology.budget_add hsR.le hδ.le hδ.le
+    have hxG := DifferentialGeometry.Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le hδ.le hδ.le
       (show r + r ≤ (L k - 2 * ρg) / 2 by linarith only [hLk, hρg0, Real.sqrt_nonneg MC]) hmt' hzp
     have hd := ObservedHistory.windowSeed_pointAnchor hC2 (Kh k) (haT k) (hsT k) (has k)
       (hsm k) (hclock k) (seedTrace k) (le_refl (0 : ℝ))
@@ -557,7 +557,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
       le_of_eq (by rw [hρgdef]; ring)
     have hzp : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t) p' z ≤
         ENNReal.ofReal (r / Real.sqrt (R k)) := le_of_lt hz
-    have hxG := DifferentialGeometry.RicciFlow.Surgery.Topology.budget_add hsR.le hδ.le hδ.le
+    have hxG := DifferentialGeometry.Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le hδ.le hδ.le
       (show r + r ≤ (L k - 2 * ρg) / 2 by linarith only [hLk, hρg0, Real.sqrt_nonneg MC]) hmt' hzp
     have hd := ObservedHistory.windowSeed_pointAnchor hC2 (Kh k) (haT k) (hsT k) (has k)
       (hsm k) (hclock k) (seedTrace k) (le_refl (0 : ℝ))

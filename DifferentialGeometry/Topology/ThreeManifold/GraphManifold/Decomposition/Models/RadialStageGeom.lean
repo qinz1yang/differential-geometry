@@ -107,27 +107,27 @@ theorem radialRim74 (c : radialRows74.edge.Base) :
     radialRows74.edge.rim c = radialEdgeBundle.rim c.1 :=
   rim_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _) c
+    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _) c
 
 theorem radialFibre74 (c : radialRows74.circle.Base) :
     radialRows74.circle.fibre c = radialCircleBundle.fibre c.1 :=
   fibre_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
     (radialCut74_M₃.trans radialCut74_circleRegion.symm) c
 
 theorem radialVertical74 :
     radialRows74.edge.vertical = radialEdgeBundle.vertical :=
   vertical_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
 
 theorem radialWholeVertical74 (C' : Component radialEdgeBundle.cbase) :
     radialRows74.edge.wholeVertical (baseComponentEquiv74 radialEdgeBundle.cbase C') =
       radialEdgeBundle.wholeVertical C' :=
   wholeVertical_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _) C'
+    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _) C'
 
 theorem radialFaceSet74 (l : Fin 2) :
     circleFaceSet radialRows74.slimPieces radialRows74.edge (radialFaceEquiv74 l) =

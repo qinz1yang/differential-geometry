@@ -227,9 +227,6 @@ private theorem exists_and_map_right {α : Sort _} {p q r : α → Prop}
     (h : ∃ a, p a ∧ q a) (f : ∀ a, q a → r a) : ∃ a, p a ∧ r a :=
   h.elim fun a ha => ⟨a, ha.1, f a ha.2⟩
 
-private theorem and_map_right {p q r : Prop} (h : p ∧ q) (f : q → r) : p ∧ r :=
-  ⟨h.1, f h.2⟩
-
 private theorem exists_exists_and_map_right {α β : Sort _} {p : α → Prop} {q : β → Prop}
     {r r' : α → β → Prop}
     (h : ∃ a, p a ∧ ∃ b, q b ∧ r a b) (f : ∀ a b, r a b → r' a b) :
@@ -475,7 +472,7 @@ theorem lc88_boundary_packets_BFR_doubleCusp_product_INST2
     (lc88_boundary_packets_BFR_BCG5_IDX2 K hK A (fun w _ _ => hApos w)) fun δStar a₂ hR => ?_
   intro γ hγ hγ1
   refine exists_and_map_right (hR γ hγ hγ1) fun β₀ hR => ?_
-  refine and_map_right hR fun hR => ?_
+  refine preserve_conjunction_tail hR fun hR => ?_
   intro βc γc hβc hβγ hγc hγc1
   refine exists_exists_and_map_right (hR βc γc hβc hβγ hγc hγc1) fun σ₀ Δ₀ hR => ?_
   intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
@@ -484,7 +481,7 @@ theorem lc88_boundary_packets_BFR_doubleCusp_product_INST2
   refine Exists.imp (fun a₀ hR => ?_)
     (hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8)
   refine exists_and_map_right hR fun b₁ hR => ?_
-  refine and_map_right hR fun hR => ?_
+  refine preserve_conjunction_tail hR fun hR => ?_
   intro σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
   refine exists_and_map_right (hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6) fun w₀ hR => ?_
   intro w hw hww hwc

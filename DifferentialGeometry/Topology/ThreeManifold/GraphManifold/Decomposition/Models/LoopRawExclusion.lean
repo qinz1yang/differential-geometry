@@ -13,15 +13,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 private local instance rawExclusion_diskCharts : ChartedSpace (EuclideanHalfSpace 2)
     (ClosedCell 2) := DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-private theorem rawExclusion_single (k : Fin standardLoopBallHandleCycle.len) :
-    k = ⟨0, standardLoopBallHandleCycle.len_pos⟩ := by
-  apply Fin.ext
-  have hbound : standardLoopBallHandleCycle.len ≤ 1 := by
-    rw [standardLoopBallHandleCycle_len]
-  have hlt := lt_of_lt_of_le k.isLt hbound
-  change k.val = 0
-  omega
-
 theorem loopRawPieces_single : loopRawPieces =
     Set.range (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map ∪
     Set.range (standardLoopBallHandleCycle.handle
@@ -30,10 +21,10 @@ theorem loopRawPieces_single : loopRawPieces =
   constructor
   · rintro (hb | hh)
     · obtain ⟨k,hk⟩ := mem_iUnion.mp hb
-      rw [rawExclusion_single k] at hk
+      rw [rawRim_single k] at hk
       exact Or.inl hk
     · obtain ⟨k,hk⟩ := mem_iUnion.mp hh
-      rw [rawExclusion_single k] at hk
+      rw [rawRim_single k] at hk
       exact Or.inr hk
   · rintro (hb | hh)
     · exact Or.inl (mem_iUnion.mpr ⟨⟨0, standardLoopBallHandleCycle.len_pos⟩,hb⟩)

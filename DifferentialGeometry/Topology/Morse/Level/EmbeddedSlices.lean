@@ -21,8 +21,6 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
   {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
-
-
 private theorem dimH_affine_zeros_lt {E P F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {S : Submodule ℝ F}
@@ -207,7 +205,7 @@ private theorem dimH_affine_zeros_lt {E P F : Type*} [NormedAddCommGroup E] [Nor
     _ ≤ (m : ENNReal) := hTm
     _ < (Module.finrank ℝ P : ENNReal) := by exact_mod_cast hmp
 
-private theorem exists_openPartialHomeomorph_of_inverse {Ψ : (Fin n → ℝ) → M} {Φ : M → (Fin n → ℝ)}
+theorem exists_openPartialHomeomorph_of_inverse {Ψ : (Fin n → ℝ) → M} {Φ : M → (Fin n → ℝ)}
     {S : Set (Fin n → ℝ)} {T : Set M} (hS : IsOpen S) (hT : IsOpen T) (hΨS : MapsTo Ψ S T)
     (hΦT : MapsTo Φ T S) (hΦΨ : ∀ y ∈ S, Φ (Ψ y) = y) (hΨΦ : ∀ x ∈ T, Ψ (Φ x) = x)
     (hΨ : ContMDiffOn 𝓘(ℝ, Fin n → ℝ) I ∞ Ψ S) (hΦ : ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ Φ T) :
@@ -233,7 +231,7 @@ private theorem exists_openPartialHomeomorph_of_inverse {Ψ : (Fin n → ℝ) �
   have _hbd : I.Boundaryless := inferInstance
   exact ⟨e, rfl, rfl, fun _ _ => rfl, fun _ _ => rfl, hΨ, hΦ⟩
 
-private theorem exists_levelChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x₀ : M}
+theorem exists_levelChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x₀ : M}
     (hx₀ : ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x₀) :
     ∃ (ψ : OpenPartialHomeomorph (Fin n → ℝ) M) (i₀ : Fin n) (r : ℝ), 0 < r ∧
       Metric.ball 0 r ⊆ ψ.source ∧ ψ 0 = x₀ ∧
@@ -1475,7 +1473,7 @@ theorem exists_embedded_cell_step (h5 : 5 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ
   have hG₀ : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => ψ.symm (h z.1 z.2)) Y := by
     have := hψs.comp hsm.contMDiffOn (fun z hz => hz)
     exact contMDiffOn_iff_contDiffOn.1 this
-  have hdim := dimH_bad_params_lt h5 i₀ hY hA hAY hG₀ hβ hτ hβA hτA
+  have hdim := DifferentialGeometry.Topology.Morse.dimH_bad_params_lt h5 i₀ hY hA hAY hG₀ hβ hτ hβA hτA
     (fun z hz z' _ _ hb ht => hτinj z hz z' hb ht)
   obtain ⟨w, hwB, hwb⟩ := (dense_compl_of_dimH_lt_finrank hdim).exists_mem_open
     Metric.isOpen_ball (Metric.nonempty_ball.2 (lt_min hr hε) :

@@ -31,7 +31,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] 
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private theorem continuousOn_metric_inner (g : SmoothRiemannianMetric I M)
+theorem continuousOn_metric_inner (g : SmoothRiemannianMetric I M)
     {P : Type*} [TopologicalSpace P] {s : Set P} {b : P → M}
     {v w : (x : P) → TangentSpace I (b x)}
     (hv : ContinuousOn (fun x => (⟨b x, v x⟩ : TangentBundle I M)) s)
@@ -42,7 +42,7 @@ private theorem continuousOn_metric_inner (g : SmoothRiemannianMetric I M)
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   exact hv.inner_bundle hw
 
-private theorem isClosed_unitTangent_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
+theorem isClosed_unitTangent_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (n : M) :
     IsClosed {z : MetricUnitTangent (I := I) g |
       intrinsicGeodesic (I := I) g hEnorm (MetricUnitTangent.base z) (MetricUnitTangent.vec z)

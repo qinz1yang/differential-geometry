@@ -139,7 +139,7 @@ private theorem real_id_hessian (x : ℝ) :
     rw [scalarOnE_def, extChartAt_model_space_eq_id]
     rfl
   rw [he]
-  simp_rw [chartChristoffel_euclideanMetric]
+  simp_rw [DifferentialGeometry.Geometry.Connection.chartChristoffel_euclideanMetric]
   have hd : partialDeriv (E := ℝ) j id = fun y : ℝ => chartModelBasis ℝ j := by
     funext y
     simp [partialDeriv]
@@ -341,18 +341,12 @@ private theorem split_curvature {S : Type*} [AddCommGroup S] [Module ℝ S]
     h4, h5, h6]
   ring
 
-private theorem curvature_zero_four {S : Type*} [AddCommGroup S] [Module ℝ S]
-    {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R) (x y z : S) : R x y z 0 = 0 := by
-  rw [hR.pair_swap, hR.anti_first]
-  have hh := hR.smul_left 0 z z x y
-  simpa only [zero_smul, zero_mul, neg_eq_zero] using hh
-
 private theorem real_triple (a : ℝ) (ha : 0 < a) (p : ℝ × Topology.Torus)
     (v w t : TangentSpace torusModel p.2) :
     metricRm04StandardAt (doubleCuspRealMetric a ha) p (0, v) (0, w) (0, t) (1, 0) = 0 := by
   have hR := mem_algebraicCurvatureTensorSubmodule.mp
     (metricRm04At_mem_algebraicCurvatureTensorSubmodule standardCuspTorusMetric p.2)
-  have hz := curvature_zero_four hR v w t
+  have hz := sectional_zero_four hR v w t
   change metricRm04StandardAt standardCuspTorusMetric p.2 v w t 0 = 0 at hz
   have hh := metricRm04StandardAt_warpedProduct_vertical
     (DifferentialGeometry.euclideanMetric (E := ℝ)) standardCuspTorusMetric
@@ -461,7 +455,7 @@ theorem exists_doubleCuspRealMetric_sectionalBound :
     ((v.1 : ℝ) • w.2 - (w.1 : ℝ) • v.2) ((v.1 : ℝ) • w.2 - (w.1 : ℝ) • v.2)
   let T : ℝ := standardCuspTorusMetric.inner p.2 v.2 v.2 *
     standardCuspTorusMetric.inner p.2 w.2 w.2 - standardCuspTorusMetric.inner p.2 v.2 w.2 ^ 2
-  have hZ : 0 ≤ Z := metric_inner_self_nonneg
+  have hZ : 0 ≤ Z := DifferentialGeometry.metric_inner_self_nonneg
     standardCuspTorusMetric p.2 _
   have hT : 0 ≤ T := sub_nonneg.mpr
     (gInner_sq_le_mul standardCuspTorusMetric p.2 v.2 w.2)

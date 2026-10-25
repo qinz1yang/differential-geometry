@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationNumerics
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardAlignedA2B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 set_option autoImplicit false
 
@@ -194,7 +195,7 @@ theorem sliceBCBD_kernel_fresh_sep_noProtC_alignedG_ev
           (ρs (m + N) (t (m + N)) ^ 2)⁻¹))⁻¹ ^ 2)⁻¹) (t (m + N))
       rw [hmax]
       exact h) A hA
-  exact ⟨Q, hQ, DifferentialGeometry.RicciFlow.Surgery.Topology.eventually_of_add_P6R2 (P := fun n =>
+  exact ⟨Q, hQ, DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat (P := fun n =>
     ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
         (yG n)
         (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),

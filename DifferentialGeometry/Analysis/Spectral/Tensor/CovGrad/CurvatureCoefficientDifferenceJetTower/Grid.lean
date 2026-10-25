@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.HigherOrderTame
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
@@ -785,21 +786,6 @@ def tGridCount (j : ℕ) : ℝ :=
 lemma tGridCount_nonneg (j : ℕ) : 0 ≤ tGridCount j :=
   Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)
 
-lemma prodTerm_le_antidiagonalTupleGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
-    (k n : ℕ) (hn : n < k + 1) (e : Fin n → ℕ)
-    (he : e ∈ Finset.Nat.antidiagonalTuple n k) :
-    (∏ m : Fin n, b (e m)) ≤ Combinatorics.antidiagonalTupleGrid b k := by
-  rw [Combinatorics.antidiagonalTupleGrid]
-  have h1 : (∏ m : Fin n, b (e m)) ≤
-      ∑ e' ∈ Finset.Nat.antidiagonalTuple n k, ∏ m : Fin n, b (e' m) :=
-    Finset.single_le_sum (f := fun e' : Fin n → ℕ => ∏ m : Fin n, b (e' m))
-      (fun e' _ => Finset.prod_nonneg (fun m _ => hb _)) he
-  refine le_trans h1 ?_
-  exact Finset.single_le_sum
-    (f := fun n' : ℕ => ∑ e' ∈ Finset.Nat.antidiagonalTuple n' k, ∏ m : Fin n', b (e' m))
-    (fun n' _ => Finset.sum_nonneg (fun e' _ => Finset.prod_nonneg (fun m _ => hb _)))
-    (Finset.mem_range.mpr hn)
-
 lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j k : ℕ) :
     Combinatorics.antidiagonalTupleGrid b j * Combinatorics.antidiagonalTupleGrid b k ≤
       (tGridCount j * tGridCount k) * Combinatorics.antidiagonalTupleGrid b (j + k) := by
@@ -829,7 +815,7 @@ lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j 
     have hnn' : n + n' < j + k + 1 := by
       rw [Finset.mem_range] at hn hn'
       omega
-    exact prodTerm_le_antidiagonalTupleGrid b hb (j + k) (n + n') hnn' _ hmem
+    exact Combinatorics.prodTerm_le_antidiagonalTupleGrid b hb (j + k) (n + n') hnn' _ hmem
   calc Combinatorics.antidiagonalTupleGrid b j * Combinatorics.antidiagonalTupleGrid b k
       = ∑ n ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n j,
           ((∏ m : Fin n, b (e m)) * Combinatorics.antidiagonalTupleGrid b k) := by
@@ -935,24 +921,10 @@ lemma antidiagonalTupleGrid_eq_doubleSum (g₀ : SmoothRiemannianMetric I M)
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T).toSection x) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem exists_backgroundJet_riemannianFiberNormSq_bound (g₀ : SmoothRiemannianMetric I M)
-    (r s : ℕ) (S : SmoothCcTensor g₀ r s) :
-    ∃ c : ℕ → ℝ, (∀ i, 0 ≤ c i) ∧ ∀ (i : ℕ) (x : M),
-      riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-        ((iteratedCovGrad (I := I) g₀ r s i S).toSection x) ≤ c i := by
-  have h : ∀ i : ℕ, ∃ c : ℝ, 0 ≤ c ∧ ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-        ((iteratedCovGrad (I := I) g₀ r s i S).toSection x) ≤ c := fun i =>
-    exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ r (s + i)
-      (iteratedCovGrad (I := I) g₀ r s i S)
-  choose c hc0 hcb using h
-  exact ⟨c, hc0, hcb⟩
-
 end CurvatureCoefficientDifferenceJetTower
 
 alias exists_iteratedCovGrad_fiberNormSq_bound :=
-  CurvatureCoefficientDifferenceJetTower.exists_backgroundJet_riemannianFiberNormSq_bound
+  DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound
 
 section MixedSharpRicci
 

@@ -31,13 +31,6 @@ theorem HasGlobalDistortion.local {f : E → E} (hf : HasGlobalDistortion f) :
   obtain ⟨H, hH, hb⟩ := hf
   exact ⟨H, hH, fun x => ⟨1, zero_lt_one, fun y z _ _ hyz => hb x y z hyz⟩⟩
 
-theorem radius_comparison_pow_two {f : E → E} {H : ℝ} (hH : 0 < H)
-    (hf : ∀ x y z : E, dist y x ≤ dist z x →
-      dist (f y) (f x) ≤ H * dist (f z) (f x))
-    (k : ℕ) (x y z : E) (hyz : dist y x ≤ (2 : ℝ) ^ k * dist z x) :
-    dist (f y) (f x) ≤ ((H + 1) ^ k * H) * dist (f z) (f x) :=
-  dist_le_mul_dist_of_dist_le_two_pow_mul hH hf k x y z hyz
-
 theorem HasGlobalDistortion.conjugate {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W]
     (e : W ≃L[ℝ] E) (f : E ≃ₜ E) (hf : HasGlobalDistortion f) :
@@ -65,7 +58,7 @@ theorem HasGlobalDistortion.conjugate {W : Type*}
       _ ≤ _ := mul_le_mul_of_nonneg_right hk2 dist_nonneg
   change dist (e.symm (f (e y))) (e.symm (f (e x))) ≤
     (M * B * L + 1) * dist (e.symm (f (e z))) (e.symm (f (e x)))
-  have hb := radius_comparison_pow_two hH hcomp k (e x) (e y) (e z) he
+  have hb := dist_le_mul_dist_of_dist_le_two_pow_mul hH hcomp k (e x) (e y) (e z) he
   have hz' : dist (f (e z)) (f (e x)) ≤
       L * dist (e.symm (f (e z))) (e.symm (f (e x))) := by
     simpa only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply] using

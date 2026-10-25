@@ -418,38 +418,6 @@ theorem parallelTransport_preserves_inner_product [I.Boundaryless]
       (fun τ hτ => (hderiv τ hτ).deriv) hx hd.initial_mem
   exact hconst t ht
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-theorem trivialization_coordinateChange_eq_chartTransitionAt [I.Boundaryless]
-    (α β : M) {b : M}
-    (hα : b ∈ (chartAt H α).source) (hβ : b ∈ (chartAt H β).source) (v : E) :
-    (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ b
-        ((trivializationAt E (TangentSpace I) α).symmL ℝ b v) =
-      Geodesic.chartTransitionAt (I := I) α β (extChartAt I α b) v := by
-  have hαsource : b ∈ (chartAt H α).source := hα
-  have hβsource : b ∈ (chartAt H β).source := hβ
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (I := I) hβsource,
-    TangentBundle.symmL_trivializationAt_eq_core (I := I) hαsource]
-  have hb_self : b ∈ (chartAt H b).source := mem_chart_source H b
-  have hmem : b ∈ (tangentBundleCore I M).baseSet (achart H α)
-      ∩ (tangentBundleCore I M).baseSet (achart H b)
-      ∩ (tangentBundleCore I M).baseSet (achart H β) := by
-    refine ⟨⟨?_, ?_⟩, ?_⟩
-    · rw [tangentBundleCore_baseSet]; exact hαsource
-    · rw [tangentBundleCore_baseSet]; exact hb_self
-    · rw [tangentBundleCore_baseSet]; exact hβsource
-  have hcomp := (tangentBundleCore I M).coordChange_comp
-    (achart H α) (achart H b) (achart H β) b hmem v
-  have hcc : ((tangentBundleCore I M).coordChange (achart H α) (achart H β) b) v =
-      Geodesic.chartTransitionAt (I := I) α β (extChartAt I α b) v := by
-    change tangentCoordChange I α β b v = _
-    rw [tangentCoordChange_def]
-    rw [Geodesic.chartTransitionAt_def, Geodesic.chartTransitionMap_def]
-    have hrange : (Set.range I : Set E) = Set.univ :=
-      ModelWithCorners.Boundaryless.range_eq_univ (I := I)
-    rw [hrange, fderivWithin_univ]
-  rw [← hcc]
-  exact hcomp
-
 theorem exists_uniform_chart_radius
     (γ : ℝ → M) (hγ : Continuous γ) (L : ℝ) :
     ∃ r : ℝ, 0 < r ∧ ∀ t ∈ Set.Icc (0 : ℝ) L, ∃ α : M,
@@ -633,7 +601,7 @@ theorem exists_piece_parallel_section [I.Boundaryless]
     obtain ⟨hsα, hsβ⟩ := hs
     rw [chartRepAt_apply, hV_def]
     simp only
-    rw [trivialization_coordinateChange_eq_chartTransitionAt (I := I) α (γ t) hsα hsβ (Y s)]
+    rw [trivCoord_comp_symmL_eq_transition (I := I) α (γ t) hsα hsβ (Y s)]
     rw [AlongCurve.chartCurve_def]
   refine ⟨V, ?_, ?_, ?_⟩
   · rw [hV_def]

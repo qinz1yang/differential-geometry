@@ -12,23 +12,6 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-theorem exists_pos_gronwallBound_lt_of_pos (L T R : ℝ) (hR : 0 < R) :
-    ∃ θ : ℝ, 0 < θ ∧ θ < R ∧ gronwallBound θ L θ T < R := by
-  let e : ℕ → ℝ := fun n => 1 / (n + 1 : ℝ)
-  have he : Tendsto e atTop (𝓝 0) := by
-    simpa [e] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
-  have hbound : Tendsto (fun n => gronwallBound (e n) L (e n) T) atTop (𝓝 0) :=
-    (DifferentialGeometry.Analysis.ODE.tendsto_gronwallBound_zero_zero L T).comp
-      (he.prodMk_nhds he)
-  obtain ⟨n, hnBound, hnSmall⟩ :=
-    ((Metric.tendsto_nhds.mp hbound R hR).and (Metric.tendsto_nhds.mp he R hR)).exists
-  have hen : 0 < e n := by
-    dsimp [e]
-    positivity
-  refine ⟨e n, hen, ?_, ?_⟩
-  · simpa [Real.dist_eq, abs_of_pos hen] using hnSmall
-  · exact (le_abs_self _).trans_lt (by simpa [Real.dist_eq] using hnBound)
-
 theorem tendstoUniformlyOn_of_tendsto_of_lipschitzOnWith_limit
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {a b r : ℝ} (hr : 0 < r)
     {v : ℕ → X → X} {vInf : X → X} {z : ℕ → ℝ → X} {zInf : ℝ → X}
@@ -48,7 +31,7 @@ theorem tendstoUniformlyOn_of_tendsto_of_lipschitzOnWith_limit
   intro ε hε
   set R : ℝ := min r ε with hRdef
   have hR : 0 < R := lt_min hr hε
-  obtain ⟨θ, hθ, hθR, hgb⟩ := exists_pos_gronwallBound_lt_of_pos (L : ℝ) (b - a) R hR
+  obtain ⟨θ, hθ, hθR, hgb⟩ := exists_pos_gronwallBound_lt (L : ℝ) (b - a) R hR
   filter_upwards [Metric.tendsto_nhds.mp hinit θ hθ,
     Metric.tendstoUniformlyOn_iff.mp hconv θ hθ] with i hi hv t ht
   let d : ℝ → ℝ := fun s => dist (z i s) (zInf s)
@@ -145,7 +128,7 @@ theorem tendstoUniformlyOn_of_christoffel_tendsto
   have h2 := (Metric.tendstoUniformlyOn_iff (F := fun (_ : ℕ) (q : F × F) => q.2)
     (f := fun q => q.2) (p := atTop) (s := cthickening r (zInf '' Icc a b))).mpr
     fun ε hε => Eventually.of_forall fun i q _ => by simpa using hε
-  have hpair := tendstoUniformlyOn_prodMk h1 h2
+  have hpair := tendstoUniformlyOn_prodMk_aux h1 h2
   have hΓc : ContinuousOn ΓInf (cthickening r (c '' Icc a b)) :=
     (hΓInf.continuousOn).mono hrU
   have hcpt : IsCompact ((ΓInf '' cthickening r (c '' Icc a b)) ×ˢ

@@ -135,7 +135,7 @@ theorem capOfDP (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2
   have hone := oneLeCapW (I := I) (M := M) g₀ P x i
   have hnn := nnCapW (I := I) (M := M) g₀ P x i
   have hΛ0 : (0 : ℝ) ≤ Λ := le_trans zero_le_one hΛ1
-  rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 0 2 i P x]
+  rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 0 2 i P x]
   have hgoal : covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (i + 1) ≤
       Λ * Combinatorics.antidiagonalTupleGridWindow
         (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ (iteratedCovGrad (I := I) g₀ 0 2 1 P) x) (i + 1) := by

@@ -1,6 +1,9 @@
 import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
+import DifferentialGeometry.Topology.VanKampen.Generation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
+import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrixCoherence
 
 set_option autoImplicit false
 
@@ -9,13 +12,6 @@ noncomputable section
 open CategoryTheory Set
 
 namespace DifferentialGeometry.Topology.VanKampen
-
-private theorem mapOfEq_rfl {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    (f : C(Y, Z)) (y : Y) :
-    FundamentalGroup.mapOfEq f (rfl : f y = f y) = FundamentalGroup.map f y := by
-  ext p
-  rw [FundamentalGroup.mapOfEq_apply]
-  exact Path.Homotopic.Quotient.cast_rfl_rfl _
 
 private theorem fundamentalGroupEquivAmalgamatedProduct_of_false {X : Type*} [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
@@ -45,18 +41,6 @@ private theorem fundamentalGroupEquivAmalgamatedProduct_of_true {X : Type*} [Top
   rw [mapOfEq_rfl] at h
   exact h
 
-private theorem markedMap_constant_path {X Y : Type*}
-    [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y))
-    (x : X) {y : Y} (h : f x = y) :
-    markedMap f x ((Path.refl y).cast rfl h) = FundamentalGroup.mapOfEq f h := by
-  subst y
-  ext a
-  change fundamentalGroupChangeBasepoint (Path.refl (f x))
-    (FundamentalGroup.map f x a) = FundamentalGroup.mapOfEq f rfl a
-  rw [DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint_refl,
-    FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
-  rfl
-
 private theorem conj_multiplicative_int (k g : Multiplicative ℤ) :
     k * g * k⁻¹ = g := by
   rw [mul_comm k g, mul_assoc, mul_inv_cancel, mul_one]
@@ -85,23 +69,13 @@ private theorem circleHomAt_path_irrel {Y : Type*} [TopologicalSpace Y]
       ((FundamentalGroup.map ρ y) a)))]
   rw [mul_assoc, inv_mul_cancel, mul_one]
 
-private theorem markedMap_comp_map {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X) {z : Z}
-    (γ : Path z (g (f x))) :
-    (markedMap g (f x) γ).comp (FundamentalGroup.map f x) =
-      markedMap (g.comp f) x γ := by
-  ext a
-  simp only [markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  rfl
-
 private theorem circleHomAt_comp_map {Y Y' : Type*} [TopologicalSpace Y] [TopologicalSpace Y']
     (ρ : C(Y, Circle)) (i : C(Y', Y)) (y : Y') (β : Path 1 (ρ (i y)))
     (a : FundamentalGroup Y' y) :
     circleHomAt ρ (i y) β (FundamentalGroup.map i y a) = circleHomAt (ρ.comp i) y β a := by
   change fundamentalGroupCircleEquivInt (markedMap ρ (i y) β (FundamentalGroup.map i y a)) =
     fundamentalGroupCircleEquivInt (markedMap (ρ.comp i) y β a)
-  rw [← markedMap_comp_map i ρ y β]
+  rw [← ThreeManifold.Seifert.markedMap_comp_map i ρ y β]
   rfl
 
 private theorem circleHom_map {Y Y' : Type*} [TopologicalSpace Y] [TopologicalSpace Y']

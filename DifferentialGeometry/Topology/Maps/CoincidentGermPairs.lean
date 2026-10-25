@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Maps.CollisionPairs
 import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
+import DifferentialGeometry.Topology.Maps.TwoMapLocalCoincidentGerms
 
 set_option autoImplicit false
 
@@ -12,21 +13,6 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 def coincidentGermPairs (f : X → Y) : Set (X × X) :=
   {p | p.1 ≠ p.2 ∧ f p.1 = f p.2 ∧
     Filter.map f (𝓝 p.1) = Filter.map f (𝓝 p.2)}
-
-private theorem map_nhds_eq_image_nhdsWithin
-    {f : X → Y} {U : Set X} (hU : IsOpen U)
-    (hemb : IsEmbedding (U.domRestrict f)) {x : X} (hx : x ∈ U) :
-    Filter.map f (𝓝 x) = 𝓝[f '' U] (f x) := by
-  let z : U := ⟨x, hx⟩
-  have hval : Filter.map (Subtype.val : U → X) (𝓝 z) = 𝓝 x :=
-    hU.isOpenEmbedding_subtypeVal.map_nhds_eq z
-  have he := hemb.map_nhds_eq z
-  rw [Set.range_domRestrict] at he
-  calc
-    Filter.map f (𝓝 x) = Filter.map (U.domRestrict f) (𝓝 z) := by
-      simpa only [Filter.map_map, Set.domRestrict_eq] using
-        (congrArg (Filter.map f) hval).symm
-    _ = 𝓝[f '' U] (f x) := he
 
 theorem isOpen_fst_image_coincidentGermPairs
     [CompactSpace X] [T2Space X] [T2Space Y]
@@ -41,9 +27,9 @@ theorem isOpen_fst_image_coincidentGermPairs
   let b' : f ⁻¹' {f a} := ⟨b, hab.2.1.symm⟩
   have hab' : a' ≠ b' := fun h => hab.1 (congrArg Subtype.val h)
   have hmapA : Filter.map f (𝓝 a) = 𝓝[f '' U a'] (f a) :=
-    map_nhds_eq_image_nhdsWithin (hU a').1 (hU a').2.2 (hU a').2.1
+    map_nhds_eq_image_nhdsWithin_of_embedded_open (hU a').1 (hU a').2.2 (hU a').2.1
   have hmapB : Filter.map f (𝓝 b) = 𝓝[f '' U b'] (f b) :=
-    map_nhds_eq_image_nhdsWithin (hU b').1 (hU b').2.2 (hU b').2.1
+    map_nhds_eq_image_nhdsWithin_of_embedded_open (hU b').1 (hU b').2.2 (hU b').2.1
   have hrelative : 𝓝[f '' U a'] (f a) = 𝓝[f '' U b'] (f a) := by
     have hh := hmapA.symm.trans (hab.2.2.trans hmapB)
     rwa [← hab.2.1] at hh
@@ -62,8 +48,8 @@ theorem isOpen_fst_image_coincidentGermPairs
     subst w
     exact Set.disjoint_left.mp (hdisj hab') hzU hwU
   refine ⟨(z, w), ⟨hzw, hfw.symm, ?_⟩, rfl⟩
-  rw [map_nhds_eq_image_nhdsWithin (hU a').1 (hU a').2.2 hzU,
-    map_nhds_eq_image_nhdsWithin (hU b').1 (hU b').2.2 hwU, hfw]
+  rw [map_nhds_eq_image_nhdsWithin_of_embedded_open (hU a').1 (hU a').2.2 hzU,
+    map_nhds_eq_image_nhdsWithin_of_embedded_open (hU b').1 (hU b').2.2 hwU, hfw]
   apply nhdsWithin_eq_iff_eventuallyEqSet.mpr
   apply eventuallyEqSet_iff.mpr
   exact Filter.mem_of_superset (hWopen.mem_nhds hzW) hWsub

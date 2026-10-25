@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeLocalCurvatureBound
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 set_option autoImplicit false
 
@@ -107,13 +108,10 @@ theorem exists_normalized_klim_local_curvature_constants_of_harnackCollapse
   simpa only [KLimLocalCurvatureBound] using
     kLimLocalCurvatureBound_of_harnackCollapseBound (I := I) hdim h
 
-private theorem harnackCollapseThreeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 theorem kLimLocalCurvatureBound_threeSpace_of_harnackCollapseBound
     (h : KLimHarnackCollapseBound.{u, 0, 0} (I := I3) universalKappaConstant) :
     KLimLocalCurvatureBound.{u, 0, 0} (I := I3) universalKappaConstant :=
   kLimLocalCurvatureBound_of_harnackCollapseBound (I := I3)
-    harnackCollapseThreeSpaceFinrank h
+    finrank_threeSpace_eq_three h
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

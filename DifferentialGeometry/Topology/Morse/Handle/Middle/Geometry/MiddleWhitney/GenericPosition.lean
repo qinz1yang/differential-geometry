@@ -908,7 +908,7 @@ theorem exists_whitney_generic_position (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(�
       ∀ z ∈ ψ.source, f (ψ z) = c + z i₀ := by
     intro y hy
     obtain ⟨ψ, i₀, r, hr, hball, hψ0, hψ, hψs, hψf⟩ :=
-      IndexOnePartner.exists_levelChart hf (hreg y (hUW hy))
+      Morse.exists_levelChart hf (hreg y (hUW hy))
     refine ⟨ψ, i₀, ?_, hψ, hψs, ?_⟩
     · rw [← hψ0]
       exact ψ.map_source (hball (Metric.mem_ball_self hr))

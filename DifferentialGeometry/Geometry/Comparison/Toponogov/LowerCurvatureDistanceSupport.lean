@@ -118,7 +118,7 @@ theorem calabiDist_sharp_hess_support_of_sectional_lower_bound_on_minimizing_len
   let e : TangentSpace I tail.splitPoint := tail.terminalLength⁻¹ • tail.endpointVector
   have he_unit : g.inner tail.splitPoint e e = 1 := by
     dsimp only [e]
-    rw [gInner_smul_self (I := I) g tail.splitPoint, hu_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g tail.splitPoint, hu_sq]
     field_simp [tail.terminalLength_pos.ne']
   have hscale : tail.terminalLength • e = tail.endpointVector := by
     dsimp only [e]
@@ -256,7 +256,7 @@ theorem calabiDist_sharp_hess_support_of_sectional_lower_bound_on_minimizing_len
           (gradientFun (I := I) g rho x)
           (gradientFun (I := I) g rho x) = 1 := by
     rw [hgrad, hgrad_br,
-      gInner_smul_self (I := I) g x, hspeed, tail.endpointVector_norm,
+      SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hspeed, tail.endpointVector_norm,
       hu_sq]
     field_simp [tail.terminalLength_pos.ne']
   refine ⟨rho, U, hUopen, hxU, contMDiffOn_const.add hbrU,

@@ -113,6 +113,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 
 set_option autoImplicit false
 
@@ -290,18 +291,6 @@ theorem isLocalDiffeomorphAt_seamHeight {x : ℝ} (hx : |x| < 1) (hx0 : x ≠ 0)
     apply mul_ne_zero (by norm_num)
     exact div_ne_zero (neg_ne_zero.mpr hx0) this.ne'
 
-theorem contMDiff_circle_zpow {e : ℤ} (he : e = 1 ∨ e = -1) :
-    ContMDiff (𝓡 1) (𝓡 1) ∞ (fun u : Circle => u ^ e) := by
-  rcases he with rfl | rfl
-  · simp only [zpow_one]
-    exact contMDiff_id
-  · simp only [zpow_neg, zpow_one]
-    exact contMDiff_inv (𝓡 1) ∞
-
-theorem zpow_zpow_unit {e : ℤ} (he : e = 1 ∨ e = -1) (u : Circle) : (u ^ e) ^ e = u := by
-  rw [← zpow_mul]
-  rcases he with rfl | rfl <;> simp
-
 def bandPhase (e d : ℤ) (x h : ℝ) : Circle :=
   Circle.exp (e * d * smoothSign x * hostTheta h)
 
@@ -319,9 +308,9 @@ def shearDiffeo (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e₁ = -1) :
   toFun q := ((q.1.1, q.2), q.1.2 ^ e₁ * bandPhase e₀ d q.1.1 q.2)
   invFun q := ((q.1.1, (q.2 * (bandPhase e₀ d q.1.1 q.1.2)⁻¹) ^ e₁), q.1.2)
   left_inv q := by
-    simp only [mul_inv_cancel_right, zpow_zpow_unit he₁]
+    simp only [mul_inv_cancel_right, DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he₁]
   right_inv q := by
-    simp only [zpow_zpow_unit he₁, inv_mul_cancel_right]
+    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he₁, inv_mul_cancel_right]
   contMDiff_toFun := by
     change ContMDiff BandModel (PlaneModel.prod (𝓡 1)) ∞
       (fun q : (ℝ × Circle) × ℝ => ((q.1.1, q.2), q.1.2 ^ e₁ * bandPhase e₀ d q.1.1 q.2))
@@ -330,7 +319,7 @@ def shearDiffeo (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e₁ = -1) :
     have hpair : ContMDiff BandModel PlaneModel ∞ (fun q : (ℝ × Circle) × ℝ => (q.1.1, q.2)) :=
       hx.prodMk contMDiff_snd
     have hu : ContMDiff BandModel (𝓡 1) ∞ (fun q : (ℝ × Circle) × ℝ => q.1.2 ^ e₁) :=
-      (contMDiff_circle_zpow he₁).comp (contMDiff_snd.comp contMDiff_fst)
+      (DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.contMDiff_zpow_sign he₁).comp (contMDiff_snd.comp contMDiff_fst)
     have hb : ContMDiff BandModel (𝓡 1) ∞
         (fun q : (ℝ × Circle) × ℝ => bandPhase e₀ d q.1.1 q.2) :=
       contMDiff_bandPhase_comp e₀ d hx contMDiff_snd
@@ -345,7 +334,7 @@ def shearDiffeo (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e₁ = -1) :
         (contMDiff_snd.comp contMDiff_fst)
     have hν : ContMDiff (PlaneModel.prod (𝓡 1)) (𝓡 1) ∞
         (fun q : (ℝ × ℝ) × Circle => (q.2 * (bandPhase e₀ d q.1.1 q.1.2)⁻¹) ^ e₁) :=
-      (contMDiff_circle_zpow he₁).comp (contMDiff_snd.mul hb.inv)
+      (DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.contMDiff_zpow_sign he₁).comp (contMDiff_snd.mul hb.inv)
     have hx : ContMDiff (PlaneModel.prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞ (fun q : (ℝ × ℝ) × Circle => q.1.1) :=
       contMDiff_fst.comp contMDiff_fst
     have hh : ContMDiff (PlaneModel.prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞ (fun q : (ℝ × ℝ) × Circle => q.1.2) :=

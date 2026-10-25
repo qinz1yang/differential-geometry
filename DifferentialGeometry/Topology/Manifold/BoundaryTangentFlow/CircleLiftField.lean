@@ -3,6 +3,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
+import DifferentialGeometry.Topology.Manifold.AddCircle.CircleSimpHGI
 
 set_option autoImplicit false
 
@@ -45,7 +46,7 @@ theorem exists_local_angle (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p) 
   have hexp : ∀ q, Circle.exp (θ₀ q) = p q := by
     intro q
     change Circle.exp (2 * Real.pi * angleLift α (d.symm (p q))) = p q
-    rw [← diffeomorphCircle_coe, coe_angleLift]
+    rw [← AddCircle.diffeomorphCircle_apply_coe, coe_angleLift]
     exact d.apply_symm_apply (p q)
   obtain ⟨f, -, hf⟩ :=
     (SmoothBumpFunction.nhds_basis_tsupport (I := I) q₀).mem_iff.mp (hN.mem_nhds hq₀N)

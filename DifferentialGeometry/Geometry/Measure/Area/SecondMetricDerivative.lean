@@ -11,7 +11,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-private theorem hasDerivAt_deriv_sqrt_gram
+theorem hasDerivAt_deriv_sqrt_gram
     {a b c : ℝ → ℝ} {t : ℝ}
     (ha : ContDiffAt ℝ 2 a t) (hb : ContDiffAt ℝ 2 b t)
     (hc : ContDiffAt ℝ 2 c t) (hpos : 0 < a t)

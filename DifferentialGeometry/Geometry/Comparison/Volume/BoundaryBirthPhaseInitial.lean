@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseContinuation
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -18,11 +19,9 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem birthPhaseInitial_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryBirth_phase_initial_frame (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      birthPhaseInitial_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -48,7 +47,7 @@ theorem boundaryBirth_phase_initial_frame (g : SmoothRiemannianMetric I M) :
                 covDerivAlong k (fun r => ρ (u, r))
                   (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r w) a := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    birthPhaseInitial_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

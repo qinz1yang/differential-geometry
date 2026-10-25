@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
+import DifferentialGeometry.Topology.Manifold.OrientationTransport
 
 set_option autoImplicit false
 
@@ -10,20 +11,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
 open DifferentialGeometry.Topology.Manifold
-
-private theorem orientation_map_reindex_comm_LFR54Q0
-    {W W' : Type*} [AddCommGroup W] [Module ℝ W] [AddCommGroup W'] [Module ℝ W']
-    {ι κ : Type*} (e : W ≃ₗ[ℝ] W') (i : ι ≃ κ) (o : Orientation ℝ W ι) :
-    Orientation.map κ e (Orientation.reindex ℝ W i o) =
-      Orientation.reindex ℝ W' i (Orientation.map ι e o) := by
-  induction o using Module.Ray.ind with
-  | h v hv =>
-    simp only [Orientation.map_apply, Orientation.reindex_apply]
-    have heq : (v.domDomCongr i).compLinearMap (e.symm : W' →ₗ[ℝ] W) =
-        (v.compLinearMap (e.symm : W' →ₗ[ℝ] W)).domDomCongr i := by
-      ext x
-      rfl
-    simp only [heq]
 
 section Charts
 
@@ -137,7 +124,7 @@ def unitSphereSmoothOrientation (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 
   funext z
   simp only [Function.comp_apply]
   rw [unitSphere_preferredChartTangentEquiv hp p z.val z.property,
-    orientation_map_reindex_comm_LFR54Q0]
+    orientation_map_reindex_comm]
 
 theorem unitSphereSmoothOrientation_apply (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)

@@ -21,7 +21,6 @@ section Args
 theorem abs_arg_lt_of_re_pos {z : ℂ} (h : 0 < z.re) : |arg z| < Real.pi / 2 :=
   abs_arg_lt_pi_div_two_iff.mpr (Or.inl h)
 
-
 theorem arg_eq_arctan_of_re_pos {z : ℂ} (h : 0 < z.re) : arg z = Real.arctan (z.im / z.re) := by
   have hb := abs_lt.mp (abs_arg_lt_of_re_pos h)
   rw [← tan_arg, Real.arctan_tan hb.1 hb.2]
@@ -226,18 +225,6 @@ theorem screwAt_universalSL2_two (hm : ConnectionModel.universalSL2.baseCurvatur
   have h := screwAt_universalSL2_two_centre hm (hypVertex c) (by simp [hypVertex]) p q ℓ x
   rwa [hb_hypVertex hc] at h
 
-theorem hyperboloidInv_add_fibreShift (l : ℝ) (x : ModelCoordinates) (s : ℝ) :
-    hyperboloidInv l (x + fibreShift s) = hyperboloidInv l x + fibreShift s := by
-  ext i
-  fin_cases i <;> simp [hyperboloidInv, hyperboloidHeight, fibreShift]
-  ring
-
-theorem hyperboloidMap_add_fibreShift (l : ℝ) (g : ModelCoordinates) (s : ℝ) :
-    hyperboloidMap l (g + fibreShift s) = hyperboloidMap l g + fibreShift s := by
-  ext i
-  fin_cases i <;> simp [hyperboloidMap, fibreShift]
-  ring
-
 theorem coordinateShift_add_fibreShift (k : CoordinateModel)
     (hk : k = .hyperbolicProduct ∨ k = .universalSL2) (a b y : ModelCoordinates) (s : ℝ) :
     coordinateShift k a b (y + fibreShift s) = coordinateShift k a b y + fibreShift s := by
@@ -258,13 +245,13 @@ theorem recentre_add_fibreShift_hyp (m : ConnectionModel) (hm : m.baseCurvature 
             (hyperboloidInv 0 v) (hyperboloidInv 0 x + fibreShift s)) :=
           congrArg (hyperboloidMap 0)
             (congrArg (fun y => coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
-              (hyperboloidInv 0 v) y) (hyperboloidInv_add_fibreShift 0 x s))
+              (hyperboloidInv 0 v) y) (screwLiftHyperInv_fibre 0 x s))
       _ = hyperboloidMap 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
             (hyperboloidInv 0 v) (hyperboloidInv 0 x)) + fibreShift s :=
           (congrArg (hyperboloidMap 0)
             (coordinateShift_add_fibreShift .hyperbolicProduct (Or.inl rfl)
               (hyperboloidInv 0 0) (hyperboloidInv 0 v) (hyperboloidInv 0 x) s)).trans
-            (hyperboloidMap_add_fibreShift 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
+            (screwLiftHyperMap_fibre 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
               (hyperboloidInv 0 v) (hyperboloidInv 0 x)) s)
       _ = recentre .hyperbolicProduct hm v x + fibreShift s :=
           (congrArg (fun z => z + fibreShift s) (recentre_hyperbolicProduct_apply hm v x)).symm
@@ -276,13 +263,13 @@ theorem recentre_add_fibreShift_hyp (m : ConnectionModel) (hm : m.baseCurvature 
             (hyperboloidInv 1 v) (hyperboloidInv 1 x + fibreShift s)) :=
           congrArg (hyperboloidMap 1)
             (congrArg (fun y => coordinateShift .universalSL2 (hyperboloidInv 1 0)
-              (hyperboloidInv 1 v) y) (hyperboloidInv_add_fibreShift 1 x s))
+              (hyperboloidInv 1 v) y) (screwLiftHyperInv_fibre 1 x s))
       _ = hyperboloidMap 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
             (hyperboloidInv 1 v) (hyperboloidInv 1 x)) + fibreShift s :=
           (congrArg (hyperboloidMap 1)
             (coordinateShift_add_fibreShift .universalSL2 (Or.inr rfl)
               (hyperboloidInv 1 0) (hyperboloidInv 1 v) (hyperboloidInv 1 x) s)).trans
-            (hyperboloidMap_add_fibreShift 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
+            (screwLiftHyperMap_fibre 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
               (hyperboloidInv 1 v) (hyperboloidInv 1 x)) s)
       _ = recentre .universalSL2 hm v x + fibreShift s :=
           (congrArg (fun z => z + fibreShift s) (recentre_universalSL2_apply hm v x)).symm

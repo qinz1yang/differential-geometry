@@ -77,26 +77,6 @@ private lemma perAlphaSobolevConstant_intrinsic_bound
     (exists_perAlphaSobolevConstant
       (I := I) (M := M) g r s α)).2 S Idx Jdx
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma wkpNormChart_tensorChartComponentScalar_eq_zero_of_inactive_intrinsic
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {α : M} (hα : α ∉ chartAtlasPOUActiveFinset I M)
-    (S : SmoothCcTensor g r s)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    wkpNormChart (I := I) (M := M) 1 2
-        (tensorChartComponentScalar (I := I) (M := M)
-          g r s S α Idx Jdx) = 0 := by
-  have h_zero :=
-    chartAtlasPOU_eq_zero_of_notMem_activeFinset (I := I) (M := M) hα
-  have h_scalar_zero :
-      tensorChartComponentScalar (I := I) (M := M)
-        g r s S α Idx Jdx = 0 :=
-    tensorChartComponentScalar_eq_zero_of_pou_zero
-      (I := I) (M := M) g r s α h_zero S Idx Jdx
-  rw [h_scalar_zero]
-  exact wkpNormChart_zero_fun (I := I) (M := M) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-
 private noncomputable def totalActiveSobolevConstant
     (g : SmoothRiemannianMetric I M) (r s : ℕ) : ℝ :=
   ∑ α ∈ chartAtlasPOUActiveFinset I M,
@@ -176,7 +156,7 @@ theorem tensorChartComponent_wkpNormChart_le
               (‖S‖₊ : ℝ≥0∞) :=
       mul_le_mul_of_nonneg_right h_const_le (by exact zero_le)
     exact h_per.trans h_envelope_le
-  · rw [wkpNormChart_tensorChartComponentScalar_eq_zero_of_inactive_intrinsic
+  · rw [wkpNormChart_tensorChartComponentScalar_eq_zero_of_inactive
       (I := I) (M := M) g r s hα S.toCcTensor Idx Jdx]
     exact zero_le
 

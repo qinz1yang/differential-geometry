@@ -46,7 +46,7 @@ lemma lipschitz_of_contDiff_compactSupport
   exact hdist
 
 omit [NeZero d] in
-private lemma measurePreserving_constSub (z : E) :
+lemma measurePreserving_constSub (z : E) :
     MeasurePreserving (fun t : E => z - t) volume volume := by
   have h_neg : MeasurePreserving (fun t : E => -t) volume volume :=
     Measure.measurePreserving_neg volume

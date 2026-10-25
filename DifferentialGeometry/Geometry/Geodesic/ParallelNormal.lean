@@ -38,7 +38,7 @@ theorem parallelTransportSection_velocity (g : SmoothRiemannianMetric I M)
   have hvel := velocity_contMDiff hγ
   have hh := parallel_field_eq_section g γ (hγ.of_le (by decide)) hL
     (fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) rfl
-    (fun t _ => DifferentialGeometry.Geometry.Riemannian.Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
+    (fun t _ => DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
       (hvel.contMDiffAt.of_le (by decide)))
     (fun t ht => covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t
       (hγ.contMDiffAt.of_le (by decide)) (hg t ht))
@@ -70,7 +70,7 @@ theorem exists_smooth_parallel_unit_normal_field (g : SmoothRiemannianMetric I M
   have hVpar := fun t ht => hpar t (hcc ht)
   have hVeq := parallel_field_eq_section g γ hγ2 hL V v hV0 hVdiff hVpar
   have hTdiff := fun t (_ : t ∈ Icc (0 : ℝ) L) =>
-    DifferentialGeometry.Geometry.Riemannian.Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
+    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((velocity_contMDiff hγ).contMDiffAt (x := t) |>.of_le (by decide))
   have hTpar := fun t (ht : t ∈ Icc (0 : ℝ) L) =>
     covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t
@@ -129,7 +129,7 @@ theorem exists_parallel_orthonormal_normal_frame (g : SmoothRiemannianMetric I M
     (hVsm i).contMDiffAt (isOpen_Ioo.mem_nhds (hIcc i ht))
   have hZdiff (i : ι) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       DifferentiableAt ℝ (chartRepAt (I := I) γ (V i) t) t :=
-    chartRepAt_differentiableAt_of_total_contMDiffAt
+    differentiableAt_chartRepAt_of_contMDiffAt_two
       ((hZbundle i t ht).of_le (by norm_num))
   have hZON : ∀ t, t ∈ Icc (0 : ℝ) L → ∀ i j,
       g.inner (γ t) (V i t) (V j t) = if i = j then 1 else 0 := by
@@ -141,7 +141,6 @@ theorem exists_parallel_orthonormal_normal_frame (g : SmoothRiemannianMetric I M
     rw [hV0 i, hV0 j, hON i j] at hconst
     exact hconst t ht
   exact ⟨V, hV0, hZbundle, hVpar, hZON, fun t ht i => hVperp i t ht⟩
-
 
 theorem exists_parallel_orthonormal_normal_frame_continuation
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) {ι : Type*} [DecidableEq ι]
@@ -178,11 +177,11 @@ theorem exists_parallel_orthonormal_normal_frame_continuation
       (fun i => F₀ i 0) (fun i j => hF₀ON 0 h0r i j) (fun i => (g.symm (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) (F₀ i 0)).trans (hF₀perp 0 h0r i))
   have hZdiff (i : ι) (t : ℝ) (ht : t ∈ Icc 0 T) :
       DifferentiableAt ℝ (chartRepAt (I := I) γ (Z i) t) t :=
-    chartRepAt_differentiableAt_of_total_contMDiffAt
+    differentiableAt_chartRepAt_of_contMDiffAt_two
       ((hZsm i t ht).of_le (by norm_num))
   have hF₀diff (i : ι) (t : ℝ) (ht : t ∈ Ioo lo r₁) :
       DifferentiableAt ℝ (chartRepAt (I := I) γ (F₀ i) t) t :=
-    chartRepAt_differentiableAt_of_total_contMDiffAt
+    differentiableAt_chartRepAt_of_contMDiffAt_two
       ((hF₀sm i t ht).of_le (by norm_num))
   have hZeqF0 (i : ι) (t : ℝ) (ht : t ∈ Ico 0 s₁) : Z i t = F₀ i t := by
     have htr : t < r₁ := lt_of_lt_of_le ht.2 hs₁r
@@ -266,6 +265,5 @@ theorem exists_parallel_orthonormal_normal_frame_continuation
       rw [heq]
       exact (g.symm (γ t) (Z i t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))).trans
         (hZperp t (htZ_of_mem t ht h) i)
-
 
 end DifferentialGeometry.Geometry.Riemannian.Geodesic

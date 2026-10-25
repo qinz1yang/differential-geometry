@@ -23,6 +23,7 @@ import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
 import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
 
 set_option autoImplicit false
 
@@ -122,7 +123,7 @@ theorem exists_annular_exact_scale_strainer_riemannian_of_complete {σ : ℝ} (h
   intro M _ _ _ _ _ _ g hg p hsec
   let := inducedMetricSpace g
   intro C _ o H δ φ hδ q hq1 hq2 lam hlam hΛ
-  refine ⟨?_, hK M C (inducedMetricSpace_segments_of_riemannianMetricComplete hg) p o H φ hδ ?_
+  refine ⟨?_, hK M C (inducedMetricSpace_segments_of_complete hg) p o H φ hδ ?_
     q hq1 hq2 lam ((le_max_left _ _).trans hΛ)⟩
   · refine sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hundred hsec hσ hσone
       hlam ((le_max_right _ _).trans hΛ) ?_
@@ -165,7 +166,7 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian_of_complete {β : �
       exact _root_.Metric.ball_subset_ball (by norm_num)
     exact hsub hy
   intro δ o
-  exact hK M (inducedMetricSpace_segments_of_riemannianMetricComplete hg)
+  exact hK M (inducedMetricSpace_segments_of_complete hg)
     p (dimH_le_finrank_inducedMetricSpace g _)
     (inducedMetricSpace_fourPointComparison_levels_of_complete hg p (by positivity) hsec' _ le_rfl)
 
@@ -201,7 +202,7 @@ theorem annular_exact_scale_strainer_riemannian_explicit_of_complete {σ θ : �
     rw [he] at h
     linarith
   refine ⟨?_, annular_exact_scale_strainer_explicit hσ hσone hθ hθpi hθside
-    (inducedMetricSpace_segments_of_riemannianMetricComplete hg) p o H φ hδ ?_ q hq1 hq2 lam hΛ⟩
+    (inducedMetricSpace_segments_of_complete hg) p o H φ hδ ?_ q hq1 hq2 lam hΛ⟩
   · refine sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hundred hsec hσ hσone
       hlam hσinv ?_
     intro y hy

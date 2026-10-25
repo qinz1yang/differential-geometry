@@ -441,7 +441,7 @@ private theorem exists_positive_terminal_cylinder
   exact DifferentialGeometry.Topology.exists_pos_on_terminal_cylinder (X := M) hT
     (by simpa only [spacetimeSlab] using hu_cont) hc
 
-private theorem fixed_metric_spatial_zero_drift
+theorem fixed_metric_spatial_zero_drift
     [I.Boundaryless]
     [T2Space M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
@@ -725,7 +725,7 @@ private theorem fixed_metric_lower_bound_from_positive_time
     unfold heatOperatorWithDrift driftTerm
     rw [hlapAt]
     simpa [G] using hu_super (a + s) hq hqpos x
-  have hv_nonneg := strict_barrier_positive_region (I := I) G S (fun _ _ => 0) v
+  have hv_nonneg := strict_barrier_nonnegative_of_positive_time (I := I) G S (fun _ _ => 0) v
     hv_cont hv0 hv_time hv_mdiff hv_grad
     (fun s hs hspos x _ => hv_super s hs hspos x)
   intro t ht x
@@ -790,7 +790,7 @@ private theorem scalar_strong_maximum_principle_fixed_metric_spatial_at
     (fun s hs x => hu_nonneg s (hsub hs) x) hu_time' hu_space'
     hu_super' hc y
 
-private theorem fixed_metric_zero_drift
+theorem fixed_metric_zero_drift
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
@@ -836,34 +836,6 @@ private theorem fixed_metric_zero_drift
     g ha haT u hu_cont hu_time hu_space hu_super hinit T ⟨haT, le_rfl⟩ y
   rw [hy] at hlower
   exact (not_lt_of_ge hlower hm).elim
-
-private theorem fixed_metric_positive_zero_drift
-    [I.Boundaryless]
-    [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (g : SmoothRiemannianMetric I M)
-    {T : Real} (hT : 0 < T)
-    (u : Real → M → Real)
-    (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
-      (spacetimeSlab (M := M) T))
-    (hu_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ u t x)
-    (hu_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
-      DifferentiableWithinAt Real (fun s => u s x) (Set.Icc 0 T) t)
-    (hu_space : ∀ t ∈ Set.Icc 0 T, 0 < t →
-      ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (hu_super : ∀ (t : Real) (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
-      (x : M),
-      0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x)
-    {t : Real} (ht : t ∈ Set.Icc 0 T) {x : M} (hx : 0 < u t x)
-    (y : M) :
-    0 < u T y := by
-  by_contra hy
-  have hy0 : u T y = 0 := le_antisymm (le_of_not_gt hy)
-    (hu_nonneg T ⟨hT.le, le_rfl⟩ y)
-  have hpast := fixed_metric_zero_drift (I := I)
-    g hT u hu_cont hu_nonneg hu_time hu_space hu_super hy0 t ht x
-  linarith
 
 private theorem fixed_metric_with_drift_strong_maximum_principle_of_barrier
     [I.Boundaryless]
@@ -935,12 +907,12 @@ private theorem fixed_metric_with_drift_strong_maximum_principle_of_barrier
       obtain ⟨xB, hxB, hxBmax⟩ := hKcompact.exists_isMaxOn
         (by simpa [K] using hKne) hell_cont.continuousOn
       have hqm : 0 < q xm := g.pos xm _ (hgrad_ne xm hxm.1 hxm.2)
-      have hqq : 0 ≤ q xq := metric_inner_self_nonneg (I := I) (M := M) g _ _
+      have hqq : 0 ≤ q xq := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g _ _
       refine ⟨q xm, ell xB + C + q xq, hqm, by positivity,
         (fun x hx => hxmin (by simpa [K] using hx)), ?_⟩
       intro t ht x hx
       have hqx : q x ≤ q xq := hxqmax (by simpa [K] using hx)
-      have hq0 : 0 ≤ q x := metric_inner_self_nonneg (I := I) (M := M) g _ _
+      have hq0 : 0 ≤ q x := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g _ _
       have hcs := metric_inner_cauchy_schwarz_sq (I := I) (M := M) g x
         (X t x) (gradientFun (I := I) g rho x)
       have hsq : (g.inner x (X t x) (gradientFun (I := I) g rho x)) ^ 2 ≤
@@ -1332,7 +1304,7 @@ private theorem fixed_metric_with_drift_lower_bound_from_positive_time
     unfold heatOperatorWithDrift driftTerm gradientAt
     rw [hlapAt]
     simpa [G, X'] using hu_super (a + s) hq hqpos x
-  have hv_nonneg := strict_barrier_positive_region (I := I) G S X' v
+  have hv_nonneg := strict_barrier_nonnegative_of_positive_time (I := I) G S X' v
     hv_cont hv0 hv_time hv_mdiff hv_grad
     (fun s hs hspos x _ => hv_super s hs hspos x)
   intro t ht x
@@ -2731,7 +2703,7 @@ private theorem time_dependent_metric_with_drift_lower_bound_from_positive_time
     simpa [G', X', shiftedStrongMetricFamily, heatOperatorWithDrift, driftTerm,
       gradientAt, parabolicOperatorWithDrift] using
         hu_super (a + s) hq hqpos x
-  have hv_nonneg := strict_barrier_positive_region (I := I) G' S X' v
+  have hv_nonneg := strict_barrier_nonnegative_of_positive_time (I := I) G' S X' v
     hv_cont hv0 hv_time hv_mdiff hv_grad
     (fun s hs hspos x _ => hv_super s hs hspos x)
   intro t ht x
@@ -3442,60 +3414,6 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_and_pot
       (I := I) G hT X hgrad_cont hheat_cont V L u hu_cont hu_nonneg
         hu_time hu_mdiff hu_grad hu_super hV hy0 t ht x
   linarith
-
-theorem scalar_strong_maximum_principle_fixed_metric_spatial
-    [I.Boundaryless]
-    [T2Space M] [ConnectedSpace M]
-    [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (g : SmoothRiemannianMetric I M)
-    {T : Real} (hT : 0 < T)
-    (u : Real → M → Real)
-    (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
-      (spacetimeSlab (M := M) T))
-    (hu_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ u t x)
-    (hu_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
-      DifferentiableWithinAt Real (fun s => u s x) (Set.Icc 0 T) t)
-    (hu_space : ∀ t ∈ Set.Icc 0 T, 0 < t →
-      ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (hu_super : ∀ (t : Real) (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
-      (x : M),
-      0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x)
-    {c : M} (hc : 0 < u T c) (y : M) :
-    0 < u T y := by
-  apply scalar_strong_maximum_principle_fixed_metric_with_drift_spatial (I := I)
-    g hT (fun _ x => (0 : TangentSpace I x)) (C := 0) le_rfl
-    (fun _ _ _ => by simp) u hu_cont hu_nonneg hu_time hu_space
-  · intro t ht htpos x
-    simpa using hu_super t ht htpos x
-  · exact hc
-
-theorem scalar_strong_maximum_principle_fixed_metric
-    [I.Boundaryless]
-    [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (g : SmoothRiemannianMetric I M)
-    {T : Real} (hT : 0 < T)
-    (u : Real → M → Real)
-    (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
-      (spacetimeSlab (M := M) T))
-    (hu_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ u t x)
-    (hu_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
-      DifferentiableWithinAt Real (fun s => u s x) (Set.Icc 0 T) t)
-    (hu_space : ∀ t ∈ Set.Icc 0 T, 0 < t →
-      ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (hu_super : ∀ (t : Real) (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
-      (x : M),
-      0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x)
-    {y : M} (hy : u T y = 0) :
-    ∀ t ∈ Set.Icc 0 T, ∀ x : M, u t x = 0 := by
-  apply scalar_strong_maximum_principle_fixed_metric_with_drift (I := I)
-    g hT (fun _ x => (0 : TangentSpace I x)) (C := 0) le_rfl
-    (fun _ _ _ => by simp) u hu_cont hu_nonneg hu_time hu_space
-  · intro t ht htpos x
-    simpa using hu_super t ht htpos x
-  · exact hy
 
 theorem scalar_strong_maximum_principle_fixed_metric_positive
     [I.Boundaryless]

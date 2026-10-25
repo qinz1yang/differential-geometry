@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
@@ -30,36 +31,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [Module.Finite ℝ E] in
-private lemma g_inner_zero_left
-    (g : SmoothRiemannianMetric I M) (x : M) (y : TangentSpace I x) :
-    g.inner x (0 : TangentSpace I x) y = 0 := by
-  rw [map_zero, zero_apply]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_add_left
-    (g : SmoothRiemannianMetric I M) (x : M) (v w y : TangentSpace I x) :
-    g.inner x (v + w) y = g.inner x v y + g.inner x w y := by
-  rw [map_add (g.inner x), add_apply]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_add_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v w y : TangentSpace I x) :
-    g.inner x v (w + y) = g.inner x v w + g.inner x v y := by
-  rw [map_add (g.inner x v)]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_smul_left
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v y : TangentSpace I x) :
-    g.inner x (c • v) y = c * g.inner x v y := by
-  rw [map_smul (g.inner x), smul_apply, smul_eq_mul]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_neg_left
-    (g : SmoothRiemannianMetric I M) (x : M) (v y : TangentSpace I x) :
-    g.inner x (-v) y = - g.inner x v y := by
-  rw [map_neg, neg_apply]
-
-omit [Module.Finite ℝ E] in
 private lemma g_norm_const_smul
     (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
     Real.sqrt (g.inner x (c • v) (c • v)) =
@@ -69,99 +40,6 @@ private lemma g_norm_const_smul
   rw [show c * (c * g.inner x v v) = c ^ 2 * g.inner x v v from by ring]
   rw [Real.sqrt_mul (sq_nonneg c)]
   rw [Real.sqrt_sq_eq_abs]
-
-omit [Module.Finite ℝ E] in
-private lemma g_norm_neg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    Real.sqrt (g.inner x (-v) (-v)) = Real.sqrt (g.inner x v v) := by
-  rw [g_inner_neg_left g x v (-v), map_neg]
-  simp
-
-omit [Module.Finite ℝ E] in
-private lemma g_norm_triangle
-    (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
-    Real.sqrt (g.inner x (v + w) (v + w)) ≤
-      Real.sqrt (g.inner x v v) + Real.sqrt (g.inner x w w) := by
-  set a := g.inner x v v
-  set b := g.inner x w w
-  set c := g.inner x v w
-  have ha_nn : 0 ≤ a := by
-    rcases eq_or_ne v 0 with hv0 | hv0
-    · simp [a, hv0]
-    · exact (g.pos x v hv0).le
-  have hb_nn : 0 ≤ b := by
-    rcases eq_or_ne w 0 with hw0 | hw0
-    · simp [b, hw0]
-    · exact (g.pos x w hw0).le
-  have hCS_sq : c ^ 2 ≤ a * b := by
-    have hquad : ∀ t : ℝ, 0 ≤ t * t * a + 2 * t * c + b := by
-      intro t
-      have hpos : 0 ≤ g.inner x (t • v + w) (t • v + w) := by
-        rcases eq_or_ne (t • v + w) 0 with hz | hnz
-        · rw [hz, g_inner_zero_left]
-        · exact (g.pos x _ hnz).le
-      have h_expand : g.inner x (t • v + w) (t • v + w) =
-          t * t * a + 2 * t * c + b := by
-        rw [g_inner_add_left g x (t • v) w (t • v + w),
-            map_add (g.inner x (t • v)) (t • v) w,
-            map_add (g.inner x w) (t • v) w,
-            g_inner_smul_left g x t v (t • v),
-            g_inner_smul_left g x t v w,
-            map_smul (g.inner x v) t v,
-            map_smul (g.inner x w) t v]
-        simp only [smul_eq_mul]
-        have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
-        rw [hsymm]; ring
-      rw [h_expand] at hpos
-      exact hpos
-    rcases lt_or_eq_of_le ha_nn with ha_pos | ha_zero
-    · have hroot := hquad (-c / a)
-      have hsimp : -c / a * (-c / a) * a + 2 * (-c / a) * c + b =
-          b - c^2 / a := by field_simp; ring
-      rw [hsimp] at hroot
-      have hcsa : c ^ 2 / a ≤ b := by linarith
-      have h1 : c ^ 2 = a * (c ^ 2 / a) := by field_simp
-      rw [h1]
-      exact mul_le_mul_of_nonneg_left hcsa ha_nn
-    · have ha_eq : a = 0 := ha_zero.symm
-      have hv_zero : v = 0 := by
-        by_contra hne
-        have hpos : 0 < g.inner x v v := g.pos x v hne
-        rw [show g.inner x v v = a from rfl, ha_eq] at hpos
-        exact lt_irrefl 0 hpos
-      have hc_eq : c = 0 := by
-        change g.inner x v w = 0
-        rw [hv_zero]
-        exact g_inner_zero_left g x w
-      rw [hc_eq, ha_eq]; simp
-  have hC : |c| ≤ Real.sqrt (a * b) := by
-    rw [← Real.sqrt_sq_eq_abs]
-    exact Real.sqrt_le_sqrt hCS_sq
-  have hsqrt_mul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b :=
-    Real.sqrt_mul ha_nn b
-  rw [hsqrt_mul] at hC
-  have hc_le : c ≤ Real.sqrt a * Real.sqrt b := (le_abs_self c).trans hC
-  have h_expand : g.inner x (v + w) (v + w) =
-      a + 2 * c + b := by
-    rw [g_inner_add_left g x v w (v + w),
-      map_add (g.inner x v) v w, map_add (g.inner x w) v w]
-    have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
-    rw [hsymm]; ring
-  rw [h_expand]
-  have h_le_sq : a + 2 * c + b ≤ (Real.sqrt a + Real.sqrt b) ^ 2 := by
-    have h_sq_expand : (Real.sqrt a + Real.sqrt b) ^ 2 =
-        a + 2 * (Real.sqrt a * Real.sqrt b) + b := by
-      have ha_sq : Real.sqrt a ^ 2 = a := Real.sq_sqrt ha_nn
-      have hb_sq : Real.sqrt b ^ 2 = b := Real.sq_sqrt hb_nn
-      nlinarith [ha_sq, hb_sq]
-    rw [h_sq_expand]
-    linarith
-  have h_nn : 0 ≤ Real.sqrt a + Real.sqrt b :=
-    add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  have h_sqrt_le := Real.sqrt_le_sqrt h_le_sq
-  rw [show Real.sqrt ((Real.sqrt a + Real.sqrt b) ^ 2) = Real.sqrt a + Real.sqrt b
-      from Real.sqrt_sq h_nn] at h_sqrt_le
-  exact h_sqrt_le
 
 theorem hasWeakRiemannianGradLp_congr_ae
     [hcompact : CompactSpace M] [T2Space M] [SigmaCompactSpace M]
@@ -514,7 +392,7 @@ theorem add (g : SmoothRiemannianMetric I M)
           Real.sqrt (g.inner x ((G' : M → E) x) ((G' : M → E) x)))
       (hG_p.add hG'_p) hAESM ?_
     refine Filter.Eventually.of_forall (fun x => ?_)
-    have htri := g_norm_triangle (I := I) (M := M) g x
+    have htri := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g x
       ((G : M → E) x) ((G' : M → E) x)
     have hLHS_nn : 0 ≤ Real.sqrt
         (g.inner x ((fun y : M => (G : M → E) y + (G' : M → E) y) x)

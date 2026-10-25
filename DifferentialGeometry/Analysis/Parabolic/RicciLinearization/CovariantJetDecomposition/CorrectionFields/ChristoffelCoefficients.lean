@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifferenc
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
@@ -126,7 +127,7 @@ omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn
+lemma correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
@@ -165,42 +166,9 @@ private lemma correctionField_metricPerturbationPath_chartGramMatrix_jointContMD
     rw [Function.comp_apply, chartGramOnE_def, (extChartAt I α).left_inv hqx]
   · rw [Function.comp_apply, chartGramOnE_def, (extChartAt I α).left_inv hxsrc]
 
-omit [BoundarylessManifold I M] in
-omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma correctionField_chartChristoffel_g0_jointContMDiffOn
-    (g₀ : SmoothRiemannianMetric I M) (α : M) (i j k : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ => chartChristoffel (I := I) g₀ α i j k (extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) := by
-  classical
-  have hG := chartGramFamilyJointSmoothOn_const (I := I) g₀ α S
-  have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) := by
-    refine ContMDiffOn.prodMk contMDiffOn_snd ?_
-    exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
-  intro p hp
-  obtain ⟨hx, hs⟩ := hp
-  have hxsrc : p.1 ∈ (extChartAt I α).source := by rw [extChartAt_source (I := I)]; exact hx
-  have hy : extChartAt I α p.1 ∈ interior (extChartAt I α).target :=
-    extChartAt_target_subset_interior_of_boundaryless (I := I) α
-      ((extChartAt I α).map_source hxsrc)
-  have hentry := chartChristoffel_joint_contDiffAt (I := I) (fun _ : ℝ => g₀) α hG i j k hs hy
-  have hentryM : ContMDiffAt (𝓘(ℝ, ℝ × E)) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => chartChristoffel (I := I) g₀ α i j k r.2) (p.2, extChartAt I α p.1) :=
-    hentry.contMDiffAt
-  have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) p := by
-    have hm := hmove p ⟨hx, hs⟩
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
-    exact hm
-  exact (hentryM.comp_contMDiffWithinAt p hmoveAt).congr (fun q _ => rfl) rfl
-
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma correctionField_chartInvGramMatrix_g0_jointContMDiffOn
+lemma correctionField_chartInvGramMatrix_g0_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (α : M) (i j : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => chartInvGramMatrix (I := I) g₀ α p.1 i j)
@@ -524,10 +492,10 @@ private lemma correctionField_riemannBiContrFibAppY_chartCoord_jointContMDiffOn
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     refine (contMDiffOn_const (c := (2 : ℝ))).mul ?_
     refine contMDiffOn_finsetSum (fun m _ => contMDiffOn_finsetSum (fun n _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T T' hδ hδ' α m n).mul
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α m n).mul
       ?_
     refine contMDiffOn_finsetSum (fun k _ => contMDiffOn_finsetSum (fun l _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T T' hδ hδ' α k l).mul
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α k l).mul
       ?_
     refine (correctionField_riemannChartLoweredScalar_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
       α (σ 0) m k (σ 1)).mul ?_
@@ -641,7 +609,7 @@ omit [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma correctionField_raisedKoszulVec_metricPerturbationPath_chartα
+lemma correctionField_raisedKoszulVec_metricPerturbationPath_chartα
     (g₀ : SmoothRiemannianMetric I M) (g₁ : SmoothRiemannianMetric I M) (α : M)
     {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (j k : Fin (Module.finrank ℝ E)) :
@@ -727,7 +695,7 @@ private lemma correctionField_raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
     · have hΓs := correctionField_metricPerturbationPath_chartChristoffel_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
         α (σ 1) (σ 0) q
       exact hΓs.mono (fun z hz => ⟨hz.1, hz.2⟩)
-    · exact correctionField_chartChristoffel_g0_jointContMDiffOn (I := I) g₀ α (σ 1) (σ 0) q
+    · exact christ_const_joint (I := I) g₀ α (σ 1) (σ 0) q
   refine hcomb.congr (fun p hp => ?_)
   obtain ⟨hx, _hs⟩ := hp
   have hxgood : p.1 ∈ chartLeviCivitaGoodSet (I := I) α := by

@@ -30,59 +30,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma eLpNorm_sqrt_g_inner_gradFun_eq_zero_of_inactive_intrinsic
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {α : M} (hα : α ∉ chartAtlasPOUActiveFinset I M)
-    (S : SmoothCcTensor g r s)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    eLpNorm (fun b : M => Real.sqrt
-        (g.inner b
-          (gradFun (I := I) g
-            (tensorChartComponentScalar (I := I) (M := M)
-              g r s S α Idx Jdx) b)
-          (gradFun (I := I) g
-            (tensorChartComponentScalar (I := I) (M := M)
-              g r s S α Idx Jdx) b))) 2
-        (riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
-  classical
-  have h_zero :=
-    chartAtlasPOU_eq_zero_of_notMem_activeFinset (I := I) (M := M) hα
-  have h_scalar_zero :
-      tensorChartComponentScalar (I := I) (M := M)
-        g r s S α Idx Jdx = 0 :=
-    tensorChartComponentScalar_eq_zero_of_pou_zero
-      (I := I) (M := M) g r s α h_zero S Idx Jdx
-  have h_integrand_zero :
-      (fun b : M => Real.sqrt
-          (g.inner b
-            (gradFun (I := I) g
-              (tensorChartComponentScalar (I := I) (M := M)
-                g r s S α Idx Jdx) b)
-            (gradFun (I := I) g
-              (tensorChartComponentScalar (I := I) (M := M)
-                g r s S α Idx Jdx) b))) = 0 := by
-    funext b
-    have h_ev :
-        (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
-          =ᶠ[𝓝 b] (fun _ : M => (0 : ℝ)) := by
-      rw [h_scalar_zero]; rfl
-    have h_grad_zero :
-        gradFun (I := I) g
-            (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b =
-          (0 : TangentSpace I b) :=
-      gradFun_eq_zero_of_eventuallyEq_zero (I := I) g h_ev
-    rw [h_grad_zero]
-    have h_map : g.inner b (0 : TangentSpace I b) =
-        (0 : TangentSpace I b →L[ℝ] ℝ) := map_zero _
-    rw [h_map]
-    change Real.sqrt ((0 : TangentSpace I b →L[ℝ] ℝ) (0 : TangentSpace I b)) =
-      (0 : M → ℝ) b
-    simp
-  rw [h_integrand_zero]
-  exact eLpNorm_zero
-
 private noncomputable def perAlphaGradConstant
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) : ℝ :=
   Classical.choose
@@ -208,7 +155,7 @@ theorem tensorChartComponentScalar_grad_eLpNorm_le
               (‖S‖₊ : ℝ≥0∞) :=
       mul_le_mul_of_nonneg_right h_const_le (by exact zero_le)
     exact h_per.trans h_envelope_le
-  · rw [eLpNorm_sqrt_g_inner_gradFun_eq_zero_of_inactive_intrinsic
+  · rw [eLpNorm_sqrt_g_inner_gradFun_eq_zero_of_inactive
       (I := I) (M := M) g r s hα S.toCcTensor Idx Jdx]
     exact zero_le
 

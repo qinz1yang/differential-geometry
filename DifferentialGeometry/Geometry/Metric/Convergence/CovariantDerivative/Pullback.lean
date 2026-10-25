@@ -122,7 +122,7 @@ theorem metricCovDeriv_one_pullback
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
     [BoundarylessManifold I N] in
-private theorem metricCovDeriv_succ_eval_smooth_slots'
+theorem metricCovDeriv_succ_eval_smooth_slots'
     [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
     (h gRef : SmoothRiemannianMetric I M) (a : Nat)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞)

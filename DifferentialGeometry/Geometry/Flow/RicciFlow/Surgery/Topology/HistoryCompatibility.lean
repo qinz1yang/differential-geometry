@@ -141,7 +141,7 @@ private theorem stageMetric_heq_of_idx (H : ObservedHistory.{u}) {i i' : Fin (H.
   subst h
   rfl
 
-private theorem restrict_idx_K (R : (K'.restrict a).SamePresentation K)
+theorem restrict_idx_K (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (t : Icc (0 : ℝ) (K'.restrict a).horizon)
     (hvt : (t : ℝ) = v) :
     Fin.cast (congrArg (· + 1) R.count_eq) ((K'.restrict a).activeStage t) = K.activeStage v := by
@@ -150,7 +150,7 @@ private theorem restrict_idx_K (R : (K'.restrict a).SamePresentation K)
   congr 1
   exact Subtype.ext hvt
 
-private theorem restrict_idx_K' (t : Icc (0 : ℝ) (K'.restrict a).horizon)
+theorem restrict_idx_K' (t : Icc (0 : ℝ) (K'.restrict a).horizon)
     (v' : Icc (0 : ℝ) K'.horizon) (hvt : (t : ℝ) = v') :
     Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (K'.activeStage a).isLt) 1)
       ((K'.restrict a).activeStage t) = K'.activeStage v' := by
@@ -158,7 +158,7 @@ private theorem restrict_idx_K' (t : Icc (0 : ℝ) (K'.restrict a).horizon)
   congr 1
   exact Subtype.ext hvt
 
-private theorem restrict_stageAt_eq (R : (K'.restrict a).SamePresentation K)
+theorem restrict_stageAt_eq (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) :
     K.stageAt v = K'.stageAt v' := by
   let t : Icc (0 : ℝ) (K'.restrict a).horizon := ⟨v, v.2.1, v.2.2.trans R.horizon_eq.symm.le⟩
@@ -169,7 +169,7 @@ private theorem restrict_stageAt_eq (R : (K'.restrict a).SamePresentation K)
     congrArg K'.stageAt (Subtype.ext hvv.symm)
   exact (h3.symm.trans h2.symm).trans (h1.trans h4)
 
-private theorem restrict_stageMetric_heq (R : (K'.restrict a).SamePresentation K)
+theorem restrict_stageMetric_heq (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) {τ : ℝ}
     (hτ1 : K.time (K.activeStage v) ≤ τ) (hτ2 : τ ≤ v) :
     HEq (K.stageMetric (K.activeStage v) τ) (K'.stageMetric (K'.activeStage v') τ) := by
@@ -184,7 +184,7 @@ private theorem restrict_stageMetric_heq (R : (K'.restrict a).SamePresentation K
   have h4 := stageMetric_heq_of_idx K' (restrict_idx_K' (a := a) t v' hvv.symm) τ
   exact (h3.symm.trans (h1.symm.trans h2)).trans h4
 
-private theorem restrict_time_active (R : (K'.restrict a).SamePresentation K)
+theorem restrict_time_active (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) :
     K.time (K.activeStage v) = K'.time (K'.activeStage v') := by
   let t : Icc (0 : ℝ) (K'.restrict a).horizon := ⟨v, v.2.1, v.2.2.trans R.horizon_eq.symm.le⟩
@@ -193,7 +193,7 @@ private theorem restrict_time_active (R : (K'.restrict a).SamePresentation K)
   rw [← restrict_idx_K' (a := a) t v' hvv.symm]
   exact h1.symm
 
-private theorem restrict_scalar_eq (R : (K'.restrict a).SamePresentation K)
+theorem restrict_scalar_eq (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) {τ : ℝ}
     (hτ1 : K.time (K.activeStage v) ≤ τ) (hτ2 : τ ≤ v)
     {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z') :
@@ -202,7 +202,7 @@ private theorem restrict_scalar_eq (R : (K'.restrict a).SamePresentation K)
   scalar_congr_heq (restrict_stageAt_eq R v v' hvv)
     (restrict_stageMetric_heq R v v' hvv hτ1 hτ2) hz
 
-private theorem restrict_derivWithin_eq (R : (K'.restrict a).SamePresentation K)
+theorem restrict_derivWithin_eq (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
     (hage : K.time (K.activeStage v) < v)
     {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z') :
@@ -217,7 +217,7 @@ private theorem restrict_derivWithin_eq (R : (K'.restrict a).SamePresentation K)
     exact restrict_scalar_eq R v v' hvv hτ.1.le hτ.2 hz
   exact hev.derivWithin_eq (restrict_scalar_eq R v v' hvv hage.le le_rfl hz)
 
-private theorem restrict_spatial_iff (R : (K'.restrict a).SamePresentation K)
+theorem restrict_spatial_iff (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
     {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z')
     {eps C1 C2 : ℝ} :
@@ -229,7 +229,7 @@ private theorem restrict_spatial_iff (R : (K'.restrict a).SamePresentation K)
   exact spatial_iff_heq (restrict_stageAt_eq R v v' hvv)
     (restrict_stageMetric_heq R v v' hvv (K.activeStage_time_le v) le_rfl) hz
 
-private theorem restrict_horizon_le (R : (K'.restrict a).SamePresentation K) :
+theorem restrict_horizon_le (R : (K'.restrict a).SamePresentation K) :
     K.horizon ≤ K'.horizon :=
   R.horizon_eq.symm.le.trans a.2.2
 

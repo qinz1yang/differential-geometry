@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FieldDecomposition
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
 
 open DifferentialGeometry.TensorMetric
   (tensor0S_uncurry_cons_eval_orthonormal)
@@ -319,47 +320,6 @@ private lemma genuinePureRDirCLM_apply_extend
   rw [smoothExtensionTangent_eq x v] at happly
   rw [happly]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0S_curry_covGradBundleEquiv_unit_apply
-    (s : ℕ) (x : M)
-    (Φ : TangentSpace I x →L[ℝ] TensorRSSpace 0 s I x)
-    (v : TangentSpace I x) :
-    tensor0SCurry (I := I) (M := M) s x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-          (unitZeroSec (I := I) (M := M) x)) v =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Φ v)
-        (unitZeroSec (I := I) (M := M) x) := by
-  classical
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro u
-  let vu : Fin (s + 1) → E :=
-    Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) u
-  have hcurry := TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
-    ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-      covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-      (unitZeroSec (I := I) (M := M) x))
-    (tangentSpaceModelContinuousLinearEquiv (I := I) x v) u
-  rw [ContinuousLinearEquiv.symm_apply_apply] at hcurry
-  rw [hcurry]
-  change Tensor0SSpace.toModel
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-        covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-        (unitZeroSec (I := I) (M := M) x)) vu = _
-  rw [covGradBundleEquiv_apply_toModel (I := I) (M := M) 0 s x Φ
-    (unitZeroSec (I := I) (M := M) x) vu]
-  have hzero :
-      (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          (vu 0) = v := by
-    unfold vu
-    rw [Fin.cons_zero, ContinuousLinearEquiv.symm_apply_apply]
-  have htail : Matrix.vecTail vu = u := by
-    unfold vu
-    funext k; rw [Matrix.vecTail, Function.comp_apply, Fin.cons_succ]
-  rw [hzero, htail]
-
 noncomputable def genuineCurvPureRFib
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     TensorRSSpace 0 (s + 1) I x :=
@@ -379,7 +339,7 @@ private lemma tensor0S_curry_genuineCurvPureRFib_unit
           (smoothOrthoFrame (I := I) g x) (fun y : M => S.toSection y) x)
         (unitZeroSec (I := I) (M := M) x) := by
   rw [genuineCurvPureRFib]
-  rw [tensor0S_curry_covGradBundleEquiv_unit_apply (I := I) (M := M) s x
+  rw [tensor0S_curry_covGradBundleEquiv_unit (I := I) (M := M) s x
     (genuineCurvatureOnlyDirectionalCLM (I := I) (M := M) g s S x) v]
   rw [genuinePureRDirCLM_apply_extend (I := I) (M := M) g s S x v]
 
@@ -709,7 +669,7 @@ omit [I.Boundaryless] in
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     in
-private lemma smoothOrthoFrame_parseval_expand
+lemma smoothOrthoFrame_parseval_expand
     (g : SmoothRiemannianMetric I M) (x : M) (u : TangentSpace I x) :
     u = ∑ a : Fin (Module.finrank ℝ E),
       g.inner x (smoothOrthoFrame (I := I) g x a x) u • (smoothOrthoFrame (I := I) g x a x) := by

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.AnnularDirections
 import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
+import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 
 set_option autoImplicit false
 noncomputable section
@@ -37,19 +38,6 @@ def edgeCoordinateGradientGram (g : SmoothRiemannianMetric I M)
     EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (mvfderiv I χ y).comp (edgeCoordinateGradientLift g χ y)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem edgeCoordinate_deriv (χ : M → EuclideanSpace ℝ (Fin 2)) {y : M}
-    (hχ : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) χ y)
-    (w : TangentSpace I y) (j : Fin 2) :
-    mvfderiv I (fun z => χ z j) y w = mvfderiv I χ y w j := by
-  let p : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := PiLp.proj 2 (fun _j : Fin 2 => ℝ) j
-  have h := _root_.mvfderiv_comp_apply y p.differentiableAt.mdifferentiableAt hχ w
-  rw [mvfderiv_eq_fderiv, p.fderiv] at h
-  exact h
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
@@ -66,7 +54,7 @@ private theorem edgeCoordinateGradientLift_pairing (g : SmoothRiemannianMetric I
   refine Finset.sum_congr rfl fun j _hj => ?_
   have hg := inner_gradientFun g (fun z => χ z j) y w
   change g.inner y (gradFun g (fun z => χ z j) y) w = _ at hg
-  rw [hg, edgeCoordinate_deriv χ hχ]
+  rw [hg, mvfderiv_component_apply χ hχ]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
@@ -86,7 +74,7 @@ theorem edgeCoordinateGradientGram_entry (g : SmoothRiemannianMetric I M)
       (by simp)]
     rw [smulRight_apply, PiLp.proj_apply, PiLp.single_eq_same, one_smul]
   simp only [edgeCoordinateGradientGram, comp_apply, he]
-  rw [← edgeCoordinate_deriv χ hχ]
+  rw [← mvfderiv_component_apply χ hχ]
   exact (inner_gradientFun g (fun z => χ z i) y _).symm
 
 theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M)

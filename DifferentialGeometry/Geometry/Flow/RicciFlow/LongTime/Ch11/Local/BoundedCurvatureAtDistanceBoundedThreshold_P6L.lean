@@ -31,51 +31,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence_P6L
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X L f) (M : MetricConvergenceData F)
-    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    {rho : ℝ} (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
-      IsCompact (riemannianClosedBallOf L.metric L.basepoint R))
-    {R : ℝ} (hR : 0 < R) (hRrho : R < rho) :
-    ∃ B : ℝ, ∀ᶠ n in atTop, ∀ y : (X.obj (f n)).M,
-      riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint y < ENNReal.ofReal R →
-        metricScalarAt (X.obj (f n)).metric y ≤ B := by
-  let R' := (R + rho) / 2
-  let factor := (R + R') / (2 * R)
-  have hRR' : R < R' := by dsimp only [R']; linarith
-  have hfactor : 1 < factor := by
-    dsimp only [factor]
-    rw [lt_div_iff₀ (by positivity)]
-    linarith
-  have hbuffer : factor * R < R' := by
-    have heq : factor * R = (R + R') / 2 := by dsimp only [factor]; field_simp
-    rw [heq]
-    linarith
-  have hK := hcompact R' (by dsimp only [R']; linarith) (by dsimp only [R']; linarith)
-  have hconv : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
-      (riemannianClosedBallOf L.metric L.basepoint R') 0 := by
-    have heq : M.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
-    rw [← heq]
-    exact M.converges _ hK 0
-  obtain ⟨B, _, hB⟩ := Perelman.KappaSolutions.exists_pointed_scalar_bound_on_compact M
-    hcanonical _ hK
-  refine ⟨B, ?_⟩
-  filter_upwards [pointed_metric_eventually_inverse_ball_capture L.basepoint hR.le hfactor
-    hbuffer hK hconv, hB] with n hn hb
-  intro y hy
-  have hy' : y ∈ riemannianClosedBallOf (X.obj (f n)).metric (F.map n L.basepoint) R := by
-    change y ∈ riemannianClosedBallOf (X.obj (f n)).metric ((F.partialDiffeomorph n) L.basepoint) R
-    rw [F.basepoint_map]
-    exact hy.le
-  obtain ⟨_, _, hin, heq⟩ := hn.2 y hy'
-  have hmem : (F.partialDiffeomorph n).symm y ∈ riemannianClosedBallOf L.metric L.basepoint R' :=
-    riemannianClosedBallOf_mono _ _ hbuffer.le hin
-  have h := hb.2 _ hmem
-  rw [heq] at h
-  exact (le_abs_self _).trans h
-
 theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Cgrad : ℝ≥0) (q : ℕ → ℝ) (U : ∀ i, Set (P i).Carrier)
@@ -165,7 +120,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
             metricScalarAt (L (f n)).metric y / Q (f n) ≤ B := by
     intro R hR hRrho
     obtain ⟨B, hB⟩ :=
-      eventually_scalar_le_on_inner_ball_of_pointed_convergence_P6L F M hcanonical hcompact hR
+      eventually_scalar_le_on_inner_ball_of_pointed_convergence F M hcanonical hcompact hR
         hRrho
     refine ⟨B, hB.mono fun n hn y hy => ?_⟩
     rw [← hXscalar]
@@ -199,7 +154,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
   have hAbig := (hAlim.comp hφ.tendsto_atTop).eventually_gt_atTop
     (C2 * (metricScalarAt Pl.metric (g τ) + 1))
   have hRτup := hRτ.eventually (eventually_lt_nhds (lt_add_one (metricScalarAt Pl.metric (g τ))))
-  apply nonempty_spatial_neck_at_limit_of_endpoint_blowup M2 hcanonical2 halpha halpha1
+  apply Geometry.SpatialNeck.nonempty_of_pointed_limit_blowup M2 hcanonical2 halpha halpha1
     (fun n => γ (φ n) τ) (fun n => γ (φ n) (ell (φ n))) (g τ) τ.property.1 τ.property.2
     hcompact ((le_max_left _ _).trans_lt hτ)
     ((hconv {τ} isCompact_singleton).tendsto_at (mem_singleton τ)) ?_ (fun n => ell (φ n))

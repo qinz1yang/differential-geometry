@@ -8,6 +8,7 @@ import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Topology.Compactness.LocallyCompact
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Support
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
+import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
 
 noncomputable section
 
@@ -30,11 +31,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [Module.Finite ℝ E] in
-private lemma isOpen_interior_M : IsOpen (I.interior M) :=
-  I.isOpen_interior (M := M) (n := ∞)
-    (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
 
 private lemma localDivergenceWithin_zero_of_eventuallyEq_zero
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -211,7 +207,7 @@ private lemma exists_smooth_interior_cutoff
   have : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   have : NormalSpace M := NormalSpace.of_regularSpace_lindelofSpace
   obtain ⟨L, hL_compact, hKL, hL_sub_int⟩ :=
-    exists_compact_between hK_compact (isOpen_interior_M (I := I) (M := M)) hK_sub
+    exists_compact_between hK_compact (Geometry.Operator.WithBoundary.isOpen_interior_M' (I := I) (M := M)) hK_sub
   obtain ⟨f, hf_one, hf_zero, hf_range⟩ :=
     exists_contMDiffMap_one_nhds_of_subset_interior (I := I) (M := M)
       (n := (⊤ : ℕ∞))
@@ -298,278 +294,6 @@ private lemma withDensity_pou_restrict_zero_of_disjoint
   rw [hρα_zero]
   simp
 
-private lemma riemannianVolumeMeasure_restrict_finset_sum
-    [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    {K : Set M} (hK_compact : IsCompact K) :
-    (riemannianVolumeMeasure (I := I) (M := M) g).restrict K =
-      (∑ α ∈ (pouFinset_for_compactSet (I := I) (M := M) hK_compact).toFinset,
-        (chartLocalMeasure (I := I) g α).withDensity
-          (fun x : M => ENNReal.ofReal ((chartAtlasPOU I M) α x))).restrict K := by
-  classical
-  set ρ : SmoothPartitionOfUnity M I M (univ : Set M) := chartAtlasPOU I M
-  set S : Finset M := (pouFinset_for_compactSet (I := I) (M := M) hK_compact).toFinset
-    with hS_def
-  have hSmem : ∀ {α : M}, α ∈ S ↔
-      (tsupport ((chartAtlasPOU I M) α) ∩ K).Nonempty := fun {α} =>
-    Set.Finite.mem_toFinset _
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  set f : M → MeasureTheory.Measure M := fun α =>
-    ((chartLocalMeasure (I := I) g α).withDensity
-      (fun x : M => ENNReal.ofReal (ρ α x))).restrict K with hf_def
-  rw [riemannianVolumeMeasure_def, riemannianMeasure_def]
-  rw [MeasureTheory.Measure.restrict_sum _ hK_meas]
-  change MeasureTheory.Measure.sum f =
-    (∑ α ∈ S, (chartLocalMeasure (I := I) g α).withDensity
-      (fun x : M => ENNReal.ofReal (ρ α x))).restrict K
-  rw [show MeasureTheory.Measure.sum f
-      = MeasureTheory.Measure.sum (fun i : (S : Set M) => f i)
-        + MeasureTheory.Measure.sum (fun i : ↥((S : Set M)ᶜ) => f i) from
-    (MeasureTheory.Measure.sum_add_sum_compl (S : Set M) f).symm]
-  have hcompl_zero : MeasureTheory.Measure.sum (fun i : ↥((S : Set M)ᶜ) => f i) = 0 := by
-    have hzero : ∀ i : ↥((S : Set M)ᶜ), f i = 0 := by
-      intro i
-      have hi : (i : M) ∉ S := i.2
-      have hi_iff := hSmem (α := (i : M))
-      rw [hi_iff] at hi
-      rw [Set.not_nonempty_iff_eq_empty] at hi
-      exact withDensity_pou_restrict_zero_of_disjoint (I := I) (M := M) g hK_meas hi
-    ext B hB
-    rw [MeasureTheory.Measure.sum_apply _ hB]
-    simp [hzero]
-  rw [hcompl_zero, add_zero]
-  have hSF : MeasureTheory.Measure.sum (fun i : (S : Set M) => f i) = ∑ α ∈ S, f α :=
-    MeasureTheory.Measure.sum_coe_finset S f
-  rw [hSF]
-  refine Finset.induction
-    (motive := fun (T : Finset M) =>
-      ∑ α ∈ T, f α = (∑ α ∈ T, (chartLocalMeasure (I := I) g α).withDensity
-        (fun x : M => ENNReal.ofReal (ρ α x))).restrict K)
-    ?_ ?_ S
-  · simp only [Finset.sum_empty, hf_def]
-    exact (Measure.restrict_zero (s := K)).symm
-  · intro α t hα ih
-    simp only [Finset.sum_insert hα]
-    rw [show f α = ((chartLocalMeasure (I := I) g α).withDensity
-        (fun x : M => ENNReal.ofReal (ρ α x))).restrict K from rfl]
-    rw [ih, ← Measure.restrict_add]
-
-private lemma integral_riemannianVolume_compactSupport_finset_sum
-    [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    {h : M → ℝ} (hh_cont : Continuous h) (hh_cs : HasCompactSupport h) :
-    ∫ x, h x ∂(riemannianVolumeMeasure (I := I) (M := M) g)
-      = ∑ α ∈ (pouFinset_for_compactSet (I := I) (M := M) hh_cs).toFinset,
-          ∫ x, h x * ((chartAtlasPOU I M) α : M → ℝ) x
-            ∂(chartLocalMeasure (I := I) g α) := by
-  classical
-  set ρ : SmoothPartitionOfUnity M I M (univ : Set M) := chartAtlasPOU I M
-  set K : Set M := tsupport h with hK_def
-  have hK_compact : IsCompact K := hh_cs
-  have hK_closed : IsClosed K := isClosed_tsupport _
-  have hK_meas : MeasurableSet K := hK_closed.measurableSet
-  set S : Finset M := (pouFinset_for_compactSet (I := I) (M := M) hK_compact).toFinset
-  have : IsLocallyFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    riemannianVolumeMeasure_isLocallyFiniteMeasure (I := I) (M := M) g
-  have hLHS : ∫ x, h x ∂(riemannianVolumeMeasure (I := I) (M := M) g)
-      = ∫ x in K, h x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    refine (setIntegral_eq_integral_of_forall_compl_eq_zero (μ := riemannianVolumeMeasure
-        (I := I) (M := M) g) (s := K) (f := h) ?_).symm
-    intro x hx
-    by_contra hne
-    exact hx (subset_tsupport _ hne)
-  rw [hLHS]
-  rw [show (∫ x in K, h x ∂(riemannianVolumeMeasure (I := I) (M := M) g))
-      = ∫ x, h x ∂((riemannianVolumeMeasure (I := I) (M := M) g).restrict K) from rfl]
-  rw [riemannianVolumeMeasure_restrict_finset_sum (I := I) (M := M) g hK_compact]
-  rw [show ∫ x, h x ∂((∑ α ∈ S, (chartLocalMeasure (I := I) g α).withDensity
-            (fun y : M => ENNReal.ofReal ((ρ α : M → ℝ) y))).restrict K)
-      = ∫ x in K, h x ∂(∑ α ∈ S, (chartLocalMeasure (I := I) g α).withDensity
-            (fun y : M => ENNReal.ofReal ((ρ α : M → ℝ) y))) from rfl]
-  rw [setIntegral_eq_integral_of_forall_compl_eq_zero (μ := ∑ α ∈ S,
-        (chartLocalMeasure (I := I) g α).withDensity
-        (fun y : M => ENNReal.ofReal ((ρ α : M → ℝ) y)))
-        (s := K) (f := h) (fun x hx => ?_)]
-  swap
-  · by_contra hne
-    exact hx (subset_tsupport _ hne)
-  rw [show ∫ x, h x ∂(∑ α ∈ S, (chartLocalMeasure (I := I) g α).withDensity
-        (fun y : M => ENNReal.ofReal ((ρ α : M → ℝ) y)))
-      = ∑ α ∈ S, ∫ x, h x ∂((chartLocalMeasure (I := I) g α).withDensity
-        (fun y : M => ENNReal.ofReal ((ρ α : M → ℝ) y))) from ?_]
-  swap
-  · have hh_int : ∀ α ∈ S, Integrable h
-        ((chartLocalMeasure (I := I) g α).withDensity
-          (fun y : M => ENNReal.ofReal ((ρ α : M → ℝ) y))) := by
-      intro α _
-      have hh_int_global : Integrable h (riemannianVolumeMeasure (I := I) (M := M) g) :=
-        hh_cont.integrable_of_hasCompactSupport hh_cs
-      exact hh_int_global.mono_measure
-        (chartLocalMeasure_withDensity_le_riemannianMeasure (I := I) (M := M) g ρ α)
-    exact integral_finsetSum_measure hh_int
-  refine Finset.sum_congr rfl (fun α _ => ?_)
-  have hρ_aem : AEMeasurable (fun x : M => ENNReal.ofReal ((ρ α : M → ℝ) x))
-      (chartLocalMeasure (I := I) g α) :=
-    (ENNReal.measurable_ofReal.comp ((ρ α).contMDiff.continuous).measurable).aemeasurable
-  have hρ_lt_top : ∀ᵐ x ∂(chartLocalMeasure (I := I) g α),
-      ENNReal.ofReal ((ρ α : M → ℝ) x) < ⊤ :=
-    Filter.Eventually.of_forall (fun _ => by simp)
-  rw [integral_withDensity_eq_integral_toReal_smul₀
-        (μ := chartLocalMeasure (I := I) g α)
-        (f := fun x : M => ENNReal.ofReal ((ρ α : M → ℝ) x)) hρ_aem hρ_lt_top
-        (g := h)]
-  refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  change (ENNReal.ofReal ((ρ α : M → ℝ) x)).toReal • h x = h x * ((ρ α : M → ℝ) x)
-  rw [ENNReal.toReal_ofReal (ρ.nonneg α x), smul_eq_mul, mul_comm]
-
-private lemma integral_riemannianVolume_eq_chartLocal_of_support_in_chart
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) (α₀ : M)
-    {f : M → ℝ} (hf_cont : Continuous f)
-    (hf_support : tsupport f ⊆ (chartAt H α₀).source) :
-    ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∫ x, f x ∂(chartLocalMeasure (I := I) g α₀) := by
-  classical
-  set ρ : SmoothPartitionOfUnity M I M (univ : Set M) := chartAtlasPOU I M with hρ_def
-  set S : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hS_def
-  have hρsub : ρ.IsSubordinate (fun α : M => (chartAt H α).source) :=
-    chartAtlasPOU_isSubordinate I M
-  have h_step1 : ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g)
-      = ∑ α ∈ S, ∫ x, f x * ρ α x ∂(chartLocalMeasure (I := I) g α) := by
-    have hKey :=
-      chartLocal_weighted_finset_sum_eq_riemannianMeasure_integral
-        (I := I) (M := M) (g_fam := fun _ : ℝ => g) (t := 0)
-        (h := f) hf_cont
-    simp only [riemannianMeasureFamily_def] at hKey
-    exact hKey.symm
-  rw [h_step1]
-  have h_step2 : ∀ α ∈ S,
-      ∫ x, f x * ρ α x ∂(chartLocalMeasure (I := I) g α) =
-        ∫ x, f x * ρ α x ∂(chartLocalMeasure (I := I) g α₀) := by
-    intro α _
-    refine chartLocalMeasure_integral_eq_of_support_in_overlap (I := I) g α α₀
-      (fun x => f x * ρ α x) ?_
-    intro x hx
-    by_cases hxα : x ∈ (chartAt H α).source
-    · have hxα₀ : x ∉ (chartAt H α₀).source := fun hxα₀' => hx ⟨hxα, hxα₀'⟩
-      have hxnotin : x ∉ tsupport f := fun h => hxα₀ (hf_support h)
-      have hfx_zero : f x = 0 := by
-        by_contra hne
-        exact hxnotin (subset_tsupport _ hne)
-      rw [hfx_zero, zero_mul]
-    · have hxnotin : x ∉ tsupport (ρ α : M → ℝ) := fun h => hxα (hρsub α h)
-      have hρα_zero : (ρ α : M → ℝ) x = 0 := by
-        by_contra hne
-        exact hxnotin (subset_tsupport _ hne)
-      rw [hρα_zero, mul_zero]
-  rw [Finset.sum_congr rfl h_step2]
-  have h_each_int : ∀ α ∈ S, Integrable (fun x : M => f x * ρ α x)
-      (chartLocalMeasure (I := I) g α₀) := by
-    intro α _
-    have hcont : Continuous (fun x : M => f x * ρ α x) :=
-      hf_cont.mul (ρ α).contMDiff.continuous
-    have hsupp_sub : tsupport (fun x : M => f x * ρ α x) ⊆ tsupport f := by
-      refine closure_minimal ?_ (isClosed_tsupport _)
-      intro x hx
-      rw [Function.mem_support] at hx
-      by_contra hne
-      have hfx : f x = 0 := by
-        by_contra hne'
-        exact hne (subset_tsupport _ hne')
-      exact hx (by rw [hfx, zero_mul])
-    have hcs_each : HasCompactSupport (fun x : M => f x * ρ α x) :=
-      HasCompactSupport.of_compactSpace _
-    exact integrable_cLM_of_cs_chartSource (I := I) g α₀
-      hcont hcs_each (hsupp_sub.trans hf_support)
-  rw [show (∑ α ∈ S, ∫ x, f x * ρ α x ∂(chartLocalMeasure (I := I) g α₀))
-      = ∫ x, ∑ α ∈ S, f x * ρ α x ∂(chartLocalMeasure (I := I) g α₀) from
-        (integral_finsetSum (μ := chartLocalMeasure (I := I) g α₀) S h_each_int).symm]
-  refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  simp only
-  rw [← Finset.mul_sum]
-  have hsum_one : ∑ α ∈ S, ρ α x = 1 := by
-    have hfins : ρ.finsupport x ⊆ S := by
-      intro α hα
-      rw [chartAtlasPOU_finset_mem]
-      rw [ρ.mem_finsupport, Function.mem_support] at hα
-      exact ⟨x, hα⟩
-    exact ρ.sum_finsupport' x (mem_univ x) hfins
-  rw [hsum_one, mul_one]
-
-private lemma integral_riemannianVolume_eq_chartLocal_of_compactSupport_in_chart
-    [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M) (α₀ : M)
-    {h : M → ℝ} (hh_cont : Continuous h) (hh_cs : HasCompactSupport h)
-    (hh_support : tsupport h ⊆ (chartAt H α₀).source) :
-    ∫ x, h x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∫ x, h x ∂(chartLocalMeasure (I := I) g α₀) := by
-  classical
-  set ρ : SmoothPartitionOfUnity M I M (univ : Set M) := chartAtlasPOU I M
-  set K : Set M := tsupport h
-  set S : Finset M := (pouFinset_for_compactSet (I := I) (M := M) (hh_cs : IsCompact K)).toFinset
-  have hSmem : ∀ {α : M}, α ∈ S ↔ (tsupport ((chartAtlasPOU I M) α) ∩ K).Nonempty :=
-    fun {α} => Set.Finite.mem_toFinset _
-  have hρsub : ρ.IsSubordinate (fun α : M => (chartAt H α).source) :=
-    chartAtlasPOU_isSubordinate I M
-  rw [integral_riemannianVolume_compactSupport_finset_sum (I := I) (M := M) g hh_cont hh_cs]
-  have h_step_b : ∀ α ∈ S,
-      ∫ x, h x * ((ρ α : M → ℝ)) x ∂(chartLocalMeasure (I := I) g α) =
-        ∫ x, h x * ((ρ α : M → ℝ)) x ∂(chartLocalMeasure (I := I) g α₀) := by
-    intro α _
-    refine chartLocalMeasure_integral_eq_of_support_in_overlap (I := I) g α α₀
-      (fun x => h x * (ρ α : M → ℝ) x) ?_
-    intro x hx
-    by_cases hxα : x ∈ (chartAt H α).source
-    · have hxα₀ : x ∉ (chartAt H α₀).source := fun h' => hx ⟨hxα, h'⟩
-      have hxK : x ∉ K := fun h' => hxα₀ (hh_support h')
-      have hh_zero : h x = 0 := by
-        by_contra hne
-        exact hxK (subset_tsupport _ hne)
-      rw [hh_zero, zero_mul]
-    · have hxnotin : x ∉ tsupport (ρ α : M → ℝ) := fun h' => hxα (hρsub α h')
-      have hρα_zero : (ρ α : M → ℝ) x = 0 := by
-        by_contra hne
-        exact hxnotin (subset_tsupport _ hne)
-      rw [hρα_zero, mul_zero]
-  rw [Finset.sum_congr rfl h_step_b]
-  have hint_each : ∀ α ∈ S, Integrable (fun x : M => h x * (ρ α : M → ℝ) x)
-      (chartLocalMeasure (I := I) g α₀) := by
-    intro α _
-    have hcont : Continuous (fun x : M => h x * (ρ α : M → ℝ) x) :=
-      hh_cont.mul (ρ α).contMDiff.continuous
-    have hsupp_sub : tsupport (fun x : M => h x * (ρ α : M → ℝ) x) ⊆ tsupport h := by
-      refine closure_minimal ?_ (isClosed_tsupport _)
-      intro x hx
-      rw [Function.mem_support] at hx
-      by_contra hne
-      have hh_zero : h x = 0 := by
-        by_contra hne'
-        exact hne (subset_tsupport _ hne')
-      exact hx (by rw [hh_zero, zero_mul])
-    have hcs_each : HasCompactSupport (fun x : M => h x * (ρ α : M → ℝ) x) :=
-      hh_cs.mono' (subset_trans (subset_tsupport _) hsupp_sub)
-    refine integrable_cLM_of_cs_chartSource (I := I) g α₀
-      hcont hcs_each (hsupp_sub.trans hh_support)
-  rw [show (∑ α ∈ S, ∫ x, h x * (ρ α : M → ℝ) x ∂(chartLocalMeasure (I := I) g α₀))
-      = ∫ x, ∑ α ∈ S, h x * (ρ α : M → ℝ) x ∂(chartLocalMeasure (I := I) g α₀) from
-        (integral_finsetSum (μ := chartLocalMeasure (I := I) g α₀) S hint_each).symm]
-  refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  change (∑ α ∈ S, h x * (ρ α : M → ℝ) x) = h x
-  rw [← Finset.mul_sum]
-  by_cases hxK : x ∈ K
-  · have hsum_one : ∑ α ∈ S, (ρ α : M → ℝ) x = 1 := by
-      have hfins_S : ρ.finsupport x ⊆ S := by
-        intro α hα
-        rw [hSmem]
-        rw [ρ.mem_finsupport] at hα
-        exact ⟨x, subset_tsupport _ hα, hxK⟩
-      exact ρ.sum_finsupport' x (Set.mem_univ x) hfins_S
-    rw [hsum_one, mul_one]
-  · have hh_zero : h x = 0 := by
-      by_contra hne
-      exact hxK (subset_tsupport _ hne)
-    rw [hh_zero, zero_mul]
-
 theorem integral_divergence_with_boundary_eq_zero_of_compact_of_interior_support
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -597,7 +321,7 @@ theorem integral_divergence_with_boundary_eq_zero_of_compact_of_interior_support
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (isOpen_interior_M.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior_M'.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]
@@ -746,7 +470,7 @@ theorem integral_divergence_with_boundary_eq_zero_of_compact_of_interior_support
         ∫ x, tangentSectionAction (I := I) X (φ α) x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     intro α _
-    exact (integral_riemannianVolume_eq_chartLocal_of_support_in_chart
+    exact (integral_riemannianVolumeMeasure_eq_chartLocal_of_support_in_chart
       (I := I) g α (hAct_cont α) (hAct_support α)).symm
   rw [Finset.sum_congr rfl h_step_e]
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -858,7 +582,7 @@ theorem integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interi
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (isOpen_interior_M.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior_M'.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]
@@ -879,7 +603,7 @@ theorem integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interi
       rw [hSmem]
       rcases hα with ⟨x, hxρα, hx⟩
       exact ⟨x, hxρα, hdiv_support hx⟩
-    rw [integral_riemannianVolume_compactSupport_finset_sum (I := I) (M := M) g
+    rw [integral_riemannianVolumeMeasure_of_compactSupport_eq_finset_sum (I := I) (M := M) g
         hdiv_cont hdiv_cs]
     apply Finset.sum_subset hSdiv
     intro α _ hα_notin
@@ -1052,7 +776,7 @@ theorem integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interi
         ∫ x, tangentSectionAction (I := I) X (φ α) x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     intro α _
-    exact (integral_riemannianVolume_eq_chartLocal_of_compactSupport_in_chart
+    exact (integral_riemannianVolumeMeasure_eq_chartLocal_of_compactSupport_in_chart
       (I := I) g α (hAct_cont α) (hAct_cs α) (hAct_support α)).symm
   rw [Finset.sum_congr rfl h_step_e]
   have : IsLocallyFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=

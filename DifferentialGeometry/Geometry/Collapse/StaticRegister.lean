@@ -267,7 +267,7 @@ structure ClosedRegister (D : ClosedEarlyData) (T : ClosedThresholds D) where
   stage : ClosedStage D
   later : ClosedLater D T stage
 
-private theorem exists_pos_lt {b : ℝ} (hb : 0 < b) : ∃ x, 0 < x ∧ x < b :=
+theorem exists_pos_lt {b : ℝ} (hb : 0 < b) : ∃ x, 0 < x ∧ x < b :=
   ⟨b / 2, half_pos hb, half_lt_self hb⟩
 
 theorem closedC₃Bound_pos (D : ClosedEarlyData) : 0 < closedC₃Bound D := by

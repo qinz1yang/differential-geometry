@@ -134,7 +134,7 @@ theorem gradientRicciSoliton_nablaRic_comm
   have hRm13 : rm13RealizesConnection (I := I) cov Rm13 :=
     rm13Section_realizes (I := I) (M := M) (cov := cov) (hcov := hcov)
   have hNabla2 := nablaHess_realizes (I := I) cov hcov f f.contMDiff x
-  have hcomm := oneFormThirdCovDerivCommAt_of_leviCivita
+  have hcomm := oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
     (I := I) g Rm13 (duSec (I := I) f f.contMDiff)
       (hessianSec (I := I) cov hcov f f.contMDiff)
       (duSec (I := I) f f.contMDiff x) (nablaHess x)

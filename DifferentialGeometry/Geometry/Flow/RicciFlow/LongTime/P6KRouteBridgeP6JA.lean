@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Asymptotics.WindowBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HcenProducerP6HE
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HorizonExtP6S2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -29,12 +30,6 @@ theorem pt_index (H : ObservedHistory.{u})
   subst hm
   obtain rfl := eq_of_heq hx
   exact h
-
-theorem point_heq {H : ObservedHistory.{u}} {f l : Fin (H.eventCount + 1)} {hle : f ≤ l}
-    {x : (H.stage l).Carrier} (B : BackwardPointTrace H f l hle x)
-    {m m' : Fin (H.eventCount + 1)} (hm : m = m') (h1 : f ≤ m) (h2 : m ≤ l) (h1' : f ≤ m')
-    (h2' : m' ≤ l) : HEq (B.point m h1 h2) (B.point m' h1' h2') :=
-  B.point_heq hm h1 h2 h1' h2'
 
 theorem riemannianEDistOf_congr (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (w : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m w)
@@ -161,7 +156,7 @@ theorem hgood_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
       ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hsTE)) yE _ yK
     (hseed τ τ' hττ _ _ (K.toHistory.activeStage_mono hasK)
       (K.toHistory.activeStage_mono hsTK)) hy
-  have e3 := scalar_congr K.toHistory hidx v _ hmetv z z' hzz
+  have e3 := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.scalar_congr K.toHistory hidx v _ hmetv z z' hzz
   rw [hττ] at hd
   have hd' := (e1.symm.trans_le hd).trans_eq
     (congrArg (fun a => a + ENNReal.ofReal (L / Real.sqrt Rn)) e2)
@@ -354,7 +349,7 @@ theorem exists_seed_eventPrefix (j : Fin K.eventCount) {T : ℝ}
         (K.toHistory.activeStage τ').val from by
       rw [hvt]
       exact Fin.le_iff_val_le_val.mp h2)
-  have hm := point_heq seedR
+  have hm := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedR
     (Fin.ext (K.eventPrefix_activeStage_val j hjT hTj v v' hvv)) hlow hhigh h1' hvτ
   exact (HEq.rfl).trans (hm.trans (hseedR v' h1' hvτ))
 
@@ -490,7 +485,7 @@ theorem hgood (hfin : K.time (Fin.last K.eventCount) < K.horizon)
           hTs).toHistory.activeStage_mono hsTE)) yE _ yK
     (hseed τ τ' hττ _ _ (K.toHistory.activeStage_mono hasK)
       (K.toHistory.activeStage_mono hsTK)) hy
-  have e3 := scalar_congr K.toHistory hidx v _ hmetv z z' hzz
+  have e3 := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.scalar_congr K.toHistory hidx v _ hmetv z z' hzz
   rw [hττ] at hd
   have hd' := (e1.symm.trans_le hd).trans_eq
     (congrArg (fun a => a + ENNReal.ofReal (L / Real.sqrt Rn)) e2)
@@ -733,7 +728,7 @@ theorem exists_seed (hfin : K.time (Fin.last K.eventCount) < K.horizon)
         hTs).toHistory.activeStage v).val ≤ (K.toHistory.activeStage τ').val from by
       rw [hvt]
       exact Fin.le_iff_val_le_val.mp h2)
-  have hm := point_heq seedR (K.activeStage hfin hT hTs v v' hvv)
+  have hm := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedR (K.activeStage hfin hT hTs v v' hvv)
     hlow hhigh h1' hvτ
   exact (HEq.rfl).trans (hm.trans (hseedR v' h1' hvτ))
 

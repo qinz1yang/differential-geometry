@@ -44,7 +44,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 omit [DecidableEq Idx] in
-private theorem lowered_component_contraction
+theorem lowered_component_contraction
     (G g : SmoothRiemannianMetric I M)
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
     (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u)

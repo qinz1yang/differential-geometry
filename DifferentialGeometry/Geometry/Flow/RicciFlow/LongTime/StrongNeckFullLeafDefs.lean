@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalConstants
 
 set_option autoImplicit false
 
@@ -20,11 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem s16b_coneAccuracy_lt : coneAccuracy < 1 / 100 := by
-  unfold coneAccuracy
-  rw [div_lt_iff₀ (by norm_num)]
-  exact lt_of_le_of_lt (min_le_right _ _) (by norm_num)
-
 def εStrong : ℝ :=
   min coneAccuracy (min ObservedHistory.crossingStrongEpsW.{u}
     (min crossingNeckAccuracy.{u} crossingWindowNeckAccuracy.{u}))
@@ -37,7 +33,7 @@ theorem εStrong_C12X_le_coneAccuracy : εStrong.{u} ≤ coneAccuracy :=
   min_le_left _ _
 
 theorem εStrong_C12X_lt : εStrong.{u} < 1 / 100 :=
-  εStrong_C12X_le_coneAccuracy.trans_lt s16b_coneAccuracy_lt
+  εStrong_C12X_le_coneAccuracy.trans_lt LongTime.coneAccuracy_lt
 
 def StrongSpatialCrossingContinuationFull (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     Prop :=

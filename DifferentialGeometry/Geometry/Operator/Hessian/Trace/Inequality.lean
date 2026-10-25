@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem fin_two_sum_rewrite
+theorem fin_two_sum_rewrite
     {Idx : Type*} [Fintype Idx]
     (G : (Fin 2 → Idx) → ℝ) :
     (∑ I0 : Fin 2 → Idx, G I0) =

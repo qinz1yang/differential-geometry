@@ -797,7 +797,7 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
         have hrel := hφ₀rel p
         change (φ₀ p).1 = (φ p).1
         rw [hrel]⟩),
-    (morseAttachedIsManifold hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀), Ψ, hrelative,
+    (morseAttachedIsManifoldNatural hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀), Ψ, hrelative,
     ⟨cellAttachingMap hk c data, hcelladj⟩⟩
   · exact hgup
   · intro x hx

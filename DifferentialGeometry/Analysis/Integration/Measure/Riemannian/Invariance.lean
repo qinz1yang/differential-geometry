@@ -1005,15 +1005,6 @@ theorem riemannianMeasure_eq_of_pou_independent
         (ρ' β.val).contMDiff.continuous.measurable)).mul hF)
   · exact pou_product_support_subset_overlap (I := I) ρ ρ' hρ hρ' α.val β.val F
 
-theorem riemannianMeasure_independent_of_atlas
-    [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (ρ ρ' : SmoothPartitionOfUnity M I M univ)
-    (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source))
-    (hρ' : ρ'.IsSubordinate (fun α : M => (chartAt H α).source)) :
-    riemannianMeasure (I := I) g ρ = riemannianMeasure (I := I) g ρ' :=
-  riemannianMeasure_eq_of_pou_independent (I := I) g ρ ρ' hρ hρ'
-
 theorem riemannianMeasure_eq_riemannianVolumeMeasure
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)

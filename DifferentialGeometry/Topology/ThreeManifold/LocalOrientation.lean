@@ -25,6 +25,7 @@ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereT
 import DifferentialGeometry.Topology.Homology.Relative.Basic
 import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
 
 noncomputable section
 
@@ -129,20 +130,6 @@ private theorem orientation_map_comp_simplex
       Orientation.map (Fin 3) (a.trans b) o := by
   induction o using Quotient.inductionOn with
   | h o => rfl
-
-private theorem exists_orientation_adjustment (o : Orientation ℝ ThreeSpace (Fin 3)) :
-    ∃ L : ThreeSpace ≃L[ℝ] ThreeSpace,
-      Orientation.map (Fin 3) L.toLinearEquiv o = standardThreeOrientation := by
-  let b₀ := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-  let b := b₀.adjustToOrientation o
-  let L := (b.equiv b₀ (Equiv.refl (Fin 3))).toContinuousLinearEquiv
-  refine ⟨L, ?_⟩
-  have hb : b.orientation = o := b₀.orientation_adjustToOrientation o
-  have he : b.map L.toLinearEquiv = b₀ := by
-    change b.map (b.equiv b₀ (Equiv.refl (Fin 3))) = b₀
-    simp
-  rw [← hb, ← Module.Basis.orientation_map, he]
-  rfl
 
 private theorem exists_tetrahedron_radius (U : Set ThreeSpace) (hU : IsOpen U)
     (y : ThreeSpace) (hy : y ∈ U) :

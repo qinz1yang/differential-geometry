@@ -111,7 +111,7 @@ private theorem metricTraceFirstTwo0STensor_eq_sum_orthonormal
   simp [identityInvMetric, diagonalInvMetric]
 
 omit [CompleteSpace E] [T2Space M] in
-private theorem tensor0SFieldProduct_apply_local
+theorem tensor0SFieldProduct_apply_local
     {s q : ℕ}
     (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) s)
     (B : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) q)

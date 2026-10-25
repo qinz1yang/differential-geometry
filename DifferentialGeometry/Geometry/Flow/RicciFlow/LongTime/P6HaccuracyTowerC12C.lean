@@ -21,7 +21,7 @@ variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem preparedSpatialHorizon_mono : Monotone preparedSpatialHorizon :=
-  monotone_nat_of_le_succ fun n => (preparedSpatialHorizon_lt_succ_C12H n).le
+  monotone_nat_of_le_succ fun n => (preparedSpatialHorizon_lt_succ n).le
 
 theorem le_preparedSpatialHorizon_ceil (t : ℝ) :
     t ≤ preparedSpatialHorizon (Nat.ceil t + 1) := by

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
 
 set_option autoImplicit false
 
@@ -17,25 +18,6 @@ open KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
-
-theorem rescalePinchingFunction_tendsto_zero_of_eventually_bounded
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
-    {Q scal : ℕ → ℝ} (hQpos : ∀ i, 0 < Q i)
-    (hQ : Tendsto Q atTop atTop) {B : ℝ}
-    (hbound : ∀ᶠ i in atTop, scal i ≤ B) :
-    Tendsto (fun i => rescalePinchingFunction (Q i) Phi (scal i)) atTop (𝓝 0) := by
-  apply Metric.tendsto_atTop.mpr
-  intro epsilon hepsilon
-  obtain ⟨Q0, _, hsmall⟩ := exists_forall_rescalePinchingFunction_le hPhi
-    (B := max B 0) (half_pos hepsilon)
-  obtain ⟨k0, hk0⟩ := eventually_atTop.1 ((hQ.eventually_ge_atTop Q0).and hbound)
-  refine ⟨k0, fun i hi => ?_⟩
-  have hp := (hPhi.rescale (hQpos i)).pos (scal i)
-  have hm := (hPhi.rescale (hQpos i)).mono
-    ((hk0 i hi).2.trans (le_max_left B 0))
-  have hs := hsmall (Q i) (hk0 i hi).1 (max B 0) ⟨le_max_right B 0, le_rfl⟩
-  rw [Real.dist_eq, sub_zero, abs_of_nonneg hp.le]
-  exact (hm.trans hs).trans_lt (half_lt_self hepsilon)
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -118,7 +100,7 @@ theorem sectional_nonnegative_of_pointed_admissible_pinching_eventually
   have h := (mem_algebraicCurvatureOperatorNonnegativeCone.mp hoperator)
     1 (fun _ => 1) (fun _ => v) (fun _ => w)
   simpa only [algebraicCurvatureOperatorQuadraticEval, Fin.sum_univ_one, one_mul,
-    tensor04StandardAt_apply, metricAlgebraicCurvatureTensorAt_coe,
+    DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply, metricAlgebraicCurvatureTensorAt_coe,
     metricRm04StandardAt_apply] using h
 
 omit [NeZero (Module.finrank ℝ E)] in

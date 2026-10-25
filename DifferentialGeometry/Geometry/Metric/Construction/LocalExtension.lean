@@ -15,7 +15,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem model_metric_nonempty :
     Nonempty (SmoothRiemannianMetric 𝓘(ℝ, E) E) := by
   let F := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-  obtain ⟨g⟩ := DifferentialGeometry.Geometry.nonempty_smoothRiemannianMetric
+  obtain ⟨g⟩ := DifferentialGeometry.Geometry.nonempty_contMDiffRiemannianMetric_of_sigmaCompact
     (I := 𝓘(ℝ, F)) (M := F)
   exact ⟨Diffeomorph.pullbackMetricCross g (toEuclidean (E := E)).toDiffeomorph⟩
 

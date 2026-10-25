@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 
 set_option autoImplicit false
 
@@ -17,33 +18,12 @@ open DifferentialGeometry.Tensor.Coordinates
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
 
-private lemma euclideanMetric_chartGramOnE
-    (x : E) (i j : Fin (Module.finrank Real E)) :
-    chartGramOnE (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j =
-      fun _ => inner Real (chartModelBasis E i) (chartModelBasis E j) := by
-  funext y
-  simp only [chartGramOnE, chartGramMatrix, Matrix.of_apply,
-    chartBasisVecFiber]
-  simp only [TangentBundle.symmL_model_space]
-  rw [DifferentialGeometry.euclideanMetric_inner]
-  change inner Real ((1 : E →L[Real] E) (chartModelBasis E i))
-      ((1 : E →L[Real] E) (chartModelBasis E j)) = _
-  rfl
-
-theorem euclideanMetric_chartChristoffel_eq_zero
-    (x : E) (i j k : Fin (Module.finrank Real E)) :
-    chartChristoffel (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j k = 0 := by
-  funext y
-  rw [chartChristoffel_def]
-  simp_rw [euclideanMetric_chartGramOnE]
-  simp [partialDeriv]
-
-private lemma euclideanMetric_chartRiemannTensor
+lemma euclideanMetric_chartRiemannTensor
     (x : E) (i j k l : Fin (Module.finrank Real E)) :
     chartRiemannTensor (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j k l = 0 := by
   funext y
   rw [chartRiemannTensor_def]
-  simp_rw [euclideanMetric_chartChristoffel_eq_zero]
+  simp_rw [chartChristoffel_euclideanMetric]
   simp [partialDeriv]
 
 theorem euclideanMetric_metricRm04At_eq_zero (x : E) :

@@ -3,6 +3,7 @@ import Mathlib.Topology.SeparatedMap
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+import DifferentialGeometry.Geometry.Boundary.Collar
 
 set_option autoImplicit false
 noncomputable section
@@ -12,22 +13,6 @@ open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
-
-private theorem eventually_singleton_fiber
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [CompactSpace X] [T2Space Y] {f : X → Y} (hf : Continuous f)
-    {x : X} {U : Set X} (hU : IsOpen U) (hxU : x ∈ U)
-    (hinj : Set.InjOn f U) (hsingle : ∀ y, f y = f x → y = x) :
-    ∀ᶠ z in 𝓝 x, ∀ y, f y = f z → y = z := by
-  have hpre : ∀ᶠ z in 𝓝 (f x), (univ : Set X) ∩ f ⁻¹' {z} ⊆ U :=
-    DifferentialGeometry.Topology.PiecewiseLinear.eventually_preimage_subset_of_isOpen_of_fiber_subset
-      f (P := univ) isCompact_univ hf.continuousOn hU (by
-        rintro z ⟨-, hz⟩
-        have hz' : f z = f x := by simpa using hz
-        rw [hsingle z hz']
-        exact hxU)
-  filter_upwards [hf.continuousAt.tendsto.eventually hpre] with z hz y hy
-  exact hinj (hz ⟨mem_univ y, by simpa using hy⟩) (hz ⟨mem_univ z, rfl⟩) hy
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

@@ -940,7 +940,7 @@ theorem no_uncontrolledLatePoint_of_jointPrefix :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  refine Exists.elim hrerunE8'_of_hgapJ8.{u}
+  refine Exists.elim false_of_jointPrefix_eventRerun8.{u}
     (fun c₀ ⟨hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ =>
       Exists.elim false_of_jointPrefix.{u} (fun epsW ⟨hepsW, hF⟩ =>
         ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW, hepsW,
@@ -953,7 +953,7 @@ theorem no_uncontrolledLatePoint_of_jointPrefix :
   have hηε : ηf ≤ ε := (LongTime.p6FineEta_le ε).trans (half_le_self hε.le)
   exact hrestP_of_slots_P6HP3 hcapWL hcenE hfootE htransE hlocH
     (hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8)
-    (hrerunF8'_of_hgapJF8_P6HP hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8)
+    (false_of_jointPrefix_finalRerun8_P6R8B hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8)
     (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ hdomF hηε hsmall hanti hT₀m hQm
 
 end ObservedHistory

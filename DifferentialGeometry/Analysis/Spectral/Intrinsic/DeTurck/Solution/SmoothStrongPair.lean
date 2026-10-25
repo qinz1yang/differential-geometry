@@ -37,14 +37,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-theorem smoothHs_zero (g : SmoothRiemannianMetric I M) (sigma : ℝ) :
-    smoothCcToTensorHs (I := I) (M := M) g sigma
-        (0 : SmoothCcTensor g 0 2) = 0 := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [smoothCcToTensorHs_coeff,
-    show SmoothCcTensor.toL2 (0 : SmoothCcTensor g 0 2) = 0 from map_zero _,
-    tensorL2Coeff_eq_inner, inner_zero_right, TensorHs.zero_coeff]
 
 theorem exists_pathBall
     (g : SmoothRiemannianMetric I M) (n : ℕ)
@@ -66,7 +58,7 @@ theorem exists_pathBall
     (smoothHs_path_cd (I := I) (M := M) g n Phi hS hPhi).continuousOn.continuousAt
       (hS.mem_nhds h0S)
   have hF0 : F 0 = 0 := by
-    simp only [F, hPhi0, smoothHs_zero]
+    simp only [F, hPhi0, smoothCcToTensorHs_zero]
   obtain ⟨rF, hrF, hclose⟩ := Metric.continuousAt_iff.mp hFcont R hR
   obtain ⟨rS, hrS, hballS⟩ := Metric.isOpen_iff.mp hS 0 h0S
   set T : ℝ := min rF rS / 2 with hTdef
@@ -806,7 +798,7 @@ theorem metricRD_unique
     hPhi₁ hPhi₂ hPhi₁0 hPhi₂0 hδ_lt hsmall₁ hsmall₂ hsymm₁ hsymm₂
     hball₁ hball₂ hunit₁ hunit₂ hNbound₁ hNbound₂
   intro t ht
-  apply metric_ext_inner
+  apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have h := congrArg
     (fun T : SmoothCcTensor q 0 2 =>

@@ -170,21 +170,6 @@ theorem lRegularizedAction_backwardSurvivorIncomingFootprintMap
       rfl
     _ = _ := lRegularizedLagrangian_localPullback _ _ _ _ (hα.mdifferentiable one_ne_zero v)
 
-private theorem integral_lRegularizedLagrangian
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
-    (T a b : ℝ) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α)
-    (hcarrier : ∀ v ∈ uIcc a b, T - v ^ 2 ∈ D.carrier) :
-    IntervalIntegrable (lRegularizedLagrangian S T α) volume a b := by
-  have hmap : ContinuousOn (fun v : ℝ => (T, v)) (uIcc a b) :=
-    (continuous_const.prodMk continuous_id).continuousOn
-  have hmaps : MapsTo (fun v : ℝ => (T, v)) (uIcc a b)
-      {q : ℝ × ℝ | q.1 - q.2 ^ 2 ∈ D.carrier} := hcarrier
-  exact ContinuousOn.intervalIntegrable (μ := volume)
-    ((lRegularizedLagrangian_continuousOn_carrier (I := ThreeModel) (M := M) (D := D)
-      S hS α hα).comp (f := fun v : ℝ => (T, v)) hmap hmaps)
-
 theorem lRegularizedAction_incomingFootprint_eq_sum
     {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel)
@@ -216,12 +201,12 @@ theorem lRegularizedAction_incomingFootprint_eq_sum
           (hf k) ((event k).castSucc_lt_succ.le.trans (hl k)) ∘ α) (t k.val) (t (k.val + 1)) := by
   have hint (a b : ℕ) (hab : a ≤ b) (hbn : b ≤ n) :
       IntervalIntegrable (lRegularizedLagrangian S T α) volume (t a) (t b) := by
-    apply integral_lRegularizedLagrangian S hS T (t a) (t b) α hα
+    apply intervalIntegrable_lRegularizedLagrangian S hS T (t a) (t b) α hα
     intro v hv
     rw [uIcc_of_le (ht hab)] at hv
     exact hcarrier v ⟨ht0.trans ((ht (Nat.zero_le a)).trans hv.1), hv.2.trans (ht hbn)⟩
   have hint0 : IntervalIntegrable (lRegularizedLagrangian S T α) volume 0 (t 0) := by
-    apply integral_lRegularizedLagrangian S hS T 0 (t 0) α hα
+    apply intervalIntegrable_lRegularizedLagrangian S hS T 0 (t 0) α hα
     intro v hv
     rw [uIcc_of_le ht0] at hv
     exact hcarrier v ⟨hv.1, hv.2.trans (ht (Nat.zero_le n))⟩

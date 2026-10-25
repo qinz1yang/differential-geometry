@@ -11,6 +11,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedC
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 
 set_option autoImplicit false
 
@@ -40,46 +41,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
-
-private theorem scaleMetric_mul_eq_window_P6WA {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
-    scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  simp only [scaleMetric_inner]
-  rw [habc]
-  ring
-
-private theorem isCompact_closedBall_of_lt_dist_puncture_window_P6WA {W : Type*} [MetricSpace W]
-    {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
-    (hcover : Metric.closedBall q d ⊆
-      insert q (range (fun z : W => (z : UniformSpace.Completion W))))
-    (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
-    (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
-    IsCompact (Metric.closedBall x r) := by
-  let K := Metric.closedBall (x : UniformSpace.Completion W) r
-  have hKd : K ⊆ Metric.closedBall q d := by
-    intro z hz
-    have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-    change dist z q ≤ d
-    linarith [dist_triangle z (x : UniformSpace.Completion W) q]
-  have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
-  have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
-    intro z hz
-    rcases hcover (hKd hz) with hzq | hzr
-    · exfalso
-      have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-      rw [hzq, dist_comm] at hz'
-      linarith
-    · exact hzr
-  have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
-    ext z
-    simp only [K, mem_preimage, Metric.mem_closedBall, UniformSpace.Completion.dist_eq]
-  rw [← hpre]
-  exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-    hKr).mpr hKc
 
 private theorem riemannianBallOf_scaleMetric_subset_of_le_window_P6WA {N : Type*}
     [TopologicalSpace N]
@@ -276,7 +237,7 @@ theorem
   let Fcmp := fun m => inc.trans (F.partialDiffeomorph (k m))
   let Gcmp := fun m => scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
     (Pl.metric.restrictOpen W)
-  have hHeq (m : ℕ) := scaleMetric_mul_eq_window_P6WA (L (f (k m))).metric
+  have hHeq (m : ℕ) := scaleMetric_mul_eq (L (f (k m))).metric
     (lt_of_lt_of_le zero_lt_one (hqk1 m)) (hQpos (f (k m))) (zero_lt_one.trans_le (hQ₂ m))
     (hQ₂eq m)
   have hcapture (m : ℕ) : riemannianClosedBallOf
@@ -641,7 +602,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains_wi
         (div_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hR₀.le) hsR.le), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture_window_P6WA hK hcover (xW' n)
+    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
       (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdelta])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)

@@ -125,35 +125,12 @@ theorem raySubendScale_mem_Ioc (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn
     raySubendScale g H ray i ∈ Set.Ioc 0 ray.length :=
   ⟨raySubendScale_pos g H ray i, raySubendScale_le_length g H ray i⟩
 
-private theorem bddAbove_raySubendScaleSet (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (i : ℕ) :
-    BddAbove {R : ℝ | R ≤ ray.length ∧
-      ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i} :=
-  ⟨ray.length, fun _ hR => hR.1⟩
-
-private theorem nonempty_raySubendScaleSet (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (i : ℕ) :
-    ({R : ℝ | R ≤ ray.length ∧
-      ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R →
-        x ∈ H.subend i} : Set ℝ).Nonempty := by
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H i
-  have hle : min delta ray.length / 2 ≤ ray.length := by
-    have := min_le_right delta ray.length
-    linarith [ray.length_pos]
-  have hball' : ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint <
-      min delta ray.length / 2 → x ∈ H.subend i := by
-    intro x hx
-    refine hball x (lt_of_lt_of_le hx ?_)
-    have := min_le_left delta ray.length
-    linarith
-  exact ⟨min delta ray.length / 2, hle, hball'⟩
-
 theorem antitone_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) : Antitone (fun i => raySubendScale g H ray i) := by
   intro i j hij
-  refine csSup_le (nonempty_raySubendScaleSet g H ray j) (fun R hR => ?_)
+  refine csSup_le (nonempty_raySubendScale g H ray j) (fun R hR => ?_)
   have hmono : H.subend j ⊆ H.subend i := antitone_nat_of_succ_le H.nested hij
-  exact le_csSup (bddAbove_raySubendScaleSet g H ray i)
+  exact le_csSup (bddAbove_raySubendScale g H ray i)
     ⟨hR.1, fun x hx => hmono (hR.2 x hx)⟩
 
 theorem radialLevelDensity_raySubendScale_of_ratio_tendsto_one {g : SmoothRiemannianMetric I3 W}

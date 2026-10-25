@@ -272,7 +272,7 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lower
+lemma chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lower
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
     (m : Fin (Module.finrank ℝ E))
@@ -325,7 +325,7 @@ private lemma chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lo
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)
     exact htdef.symm.trans hagree
   rw [hLHS_eq]
-  have hB1 := covDerivComponent_eq_euclidPartial_add_lowerOrder
+  have hB1 := DifferentialGeometry.Analysis.Laplacian.TensorRegularity.covDerivComponent_eq_euclidPartial_add_lowerOrder
     (I := I) (M := M) g r s T₀ α m Idx Jdx hy_mem
   rw [hb_eq] at hB1
   exact hB1

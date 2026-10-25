@@ -170,27 +170,6 @@ theorem hom_mem_openHalfDisk {c : ℝ} (hc : 0 < c) {p R : ℝ} {z : ℂ}
     calc c * ‖z - ((p / c : ℝ) : ℂ)‖ < c * (R / c) := mul_lt_mul_of_pos_left this hc
       _ = R := by field_simp
 
-theorem uniqueMDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
-    UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk p r) := by
-  apply UniqueDiffOn.uniqueMDiffOn
-  apply uniqueDiffOn_convex ((convex_halfSpace_im_ge 0).inter (convex_closedBall (p : ℂ) r))
-  have hopen : (openHalfDisk p r : Set ℂ) ⊆ interior (closedHalfDisk p r) := by
-    intro z hz
-    apply mem_interior_iff_mem_nhds.mpr
-    exact mem_of_superset ((openHalfDisk p r).isOpen.mem_nhds hz)
-      (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
-  refine ⟨(p : ℂ) + (r / 2 : ℂ) * Complex.I, hopen ?_⟩
-  constructor
-  · change 0 < ((p : ℂ) + (r / 2 : ℂ) * Complex.I).im
-    simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_I_im,
-      Complex.div_ofNat_re, Complex.ofReal_re, zero_add]
-    positivity
-  · rw [Metric.mem_ball, dist_eq_norm]
-    simp only [add_sub_cancel_left, norm_mul, Complex.norm_I, mul_one,
-      norm_div, Complex.norm_real, Real.norm_eq_abs, Complex.norm_ofNat]
-    rw [abs_of_pos hr]
-    linarith
-
 end HalfDisk
 
 section Main

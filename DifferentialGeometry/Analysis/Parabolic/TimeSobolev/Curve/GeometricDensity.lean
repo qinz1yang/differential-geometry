@@ -63,7 +63,7 @@ private theorem flatJoin_closed
   · exact flatJoin_node x t f ht hzero hnode hi
   · exact flatJoin_eq x t f ht hi hlt hs.2
 
-private theorem exists_fin_segment
+theorem exists_fin_segment
     {m : Nat} (hm : 0 < m) (t : Fin (m + 1) → Real)
     (ht : Monotone t) {a b s : Real} (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b) (hs : s ∈ Icc a b) :

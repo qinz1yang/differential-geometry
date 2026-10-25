@@ -37,22 +37,6 @@ theorem eventually_ratio_succ_le (δ₀ : ℝ) {c : ℝ} (hc : 0 < c) :
   exact (boundaryCounterexampleRatio_succ_le δ₀ hn1).trans <|
     boundaryCounterexampleRatio_le_of δ₀ hc hn1 (one_le_sixteen_mul_of_ge hc hn.2)
 
-theorem eventually_ratio_sq_lt {δ₀ : ℝ} (hδ₀ : 0 < δ₀) {c : ℝ} (hc : 0 < c) :
-    ∀ᶠ n : ℕ in atTop, 1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 < c := by
-  have hd0 : 0 < min 1 (c / 2000) := lt_min one_pos (by positivity)
-  refine (eventually_ratio_succ_le δ₀ hd0).mono fun n hn => ?_
-  have hd1 : min 1 (c / 2000) ≤ 1 := min_le_left _ _
-  have hdc : min 1 (c / 2000) ≤ c / 2000 := min_le_right _ _
-  have hr0 : 0 ≤ boundaryCounterexampleRatio δ₀ (n + 1) :=
-    (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
-  have h2 : boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 ≤ min 1 (c / 2000) * (c / 2000) := by
-    rw [sq]
-    exact mul_le_mul hn (hn.trans hdc) hr0 hd0.le
-  have h3 : min 1 (c / 2000) * (c / 2000) ≤ c / 2000 := by
-    have := mul_le_mul_of_nonneg_right hd1 (by positivity : (0 : ℝ) ≤ c / 2000)
-    linarith
-  linarith
-
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 

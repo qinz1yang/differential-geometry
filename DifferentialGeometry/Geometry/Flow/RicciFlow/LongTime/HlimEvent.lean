@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
 
 set_option autoImplicit false
 
@@ -13,16 +14,6 @@ open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Ricci
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem backwardSurvivorMap_heq (Hn : ObservedHistory.{u})
-    (first last : Fin (Hn.eventCount + 1)) (hle : first ≤ last)
-    {j j' : Fin (Hn.eventCount + 1)} (hjj : j = j')
-    (h1 : first ≤ j) (h2 : j ≤ last) (h1' : first ≤ j') (h2' : j' ≤ last)
-    (z : Hn.backwardSurvivorDomain first last hle) :
-    HEq (Hn.backwardSurvivorMap first last hle j h1 h2 z)
-      (Hn.backwardSurvivorMap first last hle j' h1' h2' z) := by
-  subst hjj
-  rfl
 
 theorem patch_right_limit {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ}
@@ -50,7 +41,7 @@ theorem patch_right_limit {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro t ht hTt hat htδ x hx
     have hact : Hn.activeStage (patchTime p ht) = k :=
       hconst t (patchTime p ht).2.1 (patchTime p ht).2.2 hat htδ
-    exact (backwardSurvivorMap_heq Hn p.first p.last p.ordered hact.symm hk1 hk2 _ _ _).trans
+    exact (DifferentialGeometry.RicciFlow.LongTime.survivorMap_heq_of_eq Hn p.first p.last p.ordered hact.symm hk1 hk2 _ _ _).trans
       (p.agrees (patchTime p ht) ht hTt x hx)
   have hU : Ioo p.a p.b ×ˢ (p.neighborhood : Set H.Carrier) ∈ 𝓝 (a, y) :=
     prod_mem_nhds (Ioo_mem_nhds p.before p.after)

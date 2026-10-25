@@ -170,7 +170,7 @@ theorem endpointCont_of_lim
     intro s hs
     have hgeq : HasGeodesicEquationAt (I := I) g γ s := _hγ s (hsub_aL hs)
     simpa [hu_def] using
-      hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity (I := I) g y
+      hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
         (γ := γ) (t := s) (hγ_contAt s hs) (hsrc_on s hs) hgeq
   have hDeriv_γ : ∀ s ∈ Set.Ioo a b, HasDerivAt u (deriv u s) s := by
     intro s hs
@@ -236,7 +236,7 @@ theorem endpointCont_of_lim
         (- chartChristoffelContraction (I := I) g y (deriv uη t) (deriv uη t) (uη t)) t := by
     intro t ht
     simpa [huη_def] using
-      hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity (I := I) g y
+      hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
         (γ := η) (t := t) (hη_contOn t ht) (hη_sourceOn t ht) (hη_geo t ht)
   have huη0 : uη 0 = extChartAt I y y := by rw [huη_def, chartCurve_def, hη0]
   have hS_closed : IsClosed S := hS_compact.isClosed

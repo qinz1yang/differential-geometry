@@ -238,7 +238,7 @@ private theorem mapped_staircase_boundary (c : GenLoop (Fin 3) X x)
   rw [hzero, hthree]
   abel
 
-private theorem signed_swap_pairing {A : Type*} [AddCommGroup A] (F : Equiv.Perm (Fin 3) → A)
+theorem signed_swap_pairing {A : Type*} [AddCommGroup A] (F : Equiv.Perm (Fin 3) → A)
     (i j : Fin 3) (hij : i ≠ j) (hF : ∀ e, F ((Equiv.swap i j).trans e) = F e) :
     (∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) • F e) = 0 := by
   classical
@@ -341,7 +341,7 @@ private def cubeFactorHomotopy {c d : GenLoop (Fin 3) X x}
     induction q using Quotient.inductionOn with
     | h q => exact h.apply_one q.down
 
-private theorem cubeClass_natural (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
+theorem cubeClass_natural (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
     hurewiczCubeClass (genLoopPostcompose f c) = integralHomologyMap 3 f (hurewiczCubeClass c) := by
   let F : IntegralChains X ⟶ IntegralChains Y := integralChainsFunctor.map (TopCat.ofHom f)
   have he :

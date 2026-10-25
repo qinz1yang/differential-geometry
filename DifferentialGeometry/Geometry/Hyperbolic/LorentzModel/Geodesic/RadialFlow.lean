@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Normal
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocusDistance
 
 noncomputable section
 
@@ -161,20 +162,6 @@ theorem axisRadialFlow_val (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (y 
       Real.sqrt (1 + Real.exp t ^ 2 * (axisRadius ξ η y ^ 2 - 1)) • (axisFoot ξ η hne y).val +
         Real.exp t • (y.val - planeProject ξ η y.val) := rfl
 
-private theorem planeProject_add (ξ η : BoundaryH n) (v w : LorVec n) :
-    planeProject ξ η (v + w) = planeProject ξ η v + planeProject ξ η w := by
-  simp only [planeProject, lorB_add_left, add_div, add_smul]
-  abel
-
-private theorem planeProject_smul (ξ η : BoundaryH n) (c : ℝ) (v : LorVec n) :
-    planeProject ξ η (c • v) = c • planeProject ξ η v := by
-  simp only [planeProject, lorB_smul_left, mul_div_assoc, smul_add, smul_smul]
-
-private theorem planeProject_sub (ξ η : BoundaryH n) (v w : LorVec n) :
-    planeProject ξ η (v - w) = planeProject ξ η v - planeProject ξ η w := by
-  simp only [planeProject, lorB_sub_left, sub_div, sub_smul]
-  abel
-
 private theorem planeProject_idempotent (ξ η : BoundaryH n) (hne : ξ ≠ η) (v : LorVec n) :
     planeProject ξ η (planeProject ξ η v) = planeProject ξ η v := by
   change (lorB (planeProject ξ η v) η.val / lorB ξ.val η.val) • ξ.val +
@@ -186,8 +173,8 @@ private theorem planeProject_radialFlow (ξ η : BoundaryH n) (hne : ξ ≠ η) 
     planeProject ξ η (axisRadialFlow ξ η hne t y).val =
       radialScale ξ η t y • (axisFoot ξ η hne y).val := by
   change planeProject ξ η (radialFlowVec ξ η hne t y) = _
-  rw [radialFlowVec, planeProject_add, planeProject_smul, planeProject_smul,
-    planeProject_eq_self ξ η hne (axisFoot_mem ξ η hne y), planeProject_sub,
+  rw [radialFlowVec, FixedLocusDistance.planeProject_add, FixedLocusDistance.planeProject_smul, FixedLocusDistance.planeProject_smul,
+    planeProject_eq_self ξ η hne (axisFoot_mem ξ η hne y), FixedLocusDistance.planeProject_sub,
     planeProject_idempotent ξ η hne, sub_self, smul_zero, add_zero]
 
 private theorem axisRadius_radialFlow (ξ η : BoundaryH n) (hne : ξ ≠ η) (t : ℝ) (y : HUpper n) :

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import DifferentialGeometry.Geometry.Metric.L2Product
+import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
 
 set_option autoImplicit false
 
@@ -72,11 +73,6 @@ end AddCircle
 
 namespace WithLp
 
-private theorem prod_dist_eq_sqrt_sq_add_sq' {E Y : Type*} [MetricSpace E] [MetricSpace Y]
-    (a b : WithLp 2 (E × Y)) :
-    dist a b = Real.sqrt (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2) := by
-  rw [← Real.sqrt_sq (dist_nonneg (x := a) (y := b)), prod_dist_sq_eq_add_sq]
-
 end WithLp
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -86,7 +82,7 @@ theorem dist_prod_circle_eq_iInf {Z : Type*} [MetricSpace Z] {l : ℝ} (hl : 0 <
     dist (WithLp.toLp 2 (z, (t : AddCircle l)))
       (WithLp.toLp 2 (z', (s : AddCircle l))) =
       ⨅ n : ℤ, Real.sqrt (dist z z' ^ 2 + (t - s - n * l) ^ 2) := by
-  rw [WithLp.prod_dist_eq_sqrt_sq_add_sq']
+  rw [WithLp.prod_dist_eq_sqrt_sq_add_sq]
   simp only [WithLp.toLp_fst, WithLp.toLp_snd]
   rw [AddCircle.dist_coe_coe_eq_abs_sub_round hl, sq_abs]
   have hbdd : BddBelow (Set.range fun n : ℤ =>

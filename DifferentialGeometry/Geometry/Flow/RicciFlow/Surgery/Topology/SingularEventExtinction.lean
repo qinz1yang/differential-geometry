@@ -23,12 +23,6 @@ private theorem prefix_stage_zero_eq {H K : ObservedHistory.{u}} (h : H.IsPrefix
   have hh := h.presentation.stage_eq 0
   simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
 
-private theorem prefix_metric_zero_heq {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
-    HEq (K.initialMetric 0) (H.initialMetric 0) := by
-  have hh := h.presentation.initialMetric_heq 0
-  simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero,
-    ObservedHistory.restrict_stage_zero] using hh
-
 theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_invariants
     (P : OrientedThreeStage.{u}) [SimplyConnectedSpace P.Carrier] (g : P.Metric)
     (hproduce : ∀ B : ℝ, 0 < B → ∃ (p₀ : CutoffParameters) (v : ℝ) (Inv : RetainedCoreHistory.{u} → Prop),
@@ -132,7 +126,7 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
           E.incoming = G ∧ H.appendEvent E.incoming.lt E hinit ∈ S := by
     intro H hH hHB s G hs hinit hsing
     let A := (InitialIdentification.atZero P g).ofStageZero
-      (prefix_stage_zero_eq hH.1) (prefix_metric_zero_heq hH.1)
+      (prefix_stage_zero_eq hH.1) (prefix_initial_metric hH.1)
     obtain ⟨Q, E, hE, q, hincoming, hInvNext, hqfixed, hqradius, hqorder, hqaccuracy, hqrecenter,
       ⟨R⟩, hbfrE, hctrlE, F, hF, hvol⟩ :=
       hstep H A hH.2.2.2.1 (p H hH) hH.2.2.1 hHB (hfixed H hH) (hradius H hH) (horder H hH)

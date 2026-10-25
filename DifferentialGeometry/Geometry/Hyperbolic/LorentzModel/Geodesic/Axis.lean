@@ -89,8 +89,8 @@ theorem normal_orthogonal (ξ η : BoundaryH n) (hne : ξ ≠ η) (v : LorVec n)
 theorem planeProject_future (ξ η : BoundaryH n) (hne : ξ ≠ η) (x : HUpper n) :
     0 < tc (planeProject ξ η x.val) := by
   have hb := lorB_boundary_neg_of_ne hne
-  have hξ := Busemann.lorB_upper_boundary_neg x ξ
-  have hη := Busemann.lorB_upper_boundary_neg x η
+  have hξ := AsymptoticRays.lorB_hUpper_boundary_neg x ξ
+  have hη := AsymptoticRays.lorB_hUpper_boundary_neg x η
   rw [planeProject, tc_add, tc_smul, tc_smul, ξ.tc_eq, η.tc_eq, mul_one, mul_one]
   exact add_pos (div_pos_of_neg_of_neg hη hb) (div_pos_of_neg_of_neg hξ hb)
 
@@ -461,8 +461,8 @@ theorem axis_eq_range_rayTo (ξ η : BoundaryH n) (hne : ξ ≠ η) :
     let c := lorB x.val ξ.val / b
     let s := Real.sqrt (-2 * b)
     have hb : b < 0 := lorB_boundary_neg_of_ne hne
-    have ha : 0 < a := div_pos_of_neg_of_neg (Busemann.lorB_upper_boundary_neg x η) hb
-    have hc : 0 < c := div_pos_of_neg_of_neg (Busemann.lorB_upper_boundary_neg x ξ) hb
+    have ha : 0 < a := div_pos_of_neg_of_neg (AsymptoticRays.lorB_hUpper_boundary_neg x η) hb
+    have hc : 0 < c := div_pos_of_neg_of_neg (AsymptoticRays.lorB_hUpper_boundary_neg x ξ) hb
     have hs : 0 < s := Real.sqrt_pos.mpr (by dsimp [b] at *; linarith)
     have hs2 : s ^ 2 = -2 * b := Real.sq_sqrt (by linarith)
     have hxval : x.val = a • ξ.val + c • η.val := (planeProject_eq_self ξ η hne hx).symm

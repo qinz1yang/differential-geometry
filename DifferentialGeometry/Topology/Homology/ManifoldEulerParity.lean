@@ -12,16 +12,6 @@ open DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 namespace DifferentialGeometry.Homology
 
-private theorem hessian_const_sub {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (f : E → ℝ) (b : ℝ) (x : E) :
-    chartHessianAt (fun y => b - f y) x = -chartHessianAt f x := by
-  ext v
-  change (fderiv ℝ (fderiv ℝ (fun y => b - f y)) x v) v =
-    -((fderiv ℝ (fderiv ℝ f) x v) v)
-  rw [show fderiv ℝ (fun y => b - f y) = -fderiv ℝ f from
-    funext fun y => fderiv_const_sub b, fderiv_neg]
-  rfl
-
 private theorem signature_neg_sign {E : Type} [AddCommGroup E] [Module ℝ E]
     [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E)
     (hQ : (QuadraticMap.associated (R := ℝ) Q).SeparatingLeft) :
@@ -83,7 +73,7 @@ theorem eulerChar_eq_neg_one_pow_mul_of_compact_boundaryless_manifold
       intro p hp
       change (-1 : ℤ)^sigNeg (chartHessianAt (fun y => 0 - f ((extChartAt I p).symm y))
         (extChartAt I p p)) = _
-      rw [hessian_const_sub]
+      rw [Morse.chartHessianAt_const_sub]
       exact signature_neg_sign _ (hnd p (hfinite.mem_toFinset.mp hp)).2
     _ = _ := (Finset.mul_sum _ _ _).symm
 

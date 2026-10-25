@@ -38,7 +38,7 @@ theorem exists_nonvanishing_collar_restriction
   let W0 := _root_.VectorField.mpullback (J.prod (𝓡∂ 1)) I e (fun y : Y => V y.val)
   have hW0 : ContMDiff (J.prod (𝓡∂ 1)) (J.prod (𝓡∂ 1)).tangent ∞
       (fun q => (⟨q, W0 q⟩ : TangentBundle (J.prod (𝓡∂ 1)) S)) := by
-    have hVr := contMDiff_tangentSection_restrict_opens Y hV.contMDiffOn
+    have hVr := contMDiff_restrict Y hV.contMDiffOn
     intro q
     exact contMDiffAt_mpullback_partialDiffeomorph e.toPartialDiffeomorph (by simp)
       (by trivial) (hVr (e q))

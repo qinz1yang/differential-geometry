@@ -140,27 +140,6 @@ private theorem metric_pde_start
     simpa [SolutionFamily.ricciAt,
       metricRicciAt_apply_eq_ricciTensor] using hraw.hasDerivWithinAt
 
-private theorem exp_bounds_log
-    {fa fb R : Real} (hfa : 0 < fa) (hfb : 0 < fb)
-    (hlog : |Real.log fb - Real.log fa| ≤ R) :
-    Real.exp (-R) * fa ≤ fb ∧ fb ≤ Real.exp R * fa := by
-  have hlo : -R ≤ Real.log fb - Real.log fa := (abs_le.mp hlog).1
-  have hhi : Real.log fb - Real.log fa ≤ R := (abs_le.mp hlog).2
-  constructor
-  · have hratio : Real.exp (-R) ≤ fb / fa := by
-      apply (Real.le_log_iff_exp_le (div_pos hfb hfa)).mp
-      simpa [Real.log_div hfb.ne' hfa.ne'] using hlo
-    calc
-      Real.exp (-R) * fa ≤ (fb / fa) * fa :=
-        mul_le_mul_of_nonneg_right hratio hfa.le
-      _ = fb := by field_simp
-  · have hratio : fb / fa ≤ Real.exp R := by
-      apply (Real.log_le_iff_le_exp (div_pos hfb hfa)).mp
-      simpa [Real.log_div hfb.ne' hfa.ne'] using hhi
-    calc
-      fb = (fb / fa) * fa := by field_simp
-      _ ≤ Real.exp R * fa := mul_le_mul_of_nonneg_right hratio hfa.le
-
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I 1 M] [SigmaCompactSpace M] in
 private theorem metric_equiv_start
     (g : Real → SmoothRiemannianMetric I M)
@@ -213,7 +192,7 @@ private theorem metric_equiv_start
     rw [Real.norm_eq_abs, Real.norm_eq_abs,
       abs_of_nonneg (sub_nonneg.mpr hs.1)] at hmvt
     exact hmvt
-  exact exp_bounds_log (hpos alpha) (hpos s) hlog
+  exact exp_bounds_of_abs_log_sub_le (hpos alpha) (hpos s) hlog
 
 end AnchorComparison
 

@@ -23,10 +23,6 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 variable {D : RealTimeInterval}
 
-private theorem segment_before {m : Nat} {i j : Fin m} (hij : i < j) :
-    i.succ ≤ j.castSucc := by
-  exact Fin.succ_le_castSucc_iff.mpr hij
-
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
     (S : SolutionOn (I := I) (M := M) D)
@@ -220,10 +216,10 @@ theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
             omega
           exact Or.inr (Fin.mk_lt_mk.mpr hjk)
       rcases hcases with hleft | hright
-      · have hle : t k.succ ≤ t i.castSucc := htmono (segment_before hleft)
+      · have hle : t k.succ ≤ t i.castSucc := htmono (fin_segment_right hleft)
         have heq : s = t i.castSucc := le_antisymm (hs.2.trans hle) hsw.1
         simpa only [heq] using hgammaV_left
-      · have hle : t j.succ ≤ t k.castSucc := htmono (segment_before hright)
+      · have hle : t j.succ ≤ t k.castSucc := htmono (fin_segment_right hright)
         have heq : s = t j.succ := le_antisymm hsw.2 (hle.trans hs.1)
         simpa only [heq] using hgammaV_right
     · exact hgammaV_out hsw

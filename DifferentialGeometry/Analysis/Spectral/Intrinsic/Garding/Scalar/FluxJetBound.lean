@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautono
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricFamilyRegularity
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieMetricPerturbationPathSmoothness
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Sobolev
@@ -54,8 +55,7 @@ private local instance scalarFluxTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
-
-private lemma grid_mono {a b : ℕ → ℝ}
+lemma grid_mono {a b : ℕ → ℝ}
     (ha : ∀ j, 0 ≤ a j) (hab : ∀ j, a j ≤ b j) (i : ℕ) :
     DifferentialGeometry.Combinatorics.antidiagonalTupleGrid a i ≤
       DifferentialGeometry.Combinatorics.antidiagonalTupleGrid b i := by
@@ -64,54 +64,6 @@ private lemma grid_mono {a b : ℕ → ℝ}
     DifferentialGeometry.Combinatorics.antidiagonalTupleGrid]
   refine Finset.sum_le_sum (fun n _ => Finset.sum_le_sum (fun e _ => ?_))
   exact Finset.prod_le_prod₀ (fun m _ => ha (e m)) (fun m _ => hab (e m))
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint0S_sub {d : ℕ} {S : Set ℝ}
-    (A B : ∀ p : M × ℝ, Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p))
-      ((Set.univ : Set M) ×ˢ S))
-    (hB : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (B p))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p - B p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
-    (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
-    (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace
-    (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.sub hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀
-        ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst
-        (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by
-          rw [he]
-          exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hp
-    exact ((e.linear ℝ hp).map_sub (A p) (B p)).symm
-  · exact ((e.linear ℝ (by
-      rw [he, ← hx₀]
-      exact mem_baseSet_trivializationAt _ _ x₀)).map_sub
-        (A p₀) (B p₀)).symm
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -168,7 +120,7 @@ theorem scalarTrace_joint
         (E := fun x : M => Tensor0SSpace 2 I x) p.1 (W p.1))
       ((Set.univ : Set M) ×ˢ D.regular) := by
     exact W.contMDiff.comp_contMDiffOn contMDiffOn_fst
-  have hmove := MetricFamilySmoothOn.cometricDoubleTraceFib_jointContMDiffOn
+  have hmove := Geometry.MetricFamilySmoothOn.cometricDoubleTrace_jointContMDiffOn
     (I := I) 0 g_fam hG
     (fun p : M × ℝ => W p.1) hW
   have hfixedOp : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
@@ -180,7 +132,7 @@ theorem scalarTrace_joint
     exact (cometricDoubleTraceFib_contMDiff (I := I) q 0).comp_contMDiffOn
       contMDiffOn_fst
   have hfixed := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hfixedOp hW
-  have hsub := joint0S_sub (I := I) (M := M) (d := 0)
+  have hsub := jointTotalSpace0S_sub_local (I := I) (M := M) (d := 0)
     (fun p : M × ℝ =>
       cometricDoubleTraceFib (I := I) (g_fam p.2) 0 p.1 (W p.1))
     (fun p : M × ℝ => cometricDoubleTraceFib (I := I) q 0 p.1 (W p.1))
@@ -217,7 +169,7 @@ theorem connTrace_joint
     exact W.contMDiff.comp_contMDiffOn contMDiffOn_fst
   have hconn := ContMDiffOn.clm_bundle_apply (b := Prod.fst)
     (connectionDifference_joint (I := I) g_fam hG q) hW
-  have htrace := MetricFamilySmoothOn.cometricDoubleTraceFib_jointContMDiffOn
+  have htrace := Geometry.MetricFamilySmoothOn.cometricDoubleTrace_jointContMDiffOn
     (I := I) 0 g_fam hG
     (fun p : M × ℝ =>
       (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
@@ -402,7 +354,7 @@ theorem scalarFlux_eq_slot (q h : SmoothRiemannianMetric I M) :
   intro w
   rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
   rw [scalarFlux_eval (I := I) (M := M), slotInsertEndoCc_toSection,
-    cotangent_slot_apply (I := I) (M := M)]
+    DifferentialGeometry.Geometry.Connection.cotangent_slot_apply (I := I) (M := M)]
   rfl
 
 omit [SigmaCompactSpace M] in
@@ -483,7 +435,7 @@ theorem metricDifference_slab
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     intro y v w
-    rw [metricDifference_symVal (I := I) (M := M)]
+    rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal (I := I) (M := M)]
     exact (hshort s hs).2 y v w
   refine ⟨(hshort s hs).1, hbound, ?_⟩
   intro i x
@@ -522,7 +474,7 @@ theorem scalarFlux_slab
       (g_fam ((T : ℝ) - s)).inner y v w =
         q.inner y v w + ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s)) y v w := by
     intro y v w
-    rw [metricDifference_symVal (I := I) (M := M), add_comm, sub_add_cancel]
+    rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal (I := I) (M := M), add_comm, sub_add_cancel]
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     exact hsdata.2.1

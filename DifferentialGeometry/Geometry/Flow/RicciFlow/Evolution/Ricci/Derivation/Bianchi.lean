@@ -379,8 +379,8 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
       mvfderiv (I := I) (fun y : M => (1 / 2 : Real) * scalarTrace y)
           x (frame i x) =
         (1 / 2 : Real) * mvfderiv (I := I) scalarTrace x (frame i x) := by
-    rw [mvfderiv_mul_real (I := I) (v := frame i x)
-      (f := fun _ : M => (1 / 2 : Real)) (g := scalarTrace)
+    rw [Geometry.Operator.mvfderiv_mul (I := I) (v := frame i x)
+      (f := fun _ : M => (1 / 2 : Real)) (h := scalarTrace)
       (mdifferentiableAt_const
         (I := I) (I' := 𝓘(Real, Real)) (c := (1 / 2 : Real)) (x := x))
       hscalar_mdiff]

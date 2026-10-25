@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CanonicalMetri
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConvexContainerHC
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersADP
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaHCAT
 
 set_option autoImplicit false
 noncomputable section
@@ -66,7 +67,7 @@ theorem carrier_chain_of_HC_clauses_ADP
   rw [affineSubdisk_comp ι q hr0 hr1.le] at hS hSconn hSneg
   obtain ⟨b, δ', hb, hδ', -, hlayer, hcomp⟩ :=
     convex_container_carrier_U (postMetric F.observation t) hρ ha hcpt hcvx (U := U) rfl G
-      (canonicalPositiveDomainMetric_inner_eq_of_nonpos_MY (postMetric F.observation t) ha hρ)
+      (canonicalPositiveDomainMetric_inner_eq_of_nonpos (postMetric F.observation t) ha hρ)
       hS hSconn hSneg
   obtain ⟨hKc, hSK, hfr, hKb, hKG⟩ := hcomp _ ⟨0, rfl⟩
   have hO : Set.range (affineSubdisk q 0 r) ⊆

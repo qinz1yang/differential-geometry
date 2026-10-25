@@ -11,6 +11,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
+import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
 
 open Set
 
@@ -5876,25 +5877,6 @@ theorem adjacentPermutedFaceSwap_apply {n : ℕ}
     adjacentPermutedFaceSwap σ i j = σ (Equiv.swap i.castSucc i.succ j) := by
   rfl
 
-theorem adjacentFaceSwap_le_iff_of_ne {n : ℕ}
-    (i : Fin (n + 1)) (k a : Fin (n + 2)) (hk : k ≠ i.castSucc) :
-    Equiv.swap i.castSucc i.succ a ≤ k ↔ a ≤ k := by
-  rw [Equiv.swap_apply_def]
-  split_ifs with ha hia
-  · subst a
-    constructor
-    · exact fun h => (Fin.castSucc_le_succ i).trans h
-    · intro h
-      simpa only [Fin.orderSucc_castSucc] using
-        Order.succ_le_of_lt (lt_of_le_of_ne h hk.symm)
-  · subst a
-    constructor
-    · intro h
-      simpa only [Fin.orderSucc_castSucc] using
-        Order.succ_le_of_lt (lt_of_le_of_ne h hk.symm)
-    · exact fun h => (Fin.castSucc_le_succ i).trans h
-  · rfl
-
 open Classical in
 theorem permutedFacePrefix_adjacentPermutedFaceSwap_of_ne
     (r : LinearOrder E) (T : Finset E) {n : ℕ} (hT : T.card = n + 2)
@@ -5909,10 +5891,10 @@ theorem permutedFacePrefix_adjacentPermutedFaceSwap_of_ne
     simp only [Finset.mem_image, Finset.mem_Iic]
     constructor
     · rintro ⟨b, hb, rfl⟩
-      exact (adjacentFaceSwap_le_iff_of_ne i k b hk).2 hb
+      exact (DifferentialGeometry.Topology.SphereSeparation.adjacent_swap_le_iff_of_ne i k b hk).2 hb
     · intro ha
       refine ⟨Equiv.swap i.castSucc i.succ a, ?_, ?_⟩
-      · exact (adjacentFaceSwap_le_iff_of_ne i k _ hk).2 ha
+      · exact (DifferentialGeometry.Topology.SphereSeparation.adjacent_swap_le_iff_of_ne i k _ hk).2 ha
       · simp
   unfold permutedFacePrefix
   let f : Fin (n + 2) → E :=

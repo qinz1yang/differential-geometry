@@ -152,16 +152,6 @@ theorem norm_lowerError_lt_quarter
   exact (lowerError_le E H D₁₀ C₁₀ hC hC₁₀ hD₁₀).trans_lt
     (lowerTime_small hC hK hτ)
 
-theorem b10Error_quarter
-    (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
-    (D₁₀ : U →L[ℝ] J₁₀) (C₁₀ : J₁₀ →L[ℝ] Y)
-    {C K τ : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K)
-    (hτ : τ ≤ lowerTime C K)
-    (hC₁₀ : ‖C₁₀‖ ≤ C)
-    (hD₁₀ : ‖D₁₀.comp (H.comp E)‖ ≤ K * Real.sqrt τ) :
-    ‖lowerError E H D₁₀ C₁₀‖ < (1 : ℝ) / 4 :=
-  norm_lowerError_lt_quarter E H D₁₀ C₁₀ hC hK hτ hC₁₀ hD₁₀
-
 theorem fixedReassemble_dt
     (R : U →L[ℝ] X) {u : ℝ → U} {u' : U} {t : ℝ}
     (hu : HasDerivAt u u' t) :

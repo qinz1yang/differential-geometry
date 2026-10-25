@@ -153,7 +153,7 @@ theorem EdgeFamily.collar_height
     have hWall : ∀ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) y), g.inner y w₀ w₀ = 1 →
         (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner y (ρ j • w₀)
           (ρ j • w₀) = 1 := fun y w₀ hw₀ => by
-      rw [scaleMetric_inner, gInner_smul_self, hw₀]
+      rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
       field_simp
     have hlinall : ∀ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) y),
         mvfderiv 𝓘(ℝ, E3) (fun z => Fs z / ρ j / (ρ z / ρ j)) y (ρ j • w₀) =
@@ -414,7 +414,7 @@ theorem height_derivative_comparison
     obtain ⟨w₀, hw₀, ho, hr⟩ := height_component_saturation P hi hx hγc hγc1 hβ hE A hA hTR
       htest
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
-    · rw [hnorm, gInner_smul_self, hw₀]
+    · rw [hnorm, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
       have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by field_simp
       rw [this, Real.sqrt_one]
     · fin_cases a

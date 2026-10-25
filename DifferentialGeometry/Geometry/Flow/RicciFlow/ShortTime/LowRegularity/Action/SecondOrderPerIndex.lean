@@ -51,53 +51,6 @@ theorem operatorFieldApplicationPerIdxL2 (g₀ : SmoothRiemannianMetric I M) (b�
   exact app_jet_sq_le (I := I) (M := M) g₀ b₀ s₀ q Φ W (fun i => Λ i ^ 2)
     (fun i _ => sq_nonneg (Λ i)) (fun i _ x => hsup i x)
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem iteratedCovGradWinShift (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
-    (Ψ : SmoothCcTensor g r s) :
-    (∑ l ∈ Finset.range (p + 1),
-      ‖iteratedCovGrad (I := I) g r (s + m) l
-        (iteratedCovGrad (I := I) g r s m Ψ)‖ ^ 2) ≤
-      ∑ j ∈ Finset.range (p + m + 1),
-        ‖iteratedCovGrad (I := I) g r s j Ψ‖ ^ 2 := by
-  classical
-  rw [show (∑ l ∈ Finset.range (p + 1),
-        ‖iteratedCovGrad (I := I) g r (s + m) l
-          (iteratedCovGrad (I := I) g r s m Ψ)‖ ^ 2) =
-      ∑ l ∈ Finset.range (p + 1),
-        ‖iteratedCovGrad (I := I) g r s (m + l) Ψ‖ ^ 2 from
-    Finset.sum_congr rfl (fun l _ => by
-      rw [DifferentialGeometry.Integral.Connection.iteratedCovGrad_norm_comp
-        (I := I) (M := M) g r s m l Ψ])]
-  set f : ℕ → ℝ := fun j => ‖iteratedCovGrad (I := I) g r s j Ψ‖ ^ 2 with hf_def
-  have hinj : ∀ l₁ ∈ Finset.range (p + 1), ∀ l₂ ∈ Finset.range (p + 1),
-      m + l₁ = m + l₂ → l₁ = l₂ := fun l₁ _ l₂ _ h => by omega
-  have himg : (Finset.range (p + 1)).image (fun l => m + l) ⊆
-      Finset.range (p + m + 1) := by
-    intro i hi
-    rw [Finset.mem_image] at hi
-    obtain ⟨l, hl, rfl⟩ := hi
-    rw [Finset.mem_range] at hl ⊢
-    omega
-  calc (∑ l ∈ Finset.range (p + 1), f (m + l))
-      = ∑ j ∈ (Finset.range (p + 1)).image (fun l => m + l), f j :=
-        (Finset.sum_image hinj).symm
-    _ ≤ ∑ j ∈ Finset.range (p + m + 1), f j :=
-        Finset.sum_le_sum_of_subset_of_nonneg himg (fun _ _ _ => sq_nonneg _)
-
-
-theorem sqrtFinSum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
-    (hf : ∀ i, 0 ≤ f i) :
-    Real.sqrt (∑ i ∈ s, f i) ≤ ∑ i ∈ s, Real.sqrt (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha]
-      refine le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ (hf a)
-        (Finset.sum_nonneg (fun i _ => hf i))) ?_
-      exact add_le_add le_rfl ih
-
 private theorem c2SupJet (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
     ∃ Ks : ℕ → ℝ, (∀ i, 0 ≤ Ks i) ∧

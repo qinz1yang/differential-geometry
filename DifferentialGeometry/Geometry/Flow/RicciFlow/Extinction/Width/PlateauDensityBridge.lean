@@ -97,15 +97,6 @@ section StandardModel
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
 
-theorem smooth_exact_disk_density_stdModel_of_smoothDiskDensity
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : RegularLoop 𝓘(ℝ, E) M)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift γ.toContinuousLoop))
-    (v : DiskCompetitor g γ.toContinuousLoop) :
-    ∃ w : ℕ → SmoothDisk (I := 𝓘(ℝ, E)) (Q := M),
-      (∀ j θ, (w j).map (diskBoundary θ) = γ θ) ∧
-      Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map)) :=
-  smooth_exact_disk_density_stdModel g γ hγ v
-
 end StandardModel
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

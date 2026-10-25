@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
 set_option autoImplicit false
 
@@ -24,14 +25,6 @@ private theorem overlapPoint_heq_C11RD {P Q : OrientedThreeStage.{u}} (h : P = Q
     (x : P.Carrier) : HEq (overlapPoint_C11RD h x) x := by
   cases h
   exact HEq.rfl
-
-private theorem overlap_scalar_eq_C11RD {P Q : OrientedThreeStage.{u}} (h : P = Q)
-    {g : P.Metric} {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {y : Q.Carrier}
-    (hx : HEq x y) : metricScalarAt g x = metricScalarAt g' y := by
-  cases h
-  cases eq_of_heq hg
-  cases eq_of_heq hx
-  rfl
 
 private theorem overlap_witness_C11RD {P Q : OrientedThreeStage.{u}} (h : P = Q)
     {g : P.Metric} {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {y : Q.Carrier}
@@ -58,7 +51,7 @@ theorem canonical_of_overlap {A B : ObservedHistory.{u}}
         W.capTubeHasNeckChart ε := by
   intro x hx
   have hxy : HEq x (overlapPoint_C11RD hstage x) := (overlapPoint_heq_C11RD hstage x).symm
-  have hs := overlap_scalar_eq_C11RD hstage hmetric hxy
+  have hs := Surgery.overlap_scalar_eq hstage hmetric hxy
   exact overlap_witness_C11RD hstage.symm hmetric.symm hxy.symm (hB _ (by rw [← hs]; exact hx))
 
 theorem canonical_restrict (H : RetainedCoreHistory.{u}) (a : Icc (0 : ℝ) H.horizon)

@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -18,14 +19,14 @@ theorem conj_mul_re_eq_sph (a b : ℂ) : (conj a * b).re = a.re * b.re + a.im * 
 
 theorem sq_norm_sub_eq_sph (a b : ℂ) :
     ‖b - a‖ ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 - 2 * (conj a * b).re := by
-  rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph a, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph b,
+  rw [_root_.DifferentialGeometry.Geometry.sq_norm_complex, _root_.DifferentialGeometry.Geometry.sq_norm_complex a, _root_.DifferentialGeometry.Geometry.sq_norm_complex b,
     conj_mul_re_eq_sph]
   simp only [sub_re, sub_im]
   ring
 
 theorem sq_norm_one_add_eq_sph (a b : ℂ) :
     ‖1 + conj a * b‖ ^ 2 = 1 + ‖a‖ ^ 2 * ‖b‖ ^ 2 + 2 * (conj a * b).re := by
-  rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph a, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph b,
+  rw [_root_.DifferentialGeometry.Geometry.sq_norm_complex, _root_.DifferentialGeometry.Geometry.sq_norm_complex a, _root_.DifferentialGeometry.Geometry.sq_norm_complex b,
     conj_mul_re_eq_sph]
   simp only [add_re, add_im, one_re, one_im, mul_re, mul_im, conj_re, conj_im]
   ring
@@ -113,7 +114,7 @@ theorem pair_identity_sph {t : ℝ} {ζ : ℂ} (h1 : 0 < ‖ζ‖ + ζ.re) (h2 :
   set μ := ‖sphMoeb t ζ‖ with hμdef
   set X := ζ.re
   set Y := ζ.im
-  have hϖ : ϖ ^ 2 = X ^ 2 + Y ^ 2 := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph ζ
+  have hϖ : ϖ ^ 2 = X ^ 2 + Y ^ 2 := _root_.DifferentialGeometry.Geometry.sq_norm_complex ζ
   have hμ := sq_norm_sphMoeb_real t ζ h2
   rw [← hμdef] at hμ
   set D := (1 + t * X) ^ 2 + t ^ 2 * Y ^ 2 with hD
@@ -508,7 +509,7 @@ theorem sphCanon_add_two {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
 theorem re_le_of_wall_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : z.im = 0) :
     z.re ≤ σ.sphTTwoThree := by
   have hs2 := (sector_two_sph hs hz).1
-  rw [rotTwo_apply_sph hs, vertexTwo_eq_sph, eq_ofReal_re_of_im_sph hY] at hs2
+  rw [rotTwo_apply_sph hs, vertexTwo_eq_sph, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY] at hs2
   have e : -(exp ((σ.θ₂ : ℂ) * I) * ((z.re : ℂ) - σ.sphTTwoThree) / (1 + σ.sphTTwoThree * z.re)) =
       -(exp ((σ.θ₂ : ℂ) * I) * (((z.re - σ.sphTTwoThree) / (1 + σ.sphTTwoThree * z.re) : ℝ) : ℂ)) :=
           by
@@ -551,7 +552,7 @@ theorem re_le_of_wall_one_sph {z : ℂ} (hz : z ∈ σ.triangle)
     (hY : (exp (-((σ.θ₃ : ℂ) * I)) * z).im = 0) :
     (exp (-((σ.θ₃ : ℂ) * I)) * z).re ≤ σ.sphTOneThree := by
   have hr := re_rotOne_nonneg_sph hs hz
-  rw [rotOne_eq_neg_sphMoeb hs, eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal, neg_re, ofReal_re] at hr
+  rw [rotOne_eq_neg_sphMoeb hs, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal, neg_re, ofReal_re] at hr
   have hpos : 0 < 1 + σ.sphTOneThree * (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
     have := mul_nonneg (tOneThree_pos_sph hs).le (re_exp_neg_mul_nonneg_sph hs hz)
     linarith
@@ -602,7 +603,7 @@ theorem re_le_of_wall_two_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : (σ.rotTw
     rw [conj_vertexTwo_sph]
     exact one_add_vertexTwo_ne_sph hs hz
   have hr := (sector_one_sph hs hz).1
-  rw [rotOne_eq_rotTwo_sph hs hc1 hc2, eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal, neg_im, mul_im,
+  rw [rotOne_eq_rotTwo_sph hs hc1 hc2, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal, neg_im, mul_im,
     Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, ofReal_re, ofReal_im, mul_zero,
     zero_add] at hr
   have hpos : 0 < 1 + σ.sphTOneTwo * (σ.rotTwo z).re := by

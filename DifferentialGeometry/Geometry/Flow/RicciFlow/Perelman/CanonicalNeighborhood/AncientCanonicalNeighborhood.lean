@@ -145,13 +145,4 @@ theorem kappa_canonical_neighborhood_of_buffered_canonical_pullback :
     (o := o) (x := P.basepoint) (t := 0) (fun _ hs => hs.2)
     (orientedWitness_self P hanc hbase o hd hd1)
 
-theorem kappa_canonical_neighborhood :
-    ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
-      ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
-        ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-          IsAncientKappaSolution kappa P → PointedFlowScalarAtBase P 1 →
-          TangentOrientationSection P.M →
-            Nonempty (CanonicalWitness P.S eps C1 C2 P.basepoint 0) :=
-  kappa_canonical_neighborhood_of_buffered_canonical_pullback
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

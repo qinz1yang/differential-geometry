@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -20,9 +21,6 @@ private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace
 private local instance {M : Type*} [TopologicalSpace M] (U : Opens M) : MeasurableSpace U := borel U
 private local instance {M : Type*} [TopologicalSpace M] (U : Opens M) : BorelSpace U := ⟨rfl⟩
 
-open private ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
-
 theorem ballVolume_restrictOpen_of_buffer
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
@@ -30,7 +28,7 @@ theorem ballVolume_restrictOpen_of_buffer
     {r R : ℝ} (hr : 0 < r) (hrR : r < R)
     (hsub : riemannianClosedBallOf g (x : M) R ⊆ U) :
     ballVolume (g.restrictOpen U) x r = ballVolume g (x : M) r := by
-  have hcompact := ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen g U x R hsub
+  have hcompact := FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset g U x R hsub
   have himage := image_riemannianBallOf_localPullMetric g (Subtype.val : U → M)
     (isLocalDiffeomorph_subtype_val U) Subtype.val_injective x hr hrR
     (by simpa only [localPullMetric_subtype_val] using hcompact)

@@ -35,30 +35,6 @@ theorem eventually_section_mem {X : Type*} [TopologicalSpace X] {V : Set (ℝ ×
   exact (hι.eventually (hV.mem_nhds hab)).and
     (((hsc.continuousAt (hV.mem_nhds hab)).tendsto.comp hι).eventually_mem hG)
 
-theorem inter_frontier_nonempty_of_isPreconnected_RM1 {X : Type*} [TopologicalSpace X]
-    {S M : Set X} (hS : IsPreconnected S) (h1 : (S ∩ M).Nonempty) (h2 : (S \ M).Nonempty) :
-    (S ∩ frontier M).Nonempty := by
-  by_contra hne
-  have hne' : ∀ x, x ∈ S → x ∉ frontier M := fun x hx hf => hne ⟨x, hx, hf⟩
-  have hsub : S ⊆ interior M ∪ (closure M)ᶜ := by
-    intro x hx
-    by_cases hxM : x ∈ M
-    · exact Or.inl (by_contra fun hi => hne' x hx ⟨subset_closure hxM, hi⟩)
-    · refine Or.inr fun hc => hne' x hx ⟨hc, fun hi => hxM (interior_subset hi)⟩
-  obtain ⟨x, hxS, hxi⟩ : (S ∩ interior M).Nonempty := by
-    obtain ⟨x, hxS, hxM⟩ := h1
-    rcases hsub hxS with hi | hc
-    · exact ⟨x, hxS, hi⟩
-    · exact absurd (subset_closure hxM) hc
-  obtain ⟨y, hyS, hyc⟩ : (S ∩ (closure M)ᶜ).Nonempty := by
-    obtain ⟨y, hyS, hyM⟩ := h2
-    rcases hsub hyS with hi | hc
-    · exact absurd (interior_subset hi) hyM
-    · exact ⟨y, hyS, hc⟩
-  obtain ⟨z, -, hzi, hzc⟩ := hS _ _ isOpen_interior isClosed_closure.isOpen_compl hsub
-    ⟨x, hxS, hxi⟩ ⟨y, hyS, hyc⟩
-  exact hzc (subset_closure (interior_subset hzi))
-
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -185,7 +161,7 @@ theorem remainder_inter_frontier_subset {Bs : Bases C.toChain}
     ⟨s (r / 2, 4 * Δ + ε), ⟨r / 2, ⟨by linarith, le_rfl⟩, rfl⟩, interior_subset hint₁⟩
   have hnt : (((fun τ : ℝ => s (τ, 4 * Δ + ε)) '' Icc (-(r / 2)) (r / 2)) \ Kc.M₂).Nonempty :=
     ⟨s (-(r / 2), 4 * Δ + ε), ⟨-(r / 2), ⟨le_rfl, by linarith⟩, rfl⟩, hout₂⟩
-  obtain ⟨x, ⟨τ, hτ, rfl⟩, hxF⟩ := inter_frontier_nonempty_of_isPreconnected_RM1 hS hne hnt
+  obtain ⟨x, ⟨τ, hτ, rfl⟩, hxF⟩ := GraphManifold.Decomposition.inter_frontier_nonempty_of_isPreconnected hS hne hnt
   obtain ⟨hxO, -, hxT⟩ := hs1 (τ, 4 * Δ + ε) (hmem τ ε (abs_le.mpr ⟨hτ.1, hτ.2⟩) hε)
   have hxX : s (τ, 4 * Δ + ε) ∈ Bs.source 1 := (hOsub ⟨hxO, hxF⟩).2
   rw [Bs.parent.edgeParent_cut] at hxX

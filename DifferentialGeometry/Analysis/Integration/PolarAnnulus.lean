@@ -42,7 +42,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem integral_Icc_comp_circle_parameter (g : ℝ → ℝ) :
+theorem integral_Icc_comp_circle_parameter (g : ℝ → ℝ) :
     (∫ θ in Icc (-Real.pi) Real.pi, g θ) =
       (2 * Real.pi) * ∫ t in Icc (0 : ℝ) 1, g (2 * Real.pi * t - Real.pi) := by
   have h := intervalIntegral.smul_integral_comp_mul_sub (a := 0) (b := 1)

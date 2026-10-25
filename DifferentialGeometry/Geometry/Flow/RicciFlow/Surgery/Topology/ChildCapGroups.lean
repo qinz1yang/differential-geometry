@@ -11,18 +11,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-theorem componentCarrier_pathConnected {X : Type u} [TopologicalSpace X]
-    [LocallyPathConnectedSpace X] (c : ConnectedComponents X) :
-    PathConnectedSpace (ComponentCarrier c) := by
-  obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
-  have hs : ({y : X | ConnectedComponents.mk y = ConnectedComponents.mk x} : Set X) =
-      connectedComponent x := by
-    ext y
-    exact ConnectedComponents.coe_eq_coe'
-  change PathConnectedSpace ↥({y : X | ConnectedComponents.mk y = ConnectedComponents.mk x})
-  rw [hs, ← pathComponent_eq_connectedComponent x]
-  exact isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_pathComponent (x := x))
-
 theorem child_fundamentalGroup_equiv_core {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (c : ConnectedComponents Q.Carrier)
     (x : E.ChildCore c) (y : E.ChildCarrier c) :

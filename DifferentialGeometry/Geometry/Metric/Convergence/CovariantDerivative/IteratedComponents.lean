@@ -565,7 +565,7 @@ private theorem frameDirectionalDerivatives_congr_nhds {r : ℕ}
     (h : ∀ᶠ z in nhds y, F₁ z = F₂ z) :
     frameDirectionalDerivatives (I := I) frame F₁ y = frameDirectionalDerivatives (I := I) frame F₂ y := by
   funext m d
-  refine mvfderiv_eventuallyEq_congr (I := I) (frame d y) ?_
+  refine deriv_congr_nhds (I := I) (frame d y) ?_
   filter_upwards [h] with z hz
   rw [hz]
 

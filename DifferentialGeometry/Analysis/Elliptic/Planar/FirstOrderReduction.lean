@@ -76,7 +76,7 @@ private theorem differentiableAt_planarComplexGradient {v : ℂ → ℝ} {z : �
       (differentiableAt_const ((2 : ℝ)⁻¹)))
   exact Complex.equivRealProdCLM.symm.differentiableAt.comp z hp
 
-private theorem fderiv_eq_planarComplexGradient_pair (v : ℂ → ℝ) (z B : ℂ) :
+theorem fderiv_eq_planarComplexGradient_pair (v : ℂ → ℝ) (z B : ℂ) :
     (fderiv ℝ v z B : ℂ) =
       B * planarComplexGradient v z + conj B * conj (planarComplexGradient v z) := by
   have hB : B = B.re • (1 : ℂ) + B.im • Complex.I := by

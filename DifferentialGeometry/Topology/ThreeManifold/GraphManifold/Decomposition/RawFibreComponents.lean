@@ -118,6 +118,8 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import DifferentialGeometry.Geometry.Fibration.PuncturedTotalSpace
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Components
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 set_option autoImplicit false
 
@@ -333,7 +335,7 @@ private theorem selected_fibration :
     rcases p with ⟨⟨z⟩, t⟩
     simp [Metric.mem_ball, dist_zero_right, Homeomorph.ulift]
   have hAclInt : interior Acl = Aop := by
-    have h := DifferentialGeometry.Geometry.Fibration.image_interior_of_subset_source
+    have h := OpenPartialHomeomorph.image_interior_of_subset_source
       φ.toOpenPartialHomeomorph hdiscSource
     change φ '' interior {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} = interior Acl at h
     rw [hdiscInterior] at h
@@ -427,23 +429,6 @@ private theorem selected_fibration :
   let : ConnectedSpace A := Subtype.connectedSpace hAconn
   exact eRaw.symm.surjective.connectedSpace eRaw.symm.continuous
 
-private theorem rawFibreInteriorConnected (U : TopologicalSpace.Opens K.Carrier)
-    (hc : ConnectedSpace U) : ConnectedSpace (K.pieceInterior U) := by
-  let := hc
-  have he : (K.pieceInterior U : Set K.Carrier) = K.model.interior K.Carrier ∩ U := by
-    ext x
-    exact and_comm
-  apply isConnected_iff_connectedSpace.mp
-  rw [he]
-  have hp : IsPreconnected (U : Set K.Carrier) :=
-    isPreconnected_iff_preconnectedSpace.mpr inferInstance
-  have hd := DifferentialGeometry.Topology.Manifold.dense_manifold_interior
-    (I := K.model) (M := U)
-  obtain ⟨x, hx⟩ := hd.nonempty
-  refine ⟨⟨x.val, ?_, x.property⟩,
-    DifferentialGeometry.Topology.Manifold.isPreconnected_manifold_interior_inter_open U hp⟩
-  exact K.model.isInteriorPoint_iff_isInteriorPoint_val.mp hx
-
 include hβ hsource hUi hopen hι hrange hOs hO in
 theorem exists_rawFibreComponents :
     ∃ D : K.Components, Nonempty (∀ j, CircleFibration K (D.piece j)) ∧
@@ -489,7 +474,7 @@ theorem exists_rawFibreComponents :
             exact mem_univ _
           obtain ⟨j, hj⟩ := mem_iUnion.mp hi
           exact mem_iUnion.mpr ⟨j, hj⟩
-      interior_connected := fun j => rawFibreInteriorConnected K
+      interior_connected := fun j => connectedSpace_pieceInterior_of_connectedSpace K
         (G.rawFibrePreimagePiece K ι hι j) (hc j) }
   exact ⟨D, ⟨hF⟩, rfl, fun j x => Iff.rfl⟩
 

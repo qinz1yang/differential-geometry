@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -39,15 +40,6 @@ def inverseMetricCovDerivCompInFrame
     (∑ a : Idx,
       christoffelSymbolInFrame cov frame hframe x d a l * gInv t x k a)
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-    [Fintype Idx] in
-private theorem metric_localFrame_mdiffAt
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hu : IsOpen u) {x : M} (hx : x ∈ u) (i : Idx) :
-    MDiffAt (T% (frame i)) x :=
-  (hframe.contMDiffAt hu hx i).mdifferentiableAt one_ne_zero
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem metricCompInFrame_mvfderiv_eq_christoffel
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -72,8 +64,8 @@ theorem metricCompInFrame_mvfderiv_eq_christoffel
           metricCompInFrame (I := I) S frame t x a p) := by
   classical
   subst hg
-  have ha := metric_localFrame_mdiffAt (I := I) frame hframe hu hx a
-  have hb := metric_localFrame_mdiffAt (I := I) frame hframe hu hx b
+  have ha := localFrame_mdiffAt (I := I) frame hframe hu hx a
+  have hb := localFrame_mdiffAt (I := I) frame hframe hu hx b
   have hmetric :=
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
       (I := I) hmc (frame d x) ha hb
@@ -90,73 +82,6 @@ theorem metricCompInFrame_mvfderiv_eq_christoffel
   rw [covariantDerivative_eq_sum_christoffel (I := I) cov frame hframe hx d a]
   rw [covariantDerivative_eq_sum_christoffel (I := I) cov frame hframe hx d b]
   simp [metricCompInFrame, map_sum]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem metric_mdiffAt_finset_sum
-    {ι : Type*} (t : Finset ι) (f : ι -> M -> Real) {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f i) x) :
-    MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      change MDifferentiableAt I 𝓘(Real, Real) (fun _ : M => (0 : Real)) x
-      exact (mdifferentiableAt_const
-        (I := I) (I' := 𝓘(Real, Real)) (c := (0 : Real)) (x := x))
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(Real, Real) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := ih hft
-      have hadd : MDifferentiableAt I 𝓘(Real, Real) (f i + t.sum f) x := hfi.add hsum
-      simpa [Finset.sum_insert, hit] using hadd
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem metric_mvfderiv_finset_sum
-    {ι : Type*} (t : Finset ι) (f : ι -> M -> Real)
-    {x : M} (v : TangentSpace I x)
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f i) x) :
-    mvfderiv (I := I) (t.sum f) x v =
-      t.sum (fun i => mvfderiv (I := I) (f i) x v) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      simp
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(Real, Real) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := by
-        exact metric_mdiffAt_finset_sum (I := I) t f hft
-      calc
-        mvfderiv (I := I) ((insert i t).sum f) x v
-            = mvfderiv (I := I) (f i + t.sum f) x v := by
-              simp [Finset.sum_insert, hit]
-        _ = mvfderiv (I := I) (f i) x v +
-              mvfderiv (I := I) (t.sum f) x v := by
-              have hadd := congr($(mvfderiv_add
-                (I := I) (g := f i) (g' := t.sum f)
-                (x := x) hfi hsum) v)
-              simpa [Pi.add_apply] using hadd
-        _ = (insert i t).sum (fun j => mvfderiv (I := I) (f j) x v) := by
-              rw [ih hft]
-              simp [Finset.sum_insert, hit]
-
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-private theorem metric_mvfderiv_congr_eventually
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (h : f =ᶠ[nhds x] g) :
-    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(Real, Real)) h
-  have hx : f x = g x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
 
 omit [SigmaCompactSpace M] in
 theorem inverseMetric_derivative_row_eq
@@ -222,422 +147,6 @@ theorem inverseMetric_derivative_row_eq
   have h1 := hlhs.derivWithin (hunique t)
   have h0 := hconst.derivWithin (hunique t)
   exact h1.symm.trans h0
-
-theorem inverseMetric_derivative_solve
-    [DecidableEq Idx]
-    (metric ric gInv gInvDt : Idx -> Idx -> Real)
-    (i : Idx)
-    (hrow : forall j : Idx,
-      (∑ a : Idx,
-        (gInvDt i a * metric a j + gInv i a * ((-2 : Real) * ric a j))) = 0)
-    (hleft : forall a b : Idx,
-      (∑ k : Idx, gInv a k * metric k b) = (if a = b then 1 else 0))
-    (hright : forall a b : Idx,
-      (∑ k : Idx, metric a k * gInv k b) = (if a = b then 1 else 0))
-    (hmetric_symm : forall a b : Idx, metric a b = metric b a)
-    (j : Idx) :
-    gInvDt i j =
-      2 * (∑ a : Idx, ∑ b : Idx, gInv i a * gInv j b * ric a b) := by
-  classical
-  have hsymm : forall a b : Idx, gInv a b = gInv b a := by
-    intro a b
-    let A : Matrix Idx Idx Real := fun i j => gInv i j
-    let G : Matrix Idx Idx Real := fun i j => metric i j
-    have hAG : A * G = 1 := by
-      ext p q
-      change (∑ j : Idx, gInv p j * metric j q) = (1 : Matrix Idx Idx Real) p q
-      rw [Matrix.one_apply]
-      exact hleft p q
-    have hGA : G * A = 1 := by
-      ext p q
-      change (∑ j : Idx, metric p j * gInv j q) = (1 : Matrix Idx Idx Real) p q
-      rw [Matrix.one_apply]
-      exact hright p q
-    have hGt : Matrix.transpose G = G := by
-      ext p q
-      change metric q p = metric p q
-      exact hmetric_symm q p
-    have hAtG : Matrix.transpose A * G = 1 := by
-      calc
-        Matrix.transpose A * G = Matrix.transpose A * Matrix.transpose G := by rw [hGt]
-        _ = Matrix.transpose (G * A) := by rw [Matrix.transpose_mul]
-        _ = 1 := by rw [hGA]; simp
-    have hAt : Matrix.transpose A = A := by
-      calc
-        Matrix.transpose A = Matrix.transpose A * 1 := by simp
-        _ = Matrix.transpose A * (G * A) := by rw [hGA]
-        _ = (Matrix.transpose A * G) * A := by rw [← Matrix.mul_assoc]
-        _ = 1 * A := by rw [hAtG]
-        _ = A := by simp
-    have hentry := congrArg (fun B : Matrix Idx Idx Real => B b a) hAt
-    change gInv a b = gInv b a at hentry
-    exact hentry
-  have hrow' : forall m : Idx,
-      (∑ a : Idx, gInvDt i a * metric a m) =
-        2 * (∑ a : Idx, gInv i a * ric a m) := by
-    intro m
-    have hm := hrow m
-    rw [Finset.sum_add_distrib] at hm
-    have hm' :
-        (∑ a : Idx, gInvDt i a * metric a m) +
-            (-2 : Real) * (∑ a : Idx, gInv i a * ric a m) = 0 := by
-      simpa [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm] using hm
-    linarith
-  calc
-    gInvDt i j
-        = ∑ a : Idx, gInvDt i a * (if a = j then 1 else 0) := by
-            simp
-    _ = ∑ a : Idx, gInvDt i a *
-          (∑ k : Idx, metric a k * gInv k j) := by
-            refine Finset.sum_congr rfl fun a _ha => ?_
-            rw [hright a j]
-    _ = ∑ k : Idx, (∑ a : Idx, gInvDt i a * metric a k) * gInv k j := by
-            calc
-              (∑ a : Idx, gInvDt i a *
-                  (∑ k : Idx, metric a k * gInv k j))
-                  =
-                ∑ a : Idx, ∑ k : Idx,
-                  gInvDt i a * (metric a k * gInv k j) := by
-                    refine Finset.sum_congr rfl fun a _ha => ?_
-                    rw [Finset.mul_sum]
-              _ = ∑ k : Idx, ∑ a : Idx,
-                  gInvDt i a * (metric a k * gInv k j) := by
-                    rw [Finset.sum_comm]
-              _ = ∑ k : Idx, (∑ a : Idx, gInvDt i a * metric a k) * gInv k j := by
-                    refine Finset.sum_congr rfl fun k _hk => ?_
-                    rw [Finset.sum_mul]
-                    refine Finset.sum_congr rfl fun a _ha => ?_
-                    ring
-    _ = ∑ k : Idx, (2 * (∑ a : Idx, gInv i a * ric a k)) * gInv k j := by
-            refine Finset.sum_congr rfl fun k _hk => ?_
-            rw [hrow' k]
-    _ = 2 * (∑ a : Idx, ∑ b : Idx, gInv i a * gInv j b * ric a b) := by
-            calc
-              (∑ k : Idx, (2 * (∑ a : Idx, gInv i a * ric a k)) * gInv k j)
-                  =
-                2 * (∑ k : Idx, (∑ a : Idx, gInv i a * ric a k) * gInv k j) := by
-                  rw [Finset.mul_sum]
-                  refine Finset.sum_congr rfl fun k _hk => ?_
-                  ring
-              _ = 2 * (∑ a : Idx, ∑ b : Idx, gInv i a * gInv j b * ric a b) := by
-                  congr 1
-                  calc
-                    (∑ k : Idx, (∑ a : Idx, gInv i a * ric a k) * gInv k j)
-                        =
-                      ∑ k : Idx, ∑ a : Idx,
-                        (gInv i a * ric a k) * gInv k j := by
-                          refine Finset.sum_congr rfl fun k _hk => ?_
-                          rw [Finset.sum_mul]
-                    _ = ∑ a : Idx, ∑ b : Idx,
-                        (gInv i a * ric a b) * gInv b j := by
-                          rw [Finset.sum_comm]
-                    _ = ∑ a : Idx, ∑ b : Idx,
-                        gInv i a * gInv j b * ric a b := by
-                          refine Finset.sum_congr rfl fun a _ha => ?_
-                          refine Finset.sum_congr rfl fun b _hb => ?_
-                          rw [hsymm b j]
-                          ring
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem inverseMetricCovDerivCompInFrame_eq_zero
-    [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (t : Real)
-    (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
-      cov (S.family.metric t))
-    (hu : IsOpen u) {x : M} (hx : x ∈ u)
-    (hginv_mdiff : ∀ a b : Idx,
-      MDifferentiableAt I 𝓘(Real, Real) (fun y : M => gInv t y a b) x)
-    (hmetric_mdiff : ∀ a b : Idx,
-      MDifferentiableAt I 𝓘(Real, Real)
-        (fun y : M => metricCompInFrame (I := I) S frame t y a b) x)
-    (d k l : Idx) :
-    inverseMetricCovDerivCompInFrame (I := I) gInv cov frame hframe t x d k l = 0 := by
-  classical
-  let G : Idx -> Idx -> Real := fun a b =>
-    metricCompInFrame (I := I) S frame t x a b
-  let U : Idx -> Idx -> Real := fun a b => gInv t x a b
-  let DG : Idx -> Idx -> Real := fun a b =>
-    mvfderiv (I := I)
-      (fun y : M => metricCompInFrame (I := I) S frame t y a b)
-      x (frame d x)
-  let DU : Idx -> Idx -> Real := fun a b =>
-    mvfderiv (I := I) (fun y : M => gInv t y a b) x (frame d x)
-  let Γ : Idx -> Idx -> Real := fun a b =>
-    christoffelSymbolInFrame cov frame hframe x d a b
-  have hinvAt :
-      Tensor0SBundle.MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x
-        (hframe.toBasisAt hx) (fun a b : Idx => gInv t x a b) := by
-    intro a b
-    constructor
-    · simpa [metricCompInFrame, IsLocalFrameOn.toBasisAt_coe] using
-        (hinv t x hx a b).1
-    · simpa [metricCompInFrame, IsLocalFrameOn.toBasisAt_coe] using
-        (hinv t x hx a b).2
-  have hsymm : ∀ a b : Idx, U a b = U b a := by
-    intro a b
-    simpa [U] using
-      Tensor0SBundle.MetricInverseInBasis.symmetric (I := I) (M := M) (S.family.metric t)
-        x (hframe.toBasisAt hx) (fun a b : Idx => gInv t x a b) hinvAt a b
-  have hDG : ∀ a b : Idx,
-      DG a b =
-        (∑ p : Idx, Γ a p * G p b) +
-          (∑ p : Idx, Γ b p * G a p) := by
-    intro a b
-    simpa [DG, G, Γ] using
-      metricCompInFrame_mvfderiv_eq_christoffel
-        (I := I) S cov t (S.family.metric t) hmc rfl frame hframe hu hx d a b
-  have hrow : ∀ m : Idx,
-      (∑ a : Idx, (DU k a * G a m + U k a * DG a m)) = 0 := by
-    intro m
-    let F : Idx -> M -> Real := fun a y =>
-      gInv t y k a * metricCompInFrame (I := I) S frame t y a m
-    have hF_mdiff : ∀ a ∈ (Finset.univ : Finset Idx),
-        MDifferentiableAt I 𝓘(Real, Real) (F a) x := by
-      intro a _ha
-      exact (hginv_mdiff k a).mul (hmetric_mdiff a m)
-    have hsum :
-        mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) =
-          ∑ a : Idx, mvfderiv (I := I) (F a) x (frame d x) := by
-      simpa using DifferentialGeometry.RicciFlow.metric_mvfderiv_finset_sum
-        (I := I) (t := (Finset.univ : Finset Idx)) F (frame d x) hF_mdiff
-    have hprod : ∀ a : Idx,
-        mvfderiv (I := I) (F a) x (frame d x) =
-          gInv t x k a * DG a m + DU k a * G a m := by
-      intro a
-      simpa [F, DG, DU, G, mul_comm, mul_left_comm, mul_assoc] using
-        DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real (I := I) (x := x) (frame d x)
-          (hginv_mdiff k a) (hmetric_mdiff a m)
-    have hconst :
-        (fun y : M => ∑ a : Idx,
-          gInv t y k a * metricCompInFrame (I := I) S frame t y a m) =ᶠ[nhds x]
-        (fun _ : M => if k = m then 1 else 0) := by
-      filter_upwards [hu.mem_nhds hx] with y hy
-      exact (hinv t y hy k m).1
-    have hzero_raw :
-        mvfderiv (I := I)
-          (fun y : M => ∑ a : Idx,
-            gInv t y k a * metricCompInFrame (I := I) S frame t y a m)
-          x (frame d x) = 0 := by
-      have hderiv :=
-        metric_mvfderiv_congr_eventually (I := I) (x := x)
-          (v := frame d x) hconst
-      calc
-        _ = mvfderiv (I := I) (fun _ : M => if k = m then 1 else 0)
-            x (frame d x) := hderiv
-        _ = 0 := by rw [mvfderiv_const]; rfl
-    have hF_eq :
-        ((Finset.univ : Finset Idx).sum F) =
-          (fun y : M => ∑ a : Idx,
-            gInv t y k a * metricCompInFrame (I := I) S frame t y a m) := by
-      funext y
-      simp [F]
-    have hzero :
-        mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) = 0 := by
-      rw [hF_eq]
-      exact hzero_raw
-    calc
-      (∑ a : Idx, (DU k a * G a m + U k a * DG a m))
-          = ∑ a : Idx, (gInv t x k a * DG a m + DU k a * G a m) := by
-              simp [U, add_comm]
-      _ = ∑ a : Idx, mvfderiv (I := I) (F a) x (frame d x) := by
-              refine Finset.sum_congr rfl fun a _ha => ?_
-              rw [hprod a]
-      _ = mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) := hsum.symm
-      _ = 0 := hzero
-  have hsolve := inverseMetric_derivative_solve
-    (metric := G)
-    (ric := fun a b : Idx => (-1 / 2 : Real) * DG a b)
-    (gInv := U)
-    (gInvDt := DU)
-    k
-    (by
-      intro m
-      calc
-        (∑ a : Idx,
-            (DU k a * G a m +
-              U k a * ((-2 : Real) * ((-1 / 2 : Real) * DG a m)))) =
-            ∑ a : Idx, (DU k a * G a m + U k a * DG a m) := by
-              refine Finset.sum_congr rfl fun a _ha => ?_
-              ring
-        _ = 0 := hrow m)
-    (by
-      intro a b
-      simpa [G, U] using (hinv t x hx a b).1)
-    (by
-      intro a b
-      simpa [G, U] using (hinv t x hx a b).2)
-    (by
-      intro a b
-      simpa [G, metricCompInFrame] using
-        (S.family.metric t).symm x (frame a x) (frame b x))
-    l
-  have hUG_left : ∀ p : Idx,
-      (∑ a : Idx, U k a * G a p) = (if k = p then 1 else 0) := by
-    intro p
-    simpa [U, G] using (hinv t x hx k p).1
-  have hUG_right_sym : ∀ p : Idx,
-      (∑ b : Idx, U l b * G p b) = (if p = l then 1 else 0) := by
-    intro p
-    calc
-      (∑ b : Idx, U l b * G p b)
-          = ∑ b : Idx, G p b * U b l := by
-              refine Finset.sum_congr rfl fun b _hb => ?_
-              rw [hsymm l b]
-              ring
-      _ = (if p = l then 1 else 0) := by
-              simpa [U, G] using (hinv t x hx p l).2
-  have hterm1 :
-      (∑ a : Idx, ∑ b : Idx,
-        U k a * U l b * (∑ p : Idx, Γ a p * G p b)) =
-        ∑ a : Idx, Γ a l * U k a := by
-    calc
-      (∑ a : Idx, ∑ b : Idx,
-        U k a * U l b * (∑ p : Idx, Γ a p * G p b))
-          =
-        ∑ a : Idx, ∑ p : Idx, U k a * Γ a p *
-          (∑ b : Idx, U l b * G p b) := by
-            refine Finset.sum_congr rfl fun a _ha => ?_
-            calc
-              (∑ b : Idx, U k a * U l b *
-                (∑ p : Idx, Γ a p * G p b))
-                  =
-                ∑ b : Idx, ∑ p : Idx,
-                  U k a * U l b * (Γ a p * G p b) := by
-                    refine Finset.sum_congr rfl fun b _hb => ?_
-                    rw [Finset.mul_sum]
-              _ = ∑ p : Idx, ∑ b : Idx,
-                  U k a * U l b * (Γ a p * G p b) := by
-                    rw [Finset.sum_comm]
-              _ = ∑ p : Idx, U k a * Γ a p *
-                  (∑ b : Idx, U l b * G p b) := by
-                    refine Finset.sum_congr rfl fun p _hp => ?_
-                    rw [Finset.mul_sum]
-                    refine Finset.sum_congr rfl fun b _hb => ?_
-                    ring
-      _ = ∑ a : Idx, ∑ p : Idx,
-          U k a * Γ a p * (if p = l then 1 else 0) := by
-            refine Finset.sum_congr rfl fun a _ha => ?_
-            refine Finset.sum_congr rfl fun p _hp => ?_
-            rw [hUG_right_sym p]
-      _ = ∑ a : Idx, U k a * Γ a l := by
-            refine Finset.sum_congr rfl fun a _ha => ?_
-            simp
-      _ = ∑ a : Idx, Γ a l * U k a := by
-            refine Finset.sum_congr rfl fun a _ha => ?_
-            ring
-  have hterm2 :
-      (∑ a : Idx, ∑ b : Idx,
-        U k a * U l b * (∑ p : Idx, Γ b p * G a p)) =
-        ∑ a : Idx, Γ a k * U a l := by
-    calc
-      (∑ a : Idx, ∑ b : Idx,
-        U k a * U l b * (∑ p : Idx, Γ b p * G a p))
-          =
-        ∑ b : Idx, ∑ p : Idx, U l b * Γ b p *
-          (∑ a : Idx, U k a * G a p) := by
-            calc
-              (∑ a : Idx, ∑ b : Idx,
-                U k a * U l b * (∑ p : Idx, Γ b p * G a p))
-                  =
-                ∑ b : Idx, ∑ a : Idx,
-                  U k a * U l b * (∑ p : Idx, Γ b p * G a p) := by
-                    rw [Finset.sum_comm]
-              _ = ∑ b : Idx, ∑ p : Idx, U l b * Γ b p *
-                  (∑ a : Idx, U k a * G a p) := by
-                    refine Finset.sum_congr rfl fun b _hb => ?_
-                    calc
-                      (∑ a : Idx, U k a * U l b *
-                        (∑ p : Idx, Γ b p * G a p))
-                          =
-                        ∑ a : Idx, ∑ p : Idx,
-                          U k a * U l b * (Γ b p * G a p) := by
-                            refine Finset.sum_congr rfl fun a _ha => ?_
-                            rw [Finset.mul_sum]
-                      _ = ∑ p : Idx, ∑ a : Idx,
-                          U k a * U l b * (Γ b p * G a p) := by
-                            rw [Finset.sum_comm]
-                      _ = ∑ p : Idx, U l b * Γ b p *
-                          (∑ a : Idx, U k a * G a p) := by
-                            refine Finset.sum_congr rfl fun p _hp => ?_
-                            rw [Finset.mul_sum]
-                            refine Finset.sum_congr rfl fun a _ha => ?_
-                            ring
-      _ = ∑ b : Idx, ∑ p : Idx,
-          U l b * Γ b p * (if k = p then 1 else 0) := by
-            refine Finset.sum_congr rfl fun b _hb => ?_
-            refine Finset.sum_congr rfl fun p _hp => ?_
-            rw [hUG_left p]
-      _ = ∑ b : Idx, U l b * Γ b k := by
-            refine Finset.sum_congr rfl fun b _hb => ?_
-            simp
-      _ = ∑ a : Idx, Γ a k * U a l := by
-            refine Finset.sum_congr rfl fun a _ha => ?_
-            rw [hsymm l a]
-            ring
-  have htrace :
-      (∑ a : Idx, ∑ b : Idx, U k a * U l b * DG a b) =
-        (∑ a : Idx, Γ a l * U k a) + (∑ a : Idx, Γ a k * U a l) := by
-    calc
-      (∑ a : Idx, ∑ b : Idx, U k a * U l b * DG a b)
-          =
-        ∑ a : Idx, ∑ b : Idx,
-          U k a * U l b *
-            ((∑ p : Idx, Γ a p * G p b) +
-              (∑ p : Idx, Γ b p * G a p)) := by
-            refine Finset.sum_congr rfl fun a _ha => ?_
-            refine Finset.sum_congr rfl fun b _hb => ?_
-            rw [hDG a b]
-      _ =
-        (∑ a : Idx, ∑ b : Idx,
-          U k a * U l b * (∑ p : Idx, Γ a p * G p b)) +
-        (∑ a : Idx, ∑ b : Idx,
-          U k a * U l b * (∑ p : Idx, Γ b p * G a p)) := by
-            simp [mul_add, Finset.sum_add_distrib]
-      _ = (∑ a : Idx, Γ a l * U k a) +
-          (∑ a : Idx, Γ a k * U a l) := by
-            rw [hterm1, hterm2]
-  have hDU :
-      DU k l =
-        - ((∑ a : Idx, Γ a l * U k a) + (∑ a : Idx, Γ a k * U a l)) := by
-    calc
-      DU k l =
-          2 * (∑ a : Idx, ∑ b : Idx,
-            U k a * U l b * ((-1 / 2 : Real) * DG a b)) := hsolve
-      _ = - (∑ a : Idx, ∑ b : Idx, U k a * U l b * DG a b) := by
-            calc
-              2 * (∑ a : Idx, ∑ b : Idx,
-                U k a * U l b * ((-1 / 2 : Real) * DG a b))
-                  =
-                ∑ a : Idx, ∑ b : Idx,
-                  2 * (U k a * U l b * ((-1 / 2 : Real) * DG a b)) := by
-                    rw [Finset.mul_sum]
-                    refine Finset.sum_congr rfl fun a _ha => ?_
-                    rw [Finset.mul_sum]
-              _ = ∑ a : Idx, ∑ b : Idx,
-                  -(U k a * U l b * DG a b) := by
-                    refine Finset.sum_congr rfl fun a _ha => ?_
-                    refine Finset.sum_congr rfl fun b _hb => ?_
-                    ring
-              _ = - (∑ a : Idx, ∑ b : Idx, U k a * U l b * DG a b) := by
-                    rw [← Finset.sum_neg_distrib]
-                    refine Finset.sum_congr rfl fun a _ha => ?_
-                    rw [← Finset.sum_neg_distrib]
-      _ = - ((∑ a : Idx, Γ a l * U k a) +
-          (∑ a : Idx, Γ a k * U a l)) := by
-            rw [htrace]
-  unfold inverseMetricCovDerivCompInFrame
-  change DU k l + (∑ a : Idx, Γ a k * U a l) +
-      (∑ a : Idx, Γ a l * U k a) = 0
-  rw [hDU]
-  ring
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem invCovZeroLocal
@@ -707,14 +216,14 @@ theorem invCovZeroLocal
     have hsum :
         mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) =
           ∑ a : Idx, mvfderiv (I := I) (F a) x (frame d x) := by
-      simpa using DifferentialGeometry.RicciFlow.metric_mvfderiv_finset_sum
+      simpa using DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
         (I := I) (t := (Finset.univ : Finset Idx)) F (frame d x) hF_mdiff
     have hprod : ∀ a : Idx,
         mvfderiv (I := I) (F a) x (frame d x) =
           gInv t x k a * DG a m + DU k a * G a m := by
       intro a
       simpa [F, DG, DU, G, mul_comm, mul_left_comm, mul_assoc] using
-        DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real (I := I) (x := x) (frame d x)
+        DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) (x := x) (frame d x)
           (hginv_mdiff k a) (hmetric_mdiff a m)
     have hconst :
         (fun y : M => ∑ a : Idx,
@@ -728,7 +237,7 @@ theorem invCovZeroLocal
             gInv t y k a * metricCompInFrame (I := I) S frame t y a m)
           x (frame d x) = 0 := by
       have hderiv :=
-        metric_mvfderiv_congr_eventually (I := I) (x := x)
+        deriv_congr_nhds (I := I) (x := x)
           (v := frame d x) hconst
       calc
         _ = mvfderiv (I := I) (fun _ : M => if k = m then 1 else 0)

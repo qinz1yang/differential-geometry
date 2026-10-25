@@ -16,12 +16,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private appendEvent_event_castSucc_heq appendEvent_event_last_heq exists_neck_heq
-  castStageMap castStageMap_smooth neck_normalizedMetric_eq neck_chart_transport
-  crossing_transport metric_transport ObservedHistory.prospective_slab_metric_inner
-  ObservedHistory.prospective_final_metric_inner first_le_stage_of_time_lt
-  solution_metric_smooth_on_neckBuffer from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckAppend
+open private appendEvent_event_castSucc_heq appendEvent_event_last_heq exists_neck_heq castStageMap castStageMap_smooth neck_normalizedMetric_eq neck_chart_transport crossing_transport metric_transport ObservedHistory.prospective_slab_metric_inner ObservedHistory.prospective_final_metric_inner solution_metric_smooth_on_neckBuffer from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckAppend
+open DifferentialGeometry.RicciFlow.Surgery.Topology (first_le_stage_of_time_lt)
 
 private local instance deepNeckBufferSigmaCompact_C12X {δ : ℝ} :
     SigmaCompactSpace (neckBuffer δ) :=

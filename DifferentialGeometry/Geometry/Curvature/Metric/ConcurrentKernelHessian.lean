@@ -8,6 +8,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.RingTheory.Derivation.Lie
 import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
 import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentField
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 
 set_option autoImplicit false
 noncomputable section
@@ -37,30 +38,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] in
 private theorem eval_triple_sections
     (X Y Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (x : M) :
     (fun a : Fin 3 => (![X, Y, Z] a) x) = vec3 (X x) (Y x) (Z x) := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
-private theorem cons_vec2 {x : M} (u v w : TangentSpace I x) :
-    Fin.cons u (vec2 v w) = vec3 u v w := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
-private theorem cons_vec3 {x : M} (u v w z : TangentSpace I x) :
-    Fin.cons u (vec3 v w z) = vec4 u v w z := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
-private theorem update_vec2_zero {x : M} (u v w : TangentSpace I x) :
-    Function.update (vec2 u v) (0 : Fin 2) w = vec2 w v := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
-private theorem update_vec2_one {x : M} (u v w : TangentSpace I x) :
-    Function.update (vec2 u v) (1 : Fin 2) w = vec2 u w := by
   funext a
   fin_cases a <;> rfl
 
@@ -100,14 +77,14 @@ private theorem firstCovDeriv_concurrent_kernel_left
   have hzero : (fun y => A y (vec2 (Z y) (Y y))) =ᶠ[𝓝 x] (fun _ => 0) :=
     hker.mono fun y hy => (hy (Y y)).1
   have hdiff : mvfderiv (I := I) (fun y => A y (vec2 (Z y) (Y y))) x u = 0 := by
-    rw [mvfderiv_eventuallyEq_congr u hzero, mvfderiv_const, zero_apply]
+    rw [Tensor.Coordinates.deriv_congr_nhds u hzero, mvfderiv_const, zero_apply]
   have h := hDA.eval_smooth_slots X ![Z, Y] x
   have heval : DA x (vec3 u (Z x) v) =
       mvfderiv (I := I) (fun y => A y (vec2 (Z y) (Y y))) x u -
         (A x (vec2 (metricCov g Z x u) v) +
           A x (vec2 (Z x) (metricCov g Y x u))) := by
-    simpa only [eval_pair_sections, cons_vec2, Fin.sum_univ_two,
-      Matrix.cons_val_zero, Matrix.cons_val_one, update_vec2_zero, update_vec2_one,
+    simpa only [eval_pair_sections, Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3, Fin.sum_univ_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one, vec2_update_zero, vec2_update_one,
       hX, hY] using h
   rw [hdiff, hZ, (hker.self_of_nhds _).1] at heval
   simpa using heval
@@ -130,14 +107,14 @@ private theorem firstCovDeriv_concurrent_kernel_right
   have hzero : (fun y => A y (vec2 (Y y) (Z y))) =ᶠ[𝓝 x] (fun _ => 0) :=
     hker.mono fun y hy => (hy (Y y)).2
   have hdiff : mvfderiv (I := I) (fun y => A y (vec2 (Y y) (Z y))) x u = 0 := by
-    rw [mvfderiv_eventuallyEq_congr u hzero, mvfderiv_const, zero_apply]
+    rw [Tensor.Coordinates.deriv_congr_nhds u hzero, mvfderiv_const, zero_apply]
   have h := hDA.eval_smooth_slots X ![Y, Z] x
   have heval : DA x (vec3 u v (Z x)) =
       mvfderiv (I := I) (fun y => A y (vec2 (Y y) (Z y))) x u -
         (A x (vec2 (metricCov g Y x u) (Z x)) +
           A x (vec2 v (metricCov g Z x u))) := by
-    simpa only [eval_pair_sections, cons_vec2, Fin.sum_univ_two,
-      Matrix.cons_val_zero, Matrix.cons_val_one, update_vec2_zero, update_vec2_one,
+    simpa only [eval_pair_sections, Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3, Fin.sum_univ_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one, vec2_update_zero, vec2_update_one,
       hX, hY] using h
   rw [hdiff, hZ, (hker.self_of_nhds _).2] at heval
   simpa using heval
@@ -167,14 +144,14 @@ theorem secondCovDeriv_concurrent_kernel
     rw [firstCovDeriv_concurrent_kernel_left g Z A DA hDA hy hky,
       (hky.self_of_nhds _).2, neg_zero]
   have hdiff : mvfderiv (I := I) (fun y => DA y (vec3 (Y y) (Z y) (Z y))) x u = 0 := by
-    rw [mvfderiv_eventuallyEq_congr u hzero, mvfderiv_const, zero_apply]
+    rw [Tensor.Coordinates.deriv_congr_nhds u hzero, mvfderiv_const, zero_apply]
   have h := hDDA.eval_smooth_slots X ![Y, Z, Z] x
   have heval : DDA x (vec4 u v (Z x) (Z x)) =
       mvfderiv (I := I) (fun y => DA y (vec3 (Y y) (Z y) (Z y))) x u -
         (DA x (vec3 (metricCov g Y x u) (Z x) (Z x)) +
           DA x (vec3 v (metricCov g Z x u) (Z x)) +
           DA x (vec3 v (Z x) (metricCov g Z x u))) := by
-    simpa [eval_triple_sections, cons_vec3, Fin.sum_univ_three,
+    simpa [eval_triple_sections, Tensor.RSTensor.metricTrace_finCons_vec3_eq_vec4, Fin.sum_univ_three,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       update_vec3_zero, update_vec3_one, update_vec3_two, hX, hY, add_assoc] using h
   rw [hdiff, hZ.self_of_nhds, hfirst_zero,

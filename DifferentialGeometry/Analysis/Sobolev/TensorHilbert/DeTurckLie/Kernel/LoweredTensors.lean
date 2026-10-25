@@ -220,7 +220,7 @@ omit [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     {V0 W p q : Π b : M, TangentSpace I b}
     (hV0 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V0))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
@@ -245,7 +245,7 @@ private lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (g₀
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_contMDiffAt (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_contMDiffAt (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (V0 V1 V2 V3 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x₀ : M) :
     ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>

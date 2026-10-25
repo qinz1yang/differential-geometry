@@ -19,18 +19,18 @@ theorem continuous_cutoff (b : ℝ) : Continuous (cutoff b) := by
   have h1 : Continuous (fun q : CuspHalfSpace => max (q.2.val 0) b) :=
     ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd)).max
       continuous_const
-  exact GraphManifold.continuous_shellLift.comp h1
+  exact Topology.Manifold.continuous_lift.comp h1
 
 theorem cutoff_height {b : ℝ} (hb : 0 ≤ b) (q : CuspHalfSpace) :
     (cutoff b q).2.val 0 = max (q.2.val 0) b :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (le_max_of_le_right hb)
+  DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (le_max_of_le_right hb)
 
 theorem cutoff_eq_self {b : ℝ} (q : CuspHalfSpace) (h : b ≤ q.2.val 0) :
     cutoff b q = q := by
   refine Prod.ext rfl ?_
   change halfSpaceOneLift (max (q.2.val 0) b) = q.2
   rw [max_eq_left h]
-  exact halfSpaceOneLift_coord q.2
+  exact Geometry.Collapse.halfSpaceOneLift_val_zero_self q.2
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
@@ -59,7 +59,7 @@ theorem rho_cuspMap (b : ℝ) (q : Fin T.count) (c : CuspHalfSpace) :
   have key : ∀ (a : Fin T.count) (d : CuspHalfSpace), T.cuspMap a d = T.cuspMap q c →
       T.cuspMap a (cutoff b d) = T.cuspMap q (cutoff b c) := by
     intro a d hd
-    obtain ⟨rfl, rfl⟩ := cuspMap_eq T hd
+    obtain ⟨rfl, rfl⟩ := DifferentialGeometry.RicciFlow.LongTime.cuspMap_eq T hd
     rfl
   exact key _ _ h.choose_spec.choose_spec
 
@@ -89,7 +89,7 @@ theorem continuousOn_rho_ext (b : ℝ) : ContinuousOn (rho T b) (extSet T) := by
 theorem cuspMap_not_mem_cuspW_of_height_zero (q : Fin T.count) {c : CuspHalfSpace}
     (hc : ¬ 0 < c.2.val 0) (j : Fin T.count) : T.cuspMap q c ∉ cuspW T j := by
   rintro ⟨c', hc', h⟩
-  obtain ⟨-, rfl⟩ := cuspMap_eq T h
+  obtain ⟨-, rfl⟩ := DifferentialGeometry.RicciFlow.LongTime.cuspMap_eq T h
   exact hc hc'
 
 theorem deepHeight_cuspMap_of_height_zero (b : ℝ) (q : Fin T.count) {c : CuspHalfSpace}

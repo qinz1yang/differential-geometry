@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 
 set_option autoImplicit false
 
@@ -17,22 +18,6 @@ open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 universe u
-
-theorem inner_congr_point' {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) {p q : N} (h : p = q)
-    (a b : TangentSpace ThreeModel p) (a' b' : TangentSpace ThreeModel q)
-    (ha : (a : ThreeSpace) = a') (hb : (b : ThreeSpace) = b') :
-    g.inner p a b = g.inner q a' b' := by
-  subst h
-  rw [show a = a' from ha, show b = b' from hb]
-
-private theorem finrank_threeSpace : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-
-private theorem lVelocity_congr_eventually {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] {γ δ : ℝ → N} {t : ℝ} (h : γ =ᶠ[𝓝 t] δ) :
-    (lVelocity (I := ThreeModel) γ t : ThreeSpace) = lVelocity (I := ThreeModel) δ t := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
-  with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
 
 variable {H : ObservedHistory.{u}} {first last fst : Fin (H.eventCount + 1)} {hle : first ≤ last}
   {hfst : first ≤ fst} {T w v : ℝ} {p : (H.stage last).Carrier}
@@ -64,7 +49,7 @@ private theorem inner_node {A B : ch.toLWindowChain.Field} {k : ℕ} (hk : k + 1
   rw [(ch.W k).metric (ch.bottom (Nat.lt_of_succ_lt hk)) _ (ch.node k hk).1,
     (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, localPullMetric_inner,
     localPullMetric_inner]
-  exact inner_congr_point' _ (ch.toLWindowChain.bottom_eq_top hk) _ _ _ _ hA hB
+  exact LWindowChain.inner_congr_point _ (ch.toLWindowChain.bottom_eq_top hk) _ _ _ _ hA hB
 
 theorem regular_of_mem_piece {k : ℕ} (hk : k < ch.n) :
     ∃ a b, a < ch.c k ∧ ch.c (k + 1) < b ∧ ∀ s ∈ Ioo a b, T - s ^ 2 ∈ (ch.W k).D.regular := by
@@ -93,9 +78,9 @@ private theorem IsAdaptedFrame.inner_eq
       hs.2 (fun r hr => hreg r ⟨ha.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb⟩)
       (fun r _ => (ch.contMDiff k).mdifferentiableAt (by simp))
       (fun r _ => differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hPs l k hk).1.of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)) r)
+        ((hPs l k hk).1.of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) r)
       (fun r _ => differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hPs l' k hk).1.of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)) r)
+        ((hPs l' k hk).1.of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) r)
       (fun r hr => had₁ r ⟨ha₁.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb₁⟩)
       (fun r hr => had₂ r ⟨ha₂.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb₂⟩)
   have key : ∀ d, d < ch.n → ∀ l l', ((ch.W (ch.n - 1 - d)).S.base.metric
@@ -183,14 +168,14 @@ private theorem sum_integrand_eq (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {k :
     rw [lRegularizedIndexIntegrand_smul_function_self_of_isLAdaptedAt (ch.W k).S T (ch.γ k)
       (P l k) (fun r => r / b) s (hf s).differentiableAt
       (differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hP.1 l k hk).1.of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)) s) (hP.isLAdaptedAt l hk hs),
+        ((hP.1 l k hk).1.of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) s) (hP.isLAdaptedAt l hk hs),
       (hf s).deriv, hON l l, ite_eq_left rfl]
     field_simp
   rw [Finset.sum_congr rfl fun l _ => hterm l, Finset.sum_sub_distrib, Finset.sum_add_distrib,
     ← Finset.mul_sum, ← Finset.mul_sum,
     sum_ricciAt_eq_scalar (ch.W k).S _ _ (fun l => P l k s) hON, Finset.sum_const,
     Finset.card_univ, Fintype.card_fin]
-  have h3 : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by exact_mod_cast finrank_threeSpace
+  have h3 : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by exact_mod_cast finrank_threeSpace_eq_three
   simp only [nsmul_eq_mul]
   rw [h3]
   ring
@@ -256,7 +241,7 @@ private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 <
   have hInt : ∀ l, IntervalIntegrable (lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k)
       (fun r => (r / b) • P l k r) (fun r => (r / b) • P l k r)) MeasureTheory.volume
       (ch.c k) (ch.c (k + 1)) := fun l => by
-    have hscaled := (ch.contMDiff_scaled hP l hk b).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)
+    have hscaled := (ch.contMDiff_scaled hP l hk b).of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)
     exact intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff
       (ch.W k).S (ch.W k).solution T _ _ (ch.γ k) _ _ hscaled hscaled hreg'
   have hLag := ch.intervalIntegrable_lagrangian hk
@@ -328,7 +313,7 @@ private theorem energy_node {k : ℕ} (hk : k + 1 < ch.n) :
     exact congrArg _ (ch.toLWindowChain.bottom_eq_top hk)
   have hvel := (lVelocity_comp_of_isLocalDiffeomorph ((ch.W k).localDiffeomorph (ch.bottom hk'))
     ((ch.contMDiff k).mdifferentiableAt (by simp) (x := c))).symm.trans
-    ((lVelocity_congr_eventually (ch.comp_eventuallyEq_node hk)).trans
+    ((LWindowChain.lVelocity_eq_of_eventuallyEq (ch.comp_eventuallyEq_node hk)).trans
       (lVelocity_comp_of_isLocalDiffeomorph ((ch.W (k + 1)).localDiffeomorph (ch.top hk))
         ((ch.contMDiff (k + 1)).mdifferentiableAt (by simp) (x := c))))
   have hI : ((ch.W k).S.base.metric (T - c ^ 2)).inner (ch.γ k c)
@@ -339,7 +324,7 @@ private theorem energy_node {k : ℕ} (hk : k + 1 < ch.n) :
     rw [(ch.W k).metric (ch.bottom hk') _ (ch.node k hk).1,
       (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, localPullMetric_inner,
       localPullMetric_inner]
-    exact inner_congr_point' _ (ch.toLWindowChain.bottom_eq_top hk) _ _ _ _ hvel hvel
+    exact LWindowChain.inner_congr_point _ (ch.toLWindowChain.bottom_eq_top hk) _ _ _ _ hvel hvel
   simp only [energy, lRegularizedLagrangian]
   rw [hI, hR]
 

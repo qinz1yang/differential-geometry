@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial.ComponentSobolevBoundDerivBridge
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBoundPerSection
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -27,20 +28,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-private lemma le_sum_of_mem_finset_nonneg
-    {ι : Type*} [Fintype ι]
-    (f : ι → ℝ) (hf_nn : ∀ i, 0 ≤ f i) (i : ι) :
-    f i ≤ ∑ j, f j := by
-  classical
-  have hmem : i ∈ (Finset.univ : Finset ι) := Finset.mem_univ _
-  have h_split :
-      ∑ j, f j = f i + ∑ j ∈ Finset.univ.erase i, f j := by
-    rw [← Finset.sum_erase_add _ _ hmem, add_comm]
-  have h_rest_nn :
-      0 ≤ ∑ j ∈ Finset.univ.erase i, f j :=
-    Finset.sum_nonneg (fun j _ => hf_nn j)
-  linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_const_eLpNorm_chosenWeakPartialOrZero_chartPushed_le_uniform_indices

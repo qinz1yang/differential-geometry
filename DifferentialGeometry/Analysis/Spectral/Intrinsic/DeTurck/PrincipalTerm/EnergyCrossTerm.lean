@@ -22,6 +22,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.Di
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.PartitionOfUnityNormComparison
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.ConnectionLaplacian.CommutatorCoefficientTame
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -523,23 +524,6 @@ private lemma deTurckPrincipalCometricTerm_sub (g₀ g₁ : SmoothRiemannianMetr
   rw [deTurckPrincipalCometricTerm, deTurckPrincipalCometricTerm, deTurckPrincipalCometricTerm,
     iteratedCovGrad_sub, operatorFieldApplication_sub_right]
 
-private lemma smoothCcToTensorHs_subCross (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
-    (u v : SmoothCcTensor g₀ 0 2) :
-    smoothCcToTensorHs (I := I) (M := M) g₀ σ (u - v) =
-      smoothCcToTensorHs (I := I) (M := M) g₀ σ u - smoothCcToTensorHs (I := I) (M := M) g₀ σ
-        v := by
-  refine TensorHs.ext (funext fun i => ?_)
-  simp only [sub_eq_add_neg, TensorHs.add_coeff, TensorHs.neg_coeff, smoothCcToTensorHs_coeff,
-    map_add, map_neg, tensorL2Coeff_eq_inner, inner_add_right, inner_neg_right]
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
-private lemma rawConnLap_oneMinusConnLap_comm (g₀ : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g₀ 0 2) :
-    rawTensorConnLapSmooth (I := I) g₀ 0 2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 S) =
-      oneMinusConnLapSmooth (I := I) g₀ 0 2 (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) := by
-  rw [oneMinusConnLapSmooth, oneMinusConnLapSmooth, rawTensorConnLapSmooth_sub]
-
 private lemma principalTerm_zero_order_algebra {x c p d q m : ℝ}
     (hx : x ≤ c * (p + d * q)) (hm : c * d ≤ m) (hq : 0 ≤ q) :
     x ≤ c * p + m * q := by
@@ -782,7 +766,7 @@ theorem deTurckPrincipalCometricTerm_realize_Hs_norm_succ_le [Nonempty M]
                   (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)) := by
           rw [oneMinusConnLapSmooth, oneMinusConnLapSmooth, deTurckPrincipalCometricTerm_sub]
           abel
-        rw [hA3, hLarm, smoothCcToTensorHs_subCross]
+        rw [hA3, hLarm, smoothCcToTensorHs_sub]
         refine le_trans (norm_sub_le _ _) ?_
         have hih := ih (oneMinusConnLapSmooth (I := I) g₀ 0 2 S)
           (by obtain ⟨p, hp⟩ := hSfam;

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CQuasiMin
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 
 set_option autoImplicit false
 
@@ -160,8 +161,8 @@ theorem interior_hole_filling [T3Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, 
     have hiG : IntegrableOn (diskMapEnergyDensity G (diskExtension u)) R :=
       (hiu'.mono_set hRD).congr_fun (fun z _ => hdens z) hR.measurableSet
     exact setIntegral_mono_set hiG
-      (Eventually.of_forall fun z => div_nonneg (add_nonneg (metric_inner_self_nonneg _ _ _)
-        (metric_inner_self_nonneg _ _ _)) (by norm_num))
+      (Eventually.of_forall fun z => div_nonneg (add_nonneg (DifferentialGeometry.metric_inner_self_nonneg _ _ _)
+        (DifferentialGeometry.metric_inner_self_nonneg _ _ _)) (by norm_num))
       (Eventually.of_forall (_root_.Metric.closedBall_subset_closedBall hρ.1))
   have hRG : (∫ z in R, diskMapEnergyDensity G (diskExtension u) z) =
       ∫ z in R, diskMapEnergyDensity Ghat (diskExtension u') z :=

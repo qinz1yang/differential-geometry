@@ -26,7 +26,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem shifted_curvature_norm {D : RealTimeInterval}
+theorem shifted_curvature_norm {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (a t : ℝ) (k : ℕ) (x : M) :
     nablaKRm04NormSqIntrinsic (S.timeShift a) k t x =
       nablaKRm04NormSqIntrinsic S k (t + a) x := by
@@ -35,7 +35,7 @@ private theorem shifted_curvature_norm {D : RealTimeInterval}
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
-private theorem shifted_parabolic_operator {D : RealTimeInterval}
+theorem shifted_parabolic_operator {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (F : ℝ → M → ℝ)
     {T η t : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (ht : t ∈ Ioc 0 T)
     (hF : ∀ x : M, DifferentiableAt ℝ (fun s => F s x) (t + η)) (x : M) :
@@ -57,7 +57,7 @@ private theorem shifted_parabolic_operator {D : RealTimeInterval}
     SolutionOn.timeShift, SolutionFamily.timeShift, SolutionFamily.connection,
     add_neg_cancel_right, map_zero, zero_apply, add_zero]
 
-private theorem shifted_bernstein_reaction
+theorem shifted_bernstein_reaction
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T η Astar : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (hAstar : 1 ≤ Astar)
     (m : ℕ) {t : ℝ} (ht : t ∈ Ioc 0 T) (hreg : t ∈ D.regular) (x : M)

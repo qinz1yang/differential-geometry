@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleHI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleLowerBound
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 
 set_option autoImplicit false
 
@@ -61,7 +62,7 @@ theorem thick_scale_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hsubU : riemannianClosedBallOf s.normalizedMetric p ρ ⊆
       {y | curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1} := fun y hy => by
     have h : curvatureDerivativeNorm s.normalizedMetric 0 y ≤ M0 :=
-      hclosed (closedBall_subset_closure_ball s.stage s.normalizedMetric p hρ hy)
+      hclosed (closedBall_subset_closure_ball_of_stage s.stage s.normalizedMetric p hρ hy)
     change curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1
     linarith
   obtain ⟨r', hρr', hr'sub⟩ := exists_gt_ball_subset_of_closedBall_subset s.stage
@@ -117,7 +118,7 @@ theorem thick_scale_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
       SectionalBoundedBelowAt s.normalizedMetric q (-(r'' ^ 2)⁻¹) := by
     intro q hq
     have hq' : q ∈ riemannianBallOf s.normalizedMetric p r' :=
-      riemannianBallOf_mono s.normalizedMetric p (min_le_left _ _) hq
+      DifferentialGeometry.riemannianBallOf_mono s.normalizedMetric p (min_le_left _ _) hq
     refine (hsecΛ q hq').mono ?_
     have hr2 : r'' ^ 2 ≤ 2 * ρ ^ 2 := by
       have : r'' ≤ 7 / 5 * ρ := min_le_right _ _

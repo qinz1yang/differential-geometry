@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierDV
+import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountableDV
 
 set_option autoImplicit false
 noncomputable section
@@ -93,21 +94,6 @@ theorem not_nonnegative_of_C1_majorants_shift
   rw [div_mul_eq_div_div]
   ring
 
-theorem not_nonnegative_of_C1_majorants_pi_shift
-    (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
-    (hcontinuous : ContinuousOn A (Ici T))
-    (hnonnegative : ∀ t ∈ Ici T, 0 ≤ A t)
-    (hmaj : ∀ t ∈ Ici T, ∃ (U : Set ℝ) (B : ℝ → ℝ) (d : ℝ),
-      IsOpen U ∧ t ∈ U ∧ HasDerivAt B d t ∧ B t = A t ∧
-        (∀ s ∈ U ∩ Ici T, A s ≤ B s) ∧
-        d < 3 * A t / (4 * (t + c)) - Real.pi) : False := by
-  apply not_nonnegative_of_C1_majorants_shift A T c Real.pi hT
-    Real.pi_pos (by linarith [Real.pi_pos]) hcontinuous hnonnegative
-  intro t ht
-  obtain ⟨U, B, d, hU, htU, hB, heq, hle, hd⟩ := hmaj t ht
-  refine ⟨U, B, d, hU, htU, hB, heq, hle, ?_⟩
-  linarith
-
 theorem not_nonnegative_of_C1_majorants_pi_shift_of_differentiableOn
     (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
     (hcontinuous : ContinuousOn A (Ici T))
@@ -116,22 +102,10 @@ theorem not_nonnegative_of_C1_majorants_pi_shift_of_differentiableOn
       IsOpen U ∧ t ∈ U ∧ DifferentiableOn ℝ B U ∧ B t = A t ∧
         (∀ s ∈ U ∩ Ici T, A s ≤ B s) ∧
         deriv B t < 3 * A t / (4 * (t + c)) - Real.pi) : False := by
-  apply not_nonnegative_of_C1_majorants_pi_shift A T c hT hcontinuous hnonnegative
+  apply DifferentialGeometry.Analysis.not_nonnegative_of_C1_majorants_pi_shift_via_off_countable A T c hT hcontinuous hnonnegative
   intro t ht
   obtain ⟨U, B, hU, htU, hB, heq, hle, hd⟩ := hmaj t ht
   exact ⟨U, B, deriv B t, hU, htU, ((hB t htU).differentiableAt (hU.mem_nhds htU)).hasDerivAt,
     heq, hle, hd⟩
-
-theorem not_nonnegative_area_upper_barriers_pi_shift_via_C1_DV
-    (A : ℝ → ℝ) (T c : ℝ) (hT : 0 < T + c)
-    (hcontinuous : ContinuousOn A (Ici T))
-    (hnonnegative : ∀ t ∈ Ici T, 0 ≤ A t)
-    (hbarrier : ∀ t ∈ Ici T,
-      hasLocalSmoothUpperBarrier A (Ici T) t
-        (3 * A t / (4 * (t + c)) - Real.pi)) : False := by
-  apply not_nonnegative_of_C1_majorants_pi_shift A T c hT hcontinuous hnonnegative
-  intro t ht
-  obtain ⟨U, F, hU, htU, hF, heq, hle, hd⟩ := hbarrier t ht
-  exact ⟨U, F, deriv F t, hU, htU, hasDerivAt_of_contDiffOn_infty hU htU hF, heq, hle, hd⟩
 
 end DifferentialGeometry.Analysis

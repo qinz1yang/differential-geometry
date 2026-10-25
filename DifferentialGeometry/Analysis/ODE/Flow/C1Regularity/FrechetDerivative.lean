@@ -382,13 +382,13 @@ theorem hasFDerivAt_flow_at_initial_of_isLocalFlow
       have hτ_full : τ ∈ Icc tmin tmax := hsub_R_full ⟨hτR.1, le_of_lt hτR.2⟩
       have hτ_Ico : τ ∈ Ico tmin tmax :=
         ⟨hτ_full.1, lt_of_lt_of_le hτR.2 h_tmax_ge⟩
-      exact hasDerivWithinAt_Ici_of_Icc (hα_h_deriv_full τ hτ_full) hτ_Ico
+      exact hasDerivWithinAt_Ici_of_Icc' (hα_h_deriv_full τ hτ_full) hτ_Ico
     have hβ_h_deriv_R : ∀ τ ∈ Ico t₀ (t₀ + T),
         HasDerivWithinAt β_h (f τ (Φ ⟨x₀, τ⟩) + A τ (y_h τ)) (Ici τ) τ := by
       intro τ hτR
       have hτ_sub : τ ∈ Icc (t₀ - T) (t₀ + T) := hsub_R ⟨hτR.1, le_of_lt hτR.2⟩
       have hτ_Ico_sub : τ ∈ Ico (t₀ - T) (t₀ + T) := ⟨hτ_sub.1, hτR.2⟩
-      exact hasDerivWithinAt_Ici_of_Icc (hβ_h_deriv τ hτ_sub) hτ_Ico_sub
+      exact hasDerivWithinAt_Ici_of_Icc' (hβ_h_deriv τ hτ_sub) hτ_Ico_sub
     have hf_bound : ∀ τ ∈ Ico t₀ (t₀ + T), dist (f τ (α_h τ)) (f τ (α_h τ)) ≤ 0 := by
       intro _ _; rw [dist_self]
     have hfs : ∀ τ ∈ Ico t₀ (t₀ + T), α_h τ ∈ s_set τ := by
@@ -502,7 +502,7 @@ theorem hasFDerivAt_flow_at_initial_of_isLocalFlow
       have h_d_left :
           HasDerivWithinAt α_h (f (2 * t₀ - τ') (α_h (2 * t₀ - τ'))) (Iic (2 * t₀ - τ'))
             (2 * t₀ - τ') :=
-        hasDerivWithinAt_Iic_of_Icc h_d hτ'_Ioc_full
+        hasDerivWithinAt_Iic_of_Icc' h_d hτ'_Ioc_full
       have hψ_dwa : HasDerivWithinAt ψ (-1 : ℝ) (Ici τ') τ' :=
         (hψ_deriv τ').hasDerivWithinAt
       have hψ_maps' : MapsTo ψ (Ici τ') (Iic (2 * t₀ - τ')) := by
@@ -534,7 +534,7 @@ theorem hasFDerivAt_flow_at_initial_of_isLocalFlow
           HasDerivWithinAt β_h (f (2 * t₀ - τ') (Φ ⟨x₀, 2 * t₀ - τ'⟩) + A (2 * t₀ - τ')
             (y_h (2 * t₀ - τ')))
             (Iic (2 * t₀ - τ')) (2 * t₀ - τ') :=
-        hasDerivWithinAt_Iic_of_Icc h_d hτ'_Ioc_sub
+        hasDerivWithinAt_Iic_of_Icc' h_d hτ'_Ioc_sub
       have hψ_dwa : HasDerivWithinAt ψ (-1 : ℝ) (Ici τ') τ' :=
         (hψ_deriv τ').hasDerivWithinAt
       have hψ_maps' : MapsTo ψ (Ici τ') (Iic (2 * t₀ - τ')) := by

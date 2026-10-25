@@ -23,7 +23,7 @@ theorem scalar_product_sub_hs_bound (g : SmoothRiemannianMetric I M) (n : ℕ)
         (ccOperatorFieldComp g 0 0 0 A B - ccOperatorFieldComp g 0 0 0 D T)‖ ≤
         C * (‖ccTensorToHs g 0 (n : ℝ) A‖ * ‖ccTensorToHs g 0 (n : ℝ) (B - T)‖ +
           ‖ccTensorToHs g 0 (n : ℝ) (A - D)‖ * ‖ccTensorToHs g 0 (n : ℝ) T‖) := by
-  obtain ⟨C, hC, hbound⟩ := scalar_product_hs_bound g n hn
+  obtain ⟨C, hC, hbound⟩ := Sobolev.exists_norm_pointwiseMul_le_mul_norm g n hn
   refine ⟨C, hC, ?_⟩
   intro A B D T
   have heq : ccOperatorFieldComp g 0 0 0 A B - ccOperatorFieldComp g 0 0 0 D T =

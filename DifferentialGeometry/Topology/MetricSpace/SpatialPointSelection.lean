@@ -25,32 +25,6 @@ section ProperMetric
 
 variable {X : Type*} [MetricSpace X] [ProperSpace X]
 
-theorem exists_controlled_ball_of_pos
-    {f : X → ℝ} (hf : Continuous f) (hnonneg : ∀ z, 0 ≤ f z)
-    (y : X) (hy : 0 < f y) :
-    ∃ (x : X) (r : ℝ), 0 < r ∧ r ≤ 1 / 2 ∧ 0 < f x ∧
-      f y / 4 ≤ f x * r ^ 2 ∧
-      ∀ z : X, dist z x < r → f z ≤ 4 * f x := by
-  exact DifferentialGeometry.Topology.exists_controlled_ball hf hnonneg y hy
-
-theorem tendsto_dist_atTop_of_continuous_values_atTop
-    {iota : Type*} {l : Filter iota} {f : X → ℝ} (hf : Continuous f)
-    {x : iota → X} (hfx : Tendsto (fun i => f (x i)) l atTop) (p : X) :
-    Tendsto (fun i => dist p (x i)) l atTop := by
-  exact DifferentialGeometry.Topology.tendsto_dist_atTop_of_continuous_values_atTop hf hfx p
-
-theorem exists_spatialPointSelection
-    {f : X → ℝ} (hf : Continuous f) (hnonneg : ∀ z, 0 ≤ f z)
-    (hunbounded : ¬ BddAbove (Set.range f)) (p : X) :
-    ∃ (x : ℕ → X) (r : ℕ → ℝ),
-      (∀ i, 0 < r i ∧ r i ≤ 1 / 2 ∧ 0 < f (x i)) ∧
-      Tendsto (fun i => f (x i)) atTop atTop ∧
-      Tendsto (fun i => f (x i) * r i ^ 2) atTop atTop ∧
-      Tendsto (fun i => dist p (x i)) atTop atTop ∧
-      Tendsto (fun i => dist p (x i) / r i) atTop atTop ∧
-      ∀ i z, dist z (x i) < r i → f z ≤ 4 * f (x i) := by
-  exact DifferentialGeometry.Topology.exists_pointSelection hf hnonneg hunbounded p
-
 end ProperMetric
 
 open Bundle

@@ -177,7 +177,7 @@ def finiteDifferenceKoszulRHSInFrame
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [Fintype Idx] [DecidableEq Idx] in
-private theorem localFrame_mdiffAt
+theorem localFrame_mdiffAt
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (hu : IsOpen u) {x : M} (hx : x ∈ u) (i : Idx) :
@@ -304,7 +304,6 @@ theorem finiteDifferenceKoszulInFrame
     DifferentialGeometry.Geometry.Connection.metricCovDerivComp,
     connectionDiffLoweredInFrame, connectionDiffVectorInFrame, map_sub,
     DifferentialGeometry.Geometry.Connection.connectionDiffLowered] using hcomp
-
 
 def ConnectionPairingDerivativeInFrameOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

@@ -28,25 +28,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [Module.Finite ℝ E] in
-lemma chartJ_self (b : M) :
-    (trivializationAt E (TangentSpace I) b).continuousLinearMapAt ℝ b =
-      (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := b) (b := b) (mem_chart_source H b)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H b) b
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H b) v
-
-omit [Module.Finite ℝ E] in
-lemma chartJinv_self (b : M) :
-    (trivializationAt E (TangentSpace I) b).symmL ℝ b = (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.symmL_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := b) (b := b) (mem_chart_source H b)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H b) b
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H b) v
-
-omit [Module.Finite ℝ E] in
 theorem chartJinv_wrapped_continuousAt
     (α : M) {b₀ : M} (hb₀ : b₀ ∈ (chartAt H α).source) :
     ContinuousAt
@@ -75,7 +56,7 @@ theorem chartJinv_wrapped_centre_eq
       (trivializationAt E (TangentSpace I) α).symmL ℝ b₀
         : E →L[ℝ] E) =
     chartTrivializationLinearMapSymm (I := I) (M := M) α b₀ := by
-  rw [chartJ_self (I := I) (M := M) b₀]
+  rw [tangent_clmAt_self_eq_one (I := I) (M := M) b₀]
   ext v
   rfl
 
@@ -86,7 +67,7 @@ theorem chartJ_wrapped_centre_eq
       (trivializationAt E (TangentSpace I) b₀).symmL ℝ b₀
         : E →L[ℝ] E) =
     chartTrivializationLinearMap (I := I) (M := M) α b₀ := by
-  rw [chartJinv_self (I := I) (M := M) b₀]
+  rw [tangent_symmL_self_eq_one (I := I) (M := M) b₀]
   ext v
   rfl
 

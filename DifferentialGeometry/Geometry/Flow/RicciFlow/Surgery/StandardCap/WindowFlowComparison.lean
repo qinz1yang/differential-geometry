@@ -262,7 +262,7 @@ theorem exists_uniform_standard_cap_comparison_of_curvature_bound
     exact (heq ▸ hpoint).le
   exact (not_le_of_gt (half_lt_self hε)) (hbad.trans hbound)
 
-private theorem exists_standard_cap_comparison_on_closed_interval_at_fixed_time
+theorem exists_standard_cap_comparison_on_closed_interval_at_fixed_time
     (T K r ε : ℝ) (hT : 0 < T) (hT1 : T < 1) (hε : 0 < ε) (p : ℕ) :
     ∃ R : ℝ, 0 < R ∧ r < R ∧ ∃ m₀ : ℕ, ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
@@ -300,7 +300,7 @@ private theorem exists_standard_cap_comparison_on_closed_interval_at_fixed_time
     (Icc_subset_lifetimeInterval_iff Q.val.lifetime Q.val.lifetime_pos T hT.le).mpr hQlife
   let gQ := fun t => (Q.val.metric t).restrictOpen (standardCapWindow D)
   let gRef := metric.restrictOpen (standardCapWindow D)
-  have hQgram := chartGram_contMDiffOn_of_cartesian Q.val.metric (Icc 0 T)
+  have hQgram := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric Q.val.metric (Icc 0 T)
     (Q.val.smooth.mono (prod_mono hQslab Subset.rfl))
   have hQjoint := metricCLMSection_jointContMDiffOn_of_chartGram_on Q.val.metric (Icc 0 T) hQgram
   have hQrestricted := chartGramMatrix_joint_contMDiffOn_of_pullback
@@ -747,37 +747,5 @@ theorem exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature
         exact comparison_bound_from_two_triangles htri1 htri2 h1 h2 h3'
           (by linarith only [hprod])
       exact (not_le_of_gt (half_lt_self hε)) (hbad.trans hb)
-
-theorem exists_uniform_standard_cap_comparison_on_closed_interval_of_curvature_bound
-    (T K r ε : ℝ) (hT : 0 < T) (hT1 : T < 1) (hε : 0 < ε) (p : ℕ) :
-    ∃ R : ℝ, 0 < R ∧ r < R ∧ ∃ m₀ : ℕ, ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-        [IsManifold I ∞ M] [T2Space M]
-        {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
-        {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A}
-        {D : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : CanonicalStaticInsertionWitness d A hA D m ζ),
-      R ≤ D → m₀ ≤ m → ζ ≤ ε₀ →
-      ∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-          (RealTimeInterval.closed 0 T hT.le),
-        IsSolutionOn S → S.base.metric 0 = w.windowMetric →
-        (∀ (y : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
-          ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-            (fun z : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric z.1) y z.2 i j)
-            (Icc 0 T ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet)) →
-        (∀ t ∈ Icc 0 T, ∀ y : standardCapWindow D,
-          nablaKRm04NormSqIntrinsic S 0 t y ≤ K) →
-        ∃ Q : StandardSolution, ENNReal.ofReal T < Q.val.lifetime ∧
-          ∀ t ∈ Icc 0 T,
-            metricDerivNormSupOn {y : standardCapWindow D | ‖y.val‖ ≤ r} p
-              (S.base.metric t) ((Q.val.metric t).restrictOpen (standardCapWindow D))
-              (metric.restrictOpen (standardCapWindow D)) < ε := by
-  obtain ⟨R, hR, hrR, m₀, ε₀, hε₀, hcompare⟩ :=
-    exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature_bound
-      (I := I) T K r ε hT hT1 hε p
-  refine ⟨R, hR, hrR, m₀, ε₀, hε₀, ?_⟩
-  intro M _ _ _ _ g x₀ δ k d A hA D m ζ w hRD hm hζ S hS hzero hgram hcurv
-  exact hcompare w hRD hm hζ T hT le_rfl S hS hzero hgram hcurv
 
 end DifferentialGeometry.RicciFlow.StandardCap

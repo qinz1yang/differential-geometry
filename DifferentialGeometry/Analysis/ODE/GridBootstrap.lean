@@ -15,7 +15,7 @@ open scoped NNReal Topology
 
 namespace DifferentialGeometry.Analysis.ODE
 
-private theorem exists_grid_le {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ : v ≤ σ) :
+theorem exists_grid_le {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ : v ≤ σ) :
     ∃ j : ℕ, v ≤ σ - j * β / R ∧ σ - j * β / R - v ≤ β / R := by
   have h0 : 0 ≤ (σ - v) * R / β := div_nonneg (mul_nonneg (by linarith) hR.le) hβ.le
   refine ⟨⌊(σ - v) * R / β⌋₊, ?_, ?_⟩
@@ -172,7 +172,6 @@ theorem lipschitzOnWith_inv_max_of_quadratic_derivWithin_bound
     exact hordered hu hv huv
   · rw [abs_of_nonneg (sub_nonneg.mpr hvu)]
     exact hordered hv hu hvu
-
 
 theorem le_of_quadratic_derivWithin_bound
     {f f' : ℝ → ℝ} {a b q A B t : ℝ} {C : ℝ≥0}

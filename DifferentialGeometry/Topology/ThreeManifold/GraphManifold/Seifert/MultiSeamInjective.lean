@@ -112,10 +112,6 @@ theorem surjective_liftTo (X S : Set M) (h : S ⊆ X) (f : C(Torus, M)) (hf : �
     Function.Surjective (FundamentalGroup.map (liftTo X S h f hf) t) :=
   surjective_map_of_homeomorph (preimageValHomeo X S h).symm _ _ (fun _ => rfl) t hs
 
-theorem pathConnectedSpace_preimage {X S : Set M} (hS : IsPathConnected S) (h : S ⊆ X) :
-    PathConnectedSpace (Subtype.val ⁻¹' S : Set X) :=
-  isPathConnected_iff_pathConnectedSpace.mp (hS.preimage_coe h)
-
 theorem InjInto.union_of_amalgam {A V : Set M} (hA : IsOpen A) (hV : IsOpen V)
     (hApc : IsPathConnected A) (hVpc : IsPathConnected V) (hAVpc : IsPathConnected (A ∩ V))
     (f : C(Torus, M)) (hf : ∀ t, f t ∈ A ∩ V) (t₀ : Torus)
@@ -129,31 +125,6 @@ theorem bijective_liftTo (X S : Set M) (h : S ⊆ X) (f : C(Torus, M)) (hf : ∀
     (t : Torus) (hb : Function.Bijective (FundamentalGroup.map (toSubset f S hf) t)) :
     Function.Bijective (FundamentalGroup.map (liftTo X S h f hf) t) :=
   ⟨(injective_liftTo_iff X S h f hf t).mpr hb.1, surjective_liftTo X S h f hf t hb.2⟩
-
-theorem not_joined_of_separated {Y : Type*} [TopologicalSpace Y] (π : C(Y, M)) {N₀ N₁ : Set M}
-    (hN₀ : IsOpen N₀) (hN₁ : IsOpen N₁) (hdisj : Disjoint N₀ N₁) (hcov : ∀ y, π y ∈ N₀ ∪ N₁)
-    {y₀ y₁ : Y} (h₀ : π y₀ ∈ N₀) (h₁ : π y₁ ∈ N₁) : ¬ Joined y₀ y₁ := by
-  rintro ⟨γ⟩
-  have hp : Continuous (π ∘ γ) := π.continuous.comp γ.continuous
-  have hcl : IsClopen ((π ∘ γ) ⁻¹' N₀) := by
-    refine ⟨?_, hN₀.preimage hp⟩
-    have he : (π ∘ γ) ⁻¹' N₀ = ((π ∘ γ) ⁻¹' N₁)ᶜ := by
-      ext s
-      rcases hcov (γ s) with h | h
-      · exact ⟨fun _ h' => hdisj.le_bot ⟨h, h'⟩, fun _ => h⟩
-      · exact ⟨fun h' => (hdisj.le_bot ⟨h', h⟩).elim, fun h' => (h' h).elim⟩
-    rw [he]
-    exact (hN₁.preimage hp).isClosed_compl
-  have h0 : (0 : unitInterval) ∈ (π ∘ γ) ⁻¹' N₀ := by
-    change π (γ 0) ∈ N₀
-    rw [Path.source]
-    exact h₀
-  have huniv := hcl.eq_univ ⟨0, h0⟩
-  have h1 : (1 : unitInterval) ∈ (π ∘ γ) ⁻¹' N₀ := huniv ▸ Set.mem_univ _
-  have h1' : π (γ 1) ∈ N₁ := by
-    rw [Path.target]
-    exact h₁
-  exact hdisj.le_bot ⟨h1, h1'⟩
 
 theorem InjInto.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOpen V)
     (hApc : IsPathConnected A) (hVpc : IsPathConnected V) (hN : A ∩ V = N₀ ∪ N₁)
@@ -756,7 +727,7 @@ theorem injective_sideLevel (s : G.Side)
     Function.Injective (FundamentalGroup.map (G.sideLevel s c hc) t) := by
   have h1 := injective_fundamentalGroup_map_of_homotopy (G.pieceLevelHomotopy s c hc) t
     (G.injective_pieceLevel_zero s hports t)
-  have h2 := injective_subsetToAmbient_of_isClopen
+  have h2 := DifferentialGeometry.Topology.ThreeManifold.Seifert.injective_subsetToAmbient_of_isClopen
     ((G.components.piece (G.sidePiece s) : Set G.cutCarrier.Carrier))
     ⟨G.components.closed _, (G.components.piece _).isOpen⟩ (G.pieceLevel s c hc t)
   have hc' := h2.comp h1

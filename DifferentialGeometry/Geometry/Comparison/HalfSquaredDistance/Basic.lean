@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.CenterOfMass.Basic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -153,7 +154,7 @@ theorem exists_central_geodesic
   have hLne : L ≠ 0 := ne_of_gt hLpos
   set u : TangentSpace I q := L⁻¹ • v₀ with hu
   have hu_unit : g.inner q u u = 1 := by
-    rw [hu, gInner_smul_self (I := I) g q L⁻¹ v₀, ← hLsq, inv_pow]
+    rw [hu, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g q L⁻¹ v₀, ← hLsq, inv_pow]
     exact inv_mul_cancel₀ (pow_ne_zero 2 hLne)
   have hLu : (L • u : TangentSpace I q) = v₀ := by
     rw [hu, smul_smul, mul_inv_cancel₀ hLne, one_smul]

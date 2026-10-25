@@ -36,24 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem connLow_self_zero
-    (g : SmoothRiemannianMetric I M) :
-    metricLoweredConnectionDifferenceCoefficient (I := I) g g = 0 := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
-  intro x
-  apply ContinuousMultilinearMap.ext
-  intro m
-  change unitModel (I := I) (M := M) g 3
-      (metricLoweredConnectionDifferenceCoefficient (I := I) g g) x m = 0
-  rw [show m = fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)) by
-    funext i
-    exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).apply_symm_apply (m i)]
-  rw [connectionDifferenceLoweredCc_unitModel_apply]
-  rw [RicciFlow.DeTurck.connectionDifference_self]
-  simp
-
 theorem connSec_h1_uniform
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 0 ≤ Λ)
@@ -226,7 +208,7 @@ theorem insert_h1_uniform
           (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
           (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀ -
             deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gBase) :=
-        (operatorFieldComposition_sub_right (I := I) (M := M) g₀ 0 1 2
+        (ccOperatorFieldComp_sub_right (I := I) (M := M) g₀ 0 1 2
           (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
           (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀)
           (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gBase)).symm
@@ -242,7 +224,7 @@ theorem insert_h1_uniform
           (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD⟩ :
             SmoothCcTensorH1 g₀ 0 2))
       hnorm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 0 2
+    rw [h1_norm_sq_jet (I := I) (M := M) g₀ 0 2
       (ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD)] at hsquare
     simpa only [BA, Finset.sum_range_succ, Finset.sum_range_zero, zero_add,

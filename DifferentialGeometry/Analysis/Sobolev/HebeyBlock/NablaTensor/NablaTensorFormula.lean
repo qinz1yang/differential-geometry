@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Inclusion
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
 import DifferentialGeometry.Analysis.Normed.Multilinear.BasisSum
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.UniformChartBounds
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
@@ -38,126 +39,6 @@ theorem nabla_equals_partial_plus_christoffel_on_tensors
         - (∑ l : Fin s,
             chartTensorRSOutputSlotCorrection (I := I) r s g α T X b l) :=
   chartTensorRSCovariantDerivative_def (I := I) r s g α T X b
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma nabla_tensor_toEucl_symm_preimage_target (α : M) :
-    ((toEuclidean (E := E)).symm) ⁻¹' (extChartAt I α).target =
-      chartTargetEuclid (I := I) (M := M) α := by
-  ext y
-  refine ⟨fun hy => ?_, fun hy => ?_⟩
-  · refine ⟨(toEuclidean (E := E)).symm y, hy, ?_⟩
-    exact (toEuclidean (E := E)).apply_symm_apply y
-  · rcases hy with ⟨z, hz_target, hz_eq⟩
-    have h_eq : (toEuclidean (E := E)).symm y = z := by
-      rw [← hz_eq]; exact (toEuclidean (E := E)).symm_apply_apply z
-    rw [Set.mem_preimage, h_eq]; exact hz_target
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma nabla_tensor_raw_pull_contDiffOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-        ∘ (extChartAt I α).symm
-        ∘ (toEuclidean (E := E)).symm)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have h_raw_smoothOn : ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx)
-      ((chartAt H α).source) :=
-    tensorChartComponentRaw_contMDiffOn_chart_source
-      (I := I) (M := M) g r s T α Idx Jdx
-  have h_raw_pull_contDiffOn :
-      ContDiffOn ℝ ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-          ∘ (extChartAt I α).symm)
-        (extChartAt I α).target := by
-    have h_extSymm : ContMDiffOn 𝓘(ℝ, E) I ∞
-        ((extChartAt I α).symm : E → M) (extChartAt I α).target :=
-      contMDiffOn_extChartAt_symm α
-    have h_comp_mdiff : ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, ℝ)) ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-          ∘ (extChartAt I α).symm)
-        (extChartAt I α).target := by
-      refine h_raw_smoothOn.comp h_extSymm ?_
-      intro y hy
-      change (extChartAt I α).symm y ∈ (chartAt H α).source
-      rw [← extChartAt_source (I := I)]
-      exact (extChartAt I α).map_target hy
-    exact h_comp_mdiff.contDiffOn
-  have h_toEucl_symm_smooth :
-      ContDiff ℝ ∞ ((toEuclidean (E := E)).symm) :=
-    ContinuousLinearEquiv.contDiff _
-  have h_maps : Set.MapsTo ((toEuclidean (E := E)).symm)
-      (chartTargetEuclid (I := I) (M := M) α)
-      (extChartAt I α).target := by
-    intro y hy
-    rcases hy with ⟨z, hz_target, hz_eq⟩
-    have h_eq : (toEuclidean (E := E)).symm y = z := by
-      rw [← hz_eq]; exact (toEuclidean (E := E)).symm_apply_apply z
-    rw [h_eq]; exact hz_target
-  exact h_raw_pull_contDiffOn.comp
-    h_toEucl_symm_smooth.contDiffOn h_maps
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma nabla_tensor_iteratedFDeriv_chain_rule
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    (j : ℕ) {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    iteratedFDeriv ℝ j
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-          ∘ (extChartAt I α).symm
-          ∘ (toEuclidean (E := E)).symm) y =
-      (iteratedFDeriv ℝ j
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-            ∘ (extChartAt I α).symm)
-          ((toEuclidean (E := E)).symm y)).compContinuousLinearMap
-        (fun _ : Fin j => ((toEuclidean (E := E)).symm
-          : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] E)) := by
-  classical
-  set f : E → ℝ :=
-    tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-      ∘ (extChartAt I α).symm with hf_def
-  set L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) ≃L[ℝ] E :=
-    (toEuclidean (E := E)).symm with hL_def
-  have hpre : L ⁻¹' (extChartAt I α).target =
-      chartTargetEuclid (I := I) (M := M) α :=
-    nabla_tensor_toEucl_symm_preimage_target α
-  have hLy : L y ∈ (extChartAt I α).target := by
-    rw [← hpre] at hy; exact hy
-  have hOpenT : IsOpen (extChartAt I α).target :=
-    isOpen_extChartAt_target (I := I) α
-  have hOpenCT : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hUniqT : UniqueDiffOn ℝ (extChartAt I α).target :=
-    hOpenT.uniqueDiffOn
-  have h_chain : iteratedFDerivWithin ℝ j (f ∘ L)
-      (L ⁻¹' (extChartAt I α).target) y =
-      ContinuousMultilinearMap.compContinuousLinearMap
-        (iteratedFDerivWithin ℝ j f (extChartAt I α).target (L y))
-        (fun _ : Fin j => (L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] E)) :=
-    ContinuousLinearEquiv.iteratedFDerivWithin_comp_right
-      (g := L) (f := f) hUniqT hLy j
-  have h_swap_left :
-      iteratedFDerivWithin ℝ j (f ∘ L)
-          (L ⁻¹' (extChartAt I α).target) y =
-        iteratedFDeriv ℝ j (f ∘ L) y := by
-    rw [hpre]
-    exact iteratedFDerivWithin_of_isOpen j hOpenCT hy
-  have h_swap_right :
-      iteratedFDerivWithin ℝ j f (extChartAt I α).target (L y) =
-        iteratedFDeriv ℝ j f (L y) :=
-    iteratedFDerivWithin_of_isOpen j hOpenT hLy
-  rw [h_swap_left, h_swap_right] at h_chain
-  exact h_chain
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -201,7 +82,7 @@ private lemma basis_sum_sq_le_opNorm_sq_E
   have hBeq : B =
       A.compContinuousLinearMap (fun _ : Fin j => Lsymm) := by
     rw [hB_def, hA_def, hLsymm_def]
-    exact nabla_tensor_iteratedFDeriv_chain_rule
+    exact iteratedFDeriv_chain_rule
       (I := I) (M := M) g r s T α Idx Jdx j hy
   have hB_norm_le : ‖B‖ ≤ ‖A‖ * (‖Lsymm‖ ^ j) := by
     calc ‖B‖
@@ -253,35 +134,6 @@ private lemma basis_sum_sq_le_opNorm_sq_E
         mul_le_mul_of_nonneg_left hB_sq_le (by positivity)
     _ = ((Module.finrank ℝ E : ℝ) ^ j) *
           (‖Lsymm‖ ^ (2 * j)) * ‖A‖ ^ 2 := by ring
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma nabla_tensor_pouPull_contOn (α : M) :
-    ContinuousOn
-      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        (chartAtlasPOU I M α : M → ℝ)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have hPOU_cont : Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
-    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff).continuous
-  have hSymmCont : ContinuousOn ((extChartAt I α).symm)
-      (extChartAt I α).target :=
-    continuousOn_extChartAt_symm α
-  have h_toEucl_cont : Continuous
-      ((toEuclidean (E := E)).symm : _ → _) :=
-    (toEuclidean (E := E)).symm.continuous
-  have h_inner : ContinuousOn
-      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    refine hSymmCont.comp h_toEucl_cont.continuousOn ?_
-    intro y hy
-    rcases hy with ⟨z, hz_target, hz_eq⟩
-    rw [← hz_eq]
-    change (toEuclidean (E := E)).symm
-        ((toEuclidean (E := E)) z) ∈ (extChartAt I α).target
-    rw [(toEuclidean (E := E)).symm_apply_apply]
-    exact hz_target
-  exact hPOU_cont.comp_continuousOn' h_inner
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -368,10 +220,10 @@ private lemma per_alpha_j_basis_integral_bound
   have h_meas_set : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     h_open.measurableSet
   have h_pou : ContinuousOn ρ (chartTargetEuclid (I := I) (M := M) α) :=
-    nabla_tensor_pouPull_contOn (I := I) (M := M) α
+    pouPull_contOn (I := I) (M := M) α
   have h_cdOn : ContDiffOn ℝ ∞ (f ∘ L)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    nabla_tensor_raw_pull_contDiffOn (I := I) (M := M) g r s T α Idx Jdx
+    tensorChartComponentRawEuclidPull_contDiffOn (I := I) (M := M) g r s T α Idx Jdx
   have h_iter_contOn : ContinuousOn (iteratedFDeriv ℝ j (f ∘ L))
       (chartTargetEuclid (I := I) (M := M) α) := by
     intro y hy
@@ -408,7 +260,7 @@ private lemma per_alpha_j_basis_integral_bound
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem hs_le_pou_uniform
+theorem hs_le_pou_uniform
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ T : SmoothCcTensor g r s,
@@ -561,25 +413,5 @@ private theorem hs_le_pou_uniform
         rw [ENNReal.toReal_mul]
     _ = Real.sqrt D * (tsumPou ^ (1 / 2 : ℝ)).toReal := by
         rw [ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem nabla_tensor_single_step_formula
-    (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ T : SmoothCcTensor g r s,
-        (tensorPouSobolevHsNorm (I := I) (M := M) g k T).toReal ≤
-          C * (tensorPouSobolevNorm (I := I) (M := M) g k T).toReal :=
-  hs_le_pou_uniform (I := I) (M := M) g r s k
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem nabla_tensor_iterated_Hk_formula
-    (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ T : SmoothCcTensor g r s,
-        (tensorPouSobolevHsNorm (I := I) (M := M) g k T).toReal ≤
-          C * (tensorPouSobolevNorm (I := I) (M := M) g k T).toReal :=
-  hs_le_pou_uniform (I := I) (M := M) g r s k
 
 end DifferentialGeometry.Analysis.Sobolev.HebeyBlock

@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorField.Pullback
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Geometry.Metric.Gluing
 
 set_option autoImplicit false
 noncomputable section
@@ -9,51 +10,6 @@ namespace DifferentialGeometry.Geometry.Metric
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
-private theorem family_contMDiffAt_of_inclusion {U V : TopologicalSpace.Opens M}
-    (hUV : U ≤ V) (f : V → ℝ) (x : U)
-    (hf : ContMDiffAt I 𝓘(ℝ) ∞ (fun y : U => f (TopologicalSpace.Opens.inclusion hUV y)) x) :
-    ContMDiffAt I 𝓘(ℝ) ∞ f (TopologicalSpace.Opens.inclusion hUV x) := by
-  classical
-  let F : M → ℝ := fun y => if hy : y ∈ V then f ⟨y, hy⟩ else 0
-  have hFU : (fun y : U => F (y : M)) =
-      (fun y : U => f (TopologicalSpace.Opens.inclusion hUV y)) := by
-    funext y
-    simp only [F, dite_eq_left (hUV y.property)]
-  have hFV : (fun y : V => F (y : M)) = f := by
-    funext y
-    simp only [F, dite_eq_left y.property]
-  have hF : ContMDiffAt I 𝓘(ℝ) ∞ F (x : M) := by
-    apply contMDiffAt_subtype_iff.mp
-    rw [hFU]
-    exact hf
-  rw [← hFV]
-  exact contMDiffAt_subtype_iff.mpr hF
-
-omit [T2Space M] in
-private theorem family_contMDiff_tangent_inclusion {U V : TopologicalSpace.Opens M}
-    (hUV : U ≤ V)
-    (Y : ContMDiffSection I E ∞ (TangentSpace I : V → Type _)) :
-    ContMDiff I I.tangent ∞
-      (fun y : U => (⟨y, Y (TopologicalSpace.Opens.inclusion hUV y)⟩ : TangentBundle I U)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hinv : ∀ y : U,
-      (mfderiv I I (TopologicalSpace.Opens.inclusion hUV : U → V) y).IsInvertible := by
-    intro y
-    rw [mfderiv_opens_incl]
-    exact ContinuousLinearMap.isInvertible_equiv (f := ContinuousLinearEquiv.refl ℝ E)
-  have hpb := Y.contMDiff.mpullback_vectorField
-    (f := TopologicalSpace.Opens.inclusion hUV) (contMDiff_inclusion hUV) hinv
-    (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)
-  have heq : ∀ y : U,
-      VectorField.mpullback I I (TopologicalSpace.Opens.inclusion hUV)
-        (fun z : V => Y z) y = Y (TopologicalSpace.Opens.inclusion hUV y) := by
-    intro y
-    apply (hinv y).inverse_apply_eq.mpr
-    rw [mfderiv_opens_incl]
-    rfl
-  simpa only [heq] using hpb
 
 variable {ι : Type*} (U : ι → Opens M) (g : ∀ i, SmoothRiemannianMetric I (U i))
 
@@ -90,8 +46,8 @@ private theorem familyInner_contMDiff
       (E₃ := fun _ : U i => ℝ) (b := fun x : U i => x) (ψ := (g i).inner)
       (v := fun x => Y (Opens.inclusion (le_iSup U i) x))
       (w := fun x => Z (Opens.inclusion (le_iSup U i) x))
-      (g i).contMDiff (family_contMDiff_tangent_inclusion (le_iSup U i) Y)
-        (family_contMDiff_tangent_inclusion (le_iSup U i) Z)
+      (g i).contMDiff (contMDiff_tangent_inclusion (le_iSup U i) Y)
+        (contMDiff_tangent_inclusion (le_iSup U i) Z)
     intro x
     have hat := htotal x
     rw [contMDiffAt_totalSpace] at hat
@@ -100,7 +56,7 @@ private theorem familyInner_contMDiff
   have hscalar : ContMDiff I 𝓘(ℝ) ∞ (fun x => familyInner U g x (Y x) (Z x)) := by
     intro x
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp x.property
-    exact family_contMDiffAt_of_inclusion (I := I) (U := U i) (V := ⨆ i, U i)
+    exact contMDiffAt_of_inclusion (I := I) (U := U i) (V := ⨆ i, U i)
       (le_iSup U i) _ ⟨x.val, hi⟩ (hlocal i).contMDiffAt
   intro x
   rw [contMDiffAt_section]

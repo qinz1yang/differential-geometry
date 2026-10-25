@@ -24,10 +24,6 @@ theorem eq_vertex_of_coneDisc_eq_zero {v w : ℂ} (hv : 0 < v.im) (hw : 0 < w.im
   · exact sub_eq_zero.1 h
   · exact absurd h (sub_conj_ne_zero hv hw)
 
-theorem im_ofReal_mul_cexp_ofReal_mul_I (r ψ : ℝ) :
-    ((r : ℂ) * exp (ψ * I)).im = r * Real.sin ψ := by
-  rw [Complex.im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
-
 theorem tubeOf_conj (c : ConeFilling) (w : ℂ) (s : ℝ) :
     c.tubeOf.{u} (conj w) (-s) = ConeShape.FoldData.conjMap (c.tubeOf w s) := by
   refine Prod.ext (ULift.ext ?_) ?_
@@ -128,7 +124,6 @@ theorem totalMap_congr {p p' : ModelCoordinates} (h1 : (logPoint p : ℂ) = logP
     have : Circle.exp (2 * Real.pi * n) = 1 := by
       rw [mul_comm, Circle.exp_int_mul_two_pi]
     rw [this, mul_one]
-
 
 theorem mirrorMap_congr {p p' : ModelCoordinates} (h1 : (logPoint p : ℂ) = logPoint p') (n : ℤ)
     (h2 : p' 2 = p 2 + n) : D.mirrorMap.{u} c p' = D.mirrorMap c p := by

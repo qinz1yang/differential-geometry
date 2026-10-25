@@ -205,15 +205,6 @@ private theorem retainedFold_bijective_mfderiv
       (mfderiv K.model L.model f x)) := hc
   exact hc'.of_comp_left (hηbij (f x)).injective
 
-private theorem retainedOrientation_map_trans {E F H : Type*}
-    [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
-    [AddCommGroup H] [Module ℝ H] (A : E ≃ₗ[ℝ] F) (B : F ≃ₗ[ℝ] H)
-    (o : Orientation ℝ E (Fin 3)) :
-    Orientation.map (Fin 3) (A.trans B) o =
-      Orientation.map (Fin 3) B (Orientation.map (Fin 3) A o) := by
-  induction o using Module.Ray.ind with
-  | h v hv => rfl
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem retainedFold_oriented
     (ι : K.Carrier → G.cutCarrier.Carrier)
@@ -258,12 +249,12 @@ private theorem retainedFold_oriented
   calc
     Orientation.map (Fin 3) B (Orientation.map (Fin 3) D (K.orientation.orientation x)) =
         Orientation.map (Fin 3) (D.trans B) (K.orientation.orientation x) :=
-      (retainedOrientation_map_trans D B (K.orientation.orientation x)).symm
+      (orientation_map_trans D B (K.orientation.orientation x)).symm
     _ = Orientation.map (Fin 3) (A.trans R) (K.orientation.orientation x) :=
       congrArg (fun e => Orientation.map (Fin 3) e (K.orientation.orientation x)) hchain.symm
     _ = Orientation.map (Fin 3) R
         (Orientation.map (Fin 3) A (K.orientation.orientation x)) :=
-      retainedOrientation_map_trans A R (K.orientation.orientation x)
+      orientation_map_trans A R (K.orientation.orientation x)
     _ = Orientation.map (Fin 3) R (G.cutCarrier.orientation.orientation (ι x)) :=
       congrArg (Orientation.map (Fin 3) R) (ho x)
     _ = W.orientation.orientation (η (f x)) :=

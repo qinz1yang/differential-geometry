@@ -8,6 +8,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
 import DifferentialGeometry.Analysis.Calculus.Sign
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 
 set_option autoImplicit false
 noncomputable section
@@ -18,17 +19,6 @@ open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
-
-private theorem side_mfderivWithin_congr
-    {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M]
-    {F U : ℂ → M} {H : Set ℂ} (heq : EqOn F U H) {z : ℂ} (hz : z ∈ H) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
-      (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U H z) := by
-  have h := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
-  ext v
-  simpa only [ContinuousLinearMap.comp_apply] using!
-    congrArg (fun D : ℂ →L[ℝ] E => D v) h
 
 private theorem transition_im_neg_of_opposite_conormals
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -201,10 +191,10 @@ theorem exists_graph_side_reversal_of_trace_conormal_cancellation
     rw [hLw, hw]
   have hWithinOuter : (show ℂ →L[ℝ] E from
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) FOuter H 0) = DOuter :=
-    (side_mfderivWithin_congr heqOuter h0H).trans (mfderivWithin_eq_mfderiv huniq hdOuter)
+    (seam_mfderivWithin_congr heqOuter h0H).trans (mfderivWithin_eq_mfderiv huniq hdOuter)
   have hWithinAlt : (show ℂ →L[ℝ] E from
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) FAlt H 0) = DAlt :=
-    (side_mfderivWithin_congr heqAlt h0H).trans (mfderivWithin_eq_mfderiv huniq hdAlt)
+    (seam_mfderivWithin_congr heqAlt h0H).trans (mfderivWithin_eq_mfderiv huniq hdAlt)
   let νOuter : E := inwardConormalWithin g FOuter H 0
   let νAlt : E := inwardConormalWithin g FAlt H 0
   let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (FOuter 0)

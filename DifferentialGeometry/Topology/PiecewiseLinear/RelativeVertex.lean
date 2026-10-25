@@ -7,22 +7,6 @@ open Set Topology Function
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem mapsTo_of_fixed_complement {X : Type*} [TopologicalSpace X]
-    (f : X ≃ₜ X) {S : Set X} (hf : EqOn f id Sᶜ) : MapsTo f S S := by
-  intro x hx
-  by_contra hnot
-  have heq : f x = x := f.injective (hf hnot)
-  exact hnot (heq.symm ▸ hx)
-
-private theorem image_eq_of_fixed_complement {X : Type*} [TopologicalSpace X]
-    (f : X ≃ₜ X) {S : Set X} (hf : EqOn f id Sᶜ) : f '' S = S := by
-  apply Subset.antisymm (image_subset_iff.mpr (mapsTo_of_fixed_complement f hf))
-  intro y hy
-  refine ⟨f.symm y, ?_, f.apply_symm_apply y⟩
-  by_contra hnot
-  have heq : y = f.symm y := (f.apply_symm_apply y).symm.trans (hf hnot)
-  exact hnot (heq ▸ hy)
-
 private theorem image_mem_iff_of_eqOn {X : Type*} [TopologicalSpace X]
     {f g : X ≃ₜ X} {S A : Set X} {y : X} (hy : y ∈ S)
     (hf : f '' S = S) (hg : g '' S = S) (heq : EqOn f g S) :
@@ -107,7 +91,7 @@ theorem exists_pl_surface_general_position
   have hGimage (w : VertexIndex 𝒦 𝒦') : G w '' CpBd w = Φ w '' A w :=
     image_comp _ _ _
   have hΦV (w : VertexIndex 𝒦 𝒦') : MapsTo (Φ w) (V w) (V w) := by
-    apply mapsTo_of_fixed_complement
+    apply mapsTo_of_eqOn_compl
     intro x hx
     apply hΦfix w
     intro hs
@@ -116,7 +100,7 @@ theorem exists_pl_surface_general_position
     simpa only [← he] using hxe.1.1
   have hΦC (w : VertexIndex 𝒦 𝒦') :
       MapsTo (Φ w) (c w).source (c w).source := by
-    apply mapsTo_of_fixed_complement
+    apply mapsTo_of_eqOn_compl
     intro x hx
     apply hΦfix w
     intro hs
@@ -140,7 +124,7 @@ theorem exists_pl_surface_general_position
         rw [← hxy]
         exact hΦV _ (hAV _ ⟨x, hx, rfl⟩)
       · exact hGC _ (image_mono ((hCp _).boundary_subset.trans (hsub _).2.1) hy.1)
-    have hφΩ : φ e '' Ω e = Ω e := image_eq_of_fixed_complement _ (hφfix e)
+    have hφΩ : φ e '' Ω e = Ω e := image_eq_of_eqOn_compl _ (hφfix e)
     have ha (z : M₂) (hz : z ∈ Ω e) :
         z ∈ φ e '' A (ends e).1 ↔ z ∈ G (ends e).1 '' CpBd (ends e).1 := by
       rw [hGimage]

@@ -228,9 +228,6 @@ theorem HasDerivAt.neckRadius {a b : ℝ → ℝ} {a' b' t : ℝ} (ha : HasDeriv
   simp only [neckRadius_def]
   exact h.congr_deriv (by ring)
 
-theorem abs_deriv_smoothAbs_le (w x : ℝ) : |deriv (Real.smoothAbs w) x| ≤ 1 :=
-  Real.smoothAbs.abs_deriv_le_one w x
-
 theorem deriv_smoothAbs_lt_one {w x : ℝ} (hw : 0 < w) (hx : x < w) :
     deriv (Real.smoothAbs w) x < 1 := by
   rw [Real.smoothAbs.deriv]
@@ -549,7 +546,7 @@ theorem hasDerivAt_neckRadius_capCos {s c : ℝ} (hs : 0 < s) (hs' : s < 2) (hc 
   have h := HasDerivAt.neckRadius (ε := ε) (hasDerivAt_id s) hbder
   refine ⟨_, ?_, h⟩
   simp only [id]
-  have hσ := abs_le.mp (abs_deriv_smoothAbs_le (ε / 4) (s - (1 + (c / capCos s - 1))))
+  have hσ := abs_le.mp (Real.smoothAbs.abs_deriv_le_one (ε / 4) (s - (1 + (c / capCos s - 1))))
   rcases lt_or_eq_of_le hσ.2 with h1 | h1
   · nlinarith [mul_nonneg hb'pos.le (show 0 ≤ 1 + deriv (Real.smoothAbs (ε / 4))
       (s - (1 + (c / capCos s - 1))) by linarith)]
@@ -652,11 +649,11 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
     exact ballRadius_eq hε hε' hy.le h
   refine ⟨_, ?_, hmain.congr_of_eventuallyEq hev⟩
   have hbc0 : 0 ≤ bc := by
-    have := (abs_le.mp (abs_deriv_smoothAbs_le ballCutWidth (R - ballCutCentre))).1
+    have := (abs_le.mp (Real.smoothAbs.abs_deriv_le_one ballCutWidth (R - ballCutCentre))).1
     rw [hbc]
     linarith
   have hbc1 : bc ≤ 1 := by
-    have := (abs_le.mp (abs_deriv_smoothAbs_le ballCutWidth (R - ballCutCentre))).2
+    have := (abs_le.mp (Real.smoothAbs.abs_deriv_le_one ballCutWidth (R - ballCutCentre))).2
     rw [hbc]
     linarith
   have hc₁eq : c₁ = bc * ρ / R := by
@@ -685,7 +682,7 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
     positivity
   set X := deriv (Real.smoothAbs (ε / 4)) (2 * ρ / ballDen (ρ ^ 2) h -
     (1 + (ballCutSq (ρ ^ 2 + h ^ 2) - 1))) with hX
-  have hXb := abs_le.mp (abs_deriv_smoothAbs_le (ε / 4) (2 * ρ / ballDen (ρ ^ 2) h -
+  have hXb := abs_le.mp (Real.smoothAbs.abs_deriv_le_one (ε / 4) (2 * ρ / ballDen (ρ ^ 2) h -
     (1 + (ballCutSq (ρ ^ 2 + h ^ 2) - 1))))
   rw [← hX] at hXb
   rcases lt_or_eq_of_le hXb.2 with hX1 | hX1

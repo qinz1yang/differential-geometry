@@ -83,7 +83,6 @@ theorem no_local_collapsing_of_compactSpace {T : ℝ} (hT : 0 < T)
   gcongr
   exact hc₀ _
 
-
 end DifferentialGeometry.PDE.RicciFlow.Perelman
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -94,11 +93,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
-
-theorem no_local_collapsing_of_compactSpace {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn (I := I) S) {ρ : ℝ} (hρ : 0 < ρ) : NoLocalCollapsing S ρ :=
-  DifferentialGeometry.PDE.RicciFlow.Perelman.no_local_collapsing_of_compactSpace hT S hS hρ
 
 end DifferentialGeometry.RicciFlow.Perelman
 
@@ -117,7 +111,7 @@ theorem noLocalCollapsing_incomingSlab (P : OrientedThreeStage.{u}) {a s : ℝ}
     · rw [RealTimeInterval.timeShift_closedOpen_regular]
       exact Subset.rfl
     · exact isSolutionOn_timeShift G.equation a
-  obtain ⟨κ, hκ, -, hK⟩ := Perelman.no_local_collapsing_of_compactSpace _ S' hS' hρ
+  obtain ⟨κ, hκ, -, hK⟩ := PDE.RicciFlow.Perelman.no_local_collapsing_of_compactSpace _ S' hS' hρ
   refine ⟨κ, hκ, hρ, fun τ B hBρ hB => ?_⟩
   have hτ : (τ : ℝ) ∈ Ico a s := τ.2
   let τ' : D'.FlowTime := ⟨τ - a, show (τ : ℝ) - a ∈ Ico 0 (s - a) from

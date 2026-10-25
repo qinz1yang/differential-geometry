@@ -29,12 +29,6 @@ section PointwiseGradientBoundPouWeighted
 
 variable [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
 
-private lemma sq_add_le_two_mul_sq_add_sq_pou (a b : ℝ) :
-    (a + b) ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2 := by
-  have h : (a + b) ^ 2 + (a - b) ^ 2 = 2 * a ^ 2 + 2 * b ^ 2 := by ring
-  have hsq : 0 ≤ (a - b) ^ 2 := sq_nonneg _
-  linarith
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem g_inner_gradFun_le_pou_weighted_atoms_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
@@ -189,7 +183,7 @@ theorem g_inner_gradFun_le_pou_weighted_atoms_on_pouTsupport
                 g r s S α Idx Jdx)) z) ^ 2) := by
     intro k
     rw [h_leibniz k]
-    have h_tri := sq_add_le_two_mul_sq_add_sq_pou
+    have h_tri := sq_add_le_two_mul_sq_add_sq_local
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) z *
           raw_z)

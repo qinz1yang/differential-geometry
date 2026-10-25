@@ -21,6 +21,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.Ric
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
+import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
 
 set_option autoImplicit false
 
@@ -191,36 +192,6 @@ theorem exists_coarse_edge_reference_parameters_uniform {β ε R : ℝ}
     exact (exists_planeComparison_of_infDist hΔ1 hβ hβsmall hβΔ hτbound hτβ
       hQp hdist hheight hcover hpA hborder hbordercover hx hxA hxA' hq hq').1
 
-private theorem uniformReference_pair_norm {v : EuclideanSpace ℝ (Fin 2)} {a : ℝ}
-    (ha : 0 ≤ a) (hv : ∀ j, |v j| ≤ a) : ‖v‖ ≤ 2 * a := by
-  have hsq : ‖v‖ ^ 2 = v 0 ^ 2 + v 1 ^ 2 := by
-    simp [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two, Real.norm_eq_abs]
-  have h0 := (sq_le_sq₀ (abs_nonneg (v 0)) ha).mpr (hv 0)
-  have h1 := (sq_le_sq₀ (abs_nonneg (v 1)) ha).mpr (hv 1)
-  rw [sq_abs] at h0 h1
-  nlinarith [norm_nonneg v]
-
-private theorem uniformReference_plane_scale {X : Type*} [MetricSpace X]
-    (Q : X → WithLp 2 (ℝ × ℝ)) (p x y : X) (Δ q : ℝ) :
-    planeReferenceIsometry (planeComparisonMap Q p x Δ q y) =
-      q⁻¹ • planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y) := by
-  by_cases hy : y ∈ ball p (200 * Δ)
-  · rw [planeComparisonMap_of_mem hy, planeComparisonMap_of_mem hy,
-      inv_one, one_smul, map_smul]
-  · rw [planeComparisonMap_of_not_mem hy, planeComparisonMap_of_not_mem hy,
-      map_zero, smul_zero]
-
-private theorem uniformReference_scaled_derivative
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {F : M → EuclideanSpace ℝ (Fin 2)} {x : M}
-    (hF : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) F x) (c : ℝ) :
-    mvfderiv (I := I) (c • F) x = c • mvfderiv (I := I) F x := by
-  have hh := mvfderiv_smul (a := fun _z : M => c) mdifferentiableAt_const hF
-  rw [mvfderiv_const, ContinuousLinearMap.zero_smulRight, add_zero] at hh
-  exact hh
-
 theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
     (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) (hι : 0 < ι) :
@@ -324,12 +295,12 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
     (hf j).contMDiffAt (Metric.isOpen_ball.mem_nhds hy)
   have hD (y : M) (hy : y ∈ ball x 305) :
       q • mvfderiv (I := I) χ y = mvfderiv (I := I) F y := by
-    rw [uniformReference_scaled_derivative ((hFAt y hy).mdifferentiableAt (by simp)),
+    rw [reference_scaled_derivative ((hFAt y hy).mdifferentiableAt (by simp)),
       smul_smul, mul_inv_cancel₀ hqpos.ne', one_smul]
   have hGram (y : M) (hy : y ∈ ball x 305) :
       ‖(mvfderiv (I := I) F y).comp (mvfderiv (I := I) F y).adjoint -
         ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))‖ < γ / 4 := by
-    apply lt_of_le_of_lt (rankTwo_gram_operator_bound _
+    apply lt_of_le_of_lt (InnerProductSpace.rank_two_gram_operator_bound _
       (fun j => gradFun g (f j) y) hc ?_ ?_) hcγ
     · intro v i
       rw [edgeReferenceCoordinates_derivative (hfAt y hy)]
@@ -361,10 +332,10 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
       _root_.Metric.ball_subset_ball (by linarith only [hR, hq']) hy
     have he : ‖F y - planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y)‖ ≤
         2 * (ε * dist y x + ε ^ 2 / 40) := by
-      apply uniformReference_pair_norm (by positivity)
+      apply rankTwo_norm_le (by positivity)
       intro j
       simpa only [F, edgeReferenceCoordinates, PiLp.sub_apply] using (hvalue j y hRy).le
-    rw [uniformReference_plane_scale]
+    rw [reference_plane_scale]
     change ‖q⁻¹ • F y - q⁻¹ • planeReferenceIsometry
       (planeComparisonMap Q p x Δ 1 y)‖ < _
     rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hqpos)]
@@ -415,7 +386,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
     have hy305 := _root_.Metric.ball_subset_ball h300.le hy
     have hgradχ : q • gradFun g (fun z => χ z j) y = gradFun g (f j) y := by
       change q • gradFun g (q⁻¹ • f j) y = _
-      rw [DifferentialGeometry.Geometry.Connection.gradFun_const_smul g q⁻¹
+      rw [DifferentialGeometry.Geometry.Operator.gradFun_const_smul g q⁻¹
         ((hfAt y hy305 j).mdifferentiableAt (by simp)), smul_smul,
         mul_inv_cancel₀ hqpos.ne', one_smul]
     rw [hgradχ]
@@ -462,13 +433,13 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
         (dist y z)⁻¹ •
           (planeReferenceIsometry (planeComparisonMap Q p x Δ 1 z) -
             planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y)) := by
-      rw [uniformReference_plane_scale Q p x z Δ q, uniformReference_plane_scale Q p x y Δ q,
+      rw [reference_plane_scale Q p x z Δ q, reference_plane_scale Q p x y Δ q,
         ← smul_sub, smul_smul]
       congr 1
       field_simp
     rw [hder, htarget]
     apply lt_of_le_of_lt
-      (uniformReference_pair_norm (a := ε + ε ^ 2 / 40) (by positivity) ?_) (by nlinarith only [hε, hε1, hεγ, hγ])
+      (rankTwo_norm_le (a := ε + ε ^ 2 / 40) (by positivity) ?_) (by nlinarith only [hε, hε1, hεγ, hγ])
     intro j
     have ht := htest j y hy305 z hzR (by linarith only [hyz, hq] : 1 / 2 < dist y z) W hW hWz
     change |mvfderiv (I := I) (edgeReferenceCoordinates f) y W j -

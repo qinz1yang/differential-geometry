@@ -73,7 +73,7 @@ theorem exists_covariantJetNormSq_two_operatorFieldComposition_le
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iteratedCovGrad_covGrad_norm_sq
+theorem iteratedCovGrad_covGrad_norm_sq
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖iteratedCovGrad (I := I) g r (s + 1) i
@@ -85,7 +85,7 @@ private theorem iteratedCovGrad_covGrad_norm_sq
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   refine MeasureTheory.integral_congr_ae
     (Filter.Eventually.of_forall fun x => ?_)
-  exact riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs
+  exact riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db
     (I := I) (M := M) g r s i S x
 
 omit [CompactSpace M] in

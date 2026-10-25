@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseLipschitzBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.LowerScaleCoefficientBounds
 
 set_option autoImplicit false
 
@@ -27,10 +28,8 @@ open DifferentialGeometry.Analysis.Sobolev
    norm_le_of_pointwise_fiberNormSq_bound_rs riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq
    rsDomDomCongrSection
    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
-open DifferentialGeometry.Analysis.Spectral
-  (ccOperatorFieldComp operatorFieldComposition_sub_left operatorFieldComposition_sub_right ccOperatorFieldComp ccTensorToHs
-   ccTensorToHs_smul inverseMetricDifferenceSlotCoefficient iteratedCovGrad_add pureTrace pureTrace_split
-   riemannianFiberNormSq_iteratedCovGrad_slotExtend_le slotExtend slotExtendIter)
+open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp operatorFieldComposition_sub_left ccOperatorFieldComp_sub_right ccOperatorFieldComp ccTensorToHs ccTensorToHs_smul inverseMetricDifferenceSlotCoefficient iteratedCovGrad_add pureTrace pureTrace_split riemannianFiberNormSq_iteratedCovGrad_slotExtend_le slotExtend slotExtendIter)
+
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
   (slotInsertEndoCc_succ_eq_reindex_slotExtend)
 open DifferentialGeometry.Geometry.Connection
@@ -46,19 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem endoSlotZero_sub_traceLip
-    (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) g s (A - B) =
-      endoSlotZeroCcTensor (I := I) (M := M) g s A -
-        endoSlotZeroCcTensor (I := I) (M := M) g s B := by
-  change slotInsertEndoCc (I := I) (M := M) g s (A - B) =
-    slotInsertEndoCc (I := I) (M := M) g s A -
-      slotInsertEndoCc (I := I) (M := M) g s B
-  exact slotInsertEndoCc_sub (I := I) (M := M) g s A B
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -381,7 +367,7 @@ theorem trace24_h2_lip_uniform
         inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
     dsimp only [dEndo]
-    rw [endoSlotZero_sub_traceLip,
+    rw [endoSlotZero_sub_h2,
       ← inverseMetricDifferenceSlotCoefficient_eq_endoSlotZero (I := I) (M := M) g gT,
       ← inverseMetricDifferenceSlotCoefficient_eq_endoSlotZero (I := I) (M := M) g gU]
   have hinvJet : (∑ j ∈ Finset.range 3,
@@ -407,10 +393,10 @@ theorem trace24_h2_lip_uniform
     rw [pureTrace_split (I := I) (M := M) g gT 2,
       pureTrace_split (I := I) (M := M) g gU 2,
       add_sub_add_right_eq_sub,
-      ← operatorFieldComposition_sub_right]
+      ← Analysis.Spectral.ccOperatorFieldComp_sub_right]
     congr 1
     dsimp only [D₂, dEndo]
-    exact (endoSlotZero_sub_traceLip (I := I) (M := M) g 3 _ _).symm
+    exact (endoSlotZero_sub_h2 (I := I) (M := M) g 3 _ _).symm
   have htrace₄ :
       pureTrace (I := I) (M := M) g gT 4 -
           pureTrace (I := I) (M := M) g gU 4 =
@@ -418,10 +404,10 @@ theorem trace24_h2_lip_uniform
     rw [pureTrace_split (I := I) (M := M) g gT 4,
       pureTrace_split (I := I) (M := M) g gU 4,
       add_sub_add_right_eq_sub,
-      ← operatorFieldComposition_sub_right]
+      ← Analysis.Spectral.ccOperatorFieldComp_sub_right]
     congr 1
     dsimp only [D₄, dEndo]
-    exact (endoSlotZero_sub_traceLip (I := I) (M := M) g 5 _ _).symm
+    exact (endoSlotZero_sub_h2 (I := I) (M := M) g 5 _ _).symm
   have hout₂ : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 4 2 j
         (pureTrace (I := I) (M := M) g gT 2 -
@@ -544,9 +530,9 @@ private theorem pairSplit (g gT gU : SmoothRiemannianMetric I M) :
           (pureTrace (I := I) (M := M) g gU 2)
           (pureTrace (I := I) (M := M) g gT 4 -
             pureTrace (I := I) (M := M) g gU 4) := by
-  rw [RicciDeTurckLowOrder.pairTrace_eq (I := I) (M := M) g gT,
-    RicciDeTurckLowOrder.pairTrace_eq (I := I) (M := M) g gU,
-    operatorFieldComposition_sub_left, operatorFieldComposition_sub_right]
+  rw [IntrinsicSpectral.lcvPair_eq (I := I) (M := M) g gT,
+    IntrinsicSpectral.lcvPair_eq (I := I) (M := M) g gU,
+    operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
   abel
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -828,7 +814,7 @@ theorem pair_trace_sobolev_two_uniform_bound
     rw [hB₄sq]
     dsimp only [A₄, vol]
     exact hraw₄
-  rw [RicciDeTurckLowOrder.pairTrace_eq (I := I) (M := M) g gT]
+  rw [IntrinsicSpectral.lcvPair_eq (I := I) (M := M) g gT]
   dsimp only [B]
   exact happ g hEq hjet1 hjet2 _ _ B₂ B₄ hB₂ hB₄ hT₂ hT₄
 
@@ -864,7 +850,7 @@ private theorem monoSplit (g gT gU : SmoothRiemannianMetric I M)
         rsDomDomCongrSection (I := I) (M := M) g 4 6
           (RicciDeTurckLowOrder.monoPerm σ)
           (slotExtendIter (I := I) (M := M) g 0 2 4 R) from rfl,
-    operatorFieldComposition_sub_left, operatorFieldComposition_sub_right]
+    operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
   abel
 
 private theorem twoTerm {K₁ K₂ x y : ℝ}

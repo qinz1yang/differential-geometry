@@ -752,91 +752,6 @@ private lemma eLpNorm_tendsto_zero_of_wkpNorm_m_two_tendsto_zero
     (fun _ => zero_le)
     (fun n => eLpNorm_le_wkpNorm_m_two m (fun y => u n y - F_lim y) Ω)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma volume_restrict_chartTarget_absolutelyContinuous_weighted
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α) ≪
-      (chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have h_chartTarget_meas : MeasurableSet
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-  unfold chartPulledWeightedMeasure
-  rw [MeasureTheory.restrict_withDensity h_chartTarget_meas]
-  refine MeasureTheory.withDensity_absolutelyContinuous' ?_ ?_
-  · exact ENNReal.measurable_ofReal.comp_aemeasurable
-      ((densityOnEuclid_continuousOn (I := I) g α).aemeasurable h_chartTarget_meas)
-  · filter_upwards [MeasureTheory.ae_restrict_mem h_chartTarget_meas] with y hy
-    exact (ENNReal.ofReal_pos.mpr (densityOnEuclid_pos (I := I) g α hy)).ne'
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_subseq_ae_volume_restrict
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {v : ℕ → SmoothScalar g} {F_lim : EuclN → ℝ}
-    (h_tendsto : Tendsto (fun n =>
-      eLpNorm (fun y =>
-          smoothFChartResidual
-            (I := I) (M := M) g α (v n) y - F_lim y) 2
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)))
-      atTop (𝓝 0)) :
-    ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)),
-        Tendsto (fun n =>
-          smoothFChartResidual
-            (I := I) (M := M) g α (v (σ n)) y) atTop
-          (𝓝 (F_lim y)) := by
-  classical
-  have h_tim : TendstoInMeasure
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α))
-      (fun n =>
-        smoothFChartResidual
-          (I := I) (M := M) g α (v n))
-      atTop F_lim :=
-    MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm
-      (μ := (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α))
-      (p := 2) (by norm_num : (2 : ℝ≥0∞) ≠ 0)
-      h_tendsto
-  exact h_tim.exists_seq_tendsto_ae
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_subseq_ae_weighted_restrict
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {v : ℕ → SmoothScalar g} {F : EuclN → ℝ}
-    (h_tendsto : Tendsto (fun n =>
-      eLpNorm (fun y =>
-          smoothFChartResidual
-            (I := I) (M := M) g α (v n) y - F y) 2
-        ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)))
-      atTop (𝓝 0)) :
-    ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)),
-        Tendsto (fun n =>
-          smoothFChartResidual
-            (I := I) (M := M) g α (v (σ n)) y) atTop
-          (𝓝 (F y)) := by
-  classical
-  have h_tim : TendstoInMeasure
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α))
-      (fun n =>
-        smoothFChartResidual
-          (I := I) (M := M) g α (v n))
-      atTop F :=
-    MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm
-      (μ := (chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α))
-      (p := 2) (by norm_num : (2 : ℝ≥0∞) ≠ 0)
-      h_tendsto
-  exact h_tim.exists_seq_tendsto_ae
-
 theorem smoothApproxSeqWkpM_smoothFChartResidual_limit_eq_fChartResidual_wkpM
     (g : SmoothRiemannianMetric I M) (α : M) (m : ℕ)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -922,7 +837,7 @@ theorem smoothApproxSeqWkpM_smoothFChartResidual_limit_eq_fChartResidual_wkpM
       (chartTargetEuclid (I := I) (M := M) α))
     (ν := (chartPulledWeightedMeasure (I := I) g α).restrict
       (chartTargetEuclid (I := I) (M := M) α))
-    (volume_restrict_chartTarget_absolutelyContinuous_weighted
+    (vol_abs_chartPulledWeighted_on_chartTarget
       (I := I) (M := M) g α)
     h_tim_weighted h_tim_volume).symm
 
@@ -1158,7 +1073,7 @@ lemma base_f_chart_ae_eq_piecePreimage_add_residual
         DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl.fChartResidual
           (I := I) (M := M) g α u_h y) := by
   classical
-  exact (volume_restrict_chartTarget_absolutelyContinuous_weighted
+  exact (vol_abs_chartPulledWeighted_on_chartTarget
     (I := I) (M := M) g α).ae_le
     (base_f_chart_ae_eq_piecePreimage_add_residual_weighted
       (I := I) (M := M) g α hu_h_lapdom)

@@ -1,4 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.Bounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.EnergyBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartialLpLimitBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.CompactResolventSobolevBounds
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
@@ -38,61 +41,11 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [CompleteSpace E] in
-private lemma vec_norm_eq_one
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    ‖tensorResolventEigenbasisVec (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i‖ = 1 :=
-  (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
-    (g := g) (r := r) (s := s)
-    (tensorResolventL2_isCompactOperator (I := I) (M := M)
-      g r s)).norm_eq_one i
-
-omit [CompleteSpace E] in
-private lemma eigenvalue_pos
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val :=
-  (tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M)
-        g r s) i)
-    (by
-      intro h_zero
-      have h_norm := vec_norm_eq_one (I := I) (M := M) g r s i
-      rw [h_zero, norm_zero] at h_norm
-      exact one_ne_zero h_norm.symm)).1
-
-omit [CompleteSpace E] in
-private lemma eigenvalue_le_one
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    i.fst.val ≤ 1 :=
-  (tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M)
-        g r s) i)
-    (by
-      intro h_zero
-      have h_norm := vec_norm_eq_one (I := I) (M := M) g r s i
-      rw [h_zero, norm_zero] at h_norm
-      exact one_ne_zero h_norm.symm)).2
-
-private lemma sum_le_ofReal_card_mul {ι : Type*}
-    (t : Finset ι) (f : ι → ℝ≥0∞) (C : ℝ) (R : ℝ≥0∞)
-    (hC : 0 ≤ C) (hf : ∀ j ∈ t, f j ≤ ENNReal.ofReal C * R) :
-    (∑ j ∈ t, f j) ≤ ENNReal.ofReal ((t.card : ℝ) * C) * R := by
-  have h := sum_le_of_le_ofReal_mul t f (fun _ => C) R (fun _ _ => hC) hf
-  rw [Finset.sum_const, nsmul_eq_mul] at h
-  exact h
-
-private lemma sum_univ_le_ofReal_card_mul {ι : Type*} [Fintype ι]
+lemma sum_univ_le_ofReal_card_mul {ι : Type*} [Fintype ι]
     (f : ι → ℝ≥0∞) (C : ℝ) (R : ℝ≥0∞)
     (hC : 0 ≤ C) (hf : ∀ j, f j ≤ ENNReal.ofReal C * R) :
     (∑ j, f j) ≤ ENNReal.ofReal ((Fintype.card ι : ℝ) * C) * R := by
-  have h := sum_le_ofReal_card_mul Finset.univ f C R hC (fun j _ => hf j)
+  have h := energy_sum_const_bound Finset.univ f C R hC (fun j _ => hf j)
   rw [Finset.card_univ] at h
   exact h
 
@@ -271,7 +224,7 @@ lemma rhsZeroAggregate_le_energy_perK
   have hμ_pos : 0 < i.fst.val :=
     eigenvalue_pos (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 :=
-    eigenvalue_le_one (I := I) (M := M) g r s i
+    eigenval_le_one_local (I := I) (M := M) g r s i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have hμ_inv_ge_one : (1 : ℝ) ≤ (i.fst.val)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hμ_pos]; simpa using hμ_le_one
@@ -376,7 +329,7 @@ lemma rhsZeroAggregate_le_energy_perK
             (Cqtot + ((transportChartCenters (I := I) (M := M) β).card : ℝ) *
               Cqtot) * Rhs_effective := by
     intro β _hβ
-    have h_inner_β' := sum_le_ofReal_card_mul
+    have h_inner_β' := energy_sum_const_bound
       (transportChartCenters (I := I) (M := M) β) _ Cqtot Rhs_effective hCqtot_nn
       (fun β' _ => h_high_sum β')
     have h_total := add_le_add (h_high_sum β) h_inner_β'
@@ -422,7 +375,7 @@ lemma rhsZeroAggregate_le_energy_perK
                 EuclN → ℝ) y)
             (chartTargetEuclid (I := I) (M := M) β))
       ≤ ENNReal.ofReal Clow_α * Rhs_effective := by
-    refine sum_le_ofReal_card_mul
+    refine energy_sum_const_bound
       (transportChartCenters (I := I) (M := M) α) _
       ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * lowResolventConstant K)
       Rhs_effective
@@ -781,7 +734,7 @@ theorem diffRHSAggregate_le_energy_perK
   have hμ_pos : 0 < i.fst.val :=
     eigenvalue_pos (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 :=
-    eigenvalue_le_one (I := I) (M := M) g r s i
+    eigenval_le_one_local (I := I) (M := M) g r s i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have hμ_inv_ge_one : (1 : ℝ) ≤ (i.fst.val)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hμ_pos]; simpa using hμ_le_one

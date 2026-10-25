@@ -175,7 +175,7 @@ theorem selectedLocal_quotient_oriented :
     exact (congrArg (fun L => L v) hc).symm.trans (hM v).symm
   refine ⟨D, fun v => rfl, ?_⟩
   apply (Orientation.map (Fin 3) N).injective
-  have h1 := orientation_map_trans_fin_three D N ((T.subCarrier S).orientation.orientation x)
+  have h1 := DifferentialGeometry.Topology.orientation_map_trans D N ((T.subCarrier S).orientation.orientation x)
   exact h1.symm.trans ((congrArg
     (fun L => Orientation.map (Fin 3) L ((T.subCarrier S).orientation.orientation x))
     hDM).trans (hoM.trans hN.symm))

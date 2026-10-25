@@ -136,26 +136,6 @@ lemma eLpNorm_chosenWeakPartial_iteratedPartial_succ_le
 
 end AtomBounds
 
-omit [CompleteSpace E] in
-lemma iter_memLp_volume_restrict
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
-    (m : ℕ) (l : Fin m → Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK_meas : MeasurableSet K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (eigenvectorChartIteratedPartial (I := I) (M := M)
-        g r s i α P₀ m l) 2
-      ((volume : Measure EuclN).restrict K) := by
-  have h_global := eigenvectorChartIteratedPartial_memLp_volume
-    (I := I) (M := M) g r s i α P₀ m l
-  have h_eq : ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)).restrict K =
-      (volume : Measure EuclN).restrict K := by
-    rw [Measure.restrict_restrict hK_meas]
-    exact congrArg _ (Set.inter_eq_self_of_subset_left hK_in)
-  exact h_eq ▸ h_global.restrict K
-
 end TensorSpectral
 end Parabolic
 end Analysis

@@ -132,7 +132,7 @@ theorem circleAdapted_gram_lower_KA2_BAUGP
   have hfin : riemannianEDist 𝓘(ℝ, E3) x z ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
     exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top gR hnR x z hfin
+  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top gR hnR x z hfin
   have hdlen : (riemannianEDist 𝓘(ℝ, E3) x z).toReal = dist x z := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
   rw [hdlen] at hlen
@@ -142,7 +142,7 @@ theorem circleAdapted_gram_lower_KA2_BAUGP
   have hvv : gR.inner x v v = dist x z ^ 2 := by
     rw [← hlen, Real.sq_sqrt hvpos.le]
   have hw : gR.inner x w w = 1 := by
-    rw [gInner_smul_self, hvv]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]
     field_simp
   have hgeo : intrinsicGeodesic gR hnR x w (dist x z) = z := by
     rw [← intrinsicGeodesic_smul gR hnR x w (dist x z)]

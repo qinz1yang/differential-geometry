@@ -121,15 +121,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem fibreOrientation_map_trans {E F H : Type*}
-    [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
-    [AddCommGroup H] [Module ℝ H] (L : E ≃ₗ[ℝ] F) (R : F ≃ₗ[ℝ] H)
-    (o : Orientation ℝ E (Fin 3)) :
-    Orientation.map (Fin 3) (L.trans R) o =
-      Orientation.map (Fin 3) R (Orientation.map (Fin 3) L o) := by
-  induction o using Module.Ray.ind with
-  | h v hv => rfl
-
 set_option backward.isDefEq.respectTransparency false in
 theorem reversesBoundaryOrientation_of_positiveInclusion
     {C K : CompactCarrier.{u}} (ι : K.Carrier → C.Carrier)
@@ -172,13 +163,13 @@ theorem reversesBoundaryOrientation_of_positiveInclusion
   have hLo : Orientation.map (Fin 3) L'.symm
       (C.orientation.orientation (ι (l p))) =
       Orientation.map (Fin 3) L.symm (K.orientation.orientation (l p)) := by
-    rw [← ho, ← heL, LinearEquiv.trans_symm, fibreOrientation_map_trans]
+    rw [← ho, ← heL, LinearEquiv.trans_symm, orientation_map_trans]
     exact congrArg (Orientation.map (Fin 3) L.symm)
       ((Orientation.map (Fin 3) (D (l p))).symm_apply_apply _)
   have hRo : Orientation.map (Fin 3) R'.symm
       (C.orientation.orientation (ι (r p))) =
       Orientation.map (Fin 3) R.symm (K.orientation.orientation (r p)) := by
-    rw [← ho, ← heR, LinearEquiv.trans_symm, fibreOrientation_map_trans]
+    rw [← ho, ← heR, LinearEquiv.trans_symm, orientation_map_trans]
     exact congrArg (Orientation.map (Fin 3) R.symm)
       ((Orientation.map (Fin 3) (D (r p))).symm_apply_apply _)
   exact ⟨L, R, fun v => rfl, fun v => rfl, hLo.symm.trans (hLR.trans (congrArg Neg.neg hRo))⟩

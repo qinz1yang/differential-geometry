@@ -143,13 +143,13 @@ private theorem connected_of_single_raw_component {K : CompactCarrier.{u}}
     G.reconstruction.surjective.comp Quotient.mk_surjective
   exact hq.connectedSpace (G.reconstruction.continuous.comp G.pairing.quotientMap.continuous)
 
-private theorem onePort_cast_collar {K : CompactCarrier.{u}} {n : ℕ}
+theorem onePort_cast_collar {K : CompactCarrier.{u}} {n : ℕ}
     (Γ : BoundaryTori K n) (hn : n = 1) (i : Fin 1) :
     (hn ▸ Γ : BoundaryTori K 1).collar i = Γ.collar (Fin.cast hn.symm i) := by
   subst n
   rfl
 
-private theorem onePort_cast_image {K : CompactCarrier.{u}} {n : ℕ}
+theorem onePort_cast_image {K : CompactCarrier.{u}} {n : ℕ}
     (Γ : BoundaryTori K n) (hn : n = 1) : (hn ▸ Γ : BoundaryTori K 1).image = Γ.image := by
   subst n
   rfl

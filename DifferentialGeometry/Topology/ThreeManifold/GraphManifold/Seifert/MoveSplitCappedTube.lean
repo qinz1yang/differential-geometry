@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSpl
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 
 set_option autoImplicit false
 
@@ -397,8 +398,8 @@ theorem tubeMap_injOn {q q' : S2 × ℝ} (hh : |q.2| < 3) (hh' : |q'.2| < 3)
     rw [hx, hhh] at e
     have hu := mul_right_cancel e.2
     have hu' : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1) = DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q'.1) := by
-      rw [← zpow_zpow_unit C.he₁ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1)), hu,
-        zpow_zpow_unit C.he₁]
+      rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign C.he₁ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitOf (planeOf q.1)), hu,
+        DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign C.he₁]
     have hn : ‖planeOf q.1‖ = ‖planeOf q'.1‖ := by
       rw [← latRadius_heightOf, ← latRadius_heightOf, hx]
     exact key (planeOf_eq_of_unitOf hu' hn) hx hhh

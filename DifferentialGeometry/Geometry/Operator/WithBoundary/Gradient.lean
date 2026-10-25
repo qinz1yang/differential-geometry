@@ -70,7 +70,7 @@ def gradChartLocalWithin (g : SmoothRiemannianMetric I M)
       DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x
 
 omit [Module.Finite ℝ E] in
-private lemma scalarOnE_mdifferentiableWithinAt
+lemma scalarOnE_mdifferentiableWithinAt
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {y : E} (hy : y ∈ (extChartAt I α).target) :
     MDifferentiableWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ)
@@ -83,16 +83,7 @@ private lemma scalarOnE_mdifferentiableWithinAt
     hcont.differentiableWithinAt (by simp)
   exact hdiff.mdifferentiableWithinAt
 
-omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma extChartAt_mapsTo_target_of_chart_source (α : M) :
-    Set.MapsTo (extChartAt I α : M → E) (chartAt H α).source
-      (extChartAt I α).target := by
-  intro x hx
-  have hx' : x ∈ (extChartAt I α).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
-  exact (extChartAt I α).map_source hx'
-
-private lemma mfderiv_extChartAt_chartBasisVecFiber'
+lemma mfderiv_extChartAt_chartBasisVecFiber'
     (α : M) {x : M} (hx : x ∈ (chartAt H α).source)
     (i : Fin (Module.finrank ℝ E)) :
     mfderiv I 𝓘(ℝ, E) (extChartAt I α) x
@@ -119,20 +110,20 @@ private lemma mfderiv_extChartAt_chartBasisVecFiber'
     ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma mfderivWithin_extChartAt_open (α : M) {x : M}
+lemma mfderivWithin_extChartAt_open (α : M) {x : M}
     (hx : x ∈ (chartAt H α).source) :
     mfderivWithin I 𝓘(ℝ, E) (extChartAt I α : M → E) (chartAt H α).source x =
       mfderiv I 𝓘(ℝ, E) (extChartAt I α : M → E) x :=
   mfderivWithin_of_isOpen (chartAt H α).open_source hx
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma mfderivWithin_chart_source_of_mdiff'
+lemma mfderivWithin_chart_source_of_mdiff'
     (α : M) {x : M} (hx : x ∈ (chartAt H α).source) (f : M → ℝ) :
     mfderivWithin I 𝓘(ℝ, ℝ) f (chartAt H α).source x = mfderiv I 𝓘(ℝ, ℝ) f x :=
   mfderivWithin_of_isOpen (chartAt H α).open_source hx
 
 omit [Module.Finite ℝ E] in
-private lemma mfderiv_factor_through_extChartAt'
+lemma mfderiv_factor_through_extChartAt'
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {x : M} (hx : x ∈ (chartAt H α).source)
     (v : TangentSpace I x) :
@@ -150,13 +141,13 @@ private lemma mfderiv_factor_through_extChartAt'
     mdifferentiableAt_extChartAt (I := I) (x := α) hx
   set y₀ : E := (extChartAt I α) x
   have hy₀_target : y₀ ∈ (extChartAt I α).target :=
-    extChartAt_mapsTo_target_of_chart_source (I := I) α hx
+    extChartAt_mapsTo_target (I := I) α hx
   have hf_mdiffWithin : MDifferentiableWithinAt I 𝓘(ℝ, ℝ) f s x :=
     hf_mdiff_at.mdifferentiableWithinAt
   have hphi_mdiffWithin : MDifferentiableWithinAt I 𝓘(ℝ, E) (extChartAt I α) s x :=
     hphi_mdiff_at.mdifferentiableWithinAt
   have hsubset : s ⊆ (extChartAt I α : M → E) ⁻¹' (extChartAt I α).target :=
-    fun z hz => extChartAt_mapsTo_target_of_chart_source (I := I) α hz
+    fun z hz => extChartAt_mapsTo_target (I := I) α hz
   have hscalar_mdiffWithin :
       MDifferentiableWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (scalarOnE (I := I) α f)
         (extChartAt I α).target y₀ :=
@@ -480,17 +471,9 @@ private lemma gradChartLocalWithin_contMDiffOn_total
   exact hsum
 
 omit [Module.Finite ℝ E] in
-private lemma isOpen_interior_M' : IsOpen (I.interior M) :=
+lemma isOpen_interior_M' : IsOpen (I.interior M) :=
   I.isOpen_interior (M := M) (n := ∞)
     (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
-
-omit [Module.Finite ℝ E] in
-private lemma extChartAt_mem_interior_target_of_interior
-    (α : M) {x : M} (hx_source : x ∈ (chartAt H α).source)
-    (hx_int : x ∈ I.interior M) :
-    extChartAt I α x ∈ interior (extChartAt I α).target :=
-  extChartAt_mem_interior_target_of_isInteriorPoint
-    (I := I) α hx_source hx_int
 
 private lemma gradFun_eq_gradChartLocalWithin_on_chart_inter_interior
     (g : SmoothRiemannianMetric I M) (x₀ : M)
@@ -513,7 +496,7 @@ private lemma gradChartLocalWithin_contMDiffOn_chart_inter_interior
   intro y hy
   refine ⟨?_, ?_⟩
   · rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hy.1
-  · exact extChartAt_mem_interior_target_of_interior (I := I) x₀ hy.1 hy.2
+  · exact extChartAt_mem_interior_target_of_isInteriorPoint (I := I) x₀ hy.1 hy.2
 
 private lemma gradFun_contMDiffOn_chart_inter_interior
     (g : SmoothRiemannianMetric I M) (x₀ : M)

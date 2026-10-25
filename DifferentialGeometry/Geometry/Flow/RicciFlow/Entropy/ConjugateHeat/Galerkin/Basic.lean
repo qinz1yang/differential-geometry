@@ -802,7 +802,7 @@ theorem exists_galerkin_solution_on
   let w0 : EuclideanSpace Real {i // i ∈ F} :=
     WithLp.toLp 2 (fun j : {i // i ∈ F} => u0.coeff j.1)
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound
+    forward_solution_of_lipschitzWith_affine_bound
       (E := EuclideanSpace Real {i // i ∈ F})
       (f := fun t => Field t)
       htau (show (0 : Real) ≤ 0 by rfl) hlip_t hcont_t haff_t w0

@@ -28,12 +28,6 @@ theorem symm_source (Φ : PartialDiffeomorph I J M N n) : Φ.symm.source = Φ.ta
 
 theorem symm_target (Φ : PartialDiffeomorph I J M N n) : Φ.symm.target = Φ.source := rfl
 
-theorem symm_toPartialEquiv_source (Φ : PartialDiffeomorph I J M N n) :
-    Φ.symm.toPartialEquiv.source = Φ.target := rfl
-
-theorem symm_toPartialEquiv_target (Φ : PartialDiffeomorph I J M N n) :
-    Φ.symm.toPartialEquiv.target = Φ.source := rfl
-
 theorem symm_apply_apply (Φ : PartialDiffeomorph I J M N n) {x : M} (hx : x ∈ Φ.source) :
     Φ.symm (Φ x) = x := Φ.toPartialEquiv.left_inv hx
 

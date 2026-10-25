@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SmoothDistortion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedPatch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingTimeScale
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPort
 
 set_option autoImplicit false
 
@@ -14,16 +15,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-
-theorem sqrt_le_one_div_sq_of_pow_four_mul_le_one {r X : ℝ} (hr : 0 < r) (hX : 0 ≤ X)
-    (h : r ^ 4 * X ≤ 1) : Real.sqrt X ≤ 1 / r ^ 2 := by
-  rw [le_div_iff₀ (by positivity)]
-  have hs := Real.sqrt_nonneg X
-  have heq : (Real.sqrt X * r ^ 2) ^ 2 = r ^ 4 * X := by
-    rw [mul_pow, Real.sq_sqrt hX]
-    ring
-  have h1 : (Real.sqrt X * r ^ 2) ^ 2 ≤ 1 := heq ▸ h
-  nlinarith [mul_nonneg hs (sq_nonneg r)]
 
 theorem activeStage_eq_of_time_le (H : ObservedHistory.{u}) (τ s : Icc (0 : ℝ) H.horizon)
     (h1 : H.time (H.activeStage s) ≤ τ) (h2 : (τ : ℝ) ≤ s) :
@@ -135,7 +126,7 @@ theorem seed_rmNorm_le_of_smallParabolic (H : ObservedHistory.{u})
   obtain ⟨x', -, A, hA, hApt⟩ := hcov z hz'
   have hb := hA.1 τ hb'τ h2
   rw [hApt] at hb
-  exact sqrt_le_one_div_sq_of_pow_four_mul_le_one hr (normSq0S_nonneg _ _ _ _) hb
+  exact sqrt_le_inv_sq_of_scale_bound hr (normSq0S_nonneg _ _ _ _) hb
 
 theorem hRm_of_seed_pinching (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)

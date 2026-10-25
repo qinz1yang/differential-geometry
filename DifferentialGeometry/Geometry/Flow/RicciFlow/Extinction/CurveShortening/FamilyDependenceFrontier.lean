@@ -77,7 +77,7 @@ def curveShorteningLoopFamilyExtension
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
-private theorem min_add_window_min {w x d : ℝ} (hw : 0 ≤ w) :
+theorem min_add_window_min {w x d : ℝ} (hw : 0 ≤ w) :
     min d (min d x + w) = min d (x + w) := by
   rcases le_total x d with h | h
   · rw [min_eq_right h]

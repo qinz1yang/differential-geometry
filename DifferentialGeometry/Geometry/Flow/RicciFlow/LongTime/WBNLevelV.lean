@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Sqrt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetsU
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WBNLevelAux
 import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 
 set_option autoImplicit false
 
@@ -77,7 +78,7 @@ theorem wbN (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0
     rw [himg]
     exact isCompact_closedBall H (2 * R - ℓ)
   let V : Set U := {x | (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint (2 * R - ℓ / 2)}
-  have hV : IsOpen V := (isOpen_ball H (2 * R - ℓ / 2)).preimage continuous_subtype_val
+  have hV : IsOpen V := (DifferentialGeometry.RicciFlow.LongTime.isOpen_riemannianBallOf H (2 * R - ℓ / 2)).preimage continuous_subtype_val
   have hKV : Kc ⊆ V := by
     intro x hx
     exact lt_of_le_of_lt hx (ENNReal.ofReal_lt_ofReal_iff
@@ -219,7 +220,7 @@ theorem wbN (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0
   have hgeo := fun (j : ℕ) (hj : j < k) => LongTime.hgeo H U hR hU (k + 1) (j + 1) (Nat.succ_lt_succ hj)
   intro j hj s hs p hp
   have hpU : p ∈ (U : Set H.Carrier) :=
-    riemannianBallOf_mono H.metric H.basepoint (by linarith only [hR]) hp
+    DifferentialGeometry.riemannianBallOf_mono H.metric H.basepoint (by linarith only [hR]) hp
   exact wbCore H g f U hF hinj k (fun j => ballLevel H U R (k + 1) (j + 1))
     (fun j => ballLevel_succ_subset H U hR (k + 1) (j + 1)) hℓ hB1 hε ht S' hS hreg hgram hmet'
     hRef hgeo hdef0

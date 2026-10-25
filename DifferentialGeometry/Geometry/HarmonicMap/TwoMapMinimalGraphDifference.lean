@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegr
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphReparametrization
 import DifferentialGeometry.Analysis.Calculus.Variation.ParametrizedFTC
 import DifferentialGeometry.Analysis.Elliptic.QuasilinearLinearization
+import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 
 set_option autoImplicit false
 
@@ -22,90 +23,6 @@ section MetricJets
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-private theorem graph_jet_gram_pos
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
-    (hx : x ∈ (chartAt E p).source)
-    (L : ℂ →L[ℝ] E) (proj : E →L[ℝ] ℂ) (N : E)
-    (hL : ∀ v, proj (L v) = v) (hN : proj N = 0)
-    (ell : ℂ →L[ℝ] ℝ) :
-    (show Matrix (Fin 2) (Fin 2) ℝ from fun i j => chartGramBilin g p x
-      (L (![1, Complex.I] i) + ell (![1, Complex.I] i) • N)
-      (L (![1, Complex.I] j) + ell (![1, Complex.I] j) • N)).PosDef := by
-  classical
-  let Q : LinearMap.BilinForm ℝ E := LinearMap.mk₂ ℝ (fun u v => chartGramBilin g p x u v)
-    (fun u₁ u₂ v => by simp only [map_add, add_apply])
-    (fun c u v => by simp only [map_smul, smul_apply, smul_eq_mul])
-    (fun u v₁ v₂ => by simp only [map_add])
-    (fun c u v => by simp only [map_smul, smul_eq_mul])
-  have hQmat : Q.toMatrix (chartModelBasis E) = chartGramMatrix g p x := by
-    ext i j
-    rw [LinearMap.BilinForm.toMatrix_apply]
-    change chartGramBilin g p x (chartModelBasis E i) (chartModelBasis E j) =
-      chartGramMatrix g p x i j
-    rw [chartGramBilin_apply]
-    simp only [Module.Basis.equivFun_self, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-  have hb : x ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).baseSet := by
-    simpa only [TangentBundle.trivializationAt_baseSet] using hx
-  have hQmatrix := chartGramMatrix_posDef g p hb
-  have hQsym : Q.IsSymm := by
-    apply (LinearMap.BilinForm.isSymm_toMatrix_iff_isSymm (chartModelBasis E)).mp
-    rw [hQmat]
-    exact Matrix.isHermitian_iff_isSymm.mp hQmatrix.1
-  have hQpos : Q.toQuadraticMap.PosDef := by
-    apply (LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
-      (chartModelBasis E) Q hQsym).mpr
-    rwa [hQmat]
-  let K : ℂ →L[ℝ] E := L + ell.smulRight N
-  have hK (v : ℂ) : proj (K v) = v := by
-    simp only [K, add_apply, ContinuousLinearMap.smulRight_apply,
-      map_add, map_smul, hN, smul_zero, add_zero, hL]
-  let G : LinearMap.BilinForm ℝ ℂ :=
-    LinearMap.BilinForm.comp Q K.toLinearMap K.toLinearMap
-  have hGsym : G.IsSymm := ⟨fun v w => hQsym.eq (K v) (K w)⟩
-  have hGpos : G.toQuadraticMap.PosDef := by
-    intro v hv
-    apply hQpos
-    intro h
-    have hzero : K v = 0 := h
-    have hc := hK v
-    rw [hzero, map_zero] at hc
-    exact hv hc.symm
-  have hm : G.toMatrix Complex.basisOneI =
-      (show Matrix (Fin 2) (Fin 2) ℝ from fun i j => chartGramBilin g p x
-        (L (![1, Complex.I] i) + ell (![1, Complex.I] i) • N)
-        (L (![1, Complex.I] j) + ell (![1, Complex.I] j) • N)) := by
-    ext i j
-    rw [LinearMap.BilinForm.toMatrix_apply]
-    change chartGramBilin g p x (K (Complex.basisOneI i)) (K (Complex.basisOneI j)) =
-      chartGramBilin g p x (L (![1, Complex.I] i) + ell (![1, Complex.I] i) • N)
-        (L (![1, Complex.I] j) + ell (![1, Complex.I] j) • N)
-    simp only [Complex.coe_basisOneI, K, add_apply, ContinuousLinearMap.smulRight_apply]
-  rw [← hm]
-  exact (LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
-    Complex.basisOneI G hGsym).mp hGpos
-
-private theorem graph_jet_gram_smooth
-    {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
-    {D : Set T} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
-    {Y : T → E} (hY : ContDiffOn ℝ ∞ Y D)
-    (hchart : ∀ t ∈ D, Y t ∈ (extChartAt 𝓘(ℝ, E) p).target)
-    {V : T → Fin 2 → E} (hV : ∀ i, ContDiffOn ℝ ∞ (fun t => V t i) D)
-    (i j : Fin 2) :
-    ContDiffOn ℝ ∞ (fun t => chartGramBilin g p
-      ((extChartAt 𝓘(ℝ, E) p).symm (Y t)) (V t i) (V t j)) D := by
-  have hG (k l : Fin (Module.finrank ℝ E)) :
-      ContDiffOn ℝ ∞ (fun t => chartGramMatrix g p
-        ((extChartAt 𝓘(ℝ, E) p).symm (Y t)) k l) D :=
-    (Operator.chartGramOnE_contDiffOn g p k l).comp hY hchart
-  have hcoord (k : Fin (Module.finrank ℝ E)) (i : Fin 2) :
-      ContDiffOn ℝ ∞ (fun t => (chartModelBasis E).equivFun (V t i) k) D :=
-    (chartCoordCLM E k).contDiff.comp_contDiffOn (hV i)
-  have hsum := ContDiffOn.sum (fun k (_ : k ∈ Finset.univ) =>
-    ContDiffOn.sum (fun l (_ : l ∈ Finset.univ) =>
-      ((hG k l).mul (hcoord k i)).mul (hcoord l j)))
-  simpa only [chartGramBilin_apply] using hsum
 
 end MetricJets
 

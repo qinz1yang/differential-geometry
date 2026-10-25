@@ -99,14 +99,14 @@ theorem lensSwapMatrixUnit_distances :
     PrimitiveSlope.delta (lensSwapMatrixUnit • meridianSlope) fiberSlope = 0 ∧
       PrimitiveSlope.delta (lensSwapMatrixUnit • fiberSlope) meridianSlope = 0 ∧
       PrimitiveSlope.delta (lensSwapMatrixUnit • meridianSlope) meridianSlope = 1 := by
-  rw [delta_smul_meridian_fiber, delta_smul_fiber_meridian, delta_smul_meridian_meridian]
+  rw [delta_smul_meridianSlope, delta_smul_fiber_meridian, delta_smul_meridian_meridian]
   norm_num [lensSwapMatrixUnit, PrimitiveSlope.val_unitOfDet]
 
 theorem lensIdentityMatrix_distances :
     PrimitiveSlope.delta ((1 : GL (Fin 2) ℤ) • meridianSlope) fiberSlope = 1 ∧
       PrimitiveSlope.delta ((1 : GL (Fin 2) ℤ) • fiberSlope) meridianSlope = 1 ∧
       PrimitiveSlope.delta ((1 : GL (Fin 2) ℤ) • meridianSlope) meridianSlope = 0 := by
-  rw [delta_smul_meridian_fiber, delta_smul_fiber_meridian, delta_smul_meridian_meridian]
+  rw [delta_smul_meridianSlope, delta_smul_fiber_meridian, delta_smul_meridian_meridian]
   norm_num
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

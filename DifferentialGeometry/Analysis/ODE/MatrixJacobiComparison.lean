@@ -58,7 +58,7 @@ theorem norm_sub_one_le_of_matrix_jacobi_equation {Y Y' R : ℝ → F →L[ℝ] 
   intro t ht
   linarith [h4 t ht]
 
-private theorem hasDerivWithinAt_clm_apply_const {Y : ℝ → F →L[ℝ] F} {Y₁ : F →L[ℝ] F} {s : Set ℝ} {t : ℝ}
+theorem hasDerivWithinAt_clm_apply_const {Y : ℝ → F →L[ℝ] F} {Y₁ : F →L[ℝ] F} {s : Set ℝ} {t : ℝ}
     (hY : HasDerivWithinAt Y Y₁ s t) (a : F) :
     HasDerivWithinAt (fun τ => Y τ a) (Y₁ a) s t :=
   (ContinuousLinearMap.apply ℝ F a).hasFDerivAt.comp_hasDerivWithinAt t hY
@@ -200,4 +200,3 @@ theorem norm_apply_le_of_matrix_jacobi_equation {Y Y' R : ℝ → F →L[ℝ] F}
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h
 
 end DifferentialGeometry.Analysis
-

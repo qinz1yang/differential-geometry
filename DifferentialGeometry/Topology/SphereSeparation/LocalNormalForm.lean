@@ -328,7 +328,7 @@ theorem subset_positiveHalf_or_subset_negativeHalf
   rw [← c.neighborhood_diff_range_eq_halves]
   exact hCsub
 
-private theorem isConnected_positiveHalf_of_neighborhood_eq_chart_symm_ball
+theorem isConnected_positiveHalf_of_neighborhood_eq_chart_symm_ball
     (c : EmbeddedSphereNormalChart e x) (ε : ℝ) (hε : 0 < ε)
     (hballTarget : Metric.ball (c.normalForm.codChart (e x)) ε ⊆
       c.normalForm.codChart.target)
@@ -404,7 +404,7 @@ private theorem isConnected_positiveHalf_of_neighborhood_eq_chart_symm_ball
     (h.codChart.continuousOn_symm.mono
       (inter_subset_left.trans hballTarget))
 
-private theorem isConnected_negativeHalf_of_neighborhood_eq_chart_symm_ball
+theorem isConnected_negativeHalf_of_neighborhood_eq_chart_symm_ball
     (c : EmbeddedSphereNormalChart e x) (ε : ℝ) (hε : 0 < ε)
     (hballTarget : Metric.ball (c.normalForm.codChart (e x)) ε ⊆
       c.normalForm.codChart.target)

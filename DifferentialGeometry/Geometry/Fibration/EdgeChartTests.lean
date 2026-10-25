@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem intrinsicGeodesic_radialScaled_swap (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R₁ R₂ : ℝ} (h₁ : 0 < R₁) (h₂ : 0 < R₂) (p : M)
     (v : TangentSpace I p) (t : ℝ) :
-    (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    (have hmetric := simultaneousMetricAlignment g hEnorm
     letI := m.rescale R₂⁻¹ (inv_pos.mpr h₂)
     letI := radialScaledBundle g R₂⁻¹ (inv_pos.mpr h₂)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -40,7 +40,7 @@ theorem intrinsicGeodesic_radialScaled_swap (g : SmoothRiemannianMetric I M)
     let gR : SmoothRiemannianMetric I M := scaleMetric (R₂⁻¹ ^ 2) (pow_pos (inv_pos.mpr h₂) 2) g
     have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
     intrinsicGeodesic (I := I) gR hnR p ((R₂ / R₁) • v) (R₁ / R₂ * t)) =
-      (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+      (have hmetric := simultaneousMetricAlignment g hEnorm
       letI := m.rescale R₁⁻¹ (inv_pos.mpr h₁)
       letI := radialScaledBundle g R₁⁻¹ (inv_pos.mpr h₁)
       letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

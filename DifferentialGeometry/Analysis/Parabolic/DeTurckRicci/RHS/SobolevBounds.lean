@@ -43,7 +43,7 @@ variable
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem rhs_raw_eq
+theorem rhs_raw_eq
     (gBase g : SmoothRiemannianMetric I M) (α : M) {b : M}
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
     (Idx : Fin 0 → Fin (Module.finrank ℝ E))
@@ -57,7 +57,7 @@ private theorem rhs_raw_eq
       (I := I) (M := M) gBase g α hb Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem rhs_raw_sub_eq
+theorem rhs_raw_sub_eq
     (gBase g₁ g₂ : SmoothRiemannianMetric I M) (α : M) {b : M}
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
     (Idx : Fin 0 → Fin (Module.finrank ℝ E))
@@ -76,7 +76,7 @@ private theorem rhs_raw_sub_eq
     rhs_raw_eq (I := I) (M := M) gBase g₂ α hb]
   simp only [smul_eq_mul, neg_one_mul, sub_eq_add_neg]
 
-private theorem rhs_pull_eq
+theorem rhs_pull_eq
     (gBase g : SmoothRiemannianMetric I M) (α : M)
     (Jdx : Fin 2 → Fin (Module.finrank ℝ E)) :
     Set.EqOn
@@ -103,7 +103,7 @@ private theorem rhs_pull_eq
   rw [rhs_raw_eq (I := I) (M := M) gBase g α hb_good]
   simp only [Function.comp_apply, hφ]
 
-private theorem rhs_partial_eq
+theorem rhs_partial_eq
     (gBase g : SmoothRiemannianMetric I M) (α : M)
     (d : Fin (Module.finrank ℝ E))
     (Jdx : Fin 2 → Fin (Module.finrank ℝ E)) {y : EuclN}
@@ -138,7 +138,7 @@ private theorem rhs_partial_eq
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] in
-private theorem rawComp_sub
+theorem rawComp_sub
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -153,7 +153,7 @@ private theorem rawComp_sub
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [T2Space M] in
-private theorem lowerTerm_sub
+theorem lowerTerm_sub
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ : SmoothCcTensor g r s) (α : M)
     (m : Fin (Module.finrank ℝ E))
@@ -169,7 +169,7 @@ private theorem lowerTerm_sub
   rw [rawComp_sub (I := I) (M := M)]
   ring
 
-private theorem rhs_cov_raw_eq
+theorem rhs_cov_raw_eq
     (gBase g : SmoothRiemannianMetric I M) (α : M) {b : M}
     (hb_source : b ∈ (extChartAt I α).source)
     (Kdx : Fin 3 → Fin (Module.finrank ℝ E)) :
@@ -309,7 +309,7 @@ theorem deTurckRHS_cov_lipschitz {ι : Type*}
                       (metricCcTensor (I := I) (M := M) gBase (gSeq k₁) -
                         metricCcTensor (I := I) (M := M) gBase (gSeq k₂))).toSection b)) := by
   classical
-  obtain ⟨B₀, hB₀, hraw₀⟩ := deTurckRHS_raw_lipschitz (I := I) (M := M) gBase gSeq D hD
+  obtain ⟨B₀, hB₀, hraw₀⟩ := DifferentialGeometry.Analysis.Parabolic.deTurckRHS_raw_lipschitz (I := I) (M := M) gBase gSeq D hD
   choose Cjet hCjet hjet using fun α : M =>
     metricJet3_intrinsic (I := I) (M := M) gBase α
   let CjetAll : ℝ :=
@@ -522,7 +522,7 @@ theorem deTurckRHS_lipschitz_H0 {ι : Type*}
           (metricCcTensor (I := I) (M := M) gBase (gSeq k₁) -
             metricCcTensor (I := I) (M := M) gBase (gSeq k₂))‖ := by
   classical
-  obtain ⟨B₀, hB₀, hraw₀⟩ := deTurckRHS_raw_lipschitz (I := I) (M := M) gBase gSeq D hD
+  obtain ⟨B₀, hB₀, hraw₀⟩ := DifferentialGeometry.Analysis.Parabolic.deTurckRHS_raw_lipschitz (I := I) (M := M) gBase gSeq D hD
   obtain ⟨C₀, hC₀, hL2₀⟩ := l2_le_of_raw_sum
     (I := I) (M := M) gBase 2 3 (fun i => 2 + i) B₀ hB₀
   obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) gBase 2 0
@@ -765,8 +765,8 @@ theorem deTurckRHS_lipschitz_H1 {ι : Type*}
           (metricCcTensor (I := I) (M := M) gBase (gSeq k₁) -
             metricCcTensor (I := I) (M := M) gBase (gSeq k₂))‖ := by
   classical
-  obtain ⟨B₀, hB₀, hraw₀⟩ := deTurckRHS_raw_lipschitz (I := I) (M := M) gBase gSeq D hD
-  obtain ⟨B₁, hB₁, hraw₁⟩ := deTurckRHS_cov_lipschitz (I := I) (M := M) gBase gSeq D hD
+  obtain ⟨B₀, hB₀, hraw₀⟩ := DifferentialGeometry.Analysis.Parabolic.deTurckRHS_raw_lipschitz (I := I) (M := M) gBase gSeq D hD
+  obtain ⟨B₁, hB₁, hraw₁⟩ := DifferentialGeometry.Analysis.Parabolic.deTurckRHS_cov_lipschitz (I := I) (M := M) gBase gSeq D hD
   obtain ⟨C₀, hC₀, hL2₀⟩ := l2_le_of_raw_sum
     (I := I) (M := M) gBase 2 3 (fun i => 2 + i) B₀ hB₀
   obtain ⟨C₁, hC₁, hL2₁⟩ := l2_le_of_raw_sum
@@ -860,8 +860,8 @@ theorem deTurckRHS_lipschitz_Hs {ι : Type*}
             metricCcTensor (I := I) (M := M) gBase (gSeq k₂))‖ := by
   rcases hs with rfl | rfl
   · rw [show (0 : ℝ) + 2 = (2 : ℝ) by norm_num]
-    exact deTurckRHS_lipschitz_H0 (I := I) (M := M) gBase gSeq D hD
+    exact DifferentialGeometry.Analysis.Parabolic.deTurckRHS_lipschitz_H0 (I := I) (M := M) gBase gSeq D hD
   · rw [show (1 : ℝ) + 2 = (3 : ℝ) by norm_num]
-    exact deTurckRHS_lipschitz_H1 (I := I) (M := M) gBase gSeq D hD
+    exact DifferentialGeometry.Analysis.Parabolic.deTurckRHS_lipschitz_H1 (I := I) (M := M) gBase gSeq D hD
 
 end DifferentialGeometry.Analysis.Parabolic

@@ -27,23 +27,6 @@ private theorem sub_le_integral_of_upperDini_of_le_Ico (hab : a ≤ b)
     g b - g a ≤ ∫ y in a..b, phi y := by
   exact DifferentialGeometry.Analysis.sub_le_integral_of_upperDini_le hab hcont hDini phiint hphig
 
-private theorem missing_time_Ico_eq_Icc (intervals : Finset (ℝ × ℝ)) (a b : ℝ) :
-    volume (Icc a b \ {t | ∃ uv ∈ intervals, t ∈ Ico uv.1 uv.2}) =
-      volume (Icc a b \ {t | ∃ uv ∈ intervals, t ∈ Icc uv.1 uv.2}) := by
-  exact DifferentialGeometry.Analysis.volume_sdiff_iUnion_Ico_eq_volume_sdiff_iUnion_Icc intervals a b
-
-private theorem weighted_error_integral {F : ℝ → ℝ} {a b R error K mu : ℝ}
-    {bad : Set ℝ} (hab : a ≤ b) (hF : ContinuousOn F (Icc a b))
-    (hF0 : ∀ x ∈ Icc a b, 0 ≤ F x) (hFR : ∀ x ∈ Icc a b, F x ≤ R)
-    (hR : 0 ≤ R) (he : 0 ≤ error) (hK : 0 ≤ K) (hmu : 0 ≤ mu)
-    (hbad : MeasurableSet bad) (hsub : bad ⊆ Icc a b)
-    (hm : volume bad ≤ ENNReal.ofReal mu) :
-    IntegrableOn (fun x => error * F x + bad.indicator (fun y => K * F y) x) (Icc a b) ∧
-    (∫ x in a..b, error * F x + bad.indicator (fun y => K * F y) x) ≤
-      R * (error * (b - a) + K * mu) := by
-  exact DifferentialGeometry.Analysis.integral_weighted_add_indicator_le hab hF hF0 hFR hR he hK hmu hbad hsub hm
-
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -82,6 +65,5 @@ theorem rfs_width_gap_comparison (B : RicciBackground (I := I) (M := Q) D a b)
   simp only [affineComparison, areaIntegratingFactor, halfScalarMinimum,
     intervalIntegral.integral_div]
   ring_nf
-
 
 end DifferentialGeometry.RicciFlow.Extinction.Families

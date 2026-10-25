@@ -953,7 +953,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ :=
-      hrerunE8'_of_hgapJ8_loc.{u}
+      false_of_jointPrefix_eventRerun8_loc.{u}
   obtain ⟨hepsW, hF⟩ := not_finalSegmentFailure.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
@@ -975,7 +975,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate :
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all le_rfl hηs hcb hcb le_rfl hg
   have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hCtt hgapJ8
-  have hF8 := hrerunF8'_of_hgap hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  have hF8 := false_of_jointPrefix_finalRerun8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
   exact hrestP_of_slots_gate (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)

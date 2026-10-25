@@ -51,17 +51,7 @@ private lemma real_sixteen_K_bound {S S12 S34 W1 W2 W3 W4 K : ℝ}
     (hs : S ≤ 2 * S12 + 2 * S34) : S ≤ 16 * K := by
   linarith
 
-private lemma real_ten_R2_bound {S AB A B C R2 : ℝ}
-    (h1 : S ≤ 2 * AB + 2 * C) (h2 : AB ≤ 2 * A + 2 * B)
-    (hA : A ≤ R2) (hB : B ≤ R2) (hC : C ≤ R2) : S ≤ 10 * R2 := by
-  linarith
-
-private lemma real_quarter_ten_bound {S R2 : ℝ} (hS : S ≤ 10 * R2) (hS0 : 0 ≤ S) :
-    (1 / 2 : ℝ) ^ 2 * S ≤ 10 * R2 := by
-  nlinarith [hS, hS0]
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -88,7 +78,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_bdKRaw_le (g₀ : SmoothRiemannianMe
     intro σ
     rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀ σ W i x]
     rw [hW]
-    have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 0 2 i T x
+    have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 0 2 i T x
     rw [hcomm]
   have hkos : koszulCovGradRaw (I := I) (M := M) g₀ T = (1 / 2 : ℝ) • (DA + DB - DC) := by
     rw [koszulCovGradRaw, hDA, hDB, hDC, hW]
@@ -132,7 +122,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_bdKRaw_le (g₀ : SmoothRiemannianMe
   rw [htoSec, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 (3 + i) x]
   have hnegC : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x (-PC) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PC :=
-    DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 (3 + i) x PC
+    DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_neg_fib (I := I) (M := M) g₀ 0 (3 + i) x PC
   have hR2_nn : 0 ≤ R2 := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + (i + 1)) x _
   have hsum : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB - PC) ≤
       10 * R2 := by
@@ -143,62 +133,6 @@ lemma riemannianFiberNormSq_iteratedCovGrad_bdKRaw_le (g₀ : SmoothRiemannianMe
     exact real_ten_R2_bound h1 h2 hbA hbB hbC
   exact real_quarter_ten_bound hsum
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB - PC))
-
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [BoundarylessManifold I M] in
-theorem exists_sobolevConst_riemannianFiberNormSq_covGrad_T_le_sq (g₀ : SmoothRiemannianMetric I M)
-    (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) :
-    ∃ Csob : ℝ, 0 ≤ Csob ∧
-      ∀ (T : SmoothCcTensor g₀ 0 2) {R : ℝ} (_hR : 0 ≤ R),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) ≤
-            (Csob * R) ^ 2 := by
-  classical
-  obtain ⟨Csob, hCsob_nn, hCsob⟩ :=
-    exists_Csob_convexPerturbation_pointwise_C2_le (I := I) (M := M) (E := E) g₀ a ha_super
-  refine ⟨Csob, hCsob_nn, ?_⟩
-  intro T R hR hball x
-  have hball0 : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
-    intro j hj
-    rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • T from (zero_smul ℝ T).symm,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
-    exact hR
-  have hsum := hCsob T 0 hR hball hball0 1 ⟨by norm_num, le_refl 1⟩ x
-  have hterms : ∀ k ∈ Finset.range 3, 0 ≤
-      (letI : Bundle.RiemannianBundle
-          (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
-      ‖(iteratedCovGrad (I := I) g₀ 0 2 k
-          (convexPerturbation (I := I) g₀ T 0 1)).toSection x‖) := by
-    intro k _
-    let : Bundle.RiemannianBundle
-        (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
-    exact norm_nonneg _
-  have h0 := le_trans (Finset.single_le_sum hterms
-    (show (1 : ℕ) ∈ Finset.range 3 from Finset.mem_range.mpr (by norm_num))) hsum
-  have hcp1 : convexPerturbation (I := I) g₀ T 0 1 = T := by
-    rw [convexPerturbation, smul_zero, zero_add, one_smul]
-  rw [hcp1] at h0
-  let : Bundle.RiemannianBundle (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + 1) I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + 1)
-  have h0' : ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 (2 + 1) I x)‖ ≤ Csob * R := h0
-  have hb : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) =
-      ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 (2 + 1) I x)‖ ^ 2 :=
-    riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 (2 + 1) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x)
-  have hnn : (0 : ℝ) ≤ ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 (2 + 1) I x)‖ :=
-    norm_nonneg _
-  nlinarith only [h0', hb, hnn, mul_nonneg hCsob_nn hR]
 
 private lemma koszulResidual_comp_normSq_le
     (g₀ : SmoothRiemannianMetric I M) (r b c : ℕ)
@@ -333,7 +267,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
   obtain ⟨CP, hCP_nn, hCP⟩ := palatiniPairTraceOp_tgrid (I := I) (M := M) g₀ hδ₁_lt
   obtain ⟨C4, hC4_nn, hC4⟩ := palatiniPureDT_tgrid (I := I) (M := M) g₀ 4 hδ₁_lt
   obtain ⟨Csob1, hCsob1_nn, hcap1⟩ :=
-    exists_sobolevConst_riemannianFiberNormSq_covGrad_T_le_sq (I := I) (M := M) (E := E) g₀ a ha_super
+    exists_sobolev_pointwise_bound_first_order (I := I) (M := M) (E := E) g₀ a ha_super
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
   set ZB : ℝ := fr * (fr * (fr *
@@ -464,7 +398,6 @@ theorem koszul_residual_uniform_bound_on_metric_path
       hPTO hXi (hCP_nn 0)
   exact mul_le_mul hsq1 hF
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x _) (by norm_num)
-
 
 theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianFiberNormSq_uniformBound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

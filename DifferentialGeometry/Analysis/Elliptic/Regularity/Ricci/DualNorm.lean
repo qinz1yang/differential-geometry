@@ -65,7 +65,7 @@ theorem ricciCovectorChartCoord_contMDiffOn
     ricciTensor_contMDiff (I := I) g
   have hGrad : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% (fun b : M => gradFun (I := I) g φ b)) :=
-    gradFun_contMDiff_total_section (I := I) g φ.contMDiff
+    gradFun_contMDiff_total (I := I) g φ.contMDiff
   have hBasis : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α j)
       (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -250,7 +250,7 @@ theorem chartRicciDualNormSq_nonneg
     {b : M} (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     0 ≤ chartRicciDualNormSq (I := I) g α φ b := by
   rw [chartRicciDualNormSq_eq_inner_ricciSharp (I := I) g α φ hb]
-  exact metric_inner_self_nonneg (I := I) (M := M) g b _
+  exact DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g b _
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

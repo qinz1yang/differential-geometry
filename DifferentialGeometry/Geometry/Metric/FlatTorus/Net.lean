@@ -377,13 +377,4 @@ end DifferentialGeometry.FlatTorus
 
 namespace DifferentialGeometry.FlatTorus
 
-theorem exists_separated_net (T : TorusPeriods) {R : ℝ} (hR : 0 < R) (N : ℕ)
-    (hL0 : T.L 0 = N * R) (hL1 : T.L 1 = N * R) (hL2 : T.L 2 ≤ R / 2) :
-    (∀ j ∈ TorusPeriods.centres T R N, ∀ j' ∈ TorusPeriods.centres T R N,
-      j ≠ j' → R ≤ TorusPeriods.dist T j j') ∧
-    (∀ p, ∃ j ∈ TorusPeriods.centres T R N, TorusPeriods.dist T p j ≤ R) ∧
-    (∀ p, (TorusPeriods.centres T R N ∩
-      {j | TorusPeriods.dist T p j < 200 * R}).ncard ≤ 401 ^ 2) :=
-  TorusPeriods.exists_separated_net T hR N hL0 hL1 hL2
-
 end DifferentialGeometry.FlatTorus

@@ -392,7 +392,7 @@ theorem fundamentalGroup_countable_of_secondCountable
   have _ := hBpc
   have _ := hBnull
   have _ := hBbasis
-  exact DifferentialGeometry.Topology.fundamentalGroup_countable_of_secondCountableTopology X x
+  exact DifferentialGeometry.Topology.Covering.countable_fundamentalGroup X x
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem fibre_countable

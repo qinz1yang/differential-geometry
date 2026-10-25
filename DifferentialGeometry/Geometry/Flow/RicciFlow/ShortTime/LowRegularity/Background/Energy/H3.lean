@@ -131,9 +131,9 @@ theorem lowerScaleActions_covariantJetNorm_two_tame_bound_background (hDim : Mod
   have hJ4nn : (0 : ℝ) ≤ J4 := by rw [hJ4def]; positivity
   have hJ5nn : (0 : ℝ) ≤ J5 := by rw [hJ5def]; positivity
   have hJ23 : J2 ≤ J3 := by
-    rw [hJ2def, hJ3def]; exact iteratedCovGrad_l2_window_mono (I := I) (M := M) g (by norm_num) T
+    rw [hJ2def, hJ3def]; exact Spectral.iteratedCovGrad_l2_window_mono (I := I) (M := M) g (by norm_num) T
   have hJ34 : J3 ≤ J4 := by
-    rw [hJ3def, hJ4def]; exact iteratedCovGrad_l2_window_mono (I := I) (M := M) g (by norm_num) T
+    rw [hJ3def, hJ4def]; exact Spectral.iteratedCovGrad_l2_window_mono (I := I) (M := M) g (by norm_num) T
   have hJ2Z : J2 ≤ Z := le_trans hJ23 h3
   have hJ3Y : J3 ≤ Y := le_trans hJ34 h4
   have hXnn : (0 : ℝ) ≤ X := le_trans hJ5nn h5

@@ -39,6 +39,7 @@ import DifferentialGeometry.Analysis.TimeInterval
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Decay
 
 set_option autoImplicit false
 
@@ -58,17 +59,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M]
   {T : ℝ} {hT : 0 < T}
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
-private theorem contMDiff_slice_of_joint {u : ℝ → M → ℝ} {U : Set ℝ} (hU : IsOpen U)
-    (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => u q.1 q.2) (U ×ˢ univ))
-    {t : ℝ} (ht : t ∈ U) : ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) := by
-  intro x
-  have hat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => u q.1 q.2) (t, x) :=
-    hu.contMDiffAt ((hU.prod isOpen_univ).mem_nhds ⟨ht, mem_univ x⟩)
-  have hpair : ContMDiffAt I (𝓘(ℝ, ℝ).prod I) ∞ (fun y : M => (t, y)) x :=
-    contMDiffAt_const.prodMk contMDiffAt_id
-  exact hat.comp x hpair
-
 omit [T2Space M] in
 theorem flow_heat_subsolution_window_le
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (u : ℝ → M → ℝ)
@@ -80,7 +70,7 @@ theorem flow_heat_subsolution_window_le
     ∀ x, u t₂ x ≤ B + K * (t₂ - t₁) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hslice : ∀ t ∈ Ioo 0 T, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) := fun t ht =>
-    contMDiff_slice_of_joint isOpen_Ioo hu ht
+    contMDiff_slice_of_contMDiffOn isOpen_Ioo hu ht
   have hIcc : ∀ s ∈ Icc t₁ t₂, s ∈ Ioo 0 T := fun s hs =>
     ⟨ht₁.trans_le hs.1, hs.2.trans_lt ht₂⟩
   let w : ℝ → M → ℝ := fun s y => u s y - K * (s - t₁)
@@ -193,7 +183,7 @@ private theorem tower_first_region [Nonempty M]
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Ico t₀ T, t ≤ (Tst + t₀) / 2 → ∀ x,
       u (q + 1) t x ≤ K * (Tst - t) ^ c := by
   have hslice : ∀ q, ∀ t ∈ Ioo 0 T, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u q t) := fun q t ht =>
-    contMDiff_slice_of_joint isOpen_Ioo (hu q) ht
+    contMDiff_slice_of_contMDiffOn isOpen_Ioo (hu q) ht
   have hTst : 0 < Tst := by linarith [ht₀.1, ht₀.2]
   obtain ⟨Cp, hCp0, hC1, hC0⟩ : ∃ Cp : ℝ, 0 ≤ Cp ∧ C (q + 1) ≤ Cp ∧ C q ≤ Cp :=
     ⟨max (max (C (q + 1)) (C q)) 0, le_max_right _ _, (le_max_left _ _).trans (le_max_left _ _),
@@ -328,7 +318,7 @@ private theorem tower_second_region [Nonempty M]
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Ico t₀ T, (Tst + t₀) / 2 < t → ∀ x,
       u (q + 1) t x ≤ K * (Tst - t) ^ c := by
   have hslice : ∀ q, ∀ t ∈ Ioo 0 T, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u q t) := fun q t ht =>
-    contMDiff_slice_of_joint isOpen_Ioo (hu q) ht
+    contMDiff_slice_of_contMDiffOn isOpen_Ioo (hu q) ht
   have hTst : 0 < Tst := by linarith [ht₀.1, ht₀.2]
   obtain ⟨Cp, hCp0, hC1, hC0⟩ : ∃ Cp : ℝ, 0 ≤ Cp ∧ C (q + 1) ≤ Cp ∧ C q ≤ Cp :=
     ⟨max (max (C (q + 1)) (C q)) 0, le_max_right _ _, (le_max_left _ _).trans (le_max_left _ _),
@@ -453,7 +443,7 @@ theorem flow_linear_tower_decay [Nonempty M]
     (h0 : ∃ K : ℝ, ∀ t ∈ Ico t₀ T, ∀ x, u 0 t x ≤ K * (Tst - t) ^ c) :
     ∀ q, ∃ K : ℝ, ∀ t ∈ Ico t₀ T, ∀ x, u q t x ≤ K * (Tst - t) ^ c := by
   have hslice : ∀ q, ∀ t ∈ Ioo 0 T, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u q t) := fun q t ht =>
-    contMDiff_slice_of_joint isOpen_Ioo (hu q) ht
+    contMDiff_slice_of_contMDiffOn isOpen_Ioo (hu q) ht
   have hmemT : ∀ t ∈ Ico t₀ T, t ∈ Ioo 0 T := fun t ht => ⟨ht₀.1.trans_le ht.1, ht.2⟩
   have hτpos : ∀ t ∈ Ico t₀ T, 0 < Tst - t := fun t ht => by linarith [ht.2]
   have hTst : 0 < Tst := by linarith [ht₀.1, ht₀.2]

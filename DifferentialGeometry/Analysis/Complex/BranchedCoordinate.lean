@@ -418,7 +418,7 @@ private theorem root2_norm_fderiv_smul_le
   exact (norm_add_le _ _).trans
     (add_le_add (norm_smul_le _ _) (root2_norm_smulRight_le _ _))
 
-private theorem root2_norm_fderiv_clm_comp_le
+theorem root2_norm_fderiv_clm_comp_le
     {A B : ℂ → (ℂ →L[ℝ] ℂ)} {z : ℂ}
     (hA : DifferentiableAt ℝ A z) (hB : DifferentiableAt ℝ B z) :
     ‖fderiv ℝ (fun w => (A w).comp (B w)) z‖ ≤

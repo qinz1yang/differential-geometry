@@ -48,7 +48,7 @@ theorem discAngle_mul_exp {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re) 
     rw [e, re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
   have him : (w * exp ((t : ℂ) * I)).im = ‖w‖ * Real.sin (discAngle w + t) := by
     rw [e, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
-  rw [discAngle, norm_mul_exp_mul_I', hre, him, halfArg_cos_sin hS ht1 ht2]
+  rw [discAngle, norm_mul_exp_I_sph, hre, him, halfArg_cos_sin hS ht1 ht2]
 
 theorem halfArg_polar_self {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re) :
     w = (‖w‖ : ℂ) * exp ((discAngle w : ℂ) * I) := by

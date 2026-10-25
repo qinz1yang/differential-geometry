@@ -56,7 +56,7 @@ private theorem image_sphere_eq_range_comp_cellBoundary (φ : ℝ³ → ℝ³)
     rw [hext (cellBoundaryInclusion 3 c)]
     exact hc
 
-private theorem image_cellBoundaryInclusion_eq_sphere :
+theorem image_cellBoundaryInclusion_eq_sphere :
     (Subtype.val : ClosedCell 3 → ℝ³) '' Set.range (cellBoundaryInclusion 3) =
       (S² : Set ℝ³) := by
   ext x
@@ -114,12 +114,6 @@ theorem exists_ambient_diffeomorph_image_sphere_of_smoothSchoenfliesCore
     · rw [← hue, hG u (sphere_subset_closedBall hu)]
       exact hu
     · exact G.symm_apply_apply (e x)
-
-theorem smooth_schoenflies_three_of_smoothSchoenfliesCore
-    (h : smoothSchoenfliesCore) (e : S² → ℝ³)
-    (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) :
-    ∃ Φ : ℝ³ ≃ₘ[ℝ] ℝ³, Φ '' Metric.sphere (0 : ℝ³) 1 = Set.range e :=
-  exists_ambient_diffeomorph_image_sphere_of_smoothSchoenfliesCore h e he
 
 theorem smoothSchoenfliesThree_of_smoothSchoenfliesCore
     (h : smoothSchoenfliesCore) : SphereSeparation.smoothSchoenfliesThree :=

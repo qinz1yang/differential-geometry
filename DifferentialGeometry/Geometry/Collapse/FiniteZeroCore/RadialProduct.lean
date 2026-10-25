@@ -154,7 +154,7 @@ theorem exists_soul_normal_radialProduct_homeomorph
       (normalBundleFiber g S) => g.inner z.proj.1 z.snd.1 z.snd.1) hQ
     (fun c z => by
       change g.inner z.proj.1 (c • z.snd.1) (c • z.snd.1) = _
-      rw [gInner_smul_self]) hR
+      rw [SmoothRiemannianMetric.metric_inner_smul_self]) hR
   exact ⟨Θ, hΘ⟩
 
 end SoulNormalBundle

@@ -101,7 +101,7 @@ theorem exists_proper_neck_product_of_fresh_slabs_eq_on_first_slab
     DifferentialGeometry.Topology.Manifold.exists_proper_smooth_product_of_slabs_eq_on_first_slab
       P η hsource hseam hadjacent hseparated hescape
   exact ⟨Θ, hsmooth, hinj, hproper, hembed, hrange, hbase, hstrip,
-    fun B => DifferentialGeometry.Topology.uniform_scalar_divergence_of_isProperMap
+    fun B => DifferentialGeometry.Topology.uniform_scalar_divergence_of_isProperMap_of_compact_sublevel
       (metricScalarAt g) hcompact _ hproper B⟩
 
 theorem exists_proper_neck_product_of_fresh_slabs

@@ -36,7 +36,7 @@ theorem locallyFinite_frontier {X : Type*} [TopologicalSpace X]
 
 end CompactExhaustion
 
-private theorem exists_continuous_pos_ball_subset_component {X : Type*} [MetricSpace X]
+theorem exists_continuous_pos_ball_subset_component {X : Type*} [MetricSpace X]
     [LocallyConnectedSpace X] :
     ∃ δ : C(X, ℝ), (∀ x, 0 < δ x) ∧
       ∀ x, Metric.closedBall x (δ x) ⊆ connectedComponent x := by
@@ -57,7 +57,7 @@ private theorem exists_continuous_pos_ball_subset_component {X : Type*} [MetricS
   refine ⟨δ, hδpos, fun x => ?_⟩
   simpa only [C, connectedComponents_preimage_singleton] using hδ (ConnectedComponents.mk x) x rfl
 
-private theorem surjective_of_exhaustion_frontier_disjoint {X : Type*} [TopologicalSpace X]
+theorem surjective_of_exhaustion_frontier_disjoint {X : Type*} [TopologicalSpace X]
     [T2Space X] (K : CompactExhaustion X) {g : X → X} (hg : Continuous g)
     (hinj : Function.Injective g) (hopen : IsOpenMap g)
     (hjoined : ∀ x, Joined x (g x))
@@ -119,7 +119,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 export DifferentialGeometry.Topology (image_frontier_of_continuous_injective_isOpenMap_of_isCompact exists_continuous_pos_surjective_of_dist_lt)
 
-private theorem exists_continuous_pos_ball_subset_open {Y : Type*} [MetricSpace Y]
+theorem exists_continuous_pos_ball_subset_open {Y : Type*} [MetricSpace Y]
     {V : Set Y} (hV : IsOpen V) :
     ∃ δ : C(V, ℝ), (∀ x, 0 < δ x) ∧ ∀ x : V, Metric.ball (x : Y) (δ x) ⊆ V := by
   by_cases hne : Vᶜ.Nonempty

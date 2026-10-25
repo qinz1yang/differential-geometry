@@ -91,7 +91,7 @@ private theorem lorentzExtension_boundaryTranslation (b : ℂ) :
   fin_cases i <;> simp [translationLinear, translationShift,
     sphereNorthPole_coe, EuclideanSpace.single]
 
-private theorem northPole_denominator_ne_zero
+theorem northPole_denominator_ne_zero
     (ξ : {ξ : Metric.sphere (0 : E3) 1 // ξ ≠ sphereNorthPole}) :
     1 - (ξ.val : E3) 0 ≠ 0 := by
   intro hz

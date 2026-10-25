@@ -145,18 +145,14 @@ private def capScaleCLE : CapE3 ≃L[ℝ] CapE3 :=
 private def capStereoEquiv : CapE3 ≃L[ℝ] CapE3 :=
   capScaleCLE.trans (capEmbedCLE.trans capBasis.toContinuousLinearEquiv)
 
-private theorem capStereoEquiv_apply (v : CapE3) :
+theorem capStereoEquiv_apply (v : CapE3) :
     (capStereoEquiv v : CapE3) =
       capBasis ⟨capE4Embed (capScaleFactor • v), capE4Embed_mem _⟩ := rfl
-
-private theorem capStereoEquiv_scale (v : CapE3) :
-    (capStereoEquiv v : CapE3) = capBasis ⟨capE4Embed (capScaleFactor • v), capE4Embed_mem _⟩ :=
-  capStereoEquiv_apply v
 
 private theorem capBasis_symm_capStereoEquiv (v : CapE3) :
     capBasis.symm (capStereoEquiv v) =
       ⟨capE4Embed (capScaleFactor • v), capE4Embed_mem _⟩ := by
-  rw [capStereoEquiv_scale]
+  rw [capStereoEquiv_apply]
   exact LinearIsometryEquiv.symm_apply_apply _ _
 
 private theorem capEmbed_scale_norm_sq (v : CapE3) :

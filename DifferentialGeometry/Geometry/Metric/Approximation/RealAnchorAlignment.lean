@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
+import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
 
 set_option autoImplicit false
 
@@ -67,12 +68,6 @@ theorem exists_sign_of_real_anchor_alignment {f : ℝ → ℝ} {a δ : ℝ} (ha 
 theorem norm_euclideanSpace_fin_one (v : EuclideanSpace ℝ (Fin 1)) : ‖v‖ = |v 0| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]
 
-theorem euclideanSpace_fin_one_eq_single (v : EuclideanSpace ℝ (Fin 1)) :
-    v = EuclideanSpace.single 0 (v 0) := by
-  ext i
-  rw [Subsingleton.elim i 0]
-  simp
-
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
 theorem exists_unit_row_alignment_of_splittingCompatible {p : X} {a₀ : A} {b₀ : B} {k : ℕ}
@@ -93,7 +88,7 @@ theorem exists_unit_row_alignment_of_splittingCompatible {p : X} {a₀ : A} {b�
     rw [show EuclideanSpace.single (0 : Fin 1) (0 : ℝ) = 0 by simp, E.basepoint]
     rfl
   have hgE (t : ℝ) : E.toFun (EuclideanSpace.single 0 t) = EuclideanSpace.single 0 (g t) :=
-    euclideanSpace_fin_one_eq_single _
+    DifferentialGeometry.Topology.Manifold.OneManifold.val_eq_single _
   have hgd (v v' : ℝ) (hv : |v| < 2 * (τ⁻¹ / 2)) (hv' : |v'| < 2 * (τ⁻¹ / 2)) :
       |(|g v - g v'| - |v - v'|)| ≤ τ := by
     have hmv : EuclideanSpace.single (0 : Fin 1) v ∈ ball (0 : EuclideanSpace ℝ (Fin 1)) τ⁻¹ := by
@@ -138,7 +133,7 @@ theorem exists_unit_row_alignment_of_splittingCompatible {p : X} {a₀ : A} {b�
     exact h2.trans h1
   have hEu : E.toFun u 0 = g (u 0) := by
     simp only [g]
-    rw [← euclideanSpace_fin_one_eq_single u]
+    rw [← DifferentialGeometry.Topology.Manifold.OneManifold.val_eq_single u]
   have hfcu := hfc (u 0) hu0
   rw [hinner]
   have hgoal : (φ.toFun x).fst 0 - σ * u 0 =
@@ -161,7 +156,7 @@ theorem exists_sign_alignment_of_splittingCompatible_one_one {p : X} {a₀ : A} 
   have hw0 : |w 0| = 1 := by rw [← norm_euclideanSpace_fin_one, hw]
   refine ⟨w 0, (abs_eq (by norm_num)).mp hw0, fun x hx hsmall => ?_⟩
   have hin : ⟪w, (ψ.toFun x).fst⟫_ℝ = w 0 * (ψ.toFun x).fst 0 := by
-    rw [euclideanSpace_fin_one_eq_single w, EuclideanSpace.inner_single_left]
+    rw [DifferentialGeometry.Topology.Manifold.OneManifold.val_eq_single w, EuclideanSpace.inner_single_left]
     simp
   rw [← hin]
   apply hal x hx

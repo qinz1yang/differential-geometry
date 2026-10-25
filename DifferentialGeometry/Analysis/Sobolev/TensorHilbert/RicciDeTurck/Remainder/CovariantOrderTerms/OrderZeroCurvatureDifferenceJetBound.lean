@@ -27,11 +27,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private theorem sq_le_two_add (t u v c1 c2 : ℝ) (ht : 0 ≤ t) (hu : 0 ≤ u) (hv : 0 ≤ v)
-    (htri : t ≤ u + v) (h1 : u ^ 2 ≤ c1) (h2 : v ^ 2 ≤ c2) : t ^ 2 ≤ 2 * (c1 + c2) := by
-  have huv : 0 ≤ u + v := by linarith
-  nlinarith [mul_le_mul htri htri ht huv, sq_nonneg (u - v), h1, h2, hu, hv]
-
 private theorem ricciOrderZeroRiemannCoeff_backgroundDifference_perOrder_l2_ballUniform_g1
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -101,7 +96,7 @@ private theorem ricciOrderZeroRiemannCoeff_perOrder_l2_ballUniform_g1
     (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)
     (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
       - ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)]
-  exact sq_le_two_add
+  exact CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add
     ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)
       + iteratedCovGrad (I := I) g₀ 2 2 i
@@ -151,7 +146,7 @@ private theorem ricciOrderZeroCurvCoeff_perOrder_l2_ballUniform_g1
     (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₀)
     (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₁
       - ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₀)]
-  exact sq_le_two_add
+  exact CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add
     ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₀)
       + iteratedCovGrad (I := I) g₀ 2 2 i
@@ -196,7 +191,7 @@ theorem ricciOrderZeroBaseCoeff_perOrder_l2_ballUniform
   rw [iteratedCovGrad_sub (I := I) g₀ 2 2 i
     (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
     (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₁)]
-  exact sq_le_two_add
+  exact CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add
     ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
       - iteratedCovGrad (I := I) g₀ 2 2 i

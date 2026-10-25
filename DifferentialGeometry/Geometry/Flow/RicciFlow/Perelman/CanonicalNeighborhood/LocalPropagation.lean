@@ -24,13 +24,6 @@ open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 section Crossing
 
-theorem forall_le_of_no_crossing {a b B C : Real} {f : Real → Real}
-    (hBC : B < C) (hcont : ContinuousOn f (Set.Icc a b))
-    (hno : ∀ u v : Real, a ≤ u → u ≤ v → v ≤ b →
-      (∀ w ∈ Set.Icc u v, B ≤ f w) → f u ≤ max B (f a) → C ≤ f v → False) :
-    ∀ t ∈ Set.Icc a b, f t ≤ C := by
-  exact DifferentialGeometry.Analysis.le_of_no_crossing hBC hcont hno
-
 end Crossing
 
 section InverseDerivatives
@@ -68,34 +61,11 @@ theorem abs_deriv_inv_le {R fp K : Real}
   rw [abs_div, abs_neg, abs_of_pos hsq, div_le_iff₀ hsq]
   linarith [hb]
 
-theorem one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three :
-    (1 : Real) / 10 < (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by
-  have h2p : (0 : Real) < Real.sqrt 2 := Real.sqrt_pos.2 (by norm_num)
-  have h2 : Real.sqrt 2 ≤ 1.415 := by
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : Real) ≤ 2), Real.sqrt_nonneg (2 : Real)]
-  have h3 : (1.732 : Real) ≤ Real.sqrt 3 := by
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : Real) ≤ 3), Real.sqrt_nonneg (3 : Real)]
-  have hA : (1 : Real) / 1.415 ≤ 1 / Real.sqrt 2 := one_div_le_one_div_of_le h2p h2
-  have hB : (1 : Real) / Real.sqrt 3 ≤ 1 / 1.732 := one_div_le_one_div_of_le (by norm_num) h3
-  have hnum : (1 : Real) / 10 < 1 / 1.415 - 1 / 1.732 := by norm_num
-  rw [inv_eq_one_div, inv_eq_one_div]
-  linarith
-
 end InverseDerivatives
 
 section
 
 open MeasureTheory
-
-theorem abs_sub_le_of_hasDerivAt_of_lintegral_le
-    {f fp v : Real → Real} {a b c d K B : Real}
-    (hab : a ≤ b) (hsub : Set.Icc a b ⊆ Set.Icc c d) (hK : 0 ≤ K) (hB : 0 ≤ B)
-    (hderiv : ∀ w ∈ Set.Icc a b, HasDerivAt f (fp w) w)
-    (hbd : ∀ w ∈ Set.Icc a b, |fp w| ≤ K * v w)
-    (hint : (∫⁻ w in Set.Icc c d, ENNReal.ofReal (v w)) ≤ ENNReal.ofReal B) :
-    |f b - f a| ≤ K * B := by
-  exact DifferentialGeometry.Analysis.abs_sub_le_of_abs_deriv_le_mul_of_lintegral_le
-    hab hsub hK hB hderiv hbd hint
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -325,7 +295,7 @@ theorem scalar_le_of_good_locus
       (Set.Icc 0 1) := fun sg hsg => ((hftd sg hsg).continuousAt).continuousWithinAt
   have hkeyT : ∀ t ∈ Set.Icc (0 : Real) 1,
       (fun sig : Real => S.scalar (s - sig * (s - v)) y) t ≤ 4 * (Q * L) := by
-    refine forall_le_of_no_crossing (B := 2 * Q) (by linarith only [hQL, hP]) hcontT ?_
+    refine Analysis.le_of_no_crossing (B := 2 * Q) (by linarith only [hQL, hP]) hcontT ?_
     intro uu vv h0u huv hv1 hge hstart hend
     have hsub : Set.Icc uu vv ⊆ Set.Icc (0 : Real) 1 := Set.Icc_subset_Icc h0u hv1
     have hpos : ∀ w ∈ Set.Icc uu vv, 0 < S.scalar (s - w * (s - v)) y := by

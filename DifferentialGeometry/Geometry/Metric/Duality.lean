@@ -53,7 +53,7 @@ private instance tangentSpace_finiteDimensional (x : M) :
   inferInstanceAs (FiniteDimensional ℝ E)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma metricFlatLinear_finrank_eq (x : M) :
+lemma metricFlatLinear_finrank_eq (x : M) :
     Module.finrank ℝ (TangentSpace I x) =
       Module.finrank ℝ (TangentSpace I x →ₗ[ℝ] ℝ) :=
   Subspace.dual_finrank_eq.symm

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleProfile
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleSupport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleOrbit
 
 set_option autoImplicit false
 noncomputable section
@@ -7,26 +8,10 @@ open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology Diff
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem handleDefining_chart (y : ModelSpace) :
-    loopHandleChart y = modelSphere.{0} 1 (zoneChartMap (1 / 16) 0 y) := by
-  rw [loopHandleChart, modelHandleChart_apply]
-  have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
-  rw [hb, zoneSphere]
-
-private theorem handleDefining_model_bound {y : ModelSpace}
-    (hy : y ∈ loopHandleChart.source) : ‖(zoneChartMap (1 / 16) 0 y).1‖ ^ 2 ≤ 2 := by
-  rw [loopHandleChart_source] at hy
-  have hm := zoneChartMap_mem_modelSlab (by norm_num1 : 0 < (1 / 16 : ℝ))
-    (by norm_num1 : (1 / 16 : ℝ) ≤ 1 / 8) Nat.one_pos 0 hy
-  calc
-    ‖(zoneChartMap (1 / 16) 0 y).1‖ ^ 2 ≤ (13 / 10 : ℝ) ^ 2 :=
-      pow_le_pow_left₀ (norm_nonneg _) hm.1.le 2
-    _ ≤ 2 := by norm_num1
-
 private theorem handleDefining_axis {y : ModelSpace}
     (hy : y ∈ loopHandleChart.source) (he : y.1 = 0) :
     sphereFirst (loopHandleChart y) = 0 := by
-  rw [handleDefining_chart, sphereFirst_modelSphere 1 (handleDefining_model_bound hy),
+  rw [handleOrbit_chart, sphereFirst_modelSphere 1 (handleOrbit_model_bound hy),
     zoneChartMap_apply]
   have hzero : modelFirst (0 : ModelPlane) = 0 := by simp [modelFirst, modelPlaneComplex]
   rw [he, smul_zero, hzero]

@@ -117,14 +117,6 @@ theorem s16d_castSlab_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P 
   subst ha
   rfl
 
-theorem s16d_scalar_eq {P Q : OrientedThreeStage.{u}} (h : P = Q) {g : P.Metric}
-    {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) :
-    metricScalarAt g x = metricScalarAt g' y := by
-  cases h
-  cases eq_of_heq hg
-  cases eq_of_heq hx
-  rfl
-
 theorem s16d_witness_transport {P Q : OrientedThreeStage.{u}} (h : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y)
     {ε C1 C2 : ℝ} (W : SpatialCanonicalWitness g ε C1 C2 x) (hW : W.capTubeHasNeckChart ε) :

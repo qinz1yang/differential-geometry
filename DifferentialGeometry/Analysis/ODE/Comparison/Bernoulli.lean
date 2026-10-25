@@ -10,14 +10,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis.ODE
 
-private lemma Icc_mem_nhdsWithin_Ici {T x : ℝ} (hx : x ∈ Ico 0 T) :
-    Icc 0 T ∈ 𝓝[Ici x] x := by
-  rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
-  refine ⟨Iio ((x + T) / 2), Iio_mem_nhds (by linarith [hx.2]), ?_⟩
-  intro z hz
-  simp only [mem_inter_iff, mem_Iio, mem_Ici] at hz
-  exact ⟨le_trans hx.1 hz.2, by linarith [hz.1, hx.2]⟩
-
 theorem le_quadratic_reaction_solution_of_derivWithin_le {y : ℝ → ℝ} {T c A : ℝ}
     (hc : 0 < c) (hA : 0 ≤ A) (hsmall : c * (A + 1) * T ≤ 1 / 2)
     (hy : ContinuousOn y (Icc 0 T)) (h0 : y 0 ≤ A)

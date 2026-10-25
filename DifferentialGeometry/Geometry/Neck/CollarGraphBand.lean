@@ -9,7 +9,7 @@ namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev S := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private theorem raw_between_iff_signed (σ u v z : ℝ) (hσ : σ = 1 ∨ σ = -1)
+theorem raw_between_iff_signed (σ u v z : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (horder : σ * u < σ * v) :
     min u v ≤ z ∧ z ≤ max u v ↔ σ * u ≤ σ * z ∧ σ * z ≤ σ * v := by
   rcases hσ with rfl | rfl

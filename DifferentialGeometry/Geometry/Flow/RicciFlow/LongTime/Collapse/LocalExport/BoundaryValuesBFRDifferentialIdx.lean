@@ -404,7 +404,7 @@ theorem boundary_values_differential
     ((eventually_ratio_succ_le δ₀ hβsq).and ((eventually_ratio_succ_le δ₀ hθsq).and
     ((hnR.eventually_ge_atTop (32 * 130)).and ((hnR.eventually_ge_atTop (32 * (106 * Δ))).and
     ((hnR.eventually_ge_atTop (32 * (1000000 * Δ))).and
-    (eventually_ratio_sq_lt hδ₀ hRHS)))))))))
+    (eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt hδ₀ hRHS)))))))))
   clear t17 hnR
   refine hev.mono fun n hn => ?_
   clear hev

@@ -38,111 +38,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_add2_apply_local (g₀ : SmoothRiemannianMetric I M)
-    (S S' : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2 (S + S') x v =
-      unitModel (I := I) (M := M) g₀ 2 S x v + unitModel (I := I) (M := M) g₀ 2 S' x v := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-    add_apply, Tensor0SSpace.toModel_add, add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_sub2_apply_local (g₀ : SmoothRiemannianMetric I M)
-    (S S' : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2 (S - S') x v =
-      unitModel (I := I) (M := M) g₀ 2 S x v - unitModel (I := I) (M := M) g₀ 2 S' x v := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    sub_apply, Tensor0SSpace.toModel_sub, sub_apply]
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem deTurckLieTraceCoeff_apply_eq (g₀ g₁ : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 4)) (D : SmoothCcTensor g₀ 0 4) (x : M)
-    (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ) D) x v =
-      ∑ k : Fin (Module.finrank ℝ E),
-        ContinuousMultilinearMap.domDomCongr σ (unitModel (I := I) (M := M) g₀ 4 D x)
-          (Fin.cons (cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)))
-            (Fin.cons ((Module.finBasis ℝ E) k) v)) := by
-  rw [unitModel, operatorFieldApplication_toSection]
-  rw [show ((show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ).toSection x).comp
-        (show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x from
-          D.toSection x)) (unitTensor (I := I) (M := M) x) =
-      (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ).toSection x)
-        ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x from
-          D.toSection x) (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [deTurckLieTraceCoeff_toSection]
-  rw [show (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        (show Tensor0SBundle.TensorRSSpace 4 2 I x from deTurckLieTraceFib (I := I) g₁ σ x))
-        ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x from
-          D.toSection x) (unitTensor (I := I) (M := M) x)) =
-      deTurckLieTraceFib (I := I) g₁ σ x
-        ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x from
-          D.toSection x) (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [deTurckLieTraceFib, ContinuousLinearMap.comp_apply, domDomCongrFibPerm_apply,
-    cometricDoubleTraceFib_toModel, Tensor0SSpace.toModel_ofModel, modelDoubleTrace_apply]
-  simp only [unitModel]
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem deTurckLieSecondOrderPrincipalCoeff_apply_eq (g₀ g₁ : SmoothRiemannianMetric I M)
-    (D : SmoothCcTensor g₀ 0 4) (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀ g₁) D) x v =
-      ((∑ k : Fin (Module.finrank ℝ E),
-          unitModel (I := I) (M := M) g₀ 4 D x
-            ![v 0,
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)),
-              v 1, (Module.finBasis ℝ E) k])
-        + ∑ k : Fin (Module.finrank ℝ E),
-            unitModel (I := I) (M := M) g₀ 4 D x
-              ![v 1,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k)),
-                v 0, (Module.finBasis ℝ E) k])
-      - ∑ k : Fin (Module.finrank ℝ E),
-          unitModel (I := I) (M := M) g₀ 4 D x
-            ![v 0, v 1,
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)),
-              (Module.finBasis ℝ E) k] := by
-  rw [deTurckLieSecondOrderPrincipalCoeff, operatorFieldApplication_sub_left,
-    operatorFieldApplication_add_left,
-    unitModel_sub2_apply_local, unitModel_add2_apply_local,
-    deTurckLieTraceCoeff_apply_eq, deTurckLieTraceCoeff_apply_eq,
-    traceHessianCoeff_apply_eq]
-  congr 1
-  · congr 1
-    · refine Finset.sum_congr rfl fun k _ => ?_
-      rw [ContinuousMultilinearMap.domDomCongr_apply]
-      exact congrArg (fun t : Fin 4 → E => unitModel (I := I) (M := M) g₀ 4 D x t)
-        (by funext i; fin_cases i <;> rfl)
-    · refine Finset.sum_congr rfl fun k _ => ?_
-      rw [ContinuousMultilinearMap.domDomCongr_apply]
-      exact congrArg (fun t : Fin 4 → E => unitModel (I := I) (M := M) g₀ 4 D x t)
-        (by funext i; fin_cases i <;> rfl)
-  · refine Finset.sum_congr rfl fun k _ => ?_
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    exact congrArg (fun t : Fin 4 → E => unitModel (I := I) (M := M) g₀ 4 D x t)
-      (by funext i; fin_cases i <;> rfl)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 private lemma interior_product_toModel_eval (s : ℕ) (x : M) (v : TangentSpace I x)
     (D : Tensor0SBundle.Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
@@ -160,7 +55,7 @@ private lemma interior_product_toModel_eval (s : ℕ) (x : M) (v : TangentSpace 
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma connectionDifferenceFib_toModel_eval (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
+lemma connectionDifferenceFib_toModel_eval (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
     (om : Tensor0SBundle.Tensor0SSpace 1 I x) (w : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         ((show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
@@ -173,7 +68,7 @@ private lemma connectionDifferenceFib_toModel_eval (g₁ g₀ : SmoothRiemannian
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma deTurckLiePairTraceFib_toModel_eval (g₁ gA gB : SmoothRiemannianMetric I M)
+lemma deTurckLiePairTraceFib_toModel_eval (g₁ gA gB : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 6)) (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x)
     (w : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
@@ -201,7 +96,7 @@ private lemma deTurckLiePairTraceFib_toModel_eval (g₁ gA gB : SmoothRiemannian
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma deTurckLieKoszulTraceFib_toModel_eval (g₀ g₁ : SmoothRiemannianMetric I M)
+lemma deTurckLieKoszulTraceFib_toModel_eval (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 3)) (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x)
     (w : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
@@ -227,7 +122,7 @@ private lemma deTurckLieKoszulTraceFib_toModel_eval (g₀ g₁ : SmoothRiemannia
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (a b : E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x D) ![a, b] =
@@ -450,7 +345,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothR
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (w : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x D) w =
@@ -539,7 +434,7 @@ private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : Smooth
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrder_swapCore_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+lemma deTurckLieFirstOrder_swapCore_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 2 (Equiv.swap (0 : Fin 2) 1) x
@@ -555,7 +450,7 @@ private lemma deTurckLieFirstOrder_swapCore_eval (g₀ g₁ g_bg : SmoothRiemann
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrder_interiorProduct_eval (g₁ g_bg : SmoothRiemannianMetric I M)
+lemma deTurckLieFirstOrder_interiorProduct_eval (g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
@@ -570,7 +465,7 @@ private lemma deTurckLieFirstOrder_interiorProduct_eval (g₁ g_bg : SmoothRiema
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrder_koszulZero_eval (g₀ g₁ : SmoothRiemannianMetric I M)
+lemma deTurckLieFirstOrder_koszulZero_eval (g₀ g₁ : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
         (deTurckLieKoszulTraceFib (I := I) g₀ g₁ deTurckLieFirstOrderKoszulZeroPerm x D) v =

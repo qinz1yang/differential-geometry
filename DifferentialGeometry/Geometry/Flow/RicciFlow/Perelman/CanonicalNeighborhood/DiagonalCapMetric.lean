@@ -52,6 +52,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetFormula
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryCylinderMass
 
 section
 noncomputable section
@@ -435,20 +436,6 @@ open KappaSolutions
 private local instance sphereTwoDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private theorem scalarOneShrinkingCylinderMetric_zero_eq_roundThreeCylinderShrinkerMetric :
-    scalarOneShrinkingCylinderMetric 0 (by norm_num) = roundThreeCylinderShrinkerMetric := by
-  apply SmoothRiemannianMetric.ext_inner
-  rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
-  erw [scalarOneShrinkingCylinderMetric_inner, roundThreeCylinderShrinkerMetric,
-    SmoothRiemannianMetric.prod_inner]
-  simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric,
-    roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2), sub_zero, mul_one]
-  norm_num
-  erw [scaleMetric_inner]
-  change 2 * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w + a * b =
-    2 * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w + inner ℝ a b
-  rw [Real.inner_apply]
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
 
@@ -463,7 +450,7 @@ theorem pullbackMetric_diagonal_at_zero
     Diffeomorph.pullbackMetricCross (S.base.metric 0) d = cylinderDiagonalQuotientMetric := by
   apply localPullMetric_injective_of_surjective cylinderDiagonalQuotientMap
     cylinderDiagonalQuotientMap_isLocalDiffeomorph cylinderDiagonalQuotientMap_surjective
-  rw [hmetric 0 le_rfl, scalarOneShrinkingCylinderMetric_zero_eq_roundThreeCylinderShrinkerMetric,
+  rw [hmetric 0 le_rfl, scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker,
     localPullMetric_cylinderDiagonalQuotientMetric]
 
 theorem scalar_eq_one_of_diagonal_shrinking_model

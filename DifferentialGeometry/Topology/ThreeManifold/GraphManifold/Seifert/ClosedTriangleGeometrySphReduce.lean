@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphRel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSurj
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 
 set_option autoImplicit false
 
@@ -218,7 +219,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
   · have hs' : arg ((𝒦).σ.rotOne z) < 0 := not_le.mp hs
     refine ⟨_, hr.trans (foldRel_screwThree_discOne C hc h3 hχ D L hd'), ?_⟩
     have hd'' := L.refl_one_mem_discOne hd'
-    have hrr := rotOne_refl_one_sph (𝒦).hσ z
+    have hrr := CompactShape.rotOne_refl_one_sph (𝒦).hσ z
     have ha := arg_conj_of_neg hs'
     have hne' : (𝒦).σ.rotOne ((𝒦).σ.refl 1 z) ≠ 0 := by
       rw [hrr, map_ne_zero]

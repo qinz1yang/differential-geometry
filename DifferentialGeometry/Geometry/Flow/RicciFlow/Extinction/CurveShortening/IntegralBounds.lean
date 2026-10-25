@@ -73,7 +73,7 @@ private theorem contDiffOn_paramIntervalIntegral_Icc {s u : ℝ} (hsu : s < u) {
           exact (hF.contDiffWithinAt ⟨mem_univ x, ht⟩).comp t harg
             (fun τ hτ => ⟨mem_univ x, hτ⟩)
         exact (hx.differentiableWithinAt (by norm_num)).hasDerivWithinAt
-      have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral
+      have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_unitIntervalIntegral
         hF.continuousOn hG.continuousOn hderiv
       rw [Nat.cast_succ, contDiffOn_succ_iff_derivWithin hS]
       refine ⟨fun t ht => (hmain t ht).differentiableWithinAt, ?_, ?_⟩
@@ -212,7 +212,7 @@ private theorem length_hasDerivWithinAt (B : RicciBackground (I := I) (M := M) D
     (CurveMap.pairingEvolution B hsu hwindow c hc)
   have hv := joint_continuousOn_speed B hwindow c hc
   have hq := CurveMap.q_continuousOn B hsu hwindow c hc
-  have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral
+  have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_unitIntervalIntegral
     hv (hq.neg.mul hv) (fun x τ hτ => hsp x τ hτ)
   have hfun : c.length B.family.metric =
       fun τ : ℝ => ∫ x in (0 : ℝ)..1, c.speed B.family.metric x τ := by
@@ -1688,46 +1688,6 @@ theorem totalCurvature_upper_right_slope
 section MaxPrincipleHelpers
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
-private theorem mp_velocity_contMDiff (γ : ℝ → M)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) :
-    ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun x => TotalSpace.mk' E (γ x) (mfderiv 𝓘(ℝ, ℝ) I γ x (1 : ℝ))) := by
-  have hunit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
-      (fun x : ℝ => TotalSpace.mk' ℝ
-        (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ)) := by
-    intro x
-    rw [contMDiffAt_totalSpace]
-    refine ⟨contMDiffAt_id, ?_⟩
-    simpa only [trivializationAt_model_space_apply] using
-      (contMDiffAt_const (c := (1 : ℝ)))
-  change ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-    (tangentMap 𝓘(ℝ, ℝ) I γ ∘ fun x : ℝ =>
-      TotalSpace.mk' ℝ (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ))
-  exact (hγ.contMDiff_tangentMap (le_refl _)).comp hunit
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
-private theorem mp_inner_contDiff (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (V W : ∀ x, TangentSpace I (γ x))
-    (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
-    (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun x => TotalSpace.mk' E (γ x) (V x)))
-    (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun x => TotalSpace.mk' E (γ x) (W x))) :
-    ContDiff ℝ ∞ (fun x => g.inner (γ x) (V x) (W x)) := by
-  have htotal : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun x => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ)
-        (γ x) (g.inner (γ x) (V x) (W x))) := by
-    apply ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E)
-    · exact g.contMDiff.comp hg
-    · exact hV
-    · exact hW
-  apply contMDiff_iff_contDiff.mp
-  intro x
-  have hx := htotal x
-  simp only [contMDiffAt_totalSpace] at hx
-  exact hx.2
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 private theorem mp_speed_contDiff (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (hi : c.ImmersedOn (I := I) (Icc s u)) (hc : c.SmoothOn (I := I) (Icc s u))
     (t : ℝ) (ht : t ∈ Icc s u) :
@@ -1736,15 +1696,15 @@ private theorem mp_speed_contDiff (c : CurveMap M) (g : ℝ → SmoothRiemannian
     contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c (Icc s u) hc t ht)
   have hX : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (c.lift x t) (c.X (I := I) x t)) := by
-    have h := mp_velocity_contMDiff (I := I) (fun x => c.lift x t) hγ
+    have h := slice_velocity_contMDiff (I := I) (fun x => c.lift x t) hγ
     simpa only [CurveMap.X] using h
-  have hinner := mp_inner_contDiff (I := I) (g t) (fun x => c.lift x t)
+  have hinner := slice_inner_contDiff (I := I) (g t) (fun x => c.lift x t)
     (fun x => c.X x t) (fun x => c.X x t) hγ hX hX
   exact hinner.sqrt (fun x => ne_of_gt ((g t).pos (c.lift x t) (c.X x t) (hi x t ht)))
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] hBoundary in
-private theorem mp_deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : ℝ}
+theorem mp_deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : ℝ}
     (hmax : IsLocalMax G x₀) (hG : ContDiffAt ℝ 2 G x₀) :
     deriv (deriv G) x₀ ≤ 0 := by
   by_contra hcon
@@ -1801,7 +1761,7 @@ private theorem mp_deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : �
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] hBoundary in
-private theorem mp_deriv_inv_mul_nonpos {σ φ : ℝ → ℝ} {x₀ L : ℝ}
+theorem mp_deriv_inv_mul_nonpos {σ φ : ℝ → ℝ} {x₀ L : ℝ}
     (hσ : ContinuousAt σ x₀) (hσpos : 0 < σ x₀)
     (hφ0 : φ x₀ = 0) (hφ : HasDerivAt φ L x₀) (hL : L ≤ 0) :
     deriv (fun y => (σ y)⁻¹ * φ y) x₀ ≤ 0 := by

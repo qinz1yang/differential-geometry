@@ -66,7 +66,7 @@ theorem exists_displacement_cover (hn : 1 ≤ n) {U : Set (PO n 1)} (hU : U ∈ 
       V⁻¹ ⊆ W⁻¹ := Set.inv_subset_inv.mpr interior_subset
       _ = W := hWinv
   have hC : IsCompact {g : PO n 1 | displacement hn g ≤ 1} :=
-    DirichletDomain.isCompact_orbit_preimage hn 1
+    DirichletDomain.isCompact_orbit_preimage_aux hn 1
   have hcover : {g : PO n 1 | displacement hn g ≤ 1} ⊆ ⋃ c : PO n 1, c • V := by
     intro g _
     exact mem_iUnion.mpr ⟨g, 1, hV1, mul_one g⟩

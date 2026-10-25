@@ -13,8 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialLayerNoncollapsing
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (ball_volume_lower_bound_of_closedSlab_stage_zero)
 
 theorem exists_initial_layer_all_ball_volume_lower_bound
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)

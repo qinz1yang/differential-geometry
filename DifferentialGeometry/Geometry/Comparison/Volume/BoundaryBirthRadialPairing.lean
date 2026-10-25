@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePerpendicular
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 import DifferentialGeometry.Geometry.Geodesic.Jacobi.Naturality
 import DifferentialGeometry.Geometry.Geodesic.Jacobi.RadialPairing
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -22,8 +23,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem birthRadialPairing_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryBirthJacobi_radial_pairing
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
@@ -31,7 +30,7 @@ theorem boundaryBirthJacobi_radial_pairing
       G.inner y w z = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y w z) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      birthRadialPairing_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -54,7 +53,7 @@ theorem boundaryBirthJacobi_radial_pairing
             (curveVelocity (I := 𝓘(ℝ, E)) (fun r => ρ (q.1, r)) q.2) =
           G.inner (extChartAt I p p) w q.1 := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    birthRadialPairing_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
@@ -100,7 +99,7 @@ theorem boundaryBirthJacobi_perpendicular
       G.inner y w z = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y w z) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      birthRadialPairing_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -123,7 +122,7 @@ theorem boundaryBirthJacobi_perpendicular
             (curveVelocity (I := 𝓘(ℝ, E)) (fun r => ρ (q.1, r)) q.2) =
           0 := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    birthRadialPairing_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
@@ -139,7 +138,7 @@ theorem boundaryBirth_velocity_norm
       G.inner y w z = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y w z) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      birthRadialPairing_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -157,7 +156,7 @@ theorem boundaryBirth_velocity_norm
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => ρ (q.1, r)) q.2) =
         G.inner (extChartAt I p p) q.1 q.1 := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    birthRadialPairing_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

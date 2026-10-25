@@ -304,7 +304,7 @@ theorem AdaptedPiecewiseLinearChart.exists_local_modification
     exact b.fixed_injective ⟨hx.1, hUm x hx.2⟩ ⟨hy.1, hUm y hy.2⟩ hxy
   obtain ⟨G, P, hP, κ, B, w, H, href, hdim, hAP, -, hκ, hB, hAB,
     hgp, hGout, hGfix, hGnear, hGsource, hGcore, hPL⟩ :=
-    DifferentialGeometry.Topology.PiecewiseLinear.exists_piecewise_linear_approximation
+    DifferentialGeometry.Topology.Engulfing.exists_local_optimal_approximation
       K hK L hLK hd b.chart g b.center b.radii_lt b.outer_subset hε
       hA hAK hU hAU (fun x hx => (hUm x hx).1)
       (fun x hx => ball_subset_closedBall (hUm x hx).2) hfixed hinj

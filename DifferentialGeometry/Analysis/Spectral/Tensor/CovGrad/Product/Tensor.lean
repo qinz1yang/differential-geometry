@@ -1076,7 +1076,7 @@ private lemma unitModel_covGrad_eq_tensor0SCovariantDerivative (g : SmoothRieman
     (unitZeroSec (I := I) (M := M) x) v]
   with_unfolding_all
     rw [tensorCovDerivAt_def (I := I) (M := M) g 0 s W x (v 0)]
-  rw [tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g s
+  rw [covDeriv_unit_eval_eq (I := I) (M := M) g s
     W.toSection x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))]
   rfl
 

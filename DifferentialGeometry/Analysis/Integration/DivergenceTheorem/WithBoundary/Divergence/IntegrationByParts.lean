@@ -7,6 +7,7 @@ import Mathlib.Topology.Algebra.Support
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.POUReduction
+import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
 
 noncomputable section
 
@@ -29,11 +30,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [Module.Finite ℝ E] in
-private lemma isOpen_interior_M : IsOpen (I.interior M) :=
-  I.isOpen_interior (M := M) (n := ∞)
-    (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
 
 lemma tangentSectionAction_continuous_of_interior_support
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -171,7 +167,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
     by_cases hx : x ∈ tsupport (divergenceGWithBoundary (I := I) g Y)
     · exact ((divergence_g_with_boundary_continuousOn_interior
         (I := I) g Y) x (hdiv_supp hx)).continuousAt
-          (isOpen_interior_M.mem_nhds (hdiv_supp hx))
+          (Geometry.Operator.WithBoundary.isOpen_interior_M'.mem_nhds (hdiv_supp hx))
     · have hopen : IsOpen (tsupport (divergenceGWithBoundary (I := I) g Y))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have heq : divergenceGWithBoundary (I := I) g Y =ᶠ[𝓝 x]
@@ -279,7 +275,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (isOpen_interior_M.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior_M'.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]

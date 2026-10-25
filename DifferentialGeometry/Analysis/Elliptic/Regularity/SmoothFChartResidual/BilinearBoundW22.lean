@@ -60,7 +60,7 @@ private lemma memWkp_chartPushedRaw_etaTimesV_three
   have hCP_compact : HasCompactSupport
       (chartPushedRaw (I := I) (M := M) α
         (etaTimesV (I := I) (M := M) α v.toFun)) :=
-    chartPushedRaw_smooth_hasCompactSupport_local (I := I) (M := M) hηv_support
+    DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M) hηv_support
   have hCP_tsupp : tsupport (chartPushedRaw (I := I) (M := M) α
         (etaTimesV (I := I) (M := M) α v.toFun)) ⊆
       chartTargetEuclid (I := I) (M := M) α :=
@@ -124,30 +124,6 @@ private lemma wkpNorm_chartPushedRaw_etaTimesV_le_three
   intro v
   have h_v_MemWkpChart : MemWkpChart (I := I) (M := M) 3 2 v.toFun :=
     memWkpChart_of_contMDiff_k (I := I) (M := M) (by norm_num) 3 v.smooth
-  have h_funext : etaTimesV (I := I) (M := M) α v.toFun =
-      fun x : M => chartStrictCutoff (I := I) (M := M) α x * v.toFun x := by
-    funext x; rfl
-  rw [h_funext]
-  exact hC_bound h_v_MemWkpChart
-
-private lemma wkpNorm_chartPushedRaw_etaTimesV_le_two
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ∃ C : ℝ, 0 < C ∧ ∀ v : SmoothScalar g,
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-        (d := Module.finrank ℝ E) 2 2
-        (chartPushedRaw (I := I) (M := M) α
-          (etaTimesV (I := I) (M := M) α v.toFun))
-        (chartTargetEuclid (I := I) (M := M) α) ≤
-      ENNReal.ofReal C * wkpNormChart (I := I) (M := M) 2 2
-        (fun x : M => v.toFun x) := by
-  classical
-  obtain ⟨C, hC_pos, hC_bound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.wkpNorm_chartPushedRaw_strictCutoff_mul_le
-      (I := I) (M := M) g α 2 (p := 2) (by norm_num) (by norm_num)
-  refine ⟨C, hC_pos, ?_⟩
-  intro v
-  have h_v_MemWkpChart : MemWkpChart (I := I) (M := M) 2 2 v.toFun :=
-    memWkpChart_of_contMDiff_k (I := I) (M := M) (by norm_num) 2 v.smooth
   have h_funext : etaTimesV (I := I) (M := M) α v.toFun =
       fun x : M => chartStrictCutoff (I := I) (M := M) α x * v.toFun x := by
     funext x; rfl
@@ -548,7 +524,7 @@ theorem wkpNorm_smoothFChartResidual_le_wkpNormChart_w22
     have hCP_compact : HasCompactSupport
         (chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun)) :=
-      chartPushedRaw_smooth_hasCompactSupport_local (I := I) (M := M) h_support
+      DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M) h_support
     have hCP_tsupp : tsupport (chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun)) ⊆
         chartTargetEuclid (I := I) (M := M) α :=
@@ -572,7 +548,7 @@ theorem wkpNorm_smoothFChartResidual_le_wkpNormChart_w22
     have hCP_compact : HasCompactSupport
         (chartPushedRaw (I := I) (M := M) α
           (lapPiece (I := I) (M := M) g α v.toFun)) :=
-      chartPushedRaw_smooth_hasCompactSupport_local (I := I) (M := M) h_support
+      DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M) h_support
     have hCP_tsupp : tsupport (chartPushedRaw (I := I) (M := M) α
           (lapPiece (I := I) (M := M) g α v.toFun)) ⊆
         chartTargetEuclid (I := I) (M := M) α :=

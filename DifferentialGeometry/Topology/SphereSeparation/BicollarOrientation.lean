@@ -130,29 +130,12 @@ structure IsAxiallyOrientedAtZero
   upper_subset_end :
     upperHalfImage Φ (axialZero ha) ⊆ (d (axialZero ha)).endSide
 
-private theorem axialIcc_isCompact_orientation {a : ℝ}
-    (s t : AxialInterval a) :
-    IsCompact (Icc s t : Set (AxialInterval a)) := by
-  let f : Icc (s : ℝ) (t : ℝ) → AxialInterval a := fun r =>
-    ⟨r.1, lt_of_lt_of_le s.2.1 r.2.1,
-      lt_of_le_of_lt r.2.2 t.2.2⟩
-  have hf : Continuous f := by fun_prop
-  have hrange : Set.range f = Icc s t := by
-    ext r
-    constructor
-    · rintro ⟨q, rfl⟩
-      exact q.2
-    · intro hr
-      exact ⟨⟨r.1, hr⟩, Subtype.ext rfl⟩
-  rw [← hrange]
-  exact isCompact_range hf
-
 private theorem closedSlabImage_isCompact
     {N : Type*} [TopologicalSpace N] {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ)
     (s t : AxialInterval a) :
     IsCompact (closedSlabImage Φ s t) := by
-  exact (isCompact_univ.prod (axialIcc_isCompact_orientation s t)).image hΦ
+  exact (isCompact_univ.prod (IsAxiallyOriented.axialIcc_isCompact s t)).image hΦ
 
 private theorem lowerHalf_disjoint_slice
     {N : Type*} {a : ℝ} {Φ : SphereTwo × AxialInterval a → N}

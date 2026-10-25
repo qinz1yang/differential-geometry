@@ -498,17 +498,6 @@ section T1Bound
 
 variable {n : ℕ}
 
-omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem cotangent_sharp_orthonormal_basis_expand
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : ∀ i j : Fin n,
-      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    cotangentSharp (I := I) g x β =
-      ∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) • basis e := by
-  exact cotangentSharp_eq_sum_orthonormal_basis (I := I) g basis horth β
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensor_zero_five_vec_five_sum_last
@@ -650,18 +639,6 @@ section SolutionT1Bound
 
 variable {n : ℕ}
 
-omit [I.Boundaryless] [IsManifold I 2 M] in
-omit [SigmaCompactSpace M] in
-theorem rmFrozenSlot_basis_component
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
-    (Vm : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M → Type _))
-    (x₀ : M) (e : TangentSpace I x₀) :
-    rmFrozenSlotField (I := I) S t q Vm x₀ (fun _ : Fin 1 => e) =
-      S.base.rm04 t x₀ (Function.update (fun i : Fin 4 => Vm i x₀) q e) :=
-  rmFrozenSlotField_apply_vec (I := I) S t q Vm x₀ e
-
 open DifferentialGeometry.TensorLieDeriv in
 omit [I.Boundaryless] in
 omit [Module.Finite ℝ E] in
@@ -761,7 +738,7 @@ theorem abs_nablaLapComm_T1_covConst_le
               (S.base.rm04 (t : Real) x₀
                 (fun p : Fin 4 => basis ((Function.update m q e) p))) ^ 2 := by
           intro e
-          rw [rmFrozenSlot_basis_component (I := I) S (t : Real) q Vm x₀ (basis e)]
+          rw [rmFrozenSlotField_apply_vec (I := I) S (t : Real) q Vm x₀ (basis e)]
           congr 2
           funext p
           by_cases hp : p = q
@@ -927,15 +904,6 @@ end SolutionT1Bound
 section ReactionBound
 
 variable {n : ℕ}
-
-private theorem sum_pi_fin_succ {Idx : Type*} [Fintype Idx] {k : ℕ}
-    (f : (Fin (k + 1) → Idx) → Real) :
-    (∑ idx : Fin (k + 1) → Idx, f idx) =
-      ∑ a : Idx, ∑ rest : Fin k → Idx, f (Fin.cons a rest) := by
-  classical
-  rw [← (Fin.consEquiv (fun _ : Fin (k + 1) => Idx)).sum_comp f]
-  rw [Fintype.sum_prod_type]
-  rfl
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in

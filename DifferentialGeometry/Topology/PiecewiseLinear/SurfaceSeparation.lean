@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCrossingObstruction
 import DifferentialGeometry.Topology.PiecewiseLinear.SingleIntersectionCircle
 import DifferentialGeometry.Topology.PiecewiseLinear.TransverseSegment
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 
 open Set
 
@@ -65,19 +66,6 @@ private theorem injOn_of_affine_line_parameter {A : Set E} {γ : ℝ → E} {H :
   rw [huw]
 
 open Classical in
-private theorem exists_pair_of_isPLSphere {S : Set E} (hS : IsPLSphere 1 S) :
-    ∃ p ∈ S, ∃ q ∈ S, p ≠ q := by
-  obtain ⟨f, hf⟩ := hS
-  have hp : (Pi.single (0 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
-    ⟨Convexity.StdSimplex.single_mem_coordinateSet ℝ _, 1, by simp⟩
-  have hq : (Pi.single (1 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
-    ⟨Convexity.StdSimplex.single_mem_coordinateSet ℝ _, 0, by simp⟩
-  refine ⟨_, hf.bijOn.mapsTo hp, _, hf.bijOn.mapsTo hq, ?_⟩
-  intro heq
-  have h := congrFun (hf.bijOn.injOn hp hq heq) 0
-  norm_num at h
-
-open Classical in
 private theorem not_isPreconnected_compl_of_disk [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (D : Geometry.SimplicialComplex ℝ E) [Finite D.faces] (hDball : IsPLBall 2 D.space)
     (L : Geometry.SimplicialComplex ℝ F) [Finite L.faces]
@@ -90,7 +78,7 @@ private theorem not_isPreconnected_compl_of_disk [FiniteDimensional ℝ E] [Fini
   have hDman := hDball.isCombinatorialManifoldWithBoundary
   let S := (boundaryComplex 2 D).space
   have hS : IsPLSphere 1 S := isPLSphere_boundaryComplex_space_of_isPLBall D hDball
-  obtain ⟨p, hp, q, hq, hpq⟩ := exists_pair_of_isPLSphere hS
+  obtain ⟨p, hp, q, hq, hpq⟩ := exists_ne_mem_of_isPLSphere_one hS
   obtain ⟨A, B, γ, δ, H, hγ, hδ, hunion, _, hH, hHA, hHB, _⟩ :=
     exists_piecewiseAffineOn_circle_single_intersection hS hp hq hpq
       (isPolyhedron_space L).isClosed hconn hr hline

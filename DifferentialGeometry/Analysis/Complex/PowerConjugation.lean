@@ -9,6 +9,8 @@ import Lean.Elab.Tactic.Omega
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
+import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
 
 set_option autoImplicit false
 
@@ -23,25 +25,6 @@ def complexPowerConjugate (m : ℕ) (A : ℂ → ℂ →L[ℝ] ℂ) (w : ℂ) : 
   if w = 0 then ContinuousLinearMap.id ℝ ℂ else
     (ContinuousLinearMap.mul ℝ ℂ ((w ^ m)⁻¹)).comp
       ((A w).comp (ContinuousLinearMap.mul ℝ ℂ (w ^ m)))
-
-private theorem inverse_power_hasFDerivAt
-    (m : ℕ) {w : ℂ} (hw : w ≠ 0) :
-    HasFDerivAt (fun z : ℂ => (z ^ m)⁻¹)
-      ((ContinuousLinearMap.toSpanSingleton ℂ
-        (-(m : ℂ) * (w ^ (m + 1))⁻¹)).restrictScalars ℝ) w := by
-  have he : -(m : ℤ) - 1 = -((m + 1 : ℕ) : ℤ) := by omega
-  have hd := ((hasDerivAt_zpow (-(m : ℤ)) w (Or.inl hw)).hasFDerivAt).restrictScalars ℝ
-  simpa only [he, Int.cast_neg, Int.cast_natCast, zpow_neg, zpow_natCast] using hd
-
-private theorem norm_fderiv_operator_comp_le
-    {A B : ℂ → ℂ →L[ℝ] ℂ} {w : ℂ}
-    (hA : DifferentiableAt ℝ A w) (hB : DifferentiableAt ℝ B w) :
-    ‖fderiv ℝ (fun z => (A z).comp (B z)) w‖ ≤
-      ‖A w‖ * ‖fderiv ℝ B w‖ + ‖fderiv ℝ A w‖ * ‖B w‖ := by
-  have hb := ContinuousLinearMap.norm_fderiv_bilinear_le
-    (ContinuousLinearMap.compL ℝ ℂ ℂ ℂ) hA hB
-  exact hb.trans (mul_le_of_le_one_left (by positivity)
-    (ContinuousLinearMap.norm_compL_le ℝ ℂ ℂ ℂ))
 
 private theorem complexPowerConjugate_sub_id
     (m : ℕ) (A : ℂ → ℂ →L[ℝ] ℂ) {w : ℂ} (hw : w ≠ 0) :
@@ -92,7 +75,7 @@ private theorem power_multiplication_derivative_bounds
           rw [← pow_succ, Nat.sub_add_cancel hm]
         rw [he]
         field_simp [norm_ne_zero_iff.mpr hw]
-  · have hi := inverse_power_hasFDerivAt m hw
+  · have hi := inverse_power_fderiv m hw
     change ‖fderiv ℝ ((ContinuousLinearMap.mul ℝ ℂ) ∘
       (fun z : ℂ => (z ^ m)⁻¹)) w‖ ≤ (m : ℝ) * (‖w‖ ^ (m + 1))⁻¹
     rw [((ContinuousLinearMap.mul ℝ ℂ).hasFDerivAt.comp w hi).fderiv]
@@ -147,7 +130,7 @@ private theorem complexPowerConjugate_pointwise_bounds
       (by rw [hPn]; exact mul_le_mul_of_nonneg_right hDn (by positivity))
   have hBD : ‖fderiv ℝ B w‖ ≤
       (C * ‖w‖ ^ 2) * ((m : ℝ) * ‖w‖ ^ m / ‖w‖) + (C * ‖w‖) * ‖w‖ ^ m := by
-    apply (norm_fderiv_operator_comp_le hD.differentiableAt_one hP.differentiableAt_one).trans
+    apply (root2_norm_fderiv_clm_comp_le hD.differentiableAt_one hP.differentiableAt_one).trans
     rw [hPn]
     exact add_le_add
       (mul_le_mul hDn hPD (norm_nonneg _) (by positivity))
@@ -167,7 +150,7 @@ private theorem complexPowerConjugate_pointwise_bounds
     rw [hKD]
     calc
       _ ≤ ‖J w‖ * ‖fderiv ℝ B w‖ + ‖fderiv ℝ J w‖ * ‖B w‖ :=
-        norm_fderiv_operator_comp_le hJ.differentiableAt_one hB.differentiableAt_one
+        root2_norm_fderiv_clm_comp_le hJ.differentiableAt_one hB.differentiableAt_one
       _ ≤ (‖w‖ ^ m)⁻¹ *
           ((C * ‖w‖ ^ 2) * ((m : ℝ) * ‖w‖ ^ m / ‖w‖) +
             (C * ‖w‖) * ‖w‖ ^ m) +

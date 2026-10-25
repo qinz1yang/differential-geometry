@@ -17,9 +17,8 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq
-  overlap_spatialWitness_transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open private overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
 
 private theorem exists_ready_two_overlap_geometric_extension_with_native_certificate
     (certificate : RetainedCoreHistory.{u} → Prop)

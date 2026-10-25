@@ -111,7 +111,7 @@ theorem exists_uniform_metricEquiv_of_curvatureBound
   change DifferentialGeometry.Geometry.Riemannian.VolumeComparison.Rm04GlobalBound
     (I := I) (M := Y.M) Y.metric K at hRm
   obtain ⟨r, hr, hrR, hcontrol⟩ :=
-    exists_uniform_local_intrFrame_control (I := I) (M := Y.M) Y.metric hEnorm
+    Comparison.Jacobi.exists_uniform_intrinsicFrame_metric_bounds_and_localDiffeomorph (I := I) (M := Y.M) Y.metric hEnorm
       (R := 1) (K := K) (by norm_num) hK
   refine ⟨r, hr, ?_⟩
   dsimp only [PointedIntrinsicFrameControl]
@@ -135,7 +135,7 @@ theorem exists_uniform_metricEquiv_of_curvatureBound_uniform
         PointedRm04Bound (I := I) Y K →
           PointedIntrinsicFrameControl (I := I) Y hcomplete r := by
   obtain ⟨r, hr, hrR, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E)
+    Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E)
       (R := 1) (K := K) (by norm_num) hK
   refine ⟨r, hr, ?_⟩
   intro Y hcomplete hRm
@@ -173,7 +173,7 @@ theorem exists_uniform_metricEquiv_of_curvatureBound_uniform
           intrinsicFrameMetric (I := I) Y.metric hEnorm p z v v ∧
         intrinsicFrameMetric (I := I) Y.metric hEnorm p z v v ≤ 2 * ‖v‖ ^ 2 := by
     intro z hz v
-    exact intrinsicFrameMetric_bounds_of_local_curvature (I := I) (M := Y.M)
+    exact Comparison.Jacobi.intrinsicFrameMetric_bounds_of_gronwall (I := I) (M := Y.M)
       Y.metric hEnorm p (K := K) (R := 1) hK (fun y _ => hRm y)
       (hz.trans_le hrR) (herror ‖z‖ (norm_nonneg _) hz.le) v
   have hnot : ∀ z ∈ Metric.ball (0 : E) r,

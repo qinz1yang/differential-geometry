@@ -30,7 +30,7 @@ private theorem odd_half_planes (p : (ℝ × ℝ) × ℝ) :
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem cone_union (p : E) (X Y : Set E) :
+theorem cone_union (p : E) (X Y : Set E) :
     coneSet p (X ∪ Y) = coneSet p X ∪ coneSet p Y := by
   ext x
   simp only [mem_coneSet_iff, mem_union, exists_or, or_and_right]

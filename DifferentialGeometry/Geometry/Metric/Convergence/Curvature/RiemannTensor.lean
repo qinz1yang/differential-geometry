@@ -18,85 +18,6 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-private lemma chartGram_partial_bound_riem
-    (gRef : SmoothRiemannianMetric I M) (α : M)
-    {K : Set M} (hK : IsCompact K)
-    (hKchart : K ⊆ (chartAt H α).source)
-    (B : Real) :
-    ∃ Q : Real, 0 ≤ Q ∧ ∀ w : SmoothRiemannianMetric I M,
-      (∀ y ∈ K, ∀ a : ℕ, a ≤ 2 →
-        metricCovDerivNorm (I := I) a w gRef y ≤ B) →
-      ∀ y ∈ K,
-        (∀ m a b : Fin (Module.finrank Real E),
-          |partialDeriv (E := E) m (chartGramOnE (I := I) w α a b)
-            (extChartAt I α y)| ≤ Q) ∧
-        (∀ d m a b : Fin (Module.finrank Real E),
-          |partialDeriv (E := E) d
-            (partialDeriv (E := E) m (chartGramOnE (I := I) w α a b))
-              (extChartAt I α y)| ≤ Q) := by
-  classical
-  let 𝓖 := {w : SmoothRiemannianMetric I M //
-    ∀ y ∈ K, ∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a w gRef y ≤ B}
-  let gFam : 𝓖 → SmoothRiemannianMetric I M := fun w => w.1
-  have hbdd : ∀ q : ℕ, q ≤ 2 → ∃ C : Real, ∀ k : 𝓖, ∀ y ∈ K,
-      metricCovDerivNorm (I := I) q (gFam k) gRef y ≤ C := by
-    intro q hq
-    exact ⟨B, fun k y hy => k.2 y hy q hq⟩
-  obtain ⟨Q1, hQ10, hQ1⟩ := chartGram_iter_le (I := I) gRef gFam α hK hKchart 1
-    (fun q hq => hbdd q (by omega))
-  obtain ⟨Q2, hQ20, hQ2⟩ := chartGram_iter_le (I := I) gRef gFam α hK hKchart 2 hbdd
-  set V : Real := ∑ a : Fin (Module.finrank Real E), ‖(chartModelBasis E) a‖ with hV
-  have hV0 : 0 ≤ V := Finset.sum_nonneg fun _ _ => norm_nonneg _
-  refine ⟨max (Q1 * V) (Q2 * V ^ 2),
-    le_max_of_le_left (mul_nonneg hQ10 hV0), ?_⟩
-  intro w hw y hy
-  let k : 𝓖 := ⟨w, hw⟩
-  constructor
-  · intro m a b
-    let f : E → Real := chartGramOnE (I := I) w α a b
-    have happ := (iteratedFDeriv ℝ 1 f (extChartAt I α y)).le_opNorm_mul_pow_of_le
-        (b := V) (m := fun i : Fin 1 => (chartModelBasis E) (![m] i))
-        ((pi_norm_le_iff_of_nonneg hV0).mpr fun i =>
-          Finset.single_le_sum (fun a _ => norm_nonneg ((chartModelBasis E) a))
-            (Finset.mem_univ (![m] i)))
-    rw [Real.norm_eq_abs] at happ
-    have heval : iteratedFDeriv Real 1 f (extChartAt I α y)
-          ![(chartModelBasis E) m] = partialDeriv (E := E) m f (extChartAt I α y) := by
-      rw [partialDeriv_eq_iteratedFDeriv_one]
-    have hargs : (fun i : Fin 1 => (chartModelBasis E) (![m] i)) =
-        ![(chartModelBasis E) m] := by
-      funext i
-      fin_cases i
-      rfl
-    rw [hargs, heval, pow_one] at happ
-    exact happ.trans <| (mul_le_mul_of_nonneg_right (hQ1 k y hy a b) hV0).trans <|
-      le_max_left _ _
-  · intro d m a b
-    let f : E → Real := chartGramOnE (I := I) w α a b
-    have hyint : extChartAt I α y ∈ interior (extChartAt I α).target := by
-      rw [(isOpen_extChartAt_target (I := I) α).interior_eq]
-      exact (extChartAt I α).map_source (by rw [extChartAt_source]; exact hKchart hy)
-    have hf : ContDiffAt Real ∞ f (extChartAt I α y) :=
-      ((chartGramOnE_contDiffOn (I := I) w α a b).mono interior_subset).contDiffAt
-        (isOpen_interior.mem_nhds hyint)
-    have happ := (iteratedFDeriv ℝ 2 f (extChartAt I α y)).le_opNorm_mul_pow_of_le
-        (b := V) (m := fun i : Fin 2 => (chartModelBasis E) (![d, m] i))
-        ((pi_norm_le_iff_of_nonneg hV0).mpr fun i =>
-          Finset.single_le_sum (fun a _ => norm_nonneg ((chartModelBasis E) a))
-            (Finset.mem_univ (![d, m] i)))
-    rw [Real.norm_eq_abs] at happ
-    have heval : iteratedFDeriv Real 2 f (extChartAt I α y)
-          ![(chartModelBasis E) d, (chartModelBasis E) m] =
-        partialDeriv (E := E) d (partialDeriv (E := E) m f) (extChartAt I α y) := by
-      rw [partialDeriv_partialDeriv_eq_iteratedFDeriv_two f hf d m]
-    have hargs : (fun i : Fin 2 => (chartModelBasis E) (![d, m] i)) =
-        ![(chartModelBasis E) d, (chartModelBasis E) m] := by
-      funext i
-      fin_cases i <;> rfl
-    rw [hargs, heval] at happ
-    exact happ.trans <| (mul_le_mul_of_nonneg_right (hQ2 k y hy a b) (sq_nonneg V)).trans <|
-      le_max_right _ _
-
 theorem exists_abs_chartRiemannTensor_sub_le
     (gRef : SmoothRiemannianMetric I M) (α : M)
     {K : Set M} (hK : IsCompact K)
@@ -116,7 +37,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
           chartRiemannTensor (I := I) u' α i j k l (extChartAt I α y)| ≤
         C * ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q u u' gRef y := by
   classical
-  obtain ⟨Q, hQ0, hQ⟩ := chartGram_partial_bound_riem (I := I) gRef α hK hKchart B
+  obtain ⟨Q, hQ0, hQ⟩ := chartGram_partial_bound (I := I) gRef α hK hKchart B
   obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
   obtain ⟨CJ, hCJ0, hCJ⟩ := exists_chartMetricJet2DiffSum_le (I := I) gRef α hK hKchart
@@ -303,7 +224,7 @@ theorem exists_abs_chartRiemannTensor_le
       ∀ y ∈ K, ∀ i j k l : Fin (Module.finrank Real E),
         |chartRiemannTensor (I := I) u α i j k l (extChartAt I α y)| ≤ C := by
   classical
-  obtain ⟨Q, hQ0, hQ⟩ := chartGram_partial_bound_riem (I := I) gRef α hK hKchart B
+  obtain ⟨Q, hQ0, hQ⟩ := chartGram_partial_bound (I := I) gRef α hK hKchart B
   obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
   set nR : Real := (Module.finrank Real E : Real) with hnR

@@ -57,7 +57,7 @@ private abbrev terminalRmSub (x : F.M) :
   ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
     metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
 
-private theorem finrank_morseModel_three :
+theorem finrank_morseModel_three :
     Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
   simp [DifferentialGeometry.Topology.Morse.MorseModel]
 

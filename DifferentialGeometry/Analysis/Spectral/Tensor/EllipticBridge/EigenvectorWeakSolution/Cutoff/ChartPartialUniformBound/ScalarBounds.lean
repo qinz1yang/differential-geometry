@@ -64,12 +64,6 @@ lemma abs_prod_kronecker_le_one
       · rw [ite_eq_left hf, abs_one, one_mul]; exact ih
       · rw [ite_eq_right hf, abs_zero, zero_mul]; exact zero_le_one
 
-private lemma abs_kronecker_le_one' {P : Prop} [Decidable P] :
-    |if P then (1 : ℝ) else 0| ≤ 1 := by
-  by_cases h : P
-  · rw [ite_eq_left h, abs_one]
-  · rw [ite_eq_right h, abs_zero]; exact zero_le_one
-
 lemma abs_sum_coeff_kronecker_le
     {ι : Type*} (t : Finset ι) (f : ι → ℝ) (P : ι → Prop) [DecidablePred P]
     {Cχ : ℝ} (hCχ_nn : 0 ≤ Cχ) (hf : ∀ i ∈ t, |f i| ≤ Cχ) :
@@ -81,23 +75,13 @@ lemma abs_sum_coeff_kronecker_le
     rw [abs_mul]
     calc |f i| * |if P i then (1 : ℝ) else 0|
         ≤ Cχ * 1 :=
-          mul_le_mul (hf i hi) abs_kronecker_le_one' (abs_nonneg _) hCχ_nn
+          mul_le_mul (hf i hi) abs_kronecker_le_one (abs_nonneg _) hCχ_nn
       _ = Cχ := mul_one _
   calc |∑ i ∈ t, f i * (if P i then (1 : ℝ) else 0)|
       ≤ ∑ i ∈ t, |f i * (if P i then (1 : ℝ) else 0)| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _i ∈ t, Cχ := Finset.sum_le_sum hbound
     _ = t.card * Cχ := by rw [Finset.sum_const, nsmul_eq_mul]
-
-
-lemma ofReal_rpow_half_eq_ofReal_sqrt {a : ℝ} (ha : 0 ≤ a) :
-    (ENNReal.ofReal a) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt a) := by
-  rw [show a = Real.sqrt a * Real.sqrt a from (Real.mul_self_sqrt ha).symm,
-    ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-    show (ENNReal.ofReal (Real.sqrt a)) * (ENNReal.ofReal (Real.sqrt a)) =
-      (ENNReal.ofReal (Real.sqrt a)) ^ 2 from by ring,
-    ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
 
 end TensorSpectral
 end Parabolic

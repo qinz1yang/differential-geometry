@@ -51,7 +51,7 @@ theorem exists_uniform_metric_model_boundary {σ : ℝ} (hσ : 0 < σ) (hσ1 : �
     exists_uniform_metric_model (I := 𝓡 3) hdim hσ hσ1
   refine ⟨w₀, hw₀, hw₀c, L₀, hL₀, ?_⟩
   intro W _ g ĝ hcomplete heq ρ hρ n hbcp hnL hnσ q hq w r hw hww hr hr2 hvol hsec
-  have hconn := connectedSpace_pieceInterior_top W
+  have hconn := Seifert.connectedSpace_pieceInterior_top W
   let mN := inducedMetricSpace ĝ
   have hmN := inducedMetricSpace_hmetric ĝ
   have hcN : @CompleteSpace (W.pieceInterior ⊤) mN.toUniformSpace := by
@@ -98,7 +98,7 @@ theorem exists_uniform_metric_model_boundary {σ : ℝ} (hσ : 0 < σ) (hσ1 : �
       (by have := inv_pos.mpr hσ; have := hρ q; positivity) (by norm_num) hb4.le
   have hsub1 : riemannianBallOf g q.val (σ⁻¹ * ρ q) ⊆
       ((regionCut W g 4 : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) :=
-    (riemannianBallOf_mono g q.val (by nlinarith [hρ q, inv_pos.mpr hσ])).trans hsub4
+    (DifferentialGeometry.riemannianBallOf_mono g q.val (by nlinarith [hρ q, inv_pos.mpr hσ])).trans hsub4
   have hΦq : Φ q.val = q := interiorInclusion_symm_val W q
   have himage := image_riemannianBallOf_of_isometricOnOpen g ĝ Φ hsrc hiso hsub1
   rw [hΦq] at himage

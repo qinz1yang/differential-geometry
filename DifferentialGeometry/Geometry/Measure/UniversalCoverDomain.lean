@@ -40,7 +40,7 @@ theorem exists_fundamental_domain_volume_eq (g : SmoothRiemannianMetric I M) :
   have hmetric (x : UniversalCover M) (v w : TangentSpace I x) :
       (liftedMetric (I := I) g).inner x v w =
         g.inner (proj x) (mfderiv I I proj x v) (mfderiv I I proj x w) := by
-    rw [(hasMFDerivAt_proj (I := I) x).mfderiv]
+    rw [(proj_deriv_id (I := I) x).mfderiv]
     rfl
   exact Geometry.Measure.exists_fundamental_domain_volume_eq_of_surjective_local_isometry
     (liftedMetric (I := I) g) g proj proj_localDiffeo honto hmetric proj_eq_iff_smul

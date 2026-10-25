@@ -411,7 +411,7 @@ theorem bijective_of_hasDerivAt_sign {f f' : ℝ → ℝ} {ε : ℤ} (hε : ε =
     (hper : ∀ x (n : ℤ), f (x + n) = f x + ε * n) : Function.Bijective f := by
   have hε2 : (ε : ℝ) * ε = 1 := by rcases hε with rfl | rfl <;> norm_num
   have hg : Function.Bijective (fun x => (ε : ℝ) * f x) := by
-    refine bijective_of_deriv_pos_of_add_int (fun x => ?_) (fun x n => ?_)
+    refine Analysis.bijective_of_deriv_pos_of_add_int (fun x => ?_) (fun x n => ?_)
     · rw [((hf x).const_mul (ε : ℝ)).deriv]
       exact hpos x
     · rw [hper, mul_add, ← mul_assoc, hε2, one_mul]

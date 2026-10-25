@@ -24,7 +24,7 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma contDiff_of_contDiffOn_zero_off_closed
+lemma contDiff_of_contDiffOn_zero_off_closed
     {P : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     {U K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))}
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
@@ -45,7 +45,7 @@ private lemma contDiff_of_contDiffOn_zero_off_closed
       hP_zero_evt
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclidPartial_eq_zero_of_notMem_tsupport
+lemma euclidPartial_eq_zero_of_notMem_tsupport
     {g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     (l : Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
@@ -61,7 +61,7 @@ private lemma euclidPartial_eq_zero_of_notMem_tsupport
     fderiv_const_apply, zero_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma contDiff_of_contDiffOn_chartTarget
+lemma contDiff_of_contDiffOn_chartTarget
     (α : M)
     {g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
@@ -145,7 +145,7 @@ lemma contDiff_partial_coeff_mul_test
   rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasCompactSupport_coeff_mul_test
+lemma hasCompactSupport_coeff_mul_test
     {f g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     (hg_support : HasCompactSupport g) :
     HasCompactSupport (fun y => f y * g y) :=

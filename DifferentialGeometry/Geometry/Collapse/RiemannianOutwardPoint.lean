@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
 import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtensionBounds
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 
 set_option autoImplicit false
 
@@ -25,12 +26,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [IsManifold I ∞ M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem toReal_riemannianEDist_eq_dist (a b : M) : (riemannianEDist I a b).toReal = dist a b := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-
 theorem dist_intrinsicGeodesic_le_mul (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (p : M) (v : TangentSpace I p) {s t : ℝ} (hst : s ≤ t) :
     dist (intrinsicGeodesic g hEnorm p v s) (intrinsicGeodesic g hEnorm p v t) ≤
@@ -48,8 +43,8 @@ theorem exists_riemannian_metric_segment (g : SmoothRiemannianMetric I M)
   · exact ⟨fun _ => a, continuous_const, rfl, rfl, fun s t => by simp⟩
   have hd : 0 < dist a b := dist_pos.mpr hab
   obtain ⟨w, hw, hend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm a b
-    (by rw [toReal_riemannianEDist_eq_dist]; exact hd)
-  rw [toReal_riemannianEDist_eq_dist] at hend
+    (by rw [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hd)
+  rw [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian] at hend
   set d := dist a b with hd_def
   let γ := intrinsicGeodesic g hEnorm a w
   have hwn : Real.sqrt (g.inner a w w) = 1 := by rw [hw, Real.sqrt_one]

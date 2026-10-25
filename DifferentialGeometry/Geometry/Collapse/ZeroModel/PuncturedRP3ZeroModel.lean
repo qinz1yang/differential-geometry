@@ -66,7 +66,7 @@ theorem exists_band_embedding_of_antipodal_unit_map
     e.contMDiff_transContinuousLinearEquiv_left.mpr contMDiff_bandFn
   have hr : ∀ y, bandFn.{u} y = 1 / 2 → mfderiv I' 𝓘(ℝ, ℝ) bandFn y ≠ 0 :=
     fun y hy => mfderiv_bandFn_ne_zero e y hy
-  have hf₁ := contMDiff_fiberRadiusSquared_boundaryModel (IB := 𝓡 2) (V := V) hd
+  have hf₁ := radiusSquared_smooth (IB := 𝓡 2) (V := V) hd
   have hr₁ : ∀ z : TotalSpace F V, fiberRadiusSquared z = 1 ^ 2 →
       mfderiv (bundleRadiusBoundaryModel (IB := 𝓡 2) hd) 𝓘(ℝ, ℝ)
         (fiberRadiusSquared (F := F) (V := V)) z ≠ 0 :=

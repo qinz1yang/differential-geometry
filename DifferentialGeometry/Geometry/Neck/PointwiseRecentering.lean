@@ -15,7 +15,7 @@ private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
-private theorem pointwise_scaled_error_bound {η c : ℝ} (hη : 0 < η)
+theorem pointwise_scaled_error_bound {η c : ℝ} (hη : 0 < η)
     (hsmall : η ≤ 1 / 40000) (he : |c - 1| ≤ 4323 * η) :
     0 < c ∧ c * η + |c - 1| * Real.sqrt 3 < 20000 * η := by
   have hc := abs_le.mp he

@@ -155,7 +155,7 @@ private theorem wkpNorm_telescope_sum
               iteratedWeakSobolevNorm (d := d) k p
                 (fun x => v (n + i + 1) x - v (n + i) x) Ω := h_succ_eq
 
-private theorem wkpNorm_sub_comm
+theorem wkpNorm_sub_comm
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set E} (hΩ : IsOpen Ω)
     {a b : E → ℝ}

@@ -89,7 +89,7 @@ theorem diskSmoothUpToBoundary_iff_exists_smoothDiskExtension [CompleteSpace E]
   ⟨exists_smoothDiskExtension_of_diskSmoothUpToBoundary,
     fun ⟨_, hU⟩ => hU.smoothUpToBoundary⟩
 
-private theorem exists_contDiff_diskTrace_approx
+theorem exists_contDiff_diskTrace_approx
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {v : ℂ → F} (hv : Continuous v)
     (γ : freeLoop F) (hγ : ContDiff ℝ ∞ (fun t : ℝ => γ (t : loopCircle)))
     (htr : ∀ θ, v (diskBoundary θ : ℂ) = γ θ) :

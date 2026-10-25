@@ -21,7 +21,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric I3 M)
+theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric I3 M)
     (hg : RiemannianMetricComplete g) {x y : M} (hxy : x ≠ y)
     (hfin : riemannianEDistOf g x y ≠ ⊤) :
     ∃ a : MinimizingArm g x, a.length = metricDistance g x y ∧ a.point a.length = y := by

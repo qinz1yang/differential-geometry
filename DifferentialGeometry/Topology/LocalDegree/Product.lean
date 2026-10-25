@@ -180,7 +180,7 @@ def euclideanProductSphereHomotopy {d : ℕ}
   (orthogonalProductSphereHomotopy (EuclideanProductEquator d) h.euclideanEquator r).cast
     rfl (by rw [sphereMap_euclideanEquatorialField h r]; rfl)
 
-private theorem euclideanLocalDegree_product_zero_aux {d : ℕ}
+theorem euclideanLocalDegree_product_zero_aux {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     (h : isolatedZero F 0) :
     euclideanLocalDegree (euclideanProductField F) 0 (isolatedZero_euclideanProduct h) =
@@ -247,14 +247,5 @@ theorem euclideanLocalDegree_product {d : ℕ}
       (isolatedZero_euclideanProduct_at h) := by
     simpa only [heq] using hp
   rw [← hp', euclideanLocalDegree_product_zero_aux (isolatedZero_translate h), localDegree_translate h]
-
-theorem euclideanLocalDegree_product_zero {d : ℕ}
-    {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
-    (h : isolatedZero F 0) :
-    euclideanLocalDegree (euclideanProductField F) 0 (isolatedZero_euclideanProduct h) =
-      euclideanLocalDegree F 0 h := by
-  convert euclideanLocalDegree_product (d := d) (F := F) (x := 0) h using 2
-  unfold euclideanProductPoint
-  simp
 
 end DifferentialGeometry.LocalDegree

@@ -17,6 +17,7 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
+import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
 
 section
 noncomputable section
@@ -841,19 +842,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 open TensorHeatEquation TensorSpectral TimeSobolev
 
-private theorem norm_le_on_Icc_of_ae_le
-    {X : Type*} [SeminormedAddCommGroup X] {w : ℝ → X} {a b C : ℝ}
-    (hab : a ≠ b) (hw : ContinuousOn w (Icc a b))
-    (hbound : ∀ᵐ t ∂volume.restrict (Icc a b), ‖w t‖ ≤ C) :
-    ∀ t ∈ Icc a b, ‖w t‖ ≤ C := by
-  have heq : (fun t => max ‖w t‖ C) =ᵐ[volume.restrict (Icc a b)] fun _ => C := by
-    filter_upwards [hbound] with t ht
-    exact max_eq_right ht
-  have h := Measure.eqOn_Icc_of_ae_eq volume hab heq
-    (fun t ht => (hw t ht).norm.max continuousWithinAt_const) continuousOn_const
-  intro t ht
-  exact (le_max_left ‖w t‖ C).trans_eq (h ht)
-
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -895,7 +883,7 @@ private theorem exists_continuousOn_bounded_intermediate_representative
     exact hta.symm.trans htb
   obtain ⟨w, hw, hlo, hhi⟩ := exists_continuousOn_intermediate_representative hT u v hlink
   refine ⟨w, hw, hlo, hhi, ?_, ?_⟩
-  · apply norm_le_on_Icc_of_ae_le (ne_of_lt hT) hw
+  · apply ContinuousOn.norm_le_of_ae_le_Icc (ne_of_lt hT) hw
     filter_upwards [hbound, hhi] with t ht heq
     rwa [heq]
   · apply PiLp.ext

@@ -166,15 +166,5 @@ theorem covDerivStepComp_frameComp_eq {s : ℕ}
   exact Finset.sum_congr rfl fun q _ => (hslot q).symm
 
 end StepBridge
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem mvfderiv_eventuallyEq_congr
-    {f g : M → Real} {x : M} (V : TangentSpace I x)
-    (h : f =ᶠ[nhds x] g) :
-    mvfderiv (I := I) f x V = mvfderiv (I := I) g x V := by
-  rw [mvfderiv_real_eq_mfderiv (I := I) f x V,
-    mvfderiv_real_eq_mfderiv (I := I) g x V]
-  rw [Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(Real, Real)) h]
-  rfl
 
 end DifferentialGeometry.RicciFlow

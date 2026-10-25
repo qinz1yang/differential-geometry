@@ -45,7 +45,7 @@ theorem IntrinsicBallChart.mem_target_and_norm_symm
   have hyFin : Manifold.riemannianEDist I p y ≠ (⊤ : ENNReal) :=
     ne_of_lt (hy.trans ENNReal.ofReal_lt_top)
   obtain ⟨v, hvExp, hvLen⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top (I := I) g hEnorm p y hyFin
+    minExp_of_ne_top (I := I) g hEnorm p y hyFin
   let z : E := (normalFrame (I := I) g p).symm v
   have hzFrame : normalFrame (I := I) g p z = v :=
     (normalFrame (I := I) g p).apply_symm_apply v

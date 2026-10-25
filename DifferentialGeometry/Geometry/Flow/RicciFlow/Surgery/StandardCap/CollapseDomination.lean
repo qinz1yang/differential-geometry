@@ -75,20 +75,20 @@ private theorem collapseMap_collar_mfderiv {A B : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (q : insertionCylinder A B)
     (v : TangentSpace IC q) :
     mfderiv IC (𝓡 3) (collapseMap hA hAB)
-      (Opens.inclusion (insertionCylinder_le_openCylinder hAB) q) v =
+      (Opens.inclusion (insertionCylinder_le_original hAB) q) v =
       mfderiv IC (𝓡 3) (insertionMap hA hAB) q v := by
   have htip := collapseTip_lt A
   have hL := transitionEnd_pos
-  have hne : (Opens.inclusion (insertionCylinder_le_openCylinder hAB) q).val.2 ≠
+  have hne : (Opens.inclusion (insertionCylinder_le_original hAB) q).val.2 ≠
       collapseTip A := by
     have hq := q.property.1
     change q.val.2 ≠ collapseTip A
     linarith
   have hcomp := congrArg (fun D => D v) (mfderiv_comp q
     ((contMDiffAt_collapseMap_of_height_ne hA hAB _ hne).mdifferentiableAt (by decide))
-    ((contMDiff_inclusion (insertionCylinder_le_openCylinder hAB) (n := ∞)).mdifferentiable
+    ((contMDiff_inclusion (insertionCylinder_le_original hAB) (n := ∞)).mdifferentiable
       (by decide) q))
-  have heq : collapseMap hA hAB ∘ Opens.inclusion (insertionCylinder_le_openCylinder hAB) =
+  have heq : collapseMap hA hAB ∘ Opens.inclusion (insertionCylinder_le_original hAB) =
       insertionMap hA hAB := funext (collapseMap_insertionMap hA hAB)
   rw [heq, mfderiv_opens_incl] at hcomp
   exact hcomp.symm
@@ -108,7 +108,7 @@ theorem collapseMap_inner_le_of_cylinder_lower {A B η : ℝ}
   · by_cases hdeep : q.val.2 ≤ -2 * A
     · exact (collapseMap_deep_inner_le hA hAB hη h q hgt hdeep v).trans hlower
     · let q' : insertionCylinder A B := ⟨q.val, not_le.mp hdeep, q.property.2⟩
-      have hq' : Opens.inclusion (insertionCylinder_le_openCylinder hAB) q' = q := Subtype.ext rfl
+      have hq' : Opens.inclusion (insertionCylinder_le_original hAB) q' = q := Subtype.ext rfl
       have heq := collapseMap_insertionMap hA hAB q'
       rw [hq'] at heq
       have hd : mfderiv IC (𝓡 3) (collapseMap hA hAB) q v =

@@ -289,23 +289,6 @@ theorem heatVectorEvolution_trace0
   intro i
   exact heatEvolution_trace0 (T := T) (u₀ i)
 
-private theorem homogeneousField_zero (hT : 0 ≤ T)
-    (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s)) :
-    maximalRegularityHomogeneousSolutionField (g := g) (r := r) (s := s) a T 0 = 0 := by
-  apply norm_le_zero_iff.mp
-  simpa only [norm_zero, mul_zero] using
-    maximalRegularityHomogeneousSolutionField_norm_le hc (0 : TensorHs g r s (a + 2)) hT
-
-private theorem homogeneousEvolution_zero (hT : 0 ≤ T)
-    (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s)) :
-    maximalRegularityHomogeneous (g := g) (r := r) (s := s) a T 0 = 0 := by
-  apply timeH1.ext
-  · change tensorHsInclusion (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith) 0 = 0
-    exact map_zero _
-  · change maximalRegularityHomogeneousDerivField a T 0 = 0
-    rw [maximalRegularityHomogeneousDerivField_eq_scaleLaplacian hT hc,
-      homogeneousField_zero hT hc, map_zero]
-
 theorem heatDuhamelVectorField_eq_add (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
     (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
@@ -324,7 +307,7 @@ theorem heatDuhamelVectorField_eq_add (hT : 0 < T)
   change heatDuhamelEvolutionField a hT (u₀ i) _ = heatEvolutionField a T (u₀ i) +
     maximalRegularityDuhamelSolutionField a hT 0 _
   rw [heatDuhamelEvolutionField, maximalRegularityDuhamelSolutionField,
-    homogeneousField_zero hT.le hc, zero_add]
+    homogeneous_solutionField_zero hT.le hc, zero_add]
 
 theorem heatDuhamelVectorEvolution_eq_add (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
@@ -341,7 +324,7 @@ theorem heatDuhamelVectorEvolution_eq_add (hT : 0 < T)
   change heatDuhamelEvolution a hT (u₀ i) _ = heatEvolution a T (u₀ i) +
     maximalRegularityDuhamelMap a hT 0 _
   rw [heatDuhamelEvolution, maximalRegularityDuhamelMap,
-    homogeneousEvolution_zero hT.le hc, zero_add]
+    homogeneous_zero hT.le hc, zero_add]
 
 def heatVectorTrace (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))

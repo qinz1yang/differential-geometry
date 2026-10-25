@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleBinderECM
 
 set_option autoImplicit false
 
@@ -164,7 +165,7 @@ theorem loopProjOfDiffeo74_sub {O : Set X} (hO : IsOpen O) {p : X → Circle}
     (hp.contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
   have h2 : MDifferentiableAt W.model I3 ψ.symm y := ψ.symm.mdifferentiable (by simp) _
   rw [mfderiv_comp y h1 h2, ContinuousLinearMap.coe_comp]
-  exact Surjective.comp (hsub _ hyO) (mfderiv_diffeo_bijective ψ.symm y).2
+  exact Surjective.comp (hsub _ hyO) (Decomposition.mfderiv_diffeo_bijective ψ.symm y).2
 
 def SphereLoopExit74.ofDiffeo74 {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     (hconn : IsPreconnected O) {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)

@@ -16,7 +16,7 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem finite_circle_lift_inter_compact
+theorem finite_circle_lift_inter_compact
     {K : Set loopCircle} (hK : K.Finite) {C : Set ℝ} (hC : IsCompact C) :
     (((↑) : ℝ → loopCircle) ⁻¹' K ∩ C).Finite := by
   have hd : IsDiscrete (((↑) : ℝ → loopCircle) ⁻¹' K) :=
@@ -25,7 +25,7 @@ private theorem finite_circle_lift_inter_compact
   exact (hC.inter_left (hK.isClosed.preimage (AddCircle.continuous_mk' 1))).finite
     (hd.mono inter_subset_left)
 
-private theorem surjective_fundamentalGroup_map_homeomorph
+theorem surjective_fundamentalGroup_map_homeomorph
     {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] (e : Y ≃ₜ Z) (y : Y) :
     Function.Surjective (FundamentalGroup.map (e : C(Y, Z)) y) := by
   have h := (fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
@@ -39,7 +39,7 @@ private theorem surjective_fundamentalGroup_map_homeomorph
     rfl
   rwa [heq] at h
 
-private theorem product_fiber_mem_iff
+theorem product_fiber_mem_iff
     {E : Type*} [TopologicalSpace E] {M Q X : Set E}
     (φ : (M × Q) ≃ₜ X) (q : Q) (x : X) :
     (x : E) ∈ range (fun m : M => (φ (m, q) : E)) ↔ (φ.symm x).2 = q := by
@@ -53,7 +53,7 @@ private theorem product_fiber_mem_iff
     change (φ ((φ.symm x).1, q) : E) = (x : E)
     rw [heq, φ.apply_symm_apply]
 
-private theorem surjective_fundamentalGroup_circle_conjugate
+theorem surjective_fundamentalGroup_circle_conjugate
     {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     (eY : loopCircle ≃ₜ Y) (eZ : loopCircle ≃ₜ Z) (f : C(Y, Z))
     (hf : ∀ y, Function.Surjective (FundamentalGroup.map f y)) :
@@ -71,7 +71,7 @@ private theorem surjective_fundamentalGroup_circle_conjugate
     (FundamentalGroup.map f (eY 0) (FundamentalGroup.map (eY : C(loopCircle, Y)) 0 z)) = u
   rw [hz, hw, hv]
 
-private theorem exists_ordered_lifts_of_same_mark
+theorem exists_ordered_lifts_of_same_mark
     (ρ : C(loopCircle, loopCircle)) {K : Set loopCircle}
     (hmore : ∃ x y : loopCircle, x ≠ y ∧ ρ x = ρ y ∧ ρ x ∈ K) :
     ∃ a b : ℝ, a < b ∧ b < a + 1 ∧ ρ (a : loopCircle) = ρ (b : loopCircle) ∧
@@ -89,7 +89,7 @@ private theorem exists_ordered_lifts_of_same_mark
     · simpa only [hax, hby] using hρ.symm
     · simpa only [hby, ← hρ] using hxK
 
-private theorem exists_returning_arc_of_circle_interval
+theorem exists_returning_arc_of_circle_interval
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {ι : Type*} {J M Q X : Set E} (hJ : IsPLSphere 1 J)
     (e : loopCircle ≃ₜ J) (φ : (M × Q) ≃ₜ X) (hJX : J ⊆ X) (q : ι → Q)

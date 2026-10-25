@@ -108,7 +108,7 @@ def RampLocalUniqueness
 
 namespace RampExistenceInput
 
-private theorem min_eq_right_of_lt (b x : ℝ) (h : min b x < b) : min b x = x := by
+theorem min_eq_right_of_lt (b x : ℝ) (h : min b x < b) : min b x = x := by
   rcases le_total b x with hbx | hxb
   · rw [min_eq_left hbx] at h
     exact absurd h (lt_irrefl b)

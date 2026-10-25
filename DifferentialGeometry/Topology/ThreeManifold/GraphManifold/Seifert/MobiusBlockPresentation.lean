@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 
 set_option autoImplicit false
 
@@ -1846,10 +1847,6 @@ theorem mem_planarModel_three' (z : ℂ) :
     z ∈ planarModel 3 ↔ ‖z‖ ≤ 3 ∧ 1 / 2 ≤ ‖z - 3 / 2‖ ∧ 1 / 2 ≤ ‖z + 3 / 2‖ := by
   rw [mem_planarModel_three, cast_three_halves_sub, cast_neg_three_halves_sub]
 
-theorem planarFunction_three_neg_iff' (z : ℂ) :
-    planarFunction 3 z < 0 ↔ ‖z‖ < 3 ∧ 1 / 2 < ‖z - 3 / 2‖ ∧ 1 / 2 < ‖z + 3 / 2‖ := by
-  rw [ConeFilling.planarFunction_three_neg_iff, cast_three_halves_sub, cast_neg_three_halves_sub]
-
 theorem far_of_near_plus {J : ℂ} (h : ‖J - 3 / 2‖ < 1 / 2) : ‖J‖ < 3 ∧ 5 / 2 < ‖J + 3 / 2‖ := by
   have h1 := norm_sub_norm_le J (3 / 2)
   have h2 := norm_sub_le (J + 3 / 2) (J - 3 / 2)
@@ -1904,7 +1901,7 @@ theorem mobiusFold_mem_interiorImage (x : mobiusCutCarrier.{u}.interior) :
   change (𝓡∂ 3).IsInteriorPoint x at hx
   rcases mobiusCut_cases x with ⟨a, rfl⟩ | ⟨i, b, rfl⟩
   · have ha := (ConeFilling.productSet_isInteriorPoint_iff a).mp ((isInteriorPoint_inl_iff a).mp hx)
-    obtain ⟨h1, h2, h3⟩ := (planarFunction_three_neg_iff' _).mp ha
+    obtain ⟨h1, h2, h3⟩ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mp ha
     change mobiusPantsFold a ∈ mobiusInteriorImage.{u}
     refine ⟨?_, ?_, ?_⟩ <;> rw [mobiusBundleBase_mobiusPantsFold]
     · exact h1
@@ -1953,7 +1950,7 @@ theorem pantsOf_interior {y : mobiusBundleSet.{u}} (h0 : ‖mobiusBundleBase y�
     (h1 : 1 / 2 < ‖mobiusBundleBase y - 3 / 2‖) (h2 : 1 / 2 < ‖mobiusBundleBase y + 3 / 2‖) :
     (𝓡∂ 3).IsInteriorPoint (pantsOf y) := by
   rw [ConeFilling.productSet_isInteriorPoint_iff, pantsOf_val (mem_planarModel_of_far h1 h2)]
-  exact (planarFunction_three_neg_iff' _).mpr ⟨h0, h1, h2⟩
+  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mpr ⟨h0, h1, h2⟩
 
 theorem far_of_interiorImage (y : mobiusInteriorImage.{u})
     (h1 : ¬ ‖mobiusBundleBase y.val - 3 / 2‖ < 1 / 2)
@@ -2039,7 +2036,7 @@ def mobiusInteriorDiffeomorph :
     rcases mobiusCut_cases x with ⟨a, rfl⟩ | ⟨i, b, rfl⟩
     · have ha := (ConeFilling.productSet_isInteriorPoint_iff a).mp
         ((isInteriorPoint_inl_iff a).mp hx')
-      obtain ⟨-, h2, h3⟩ := (planarFunction_three_neg_iff' _).mp ha
+      obtain ⟨-, h2, h3⟩ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mp ha
       have e : mobiusBundleBase (mobiusFold (Sum.inl a : MobiusCut.{u})) = a.val.1.down :=
         mobiusBundleBase_mobiusPantsFold a
       have n1 : ¬ ‖mobiusBundleBase (mobiusFold (Sum.inl a : MobiusCut.{u})) - 3 / 2‖ < 1 / 2 := by

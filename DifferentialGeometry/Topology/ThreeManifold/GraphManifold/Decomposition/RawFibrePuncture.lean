@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.R
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibre
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreComponents
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreConnected
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillRaw
 
 set_option autoImplicit false
 
@@ -14,26 +15,6 @@ open scoped Manifold ContDiff Topology
 
 universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem rawConnectedExcision_positive {C K : CompactCarrier.{u}} (f : K.Carrier → C.Carrier)
-    (hbij : ∀ x, Bijective (mfderiv K.model C.model f x))
-    (h : ∀ x, ∃ D : TangentSpace K.model x ≃L[ℝ] TangentSpace C.model (f x),
-      D.toContinuousLinearMap = mfderiv K.model C.model f x ∧
-      Orientation.map (Fin 3) D.toLinearEquiv (K.orientation.orientation x) =
-        C.orientation.orientation (f x)) :
-    ∀ x, Orientation.map (Fin 3)
-      (Manifold.differentialEquivOfBijective K.model C.model f hbij x).toLinearEquiv
-      (K.orientation.orientation x) = C.orientation.orientation (f x) := by
-  intro x
-  obtain ⟨D, hD, ho⟩ := h x
-  have he : (Manifold.differentialEquivOfBijective K.model C.model f hbij x).toLinearEquiv =
-      D.toLinearEquiv := by
-    apply LinearEquiv.ext
-    intro v
-    exact (DFunLike.congr_fun hD v).symm
-  rw [he]
-  exact ho
 
 theorem exists_connectedRawFibreExcision
     {M : ConnectedClosedOrientedManifold.{u} 3}
@@ -83,7 +64,7 @@ theorem exists_connectedRawFibreExcision
   have hOs := hKrest.2.1
   have hO := hKrest.2.2.1
   have hOt := hKrest.2.2.2
-  have ho := rawConnectedExcision_positive ι hbij hpositive
+  have ho := orientation_map_differentialEquivOfBijective_eq ι hbij hpositive
   obtain ⟨D, ⟨H⟩, hc, hm⟩ := G.exists_rawFibreComponents i β hβ φ hsource htarget
     htube.2.2.2.2 K ι hι hrange O hOs hO
   obtain ⟨δ, hδ, hδ1, haL, haR⟩ := G.exists_fibreSeparatedWidth φ h3 hI
@@ -112,7 +93,7 @@ theorem exists_connectedRawFibreExcision
   let := G.fibreRetainedQuotient_connected φ h3 hI K ι hι.isEmbedding hrange D hc hm
   have hLconnected : ConnectedSpace L.Carrier :=
     ρ.surjective.connectedSpace ρ.continuous
-  have hηo := rawConnectedExcision_positive η hηbij hηpositive
+  have hηo := orientation_map_differentialEquivOfBijective_eq η hηbij hηpositive
   let R := G.fibreExcisionRawPresentation i φ h3 hI hUi K ι hι hrange hbij ho
     ΓK hΓKs hΓKb hΓK hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR
     L η hη hηbij hηo ΓL hΓLs hΓLb hΓL hbL O_L hO_Ls hO_L ρ hρ

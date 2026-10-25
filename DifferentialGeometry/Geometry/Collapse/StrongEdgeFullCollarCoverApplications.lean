@@ -20,6 +20,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -69,7 +70,7 @@ theorem strong_edge_family_centre_in_disk_and_rankTwo :
         ∃ (Y : Type w) (mY : MetricSpace Y), letI := mY
           ∃ (q : Y) (Fp : @KleinerLottApprox M (WithLp 2 (ℝ × Y))
               (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), q)) b),
-          (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+          (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

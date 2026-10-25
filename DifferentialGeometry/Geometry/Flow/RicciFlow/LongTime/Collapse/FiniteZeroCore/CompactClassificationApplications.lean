@@ -45,10 +45,4 @@ theorem isCompactNonnegativeType_of_metric2 (P : ConnectedClosedOrientedManifold
     IsCompactNonnegativeType P :=
   isCompactNonnegativeType_of_finite_metric P le_rfl g hsec
 
-theorem isCompactNonnegativeType_of_smooth_via_finite (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) P.Carrier) (hsec : Riemannian.SectionalBoundedBelow g 0) :
-    IsCompactNonnegativeType P :=
-  isCompactNonnegativeType_of_finite_metric P (by simp) g
-    (MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hsec)
-
 end DifferentialGeometry.Geometry.Collapse

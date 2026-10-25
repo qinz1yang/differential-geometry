@@ -399,35 +399,6 @@ theorem connTraceCoeff
         (fun q : Fin 2 => if q = 0 then i else j))
     (fun a b => (hinv a b).1) p
 
-private theorem gInvComp_contMDiffAt
-    (g : SmoothRiemannianMetric I M) (x₀ : M)
-    (i j : CoordinateIdx (𝕜 := Real) E) :
-    ContMDiffAt I 𝓘(Real, Real) ∞
-      (fun y : M =>
-        inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
-          (extChartAt I x₀ y)) x₀ := by
-  have : CompleteSpace E := FiniteDimensional.complete Real E
-  let f : E → Real :=
-    inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
-  have hf :
-      ContDiffWithinAt Real ∞ f (Set.range I) (extChartAt I x₀ x₀) :=
-    inverseMetricFlatModelInChart_component_contDiffWithinAt (I := I) g x₀ i j
-  have hchart :
-      ContMDiffWithinAt I 𝓘(Real, E) ∞ (extChartAt I x₀)
-        (extChartAt I x₀).source x₀ :=
-    (contMDiffAt_extChartAt (I := I) (x := x₀)).contMDiffWithinAt
-  have hcomp :
-      ContMDiffWithinAt I 𝓘(Real, Real) ∞ (f ∘ extChartAt I x₀)
-        (extChartAt I x₀).source x₀ := by
-    exact hf.comp_contMDiffWithinAt hchart (by
-      intro y hy
-      exact extChartAt_target_subset_range x₀ ((extChartAt I x₀).map_source hy))
-  have hcompAt :
-      ContMDiffAt I 𝓘(Real, Real) ∞ (f ∘ extChartAt I x₀) x₀ :=
-    hcomp.contMDiffAt ((isOpen_extChartAt_source (I := I) x₀).mem_nhds
-      (mem_extChartAt_source (I := I) x₀))
-  simpa [f, Function.comp_def] using hcompAt
-
 private theorem trace02_eventually
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)

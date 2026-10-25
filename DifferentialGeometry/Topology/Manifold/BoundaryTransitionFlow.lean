@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import DifferentialGeometry.Topology.Diffeomorph.BoundaryFlow
+import DifferentialGeometry.Topology.Manifold.RelativeCollarTransitionProducer
 
 open Set Filter
 open scoped ContDiff Manifold Topology
@@ -27,13 +28,6 @@ private theorem image_eq_self_of_mem_iff {α : Type*} {f : α ≃ α} {S : Set �
   · intro y hy
     refine ⟨f.symm y, ?_, f.apply_symm_apply y⟩
     exact (h (f.symm y)).mp (by simpa using hy)
-
-omit [NormedSpace ℝ G] in
-private theorem frontier_halfSpace :
-    frontier {z : ℝ × G | 0 ≤ z.1} = {z : ℝ × G | z.1 = 0} := by
-  change frontier (Prod.fst ⁻¹' Ici (0 : ℝ)) = Prod.fst ⁻¹' {(0 : ℝ)}
-  rw [← isOpenMap_fst.preimage_frontier_eq_frontier_preimage continuous_fst (Ici (0 : ℝ)),
-    frontier_Ici]
 
 private noncomputable def halfSpaceIdentityPD :
     PartialDiffeomorph 𝓘(ℝ, ℝ × G) 𝓘(ℝ, ℝ × G) (ℝ × G) (ℝ × G) ∞ where
@@ -80,7 +74,7 @@ theorem compactSupportFlow_halfSpace_mem_iff
       (Φ t x ∈ {z : ℝ × G | 0 ≤ z.1} ↔ x ∈ {z : ℝ × G | 0 ≤ z.1}) ∧
       ((Φ t).symm x ∈ {z : ℝ × G | z.1 = 0} ↔ x ∈ {z : ℝ × G | z.1 = 0}) ∧
       ((Φ t).symm x ∈ {z : ℝ × G | 0 ≤ z.1} ↔ x ∈ {z : ℝ × G | 0 ≤ z.1}) := by
-  simpa only [frontier_halfSpace] using
+  simpa only [DifferentialGeometry.Topology.Collar.frontier_prod_halfspace_self] using
     compactSupportFlow_mem_iff_of_boundary_tangent (E := G) X hX hsupp
       {z : ℝ × G | 0 ≤ z.1} (by
         intro p hp _
@@ -94,7 +88,7 @@ theorem compactSupportFlow_halfSpace_mem_iff
             rw [mfderiv_id]
             rfl
           rw [hval]
-          rw [frontier_halfSpace] at hy
+          rw [DifferentialGeometry.Topology.Collar.frontier_prod_halfspace_self] at hy
           exact htangent y hy.1)
 
 theorem compactSupportFlow_halfSpace_image_eq

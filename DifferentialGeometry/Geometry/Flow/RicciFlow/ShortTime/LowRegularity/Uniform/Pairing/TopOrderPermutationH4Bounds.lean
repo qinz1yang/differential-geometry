@@ -49,7 +49,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem fiber_cont
+theorem fiber_cont
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) : Continuous (fiberLpFun g r s S) := by
   apply Real.continuous_sqrt.comp
@@ -66,7 +66,7 @@ private theorem fiber_nonneg
     0 ≤ fiberLpFun g r s S x := Real.sqrt_nonneg _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem inner_fiber_le
+theorem inner_fiber_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Q B : SmoothCcTensor g r s)
     (rA sA rC sC : ℕ)
@@ -283,7 +283,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
       ‖(⟨W⟩ : SmoothCcTensorH1 g 0 2)‖ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) W‖ := by
     have hspectral := cc_h1_jet_sq (I := I) (M := M) g W
-    have hintrinsic := smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 2 W
+    have hintrinsic := h1_norm_sq_jet (I := I) (M := M) g 0 2 W
     nlinarith only [hspectral, hintrinsic,
       norm_nonneg (ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) W),
       norm_nonneg (⟨W⟩ : SmoothCcTensorH1 g 0 2)]
@@ -308,7 +308,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
       ‖(⟨D2T⟩ : SmoothCcTensorH1 g 0 4)‖ ≤ ‖D2T‖ + ‖D3T‖ := by
     have hsq : ‖(⟨D2T⟩ : SmoothCcTensorH1 g 0 4)‖ ^ 2 =
         ‖D2T‖ ^ 2 + ‖covGrad (I := I) (M := M) g 0 4 D2T‖ ^ 2 := by
-      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M)]
+      rw [h1_norm_sq_jet (I := I) (M := M)]
     refine le_of_sq_le_sq ?_
       (add_nonneg (norm_nonneg D2T) (norm_nonneg D3T))
     rw [hsq, hcompD2]

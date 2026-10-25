@@ -58,7 +58,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private lemma base_weak_partial_ae_eq_chartPushedChosenFirstPartial
+lemma base_weak_partial_ae_eq_chartPushedChosenFirstPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
@@ -148,30 +148,6 @@ private lemma chosenWeakPartialOrZero_base_weak_partial_ae_eq_chosenSecond
   exact h_congr
 
 omit [SigmaCompactSpace M] in
-lemma base_u_chart_locally_memLp
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_meas : MeasurableSet K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp ((chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-        hu_h).uChart) 2
-      ((volume : Measure EuclN).restrict K) := by
-  set D := chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α hu_h
-  have h_weighted := D.u_chart_memLp_weighted
-  obtain ⟨c, _hc_pos, h_le⟩ :=
-    volume_restrict_compact_le_chartPulledWeightedMeasure (I := I) (M := M)
-      (g := g) (α := α) hK_compact hK_meas hK_in
-  have hc_ne_top : (ENNReal.ofReal c) ≠ (⊤ : ℝ≥0∞) := ENNReal.ofReal_ne_top
-  have h_smul : MemLp D.uChart 2
-      (ENNReal.ofReal c •
-        ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) :=
-    h_weighted.smul_measure hc_ne_top
-  exact h_smul.mono_measure h_le
-
-omit [SigmaCompactSpace M] in
 lemma base_f_chart_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -194,20 +170,6 @@ lemma base_f_chart_locally_memLp
           (chartTargetEuclid (I := I) (M := M) α))) :=
     h_weighted.smul_measure hc_ne_top
   exact h_smul.mono_measure h_le
-
-omit [SigmaCompactSpace M] in
-lemma base_weak_partial_locally_memLp
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
-    (i : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp ((chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-        hu_h).weakPartial i) 2
-      ((volume : Measure EuclN).restrict K) :=
-  (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α hu_h
-    ).weak_partial_locally_memLp i K hK_compact hK_in
 
 private lemma chosenWeakPartial_base_wp_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)

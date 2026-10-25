@@ -81,7 +81,7 @@ theorem exists_uniform_complete_normal_charts_of_pointed_bounds (n K : ℕ) (hn 
   obtain ⟨ι, hι, hi⟩ := DifferentialGeometry.CheegerGromovCompactness.uniform_injectivity_and_unit_ball_curvature
     n K hn hr hv hS hA
   obtain ⟨a, C, ha, hC, hsmall, hcharts⟩ :=
-    exists_uniform_normal_coordinate_bounds_of_curvature_and_injectivity_radius n K (by omega) hA hι
+    exists_uniform_complete_normal_charts n K (by omega) hA hι
   refine ⟨a, C, ha, hC, hsmall.trans_le (min_le_left _ _), ?_⟩
   intro P hcomplete hconn p
   let _ : TopologicalSpace P.M := P.topology

@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbe
 import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 
 section
 
@@ -22,12 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-private theorem norm_sq_complex_dual (L : ℂ →L[ℝ] ℝ) :
-    ‖L‖ ^ 2 = (L 1) ^ 2 + (L Complex.I) ^ 2 := by
-  simpa [Complex.coe_orthonormalBasisOneI, Fin.sum_univ_two] using
-    Complex.orthonormalBasisOneI.norm_dual L
-
-private theorem ball_integral_eq_closedBall (f : ℂ → ℝ) :
+theorem ball_integral_eq_closedBall (f : ℂ → ℝ) :
     (∫ z in ball (0 : ℂ) 1, f z) = ∫ z in closedBall (0 : ℂ) 1, f z := by
   have hrestrict : (volume.restrict (closedBall (0 : ℂ) 1)).restrict (ball 0 1) =
       volume.restrict (closedBall (0 : ℂ) 1) :=
@@ -102,7 +98,7 @@ private theorem scalar_disk_moment_bound
     rw [← integral_const_mul]
     apply integral_mono_ae (hqm.norm.integrable_sq) (henergy.const_mul 2)
     filter_upwards [ae_restrict_of_ae (s := closedBall (0 : ℂ) 1) hae] with z hz
-    rwa [norm_sq_complex_dual]
+    rwa [Analysis.Sobolev.Euclidean.norm_sq_clm_complex]
   have hqp := hP hqLip hqcomp hqsupport
   rw [ball_integral_eq_closedBall, ball_integral_eq_closedBall] at hqp
   have hqintegrable : IntegrableOn (fun z => q z ^ 2) (closedBall (0 : ℂ) 1) :=
@@ -172,8 +168,8 @@ theorem exists_disk_distance_moment_constant :
       diskMapEnergyDensity g (diskExtension u) z := by
     apply integral_nonneg
     intro z
-    exact div_nonneg (add_nonneg (metric_inner_self_nonneg _ _ _)
-      (metric_inner_self_nonneg _ _ _)) (by norm_num)
+    exact div_nonneg (add_nonneg (DifferentialGeometry.metric_inner_self_nonneg _ _ _)
+      (DifferentialGeometry.metric_inner_self_nonneg _ _ _)) (by norm_num)
   have hV : 0 ≤ V := ENNReal.toReal_nonneg
   change (∫ z in closedBall (0 : ℂ) 1,
       (riemannianEDistOf g (diskExtension u z) p).toReal ^ 2) ≤

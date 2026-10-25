@@ -28,22 +28,6 @@ variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E]
-  [NeZero (Module.finrank ℝ E)] in
-private theorem metric_ext
-    {g₁ g₂ : SmoothRiemannianMetric I M}
-    (h : ∀ (x : M) (v w : TangentSpace I x),
-      g₁.inner x v w = g₂.inner x v w) :
-    g₁ = g₂ := by
-  obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g₁
-  obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := g₂
-  have hi : i₁ = i₂ :=
-    funext fun x =>
-      ContinuousLinearMap.ext fun v =>
-        ContinuousLinearMap.ext fun w => h x v w
-  subst hi
-  rfl
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
 theorem geoEq_map_localIso
@@ -125,7 +109,7 @@ theorem geoEq_map_localIso
       g.restrictOpen (I := I) U =
         Diffeomorph.pullbackMetricCross
           (g'.restrictOpen (I := J) V) Ψ := by
-    apply metric_ext
+    apply SmoothRiemannianMetric.ext_inner
     intro x v w
     dsimp only [Ψ]
     rw [SmoothRiemannianMetric.restrictOpen_inner,
@@ -248,7 +232,7 @@ theorem geoEq_of_map_localIso
       g.restrictOpen (I := I) U =
         Diffeomorph.pullbackMetricCross
           (g'.restrictOpen (I := J) V) Ψ := by
-    apply metric_ext
+    apply SmoothRiemannianMetric.ext_inner
     intro x v w
     dsimp only [Ψ]
     rw [SmoothRiemannianMetric.restrictOpen_inner,

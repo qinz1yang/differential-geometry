@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Analysis.Combinatorics.FinInterval
 import DifferentialGeometry.Topology.Combinatorics.FiniteInterval
 import DifferentialGeometry.Topology.Combinatorics.FiniteInterleaving
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
 
 set_option autoImplicit false
 
@@ -250,7 +251,7 @@ private theorem exists_smooth_terminal_stage_piece
     exact intervalIntegral.integral_congr (fun r _ => hlag eta r)
   rw [hend] at hgeo
   obtain ⟨cTail, hcTail, U, hU, hsub, xi, hxi, hxiGeo, hxiEq, hxiVel⟩ :=
-    exists_lRegularizedGeodesic_smooth_tail_on_Ioo_of_contMDiffAt_one
+    exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
       S hS T hstartV hC1 hregv hgeo
   let m := (H.regularizedStageStart T 0 first + H.regularizedStageEnd T v first) / 2
   have hmV : m < v := by dsimp only [m]; rw [hend]; linarith

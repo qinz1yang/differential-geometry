@@ -59,13 +59,6 @@ private theorem lambda_mul_norm_homModeCoeff_sq_le (hT : 0 ≤ T)
     mul_nonneg (by norm_num) (sq_nonneg _)
   nlinarith
 
-private theorem tensorSobolevWeight_succ (i : TensorEigenIdx g r s) (b : ℝ) :
-    tensorSobolevWeight i (b + 1) = tensorSobolevWeight i b * (1 + i.lambda) := by
-  have hbase : (0 : ℝ) < 1 + i.lambda := by
-    have h := tensor_lambda_nonneg i
-    linarith
-  rw [tensorSobolevWeight, tensorSobolevWeight, Real.rpow_add hbase, Real.rpow_one]
-
 private theorem weighted_homModeCoeff_succ_le (hT : 0 ≤ T)
     (u₀ : TensorHs g r s (a + 2)) (i : TensorEigenIdx g r s) :
     tensorSobolevWeight i ((a + 2) + 1) *
@@ -80,7 +73,7 @@ private theorem weighted_homModeCoeff_succ_le (hT : 0 ≤ T)
         ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 =
       tensorSobolevWeight i (a + 2) *
         ((1 + i.lambda) * ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2) := by
-      rw [tensorSobolevWeight_succ]
+      rw [tensorSobolevWeight_add_one]
       ring
     _ ≤ tensorSobolevWeight i (a + 2) * ((T + 1 / 2) * (u₀.coeff i) ^ 2) :=
       mul_le_mul_of_nonneg_left hmode (tensorSobolevWeight_nonneg i (a + 2))
@@ -260,7 +253,7 @@ theorem heatDuhamelEvolution_inclusion (hT : 0 < T)
   rw [heatDuhamelEvolution, heatEvolution_inclusion hT.le hc]
   rfl
 
-private theorem homogeneous_solutionField_zero (hT : 0 ≤ T)
+theorem homogeneous_solutionField_zero (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s)) :
     maximalRegularityHomogeneousSolutionField (g := g) (r := r) (s := s) a T 0 = 0 := by
   apply timeModeCoeff_injective hc
@@ -273,7 +266,7 @@ private theorem homogeneous_solutionField_zero (hT : 0 ≤ T)
   apply norm_le_zero_iff.mp
   nlinarith [norm_nonneg (homModeCoeff (a := a) (T := T) (0 : TensorHs g r s (a + 2)) i)]
 
-private theorem homogeneous_zero (hT : 0 ≤ T)
+theorem homogeneous_zero (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s)) :
     maximalRegularityHomogeneous (g := g) (r := r) (s := s) a T 0 = 0 := by
   apply timeH1.ext

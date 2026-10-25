@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.PartialComponentSobolevBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.SecondOrderSobolevBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.ExplicitBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.CarrierBounds
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -49,46 +50,6 @@ private lemma chartTargetEuclid_eq_sobolev (α : M) :
         (I := I) (M := M) α := rfl
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartPulledWeightedMeasure_restrict_le_volume_on_chartPouKernel_local
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ∃ c : ℝ, 0 ≤ c ∧
-      (chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartPouKernel (I := I) (M := M) α) ≤
-        ENNReal.ofReal c •
-          ((volume : Measure EuclN).restrict
-            (chartPouKernel (I := I) (M := M) α)) := by
-  classical
-  set K : Set EuclN := chartPouKernel (I := I) (M := M) α with hK_def
-  have hK_compact : IsCompact K := chartPouKernel_isCompact (I := I) (M := M) α
-  have hK_meas : MeasurableSet K :=
-    chartPouKernel_measurableSet (I := I) (M := M) α
-  have hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  obtain ⟨_c_min, c_max, hc_min_pos, hc_le, h_bd⟩ :=
-    densityOnEuclid_bounded_on_compact (I := I) (M := M) g α hK_compact hK_in
-  refine ⟨c_max, le_of_lt (lt_of_lt_of_le hc_min_pos hc_le), ?_⟩
-  refine Measure.le_iff.2 ?_
-  intro A hA
-  rw [Measure.restrict_apply hA, Measure.smul_apply, Measure.restrict_apply hA]
-  unfold chartPulledWeightedMeasure
-  rw [withDensity_apply _ (hA.inter hK_meas)]
-  have h_pointwise_bd :
-      ∫⁻ y in A ∩ K,
-          ENNReal.ofReal (densityOnEuclid (I := I) g α y)
-            ∂(volume : Measure EuclN) ≤
-      ∫⁻ _y in A ∩ K, ENNReal.ofReal c_max ∂(volume : Measure EuclN) := by
-    refine MeasureTheory.setLIntegral_mono_ae' (hA.inter hK_meas) ?_
-    refine Filter.Eventually.of_forall fun y hy => ?_
-    exact ENNReal.ofReal_le_ofReal (h_bd y hy.2).2
-  have h_const_eval :
-      ∫⁻ _y in A ∩ K, ENNReal.ofReal c_max ∂(volume : Measure EuclN) =
-      ENNReal.ofReal c_max * (volume : Measure EuclN) (A ∩ K) :=
-    MeasureTheory.setLIntegral_const _ _
-  rw [smul_eq_mul]
-  exact h_pointwise_bd.trans (le_of_eq h_const_eval)
-
-omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma eLpNorm_chartPulledWeighted_le_of_ae_zero_off_chartPouKernel_uniform_local
     {ι : Type*} (g : SmoothRiemannianMetric I M) (α : M)
@@ -114,7 +75,7 @@ private lemma eLpNorm_chartPulledWeighted_le_of_ae_zero_off_chartPouKernel_unifo
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_meas : MeasurableSet (Ω \ K) := hΩ_open.measurableSet.diff hK_meas
   obtain ⟨c, hc_nn, hc_le⟩ :=
-    chartPulledWeightedMeasure_restrict_le_volume_on_chartPouKernel_local
+    chartPulledWeightedMeasure_restrict_le_volume_on_chartPouKernel
       (I := I) (M := M) g α
   refine ⟨Real.sqrt c, Real.sqrt_nonneg _, fun i => ?_⟩
   have hf' : ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
@@ -271,14 +232,6 @@ private lemma resolventChartComponent_memWkp_arbitrary_local
     (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae).mpr
     (MemWkp.const_smul (d := Module.finrank ℝ E)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_eigen i.fst.val)
-
-omit [CompleteSpace E] in
-private lemma sharpDiff_eigen_inv_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
-  le_trans zero_le_one (eigen_inv_one_le
-    (I := I) (M := M) g r s i)
 
 omit [CompleteSpace E] in
 private lemma sharpDiff_eigen_inv_pow_le_inv_pow_succ
@@ -464,7 +417,7 @@ private lemma eigenvector_chartComponent_wkpNorm_step_perPair
       (I := I) (M := M) g r s α P₀ (m + 1) 0 directions H (m + 1)
       h_eAtomMax).choose_spec.2
   obtain ⟨C_W2, hC_W2_pos, hC_W2_bd⟩ :=
-    eigenvectorChartIteratedPartial_wkpNorm_two_two_le_uniform
+    eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
       (I := I) (M := M) g r s α P₀ (m := m + 1)
   obtain ⟨C_OR, hC_OR_pos, hC_OR_bd⟩ :=
     eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform
@@ -501,7 +454,7 @@ private lemma eigenvector_chartComponent_wkpNorm_step_perPair
   refine ⟨C, hC_nn, ?_⟩
   intro i
   have hμ_inv_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
-    sharpDiff_eigen_inv_nonneg (I := I) (M := M) g r s i
+    sharpDiff_eigen_inv_nn (I := I) (M := M) g r s i
   have hμ_inv_pow_le := sharpDiff_eigen_inv_pow_le_inv_pow_succ
     (I := I) (M := M) g r s i (m + 1)
   have h_intermediate_w1p : ∀ (j : ℕ), j ≤ m + 1 →
@@ -1031,7 +984,7 @@ private theorem eigenvector_chartComponent_wkpNorm_pm_uniform_β_unconditional
       intro α P₀ i
       by_cases hα : α ∈ chartAtlasPOUActiveFinset I M
       · have hμ_inv_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
-          sharpDiff_eigen_inv_nonneg (I := I) (M := M) g r s i
+          sharpDiff_eigen_inv_nn (I := I) (M := M) g r s i
         have h_step_le : C_step α P₀ ≤
             ∑ α' ∈ chartAtlasPOUActiveFinset I M,
               ∑ P₀' : TensorCompIdx (E := E) r s, C_step α' P₀' := by

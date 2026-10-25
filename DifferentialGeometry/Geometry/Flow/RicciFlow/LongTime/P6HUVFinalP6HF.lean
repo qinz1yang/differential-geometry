@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVKappaClosu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyFinalP6HF
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Topology.EMetricSpace.TriangleBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -114,7 +115,7 @@ theorem witness_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
   let xm : (K.stage (K.toHistory.activeStage τI)).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hact.symm) x
   have hxm : HEq xm x := cast_heq _ _
-  have hs := point_heq_of_eq seedTrace hact (K.toHistory.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact (K.toHistory.activeStage_mono hav)
     (K.toHistory.activeStage_mono (hvs.trans hsT)) h1 h2
   have hdm : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage τI) τI)
       (seedTrace.point (K.toHistory.activeStage τI) (K.toHistory.activeStage_mono hav)
@@ -247,7 +248,7 @@ theorem regionalKappa_of_closure (K : RetainedCoreHistory.{u})
   · intro τ haτ hτt hτ1 hτ2 hav hvt cc hcc
     have hact : K.toHistory.activeStage τ = Fin.last K.eventCount :=
       K.toHistory.activeStage_eq_last_of_time_last_le τ hτ1.le
-    have hO := eq_of_heq ((point_heq_of_eq seedTrace hact (K.toHistory.activeStage_mono hav)
+    have hO := eq_of_heq ((DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact (K.toHistory.activeStage_mono hav)
       (K.toHistory.activeStage_mono hvt) h1 h2).trans hcc.symm)
     rw [hO, riemannianEDistOf_self, zero_add, hρU]
     exact hdσ

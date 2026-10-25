@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.TermJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.TopOrderH3Bounds
+import DifferentialGeometry.Geometry.Connection.RicciConnectionTopOrderBounds
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -332,7 +334,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_capWindow (g
       (covGrad (I := I) (M := M) g₀ 3 3 (connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁)) KCov := by
     refine capOfTerm (I := I) (M := M) g₀ P hΛ1 hP0 hP1 _
       (fun i => hCcl_nn (i + 1)) (fun i y => ?_)
-    rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 3 3 i
+    rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 3 3 i
       (connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁) y]
     refine le_trans (hcl g₁ P htie hδ_le hδ0 hδ (i + 1) y) ?_
     refine mul_le_mul_of_nonneg_left ?_ (hCcl_nn (i + 1))
@@ -684,7 +686,7 @@ private theorem revEndoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetri
           exact hz.trans (le_add_of_nonneg_right hWnn)
       | (m + 1) =>
           refine le_trans
-            (DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise
+            (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le
                 (I := I) (M := M) g₀ P (m + 1) x) ?_
           have hgb : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (m + 1)) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (m + 1) P).toSection x) =
@@ -1097,8 +1099,8 @@ private lemma extSub (g₀ : SmoothRiemannianMetric I M) (X Y : SmoothCcTensor g
         slotExtend (I := I) (M := M) g₀ 1 5 (slotExtend (I := I) (M := M) g₀ 0 4 Z) :=
     fun _ => rfl
   rw [hrec, hrec, hrec,
-    DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtend_sub_cc,
-    DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtend_sub_cc]
+    DifferentialGeometry.Analysis.Spectral.slotExtend_sub,
+    DifferentialGeometry.Analysis.Spectral.slotExtend_sub]
 
 private lemma lieCovJet_norm_sub_bound
     {V : Type*} [SeminormedAddCommGroup V]
@@ -1257,7 +1259,7 @@ theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
       lieCov_residual (I := I) (M := M) g₀ T hδ_lt hδg hδZ hTsymm hs
     rw [hres0, deTurckLieCovariantDerivativeRemainderTensor_eq (I := I) (M := M) g₀ T hδg hδZ s, hcurv,
       extSub (I := I) (M := M) g₀,
-      DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.rsDomDomCongrSection_sub_cc,
+      DifferentialGeometry.Analysis.Sobolev.rsDomDomCongr_sub,
       ccOperatorFieldComp_sub_right, neg_smul, one_smul, neg_sub]
   set H3 : ℝ := ∑ j ∈ Finset.range 3,
     ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + j) P‖ ^ 2 with hH3_def
@@ -1308,7 +1310,7 @@ private lemma sieZero (g₀ : SmoothRiemannianMetric I M) (s : ℕ) :
     obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I)
       (F := E) (V := fun y : M => TangentSpace I y) (n := (⊤ : ℕ∞)) x w
     rw [← hY]
-    exact endoCovariantDerivative_fullRaised_id_eq_zero (I := I) (M := M) g₀ Y x
+    exact endoCovariantDerivative_fullRaised_self_eq_zero (I := I) (M := M) g₀ Y x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))]
   rw [show slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
         (0 : TangentSpace I x →L[ℝ] TangentSpace I x) = 0 from by
@@ -1316,36 +1318,6 @@ private lemma sieZero (g₀ : SmoothRiemannianMetric I M) (s : ℕ) :
         (0 : ℝ) • (0 : TangentSpace I x →L[ℝ] TangentSpace I x) from (zero_smul ℝ _).symm,
       slotInsertEndoFib_smul_left, zero_smul]]
   simp [SmoothCcTensor.toSection_zero]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma permRe (g₀ : SmoothRiemannianMetric I M) {d : ℕ}
-    (Φ : SmoothCcTensor g₀ d d) (ρ : Equiv.Perm (Fin d)) :
-    ccOperatorFieldComp (I := I) (M := M) g₀ d d d Φ
-        (permCoeff (I := I) (M := M) g₀ ρ) =
-      reindexCoefficientInputSlots (I := I) (M := M) g₀ d d Φ ρ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply, reindexCoefficientInputSlots_toSection,
-    reindexCoefficientInputSlotsFiber_apply]
-  change (show Tensor0SSpace d I x →L[ℝ] Tensor0SSpace d I x from Φ.toSection x)
-      (slotPermCLM (I := I) ρ x D) = _
-  rw [slotPermCLM_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma clZ (g₀ g₁ : SmoothRiemannianMetric I M) :
-    connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁ =
-      ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 3 (permCoeff (I := I) (M := M) g₀ connectionDifferenceLowOrderPermutation)
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 3
-          (slotInsertEndoCc (I := I) (M := M) g₀ 2
-            (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))
-          ((1 / 2 : ℝ) •
-            (permCoeff (I := I) (M := M) g₀ (Equiv.swap (0 : Fin 3) 2) +
-              permCoeff (I := I) (M := M) g₀ (finRotate 3) -
-              permCoeff (I := I) (M := M) g₀ (Equiv.swap (1 : Fin 3) 2)))) := rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -1398,7 +1370,7 @@ private theorem clExact (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
         ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1) Y).toSection x) := by
     refine riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 3 3
       connectionDifferenceLowOrderPermutation Y (connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁) (fun y d => ?_) (i + 1) x
-    rw [clZ (I := I) (M := M) g₀ g₁, operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
+    rw [conn_low_nf (I := I) (M := M) g₀ g₁, operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
     change Tensor0SSpace.toModel
         (slotPermCLM (I := I) connectionDifferenceLowOrderPermutation y
           ((show Tensor0SSpace 3 I y →L[ℝ] Tensor0SSpace 3 I y from Y.toSection y) d)) = _
@@ -1407,8 +1379,8 @@ private theorem clExact (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ (Equiv.swap (0 : Fin 3) 2) +
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ (finRotate 3) -
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ (Equiv.swap (1 : Fin 3) 2)) := by
-    rw [hY_def, hZc_def, operatorFieldComposition_smul_right, operatorFieldComposition_sub_right, operatorFieldComposition_add_right,
-      permRe, permRe, permRe]
+    rw [hY_def, hZc_def, operatorFieldComposition_smul_right, ccOperatorFieldComp_sub_right, operatorFieldComposition_add_right,
+      operatorFieldComposition_permutation_eq_reindexCoefficient, operatorFieldComposition_permutation_eq_reindexCoefficient, operatorFieldComposition_permutation_eq_reindexCoefficient]
   set q : ℝ := riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
     ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1) E₁).toSection x) with hq_def
   have hq_nn : 0 ≤ q := riemannianFiberNormSq_nonneg _ _ _ _ _
@@ -1445,7 +1417,7 @@ private theorem clExact (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
     have hzero : iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
         (slotInsertEndoCc (I := I) (M := M) g₀ 2
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀)) = 0 :=
-      DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.iteratedCovGrad_zero_of_covGrad_zero
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_eq_zero_of_covGrad_eq_zero
         (I := I) (M := M) g₀ 3 3 _
         (sieZero (I := I) (M := M) g₀ 2) i
     have hsplit : iteratedCovGrad (I := I) g₀ 3 3 (i + 1) E₁ =
@@ -1506,7 +1478,7 @@ private theorem clCovMk (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
     mul_nonneg (hC_nn i) (Combinatorics.antidiagonalTupleGridCount_nonneg _), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0
   refine hasMarkedGridWindow_of_antidiagonalTupleGrid_bound (I := I) (M := M) g₀ P hP0 _ hC_nn (fun i x => ?_)
-  rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 3 3 i
+  rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 3 3 i
     (connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁) x]
   exact hC g₁ P htie hδ_le hδ0 hδ i x
 

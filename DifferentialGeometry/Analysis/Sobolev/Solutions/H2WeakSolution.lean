@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 import DifferentialGeometry.External.DeGiorgi.PositivePart
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
 
 noncomputable section
 
@@ -35,18 +36,6 @@ private lemma contDiff_kdi_partial
       (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single k 1)) :=
     (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single k (1 : ℝ))).contDiff
   exact h_apply_k.comp h_fderiv_partial
-
-omit [NeZero d] in
-private lemma contDiff_partial_aux
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (i : Fin d) :
-    ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) := by
-  have h_fderiv_smooth : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ u) :=
-    hu.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
-  have h_apply_i : ContDiff ℝ (⊤ : ℕ∞)
-      (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single i 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single i (1 : ℝ))).contDiff
-  exact h_apply_i.comp h_fderiv_smooth
 
 omit [NeZero d] in
 private lemma hasCompactSupport_partial_aux
@@ -85,7 +74,7 @@ theorem hasWeakPartialDeriv_kdi_partial_of_smooth
       Ω := by
   have h_partial : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    contDiff_partial_aux hu i
+    Euclidean.contDiff_partial_eta hu i
   have h_partial_C1 : ContDiff ℝ 1
       (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
     h_partial.of_le (by norm_cast)
@@ -111,7 +100,7 @@ theorem eLpNorm_kdi_partial_le_of_uniform_diffQuot
   set ψ : E → ℝ := fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1) with hψ_def
   set gψ : E → ℝ := fun y =>
     (fderiv ℝ ψ y) (EuclideanSpace.single k 1) with hgψ_def
-  have hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ := contDiff_partial_aux hu i
+  have hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ := Euclidean.contDiff_partial_eta hu i
   have hψ_cont : Continuous ψ := hψ_smooth.continuous
   have hψ_C1 : ContDiff ℝ 1 ψ := hψ_smooth.of_le (by norm_cast)
   have h_seq_pos : ∀ j : ℕ, 0 < |((1 : ℝ) / (j + 1))| := fun j => by
@@ -254,7 +243,7 @@ theorem hasWeakPartialDeriv_of_strong_L2_limit
         (hu_seq_smooth n) hΩ''_open i k
   · intro n
     convert (memLp_two_continuous_compact_support_restrict
-        (contDiff_partial_aux (hu_seq_smooth n) i).continuous
+        (Euclidean.contDiff_partial_eta (hu_seq_smooth n) i).continuous
         (hasCompactSupport_partial_aux (hu_seq_support n) i) Ω'').sub hw_i_l2 using 1
   · simpa only [ψ] using h_partial_converges_Ω''
   · intro n

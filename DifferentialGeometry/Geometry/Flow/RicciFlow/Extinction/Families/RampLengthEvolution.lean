@@ -56,7 +56,7 @@ theorem rampLengthEvolution_of_hasDerivAt_length
     h lambda hlambda hlambda_one c hsol s t has hst htb
   exact ⟨hcont, hint, hnn,
     DifferentialGeometry.Analysis.ODE.integral_le_exp_mul_of_hasDerivAt_sub B.B₀_nonneg hst
-      hcont hderiv hint hnn (productCurve_length_nonneg B.family.metric lambda t c),
+      hcont hderiv hint hnn (ProductCurve.length_nonneg B.family.metric lambda t c),
     hgrowth⟩
 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in

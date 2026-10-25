@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceBoundedThreshold
 
 set_option autoImplicit false
 
@@ -354,35 +355,6 @@ theorem exists_local_backward_limit_of_local_volume_test
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
-    {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
-    (hcover : Metric.closedBall q d ⊆
-      insert q (range (fun z : W => (z : UniformSpace.Completion W))))
-    (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
-    (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
-    IsCompact (Metric.closedBall x r) := by
-  let K := Metric.closedBall (x : UniformSpace.Completion W) r
-  have hKd : K ⊆ Metric.closedBall q d := by
-    intro z hz
-    have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-    change dist z q ≤ d
-    linarith only [dist_triangle z (x : UniformSpace.Completion W) q, hz', hd]
-  have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
-  have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
-    intro z hz
-    rcases hcover (hKd hz) with hzq | hzr
-    · exfalso
-      have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-      rw [hzq, dist_comm] at hz'
-      linarith only [hz', hr]
-    · exact hzr
-  have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
-    ext z
-    simp only [K, mem_preimage, Metric.mem_closedBall, UniformSpace.Completion.dist_eq]
-  rw [← hpre]
-  exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-    hKr).mpr hKc
-
 private theorem scalar_product_compact_radius_bounds_O3 {c R Q d delta : ℝ}
     (hc : 0 < c) (hR : R ≤ Real.sqrt c / 8) (hQ : 2 ≤ Q) (hd : 0 ≤ d)
     (hlower : c ≤ Q * d ^ 2) (hdelta : d < delta / 2) :
@@ -423,19 +395,6 @@ private theorem scalar_product_rescale_bounds_O3 {s a d c B : ℝ}
       exact (by nlinarith only [this, hupper] : a * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
     have := Real.le_sqrt_of_sq_le hup
     linarith only [this]
-
-private theorem secLower_zero_of_nonnegative_cone_O3 {N : Type*}
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric ThreeModel N)
-    (hnonneg : ∀ z : N, metricAlgebraicCurvatureTensorAt g z ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) : SecLower g 0 univ := by
-  intro z _ v w
-  have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-    g z (by simp [ThreeSpace])).mp (hnonneg z) v w
-  have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
-    funext i
-    fin_cases i <;> rfl
-  simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using h
 
 theorem final_slab_punctured_cone_end_exclusion_local_O3
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -590,7 +549,7 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
       (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)) := { base.metric := g }
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ := by
     intro t ht
-    exact secLower_zero_of_nonnegative_cone_O3 (g t) (hnonneg t ht)
+    exact secLower_zero_of_nonnegative_curvatureOperator (g t) (hnonneg t ht)
   have hmetric0 : ∀ a b : V, edist a b = riemannianEDistOf (S.base.metric 0) a b := by
     intro a b
     change edist a b = riemannianEDistOf (g 0) a b

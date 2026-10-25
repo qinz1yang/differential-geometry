@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Taylor.JetProd
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet
+import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 
 set_option autoImplicit false
 
@@ -128,10 +129,6 @@ private theorem taylorPatch_jet3 {E F : Type*} [NormedAddCommGroup E] [NormedSpa
     h1.eventuallyEq_nhds.mono fun y hy => Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) hy
   exact ⟨h.eq_of_nhds, h.fderiv_eq, h1.fderiv_eq, h2.fderiv_eq⟩
 
-private theorem taylorPatch_finrank :
-    Module.finrank ℝ Ec = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
-  simp [Module.finrank_prod]
-
 theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) (hK : 2 ≤ K) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -157,7 +154,7 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
         fderiv ℝ (fderiv ℝ (tensor0SModelInChart (𝕜 := ℝ) (I := halfCollarModel) 2 p
           (cuspMetricError g e.cusp f))) (extChartAt halfCollarModel p p) := by
   classical
-  have hpI : halfCollarModel.IsInteriorPoint p := cusp_isInteriorPoint_of_height_pos hz
+  have hpI : halfCollarModel.IsInteriorPoint p := DifferentialGeometry.Geometry.Collapse.cusp_isInteriorPoint_of_height_pos hz
   have hepI : W.model.IsInteriorPoint (e.toFun p) := by
     apply (W.model.isInteriorPoint_iff_not_isBoundaryPoint (e.toFun p)).mpr
     intro hb
@@ -213,7 +210,7 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
     have hinj : Injective (fderiv ℝ φ y₀) := by
       exact hme ▸ e.immersion p hp
     exact ⟨((fderiv ℝ φ y₀).toLinearMap.linearEquivOfInjective hinj
-      taylorPatch_finrank).toContinuousLinearEquiv, rfl⟩
+      RicciFlow.LongTime.finrank_cusp).toContinuousLinearEquiv, rfl⟩
   have hy₀V : y₀ ∈ V := by
     refine ⟨⟨c'.map_source hpc', ?_⟩, ?_⟩
     · change ψ y₀ ∈ d'.target

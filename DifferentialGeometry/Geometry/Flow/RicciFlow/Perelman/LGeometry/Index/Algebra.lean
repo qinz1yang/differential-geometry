@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.ODE.IndexForm.NegativeDirection
 
 set_option autoImplicit false
 
@@ -534,24 +535,6 @@ theorem lRegularizedIndex_add_smul_self
       rw [intervalIntegral.integral_const_mul,
         intervalIntegral.integral_const_mul]
 
-private theorem exists_neg_scale {k Q : Real} (hk : 0 < k) :
-    ∃ s : Real, 2 * s * k + s ^ 2 * Q < 0 := by
-  have hden : 0 < |Q| + 1 := by positivity
-  let s : Real := -k / (|Q| + 1)
-  have hsneg : s < 0 :=
-    div_neg_of_neg_of_pos (neg_neg_of_pos hk) hden
-  have hsQ : |s * Q| < k := by
-    simp only [s]
-    rw [abs_mul, abs_div, abs_neg, abs_of_pos hk, abs_of_pos hden,
-      div_mul_eq_mul_div, div_lt_iff₀ hden]
-    nlinarith [abs_nonneg Q]
-  have hsum : 0 < 2 * k + s * Q := by
-    linarith [(abs_lt.mp hsQ).1]
-  refine ⟨s, ?_⟩
-  calc
-    2 * s * k + s ^ 2 * Q = s * (2 * k + s * Q) := by ring
-    _ < 0 := mul_neg_of_neg_of_pos hsneg hsum
-
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -579,7 +562,7 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_cross_pos
         lRegularizedIndex S T alpha (fun s ↦ k • W s)
           (fun s ↦ k • W s) c b < 0 := by
   let Q := lRegularizedIndex S T alpha W W a b
-  obtain ⟨k, hk⟩ := exists_neg_scale hYW (Q := Q)
+  obtain ⟨k, hk⟩ := Analysis.ODE.exists_quad_neg hYW (Q := Q)
   refine ⟨k, ?_⟩
   have hprefix := lRegularizedIndex_add_smul_self (I := I) S T k alpha Y W a c hY hW
     hYYint hYWint hWWac

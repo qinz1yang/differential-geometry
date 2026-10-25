@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RmRescaleCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -24,20 +26,6 @@ private theorem trace_transfer_point_CXSP {H : ObservedHistory.{u}}
   subst hl
   obtain rfl := eq_of_heq hx
   rfl
-
-private theorem trace_point_heq_CXSP {H : ObservedHistory.{u}}
-    {f l : Fin (H.eventCount + 1)} {hle : f ≤ l} {x : (H.stage l).Carrier}
-    (A : BackwardPointTrace H f l hle x) {i j : Fin (H.eventCount + 1)} (hij : i = j)
-    (hfi : f ≤ i) (hil : i ≤ l) (hfj : f ≤ j) (hjl : j ≤ l) :
-    HEq (A.point i hfi hil) (A.point j hfj hjl) := by
-  subst hij
-  rfl
-
-private theorem subtype_heq_of_val_eq_CXSP {M : Type*} [TopologicalSpace M]
-    {U V : TopologicalSpace.Opens M} (hUV : U = V) (x : U) (y : V)
-    (hxy : x.val = y.val) : HEq x y := by
-  subst hUV
-  exact heq_of_eq (Subtype.ext hxy)
 
 namespace RetainedCoreHistory
 
@@ -82,7 +70,7 @@ private theorem rescaleTrace_point_heq_CXSP {a t : Icc (0 : ℝ) H.toHistory.hor
   have hfi : H.toHistory.activeStage a ≤ i := by simpa only [hij] using hf
   have hil : i ≤ H.toHistory.activeStage t := by simpa only [hij] using hl
   rw [H.rescaleTrace_point_CXSP hc hat A i hfi hil hf' hl']
-  exact trace_point_heq_CXSP (H := H.toHistory) A hij hfi hil hf hl
+  exact trace_point_heq_of_index_eq (H := H.toHistory) A hij hfi hil hf hl
 
 theorem rescaleTrace_point_at_time {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
@@ -195,7 +183,7 @@ theorem rescaleTrace_terminal_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
       r ^ 4 * normSq0S (H.toHistory.event i).terminal.metric x 4
         (metricRm04At (H.toHistory.event i).terminal.metric x) := by
   intro H' hf' hl' x' x
-  have hx : HEq x' x := subtype_heq_of_val_eq_CXSP
+  have hx : HEq x' x := heq_of_opens_val
     ((H.toHistory.event i).incoming.rescale_terminalRegularOpen c hc) x' x
     (H.rescaleTrace_point_CXSP hc hat A i.castSucc hf (i.castSucc_lt_succ.le.trans hl)
       hf' (i.castSucc_lt_succ.le.trans hl'))

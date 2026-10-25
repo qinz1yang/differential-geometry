@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
 import DifferentialGeometry.Geometry.Metric.Convergence.TensorNorm
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
 
 set_option autoImplicit false
 noncomputable section
@@ -16,26 +17,6 @@ section Calculus
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-private theorem sampled_mapCInf_zero_of_uniform_jets
-    {U : Set E} (hU : IsOpen U) {J : Set ℝ}
-    (f : ℕ → ℝ → E → F) (hf : ∀ n t, t ∈ J → ContDiffOn ℝ ∞ (f n t) U)
-    (hunif : ∀ K : Set E, IsCompact K → K ⊆ U → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
-      ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K, ‖iteratedFDeriv ℝ r (f n t) y‖ ≤ ε)
-    (θ : ℕ → ℕ) (hθ : Tendsto θ atTop atTop) (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ J) :
-    MapCInfConvergenceOnCompacts U (fun n => f (θ n) (τ n)) (fun _ => 0) := by
-  intro K hK hKU m
-  apply mapCPConvergenceOn_of_tendstoUniformlyOn hU hKU
-    (fun n => (hf (θ n) (τ n) (hτ n)).of_le (by exact_mod_cast le_top)) contDiffOn_const
-  intro r _hr
-  rw [Metric.tendstoUniformlyOn_iff]
-  intro ε hε
-  obtain ⟨N, hN⟩ := hunif K hK hKU r (ε / 2) (by positivity)
-  filter_upwards [hθ.eventually_ge_atTop N] with n hn
-  intro y hy
-  have hh := hN (θ n) hn (τ n) (hτ n) y hy
-  simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, dist_eq_norm, zero_sub, norm_neg]
-    using hh.trans_lt (by linarith : ε / 2 < ε)
 
 end Calculus
 
@@ -90,7 +71,7 @@ private theorem uniform_tensor02_covariant_norm_of_time_convergence
       (fun n z => A (k (σ n)) (τ (σ n)) ((extChartAt I p).symm z)
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z)))
       (fun _ => 0) :=
-    sampled_mapCInf_zero_of_uniform_jets hU
+    Analysis.mapCInfConvergence_zero_of_uniform_sampled_jets hU
       (fun n t z => A n t ((extChartAt I p).symm z)
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z)))
       (fun n t _ => tensor_field_chart_components_contDiffOn (A n t) p hUt slots)

@@ -8,13 +8,6 @@ open Filter
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem exists_const_eventually_of_subseq (P : ℝ → ℕ → Prop)
-    (hmono : ∀ (C C' : ℝ) (n : ℕ), C ≤ C' → P C n → P C' n)
-    (hsub : ∀ φ : ℕ → ℕ, StrictMono φ →
-      ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ C : ℝ, ∀ᶠ k in atTop, P C (φ (ψ k))) :
-    ∃ C : ℝ, ∀ᶠ n in atTop, P C n :=
-  DifferentialGeometry.Topology.exists_const_eventually_of_subseq P hmono hsub
-
 theorem exists_const_ge_one_eventually_of_subseq (P : ℝ → ℕ → Prop)
     (hmono : ∀ (C C' : ℝ) (n : ℕ), C ≤ C' → P C n → P C' n)
     (hsub : ∀ φ : ℕ → ℕ, StrictMono φ →

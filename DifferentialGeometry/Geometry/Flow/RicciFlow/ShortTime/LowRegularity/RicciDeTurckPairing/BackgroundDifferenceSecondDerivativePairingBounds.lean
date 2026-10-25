@@ -35,7 +35,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private theorem abs_add_sub_sub_sub_sub_le
+theorem abs_add_sub_sub_sub_sub_le
     (a b c d e f : ℝ) :
     |a + b - c - d - e - f| ≤ |a| + |b| + |c| + |d| + |e| + |f| := by
   calc

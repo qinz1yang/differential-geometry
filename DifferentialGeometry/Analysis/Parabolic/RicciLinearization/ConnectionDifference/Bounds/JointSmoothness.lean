@@ -2,7 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDiff
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.CoefficientFields
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ChristoffelCoefficients
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
-import DifferentialGeometry.Tensor.Bundle.ProductSection
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ProductSection
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
 
 open DifferentialGeometry.Analysis.Spectral

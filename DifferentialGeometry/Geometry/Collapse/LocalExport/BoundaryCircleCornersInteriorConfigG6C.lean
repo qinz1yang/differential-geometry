@@ -164,7 +164,7 @@ theorem interiorConfig_localData {Bs : Bases C.toChain}
     mem_univ y, fun f hf => absurd hf (hnone f), ?_, fun f hf => absurd hf (hnone f), ?_⟩
   · rintro p ⟨-, hpint, hpP⟩
     refine ⟨fun _ f hf => absurd hf (hnone f), fun _ => ?_⟩
-    exact ⟨interior_subset hpint, fun hrel => hpP (relInterior_BIF_subset _ _ hrel)⟩
+    exact ⟨interior_subset hpint, fun hrel => hpP (relInterior_subset_BIF _ _ hrel)⟩
   · intro p _ wv
     exact ⟨0, funext fun f => absurd f.2 (hnone f.1)⟩
 

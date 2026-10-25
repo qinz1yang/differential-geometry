@@ -873,7 +873,7 @@ theorem hrestP_of_jointPrefix :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ := hrerunE8'_of_hgapJ8.{u}
+  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ := false_of_jointPrefix_eventRerun8.{u}
   obtain ⟨epsW, hepsW, hF⟩ := false_of_jointPrefix.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
@@ -885,7 +885,7 @@ theorem hrestP_of_jointPrefix :
   have hηε : ηf ≤ ε := (LongTime.p6FineEta_le ε).trans (half_le_self hε.le)
   exact hrestP_of_slots hcapWL hfoot htrans hcenE hlocH
     (hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8)
-    (hrerunF8'_of_hgapJF8_P6HP hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8)
+    (false_of_jointPrefix_finalRerun8_P6R8B hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8)
     (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ hdomF hηε hsmall hanti hT₀m hQm
 
 end ObservedHistory

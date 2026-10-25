@@ -17,12 +17,7 @@ open private ObservedHistory.isScaledSurvivorData
   ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
-open private ObservedHistory.scaleMetric_restrictOpenOfSubset
-  ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.exists_curvDerivNorm_bound_of_window
-  ObservedHistory.riemannianBallOf_scaleMetric_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.exists_curvDerivNorm_bound_of_window ObservedHistory.riemannianBallOf_scaleMetric_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 namespace ObservedHistory
 
@@ -209,7 +204,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_traced_seed
     filter_upwards [hsurv k] with n hn s hs x hx
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) x 1) := by
       rw [hn.2.2.1]
-      apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
+      apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
       refine (riemannianClosedBallOf_subset_of_add_radius_le _ (Nat.cast_nonneg _) zero_le_one
         ?_ hx).trans (hsubW k n hn)
       push_cast

@@ -19,18 +19,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u v w
 
-theorem not_branchPreimage_eq_of_isOrientable
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    (L : Geometry.SimplicialComplex ℝ F) [Finite L.faces]
-    (hL : IsCombinatorialManifold 3 L) (hor : IsOrientable 3 L) :
-    letI := combinatorialChartedSpace L hL
-    ∀ {D : SingularTwoCell L.space} {BdM B : Set L.space}
-      (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch},
-      ¬hD.singularSet.IsBoundaryBranch c →
-      ∀ {J : Set (EuclideanSpace ℝ (Fin 2))}, IsPLSphere 1 J →
-        hD.branchPreimage c = J → False := by
-  exact NormalSingularCellData.not_branchPreimage_eq_of_isOrientable L hL hor
-
 namespace NormalSingularCellData
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -222,7 +210,7 @@ theorem descentStepOrientableStatement : DescentStepOrientableStatement := by
     rcases hsplit with hsingle | ⟨T, Ed, k, hT, hJT, hpre, hinj, hE, hfrontE, hk, hkT,
       hkcompat, hdich⟩
     · exact absurd hsingle (fun h =>
-        not_branchPreimage_eq_of_isOrientable (double 3 K)
+        NormalSingularCellData.not_branchPreimage_eq_of_isOrientable (double 3 K)
           (isCombinatorialManifold_double_succ_succ K S.isManifold)
           (S.isOrientable_double_manifoldComplex hor) hD₀ hc hJ h)
     · rcases hdich with hnested | hdisjoint

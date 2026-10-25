@@ -25,14 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-private theorem rescale_inv_ball_BCG1 {X : Type*} (m : MetricSpace X) {R : ℝ}
-    (hR : 0 < R) (x : X) (r : ℝ) :
-    @ball X (m.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace x r =
-      @ball X m.toPseudoMetricSpace x (r * R) := by
-  rw [← MetricSpace.rescale_ball m R⁻¹ (inv_pos.mpr hR) x (r * R)]
-  congr 1
-  rw [mul_left_comm, inv_mul_cancel₀ hR.ne', mul_one]
-
 theorem circle_value {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -136,11 +128,11 @@ theorem circle_value {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
   have hballN : @ball (W.pieceInterior ⊤)
       mN.toPseudoMetricSpace j η⁻¹ =
       @ball (W.pieceInterior ⊤) (inducedMetricSpace ĝ).toPseudoMetricSpace j (η⁻¹ * ρ j) :=
-    rescale_inv_ball_BCG1 (inducedMetricSpace ĝ) hρj j η⁻¹
+    rescale_inv_ball (inducedMetricSpace ĝ) hρj j η⁻¹
   have hballW : @ball W.Carrier
       mW.toPseudoMetricSpace j.val η⁻¹ =
       riemannianBallOf g j.val (η⁻¹ * ρ j) :=
-    (rescale_inv_ball_BCG1 (inducedMetricSpace g) hρj j.val η⁻¹).trans
+    (rescale_inv_ball (inducedMetricSpace g) hρj j.val η⁻¹).trans
       (inducedMetricSpace_ball g j.val (η⁻¹ * ρ j))
   have hiso : ∀ x ∈ @ball (W.pieceInterior ⊤)
       mN.toPseudoMetricSpace j η⁻¹,

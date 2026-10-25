@@ -27,126 +27,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-omit [SigmaCompactSpace M] in
-private theorem deTurckSmoothRemainder_self_low_order_decomposition
-    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
-    (hT : ∀ (x : M) (u v : TangentSpace I x),
-      ccTensorBilin (I := I) g T x u v =
-        ccTensorBilin (I := I) g T x v u)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ)
-    {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
-        g g T hδ hδZ s =
-      let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
-      ((((-2 : ℝ) •
-            RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient
-              (I := I) (M := M) g gm (s • T) +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
-            deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
-              lieDecompositionQ lieDecompositionEps s)) +
-        lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
-        lieCorrectionZeroMixedConnection (I := I) (M := M) g gm g) +
-        lieCorrectionZeroRiemann (I := I) (M := M) g gm := by
-  rw [RicciDeTurckLowOrder.selfLow_good
-    (I := I) (M := M) g g T hT hδ_lt hδ hδZ hs]
-  let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
-  let Q := deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
-    lieDecompositionQ lieDecompositionEps s
-  have hlie :
-      deTurckLieCoeffField (I := I) (M := M) g gm g +
-            lieCorrectionZeroField (I := I) (M := M) g gm g - Q =
-        (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g - Q) +
-          (deTurckLieEndoTermField (I := I) (M := M) g gm g -
-            deTurckLieEndoTermField (I := I) (M := M) g gm g) +
-          ((((lieCorrectionZeroInsertion (I := I) (M := M) g gm g -
-                lieCorrectionZeroInsertion (I := I) (M := M) g gm g) +
-              lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
-            lieCorrectionZeroMixedConnection (I := I) (M := M) g gm g) +
-          lieCorrectionZeroRiemann (I := I) (M := M) g gm) := by
-    rw [deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm]
-    rw [← tail_base_split (I := I) (M := M) g gm g]
-    abel
-  calc
-    _ = (-2 : ℝ) •
-          RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient
-            (I := I) (M := M) g gm (s • T) +
-        (deTurckLieCoeffField (I := I) (M := M) g gm g +
-          lieCorrectionZeroField (I := I) (M := M) g gm g - Q) := by
-      simp only [gm, Q]
-      abel
-    _ = (-2 : ℝ) •
-          RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient
-            (I := I) (M := M) g gm (s • T) +
-        ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g - Q) +
-          (deTurckLieEndoTermField (I := I) (M := M) g gm g -
-            deTurckLieEndoTermField (I := I) (M := M) g gm g) +
-          ((((lieCorrectionZeroInsertion (I := I) (M := M) g gm g -
-                lieCorrectionZeroInsertion (I := I) (M := M) g gm g) +
-              lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
-            lieCorrectionZeroMixedConnection (I := I) (M := M) g gm g) +
-          lieCorrectionZeroRiemann (I := I) (M := M) g gm)) := by
-      rw [hlie]
-    _ = _ := by
-      simp only [sub_self, zero_add, add_zero]
-      abel
-
-omit [SigmaCompactSpace M] in
-private theorem deTurckSmoothRemainder_self_low_order_sub_decomposition
-    (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2)
-    (hT : ∀ (x : M) (u v : TangentSpace I x),
-      ccTensorBilin (I := I) g T x u v =
-        ccTensorBilin (I := I) g T x v u)
-    (hU : ∀ (x : M) (u v : TangentSpace I x),
-      ccTensorBilin (I := I) g U x u v =
-        ccTensorBilin (I := I) g U x v u)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδT : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδU : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g U) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ)
-    {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
-        g g T hδT hδZ s -
-      RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
-        g g U hδU hδZ s =
-      (((((-2 : ℝ) •
-            (RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
-                (metricPerturbationPath (I := I) g T 0 hδT hδZ s) (s • T) -
-              RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
-                (metricPerturbationPath (I := I) g U 0 hδU hδZ s) (s • U)) +
-          ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
-              (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
-            deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδT hδZ
-              lieDecompositionQ lieDecompositionEps s) -
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g
-              (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g -
-            deTurckLieTopOrderPairingFamily (I := I) (M := M) g U hδU hδZ
-              lieDecompositionQ lieDecompositionEps s))) +
-        (lieCorrectionZeroVectorBundle (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hδT hδZ s) -
-          lieCorrectionZeroVectorBundle (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g U 0 hδU hδZ s))) +
-        (lieCorrectionZeroMixedConnection (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
-          lieCorrectionZeroMixedConnection (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g)) +
-        (lieCorrectionZeroRiemann (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hδT hδZ s) -
-          lieCorrectionZeroRiemann (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g U 0 hδU hδZ s))) := by
-  rw [deTurckSmoothRemainder_self_low_order_decomposition (I := I) (M := M) g T hT hδ_lt hδT hδZ hs,
-    deTurckSmoothRemainder_self_low_order_decomposition (I := I) (M := M) g U hU hδ_lt hδU hδZ hs]
-  dsimp only
-  module
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem covariantJetNormSq_weighted_five_term_sum_le
@@ -275,7 +155,7 @@ theorem exists_pathIntegrand_covariantJetNormSq_tame_difference_bound
   have hXr := hriem T U hT hU hδ_le hδ0 hδT hδU hδZ
     R A A4 D2 D3 D4 N hR hA hA4 hD2 hD3 hD4 hN hT2 hU2 hT3 hU3 hT4 hU4 hTU2 hTU3 hTU4
     (hTn.trans hρc.2.2.2.2) (hUn.trans hρc.2.2.2.2) hTUn hs
-  rw [deTurckSmoothRemainder_self_low_order_sub_decomposition (I := I) (M := M) g T U hT hU
+  rw [selfLow_sub_parts (I := I) (M := M) g T U hT hU
     hδ_lt hδT hδU hδZ hs]
   set gmT : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g T 0 hδT hδZ s with hgmT
@@ -623,7 +503,7 @@ private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
       (mul_nonneg hC hS) ?_ 2)
     simp only [Zr]
     exact mul_le_mul_of_nonneg_left hfull hC
-  rw [deTurckSmoothRemainder_self_low_order_sub_decomposition (I := I) (M := M) g T U hT hU
+  rw [selfLow_sub_parts (I := I) (M := M) g T U hT hU
     hδ_lt hδT hδU hδZ hs]
   set gmT : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g T 0 hδT hδZ s with hgmT_def

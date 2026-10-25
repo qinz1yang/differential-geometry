@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDShiftFinalG9S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 set_option autoImplicit false
 
@@ -194,7 +195,7 @@ theorem ObservedHistory.sliceBCBD_body_theta_ev_alignedG
     (fun D T hD hT => (hkappa D T hD hT).mono fun _ hn x hx v hvt hvT _ _ => hn x hx v hvt hvT)
   have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]
-  have hW := Topology.ObservedHistory.hW_Cg (fun n => (htl n).trans (htK n)) hG htl σ hσ y yG hyG R
+  have hW := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.hW_Cg (fun n => (htl n).trans (htK n)) hG htl σ hσ y yG hyG R
       hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
   have hgrad := hgradGF_of_selection_sameSlab_Cg hC20 htl htK G hG σ hσ y yG hyG R hRpos hRn Tn
@@ -558,7 +559,7 @@ theorem sliceBCBD_body_sep_alignedG_ev
           (ρs (m + N) (t (m + N)) ^ 2)⁻¹))⁻¹ ^ 2)⁻¹) (t (m + N))
       rw [hmax]
       exact h) A hA
-  exact ⟨Q, hQ, DifferentialGeometry.RicciFlow.Surgery.Topology.eventually_of_add_P6R2 (P := fun n =>
+  exact ⟨Q, hQ, DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat (P := fun n =>
     ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
         (yG n)
         (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),

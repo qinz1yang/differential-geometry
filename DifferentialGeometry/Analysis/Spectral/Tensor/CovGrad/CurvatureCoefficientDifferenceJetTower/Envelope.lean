@@ -2,6 +2,7 @@ import Mathlib.Analysis.MeanInequalities
 import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TraceGrid
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)
@@ -79,7 +80,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
   obtain ⟨CA, hCA_nn, hCA⟩ :=
     riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference_diagonalProductGrid_le
       (I := I) (M := M) g₀ hδ₀
-  obtain ⟨cbg, hcbg_nn, hcbg⟩ := exists_backgroundJet_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 0 4
+  obtain ⟨cbg, hcbg_nn, hcbg⟩ := DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound (I := I) (M := M) g₀ 0 4
     (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)
   refine ⟨fun i => CC i * ∑ j ∈ Finset.range (i + 1), ∑ l ∈ Finset.range (i + 1),
       (2 * cbg l + (2 * CA l + C1 l) * CurvatureCoefficientDifferenceJetTower.tWindowMulConst l j),
@@ -850,7 +851,7 @@ theorem raisedKoszul_perOrder_l2_le_iteratedCovGrad_succ
         10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (n + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (n + 1) T).toSection x) := by
     intro x
-    exact riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise (I := I) (M := M) g₀ g₁ T htie n x
+    exact DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise (I := I) (M := M) g₀ g₁ T htie n x
   have hF_int : MeasureTheory.Integrable
       (fun x => 10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (n + 1)) x
         ((iteratedCovGrad (I := I) g₀ 0 2 (n + 1) T).toSection x))

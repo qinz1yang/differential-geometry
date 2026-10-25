@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
 import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+import DifferentialGeometry.Geometry.Connection.OperatorField.SlotInsertion
 
 set_option autoImplicit false
 
@@ -55,51 +56,6 @@ omit [CompleteSpace E] [T2Space M] in
   rw [tensorRSSlotExtend_apply, ContinuousLinearEquiv.apply_symm_apply]
 
 omit [CompleteSpace E] in
-private lemma curriedSection_covariantDerivative
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    [ContMDiffCovariantDerivative cov ∞]
-    (s : ℕ) (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
-    (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
-    tensor0SCovariantDerivative I M s cov
-        (fun y : M => curriedSection I M W y (Y y)) x v =
-      tensor0SCurry (I := I) (M := M) s x
-          (tensor0SCovariantDerivative I M (s + 1) cov W x v)
-          (Y x) +
-        curriedSection I M W x (cov (fun y => Y y) x v) := by
-  classical
-  have hC := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) s W hW
-  obtain ⟨Vfield, hVx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
-    (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
-  have hVfield : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Vfield y)) x :=
-    Vfield.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hYfield : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hHom := HomConnection.homBundleCovariantDerivativeFun_apply_eq
-    (I := I) (M := M) (E_U := E) (U := TangentSpace I) (F := Tensor0SModel s ℝ E)
-    (V := fun x : M => Tensor0SSpace s I x)
-    (cov_U := cov)
-    (cov_V := tensor0SCovariantDerivative I M s cov)
-    (τ := curriedSection I M W) (x := x) hC
-    (V_field := fun y => Vfield y) (Y := fun y => Y y) hVfield hYfield
-  have hsucc : tensor0SCurry (I := I) (M := M) s x
-      (tensor0SCovariantDerivative I M (s + 1) cov W x v) =
-      HomConnection.homBundleCovariantDerivativeFun (I := I) (M := M) (E_U := E) (U := TangentSpace I)
-        (F := Tensor0SModel s ℝ E)
-        (V := fun x : M => Tensor0SSpace s I x)
-        (cov_U := cov)
-        (cov_V := tensor0SCovariantDerivative I M s cov)
-        (τ := curriedSection I M W) x v := by
-    rw [tensor0SCovariantDerivative_succ_eq, tensor0SCovariantDerivative_succ_apply]
-    exact (tensor0SCurry (I := I) (M := M) s x).apply_symm_apply _
-  rw [hsucc]
-  rw [show v = Vfield x from hVx.symm]
-  rw [hHom]
-  abel
-
-omit [CompleteSpace E] in
 theorem covariantDerivative_slotExtend (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞]
     (r s : ℕ) (τ : Π x : M, TensorRSSpace r s I x) {x : M} (v : TangentSpace I x)
@@ -147,11 +103,11 @@ theorem covariantDerivative_slotExtend (cov : CovariantDerivative I E (TangentSp
     funext y
     rw [curriedSection_apply, tensor0SCurry_tensorRSSlotExtend]
     rfl
-  have hcur := curriedSection_covariantDerivative (I := I) (M := M) cov s T hT W v
+  have hcur := tensor0SCovariantDerivative_curriedSection_hom_leibniz_of_connection (I := I) (M := M) cov s T hT W v
   rw [hcurT] at hcur
   rw [curriedSection_apply, tensor0SCurry_tensorRSSlotExtend,
     ContinuousLinearMap.comp_apply, hWx] at hcur
-  have hcurD := curriedSection_covariantDerivative (I := I) (M := M) cov r
+  have hcurD := tensor0SCovariantDerivative_curriedSection_hom_leibniz_of_connection (I := I) (M := M) cov r
     (fun y => Dsec y) hDsec_at W v
   rw [curriedSection_apply, hWx] at hcurD
   have hZ : MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel r ℝ E))
@@ -222,7 +178,6 @@ theorem covariantDerivative_slotExtend (cov : CovariantDerivative I E (TangentSp
           (tensorRSSlotExtend r s x (tensorRSCovariantDerivative I M r s cov τ x v) D) w := by
           rw [tensor0SCurry_tensorRSSlotExtend, ContinuousLinearMap.comp_apply,
             ← hDx, curriedSection_apply]
-
 
 end Connection
 end Geometry

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
 
 set_option autoImplicit false
 
@@ -28,15 +29,6 @@ theorem openImage {M D : Type u} [TopologicalSpace M]
     ∀ᶠ q in 𝓝 (σ1, x1), ∃ x ∈ V, (σ1, x) ∈ U ∧ Θ (σ1, x) = Θ q := by
   exact DifferentialGeometry.Geometry.exists_mem_slice_image_of_injective_mfderiv
     (I := 𝓡 3) Θ U hΘ hx hinj hV
-
-theorem bsm_heq (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
-    (hle : first ≤ last) {k₁ k₂ : Fin (K.eventCount + 1)} (hk : k₁ = k₂)
-    (hf₁ : first ≤ k₁) (hl₁ : k₁ ≤ last) (hf₂ : first ≤ k₂) (hl₂ : k₂ ≤ last)
-    (y : K.backwardSurvivorDomain first last hle) :
-    HEq (K.backwardSurvivorMap first last hle k₁ hf₁ hl₁ y)
-      (K.backwardSurvivorMap first last hle k₂ hf₂ hl₂ y) := by
-  subst hk
-  rfl
 
 section Patch
 
@@ -81,7 +73,7 @@ theorem patch_rr {t : ℝ} {z₀ : Hold.Carrier}
     hconst q.1 hq0 hqh htq hqδ
   have h1 := p.agrees τs hτs hs q.2 hqU.2
   have h2 := p.agrees τt hτt hi x'' hx''N
-  have h3 := bsm_heq (F.tower.history p.n).toHistory p.first p.last p.ordered hact
+  have h3 := DifferentialGeometry.RicciFlow.LongTime.survivorMap_heq_of_eq (F.tower.history p.n).toHistory p.first p.last p.ordered hact
     (p.stages τs hτs).1 (p.stages τs hτs).2 (p.stages τt hτt).1 (p.stages τt hτt).2 (p.map q)
   have hmap' : p.map ((τt : ℝ), x'') = p.map q := hmap
   rw [hmap'] at h2

@@ -84,7 +84,7 @@ private lemma curried_covGrad_apply_eq_tensorCovDerivAt_apply (r t : ℕ)
     tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) t y
       ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace (t + 1) I y from
         (covGrad (I := I) (M := M) g r t W).toSection y) (w y)) from rfl]
-  have h := tensor0S_curry_covGrad_operatorFieldComposition_eq (I := I) (M := M)
+  have h := curry_covGrad_apply_eq (I := I) (M := M)
     g r t W y (w y) (tangentSpaceModelContinuousLinearEquiv (I := I) y v)
   simpa only [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply] using h
 

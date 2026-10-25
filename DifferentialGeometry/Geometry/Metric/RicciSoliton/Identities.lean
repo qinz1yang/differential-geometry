@@ -46,7 +46,7 @@ private theorem gradientRicciSoliton_divergence
   let B : Fin (Module.finrank Real E) → ∀ b : M, TangentSpace I b :=
     fun j => smoothOrthoFrame (I := I) g x j
   have hGf : ContMDiff I (I.prod (modelWithCornersSelf Real E)) ∞ (T% Gf) :=
-    gradFun_contMDiff_total_section (I := I) g f.contMDiff
+    gradFun_contMDiff_total (I := I) g f.contMDiff
   have hB : ∀ j, ContMDiff I (I.prod (modelWithCornersSelf Real E)) ∞ (T% (B j)) :=
     fun j => smoothOrthoFrame_smooth (I := I) g x j
   have hper : ∀ j,
@@ -329,7 +329,7 @@ private theorem gradientRicciSoliton_hamilton_differential
         g.inner b (gradFun (I := I) g f b) (gradFun (I := I) g f b) - σ * f b) x v = 0 := by
   let V : ∀ b : M, TangentSpace I b := fun b => gradFun (I := I) g f b
   have hV : ContMDiff I (I.prod (modelWithCornersSelf Real E)) ∞ (T% V) :=
-    gradFun_contMDiff_total_section (I := I) g f.contMDiff
+    gradFun_contMDiff_total (I := I) g f.contMDiff
   have hR := gradientRicciSoliton_differential_scalar h x v
   rw [differential1FormFun_apply_eq_mvfderiv] at hR
   have hNorm := Connection.mvfderiv_inner_self (I := I) g hV x v

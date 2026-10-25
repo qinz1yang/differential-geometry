@@ -19,7 +19,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker :
+theorem scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker :
     scalarOneShrinkingCylinderMetric 0 (by norm_num) = roundThreeCylinderShrinkerMetric := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, z⟩ ⟨v, a⟩ ⟨w, b⟩

@@ -43,7 +43,7 @@ private lemma regularSpace_M (I : ModelWithCorners ℝ E H)
   infer_instance
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouTsupport_subset_chartAt_source (α : M) :
+lemma pouTsupport_subset_chartAt_source (α : M) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
       (chartAt H α).source :=

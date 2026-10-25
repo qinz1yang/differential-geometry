@@ -31,7 +31,7 @@ open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Intrinsic
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
 
-private lemma exists_bound_continuous_compactSpace
+lemma exists_bound_continuous_compactSpace
     [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : M, |f x| ≤ C := by
   by_cases hM : Nonempty M
@@ -225,25 +225,6 @@ theorem w1pNormIntrinsicLp_le_const_mul_wkpNormChart_smooth
     field_simp
   rw [hCb_eq]
   linarith
-
-theorem w1pNormIntrinsicLp_le_const_mul_wkpNormChart
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) :
-    ∀ {u : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
-      MemWkpChart (I := I) (M := M) 1 p u →
-      wkpNormChart (I := I) (M := M) 1 p u ≠ 0 →
-      ∃ C : ℝ, 0 ≤ C ∧
-        DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.w1pNormIntrinsicLp
-          (I := I) (M := M) g p u
-          ≤ ENNReal.ofReal C *
-            wkpNormChart (I := I) (M := M) 1 p u := by
-  intro u hu_smooth hu_chart h_chart_pos
-  exact w1pNormIntrinsicLp_le_const_mul_wkpNormChart_smooth
-    (I := I) (M := M) g hp_one hu_smooth hu_chart h_chart_pos
 
 lemma continuous_g_norm_gradFun
     [I.Boundaryless]

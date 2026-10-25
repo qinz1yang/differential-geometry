@@ -239,7 +239,7 @@ private theorem leviCivita_product_realBaseField (b : ℝ)
   exact Prod.ext (leviCivita_realConst b p.1 v.1) rfl
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem connectionDifference_exponential (p : ℝ × M)
+theorem connectionDifference_exponential (p : ℝ × M)
     (v w : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
     CovariantDerivative.difference (LeviCivita G)
         (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p w v =
@@ -382,14 +382,6 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
       (-(1 / 2 : ℝ)) • ((0 : ℝ) • (show E from Z p.2) + c • u2) -
       (-(1 / 2 : ℝ)) • (b • u3 + (0 : ℝ) • (show E from Y p.2)) = 0
     module
-
-theorem connectionDifference_of_exponentialRealBase_inner (p : ℝ × M)
-    (v w : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
-    CovariantDerivative.difference (LeviCivita G)
-        (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p w v =
-      (Real.exp (-p.1) / 2 * h.inner p.2 v.2 w.2,
-        -(1 / 2 : ℝ) • (v.1 • w.2 + w.1 • v.2)) :=
-  connectionDifference_exponential G h hG p v w
 
 variable [I.Boundaryless] [BoundarylessManifold I M]
 

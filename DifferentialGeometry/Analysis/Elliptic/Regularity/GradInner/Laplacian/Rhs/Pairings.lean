@@ -48,10 +48,10 @@ lemma smoothRicciPairing_contMDiff
     ricciTensor_contMDiff (I := I) g
   have hGradφ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% (fun b : M => gradFun (I := I) g φ b)) :=
-    gradFun_contMDiff_total_section (I := I) g φ.contMDiff
+    gradFun_contMDiff_total (I := I) g φ.contMDiff
   have hGradv : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% (fun b : M => gradFun (I := I) g v.toFun b)) :=
-    gradFun_contMDiff_total_section (I := I) g v.smooth
+    gradFun_contMDiff_total (I := I) g v.smooth
   have happ :
       ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
         (fun m : M => (⟨m,

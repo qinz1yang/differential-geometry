@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Estimates.WindowSums
 import DifferentialGeometry.Analysis.InnerProductSpace.SelfAdjoint
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -130,119 +131,6 @@ theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetric I M) (
       (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
-private theorem termLadder_rawConnLap_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (A B : SmoothCcTensor g r s) :
-    rawTensorConnLapSmooth (I := I) g r s (A + B) =
-      rawTensorConnLapSmooth (I := I) g r s A + rawTensorConnLapSmooth (I := I) g r s B := by
-  have h0 : rawTensorConnLapSmooth (I := I) g r s (0 : SmoothCcTensor g r s) = 0 := by
-    have h := rawTensorConnLapSmooth_sub (I := I) (M := M) g r s A A
-    rw [sub_self, sub_self] at h
-    exact h
-  have hAB : A + B = A - (0 - B) := by abel
-  rw [hAB, rawTensorConnLapSmooth_sub (I := I) (M := M) g r s A (0 - B),
-    rawTensorConnLapSmooth_sub (I := I) (M := M) g r s 0 B, h0]
-  abel
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
-private theorem termLadder_oneMinusConnLapSmooth_add (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) (A B : SmoothCcTensor g r s) :
-    oneMinusConnLapSmooth (I := I) g r s (A + B) =
-      oneMinusConnLapSmooth (I := I) g r s A + oneMinusConnLapSmooth (I := I) g r s B := by
-  unfold oneMinusConnLapSmooth
-  rw [termLadder_rawConnLap_add (I := I) (M := M) g r s A B]
-  abel
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
-private theorem termLadder_iterL_add (g : SmoothRiemannianMetric I M) (r s : ℕ) (j : ℕ)
-    (A B : SmoothCcTensor g r s) :
-    oneMinusConnLapSmoothIter (I := I) g r s j (A + B) =
-      oneMinusConnLapSmoothIter (I := I) g r s j A +
-        oneMinusConnLapSmoothIter (I := I) g r s j B := by
-  induction j with
-  | zero => simp only [oneMinusConnLapSmoothIter_zero]
-  | succ k ih =>
-    rw [oneMinusConnLapSmoothIter_succ, oneMinusConnLapSmoothIter_succ,
-      oneMinusConnLapSmoothIter_succ, ih,
-      termLadder_oneMinusConnLapSmooth_add (I := I) (M := M) g r s]
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-private theorem termLadder_covGrad_oneMinusConnLapSmooth (g : SmoothRiemannianMetric I M)
-    (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    covGrad (I := I) (M := M) g 0 s (oneMinusConnLapSmooth (I := I) g 0 s S) =
-      oneMinusConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) +
-        pointwiseTensorCurv (I := I) (M := M) g s S := by
-  have hcomm := pointwiseTensorCurv_commutator_eq (I := I) (M := M) g s S
-  unfold oneMinusConnLapSmooth
-  rw [covGrad_sub (I := I) (M := M) g 0 s S (rawTensorConnLapSmooth (I := I) g 0 s S)]
-  rw [hcomm]
-  abel
-
-omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem termLadder_iterL_one (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    oneMinusConnLapSmoothIter (I := I) g r s 1 S = oneMinusConnLapSmooth (I := I) g r s S := by
-  rw [oneMinusConnLapSmoothIter_succ, oneMinusConnLapSmoothIter_zero]
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] in
-theorem termLadder_covGrad_iterL_expansion (g : SmoothRiemannianMetric I M)
-    (s : ℕ) (j : ℕ) :
-    ∀ S : SmoothCcTensor g 0 s,
-      covGrad (I := I) (M := M) g 0 s (oneMinusConnLapSmoothIter (I := I) g 0 s j S) =
-        oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) j
-            (covGrad (I := I) (M := M) g 0 s S) +
-          ∑ i ∈ Finset.range j,
-            oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
-              (pointwiseTensorCurv (I := I) (M := M) g s
-                (oneMinusConnLapSmoothIter (I := I) g 0 s (j - 1 - i) S)) := by
-  induction j with
-  | zero =>
-    intro S
-    simp only [oneMinusConnLapSmoothIter_zero, Finset.range_zero, Finset.sum_empty, add_zero]
-  | succ k ih =>
-    intro S
-    have hsplit : oneMinusConnLapSmoothIter (I := I) g 0 s (k + 1) S =
-        oneMinusConnLapSmoothIter (I := I) g 0 s k (oneMinusConnLapSmooth (I := I) g 0 s S) := by
-      rw [oneMinusConnLapSmoothIter_add (I := I) (M := M) g 0 s k 1 S,
-        termLadder_iterL_one (I := I) (M := M) g 0 s S]
-    rw [hsplit, ih (oneMinusConnLapSmooth (I := I) g 0 s S)]
-    rw [termLadder_covGrad_oneMinusConnLapSmooth (I := I) (M := M) g s S]
-    rw [termLadder_iterL_add (I := I) (M := M) g 0 (s + 1) k
-      (oneMinusConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S))
-      (pointwiseTensorCurv (I := I) (M := M) g s S)]
-    have hL : oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) k
-        (oneMinusConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S)) =
-        oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) (k + 1)
-          (covGrad (I := I) (M := M) g 0 s S) := by
-      rw [oneMinusConnLapSmoothIter_add (I := I) (M := M) g 0 (s + 1) k 1,
-        termLadder_iterL_one (I := I) (M := M) g 0 (s + 1)]
-    rw [hL]
-    have hsum : ∑ i ∈ Finset.range k,
-        oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
-          (pointwiseTensorCurv (I := I) (M := M) g s
-            (oneMinusConnLapSmoothIter (I := I) g 0 s (k - 1 - i)
-              (oneMinusConnLapSmooth (I := I) g 0 s S))) =
-        ∑ i ∈ Finset.range k,
-          oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
-            (pointwiseTensorCurv (I := I) (M := M) g s
-              (oneMinusConnLapSmoothIter (I := I) g 0 s (k + 1 - 1 - i) S)) := by
-      refine Finset.sum_congr rfl (fun i hi => ?_)
-      rw [Finset.mem_range] at hi
-      have hidx : k + 1 - 1 - i = (k - 1 - i) + 1 := by omega
-      rw [hidx, oneMinusConnLapSmoothIter_add (I := I) (M := M) g 0 s (k - 1 - i) 1 S,
-        termLadder_iterL_one (I := I) (M := M) g 0 s S]
-    rw [hsum]
-    rw [Finset.sum_range_succ
-      (fun i => oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
-        (pointwiseTensorCurv (I := I) (M := M) g s
-          (oneMinusConnLapSmoothIter (I := I) g 0 s (k + 1 - 1 - i) S))) k]
-    rw [show k + 1 - 1 - k = 0 from by omega, oneMinusConnLapSmoothIter_zero]
-    abel
 
 omit [CompactSpace M] in
 theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : ℕ)
@@ -570,29 +458,6 @@ theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric I M)
         ((∑ j ∈ Finset.range (NA + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
           (∑ j ∈ Finset.range (NB + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
         ring
-
-set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private theorem termSwap_homTensorRSFieldApply_sub_right (g : SmoothRiemannianMetric I M) (t : ℕ)
-    (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
-    (A B : SmoothCcTensor g 0 (t + 2)) :
-    homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F (A - B) =
-      homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F A -
-        homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F A -
-      homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F B).toSection x) =
-    (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F A).toSection x -
-      (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F B).toSection x from by
-    rw [SmoothCcTensor.toSection_sub]; rfl]
-  rw [homTensorRSFieldApply_toSection, homTensorRSFieldApply_toSection, homTensorRSFieldApply_toSection]
-  rw [show ((A - B).toSection x : TensorRSSpace 0 (t + 2) I x) =
-      A.toSection x - B.toSection x from by
-    rw [SmoothCcTensor.toSection_sub]; rfl]
-  exact ContinuousLinearMap.map_sub _ _ _
 
 omit [SigmaCompactSpace M] in
 private theorem termSwap_oneMinusConnLapSmooth_comm (g : SmoothRiemannianMetric I M) (t : ℕ)

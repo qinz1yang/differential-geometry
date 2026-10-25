@@ -12,7 +12,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace HeatEquation
 
-private lemma one_add_pow_mul_resolvent_pow_cancel
+lemma one_add_pow_mul_resolvent_pow_cancel
     (r lam x : ℝ) (k : ℕ) (h : r * (1 + lam) = 1) :
     (1 + lam) ^ k * x * r ^ k = x := by
   have hpow : (1 + lam) ^ k * r ^ k = 1 := by
@@ -21,7 +21,7 @@ private lemma one_add_pow_mul_resolvent_pow_cancel
     (1 + lam) ^ k * x * r ^ k = ((1 + lam) ^ k * r ^ k) * x := by ring
     _ = x := by rw [hpow, one_mul]
 
-private theorem map_eq_of_hilbertBasis_diagonal
+theorem map_eq_of_hilbertBasis_diagonal
     {ι X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     (b : HilbertBasis ι ℝ X) (T : X →L[ℝ] X) (d : ι → ℝ) (u v : X)
     (hbasis : ∀ i, T (b i) = d i • b i)

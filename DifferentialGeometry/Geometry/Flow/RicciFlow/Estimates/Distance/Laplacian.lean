@@ -256,7 +256,7 @@ private theorem distance_upper_support_of_tail
     rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) (S.base.metric t) O vLeft), hvLeft_norm']
   have heLeft : (S.base.metric t).inner O eLeft eLeft = 1 := by
     dsimp only [eLeft]
-    rw [gInner_smul_self, hleft_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hleft_sq]
     field_simp [tail.initialLength_pos.ne']
   have hleft_scale : tail.initialLength • eLeft = vLeft := by
     dsimp only [eLeft]
@@ -280,7 +280,7 @@ private theorem distance_upper_support_of_tail
     rw [arcLength_radial, heLeft, Real.sqrt_one, sub_zero, mul_one]
   have hL₂ (y : M) : L₂ t y = branchRadius (I := I) (S.base.metric t) tail.branch y := by
     dsimp only [L₂, δ]
-    rw [arcLength_radial, sub_zero, gInner_smul_self,
+    rw [arcLength_radial, sub_zero, SmoothRiemannianMetric.metric_inner_smul_self,
       Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, abs_of_pos (inv_pos.mpr tail.terminalLength_pos),
       ← mul_assoc, mul_inv_cancel₀ tail.terminalLength_pos.ne', one_mul]
     rfl

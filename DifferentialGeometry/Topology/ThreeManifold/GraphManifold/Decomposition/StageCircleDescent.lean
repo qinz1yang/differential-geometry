@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39StageGeometryH74
-import DifferentialGeometry.Bundle.FibreConstant
+import DifferentialGeometry.Geometry.Bundle.FibreConstant
 
 set_option autoImplicit false
 

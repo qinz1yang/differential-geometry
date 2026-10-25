@@ -17,26 +17,6 @@ section IccToIciIic
 
 variable {y : ℝ → E} {y' : E} {a b τ : ℝ}
 
-omit [CompleteSpace E] in
-lemma hasDerivWithinAt_Ici_of_Icc
-    (h : HasDerivWithinAt y y' (Icc a b) τ) (hτ : τ ∈ Ico a b) :
-    HasDerivWithinAt y y' (Ici τ) τ := by
-  apply h.mono_of_mem_nhdsWithin
-  rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
-  refine ⟨Ioo (a - 1) b, Ioo_mem_nhds (by linarith [hτ.1]) hτ.2, ?_⟩
-  intro s hs
-  refine ⟨hτ.1.trans hs.2, le_of_lt hs.1.2⟩
-
-omit [CompleteSpace E] in
-lemma hasDerivWithinAt_Iic_of_Icc
-    (h : HasDerivWithinAt y y' (Icc a b) τ) (hτ : τ ∈ Ioc a b) :
-    HasDerivWithinAt y y' (Iic τ) τ := by
-  apply h.mono_of_mem_nhdsWithin
-  rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
-  refine ⟨Ioo a (b + 1), Ioo_mem_nhds hτ.1 (by linarith [hτ.2]), ?_⟩
-  intro s hs
-  refine ⟨le_of_lt hs.1.1, hs.2.trans hτ.2⟩
-
 end IccToIciIic
 
 section UniformExistence

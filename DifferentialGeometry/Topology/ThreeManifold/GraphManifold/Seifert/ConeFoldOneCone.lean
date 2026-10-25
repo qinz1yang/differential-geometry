@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem det_neg_conj_clm :
     LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 := by
-  rw [LinearMap.det_complex]
+  rw [Geometry.complex_linearMap_det]
   simp
 
 theorem det_fderiv_neg_conj {g : ℂ → ℂ} {z : ℂ} (hg : DifferentiableAt ℝ g z) :
@@ -31,7 +31,7 @@ theorem continuous_det_clm : Continuous fun L : ℂ →L[ℝ] ℂ => L.det := by
   have e : (fun L : ℂ →L[ℝ] ℂ => L.det) =
       fun L => (L 1).re * (L I).im - (L I).re * (L 1).im := by
     funext L
-    rw [ContinuousLinearMap.det, LinearMap.det_complex]
+    rw [ContinuousLinearMap.det, Geometry.complex_linearMap_det]
     rfl
   rw [e]
   have h1 : Continuous fun L : ℂ →L[ℝ] ℂ => L 1 := continuous_id.clm_apply continuous_const
@@ -240,7 +240,7 @@ theorem foldE_local_apex {p : ℕ} (hp : p ≠ 0) {z : ℂ} (hz : 0 < z.im)
   have hBH := σ.foldB₁_lt_foldH h₁ h₂
   have h0 : σ.foldH < cuspZeroHeight z :=
     σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hz (by linarith)
-  refine ⟨σ.apexBefore p, {w | 0 < w.im}, isOpen_upper, hz,
+  refine ⟨σ.apexBefore p, {w | 0 < w.im}, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper, hz,
     fun w hw => (σ.contDiffAt_apexBefore p hw).contDiffWithinAt, ?_,
     fun hzv => σ.det_fderiv_apexBefore_ne_zero hp hz hzv⟩
   filter_upwards [continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hz) h0,
@@ -327,17 +327,17 @@ theorem foldE_local_J1_wall {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
   have hy : z.im < σ.foldY₁ :=
     lt_of_le_of_lt (le_trans (im_le_cuspZeroHeight hz.1) he.le) σ.foldH_lt_foldY₁
   have hcz : σ.cornerZero σ.foldA₀ σ.foldB₀ =ᶠ[𝓝 z] σ.bridgeZero := by
-    filter_upwards [isOpen_upper.mem_nhds hz.1,
+    filter_upwards [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper.mem_nhds hz.1,
       continuousAt_const.eventually_lt (contDiffAt_horoX hz.1).continuousAt hX] with w hw hwX
     exact σ.cornerZero_eq_bridgeZero σ.foldA₀_lt_foldB₀ hw hwX.le
-  refine ⟨σ.bridgeZero, {w | 0 < w.im}, isOpen_upper, hz.1,
+  refine ⟨σ.bridgeZero, {w | 0 < w.im}, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper, hz.1,
     fun w hw => (σ.contDiffAt_bridgeZero hw).contDiffWithinAt, ?_, fun _ => ?_⟩
   · filter_upwards [hcz, continuousAt_const.eventually_lt (σ.continuousAt_etaOne hz.1) h1,
       continuousAt_const.eventually_lt
         (continuous_abs.continuousAt.comp (σ.continuousAt_sinhN hz.1)) hs',
       (σ.continuousAt_blendFn hθ hz.1).eventually_lt continuousAt_const hbl,
       continuous_im.continuousAt.eventually_lt continuousAt_const hy,
-      isOpen_upper.mem_nhds hz.1] with w hcw hw1 hwL hwb hwy hwu
+      _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper.mem_nhds hz.1] with w hcw hw1 hwL hwb hwy hwu
     by_cases hw0 : cuspZeroHeight w < σ.foldH
     · simp only [foldE, hw0, ↓reduceIte]
       exact hcw

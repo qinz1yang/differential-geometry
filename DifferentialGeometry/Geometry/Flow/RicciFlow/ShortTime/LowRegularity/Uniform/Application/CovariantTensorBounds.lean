@@ -93,7 +93,7 @@ theorem operatorFieldApplication_h1_uniform
       ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) Y‖ =
         ‖(⟨Y⟩ : SmoothCcTensorH1 g 0 2)‖ := by
     have hspectral := cc_h1_jet_sq (I := I) (M := M) g Y
-    have hintrinsic := smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 2 Y
+    have hintrinsic := h1_norm_sq_jet (I := I) (M := M) g 0 2 Y
     nlinarith [
       norm_nonneg (ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) Y),
       norm_nonneg (⟨Y⟩ : SmoothCcTensorH1 g 0 2)]

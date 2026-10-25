@@ -262,28 +262,6 @@ private theorem dualRepresentative_aestronglyMeasurable_of_hilbertBasis
   exact aestronglyMeasurable_of_tendsto_ae atTop hp_meas
     (Eventually.of_forall hp_tendsto)
 
-omit [CompleteSpace Y] in
-private theorem hilbertBasisIndex_countable
-    {ι : Type*} (b : HilbertBasis ι ℝ Y) [TopologicalSpace.SeparableSpace Y] :
-    Countable ι := by
-  let B : ι → Set Y := fun i => Metric.ball (b i) (1 / 2 : ℝ)
-  have hdisj : Pairwise (fun i j => Disjoint (B i) (B j)) := by
-    intro i j hij
-    apply Metric.ball_disjoint_ball
-    have hinner : inner ℝ (b i) (b j) = 0 :=
-      b.orthonormal.inner_eq_zero hij
-    have hsq : ‖b i - b j‖ ^ 2 = 2 := by
-      rw [norm_sub_sq_real, hinner, b.orthonormal.norm_eq_one,
-        b.orthonormal.norm_eq_one]
-      norm_num
-    have hnorm : 1 ≤ ‖b i - b j‖ := by
-      have hnonneg := norm_nonneg (b i - b j)
-      nlinarith
-    norm_num [B, dist_eq_norm]
-    exact hnorm
-  exact hdisj.countable_of_isOpen_disjoint
-    (fun i => Metric.isOpen_ball) (fun i => Metric.nonempty_ball.2 (by norm_num))
-
 theorem dualRepresentative_aestronglyMeasurable_of_apply_aestronglyMeasurable
     [TopologicalSpace.SeparableSpace Y]
     (F : ℝ → Y →L[ℝ] ℝ)

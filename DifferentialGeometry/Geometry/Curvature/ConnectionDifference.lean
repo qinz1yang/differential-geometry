@@ -63,6 +63,7 @@ import DifferentialGeometry.Geometry.Metric.Tensor.TraceDerivativeBounds
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.Curvature.Relowering
 
 set_option autoImplicit false
 noncomputable section
@@ -135,19 +136,6 @@ def connectionDifferenceQuadraticField (G g : SmoothRiemannianMetric I M) :=
   metricTraceFirstTwoField G (Tensor0SField.domDomCongr ∞ quadraticPerm
     (tensor0SFieldProduct ∞ (metricLoweredConnectionDifferenceField G g)
       (metricLoweredConnectionDifferenceField G g)))
-
-omit [CompleteSpace E] [BoundarylessManifold I M] [T2Space M] in
-private theorem trace_orthonormal (G : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (I := I) (M := M) ∞ 6) (x : M)
-    {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (b : Module.Basis ι ℝ (TangentSpace I x))
-    (hi : MetricInverseInBasis G x b (identityInvMetric (Idx := ι)))
-    (w : Fin 4 → TangentSpace I x) :
-    metricTraceFirstTwoField G T x w = ∑ i, T x (metricTraceInput (b i) (b i) w) := by
-  erw [metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
-    metricTraceFirstTwo0SAt_eq_sum_basis G b (identityInvMetric (Idx := ι)) hi]
-  simp only [metricTrace0S2InBasis, identityInvMetric, diagonalInvMetric,
-    ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 omit [CompleteSpace E] in
 private theorem quadratic_product_eval (G g : SmoothRiemannianMetric I M)

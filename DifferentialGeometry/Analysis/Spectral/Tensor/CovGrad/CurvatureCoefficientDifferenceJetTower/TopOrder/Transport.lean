@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturali
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Palatini
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredTensors
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_sub_le riemannianFiberNormSq_sum_le_card_mul)
@@ -316,17 +317,6 @@ lemma riemannianMetricCcTensor_unitModel (g₀ : SmoothRiemannianMetric I M) (x 
     ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
   rfl
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma toModel_covector_apply (x : M) (om : Tensor0SSpace 1 I x)
-    (m : Fin 1 → E) :
-    Tensor0SSpace.toModel om m =
-      cotangentToDual (I := I) (x := x) om
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) := by
-  rw [show m = (fun _ : Fin 1 => m 0) from by
-    funext k; fin_cases k; rfl]
-  rw [cotangentToDual_apply]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma riemannianMetricCovariantTensor_curry_eq_flat (g₀ : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
@@ -393,7 +383,6 @@ lemma lowerContravariantSlot_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
     funext k
     simp only [Function.comp_apply, Fin.cons_succ]]
 
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem lowerContravariantSlot_cometricRaiseSlot0Field (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
@@ -413,7 +402,7 @@ theorem lowerContravariantSlot_cometricRaiseSlot0Field (g₀ : SmoothRiemannianM
       (unitTensor (I := I) (M := M) x))
     (g0FlatCLM (I := I) g₀ x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)))]
-  rw [interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) (s + 1) x
+  rw [DifferentialGeometry.Analysis.Sobolev.interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) (s + 1) x
     (inverseMetricSharpFib (I := I) g₀ x
       (g0FlatCLM (I := I) g₀ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))))
@@ -1178,7 +1167,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
     riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_topOrderSeparated_le (I := I) (M := M) g₀ hδ₀
   obtain ⟨KP, hKP_nn, hKP⟩ := exists_palatiniConnectionDifferencePair_iteratedCovGrad_riemannianFiberNormSq_le (I := I) (M := M) g₀ hδ₀
   obtain ⟨KQ, hKQ_nn, hKQ⟩ := exists_quadraticConnectionDifferenceCc_iteratedCovGrad_riemannianFiberNormSq_le (I := I) (M := M) g₀ hδ₀
-  obtain ⟨cg, hcg_nn, hcg⟩ := exists_backgroundJet_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 0 2
+  obtain ⟨cg, hcg_nn, hcg⟩ := DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound (I := I) (M := M) g₀ 0 2
     (riemannianMetricCcTensor (I := I) (M := M) g₀)
   set n : ℝ := (Module.finrank ℝ E : ℝ) with hn_def
   have hn_nn : (0 : ℝ) ≤ n := Nat.cast_nonneg _

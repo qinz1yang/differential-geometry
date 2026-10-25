@@ -28,7 +28,7 @@ theorem exists_surgery_with_decaying_accuracy_of_chain_C11RC {P : OrientedThreeS
     (hhor : ∀ m, (Hs m).horizon = fullHorizon m)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
-      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
+      HEq (recs (m + 1) (i.castLE (PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
         (recs m i).nominalRadius)
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →

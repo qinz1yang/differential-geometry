@@ -52,20 +52,6 @@ private theorem timeIncl_trans
     timeModeCoeff_timeL2Inclusion (I := I) (M := M)]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem homMode_zero (hT : 0 < T)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    homModeCoeff (I := I) (M := M) (a := a) (T := T)
-      (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i = 0 := by
-  have hsq := norm_homModeCoeff_sq_le (I := I) (M := M)
-    (a := a) (T := T) hT.le
-    (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i
-  rw [TensorHs.zero_coeff] at hsq
-  apply norm_eq_zero.mp
-  nlinarith [norm_nonneg
-    (homModeCoeff (I := I) (M := M) (a := a) (T := T)
-      (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i)]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem ha1_down
     (hT : 0 < T) (hT1 : T ≤ 1)
     (hcompact : IsCompactOperator (tensorResolventL2

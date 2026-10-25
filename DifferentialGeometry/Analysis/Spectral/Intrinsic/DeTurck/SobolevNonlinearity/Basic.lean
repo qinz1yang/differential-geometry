@@ -1024,7 +1024,7 @@ theorem exists_norm_smoothCcToTensorHs_ccTensor02Symm_le (g₀ : SmoothRiemannia
   have hterm : ∑ j ∈ Finset.range (n + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ≤
       ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
-    Finset.sum_le_sum fun j _ => tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T
+    Finset.sum_le_sum fun j _ => norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T
                                    j
   have h2 := hCb T
   calc ‖smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) (ccTensor02Symm (I := I) (M := M) g₀ T)‖
@@ -1550,7 +1550,7 @@ theorem deTurckSobolevNHa2Symm_eq_smoothN_of_symm (g₀ g_bg : SmoothRiemannianM
         (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T) =
       deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg a T hδ_lt hδ := by
   have hEq : ccTensor02Symm (I := I) (M := M) g₀ T = T :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g₀ T hTsymm
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g₀ T hTsymm
   have h1 := deTurckSobolevNHa2Symm_eq_smoothN (I := I) (M := M) g₀ g_bg a ha_super T hδ_lt
     (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ T hδ) hball
   rw [h1]
@@ -1911,22 +1911,13 @@ theorem deTurckSobolevNonlinearitySymm_mixed_lipschitz_pointwise
   simpa only [hJ_def] using this
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem ccTensorBilinSymm_ccTensor02Symm_apply (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T) x v w =
-      ccTensorBilinSymm (I := I) g₀ T x v w := by
-  rw [ccTensorBilinSymm_apply, smoothCcTensorBilinForm_ccTensor02Symm, smoothCcTensorBilinForm_ccTensor02Symm,
-    ccTensorBilinSymm_symm (I := I) g₀ T x w v, ccTensorBilinSymm_apply]
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem gFibreOpBound_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
     gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T)) δ := by
   intro x v w
-  rw [ccTensorBilinSymm_ccTensor02Symm_apply (I := I) (M := M) g₀ T x v w]
+  rw [ccTensorBilinSymm_ccTensor02Symm_app (I := I) (M := M) g₀ T x v w]
   exact hδ x v w
 
 end DifferentialGeometry.Analysis.Spectral

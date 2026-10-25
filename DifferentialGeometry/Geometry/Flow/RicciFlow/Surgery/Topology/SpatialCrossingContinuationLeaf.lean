@@ -23,15 +23,6 @@ universe u
 
 namespace RetainedCoreHistory
 
-private theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
-    {G : P.IncomingSlab a s} {Ctime : ℝ≥0} {q t₀ : ℝ} (hq : 0 ≤ q)
-    (h : G.DerivativeBoundBefore Ctime q t₀) :
-    G.DerivativeBoundBefore (2 * Ctime) (2 * q) t₀ := by
-  intro y t ht hqy
-  refine (h y t ht (by linarith)).trans ?_
-  push_cast
-  nlinarith [Ctime.coe_nonneg, sq_nonneg (G.flow.scalar t y)]
-
 private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     {p : CutoffParameters} (records : ∀ i, GeometricCutoffRecord H.toHistory i p)

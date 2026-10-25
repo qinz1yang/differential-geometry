@@ -184,42 +184,6 @@ theorem riemannianVolumeDensity_close (gInf : SmoothRiemannianMetric I M) (η : 
     nlinarith only [this, hη]
   · linarith
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M]
-  [ConnectedSpace M] in
-theorem inner_gradFun_le_of_inner_le (g g₀ : SmoothRiemannianMetric I M) {Q : ℝ} (hQ : 0 ≤ Q)
-    (f : M → ℝ) (x : M) (hcomp : ∀ v : TangentSpace I x, g.inner x v v ≤ Q * g₀.inner x v v) :
-    g₀.inner x (gradFun (I := I) g₀ f x) (gradFun (I := I) g₀ f x) ≤
-      Q * g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) := by
-  set X := gradFun (I := I) g₀ f x
-  set Y := gradFun (I := I) g f x
-  have hXX : g₀.inner x X X = g.inner x Y X := by
-    rw [inner_gradFun (I := I) g₀ f x X, inner_gradFun (I := I) g f x X]
-  have hnn : ∀ (q : SmoothRiemannianMetric I M) (v : TangentSpace I x), 0 ≤ q.inner x v v := by
-    intro q v
-    by_cases hv : v = 0
-    · subst hv; simp
-    · exact (q.pos x v hv).le
-  have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g x Y X
-  set A := g₀.inner x X X
-  set B := g.inner x Y Y
-  have hA := hnn g₀ X
-  have hB := hnn g Y
-  have hXg : g.inner x X X ≤ Q * A := hcomp X
-  have h1 : A ≤ Real.sqrt B * Real.sqrt (Q * A) := by
-    calc A = g.inner x Y X := hXX
-      _ ≤ |g.inner x Y X| := le_abs_self _
-      _ ≤ Real.sqrt B * Real.sqrt (g.inner x X X) := hcs
-      _ ≤ Real.sqrt B * Real.sqrt (Q * A) :=
-          mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hXg) (Real.sqrt_nonneg _)
-  have h2 : A ^ 2 ≤ B * (Q * A) := by
-    have := mul_self_le_mul_self hA h1
-    rwa [mul_mul_mul_comm, Real.mul_self_sqrt hB, Real.mul_self_sqrt (mul_nonneg hQ hA),
-      ← sq] at this
-  by_cases hA0 : A = 0
-  · rw [hA0]; exact mul_nonneg hQ hB
-  · have hApos : 0 < A := lt_of_le_of_ne hA (Ne.symm hA0)
-    nlinarith only [h2, hApos, hA, hQ, hB]
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem tendsto_integral_of_quadClose (k : ℕ → SmoothRiemannianMetric I M)
     (kInf : SmoothRiemannianMetric I M)
@@ -410,8 +374,8 @@ theorem gradSq_close (g g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ0 : 0 
     have h0 := hnn g₀ v
     nlinarith only [this, h0, hδ0, hδ,
       mul_nonneg (mul_nonneg hδ0 (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
-  have h1 := inner_gradFun_le_of_inner_le (I := I) g g₀ (by linarith) u x hup
-  have h2 := inner_gradFun_le_of_inner_le (I := I) g₀ g (by linarith) u x hdown
+  have h1 := Analysis.Laplacian.inner_gradFun_le_of_le (I := I) g g₀ (by linarith) u x hup
+  have h2 := Analysis.Laplacian.inner_gradFun_le_of_le (I := I) g₀ g (by linarith) u x hdown
   simp only [normGradSqFun_def]
   have hG0 := hnn g₀ (gradFun (I := I) g₀ u x)
   have hG := hnn g (gradFun (I := I) g u x)

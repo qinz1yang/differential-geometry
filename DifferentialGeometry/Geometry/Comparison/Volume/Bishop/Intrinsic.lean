@@ -140,40 +140,6 @@ private theorem intrinsicJacobi_diff
     rw [hbase, hfield] at h
     exact h
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
-  [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] [PseudoEMetricSpace M]
-  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-private theorem curveVelocity_comp_mul
-    (γ : Real → M) (c t : Real)
-    (hγ : MDifferentiableAt 𝓘(Real, Real) I γ (c * t)) :
-    curveVelocity (I := I) (fun s => γ (c * s)) t =
-      c • curveVelocity (I := I) γ (c * t) := by
-  let a : Real → Real := fun s => c * s
-  have ha : MDifferentiableAt 𝓘(Real, Real) 𝓘(Real, Real) a t := by
-    have haInf : ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) ∞ a :=
-      contMDiff_const.mul contMDiff_id
-    exact haInf.mdifferentiableAt (by simp)
-  have hcomp := mfderiv_comp_apply (f := a) (g := γ) (x := t)
-    hγ ha (1 : Real)
-  have ha_one :
-      mfderiv 𝓘(Real, Real) 𝓘(Real, Real) a t (1 : Real) = c := by
-    rw [mfderiv_eq_fderiv]
-    have hfd : HasDerivAt a c t := by
-      simpa only [a] using hasDerivAt_const_mul (x := t) c
-    rw [hfd.hasFDerivAt.fderiv]
-    exact ContinuousLinearMap.toSpanSingleton_apply_one Real c
-  change mfderiv 𝓘(Real, Real) I (γ ∘ a) t (1 : Real) =
-    c • mfderiv 𝓘(Real, Real) I γ (a t) (1 : Real)
-  rw [hcomp, ha_one]
-  apply eq_of_heq
-  have h := map_smul (mfderiv 𝓘(Real, Real) I γ (a t)) c (1 : Real)
-  have hc : c • (1 : Real) = c := by
-    rw [smul_eq_mul, mul_one]
-  rw [hc] at h
-  exact heq_of_eq h
-
 omit [T2Space (TangentBundle I M)] in
 private theorem intrinsicVelocity_smul
     (g : SmoothRiemannianMetric I M)

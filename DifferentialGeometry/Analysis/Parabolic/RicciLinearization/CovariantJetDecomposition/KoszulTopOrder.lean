@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.AllOrders
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_sum_le_card_mul)
@@ -32,14 +33,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma firstOrderNormSq_eq_integral (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (C : SmoothCcTensor g r s) :
-    ‖C‖ ^ 2 = ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (C.toSection x)
-      ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) C,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s C]
 
 private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -371,7 +364,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
           rw [Finset.sum_mul]
           refine Finset.sum_le_sum (fun k hk => ?_)
           have hk1 : k + 1 ≤ i := by simp only [Finset.mem_range] at hk; omega
-          have hRK := riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise_le (I := I) (M := M) g₀ g₁ P htie
+          have hRK := CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise (I := I) (M := M) g₀ g₁ P htie
             (i - (k + 1)) x
           rw [show (i - (k + 1)) + 1 = i - k from by omega] at hRK
           have hCG := hKwbound g₁ P hδ_le hδ0 hδ htie (k + 1) x
@@ -526,7 +519,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with
         ((iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁)).toSection x) ≤
         10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) :=
-      riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise_le (I := I) (M := M) g₀ g₁ P htie i x
+      CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise (I := I) (M := M) g₀ g₁ P htie i x
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
         ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x) ≤ ΛB ^ 2 := hBsup x
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x
@@ -560,7 +553,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with
       _ hF_int hheadpt
     refine le_trans key ?_
     rw [MeasureTheory.integral_const_mul]
-    rw [← firstOrderNormSq_eq_integral (I := I) (M := M) g₀ 0 (2 + (i + 1))
+    rw [← lieFirstOrder_normSq_eq_integral (I := I) (M := M) g₀ 0 (2 + (i + 1))
       (iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P)]
   · exact hleaf g₁ P hδ_le hδ htie hPball i
 

@@ -19,7 +19,7 @@ universe u
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-private theorem state_delta_compat
+theorem state_delta_compat
     (S : PreparedSpatialChain pBase C P g)
     (m n : ℕ) (hmn : m ≤ n) (t : ℝ) (ht : t ≤ preparedSpatialHorizon m) :
     (S.state n).parameters.delta t = (S.state m).parameters.delta t := by

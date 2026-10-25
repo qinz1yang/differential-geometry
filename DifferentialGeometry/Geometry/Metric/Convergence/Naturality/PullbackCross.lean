@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -26,8 +27,6 @@ variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners Real F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-private lemma infty_ne_zeroC : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)] [IsManifold I ∞ M]
   [IsManifold J ∞ N] in
@@ -39,39 +38,10 @@ private theorem mvfderiv_comp_diffeomorphCross
       mvfderiv (I := J) f (Phi x)
         (mfderiv I J (Phi : M → N) x v) := by
   have hPhi : MDifferentiableAt I J (Phi : M → N) x :=
-    Phi.mdifferentiable infty_ne_zeroC x
+    Phi.mdifferentiable Analysis.inftyW_ne_zero x
   rw [mvfderiv_real_eq_mfderiv, mvfderiv_real_eq_mfderiv]
   simpa [Function.comp_def] using
     mfderiv_comp_apply (I := I) (I' := J) (I'' := 𝓘(Real, Real)) x hf hPhi v
-
-private theorem metricCovDeriv_succ_eval_smooth_slotsC
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace Real E']
-    [FiniteDimensional Real E'] [CompleteSpace E']
-    {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners Real E' H'}
-    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
-    [T2Space M'] [IsManifold I' 1 M'] [IsManifold I' 2 M']
-    (h gRef : SmoothRiemannianMetric I' M') (a : Nat)
-    (X : ContMDiffSection I' E' (∞ : WithTop ℕ∞)
-      (TangentSpace I' : M' → Type _))
-    (V : Fin (a + 2) → ContMDiffSection I' E' (∞ : WithTop ℕ∞)
-      (TangentSpace I' : M' → Type _))
-    (x : M') :
-    metricCovDeriv (I := I') h gRef (a + 1) x
-        (Fin.cons (X x) (fun q : Fin (a + 2) => V q x)) =
-      mvfderiv (I := I')
-          (fun y : M' => metricCovDeriv (I := I') h gRef a y
-            (fun q : Fin (a + 2) => V q y)) x (X x) -
-        ∑ p : Fin (a + 2),
-          metricCovDeriv (I := I') h gRef a x
-            (Function.update (fun q : Fin (a + 2) => V q x) p
-              (((leviCivitaConnectionOfMetric (I := I') gRef)
-                  (fun y : M' => V p y) x) (X x))) := by
-  rw [metricCovDeriv_succ, metricCovDerivStep_apply,
-    Tensor0SBundle.totalNabla0SFun_apply_section]
-  exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
-    (𝕜 := Real) (E := E') (H := H') (I := I') (M := M')
-    (leviCivitaConnectionOfMetric (I := I') gRef) X V
-    (metricCovDeriv (I := I') h gRef a) x
 
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
 theorem metricCovDeriv_pullbackCross
@@ -130,9 +100,9 @@ theorem metricCovDeriv_pullbackCross
         let refPb : SmoothRiemannianMetric I M :=
           Diffeomorph.pullbackMetricCross (I := I) (J := J) gRef Phi
         have hleft :=
-          metricCovDeriv_succ_eval_smooth_slotsC (I' := I) hPb refPb a X V x
+          metricCovDeriv_succ_eval_smooth_slots' (I := I) hPb refPb a X V x
         have hright :=
-          metricCovDeriv_succ_eval_smooth_slotsC (I' := J) h gRef a
+          metricCovDeriv_succ_eval_smooth_slots' (I := J) h gRef a
             (pushFwdSectionCross (I := I) (J := J) Phi X)
             (fun q : Fin (a + 2) =>
               pushFwdSectionCross (I := I) (J := J) Phi (V q)) (Phi x)
@@ -309,7 +279,7 @@ theorem ricciTensor_cross
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x
   let dPhi : TangentSpace I x ≃L[Real] TangentSpace J (Phi x) :=
-    Diffeomorph.mfderivToContinuousLinearEquiv Phi infty_ne_zeroC x
+    Diffeomorph.mfderivToContinuousLinearEquiv Phi Analysis.inftyW_ne_zero x
   let idxEquiv :
       Fin (Module.finrank Real (TangentSpace I x)) ≃
         Fin (Module.finrank Real (TangentSpace J (Phi x))) :=
@@ -323,7 +293,7 @@ theorem ricciTensor_cross
     intro u
     have hco :=
       Diffeomorph.mfderivToContinuousLinearEquiv_coe
-        (Φ := Phi) (x := x) infty_ne_zeroC
+        (Φ := Phi) (x := x) Analysis.inftyW_ne_zero
     exact congrArg
       (fun f : TangentSpace I x →L[Real] TangentSpace J (Phi x) => f u) hco
   have hbasis'_apply : ∀ j,
@@ -452,7 +422,7 @@ theorem normSq0S_pullbackCross_eval_of_orthonormal
   classical
   let : Fintype Idx := Fintype.ofFinite Idx
   let dPhi : TangentSpace I x ≃L[Real] TangentSpace J (Phi x) :=
-    Diffeomorph.mfderivToContinuousLinearEquiv Phi infty_ne_zeroC x
+    Diffeomorph.mfderivToContinuousLinearEquiv Phi Analysis.inftyW_ne_zero x
   let basis' : Module.Basis Idx Real (TangentSpace J (Phi x)) :=
     basis.map dPhi.toLinearEquiv
   have hdPhi_apply : ∀ v : TangentSpace I x,
@@ -460,7 +430,7 @@ theorem normSq0S_pullbackCross_eval_of_orthonormal
     intro v
     have h :=
       Diffeomorph.mfderivToContinuousLinearEquiv_coe
-        (Φ := Phi) (x := x) infty_ne_zeroC
+        (Φ := Phi) (x := x) Analysis.inftyW_ne_zero
     exact congrArg (fun f : TangentSpace I x →L[Real] TangentSpace J (Phi x) => f v) h
   have hbasis'_apply : ∀ i : Idx,
       basis' i = mfderiv I J (Phi : M → N) x (basis i) := by
@@ -516,7 +486,7 @@ theorem metricScalar_cross
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x
   let dPhi : TangentSpace I x ≃L[Real] TangentSpace J (Phi x) :=
-    Diffeomorph.mfderivToContinuousLinearEquiv Phi infty_ne_zeroC x
+    Diffeomorph.mfderivToContinuousLinearEquiv Phi Analysis.inftyW_ne_zero x
   let basis' : Module.Basis _ Real (TangentSpace J (Phi x)) :=
     basis.map dPhi.toLinearEquiv
   have hbasis'_apply : ∀ i,
@@ -524,7 +494,7 @@ theorem metricScalar_cross
     intro i
     have hco :=
       Diffeomorph.mfderivToContinuousLinearEquiv_coe
-        (Φ := Phi) (x := x) infty_ne_zeroC
+        (Φ := Phi) (x := x) Analysis.inftyW_ne_zero
     change (basis.map dPhi.toLinearEquiv) i = _
     rw [Module.Basis.map_apply]
     exact congrArg

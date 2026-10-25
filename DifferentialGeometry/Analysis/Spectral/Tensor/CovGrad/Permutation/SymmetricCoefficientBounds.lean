@@ -356,16 +356,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma iteratedCovGrad_smul_aux (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 theorem symmAbsorbedCoeff_riemannianFiberNormSq_le (g₀ : SmoothRiemannianMetric I M) (i : ℕ)
@@ -435,8 +425,8 @@ theorem symmAbsorbedCoeff_jet_le (g₀ : SmoothRiemannianMetric I M) (i n : ℕ)
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ') with hY
   have hsymm : iteratedCovGrad (I := I) g₀ (2 + i) 2 k
       (symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ') = (1 / 2 : ℝ) • X + (1 / 2 : ℝ) • Y := by
-    rw [hX, hY, symmAbsorbedCoeff, iteratedCovGrad_add, iteratedCovGrad_smul_aux,
-      iteratedCovGrad_smul_aux]
+    rw [hX, hY, symmAbsorbedCoeff, iteratedCovGrad_add, iteratedCovGrad_smul,
+      iteratedCovGrad_smul]
   have hY_norm : ‖Y‖ = ‖X‖ := by
     rw [hY, iteratedCovGrad_reindexCoefficientInputSlots, ← hX]
     exact norm_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ (2 + i) (2 + k) X σ'

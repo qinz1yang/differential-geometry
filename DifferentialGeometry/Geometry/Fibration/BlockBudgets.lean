@@ -120,13 +120,6 @@ theorem mvfderiv_sum_apply {ι : Type*} (t : Finset ι) {f : ι → M → ℝ} {
     rw [mvfderiv_fun_add (hf i (Finset.mem_insert_self i t)) hsum, add_apply,
       IH hft]
 
-theorem mvfderiv_mul_apply {f f' : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
-    (hf' : MDifferentiableAt I 𝓘(ℝ, ℝ) f' x) (v : TangentSpace I x) :
-    mvfderiv I (fun y => f y * f' y) x v =
-      f x * mvfderiv I f' x v + f' x * mvfderiv I f x v := by
-  rw [mvfderiv_fun_mul hf hf']
-  rfl
-
 theorem hasDerivAt_comp_div {f : ℝ → ℝ} (hf : Differentiable ℝ f) (c t : ℝ) :
     HasDerivAt (fun s => f (s / c)) (deriv f (t / c) * (1 / c)) t :=
   (hf (t / c)).hasDerivAt.comp t ((hasDerivAt_id' t).div_const c)
@@ -681,7 +674,7 @@ theorem EdgeFamily.cutoff_deriv_budget {β : ℕ → ℝ}
   have ht : |mvfderiv 𝓘(ℝ, E3) t x v| ≤ (1 + γc) / ρ x * ν :=
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 htd htlip v
   obtain ⟨hBd, hB⟩ := abs_mvfderiv_profile_div_le hgd hg hΔ htd v
-  rw [mvfderiv_mul_apply hAd hBd v]
+  rw [Connection.mvfderiv_mul_apply hAd hBd v]
   have hfx := (edgeProfiles_mem_Icc (u x / Δ)).1
   have hgx := (edgeProfiles_mem_Icc (t x / Δ)).2.1
   have hratio' : ρ j / ρ x ≤ 100 / 99 := by
@@ -890,7 +883,7 @@ theorem edgeMarker_block_budget
           mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L y)) x v +
         cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum L x) *
           mvfderiv 𝓘(ℝ, E3) (fun y => cgpEdgeH (cgpHeight L y / Δ)) x v :=
-    mvfderiv_mul_apply hAd hBd v
+    Connection.mvfderiv_mul_apply hAd hBd v
   have hHx := cgpEdgeH_mem_Icc (cgpHeight L x / Δ)
   have hRx := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (cgpEdgeSum L x)
   have hzd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (cgpEdgeMarker L) x :=

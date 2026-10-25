@@ -15,23 +15,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-omit [FiniteDimensional ℝ E] in
-theorem exists_connectedComponentComplex_space_eq_of_closed_partition
-    (K : Geometry.SimplicialComplex ℝ E) {S T : Set E}
-    (hS : IsClosed S) (hT : IsClosed T) (hconn : IsConnected S)
-    (hdis : Disjoint S T) (hcover : K.space = S ∪ T) :
-    ∃ c : ConnectedComponents K.space, (connectedComponentComplex K c).space = S := by
-  obtain ⟨x, hx⟩ := hconn.nonempty
-  have hxK : x ∈ K.space := hcover.symm.subset (Or.inl hx)
-  refine ⟨ConnectedComponents.mk (⟨x, hxK⟩ : K.space), ?_⟩
-  rw [connectedComponentComplex_mk, restrict_connectedComponentIn_space]
-  change connectedComponentIn K.space x = S
-  rw [hcover]
-  have hsdiff : S \ T = S := sdiff_eq_left.mpr hdis
-  have h := connectedComponentIn_sdiff_inter_eq_sdiff hS hT
-    (hsdiff.symm ▸ hconn.isPreconnected) ⟨hx, disjoint_left.mp hdis hx⟩
-  simpa only [hdis.inter_eq, sdiff_empty, hsdiff] using h
-
 theorem isClosed_component_and_rest (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces]
     (x : E) :
     IsClosed (connectedComponentIn L.space x) ∧
@@ -86,13 +69,13 @@ theorem exists_boundary_component_of_oneSided
   have hLRopen : ∀ p ∈ L.space ∩ R.space, L.space ∩ R.space ∈ 𝓝[L.space] p := by
     intro p hp
     obtain ⟨C, D, -, -, hsub, -, -, -, -, N, hN, hNC⟩ :=
-      exists_side_ball_pair hK hL hLK hB hRK hopen hdense hone hp
+      exists_isPLBall_pair_of_oneSided hK hL hLK hB hRK hopen hdense hone hp
     have hN' : N ∈ 𝓝[L.space] p := nhdsWithin_mono p hLK hN
     refine Filter.mem_of_superset (Filter.inter_mem hN' self_mem_nhdsWithin) ?_
     rintro z ⟨hzN, hzL⟩
     exact ⟨hzL, hsub (hNC ⟨hzL, hzN⟩)⟩
   have hTR : T ⊆ R.space := by
-    have h := subset_or_disjoint (K := L.space) (L := ∅) (R := L.space ∩ R.space)
+    have h := subset_or_disjoint_of_closed_mem_nhdsWithin (K := L.space) (L := ∅) (R := L.space ∩ R.space)
       (hLc.inter hRc) (fun y hy => hLRopen y hy.1) hTconn.isPreconnected hTL
       (disjoint_empty _)
     rcases h with h | h

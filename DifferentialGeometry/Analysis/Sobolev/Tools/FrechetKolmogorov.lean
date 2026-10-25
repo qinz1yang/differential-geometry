@@ -14,18 +14,6 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private lemma measurePreserving_constSub_E (z : E) :
-    MeasurePreserving (fun t : E => z - t) volume volume := by
-  have h_neg : MeasurePreserving (fun t : E => -t) volume volume :=
-    Measure.measurePreserving_neg volume
-  have h_addL : MeasurePreserving (fun t : E => z + t) volume volume :=
-    measurePreserving_add_left volume z
-  have heq : (fun t : E => z - t) = (fun t : E => z + (-t)) := by
-    funext t; rw [sub_eq_add_neg]
-  rw [heq]
-  exact h_addL.comp h_neg
-
-omit [NeZero d] in
 lemma eLpNorm_translate_eq
     {p : ℝ≥0∞} {f : E → ℝ}
     (hf : AEStronglyMeasurable f volume) (h : E) :
@@ -407,7 +395,7 @@ private lemma memLp_of_continuous_of_support_subset
   exact hg_cont.memLp_of_hasCompactSupport (μ := volume) hg_compact
 
 omit [NeZero d] in
-private lemma volume_lt_top_of_compact
+lemma volume_lt_top_of_compact
     {K : Set E} (hK_compact : IsCompact K) :
     (volume : Measure E) K < ∞ :=
   hK_compact.measure_lt_top

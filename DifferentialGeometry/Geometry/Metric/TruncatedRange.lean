@@ -9,7 +9,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-private theorem exists_radial_shortening {v : H} {R e : ℝ}
+theorem exists_radial_shortening {v : H} {R e : ℝ}
     (hR : 0 ≤ R) (he : 0 ≤ e) (hv : ‖v‖ ≤ R + e) :
     ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ ‖t • v‖ ≤ R ∧ ‖v - t • v‖ ≤ e := by
   by_cases hi : ‖v‖ ≤ R

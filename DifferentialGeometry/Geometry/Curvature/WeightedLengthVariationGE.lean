@@ -132,17 +132,6 @@ theorem wl_minimality {W : Set ℂ} {ρ : ℂ → ℝ} {c X : ℝ → ℂ} {L ε
     (fun s hs => (hwin ε hε s hs).1) (by simp [hX0]) (by simp [hXL])
   simpa using this
 
-theorem continuousOn_slice_zero {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ : 0 < ε₀)
-    (hG : ContinuousOn (fun p : ℝ × ℝ => G p.1 p.2) (Icc (-ε₀) ε₀ ×ˢ Icc 0 L)) :
-    ContinuousOn (fun s => G 0 s) (Icc 0 L) := by
-  have h00 : ∀ s ∈ Icc 0 L, ((0 : ℝ), s) ∈ Icc (-ε₀) ε₀ ×ˢ Icc 0 L := fun s hs =>
-    ⟨⟨by linarith, hε₀.le⟩, hs⟩
-  have hpair : ContinuousOn (fun s : ℝ => ((0 : ℝ), s)) (Icc 0 L) :=
-    (continuous_const.prodMk continuous_id).continuousOn
-  have := ContinuousOn.comp (g := fun p : ℝ × ℝ => G p.1 p.2) (f := fun s : ℝ => ((0 : ℝ), s))
-    hG hpair h00
-  exact this
-
 theorem weightedLength_variation_wl {W : Set ℂ} (hW : IsOpen W) {ρ : ℂ → ℝ}
     (hρ : ContDiffOn ℝ 2 ρ W) {c X : ℝ → ℂ} {L : ℝ} (hL : 0 ≤ L)
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)

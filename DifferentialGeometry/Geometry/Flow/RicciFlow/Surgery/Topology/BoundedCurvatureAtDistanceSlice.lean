@@ -62,7 +62,7 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux
     hscale hacc hphi hpinch hut h hlastA hfinalPinch pc δ hδ hchain z ⟨j, hj, hz⟩
     (not_nonempty_iff.mp hne) hslabs hfinal hM hqcan hspace htime hDstar hDmodel hθ hwin)
 
-private theorem sum_range_ite_add {Nc N : ℕ} (a b : ℕ → ℝ) :
+theorem sum_range_ite_add {Nc N : ℕ} (a b : ℕ → ℝ) :
     ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then a j else b (j - Nc)) =
       ∑ j ∈ Finset.range Nc, a j + ∑ j ∈ Finset.range (N + 1), b j := by
   rw [show Nc + N + 1 = Nc + (N + 1) by ring, Finset.sum_range_add]
@@ -244,23 +244,6 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
   exact H'.toHistory.activeStage_time_le u'
 
 end RetainedCoreHistory
-
-private theorem ceil_mul_le {ℓ r₀ : ℝ} (hℓ : 0 ≤ ℓ) (hr₀ : 0 < r₀) :
-    ((⌈ℓ / (r₀ / 2)⌉₊ + 1 : ℕ) : ℝ) * r₀ ≤ 2 * ℓ + 2 * r₀ := by
-  have h1 : ((⌈ℓ / (r₀ / 2)⌉₊ : ℕ) : ℝ) < ℓ / (r₀ / 2) + 1 :=
-    Nat.ceil_lt_add_one (div_nonneg hℓ (by positivity))
-  have h2 : ℓ / (r₀ / 2) * r₀ = 2 * ℓ := by field_simp
-  push_cast
-  nlinarith
-
-private theorem div_ceil_lt {ℓ r₀ : ℝ} (hr₀ : 0 < r₀) :
-    ℓ / ((⌈ℓ / (r₀ / 2)⌉₊ + 1 : ℕ) : ℝ) < r₀ := by
-  have hN : (0 : ℝ) < ((⌈ℓ / (r₀ / 2)⌉₊ + 1 : ℕ) : ℝ) := by positivity
-  rw [div_lt_iff₀ hN]
-  have h1 : ℓ / (r₀ / 2) ≤ ((⌈ℓ / (r₀ / 2)⌉₊ : ℕ) : ℝ) := Nat.le_ceil _
-  have h2 : ℓ = ℓ / (r₀ / 2) * (r₀ / 2) := by field_simp
-  push_cast
-  nlinarith
 
 theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain {P : OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad : ℝ≥0) {q : ℝ} (hq : 0 < q)

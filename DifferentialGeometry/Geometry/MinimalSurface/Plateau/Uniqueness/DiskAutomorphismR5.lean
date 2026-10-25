@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry
 
 theorem norm_diskMobius_lt_one {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖ = 1) (hz : ‖z‖ < 1) :
     ‖diskMobius a c z‖ < 1 := by
-  have hden := one_sub_conj_mul_ne_zero ha hz.le
+  have hden := Complex.diskMoebius_denominator_ne_zero ha hz.le
   have hkey := Complex.normSq_diskMoebius_identity a z
   have ha2 : Complex.normSq a < 1 := by
     rw [Complex.normSq_eq_norm_sq]
@@ -38,7 +38,7 @@ theorem norm_diskMobius_lt_one {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖ = 
 
 theorem diskMobius_neg_comp {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 1) :
     diskMobius (-a) 1 (diskMobius a 1 z) = z := by
-  have hD := one_sub_conj_mul_ne_zero ha hz
+  have hD := Complex.diskMoebius_denominator_ne_zero ha hz
   have h1a : (1 : ℂ) - conj a * a ≠ 0 := by
     rw [Complex.conj_mul']
     intro h
@@ -73,7 +73,7 @@ theorem differentiableOn_diskMobius {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
   apply DifferentiableAt.div
   · fun_prop
   · fun_prop
-  · exact one_sub_conj_mul_ne_zero ha hz'
+  · exact Complex.diskMoebius_denominator_ne_zero ha hz'
 
 theorem eq_const_mul_of_bijOn_ball_of_map_zero {ψ : ℂ → ℂ}
     (hd : DifferentiableOn ℂ ψ (ball 0 1)) (hmaps : MapsTo ψ (ball 0 1) (ball 0 1))

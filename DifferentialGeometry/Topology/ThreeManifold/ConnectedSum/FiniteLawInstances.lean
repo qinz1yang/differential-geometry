@@ -16,14 +16,6 @@ theorem connectedSum_sphere_left (M : ConnectedClosedOrientedManifold.{u} 3) :
       M.toClosedOrientedManifold) :=
   connectedSum_sphere_left_of_binaryConnectedSumLaws binaryConnectedSumLaws_holds M
 
-theorem connectedSum_sphere_right (M : ConnectedClosedOrientedManifold.{u} 3) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (connectedSum M standardThreeSphereLift.{u}).toClosedOrientedManifold
-      M.toClosedOrientedManifold) :=
-  connectedSum_sphere_right_of_binaryConnectedSumLaws binaryConnectedSumLaws_holds M
-
-
-
 theorem finiteConnectedSum_opposite (L : List (ConnectedClosedOrientedManifold.{u} 3)) :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum L).opposite.toClosedOrientedManifold

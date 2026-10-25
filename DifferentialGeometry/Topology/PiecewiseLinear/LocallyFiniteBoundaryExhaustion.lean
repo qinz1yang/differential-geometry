@@ -11,18 +11,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-theorem inter_interior_eq_inter_interior_of_inter_eq {Y : Type*} [TopologicalSpace Y]
-    {O A B : Set Y} (hO : IsOpen O) (h : O ∩ A = O ∩ B) :
-    O ∩ interior A = O ∩ interior B := by
-  have key : ∀ C D : Set Y, O ∩ C = O ∩ D → O ∩ interior C ⊆ O ∩ interior D := by
-    intro C D hCD
-    refine subset_inter inter_subset_left (interior_maximal ?_ (hO.inter isOpen_interior))
-    intro y hy
-    have hyC : y ∈ O ∩ C := ⟨hy.1, interior_subset hy.2⟩
-    rw [hCD] at hyC
-    exact hyC.2
-  exact Subset.antisymm (key A B h) (key B A h.symm)
-
 theorem isCombinatorialManifoldWithBoundary_bot {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (m : ℕ) :
     IsCombinatorialManifoldWithBoundary m (⊥ : Geometry.SimplicialComplex ℝ E) := by
@@ -109,7 +97,7 @@ theorem exists_isOpen_inter_sdiff_interior_eq_of_isCompact {K : Set X}
       O ∩ (K \ interior K) = O ∩ S := by
   obtain ⟨O, hO, hCO, P, hP, -, hOP⟩ := hK.exists_isOpen_inter_eq_of_isCompact hC hCK
   refine ⟨O, hO, hCO, frontier P, hP.isPolyhedralManifold_frontier, ?_⟩
-  have hint := inter_interior_eq_inter_interior_of_inter_eq hO hOP
+  have hint := inter_interior_eq_of_inter_eq hO hOP
   have hKP : ∀ y ∈ O, (y ∈ K ↔ y ∈ P) := fun y hy =>
     ⟨fun hyK => (hOP.subset ⟨hy, hyK⟩).2, fun hyP => (hOP.symm.subset ⟨hy, hyP⟩).2⟩
   have hIP : ∀ y ∈ O, (y ∈ interior K ↔ y ∈ interior P) := fun y hy =>

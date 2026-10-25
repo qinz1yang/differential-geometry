@@ -154,7 +154,7 @@ lemma chartSobolevRawNormPouBridgeConstant_nonneg
     exact add_nonneg
       (chartDensitySupPou_nonneg (I := I) (M := M) g α) zero_le_one
 
-private lemma sum_finset_sq_le_card_mul_sum_sq
+lemma sum_finset_sq_le_card_mul_sum_sq
     {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
     (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, (f i) ^ 2 := by
   classical
@@ -314,7 +314,7 @@ private lemma normSq_apply_eq_pushedNormSq
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma density_pou_sq_le
+lemma density_pou_sq_le
     (g : SmoothRiemannianMetric I M) (α : M)
     (h_support_ne :
       (tsupport
@@ -377,7 +377,7 @@ private lemma manifold_lintegral_pou_sq_normSq_eq_zero_of_empty
     exact image_eq_zero_of_notMem_tsupport hx_notsupp
   rw [hρ_zero]; simp
 
-private lemma ofReal_weighted_mul_le
+lemma ofReal_weighted_mul_le
     {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
     (h : a * b ≤ c * b) :
     ENNReal.ofReal a * ENNReal.ofReal (b * d) ≤

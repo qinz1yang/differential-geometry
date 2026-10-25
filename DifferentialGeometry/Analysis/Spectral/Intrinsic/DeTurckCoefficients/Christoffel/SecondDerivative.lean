@@ -81,7 +81,7 @@ theorem chartChristoffelBracketSecondDeriv_sub_abs_le
       add_le_add (add_le_add h₁ h₂) h₃
     _ = 3 * DifferentialGeometry.Tensor.Coordinates.chartGramPartial3DiffSum (I := I) (M := M) g₁ g₂ α y := by ring
 
-private lemma abs_prod_sub_lip
+lemma abs_prod_sub_lip
     {a₁ a₂ b₁ b₂ A B Cₐ Cb J : ℝ}
     (hA_nn : 0 ≤ A) (hCa_nn : 0 ≤ Cₐ) (hJ_nn : 0 ≤ J)
     (ha₂ : |a₂| ≤ A) (hb₁ : |b₁| ≤ B)
@@ -118,7 +118,7 @@ private lemma inv_diffAt
   exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma gramD1_diffAt
+lemma gramD1_diffAt
     (g : SmoothRiemannianMetric I M) (α : M)
     (m a b : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
@@ -140,16 +140,6 @@ private lemma gramD2_diffAt
     ((chartGramOnE_contDiffOn (I := I) g α a b).mono interior_subset) m
   have h2 := partialDeriv_contDiffOn_of_isOpen isOpen_interior h1 d
   exact (h2.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma bracket_diffAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j l : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartChristoffelBracket (I := I) g α i j l) y := by
-  exact ((gramD1_diffAt (I := I) g α i l j hy).add
-    (gramD1_diffAt (I := I) g α j l i hy)).sub
-      (gramD1_diffAt (I := I) g α l i j hy)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma bracketD_diffAt
@@ -227,7 +217,7 @@ theorem partial2_christ_eq
           chartChristoffelBracketDeriv (I := I) g α m i j l z) y := by
     intro l
     exact ((invD_diffAt (I := I) g α m k l hy).mul
-      (bracket_diffAt (I := I) g α i j l hy)).add
+      (chartChristoffelBracket_differentiableAt_int (I := I) g α i j l hy)).add
         ((inv_diffAt (I := I) g α k l hy).mul
           (bracketD_diffAt (I := I) g α m i j l hy))
   rw [partialDeriv_const_mul (i := d) (1 / 2 : ℝ) _
@@ -241,7 +231,7 @@ theorem partial2_christ_eq
     (fun l _ => hSummand l)]
   refine Finset.sum_congr rfl fun l _ => ?_
   have hInvD := invD_diffAt (I := I) g α m k l hy
-  have hBracket := bracket_diffAt (I := I) g α i j l hy
+  have hBracket := chartChristoffelBracket_differentiableAt_int (I := I) g α i j l hy
   have hInv := inv_diffAt (I := I) g α k l hy
   have hBracketD := bracketD_diffAt (I := I) g α m i j l hy
   rw [partialDeriv_add (i := d)

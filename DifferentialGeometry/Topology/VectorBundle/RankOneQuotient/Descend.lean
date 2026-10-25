@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 
 set_option autoImplicit false
 
@@ -69,7 +70,7 @@ theorem exists_contMDiff_rankOneDescend (hF : finrank ℝ F = 1)
     exact TotalSpace.mk_cast h' z.2
   have hκ : ∀ᶠ z in 𝓝 z₀, rankOneParam ν (κ z) = z := by
     filter_upwards [hmk] with z hz
-    have hrank : finrank ℝ (V (bz z)) = 1 := (finrank_fiber (F := F) (V := V) _).trans hF
+    have hrank : finrank ℝ (V (bz z)) = 1 := (finrank_fiber_eq (F := F) (V := V) _).trans hF
     have hw := eq_inner_smul_of_finrank_eq_one hrank (wz z) (vz z) (hνS _)
     change (⟨bz z, T z • vz z⟩ : TotalSpace F V) = z
     change (⟨bz z, inner ℝ (wz z) (vz z) • vz z⟩ : TotalSpace F V) = z
@@ -111,7 +112,7 @@ theorem contMDiff_normClosedDisc_val {m : ℕ} (hd : finrank ℝ (EB × F) = m +
   let D₁ := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
     (I := morseModelWithCornersHalfSpace m) (n := ∞) e₁
   have h := contMDiff_sublevel_inclusion (bundleRadiusBoundaryModel (IB := IB) hd)
-    (contMDiff_fiberRadiusSquared_boundaryModel (V := V) hd)
+    (radiusSquared_smooth (V := V) hd)
     (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz)
   have h2 := (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_right.mp h
   exact h2.comp D₁.contMDiff
@@ -134,7 +135,7 @@ theorem contMDiff_normClosedDisc_iff {m : ℕ} (hd : finrank ℝ (EB × F) = m +
     (I := morseModelWithCornersHalfSpace m) (n := ∞) e₁
   have h1 : ContMDiff JX (morseModelWithCornersHalfSpace m) ∞ (fun x => D₁ (g x)) := by
     apply (contMDiff_sublevel_iff (bundleRadiusBoundaryModel (IB := IB) hd) JX
-      (contMDiff_fiberRadiusSquared_boundaryModel (V := V) hd)
+      (radiusSquared_smooth (V := V) hd)
       (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz) le_rfl).mpr
     exact (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_right.mpr hg
   have h2 := D₁.symm.contMDiff.comp h1

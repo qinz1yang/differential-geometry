@@ -93,11 +93,6 @@ theorem nom_lt {nom d r r₀ : ℝ} (hs : nom < d ^ 2 * r) (hd0 : 0 < d) (hd1 : 
   have : d ^ 2 * r ≤ r := by nlinarith
   linarith
 
-theorem window {c σ t τ nom ρ₀ : ℝ} (hc : 0 < c) (hage : c * t - τ ≤ nom ^ 2)
-    (hnn : nom ^ 2 ≤ ρ₀ ^ 2) (hk4 : 4 * ρ₀ ^ 2 ≤ c * σ) (ht : 3 / 4 * σ < t) (hτ : τ / c ≤ σ) :
-    c * σ / 2 ≤ τ ∧ τ ≤ c * σ := by
-  exact DifferentialGeometry.Analysis.half_mul_le_of_le_sub_of_sq_le hc hage hnn hk4 ht hτ
-
 theorem false_of_le_mul_lt_two_mul_le {cc c S X R Q ε : ℝ} (hc : 0 < c) (hS : 0 < S) (hcws : cc * (c * S) ≤ X)
     (hX : X < 2 * R) (hR : R ≤ c * Q) (hQS : Q ≤ 2 * ε ^ 2 * S) (hεcc : 4 * ε ^ 2 ≤ cc) :
     False := by
@@ -241,7 +236,7 @@ theorem nonCWP_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
   have hτσ : tio / c ≤ σ := by
     rw [← htio]
     exact hcast.trans hcs.le
-  obtain ⟨hlo', hhi'⟩ := window hc hage_o hnn hk4 ht34 hτσ
+  obtain ⟨hlo', hhi'⟩ := Analysis.half_mul_le_of_le_sub_of_sq_le hc hage_o hnn hk4 ht34 hτσ
   have hσo0 : 0 ≤ c * σ := by linarith only [hk4, sq_nonneg (q₀.neckRadius 0)]
   obtain ⟨ρo, hρodef⟩ : ∃ r, q₀.neckRadius (c * σ) = r := ⟨_, rfl⟩
   have hρo : 0 < ρo := by

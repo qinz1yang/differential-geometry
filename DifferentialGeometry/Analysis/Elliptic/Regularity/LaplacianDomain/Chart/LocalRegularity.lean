@@ -44,7 +44,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private lemma thickening_mono_of_lt
+lemma thickening_mono_of_lt
     {α : Type*} [PseudoEMetricSpace α]
     {r r' : ℝ} (hr_lt : r < r') (K : Set α) :
     Metric.thickening r K ⊆ Metric.thickening r' K := by
@@ -54,7 +54,7 @@ private lemma thickening_mono_of_lt
   exact lt_of_lt_of_le h
     (ENNReal.ofReal_le_ofReal hr_lt.le)
 
-private lemma self_subset_thickening_of_pos
+lemma self_subset_thickening_of_pos
     {α : Type*} [PseudoEMetricSpace α]
     {r : ℝ} (hr_pos : 0 < r) (K : Set α) :
     K ⊆ Metric.thickening r K :=

@@ -17,9 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open private mem_regularizedStage_Icc mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc
-  LWindow.mem_range_of_mem_Icc from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open private mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 
 open private isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
@@ -29,16 +27,6 @@ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedS
 universe u
 
 variable {H : ObservedHistory.{u}}
-
-private theorem stageRegularizedLagrangian_congr_of_eventuallyEq (j : Fin (H.eventCount + 1))
-    (T : ℝ) {α β : ℝ → (H.stage j).Carrier} {s : ℝ} (h : α =ᶠ[𝓝 s] β) :
-    H.stageRegularizedLagrangian j T α s = H.stageRegularizedLagrangian j T β s := by
-  have hval : α s = β s := h.self_of_nhds
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
-  have hvel : lVelocity (I := ThreeModel) α s = lVelocity (I := ThreeModel) β s := by
-    with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
-  unfold stageRegularizedLagrangian
-  rw [hval, hvel]
 
 private theorem mem_Ioo_of_mem_regularizedStage_Ioo {j : Fin (H.eventCount + 1)} {T u v r : ℝ}
     (hr : r ∈ Ioo (H.regularizedStageStart T u j) (H.regularizedStageEnd T v j)) :
@@ -103,7 +91,7 @@ private theorem local_of_window {j lo hi : Fin (H.eventCount + 1)} {T : ℝ}
     have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel γ r :=
       ((hγ r (hsub hrI)).contMDiffAt (isOpen_Ioo.mem_nhds (hsub hrI))).mdifferentiableAt
         one_ne_zero
-    rw [stageRegularizedLagrangian_congr_of_eventuallyEq j T hev,
+    rw [stageRegularizedLagrangian_congr_nhds j T hev,
       H.stageRegularizedLagrangian_comp_eq_of_localPullMetric j W.S (W.f ⟨j, hj⟩)
         (W.localDiffeomorph _) T hmd (W.metric ⟨j, hj⟩ r (hmet r hr))]
     have h := hC r hrI

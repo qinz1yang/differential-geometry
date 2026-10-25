@@ -28,7 +28,7 @@ private theorem pairedCoordinates_apply {M : Type*} (f : Fin 2 → M → ℝ)
     (x : M) (j : Fin 2) : pairedCoordinates f x j = f j x := by
   fin_cases j <;> simp [pairedCoordinates]
 
-private theorem rankTwo_norm_le {v : EuclideanSpace ℝ (Fin 2)} {a : ℝ}
+theorem rankTwo_norm_le {v : EuclideanSpace ℝ (Fin 2)} {a : ℝ}
     (ha : 0 ≤ a) (h : ∀ j, |v j| ≤ a) : ‖v‖ ≤ 2 * a := by
   have hs : ‖v‖ ^ 2 = v 0 ^ 2 + v 1 ^ 2 := by
     simp [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two, Real.norm_eq_abs]

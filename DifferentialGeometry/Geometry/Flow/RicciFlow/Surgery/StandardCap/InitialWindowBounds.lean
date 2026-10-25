@@ -351,7 +351,7 @@ private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
-private theorem window_scalar_eq_of_scaled_inner
+theorem window_scalar_eq_of_scaled_inner
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N]
     {D : ℝ} (gW : SmoothRiemannianMetric ThreeModel (standardCapWindow D))

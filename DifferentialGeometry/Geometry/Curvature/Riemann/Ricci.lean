@@ -131,21 +131,6 @@ private lemma partialDeriv_chartGramOnE_contDiffOn_interior
   exact hfderiv.clm_apply contDiffOn_const
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartInvGramOnE_diffAt_int
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (j l : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartInvGramOnE (I := I) g α j l) y := by
-  have hcd : ContDiffOn ℝ ∞ (chartInvGramOnE (I := I) g α j l)
-      (extChartAt I α).target := chartInvGramOnE_contDiffOn (I := I) g α j l
-  have hcd_int : ContDiffOn ℝ ∞ (chartInvGramOnE (I := I) g α j l)
-      (interior (extChartAt I α).target) := hcd.mono interior_subset
-  have hop : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hat : ContDiffAt ℝ ∞ (chartInvGramOnE (I := I) g α j l) y :=
-    hcd_int.contDiffAt (hop.mem_nhds hy)
-  exact hat.differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_chartGramOnE_diffAt_int
     (g : SmoothRiemannianMetric I M) (α : M)
     (l j b : Fin (Module.finrank ℝ E)) {y : E}
@@ -333,7 +318,7 @@ private lemma partialDeriv_doubleSum_invGram_partialGram
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) y') y := by
     intro j l
     refine DifferentiableAt.mul ?_ ?_
-    · exact chartInvGramOnE_diffAt_int (I := I) g α j l hy
+    · exact chartInvGramOnE_differentiableAt_interior (I := I) g α j l hy
     · exact partialDeriv_chartGramOnE_diffAt_int (I := I) g α l j i hy
   have hdiff_inner : ∀ j : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ
@@ -393,7 +378,7 @@ private lemma partialDeriv_doubleSum_invGram_partialGram
   refine Finset.sum_congr rfl ?_
   intro l _
   have hu : DifferentiableAt ℝ (chartInvGramOnE (I := I) g α j l) y :=
-    chartInvGramOnE_diffAt_int (I := I) g α j l hy
+    chartInvGramOnE_differentiableAt_interior (I := I) g α j l hy
   have hv : DifferentiableAt ℝ
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j)) y :=
     partialDeriv_chartGramOnE_diffAt_int (I := I) g α l j i hy
@@ -477,7 +462,7 @@ theorem partialDeriv_contractedChristoffel_swap
       refine DifferentiableAt.fun_sum (fun j _ => ?_)
       refine DifferentiableAt.fun_sum (fun l _ => ?_)
       refine DifferentiableAt.mul ?_ ?_
-      · exact chartInvGramOnE_diffAt_int (I := I) g α j l hy
+      · exact chartInvGramOnE_differentiableAt_interior (I := I) g α j l hy
       · exact partialDeriv_chartGramOnE_diffAt_int (I := I) g α l j ν hy
     change fderiv ℝ
         (fun y' : E =>

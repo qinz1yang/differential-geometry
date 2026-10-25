@@ -9,6 +9,7 @@ import DifferentialGeometry.Topology.Covering.AddCircleLift
 import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
 noncomputable section
 
@@ -222,19 +223,13 @@ private theorem pullbackMetric_coverShift [T2Space M] (g : SmoothRiemannianMetri
     mfderiv_coverShift, mfderiv_coverShift, coverShift_apply]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-private theorem coe_int_period (n : ℤ) :
-    (((n : ℝ) : Surgery.Topology.Circle)) = 0 := by
-  rw [show (n : ℝ) = n • (1 : ℝ) by simp, AddCircle.coe_zsmul, AddCircle.coe_period]
-  simp
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem coverShift_fiber (n : ℤ) (p : M × ℝ) :
     productCoverProjection (coverShift (I := I) (n : ℝ) p) = productCoverProjection p := by
   apply Prod.ext
   · rfl
   · change (((p.2 + (n : ℝ)) : ℝ) : Surgery.Topology.Circle) =
       ((p.2 : ℝ) : Surgery.Topology.Circle)
-    rw [AddCircle.coe_add, coe_int_period, add_zero]
+    rw [AddCircle.coe_add, Topology.loopCircle_coe_intCast, add_zero]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem exists_coverShift_of_fiber_eq {x y : M × ℝ}

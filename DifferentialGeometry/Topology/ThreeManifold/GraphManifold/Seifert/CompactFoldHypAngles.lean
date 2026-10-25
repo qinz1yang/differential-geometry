@@ -24,21 +24,9 @@ theorem twoCircle_rescale (a b A B w P g : ℝ) (hg : 0 < g) :
     · rw [Real.sqrt_eq_zero'.2 hP.le, Real.sqrt_eq_zero'.2 (by nlinarith)]
       ring
 
-theorem hasDerivAt_im_curve {γ : ℝ → ℂ} {V : ℂ} (h : HasDerivAt γ V 0) :
-    HasDerivAt (fun t => (γ t).im) V.im 0 := by
-  refine (imCLM.hasFDerivAt.comp_hasDerivAt 0 h).congr_deriv ?_
-  simp
-
-theorem hasDerivAt_mul_exp (c : ℂ) :
-    HasDerivAt (fun t : ℝ => c * exp ((t : ℂ) * I)) (c * I) 0 := by
-  have he : HasDerivAt (fun t : ℝ => exp ((t : ℂ) * I)) I 0 := by
-    have := ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const I).cexp
-    simpa using this
-  exact he.const_mul c
-
 theorem hasDerivAt_im_rot_circle (c φ : ℂ) :
     HasDerivAt (fun t : ℝ => (c * (φ * exp ((t : ℂ) * I))).im) (c * φ).re 0 := by
-  have h := hasDerivAt_im_curve ((hasDerivAt_mul_exp φ).const_mul c)
+  have h := hasDerivAt_im_curve_sph ((hasDerivAt_rot_sph φ).const_mul c)
   refine h.congr_deriv ?_
   simp [mul_im, I_re, I_im, mul_re]
   ring
@@ -434,7 +422,7 @@ theorem gZero_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < gZero σ z := by
 
 theorem one_sub_sideOneTwo_mul_rotTwo_ne_zero {z : ℂ} (hz : ‖z‖ < 1) :
     1 - (sideOneTwo σ : ℂ) * σ.rotTwo z ≠ 0 :=
-  one_sub_ofReal_mul_ne_zero (sideOneTwo_pos h) (sideOneTwo_lt_one h) (norm_rotTwo_lt_one h hz)
+  Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero (sideOneTwo_pos h) (sideOneTwo_lt_one h) (norm_rotTwo_lt_one h hz)
 
 theorem gTwo_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < gTwo σ z := by
   have a := normSq_pos_of_ne (one_sub_sideOneTwo_mul_rotTwo_ne_zero h hz)

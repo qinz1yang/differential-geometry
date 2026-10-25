@@ -179,19 +179,6 @@ theorem react3_diag (l1 l2 l3 : Real) :
   simp [Fin.sum_univ_three]
   ring
 
-theorem curv3_diag_eq (l1 l2 l3 : Real) :
-    (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
-      DifferentialGeometry.Geometry.Curvature.standardRmDiag3 l1 l2 l3 i k j l *
-        DifferentialGeometry.Geometry.Curvature.ricciDiag3 l1 l2 l3 i j *
-          DifferentialGeometry.Geometry.Curvature.ricciDiag3 l1 l2 l3 k l) =
-      ricciReact3 l1 l2 l3 := by
-  unfold ricciReact3 DifferentialGeometry.Geometry.Curvature.standardRmDiag3
-    DifferentialGeometry.Geometry.Curvature.ricciDiag3
-    DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3
-      DifferentialGeometry.Geometry.Curvature.delta3
-  simp [Fin.sum_univ_three]
-  ring
-
 theorem curv3_neg_eq (l1 l2 l3 : Real) :
     (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
       DifferentialGeometry.Geometry.Curvature.standardRmDiag3 (-l1) (-l2) (-l3) i k j l *
@@ -345,7 +332,7 @@ theorem curvReact3_frame
   unfold curvRicciRicciInFrame
   simp_rw [hraised]
   simp_rw [hRm]
-  exact curv3_diag_eq l1 l2 l3
+  exact react3_diag l1 l2 l3
 
 theorem canonReact3_frame
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -581,28 +568,6 @@ def ricciCube
     (S : SolutionOn (I := I) (M := M) D) : Real -> M -> Real :=
   fun t x => ricciCubeInvAt (I := I) (S.base.metric t) (S.ricciAt t x)
 
-private theorem prod_delta4
-    (I0 J0 : Fin 4 -> Fin 3) :
-    (∏ a : Fin 4, DifferentialGeometry.Geometry.Curvature.delta3 (I0 a) (J0 a)) =
-      if I0 = J0 then 1 else 0 := by
-  classical
-  rw [Fin.prod_univ_four]
-  by_cases h : I0 = J0
-  · subst J0
-    simp [DifferentialGeometry.Geometry.Curvature.delta3]
-  · have hne :
-        I0 0 ≠ J0 0 ∨ I0 1 ≠ J0 1 ∨ I0 2 ≠ J0 2 ∨ I0 3 ≠ J0 3 := by
-      by_contra hslots
-      push Not at hslots
-      apply h
-      funext a
-      fin_cases a <;> simp [hslots]
-    rcases hne with h0 | h1 | h2 | h3
-    · simp [DifferentialGeometry.Geometry.Curvature.delta3, h, h0]
-    · simp [DifferentialGeometry.Geometry.Curvature.delta3, h, h1]
-    · simp [DifferentialGeometry.Geometry.Curvature.delta3, h, h2]
-    · simp [DifferentialGeometry.Geometry.Curvature.delta3, h, h3]
-
 private theorem sum_delta4
     (F G : (Fin 4 -> Fin 3) -> Real) :
     (∑ I0 : Fin 4 -> Fin 3, ∑ J0 : Fin 4 -> Fin 3,
@@ -612,7 +577,7 @@ private theorem sum_delta4
   classical
   apply Finset.sum_congr rfl
   intro I0 _
-  simp [prod_delta4]
+  simp [prod_delta3_slots4_eq_ite]
 
 private def fin4ikjl :
     (Fin 4 -> Fin 3) ≃ (((Fin 3 × Fin 3) × Fin 3) × Fin 3) where
@@ -1267,38 +1232,6 @@ theorem delta3_symm (i j : Fin 3) :
   · have hji : j ≠ i := fun h => hij h.symm
     simp [hij, hji]
 
-private theorem sum_fin_two_fun_local {Idx : Type*} [Fintype Idx]
-    {α : Type*} [AddCommMonoid α]
-    (F : (Fin 2 -> Idx) -> α) :
-    (∑ I0 : Fin 2 -> Idx, F I0) =
-      ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
-  classical
-  rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
-    (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro I0
-    congr
-    funext a
-    fin_cases a <;> simp [finTwoArrowEquiv]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
-private theorem vec2_update_zero {x : M}
-    (X Y X' : TangentSpace I x) :
-    Function.update (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) X Y)
-        (0 : Fin 2) X' =
-      DifferentialGeometry.Geometry.Curvature.vec2 (I := I) X' Y := by
-  funext a
-  fin_cases a <;> simp [DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
-private theorem vec2_update_one {x : M}
-    (X Y Y' : TangentSpace I x) :
-    Function.update (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) X Y)
-        (1 : Fin 2) Y' =
-      DifferentialGeometry.Geometry.Curvature.vec2 (I := I) X Y' := by
-  funext a
-  fin_cases a <;> simp [DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 theorem ricciSym_of_basis
     {Idx : Type*} [Finite Idx]
@@ -1370,7 +1303,7 @@ theorem ricciSym_of_basis
     rw [hfun]
     exact hsum
   rw [hXY, hYX]
-  rw [sum_fin_two_fun_local, sum_fin_two_fun_local]
+  rw [sum_fin_two_fun, sum_fin_two_fun]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   refine Finset.sum_congr rfl fun j _ => ?_

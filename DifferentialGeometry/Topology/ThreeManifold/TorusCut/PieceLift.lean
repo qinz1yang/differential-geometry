@@ -2,6 +2,7 @@ import Mathlib
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
 set_option autoImplicit false
 
@@ -14,14 +15,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem halfSpaceOneLift_coord_S34 (p : EuclideanHalfSpace 1) :
-    halfSpaceOneLift (p.1 0) = p := by
-  rw [halfSpaceOneLift_eq]
-  have heq : (⟨max 0 (p.1 0), le_max_left 0 (p.1 0)⟩ : Ici (0 : ℝ)) =
-      halfSpaceOneHomeomorph p := Subtype.ext (max_eq_right p.2)
-  rw [heq]
-  exact halfSpaceOneHomeomorph.symm_apply_apply p
 
 theorem isPreconnected_cuspDomain : IsPreconnected cuspDomain := by
   have hS : IsPreconnected ((univ : Set DifferentialGeometry.Topology.Torus) ×ˢ Ico (0 : ℝ) 100) :=
@@ -38,7 +31,7 @@ theorem isPreconnected_cuspDomain : IsPreconnected cuspDomain := by
   constructor
   · intro hp
     refine ⟨(p.1, p.2.1 0), ⟨mem_univ _, p.2.2, hp⟩, ?_⟩
-    exact Prod.ext rfl (halfSpaceOneLift_coord_S34 p.2)
+    exact Prod.ext rfl (DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero_self p.2)
   · rintro ⟨q, ⟨-, hq0, hq1⟩, rfl⟩
     change max q.2 0 < 100
     exact max_lt hq1 (by norm_num)

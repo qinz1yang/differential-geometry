@@ -712,7 +712,7 @@ private theorem exists_right_interval_curvatureOperatorImageAt_finrank_le_one_of
   have hinit : localPullMetric (S.family.metric s) proj (UniversalCover.proj_localDiffeo (I := I)) =
       Diffeomorph.pullbackMetricCross
         ((Q.solution.base.metric s).prod (euclideanMetric (E := ℝ))) F.symm := by
-    rw [hQ₀, ← liftedMetric_eq_localPullMetric]
+    rw [hQ₀, ← Geometry.universalCover_liftedMetric_eq_localPull]
     exact (Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hprod).symm
   have heq := localPullMetric_eq_prod_real_of_initial_of_compact S hS Q.solution.base.metric
     hsc (hsub.trans hreg) (by simp [DifferentialGeometry.Topology.Morse.MorseModel])
@@ -729,7 +729,7 @@ private theorem exists_right_interval_curvatureOperatorImageAt_finrank_le_one_of
   let x' : UniversalCover M := ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩
   have heq' : liftedMetric (S.family.metric t) =
       Diffeomorph.pullbackMetricCross
-        ((Q.solution.base.metric t).prod (euclideanMetric (E := ℝ))) F.symm := by simpa only [← liftedMetric_eq_localPullMetric] using heq t ht
+        ((Q.solution.base.metric t).prod (euclideanMetric (E := ℝ))) F.symm := by simpa only [← Geometry.universalCover_liftedMetric_eq_localPull] using heq t ht
   have hupper := Geometry.Curvature.DimensionThree.curvatureOperatorImageAt_finrank_pullback_prod_real_le_one
     (Q.solution.base.metric t) F.symm (by simp [DifferentialGeometry.Topology.Morse.MorseModel]) x'
   rw [← heq'] at hupper

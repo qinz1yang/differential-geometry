@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 
 set_option autoImplicit false
 
@@ -13,22 +14,12 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
 
-theorem norm_planarSet_two_bounds (x : planarSet.{u} 2) :
-    1 / 2 ≤ ‖x.val.down‖ ∧ ‖x.val.down‖ ≤ 3 := by
-  have hz := (mem_planarSet_iff (Or.inl rfl) x.val).mp x.2
-  rw [mem_planarModel_two] at hz
-  exact ⟨hz.2, hz.1⟩
-
-theorem planarSet_two_down_ne_zero (x : planarSet.{u} 2) : x.val.down ≠ 0 := by
-  rw [← norm_pos_iff]
-  linarith [(norm_planarSet_two_bounds x).1]
-
 variable (L : ℝ) [Fact (0 < L)]
 
 def annulusRadialCoord (x : planarSet.{u} 2) : Set.Icc (0 : ℝ) L :=
   ⟨2 * L * (3 - ‖x.val.down‖) / 5, by
     have hL : 0 < L := Fact.out
-    obtain ⟨h1, h2⟩ := norm_planarSet_two_bounds x
+    obtain ⟨h1, h2⟩ := annulus_norm_bounds x
     constructor
     · exact div_nonneg (mul_nonneg (by positivity) (by linarith)) (by norm_num)
     · rw [div_le_iff₀ (by norm_num)]
@@ -83,13 +74,13 @@ def annulusRadial : planarSet.{u} 2 ≃ₘ⟮𝓡∂ 2, (𝓡 1).prod (𝓡∂ 1
       ring
   contMDiff_toFun := by
     refine (contMDiffOn_unitOf.comp_contMDiff (contMDiff_planarSet_down 2)
-      fun x => planarSet_two_down_ne_zero x).prodMk ?_
+      fun x => annulus_down_ne_zero x).prodMk ?_
     refine contMDiff_iff_comp_subtypeVal_Icc.mpr ⟨?_, ?_⟩
     · exact (((continuous_const.mul (continuous_const.sub (continuous_norm.comp
         (contMDiff_planarSet_down 2).continuous))).div_const 5)).subtype_mk _
     · intro x
       have hn : ContMDiffAt (𝓡∂ 2) 𝓘(ℝ, ℝ) ∞ (fun x : planarSet.{u} 2 => ‖x.val.down‖) x :=
-        (contDiffAt_norm ℝ (planarSet_two_down_ne_zero x)).contMDiffAt.comp x
+        (contDiffAt_norm ℝ (annulus_down_ne_zero x)).contMDiffAt.comp x
           (contMDiff_planarSet_down 2 x)
       exact ((contDiff_const.mul (contDiff_const.sub contDiff_id)).div_const
         5).contMDiff.contMDiffAt.comp x hn

@@ -22,13 +22,6 @@ theorem sphere_fc42 :
   exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct sphereW
     sphereJointCertificate sphereJointCertificate_rimProduct
 
-theorem sphereStrongCertificate_raw_or_aux_nonneg :
-    Nonempty (RawGraphPresentation sphereW) ∨
-      (sphereW.model.boundary sphereW.Carrier = ∅ ∧
-        ∃ g' : SmoothRiemannianMetric sphereW.model sphereW.Carrier,
-          DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g' 0) :=
-  StrongCertificate.raw_or_aux_nonneg sphereW sphereStrongCertificate
-
 theorem sphereStrongCertificate_vertex_ne_closedZero
     (k : Fin sphereStrongCertificate.1.vertexCount) (C : ClosedZeroPiece sphereW) :
     sphereStrongCertificate.1.vertex k ≠ .closedZero C := by
@@ -66,9 +59,6 @@ theorem sphereStrongCertificate_fc42_route_E2E :
     (¬ ∃ k C, sphereStrongCertificate.1.vertex k = .closedZero C) ∧
       0 < sphereStrongCertificate.1.sphereMeasure ∧ Nonempty (RawGraphPresentation sphereW) :=
   ⟨fun ⟨k, C, h⟩ => sphereStrongCertificate_vertex_ne_closedZero k C h,
-    sphereStrongCertificate_sphereMeasure_pos, sphereStrongCertificate_raw⟩
-
-theorem sphere_raw_clifford : Nonempty (RawGraphPresentation sphereW) :=
-  ⟨standardThreeSphereLiftRawGraphPresentation.{0}⟩
+    sphereStrongCertificate_sphereMeasure_pos, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.sphereStrongCertificate_raw⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -9,7 +9,7 @@ open DifferentialGeometry.Topology.Homotopy
 open ContinuousMap
 open unitInterval
 
-private theorem radialStep_cellBoundary_norm (k : ℕ) (t : Set.Ico (0 : ℝ) 1)
+theorem radialStep_cellBoundary_norm (k : ℕ) (t : Set.Ico (0 : ℝ) 1)
     (u : CellBoundary k) :
     ‖(radialStep k (icoToI t) (cellBoundaryInclusion k u) : EuclideanSpace ℝ (Fin k))‖ =
       1 - (t : ℝ) := by
@@ -18,29 +18,11 @@ private theorem radialStep_cellBoundary_norm (k : ℕ) (t : Set.Ico (0 : ℝ) 1)
     simpa [cellBoundaryInclusion] using u.2
   simp [hb]
 
-private theorem radialStep_cellBoundary_norm' (l : ℕ) (t : Set.Ico (0 : ℝ) 1)
-    (v : CellBoundary l) :
-    ‖(radialStep l (icoToI t) (cellBoundaryInclusion l v) : EuclideanSpace ℝ (Fin l))‖ =
-      1 - (t : ℝ) := by
-  rw [radialStep_norm]
-  have hb : ‖(cellBoundaryInclusion l v : EuclideanSpace ℝ (Fin l))‖ = 1 := by
-    simpa [cellBoundaryInclusion] using v.2
-  simp [hb]
-
-private theorem radialStep_cellBoundary_ne_zero (k : ℕ) (t : Set.Ico (0 : ℝ) 1)
+theorem radialStep_cellBoundary_ne_zero (k : ℕ) (t : Set.Ico (0 : ℝ) 1)
     (u : CellBoundary k) :
     (radialStep k (icoToI t) (cellBoundaryInclusion k u) : EuclideanSpace ℝ (Fin k)) ≠ 0 := by
   intro hz
   have hnorm := radialStep_cellBoundary_norm k t u
-  rw [hz, norm_zero] at hnorm
-  have ht : (t : ℝ) < 1 := t.2.2
-  linarith
-
-private theorem radialStep_cellBoundary_ne_zero' (l : ℕ) (t : Set.Ico (0 : ℝ) 1)
-    (v : CellBoundary l) :
-    (radialStep l (icoToI t) (cellBoundaryInclusion l v) : EuclideanSpace ℝ (Fin l)) ≠ 0 := by
-  intro hz
-  have hnorm := radialStep_cellBoundary_norm' l t v
   rw [hz, norm_zero] at hnorm
   have ht : (t : ℝ) < 1 := t.2.2
   linarith
@@ -253,7 +235,7 @@ noncomputable def beltCollar (k l : ℕ) :
     (BeltRegion k l × Set.Ico (0 : ℝ) 1) ≃ₜ
       {p : StandardHandle k l // p ∉ coreDisk k l} where
   toFun := fun z => ⟨(z.1.1, radialStep l (icoToI z.2) (cellBoundaryInclusion l z.1.2)), by
-    exact not_mem_core_of_ne_zero k l (radialStep_cellBoundary_ne_zero' l z.2 z.1.2)⟩
+    exact not_mem_core_of_ne_zero k l (radialStep_cellBoundary_ne_zero l z.2 z.1.2)⟩
   invFun := beltCollarInvFun k l
   left_inv := by
     intro z
@@ -278,7 +260,7 @@ noncomputable def beltCollar (k l : ℕ) :
     · apply Subtype.ext
       change 1 - ‖(radialStep l (icoToI t) (cellBoundaryInclusion l v) :
         EuclideanSpace ℝ (Fin l))‖ = (t : ℝ)
-      rw [radialStep_cellBoundary_norm']
+      rw [radialStep_cellBoundary_norm]
       ring
   right_inv := by
     intro p
@@ -302,7 +284,7 @@ noncomputable def beltCollar (k l : ℕ) :
       (h₂.prodMk h₁)
       (by
         intro z
-        exact not_mem_core_of_ne_zero k l (radialStep_cellBoundary_ne_zero' l z.2 z.1.2))
+        exact not_mem_core_of_ne_zero k l (radialStep_cellBoundary_ne_zero l z.2 z.1.2))
   continuous_invFun := continuous_beltCollarInvFun k l
 
 private noncomputable def bicollarInvFun (k l : ℕ) :
@@ -378,7 +360,7 @@ noncomputable def bicollar (k l : ℕ) :
   toFun := fun z => ⟨(radialStep k (icoToI z.2.1) (cellBoundaryInclusion k z.1.1),
     radialStep l (icoToI z.2.2) (cellBoundaryInclusion l z.1.2)), by
     constructor
-    · exact not_mem_core_of_ne_zero k l (radialStep_cellBoundary_ne_zero' l z.2.2 z.1.2)
+    · exact not_mem_core_of_ne_zero k l (radialStep_cellBoundary_ne_zero l z.2.2 z.1.2)
     · exact not_mem_cocore_of_ne_zero k l (radialStep_cellBoundary_ne_zero k z.2.1 z.1.1)⟩
   invFun := bicollarInvFun k l
   left_inv := by
@@ -423,7 +405,7 @@ noncomputable def bicollar (k l : ℕ) :
       · apply Subtype.ext
         change 1 - ‖(radialStep l (icoToI t₂) (cellBoundaryInclusion l v) :
           EuclideanSpace ℝ (Fin l))‖ = (t₂ : ℝ)
-        rw [radialStep_cellBoundary_norm']
+        rw [radialStep_cellBoundary_norm]
         ring
   right_inv := by
     intro p
@@ -454,7 +436,7 @@ noncomputable def bicollar (k l : ℕ) :
       (by
         intro z
         constructor
-        · exact not_mem_core_of_ne_zero k l (radialStep_cellBoundary_ne_zero' l z.2.2 z.1.2)
+        · exact not_mem_core_of_ne_zero k l (radialStep_cellBoundary_ne_zero l z.2.2 z.1.2)
         · exact not_mem_cocore_of_ne_zero k l (radialStep_cellBoundary_ne_zero k z.2.1 z.1.1))
   continuous_invFun := continuous_bicollarInvFun k l
 

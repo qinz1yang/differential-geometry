@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -48,7 +49,7 @@ theorem exists_unit_speed_minimizing_segment_rescaled
     rw [← IsRiemannianManifold.out (I := I), edist_dist]
     exact ENNReal.ofReal_ne_top
   obtain ⟨v, hv, hlen⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm x y hfin
+    minExp_of_ne_top g hEnorm x y hfin
   have hdlen : (riemannianEDist I x y).toReal = dist x y := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist,
       ENNReal.toReal_ofReal dist_nonneg]
@@ -59,7 +60,7 @@ theorem exists_unit_speed_minimizing_segment_rescaled
     rw [← hlen, Real.sq_sqrt hvpos.le]
   set w : TangentSpace I x := (dist x y)⁻¹ • v with hwdef
   have hw : g.inner x w w = 1 := by
-    rw [hwdef, gInner_smul_self, hvv]
+    rw [hwdef, SmoothRiemannianMetric.metric_inner_smul_self, hvv]
     field_simp
   have hgeo : intrinsicGeodesic (I := I) g hEnorm x w (dist x y) = y := by
     rw [← intrinsicGeodesic_smul (I := I) g hEnorm x w (dist x y), hwdef, smul_smul,

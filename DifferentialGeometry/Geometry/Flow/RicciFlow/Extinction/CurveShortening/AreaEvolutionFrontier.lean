@@ -137,11 +137,6 @@ theorem rfs_csf_boundary_isotopy_of_velocityExtension_exists
   let _ := hab
   exact rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ht₀ (hvel a b γ hγ hi hemb)
 
-theorem tendsto_div_eq_zero_of_eventually_eq_zero {A : ℝ → ℝ} {c : ℝ}
-    (hA : ∀ᶠ h in 𝓝[>] (0 : ℝ), A h = 0)
-    (ht : Tendsto (fun h : ℝ => A h / h) (𝓝[>] (0 : ℝ)) (𝓝 c)) : c = 0 :=
-  DifferentialGeometry.Analysis.tendsto_div_eq_zero_of_eventually_eq_zero hA ht
-
 theorem not_exists_tendsto_div_of_eventually_eq_zero_of_neg_bound {A : ℝ → ℝ} {th : ℝ}
     (hth : th < 0) (hA : ∀ᶠ h in 𝓝[>] (0 : ℝ), A h = 0) :
     ¬ ∃ c : ℝ, c ≤ th ∧ Tendsto (fun h : ℝ => A h / h) (𝓝[>] (0 : ℝ)) (𝓝 c) := by

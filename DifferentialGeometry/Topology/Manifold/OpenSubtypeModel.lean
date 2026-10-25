@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.OpenEuclideanChart
 
 noncomputable section
 
@@ -16,11 +17,6 @@ theorem extChartAt_opens_source (U : TopologicalSpace.Opens E) (a : U) :
   simp only [extChartAt_source, TopologicalSpace.Opens.chartAt_eq,
     OpenPartialHomeomorph.subtypeRestr_source, chartAt_self_eq, OpenPartialHomeomorph.refl_source,
     Set.preimage_univ]
-
-theorem extChartAt_opens_target (U : TopologicalSpace.Opens E) (a : U) :
-    (extChartAt 𝓘(ℝ, E) a).target = (U : Set E) := by
-  simp [extChartAt, TopologicalSpace.Opens.chartAt_eq,
-    OpenPartialHomeomorph.subtypeRestr_def, chartAt_self_eq, mfld_simps]
 
 theorem extChartAt_opens_symm_apply (U : TopologicalSpace.Opens E) (a x : U) :
     (extChartAt 𝓘(ℝ, E) a).symm (x : E) = x :=

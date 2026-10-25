@@ -13,21 +13,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem gradient_product_local (g : SmoothRiemannianMetric I M)
-    (f h : M → ℝ) (x : M)
-    (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y)
-    (hh : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) h y)
-    (hgf : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (gradientFun (I := I) g f)) x)
-    (hgh : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (gradientFun (I := I) g h)) x) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (T% (gradientFun (I := I) g (fun y => f y * h y))) x := by
-  have hr := mdifferentiableAt_add_section
-    (hf.self_of_nhds.smul_section hgh) (hh.self_of_nhds.smul_section hgf)
-  apply hr.congr_of_eventuallyEq
-  filter_upwards [hf, hh] with y hfy hhy
-  exact congrArg (fun w => (⟨y, w⟩ : TotalSpace E (TangentSpace I))) (gradientFun_mul g hfy hhy)
-
-private theorem cutoff_square_dissipation
+theorem cutoff_square_dissipation
     (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T ε t : ℝ)
     (χ q : ℝ → M → ℝ) (x : M) (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (B a w : ℝ) (hε : 0 ≤ ε) (hχ : χ t x ∈ Icc 0 1)
@@ -65,7 +51,7 @@ private theorem cutoff_square_dissipation
     (gradientFun (I := I) (G.metric t) (ψ t) x) (gradientFun (I := I) (G.metric t) (q t) x)
     (4 * ε * φ t x) (φ t x ^ 2) B w (by positivity) (sq_nonneg _) hB hw hnorm hgradSq
   have hψP : parabolicOperatorWithDrift G T (fun _ _ => 0) ψ t x ≤ 2 * ε * φ t x := by
-    have hg0 := metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
+    have hg0 := DifferentialGeometry.metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
     have hp := mul_le_mul_of_nonneg_left F.parabolic_le hφ.1
     simp only [gradientAt] at hψ
     dsimp only [ψ]

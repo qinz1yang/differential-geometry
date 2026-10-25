@@ -45,16 +45,6 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-omit [I.Boundaryless] in
-private theorem continuousOn_chartDensity_of_gram
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D' : RealTimeInterval} (G : MetricConnectionFamilyOn (I := I) (M := M) D')
-    (x : M) {S : Set (ℝ × E)} (hG : ContinuousOn (chartGramOp G x) S) :
-    ContinuousOn (fun z : ℝ × E =>
-      chartDensity (G.metric z.1) x ((extChartAt I x).symm z.2)) S := by
-  exact DifferentialGeometry.Geometry.Metric.continuousOn_chartDensity_of_continuousOn_chartGram
-    G x hG
-
 theorem continuousOn_poleEndpoint_chartDensity
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
@@ -68,7 +58,7 @@ theorem continuousOn_poleEndpoint_chartDensity
       (fun t => gSeqExt Phi R bf hsrc htgt k t)).restrict (Y).D
   have hgram : ContinuousOn (chartGramOp G x) ((Y).D.carrier ×ˢ K) :=
     continuousOn_chartGramOp_gSeqExt Phi R bf hsrc htgt k x hKt
-  have hd := continuousOn_chartDensity_of_gram G x hgram
+  have hd := Geometry.Metric.continuousOn_chartDensity_of_continuousOn_chartGram G x hgram
   have hpair : ContinuousOn (fun z : E × ℝ => (1 - z.2, z.1)) (K ×ˢ Icc a c) :=
     (continuousOn_const.sub continuousOn_snd).prodMk continuousOn_fst
   have hmaps : MapsTo (fun z : E × ℝ => (1 - z.2, z.1))

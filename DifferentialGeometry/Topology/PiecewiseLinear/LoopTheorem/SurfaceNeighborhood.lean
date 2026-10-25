@@ -83,7 +83,7 @@ theorem exists_isPLBall_disjoint_of_isPLSphere_two_of_isCombinatorialManifold_on
     cases b with
     | false => rfl
     | true =>
-        exact (hstarU (mem_closedStar_self R hxR) (by simp)).elim
+        exact (hstarU (mem_closedStar_of_singleton_mem R hxR) (by simp)).elim
   have hstarG : closedStar R x ⊆ G.spaceᶜ := by
     rw [hbfalse] at hstarU
     change closedStar R x ⊆ G.spaceᶜ at hstarU

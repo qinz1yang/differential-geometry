@@ -68,7 +68,7 @@ theorem closure_riemannianBallOf [I.Boundaryless] [NeZero (Module.finrank ℝ E)
     have hfinite : riemannianEDist I p x ≠ ⊤ :=
       ne_top_of_le_ne_top ENNReal.ofReal_ne_top hx
     obtain ⟨v, hv, hlen⟩ :=
-      hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm p x hfinite
+      minExp_of_ne_top g hEnorm p x hfinite
     have hvclosed : v ∈ Metric.closedBall (0 : TangentSpace I p) R := by
       rw [Metric.mem_closedBall, dist_zero_right, hnorm, hlen]
       exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hx).trans_eq

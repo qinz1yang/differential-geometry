@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -19,8 +20,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem phaseMatching_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundary_original_phase_flow_matches (g : SmoothRiemannianMetric I M)
     (V : Opens (E × ℝ)) (R : E × ℝ → M)
     (hR : ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) I ∞ R V)
@@ -28,7 +27,7 @@ theorem boundary_original_phase_flow_matches (g : SmoothRiemannianMetric I M)
     (hgeo : ∀ q ∈ V, HasGeodesicEquationAt g (fun t => R (q.1, t)) q.2)
     (v₀ : E) (a : ℝ) (hva : (v₀, a) ∈ V) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      phaseMatching_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -39,7 +38,7 @@ theorem boundary_original_phase_flow_matches (g : SmoothRiemannianMetric I M)
         (σ v, s) ∈ k.geodesicFlowDomain ∧
         ((k.geodesicFlow (σ v) s).proj : M) = R (v, s + a) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    phaseMatching_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

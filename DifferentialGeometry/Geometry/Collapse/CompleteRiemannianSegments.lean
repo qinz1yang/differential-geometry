@@ -22,6 +22,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
 
 set_option autoImplicit false
 
@@ -41,21 +42,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-theorem inducedMetricSpace_segments_of_riemannianMetricComplete
-    {g : SmoothRiemannianMetric I M} (hg : RiemannianMetricComplete (I := I) g) :
-    letI := inducedMetricSpace g
-    ∀ x y : M, ∃ f : Icc (0 : ℝ) 1 → M,
-      Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
-        ∀ s t, dist (f s) (f t) = dist x y * dist s t := by
-  let := inducedMetricSpace g
-  have : ProperSpace M := inducedMetricSpace_properSpace_of_riemannianMetricComplete hg
-  have : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
-  intro x y
-  exact Metric.exists_metric_segment_of_approximate_midpoints
-    (Metric.approximate_midpoints_of_arbitrarily_short_curves
-      (fun a b η hη => DifferentialGeometry.Geometry.Metric.exists_arbitrarily_short_riemannian_curve
-        g (inducedMetricSpace_hmetric g) a b hη)) x y
-
 theorem inducedMetricSpace_rescale_segments_of_riemannianMetricComplete
     {g : SmoothRiemannianMetric I M} (hg : RiemannianMetricComplete (I := I) g)
     {c : ℝ} (hc : 0 < c) :
@@ -64,7 +50,7 @@ theorem inducedMetricSpace_rescale_segments_of_riemannianMetricComplete
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
         ∀ s t, dist (f s) (f t) = dist x y * dist s t :=
   DifferentialGeometry.MetricGeometry.rescale_segments (inducedMetricSpace g) hc
-    (inducedMetricSpace_segments_of_riemannianMetricComplete hg)
+    (inducedMetricSpace_segments_of_complete hg)
 
 theorem segments_of_riemannianEDistOf_eq {M : Type*} [MetricSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M] (g : SmoothRiemannianMetric I M)

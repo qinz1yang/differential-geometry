@@ -17,7 +17,7 @@ local instance coreCapOppositeSidesCharted : ChartedSpace (EuclideanHalfSpace 3)
 local instance coreCapOppositeSidesIsManifold : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2
 
-private theorem sphereToClosedCell_norm
+theorem sphereToClosedCell_norm
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     ‖(sphereToClosedCell z).1‖ = 1 := by
   have h : dist z.1 (0 : EuclideanSpace ℝ (Fin 3)) = 1 := z.2

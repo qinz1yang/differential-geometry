@@ -224,15 +224,6 @@ private theorem upperCollar_boundary_preimage {p : CuspHalfSpace} (hp : p ∈ cu
     (cuspTruncationCollar.{u} p)).isBoundaryPoint_iff (by simp)).symm.trans
       (standardCuspTruncation.{u}.boundary_preimage hp)
 
-private theorem truncationMap_smooth :
-    ContMDiff (𝓡∂ 3) halfCollarModel ∞ cuspTruncationMap.{u} := by
-  have ht : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞
-      (fun r : unitInterval => halfSpaceOneLift (200 * r.val)) :=
-    contMDiffOn_halfSpaceOneLift.comp_contMDiff
-      (contMDiff_const.mul contMDiff_subtypeVal_Icc)
-      (fun r => mul_nonneg (by norm_num) r.property.1)
-  exact (contMDiff_id.prodMap ht).comp torusMonodromyPolarDiffeomorph.{u}.contMDiff
-
 private theorem window_leftInverse {p : CuspHalfSpace} (hp : p ∈ cuspWindow) :
     cuspTruncationMap.{u} (cuspTruncationCollar.{u} p) = p := by
   have hm : p.2.val 0 / 200 ∈ Icc (0 : ℝ) 1 := by
@@ -260,7 +251,7 @@ private theorem lowerWindow_derivative (p : CuspHalfSpace) (hp : p ∈ cuspWindo
     filter_upwards [cuspWindow.isOpen.mem_nhds hp] with q hq
     exact window_leftInverse.{u} hq
   have hd := he.mfderiv_eq (I := halfCollarModel) (I' := halfCollarModel)
-  have hc := mfderiv_comp p (truncationMap_smooth.{u}.mdifferentiableAt (by simp))
+  have hc := mfderiv_comp p (cuspTruncationMap_smooth.{u}.mdifferentiableAt (by simp))
     ((lowerCollar_window_smooth.{u}.contMDiffAt
       (cuspWindow.isOpen.mem_nhds hp)).mdifferentiableAt (by simp))
   rw [mfderiv_id] at hd

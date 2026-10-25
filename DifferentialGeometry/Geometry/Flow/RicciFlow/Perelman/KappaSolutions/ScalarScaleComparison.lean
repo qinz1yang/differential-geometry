@@ -42,13 +42,6 @@ private theorem mfderiv_real_comp {φ : ℝ → ℝ} {c : ℝ} {f : M → ℝ} {
     exact mul_comm _ _
   exact DFunLike.congr_fun hmf.mfderiv v
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-private theorem metricInner_self_nonneg (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · rw [hv]; simp
-  · exact (g.pos x v hv).le
-
 variable (g : SmoothRiemannianMetric I M)
 
 private def invRootScalar (η : ℝ) : M → ℝ :=
@@ -117,7 +110,7 @@ private theorem mfderiv_invRootScalar_sq_le {η : ℝ} (hη : 0 < η)
           hgrad x v
       _ = Real.sqrt (g.inner x v v) * (η * (metricScalarAt (I := I) g x *
             Real.sqrt (metricScalarAt (I := I) g x))) := by ring
-  have hgnn : 0 ≤ g.inner x v v := metricInner_self_nonneg (I := I) g x v
+  have hgnn : 0 ≤ g.inner x v v := HasCurvDerivBound.inner_self_nonneg (I := I) g x v
   have hstep := mul_self_le_mul_self (abs_nonneg
     (show ℝ from mfderiv I 𝓘(ℝ, ℝ) (invRootScalar (I := I) g η) x v)) habs
   rwa [abs_mul_abs_self, Real.mul_self_sqrt hgnn] at hstep

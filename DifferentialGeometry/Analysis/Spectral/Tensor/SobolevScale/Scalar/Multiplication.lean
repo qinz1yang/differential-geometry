@@ -23,16 +23,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-theorem scalar_product_hs_bound (g : SmoothRiemannianMetric I M) (n : ℕ)
-    (hn : Module.finrank ℝ E / 2 + 1 ≤ n) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ S T : SmoothCcTensor g 0 0,
-      ‖ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
-        (ccOperatorFieldComp (I := I) (M := M) g 0 0 0 S T)‖ ≤
-        C * ‖ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) S‖ *
-          ‖ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) T‖ :=
-  DifferentialGeometry.Analysis.Sobolev.exists_norm_pointwiseMul_le_mul_norm
-    (I := I) (M := M) g n hn
-
 end DifferentialGeometry.Analysis.Spectral
 end
 end
@@ -77,7 +67,7 @@ private theorem scalarCcMultiplication_bound (g : SmoothRiemannianMetric I M) (n
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g 0 0,
       ‖scalarCcMultiplication (I := I) (M := M) g n S‖ ≤
         C * ‖ccToHsLin (I := I) (M := M) g 0 (n : ℝ) S‖ := by
-  obtain ⟨C, hC, hprod⟩ := scalar_product_hs_bound (I := I) (M := M) g n hn
+  obtain ⟨C, hC, hprod⟩ := exists_norm_pointwiseMul_le_mul_norm (I := I) (M := M) g n hn
   refine ⟨C, hC, fun S => ?_⟩
   apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hC (norm_nonneg _))
   intro u

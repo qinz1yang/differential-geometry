@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivative
 
 set_option autoImplicit false
 noncomputable section
@@ -11,31 +12,6 @@ open DifferentialGeometry.Integral.Measure
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
-
-private theorem hasDerivAt_integral_compactOn_scalar_WS
-    {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    [MeasurableSpace X] [BorelSpace X] [T2Space X] [SecondCountableTopology X]
-    (μ : Measure X) [IsFiniteMeasure μ] {T : Set ℝ} (hT : IsOpen T)
-    (f d : ℝ → X → ℝ)
-    (hf : ContinuousOn (fun p : ℝ × X => f p.1 p.2) (T ×ˢ univ))
-    (hd : ContinuousOn (fun p : ℝ × X => d p.1 p.2) (T ×ˢ univ))
-    (hderiv : ∀ t ∈ T, ∀ x, HasDerivAt (fun s => f s x) (d t x) t)
-    {t : ℝ} (ht : t ∈ T) :
-    HasDerivAt (fun s => ∫ x, f s x ∂μ) (∫ x, d t x ∂μ) t := by
-  let L : ℝ → X → ℝ →L[ℝ] ℝ := fun s x =>
-    ContinuousLinearMap.toSpanSingleton ℝ (d s x)
-  have hL : ContinuousOn (fun p : ℝ × X => L p.1 p.2) (T ×ˢ univ) :=
-    (ContinuousLinearMap.toSpanSingletonCLE (𝕜 := ℝ) (E := ℝ)).continuous.comp_continuousOn hd
-  have hI : Integrable (L t) μ := by
-    have hc : Continuous (L t) := by
-      rw [← continuousOn_univ]
-      exact hL.comp (continuousOn_const.prodMk continuousOn_id)
-        (fun x _ => ⟨ht, mem_univ x⟩)
-    exact integrableOn_univ.mp (hc.continuousOn.integrableOn_compact isCompact_univ)
-  have hh := (hasFDerivAt_integral_compactOn μ hT f L hf hL
-    (fun s hs x => (hderiv s hs x).hasFDerivAt) t ht).hasDerivAt
-  rw [ContinuousLinearMap.integral_apply hI] at hh
-  simpa only [L, ContinuousLinearMap.toSpanSingleton_apply, one_smul] using hh
 
 private theorem hasDerivAt_slice_WS {Ω : Set (ℝ × ℂ)} (hΩ : IsOpen Ω) {f : ℝ × ℂ → ℝ}
     (hf : ContDiffOn ℝ ∞ f Ω) {t : ℝ} {z : ℂ} (hp : (t, z) ∈ Ω) :
@@ -100,12 +76,12 @@ theorem hasDerivAt_deriv_setIntegral_of_smooth
     hD2.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
   have hfirst (t : ℝ) (ht : t ∈ T) :
       HasDerivAt (fun s => ∫ z : K, f (s, z)) (∫ z : K, D1 (t, z)) t :=
-    hasDerivAt_integral_compactOn_scalar_WS volume hT
+    hasDerivAt_integral_compactOn_scalar volume hT
       (fun s (z : K) => f (s, z)) (fun s (z : K) => D1 (s, z)) hc hc1
       (fun s hs z => hd s hs z z.property) ht
   have hsecond : HasDerivAt (fun t => ∫ z : K, D1 (t, z))
       (∫ z : K, D2 (t₀, z)) t₀ :=
-    hasDerivAt_integral_compactOn_scalar_WS volume hT
+    hasDerivAt_integral_compactOn_scalar volume hT
       (fun s (z : K) => D1 (s, z)) (fun s (z : K) => D2 (s, z)) hc1 hc2
       (fun s hs z => hd1 s hs z z.property) ht₀
   have heq : deriv (fun t => ∫ z : K, f (t, z)) =ᶠ[𝓝 t₀]

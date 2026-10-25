@@ -60,23 +60,7 @@ private theorem tangent_model_pair_eq (x : M) (v w : TangentSpace I x) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
     [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem unitModel_add_app
-    (g : SmoothRiemannianMetric I M) (A B : SmoothCcTensor g 0 2)
-    (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g 2 (A + B) x v =
-      unitModel (I := I) (M := M) g 2 A x v +
-        unitModel (I := I) (M := M) g 2 B x v := by
-  have hfun : unitModel (I := I) (M := M) g 2 (A + B) x =
-      unitModel (I := I) (M := M) g 2 A x +
-        unitModel (I := I) (M := M) g 2 B x := by
-    simp only [unitModel]
-    rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-      add_apply, Tensor0SSpace.toModel_add]
-  rw [hfun, add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
-    [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem unitModel_smul_app
+theorem unitModel_smul_app
     (g : SmoothRiemannianMetric I M) (c : ℝ) (A : SmoothCcTensor g 0 2)
     (x : M) (v : Fin 2 → E) :
     unitModel (I := I) (M := M) g 2 (c • A) x v =
@@ -135,27 +119,6 @@ private theorem hjoint_smul
   refine congrArg (fun t => TotalSpace.mk' (TensorRSModel r 2 ℝ E)
     (E := fun z : M => TensorRSSpace r 2 I z) p.1 t) ?_
   rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
-    [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem hjoint_add
-    (g : SmoothRiemannianMetric I M) (r : ℕ)
-    (Φ Ψ : ℝ → SmoothCcTensor g r 2) {δ δ' : ℝ}
-    (hΦ : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r Φ
-      (δ := δ) (δ' := δ'))
-    (hΨ : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r Ψ
-      (δ := δ) (δ' := δ')) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r
-      (fun s => Φ s + Ψ s) (δ := δ) (δ' := δ') := by
-  rw [linearizedRicciCovariantJetJointSmoothness] at hΦ hΨ ⊢
-  have h := joint_rs_add (I := I) (r := r) (s := 2)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun p : M × ℝ => (Φ p.2).toSection p.1)
-    (fun p : M × ℝ => (Ψ p.2).toSection p.1) hΦ hΨ
-  refine h.congr (fun p _ => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (TensorRSModel r 2 ℝ E)
-    (E := fun z : M => TensorRSSpace r 2 I z) p.1 t) ?_
-  rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
 
 omit [CompactSpace M] [SigmaCompactSpace M]
     [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -336,9 +299,9 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_path_joint
   have hL := deTurckLieCoeffField_metricPerturbationPath_jointSmooth
     (I := I) g₀ T T' hδ hδ' g_bg
   have hC := lieCorrectionZero_path_joint (I := I) g₀ T T' hδ hδ' g_bg
-  have hLC := hjoint_add (I := I) (M := M) g₀ 2 _ _ hL hC
+  have hLC := linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 2 _ _ hL hC
   have hR' := hjoint_smul (I := I) (M := M) g₀ 2 _ (-2 : ℝ) hR
-  simpa only [ricciDeTurckRemainderZeroOrderCoefficient] using hjoint_add (I := I) (M := M) g₀ 2 _ _ hR' hLC
+  simpa only [ricciDeTurckRemainderZeroOrderCoefficient] using linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 2 _ _ hR' hLC
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -356,7 +319,7 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_path_joint
   have hL := deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
     (I := I) g₀ T T' hδ hδ' g_bg
   have hR' := hjoint_smul (I := I) (M := M) g₀ 3 _ (-2 : ℝ) hR
-  simpa only [ricciDeTurckRemainderFirstOrderCoefficient] using hjoint_add (I := I) (M := M) g₀ 3 _ _ hR' hL
+  simpa only [ricciDeTurckRemainderFirstOrderCoefficient] using linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 3 _ _ hR' hL
 
 omit [SigmaCompactSpace M] in
 theorem ricciDeTurckRemainderLowOrder_eq_terms
@@ -387,7 +350,7 @@ theorem ricciDeTurckRemainderLowOrder_eq_terms
     intro y u z
     rw [ccTensorBilin_sub, ccTensorBilin_sub, hTsymm y u z, hT'symm y u z]
   have hccTensor02Symm : ccTensor02Symm (I := I) (M := M) g₀ (T - T') = T - T' :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g₀ (T - T') hsubsymm
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g₀ (T - T') hsubsymm
   have hLie := lieSum_eq_terms (I := I) g₀ g_bg T T'
     hδ_lt hδ hδ'_lt hδ' x v w hs
   have hLieSplit := lieSum_eq_split (I := I) g₀ g_bg T T'
@@ -413,7 +376,7 @@ theorem ricciDeTurckRemainderLowOrder_eq_terms
               (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))) x
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
             tangentSpaceModelContinuousLinearEquiv (I := I) x w] := by
-    simp only [unitModel_add_app] at hLie ⊢
+    simp only [unitModel_add2_apply] at hLie ⊢
     linear_combination hLie - hLieSplit - hTop
   have hR0 :
       linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s +
@@ -429,8 +392,8 @@ theorem ricciDeTurckRemainderLowOrder_eq_terms
     abel
   unfold rhsLowTerm ricciDeTurckRemainderZeroOrderCoefficient ricciDeTurckRemainderFirstOrderCoefficient
   rw [hR0, hR1]
-  simp only [operatorFieldApplication_add_left, unitModel_add_app] at hLower
-  simp only [operatorFieldApplication_add_left, operatorFieldApplication_smul_left, unitModel_add_app,
+  simp only [operatorFieldApplication_add_left, unitModel_add2_apply] at hLower
+  simp only [operatorFieldApplication_add_left, operatorFieldApplication_smul_left, unitModel_add2_apply,
     unitModel_smul_app, tangent_model_pair_eq]
   linear_combination hLower
 
@@ -465,7 +428,7 @@ theorem ricciDeTurckRemainderSlope_eq_terms
   rw [ricciDeTurckRemainderLowOrder_eq_terms (I := I) g₀ g_bg T T' hTsymm hT'symm
     hδ_lt hδ hδ'_lt hδ' x v w hs]
   unfold rhsTopTerm
-  simp only [unitModel_add_app, tangent_model_pair_eq]
+  simp only [unitModel_add2_apply, tangent_model_pair_eq]
   ring
 
 end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients

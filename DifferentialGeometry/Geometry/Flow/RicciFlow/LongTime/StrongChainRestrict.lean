@@ -79,7 +79,7 @@ private theorem s16d_extendedMetric_heq {P Q : OrientedThreeStage.{u}} {a s : �
     rw [E.terminal.extendedMetric_terminal, F.terminal.extendedMetric_terminal]
     exact R.terminalMetric_heq
 
-private theorem s16d_regularCrossing_iff {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem s16d_regularCrossing_iff {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     {E F : MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
     {p : P.Carrier} {q : Q.Carrier} : E.RegularCrossing p q ↔ F.RegularCrossing p q := by
   cases E

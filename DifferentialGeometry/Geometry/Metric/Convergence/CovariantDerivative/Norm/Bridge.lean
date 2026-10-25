@@ -143,7 +143,7 @@ private lemma lowerAllUpper_zero_eq_unit
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] in
-private lemma riemannianFiberNormSq_eq_normSq0S_unit
+lemma riemannianFiberNormSq_eq_normSq0S_unit
     (gBase : SmoothRiemannianMetric I M) (s : ℕ) (x : M) (W : SmoothCcTensor gBase 0 s) :
     TensorMetric.riemannianFiberNormSq (I := I) (M := M) gBase 0 s x (W.toSection x) =
       Tensor0SBundle.normSq0S (I := I) gBase x s

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBoundChartPushedPartialDeriv
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartComponentSobolevBounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -59,33 +60,6 @@ private lemma memWkp_finsetSum
       rw [h_eq]
       exact h_add
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma tsupport_chartPushedRaw_subset_chartImage
-    (α : M) {u : M → ℝ}
-    (hu_support : tsupport u ⊆ (chartAt H α).source) :
-    tsupport (chartPushedRaw (I := I) (M := M) α u) ⊆
-      (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' (tsupport u) := by
-  classical
-  have h_image_compact :
-      IsCompact ((fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) ''
-        (tsupport u)) :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α
-      (isClosed_tsupport u).isCompact hu_support
-  refine closure_minimal ?_ h_image_compact.isClosed
-  intro y hy
-  rw [Function.mem_support] at hy
-  by_contra hy_off
-  have hy_off' : y ∉ (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport u)) := by
-    intro hy_in
-    apply hy_off
-    obtain ⟨z, ⟨x, hx_support, hxz⟩, hzy⟩ := hy_in
-    exact ⟨x, hx_support, by rw [← hzy, ← hxz]⟩
-  by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · exact hy (chartPushedRaw_eq_zero_off_image_tsupport
-      (I := I) (M := M) (u := u) α hy_target hy_off')
-  · exact hy (chartPushedRaw_apply_of_notMem (I := I) (M := M) α u hy_target)
-
 omit [CompleteSpace E] in
 private lemma chartTransitionTransportCLM_memWkp
     (r s : ℕ) (β α : M)
@@ -123,7 +97,7 @@ private lemma chartTransitionTransportCLM_memWkp
       (I := I) (M := M) hcM_smooth hcM_support_α
   have hcE_smooth' : ContDiff ℝ (⊤ : ℕ∞) cE := hcE_smooth
   have hcE_compact : HasCompactSupport cE :=
-    chartPushedRaw_smooth_hasCompactSupport_local
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
       (I := I) (M := M) hcM_support_α
   obtain ⟨Ccoeff, _hCcoeff_nn, hCcoeff_bound⟩ :=
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport

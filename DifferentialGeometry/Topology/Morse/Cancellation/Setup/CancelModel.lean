@@ -644,9 +644,9 @@ theorem morseNorm_eq_abs_uq {y : Fin n → ℝ} (hv : posPart hk y = 0) :
   simp
 
 theorem negPart_e₀ : negPart hk (e₀ hk hk1) = EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ) :=
-  negPart_recombine hk _ _
+  Morse.CellAttachment.negPart_recombine hk _ _
 
-theorem posPart_e₀ : posPart hk (e₀ hk hk1) = 0 := posPart_recombine hk _ _
+theorem posPart_e₀ : posPart hk (e₀ hk hk1) = 0 := Morse.CellAttachment.posPart_recombine hk _ _
 
 theorem uq_e₀ : uq hk hk1 (e₀ hk hk1) = 1 := by
   rw [uq_apply, negPart_e₀]

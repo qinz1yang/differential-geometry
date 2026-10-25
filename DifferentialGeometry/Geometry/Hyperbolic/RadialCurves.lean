@@ -20,8 +20,6 @@ local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 local notation "B₃" => HyperbolicBoundary.BoundaryH 3
 
-private theorem quarter_negative : (-1 / 4 : ℝ) < 0 := by norm_num
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]

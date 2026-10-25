@@ -13,14 +13,6 @@ open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Integral.Measure
 
-private theorem wkpNorm_sub_comm {d k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
-    {f g : EuclideanSpace ℝ (Fin d) → ℝ} (hf : MemWkp k p f Ω) (hg : MemWkp k p g Ω) :
-    iteratedWeakSobolevNorm k p (fun x => f x - g x) Ω =
-      iteratedWeakSobolevNorm k p (fun x => g x - f x) Ω := by
-  simpa only [neg_one_mul, neg_sub, enorm_neg, enorm_one, one_mul] using
-    wkpNorm_const_smul hp hΩ (hg.sub hp hΩ hf) (-1)
-
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]

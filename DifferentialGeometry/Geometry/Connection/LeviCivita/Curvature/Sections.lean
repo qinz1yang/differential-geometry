@@ -297,7 +297,7 @@ private theorem nabla0SFun_perm
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem finCons_vec4_eq_vec5 {x : M}
+theorem finCons_vec4_eq_vec5 {x : M}
     (A W X Y Z : TangentSpace I x) :
     Fin.cons A (vec4 (I := I) W X Y Z) =
       vec5 (I := I) A W X Y Z := by

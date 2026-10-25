@@ -256,7 +256,7 @@ theorem exists_minimizing_direction_KC2_BAUGP (g : SmoothRiemannianMetric 𝓘(�
     exists_unit_speed_minimizing_segment_rescaled (I := 𝓘(ℝ, E3)) (M := X)
       g hEnorm hxy
   refine ⟨R • w, ?_, ?_⟩
-  · rw [gInner_smul_self, hw]
+  · rw [SmoothRiemannianMetric.metric_inner_smul_self, hw]
     field_simp [hR.ne']
   · obtain ⟨z, hxz, hzy, hzdef⟩ := hseg (dist x y) dist_nonneg le_rfl
     have hzy0 : z = y := by

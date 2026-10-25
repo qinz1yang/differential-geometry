@@ -37,8 +37,8 @@ theorem universalCover_tangent_trivialization (x y : UniversalCover M)
     funext (UniversalCover.extChartAt_proj_eq (I := 𝓘(ℝ, E)) x)
   rw [heq]
   have hc := mfderiv_comp_apply y (mdifferentiableAt_extChartAt hb)
-    (UniversalCover.hasMFDerivAt_proj (I := 𝓘(ℝ, E)) y).mdifferentiableAt v
-  rw [(UniversalCover.hasMFDerivAt_proj (I := 𝓘(ℝ, E)) y).mfderiv] at hc
+    (UniversalCover.proj_deriv_id (I := 𝓘(ℝ, E)) y).mdifferentiableAt v
+  rw [(UniversalCover.proj_deriv_id (I := 𝓘(ℝ, E)) y).mfderiv] at hc
   exact hc
 
 def universalCoverOrientation
@@ -56,7 +56,7 @@ theorem universalCoverOrientation_projects
       (by decide) z).toLinearEquiv = LinearEquiv.refl ℝ E := by
     ext v
     exact congrArg (fun D : E →L[ℝ] E => D v)
-      (UniversalCover.hasMFDerivAt_proj (I := 𝓘(ℝ, E)) z).mfderiv
+      (UniversalCover.proj_deriv_id (I := 𝓘(ℝ, E)) z).mfderiv
   rw [hD]
   change Orientation.map (Fin n) (LinearEquiv.refl ℝ E)
     (o (UniversalCover.proj z) : Orientation ℝ E (Fin n)) = o (UniversalCover.proj z)

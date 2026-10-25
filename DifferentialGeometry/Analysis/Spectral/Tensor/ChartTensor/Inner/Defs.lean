@@ -163,25 +163,6 @@ lemma chartTensorInnerPointwise_rs_model_nonneg
 
 section Smoothness
 
-omit [IsManifold I ∞ M] in
-private lemma local_contMDiffOn_into_tensor0SModel_of_eval_basis
-    {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
-    (h : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>
-        Φ b (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k))) U) :
-    ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
-  let B : Module.Basis (Fin n → Fin (Module.finrank ℝ E)) ℝ (Tensor0SModel n ℝ E) :=
-    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) n
-  have hB : ∀ (φ : Fin n → Fin (Module.finrank ℝ E)) (Φ : Tensor0SModel n ℝ E),
-      B.coord φ Φ =
-        Φ (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) := by
-    intro φ Φ
-    rw [Module.Basis.coord_apply,
-      DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_basis_repr]
-  exact (ContMDiffOn.iff_components (b := B)).mpr
-    (fun φ => (h φ).congr (fun b _ => hB φ (Φ b)))
-
 private lemma chartSeparableFormAt_basis_scalar_contMDiffOn
     (g : SmoothRiemannianMetric I M) {r : ℕ} (α : M)
     (φ_first ψ : Fin r → Fin (Module.finrank ℝ E)) :
@@ -258,7 +239,7 @@ private lemma chartLowerAllUpperIndices_model_basis_eval_contMDiffOn
       (fun b : M => chartSeparableFormAt (I := I) (M := M) g α b r v_first)
       (trivializationAt E (TangentSpace I) α).baseSet := by
     refine
-      local_contMDiffOn_into_tensor0SModel_of_eval_basis (I := I) (M := M) _ ?_
+      contMDiffOn_into_tensor0SModel_of_eval_basis_local (I := I) (M := M) _ ?_
     intro ψ
     have h_unfold :
         (fun b : M =>

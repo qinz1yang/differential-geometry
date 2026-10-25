@@ -13,19 +13,7 @@ open scoped NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem integral_Icc_comp_circle_parameter (g : ℝ → ℝ) :
-    (∫ θ in Icc (-Real.pi) Real.pi, g θ) =
-      (2 * Real.pi) * ∫ t in Icc (0 : ℝ) 1, g (2 * Real.pi * t - Real.pi) := by
-  have h := intervalIntegral.smul_integral_comp_mul_sub (a := 0) (b := 1)
-    g (2 * Real.pi) Real.pi
-  have hπ : 2 * Real.pi * 1 - Real.pi = Real.pi := by ring
-  simp only [mul_zero, zero_sub, hπ, smul_eq_mul] at h
-  rw [intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1),
-    intervalIntegral.integral_of_le (by linarith [Real.pi_pos] : -Real.pi ≤ Real.pi),
-    ← integral_Icc_eq_integral_Ioc, ← integral_Icc_eq_integral_Ioc] at h
-  exact h.symm
-
-private theorem integral_unitDisk_eq_polar (f : ℂ → ℝ) :
+theorem integral_unitDisk_eq_polar (f : ℂ → ℝ) :
     (∫ z in Metric.closedBall (0 : ℂ) 1, f z) =
       ∫ p in Icc (0 : ℝ) 1 ×ˢ Icc (-Real.pi) Real.pi, p.1 * f (Complex.polarCoord.symm p) := by
   let A := Metric.closedBall (0 : ℂ) 1
@@ -57,7 +45,7 @@ private theorem integral_unitDisk_eq_polar (f : ℂ → ℝ) :
   rw [hset]
   exact setIntegral_congr_set (Measure.set_prod_ae_eq Ioc_ae_eq_Icc Ioo_ae_eq_Icc)
 
-private theorem integral_unitDisk_eq_normalized_polar_of_bounded
+theorem integral_unitDisk_eq_normalized_polar_of_bounded
     {f : ℂ → ℝ} (hf : Measurable f) {B : ℝ}
     (hbound : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ‖f z‖ ≤ B) :
     (∫ z in Metric.closedBall (0 : ℂ) 1, f z) =

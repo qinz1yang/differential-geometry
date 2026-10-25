@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Curvature.Conformal
 import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
 import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Tensor.Curvature.KulkarniNomizu
+import DifferentialGeometry.Geometry.Curvature.Algebraic.KulkarniNomizu
+import DifferentialGeometry.Geometry.Curvature.ConformalCircle
 
 set_option autoImplicit false
 noncomputable section
@@ -35,11 +36,6 @@ omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] [BoundarylessManifol
 def bivectorNormalAt (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (c : E3) :
     TangentSpace I x := c 2 • B 0 - c 1 • B 1 + c 0 • B 2
 
-private theorem exp_normalization (r : ℝ) : Real.exp (2 * r) * Real.exp (-r) ^ 2 = 1 := by
-  rw [pow_two, ← Real.exp_add, ← Real.exp_add]
-  convert Real.exp_zero using 2
-  ring
-
 omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem conformalBasisAt_orthonormal (g : SmoothRiemannianMetric I M)
     (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F) (x : M)
@@ -49,7 +45,7 @@ theorem conformalBasisAt_orthonormal (g : SmoothRiemannianMetric I M)
   intro i j
   rw [conformalBasisAt_apply, conformalBasisAt_apply, conformalMetricOfContDiff_inner]
   simp only [map_smul, smul_apply, smul_eq_mul, hBij]
-  have he := exp_normalization (F x)
+  have he := conformal_exp_cancel (F x)
   by_cases hij : i = j
   · simp only [hij, delta3, ↓reduceIte, mul_one]
     nlinarith [he]

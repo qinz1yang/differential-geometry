@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCas
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
 import DifferentialGeometry.Topology.PiecewiseLinear.CollarSide
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneMarkedChart
 
 open Set Topology
 
@@ -22,31 +23,6 @@ private noncomputable def signScale (p q : ℝ) (hp : p ≠ 0) (hq : q ≠ 0) :
 private theorem signScale_apply {p q : ℝ} (hp : p ≠ 0) (hq : q ≠ 0) (z : ℝ × ℝ × ℝ) :
     signScale p q hp hq z = (z.1, p * z.2.1, q * z.2.2) := by
   simp [signScale]
-
-private theorem hasPLTwoSidedCrossingAt_comm {F : Type*} [NormedAddCommGroup F]
-    [NormedSpace ℝ F] {A B : Set F} {x : F} (hx : HasPLTwoSidedCrossingAt A B x) :
-    HasPLTwoSidedCrossingAt B A x := by
-  obtain ⟨U, V, g, P, Q, hU, hV, hxU, hg, hgx, hP, hQ, hI, hsup, hnear⟩ := hx
-  refine ⟨U, V, g, Q, P, hU, hV, hxU, hg, hgx, hQ, hP, ?_, ?_, ?_⟩
-  · exact (congrArg (fun R : Submodule ℝ F => Module.finrank ℝ R) (inf_comm Q P)).trans hI
-  · simpa only [sup_comm] using hsup
-  · filter_upwards [hnear] with y hy
-    exact hy.symm
-
-private theorem exists_isOpen_image_inter_subset_image {X Y : Type*} [TopologicalSpace X]
-    [Nonempty X] [TopologicalSpace Y] {f : X → Y} {A S : Set X} (hinj : InjOn f A)
-    (hcont : ContinuousOn (Function.invFunOn f A) (f '' A)) {x : X} (hxA : x ∈ A)
-    (hS : S ∈ 𝓝 x) : ∃ O : Set Y, IsOpen O ∧ f x ∈ O ∧ f '' A ∩ O ⊆ f '' S := by
-  have hinvx : Function.invFunOn f A (f x) = x := hinj.leftInvOn_invFunOn hxA
-  have hmem : Function.invFunOn f A ⁻¹' S ∈ 𝓝[f '' A] (f x) := by
-    refine hcont (f x) ⟨x, hxA, rfl⟩ ?_
-    rw [hinvx]
-    exact hS
-  obtain ⟨O, hO, hfxO, hsub⟩ := mem_nhdsWithin.mp hmem
-  refine ⟨O, hO, hfxO, ?_⟩
-  rintro _ ⟨⟨z, hzA, rfl⟩, hzO⟩
-  refine ⟨Function.invFunOn f A (f z), hsub ⟨hzO, ⟨z, hzA, rfl⟩⟩, ?_⟩
-  rw [hinj.leftInvOn_invFunOn hzA]
 
 namespace NormalSingularCellData
 

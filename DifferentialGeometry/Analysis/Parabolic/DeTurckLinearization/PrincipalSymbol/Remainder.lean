@@ -424,24 +424,6 @@ private lemma partialDeriv_zero_apply
   rw [hconst, partialDeriv_const]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_add_apply
-    (h₁ h₂ : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((h₁ + h₂) a b)) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b)) y +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₂ a b)) y := by
-  have hinner : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((h₁ + h₂) a b) =
-      fun y' => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b) y' +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₂ a b) y' := by
-    funext y'
-    have heq : ((h₁ + h₂) a b) = fun y'' => h₁ a b y'' + h₂ a b y'' := rfl
-    rw [heq, partialDeriv_add (E := E) (h₁ a b) (h₂ a b)
-          (h₁.differentiableAt a b y') (h₂.differentiableAt a b y')]
-  rw [hinner, partialDeriv_add (E := E)
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b)) (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₂ a b))
-        (partialDeriv_perturbation_differentiableAt h₁ q a b y)
-        (partialDeriv_perturbation_differentiableAt h₂ q a b y)]
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_add_apply
     (h₁ h₂ : ChartMetricPerturbation E) (p a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p ((h₁ + h₂) a b) y =
@@ -449,20 +431,6 @@ private lemma partialDeriv_add_apply
   have heq : ((h₁ + h₂) a b) = fun y'' => h₁ a b y'' + h₂ a b y'' := rfl
   rw [heq, partialDeriv_add (E := E) (h₁ a b) (h₂ a b)
         (h₁.differentiableAt a b y) (h₂.differentiableAt a b y)]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_smul_apply
-    (c : ℝ) (h : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((c • h) a b)) y =
-      c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b)) y := by
-  have hinner : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((c • h) a b) =
-      fun y' => c • DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b) y' := by
-    funext y'
-    have heq : ((c • h) a b) = fun y'' => c • h a b y'' := rfl
-    rw [heq, partialDeriv_const_smul (E := E) c (h a b) (h.differentiableAt a b y')]
-  rw [hinner, partialDeriv_const_smul (E := E) c
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b))
-        (partialDeriv_perturbation_differentiableAt h q a b y), smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_smul_apply

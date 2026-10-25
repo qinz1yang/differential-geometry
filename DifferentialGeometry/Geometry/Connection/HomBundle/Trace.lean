@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.LinearAlgebra.Trace
 import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 
 noncomputable section
 
@@ -17,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
-
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [FiniteDimensional ℝ F]
     [ContMDiffVectorBundle ∞ F V I] in
@@ -162,17 +162,6 @@ private theorem localFrameCoeff_apply_of_mem_baseSet'
   rw [← hs]
   exact e.localFrameCoeff_apply_of_mem_baseSet b hx s i
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private theorem mvfderiv_congr_eventually_real
-    {f g : M → ℝ} {x : M} (v : TangentSpace I x)
-    (h : f =ᶠ[𝓝 x] g) :
-    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(ℝ, ℝ)) h
-  have hx : f x = g x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
-
 theorem mvfderiv_trace_eq_trace_covariantDerivative
     (cov : CovariantDerivative I F V)
     {A : ∀ y, V y →L[ℝ] V y} {x : M}
@@ -243,10 +232,10 @@ theorem mvfderiv_trace_eq_trace_covariantDerivative
   have hderiv :
       mvfderiv I (fun y => LinearMap.trace ℝ (V y) (A y).toLinearMap) x v =
         ∑ i, mvfderiv (I := I) (c i i) x v := by
-    rw [mvfderiv_congr_eventually_real (I := I) v htrace_A]
+    rw [Tensor.Coordinates.deriv_congr_nhds (I := I) v htrace_A]
     simpa using
-      mvfderiv_finset_sum_apply_at (I := I) (t := Finset.univ)
-        (f := fun i y => c i i y) (x := x) v (fun i _ => hc i i)
+      mvfderiv_finset_sum_apply (I := I) (t := Finset.univ)
+        (F := fun i y => c i i y) (x := x) v (fun i _ => hc i i)
   obtain ⟨Vsec, hVsec⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
   let Vext : (y : M) → TangentSpace I y := Vsec

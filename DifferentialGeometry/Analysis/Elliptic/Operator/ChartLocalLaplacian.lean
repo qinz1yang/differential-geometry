@@ -255,19 +255,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     negDensityLaplacianPullback (I := I) g hf α y = 0 :=
   Set.indicator_of_notMem hy _
 
-theorem exists_chart_metric_bilinearForm
-    [I.Boundaryless] (g : SmoothRiemannianMetric I M) (α : M)
-    {K : Set EuclN} (hK : IsCompact K)
-    (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∃ Ω' : Set EuclN,
-      IsOpen Ω' ∧ K ⊆ Ω' ∧ IsCompact (closure Ω') ∧
-      closure Ω' ⊆ chartTargetEuclid (I := I) (M := M) α ∧
-    ∃ B : SmoothEllipticBilinearForm (Module.finrank ℝ E) (Set.univ : Set EuclN),
-      (∀ y ∈ K, ∀ i j : Fin (Module.finrank ℝ E),
-        B.a y i j = weightedInvGramOnEuclid (I := I) g α i j y) ∧
-      B.c = (fun _ : EuclN => (0 : ℝ)) :=
-  exists_smooth_metric_extension (I := I) (M := M) g α hK hK_target
-
 theorem chart_pulled_smooth_weak_solution_of_chartIdentity
     [I.Boundaryless] (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

@@ -421,7 +421,7 @@ theorem qDampingCoefficient_pos {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 
       unfold bq; exact div_pos hu0 (by linarith [sq_nonneg ‖posPart c.d.hk y‖])
     have hb' : c.bq y * morseNorm n y ^ 2 = ‖negPart c.d.hk y‖ ^ 2 := by
       unfold bq; rw [hsum]; field_simp
-    have hθy := theta_mul_sq_le c.d.hr₀ y
+    have hθy := MorseNormalChart.theta_mul_sq_le_one c.d.hr₀ y
     have hy2 : 0 < morseNorm n y ^ 2 := by rw [hsum]; positivity
     have hC0 := k.qReversalWeight_nonneg y
     have hC1 := k.qReversalWeight_le_one y

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
+import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
 
 noncomputable section
 
@@ -23,31 +24,6 @@ private abbrev I_half (n : ℕ) [NeZero n] :
   modelWithCornersEuclideanHalfSpace n
 
 open DifferentialGeometry.Integral.Measure
-
-private theorem one_add_pow_mul_resolvent_pow_cancel
-    (r lambda x : ℝ) (k : ℕ) (h : r * (1 + lambda) = 1) :
-    (1 + lambda) ^ k * x * r ^ k = x := by
-  have hpow : (1 + lambda) ^ k * r ^ k = 1 := by
-    rw [← mul_pow, mul_comm, h, one_pow]
-  calc
-    (1 + lambda) ^ k * x * r ^ k =
-        ((1 + lambda) ^ k * r ^ k) * x := by ring
-    _ = x := by rw [hpow, one_mul]
-
-private theorem map_eq_of_hilbertBasis_diagonal
-    {ι X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
-    (b : HilbertBasis ι ℝ X) (T : X →L[ℝ] X) (d : ι → ℝ) (u v : X)
-    (hbasis : ∀ i, T (b i) = d i • b i)
-    (hcoeff : ∀ i, (b.repr v) i * d i = (b.repr u) i) :
-    T v = u := by
-  have hmap : HasSum (fun i => (b.repr v) i • T (b i)) (T v) := by
-    simpa only [map_smul] using (b.hasSum_repr v).mapL T
-  have hsummand : (fun i => (b.repr v) i • T (b i)) =
-      fun i => (b.repr u) i • b i := by
-    funext i
-    rw [hbasis i, smul_smul, hcoeff i]
-  rw [hsummand] at hmap
-  exact HasSum.unique hmap (b.hasSum_repr u)
 
 theorem resolventDirichletL2_pow_apply_dirichletLaplacianHilbertBasis
     (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
@@ -118,14 +94,14 @@ theorem exists_resolventDirichletL2_pow_preimage_of_weighted_coeff_summable
     have hv_repr : b.repr v = ⟨c, hc_mem⟩ :=
       LinearIsometryEquiv.apply_symm_apply _ _
     exact congrArg (fun w => w i) hv_repr
-  refine ⟨v, map_eq_of_hilbertBasis_diagonal b
+  refine ⟨v, HeatEquation.map_eq_of_hilbertBasis_diagonal b
     (((resolventDirichletL2 g) ^ k)) (fun i => i.1.1 ^ k) u v
     (resolventDirichletL2_pow_apply_dirichletLaplacianHilbertBasis g k) ?_⟩
   intro i
   calc
     (b.repr v) i * i.1.1 ^ k = c i * i.1.1 ^ k :=
       congrArg (fun z => z * i.1.1 ^ k) (hv_coeff i)
-    _ = (b.repr u) i := one_add_pow_mul_resolvent_pow_cancel i.1.1
+    _ = (b.repr u) i := HeatEquation.one_add_pow_mul_resolvent_pow_cancel i.1.1
       (dirichletLaplacianEigenvalue i) ((b.repr u) i) k (by
         rw [one_add_dirichletLaplacianEigenvalue_eq_inv,
           mul_inv_cancel₀ (ne_of_gt (resolvent_eigenvalue_pos g i.1.property))])

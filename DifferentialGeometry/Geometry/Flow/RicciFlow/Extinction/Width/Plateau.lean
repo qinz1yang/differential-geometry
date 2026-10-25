@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionTraceLift
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 
 noncomputable section
 
@@ -54,7 +57,7 @@ def SmoothDisk.IsConformal (u : SmoothDisk (I := I) (Q := Q))
     g.inner (u.map z) (u.differential z 1) (u.differential z 1) =
       g.inner (u.map z) (u.differential z Complex.I) (u.differential z Complex.I)
 
-private theorem sqrt_inner_smul (g : SmoothRiemannianMetric I Q) (p : Q)
+theorem sqrt_inner_smul (g : SmoothRiemannianMetric I Q) (p : Q)
     (v : TangentSpace I p) (c : ℝ) (hc : 0 ≤ c) :
     Real.sqrt (g.inner p (c • v) (c • v)) = c * Real.sqrt (g.inner p v v) := by
   have hEq : g.inner p (c • v) (c • v) = c ^ 2 * g.inner p v v := by
@@ -62,7 +65,7 @@ private theorem sqrt_inner_smul (g : SmoothRiemannianMetric I Q) (p : Q)
     ring
   rw [hEq, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc]
 
-private theorem disk_within_speed_bound (g : SmoothRiemannianMetric I Q)
+theorem disk_within_speed_bound (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) :
     ∃ V : ℝ, 0 ≤ V ∧ ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ v : ℂ,
       Real.sqrt (g.inner (diskExtension u.map z)
@@ -124,7 +127,7 @@ private theorem disk_within_speed_bound (g : SmoothRiemannianMetric I Q)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem riemannianEDistOf_le_within_speed_bound
+theorem riemannianEDistOf_le_within_speed_bound
     (g : SmoothRiemannianMetric I Q) (gamma : ℝ → Q)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma (Icc (0 : ℝ) 1))
     (V : ℝ)
@@ -187,7 +190,7 @@ private theorem smooth_disk_segment_mfderiv
     (congrArg (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
       (Metric.closedBall (0 : ℂ) 1) (line t)) hline1)
 
-private theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
+theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) :
     ∃ V : ℝ, 0 ≤ V ∧ ∀ z w : Disk,
       riemannianEDistOf g (u.map z) (u.map w) ≤ ENNReal.ofReal V * edist z w := by
@@ -308,34 +311,6 @@ private theorem rectangle_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) annulusRect
     Complex.equivRealProdCLM.uniqueDiffOn_preimage_iff.mpr hprod
   exact fun z hz => (hrect z hz).uniqueMDiffWithinAt
 
-private theorem periodic_lift_continuous {f : ℝ → ℝ}
-    (hf : Function.Periodic f 1) (hc : Continuous f) : Continuous hf.lift := by
-  apply isQuotientMap_quotient_mk'.continuous_iff.mpr
-  change Continuous (fun x : ℝ => hf.lift (x : Surgery.Topology.Circle))
-  simpa only [Function.Periodic.lift_coe] using! hc
-
-private theorem periodic_smooth_lift_lipschitz {f : ℝ → ℝ}
-    (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f 1) :
-    ∃ L : ℝ≥0, LipschitzWith L hp.lift := by
-  have hderiv := hf.continuous_deriv (by simp)
-  obtain ⟨C, hC⟩ := (isCompact_Icc : IsCompact (Icc (-1 : ℝ) 2)).exists_bound_of_continuousOn
-    hderiv.continuousOn
-  refine ⟨NNReal.mk (max 0 C) (le_max_left _ _), ?_⟩
-  apply LipschitzWith.of_dist_le_mul
-  intro x y
-  obtain ⟨a, d, ha0, ha1, hd0, hd1, hay, hadx, hdist⟩ :=
-    DifferentialGeometry.Topology.exists_short_circle_lifts x y
-  have ha : a ∈ Icc (-1 : ℝ) 2 := by constructor <;> linarith
-  have had : a + d ∈ Icc (-1 : ℝ) 2 := by constructor <;> linarith
-  have hconv : Convex ℝ (Icc (-1 : ℝ) 2) := convex_Icc _ _
-  have hb := Convex.norm_image_sub_le_of_norm_deriv_le
-    (fun x _ => hf.differentiable (by simp) x)
-    (fun x hx => (hC x hx).trans (le_max_right 0 C)) hconv ha had
-  have hx : hp.lift x = f (a + d) := by rw [← hadx]; rfl
-  have hy : hp.lift y = f a := by rw [← hay]; rfl
-  rw [hx, hy, hdist, dist_eq_norm]
-  simpa only [NNReal.coe_mk, add_sub_cancel_left, Real.norm_eq_abs] using hb
-
 private theorem displacement_periodic (sigma : SmoothWeaklyMonotoneCircleMap) :
     Function.Periodic (fun x => sigma.lift x - x) 1 := by
   intro x
@@ -351,12 +326,12 @@ private theorem displacement_coe (sigma : SmoothWeaklyMonotoneCircleMap) (x : �
 
 private theorem displacement_continuous (sigma : SmoothWeaklyMonotoneCircleMap) :
     Continuous (displacement sigma) :=
-  periodic_lift_continuous (displacement_periodic sigma)
+  Geometry.periodic_lift_continuous (displacement_periodic sigma)
     (sigma.smooth_lift.continuous.sub continuous_id)
 
 private theorem displacement_lipschitz (sigma : SmoothWeaklyMonotoneCircleMap) :
     ∃ L : ℝ≥0, LipschitzWith L (displacement sigma) :=
-  periodic_smooth_lift_lipschitz (sigma.smooth_lift.sub contDiff_id) (displacement_periodic sigma)
+  Geometry.periodic_smooth_lift_lipschitz (sigma.smooth_lift.sub contDiff_id) (displacement_periodic sigma)
 
 private def interpolationCircle (sigma : SmoothWeaklyMonotoneCircleMap) (z : Annulus) :
     Surgery.Topology.Circle := z.2 + (((1 - (z.1 : ℝ)) * displacement sigma z.2 : ℝ) :
@@ -787,11 +762,6 @@ private theorem inner_neg_neg (g : SmoothRiemannianMetric I Q) (p : Q)
     (a b : TangentSpace I p) : g.inner p (-a) (-b) = g.inner p a b := by
   simp
 
-omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ in
-private theorem inner_neg_right (g : SmoothRiemannianMetric I Q) (p : Q)
-    (a b : TangentSpace I p) : g.inner p a (-b) = -g.inner p a b := by
-  simp
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] t2Q compactQ [IsManifold I ∞ Q] in
 private theorem eq_mp_neg {A : Type*} [AddGroup A] (h : A = A) (x : A) :
     h.mp (-x) = -(h.mp x) := by
@@ -835,10 +805,10 @@ private theorem SmoothDisk.isConformalAt_diskReflection (u : SmoothDisk (I := I)
   rw [SmoothDisk.diskReflection_map, hd1, hdI]
   constructor
   · intro h
-    exact ⟨by simpa only [inner_neg_right, neg_eq_zero] using h.1,
+    exact ⟨by simpa only [Analysis.Sobolev.IntrinsicLp.g_inner_neg_right, neg_eq_zero] using h.1,
       by simpa only [inner_neg_neg] using h.2⟩
   · intro h
-    exact ⟨by simpa only [inner_neg_right, neg_eq_zero] using h.1,
+    exact ⟨by simpa only [Analysis.Sobolev.IntrinsicLp.g_inner_neg_right, neg_eq_zero] using h.1,
       by simpa only [inner_neg_neg] using h.2⟩
 
 omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ in
@@ -1044,7 +1014,7 @@ section MonotoneTraceLift
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space Q] [CompactSpace Q]
   [IsManifold I ∞ Q] in
-private theorem periodic_circle_coe {ψ : ℝ → ℝ} (hinc : ∀ t, ψ (t + 1) = ψ t + 1) :
+theorem periodic_circle_coe {ψ : ℝ → ℝ} (hinc : ∀ t, ψ (t + 1) = ψ t + 1) :
     Function.Periodic (fun t : ℝ => (ψ t : Surgery.Topology.Circle)) 1 := by
   intro t
   change ((ψ (t + 1) : ℝ) : Surgery.Topology.Circle) = ((ψ t : ℝ) : Surgery.Topology.Circle)
@@ -1069,7 +1039,7 @@ private def smoothWeaklyMonotoneCircleMapOfLift (ψ : ℝ → ℝ) (hψ : ContDi
   lift_eq := fun t => Function.Periodic.lift_coe (periodic_circle_coe hinc) t
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-private theorem contMDiff_diskBoundary_coe :
+theorem contMDiff_diskBoundary_coe :
     ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
       (fun t : ℝ => (diskBoundary (t : Surgery.Topology.Circle) : ℂ)) := by
   let _ := (Complex.finrank_real_complex_fact : Fact (Module.finrank ℝ ℂ = 1 + 1))
@@ -1089,15 +1059,6 @@ private theorem contMDiff_trace (u : SmoothDisk (I := I) (Q := Q)) :
   have h := (u.contMDiffOn_extension).comp_contMDiff contMDiff_diskBoundary_coe
     (fun t => (diskBoundary (t : Surgery.Topology.Circle)).property)
   exact h.congr fun t => (diskExtension_coe u.map (diskBoundary (t : Surgery.Topology.Circle))).symm
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space Q] [CompactSpace Q]
-  [IsManifold I ∞ Q] in
-private theorem injective_of_apply_one_ne_zero {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
-    (L : ℝ →L[ℝ] W) (h : L 1 ≠ 0) : Function.Injective L := by
-  intro a b hab
-  have hz : (a - b) • L 1 = 0 := by
-    rw [← map_smul, smul_eq_mul, mul_one, map_sub, hab, sub_self]
-  exact sub_eq_zero.mp ((smul_eq_zero.mp hz).resolve_right h)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space Q] [CompactSpace Q]
   [IsManifold I ∞ Q] in
@@ -1126,7 +1087,7 @@ private theorem contDiff_signed_trace_lift (γ : RegularLoop I Q)
   refine Geometry.contDiffAt_parameterLift_of_manifoldImmersion
     (I := I) (E := ℝ) (G := ℝ) (M := Q)
     (f := loopLift γ.toContinuousLoop) (ψ := φ) (x := x) hγ ?_ hφ.continuousAt ?_
-  · exact injective_of_apply_one_ne_zero _ (himm (φ x))
+  · exact Geometry.realContinuousLinearMap_injective_of_one_ne_zero _ (himm (φ x))
   · have htr : ContMDiffAt 𝓘(ℝ, ℝ) I ∞
         (fun t : ℝ => u.map (diskBoundary (t : Surgery.Topology.Circle))) x :=
       (contMDiff_trace u).contMDiffAt

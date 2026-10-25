@@ -115,6 +115,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillPorts
 
 set_option autoImplicit false
 
@@ -151,19 +152,6 @@ private theorem fibreClosedCut_boundary :
     exact (Fin.cast G.externalCount_eq_zero j).elim0
   rw [G.cut_boundary_exhausted, he, union_empty]
 
-private theorem fibreRadialCollar_zero {C K : CompactCarrier.{u}}
-    (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
-      (PlaneLift.{u} × Circle) C.Carrier ∞)
-    (ι : K.Carrier → C.Carrier)
-    (Γ : PartialDiffeomorph halfCollarModel K.model
-      (Torus × EuclideanHalfSpace 1) K.Carrier ∞)
-    (hΓrad : ∀ p, p ∈ halfCollarSource →
-      ι (Γ p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
-    (t : Torus) : ι (Γ (t, halfZero)) = φ (ULift.up (t.1 : ℂ), t.2) := by
-  have he := hΓrad (t, halfZero) (zero_mem_halfCollarSource t)
-  change ι (Γ (t, halfZero)) = φ (ULift.up ((1 + 0 / 2) • (t.1 : ℂ)), t.2) at he
-  simpa using he
-
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
   (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
 variable (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
@@ -195,14 +183,14 @@ theorem fibreRetainedBoundary_exhausted
       apply mem_iUnion.mpr
       exact ⟨j, hj⟩
     · right
-      exact ⟨t, hι.injective ((fibreRadialCollar_zero φ ι Γ hΓrad t).trans ht)⟩
+      exact ⟨t, hι.injective ((radialCollar_zero φ ι Γ hΓrad t).trans ht)⟩
   · intro hx
     have hi : ι x ∈ ι '' K.model.boundary K.Carrier := by
       rw [hb, G.fibreClosedCut_boundary]
       rcases hx with hx | ⟨t, rfl⟩
       · obtain ⟨j, hj⟩ := mem_iUnion.mp hx
         exact Or.inl (mem_iUnion.mpr ⟨j, hj⟩)
-      · exact Or.inr ⟨t, (fibreRadialCollar_zero φ ι Γ hΓrad t).symm⟩
+      · exact Or.inr ⟨t, (radialCollar_zero φ ι Γ hΓrad t).symm⟩
     obtain ⟨y, hy, he⟩ := hi
     exact hι.injective he ▸ hy
 
@@ -217,7 +205,7 @@ theorem fibreRetainedBoundary_disjoint :
     change ι (Γ (t, halfZero)) ∈ G.cutCarrier.model.boundary G.cutCarrier.Carrier
     rw [G.fibreClosedCut_boundary]
     exact mem_iUnion.mpr ⟨j, hj⟩
-  rw [fibreRadialCollar_zero φ ι Γ hΓrad t] at hb
+  rw [radialCollar_zero φ ι Γ hΓrad t] at hb
   have hs : (ULift.up (t.1 : ℂ), t.2) ∈ φ.source := h3 (by simp [Circle.norm_coe])
   exact (G.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp
     (hI (φ.map_source hs)) hb
@@ -230,7 +218,7 @@ theorem fibreRetainedBoundary_owned (i : Fin G.components.count)
     range (fun t : Torus => Γ (t, halfZero)) ⊆ D.piece (Fin.cast hc.symm i) := by
   rintro x ⟨t, rfl⟩
   apply (hm i _).mpr
-  rw [fibreRadialCollar_zero φ ι Γ hΓrad t]
+  rw [radialCollar_zero φ ι Γ hΓrad t]
   exact hUi (φ.map_source (h3 (by simp [Circle.norm_coe])))
 
 include h3 hΓrad in
@@ -268,7 +256,7 @@ theorem fibreAmbientRadialBoundary_exhausted (L : CompactCarrier.{u})
     L.model.boundary L.Carrier = range (fun t : Torus => ΓL (t, halfZero)) := by
   have hz (t : Torus) : η (ΓL (t, halfZero)) =
       G.transportRegularFibreTube φ h3 hI (ULift.up (t.1 : ℂ), t.2) :=
-    fibreRadialCollar_zero (G.transportRegularFibreTube φ h3 hI) η ΓL hΓLrad t
+    radialCollar_zero (G.transportRegularFibreTube φ h3 hI) η ΓL hΓLrad t
   rw [fibreClosedAmbient_boundary, empty_union] at hbL
   ext x
   constructor

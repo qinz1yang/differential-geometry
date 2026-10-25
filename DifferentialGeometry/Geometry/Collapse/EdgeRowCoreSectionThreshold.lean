@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSection
 import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -219,7 +220,7 @@ theorem edgeSourceSlab_core_section_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ�
   obtain ⟨hftest, hC⟩ := exists_counterexample_family hn52
   clear hn52
   have hmetric : ∀ n a b, riemannianEDistOf (g n) a b = ENNReal.ofReal (dist a b) :=
-    fun n => riemannianEDistOf_eq_ofReal_dist (g n) (hEnorm n)
+    fun n => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment (g n) (hEnorm n)
   have hball : ∀ n R, riemannianBallOf (g n) (p n) R = ball (p n) R :=
     fun n R => DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm
       (g n) (hEnorm n) (p n) R

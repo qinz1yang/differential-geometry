@@ -72,7 +72,7 @@ private theorem exists_circle_embedding_regular_level_fin_two
     · exact hdf.clm_apply contDiffOn_const
   have hVO : ContMDiff 𝓘(ℝ, Fin 2 → ℝ) (𝓘(ℝ, Fin 2 → ℝ)).tangent ∞
       (fun x : O => (⟨x, V x.val⟩ : TangentBundle 𝓘(ℝ, Fin 2 → ℝ) O)) :=
-    DifferentialGeometry.VectorField.contMDiff_tangentSection_restrict_opens O
+    DifferentialGeometry.VectorField.contMDiff_restrict O
       (contMDiffOn_vectorSpace_iff_contDiffOn.mpr hV)
   let _ := DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace
     𝓘(ℝ, Fin 2 → ℝ) hg hgr

@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.Function.L2Space
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+import DifferentialGeometry.Analysis.Integration.LpNorm
 
 noncomputable section
 
@@ -7,18 +8,6 @@ open MeasureTheory Set
 open scoped ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
-
-private theorem integral_sq_eq_eLpNorm_sq {X : Type*} [MeasurableSpace X]
-    {μ : Measure X} {f : X → ℝ} (hf : MemLp f 2 μ) :
-    (∫ x, f x ^ 2 ∂μ) = (eLpNorm f 2 μ).toReal ^ 2 := by
-  calc
-    (∫ x, f x ^ 2 ∂μ) = ∫ x, inner ℝ (hf.toLp f x) (hf.toLp f x) ∂μ := by
-      apply integral_congr_ae
-      filter_upwards [hf.coeFn_toLp] with x hx
-      simp [hx]
-    _ = inner ℝ (hf.toLp f) (hf.toLp f) := rfl
-    _ = ‖hf.toLp f‖ ^ 2 := real_inner_self_eq_norm_sq _
-    _ = (eLpNorm f 2 μ).toReal ^ 2 := by rw [Lp.norm_toLp]
 
 theorem integral_smooth_h1_energy_le_wkpNorm_sq
     {d : ℕ} {Ω K : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
@@ -52,8 +41,8 @@ theorem integral_smooth_h1_energy_le_wkpNorm_sq
       add_nonneg (sq_nonneg (f x)) (Finset.sum_nonneg fun i _ => sq_nonneg (D i x))) hI
   refine hmono.trans ?_
   rw [integral_add hf1.1.integrable_sq (integrable_finsetSum _ fun i _ => (hD i).integrable_sq),
-    integral_finsetSum _ fun i _ => (hD i).integrable_sq, integral_sq_eq_eLpNorm_sq hf1.1]
-  simp only [integral_sq_eq_eLpNorm_sq (hD _)]
+    integral_finsetSum _ fun i _ => (hD i).integrable_sq, Integration.integral_sq_eq_l2 hf1.1]
+  simp only [Integration.integral_sq_eq_l2 (hD _)]
   rw [hW]
   have hs := Finset.sum_sq_le_sq_sum_of_nonneg
     (s := Finset.univ) (fun i _ => ENNReal.toReal_nonneg

@@ -5,7 +5,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Normed.Tensor
 
-private theorem sqrt_le_of_le_mul_sqrt {a B : ℝ} (ha : 0 ≤ a) (hB : 0 ≤ B)
+theorem sqrt_le_of_le_mul_sqrt {a B : ℝ} (ha : 0 ≤ a) (hB : 0 ≤ B)
     (h : a ≤ B * Real.sqrt a) : Real.sqrt a ≤ B := by
   rcases (Real.sqrt_nonneg a).eq_or_lt with h0 | h0
   · rw [← h0]

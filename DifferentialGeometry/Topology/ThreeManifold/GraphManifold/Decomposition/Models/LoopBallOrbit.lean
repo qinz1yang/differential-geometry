@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallLatitude
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallRimInverse
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcOrbit
 
 set_option autoImplicit false
 noncomputable section
@@ -21,9 +22,6 @@ private theorem ballOrbit_model_bound {x : EuclideanSpace ℝ (Fin 3)}
     (by norm_num : (1 / 16 : ℝ) ≤ 1 / 8) (by norm_num : 0 < (1 : ℕ)) 0 hx
   have hn := norm_nonneg (ballMap (1 / 16) 0 x).1
   nlinarith [hm.1]
-
-private theorem ballOrbit_plane (θ : Circle) : modelPlaneComplex (planeOfCircle θ) = θ := by
-  rw [modelPlaneComplex, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
 
 def loopBallRotation (x : EuclideanSpace ℝ (Fin 3)) (θ : Circle) :
     EuclideanSpace ℝ (Fin 3) := loopBallCoordinates.symm
@@ -78,7 +76,7 @@ theorem loopBallRotation_first {x : EuclideanSpace ℝ (Fin 3)}
   have hθ : ‖planeOfCircle θ‖ = 1 := by simp [planeOfCircle]
   simp only [norm_smul, hθ, mul_one,
     Real.norm_of_nonneg (norm_nonneg _)]
-  rw [modelFirst, map_smul, map_smul, ballOrbit_plane, smul_smul, smul_smul]
+  rw [modelFirst, map_smul, map_smul, arcPlaneComplex, smul_smul, smul_smul]
   rfl
 
 theorem loopBallRotation_second {x : EuclideanSpace ℝ (Fin 3)}

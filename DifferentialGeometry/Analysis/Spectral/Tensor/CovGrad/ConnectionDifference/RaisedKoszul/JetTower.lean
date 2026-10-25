@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifferenc
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricRaiseCovariantDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Parseval
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeFibreExtraction
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply coframeS_zero_eq_unitZeroSec
   exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
@@ -109,41 +110,6 @@ lemma ten_R_sq_le_raisedKoszulComponentBound {R : ℝ} (hR : 0 ≤ R) {δ : ℝ}
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_eq_sum_componentSq_of_horth
-    (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (S : TensorRSSpace r s I x)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (hn : n = Module.finrank ℝ E)
-    (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ r s x S =
-      ∑ K : Fin r → Fin n, ∑ J : Fin s → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g₀ x r s S n e K J) ^ 2 := by
-  classical
-  have : Nonempty (Fin n) := by
-    rw [hn]
-    exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  have he_li : LinearIndependent ℝ e := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g₀.inner x (e k) (∑ j ∈ fs, c j • e j) = 0 := by rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g₀.inner x (e k) (c j • e j) =
-        c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [map_smul, horth k j, smul_eq_mul]
-    rw [Finset.sum_congr rfl h_pull] at h_zero
-    rw [Finset.sum_eq_single k (fun j _ hj => by rw [ite_eq_right (Ne.symm hj), mul_zero])
-      (fun hk => absurd hk_mem hk)] at h_zero
-    rwa [ite_eq_left rfl, mul_one] at h_zero
-  have hrank : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
-  have hcard : Fintype.card (Fin n) = Module.finrank ℝ (TangentSpace I x) := by
-    rw [Fintype.card_fin, hrank]; exact hn
-  set bse := basisOfLinearIndependentOfCardEqFinrank he_li hcard with hbse_def
-  have hbse : ∀ i : Fin n, bse i = e i := by
-    intro i; rw [hbse_def, coe_basisOfLinearIndependentOfCardEqFinrank]
-  exact DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ r s x S e bse hn hbse
-    horth
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
 private lemma fiberNormSqComponent_sq_le_riemannianFiberNormSq
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (S : TensorRSSpace r s I x)
     {n : ℕ} (e : Fin n → TangentSpace I x) (hn : n = Module.finrank ℝ E)
@@ -152,7 +118,7 @@ private lemma fiberNormSqComponent_sq_le_riemannianFiberNormSq
     (fiberNormSqComponent (I := I) (M := M) g₀ x r s S n e K J) ^ 2 ≤
       riemannianFiberNormSq (I := I) (M := M) g₀ r s x S := by
   classical
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_horth (I := I) (M := M) g₀ r s x S e hn horth]
+  rw [Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame (I := I) (M := M) g₀ r s x S e hn horth]
   calc (fiberNormSqComponent (I := I) (M := M) g₀ x r s S n e K J) ^ 2
       ≤ ∑ J' : Fin s → Fin n,
           (fiberNormSqComponent (I := I) (M := M) g₀ x r s S n e K J') ^ 2 :=
@@ -178,25 +144,9 @@ private lemma interior_product_toModel_eval (s : ℕ) (x : M) (v : TangentSpace 
   rw [h1]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma coframeS_one_eq_g0FlatCLM' (g₀ : SmoothRiemannianMetric I M) (x : M)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin 1 → Fin n) :
-    coframeS (I := I) (M := M) g₀ x 1 e K = g0FlatCLM (I := I) g₀ x (e (K 0)) := by
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply, cotangentToDual_apply,
-    cotangentToDual_apply]
-  rw [show coframeS (I := I) (M := M) g₀ x 1 e K (fun _ : Fin 1 => w) =
-      ∏ k : Fin 1, g₀.inner x (e (K k)) w from coframeS_apply (I := I) (M := M) g₀ x 1 e K _]
-  rw [Fin.prod_univ_one]
-  rw [g0FlatCLM_apply, dualToCotangent_apply]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma fiberNormSqComponent_zero_toModel
+lemma fiberNormSqComponent_zero_toModel
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (x : M) (S : SmoothCcTensor g₀ 0 s)
     {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin 0 → Fin n) (L : Fin s → Fin n) :
     fiberNormSqComponent (I := I) (M := M) g₀ x 0 s (S.toSection x) n e K L =
@@ -216,7 +166,7 @@ private lemma fiberNormSqComponent_zero_toModel
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma fiberNormSqComponent_cometricRaiseSlot0Field_eq
+lemma fiberNormSqComponent_cometricRaiseSlot0Field_eq
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (x : M) (S : SmoothCcTensor g₀ 0 (s + 2))
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (K : Fin 1 → Fin n) (J : Fin (s + 1) → Fin n) :
@@ -239,7 +189,7 @@ private lemma fiberNormSqComponent_cometricRaiseSlot0Field_eq
             (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection x)
           (coframeS (I := I) (M := M) g₀ x 1 e K)
           (fun k => e (J k)) from rfl]
-    rw [coframeS_one_eq_g0FlatCLM' (I := I) (M := M) g₀ x e K]
+    rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
     rw [cometricRaiseSlot0Field_toSection]
     rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ s x D (g0FlatCLM (I := I) g₀ x (e (K 0)))]
     rw [inverseMetricSharpFib_g0FlatCLM (I := I) g₀ x (e (K 0))]
@@ -416,23 +366,7 @@ lemma raisedKoszul_eq_cometricRaiseSlot0Field_koszulCovecCc
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_heq_congr_rk (g₀ : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
-    (h : a = b) {Y : SmoothCcTensor g₀ r a} {Z : SmoothCcTensor g₀ r b} (hYZ : HEq Y Z) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ r a x (Y.toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ r b x (Z.toSection x) := by
-  subst h; rw [eq_of_heq hYZ]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem covGrad_heq_congr_rk (g₀ : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
-    (h : a = b) {Y : SmoothCcTensor g₀ r a} {Z : SmoothCcTensor g₀ r b} (hYZ : HEq Y Z) :
-    HEq (covGrad (I := I) (M := M) g₀ r a Y) (covGrad (I := I) (M := M) g₀ r b Z) := by
-  subst h; rw [eq_of_heq hYZ]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_castRankCc_rk (g₀ : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
+theorem riemannianFiberNormSq_castRankCc_rk (g₀ : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
     (h : a = b) (Y : SmoothCcTensor g₀ r a) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ r b x ((castRankCc g₀ r h Y).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ r a x (Y.toSection x) := by
@@ -441,7 +375,7 @@ private theorem riemannianFiberNormSq_castRankCc_rk (g₀ : SmoothRiemannianMetr
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem covGrad_castRankCc_eq (g₀ : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
+theorem covGrad_castRankCc_eq (g₀ : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
     (h : a = b) (Y : SmoothCcTensor g₀ r a) :
     covGrad (I := I) (M := M) g₀ r b (castRankCc g₀ r h Y) =
       castRankCc g₀ r (congrArg (· + 1) h) (covGrad (I := I) (M := M) g₀ r a Y) := by
@@ -449,7 +383,7 @@ private theorem covGrad_castRankCc_eq (g₀ : SmoothRiemannianMetric I M) (r : �
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem domDomCongrSection_refl_rk (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
+theorem domDomCongrSection_refl_rk (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g₀ 0 s) :
     domDomCongrSection (I := I) g₀ (Equiv.refl (Fin s)) S = S := by
   apply smoothCcTensor_ext_of_unitModel
@@ -461,7 +395,7 @@ private theorem domDomCongrSection_refl_rk (g₀ : SmoothRiemannianMetric I M) (
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem domDomCongrSection_comp_rk (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
+theorem domDomCongrSection_comp_rk (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (σ τ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g₀ 0 s) :
     domDomCongrSection (I := I) g₀ σ (domDomCongrSection (I := I) g₀ τ S) =
       domDomCongrSection (I := I) g₀ (τ.trans σ) S := by
@@ -475,7 +409,7 @@ private theorem domDomCongrSection_comp_rk (g₀ : SmoothRiemannianMetric I M) (
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem covGrad_domDomCongrSection_eq (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
+theorem covGrad_domDomCongrSection_eq (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g₀ 0 s) :
     ∃ σ' : Equiv.Perm (Fin (s + 1)),
       covGrad (I := I) (M := M) g₀ 0 s (domDomCongrSection (I := I) g₀ σ S) =
@@ -523,7 +457,7 @@ private lemma iteratedCovGrad_cometricRaise_koszul_heq (g₀ : SmoothRiemannianM
           (iteratedCovGrad (I := I) g₀ 0 3 i W))
       refine ⟨σ'.trans (Equiv.swap (0 : Fin ((1 + i) + 2 + 1)) 1), ?_⟩
       rw [iteratedCovGrad_succ]
-      refine HEq.trans (covGrad_heq_congr_rk (I := I) (M := M) g₀ 1
+      refine HEq.trans (covGrad_heq_congr_db (I := I) (M := M) g₀ 1
         (by omega : 2 + i = (1 + i) + 1) hσ) ?_
       apply heq_of_eq
       rw [covGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ (1 + i)]
@@ -545,7 +479,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_koszul_eq
         ((iteratedCovGrad (I := I) g₀ 0 3 i (koszulCovecCc (I := I) g₀ T)).toSection x) := by
   obtain ⟨σ, hσ⟩ :=
     iteratedCovGrad_cometricRaise_koszul_heq (I := I) (M := M) g₀ (koszulCovecCc (I := I) g₀ T) i
-  rw [riemannianFiberNormSq_heq_congr_rk (I := I) (M := M) g₀ 1 (by omega : 2 + i = (1 + i) + 1) hσ x]
+  rw [riemannianFiberNormSq_toSection_heq_congr (I := I) (M := M) g₀ 1 (by omega : 2 + i = (1 + i) + 1) hσ x]
   rw [riemannianFiberNormSq_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ (1 + i) x]
   rw [riemannianFiberNormSq_domDomCongrSection_eq]
   rw [riemannianFiberNormSq_castRankCc_rk]

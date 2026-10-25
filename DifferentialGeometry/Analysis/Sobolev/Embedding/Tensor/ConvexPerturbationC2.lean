@@ -24,17 +24,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
-private theorem iteratedCovGrad_smul_local (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
-
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -47,8 +36,8 @@ private theorem iteratedCovGrad_convexPerturbation_norm_le
     ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤ 2 * R := by
   rw [Set.mem_Icc] at hs
   obtain ⟨hs0, hs1⟩ := hs
-  rw [convexPerturbation, iteratedCovGrad_add, iteratedCovGrad_smul_local,
-    iteratedCovGrad_smul_local]
+  rw [convexPerturbation, iteratedCovGrad_add, iteratedCovGrad_smul,
+    iteratedCovGrad_smul]
   have habs_s : |s| ≤ 1 := by rw [abs_of_nonneg hs0]; exact hs1
   have habs_1s : |1 - s| ≤ 1 := by
     rw [abs_of_nonneg (by linarith)]; linarith

@@ -32,7 +32,7 @@ private def localMetricCoeff
   g.inner y (e.localFrame b i y) (e.localFrame b j y)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem localFrame_contMDiffAt
+theorem localFrame_contMDiffAt
     {ι : Type*}
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
     [MemTrivializationAtlas e] (b : Module.Basis ι Real E)
@@ -196,7 +196,7 @@ private theorem gramFlat_apply {ι : Type*} [Fintype ι]
   simp [gramFlat, basisBilin_apply, mul_assoc]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem localFrame_sum_coord_smul
+theorem localFrame_sum_coord_smul
     {ι : Type*} [Fintype ι]
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
     [MemTrivializationAtlas e] (b : Module.Basis ι Real E)
@@ -514,7 +514,6 @@ private theorem lc_christoffel_eq_koszul_sum {ι : Type*} [Fintype ι]
           apply Finset.sum_congr rfl
           intro l _
           ring
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_christoffel_contMDiffOn {ι : Type*} [Finite ι]

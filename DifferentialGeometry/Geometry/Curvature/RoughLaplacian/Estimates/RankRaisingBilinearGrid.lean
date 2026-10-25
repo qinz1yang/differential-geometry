@@ -34,7 +34,7 @@ section RankCastRS
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem covGrad_heq_congr_dbRS (g : SmoothRiemannianMetric I M) (c : ℕ) {a b : ℕ}
+theorem covGrad_heq_congr_dbRS (g : SmoothRiemannianMetric I M) (c : ℕ) {a b : ℕ}
     (h : a = b) {Y : SmoothCcTensor g c a} {Z : SmoothCcTensor g c b} (hYZ : HEq Y Z) :
     HEq (covGrad g c a Y) (covGrad g c b Z) := by
   subst h; rw [eq_of_heq hYZ]
@@ -42,7 +42,7 @@ private theorem covGrad_heq_congr_dbRS (g : SmoothRiemannianMetric I M) (c : ℕ
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_covGrad_comm_heq_dbRS (g : SmoothRiemannianMetric I M) (c s m : ℕ)
+theorem iteratedCovGrad_covGrad_comm_heq_dbRS (g : SmoothRiemannianMetric I M) (c s m : ℕ)
     (X : SmoothCcTensor g c s) :
     HEq (iteratedCovGrad g c (s + 1) m (covGrad g c s X))
       (iteratedCovGrad g c s (m + 1) X) := by
@@ -55,7 +55,7 @@ private theorem iteratedCovGrad_covGrad_comm_heq_dbRS (g : SmoothRiemannianMetri
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [CompleteSpace E] in
-private theorem riemannianFiberNormSq_toSection_heq_congr_dbRS (g : SmoothRiemannianMetric I M)
+theorem riemannianFiberNormSq_toSection_heq_congr_dbRS (g : SmoothRiemannianMetric I M)
     (c : ℕ) {a b : ℕ} (h : a = b) {Y : SmoothCcTensor g c a} {Z : SmoothCcTensor g c b}
     (hYZ : HEq Y Z) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g c a x (Y.toSection x) =
@@ -65,7 +65,7 @@ private theorem riemannianFiberNormSq_toSection_heq_congr_dbRS (g : SmoothRieman
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS (g : SmoothRiemannianMetric I M)
+theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS (g : SmoothRiemannianMetric I M)
     (c s m : ℕ) (W : SmoothCcTensor g c s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g c ((s + 1) + m) x
         ((iteratedCovGrad g c (s + 1) m (covGrad g c s W)).toSection x) =
@@ -73,11 +73,6 @@ private theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS (g : Smo
         ((iteratedCovGrad g c s (m + 1) W).toSection x) :=
   riemannianFiberNormSq_toSection_heq_congr_dbRS g c (by omega : (s + 1) + m = s + (m + 1))
     (iteratedCovGrad_covGrad_comm_heq_dbRS g c s m W) x
-
-private lemma sum_range_shift_le_dbRS (n : ℕ) (f : ℕ → ℝ) (hf : ∀ i, 0 ≤ f i) :
-    ∑ i ∈ Finset.range n, f (i + 1) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
-  rw [Finset.sum_range_succ' f n]
-  exact le_add_of_nonneg_right (hf 0)
 
 end RankCastRS
 
@@ -175,7 +170,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
         (congrArg (fun n : ℕ => ∑ q ∈ Finset.range n, f q)
           (by omega : (p + 1) + j + 1 = p + (j + 1) + 1))
       have hsB_le : sB ≤ S :=
-        (sum_range_shift_le_dbRS (p + j + 1) f hf).trans_eq
+        (sum_range_shift_le_db (p + j + 1) f hf).trans_eq
           (congrArg (fun n : ℕ => ∑ q ∈ Finset.range n, f q)
             (by omega : (p + j + 1) + 1 = p + (j + 1) + 1))
       have hsA_nn : 0 ≤ sA := Finset.sum_nonneg fun q _ => hf q

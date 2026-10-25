@@ -62,7 +62,7 @@ private lemma tensorChartComponent_hasCompactSupport''
       (tensorChartComponent (I := I) (M := M) g r s S.toCcTensor α Idx Jdx) := by
   rw [tensorChartComponent_def]
   exact
-    chartPushedRaw_smooth_hasCompactSupport_local
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
     (I := I) (M := M)
     (tensorChartComponentPou_support_subset_chart_source
       (I := I) (M := M) g r s S.toCcTensor α Idx Jdx)

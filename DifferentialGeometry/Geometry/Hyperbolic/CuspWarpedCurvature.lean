@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeo
 import DifferentialGeometry.Geometry.Curvature.WarpedProduct.ExponentialRealBase
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.MetricAlgebra
 
 set_option autoImplicit false
 
@@ -69,11 +70,6 @@ private theorem mfderiv_positiveHeightDiffeomorph (p : CuspHalfSpace)
   rw [hcomp, hc.mfderiv, mfderiv_snd, mfderiv_fst]
   rfl
 
-private theorem exp_neg_half_sq (r : ℝ) : Real.exp (-r / 2) ^ 2 = Real.exp (-r) := by
-  rw [pow_two, ← Real.exp_add]
-  congr 1
-  ring
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem cusp_curvature_positiveHeight (H : HyperbolicCusp)
     (p : CuspHalfSpace) (hp : 0 < p.2.val 0)
@@ -89,7 +85,7 @@ private theorem cusp_curvature_positiveHeight (H : HyperbolicCusp)
   have hG (q : ℝ × Topology.Torus) (a b : TangentSpace realBaseCuspModel q) :
       G.inner q a b = a.1 * b.1 + Real.exp (-q.1) * H.torusMetric.inner q.2 a.2 b.2 := by
     rw [SmoothRiemannianMetric.warpedProduct_inner, euclideanMetric_inner,
-      exp_neg_half_sq]
+      Horospherical.exp_height_sq]
     congr 1
     exact mul_comm _ _
   let U : TopologicalSpace.Opens CuspHalfSpace :=

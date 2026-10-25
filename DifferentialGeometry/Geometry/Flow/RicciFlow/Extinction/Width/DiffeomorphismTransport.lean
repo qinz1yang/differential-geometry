@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
@@ -18,22 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [IsManifold 𝓘(ℝ, E) ∞ A] in
-theorem mfderiv_symm_apply_mfderiv_apply (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
-    (p : Q) (X : TangentSpace I p) :
-    mfderiv 𝓘(ℝ, E) I (Φ.symm : A → Q) (Φ p)
-      (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p X) = X := by
-  have h1 : MDifferentiableAt I 𝓘(ℝ, E) (Φ : Q → A) p :=
-    Φ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have h2 : MDifferentiableAt 𝓘(ℝ, E) I (Φ.symm : A → Q) (Φ p) :=
-    Φ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hid : (fun y => Φ.symm (Φ y)) = id := funext fun y => Φ.symm_apply_apply y
-  have hcomp := mfderiv_comp (I := I) (I' := 𝓘(ℝ, E)) (I'' := I)
-    (f := (Φ : Q → A)) (g := (Φ.symm : A → Q)) p h2 h1
-  simp only [Function.comp_def] at hcomp
-  rw [hid, mfderiv_id] at hcomp
-  exact (congrArg (fun (L : TangentSpace I p →L[ℝ] TangentSpace I p) => L X) hcomp).symm
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [IsManifold 𝓘(ℝ, E) ∞ A] in
 theorem mfderiv_apply_mfderiv_symm_apply (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
@@ -140,7 +125,7 @@ theorem covDerivAlong_comp_symm [I.Boundaryless] [T2Space Q] [T2Space A]
   rw [show (fun s => Φ.symm (Φ (γ s))) = γ from
     funext fun s => Φ.symm_apply_apply (γ s)] at h1
   rw [show Φ.symm (Φ (γ t)) = γ t from Φ.symm_apply_apply (γ t)] at h1
-  simpa only [Diffeomorph.mfderiv_symm_apply_mfderiv_apply] using h1
+  simpa only [Geometry.mfderiv_symm_apply_mfderiv_apply] using h1
 
 theorem Dx_postcomposeDiffeomorph [I.Boundaryless] [T2Space Q] [T2Space A]
     (c : CurveMap Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : ℝ → SmoothRiemannianMetric I Q)
@@ -167,7 +152,7 @@ theorem unitTangent_chartRep_differentiableAt
     (hc : c.SmoothOn (I := I) univ) (hi : c.ImmersedOn (I := I) univ) :
     DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t)
       (fun y => c.unitTangent g y t) x) x :=
-  Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
+  CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
     ((c.unitTangent_contMDiff g univ hc hi t (mem_univ t)).contMDiffAt.of_le
       (by decide : (2 : WithTop ℕ∞) ≤ ∞))
 
@@ -252,7 +237,7 @@ theorem SmoothDisk.inner_pullback_comp_diffeomorph [T2Space A]
         (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p v)
         (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p w) = g.inner p v w := by
   rw [Diffeomorph.pullbackMetricCross_inner]
-  simp only [Diffeomorph.mfderiv_symm_apply_mfderiv_apply]
+  simp only [Geometry.mfderiv_symm_apply_mfderiv_apply]
   rw [Φ.symm_apply_apply]
 
 theorem SmoothDisk.inner_comp_diffeomorph [T2Space A]
@@ -312,7 +297,7 @@ theorem sectionalCurvature_pullbackMetricCross_comp [I.Boundaryless] [T2Space Q]
     (Y := mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x w)
     (Z := mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x w)
     (W := mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x v)]
-  simp only [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.mfderiv_symm_apply_mfderiv_apply]
+  simp only [Diffeomorph.pullbackMetricCross_inner, Geometry.mfderiv_symm_apply_mfderiv_apply]
   rw [Φ.symm_apply_apply]
 
 theorem SmoothDisk.sectionalDensity_comp_diffeomorph [I.Boundaryless] [T2Space Q] [T2Space A]
@@ -400,7 +385,7 @@ theorem chartRepAt_velocityField_differentiableAt {γ : ℝ → Q} {t : ℝ}
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t) :
     DifferentiableAt ℝ (chartRepAt (I := I) γ
       (fun s => mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) t) t := by
-  refine Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
+  refine CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
     (I := I) (V := fun s => mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) ?_
   exact hγ.velocityLift (m := 2) (by decide)
 
@@ -715,7 +700,7 @@ theorem mfderiv_eq_zero_iff_of_diffeomorph (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A
   constructor
   · intro h
     have hc := congrArg (mfderiv 𝓘(ℝ, E) I (fun q => Φ.symm q) (Φ p)) h
-    rwa [Diffeomorph.mfderiv_symm_apply_mfderiv_apply, map_zero] at hc
+    rwa [Geometry.mfderiv_symm_apply_mfderiv_apply, map_zero] at hc
   · intro h
     rw [h, map_zero]
 

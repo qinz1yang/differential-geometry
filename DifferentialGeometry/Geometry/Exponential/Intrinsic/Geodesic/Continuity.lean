@@ -146,13 +146,13 @@ theorem intrinsicGeodesic_hasGeodesicEquationAt_to_lift
     apply hγ_cont.continuousAt.preimage_mem_nhds
     exact (chartAt H y).open_source.mem_nhds (by rw [hy_def]; exact hy_source)
   have hev_first : ∀ᶠ s in 𝓝 t, HasDerivAt w (deriv w s) s :=
-    hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt (I := I) g y
+    hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq (I := I) g y
       hγ_cont.continuousAt (by rw [hy_def]; exact hy_source) (hγ t)
   have hev_second : ∀ᶠ s in 𝓝 t,
       HasDerivAt (deriv w)
         (- chartChristoffelContraction (I := I) g y (deriv w s) (deriv w s) (w s)) s := by
     filter_upwards [hγ_source_ev] with s hs
-    exact hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity (I := I) g y
+    exact hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
       hγ_cont.continuousAt hs (hγ s)
   have hc₁_phase : ∀ᶠ s in 𝓝 t,
       HasDerivAt c₁ (chartPhaseVF (I := I) g y (c₁ s)) s ∧
@@ -664,12 +664,12 @@ private theorem geodesic_chartPhaseVF_on_open
   have hsU_nhds : U ∈ 𝓝 s := hU_open.mem_nhds hs
   have hs_source : γ s ∈ (chartAt H α).source := hγ_source s hs
   have hev_first : ∀ᶠ r in 𝓝 s, HasDerivAt w (deriv w r) r :=
-    hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt
+    hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq
       (I := I) g α hγ_cont.continuousAt hs_source (hγ s)
   have hfirst : HasDerivAt w (deriv w s) s := hev_first.self_of_nhds
   have hsecond : HasDerivAt (deriv w)
       (- chartChristoffelContraction (I := I) g α (deriv w s) (deriv w s) (w s)) s :=
-    hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity
+    hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq
       (I := I) g α hγ_cont.continuousAt hs_source (hγ s)
   refine ⟨?_, ?_⟩
   · have hpair : HasDerivAt

@@ -355,7 +355,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2 {eps C1' C2' : ℝ} {Ctim
       linarith only [hLbig, hρg0, hDd, e1, hMC1, e2]
     have e5 : 0 ≤ L n / 4 + Dd := by linarith only [hL0, hDd]
     have e4 : 0 ≤ (L n / 4 + Dd) / Real.sqrt (R n) := div_nonneg e5 hsR.le
-    have hxG := budget_add hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
+    have hxG := Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
     exact RetainedCoreHistory.windowSeed_pointAnchor hC2 (K n) hfL (haT n)
       (hsT n) (has n) (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) (y n) hRn (hgood n) h1
       h2 hv2 (pa_q_ge hCg0 hRn) hCg0 (pa_CgL hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav
@@ -439,7 +439,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2 {eps C1' C2' : ℝ} {Ctim
       (has n) (seedTrace n) (y n) hR1 (hgood n) (recordsK n) (hcanK n) hncK
       (hacc1.trans (min_le_right _ _)) hDm' h9 (hscaleK n) (hslabK n) hderFn hrX hr6 (hsmall n)
       (hclock n) (haP n) (hpin n) (hOldX n) (hdfin n) hLρ hLc hL2 hv1 hv2 hvσ hwinJ h1 h2 w z
-      hwseed2 (riemannianBallOf_mono _ _ hrrx hz) i first hf Btr v' hv' ha hLτ (hT₀n.trans e1)
+      hwseed2 (DifferentialGeometry.riemannianBallOf_mono _ _ hrrx hz) i first hf Btr v' hv' ha hLτ (hT₀n.trans e1)
       ((hT₀X n).trans ha) ((hRa n).trans (mul_le_mul_of_nonneg_left ha hRn.le)) hg hRx
 
 theorem ObservedHistory.hbcadC_of_guarded2

@@ -570,7 +570,7 @@ theorem four_mul_gridH {n : ℕ} (hn : 0 < n) : ((4 * n : ℕ) : ℝ) * gridH n 
   field_simp
   ring
 
-private theorem sq_le_of_mem {y A : ℝ} (h0 : 0 ≤ y) (h1 : y ≤ A) : y ^ 2 ≤ A ^ 2 :=
+theorem sq_le_of_mem {y A : ℝ} (h0 : 0 ≤ y) (h1 : y ≤ A) : y ^ 2 ≤ A ^ 2 :=
   pow_le_pow_left₀ h0 h1 2
 
 private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 / 8) {N : ℤ}

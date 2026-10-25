@@ -26,7 +26,7 @@ variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 omit [IsManifold I ∞ M] [CompactSpace M] in
-private theorem exists_chart_buf
+theorem exists_chart_buf
     {m : Nat} (p : Fin m → M) (L : Fin m → Real)
     (u : (i : Fin m) → timeH1 E (L i))
     (htar : ∀ i (r : Icc (0 : Real) (L i)),
@@ -52,7 +52,7 @@ private theorem exists_chart_buf
   exact hinto i ⟨r.1, r.2, rfl⟩
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E] in
-private theorem eventually_mem_buf
+theorem eventually_mem_buf
     {A : Type*} (f : A → E) (v : Nat → A → E) (K : Set E)
     (hfc : IsCompact (range f)) (hfK : ∀ r, f r ∈ interior K)
     (hv : TendstoUniformly v f atTop) :
@@ -70,7 +70,7 @@ private theorem eventually_mem_buf
     ⟨f r, mem_range_self r, by simpa only [dist_comm] using hn r⟩
 
 omit [FiniteDimensional ℝ E] in
-private theorem timeH1_uniform
+theorem timeH1_uniform
     {L : Real} (v : Nat → timeH1 E L) (u : timeH1 E L)
     (hv : Tendsto v atTop (nhds u)) :
     TendstoUniformly
@@ -106,14 +106,14 @@ private theorem timeH1_uniform
     _ = ε := by field_simp
 
 omit [FiniteDimensional ℝ E] in
-private theorem timeH1_deriv_lim
+theorem timeH1_deriv_lim
     {L : Real} (v : Nat → timeH1 E L) (u : timeH1 E L)
     (hv : Tendsto v atTop (nhds u)) :
     Tendsto (fun n ↦ (v n).deriv) atTop (nhds u.deriv) := by
   exact (((timeH1.timeDeriv E L).continuous.tendsto u).comp hv).congr'
     (Eventually.of_forall fun _ ↦ rfl)
 
-private theorem exists_flat_nonneg
+theorem exists_flat_nonneg
     {L : Real} (hL : 0 ≤ L) (u : timeH1 E L) :
     ∃ w : Nat → timeH1 E L, ∃ f : Nat → Real → E,
       (∀ n, ContDiff Real 1 (f n)) ∧

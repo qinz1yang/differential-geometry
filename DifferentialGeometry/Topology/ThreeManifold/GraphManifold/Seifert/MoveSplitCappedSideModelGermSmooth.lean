@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSolid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
 
 set_option autoImplicit false
 
@@ -12,15 +13,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 open SplitTube
-
-theorem bijective_mfderiv_of_localDiffeo {E' H' M' F' G' N' : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
-    [ChartedSpace H' M'] [NormedAddCommGroup F'] [NormedSpace ℝ F'] [TopologicalSpace G']
-    {J : ModelWithCorners ℝ F' G'} [TopologicalSpace N'] [ChartedSpace G' N']
-    {f : M' → N'} {x : M'} (hf : IsLocalDiffeomorphAt I J ∞ f x) :
-    Bijective (mfderiv I J f x) := by
-  rw [← hf.mfderivToContinuousLinearEquiv_coe (by simp)]
-  exact (hf.mfderivToContinuousLinearEquiv (by simp)).bijective
 
 theorem bijective_mfderiv_embedding (x : (discPlanarBase.{u} 1).surface.Carrier) :
     Bijective (mfderiv (SurfaceModel.model (discPlanarBase.{u} 1).surface.kind) 𝓘(ℝ, ℂ)
@@ -66,7 +58,7 @@ theorem embedding_eq_of_mem_target {x : (discPlanarBase.{u} 1).surface.Carrier}
     ((discPlanarBase.{u} 1).collar 0).right_inv hx
   have h1 : σ.2.val 0 < 1 := hsrc
   conv_lhs => rw [← hxe, show σ = (σ.1, halfSpacePoint (σ.2.val 0) σ.2.2) by
-    rw [halfPoint_coord]]
+    rw [halfPoint_coord_eq]]
   exact embedding_collar.{u} σ.1 σ.2.2 h1
 
 section Chart
@@ -118,7 +110,7 @@ theorem liftMap_eq_collarY (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
       E.toTorus.cutMap (E.collarY h hlin t q) := by
   set σ := ((discPlanarBase.{u} 1).collar 0).symm q.1 with hσ
   rw [embedding_eq_of_mem_target hq, E.liftMap_eq_sideCollar h hlin t σ.1 q.2 σ.2.2
-    (lt_of_lt_of_le hε (min_le_left _ _)) (lt_of_lt_of_le hε (min_le_right _ _)), halfPoint_coord]
+    (lt_of_lt_of_le hε (min_le_left _ _)) (lt_of_lt_of_le hε (min_le_right _ _)), halfPoint_coord_eq]
   rfl
 
 theorem norm_embedding_of_mem_target {x : (discPlanarBase.{u} 1).surface.Carrier}
@@ -155,7 +147,7 @@ theorem isLocalDiffeomorphAt_germSolid_interior (t : Bool)
   refine ⟨hs.contMDiffAt.comp q contMDiff_embeddingProd.contMDiffAt, ?_⟩
   rw [mfderiv_comp q (hs.contMDiffAt.mdifferentiableAt (by simp))
     (contMDiff_embeddingProd.mdifferentiableAt (by simp))]
-  exact (bijective_mfderiv_of_localDiffeo hs).comp (bijective_mfderiv_embeddingProd q)
+  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.bijective_mfderiv_of_isLocalDiffeomorphAt hs).comp (bijective_mfderiv_embeddingProd q)
 
 theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrier × Circle}
     (h3 : ‖(discPlanarBase.{u} 1).embedding q.1‖ = 3) :
@@ -227,8 +219,8 @@ theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
   rw [heq.mfderiv_eq, mfderiv_comp q (hc.contMDiffAt.mdifferentiableAt (by simp))
     (hcY.mdifferentiableAt (by simp)), mfderiv_comp q (hcut.contMDiffAt.mdifferentiableAt (by simp))
     (hY.contMDiffAt.mdifferentiableAt (by simp))]
-  exact (bijective_mfderiv_of_localDiffeo hc).comp
-    ((E.bijective_mfderiv_cutMap' _).comp (bijective_mfderiv_of_localDiffeo hY))
+  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.bijective_mfderiv_of_isLocalDiffeomorphAt hc).comp
+    ((E.bijective_mfderiv_cutMap' _).comp (DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.bijective_mfderiv_of_isLocalDiffeomorphAt hY))
 
 theorem germSolid_smooth_bijective (t : Bool)
     (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) :

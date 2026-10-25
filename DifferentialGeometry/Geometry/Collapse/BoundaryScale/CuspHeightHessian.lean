@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
 import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
 import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Connection.Stability
 
 set_option autoImplicit false
 
@@ -229,7 +230,7 @@ theorem CuspEmbedding.hessian_height_pushforward (e : CuspEmbedding W g K δ X) 
     rfl
   rw [h0, zero_sub]
 
-private theorem cuspHess_koszul {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem cuspHess_koszul {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (G : SmoothRiemannianMetric I M) {X Y Z : (x : M) → TangentSpace I x} {x : M}
@@ -535,15 +536,6 @@ theorem cusp_leviCivita_height (Hc : HyperbolicCusp) (p : CuspHalfSpace)
   rw [hk]
   ring
 
-private theorem cuspHess_alg {δ na nb nD : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) (hna : 0 ≤ na)
-    (hnb : 0 ≤ nb) (hnD : 0 ≤ nD)
-    (hquad : (1 - δ) * nD ^ 2 ≤ (3 / 2 : ℝ) * (δ * na * nb * nD)) : nD ≤ 2 * δ * na * nb := by
-  have hP : 0 ≤ δ * na * nb := by positivity
-  by_contra hcon
-  have hcon' : 2 * δ * na * nb < nD := lt_of_not_ge hcon
-  have h1 : 2 * δ * na * nb * nD ≤ nD * nD := mul_le_mul_of_nonneg_right hcon'.le hnD
-  nlinarith
-
 private theorem cuspHess_eq_zero_of_inner (Hc : HyperbolicCusp) {p : CuspHalfSpace}
     {u : TangentSpace halfCollarModel p} (h : ∀ w, Hc.metric.inner p u w = 0) : u = 0 := by
   by_contra hu
@@ -722,7 +714,7 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   have hna0 : 0 ≤ na := Real.sqrt_nonneg _
   have hnb0 : 0 ≤ nb := Real.sqrt_nonneg _
   have hnD0 : 0 ≤ nD := Real.sqrt_nonneg _
-  have hDsq : Hp Dv Dv = nD ^ 2 := (Real.sq_sqrt (metric_inner_self_nonneg _ _ _)).symm
+  have hDsq : Hp Dv Dv = nD ^ 2 := (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg _ _ _)).symm
   have b1 := abs_le.mp (hnT a b Dv)
   have b2 := abs_le.mp (hnT b Dv a)
   have b3 := abs_le.mp (hnT Dv a b)
@@ -732,7 +724,7 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   have hquad : (1 - δ) * nD ^ 2 ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
     rw [← hDsq]
     exact hlow.trans hup
-  have hnDle : nD ≤ 2 * δ * na * nb := cuspHess_alg hδ0 hδ hna0 hnb0 hnD0 hquad
+  have hnDle : nD ≤ 2 * δ * na * nb := norm_le_two_mul_of_metric_quadratic_bound hδ0 hδ hna0 hnb0 hnD0 hquad
   have hheightD : |Dv.2 0| ≤ nD := Real.abs_le_sqrt (sq_height_le_cusp_inner e.cusp p Dv)
   have hγsplit : γ.2 0 = (Γ a b).2 0 + Dv.2 0 := by
     rw [hDvdef]
@@ -787,11 +779,11 @@ theorem CuspEmbedding.three_eighths_inner_le_neg_hessian_height (e : CuspEmbeddi
   have e2 : 2 * δ * Real.sqrt (e.cusp.metric.inner p a a) * Real.sqrt (e.cusp.metric.inner p a a) =
       2 * δ * e.cusp.metric.inner p a a :=
     (mul_assoc _ _ _).trans (congrArg (fun t => 2 * δ * t)
-      (Real.mul_self_sqrt (metric_inner_self_nonneg e.cusp.metric p a)))
+      (Real.mul_self_sqrt (DifferentialGeometry.metric_inner_self_nonneg e.cusp.metric p a)))
   have hest' := (e1.trans_le hest).trans_eq e2
   have hG := e.pullback_inner_le_one_add_mul hp a
   rw [hva] at hG
-  exact cuspHess_core_alg hδ (metric_inner_self_nonneg _ _ _) hG hest'
+  exact cuspHess_core_alg hδ (DifferentialGeometry.metric_inner_self_nonneg _ _ _) hG hest'
 
 theorem CuspEmbedding.inner_div_four_mul_abs_le_neg_hessian_height (e : CuspEmbedding W g K δ X)
     (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 100) :
@@ -819,7 +811,7 @@ theorem CuspEmbedding.inner_div_four_mul_abs_le_neg_hessian_height (e : CuspEmbe
     have hpos : (0 : ℝ) < 2 / 3 := by norm_num
     calc (Real.sqrt (1 - δ))⁻¹ ≤ (2 / 3 : ℝ)⁻¹ := inv_anti₀ hpos h49
       _ = 3 / 2 := by norm_num
-  have hgv : 0 ≤ g.inner (e.toFun (t, halfZero)) v v := metric_inner_self_nonneg _ _ _
+  have hgv : 0 ≤ g.inner (e.toFun (t, halfZero)) v v := DifferentialGeometry.metric_inner_self_nonneg _ _ _
   have hgu : 0 ≤ Real.sqrt (g.inner (e.toFun (t, halfZero)) u u) := Real.sqrt_nonneg _
   have hdual' : |mvfderiv W.model (fun y => (invFunOn e.toFun cuspDomain y).2.val 0)
       (e.toFun (t, halfZero)) u| ≤ 3 / 2 * Real.sqrt (g.inner (e.toFun (t, halfZero)) u u) :=

@@ -12,33 +12,6 @@ namespace DifferentialGeometry.Analysis
 
 open Parabolic.Euclidean
 
-private theorem norm_lapEval_le_R7C
-    {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : V →L[ℝ] V →L[ℝ] F) :
-    ‖lapEval A‖ ≤ Module.finrank ℝ V * ‖A‖ := by
-  have h := lapEval_dist_le A 0
-  have hd : dist A 0 = ‖A‖ := dist_zero_right A
-  rw [map_zero, dist_zero_right, hd] at h
-  exact h
-
-private theorem norm_laplacian_ballCutoff_le_R7C
-    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V] {c : V} {r R : ℝ} (hr : 0 ≤ r) (hrR : r < R) (x : V) :
-    ‖Laplacian.laplacian (ballCutoff c r R) x‖ ≤
-      Module.finrank ℝ V * ballCutoffFDeriv2Bound r R := by
-  have he : Laplacian.laplacian (ballCutoff c r R) x =
-      lapEval (ballCutoffFDeriv2 c r R x) := by
-    simp only [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis,
-      iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      fderiv_ballCutoff, fderiv_ballCutoffFDeriv, lapEval_apply]
-  have hl : ‖lapEval (ballCutoffFDeriv2 c r R x)‖ ≤
-      Module.finrank ℝ V * ‖ballCutoffFDeriv2 c r R x‖ :=
-    norm_lapEval_le_R7C (ballCutoffFDeriv2 c r R x)
-  rw [he]
-  exact hl.trans (mul_le_mul_of_nonneg_left (norm_ballCutoffFDeriv2_le hr hrR x)
-    (Nat.cast_nonneg _))
-
 variable {V F : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -91,7 +64,7 @@ theorem norm_fderiv_center_le_of_laplacian_bound
     exact norm_ballCutoffFDeriv_le hr hrR x
   have hχB (x : V) : ‖Laplacian.laplacian χ x‖ ≤
       Module.finrank ℝ V * ballCutoffFDeriv2Bound (R / 4) (R / 2) :=
-    norm_laplacian_ballCutoff_le_R7C hr hrR x
+    norm_laplacian_ballCutoff_le hr hrR x
   have hgB (x : V) : ‖Laplacian.laplacian g x‖ ≤
       B + 2 * ballCutoffFDerivBound (R / 4) (R / 2) * D +
         Module.finrank ℝ V * ballCutoffFDeriv2Bound (R / 4) (R / 2) * M := by

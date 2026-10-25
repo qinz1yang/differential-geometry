@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 
 set_option autoImplicit false
 
@@ -15,12 +16,6 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Topo
 open DifferentialGeometry.MetricGeometry
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
-
-private theorem dist_withLp_two_prod_eq {α β : Type*} [PseudoMetricSpace α]
-    [PseudoMetricSpace β] (f g : WithLp 2 (α × β)) :
-    dist f g = Real.sqrt (dist f.fst g.fst ^ 2 + dist f.snd g.snd ^ 2) := by
-  rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
-  norm_num
 
 theorem circlePacket_enclosures {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q : M} {a : Y}
     {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
@@ -40,7 +35,7 @@ theorem circlePacket_enclosures {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q
       dist x q < c + 1 / 200 := by
     intro x hx s c hc hs hsc
     have hdist := F.distortion x (hball x hx) q hq
-    rw [F.basepoint, dist_withLp_two_prod_eq] at hdist
+    rw [F.basepoint, dist_withLp_two_prod] at hdist
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_zero_right] at hdist
     have hfst : ‖(F.toFun x).fst‖ < s := by
       have h1 := norm_sub_norm_le (F.toFun x).fst (η x)

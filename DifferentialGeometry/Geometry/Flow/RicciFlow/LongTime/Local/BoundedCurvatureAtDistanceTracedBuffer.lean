@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedLimit
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
 
 set_option autoImplicit false
 
@@ -60,16 +61,6 @@ theorem OrientedThreeStage.ClosedSlab.ball_subset_of_scaled_dist_lt {P : Oriente
     _ = ENNReal.ofReal (d + Real.sqrt Q * r) :=
         (ENNReal.ofReal_add hd (mul_nonneg (Real.sqrt_nonneg Q) hr0)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
-
-private theorem sqrt_mul_exp_mul_div_eq_P6L {M Q θ K a : ℝ} (hM : 0 ≤ M) (hQ : 0 < Q) :
-    Real.sqrt (8 * (M * Q)) * Real.exp (9 * (K * (M * Q)) * (θ / Q)) * (a / Real.sqrt Q) =
-      Real.sqrt (8 * M) * Real.exp (9 * (K * M) * θ) * a := by
-  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  have h1 : Real.sqrt (8 * (M * Q)) = Real.sqrt (8 * M) * Real.sqrt Q := by
-    rw [← mul_assoc, Real.sqrt_mul (by positivity)]
-  have h2 : 9 * (K * (M * Q)) * (θ / Q) = 9 * (K * M) * θ := by field_simp
-  rw [h1, h2]
-  field_simp
 
 theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_on_region
     (H : RetainedCoreHistory.{u}) {T : ℝ}
@@ -150,7 +141,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball_on_
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * (M' * Q)) * (θ₁ / Q)) *
         (lam / Real.sqrt Q + ∑ k ∈ Finset.range (0 + 1), (fun _ => (R + ε / 2) / Real.sqrt Q) k)
           < D := by
-    rw [zero_add, Finset.sum_range_one, ← add_div, sqrt_mul_exp_mul_div_eq_P6L (by linarith) hQpos]
+    rw [zero_add, Finset.sum_range_one, ← add_div, sqrt_mul_exp_mul_div_eq (by linarith) hQpos]
     exact hD
   have htr := htrace 0 (fun _ => x.val) (fun _ => (R + ε / 2) / Real.sqrt Q) (M' * Q) (θ₁ / Q)
     rfl (fun _ _ => by positivity) (fun _ _ z hz => hballU hz)

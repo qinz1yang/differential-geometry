@@ -19,37 +19,6 @@ private local instance : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private theorem TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball_P6L
-    (L : G.TerminalLimitMetric) (p : G.terminalRegularOpen) {ρ R : ℝ}
-    (hρ : 0 < ρ) (hρR : ρ < R)
-    (hcompact : IsCompact (riemannianClosedBallOf L.metric p R)) :
-    ∀ᶠ t in 𝓝[<] s,
-      riemannianBallOf (G.flow.base.metric t) p.val ρ ⊆
-        Subtype.val '' riemannianClosedBallOf L.metric p R := by
-  have hconv : ∀ eps > 0, ∀ᶠ t in 𝓝[<] s,
-      ∀ y ∈ riemannianClosedBallOf L.metric p R, ∀ v : TangentSpace ThreeModel y,
-        L.metric.inner y v v ≤ (1 + eps) *
-          (G.flow.base.metric t).inner (Subtype.val y)
-            (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v)
-            (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v) := by
-    intro eps heps
-    obtain ⟨d, hd, hbound⟩ := L.exists_compact_quad_bound hcompact heps
-    filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
-    intro y hy v
-    have hb := hbound t ht y hy v
-    change L.metric.inner y v v ≤ (1 + eps) *
-      (G.flow.base.metric t).inner y.val v v at hb
-    have hdf : mfderiv ThreeModel ThreeModel
-        (Subtype.val : G.terminalRegularOpen → P.Carrier) y v = v :=
-      DifferentialGeometry.mfderiv_subtype_val_apply G.terminalRegularOpen y v
-    rw [hdf]
-    exact hb
-  exact DifferentialGeometry.Geometry.Metric.eventually_ball_subset_image_closedBall_of_tendsto_quadratic_form
-    (f := (Subtype.val : G.terminalRegularOpen → P.Carrier))
-    (DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := ThreeModel)
-      G.terminalRegularOpen)
-    Subtype.val_injective hρ hρR hcompact hconv
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
@@ -102,7 +71,7 @@ private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and
     have hsq : ρ ^ 2 < r ^ 2 := by nlinarith
     linarith
   filter_upwards [Ioo_mem_nhdsLT hs, Ioo_mem_nhdsLT htime,
-    OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball_P6L
+    OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
       L p hρ hρR hcompactR] with t ht htroom htball
   have hroom' : H.time first ≤ t - ρ ^ 2 := by linarith [htroom.1]
   refine ⟨ht.1, ht.2, hroom', ?_, ?_⟩
@@ -122,20 +91,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-
-private theorem volume_ball_eq_of_activeStage_eq_P6L
-    (A : ObservedHistory.{u}) (t : Icc (0 : ℝ) A.horizon)
-    (last : Fin (A.eventCount + 1)) (hlast : A.activeStage t = last)
-    (p : (A.stageAt t).Carrier) (q : (A.stage last).Carrier) (hpq : HEq p q) (r : ℝ) :
-    riemannianVolumeMeasure ThreeModel (A.stageAt t).Carrier
-        (A.stageMetric (A.activeStage t) t)
-        (riemannianBallOf (A.stageMetric (A.activeStage t) t) p r) =
-      riemannianVolumeMeasure ThreeModel (A.stage last).Carrier
-        (A.stageMetric last t) (riemannianBallOf (A.stageMetric last t) q r) := by
-  subst last
-  have hpq' : p = q := eq_of_heq hpq
-  subst q
-  rfl
 
 theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
     (H : RetainedCoreHistory.{u}) {s : ℝ}
@@ -201,7 +156,7 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
   have hvol := htested t ht hts p.val hpU q hqp ρ hρ (hρr.le.trans hrσ) htest
   have hactive : A.toHistory.activeStage time = Fin.last H.eventCount :=
     A.toHistory.activeStage_at_horizon
-  have hvolume := volume_ball_eq_of_activeStage_eq_P6L A.toHistory time (Fin.last H.eventCount)
+  have hvolume := volume_ball_eq_of_activeStage_eq A.toHistory time (Fin.last H.eventCount)
     hactive q p.val hqp ρ
   have hmetric : A.toHistory.stageMetric (Fin.last H.eventCount) t = G.flow.base.metric t :=
     A.toHistory.stageMetric_last_of_lt (h := H.time_le_horizon.trans_lt ht) t

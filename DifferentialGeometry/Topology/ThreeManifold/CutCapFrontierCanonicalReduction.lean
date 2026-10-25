@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private theorem forall₂_replicate_of_forall_mem_of_isSphereTwoTimesCircleFactor
+theorem forall₂_replicate_of_forall_mem_of_isSphereTwoTimesCircleFactor
     {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S) :
     ∀ {K : List (ConnectedClosedOrientedManifold.{u} 3)},
       (∀ F ∈ K, isSphereTwoTimesCircleFactor F) →

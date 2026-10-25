@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBi
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonMinimal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonTorus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassNormal
 
 set_option autoImplicit false
 
@@ -39,12 +40,6 @@ theorem injOn_torusCover_ball (x : ℝ × ℝ) : InjOn torusCover (ball x (1 / 2
     omega
   rw [hmn, hm, hn]
   simp
-
-theorem bigonInt_eq_zero_of_abs_lt_one {m : ℤ} (h : |(m : ℝ)| < 1) : m = 0 := by
-  rw [← Int.cast_abs] at h
-  have : |m| < 1 := by exact_mod_cast h
-  rw [abs_lt] at this
-  omega
 
 theorem IsUpperBigon.family_mem_region' {ι : Type*} {Γ : ι → ℝ → ℝ × ℝ} {i₀ : ι}
     {γ : ℝ → ℝ × ℝ} {c t₁ t₂ : ℝ} (hΓ0 : Γ i₀ = γ)
@@ -286,7 +281,7 @@ theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       have h1 := hDy z hz
       have h2 := hDy _ hz'
       simp only at h2
-      exact bigonInt_eq_zero_of_abs_lt_one (by rw [abs_lt]; constructor <;> linarith)
+      exact int_eq_zero_of_abs_lt_one (by rw [abs_lt]; constructor <;> linarith)
     subst hn
     refine ⟨?_, rfl⟩
     by_contra hm
@@ -307,7 +302,7 @@ theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     have hmfar : ∀ t ∈ Icc a b, t + (m : ℝ) ∉ Icc a b := by
       intro t ht ht'
       apply hm
-      exact bigonInt_eq_zero_of_abs_lt_one (by
+      exact int_eq_zero_of_abs_lt_one (by
         rw [abs_lt]; constructor <;> linarith [ht.1, ht.2, ht'.1, ht'.2])
     have hreg' : bigonRegion γ' a b = (fun w => w + v) '' D := bigonRegion_add γ a b v
     have hdisj := hbig.disjoint_region hbig' ?_ ?_
@@ -395,7 +390,7 @@ theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     apply ht.2
     refine ⟨(t, n), ⟨⟨n, rfl⟩, fun hm => hcon ?_⟩, rfl⟩
     have hn : n = 0 := by
-      refine bigonInt_eq_zero_of_abs_lt_one ?_
+      refine int_eq_zero_of_abs_lt_one ?_
       rw [abs_lt]
       constructor <;> linarith [hm.2.1, hm.2.2]
     exact ⟨hn, hm.1⟩

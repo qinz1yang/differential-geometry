@@ -94,7 +94,7 @@ private def plugHostSide (h : E.IsSplitSeam j b) : Fin 3 :=
 private theorem plugCross_zero (h : E.IsSplitSeam j b) :
     (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = 0 := by
   have h0 := h.2.2
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
   exact h0
 
 private theorem plugSeam_zero (j : Fin E.toTorus.pairing.count) (b : Bool) (t : Torus) :
@@ -375,14 +375,6 @@ private theorem plugTubePartial (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j
     have hh := E.boundedSplitTubeMap_injOn h hlin ha hb heq
     exact Prod.ext (ULift.ext (congrArg Prod.fst hh)) (congrArg (fun p : SphereTwo × ℝ => p.2) hh)
 
-private theorem plugContinuousHalfLift : Continuous halfSpaceOneLift := by
-  have he : halfSpaceOneLift = fun t : ℝ =>
-      halfSpaceOneHomeomorph.symm ⟨max 0 t, le_max_left 0 t⟩ :=
-    funext halfSpaceOneLift_eq
-  rw [he]
-  exact halfSpaceOneHomeomorph.symm.continuous.comp
-    ((continuous_const.max continuous_id).subtype_mk (fun t => le_max_left 0 t))
-
 private def plugClampedHalfPoint (s : {r : ℝ // 0 ≤ r}) : EuclideanHalfSpace 1 :=
   halfSpaceOneLift (min (s : ℝ) (1 / 2))
 
@@ -392,7 +384,7 @@ private theorem plugClampedHalfPoint_coord (s : {r : ℝ // 0 ≤ r}) :
   exact max_eq_left (le_min s.property (by norm_num))
 
 private theorem plugClampedHalfPoint_continuous : Continuous plugClampedHalfPoint :=
-  plugContinuousHalfLift.comp (continuous_subtype_val.min continuous_const)
+  continuous_lift.comp (continuous_subtype_val.min continuous_const)
 
 private theorem plugClampedHalfPoint_zero : plugClampedHalfPoint 0 = halfZero := by
   change halfSpaceOneLift (min (0 : ℝ) (1 / 2)) = halfZero

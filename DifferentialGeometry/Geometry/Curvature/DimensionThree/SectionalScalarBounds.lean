@@ -12,7 +12,7 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-private theorem sum_mul_self_eq_sum_sq_eigenvalues
+theorem sum_mul_self_eq_sum_sq_eigenvalues
     {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A.IsHermitian) :
     ∑ i : Fin 3, ∑ j : Fin 3, A i j * A i j =
       ∑ i : Fin 3, hA.eigenvalues i ^ 2 := by
@@ -50,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
+theorem normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (horth : OrthonormalBasisAt g x basis)

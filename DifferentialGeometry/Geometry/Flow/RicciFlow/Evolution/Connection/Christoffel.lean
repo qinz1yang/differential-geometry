@@ -141,35 +141,6 @@ def ChristoffelEvolutionEquationInFrameOn
         (t : Real)
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem frameCoeff_eq_sum_inv_metricPairing
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (t : Real) {x : M} (hx : x ∈ u)
-    (k : Idx) (V : TangentSpace I x) :
-    hframe.coeff k x V =
-      ∑ l : Idx, gInv t x k l * (S.family.metric t).inner x (frame l x) V := by
-  have hinvAt :
-      Tensor0SBundle.MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x
-        (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) := by
-    intro i j
-    constructor
-    · simpa [metricCompInFrame, IsLocalFrameOn.toBasisAt_coe] using (hinv t x hx i j).1
-    · simpa [metricCompInFrame, IsLocalFrameOn.toBasisAt_coe] using (hinv t x hx i j).2
-  calc
-    hframe.coeff k x V = (hframe.toBasisAt hx).repr V k := by
-        simp [IsLocalFrameOn.coeff, hx]
-    _ = ∑ l : Idx, gInv t x k l * (S.family.metric t).inner x (frame l x) V := by
-        simpa [IsLocalFrameOn.toBasisAt_coe] using
-          DifferentialGeometry.Geometry.Curvature.basis_coord_eq_sum_inv_inner
-            (I := I) (M := M) (S.family.metric t) (hframe.toBasisAt hx)
-            (fun i j : Idx => gInv t x i j) hinvAt k V
-
-omit [SigmaCompactSpace M] [T2Space M] in
 theorem frameCoeffLocal
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -289,25 +260,6 @@ theorem christoffelSymbol_sub_eq_sum_inv_connectionDiff
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [connectionDiffLoweredInFrame, connectionDiffVectorInFrame,
     (S.family.metric var).symm x (frame l x)]
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem gammaSubLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (base var : Real) {x : M} (hx : x ∈ u)
-    (i j k : Idx) :
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection var) frame hframe x i j k -
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection base) frame hframe x i j k =
-      ∑ l : Idx, gInv var x k l *
-        connectionDiffLoweredInFrame (I := I) S frame var base var x i j l := by
-  exact christoffelSymbol_sub_eq_sum_inv_connectionDiff
-    (I := I) S gInv frame hframe hinv base var hx i j k
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelEvolutionEquationInFrameOn_of_pairing

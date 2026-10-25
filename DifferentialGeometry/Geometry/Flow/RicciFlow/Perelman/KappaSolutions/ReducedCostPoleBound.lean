@@ -57,17 +57,6 @@ theorem ancientKappaThree_reducedCost_two_point_of_poleBound
   linarith
 
 omit [I.Boundaryless] in
-theorem ancientKappaThree_reducedCost_two_point_of_growth
-    (h : ReducedCostDistanceGrowth (I := I) F)
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
-    (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
-    collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
-      lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
-        lCost F.S 0 p q tau / (2 * Real.sqrt tau) :=
-  ancientKappaThree_reducedCost_two_point_of_distanceGrowth (I := I) F h hF hdim p q htau
-
-omit [I.Boundaryless] in
 theorem reducedCost_poleBound_self {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (x : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *

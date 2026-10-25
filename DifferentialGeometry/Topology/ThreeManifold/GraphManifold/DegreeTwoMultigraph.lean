@@ -171,28 +171,4 @@ theorem sameCycle_dartFlip {x y : Ed × Bool} (h : (dartStep src tgt hdeg).SameC
 
 end DegreeTwoMultigraph
 
-open DegreeTwoMultigraph in
-theorem val_finRotate_of_pos {n : ℕ} (hn : 0 < n) (k : Fin n) :
-    (finRotate n k : ℕ) = (k + 1) % n := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
-  rw [finRotate_apply, Fin.val_add_one]
-  split_ifs with hk
-  · subst hk
-    simp
-  · have hlt : (k : ℕ) + 1 < m + 1 := by
-      have h1 : (k : ℕ) ≠ m := fun h => hk (Fin.ext (by simpa using h))
-      omega
-    rw [Nat.mod_eq_of_lt hlt]
-
-open DegreeTwoMultigraph in
-theorem exists_cycle_decomposition_of_degree_two {V : Type v} {Ed : Type u}
-    [Fintype Ed] [DecidableEq V] (src tgt : Ed → V)
-    (hdeg : ∀ w, (univ.filter (fun e => src e = w)).card +
-      (univ.filter (fun e => tgt e = w)).card = 2) :
-    ∃ (C : Type u) (n : C → ℕ), Finite C ∧ (∀ c, 0 < n c) ∧
-      ∃ (vtx : (Σ c, Fin (n c)) ≃ V) (edg : (Σ c, Fin (n c)) ≃ Ed),
-        ∀ c k, s(src (edg ⟨c, k⟩), tgt (edg ⟨c, k⟩)) =
-          s(vtx ⟨c, k⟩, vtx ⟨c, finRotate (n c) k⟩) := by
-  exact DifferentialGeometry.Topology.Combinatorics.exists_cycle_decomposition_of_degree_two src tgt hdeg
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 open Bundle Manifold Set
@@ -45,7 +46,7 @@ theorem arcLength_expMap_smul_le_of_le_riemannianEDist
       arcLength (I := I) g η 0 L := by
   let : (y : M) → ENormSMulClass ℝ (TangentSpace I y) := fun y => ⟨fun r v => by
     rw [hEnorm, hEnorm, Real.enorm_eq_ofReal_abs]
-    rw [gInner_smul_self (I := I) g y r v, Real.sqrt_mul (sq_nonneg r),
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g y r v, Real.sqrt_mul (sq_nonneg r),
       Real.sqrt_sq_eq_abs, ENNReal.ofReal_mul (abs_nonneg r)]⟩
   have hd := riemannianEDist_le_arcLength_of_enorm_eq (I := I) g hL hη
     (fun t _ => hEnorm (η t) (mfderiv 𝓘(ℝ, ℝ) I η t (1 : ℝ)))

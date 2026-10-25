@@ -31,17 +31,17 @@ private def reducedCostGrowthMajor : ℝ :=
 
 private def reducedCostGrowthMinor : ℝ := Real.sqrt 3 * 4
 
-private theorem integral_rpow_neg_three_quarters :
+theorem integral_rpow_neg_three_quarters :
     (∫ s in (0 : ℝ)..1, s ^ (-(3 / 4) : ℝ)) = 4 := by
   rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 / 4)))]
   norm_num
 
-private theorem integral_rpow_neg_one_quarter :
+theorem integral_rpow_neg_one_quarter :
     (∫ s in (0 : ℝ)..1, s ^ (-(1 / 4) : ℝ)) = 4 / 3 := by
   rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(1 / 4)))]
   norm_num
 
-private theorem integral_rpow_one_quarter :
+theorem integral_rpow_one_quarter :
     (∫ s in (0 : ℝ)..1, s ^ ((1 / 4) : ℝ)) = 4 / 5 := by
   rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < (1 / 4)))]
   norm_num
@@ -58,7 +58,7 @@ private theorem intervalIntegrable_rpow_one_quarter :
     IntervalIntegrable (fun s : ℝ => s ^ ((1 / 4) : ℝ)) volume 0 1 :=
   intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))
 
-private theorem integral_reducedCostGrowth_sum :
+theorem integral_reducedCostGrowth_sum :
     (∫ s in (0 : ℝ)..1, ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ))) =
       (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5) := by
@@ -73,7 +73,7 @@ private theorem integral_reducedCostGrowth_sum :
     intervalIntegral.integral_const_mul, integral_rpow_neg_three_quarters,
     integral_rpow_neg_one_quarter, integral_rpow_one_quarter]
 
-private theorem integral_reducedCostGrowth_tail {LM : ℝ} :
+theorem integral_reducedCostGrowth_tail {LM : ℝ} :
     (∫ s in (0 : ℝ)..1, Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) =
       Real.sqrt 3 * 4 * Real.sqrt (LM + 1) := by
   rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,

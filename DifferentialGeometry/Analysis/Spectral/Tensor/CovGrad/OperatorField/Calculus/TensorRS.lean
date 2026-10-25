@@ -158,7 +158,7 @@ theorem ccOperatorFieldComp_sub_right (g : SmoothRiemannianMetric I M) (a b c : 
       rw [sub_eq_add_neg]
     _ = ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁ +
         ccOperatorFieldComp (I := I) (M := M) g a b c Φ (-W₂) :=
-      operatorFieldComposition_add_right (I := I) (M := M) g a b c Φ W₁ (-W₂)
+      DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_add_right (I := I) (M := M) g a b c Φ W₁ (-W₂)
     _ = ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁ +
         -ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₂ := by
       rw [show -W₂ = (-1 : ℝ) • W₂ by rw [neg_one_smul],
@@ -206,7 +206,7 @@ theorem operatorFieldComposition_neg_left (g : SmoothRiemannianMetric I M) (a b 
     ccOperatorFieldComp (I := I) (M := M) g a b c (-Φ) W = -ccOperatorFieldComp (I := I) (M := M) g
       a b c Φ W := by
   have h := operatorFieldComposition_add_left (I := I) (M := M) g a b c Φ (-Φ) W
-  rw [add_neg_cancel, operatorFieldComposition_zero_left] at h
+  rw [add_neg_cancel, DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_zero_left] at h
   exact (neg_eq_of_add_eq_zero_right h.symm).symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
@@ -312,25 +312,6 @@ theorem tensorCovDerivAt_operatorFieldComposition_eq (g : SmoothRiemannianMetric
     hLHS, hT1, hT2]
   abel
 
-omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensor0S_curry_covGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a b : ℕ)
-    (W : SmoothCcTensor g a b) (x : M) (d : Tensor0SSpace a I x) (v0 : E) :
-    (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) b x)
-        ((show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace (b + 1) I x from
-          (covGrad (I := I) (M := M) g a b W).toSection x) d)
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0) =
-      (show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from
-        tensorCovDerivAt (I := I) (M := M) g a b W x v0) d := by
-  apply Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  rw [tensor0S_curry_toModel_apply (I := I) (M := M)
-    (T := (show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace (b + 1) I x from
-      (covGrad (I := I) (M := M) g a b W).toSection x) d) (v0 := v0) (vs := m)]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g a b W x d (Fin.cons v0 m)]
-  simp only [Fin.cons_zero, Matrix.vecTail]
-  rw [show (Fin.cons v0 m ∘ Fin.succ) = m from funext (fun j => by simp [Fin.cons_succ])]
-
 omit [SigmaCompactSpace M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a b c : ℕ)
@@ -385,7 +366,7 @@ theorem covGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a 
       (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
       ((show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace (b + 1) I x from
         (covGrad (I := I) (M := M) g a b W).toSection x) d) (v 0) (Matrix.vecTail v)]
-    rw [tensor0S_curry_covGrad_operatorFieldComposition_eq (I := I) (M := M) g a b W x d (v 0)]
+    rw [curry_covGrad_apply_eq (I := I) (M := M) g a b W x d (v 0)]
     simp only [Fin.cons_zero, Matrix.vecTail]
     rw [show (Fin.cons (v 0) (v ∘ Fin.succ) ∘ Fin.succ) = v ∘ Fin.succ from
       funext (fun j => by simp [Fin.cons_succ])]
@@ -444,7 +425,7 @@ private lemma exists_orthoFrame_repr_anyRank
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-private lemma fiberNormSqComponent_comp_anyRank_eq
+lemma fiberNormSqComponent_comp_anyRank_eq
     (g : SmoothRiemannianMetric I M) (a b c : ℕ) (x : M)
     (Φx : TensorRSSpace b c I x) (Wx : TensorRSSpace a b I x)
     {n : ℕ} (e : Fin n → TangentSpace I x)
@@ -735,7 +716,7 @@ theorem normalFormRS_succ (g : SmoothRiemannianMetric I M) (r : ℕ)
           (covGrad (I := I) (M := M) g (rr + (k + 1)) (rr + p) (Ψr (k + 1)))
           (iteratedCovGrad g r rr (k + 1) W) from by
     rw [Finset.sum_range_succ]
-    rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), operatorFieldComposition_zero_left, add_zero]
+    rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_zero_left, add_zero]
     refine Finset.sum_congr rfl (fun k hk => ?_)
     rw [ite_eq_left (by simp only [Finset.mem_range] at hk; omega : k + 1 < p + 1)]]
   rw [Finset.sum_range_succ' (fun k =>
@@ -815,41 +796,6 @@ theorem exists_jet_bound_of_normalFormRS (g : SmoothRiemannianMetric I M) (r : �
       ≤ (p + 1 : ℝ) * ((∑ k ∈ Finset.range (p + 1), C k) * ∑ k ∈ Finset.range (p + 1), a k) :=
         mul_le_mul_of_nonneg_left hCa_le (by positivity)
     _ = (p + 1 : ℝ) * (∑ k ∈ Finset.range (p + 1), C k) * ∑ k ∈ Finset.range (p + 1), a k := by ring
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M]
-    [CompleteSpace E] in
-theorem operatorFieldApplication_assoc (g : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (C : SmoothCcTensor g a b)
-    (W : SmoothCcTensor g 0 a) :
-    operatorFieldApply (I := I) (M := M) g b c Φ (operatorFieldApply (I := I) (M := M) g a b C W) =
-      operatorFieldApply (I := I) (M := M) g a c (ccOperatorFieldComp (I := I) (M := M) g a b c Φ C)
-        W := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [operatorFieldApplication_toSection, operatorFieldApplication_toSection, operatorFieldApplication_toSection, operatorFieldComposition_toSection,
-    ContinuousLinearMap.comp_assoc]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] [CompleteSpace E] in
-theorem operatorFieldComposition_sub_right (g : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (W₁ W₂ : SmoothCcTensor g a b) :
-    ccOperatorFieldComp (I := I) (M := M) g a b c Φ (W₁ - W₂) =
-      ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁ -
-        ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₂ := by
-  calc
-    ccOperatorFieldComp (I := I) (M := M) g a b c Φ (W₁ - W₂) =
-        ccOperatorFieldComp (I := I) (M := M) g a b c Φ (W₁ + (-W₂)) := by
-      rw [sub_eq_add_neg]
-    _ = ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁ +
-        ccOperatorFieldComp (I := I) (M := M) g a b c Φ (-W₂) :=
-      operatorFieldComposition_add_right (I := I) (M := M) g a b c Φ W₁ (-W₂)
-    _ = ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁ +
-        -ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₂ := by
-      rw [show -W₂ = (-1 : ℝ) • W₂ by rw [neg_one_smul],
-        operatorFieldComposition_smul_right, neg_one_smul]
-    _ = ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁ -
-        ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₂ := by
-      rw [sub_eq_add_neg]
 
 end Spectral
 end Analysis

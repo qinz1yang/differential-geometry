@@ -121,6 +121,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBaseWithBoundaryExcision
 
 set_option autoImplicit false
 
@@ -403,16 +404,6 @@ private def punctureCollar {M : Type u} [TopologicalSpace M]
   exact (inverseCircleCollar.toPartialDiffeomorph.trans
     (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2))).trans (collarRestriction c)
 
-private theorem invertedPlanarCollar_val (p : Circle × EuclideanHalfSpace 1)
-    (hp : p ∈ circleCollarSource) :
-    (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2)).val.down =
-      (1 / 2 + p.2.val 0 / 4 : ℝ) • (p.1 : ℂ) := by
-  have hi : (p.1⁻¹, p.2) ∈ circleCollarSource := hp
-  rw [planarCollar_apply_val (Or.inl rfl) (1 : Fin 2) hi]
-  change (0 : ℂ) + (1 / 2 + (1 : ℝ) * p.2.val 0 / 4) • (starRingEnd ℂ) (↑p.1⁻¹ : ℂ) = _
-  rw [Circle.coe_inv_eq_conj, Complex.conj_conj]
-  simp only [zero_add, one_mul]
-
 private theorem punctureCollar_source {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M] [T2Space M]
     [CompactSpace M] [ConnectedSpace M] [SecondCountableTopology M]
@@ -432,7 +423,7 @@ private theorem punctureCollar_source {M : Type u} [TopologicalSpace M]
       (collarAmbient c).source
     rw [collarAmbient_source]
     change ‖(planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2)).val.down‖ < 3 / 4
-    rw [invertedPlanarCollar_val _ hp, norm_smul, Real.norm_eq_abs, Circle.norm_coe]
+    rw [CompactSurface.puncturePlanarCollar_val _ hp, norm_smul, Real.norm_eq_abs, Circle.norm_coe]
     have hn := p.2.property
     change p.2.val 0 < 1 at hp
     rw [abs_of_nonneg (by linarith : 0 ≤ (1 / 2 + p.2.val 0 / 4 : ℝ))]
@@ -459,7 +450,7 @@ private theorem punctureCollar_val {M : Type u} [TopologicalSpace M]
   rw [collarAmbient_apply]
   congr 2
   apply ULift.ext
-  rw [doubledPlane_down, invertedPlanarCollar_val _ hp, smul_smul]
+  rw [doubledPlane_down, CompactSurface.puncturePlanarCollar_val _ hp, smul_smul]
   congr 1
   ring
 

@@ -194,7 +194,7 @@ theorem ccToHs_norm_mono
     · exact (ccTensorToHs (I := I) (M := M) g₀ s τ S).weighted_summable
   exact le_of_sq_le_sq hsq hnn
 
-private theorem rawIter_coeff
+theorem rawIter_coeff
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (h_compact : IsCompactOperator
       (tensorResolventL2 (I := I) (M := M) g₀ 0 s))
@@ -521,7 +521,7 @@ private theorem mode_le_jet
       _ = (Cfun 1) ^ 2 * (∑ a ∈ Finset.range (j + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 s a S‖) ^ 2 := by ring
 
-private theorem mode_summable
+theorem mode_summable
     (g₀ : SmoothRiemannianMetric I M) (s j : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     Summable (fun m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
         (I := I) (M := M) g₀ 0 s =>
@@ -585,7 +585,7 @@ theorem iteratedCovGrad_comp_norm
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem norm_iteratedCovGrad_order_eq
+theorem norm_iteratedCovGrad_order_eq
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) {n n' : ℕ} (h : n = n')
     (S : SmoothCcTensor g₀ 0 s) :
     ‖iteratedCovGrad (I := I) g₀ 0 s n S‖ = ‖iteratedCovGrad (I := I) g₀ 0 s n' S‖ := by

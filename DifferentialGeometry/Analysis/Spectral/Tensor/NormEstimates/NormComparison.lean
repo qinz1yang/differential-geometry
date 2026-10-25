@@ -140,7 +140,7 @@ theorem chartBasisVec_continuousOn_baseSet
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] in
-private lemma continuousOn_g_inner
+lemma continuousOn_g_inner
     (g : SmoothRiemannianMetric I M)
     {v w : ∀ x : M, TangentSpace I x} {s : Set M}
     (hv : ContinuousOn (fun x : M => TotalSpace.mk' E
@@ -159,17 +159,6 @@ private lemma continuousOn_g_inner
   intro b _
   rfl
 
-omit [Module.Finite ℝ E] in
-theorem metric_inner_sections_continuousOn
-    (g : SmoothRiemannianMetric I M)
-    {v w : ∀ x : M, TangentSpace I x} {s : Set M}
-    (hv : ContinuousOn (fun x : M => TotalSpace.mk' E
-      (E := (TangentSpace I : M → Type _)) x (v x)) s)
-    (hw : ContinuousOn (fun x : M => TotalSpace.mk' E
-      (E := (TangentSpace I : M → Type _)) x (w x)) s) :
-    ContinuousOn (fun b : M => g.inner b (v b) (w b)) s :=
-  continuousOn_g_inner (I := I) (M := M) g hv hw
-
 theorem metric_inner_chartBasisFiber_trivSymm_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (k : Fin (Module.finrank ℝ E)) (v : E) :
@@ -187,7 +176,7 @@ theorem metric_inner_chartBasisFiber_trivSymm_continuousOn
         ((trivializationAt E (TangentSpace I) α).symm b v))
       (trivializationAt E (TangentSpace I) α).baseSet :=
     triv_symm_apply_const_continuousOn_baseSet (I := I) (M := M) α v
-  have h := metric_inner_sections_continuousOn (I := I) (M := M) (E := E) g
+  have h := continuousOn_g_inner (I := I) (M := M) (E := E) g
     (v := fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
     (w := fun b => (trivializationAt E (TangentSpace I) α).symm b v)
     (s := (trivializationAt E (TangentSpace I) α).baseSet) hX hY
@@ -212,7 +201,7 @@ theorem metric_inner_trivSymm_trivSymm_continuousOn
         ((trivializationAt E (TangentSpace I) α).symm b w))
       (trivializationAt E (TangentSpace I) α).baseSet :=
     triv_symm_apply_const_continuousOn_baseSet (I := I) (M := M) α w
-  exact metric_inner_sections_continuousOn (I := I) (M := M) (E := E) g
+  exact continuousOn_g_inner (I := I) (M := M) (E := E) g
     (v := fun b => (trivializationAt E (TangentSpace I) α).symm b v)
     (w := fun b => (trivializationAt E (TangentSpace I) α).symm b w)
     (s := (trivializationAt E (TangentSpace I) α).baseSet) hX hY

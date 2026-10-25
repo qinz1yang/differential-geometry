@@ -28,7 +28,7 @@ theorem baseHeatHalf_nonneg (x : V) : 0 ≤ baseHeatHalf x := by
   unfold baseHeatHalf
   exact mul_nonneg (Real.sqrt_nonneg _) (baseHeat_nonneg x)
 
-private theorem baseHeatFirst_int :
+theorem baseHeatFirst_int :
     Integrable (fun x : V => ‖x‖ * baseHeat x) := by
   have h := (gaussMoment_int (V := V) 1
     (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul (baseHeatMass V)⁻¹

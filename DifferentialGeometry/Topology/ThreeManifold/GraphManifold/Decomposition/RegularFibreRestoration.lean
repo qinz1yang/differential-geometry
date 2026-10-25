@@ -298,7 +298,7 @@ theorem regularFibreRestorationSignedTube_apply (p : Torus × ℝ) :
     regularFibreRestorationSignedTube M φ p =
       φ (ULift.up ((1 + p.2 / 2) • (p.1.1 : ℂ)), p.1.2) := rfl
 
-private theorem restorationCollar_derivative {C : CompactCarrier.{u}}
+theorem restorationCollar_derivative {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hc : c.source = halfCollarSource) (f : C.Carrier → M.Carrier)
@@ -340,7 +340,7 @@ private theorem restorationOrientation_inverse {E F : Type*}
   exact (Orientation.map (Fin 3) L).symm_apply_apply o
 
 omit h3 in
-private theorem restorationSigned_inverse_negative
+theorem restorationSigned_inverse_negative
     {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
     (B : E ≃ₗ[ℝ] ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ))
     (D : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) ≃ₗ[ℝ] F)

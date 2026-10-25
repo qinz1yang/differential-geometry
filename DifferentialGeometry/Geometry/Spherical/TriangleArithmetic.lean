@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry
 
-private theorem spherical_triple_dvd_two {b c : ℤ} (hb : 2 ≤ b) (hc : 2 ≤ c)
+theorem spherical_triple_dvd_two {b c : ℤ} (hb : 2 ≤ b) (hc : 2 ≤ c)
     (h : b * c < 2 * b + 2 * c) :
     (2 * b + 2 * c - b * c) ∣ 2 * b * c ∧ (2 * b + 2 * c - b * c) ∣ 4 * c ∧
       (2 * b + 2 * c - b * c) ∣ 4 * b := by

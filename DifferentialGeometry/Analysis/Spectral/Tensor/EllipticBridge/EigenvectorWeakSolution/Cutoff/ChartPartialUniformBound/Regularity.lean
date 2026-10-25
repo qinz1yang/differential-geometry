@@ -57,7 +57,7 @@ lemma euclidPartial_contDiff_of_contDiff
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma cutoffComponentEuclid_contDiff
+lemma cutoffComponentEuclid_contDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -74,7 +74,7 @@ private lemma cutoffComponentEuclid_contDiff
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffComponentEuclid_hasCompactSupport
+lemma cutoffComponentEuclid_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -83,14 +83,14 @@ private lemma cutoffComponentEuclid_hasCompactSupport
       (cutoffComponentEuclid (I := I) (M := M) g r s S α Idx Jdx) := by
   rw [cutoffComponentEuclid_eq_chartPushedRaw]
   exact
-    chartPushedRaw_smooth_hasCompactSupport_local
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
     (I := I) (M := M)
     (cutoffComponentScalar_tsupport_subset_source
       (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffComponentEuclid_tsupport_subset
+lemma cutoffComponentEuclid_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

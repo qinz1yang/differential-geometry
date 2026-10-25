@@ -10,15 +10,6 @@ namespace DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeHyperbolicModel
 
 universe u v
 
-private theorem curvature_identity_HGI2 (H : FiniteVolumeHyperbolicModel)
-    (x : H.Carrier) (v w : TangentSpace (𝓡 3) x) :
-    Curvature.metricRm04StandardAt H.metric x v w w v =
-      (-1 / 4 : ℝ) * (H.metric.inner x v v * H.metric.inner x w w -
-        H.metric.inner x v w * H.metric.inner x v w) := by
-  simpa only [neg_div] using
-    Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
-      H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem endCount_form
@@ -43,10 +34,10 @@ theorem endCount_form
   let _ : MetricSpace H.Carrier := MetricSpace.ofT0PseudoMetricSpace H.Carrier
   obtain ⟨ξ, hξ, n, hn, hr, hclose⟩ :=
     hyperbolic_stability_of_cusp_count_le.{u, v} H.metric H.complete H.finite_volume
-      (curvature_identity_HGI2 H) o hη
+      (curvature_identity H) o hη
   refine ⟨ξ, hξ, n, hn, hr, ?_⟩
   intro H' hends Ω f hf
   exact hclose H'.Carrier H'.metric H'.complete H'.finite_volume
-    (curvature_identity_HGI2 H') hends Ω f hf
+    (curvature_identity H') hends Ω f hf
 
 end DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeHyperbolicModel

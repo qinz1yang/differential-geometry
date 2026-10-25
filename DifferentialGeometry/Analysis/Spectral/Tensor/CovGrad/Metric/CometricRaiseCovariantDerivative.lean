@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.CometricRaise
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredTensors
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -31,22 +32,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma interior_toModel_eval (s : ℕ) (x : M) (v : TangentSpace I x)
-    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
-    Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) w =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) w) := by
-  have h1 : Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) =
-      Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) s
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
-        (Tensor0SSpace.toModel D) := rfl
-  rw [h1]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 private lemma interior_product_eq_tensor0S_curry (s : ℕ) (x : M) (v : TangentSpace I x)
     (D : Tensor0SSpace (s + 1) I x) :
     Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D =
@@ -54,7 +39,7 @@ private lemma interior_product_eq_tensor0S_curry (s : ℕ) (x : M) (v : TangentS
   apply Tensor0SBundle.Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro w
-  rw [interior_toModel_eval (I := I) (M := M) s x v D w]
+  rw [Sobolev.interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) s x v D w]
   rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
     (T := D) (v0 := v) (vs := w)]
 
@@ -168,7 +153,7 @@ theorem tensorCovDerivAt_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetr
           tensorCovDerivAt (I := I) (M := M) g₀ 0 (s + 2) S x v)
         (unitTensor (I := I) (M := M) x) := by
     rw [tensorCovDerivAt_def]
-    exact (tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g₀ (s + 2)
+    exact (covDeriv_unit_eval_eq (I := I) (M := M) g₀ (s + 2)
       S.toSection x v0).symm
   rw [← hw]
   rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ s x _ (w x)]
@@ -233,7 +218,7 @@ theorem covGrad_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetric I M) (
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
         tensorCovDerivAt (I := I) (M := M) g₀ 0 (s + 2) S x (m 0))
       (unitTensor (I := I) (M := M) x)) D]
-  rw [interior_toModel_eval (I := I) (M := M) (s + 1) x (inverseMetricSharpFib (I := I) g₀ x D)
+  rw [Sobolev.interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) (s + 1) x (inverseMetricSharpFib (I := I) g₀ x D)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
         tensorCovDerivAt (I := I) (M := M) g₀ 0 (s + 2) S x (m 0))
       (unitTensor (I := I) (M := M) x)) (Matrix.vecTail m)]
@@ -241,7 +226,7 @@ theorem covGrad_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetric I M) (
   rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ (s + 1) x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2 + 1) I x from W'.toSection x)
       (unitTensor (I := I) (M := M) x)) D]
-  rw [interior_toModel_eval (I := I) (M := M) (s + 2) x (inverseMetricSharpFib (I := I) g₀ x D)
+  rw [Sobolev.interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) (s + 2) x (inverseMetricSharpFib (I := I) g₀ x D)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2 + 1) I x from W'.toSection x)
       (unitTensor (I := I) (M := M) x)) m]
   rw [show Tensor0SSpace.toModel

@@ -11,6 +11,7 @@ import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometry
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -29,8 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private theorem originalChartFrame_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 omit [CompleteSpace E] in
 theorem boundaryOriginal_chart_partial_isometry
     (g : SmoothRiemannianMetric I M) (p : M)
@@ -39,7 +38,7 @@ theorem boundaryOriginal_chart_partial_isometry
       G.inner y v w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y v w) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      originalChartFrame_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -54,7 +53,7 @@ theorem boundaryOriginal_chart_partial_isometry
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ x v)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ x w) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    originalChartFrame_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

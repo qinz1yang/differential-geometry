@@ -52,7 +52,7 @@ private noncomputable def attachedCellBaseToOuterHomotopyEquivAux
     right_inv := by simpa [← hfun] using h.right_inv
   }
 
-private theorem bijective_fundamentalGroupMap_attachedCellBaseToOuterAux
+theorem bijective_fundamentalGroupMap_attachedCellBaseToOuterAux
     {Y : Type u} [TopologicalSpace Y] {X D : Set Y}
     (e : ClosedCell 2 ≃ₜ D) (hX : IsClosed X) (hD : IsClosed D)
     (hboundary : ∀ d : ClosedCell 2, (e d : Y) ∈ X ↔
@@ -99,7 +99,7 @@ theorem ker_fundamentalGroupMap_changeBasepoint
   have hmap : fundamentalGroupChangeBasepoint (q.map j.continuous)
       (FundamentalGroup.map j a₁ g) =
       FundamentalGroup.map j a₀ (fundamentalGroupChangeBasepoint q g) :=
-    fundamentalGroupChangeBasepoint_map_continuousMap j q g
+    DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint_map_continuousMap j q g
   change (FundamentalGroup.map j a₁) g = 1 ↔
     (FundamentalGroup.map j a₀) (fundamentalGroupChangeBasepoint q g) = 1
   constructor
@@ -432,7 +432,7 @@ theorem surjective_fundamentalGroupMap_attachedCell
         FundamentalGroup (attachedCellOuter (X := X) e) xU)
         (k.symm ((fundamentalGroupChangeBasepoint q).symm g₀))) = y
   rw [hk]
-  have hchange := fundamentalGroupChangeBasepoint_map_continuousMap jU q.symm g₀
+  have hchange := DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint_map_continuousMap jU q.symm g₀
   rw [← Path.map_symm] at hchange
   rw [fundamentalGroupChangeBasepoint_symm q] at hchange
   rw [fundamentalGroupChangeBasepoint_symm (q.map jU.continuous)] at hchange

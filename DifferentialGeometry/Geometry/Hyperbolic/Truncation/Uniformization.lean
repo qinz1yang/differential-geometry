@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
 import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Producer
+import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterBasicHGA
 
 set_option autoImplicit false
 
@@ -28,15 +29,6 @@ private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
 
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
-
-private theorem curvature_identity_HG03 (H : FiniteVolumeHyperbolicModel.{u})
-    (x : H.Carrier) (v w : TangentSpace (𝓡 3) x) :
-    Curvature.metricRm04StandardAt H.metric x v w w v =
-      (-1 / 4 : ℝ) * (H.metric.inner x v v * H.metric.inner x w w -
-        H.metric.inner x v w * H.metric.inner x v w) := by
-  simpa only [neg_div] using
-    Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
-      H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -92,7 +84,7 @@ theorem exists_truncation_of_peripheral (H : FiniteVolumeHyperbolicModel.{u})
         (TangentSpace (𝓡 3) (UniversalCover.basePoint (X := M))) = 3 from
           finrank_euclideanSpace_fin))
   let i := b.repr.symm
-  have hsec := curvature_identity_HG03 H
+  have hsec := curvature_identity H
   let ρ := normalizedUniversalCoverDeckRepresentation g H.complete (-1 / 4) hκ o hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
     (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ

@@ -65,7 +65,7 @@ theorem exists_closedTriangleBoundaryGenerators (P : PlanarBase.{u} 3) :
   let x := fun j => DifferentialGeometry.Topology.markedMap (closedPantsCircle j) 1 (β j)
     (FundamentalGroup.fromPath ⟦circleLoop⟧)
   let y := fun j => F (x j)
-  have hF : Function.Bijective F := bijective_map_homeomorph e.symm p
+  have hF : Function.Bijective F := bijective_fundamentalGroupMap_homeomorph e.symm p
   have hy : Subgroup.closure (Set.range y) = ⊤ := by
     change Subgroup.closure (Set.range ((F : FundamentalGroup ClosedPants p → _) ∘ x)) = ⊤
     rw [Set.range_comp, ← MonoidHom.map_closure, hgen,

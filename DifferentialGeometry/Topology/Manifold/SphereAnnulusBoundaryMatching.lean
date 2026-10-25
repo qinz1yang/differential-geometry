@@ -60,7 +60,7 @@ theorem exists_parametrized_sphere_annulus_of_smooth_partial_equiv
   have hbdy : e '' CI.boundary (S2 × unitInterval) = range e₀ ∪ range e₁ := by
     rw [DifferentialGeometry.Geometry.Boundary.image_boundary_eq_frontier_of_fullRank_closedEmbedding
       e he hclosed hder (by simp),hrange,hfront]
-  obtain ⟨D,h₀,h₁⟩ := Ehresmann.exists_intervalProduct_with_labeled_ends
+  obtain ⟨D,h₀,h₁⟩ := Topology.exists_interval_product_with_labeled_ends
     (Diffeomorph.refl CI (S2 × unitInterval) ∞) e he.continuous hinj
     (range e₀) (range e₁) (isPreconnected_range he₀.contMDiff.continuous)
     (isPreconnected_range he₁.contMDiff.continuous) hbdy

@@ -1,6 +1,7 @@
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.LocalDegree.ChartParity
 import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
+import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
 
 set_option autoImplicit false
 
@@ -100,12 +101,6 @@ theorem OrientedChartSimplex.chartOrientationParity_eq_zero {y : M}
   · simp only [h, mt hST.mpr h, ↓reduceIte]
     decide
 
-private theorem nonempty_orientedChartSimplex (o : TangentOrientationSection M) (p : M) :
-    Nonempty (OrientedChartSimplex o p) := by
-  obtain ⟨e, U, -, hp, h⟩ := exists_open_orientedChartSimplex o p
-  obtain ⟨T, -⟩ := h p hp
-  exact ⟨T⟩
-
 def chartCompParity (c : OpenPartialHomeomorph M ThreeSpace) {U : Set ThreeSpace}
     (hU : IsOpen U) {F : ThreeSpace → M} (hF : ContinuousOn F U) (hFi : InjOn F U)
     (x : U) (hx : F x ∈ c.source) : ZMod 2 :=
@@ -115,8 +110,8 @@ def chartCompParity (c : OpenPartialHomeomorph M ThreeSpace) {U : Set ThreeSpace
 
 def orientedParity (o : TangentOrientationSection M) {U : Set ThreeSpace} (hU : IsOpen U)
     {F : ThreeSpace → M} (hF : ContinuousOn F U) (hFi : InjOn F U) (x : U) : ZMod 2 :=
-  chartCompParity (Classical.choice (nonempty_orientedChartSimplex o (F x))).chart hU hF hFi x
-    (Classical.choice (nonempty_orientedChartSimplex o (F x))).center_mem
+  chartCompParity (Classical.choice (exists_orientedChartSimplex o (F x))).chart hU hF hFi x
+    (Classical.choice (exists_orientedChartSimplex o (F x))).center_mem
 
 section Parity
 
@@ -209,7 +204,7 @@ theorem orientedParity_congr {V : Set ThreeSpace} (hV : IsOpen V) {G : ThreeSpac
     (hG : ContinuousOn G V) (hGi : InjOn G V) {x : ThreeSpace} (hxU : x ∈ U) (hxV : x ∈ V)
     (hFG : F =ᶠ[𝓝 x] G) :
     orientedParity o hU hF hFi ⟨x, hxU⟩ = orientedParity o hV hG hGi ⟨x, hxV⟩ := by
-  obtain ⟨S⟩ := nonempty_orientedChartSimplex o (F x)
+  obtain ⟨S⟩ := exists_orientedChartSimplex o (F x)
   rw [orientedParity_eq_of_chart hU hF hFi ⟨x, hxU⟩ S,
     orientedParity_eq_of_chart_of_eq hV hG hGi S ⟨x, hxV⟩ hFG.self_of_nhds.symm]
   exact embeddingOrientationParity_congr (d := 2) _ _ _ _ _ _ _ _ (hFG.fun_comp S.chart)
@@ -219,7 +214,7 @@ theorem orientedParity_comp {V : Set ThreeSpace} (hV : IsOpen V) {g : ThreeSpace
     orientedParity o hV (hF.comp hg hm) (hFi.comp hgi hm) x =
       embeddingOrientationParity (d := 2) hV hg hgi x +
         orientedParity o hU hF hFi ⟨g x, hm x.2⟩ := by
-  obtain ⟨S⟩ := nonempty_orientedChartSimplex o (F (g x))
+  obtain ⟨S⟩ := exists_orientedChartSimplex o (F (g x))
   rw [orientedParity_eq_of_chart hV (hF.comp hg hm) (hFi.comp hgi hm) x S,
     orientedParity_eq_of_chart hU hF hFi ⟨g x, hm x.2⟩ S]
   have hW : IsOpen (V ∩ (F ∘ g) ⁻¹' S.chart.source) :=
@@ -284,7 +279,7 @@ theorem orientedParity_eq_zero_iff_of_mdifferentiableAt (x : U)
       Orientation.map (Fin 3) (LinearEquiv.ofBijective
           (mfderiv ThreeModel ThreeModel F x).toLinearMap hb) standardThreeOrientation =
         o.orientation (F x) := by
-  obtain ⟨S⟩ := nonempty_orientedChartSimplex o (F x)
+  obtain ⟨S⟩ := exists_orientedChartSimplex o (F x)
   rw [orientedParity_eq_of_chart hU hF hFi x S]
   have hcd : MDifferentiableAt ThreeModel ThreeModel (S.chart ∘ F) x :=
     S.differentiableAt.comp (x : ThreeSpace) hd

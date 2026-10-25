@@ -16,7 +16,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
 
-private theorem exists_orientation_adjustment (o : Orientation ℝ ThreeSpace (Fin 3)) :
+theorem exists_orientation_adjustment (o : Orientation ℝ ThreeSpace (Fin 3)) :
     ∃ L : ThreeSpace ≃L[ℝ] ThreeSpace,
       Orientation.map (Fin 3) L.toLinearEquiv o = standardThreeOrientation := by
   let b₀ := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis

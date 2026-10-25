@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompositionBounds
+import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
 
 noncomputable section
 
@@ -138,7 +139,7 @@ theorem crossChart_transfer_bound
   have hΩα_open : IsOpen Ωα := chartOverlapEuclid_isOpen (I := I) (M := M) α β
   set fβ : M → EuclN := fun x => (toEuclidean (E := E)) (extChartAt I β x) with hfβ_def
   have hK_E_compact : IsCompact (fβ '' K_M) :=
-    kEuclid_compact (I := I) (M := M) β hK_compact hK_β
+    chartImage_isCompact_of_compact_in_source (I := I) (M := M) β hK_compact hK_β
   have hK_E_sub : fβ '' K_M ⊆ Ωβ :=
     kEuclid_subset_overlap (I := I) (M := M) β α hK_β hK_α
   have hT_contDiffOn : ContDiffOn ℝ ∞
@@ -198,23 +199,6 @@ theorem crossChart_transfer_bound
       iteratedFDerivWithin_of_isOpen j hΩβ_open hy_overlap]
   rw [h_iter_lhs]
   exact hC (chartPushedRaw I α u) hraw_contDiffOn j hj_le y hy_mem_image
-
-theorem crossChart_transfer_bound_const
-    [I.Boundaryless] (ρ : SmoothPartitionOfUnity M I M Set.univ) (β α : M) (k : ℕ)
-    {K_M : Set M} (hK_compact : IsCompact K_M)
-    (hK_β : K_M ⊆ (chartAt H β).source)
-    (hK_α : K_M ⊆ (chartAt H α).source) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (u : M → ℝ), ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
-        ∀ j ∈ Finset.range (k + 1),
-        ∀ x ∈ K_M,
-          ‖iteratedFDeriv ℝ j (chartPushed (I := I) (M := M) ρ β u)
-              ((toEuclidean (E := E)) (extChartAt I β x))‖ ≤
-            C * ∑ i ∈ Finset.range (j + 1),
-              ‖iteratedFDeriv ℝ i (chartPushedRaw I α u)
-                (chartTransitionEuclid (I := I) (M := M) β α
-                  ((toEuclidean (E := E)) (extChartAt I β x)))‖ :=
-  crossChart_transfer_bound (I := I) (M := M) ρ β α k hK_compact hK_β hK_α
 
 end Chart
 end Sobolev

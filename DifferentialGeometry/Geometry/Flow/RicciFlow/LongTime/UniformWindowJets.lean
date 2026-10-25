@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalEndpointHorizon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalWindowCurvatureHorizon
 
 set_option autoImplicit false
 
@@ -97,18 +98,6 @@ private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpa
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-private theorem initial_curvature_norm_le_of_metric_bound_S54
-    {D : ℝ} {J : RealTimeInterval}
-    (L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J)
-    (g₀ : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
-    (hzero : L.base.metric 0 = g₀) (j : ℕ) (x : standardCapWindow D) {C : ℝ}
-    (hb : Real.sqrt (normSq0S g₀ x (4 + j) (iterCov g₀ 4 (metricRm04 g₀) j x)) ≤ C) :
-    nablaKRm04NormSqIntrinsic L j 0 x ≤ C ^ 2 := by
-  rw [← curvNormSq_eq, hzero]
-  unfold curvDerivNormSq
-  rw [curvCovDeriv_normSq_eq]
-  exact (Real.sqrt_le_iff).mp hb |>.2
-
 theorem window_flow_curvature_derivative_bound_local (N : ℕ) (T K : ℝ) :
     ∃ B : ℝ, 1 ≤ B ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -153,7 +142,7 @@ theorem window_flow_curvature_derivative_bound_local (N : ℕ) (T K : ℝ) :
     exact hsub hy
   apply hbound (standardCapWindow D) J L θ hθ hθT hL hslab hreg hgram x hcompactL
     (fun s hs y hy => hcurv s hs y (houter y hy))
-    (fun k hk hkN y hy => initial_curvature_norm_le_of_metric_bound_S54 L w.windowMetric
+    (fun k hk hkN y hy => StandardCap.initial_curvature_norm_le_of_metric_bound L w.windowMetric
       hzero k y (hinit k w hζ (by omega) y ((houter y hy).trans_lt hxD))) j hj t ht x
   rw [riemannianEDistOf_self]
   exact zero_le

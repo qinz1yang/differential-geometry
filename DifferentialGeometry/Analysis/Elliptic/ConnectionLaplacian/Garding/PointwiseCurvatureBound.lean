@@ -58,7 +58,7 @@ private lemma scale_sum_three_sq_le
       mul_le_mul_of_nonneg_left h (sq_nonneg C)
     _ = (C * (a + b + c)) ^ 2 := by ring
 
-private lemma nonneg_le_of_sq_le_sq
+lemma nonneg_le_of_sq_le_sq
     {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) :
     a ≤ b := by
   nlinarith [sq_nonneg (a - b)]

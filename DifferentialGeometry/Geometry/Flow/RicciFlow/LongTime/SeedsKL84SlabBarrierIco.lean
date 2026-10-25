@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84SlabBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialNoncollapsingBridge
 
 set_option autoImplicit false
 
@@ -39,14 +40,6 @@ theorem scalar_continuousWithinAt_initial {P : OrientedThreeStage.{u}} {a s : �
   exact ContinuousWithinAt.comp (g := F) (f := fun v : ℝ => (v, φ y))
     (hF.continuousOn.continuousWithinAt hya) hpair hmaps
 
-theorem scalar_continuousWithinAt_Ico {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) (y : P.Carrier) {c : ℝ} (hc : c ∈ Ico a s) :
-    ContinuousWithinAt (fun v => G.flow.scalar v y) (Ico a s) c := by
-  rcases hc.1.eq_or_lt with rfl | hlt
-  · exact scalar_continuousWithinAt_initial G y
-  · have hd := G.hasDerivAt_scalar_scalarEvolutionRate ⟨hlt, hc.2⟩ y
-    exact hd.continuousAt.continuousWithinAt
-
 theorem incoming_scalar_backward_barrier_Ico {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ} (hC : 0 < C)
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
@@ -61,7 +54,7 @@ theorem incoming_scalar_backward_barrier_Ico {P : OrientedThreeStage.{u}} {a s :
   · have hmem : Ico c s ∈ 𝓝[>] c :=
       mem_of_superset (Ioo_mem_nhdsGT hcs) Ioo_subset_Ico_self
     have hT : Tendsto (fun v => G.flow.scalar v y) (𝓝[>] c) (𝓝 (G.flow.scalar c y)) :=
-      ((scalar_continuousWithinAt_Ico G y ⟨hac, hcs⟩).mono (Ico_subset_Ico_left hac)).tendsto.mono_left
+      ((OrientedThreeStage.IncomingSlab.continuousWithinAt_scalar_time G y ⟨hac, hcs⟩).mono (Ico_subset_Ico_left hac)).tendsto.mono_left
         (nhdsWithin_le_of_mem hmem)
     have hψ : Tendsto (fun v => (β - 2 * C * (σ0 + (s - v)))⁻¹) (𝓝[>] c)
         (𝓝 ((β - 2 * C * (σ0 + (s - c)))⁻¹)) := by

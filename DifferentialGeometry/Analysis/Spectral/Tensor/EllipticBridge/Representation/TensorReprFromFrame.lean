@@ -106,7 +106,7 @@ private lemma tensorChartComponentScalar_chartImage_tsupport_subset_kernel
       (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma tensorChartComponent_continuous
+lemma tensorChartComponent_continuous
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

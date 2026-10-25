@@ -8,6 +8,7 @@ import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 
 noncomputable section
 
@@ -17,21 +18,13 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
-theorem loopCircle_intCast_eq_zero (n : ℤ) : (((n : ℝ)) : loopCircle) = 0 := by
-  refine (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mpr ⟨n, ?_⟩
-  simp
-
-theorem loopCircle_coe_add_intCast (t : ℝ) (n : ℤ) :
-    ((t + (n : ℝ) : ℝ) : loopCircle) = ((t : ℝ) : loopCircle) := by
-  rw [AddCircle.coe_add, loopCircle_intCast_eq_zero, add_zero]
-
 def intShiftCircleMap (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
     (hp : ∀ t, f (t + 1) = f t + (n : ℝ)) : C(loopCircle, loopCircle) :=
   periodicLoop (fun t => ((f t : ℝ) : loopCircle))
     (by
       intro t
       change ((f (t + 1) : ℝ) : loopCircle) = ((f t : ℝ) : loopCircle)
-      rw [hp, loopCircle_coe_add_intCast])
+      rw [hp, DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period])
     ((AddCircle.continuous_mk' (1 : ℝ)).comp hc)
 
 @[simp] theorem intShiftCircleMap_coe (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
@@ -114,7 +107,7 @@ theorem loopLift_zero (γ : freeLoop X) : loopLift γ 0 = γ 0 := rfl
 
 theorem loopLift_add_intCast (γ : freeLoop X) (t : ℝ) (n : ℤ) :
     loopLift γ (t + (n : ℝ)) = loopLift γ t := by
-  rw [loopLift_apply, loopLift_apply, loopCircle_coe_add_intCast]
+  rw [loopLift_apply, loopLift_apply, DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period]
 
 theorem loopLift_intCast (γ : freeLoop X) (n : ℤ) : loopLift γ ((n : ℝ)) = γ 0 := by
   have h := loopLift_add_intCast γ 0 n

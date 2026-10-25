@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Homology.CubeBoundaryFaceChain
 import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
 
 noncomputable section
 
@@ -41,7 +42,7 @@ private theorem hurewiczCubeChain_apply_one_eq_sum (c : GenLoop (Fin 3) X x) :
   erw [moduleCat_sum_apply]
   exact Finset.sum_congr rfl fun e _ => rfl
 
-private theorem cubeTetrahedralChain_eq_sum :
+theorem cubeTetrahedralChain_eq_sum :
     DifferentialGeometry.Topology.cubeTetrahedralChain =
       ∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) •
         DifferentialGeometry.Topology.integralSimplexChain 3
@@ -70,19 +71,12 @@ theorem hurewiczCubeChain_apply_one (c : GenLoop (Fin 3) X x) :
     exact (((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋3⦌)).symm_apply_eq).mpr h.symm
   rw [hσ]
 
-private theorem integralChainHom_apply_one (n : ℕ)
-    (y : (DifferentialGeometry.Topology.integralSingularChains X).X n) :
-    DifferentialGeometry.Topology.integralChainHom n y (ULift.up (1 : ℤ)) = y := by
-  change (DifferentialGeometry.Topology.integralChainHom n y).hom (ULift.up (1 : ℤ)) = y
-  rw [DifferentialGeometry.Topology.integralChainHom_hom, LinearMap.comp_apply]
-  exact LinearMap.toSpanSingleton_apply_one ℤ _ y
-
 private theorem integralChainHom_injective (n : ℕ) :
     Function.Injective (fun y : (DifferentialGeometry.Topology.integralSingularChains X).X n =>
       DifferentialGeometry.Topology.integralChainHom n y) := by
   intro y z h
   have h' := congrArg (fun phi => phi (ULift.up (1 : ℤ))) h
-  erw [integralChainHom_apply_one, integralChainHom_apply_one] at h'
+  erw [Topology.SimplexDegree.integralChainHom_apply_one, Topology.SimplexDegree.integralChainHom_apply_one] at h'
   exact h'
 
 theorem hurewiczCubeChain_eq_integralChainHom_cubeTetrahedralChain (c : GenLoop (Fin 3) X x) :
@@ -90,7 +84,7 @@ theorem hurewiczCubeChain_eq_integralChainHom_cubeTetrahedralChain (c : GenLoop 
       (DifferentialGeometry.Topology.singularChainImageGen 3 c.val
         DifferentialGeometry.Topology.cubeTetrahedralChain) := by
   apply uliftCoefficients_hom_ext
-  erw [hurewiczCubeChain_apply_one c, integralChainHom_apply_one]
+  erw [hurewiczCubeChain_apply_one c, Topology.SimplexDegree.integralChainHom_apply_one]
 
 theorem cubeTetrahedralChain_image_boundary_eq_faces (c : GenLoop (Fin 3) X x) :
     (DifferentialGeometry.Topology.integralSingularChains X).d 3 2

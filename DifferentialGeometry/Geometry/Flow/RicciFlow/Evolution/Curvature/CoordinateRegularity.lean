@@ -107,82 +107,6 @@ theorem solutionChartGramSmooth
   simp only [chartGramMatrix_apply, hbridge hp.2 i, hbridge hp.2 j,
     SolutionOn.family]
 
-omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]
-  [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma jet2GramD2Local
-    (g : SmoothRiemannianMetric I M) (x0 : M) {y : E}
-    (hG1 : ∀ᶠ z in nhds y,
-      DifferentiableAt Real (chartGramPi (I := I) g x0) z)
-    (hG2 : DifferentiableAt Real
-      (fun z => fderiv Real (chartGramPi (I := I) g x0) z) y)
-    (m i l j : Fin (Module.finrank Real E)) :
-    (jet2 (chartGramPi (I := I) g x0) y).2.2
-        (chartModelBasis E m) (chartModelBasis E i) l j =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g x0 l j)) y := by
-  simp only [jet2]
-  rw [fderiv2_matEntry hG2 (chartModelBasis E m) (chartModelBasis E i) l j]
-  have heq :
-      (fun z => (fderiv Real (chartGramPi (I := I) g x0) z)
-        (chartModelBasis E i) l j) =ᶠ[nhds y]
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g x0 l j) := by
-    filter_upwards [hG1] with z hz
-    rw [fderiv_matEntry hz (chartModelBasis E i) l j]
-    rfl
-  rw [heq.fderiv_eq]
-  rfl
-
-omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M]
-  [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartChrDerivJet
-    (g : SmoothRiemannianMetric I M) (x0 : M) {y : E}
-    (hy : y ∈ interior (extChartAt I x0).target)
-    (hG : DifferentiableAt Real (chartGramPi (I := I) g x0) y)
-    (hG1 : ∀ᶠ z in nhds y,
-      DifferentiableAt Real (chartGramPi (I := I) g x0) z)
-    (hG2 : DifferentiableAt Real
-      (fun z => fderiv Real (chartGramPi (I := I) g x0) z) y)
-    (m i j k : Fin (Module.finrank Real E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g x0 i j k) y =
-      jetChristoffelDeriv (chartModelBasis E)
-        (jet2 (chartGramPi (I := I) g x0) y) m i j k := by
-  rw [partialDeriv_chartChristoffel_eq g x0 m i j k hy]
-  simp only [jetChristoffelDeriv]
-  congr 1
-  refine Finset.sum_congr rfl fun l _ => ?_
-  rw [partialDeriv_chartInvGramOnE_eq g x0 y m k l hy]
-  simp only [chartChristoffelBracket, chartChristoffelBracketDeriv,
-    jet2_chartGram_invGram g x0 y,
-    jet2_chartGram_d1 g x0 hG,
-    jet2GramD2Local (I := I) g x0 hG1 hG2]
-
-omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M]
-  [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartRmEqJet
-    (g : SmoothRiemannianMetric I M) (x0 : M) {y : E}
-    (hy : y ∈ interior (extChartAt I x0).target)
-    (hG : DifferentiableAt Real (chartGramPi (I := I) g x0) y)
-    (hG1 : ∀ᶠ z in nhds y,
-      DifferentiableAt Real (chartGramPi (I := I) g x0) z)
-    (hG2 : DifferentiableAt Real
-      (fun z => fderiv Real (chartGramPi (I := I) g x0) z) y)
-    (i j k l : Fin (Module.finrank Real E)) :
-    chartRiemannTensor (I := I) g x0 i j k l y =
-      jetRiemann (chartModelBasis E)
-        (jet2 (chartGramPi (I := I) g x0) y) i j k l := by
-  rw [chartRiemannTensor_def]
-  simp only [jetRiemann]
-  rw [chartChrDerivJet (I := I) g x0 hy hG hG1 hG2 j i k l,
-    chartChrDerivJet (I := I) g x0 hy hG hG1 hG2 k i j l]
-  congr 1
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [chartChristoffel_eq_jet g x0 hG j m l,
-    chartChristoffel_eq_jet g x0 hG i k m,
-    chartChristoffel_eq_jet g x0 hG k m l,
-    chartChristoffel_eq_jet g x0 hG i j m]
-
 omit [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless]
@@ -281,7 +205,7 @@ theorem chartRmSmoothAt
         (fun z => fderiv Real (chartGramPi (I := I) (g q.1) x0) z) q.2 :=
       (hAt.fderiv_right (m := ∞) le_rfl).differentiableAt (by simp)
     simpa [G] using
-      chartRmEqJet (I := I) (g q.1) x0 hq.2 hDiff hDiffNhd hDiff2 i j k l
+      chartRiemann_eq_jet (I := I) (g q.1) x0 hq.2 hDiff hDiffNhd hDiff2 i j k l
   exact hmodel.congr_of_eventuallyEq heq
 
 omit [NeZero (Module.finrank ℝ E)]

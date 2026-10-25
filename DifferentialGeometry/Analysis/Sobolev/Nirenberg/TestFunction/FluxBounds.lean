@@ -15,35 +15,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-theorem abs_integral_flux_sub_integral_principal_le
-    {a b e t p q z w : α → ℝ} {L ε : ℝ}
-    (ha : AEStronglyMeasurable a μ) (hb : AEStronglyMeasurable b μ)
-    (he : AEStronglyMeasurable e μ) (ht : AEStronglyMeasurable t μ)
-    (hp : MemLp p 2 μ) (hq : MemLp q 2 μ) (hz : MemLp z 2 μ) (hw : MemLp w 2 μ)
-    (haL : ∀ᵐ x ∂μ, |a x| ≤ L) (hbL : ∀ᵐ x ∂μ, |b x| ≤ L)
-    (heL : ∀ᵐ x ∂μ, |e x| ≤ 1) (htL : ∀ᵐ x ∂μ, |t x| ≤ L)
-    (hε : 0 < ε) :
-    |(∫ x, (a x * p x + b x * e x * z x) * (q x + 2 * t x * w x) ∂μ) -
-      ∫ x, a x * p x * q x ∂μ| ≤
-      ε * (∫ x, p x ^ 2 ∂μ) + ε * (∫ x, q x ^ 2 ∂μ) +
-        ((4 * ε)⁻¹ * L ^ 2 + L ^ 4) * (∫ x, z x ^ 2 ∂μ) +
-        (ε⁻¹ * L ^ 4 + 1) * (∫ x, w x ^ 2 ∂μ) := by
-  exact DifferentialGeometry.Analysis.Integration.abs_integral_bilinear_perturbation_le
-    ha hb he ht hp hq hz hw haL hbL heL htL hε
-
-theorem abs_integral_lower_order_flux_le
-    {a b e p z w : α → ℝ} {L ε : ℝ}
-    (ha : AEStronglyMeasurable a μ) (hb : AEStronglyMeasurable b μ)
-    (he : AEStronglyMeasurable e μ)
-    (hp : MemLp p 2 μ) (hz : MemLp z 2 μ) (hw : MemLp w 2 μ)
-    (haL : ∀ᵐ x ∂μ, |a x| ≤ L) (hbL : ∀ᵐ x ∂μ, |b x| ≤ L)
-    (heL : ∀ᵐ x ∂μ, |e x| ≤ 1) (hε : 0 < ε) :
-    |∫ x, (a x * p x + b x * e x * z x) * (e x * w x) ∂μ| ≤
-      ε * (∫ x, p x ^ 2 ∂μ) + L ^ 2 / 2 * (∫ x, z x ^ 2 ∂μ) +
-        ((4 * ε)⁻¹ * L ^ 2 + 1 / 2) * (∫ x, w x ^ 2 ∂μ) := by
-  exact DifferentialGeometry.Analysis.Integration.abs_integral_lower_order_bilinear_perturbation_le
-    ha hb he hp hz hw haL hbL heL hε
-
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 
 noncomputable section
@@ -124,11 +95,11 @@ theorem abs_integral_nirenberg_flux_sub_principal_le_local
   have hcont := continuousOn_translate_diffQuot hc k s hηs
   have hDη : Continuous (fun x => fderiv ℝ η x (EuclideanSpace.single j 1)) :=
     (hη.continuous_fderiv (by simp)).clm_apply continuous_const
-  have hp := (memLp_cutoff_mul_diffQuot_local hΩ hg hη.continuous hηc k s hηs).restrict K
-  have hq := (memLp_cutoff_mul_diffQuot_local hΩ hv hη.continuous hηc k s hηs).restrict K
+  have hp := (Elliptic.memLp_cutoff_mul_diffQuot hΩ hg hη.continuous hηc k s hηs).restrict K
+  have hq := (Elliptic.memLp_cutoff_mul_diffQuot hΩ hv hη.continuous hηc k s hηs).restrict K
   have hz := hg.mono_measure (Measure.restrict_mono_set _ hKΩ)
   have hw := memLp_diffQuot_restrict hΩ hK hu k s hηs
-  have hi := abs_integral_flux_sub_integral_principal_le
+  have hi := Integration.abs_integral_bilinear_perturbation_le
     (hcont.1.aestronglyMeasurable hK) (hcont.2.aestronglyMeasurable hK)
     (hη.continuous.aestronglyMeasurable) (hDη.aestronglyMeasurable)
     hp hq hz hw
@@ -182,10 +153,10 @@ theorem abs_integral_nirenberg_lower_order_flux_le_local
   have hK : MeasurableSet K := (isClosed_tsupport η).measurableSet
   have hKΩ : K ⊆ Ω := (self_subset_cthickening _).trans hηs
   have hcont := continuousOn_translate_diffQuot hc k s hηs
-  have hp := (memLp_cutoff_mul_diffQuot_local hΩ hg hη hηc k s hηs).restrict K
+  have hp := (Elliptic.memLp_cutoff_mul_diffQuot hΩ hg hη hηc k s hηs).restrict K
   have hz := hg.mono_measure (Measure.restrict_mono_set _ hKΩ)
   have hw := memLp_diffQuot_restrict hΩ hK hu k s hηs
-  have hi := abs_integral_lower_order_flux_le
+  have hi := Integration.abs_integral_lower_order_bilinear_perturbation_le
     (hcont.1.aestronglyMeasurable hK) (hcont.2.aestronglyMeasurable hK) hη.aestronglyMeasurable
     hp hz hw
     ((ae_restrict_mem hK).mono fun x hx => hτ x hx)
@@ -223,7 +194,7 @@ private theorem integral_cutoff_diffQuot_sq_le_restrict
   refine ⟨integral_nonneg (fun x => sq_nonneg _), ?_⟩
   rw [← integral_sq_cutoff_diffQuot_eq_restrict]
   have hm := memLp_diffQuot_restrict hΩ (isClosed_tsupport η).measurableSet hu k s hηs
-  apply integral_mono ((memLp_cutoff_mul_diffQuot_local hΩ hu hη hηc k s hηs).restrict _).integrable_sq
+  apply integral_mono ((Elliptic.memLp_cutoff_mul_diffQuot hΩ hu hη hηc k s hηs).restrict _).integrable_sq
     hm.integrable_sq
   intro x
   dsimp only
@@ -377,7 +348,7 @@ theorem integral_nirenberg_flux_lower_bound_local
     · simp only [En₀, mul_pow]
     · intro i _
       simpa only [mul_pow] using
-        (memLp_cutoff_mul_diffQuot_local hΩ (hg i) hη.continuous hηc k s hηs).integrable_sq
+        (Elliptic.memLp_cutoff_mul_diffQuot hΩ (hg i) hη.continuous hηc k s hηs).integrable_sq
   have hP : lam * ∑ i, En₀ i ≤ ∑ i, ∑ j, P₀ i j := by
     have hi := integral_shifted_principal_ge_local hΩ hg hη.continuous hηc hA hcoer k s hηs
     rwa [hE] at hi
@@ -423,13 +394,13 @@ private theorem memLp_nirenberg_flux_local
   have hηlp : MemLp η ∞ volume := hη.continuous.memLp_of_hasCompactSupport hηc
   have hfirst : MemLp (fun x => η x * (η x * diffQuot k h g x)) 2 volume :=
     hηlp.fun_mul (r := 2)
-      (memLp_cutoff_mul_diffQuot_local hΩ hg hη.continuous hηc k h hηs)
+      (Elliptic.memLp_cutoff_mul_diffQuot hΩ hg hη.continuous hηc k h hηs)
   let χ := fun x => 2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1)
   have hχ : Continuous χ := (continuous_const.mul hη.continuous).mul
     ((hη.continuous_fderiv (by simp)).clm_apply continuous_const)
   have hχc : HasCompactSupport χ := hηc.mul_left.mul_right
   have hχs : tsupport χ ⊆ tsupport η := tsupport_mul_subset_left.trans tsupport_mul_subset_right
-  have hsecond := memLp_cutoff_mul_diffQuot_local hΩ hu hχ hχc k h
+  have hsecond := Elliptic.memLp_cutoff_mul_diffQuot hΩ hu hχ hχc k h
     ((cthickening_subset_of_subset _ hχs).trans hηs)
   apply (hfirst.add hsecond).ae_eq
   filter_upwards with x
@@ -487,7 +458,7 @@ theorem integral_normalized_multiplier_nirenberg_flux_eq_local
     2 * η y * fderiv ℝ η y (EuclideanSpace.single j 1) * diffQuot k h u y
   have hDG : MemLp (diffQuot k (-h) G) 2 (volume.restrict Ω) :=
     (memLp_diffQuot_two k (-h) (memLp_nirenberg_flux_local hΩ hu hv hη hηc k j h hηs)).restrict Ω
-  have hηdu := memLp_cutoff_mul_diffQuot_local hΩ hu hη.continuous hηc k h hηs
+  have hηdu := Elliptic.memLp_cutoff_mul_diffQuot hΩ hu hη.continuous hηc k h hηs
   have hN : MemLp (nirenbergTestFunction k h η u) 2 (volume.restrict Ω) := by
     have hηsq : MemLp (fun x => (η x)^2 * diffQuot k h u x) 2 volume := by
       convert (hη.continuous.memLp_of_hasCompactSupport hηc : MemLp η ∞ volume).fun_mul

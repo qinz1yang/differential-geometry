@@ -208,7 +208,7 @@ private theorem ricciUpperBoundReact_eval
     tensor02_realizes_ext (I := I) (M := M) hrealBundled hrealSec
   rw [hT]
 
-private theorem ricciUpperBoundReactAt_eq_neg_shift
+theorem ricciUpperBoundReactAt_eq_neg_shift
     (g : SmoothRiemannianMetric I M) {x : M}
     (A : Tensor02At (I := I) (M := M) x) (v : TangentSpace I x) :
     ricciUpperBoundReactAt (I := I) g A (vec2 (I := I) v v) =
@@ -788,7 +788,7 @@ theorem ricci_upper_bound_reaction_null
   null_of_symm (I := I) (M := M) (ricciUpperBoundReact_symmInputOn (I := I) G U)
     (ricci_upper_bound_reaction_null_symm (I := I) G U hdim)
 
-private theorem ricciUpperBoundReactAt_shift_invariant
+theorem ricciUpperBoundReactAt_shift_invariant
     (g : SmoothRiemannianMetric I M) {x : M}
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (A : Tensor02At (I := I) (M := M) x) (c : Real) (v : TangentSpace I x) :
@@ -908,7 +908,7 @@ private theorem ricciUpperBoundReact_barrier_eq
   rw [← ricciUpperBoundReact_eval (I := I) S t x v]
   rfl
 
-private theorem ricciUpperBoundSpatialModel
+theorem ricciUpperBoundSpatialModel
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) :

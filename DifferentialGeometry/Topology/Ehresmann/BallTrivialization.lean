@@ -247,7 +247,7 @@ theorem exists_trivialization_over_planeBall_of_proper {r : ℝ}
   let Z : Fin 2 → (z : N) → TangentSpace 𝓘(ℝ, ℝ²) z := fun i z => V i z.1
   have hZ : ∀ i, ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ²).tangent ∞
       (fun z : N => (⟨z, Z i z⟩ : TangentBundle 𝓘(ℝ, ℝ²) N)) := fun i =>
-    DifferentialGeometry.VectorField.contMDiff_tangentSection_restrict_opens N
+    DifferentialGeometry.VectorField.contMDiff_restrict N
       (contMDiff_modelTangentSection_of_contDiff (hV i)).contMDiffOn
   have hZc : ∀ i, IsCompact (tsupport (Z i)) := by
     intro i

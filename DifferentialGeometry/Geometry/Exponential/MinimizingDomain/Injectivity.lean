@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
 import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -38,7 +40,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
   [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-private theorem mfderiv_comp_add_const_apply_one
+theorem mfderiv_comp_add_const_apply_one
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) γ) (T a : ℝ) :
     (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γ (s + T)) a (1 : ℝ) : E) =
       (mfderiv 𝓘(ℝ, ℝ) I γ (a + T) (1 : ℝ) : E) := by
@@ -58,36 +60,6 @@ private theorem mfderiv_comp_add_const_apply_one
   change (mfderiv 𝓘(ℝ, ℝ) I γ (a + T)) ((ContinuousLinearMap.id ℝ ℝ) (1 : ℝ)) =
       (mfderiv 𝓘(ℝ, ℝ) I γ (a + T)) (1 : ℝ)
   simp
-
-omit [T2Space (TangentBundle I M)]
-  [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-private theorem mfderiv_zero_eq_initial_velocity
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {J : Set ℝ}
-    {p : M} {v : TangentSpace I p} (hJ : IsOpen J) (h0J : (0 : ℝ) ∈ J)
-    (hγ : Geodesic.IsGeodesicOnWithInitial (I := I) g γ J p v) :
-    (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) = (v : E) := by
-  obtain ⟨f, hproj, hf0, hf⟩ := hγ
-  have hfat : IsMIntegralCurveAt f (Geodesic.geodesicVectorField (I := I) g) 0 :=
-    hf.isMIntegralCurveAt (hJ.mem_nhds h0J)
-  have hprojcont : ContinuousAt (fun t => (f t).proj) 0 :=
-    (FiberBundle.continuous_proj E (TangentSpace I)).continuousAt.comp hfat.continuousAt
-  have hsrc0 : (f 0).proj ∈ (chartAt H p).source := by
-    rw [hf0]
-    exact mem_chart_source H p
-  have hsrc : (fun t => (f t).proj) ⁻¹' (chartAt H p).source ∈ 𝓝 (0 : ℝ) :=
-    hprojcont.preimage_mem_nhds ((chartAt H p).open_source.mem_nhds hsrc0)
-  have hfchart : IsMIntegralCurveAt f
-      (Geodesic.geodesicVectorFieldChart (I := I) g p) 0 := by
-    rw [isMIntegralCurveAt_iff]
-    refine ⟨J ∩ (fun t => (f t).proj) ⁻¹' (chartAt H p).source,
-      Filter.inter_mem (hJ.mem_nhds h0J) hsrc, ?_⟩
-    apply (Geodesic.isMIntegralCurveOn_geodesicVectorFieldChart_iff
-      (I := I) g p (fun _ ht => ht.2)).mpr
-    exact hf.mono inter_subset_left
-  have hvel := Geodesic.IsMIntegralCurveAt.mfderiv_proj_one (I := I) hfchart hsrc0
-  have hfun : (fun t => (f t).proj) = γ := funext hproj
-  rw [hfun, hf0] at hvel
-  exact hvel
 
 theorem injOn_expMap_extendibleMinimizingDomain
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -136,14 +108,14 @@ theorem injOn_expMap_extendibleMinimizingDomain
     dsimp only [u]
     change g.inner p (L⁻¹ • (show TangentSpace I p from v))
       (L⁻¹ • (show TangentSpace I p from v)) = 1
-    rw [gInner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from v), hvinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from v), hvinner]
     field_simp [hLne]
   have hzunit : g.inner p (show TangentSpace I p from z)
       (show TangentSpace I p from z) = 1 := by
     dsimp only [z]
     change g.inner p (L⁻¹ • (show TangentSpace I p from w))
       (L⁻¹ • (show TangentSpace I p from w)) = 1
-    rw [gInner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from w), hwinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from w), hwinner]
     field_simp [hLne]
   have hLu : L • u = v := by
     dsimp only [u]
@@ -478,8 +450,8 @@ theorem injOn_expMap_extendibleMinimizingDomain
     simp only [Function.comp_apply, neg_add_cancel] at hneg
     have hsnd := congrArg (fun q : TangentBundle I M => (q.snd : E)) hneg
     simpa only [DifferentialGeometry.velocityLift_snd] using! hsnd
-  have hinitw := mfderiv_zero_eq_initial_velocity (I := I) g hJwopen h0Jw hγwinit
-  have hinitv := mfderiv_zero_eq_initial_velocity (I := I) g hJvopen h0Jv hγvinit
+  have hinitw := RadialSurjectivity.geo_init_deriv (I := I) g hJwopen h0Jw hγwinit
+  have hinitv := RadialSurjectivity.geo_init_deriv (I := I) g hJvopen h0Jv hγvinit
   have hzu : (z : E) = (u : E) := by
     rw [hinitw, hinitv] at hvel0
     exact hvel0

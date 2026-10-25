@@ -281,7 +281,7 @@ theorem disk_gauge_has_controlled_mollifications
       (Eventually.of_forall hψ0) hPQi hGDi hresMeas hPQlim hGDlim
     exact ⟨hPQi, hPQlim, hresi, hreslim⟩
 
-private theorem continuousOn_inverse_apply_of_isUnit
+theorem continuousOn_inverse_apply_of_isUnit
     {Ω : Set ℂ} {P : ℂ → V →L[ℂ] V} {ξ : ℂ → V}
     (hP : ContinuousOn P Ω) (hξ : ContinuousOn ξ Ω)
     (hunit : ∀ z ∈ Ω, IsUnit (P z)) :

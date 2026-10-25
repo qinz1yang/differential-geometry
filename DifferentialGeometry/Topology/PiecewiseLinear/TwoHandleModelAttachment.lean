@@ -464,7 +464,7 @@ theorem isSmoothHandleStage_adjunction_of_twoHandleCollar
     fun b => hExtr ▸ mem_range_self b
   have hWeq : range Ext ∪ twoHandleCollar a = Metric.closedBall 0 1 ∪ twoHandleCollar a := by
     rw [hExtr]
-  refine isSmoothHandleStage_adjunction_of_modelCharts hi hψ hExt ?_ ?_ ?_ hV hθV hΘO hΘθ hθΘ
+  refine isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding hi hψ hExt ?_ ?_ ?_ hV hθV hΘO hΘθ hθΘ
     hΘi hθs hΘs (twoHandleChartSource a) (isOpen_twoHandleChartSource a)
     (twoHandleChartTarget a) (isOpen_twoHandleChartTarget a) twoHandleChartVec twoHandleChartInv
     ?_ ?_ ?_ (twoHandleChart_right a) ?_ (continuousOn_twoHandleChartInv a) (Rim := twoHandleRim)

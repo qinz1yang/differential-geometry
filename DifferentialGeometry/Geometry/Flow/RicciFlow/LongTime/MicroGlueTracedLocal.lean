@@ -46,16 +46,6 @@ private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpac
   exact (congrArg (fun f => f z v w)
     (DifferentialGeometry.scaleMetric_mul a b ha hb g)).symm
 
-private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
-    {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
-    (hcover : Metric.closedBall q d ⊆
-      insert q (range (fun z : W => (z : UniformSpace.Completion W))))
-    (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
-    (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
-    IsCompact (Metric.closedBall x r) := by
-  exact (UniformSpace.Completion.coe_isometry (α := W)).isCompact_closedBall_of_punctured_closedBall
-    hK hcover hr hd
-
 private theorem endpoint_scalar_eq_limit {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :

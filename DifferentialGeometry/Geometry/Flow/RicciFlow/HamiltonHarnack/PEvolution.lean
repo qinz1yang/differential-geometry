@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
+import DifferentialGeometry.Geometry.Curvature.Algebraic.Reaction
 
 set_option autoImplicit false
 
@@ -173,11 +174,6 @@ def hamiltonPHeatComponent
     uhlenbeckHeatNablaRicciComponent Ric nablaRic nablaDtRic nabla3Ric b a c
 
 omit [DecidableEq Idx] in
-private theorem sum_swap_two (F : Idx -> Idx -> Real) :
-    (∑ a : Idx, ∑ b : Idx, F a b) = ∑ a : Idx, ∑ b : Idx, F b a := by
-  exact Finset.sum_comm.trans (by rfl)
-
-omit [DecidableEq Idx] in
 private theorem hamiltonP_reaction_regroup
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
@@ -248,7 +244,7 @@ private theorem hamiltonP_reaction_regroup
             refine Finset.sum_congr rfl fun e _ => ?_
             rw [hCurv d e]
       _ = ∑ d : Idx, ∑ e : Idx, R a d e b * nablaRic e d c := by
-            exact sum_swap_two
+            exact Geometry.Curvature.sumTwo_swap
               (fun d e => R a e d b * nablaRic d e c)
   have hSlotA :
       curvatureSlotActionContraction R

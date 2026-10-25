@@ -34,7 +34,7 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private theorem cutoff_grad_le
+theorem cutoff_grad_le
     {r C : ℝ} {V H : ℝ≥0∞} (hr : 0 < r)
     (hHr : 0 < H.toReal)
     (hVH : V.toReal < C * H.toReal) :
@@ -63,7 +63,7 @@ private theorem cutoff_grad_le
   exact mul_le_mul_of_nonneg_left
     ((div_le_iff₀ hHr).2 hVH.le) (by norm_num)
 
-private theorem scale_curv_eq (n : ℕ) {r : ℝ} (hr : 0 < r) :
+theorem scale_curv_eq (n : ℕ) {r : ℝ} (hr : 0 < r) :
     r ^ 2 * ((n : ℝ) ^ 2 * Real.sqrt (1 / r ^ 4)) = (n : ℝ) ^ 2 := by
   have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
   rw [show r ^ 4 = (r ^ 2) ^ 2 by ring]
@@ -71,7 +71,7 @@ private theorem scale_curv_eq (n : ℕ) {r : ℝ} (hr : 0 < r) :
   rw [Real.sqrt_sq_eq_abs, abs_of_pos (one_div_pos.mpr hr2)]
   field_simp
 
-private theorem log_scale_eq (n : ℕ) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) :
+theorem log_scale_eq (n : ℕ) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) :
     Real.log v +
         (Real.log (perelmanDensityPrefactor n (r ^ 2)) - (n : ℝ)) =
       Real.log (v / r ^ n) +

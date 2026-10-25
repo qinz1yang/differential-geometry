@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10FinalSlabCeilingCXJF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDProtCP6SB2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10TopCeilingCXJF2
 
 set_option autoImplicit false
 
@@ -352,7 +353,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_final_P6HK
       max_lt (by linarith only [h6]) (by linarith only [hM])
     linarith only [hmx]
   have hL0 : 0 ≤ L n := zero_le_one.trans hL6
-  have hprotC' := Topology.ObservedHistory.hprotC_gen_of_ceiling (K n) (haT n)
+  have hprotC' := Topology.ObservedHistory.hprotC_top_of_ceiling (K n) (haT n)
     (hsmall n) (hclock n) (seedTrace n) (hsT n) (has n) (y n) (L n) (hR n) hL0 (hgood n) hQb hstep
     haS haσ haL hdepth hz A' rec' hDm' hnc' hscale'
   have hceil := Topology.ObservedHistory.scalar_le_two_mul_finalSlab_ceiling (Cball := 1) (Qb := Qb)

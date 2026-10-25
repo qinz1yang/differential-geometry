@@ -18,7 +18,7 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-private theorem p5l_recenter_transport
+theorem p5l_recenter_transport
     {P P' Q Q' D₀ N₀ D₁ N₁ : OrientedThreeStage.{u}}
     (hP : P = P') (hQ : Q = Q') (hD : D₀ = D₁) (hN : N₀ = N₁)
     {X : SmoothCutCapTransition P Q D₀ N₀} {X' : SmoothCutCapTransition P' Q' D₁ N₁}
@@ -66,7 +66,7 @@ private theorem p5l_recenter_transport
   cases hSN
   exact ⟨rfl, id, id, id, id, id⟩
 
-private theorem p5l_order_transport
+theorem p5l_order_transport
     {P P' Q Q' D₀ N₀ D₁ N₁ : OrientedThreeStage.{u}}
     (hP : P = P') (hQ : Q = Q') (hD : D₀ = D₁) (hN : N₀ = N₁)
     {X : SmoothCutCapTransition P Q D₀ N₀} {X' : SmoothCutCapTransition P' Q' D₁ N₁}

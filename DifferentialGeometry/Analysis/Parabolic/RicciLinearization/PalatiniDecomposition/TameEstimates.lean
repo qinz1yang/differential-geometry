@@ -404,7 +404,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
       intro x v w
       rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensorBilin_smul, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensorBilin_smul, hTsymm x v w]
     have hsymmT : ccTensor02Symm (I := I) (M := M) g₀ T = T :=
-      ccTensor02Symm_eq_self (I := I) (M := M) g₀ T hTsymm
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g₀ T hTsymm
     beta_reduce
     simp only [iteratedCovGrad_zero]
     have hfam : (2 : ℝ) • riemannPalatiniDecompositionC2Family (I := I) (M := M) g₀ T hδ hδZ
@@ -419,7 +419,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
           (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ T)
           (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1 := by
-      rw [riemannPalatiniDecompositionC2Family_eq_ccTensor02Symm_kernel (I := I) (M := M) g₀ T hδ hδZ _ _
+      rw [riemannPalatiniDecomposition_eq_curvatureActionKernel_symm (I := I) (M := M) g₀ T hδ hδZ _ _
         (fun _ => rfl) s,
         hsymmT, smul_smul]
       rfl
@@ -528,7 +528,7 @@ theorem riemannPalatiniDecompositionC2Family_riemannianFiberNormSq_le
       (convexPerturbation (I := I) g₀ T 0 s) htie hδ_lt hδP
       (ccTensorUnitValueSection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T))
       hδ0 (toModel_unitValue_ccTensor02Symm_abs_le (I := I) (M := M) g₀ T hδ) σp x
-  rw [riemannPalatiniDecompositionC2Family_eq_ccTensor02Symm_kernel (I := I) (M := M) g₀ T hδ hδZ
+  rw [riemannPalatiniDecomposition_eq_curvatureActionKernel_symm (I := I) (M := M) g₀ T hδ hδZ
     qA qB hq s]
   rw [smul_smul, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
     DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 4 2 x]
@@ -654,7 +654,7 @@ theorem exists_riemannPalatiniDecompositionC2Family_l2JetWindow
     qA qB hq, ?_⟩
   intro i s hs
   obtain ⟨hs0, hs1⟩ := hs
-  rw [riemannPalatiniDecompositionC2Family_eq_ccTensor02Symm_kernel (I := I) (M := M) g₀ T hδ hδZ
+  rw [riemannPalatiniDecomposition_eq_curvatureActionKernel_symm (I := I) (M := M) g₀ T hδ hδZ
     qA qB hq s]
   rw [curvatureActionKernelCoeffField, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real,
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real,

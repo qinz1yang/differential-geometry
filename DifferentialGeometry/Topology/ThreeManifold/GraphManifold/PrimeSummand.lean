@@ -52,7 +52,7 @@ theorem diffeomorph_sphere_or_orientedDiffeomorph_of_finiteConnectedSum_of_isPri
       obtain ⟨s⟩ := nonempty_orientedDiffeomorph_standardThreeSphereLift_of_diffeomorph _ f
       obtain ⟨c⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph
         (ClosedOrientedManifold.OrientedDiffeomorph.refl X.toClosedOrientedManifold) s
-      obtain ⟨v⟩ := connectedSum_sphere_right X
+      obtain ⟨v⟩ := nonempty_orientedDiffeomorph_connectedSum_sphere_right_unit X
       exact Or.inr ⟨v.symm.trans (c.symm.trans e')⟩
 
 end DifferentialGeometry.Topology

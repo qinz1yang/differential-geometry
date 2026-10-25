@@ -118,6 +118,7 @@ import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
 set_option autoImplicit false
 
@@ -410,7 +411,7 @@ theorem false_of_neg_monodromy_lift {S : Type u} [TopologicalSpace S]
     have h := Diffeomorph.prodCongr_preservesOrientation (I := 𝓘(ℝ, ℝ)) (J := 𝓘(ℝ, ℝ))
       (I' := 𝓘(ℝ, ℝ)) (J' := 𝓘(ℝ, ℝ)) le_rfl le_rfl φ lineShift hrev
       lineShift_preservesOrientation
-    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.MobiusCover.productOrientation_opposite_left] at h
+    rw [← DifferentialGeometry.productOrientation_opposite] at h
     exact h
   let x₀ : AddCircle (1 : ℝ) × ℝ := (0, 0)
   have hcard : Fintype.card (Fin (1 + 1)) = Module.finrank ℝ (TangentSpace
@@ -508,9 +509,6 @@ theorem lineInterp_add_int (hG1 : ∀ t, G (t + 1) = G t + 1) (θ x : ℝ) (k : 
     rw [neg_add_cancel_right] at h
     linarith
 
-theorem coe_int_eq_zero (k : ℤ) : ((k : ℝ) : AddCircle (1 : ℝ)) = 0 := by
-  rw [show (k : ℝ) = k • (1 : ℝ) by simp, AddCircle.coe_zsmul, AddCircle.coe_period, smul_zero]
-
 theorem surjective_lineInterp (hG : ContDiff ℝ ∞ G) (hG1 : ∀ t, G (t + 1) = G t + 1)
     (θ : ℝ) : Surjective fun y => lineInterp G (θ, y) := by
   intro u
@@ -575,7 +573,7 @@ theorem injective_circleInterp (hG : ContDiff ℝ ∞ G) (hG' : ∀ t, 0 < deriv
     linarith
   have := (strictMono_lineInterp hG hG' θ).injective hx'
   change ((x : ℝ) : AddCircle (1 : ℝ)) = (x' : AddCircle (1 : ℝ))
-  rw [this, AddCircle.coe_add, coe_int_eq_zero, add_zero]
+  rw [this, AddCircle.coe_add, loopCircle_coe_intCast, add_zero]
 
 theorem surjective_circleInterp (hG : ContDiff ℝ ∞ G) (hG1 : ∀ t, G (t + 1) = G t + 1)
     (θ : ℝ) : Surjective (circleInterp hG1 θ) := by
@@ -828,7 +826,7 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     change p (Ψ (CI (angleLift 0 q.1) q.2, angleLift 0 q.1)) = dC q.1
     rw [hpΨ]
     conv_rhs => rw [← coe_angleLift 0 q.1]
-    exact (diffeomorphCircle_coe _).symm
+    exact (AddCircle.diffeomorphCircle_apply_coe _).symm
   have he₀inj : Injective e₀ := by
     rintro ⟨y, z⟩ ⟨y', z'⟩ h
     have hy : y = y' := dC.injective ((hpe (y, z)).symm.trans ((congrArg p h).trans

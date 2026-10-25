@@ -400,7 +400,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
           simp
         rw [hfun]
         exact
-          mdiffAt_finset_sum (I := I) Finset.univ
+          mdifferentiableAt_finset_sum (I := I) Finset.univ
             (fun q : Fin s => fun p : M =>
               alphaSec p (fun a : Fin s => VYq q a p))
             (by intro q hq; exact hCY_mdiff q)
@@ -418,7 +418,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
           simp
         rw [hfun]
         exact
-          mdiffAt_finset_sum (I := I) Finset.univ
+          mdifferentiableAt_finset_sum (I := I) Finset.univ
             (fun q : Fin s => fun p : M =>
               alphaSec p (fun a : Fin s => VXq q a p))
             (by intro q hq; exact hCX_mdiff q)

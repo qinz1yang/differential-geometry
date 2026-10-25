@@ -26,7 +26,7 @@ private theorem fin_segment_left {m : Nat} {i j : Fin m} (hji : j < i) :
   change j.val + 1 ≤ i.val
   exact hji
 
-private theorem fin_segment_right {m : Nat} {i j : Fin m} (hij : i < j) :
+theorem fin_segment_right {m : Nat} {i j : Fin m} (hij : i < j) :
     i.succ ≤ j.castSucc := by
   change i.val + 1 ≤ j.val
   exact hij

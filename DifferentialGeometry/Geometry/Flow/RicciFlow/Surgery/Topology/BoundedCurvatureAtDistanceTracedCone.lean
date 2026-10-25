@@ -48,45 +48,6 @@ private theorem isCompact_riemannianClosedBallOf_endpoint_of_traces {P : Oriente
   exact (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p)
     continuous_const).isCompact
 
-private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
-    scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  simp only [scaleMetric_inner]
-  rw [habc]
-  ring
-
-private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
-    {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
-    (hcover : Metric.closedBall q d ⊆
-      insert q (range (fun z : W => (z : UniformSpace.Completion W))))
-    (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
-    (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
-    IsCompact (Metric.closedBall x r) := by
-  let K := Metric.closedBall (x : UniformSpace.Completion W) r
-  have hKd : K ⊆ Metric.closedBall q d := by
-    intro z hz
-    have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-    change dist z q ≤ d
-    linarith [dist_triangle z (x : UniformSpace.Completion W) q]
-  have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
-  have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
-    intro z hz
-    rcases hcover (hKd hz) with hzq | hzr
-    · exfalso
-      have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-      rw [hzq, dist_comm] at hz'
-      linarith
-    · exact hzr
-  have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
-    ext z
-    simp only [K, mem_preimage, Metric.mem_closedBall, UniformSpace.Completion.dist_eq]
-  rw [← hpre]
-  exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-    hKr).mpr hKc
-
 theorem RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ m, ((H m).stage (Fin.last (H m).eventCount)).ClosedSlab
@@ -165,7 +126,7 @@ theorem RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness_of_tra
       obtain ⟨Wm, _⟩ := hW _ _ hm
       have hQ₂pos : 0 < Q₂ m := zero_lt_one.trans_le (hQ₂ m)
       have hb := (Wm.scalar_bounds _ (Wm.ball_inside
-        (riemannianBallOf_mono _ _ Wm.radius_lower (hball z hz)))).2
+        (DifferentialGeometry.riemannianBallOf_mono _ _ Wm.radius_lower (hball z hz)))).2
       have hLz : metricScalarAt
           ((A m).endpointTerminalLimitMetric ((H m).stage (Fin.last (H m).eventCount))).metric z =
           (A m).flow.scalar (time m) z.val :=

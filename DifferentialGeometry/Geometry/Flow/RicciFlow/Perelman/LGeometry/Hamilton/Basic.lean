@@ -520,36 +520,6 @@ theorem lK_energy_eq
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
-theorem lRayLag_int
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
-    (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S T x Z) :
-    IntervalIntegrable
-      (lRegularizedLagrangian S T (lRegularizedCurve S T x Z)) MeasureTheory.volume 0 b := by
-  let U : Set Real := lRegularizedDomain S T x Z
-  let alpha : Real → M := lRegularizedCurve S T x Z
-  let z : E := Z
-  have hpair : ContDiff Real ∞ (fun s : Real ↦ (z, s)) :=
-    contDiff_const.prodMk contDiff_id
-  have hlag : ContDiffOn Real ∞ (lRegularizedLagrangian S T alpha) U := by
-    change ContDiffOn Real ∞
-      ((fun q : E × Real ↦
-        lRegularizedLagrangian S T (fun s ↦ lRegularizedCurve S T x q.1 s) q.2) ∘
-          fun s : Real ↦ (z, s)) U
-    exact (contDiffOn_lRegularizedLagrangian_lRegularizedCurve S hS T x).comp hpair.contDiffOn
-      (fun s (hs : s ∈ U) ↦ by
-        change s ∈ lRegularizedDomain S T x z
-        change s ∈ lRegularizedDomain S T x Z at hs
-        exact hs)
-  have hseg : Set.Icc (0 : Real) b ⊆ U := by
-    intro s hs
-    simpa only [U] using lRegularizedDomain_segment S T x Z hbdom hs.1 hs.2
-  exact (hlag.continuousOn.mono hseg).intervalIntegrable_of_Icc hb.le
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lRayHam_int
@@ -589,7 +559,7 @@ theorem lRayHam_int
     hFdcont.intervalIntegrable_of_Icc hb.le
   have hLagInt : IntervalIntegrable (lRegularizedLagrangian S T alpha)
       MeasureTheory.volume 0 b := by
-    simpa only [alpha] using lRayLag_int S hS T x Z hb hbdom
+    simpa only [alpha] using intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve S hS T x Z hb hbdom
   have hright : IntervalIntegrable
       (fun s ↦ (lRegularizedLagrangian S T alpha s - deriv F s) / 4)
       MeasureTheory.volume 0 b := (hLagInt.sub hFdint).div_const 4
@@ -623,7 +593,7 @@ theorem lK_ray_energy
         b * lRegularizedLagrangian S T (lRegularizedCurve S T x Z) b) / 2 := by
   exact lK_energy_eq S hS T b
     (lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hb hbdom)
-    (lRayLag_int S hS T x Z hb hbdom)
+    (intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve S hS T x Z hb hbdom)
     (lRayHam_int S hS T x Z hb hbdom)
 
 end normedSpaceCompatibility

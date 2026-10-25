@@ -61,7 +61,7 @@ theorem hessian_divergence
     f f.contMDiff x
   have hsymm := oneFormLastTwoSymmAt_of_leviCivita_du (I := I) g f f.contMDiff
     du Hess (third x) (duSec_realizes f f.contMDiff) hnabla
-  have hthird := oneFormThirdCovDerivCommAt_of_leviCivita (I := I) g
+  have hthird := oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder (I := I) g
     K.rm13 du Hess (differential1FormFun f x) (third x)
     K.rm13Realizes (duSec_apply f f.contMDiff x) hnabla
   have hskew := rm13MetricSkewAt_of_leviCivita_realizes (I := I) g

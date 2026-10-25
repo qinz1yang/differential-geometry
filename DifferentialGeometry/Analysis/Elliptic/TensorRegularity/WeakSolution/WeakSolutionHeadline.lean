@@ -181,12 +181,6 @@ lemma contDiff_mul_chartTest
   intro y hy
   rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-lemma hasCompactSupport_mul_chartTest
-    {h φ : EuclN → ℝ} (hφ_cs : HasCompactSupport φ) :
-    HasCompactSupport (fun y => h y * φ y) :=
-  hφ_cs.mul_left
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
 lemma euclidPartial_contDiffOn_chartTarget
@@ -245,19 +239,6 @@ lemma euclidPartial_chartPushedRaw_chartTestPullback_eqOn
     Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) (x := y)
       (Filter.eventuallyEq_of_mem (hopen.mem_nhds hy)
         (chartPushedRaw_chartTestPullback_eqOn (I := I) (M := M) α φ))]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclidPartial_eq_zero_of_notMem_tsupport
-    {u : EuclN → ℝ} (l : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∉ tsupport u) :
-    euclidPartial (E := E) l u y = 0 := by
-  classical
-  have hopen_c : IsOpen (tsupport u)ᶜ := (isClosed_tsupport u).isOpen_compl
-  have hu_evt : u =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
-    Filter.eventually_of_mem (hopen_c.mem_nhds hy)
-      (fun z hz => image_eq_zero_of_notMem_tsupport hz)
-  rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hu_evt,
-    fderiv_const_apply, zero_apply]
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma density_scalarPrincipal_eq_principalIntegrand
@@ -429,7 +410,7 @@ theorem tensorComponent_chartBilinIdentity
     exact hbody
   have hcs_mul : ∀ h : EuclN → ℝ,
       HasCompactSupport (fun y => h y * φ y) := fun h =>
-    hasCompactSupport_mul_chartTest (E := E) hφ_cs
+    hasCompactSupport_coeff_mul_test (E := E) hφ_cs
   have hcs_principal : HasCompactSupport
       ((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).principalIntegrand
         (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) φ) := by
@@ -488,7 +469,7 @@ theorem tensorComponent_chartBilinIdentity
       (fun y => weightedGradCoeff (I := I) (M := M) g r s T α P₀ l y *
         euclidPartial (E := E) l φ y) (volume : Measure EuclN) := fun l =>
     integrable_of_contDiff_hasCompactSupport (E := E) (hP_grad l)
-      (hasCompactSupport_mul_chartTest (E := E) (hcs_dφ l))
+      (hasCompactSupport_coeff_mul_test (E := E) (hcs_dφ l))
   have hint_ibp : ∀ l : Fin (Module.finrank ℝ E), Integrable
       (fun y => euclidPartial (E := E) l
           (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l) y * φ y)

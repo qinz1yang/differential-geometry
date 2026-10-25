@@ -67,7 +67,7 @@ theorem neg_lorB_upperize_boundaryRep (g : LorGrp n) (x : HUpper n) (ξ : Bounda
   have hww : lorB w w = 0 := by rw [hwdef, lorB_matOf_mulVec]; exact ξ.is_null
   have htw : tc w ≠ 0 := tc_matOf_mulVec_ne_zero g ξ
   have hluw : lorB u w < 0 := by
-    rw [hudef, hwdef, lorB_matOf_mulVec]; exact lorB_upper_boundary_neg x ξ
+    rw [hudef, hwdef, lorB_matOf_mulVec]; exact lorB_hUpper_boundary_neg x ξ
   have hcoh : 0 < tc u * tc w := tc_pos_mul_tc_of_lorB_neg_null huu hww htw hluw
   have hlor : lorB u w = lorB x.val ξ.val := by
     rw [hudef, hwdef, lorB_matOf_mulVec]
@@ -154,13 +154,6 @@ theorem busemann_smul_of_eigen (g : LorGrp n) (ξ : BoundaryH n) (c : ℝ)
   have htc : tc (matOf g *ᵥ ξ.val) = c := by rw [heig, tc_smul, ξ.tc_eq, mul_one]
   have h := busemann_smul g ξ x
   rw [hfix, htc] at h
-  exact h
-
-theorem busemann_smul_of_fix_one (g : LorGrp n) (ξ : BoundaryH n)
-    (hfix : matOf g *ᵥ ξ.val = ξ.val) (x : HUpper n) :
-    busemann ξ (g • x) = busemann ξ x := by
-  have h := busemann_smul_of_eigen g ξ 1 (by rw [one_smul]; exact hfix) x
-  rw [abs_one, Real.log_one, sub_zero] at h
   exact h
 
 theorem busemann_smul_lt_of_eigen_one_lt (g : LorGrp n) (ξ : BoundaryH n) (c : ℝ)

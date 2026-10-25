@@ -20,7 +20,7 @@ theorem orderThree_orthogonal_sum_zero (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 
     change L (r + L r + L (L r)) = r + L r + L (L r)
     rw [map_add, map_add, hL3]
     abel
-  obtain ⟨a, ha⟩ := orderThree_fixedVector_uniqueLine L hp hne hpos q s hq hfix hs
+  obtain ⟨a, ha⟩ := Affine.fixedVector_uniqueLine_of_cube L hp hne hpos q s hq hfix hs
   have hi : inner ℝ q (L r) = 0 := by
     have he := L.inner_map_map q r
     rw [hfix, horth] at he

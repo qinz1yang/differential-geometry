@@ -18,21 +18,6 @@ universe u uE uH
 
 section Numeric
 
-private theorem integral_rpow_neg_three_quarters :
-    (∫ s in (0 : ℝ)..1, s ^ (-(3 / 4) : ℝ)) = 4 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 / 4)))]
-  norm_num
-
-private theorem integral_rpow_neg_one_quarter :
-    (∫ s in (0 : ℝ)..1, s ^ (-(1 / 4) : ℝ)) = 4 / 3 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(1 / 4)))]
-  norm_num
-
-private theorem integral_rpow_one_quarter :
-    (∫ s in (0 : ℝ)..1, s ^ ((1 / 4) : ℝ)) = 4 / 5 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < (1 / 4)))]
-  norm_num
-
 private def growthMajor : ℝ := (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5)
 
 private def growthMinor : ℝ := Real.sqrt 3 * 4
@@ -48,32 +33,6 @@ private theorem intervalIntegrable_growthSum :
     ((intervalIntegral.intervalIntegrable_rpow'
       (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _)
 
-private theorem integral_growthSum :
-    (∫ s in (0 : ℝ)..1, (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) =
-      (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5) := by
-  have h1 : IntervalIntegrable (fun s : ℝ => (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ))
-      volume 0 1 :=
-    (intervalIntegral.intervalIntegrable_rpow'
-      (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _
-  have h2 : IntervalIntegrable (fun s : ℝ => 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ))
-      volume 0 1 :=
-    (intervalIntegral.intervalIntegrable_rpow'
-      (by norm_num : (-1 : ℝ) < -(1 / 4))).const_mul _
-  have h3 : IntervalIntegrable (fun s : ℝ => 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    (intervalIntegral.intervalIntegrable_rpow'
-      (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _
-  rw [intervalIntegral.integral_add (h1.add h2) h3, intervalIntegral.integral_add h1 h2,
-    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
-    intervalIntegral.integral_const_mul, integral_rpow_neg_three_quarters,
-    integral_rpow_neg_one_quarter, integral_rpow_one_quarter]
-
-private theorem integral_growthTail {LM : ℝ} :
-    (∫ s in (0 : ℝ)..1, Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) =
-      Real.sqrt 3 * 4 * Real.sqrt (LM + 1) := by
-  rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,
-    integral_rpow_neg_three_quarters]
-
 private theorem integral_growthIntegrand_dimThree {Lm LM : ℝ} :
     (∫ s in (0 : ℝ)..1,
         ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) + 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) +
@@ -85,7 +44,7 @@ private theorem integral_growthIntegrand_dimThree {Lm LM : ℝ} :
     ((intervalIntegral.intervalIntegrable_rpow'
       (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _).mul_const _
   rw [intervalIntegral.integral_add (intervalIntegrable_growthSum.mul_const _) htail,
-    intervalIntegral.integral_mul_const, integral_growthTail, integral_growthSum]
+    intervalIntegral.integral_mul_const, integral_reducedCostGrowth_tail, integral_reducedCostGrowth_sum]
   simp only [growthMajor, growthMinor]
 
 private theorem growthMajor_sq_add_growthMinor_sq_le :
@@ -237,7 +196,7 @@ def ReducedCostAdditiveBound
           lCost F.S 0 x b tau / (2 * Real.sqrt tau)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem intervalIntegrable_growthIntegrand {Lm LM : ℝ} :
+theorem intervalIntegrable_growthIntegrand {Lm LM : ℝ} :
     IntervalIntegrable (fun s : ℝ =>
       ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
@@ -306,27 +265,13 @@ private theorem scalar_nonneg_of_ancient {kappa : ℝ} (hF : IsAncientKappaSolut
     exact Set.mem_Iic.mpr (by linarith [hs.1])
   simpa only [zero_sub] using (hC (-s) hmem y).1
 
-private theorem redLength_nonneg_of_ancient {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+theorem redLength_nonneg_of_ancient {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (x y : F.M) {tau : ℝ} (htau : 0 < tau) :
     0 ≤ redLength F.S 0 x y tau := by
   rw [redLength]
   exact div_nonneg
     (lCost_nonneg_of_scalar_nonneg F.S 0 htau.le (scalar_nonneg_of_ancient (I := I) F hF) x y)
     (by positivity)
-
-private theorem self_le_of_near_regime {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    (p q : F.M) {tau : ℝ} (htau : 0 < tau) {c : ℝ}
-    (hnear : c * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau ≤
-      1 + lCost F.S 0 p p tau / (2 * Real.sqrt tau)) :
-    c * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
-        lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
-      lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
-  have hother : 0 ≤ lCost F.S 0 p q tau / (2 * Real.sqrt tau) :=
-    div_nonneg
-      (lCost_nonneg_of_scalar_nonneg F.S 0 htau.le
-        (scalar_nonneg_of_ancient (I := I) F hF) p q)
-      (by positivity)
-  linarith
 
 theorem reducedCostDistanceBound_of_eikonal
     (h : ReducedCostDistanceEikonal (I := I) F) : ReducedCostDistanceBound (I := I) F := by
@@ -460,7 +405,7 @@ theorem ancientKappaThree_reducedCost_two_point_of_distanceBound
           ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
           redLength F.S 0 p p tau ≤ redLength F.S 0 p q tau := by linarith [hkey]
       simpa only [redLength] using hmain
-    · exact self_le_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
+    · exact reducedCost_two_point_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
   · by_cases hfar : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
         ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau
     · have hfar' : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
@@ -484,7 +429,7 @@ theorem ancientKappaThree_reducedCost_two_point_of_distanceBound
           ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
           redLength F.S 0 p p tau ≤ redLength F.S 0 p q tau := by linarith [hkey]
       simpa only [redLength] using hmain
-    · exact self_le_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
+    · exact reducedCost_two_point_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
 
 end DistanceGrowth
 

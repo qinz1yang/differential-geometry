@@ -84,10 +84,10 @@ theorem coreFold_oriented {y : X.C.Carrier} (hy : X.C.model.IsInteriorPoint y) :
     exact Lc.apply_symm_apply v
   · have h1 : Orientation.map (Fin 3) (Lc.symm.trans Lf)
         (X.Q.orientation.orientation (X.capping.core y)) = W.orientation.orientation (X.fold y) := by
-      rw [orientation_map_trans_fin_three, ← hpos]
+      rw [DifferentialGeometry.Topology.orientation_map_trans, ← hpos]
       change Orientation.map (Fin 3) Lf (Orientation.map (Fin 3) Lc.symm
         (Orientation.map (Fin 3) Lc (X.C.orientation.orientation y))) = _
-      rw [← orientation_map_trans_fin_three Lc Lc.symm, LinearEquiv.self_trans_symm,
+      rw [← DifferentialGeometry.Topology.orientation_map_trans Lc Lc.symm, LinearEquiv.self_trans_symm,
         Orientation.map_refl]
       exact hof
     have h2 : W.orientation.orientation (X.fold y) =

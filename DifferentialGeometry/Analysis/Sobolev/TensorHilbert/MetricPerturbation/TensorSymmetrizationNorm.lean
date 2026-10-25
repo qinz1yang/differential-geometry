@@ -30,48 +30,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem symmetricBilinearForm_of_tensorSymmetrization_eq_self (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T) x v w =
-      ccTensorBilinSymm (I := I) g₀ T x v w := by
-  rw [ccTensorBilinSymm_apply, smoothCcTensorBilinForm_ccTensor02Symm, smoothCcTensorBilinForm_ccTensor02Symm,
-    ccTensorBilinSymm_symm (I := I) g₀ T x w v, ccTensorBilinSymm_apply]
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem norm_iteratedCovGrad_domDomCongrSection (g₀ : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 2)) (T : SmoothCcTensor g₀ 0 2) (k : ℕ) :
-    ‖iteratedCovGrad (I := I) g₀ 0 2 k (domDomCongrSection (I := I) g₀ σ T)‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ := by
-  classical
-  set μ := riemannianVolumeMeasure (I := I) (M := M) g₀ with hμ_def
-  have hbridge : ∀ (W : SmoothCcTensor g₀ 0 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 k W‖ ^ 2 =
-        ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 k W).toSection x) ∂μ := by
-    intro W
-    rw [SmoothCcTensor.norm_def (I := I) (M := M) (iteratedCovGrad (I := I) g₀ 0 2 k W), hμ_def]
-    exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ (2 + k)
-      (iteratedCovGrad (I := I) g₀ 0 2 k W)
-  have hintegrand : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 k
-            (domDomCongrSection (I := I) g₀ σ T)).toSection x) =
-        riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 k T).toSection x) := fun x =>
-    riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-      (I := I) (M := M) g₀ (s := 2) σ T k x
-  have hsq : ‖iteratedCovGrad (I := I) g₀ 0 2 k (domDomCongrSection (I := I) g₀ σ T)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ ^ 2 := by
-    rw [hbridge (domDomCongrSection (I := I) g₀ σ T), hbridge T]
-    exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hintegrand)
-  have hnnA : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 k (domDomCongrSection (I := I) g₀ σ T)‖ :=
-    norm_nonneg _
-  have hnnB : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ := norm_nonneg _
-  exact (sq_eq_sq₀ hnnA hnnB).mp hsq
-
 end DifferentialGeometry.Analysis.Spectral
 
 end

@@ -4,6 +4,10 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PairedSubdiskReplace
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFold
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredNotTransverse
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +19,7 @@ open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-private theorem paired_chart_image_ball_eq_interior
+theorem paired_chart_image_ball_eq_interior
     (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ 1)
     (hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ e.source) :
     e '' Metric.ball (0 : ℂ) 1 = interior (e '' Metric.closedBall (0 : ℂ) 1) := by
@@ -93,7 +97,7 @@ private theorem exists_paired_cayley_buffer
   obtain ⟨h₁, h₂, hD₁, hD₂⟩ := hεsub hzε
   exact ⟨h₁.1, h₁.2, h₂.2, hD₁, hD₂⟩
 
-private theorem exists_smooth_local_source_chart
+theorem exists_smooth_local_source_chart
     (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ 1)
     {p : ℂ} (hp : p ∈ e.source) {V : Set ℂ} (hV : IsOpen V) (hpV : p ∈ V)
     (he : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e V) :
@@ -182,60 +186,6 @@ theorem exists_paired_subdisk_replacement_with_cayley_sheets
     change diskExtension v (e₂ (c (conj z))) = diskExtension u (e₂ (c (conj z)))
     exact (diskExtension_coe v q).trans ((hvouter q hout).trans (diskExtension_coe u q).symm)
 
-private theorem paired_fold_uniqueMDiff {r : ℝ} (hr : 0 < r) :
-    UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 r) := by
-  apply UniqueDiffOn.uniqueMDiffOn
-  apply uniqueDiffOn_convex
-    ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) r))
-  have hinside : (openHalfDisk 0 r : Set ℂ) ⊆ interior (closedHalfDisk 0 r) := by
-    intro z hz
-    apply mem_interior_iff_mem_nhds.mpr
-    exact mem_of_superset ((openHalfDisk 0 r).isOpen.mem_nhds hz)
-      (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
-  refine ⟨(r / 2 : ℂ) * Complex.I, hinside ?_⟩
-  constructor
-  · change 0 < ((r / 2 : ℂ) * Complex.I).im
-    simp only [Complex.mul_I_im, Complex.div_ofNat_re, Complex.ofReal_re]
-    positivity
-  · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
-    simp only [norm_mul, Complex.norm_I, mul_one, norm_div,
-      Complex.norm_real, Real.norm_eq_abs, Complex.norm_ofNat]
-    rw [abs_of_pos hr]
-    linarith
-
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
-private theorem paired_fold_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
-    (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
-      (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z) := by
-  have hd := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
-  ext w
-  simpa only [ContinuousLinearMap.comp_apply] using!
-    congrArg (fun D : ℂ →L[ℝ] E => D w) hd
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem paired_fold_conormal_congr
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F G : ℂ → M} {H : Set ℂ}
-    (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
-    (inwardConormalWithin g F H z : E) = (inwardConormalWithin g G H z : E) := by
-  let Q : M → (ℂ →L[ℝ] E) → E := fun q D =>
-    (Real.sqrt (g.inner q (D 1) (D 1)) *
-      tangentTwoJacobian g (x := q) (D 1) (D Complex.I))⁻¹ •
-      (g.inner q (D 1) (D 1) • D Complex.I - g.inner q (D 1) (D Complex.I) • D 1)
-  have h := congrArg₂ Q (heq hz) (paired_fold_mfderivWithin_congr heq hz)
-  simpa only [Q, inwardConormalWithin, gramWithin, densityWithin, partialWithin] using! h
-
-private theorem paired_fold_chart_fderiv_bijective
-    (ψ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞)
-    {z : ℂ} (hz : z ∈ ψ.source) : Function.Bijective (fderiv ℝ ψ z) := by
-  have h := ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ hz).mfderivToContinuousLinearEquiv (by simp)).bijective
-  change Function.Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ z) at h
-  rw [mfderiv_eq_fderiv] at h
-  simpa only [Function.comp_def, ContinuousLinearMap.comp_apply,
-    ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.symm_apply_apply] using!
-    (NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψ z)).bijective.comp
-      (h.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).symm.bijective)
-
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
 private theorem paired_fold_sheet_regular
     {U : ℂ → M} (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (Metric.ball 0 1))
@@ -254,7 +204,7 @@ private theorem paired_fold_sheet_regular
   have hdU := (hU.contMDiffAt
     (Metric.isOpen_ball.mem_nhds (htarget (ψ.map_source' (hsource hz))))).mdifferentiableAt
       (by simp)
-  rw [mfderivWithin_eq_mfderiv (paired_fold_uniqueMDiff hr z hz) (hdU.comp z hdψ),
+  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closed_halfdisk hr z hz) (hdU.comp z hdψ),
     mfderiv_comp z hdU hdψ]
   exact (hiU (ψ z) (htarget (ψ.map_source' (hsource hz)))).comp
     ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hsource hz)).mfderivToContinuousLinearEquiv (by simp)).injective
@@ -373,8 +323,8 @@ theorem exists_regular_nonzero_fold_of_paired_subdisk_replacement
       hcenter₁ hcenter₂ hB htarget₁ htarget₂
       (contMDiffOn_iff_contDiffOn.mp ψ₁.contMDiffOn_toFun)
       (contMDiffOn_iff_contDiffOn.mp ψ₂.contMDiffOn_toFun)
-      (fun _ hz => paired_fold_chart_fderiv_bijective ψ₁ hz)
-      (fun _ hz => paired_fold_chart_fderiv_bijective ψ₂ hz) hseam
+      (fun _ hz => bijective_fderiv_partialDiffeomorph ψ₁ hz)
+      (fun _ hz => bijective_fderiv_partialDiffeomorph ψ₂ hz) hseam
   have hsmall : closedHalfDisk 0 r ⊆ closedHalfDisk 0 R :=
     fun z hz => ⟨hz.1, _root_.Metric.closedBall_subset_closedBall hrR hz.2⟩
   have hHsrc : closedHalfDisk 0 r ⊆ ψ₁.source ∩ ψ₂.source := by
@@ -393,13 +343,13 @@ theorem exists_regular_nonzero_fold_of_paired_subdisk_replacement
     exact hbuffer z (_root_.Metric.closedBall_subset_closedBall
       (mul_le_mul_of_nonneg_left hrR (by norm_num)) hz)
   · intro z hz
-    have hD := paired_fold_mfderivWithin_congr (E := E) hF₁ hz
+    have hD := seam_mfderivWithin_congr (E := E) hF₁ hz
     intro v w hvw
     apply hrank₁ z hz
     exact (congrArg (fun L : ℂ →L[ℝ] E => L v) hD).symm.trans
       (hvw.trans (congrArg (fun L : ℂ →L[ℝ] E => L w) hD))
   · intro z hz
-    have hD := paired_fold_mfderivWithin_congr (E := E) hF₂ hz
+    have hD := seam_mfderivWithin_congr (E := E) hF₂ hz
     intro v w hvw
     apply hrank₂ z hz
     exact (congrArg (fun L : ℂ →L[ℝ] E => L v) hD).symm.trans
@@ -410,7 +360,7 @@ theorem exists_regular_nonzero_fold_of_paired_subdisk_replacement
     change (fun a b : E => a + b)
       (inwardConormalWithin g F (closedHalfDisk 0 r) 0)
       (inwardConormalWithin g (F ∘ conj) (closedHalfDisk 0 r) 0) ≠ 0
-    rw [paired_fold_conormal_congr g hF₁ hz, paired_fold_conormal_congr g hF₂ hz]
+    rw [slit_fold_conormal_congr g hF₁ hz, slit_fold_conormal_congr g hF₂ hz]
     exact hnonzero
 
 private theorem paired_subdisk_area_le_of_morrey
@@ -727,8 +677,8 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
       hcenter₁ hcenter₂ hB htarget₁ htarget₂
       (contMDiffOn_iff_contDiffOn.mp ψ₁.contMDiffOn_toFun)
       (contMDiffOn_iff_contDiffOn.mp ψ₂.contMDiffOn_toFun)
-      (fun _ hz => paired_fold_chart_fderiv_bijective ψ₁ hz)
-      (fun _ hz => paired_fold_chart_fderiv_bijective ψ₂ hz) hseam
+      (fun _ hz => bijective_fderiv_partialDiffeomorph ψ₁ hz)
+      (fun _ hz => bijective_fderiv_partialDiffeomorph ψ₂ hz) hseam
   have hHsrc : closedHalfDisk 0 (1 / 4) ⊆ ψ₁.source ∩ ψ₂.source := by
     intro z hz
     exact hB z (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2)
@@ -743,7 +693,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
   have hdi₁ : ∀ z ∈ closedHalfDisk 0 (1 / 4), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk 0 (1 / 4)) z) := by
     intro z hz
-    have hD := paired_fold_mfderivWithin_congr (E := E) hF₁ hz
+    have hD := seam_mfderivWithin_congr (E := E) hF₁ hz
     intro v w hvw
     apply hrank₁ z hz
     exact (congrArg (fun L : ℂ →L[ℝ] E => L v) hD).symm.trans
@@ -752,7 +702,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj)
         (closedHalfDisk 0 (1 / 4)) z) := by
     intro z hz
-    have hD := paired_fold_mfderivWithin_congr (E := E) hF₂ hz
+    have hD := seam_mfderivWithin_congr (E := E) hF₂ hz
     intro v w hvw
     apply hrank₂ z hz
     exact (congrArg (fun L : ℂ →L[ℝ] E => L v) hD).symm.trans
@@ -766,7 +716,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     change (fun a b : E => a + b)
       (inwardConormalWithin g (diskExtension d) (closedHalfDisk 0 (1 / 4)) 0)
       (inwardConormalWithin g (diskExtension d ∘ conj) (closedHalfDisk 0 (1 / 4)) 0) ≠ 0
-    rw [paired_fold_conormal_congr g hF₁ hzero, paired_fold_conormal_congr g hF₂ hzero]
+    rw [slit_fold_conormal_congr g hF₁ hzero, slit_fold_conormal_congr g hF₂ hzero]
     exact hnonzero
   have hdcenter : diskExtension d 0 ∈ interior W := by
     rw [hF₁ hzero, Function.comp_apply, hcenter₁]

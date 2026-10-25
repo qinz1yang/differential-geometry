@@ -99,11 +99,11 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
     rw [cmp.pullback_eq 0 y hy (fun _ => v)] at hh
     change (1 - (1 / 2 : ℝ)) * (L.S.base.metric 0).inner y v v ≤
       g.inner (Psi y) (mfderiv I3 I3 Psi y v) (mfderiv I3 I3 Psi y v) at hh
-    have hnonneg := inner_self_nonneg g (Psi y) (mfderiv I3 I3 Psi y v)
+    have hnonneg := HasCurvDerivBound.inner_self_nonneg g (Psi y) (mfderiv I3 I3 Psi y v)
     exact hscale _ _ hh hnonneg
   have hcapture : riemannianClosedBallOf g (x (phi i)) A ⊆
       Psi '' riemannianClosedBallOf (L.S.base.metric 0) L.basepoint R := by
-    have hh := closedBall_subset_image_of_metric_lower_crossModel (L.S.base.metric 0) g
+    have hh := PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower (L.S.base.metric 0) g
       Psi L.basepoint hR (show (0 : ℝ) < 2 by norm_num)
       (show A < R / 2 by dsimp only [R]; linarith only [hA]) hK hsource hlower
     simpa only [hbase] using hh

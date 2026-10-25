@@ -19,7 +19,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-
 private theorem hasDerivAt_line (a b : V) (ε : ℝ) : HasDerivAt (fun t : ℝ => a + t • b) b ε := by
   have h := ((hasDerivAt_id ε).smul_const b).const_add a
   simpa only [id, one_smul] using h
@@ -87,8 +86,6 @@ private theorem hasDerivAt_weightedLengthFirstVariation {ρ : V → ℝ} {p x a 
   (((hasDerivAt_drho_line hρ').mul (hasDerivAt_norm_line a b h)).add
     ((hasDerivAt_rho_line hρ).mul (hasDerivAt_ratio_line a b h)))
     |>.congr_deriv (by simp only [weightedLengthSecondVariation]; ring)
-
-
 
 open DifferentialGeometry.Analysis
 
@@ -225,7 +222,7 @@ private theorem weightedLength_slice_derivs {W : Set V} (hW : IsOpen W) {ρ : V 
     fun s hs t ht => hasDerivAt_weightedLengthFirstVariation (hρ1 _ (hwin t ht s hs).1) (hρ2 _ (hwin t ht s hs).1)
       (hwin t ht s hs).2⟩
 
-private theorem continuousOn_slice_zero {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ : 0 < ε₀)
+theorem continuousOn_slice_zero {G : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hε₀ : 0 < ε₀)
     (hG : ContinuousOn (fun p : ℝ × ℝ => G p.1 p.2) (Icc (-ε₀) ε₀ ×ˢ Icc 0 L)) :
     ContinuousOn (fun s => G 0 s) (Icc 0 L) := by
   have h00 : ∀ s ∈ Icc 0 L, ((0 : ℝ), s) ∈ Icc (-ε₀) ε₀ ×ˢ Icc 0 L := fun s hs =>
@@ -267,7 +264,6 @@ private theorem weightedLength_variation {W : Set V} (hW : IsOpen W) {ρ : V →
       (F := fun ε s => weightedLengthIntegrand ρ (c s) (X s) (deriv c s) (deriv X s) ε)
       (G1 := fun ε s => weightedLengthFirstVariation ρ (c s) (X s) (deriv c s) (deriv X s) ε)
       (G2 := fun ε s => weightedLengthSecondVariation ρ (c s) (X s) (deriv c s) (deriv X s) ε) hL hε₀ h1 h2 hG2c hFc hmin'
-
 
 theorem weightedLength_firstVariation_eq_zero_and_secondVariation_nonneg
     {W : Set V} (hW : IsOpen W) {ρ : V → ℝ}

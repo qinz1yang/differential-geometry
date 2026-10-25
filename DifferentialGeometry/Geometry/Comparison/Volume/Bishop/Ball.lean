@@ -161,13 +161,6 @@ private theorem integralRatio_anti_on
     simpa only [intervalIntegral.integral_const_mul,
       intervalIntegral.integral_mul_const, mul_comm] using hint
 
-private theorem clm_smul_apply
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
-    (B : F →L[Real] F →L[Real] Real) (c : Real) (v w : F) :
-    B (c • v) w = c * B v w := by
-  have h := congrArg (fun L : F →L[Real] Real => L w) (B.map_smul c v)
-  simpa only [_root_.smul_apply, smul_eq_mul] using h
-
 private theorem linearIndependent_of_orthonormal
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -559,7 +552,7 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
     rw [hBnone, hBsome i]
     calc
       gp (δ • x) (δ • eE i) = δ * gp x (δ • eE i) :=
-        clm_smul_apply gp δ x (δ • eE i)
+        bilin_smul_left gp δ x (δ • eE i)
       _ = δ * (δ * gp x (eE i)) := by
         rw [(gp x).map_smul]
         simp only [smul_eq_mul]
@@ -574,7 +567,7 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
       simpa only [smul_eq_mul] using (gp x).map_smul δ x
     calc
       gp (δ • x) (δ • x) = δ * gp x (δ • x) :=
-        clm_smul_apply gp δ x (δ • x)
+        bilin_smul_left gp δ x (δ • x)
       _ = δ * (δ * gp x x) := by rw [hright]
       _ = δ ^ 2 := by rw [hxUnitModel]; ring
   have hscaledInner : g.inner p (B none) (B none) = δ ^ 2 := by

@@ -56,7 +56,7 @@ theorem smoothSurface_sphere_or_flat_torus (o : ManifoldOrientation (𝓡 2) Z 2
     (MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
 
 theorem roundTwoSphere_finiteSurface_sphere : Nonempty (S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) := by
-  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
   have : Nonempty S2 := ConnectedSpace.toNonempty
   let x : S2 := Classical.arbitrary _
   obtain ⟨v, w, hvw⟩ :=

@@ -104,7 +104,7 @@ private theorem sardAgree_rescale_core {f : M → ℝ} (hf : ContMDiff I 𝓘(�
   obtain ⟨l, hl0, -, -, hscale⟩ := CrossField.model_flow_scaling D hp hy'rm hmem
   refine ⟨hx₀ ▸ hmem (-t) right_mem_uIcc, ?_⟩
   rw [hx₀, hscale]
-  simp only [ModelField.scaledNegativePart, ModelField.negPart_recombine, ModelField.posPart_recombine, norm_smul,
+  simp only [ModelField.scaledNegativePart, Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_smul,
     Real.norm_eq_abs, abs_inv, abs_of_pos hl0, smul_smul]
   congr 1
   field_simp
@@ -177,9 +177,9 @@ private theorem sardAgree_rescale_forward {f g : M → ℝ}
     rw [← hy₀L, hy₀eq]
     exact hs
   obtain ⟨s₂, hs₂⟩ := horbit s
-  have hz'u : negPart (D.chart p hp).hk z' = 0 := ModelField.negPart_recombine _ _ _
+  have hz'u : negPart (D.chart p hp).hk z' = 0 := Morse.CellAttachment.negPart_recombine _ _ _
   have hz'v : ‖posPart (D.chart p hp).hk z'‖ ^ 2 = 2 * ε' := by
-    rw [hz', ModelField.posPart_recombine, norm_smul, hê1, mul_one, Real.norm_eq_abs,
+    rw [hz', Morse.CellAttachment.posPart_recombine, norm_smul, hê1, mul_one, Real.norm_eq_abs,
       sq_abs, Real.sq_sqrt (by linarith only [hε'])]
   have hz'n : morseNorm n z' ^ 2 = 2 * ε' := by
     rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart

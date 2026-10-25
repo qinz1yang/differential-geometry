@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricCoefficientBounds
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceFirstOrderPairingBounds
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -241,21 +242,6 @@ private theorem cometricRaiseSlot0Field_sub
     cometricRaiseSlot0Field_toSection]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem cometricRaiseSlot0Field_add
-    (g : SmoothRiemannianMetric I M)
-    (W W' : SmoothCcTensor g 0 2) :
-    cometricRaiseSlot0Field (I := I) (M := M) g 0 (W + W') =
-      cometricRaiseSlot0Field (I := I) (M := M) g 0 W +
-        cometricRaiseSlot0Field (I := I) (M := M) g 0 W' := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  simp only [SmoothCcTensor.toSection_add,
-    cometricRaiseSlot0Field_toSection]
-  rfl
-
 omit [SigmaCompactSpace M] in
 private theorem slotInsert_deTurckLieInsertionCorrectionEndomorphism
     (g gm g_bg : SmoothRiemannianMetric I M) :
@@ -274,26 +260,8 @@ private theorem slotInsert_deTurckLieInsertionCorrectionEndomorphism
     deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise_lowered,
     connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise,
     connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise]
-  rw [deTurckVectorFieldCovariantDerivativeLowered, deTurckVectorFieldCovariantDerivativeLowered, cometricRaiseSlot0Field_add, cometricRaiseSlot0Field_add, cometricRaiseSlot0Field_sub]
+  rw [deTurckVectorFieldCovariantDerivativeLowered, deTurckVectorFieldCovariantDerivativeLowered, cometricRaiseSlot0Field_zero_add, cometricRaiseSlot0Field_zero_add, cometricRaiseSlot0Field_sub]
   module
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] in
-private theorem deTurckVectorFieldCovector_backgroundDifference_sub
-    (g g_bg gT gU : SmoothRiemannianMetric I M) :
-    (deTurckVectorFieldCovector (I := I) (M := M) g gT g_bg -
-        deTurckVectorFieldCovector (I := I) (M := M) g gT g) -
-      (deTurckVectorFieldCovector (I := I) (M := M) g gU g_bg -
-        deTurckVectorFieldCovector (I := I) (M := M) g gU g) =
-      ccOperatorFieldComp (I := I) (M := M) g 0 3 1
-        (reindexedPureTrace (I := I) (M := M) g gT 1 (Equiv.refl _) -
-          reindexedPureTrace (I := I) (M := M) g gU 1 (Equiv.refl _))
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g g -
-          metricLoweredConnectionDifferenceCoefficient (I := I) g g_bg) := by
-  rw [deTurckVectorFieldCovector_sub_eq_reindexedPureTrace_ccOperatorFieldComp (I := I) (M := M) g gT g_bg g,
-    deTurckVectorFieldCovector_sub_eq_reindexedPureTrace_ccOperatorFieldComp (I := I) (M := M) g gU g_bg g]
-  rw [operatorFieldComposition_sub_left]
 
 private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariantJetNormSq_tame_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -398,37 +366,6 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariant
           _ = (C * Bt R * Q) ^ 2 := by ring
       _ = (B R * (D3 + D2 + A * D2)) ^ 2 := by
         simp only [Q]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference
-    (g g_bg gm : SmoothRiemannianMetric I M) :
-    deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gm g_bg -
-        deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gm g =
-      domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
-        (covGrad (I := I) (M := M) g 0 1
-          (deTurckVectorFieldCovector (I := I) (M := M) g gm g_bg -
-            deTurckVectorFieldCovector (I := I) (M := M) g gm g)) := by
-  unfold deTurckVectorFieldCovariantDerivativeLoweredBase
-  rw [← domDomCongrSection_sub, ← covGrad_sub]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_sub
-    (g g_bg gT gU : SmoothRiemannianMetric I M) :
-    (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gT g_bg -
-        deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gT g) -
-      (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gU g_bg -
-        deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gU g) =
-      domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
-        (covGrad (I := I) (M := M) g 0 1
-          ((deTurckVectorFieldCovector (I := I) (M := M) g gT g_bg -
-              deTurckVectorFieldCovector (I := I) (M := M) g gT g) -
-            (deTurckVectorFieldCovector (I := I) (M := M) g gU g_bg -
-              deTurckVectorFieldCovector (I := I) (M := M) g gU g))) := by
-  rw [deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference (I := I) (M := M) g g_bg gT,
-    deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference (I := I) (M := M) g g_bg gU,
-    ← domDomCongrSection_sub, ← covGrad_sub]
 
 private theorem exists_deTurckVectorFieldCovariantDerivativeLoweredBase_background_difference_jet_two_tame_bound
     (hDim : Module.finrank ℝ E = 3)

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
 import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
 import DifferentialGeometry.Geometry.Fibration.StageChainRow
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 
 set_option autoImplicit false
 
@@ -55,7 +56,7 @@ theorem boundaryPlaneGraphConst_pos (j : Fin 3) : 0 < boundaryPlaneGraphConst j 
   · have := edgeGraphBound_pos
     change 0 < egpGraphConst + 2 * bmConst
     linarith
-  · have := slim_graph_bound_pos
+  · have := sgpGraphBound_pos
     change 0 < sgpGraphBound + 2 * bmConst
     linarith
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -17,11 +18,9 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem interiorRicciBall_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryInteriorAtlas_ricci_ball_lower (g : SmoothRiemannianMetric I M) (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      interiorRicciBall_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     ∀ κ L : ℝ,
@@ -34,7 +33,7 @@ theorem boundaryInteriorAtlas_ricci_ball_lower (g : SmoothRiemannianMetric I M) 
         -2 * κ ^ 2 * (boundaryInteriorAtlasMetric g).inner x v v ≤
           ricciTensor (boundaryInteriorAtlasMetric g) x v v := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    interiorRicciBall_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedCoefficientL2Bound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.Support
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RotationL2Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -38,69 +39,6 @@ section LowerOrderENormBounds
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (i : TensorEigenIdx (I := I) (M := M) g r s)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma eLpNorm_indicatorFactor_mul_atom_le
-    (g : SmoothRiemannianMetric I M) (α : M) {c : EuclN → ℝ}
-    (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α))
-    (G : EuclN → ℝ)
-    (hG : MemLp G 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-      (chartTargetEuclid (I := I) (M := M) α)))
-    (hG_zero : ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)),
-      y ∉ chartPouKernel (I := I) (M := M) α → G y = 0) :
-    MemLp (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α) c y *
-        G y) 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) ∧
-      ∃ C : ℝ, 0 ≤ C ∧
-        eLpNorm (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α) c y *
-            G y) 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-            (chartTargetEuclid (I := I) (M := M) α))
-          ≤ ENNReal.ofReal C *
-            eLpNorm G 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-              (chartTargetEuclid (I := I) (M := M) α)) := by
-  classical
-  have h_prod_eq : (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-        c y * G y) =ᵐ[(chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)] (fun y => c y * G y) := by
-    filter_upwards [hG_zero] with y hy
-    by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
-    · rw [Set.indicator_of_mem hyK]
-    · rw [Set.indicator_of_notMem hyK, hy hyK, mul_zero, mul_zero]
-  have h_mul_memLp : MemLp (fun y => c y * G y) 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
-    memLp_weighted_contDiffOn_mul (I := I) (M := M) g α hc
-      (chartPouKernel_isCompact (I := I) (M := M) α)
-      (chartPouKernel_measurableSet (I := I) (M := M) α)
-      (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-      hG hG_zero
-  obtain ⟨C, hC_nn, hC_bd⟩ := eLpNorm_weighted_contDiffOn_mul_le
-    (I := I) (M := M) g α hc
-    (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-    hG_zero
-  refine ⟨h_mul_memLp.ae_eq h_prod_eq.symm, C, hC_nn, ?_⟩
-  rw [eLpNorm_congr_ae h_prod_eq]
-  exact hC_bd
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma eLpNorm_finsetSum_le
-    {ι : Type*} (g : SmoothRiemannianMetric I M) (α : M)
-    (s : Finset ι) (F : ι → EuclN → ℝ) :
-    eLpNorm (fun y => ∑ j ∈ s, F j y) 2
-        ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))
-      ≤ ∑ j ∈ s, eLpNorm (F j) 2
-          ((chartPulledWeightedMeasure (I := I) g α).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) := by
-  classical
-  have h_fun : (fun y => ∑ j ∈ s, F j y) = ∑ j ∈ s, F j := by
-    funext y
-    exact (Finset.sum_apply y s F).symm
-  rw [h_fun]
-  exact eLpNorm_sum_le (by norm_num)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

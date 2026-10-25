@@ -138,7 +138,7 @@ theorem exists_mem_boundarySublevelBottom_iff {f : M → ℝ} {a r : ℝ} (har :
     exact ⟨⟨⟨⟨x, hle⟩, hyb⟩, hfa⟩, rfl⟩
 
 omit [IsManifold (𝓡∂ (m + 1)) ∞ M] in
-private theorem contMDiff_opens_iff {E' H' X : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+theorem contMDiff_opens_iff {E' H' X : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
     [ChartedSpace H' X] {E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} {Y : Type*} [TopologicalSpace Y]

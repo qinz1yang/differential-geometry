@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Measure.LocalNoncollapsing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 
 set_option autoImplicit false
 
@@ -34,21 +35,6 @@ private local instance pointedLimitRegular_O3 (L : PointedRiemannianManifold.{u,
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
-
-private theorem localPullMetric_restrict_inner {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
-    (g : SmoothRiemannianMetric ThreeModel N) (Φ : PartialDiffeomorph ThreeModel ThreeModel M N ∞)
-    (V : TopologicalSpace.Opens M)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : V => Φ z.val))
-    (z : V) (v w : TangentSpace ThreeModel z) :
-    (localPullMetric g (fun z : V => Φ z.val) hf).inner z v w =
-      g.inner (Φ z) (mfderiv ThreeModel ThreeModel Φ z v)
-        (mfderiv ThreeModel ThreeModel Φ z w) := by
-  rw [localPullMetric_inner]
-  have hd := DifferentialGeometry.mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel) Φ V z
-  rw [hd]
-  rfl
 
 theorem exists_normalized_terminal_pointed_convergence_of_local_volume_test
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
 set_option autoImplicit false
 
@@ -152,13 +153,6 @@ def chainConst (n : ℕ) (q h : ℝ) : ℝ :=
 theorem chainConst_pos (n : ℕ) (q h : ℝ) : 0 < chainConst n q h := by
   unfold chainConst; positivity
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
-  [SigmaCompactSpace M] in
-theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric I M) (y : M) (R : ℝ) :
-    IsClosed (riemannianClosedBallOf g y R) :=
-  isClosed_le (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g y)
-    continuous_const
-
 theorem ballVolume_step (g : SmoothRiemannianMetric I M) {u y : M} {q h : ℝ}
     (hq : 0 ≤ q) (hh : 0 < h) (huy : riemannianEDistOf g u y < ENNReal.ofReal (2 * h))
     (hcpt : IsCompact (riemannianClosedBallOf g y (3 * h)))
@@ -209,7 +203,7 @@ theorem ballVolume_chain (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
         _ = ENNReal.ofReal ((N + 4) * h) := by
             rw [← ENNReal.ofReal_add (by positivity) (by linarith)]; ring_nf
     refine ballVolume_step g hq hh huy ?_ ?_
-    · refine hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf g y _) ?_
+    · refine hcpt.of_isClosed_subset (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf g y _) ?_
       intro z hz
       exact (hin z hz).le
     · intro z hz v

@@ -84,7 +84,7 @@ theorem crossRegluedSource_reading
   · intro x hx
     exact apply_crossReglued_left hH₁ hGH hx.1 hx.2
   · intro x hx
-    exact apply_crossReglued_middle hH₂ hGH hx.1 hx.2
+    exact apply_crossReglued_left hH₂ hGH hx.1 hx.2
   · intro x hx
     exact apply_crossReglued_right hG₃ hx
   · ext x

@@ -27,7 +27,7 @@ theorem cutoff_gradient_cross_le (g : SmoothRiemannianMetric I M) (x : M)
   let : InnerProductSpace.Core ℝ (TangentSpace I x) :=
     { inner := fun A B => g.inner x A B
       conj_inner_symm := fun A B => by simpa using (g.symm x A B).symm
-      re_inner_nonneg := fun A => by simpa using metric_inner_self_nonneg g x A
+      re_inner_nonneg := fun A => by simpa using DifferentialGeometry.metric_inner_self_nonneg g x A
       add_left := fun A B C => by
         change g.inner x (A + B) C = g.inner x A C + g.inner x B C
         simp
@@ -54,7 +54,7 @@ theorem cutoff_gradient_cross_le (g : SmoothRiemannianMetric I M) (x : M)
     V W hε hφ hu hv hV' hW'
   simpa only [hinner] using h
 
-private theorem gradient_product_local (g : SmoothRiemannianMetric I M)
+theorem gradient_product_local (g : SmoothRiemannianMetric I M)
     (f h : M → ℝ) (x : M)
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y)
     (hh : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) h y)
@@ -141,7 +141,7 @@ theorem parabolic_cutoff_pair_le (G : MetricConnectionFamily (I := I) (M := M) �
     (gradientFun (I := I) (G.metric t) (φ t) x) (gradientFun (I := I) (G.metric t) (v t) x)
     ε (φ t x) (v t x) (u t x) hε hφ.1 hv hu F.grad_sq_le hgv
   have hqP : parabolicOperatorWithDrift G T (fun _ _ => 0) q t x ≤ 2 * ε * φ t x := by
-    have hg0 := metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
+    have hg0 := DifferentialGeometry.metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
     have hp := mul_le_mul_of_nonneg_left F.parabolic_le hφ.1
     simp only [gradientAt] at hq
     dsimp only [q]

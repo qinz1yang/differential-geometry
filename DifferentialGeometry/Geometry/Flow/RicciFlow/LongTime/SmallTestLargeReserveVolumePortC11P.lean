@@ -17,22 +17,11 @@ open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq
-  overlap_spatialWitness_transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open private overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
 open private PreparedSpatialStepRetention.exists_spatialWitness_at_own_threshold
   seed_scalar_le_three_div_sq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
-
-private theorem norm_eq {P₀ P₁ : OrientedThreeStage.{u}} (hP : P₀ = P₁)
-    {g₀ : P₀.Metric} {g₁ : P₁.Metric} (hg : HEq g₀ g₁)
-    {z₀ : P₀.Carrier} {z₁ : P₁.Carrier} (hz : HEq z₀ z₁) :
-    normSq0S g₀ z₀ 4 (metricRm04At g₀ z₀) =
-      normSq0S g₁ z₁ 4 (metricRm04At g₁ z₁) := by
-  cases hP
-  cases eq_of_heq hg
-  cases eq_of_heq hz
-  rfl
 
 private theorem closed_ball_iff {P₀ P₁ : OrientedThreeStage.{u}} {r : ℝ} (hP : P₀ = P₁)
     {g₀ : P₀.Metric} {g₁ : P₁.Metric} (hg : HEq g₀ g₁)
@@ -295,7 +284,7 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       let zN := overlapCastPoint hstage z
       have hzN : HEq z zN := (overlapCastPoint_heq hstage z).symm
       have hmem := (closed_ball_iff hstage hmetric hpoint hzN).mp hz
-      exact (congrArg (fun q : ℝ => r ^ 4 * q) (norm_eq hstage hmetric hzN)).le.trans
+      exact (congrArg (fun q : ℝ => r ^ 4 * q) (normSq_eq_of_metric_heq hstage hmetric hzN)).le.trans
         (hnearN zN hmem)
     have hcontact (z : (H.stageAt T).Carrier)
         (hz : r ^ 4 * normSq0S gT z 4 (metricRm04At gT z) = 1) :
@@ -304,7 +293,7 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       let zN := overlapCastPoint hstage z
       have hzN : HEq z zN := (overlapCastPoint_heq hstage z).symm
       have heq : r ^ 4 * normSq0S gN zN 4 (metricRm04At gN zN) = 1 :=
-        (congrArg (fun q : ℝ => r ^ 4 * q) (norm_eq hstage hmetric hzN)).symm.trans hz
+        (congrArg (fun q : ℝ => r ^ 4 * q) (normSq_eq_of_metric_heq hstage hmetric hzN)).symm.trans hz
       obtain ⟨V, hV⟩ := hcontactN zN heq
       obtain ⟨V', hV', _⟩ := overlap_spatialWitness_transport
         hstage.symm hmetric.symm hzN.symm V hV

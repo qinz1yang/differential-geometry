@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.ClosedBall.AnnulusHomeomorph
 import DifferentialGeometry.Topology.Homeomorph.CircleIsotopy
 import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
 import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
 open Set Metric Schoenflies
 open DifferentialGeometry.Topology
@@ -24,9 +25,9 @@ theorem exists_image_nested_jordan_pair {C D C' D' : Set Plane}
     isOpen_univ isPreconnected_univ (subset_univ _) (subset_univ _)
   have hfD : f '' D = D' := by
     rw [← frontier_closure_inside hD, f.image_frontier, hf, frontier_closure_inside hD']
-  have hfI : f '' inside D = inside D' := by rw [image_inside, hfD]
+  have hfI : f '' inside D = inside D' := by rw [image_inside_homeomorph, hfD]
   have hfCU : closure (inside (f '' C)) ⊆ inside D' := by
-    rw [← image_inside, ← f.image_closure]
+    rw [← image_inside_homeomorph, ← f.image_closure]
     exact (image_mono hnest).trans hfI.subset
   obtain ⟨g, hg, hgfix⟩ := exists_image_closed_region_eqOn_compl
     (isJordanCurve_image f hC) hC' (jordan_curve_theorem hD').isOpen_inside
@@ -81,8 +82,8 @@ theorem exists_homeomorph_jordan_annulus {C D : Set Plane}
   let B : Set Plane := {x | ‖x‖ ∈ Icc (1 : ℝ) 2}
   have hfA : f '' A = B := by
     dsimp [A, B]
-    rw [image_sdiff f.injective, f.image_closure, image_inside, hfD,
-      hreg 2 (by norm_num) hJ2, image_inside, hfC, hint 1 zero_lt_one hJ]
+    rw [image_sdiff f.injective, f.image_closure, image_inside_homeomorph, hfD,
+      hreg 2 (by norm_num) hJ2, image_inside_homeomorph, hfC, hint 1 zero_lt_one hJ]
     ext x
     simp only [mem_sdiff, mem_closedBall, mem_ball, dist_zero_right, mem_ofPred_eq,
       mem_Icc, not_lt]

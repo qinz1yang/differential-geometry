@@ -14,6 +14,7 @@ import Mathlib.Data.Finset.Interval
 import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -64,7 +65,7 @@ theorem exists_shared_edge_smoothing_normalized_quotient_pinning (g : SmoothRiem
     {Λ : ℝ≥0} (hρ : LipschitzWith Λ ρ)
     (hρs : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) (hlam : 100 * Δ * Λ ≤ 1 / 100) :
     ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ ∀ p ∈ P,
-        (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+        (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

@@ -241,24 +241,6 @@ private lemma chart_christoffel_expansion_nabla_W_alpha_chartBasis
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma metric_compat_coord_identity_alpha
-    (g : SmoothRiemannianMetric I M)
-    (α : M) {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
-    (i j k : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) (extChartAt I α x) =
-      (∑ l : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α k i l (extChartAt I α x) *
-            chartGramOnE (I := I) g α l j (extChartAt I α x))
-      + (∑ l : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α k j l (extChartAt I α x) *
-            chartGramOnE (I := I) g α l i (extChartAt I α x)) := by
-  have hint : extChartAt I α x ∈ interior ((extChartAt I α).target : Set E) :=
-    chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hx
-  exact
-    partialDeriv_chartGramOnE_eq_chartChristoffel_sum (I := I) g α i j k hint
-
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartLieDerivMetricMatrix_alpha_algebraic
     (g : SmoothRiemannianMetric I M)
     (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -299,7 +281,7 @@ private lemma chartLieDerivMetricMatrix_alpha_algebraic
             chartGramOnE (I := I) g α l j (extChartAt I α x))
         + (∑ l, chartChristoffel (I := I) g α k j l (extChartAt I α x) *
             chartGramOnE (I := I) g α l i (extChartAt I α x)) := fun k =>
-    metric_compat_coord_identity_alpha (I := I) g α hx i j k
+    metric_compat_coord_identity (I := I) g α hx i j k
   have hcoll1 : ∀ k : Fin (Module.finrank ℝ E),
       (∑ l : Fin (Module.finrank ℝ E),
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) α W k) (extChartAt I α x) *

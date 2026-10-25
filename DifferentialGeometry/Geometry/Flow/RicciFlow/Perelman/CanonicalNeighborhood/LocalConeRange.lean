@@ -65,7 +65,7 @@ theorem tendsto_source_distance_zero_of_rescaled_distance_zero
     have heps : 1 / ((i : ℝ) + 2) ≤ 1 / 2 := by
       apply one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2)
       linarith [Nat.cast_nonneg (α := ℝ) i]
-    have hv := inner_self_nonneg (scaled i) z v
+    have hv := HasCurvDerivBound.inner_self_nonneg (scaled i) z v
     change (target i).inner (F i z) (mfderiv I3 I3 (F i) z v) (mfderiv I3 I3 (F i) z v) ≤
       (1 + 1 / ((i : ℝ) + 2)) * (scaled i).inner z v v at hu
     nlinarith

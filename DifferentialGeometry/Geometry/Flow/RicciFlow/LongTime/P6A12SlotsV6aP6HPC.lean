@@ -1498,7 +1498,7 @@ theorem a12EnhancedFull_of_slots_v6a (P : OrientedThreeStage.{u}) (g : P.Metric)
     DifferentialGeometry.RicciFlow.LongTime.A12EnhancedFullConclusion P g := by
   apply DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7twoCollar_contracts P g
   · exact DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime_of_hnzero P g hnzero
-  · exact hP6bTwoLevelTimeCollar_of_slots P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel
+  · exact hP6bTwoLevelTimeCollar_of_slots_v2c P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel
       hgapJ hgapJ8 hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep
 
 end ObservedHistory

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Geometry.Connection.MixedDerivativeBounds
 
 set_option autoImplicit false
 
@@ -23,46 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
   {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-
-omit [DecidableEq Idx] in
-private theorem lowered_component_contraction
-    (G g : SmoothRiemannianMetric I M)
-    (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
-    (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u)
-    {x : M} (hx : x ∈ u) (idx : Fin 3 → Idx) :
-    frameComp0S (metricLoweredConnectionDifferenceField G g) frame x
-        (fun i => idx (Equiv.swap (0 : Fin 3) 1 i)) =
-      contrTail
-        (fun m : Fin 3 → Idx =>
-          christoffelSymbolInFrame (leviCivitaConnectionOfMetric g) frame hframe x
-              (m 0) (m 1) (m 2) -
-            christoffelSymbolInFrame (leviCivitaConnectionOfMetric G) frame hframe x
-              (m 0) (m 1) (m 2))
-        (frameComp0S (metricTensorField G) frame x) idx := by
-  classical
-  have hmd := ((hframe.contMDiffOn (idx 1)).contMDiffAt (hu.mem_nhds hx)).mdifferentiableAt
-    (show (1 : WithTop ℕ∞) ≠ 0 by simp)
-  rw [frameComp0S_apply]
-  change G.inner x (RicciFlow.DeTurck.connectionDifference g G x
-    (frame (idx (Equiv.swap (0 : Fin 3) 1 0)) x)
-    (frame (idx (Equiv.swap (0 : Fin 3) 1 1)) x))
-    (frame (idx (Equiv.swap (0 : Fin 3) 1 2)) x) = _
-  simp only [Equiv.swap_apply_left, Equiv.swap_apply_right,
-    Equiv.swap_apply_of_ne_of_ne (by decide : (2 : Fin 3) ≠ 0) (by decide : (2 : Fin 3) ≠ 1)]
-  change G.inner x
-    ((CovariantDerivative.difference (leviCivitaConnectionOfMetric g)
-      (leviCivitaConnectionOfMetric G) x (frame (idx 1) x)) (frame (idx 0) x))
-    (frame (idx 2) x) = _
-  rw [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifference_expansion _ _ frame hframe hx,
-    map_sum, sum_apply, contrTail_apply]
-  refine Finset.sum_congr rfl fun d _ => ?_
-  rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
-  rw [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifferenceInFrame_eq_sub _ _ frame hframe
-    (idx 0) (idx 1) d hmd]
-  change _ * G.inner x (frame d x) (frame (idx 2) x) =
-    _ * G.inner x (frame (idx 2) x) (frame d x)
-  rw [G.symm]
-  rfl
 
 private theorem lowered_tower_norm_le
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))

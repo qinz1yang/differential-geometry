@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypo
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
 
 set_option autoImplicit false
 
@@ -34,32 +35,12 @@ section Key
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem postData_observe_O3 (O : ObservationTower P g) (τ : ℝ) (hτ : 0 ≤ τ) :
-    postStage O τ = (O.observe τ hτ).stage (Fin.last (O.observe τ hτ).eventCount) ∧
-      HEq (postMetric O τ)
-        ((O.observe τ hτ).stageMetric (Fin.last (O.observe τ hτ).eventCount) τ) := by
-  have hmax : max τ 0 = τ := max_eq_left hτ
-  have hobs : O.observe (max τ 0) (le_max_right τ 0) = O.observe τ hτ := by
-    have hsub : (⟨max τ 0, le_max_right τ 0⟩ : {t : ℝ // 0 ≤ t}) = ⟨τ, hτ⟩ :=
-      Subtype.ext hmax
-    exact congrArg (fun t : {t : ℝ // 0 ≤ t} => O.observe t.val t.property) hsub
-  have hm : ∀ {H H' : ObservedHistory.{u}}, H = H' → ∀ a b : ℝ, a = b →
-      HEq (H.stageMetric (Fin.last H.eventCount) a)
-        (H'.stageMetric (Fin.last H'.eventCount) b) := by
-    intro H H' h a b hab
-    cases h
-    cases hab
-    rfl
-  refine ⟨?_, hm hobs _ _ hmax⟩
-  unfold postStage
-  rw [hobs]
-
 theorem postData_eq_history (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ : 0 ≤ τ)
     (hτn : τ ≤ (n : ℝ)) (j : Fin ((O.history n).eventCount + 1))
     (hj : (O.history n).activeStage ⟨τ, hτ, by rw [O.horizon_eq]; exact hτn⟩ = j) :
     postStage O τ = (O.history n).stage j ∧
       HEq (postMetric O τ) ((O.history n).stageMetric j τ) := by
-  obtain ⟨hs0, hm0⟩ := postData_observe_O3 O τ hτ
+  obtain ⟨hs0, hm0⟩ := postStage_eq_observe O τ hτ
   let a : Icc (0 : ℝ) (O.history n).horizon := ⟨τ, hτ, by rw [O.horizon_eq]; exact hτn⟩
   have R : (O.observe τ hτ).SamePresentation ((O.history n).restrict a) :=
     O.observe_eq_atIndex n τ hτ hτn

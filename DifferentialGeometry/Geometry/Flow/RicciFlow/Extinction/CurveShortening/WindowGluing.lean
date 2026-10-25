@@ -37,12 +37,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem derivWithin_slice_eq_fderivWithin_apply
-    {F : ℝ × ℝ → G} {J : Set ℝ} {x t : ℝ} (ht : t ∈ J)
-    {F' : (ℝ × ℝ) →L[ℝ] G} (hF : HasFDerivWithinAt F F' (univ ×ˢ J) (x, t)) :
-    derivWithin (fun y : ℝ => F (y, t)) univ x = F' (1, 0) := by
-  exact DifferentialGeometry.Analysis.derivWithin_slice_eq_fderivWithin_apply ht hF
-
 theorem iteratedDerivWithin_slice_eq_iteratedFDerivWithin_apply
     {F : ℝ × ℝ → G} {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
     (hF : ContDiffOn ℝ ∞ F (univ ×ˢ J)) :

@@ -157,7 +157,7 @@ theorem range_seamChartOpen (G : CollaredGluing I X ι) [IsManifold I 1 X] (i : 
     · obtain ⟨q, rfl⟩ := hx
       exact ⟨G.seamRightParam i q, G.seamChartOpen_seamRightParam i q⟩
 
-private theorem eq_of_rel_of_not_isBoundaryPoint (G : CollaredGluing I X ι) [IsManifold I 1 X]
+theorem eq_of_rel_of_not_isBoundaryPoint (G : CollaredGluing I X ι) [IsManifold I 1 X]
     {x y : X} (hy : ¬ I.IsBoundaryPoint y) (h : (G.toBoundaryGluing).rel x y) : x = y := by
   rcases h with rfl | ⟨i, hx, hy'⟩
   · rfl

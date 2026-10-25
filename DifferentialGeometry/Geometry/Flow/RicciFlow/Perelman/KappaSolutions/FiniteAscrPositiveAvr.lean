@@ -76,44 +76,6 @@ private theorem finiteAscr_edist_ne_top (g : SmoothRiemannianMetric I M) (p x : 
     ⟨⟨g.inner, g.contMDiff.continuous, by intro y v w; rfl⟩⟩
   exact riemannianEDist_ne_top (I := I) p x
 
-omit [FiniteDimensional ℝ E] in
-private theorem finiteAscr_mem_ball_iff (g : SmoothRiemannianMetric I M)
-    (p x : M) (r : ℝ) :
-    x ∈ riemannianBallOf g p r ↔ (riemannianEDistOf g p x).toReal < r := by
-  change riemannianEDistOf g p x < ENNReal.ofReal r ↔ _
-  constructor
-  · exact ENNReal.toReal_lt_of_lt_ofReal
-  · intro hx
-    rw [← ENNReal.ofReal_toReal (finiteAscr_edist_ne_top g p x)]
-    exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg).mpr hx
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] in
-private theorem finiteAscr_distance_triangle (g : SmoothRiemannianMetric I M)
-    (p q x : M) :
-    (riemannianEDistOf g p x).toReal ≤
-      (riemannianEDistOf g p q).toReal + (riemannianEDistOf g q x).toReal := by
-  let _ : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro y v w; rfl⟩⟩
-  change (riemannianEDist I p x).toReal ≤
-    (riemannianEDist I p q).toReal + (riemannianEDist I q x).toReal
-  have h := ENNReal.toReal_mono
-    (ENNReal.add_ne_top.mpr ⟨riemannianEDist_ne_top (I := I) p q,
-      riemannianEDist_ne_top (I := I) q x⟩)
-    (riemannianEDist_triangle (I := I) (x := p) (y := q) (z := x))
-  simpa only [ENNReal.toReal_add (riemannianEDist_ne_top (I := I) p q)
-    (riemannianEDist_ne_top (I := I) q x)] using h
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [ConnectedSpace M] [FiniteDimensional ℝ E] in
-private theorem finiteAscr_distance_comm (g : SmoothRiemannianMetric I M) (p x : M) :
-    (riemannianEDistOf g p x).toReal = (riemannianEDistOf g x p).toReal := by
-  let _ : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
-  exact congrArg ENNReal.toReal (Manifold.riemannianEDist_comm (I := I) (x := p) (y := x))
-
 end Distance
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -196,9 +158,9 @@ theorem finite_ascr_positive_avr
       intro y hy
       let d := (riemannianEDistOf g p y).toReal
       have hd : 0 ≤ d := ENNReal.toReal_nonneg
-      have hxy := (finiteAscr_mem_ball_iff g x y (alpha * D)).mp hy
-      have htriangle := finiteAscr_distance_triangle g p y x
-      rw [finiteAscr_distance_comm g y x] at htriangle
+      have hxy := (avr_mem_ball_iff g x y (alpha * D)).mp hy
+      have htriangle := avr_real_distance_triangle g p y x
+      rw [avr_real_distance_comm g y x] at htriangle
       change D ≤ d + (riemannianEDistOf g x y).toReal at htriangle
       have hhalfD : alpha * D ≤ D / 2 := by nlinarith
       have hdlarge : D / 2 ≤ d := by linarith

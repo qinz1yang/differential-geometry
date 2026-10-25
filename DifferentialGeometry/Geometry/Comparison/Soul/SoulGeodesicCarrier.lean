@@ -52,7 +52,7 @@ theorem exists_unit_geodesic_in_soul_of_pos_dim
   let u : sliceTangent I S x := L⁻¹ • v
   have hu : g.inner x u.1 u.1 = 1 := by
     change g.inner x (L⁻¹ • v.1) (L⁻¹ • v.1) = 1
-    rw [gInner_smul_self]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self]
     have hsq : g.inner x v.1 v.1 = L ^ 2 :=
       (Real.sq_sqrt (gInner_self_nonneg g x v.1)).symm
     rw [hsq, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]

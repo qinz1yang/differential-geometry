@@ -409,15 +409,6 @@ theorem isLevelLoop_leftLoop (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     rw [hdef, key, hfx]
     ring
 
-theorem isLevelLoop_leftSphereLoop (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (D : GradientLikeStrip I f a b crit) {q : M} (hq : q ∈ crit) (hk : (D.chart q hq).k = 2)
-    {ε c : ℝ} (hε : 0 < ε) (hεR : 2 * ε ≤ (D.chart q hq).R ^ 2) (hc : a ≤ c)
-    (hcq : c ≤ f q - ε)
-    (hfree : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 (f q - ε - c),
-      ∀ x (hx : x ∈ crit), D.flow s ((D.chart q hq).χ y) ∉ D.closedSmallBall x hx) :
-    isLevelLoop I f c (leftLoop D q hq hk ε c) :=
-  isLevelLoop_leftLoop hf D hq hk hε hεR hc hcq hfree
-
 end
 
 end DifferentialGeometry.Topology.Morse

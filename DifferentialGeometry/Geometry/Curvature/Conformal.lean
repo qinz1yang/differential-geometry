@@ -34,13 +34,6 @@ private theorem quadratic_difference_inner
     g.symm x v u]
   ring
 
-omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
-private theorem metric_pair_smooth (g : SmoothRiemannianMetric I M)
-    (Y Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) :
-    ContMDiff I 𝓘(ℝ) ∞ (fun x => g.inner x (Y x) (Z x)) := by
-  intro x
-  exact CovariantDerivative.metric_inner_contMDiffAt g (Y.contMDiff x) (Z.contMDiff x) le_rfl
-
 private theorem differential_field_derivative
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (x : M)
@@ -81,7 +74,7 @@ private theorem differential_field_smooth
     ContMDiff I 𝓘(ℝ) ∞ (fun y => mvfderiv (I := I) F y (Y y)) := by
   let G : ContMDiffSection I E ∞ (TangentSpace I : M → Type _) :=
     ⟨gradFun g F, gradFun_contMDiff_total g hF⟩
-  apply (metric_pair_smooth g G Y).congr
+  apply (contMDiff_metric_inner g G Y).congr
   intro y
   exact (gradFun_metricDual_mvfderiv g F y (Y y)).symm
 
@@ -112,7 +105,7 @@ private theorem inner_cov_difference_field
   have hdZ : MDifferentiableAt I 𝓘(ℝ) dZ x :=
     ((differential_field_smooth g F hF Z) x).mdifferentiableAt (by simp)
   have hmYZ : MDifferentiableAt I 𝓘(ℝ) mYZ x :=
-    ((metric_pair_smooth g Y Z) x).mdifferentiableAt (by simp)
+    ((contMDiff_metric_inner g Y Z) x).mdifferentiableAt (by simp)
   have ha := hdY.smul_section Z.mdifferentiableAt
   have hb := hdZ.smul_section Y.mdifferentiableAt
   have hc := hmYZ.neg.smul_section G.mdifferentiableAt

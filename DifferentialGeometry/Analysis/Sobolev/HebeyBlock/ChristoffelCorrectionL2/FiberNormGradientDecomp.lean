@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.PartitionOfUnityWeightedBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberToModel
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.IntrinsicCovAtomL2Fiber
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
@@ -33,19 +34,6 @@ private local instance fiberNormGradientTensorRSRiemannianNormedAddCommGroup
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartAtlasPOU_tsupport_isCompact (α : M) :
-    IsCompact (tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  (isClosed_tsupport _).isCompact
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartAtlasPOU_tsupport_subset_chartSource (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      (chartAt H α).source :=
-  chartAtlasPOU_isSubordinate (I := I) (M := M) α
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
@@ -95,12 +83,12 @@ theorem g_inner_gradFun_le_pou_weighted_fiber_norm_atoms_on_pouTsupport_h1
   have hK_compact :
       IsCompact (tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-    chartAtlasPOU_tsupport_isCompact (I := I) (M := M) α
+    pouTsupport_isCompact (I := I) (M := M) α
   have hK_sub :
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
         (chartAt H α).source :=
-    chartAtlasPOU_tsupport_subset_chartSource (I := I) (M := M) α
+    covAtom_pouTsupport_subset_chartSource (I := I) (M := M) α
   obtain ⟨Cop, hCop_pos, hCop_bound⟩ :=
     tensorRSChartFiberToModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub

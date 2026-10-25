@@ -29,7 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private theorem mul4Le {a b c d A B C D : ℝ}
+theorem mul4Le {a b c d A B C D : ℝ}
     (hb0 : 0 ≤ b) (hc0 : 0 ≤ c) (hd0 : 0 ≤ d)
     (hA0 : 0 ≤ A) (hB0 : 0 ≤ B) (hC0 : 0 ≤ C)
     (ha : a ≤ A) (hb : b ≤ B) (hc : c ≤ C) (hd : d ≤ D) :
@@ -368,7 +368,7 @@ theorem exists_galerkin_action_h3_tame_bound_constants (hDim : Module.finrank �
   obtain ⟨Atop, Ar2, Ar1, Krem, hAtop, hAr2, hAr1, hKrem, hq3⟩ :=
     lowerScaleActions_covariantDerivative_three_tame_bound (I := I) (M := M) hDim g₀
   obtain ⟨Ltop, Lr2, Lr1, Lrem, hLtop, hLr2, hLr1, hLrem, hlow⟩ :=
-    lowerScaleActions_covariantJetNorm_two_tame_bound (I := I) (M := M) hDim g₀
+    Analysis.Spectral.lower_scale_action_h2_tame_bound (I := I) (M := M) hDim g₀
   obtain ⟨Kcap, hKcap, hsplit⟩ := lowData_split (I := I) (M := M) g₀ g₀
   obtain ⟨Chs, hChs, hhs⟩ := hs_le_jet (I := I) (M := M) g₀ 2 3
   obtain ⟨C5, hC5, hjet5⟩ := galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 5

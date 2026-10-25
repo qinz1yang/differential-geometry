@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -18,11 +19,9 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem interiorMatching_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryInteriorAtlas_flow_matches (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      interiorMatching_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -37,7 +36,7 @@ theorem boundaryInteriorAtlas_flow_matches (g : SmoothRiemannianMetric I M) :
             (⟨γ 0, mfderiv 𝓘(ℝ) 𝓘(ℝ, E) γ 0 1⟩ : TangentBundle 𝓘(ℝ, E) U)
               s).proj : M) = (γ s : M) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    interiorMatching_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

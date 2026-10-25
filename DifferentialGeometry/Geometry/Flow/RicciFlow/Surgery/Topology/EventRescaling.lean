@@ -14,13 +14,13 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a b : ℝ}
 
-private theorem cast_continuousMap_val {X : Type*} [TopologicalSpace X]
+theorem cast_continuousMap_val {X : Type*} [TopologicalSpace X]
     {U V : TopologicalSpace.Opens P.Carrier} (h : U = V) (f : C(X, U)) (x : X) :
     ((h ▸ f) x).1 = (f x).1 := by
   cases h
   rfl
 
-private theorem cast_metric_inner {X : Type*} [TopologicalSpace X]
+theorem cast_metric_inner {X : Type*} [TopologicalSpace X]
     [ChartedSpace (EuclideanHalfSpace 3) X]
     {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
     (q : ∀ U : TopologicalSpace.Opens P.Carrier, SmoothRiemannianMetric ThreeModel U → Prop)

@@ -54,13 +54,6 @@ private lemma continuousOn_semigroup_apply (S : BoundedC0Semigroup X)
   rw [max_eq_right h_nn]
 
 omit [CompleteSpace X] in
-private lemma intervalIntegrable_semigroup_apply (S : BoundedC0Semigroup X)
-    {w : ℝ → X} (hw : Continuous w) {t : ℝ} (ht : 0 ≤ t) :
-    IntervalIntegrable (fun τ => S (t - τ) (w τ))
-      MeasureTheory.volume 0 t :=
-  (continuousOn_semigroup_apply S hw ht).intervalIntegrable
-
-omit [CompleteSpace X] in
 theorem nlDuhamel_dist_le (S : BoundedC0Semigroup X) (u₀ : X)
     {N : X → X} {L : ℝ≥0} (hN : LipschitzWith L N) {u v : ℝ → X}
     (hu : Continuous u) (hv : Continuous v) {t : ℝ} (ht : 0 ≤ t)

@@ -20,6 +20,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -125,7 +126,7 @@ theorem exists_point_distance_discCore_at_every_scale
   have hRA : 4 / 3 * A + 1 ≤ R := (le_max_left _ _).trans ((le_max_right _ _).trans hRR)
   have hRB : 2 * Bzero + 1 ≤ R := (le_max_right _ _).trans ((le_max_right _ _).trans hRR)
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
-  have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+  have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   have hsecR : ∀ y ∈ Metric.ball p (400 * R),
       SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := by
     intro y _hy

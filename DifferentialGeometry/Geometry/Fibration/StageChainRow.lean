@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Fibration.StageEdgeTestPP
 import DifferentialGeometry.Geometry.Fibration.StageFirstScale
 import DifferentialGeometry.Geometry.Fibration.StageMeanSharedRowApplications
 import DifferentialGeometry.Geometry.Fibration.StageNearApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 
 set_option autoImplicit false
 
@@ -48,13 +49,6 @@ local instance instMetricCC14_GAF8r {X : Type} [MetricSpace X] [ChartedSpace E3 
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
-theorem slim_graph_bound_pos : 0 < sgpGraphBound := by
-  have h1 : 0 < max sgpProfileBound zeroProfileBound + 1 := by
-    linarith [le_max_left sgpProfileBound zeroProfileBound, sgpProfileBound_spec.1]
-  have h2 : 0 < egp02SlimCount + 2 := by linarith [egp02SlimCount_pos]
-  rw [sgpGraphBound]
-  exact mul_pos (mul_pos (by norm_num) h2) h1
 
 theorem gafStage_output {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3) (hΓ : 0 < Γ)
     (hat : Cfs15ModulusAt (gafStageDim st) Kj (5 / 3) Ξ Γ)
@@ -134,7 +128,7 @@ theorem chain_choice (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     fin_cases j
     · exact lt_of_lt_of_le one_pos one_le_tcpGraphConst
     · exact edgeGraphBound_pos
-    · exact slim_graph_bound_pos
+    · exact sgpGraphBound_pos
   obtain ⟨c, Γ, S, eg, hA, hB, hC, hj⟩ := hchoice _ hCg cadj hcadj
   run_tac do
     let now ← IO.monoMsNow
@@ -282,7 +276,7 @@ theorem chain_row (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1
       Fin.cases hcw₁ (fun k => Fin.cases hcw₂ (fun l => Fin.elim0 l) k) i) j
   obtain ⟨η₁, hη₁, hrow1'⟩ := hrow1 Δ hΔ
   have hΔ1 : 1 ≤ Δ := by linarith only [hΔ]
-  obtain ⟨Lc₁, η₀₁, hLc₁, hη₀₁, hrowE⟩ := edge_test_pp (Γ := Γ 1) (Sg := S 1) (eg := eg 1)
+  obtain ⟨Lc₁, η₀₁, hLc₁, hη₀₁, hrowE⟩ := DifferentialGeometry.Geometry.Collapse.edge_test_pp (Γ := Γ 1) (Sg := S 1) (eg := eg 1)
     hΔ1 hβ₂ hβ₂1 ⟨hΓ₁, hΓ1₁⟩ hS₁ (lt_min hSΓ₁ hSC₁) he₁ (lt_min he1₁ (lt_min heΓ₁ heS₁))
   obtain ⟨θs, hθs, hθs1, Lc₂, η₀₂, hLc₂, hη₀₂, hrowS⟩ :=
     slim_test_pp hΔ1 hβ₂ (by linarith only [hβ₂1]) hΓ₂ hΓ1₂ hS₂ hSΓ₂ hSC₂ he₂ he1₂

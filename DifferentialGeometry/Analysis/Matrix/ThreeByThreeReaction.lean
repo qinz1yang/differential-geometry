@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic
 import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 
 set_option autoImplicit false
 
@@ -17,35 +18,6 @@ namespace Matrix
 
 open scoped BigOperators
 
-private lemma reaction_prod_erase_diagonal (l1 l2 l3 : Real) (i : Fin 3) :
-    (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase i, ![l1, l2, l3] j) =
-      (if i = 0 then l2 * l3 else if i = 1 then l1 * l3 else l1 * l2) := by
-  fin_cases i
-  · change (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase (0 : Fin 3),
-      ![l1, l2, l3] j) = l2 * l3
-    have hset : (Finset.univ : Finset (Fin 3)).erase (0 : Fin 3) =
-        ({1, 2} : Finset (Fin 3)) := by
-      ext j
-      fin_cases j <;> simp
-    rw [hset]
-    simp
-  · change (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase (1 : Fin 3),
-      ![l1, l2, l3] j) = l1 * l3
-    have hset : (Finset.univ : Finset (Fin 3)).erase (1 : Fin 3) =
-        ({0, 2} : Finset (Fin 3)) := by
-      ext j
-      fin_cases j <;> simp
-    rw [hset]
-    simp
-  · change (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase (2 : Fin 3),
-      ![l1, l2, l3] j) = l1 * l2
-    have hset : (Finset.univ : Finset (Fin 3)).erase (2 : Fin 3) =
-        ({0, 1} : Finset (Fin 3)) := by
-      ext j
-      fin_cases j <;> simp
-    rw [hset]
-    simp
-
 private lemma reaction_diagonal (l1 l2 l3 : Real) :
     Matrix.diagonal ![l1, l2, l3] * Matrix.diagonal ![l1, l2, l3] +
       (Matrix.diagonal ![l1, l2, l3]).adjugate =
@@ -54,7 +26,7 @@ private lemma reaction_diagonal (l1 l2 l3 : Real) :
   rw [Matrix.adjugate_diagonal]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.diagonal, Matrix.mul_apply, reaction_prod_erase_diagonal] <;> ring
+    simp [Matrix.diagonal, Matrix.mul_apply, DifferentialGeometry.Geometry.Curvature.DimensionThree.diagProduct_erase] <;> ring
 
 private lemma reaction_orthogonal_conj
     (O A : Matrix (Fin 3) (Fin 3) Real) (hO : O * O.transpose = 1) :

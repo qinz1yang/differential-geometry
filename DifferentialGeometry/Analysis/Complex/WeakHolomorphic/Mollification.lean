@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Tactic.Module
+import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
 
 set_option autoImplicit false
 noncomputable section
@@ -25,15 +26,6 @@ private theorem convolution_fderiv_apply
     (L := (ContinuousLinearMap.lsmul ℝ ℝ).flip) hF
     (hc.fderiv ℝ) (hρ.continuous_fderiv (by simp)) z v]
   rfl
-
-private theorem reflected_test_fderiv
-    {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (z y v : ℂ) :
-    fderiv ℝ (fun t => ρ (z - t)) y v = -(fderiv ℝ ρ (z - y) v) := by
-  have hd := ((hρ.differentiable (by simp)) (z - y)).hasFDerivAt.comp y
-    ((hasFDerivAt_const z y).sub (hasFDerivAt_id y))
-  change (fderiv ℝ (ρ ∘ fun t => z - t) y) v = _
-  rw [hd.fderiv]
-  simp
 
 namespace Complex
 

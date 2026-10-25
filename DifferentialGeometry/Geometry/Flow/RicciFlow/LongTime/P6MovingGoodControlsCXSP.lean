@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGood
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -72,7 +73,7 @@ theorem ObservedHistory.incoming_controls_of_moving_good (H : ObservedHistory.{u
   have hxy : HEq x y := cast_heq _ _
   have hav : aSeed ≤ τ := hseedA.trans hw.1.le
   have hvT : τ ≤ Tn := hwT
-  have hseed := point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
+  have hseed := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono hvT) h1 h2
   have hball : x ∈ riemannianBallOf (H.stageMetric (H.activeStage τ) τ)
       (seedTrace.point (H.activeStage τ) (H.activeStage_mono hav)

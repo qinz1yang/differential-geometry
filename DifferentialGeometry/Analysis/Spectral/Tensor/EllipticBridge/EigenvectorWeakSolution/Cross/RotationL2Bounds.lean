@@ -42,7 +42,7 @@ variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (i : TensorEigenIdx (I := I) (M := M) g r s)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma eLpNorm_indicatorFactor_mul_atom_le
+lemma eLpNorm_indicatorFactor_mul_atom_le
     (g : SmoothRiemannianMetric I M) (α : M) {c : EuclN → ℝ}
     (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α))
     (G : EuclN → ℝ)
@@ -88,7 +88,7 @@ private lemma eLpNorm_indicatorFactor_mul_atom_le
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma eLpNorm_finsetSum_le
+lemma eLpNorm_finsetSum_le
     {ι : Type*} (g : SmoothRiemannianMetric I M) (α : M)
     (s : Finset ι) (F : ι → EuclN → ℝ) :
     eLpNorm (fun y => ∑ j ∈ s, F j y) 2

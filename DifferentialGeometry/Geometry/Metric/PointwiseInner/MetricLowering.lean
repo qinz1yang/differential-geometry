@@ -9,6 +9,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
 import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
 
 noncomputable section
 
@@ -124,29 +125,7 @@ private lemma continuousOn_into_tensor0SModel_of_eval_basis
   intro b _
   exact ((evalAtBasisCLE (E := E) n).symm_apply_apply (Φ b)).symm
 
-omit [IsManifold I ∞ M] in
-private lemma contMDiffOn_into_tensor0SModel_of_eval_basis
-    {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
-    (h : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>
-        Φ b (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k))) U) :
-    ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
-  have hpi : ContMDiffOn I 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ) ∞
-      (fun b : M => evalAtBasisCLE (E := E) n (Φ b)) U := by
-    rw [contMDiffOn_pi_space]
-    intro φ
-    exact h φ
-  have hsymm_smooth :
-      ContMDiff 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ)
-        𝓘(ℝ, Tensor0SModel n ℝ E) ∞
-        (evalAtBasisCLE (E := E) n).symm :=
-    (evalAtBasisCLE (E := E) n).symm.toContinuousLinearMap.contMDiff
-  have hcomp := hsymm_smooth.comp_contMDiffOn hpi
-  refine hcomp.congr ?_
-  intro b _
-  exact ((evalAtBasisCLE (E := E) n).symm_apply_apply (Φ b)).symm
-
-private lemma loweredCompose_at_basis_tuple
+lemma loweredCompose_at_basis_tuple
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
     (T : TensorRSModel r s ℝ E)
     (φ : Fin (r + s) → Fin (Module.finrank ℝ E)) :
@@ -231,7 +210,7 @@ private lemma contMDiffOn_separableFormBundleSection
         (fun k : Fin r => chartBasisModelAt (I := I) α b (φ_first k))))
   rw [hbaseSet_eq] at h_iff
   refine h_iff.mpr ?_
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
+  refine Analysis.Parabolic.TensorSpectral.contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
   intro ψ
   have h_prod_smooth : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun b : M => ∏ k : Fin r,
@@ -347,7 +326,7 @@ theorem contMDiffOn_loweredCompose
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel (S b)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
+  refine Analysis.Parabolic.TensorSpectral.contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
   intro φ
   refine ContMDiffOn.congr ?_ (fun b _ =>
     (loweredCompose_at_basis_tuple (I := I) (M := M) g r s α b
@@ -365,7 +344,7 @@ theorem contMDiffOn_loweredCompose_of_section_contMDiffOn
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel (S b)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
+  refine Analysis.Parabolic.TensorSpectral.contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
   intro φ
   refine ContMDiffOn.congr ?_ (fun b _ =>
     (loweredCompose_at_basis_tuple (I := I) (M := M) g r s α b

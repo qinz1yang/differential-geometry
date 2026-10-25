@@ -41,12 +41,4 @@ private theorem mapsTo_inside (e : Plane ≃ₜ Plane) (C : Set Plane) :
     exact ((Metric.isCompact_of_isClosed_isBounded isClosed_closure hx.2.closure).image
       e.continuous).isBounded.subset (image_mono subset_closure)
 
-theorem image_inside (e : Plane ≃ₜ Plane) (C : Set Plane) :
-    e '' inside C = inside (e '' C) := by
-  apply Subset.antisymm (mapsTo_inside e C).image_subset
-  intro y hy
-  have hx := mapsTo_inside e.symm (e '' C) hy
-  simp only [image_image, e.symm_apply_apply, image_id'] at hx
-  exact ⟨e.symm y, hx, e.apply_symm_apply y⟩
-
 end DifferentialGeometry.Topology.PlanarJordan

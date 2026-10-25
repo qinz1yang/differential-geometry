@@ -15,25 +15,7 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem gradient_product_local (g : SmoothRiemannianMetric I M)
-    (f h : M → ℝ) (x : M)
-    (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y)
-    (hh : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) h y)
-    (hgf : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (T% (gradientFun (I := I) g f)) x)
-    (hgh : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (T% (gradientFun (I := I) g h)) x) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (T% (gradientFun (I := I) g (fun y => f y * h y))) x := by
-  have hr := mdifferentiableAt_add_section
-    (hf.self_of_nhds.smul_section hgh)
-    (hh.self_of_nhds.smul_section hgf)
-  apply hr.congr_of_eventuallyEq
-  filter_upwards [hf, hh] with y hfy hhy
-  exact congrArg (fun z => (⟨y, z⟩ : TotalSpace E (TangentSpace I)))
-    (gradientFun_mul g hfy hhy)
-
-private theorem gradient_const_mul_local (g : SmoothRiemannianMetric I M)
+theorem gradient_const_mul_local (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (x : M) (a : ℝ)
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y)
     (hg : MDifferentiableAt I (I.prod 𝓘(ℝ, E))

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.CovariantComponentBound
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -64,87 +65,6 @@ noncomputable def cutoffCovNormSumFun
                   (tangentSpaceModelContinuousLinearEquiv (I := I) b
                     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))‖ ^ 2)
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma tensorRS_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
-    (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).baseSet =
-      (chartAt H α).source := by
-  change ((trivializationAt (Tensor0SModel r ℝ E)
-        (fun y : M => Tensor0SSpace r I y) α).baseSet) ∩
-      ((trivializationAt (Tensor0SModel s ℝ E)
-        (fun y : M => Tensor0SSpace s I y) α).baseSet) =
-        (chartAt H α).source
-  change (trivializationAt E (TangentSpace I) α).baseSet ∩
-      (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-  rw [Set.inter_self]
-  rfl
-
-omit [CompleteSpace E] in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma chartRSTwistInv_tensorCovDeriv_contMDiffOn'
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (i : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun b : M =>
-        chartRSTwistInv (I := I) (M := M) α b r s
-          (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s S b
-              (tangentSpaceModelContinuousLinearEquiv (I := I) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))))
-      ((chartAt H α).source) := by
-  classical
-  have htriv := tensorCovDeriv_chartBasis_trivImage_contMDiffOn
-    (I := I) (M := M) g r s S α i
-  rw [show (trivializationAt E (TangentSpace I) α).baseSet =
-      (chartAt H α).source from rfl] at htriv
-  refine htriv.congr (fun b hb => ?_)
-  rw [← triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
-    r s α hb
-    (tensorCovDerivAt (I := I) (M := M) g r s S b
-      (tangentSpaceModelContinuousLinearEquiv (I := I) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))]
-  have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [tensorRS_baseSet_eq_chart_source' (I := I) (M := M) α r s]
-    exact hb
-  change (trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).linearMapAt ℝ b
-      (tensorCovDerivAt (I := I) (M := M) g r s S b
-        (tangentSpaceModelContinuousLinearEquiv (I := I) b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))) = _
-  rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hb_base]
-
-omit [CompleteSpace E] in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma cutoffCovNormSqSum_continuousOn_chart_source
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M) :
-    ContinuousOn
-      (fun b : M =>
-        ∑ i : Fin (Module.finrank ℝ E),
-          ‖chartRSTwistInv (I := I) (M := M) α b r s
-              (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S b
-                  (tangentSpaceModelContinuousLinearEquiv (I := I) b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))‖ ^ 2)
-      ((chartAt H α).source) := by
-  refine continuousOn_finsetSum _ (fun i _ => ?_)
-  have hcov : ContinuousOn
-      (fun b : M =>
-        chartRSTwistInv (I := I) (M := M) α b r s
-          (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s S b
-              (tangentSpaceModelContinuousLinearEquiv (I := I) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))))
-      ((chartAt H α).source) :=
-    (chartRSTwistInv_tensorCovDeriv_contMDiffOn' (I := I) (M := M)
-      g r s S α i).continuousOn
-  exact (hcov.norm).pow 2
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma cutoffCovNormSumFun_continuous
@@ -177,7 +97,7 @@ private lemma cutoffCovNormSumFun_continuous
     (χ.contMDiff.continuous).continuousAt
   have hw_contOn : ContinuousOn w ((chartAt H α).source) := by
     rw [hw_def]
-    exact (cutoffCovNormSqSum_continuousOn_chart_source (I := I) (M := M)
+    exact (covNormSqSum_continuousOn_chart_source (I := I) (M := M)
       g r s S α).sqrt
   have hw_contAt : ContinuousAt w x :=
     hw_contOn.continuousAt ((chartAt H α).open_source.mem_nhds hx_source)
@@ -190,20 +110,6 @@ lemma cutoffCovNormSumFun_measurable
     (S : SmoothCcTensor g r s) (α : M) :
     Measurable (cutoffCovNormSumFun (I := I) (M := M) g r s S α) :=
   (cutoffCovNormSumFun_continuous (I := I) (M := M) g r s S α).measurable
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma chartBasePoint_mem_goodSet'
-    (α : M) {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-      chartLeviCivitaGoodSet (I := I) α := by
-  have hsrc : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-      (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
-  rw [mem_chartLeviCivitaGoodSet_iff_mem_extChartAt_source (I := I) α,
-    extChartAt_source]
-  exact hsrc
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -227,7 +133,7 @@ lemma cutoffCovDerivComponent_le_chartPushedRaw
   · set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
       with hb_def
     have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α :=
-      chartBasePoint_mem_goodSet' (I := I) (M := M) α hy
+      chartBasePoint_mem_goodSet (I := I) (M := M) α hy
     have hb_source : b ∈ (chartAt H α).source := by
       have := symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
       rwa [← hb_def] at this

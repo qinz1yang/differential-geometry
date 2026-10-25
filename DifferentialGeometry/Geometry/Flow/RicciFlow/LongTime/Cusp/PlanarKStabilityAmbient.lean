@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlane
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalCoefficient
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 
 set_option autoImplicit false
 noncomputable section
@@ -116,7 +117,7 @@ theorem planar_components_of_single {N : TopologicalSpace.Opens ℂ} {Ω : Set �
   have hI2 := (integrable_weight_sq hψ hc (hs.trans hΩ) hw).integrableOn (s := Ω)
   have e : (∫ x in Ω, ((fderiv ℝ ψ x 1) ^ 2 + (fderiv ℝ ψ x Complex.I) ^ 2)) =
       ∫ x in Ω, ‖fderiv ℝ ψ x‖ ^ 2 :=
-    integral_congr_ae (Eventually.of_forall fun x => (norm_sq_complex_clm _).symm)
+    integral_congr_ae (Eventually.of_forall fun x => (DifferentialGeometry.Analysis.Sobolev.Euclidean.norm_sq_clm_complex _).symm)
   rw [e, ← integral_add hI1 hI2]
   exact h
 

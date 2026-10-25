@@ -1516,7 +1516,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem centered_ball_in_scaled_buffer (g : SmoothRiemannianMetric I M)
+theorem centered_ball_in_scaled_buffer (g : SmoothRiemannianMetric I M)
     {Q R r : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hr : 0 < r) {x z : M}
     (hK : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)))
     (hz : riemannianEDistOf (scaleMetric Q hQ g) x z < ENNReal.ofReal R) :

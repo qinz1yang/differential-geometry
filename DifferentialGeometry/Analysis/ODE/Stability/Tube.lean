@@ -129,7 +129,7 @@ theorem tendsto_gronwallBound_zero_zero (L T : ℝ) :
     hcont.continuousAt
   simpa only [gronwallBound_ε0_δ0] using hzero.tendsto
 
-private theorem exists_pos_gronwallBound_lt
+theorem exists_pos_gronwallBound_lt
     (L T R : ℝ) (hR : 0 < R) :
     ∃ θ : ℝ, 0 < θ ∧ θ < R ∧ gronwallBound θ L θ T < R := by
   let e : ℕ → ℝ := fun n => 1 / (n + 1 : ℝ)

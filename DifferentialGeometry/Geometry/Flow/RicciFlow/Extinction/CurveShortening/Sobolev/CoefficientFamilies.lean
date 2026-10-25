@@ -68,57 +68,6 @@ open TensorHeatEquation QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_firstJet_tendstoUniformlyOn
-    {X : Type*} {n : ℕ} {l : Filter X}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
-    (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (J : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (f : X → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
-    (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
-    (w : X → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (w₀ : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (hf : Tendsto f l (𝓝 f₀))
-    (hw₀ : ContinuousOn w₀ (Icc 0 T))
-    (hw : TendstoUniformlyOn w w₀ l (Icc 0 T)) :
-    let q := fun x t => scalarH1PiToContinuous g₀
-      (scalarH1TimeCoordinate g₀ (t, P (f x) + J (w x t)))
-    let q₀ := fun t => scalarH1PiToContinuous g₀
-      (scalarH1TimeCoordinate g₀ (t, P f₀ + J (w₀ t)))
-    ContinuousOn q₀ (Icc 0 T) ∧ TendstoUniformlyOn q q₀ l (Icc 0 T) := by
-  intro q q₀
-  let A := (scalarH1PiToContinuous (ι := Option (Fin n ⊕ Fin n)) g₀).comp
-    (scalarH1TimeCoordinate (ι := Fin n ⊕ Fin n) g₀)
-  let B := A.comp (ContinuousLinearMap.inr ℝ ℝ _)
-  have hstate : TendstoUniformlyOn
-      (fun x t => P (f x) + J (w x t))
-      (fun t => P f₀ + J (w₀ t)) l (Icc 0 T) :=
-    (((P.continuous.tendsto f₀).comp hf).tendstoUniformlyOn_const (Icc 0 T)).add
-      (J.uniformContinuous.comp_tendstoUniformlyOn hw)
-  have htime : TendstoUniformlyOn (fun (_ : X) t => A (t, 0))
-      (fun t => A (t, 0)) l (Icc 0 T) := by
-    apply Metric.tendstoUniformlyOn_iff.mpr
-    intro ε hε
-    exact Eventually.of_forall fun _ _ _ => by simpa only [dist_self] using hε
-  have heq (t : ℝ) (v : CircleHsPi g₀ (Fin n ⊕ Fin n) 1) :
-      A (t, 0) + B v = A (t, v) := by
-    change A (t, 0) + A (0, v) = A (t, v)
-    rw [← map_add]
-    simp only [Prod.mk_add_mk, add_zero, zero_add]
-  refine ⟨?_, ?_⟩
-  · exact A.continuous.comp_continuousOn
-      (continuousOn_id.prodMk
-        (continuousOn_const.add (J.continuous.comp_continuousOn hw₀)))
-  · have h := htime.add (B.uniformContinuous.comp_tendstoUniformlyOn hstate)
-    change TendstoUniformlyOn
-      (fun x t => A (t, 0) + B (P (f x) + J (w x t)))
-      (fun t => A (t, 0) + B (P f₀ + J (w₀ t))) l (Icc 0 T) at h
-    simp only [heq] at h
-    change TendstoUniformlyOn (fun x t => A (t, P (f x) + J (w x t)))
-      (fun t => A (t, P f₀ + J (w₀ t))) l (Icc 0 T)
-    exact h
-
 private theorem reference_firstJet_exists_compact_range
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
@@ -1875,61 +1824,6 @@ open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-private theorem reference_shifted_firstJet_exists_compact_range
-    {X : Type*} {n : ℕ} {l : Filter X}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
-    (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (J : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (σ : X → ℝ) (σ₀ : ℝ) (hσ : Tendsto σ l (𝓝 σ₀))
-    (f : X → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
-    (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
-    (w : X → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (w₀ : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (hf : Tendsto f l (𝓝 f₀))
-    (hw₀ : ContinuousOn w₀ (Icc 0 T))
-    (hw : TendstoUniformlyOn w w₀ l (Icc 0 T))
-    (S : Set (Option (Fin n ⊕ Fin n) → ℝ)) (hS : IsOpen S) :
-    let q := fun x t => scalarH1PiToContinuous g₀
-      (scalarH1TimeCoordinate g₀ (σ x + t, P (f x) + J (w x t)))
-    let q₀ := fun t => scalarH1PiToContinuous g₀
-      (scalarH1TimeCoordinate g₀ (σ₀ + t, P f₀ + J (w₀ t)))
-    (∀ t ∈ Icc 0 T, ∀ z, q₀ t z ∈ S) →
-    ∃ K : Set (Option (Fin n ⊕ Fin n) → ℝ),
-      IsCompact K ∧ K ⊆ S ∧
-      (∀ t ∈ Icc 0 T, ∀ z, q₀ t z ∈ interior K) ∧
-      ∀ᶠ x in l, ∀ t ∈ Icc 0 T, ∀ z, q x t z ∈ K := by
-  intro q q₀ hmap₀
-  let A := (scalarH1PiToContinuous (ι := Option (Fin n ⊕ Fin n)) g₀).comp
-    (scalarH1TimeCoordinate (ι := Fin n ⊕ Fin n) g₀)
-  let Atime := A.comp (ContinuousLinearMap.inl ℝ ℝ _)
-  have htime (s t : ℝ) (v : CircleHsPi g₀ (Fin n ⊕ Fin n) 1) :
-      Atime s + A (t, v) = A (s + t, v) := by
-    change A (s, 0) + A (t, v) = A (s + t, v)
-    rw [← map_add]
-    simp only [Prod.mk_add_mk, zero_add]
-  obtain ⟨hqbase₀, hqbase⟩ := reference_firstJet_tendstoUniformlyOn
-    g₀ T P J f f₀ w w₀ hf hw₀ hw
-  have hq : TendstoUniformlyOn q q₀ l (Icc 0 T) := by
-    have h := (((Atime.continuous.tendsto σ₀).comp hσ).tendstoUniformlyOn_const
-      (Icc 0 T)).add hqbase
-    change TendstoUniformlyOn
-      (fun x t => Atime (σ x) + A (t, P (f x) + J (w x t)))
-      (fun t => Atime σ₀ + A (t, P f₀ + J (w₀ t))) l (Icc 0 T) at h
-    simp only [htime] at h
-    change TendstoUniformlyOn
-      (fun x t => A (σ x + t, P (f x) + J (w x t)))
-      (fun t => A (σ₀ + t, P f₀ + J (w₀ t))) l (Icc 0 T)
-    exact h
-  have hq₀ : ContinuousOn q₀ (Icc 0 T) := by
-    have h : ContinuousOn (fun t => Atime σ₀ + A (t, P f₀ + J (w₀ t))) (Icc 0 T) :=
-      continuousOn_const.add hqbase₀
-    simp only [htime] at h
-    change ContinuousOn (fun t => A (σ₀ + t, P f₀ + J (w₀ t))) (Icc 0 T)
-    exact h
-  exact hq.exists_isCompact_eventually_forall_eval_mem isCompact_Icc hq₀ hS hmap₀
 
 end DifferentialGeometry.Analysis.Parabolic
 

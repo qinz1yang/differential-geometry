@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HpinRescaledP6HI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedSlabDerivative
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKTSupplyP6KT
 
 set_option autoImplicit false
 
@@ -395,7 +396,7 @@ theorem hgapJ_loc_of_producers_D {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨p, fun _ => q, fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
-    DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+    DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
       ind _ (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _),
     hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 

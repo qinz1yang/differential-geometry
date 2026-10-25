@@ -83,7 +83,7 @@ private theorem sumFin4Slot {Idx α : Type*} [Fintype Idx] [AddCommMonoid α]
     congr 1
     exact ((fin4ikjl (Idx := Idx)).left_inv u).symm
 
-private theorem sumPairProd {Idx : Type*} [Fintype Idx]
+theorem sumPairProd {Idx : Type*} [Fintype Idx]
     (A B : Idx -> Idx -> Real) :
     (∑ a : Idx, ∑ c : Idx, A a c) *
         (∑ b : Idx, ∑ d : Idx, B b d) =

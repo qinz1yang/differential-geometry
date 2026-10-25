@@ -28,7 +28,7 @@ private theorem regularCrossing_iff_of_samePresentation
   cases eq_of_heq R.oldOutput_heq
   rfl
 
-private theorem curvature_normSq_eq_of_open_eq
+theorem curvature_normSq_eq_of_open_eq
     {P : OrientedThreeStage.{u}} {U V : TopologicalSpace.Opens P.Carrier}
     (hUV : U = V) (gU : SmoothRiemannianMetric ThreeModel U)
     (gV : SmoothRiemannianMetric ThreeModel V) (hg : HEq gU gV)
@@ -39,7 +39,7 @@ private theorem curvature_normSq_eq_of_open_eq
   cases eq_of_heq hg
   rfl
 
-private theorem terminal_curvature_normSq_eq_of_samePresentation
+theorem terminal_curvature_normSq_eq_of_samePresentation
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     {E F : MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
     (p : P.Carrier) (hpE : p ∈ E.incoming.terminalRegularOpen)
@@ -51,7 +51,7 @@ private theorem terminal_curvature_normSq_eq_of_samePresentation
   curvature_normSq_eq_of_open_eq (eq_of_heq R.terminalRegion_heq)
     E.terminal.metric F.terminal.metric R.terminalMetric_heq p hpE hpF
 
-private theorem noncollapsedBefore_of_samePresentation
+theorem noncollapsedBefore_of_samePresentation
     {H K : RetainedCoreHistory.{u}} (R : H.toHistory.SamePresentation K.toHistory)
     {κ ρ t₀ : ℝ} (hnc : H.NoncollapsedBefore κ ρ t₀) :
     K.NoncollapsedBefore κ ρ t₀ := by

@@ -15,7 +15,7 @@ private noncomputable local instance euclideanDecidableEq (N : ℕ) :
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Classical in
-private theorem normalSystemLoopConjugacyClass_comap_avoids
+theorem normalSystemLoopConjugacyClass_comap_avoids
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) {x : X} {y : Y} (h : f x = y)
     (γ : freeLoop X) (q : Path x (γ 0))

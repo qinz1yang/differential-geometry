@@ -136,10 +136,6 @@ theorem iterCovGrad_riemannCurvatureSection (g : SmoothRiemannianMetric I M) (a 
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) a) :=
   iterCovGrad_smoothCompactTensorOfField (I := I) g 4 a (metricRm04 (I := I) (M := M) g)
 
-private theorem sqLeOfSqrtLe {a K : ℝ} (ha : 0 ≤ a) (h : Real.sqrt a ≤ K) :
-    a ≤ K ^ 2 := by
-  nlinarith [Real.sq_sqrt ha, Real.sqrt_nonneg a]
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_riemannCurvatureSection_jet_bound (g : SmoothRiemannianMetric I M) (a : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ x : M,
@@ -148,7 +144,7 @@ theorem exists_riemannCurvatureSection_jet_bound (g : SmoothRiemannianMetric I M
         K ^ 2 := by
   obtain ⟨K, hK0, hK⟩ := exists_curvJet_sup (I := I) (M := M) g a
   refine ⟨K, hK0, fun x => ?_⟩
-  refine sqLeOfSqrtLe (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (4 + a) x _) ?_
+  refine Analysis.le_sq_of_sqrt_le (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (4 + a) x _) ?_
   rw [riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g a x]
   exact hK x
 
@@ -192,7 +188,7 @@ theorem exists_uniform_riemannCurvatureSection_bound
         ((riemannCurvatureSection (I := I) (M := M) g₀).toSection x) =
       normSq0S (I := I) g₀ x 4 (metricRm04 (I := I) (M := M) g₀ x) :=
     riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 0 x
-  refine sqLeOfSqrtLe (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 4 x _) ?_
+  refine Analysis.le_sq_of_sqrt_le (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 4 x _) ?_
   rw [hkey]
   exact hC x
 

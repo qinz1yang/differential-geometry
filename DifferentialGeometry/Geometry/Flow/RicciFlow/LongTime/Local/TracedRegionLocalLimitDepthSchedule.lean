@@ -18,14 +18,9 @@ open private ObservedHistory.isScaledSurvivorData
   ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
-open private ObservedHistory.scaleMetric_restrictOpenOfSubset
-  ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.riemannianBallOf_scaleMetric_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.riemannianBallOf_scaleMetric_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
-open private ObservedHistory.metricScalarAt_le_of_curvDerivNormSq_zero_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitTimeControl
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (metricScalarAt_le_of_curvDerivNormSq_zero_le)
 
 namespace ObservedHistory
 
@@ -44,75 +39,6 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
-
-private theorem exists_curvDerivNorm_bound_of_inner_window_P6L {θ c K r₀ : ℝ} (hc : 0 < c)
-    (hcθ : c < θ) (hr₀ : 0 < r₀) :
-    ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
-      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (g : ℝ → SmoothRiemannianMetric ThreeModel M),
-        IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := M)
-          (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr (hc.trans hcθ).le))) →
-        (∀ s ∈ Icc (-θ) 0, ∀ x : M, curvDerivNormSq 0 (g s) x ≤ K ^ 2) →
-        (∀ s ∈ Icc (-c) 0, ∀ (x : M) (u : TangentSpace ThreeModel x),
-          (g 0).inner x u u ≤ Real.exp 2 * (g s).inner x u u) →
-        ∀ p : M, IsCompact (riemannianClosedBallOf (g 0) p r₀) →
-        ∀ m : ℕ, ∀ s ∈ Icc (-c) 0, curvDerivNorm m (g s) p ≤ B m := by
-  have hK' : 0 < |K| + 1 := by positivity
-  have hδ : 0 < θ - c := by linarith
-  have he : 0 < Real.exp (-1) := Real.exp_pos _
-  refine ⟨fun m => shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m
-      ((|K| + 1) * ((θ - c) / 4))
-      ((r₀ * Real.exp (-1) / (4 * Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (|K| + 1) *
-        (θ - c)))) * Real.sqrt (|K| + 1) /
-        (4 * Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (|K| + 1) * ((θ - c) / 4)))) *
-      (|K| + 1) / Real.sqrt ((θ - c) / 4) ^ m, fun m => ?_, ?_⟩
-  · exact div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK'.le)
-      (pow_nonneg (Real.sqrt_nonneg _) _)
-  intro M _ _ _ _ _ g hsol hcurv hlow p hcompact m s hs
-  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace ThreeModel M
-  have hKK : K ^ 2 ≤ (|K| + 1) ^ 2 := by
-    rw [← sq_abs K]
-    exact pow_le_pow_left₀ (abs_nonneg K) (by linarith) 2
-  have hbd : ∀ y : M, riemannianEDistOf (g 0) p y ≤ ENNReal.ofReal (2 * r₀) →
-      ∀ v : TangentSpace ThreeModel y,
-        Real.exp (-1) ^ 2 * (g 0).inner y v v ≤ (g s).inner y v v := by
-    intro y _ v
-    have h1 := hlow s hs y v
-    have h2 : Real.exp (-1) ^ 2 * Real.exp 2 = 1 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
-      norm_num
-    calc Real.exp (-1) ^ 2 * (g 0).inner y v v
-        ≤ Real.exp (-1) ^ 2 * (Real.exp 2 * (g s).inner y v v) :=
-          mul_le_mul_of_nonneg_left h1 (by positivity)
-      _ = (g s).inner y v v := by rw [← mul_assoc, h2, one_mul]
-  have hsub : riemannianClosedBallOf (g s) p (r₀ * Real.exp (-1)) ⊆
-      riemannianClosedBallOf (g 0) p r₀ := by
-    intro w hw
-    have hw' : riemannianEDistOf (g s) p w ≤ ENNReal.ofReal (r₀ * Real.exp (-1)) := hw
-    have hlt : riemannianEDistOf (g s) p w < ENNReal.ofReal (Real.exp (-1) * (2 * r₀)) :=
-      lt_of_le_of_lt hw' ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith))
-    have hd := Geometry.Riemannian.riemannianEDistOf_le_of_metric_lower_on_ball (g 0) (g s) p w
-      he hbd hlt
-    have htr : (riemannianEDistOf (g s) p w).toReal ≤ r₀ * Real.exp (-1) :=
-      ENNReal.toReal_le_of_le_ofReal (by positivity) hw'
-    refine hd.trans (ENNReal.ofReal_le_ofReal ?_)
-    rw [div_le_iff₀ he]
-    exact htr
-  have hcpt : IsCompact (riemannianClosedBallOf (g s) p (r₀ * Real.exp (-1))) :=
-    hcompact.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hsub
-  have key := shi_curvDerivNorm_on_terminal_ball ({ base.metric := g } :
-      SolutionOn (I := ThreeModel) (M := M)
-        (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr (hc.trans hcθ).le))) hsol
-    (a := s - (θ - c)) (b := s) (by linarith) hK' (by positivity)
-    (fun v hv => ⟨by linarith [hv.1, hs.1], hv.2.trans hs.2⟩)
-    (fun v hv => ⟨by linarith [hv.1, hs.1], hv.2.trans_le hs.2⟩) p hcpt
-    (fun v hv z _ => (hcurv v ⟨by linarith [hv.1, hs.1], hv.2.trans hs.2⟩ z).trans hKK) m s
-    ⟨by linarith, le_rfl⟩ p
-    (by rw [riemannianClosedBallOf, mem_ofPred_eq, riemannianEDistOf_self]; exact bot_le)
-  have hab : s - (s - (θ - c)) = θ - c := by ring
-  simp only [hab] at key
-  exact key
 
 theorem exists_local_pointed_flow_limits_of_depth_schedule
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
@@ -328,7 +254,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
     rw [hn.2.2.1]
-    apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
+    apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
     exact (riemannianClosedBallOf_subset_of_add_radius_le _ hr0 hr₀ le_rfl hx).trans
       (hsubW k n hn hr)
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-τ k) 0,
@@ -413,7 +339,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule
     rw [show 2 * (1 / c) * (0 - s) = 2 * (-s / c) by ring]
     have : -s / c ≤ 1 := (div_le_one hc0).mpr hs1
     linarith only [this]
-  have hjetsB (k : ℕ) := exists_curvDerivNorm_bound_of_inner_window_P6L (K := K k) (hc k) (hcτ k)
+  have hjetsB (k : ℕ) := exists_curvDerivNorm_bound_of_inner_window (K := K k) (hc k) (hcτ k)
     (by norm_num : (0 : ℝ) < 1 / 2)
   choose Bj hBj0 hBj using hjetsB
   have hjetsAt (k : ℕ) : ∀ᶠ n in atTop, ∀ m : ℕ,

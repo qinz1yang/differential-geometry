@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.CarrierAdjacentSegments
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.RefinedSegments
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.StrictChartPartition
 
 set_option autoImplicit false
 
@@ -21,38 +23,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 variable {D : RealTimeInterval}
-
-omit [NeZero (Module.finrank Real E)] in
-omit [FiniteDimensional ℝ E] in
-private theorem toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
-    ((h.symm ▸ v : timeH1 E a).toFun) = v.toFun := by
-  subst b
-  rfl
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
-    [CompactSpace M] in
-private theorem act_cast {a b : Real} (h : a = b)
-    (S : SolutionOn (I := I) (M := M) D) (T s : Real) (p : M)
-    (v : timeH1 E b) :
-    lChartAction S T s p (h.symm ▸ v : timeH1 E a) = lChartAction S T s p v := by
-  subst b
-  rfl
-
-private theorem ins_cast_of_ne {m : Nat} (j k : Fin (m + 2)) (hkj : k ≠ j) :
-    ((j.castSucc).succAbove k).castSucc =
-      (j.castSucc.succ).succAbove k.castSucc := by
-  apply Fin.ext
-  simp only [Fin.val_castSucc, Fin.succAbove]
-  split_ifs <;> simp_all <;> omega
-
-private theorem ins_succ {m : Nat} (j k : Fin (m + 2)) :
-    ((j.castSucc).succAbove k).succ =
-      (j.castSucc.succ).succAbove k.succ := by
-  apply Fin.ext
-  simp only [Fin.val_succ, Fin.succAbove]
-  split_ifs
-  all_goals simp_all
-  omega
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier

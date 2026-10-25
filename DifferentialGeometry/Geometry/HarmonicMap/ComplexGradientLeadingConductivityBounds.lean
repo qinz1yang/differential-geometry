@@ -17,7 +17,7 @@ def complexPlaneMatrixOperator (A : Matrix (Fin 2) (Fin 2) ℝ) : ℂ →L[ℝ] 
   A 1 0 • (Complex.reCLM.smulRight Complex.I) +
   A 1 1 • (Complex.imCLM.smulRight Complex.I)
 
-private theorem complexPlaneMatrixOperator_one :
+theorem complexPlaneMatrixOperator_one :
     complexPlaneMatrixOperator 1 = ContinuousLinearMap.id ℝ ℂ := by
   ext z
   apply Complex.ext <;> simp [complexPlaneMatrixOperator, Complex.real_smul]

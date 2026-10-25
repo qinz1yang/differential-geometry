@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
 import DifferentialGeometry.Geometry.Curvature.Surface.GeodesicParallelCoordinates
 import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 
 set_option autoImplicit false
 
@@ -92,11 +93,6 @@ private theorem quadratic_of_orthonormal_snd (B : E →L[ℝ] E →L[ℝ] ℝ) {
     B (a • v₁ + c • v₂) (a • v₁ + c • v₂) = a ^ 2 * B v₁ v₁ + c ^ 2 := by
   simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul, h12, h21, h22]
   ring
-
-private theorem hasDerivAt_of_comp_const_add {j : ℝ → ℝ} {h₀ d : ℝ}
-    (hj : HasDerivAt (fun s => j (h₀ + s)) d 0) : HasDerivAt j d h₀ := by
-  have h := HasDerivAt.comp_sub_const (x := h₀) (a := h₀) (by rwa [sub_self])
-  simpa using h
 
 section Coordinates
 
@@ -386,11 +382,11 @@ private theorem transverseShift_jacobi_of_basis (hr : 3 ≤ r) (hdim : Module.fi
     exact deriv_comp_const_add (f := fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h)))
       (a := h₀) (x := s)
   rw [hdφ] at hφ''
-  have hj₁ := (hasDerivAt_of_comp_const_add
-    (j := fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h))) hφd.self_of_nhds)
+  have hj₁ := (Topology.ThreeManifold.Seifert.hasDerivAt_of_shift'
+    (g := fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h))) hφd.self_of_nhds)
   refine ⟨hj₁.differentiableAt.hasDerivAt, ?_⟩
-  have hj₂ := hasDerivAt_of_comp_const_add
-    (j := deriv (fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h)))) hφ''
+  have hj₂ := Topology.ThreeManifold.Seifert.hasDerivAt_of_shift'
+    (g := deriv (fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h)))) hφ''
   rw [coefficientSectional_shiftCoeff g bE hr hdom p hJ hV hunit hperp ht₀ hG₀, ← hGline] at hj₂
   exact hj₂
 

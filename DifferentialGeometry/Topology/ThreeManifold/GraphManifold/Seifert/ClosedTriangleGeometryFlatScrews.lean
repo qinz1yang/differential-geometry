@@ -10,38 +10,10 @@ namespace DifferentialGeometry.Geometry
 
 def planeCrossC (v w : ℂ) : ℝ := v.re * w.im - v.im * w.re
 
-theorem screwDiffeomorph_apply' (θ s : ℝ) (x : ModelCoordinates) :
-    screwDiffeomorph θ s x = planeRotation θ x + fibreShift s := by
-  change (⟨1⟩ : ScrewGroup θ s) • x = _
-  rw [ScrewGroup.smul_def]
-  simp [ScrewGroup.linearPart, ScrewGroup.translationPart]
-
-theorem fibreTranslation_apply' (s : ℝ) (x : ModelCoordinates) :
-    fibreTranslation s x = x + fibreShift s := by
-  change screwDiffeomorph 0 s x = _
-  rw [screwDiffeomorph_apply']
-  congr 1
-  ext i
-  fin_cases i <;> simp
-
-theorem screwDiffeomorph_isometry' (P : RadialProfile) (θ s : ℝ) :
-    Diffeomorph.pullbackMetric P.metric (screwDiffeomorph θ s) = P.metric := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  have hfun : (screwDiffeomorph θ s : ModelCoordinates → ModelCoordinates) =
-      fun y => planeRotation θ y + fibreShift s :=
-    funext (screwDiffeomorph_apply' θ s)
-  have hder : mfderiv (𝓡 3) (𝓡 3) (screwDiffeomorph θ s) x =
-      (planeRotation θ : ModelCoordinates →L[ℝ] ModelCoordinates) := by
-    rw [mfderiv_eq_fderiv, hfun]
-    exact ((planeRotation θ).toContinuousLinearEquiv.hasFDerivAt.add_const _).fderiv
-  rw [Diffeomorph.pullbackMetric_inner, hder, hfun]
-  exact P.inner_rotation θ s x v w
-
 theorem fibreTranslation_isometry (m : ConnectionModel) (s : ℝ) :
     Diffeomorph.pullbackMetric m.coneProfile.metric (fibreTranslation s) =
       m.coneProfile.metric :=
-  screwDiffeomorph_isometry' _ 0 s
+  screwDiffeomorph_isometry _ 0 s
 
 theorem recentre_flat_apply (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (hflat : m.baseCurvature = 0) (v x : ModelCoordinates) :
@@ -86,7 +58,7 @@ theorem screwAt_flat_apply (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
               Real.sin (-2 * Real.pi / p) * (x 1 - v 1) - (x 0 - v 0))) / 2] := by
   change recentre m hm v (screwDiffeomorph (-2 * Real.pi / p) (-ℓ * q / p)
     ((recentre m hm v).symm x)) = _
-  rw [(recentre_flat_apply m hm hflat v x).2, screwDiffeomorph_apply',
+  rw [(recentre_flat_apply m hm hflat v x).2, screwDiffeomorph_apply,
     (recentre_flat_apply m hm hflat v _).1]
   ext i
   fin_cases i <;> simp [fibreShift] <;> ring
@@ -124,11 +96,11 @@ theorem screwAt_flat_two (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
 
 theorem planeOf_fibreTranslation (s : ℝ) (x : ModelCoordinates) :
     planeOf (fibreTranslation s x) = planeOf x := by
-  rw [fibreTranslation_apply', planeOf_add_fibreShift]
+  rw [fibreTranslation_apply, planeOf_add_fibreShift]
 
 theorem fibreTranslation_two (s : ℝ) (x : ModelCoordinates) :
     fibreTranslation s x 2 = x 2 + s := by
-  rw [fibreTranslation_apply']
+  rw [fibreTranslation_apply]
   simp [fibreShift]
 
 end DifferentialGeometry.Geometry

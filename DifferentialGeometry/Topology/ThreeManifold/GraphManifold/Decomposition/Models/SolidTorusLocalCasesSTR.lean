@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRankKernel74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusLocalFacesSTR
+import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
 
 set_option autoImplicit false
 
@@ -135,7 +136,7 @@ theorem localFaces_corner (c : rows.circle.Base) (hV : phiVert c = 0)
     intro h0
     have h2 : ‖vOf c‖ ^ 2 - 15 / 16 = 0 := by
       simpa only [phiVert, gVert] using hV
-    rw [← real_inner_self_eq_norm_sq, inner_two, hv0, h0] at h2
+    rw [← real_inner_self_eq_norm_sq, DifferentialGeometry.MetricGeometry.inner_fin_two, hv0, h0] at h2
     norm_num at h2
   refine ⟨U, hA, {labVert, labBall}, phiL, rfl,
     by rw [hcard]; decide, hcard.le, ?_, ?_, ?_⟩

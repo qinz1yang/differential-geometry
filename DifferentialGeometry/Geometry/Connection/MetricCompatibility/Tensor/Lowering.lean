@@ -229,7 +229,6 @@ lemma liftedTensorSection_zero_eq_apply_unit
   funext j
   exact congrArg u (Fin.ext (by simp))
 
-
 noncomputable def metricFormFun (g : SmoothRiemannianMetric I M) (r : ℕ)
     (Y : Fin r → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Π y : M, Tensor0SSpace r I y :=
@@ -716,7 +715,7 @@ private lemma tensor0SCovDeriv_cast_transport
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma toModel_cast_transport
+lemma toModel_cast_transport
     {a b : ℕ} (h : a = b) {x : M} (T : Tensor0SSpace b I x) :
     Tensor0SSpace.toModel (cast (congrArg (fun n => Tensor0SSpace n I x) h.symm) T) =
       (Tensor0SSpace.toModel T).domDomCongr (finCongr h.symm) := by
@@ -736,7 +735,7 @@ private lemma tensorSectionMDiffAt_cast_transport
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma tensorSectionMDiffAt_curriedSection_applyVF
+lemma tensorSectionMDiffAt_curriedSection_applyVF
     (s : ℕ) (W : Π y : M, Tensor0SSpace (s + 1) I y) {x : M}
     (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -1293,7 +1292,6 @@ theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs
   rw [Tensor0SSpace.toModel_sub, sub_apply]
   rw [loweredCovDerivAt_eval_eq_partialEval_sub_lowerFormCorrection
     (I := I) (M := M) g r s S x v u w hw_at]
-
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in

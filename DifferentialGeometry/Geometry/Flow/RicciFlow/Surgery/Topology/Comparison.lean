@@ -856,13 +856,6 @@ theorem collarParameter_snd (b : G.ChildBoundary c)
     (K.collarParameter b w).1.1.2 = (w.2 : ℝ) :=
   congrArg (fun p : Sphere 2 × ℝ => p.2) (K.collarParameter_eq b w)
 
-private theorem standardCapL_pos : (0 : ℝ) < standardCapL := by
-  have hpi : 0 < Real.pi := Real.pi_pos
-  have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
-  have h : 0 < Real.pi / Real.sqrt 2 := div_pos hpi hsqrt
-  simp only [standardCapL, standardCapA0]
-  linarith
-
 theorem exists_collarParameter_collapse_eq_cap (b : G.ChildBoundary c) (x : ThreeBall) :
     ∃ w : Sphere 2 × ↑(Icc (K.level b) 0),
       (K.localCollapse b (K.collarParameter b w)).1 =

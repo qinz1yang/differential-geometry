@@ -118,6 +118,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
 
 set_option autoImplicit false
 
@@ -177,15 +178,6 @@ theorem contDiffAt_flatHeight {r : ℝ} (h1 : 1 / 2 < r) (h2 : r < 3) :
   have hpos : 0 < (r - 1 / 2) / (3 - r) := div_pos (by linarith) (by linarith)
   exact ContDiffAt.comp (f := fun s : ℝ => (s - 1 / 2) / (3 - s)) r
     (Real.contDiffAt_log.2 hpos.ne') hq
-
-private theorem contDiffAt_complexArg {z : ℂ} (hz : z ∈ Complex.slitPlane) :
-    ContDiffAt ℝ ∞ Complex.arg z := by
-  have hlog := (Complex.contDiffAt_log hz (n := ∞)).restrict_scalars ℝ
-  have h := Complex.imCLM.contDiff.contDiffAt.comp z hlog
-  have hfun : (Complex.imCLM ∘ Complex.log) = Complex.arg := by
-    funext w
-    exact Complex.log_im w
-  rwa [hfun] at h
 
 def liftAngle (a : ℝ) (w : ℂ) : ℝ :=
   a + Complex.arg ((Circle.exp (-(2 * Real.pi * a)) : ℂ) * w) / (2 * Real.pi)
@@ -252,7 +244,7 @@ theorem contDiffAt_liftAngle {a : ℝ} {w : ℂ}
     (hw : (Circle.exp (-(2 * Real.pi * a)) : ℂ) * w ∈ Complex.slitPlane) :
     ContDiffAt ℝ ∞ (liftAngle a) w := by
   unfold liftAngle
-  exact contDiffAt_const.add (((contDiffAt_complexArg hw).comp w
+  exact contDiffAt_const.add (((contDiffAt_arg hw).comp w
     ((contDiff_const.mul contDiff_id).contDiffAt)).div_const _)
 
 private theorem euclidean3_ext {x y : E3} (h0 : x 0 = y 0) (h1 : x 1 = y 1) (h2 : x 2 = y 2) :

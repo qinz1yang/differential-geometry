@@ -62,7 +62,7 @@ theorem parabolicEuclideanChartRepresentation_eq_parabolicSpatialPullback_chartT
     parabolicSpatialPullback_apply,
     parabolicEuclideanChartRepresentation_apply, hgamma, hdelta]
 
-private theorem exists_chart_transition_lower_jet_gauge_bound
+theorem exists_chart_transition_lower_jet_gauge_bound
     [FiniteDimensional Real E] [I.Boundaryless] [IsManifold I ∞ M]
     (gamma delta : M) {s : Set (EuclideanSpace Real
       (Fin (Module.finrank Real E)))}
@@ -326,32 +326,6 @@ theorem isBoundedParabolicC2HolderOn_chart_transition_of_nested_balls
   exact IsBoundedParabolicC2HolderOn.of_isParabolicC2On_of_gauge_ne_top
     htargetC2 hfinite
 
-theorem exists_eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_le_mul_of_chartTransition
-    [FiniteDimensional Real E] [I.Boundaryless] [IsManifold I ∞ M]
-    (gamma delta : M) {s : Set (EuclideanSpace Real
-      (Fin (Module.finrank Real E)))}
-    (hs : IsCompact s) (hsconv : Convex Real s)
-    (hsOverlap : s ⊆
-      chartOverlapEuclid (I := I) (M := M) gamma delta)
-    {beta : NNReal} (hbeta : beta ≤ 1) (J : Set Real) :
-    ∃ Kgamma : NNReal,
-      ∀ {R : Set (ParabolicPoint
-          (EuclideanSpace Real (Fin (Module.finrank Real E))))}
-        {u : Real → M → F},
-        MapsTo
-          (parabolicMap
-            (chartTransitionEuclid (I := I) (M := M) gamma delta))
-          (parabolicCylinder J s) R →
-        IsParabolicC2On R
-          (parabolicEuclideanChartRepresentation I delta u) →
-        eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn
-            beta I gamma (parabolicCylinder J s) u ≤
-          Kgamma *
-            eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn
-              beta I delta R u := by
-  exact exists_chart_transition_lower_jet_gauge_bound
-    (F := F) gamma delta hs hsconv hsOverlap hbeta J
-
 theorem exists_eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_le_of_chartTransition
     [FiniteDimensional Real E] [I.Boundaryless] [IsManifold I ∞ M]
     (gamma delta : M) {s : Set (EuclideanSpace Real
@@ -376,7 +350,7 @@ theorem exists_eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_le_of_char
       eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn
           beta I gamma (parabolicCylinder J s) u ≤ Kgamma * C := by
   obtain ⟨Kgamma, hgamma⟩ :=
-    exists_eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_le_mul_of_chartTransition
+    exists_chart_transition_lower_jet_gauge_bound
       (F := F) gamma delta hs hsconv hsOverlap hbeta J
   refine ⟨Kgamma, (hgamma hmap hu).trans ?_⟩
   exact mul_le_mul_right hsource Kgamma
@@ -726,7 +700,7 @@ theorem exists_eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartsOn_le_mul_of
             beta I (sourceCenter (sourceIndex i)) Ri u := by
     intro i
     exact
-      exists_eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_le_mul_of_chartTransition
+      exists_chart_transition_lower_jet_gauge_bound
         (F := F) (targetCenter i) (sourceCenter (sourceIndex i))
         (hs i) (hsconv i) (hsOverlap i) hbeta J
   choose Ki hKi using hlocal

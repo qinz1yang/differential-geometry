@@ -17,7 +17,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Covarian
 import DifferentialGeometry.Geometry.TensorField.Mixed.Field
 import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
-import DifferentialGeometry.Tensor.Multilinear.BilinearForm
+import DifferentialGeometry.Analysis.Multilinear.BilinearForm
 
 open DifferentialGeometry.TensorMetric (fiberNormSqComponent fiberNormSqSummand fiberNormSqSummand_eq_component_sq)
 open DifferentialGeometry.RicciFlow

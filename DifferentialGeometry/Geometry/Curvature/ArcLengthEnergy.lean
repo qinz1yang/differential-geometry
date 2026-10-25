@@ -55,13 +55,13 @@ theorem curveArcSpeed_nonneg (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (
 theorem curveArcCurvatureSq_nonneg (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (x : ℝ) :
     0 ≤ curveArcCurvatureSq g γ x := by
   simpa only [curveArcCurvatureSq] using
-    metric_inner_self_nonneg (I := I) (M := M) g (γ x) (curveArcCurvatureVector g γ x)
+    DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g (γ x) (curveArcCurvatureVector g γ x)
 
 theorem curveArcCurvature_sq (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (x : ℝ) :
     curveArcCurvature g γ x ^ 2 = curveArcCurvatureSq g γ x :=
   Real.sq_sqrt (curveArcCurvatureSq_nonneg g γ x)
 
-private theorem intervalIntegral_mul_le_sqrt_mul_sqrt {f g : ℝ → ℝ} {p q : ℝ} (hpq : p ≤ q)
+theorem intervalIntegral_mul_le_sqrt_mul_sqrt {f g : ℝ → ℝ} {p q : ℝ} (hpq : p ≤ q)
     (hf2 : IntervalIntegrable (fun x => f x ^ 2) volume p q)
     (hg2 : IntervalIntegrable (fun x => g x ^ 2) volume p q)
     (hfg : IntervalIntegrable (fun x => f x * g x) volume p q) :

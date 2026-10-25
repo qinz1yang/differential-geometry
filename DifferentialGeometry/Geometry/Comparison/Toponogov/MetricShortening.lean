@@ -29,7 +29,7 @@ theorem radial_sideInequalities {X : Type*} [PseudoMetricSpace X]
     |s - t| ≤ dist (α s) (β t) ∧
       dist (α s) (β t) ≤ s + t := by
   simpa only [hαs, hβt] using
-    metricComparisonAngle_sideInequalities (α s) o (β t)
+    Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities (α s) o (β t)
 
 theorem cos_metricComparisonAngle_of_radial
     {X : Type*} [PseudoMetricSpace X]

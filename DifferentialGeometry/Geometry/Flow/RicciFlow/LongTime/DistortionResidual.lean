@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCondAnySeed
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 set_option autoImplicit false
 
@@ -13,13 +14,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem eventually_of_add_P6R2 {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ m in atTop, P (m + N)) :
-    ∀ᶠ n in atTop, P n := by
-  obtain ⟨a, ha⟩ := Filter.eventually_atTop.1 h
-  refine Filter.eventually_atTop.2 ⟨a + N, fun n hn => ?_⟩
-  have h1 := ha (n - N) (by omega)
-  rwa [Nat.sub_add_cancel (by omega)] at h1
 
 theorem exists_tail_index {ε₀ : ℝ} (hε₀ : 0 < ε₀) (B : ℝ) :
     ∃ N : ℕ, ∀ m : ℕ, 1 / (((m + N : ℕ) : ℝ) + 1) ≤ ε₀ ∧ B < ((m + N : ℕ) : ℝ) + 1 := by
@@ -117,6 +111,6 @@ theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
     (fun T' _ => (tendsto_add_atTop_nat N).eventually (hT₀ T')) id strictMono_id D T Kc hD hT
     hKc (by rw [hmap]; exact (tendsto_add_atTop_nat N).eventually htrDT)
   rw [hmap] at key
-  exact eventually_of_add_P6R2 N key
+  exact Geometry.Collapse.eventually_atTop_of_eventually_add_nat N key
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

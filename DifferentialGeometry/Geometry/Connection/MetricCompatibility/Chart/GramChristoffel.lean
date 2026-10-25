@@ -19,7 +19,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma sum_chartInvGramOnE_chartGramOnE_left
+lemma sum_chartInvGramOnE_chartGramOnE_left
     (g : SmoothRiemannianMetric I M) (α : M) {y : E}
     (hy : y ∈ (extChartAt I α).target)
     (m j : Fin (Module.finrank ℝ E)) :
@@ -50,7 +50,7 @@ private lemma sum_chartInvGramOnE_chartGramOnE_left
     exact Matrix.one_apply_ne hmj
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma sum_chartInvGramOnE_chartGramOnE_right
+lemma sum_chartInvGramOnE_chartGramOnE_right
     (g : SmoothRiemannianMetric I M) (α : M) {y : E}
     (hy : y ∈ (extChartAt I α).target)
     (m j : Fin (Module.finrank ℝ E)) :
@@ -70,7 +70,7 @@ private lemma sum_chartInvGramOnE_chartGramOnE_right
   exact sum_chartInvGramOnE_chartGramOnE_left (I := I) g α hy m j
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_chartGramOnE_swap_indices
+lemma partialDeriv_chartGramOnE_swap_indices
     (g : SmoothRiemannianMetric I M) (α : M)
     (k a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α a b) y =
@@ -254,7 +254,7 @@ theorem chartGramOnE_partialDeriv_eq_christoffel_sum
           chartChristoffel (I := I) g α k j l y *
             chartGramOnE (I := I) g α l i y) := by
   classical
-  rw [chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) g α i j k hy]
+  rw [DifferentialGeometry.Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) g α i j k hy]
   rw [← Finset.sum_add_distrib]
 
 end Geometry

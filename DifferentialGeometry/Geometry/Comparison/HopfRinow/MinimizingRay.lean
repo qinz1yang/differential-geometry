@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 import DifferentialGeometry.Geometry.Geodesic.Minimizing.Ray
 import DifferentialGeometry.Topology.EMetricSpace.Geodesic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -199,7 +200,7 @@ theorem exists_minimizing_ray
       rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hv_len]
     have hu : g.inner p u u = 1 := by
       change g.inner p (L⁻¹ • v) (L⁻¹ • v) = 1
-      rw [gInner_smul_self (I := I) g p L⁻¹ v, hinner_v]
+      rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ v, hinner_v]
       rw [← mul_pow, inv_mul_cancel₀ hL_ne, one_pow]
     have hscale : L • u = v := by
       change L • (L⁻¹ • v) = v

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem stageMetric_scalarLowerBarrier_of_cutoff_records
+theorem stageMetric_scalarLowerBarrier_of_cutoff_records
     (H : ObservedHistory.{u}) {parameters : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     {c : ℝ} (hc : 0 < c)

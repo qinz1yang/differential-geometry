@@ -47,54 +47,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    in
-lemma smoothOrthoFrame_parsevalExpand
-    (g : SmoothRiemannianMetric I M) (x : M) (u : TangentSpace I x) :
-    u = ∑ a : Fin (Module.finrank ℝ E),
-      g.inner x (smoothOrthoFrame (I := I) g x a x) u • (smoothOrthoFrame (I := I) g x a x) := by
-  classical
-  have : Nonempty (Fin (Module.finrank ℝ E)) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  set e : Fin (Module.finrank ℝ E) → TangentSpace I x :=
-    fun a => smoothOrthoFrame (I := I) g x a x with he_def
-  have horth : ∀ i j : Fin (Module.finrank ℝ E),
-      g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0 := fun i j =>
-    smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
-  have he_li : LinearIndependent ℝ e := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g.inner x (e k) (∑ j ∈ fs, c j • e j) = 0 := by rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g.inner x (e k) (c j • e j) = c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [(g.inner x (e k)).map_smul (c j) (e j), smul_eq_mul, horth k j]
-    rw [Finset.sum_congr rfl h_pull, Finset.sum_eq_single_of_mem k hk_mem] at h_zero
-    · rwa [ite_eq_left rfl, mul_one] at h_zero
-    · intro j _ hjk; rw [ite_eq_right (fun h => hjk h.symm), mul_zero]
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) = Module.finrank ℝ (TangentSpace I x) := by
-    rw [Fintype.card_fin]; rfl
-  set bse : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    basisOfLinearIndependentOfCardEqFinrank he_li hcard with hbse_def
-  have hbse_eq : ∀ i, bse i = e i := by
-    intro i; rw [hbse_def]; exact congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard)
-      i
-  conv_lhs => rw [← bse.sum_repr u]
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  rw [hbse_eq a]
-  apply congrArg (fun c : ℝ => c • e a)
-  have hrepr : g.inner x (e a) u =
-      ∑ b : Fin (Module.finrank ℝ E), bse.repr u b * g.inner x (e a) (e b) := by
-    conv_lhs => rw [show u = ∑ b : Fin (Module.finrank ℝ E),
-      bse.repr u b • bse b from (bse.sum_repr u).symm]
-    rw [map_sum]
-    refine Finset.sum_congr rfl (fun b _ => ?_)
-    rw [(g.inner x (e a)).map_smul (bse.repr u b) (bse b), smul_eq_mul, hbse_eq b]
-  rw [hrepr, Finset.sum_eq_single a]
-  · rw [horth a a, ite_eq_left rfl, mul_one]
-  · intro b _ hba; rw [horth a b, ite_eq_right (fun h => hba h.symm), mul_zero]
-  · intro h; exact absurd (Finset.mem_univ a) h
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
 private lemma tensor0SAsRS_add_local {t : ℕ} (x : M) (C D : Tensor0SSpace t I x) :
@@ -219,7 +171,7 @@ lemma slot0SliceFib_covGrad_eq (g : SmoothRiemannianMetric I M) (s : ℕ) (S : S
       (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x v := by
   rw [slot0SliceFib_apply]
   rw [curry_covGrad_unit_eval (I := I) (M := M) g s S x v]
-  exact tensor0SAsRS_unit_recover (I := I) (M := M) s x
+  exact tensor0SAsRS_rs_unit (I := I) (M := M) s x
     ((tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x v)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -406,7 +358,7 @@ lemma gradTermFib_covGrad_slice_eq
   rw [gradTermFib_apply (I := I) (M := M) g s B x Wx]
   rw [tensor0S_curry_covGradBundleEquiv_unit (I := I) (M := M) s x
     (curvatureGradContractionDirCLM (I := I) (M := M) g s B x Wx) (B a x)]
-  rw [tensor0SAsRS_unit_recover (I := I) (M := M) s x
+  rw [tensor0SAsRS_rs_unit (I := I) (M := M) s x
     (curvatureGradContractionDirCLM (I := I) (M := M) g s B x Wx (B a x))]
   rw [gradTermDirCLM_apply (I := I) (M := M) g s B x Wx (B a x)]
   rw [Finset.sum_sub_distrib, Finset.smul_sum]

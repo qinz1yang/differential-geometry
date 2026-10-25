@@ -11,7 +11,7 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Analysis.ODE
 
-private theorem tendstoUniformlyOn_prodMk_aux {α β β' ι : Type*} [PseudoMetricSpace β]
+theorem tendstoUniformlyOn_prodMk_aux {α β β' ι : Type*} [PseudoMetricSpace β]
     [PseudoMetricSpace β'] {p : Filter ι} {F : ι → α → β} {f : α → β} {G : ι → α → β'}
     {g : α → β'} {s : Set α} (hF : TendstoUniformlyOn F f p s) (hG : TendstoUniformlyOn G g p s) :
     TendstoUniformlyOn (fun i x => (F i x, G i x)) (fun x => (f x, g x)) p s := by

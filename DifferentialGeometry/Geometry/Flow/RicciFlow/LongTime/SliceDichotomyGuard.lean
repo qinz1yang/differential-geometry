@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6WBAdaptStarP6WA2
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardKernelA2B
 
 set_option autoImplicit false
 
@@ -20,112 +21,6 @@ universe u
 theorem cstar_guard_mono {M t a b c : ℝ} (hM : 0 ≤ M) (h : (t - a) * M ≤ c) (hab : a ≤ b) :
     (t - b) * M ≤ c :=
   (mul_le_mul_of_nonneg_right (sub_le_sub_left hab t) hM).trans h
-
-theorem hWBlocStarG_of_shortSLT_guarded_P6HK :
-    ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
-      (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
-      ∀ (Cq θ : ℝ), 0 < θ →
-      ∃ Q Λ Dcap Rrad ζ₀ Rad Bw : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
-      Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧
-      ∀ (H : RetainedCoreHistory.{u})
-        (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
-        (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-        (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
-          H.initialMetric (Fin.last H.eventCount))
-        {t : ℝ} (_ : H.time (Fin.last H.eventCount) < t) (_ : t < s)
-          (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
-        0 < q → q ≤ Cq * G.flow.scalar t y → Λ ≤ G.flow.scalar t y →
-        Λ ≤ G.flow.scalar t y * t →
-        ∀ {p : CutoffParameters} (T₀ : ℝ), T₀ ≤ t - Bw / G.flow.scalar t y →
-        ∀ (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-          GeometricCutoffRecord H.toHistory i p),
-        (∀ i hT b, ((records i hT).static b).hasCanonicalWindow) →
-        Rrad ≤ p.modelRadius → 2 ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
-        ∀ (U : Set (H.stage (Fin.last H.eventCount)).Carrier),
-        (∀ w ∈ riemannianBallOf (G.flow.base.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
-          w ∈ U) →
-        (∀ x ∈ U, q < G.flow.scalar t x →
-          ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 x,
-            W.capTubeHasNeckChart ε) →
-        (∀ j : Fin H.eventCount,
-          ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
-          ∀ z ∈ U, ∀ B : BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
-            (Fin.le_last first) z,
-          ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ), t - Bw / G.flow.scalar t y ≤ v →
-          (t - v) * max q (G.flow.scalar t z) ≤ 1 / (2 * max (Ctime : ℝ) 1) →
-          q < (H.toHistory.event j).incoming.flow.scalar v
-            (B.point j.castSucc hf (Fin.le_last _)) →
-          |derivWithin (fun w => (H.toHistory.event j).incoming.flow.scalar w
-            (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
-            Ctime * (H.toHistory.event j).incoming.flow.scalar v
-              (B.point j.castSucc hf (Fin.le_last _)) ^ 2) →
-        (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, t - Bw / G.flow.scalar t y ≤ v →
-          q < G.flow.scalar v x →
-          (t - v) * max q (G.flow.scalar t x) ≤
-            1 / (2 * max (Ctime : ℝ) 1) →
-          |derivWithin (fun w => G.flow.scalar w x) (Iic v) v| ≤ Ctime * G.flow.scalar v x ^ 2) →
-        (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, t - Bw / G.flow.scalar t y ≤ v →
-          q < G.flow.scalar v x →
-          (t - v) * max q (G.flow.scalar t x) ≤
-            1 / (2 * max (Ctime : ℝ) 1) →
-          ∀ w : TangentSpace ThreeModel x,
-            |scalarDifferential G.flow v x w| ≤
-              Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
-                Real.sqrt ((G.flow.base.metric v).inner x w w)) →
-        (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
-          (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (t - Bw / G.flow.scalar t y)) phi) →
-        Perelman.PhiAlmostNonnegative G.flow
-          (Ico (H.time (Fin.last H.eventCount)) s ∩ Ici (t - Bw / G.flow.scalar t y)) phi →
-        (∀ (T : ℝ) (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s), T ≤ t →
-          t - Bw / G.flow.scalar t y ≤ T →
-          let B := H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG
-          let tm : Icc (0 : ℝ) B.horizon := ⟨T, H.horizon_nonneg.trans (hend ▸ hT.le), le_rfl⟩
-          ∀ z ∈ U,
-          (t - T) * max q (G.flow.scalar t z) ≤
-            1 / (2 * max (Ctime : ℝ) 1) →
-          ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
-          ∀ (b : ℝ), 0 < b → b ≤ ρ →
-            B.toHistory.isParabolicallyRmControlledBall tm yy b →
-              ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-                riemannianVolumeMeasure ThreeModel (B.toHistory.stageAt tm).Carrier
-                  (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-                  (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
-                    yy b)) →
-        Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
-        (¬ ∃ (j : Fin H.eventCount) (hT : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
-          (B : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
-          (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
-          B.point j.succ le_rfl hl = ((records j hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
-            t - H.time j.succ ≤ θ * (((records j hT).static b).neck.scale)⁻¹) →
-        ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
-          G.flow.scalar t z ≤ Q * G.flow.scalar t y := by
-  intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ hθ
-  have hC1 : (1 : ℝ) ≤ ((max Ctime 1 : ℝ≥0) : ℝ) := by exact_mod_cast le_max_right Ctime 1
-  have hC0 : (0 : ℝ) < ((max Ctime 1 : ℝ≥0) : ℝ) := zero_lt_one.trans_le hC1
-  have hS : ShortSLTGuarded.{u} θ := shortSLT_guarded hθ
-  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ, hmain⟩ :=
-    hS hεle κ C1 C2 hκ (max Ctime 1) Cgrad hphi A hA Cq
-  refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, θ, hQ, hΛ, hD, hDR, hζ, hθ, ?_⟩
-  intro H hend s G hG t ht hts y q ρ hq hqy hΛ1 hΛ2 p T₀ hT₀ records hcan hRrad hord hζ' U hUy hW
-    hslabs hder hgrad hpinch hpinchG hnc hρ hnot
-  refine hmain H hend G hG ht hts y q ρ hq hqy hΛ1 hΛ2 T₀ hT₀ records hcan hRrad hord hζ' U hUy hW
-    ?_ ?_ ?_ hpinch hpinchG ?_ hρ hnot
-  · intro j first hf z hz B v hv hvw hqv hg
-    have hc := mul_max_le_cstar_of_guard hC0 hg
-    rw [coe_max_one] at hc
-    exact abs_le_maxOne_mul_sq (hslabs j first hf z hz B v hv hvw hc hqv)
-  · intro x hx v hv hvw hqv hg
-    have hc := mul_max_le_cstar_of_guard hC0 hg
-    rw [coe_max_one] at hc
-    exact abs_le_maxOne_mul_sq (hder x hx v hv hvw hqv hc)
-  · intro x hx v hv hvw hqv hg
-    have hc := mul_max_le_cstar_of_guard hC0 hg
-    rw [coe_max_one] at hc
-    exact hgrad x hx v hv hvw hqv hc
-  · intro T hT hTs hTt hTw _ _ z hz hg
-    have hc := mul_max_le_cstar_of_guard hC0 hg
-    rw [coe_max_one] at hc
-    exact hnc T hT hTs hTt hTw z hz hc
 
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_starG
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
@@ -208,7 +103,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, hmain⟩ :=
-    hWBlocStarG_of_shortSLT_guarded_P6HK.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
+    DifferentialGeometry.RicciFlow.Surgery.Topology.hWBlocStarG_of_shortSLT_guarded.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
       (1 / 2) (by norm_num)
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, ?_⟩
   intro K j p T₀ records hcan hR hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ U hU hW

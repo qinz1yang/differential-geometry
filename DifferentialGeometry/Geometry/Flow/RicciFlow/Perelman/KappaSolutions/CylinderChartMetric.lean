@@ -22,6 +22,7 @@ import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 import DifferentialGeometry.Geometry.TensorField.Field
 import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 
 set_option autoImplicit false
 noncomputable section
@@ -154,25 +155,6 @@ theorem shrinkingCylinder_chartGramBilin_in_coordinates (s : ℝ) (hs : s < 1)
   rw [hfst] at hform
   exact hform
 
-private theorem chartGramBilin_coordinates_differentiableAt
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (g : SmoothRiemannianMetric I M) (p : M) {y : E}
-    (hy : y ∈ interior (extChartAt I p).target) :
-    DifferentiableAt ℝ (fun u => chartGramBilin g p ((extChartAt I p).symm u)) y := by
-  classical
-  let : NormedAddCommGroup (E →L[ℝ] ℝ) := inferInstance
-  let : NormedSpace ℝ (E →L[ℝ] ℝ) := inferInstance
-  let : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := inferInstance
-  let : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := inferInstance
-  change DifferentiableAt ℝ (fun u =>
-    ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      chartGramOnE g p i j u • (chartCoordCLM E i).smulRight (chartCoordCLM E j)) y
-  refine DifferentiableAt.fun_sum (fun i _ => ?_)
-  refine DifferentiableAt.fun_sum (fun j _ => ?_)
-  exact (chartGramOnE_differentiableAt_int g p i j hy).smul_const _
-
 theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
@@ -187,7 +169,7 @@ theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
   have hysphere : y.1 ∈ interior (extChartAt (𝓡 2) p.1).target := by
     rw [(isOpen_extChartAt_target (I := 𝓡 2) p.1).interior_eq]
     exact hyprod.1
-  have hB := chartGramBilin_coordinates_differentiableAt
+  have hB := chart_gram_differentiable
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1 hysphere
   apply (hasFDerivAt_lineProductMetricForm (x := y) hB.hasFDerivAt (2 * (1 - s))).congr_of_eventuallyEq
   filter_upwards [(isOpen_extChartAt_target (I := SpatialNeckCylinderModel) p).mem_nhds hy]

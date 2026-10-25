@@ -38,7 +38,7 @@ theorem abs_sub_le_of_gradFun_le_on_ball (g : SmoothRiemannianMetric I M)
   have hfin : riemannianEDist I y z ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist]
     exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top
     g hEnorm y z hfin
   have hdyz : (riemannianEDist I y z).toReal = dist y z := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]

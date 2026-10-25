@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Balanced
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.FirstDerivativeBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
@@ -70,7 +72,7 @@ theorem slot_pair_step (g : SmoothRiemannianMetric I M) (σ k : ℕ)
   rw [oneMinusConnLapSmoothIter_succ]
   rw [oneMinusConnLapSmooth_l2Inner_eq_add_covGrad
     (I := I) (M := M) g 0 σ]
-  rw [covGrad_iterL (I := I) (M := M) g σ k V]
+  rw [DifferentialGeometry.Analysis.Spectral.covGrad_iterL (I := I) (M := M) g σ k V]
   rw [covGrad_operatorFieldComposition_eq (I := I) (M := M) g 0 σ σ C V]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -174,42 +176,6 @@ private theorem slot_step_exp (g : SmoothRiemannianMetric I M) (σ k : ℕ)
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem jet_comp_norm (g : SmoothRiemannianMetric I M) (σ m p : ℕ)
-    (V : SmoothCcTensor g 0 σ) :
-    ‖iteratedCovGrad (I := I) g 0 (σ + m) p
-        (iteratedCovGrad (I := I) g 0 σ m V)‖ =
-      ‖iteratedCovGrad (I := I) g 0 σ (m + p) V‖ := by
-  have hleft : ‖iteratedCovGrad (I := I) g 0 (σ + m) p
-      (iteratedCovGrad (I := I) g 0 σ m V)‖ =
-      tensorL2Norm (I := I) (M := M) g 0 ((σ + m) + p)
-        (iteratedCovGrad (I := I) g 0 (σ + m) p
-          (iteratedCovGrad (I := I) g 0 σ m V)).toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) _
-  have hright : ‖iteratedCovGrad (I := I) g 0 σ (m + p) V‖ =
-      tensorL2Norm (I := I) (M := M) g 0 (σ + (m + p))
-        (iteratedCovGrad (I := I) g 0 σ (m + p) V).toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) _
-  have hsq : ‖iteratedCovGrad (I := I) g 0 (σ + m) p
-        (iteratedCovGrad (I := I) g 0 σ m V)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g 0 σ (m + p) V‖ ^ 2 := by
-    rw [hleft, hright,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-        (I := I) (M := M) g ((σ + m) + p)
-        (iteratedCovGrad (I := I) g 0 (σ + m) p
-          (iteratedCovGrad (I := I) g 0 σ m V)),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-        (I := I) (M := M) g (σ + (m + p))
-        (iteratedCovGrad (I := I) g 0 σ (m + p) V)]
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g 0 σ m p V x
-  have hleft_nn : 0 ≤ ‖iteratedCovGrad (I := I) g 0 (σ + m) p
-      (iteratedCovGrad (I := I) g 0 σ m V)‖ := norm_nonneg _
-  have hright_nn : 0 ≤ ‖iteratedCovGrad (I := I) g 0 σ (m + p) V‖ := norm_nonneg _
-  rw [← Real.sqrt_sq hleft_nn, ← Real.sqrt_sq hright_nn, hsq]
-
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
 private theorem jet_shift_le (g : SmoothRiemannianMetric I M) (σ m c : ℕ)
     (V : SmoothCcTensor g 0 σ) :
     ∑ p ∈ Finset.range c,
@@ -221,7 +187,7 @@ private theorem jet_shift_le (g : SmoothRiemannianMetric I M) (σ m c : ℕ)
       ‖iteratedCovGrad (I := I) g 0 (σ + m) p
           (iteratedCovGrad (I := I) g 0 σ m V)‖ =
         ‖iteratedCovGrad (I := I) g 0 σ (m + p) V‖ :=
-    fun p _ => jet_comp_norm (I := I) (M := M) g σ m p V
+    fun p _ => iteratedCovGrad_comp_norm (I := I) (M := M) g σ m p V
   rw [Finset.sum_congr rfl hterm]
   have hIco : ∑ p ∈ Finset.range c,
       ‖iteratedCovGrad (I := I) g 0 σ (m + p) V‖ =
@@ -247,7 +213,7 @@ private theorem jet_one_win (g : SmoothRiemannianMetric I M) (σ m : ℕ)
         (iteratedCovGrad (I := I) g 0 σ m V)‖ ≤
       (1 : ℝ) * ∑ j ∈ Finset.range (p + m + 1),
         ‖iteratedCovGrad (I := I) g 0 σ j V‖ := by
-  rw [one_mul, jet_comp_norm (I := I) (M := M) g σ m p V]
+  rw [one_mul, iteratedCovGrad_comp_norm (I := I) (M := M) g σ m p V]
   refine Finset.single_le_sum
     (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g 0 σ j V‖)
     (fun j _ => norm_nonneg _) ?_
@@ -341,15 +307,6 @@ private theorem slot_iter_bdd (g : SmoothRiemannianMetric I M) (sigma : ℕ)
         _ = (Module.finrank ℝ E : ℝ) ^ Nat.succ m * B i := by
             rw [pow_succ]
             ring
-
-private theorem abs_add4 (a b c d : ℝ) :
-    |a + b + c + d| ≤ |a| + |b| + |c| + |d| := by
-  calc
-    |a + b + c + d| ≤ |a + b + c| + |d| := abs_add_le _ _
-    _ ≤ |a + b| + |c| + |d| := by
-      linarith [abs_add_le (a + b) c]
-    _ ≤ |a| + |b| + |c| + |d| := by
-      linarith [abs_add_le a b]
 
 private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
     (σ m k : ℕ) {α : Type*} (C : α → SmoothCcTensor g σ σ) (A : Set α)
@@ -582,7 +539,7 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
               W₁).toFun) := by
     ring
   rw [hcancel]
-  refine le_trans (abs_add4 _ _ _ _) ?_
+  refine le_trans (DeTurckCoefficients.abs_add4_le _ _ _ _) ?_
   exact le_trans (add_le_add (add_le_add (add_le_add hZ hAD) hDsum) hEsum)
     (le_of_eq (by ring))
 
@@ -741,7 +698,7 @@ private theorem slot_main_bdd (g : SmoothRiemannianMetric I M)
               (slotExtendIter (I := I) (M := M) g sigma sigma m (C t)))).toSection x) ≤
           BD i := by
       intro i t ht x
-      rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M)]
+      rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M)]
       exact slot_iter_bdd (I := I) (M := M) g sigma C A B hB m (i + 1) t ht x
     obtain ⟨cD, hcD_nn, hcD⟩ := shift_win_of_bdd (I := I) (M := M) g
       sigma m ((sigma + m) + 1)
@@ -899,7 +856,7 @@ theorem slot_iterL_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
               (pointwiseTensorCurv (I := I) (M := M) g s
                 (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
             (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) (C t) W).toFun := by
-    rw [covGrad_iterL (I := I) (M := M) g s n U,
+    rw [DifferentialGeometry.Analysis.Spectral.covGrad_iterL (I := I) (M := M) g s n U,
       l2_add_left (I := I) (M := M) g (s + 1),
       l2_sum_left (I := I) (M := M) g (s + 1)]
     rfl

@@ -8,7 +8,7 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-private theorem floor_div_lt_floor_div_of_two_mul_le {K R R' : ℝ}
+theorem floor_div_lt_floor_div_of_two_mul_le {K R R' : ℝ}
     (hR : 0 < R) (hRR : 2 * R ≤ R') (hRK : R' ≤ K) :
     ⌊K / R'⌋₊ < ⌊K / R⌋₊ := by
   have hR2 : (0 : ℝ) < 2 * R := by linarith

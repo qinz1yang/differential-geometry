@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibili
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Calculus.ProductDecay
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBounds
 
 set_option autoImplicit false
 
@@ -176,7 +177,7 @@ theorem largerBallScalarAt_of_le_one {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro n H t p r _ _ hsmall _ _ q hq
   have hr : 0 < r := hsmall.1
   have hAr : A * r ≤ r := by nlinarith
-  have hq' := riemannianBallOf_mono _ p hAr hq
+  have hq' := DifferentialGeometry.riemannianBallOf_mono _ p hAr hq
   exact (le_abs_self _).trans (hasSmallParabolicCurvature_scalar_abs_le hsmall hq')
 
 theorem largerBallScalar_of_large {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -232,41 +233,6 @@ theorem recentScaleSupply_of_doubling (q : CutoffParameters)
   exact DifferentialGeometry.sq_mul_le_of_le_div_mul_of_le_mul hC hε hδpos hδ1.le hδ.le
     hru.le hrt hd
 
-private theorem stageMetric_scalarLower_C11S
-    (H : ObservedHistory.{u}) {parameters : CutoffParameters}
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
-    {c : ℝ} (hc : 0 < c)
-    (hzero : ∀ x : (H.stage 0).Carrier,
-      -3 / (2 * (H.time 0 + c)) ≤ metricScalarAt (H.initialMetric 0) x)
-    (j : Fin (H.eventCount + 1)) {t : ℝ} (ht : t ∈ H.stageDomain j)
-    (x : (H.stage j).Carrier) :
-    -3 / (2 * (t + c)) ≤ metricScalarAt (H.stageMetric j t) x := by
-  have hstage := stageInitial_scalarLowerBound_of_history records hc hzero
-  cases j using Fin.lastCases with
-  | last =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last] at ht
-    by_cases hfin : H.time (Fin.last H.eventCount) < H.horizon
-    · have hmetric : H.stageMetric (Fin.last H.eventCount) t =
-          (H.finalSlab hfin).flow.base.metric t := by
-        simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hfin]
-      rw [hmetric]
-      exact closedSlab_scalarLowerBarrier_le hfin (H.time_nonneg _) hc (H.finalSlab hfin)
-        (fun z => by rw [H.final_initial hfin]; exact hstage _ z) ht x
-    · have ht' : t = H.time (Fin.last H.eventCount) :=
-        le_antisymm (ht.2.trans (le_of_not_gt hfin)) ht.1
-      have hmetric : H.stageMetric (Fin.last H.eventCount) t =
-          H.initialMetric (Fin.last H.eventCount) := by
-        simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right hfin]
-      rw [hmetric, ht']
-      exact hstage _ x
-  | cast i =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at ht
-    have hmetric : H.stageMetric i.castSucc t = (H.event i).incoming.flow.base.metric t := by
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
-    rw [hmetric]
-    exact incomingSlab_scalarLowerBarrier_le (H.time_nonneg _) hc (H.event i).incoming
-      (fun z => by rw [H.event_initial i]; exact hstage _ z) ht x
-
 theorem curvatureLower_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) :
@@ -301,7 +267,7 @@ theorem curvatureLower_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
     eq_of_heq (H.restrict_stageMetric b (Fin.last (H.restrict b).eventCount)
       (max t 0) hdomain)
   have hpin := (hpinching.1 (H.activeStage b) (max t 0) (H.activeStage_mem b) x).1
-  have hsc := stageMetric_scalarLower_C11S H (records n)
+  have hsc := stageMetric_scalarLowerBarrier_of_cutoff_records H (records n)
     (half_pos ha) hscalarZero (H.activeStage b) (t := max t 0) (H.activeStage_mem b) x
   rw [hmetric]
   constructor

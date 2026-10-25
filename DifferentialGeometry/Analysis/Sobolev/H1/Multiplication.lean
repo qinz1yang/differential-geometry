@@ -105,9 +105,9 @@ private lemma inner_grad_smoothMulH1Fun_le
         Real.sqrt (g.inner x A A) * Real.sqrt (g.inner x B B) :=
       abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g x A B
     have h_AA_nn : 0 ≤ g.inner x A A :=
-      SmoothRiemannianMetric_inner_self_nonneg g x A
+      metric_inner_self_nonneg g x A
     have h_BB_nn : 0 ≤ g.inner x B B :=
-      SmoothRiemannianMetric_inner_self_nonneg g x B
+      metric_inner_self_nonneg g x B
     have h_AM : 2 * (Real.sqrt (g.inner x A A) * Real.sqrt (g.inner x B B)) ≤
         (Real.sqrt (g.inner x A A)) ^ 2 + (Real.sqrt (g.inner x B B)) ^ 2 := by
       have : 0 ≤ (Real.sqrt (g.inner x A A) - Real.sqrt (g.inner x B B)) ^ 2 :=
@@ -348,7 +348,7 @@ private lemma integral_inner_grad_smoothMulH1Fun_le
           (gradFun (I := I) g v.toFun x) := by
       intro x
       exact mul_le_mul_of_nonneg_right (hφ x)
-        (SmoothRiemannianMetric_inner_self_nonneg g x _)
+        (metric_inner_self_nonneg g x _)
     have h_inner_v_int : Integrable (fun x : M => g.inner x
         (gradFun (I := I) g v.toFun x) (gradFun (I := I) g v.toFun x))
         (riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -464,7 +464,7 @@ theorem norm_smoothMulH1Fun_sq_le
     exact integral_nonneg fun x => sq_nonneg _
   have hB_nn : 0 ≤ B := by
     rw [hB]
-    exact integral_nonneg fun x => SmoothRiemannianMetric_inner_self_nonneg g x _
+    exact integral_nonneg fun x => metric_inner_self_nonneg g x _
   nlinarith [h_l2, h_grad, hA_nn, hB_nn, hC₀, hC₁]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -539,7 +539,7 @@ private noncomputable def smoothMulH1LinH1
     rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_smoothToH1Compl (g : SmoothRiemannianMetric I M) :
+lemma denseRange_smoothToH1Compl (g : SmoothRiemannianMetric I M) :
     DenseRange (smoothToH1Compl (I := I) (M := M) g) := by
   rw [show (smoothToH1Compl (I := I) (M := M) g :
       SmoothScalar g → H1Compl g) =
@@ -548,7 +548,7 @@ private lemma denseRange_smoothToH1Compl (g : SmoothRiemannianMetric I M) :
   exact UniformSpace.Completion.denseRange_coe
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_smoothToH1Compl (g : SmoothRiemannianMetric I M) :
+lemma isUniformInducing_smoothToH1Compl (g : SmoothRiemannianMetric I M) :
     IsUniformInducing (smoothToH1Compl (I := I) (M := M) g) := by
   rw [show (smoothToH1Compl (I := I) (M := M) g :
       SmoothScalar g → H1Compl g) =
@@ -643,18 +643,6 @@ private lemma H1ComplToLp_smoothMulH1OfBound
     exact h_lhs.trans h_rhs.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma norm_smoothMulH1Fun_le_sqrt
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) {C₀ C₁ : ℝ}
-    (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁)
-    (hφ : ∀ x : M, ((φ : M → ℝ) x) ^ 2 ≤ C₀)
-    (hgrad : ∀ x : M, g.inner x (gradFun (I := I) g (φ : M → ℝ) x)
-      (gradFun (I := I) g (φ : M → ℝ) x) ≤ C₁) :
-    ∀ v : SmoothScalar g,
-      ‖smoothMulH1Fun (I := I) (M := M) g φ v‖ ≤
-        Real.sqrt (2 * (C₀ + C₁)) * ‖v‖ :=
-  fun v => norm_smoothMulH1Fun_le (I := I) (M := M) g φ hC₀ hC₁ hφ hgrad v
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_norm_smoothMulH1_le
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) {C₀ C₁ : ℝ}
     (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁)
@@ -671,7 +659,7 @@ theorem exists_norm_smoothMulH1_le
   have hC : 0 ≤ C := Real.sqrt_nonneg _
   have hbound : ∀ v : SmoothScalar g,
       ‖smoothMulH1Fun (I := I) (M := M) g φ v‖ ≤ C * ‖v‖ :=
-    norm_smoothMulH1Fun_le_sqrt (I := I) (M := M) g φ hC₀ hC₁ hφ hgrad
+    norm_smoothMulH1Fun_le (I := I) (M := M) g φ hC₀ hC₁ hφ hgrad
   let T : H1Compl g →L[ℝ] H1Compl g :=
     smoothMulH1OfBound (I := I) (M := M) g φ C hbound
   have hT_smooth : ∀ v : SmoothScalar g,

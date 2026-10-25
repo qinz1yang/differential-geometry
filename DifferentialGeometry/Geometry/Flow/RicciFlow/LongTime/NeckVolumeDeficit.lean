@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
 import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Neck.BallVolume
 
 set_option autoImplicit false
 noncomputable section
@@ -21,16 +22,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
-
-private theorem cylinder_metric_zero_eq_round_CX10 (C : CylinderReference) :
-    C.metric 0 = Geometry.Metric.roundCylinderMetric := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  have hC := C.inner_eq 0 le_rfl z v w
-  apply hC.trans
-  rw [Geometry.Metric.roundCylinderMetric_inner]
-  simp only [sub_zero, mul_one]
-  rfl
 
 omit [SigmaCompactSpace M] in
 theorem spatialNeck_ball_capture_CX10 (nk : SpatialNeck g eps p)
@@ -72,7 +63,7 @@ theorem spatialNeck_normalized_volume_deficit_CX10 (nk : SpatialNeck g eps p)
     linarith
   have hmodel : riemannianVolumeMeasure IC Cylinder (nk.cylinder.metric 0) K =
       ENNReal.ofReal (960 * Real.pi) := by
-    rw [cylinder_metric_zero_eq_round_CX10]
+    rw [cylinder_metric_zero_eq_round]
     rw [Geometry.Measure.riemannianVolumeMeasure_roundCylinder_interval]
     rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ 8 * Real.pi)]
     congr 1

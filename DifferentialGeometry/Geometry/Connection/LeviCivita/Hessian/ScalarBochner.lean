@@ -159,7 +159,7 @@ theorem fundamental_bochner_of_leviCivita_terms
     hfields hHess hnabla hlapTrace hsecond hrough hdlap ?_ ?_ ?_
   · exact oneFormLastTwoSymmAt_of_leviCivita_du (I := I)
       g u hu duSec nablaDuSec nabla2Du hdu hnabla2
-  · exact oneFormThirdCovDerivCommAt_of_leviCivita (I := I)
+  · exact oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder (I := I)
       g Rm13 duSec nablaDuSec (differential1FormFun (I := I) u x)
       nabla2Du hRm13 (by simpa [duField] using hdu x) hnabla2
   · exact rm13MetricSkewAt_of_leviCivita_realizes (I := I)
@@ -242,7 +242,7 @@ theorem fundamental_bochner_of_leviCivita_terms_of_normSecond_realizes
     hdlap ?_ ?_ ?_
   · exact oneFormLastTwoSymmAt_of_leviCivita_du (I := I)
       g u hu duSec nablaDuSec nabla2Du hdu hnabla2
-  · exact oneFormThirdCovDerivCommAt_of_leviCivita (I := I)
+  · exact oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder (I := I)
       g Rm13 duSec nablaDuSec (differential1FormFun (I := I) u x)
       nabla2Du hRm13 (by simpa [duField] using hdu x) hnabla2
   · exact rm13MetricSkewAt_of_leviCivita_realizes (I := I)
@@ -521,7 +521,7 @@ theorem lc_bochner_rm04
       g u hu duSec nablaDuSec (nabla2DuSec x) hdu hnabla2
   have hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
       (differential1FormFun (I := I) u x) (nabla2DuSec x) :=
-    oneFormThirdCovDerivCommAt_of_leviCivita (I := I)
+    oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder (I := I)
       g Rm13 duSec nablaDuSec (differential1FormFun (I := I) u x)
       (nabla2DuSec x) hRm13 (by simpa [duField] using hdu x) hnabla2
   exact DifferentialGeometry.Geometry.Curvature.fundamental_bochner_of_lc_terms_of_rm04_skew

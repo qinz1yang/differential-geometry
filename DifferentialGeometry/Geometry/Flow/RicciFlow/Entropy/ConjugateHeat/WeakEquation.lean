@@ -142,7 +142,7 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
       fderiv_fun_sum (fun j _ =>
         ((((hA i j).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).mul (hDU j)).contDiffAt
           (hΩ.mem_nhds htz)).differentiableAt one_ne_zero), sum_apply]
-  have hlap := voss_weyl_laplacian_formula_pointwise (S.base.metric (T - t)) a hsmooth
+  have hlap := voss_weyl_laplacian_formula_of_closed (S.base.metric (T - t)) a hsmooth
     (mem_chart_source H x)
   have hprod := ((hρ.mul hU).contDiffAt (hΩ.mem_nhds htz)).differentiableAt (by simp)
   have hprodTime := hprod.hasFDerivAt.comp_hasDerivAt t

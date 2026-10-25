@@ -37,85 +37,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma contDiff_fderiv_apply_single
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (l : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) := by
-  have h_fderiv : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN => fderiv ℝ ψ y) :=
-    (contDiff_infty_iff_fderiv.1 hψ).2
-  have h_eval : ContDiff ℝ (⊤ : ℕ∞)
-      (fun (L : EuclN →L[ℝ] ℝ) => L (EuclideanSpace.single l 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single l (1 : ℝ))).contDiff
-  exact h_eval.comp h_fderiv
-
-omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasCompactSupport_fderiv_apply_single
-    {ψ : EuclN → ℝ} (hψ_cs : HasCompactSupport ψ)
-    (l : Fin (Module.finrank ℝ E)) :
-    HasCompactSupport (fun y : EuclN =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) :=
-  hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
-
-omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma tsupport_fderiv_apply_single_subset
-    (ψ : EuclN → ℝ) (l : Fin (Module.finrank ℝ E)) :
-    tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) ⊆
-      tsupport ψ :=
-  tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single l 1)
-
-omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma fderiv_apply_single_swap
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (y : EuclN)
-    (j l : Fin (Module.finrank ℝ E)) :
-    (fderiv ℝ
-      (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single l 1)) y)
-        (EuclideanSpace.single j 1) =
-    (fderiv ℝ
-      (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single j 1)) y)
-        (EuclideanSpace.single l 1) := by
-  classical
-  have h_diff_fderiv : Differentiable ℝ (fderiv ℝ ψ) :=
-    ((contDiff_infty_iff_fderiv.1 hψ).2).differentiable (by simp)
-  have h_flip_eq : ∀ k : Fin (Module.finrank ℝ E),
-      fderiv ℝ
-        (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single k 1)) y =
-        (fderiv ℝ (fderiv ℝ ψ) y).flip (EuclideanSpace.single k 1) := by
-    intro k
-    have h_const_diff :
-        DifferentiableAt ℝ
-          (fun _ : EuclN => (EuclideanSpace.single k (1 : ℝ))) y :=
-      differentiableAt_const _
-    have h_step :=
-      fderiv_clm_apply (𝕜 := ℝ)
-        (c := fderiv ℝ ψ) (u := fun _ : EuclN => EuclideanSpace.single k (1 : ℝ))
-        (x := y) (h_diff_fderiv y) h_const_diff
-    have h_const_fderiv :
-        fderiv ℝ (fun _ : EuclN => EuclideanSpace.single k (1 : ℝ)) y = 0 :=
-      fderiv_const_apply (EuclideanSpace.single k (1 : ℝ))
-    rw [h_step, h_const_fderiv]; simp
-  rw [h_flip_eq l, h_flip_eq j]
-  have h_symm : IsSymmSndFDerivAt ℝ ψ y := by
-    have h_ge : minSmoothness ℝ 2 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-      rw [minSmoothness_of_isRCLikeNormedField]; decide
-    exact hψ.contDiffAt.isSymmSndFDerivAt (𝕜 := ℝ) h_ge
-  change ((fderiv ℝ (fderiv ℝ ψ) y).flip (EuclideanSpace.single l 1))
-        (EuclideanSpace.single j 1) =
-      ((fderiv ℝ (fderiv ℝ ψ) y).flip (EuclideanSpace.single j 1))
-        (EuclideanSpace.single l 1)
-  rw [ContinuousLinearMap.flip_apply, ContinuousLinearMap.flip_apply]
-  exact h_symm (EuclideanSpace.single j 1) (EuclideanSpace.single l 1)
-
-omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
-private lemma snoc_cons_eq_cons_snoc {β : Type*} {m : ℕ}
+lemma snoc_cons_eq_cons_snoc {β : Type*} {m : ℕ}
     (i : β) (dirs : Fin m → β) (l : β) :
     @Fin.snoc m.succ (fun _ => β) (Fin.cons i dirs) l =
       Fin.cons i (Fin.snoc dirs l) :=
@@ -229,11 +151,11 @@ private theorem ibp_principal_pair_unconditional
   set ψ_j : EuclN → ℝ := fun y => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
     with hψ_j_def
   have hψ_j_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_j :=
-    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
+    contDiff_partial (ψ := ψ) hψ_smooth j
   have hψ_j_cs : HasCompactSupport ψ_j :=
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    hasCompactSupport_partial (ψ := ψ) hψ_cs j
   have hψ_j_support : tsupport ψ_j ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    (tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
+    (tsupport_partial_subset ψ j).trans hψ_support
   have h_schwarz : ∀ y : EuclN,
       (fderiv ℝ (fun z : EuclN =>
         (fderiv ℝ ψ z) (EuclideanSpace.single l 1)) y)
@@ -246,7 +168,7 @@ private theorem ibp_principal_pair_unconditional
       (fderiv ℝ
         (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single j 1)) y)
           (EuclideanSpace.single l 1)
-    exact fderiv_apply_single_swap (ψ := ψ) hψ_smooth y j l
+    exact partial_swap (ψ := ψ) hψ_smooth y j l
   have h_lhs_schwarz :
       (∫ y in chartTargetEuclid (I := I) (M := M) α,
           weightedInvGramOnEuclid (I := I) g α a j y *
@@ -481,11 +403,11 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
       set ψ_l : EuclN → ℝ := fun y =>
         (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψ_l_def
       have hψ_l_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_l :=
-        contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
+        contDiff_partial (ψ := ψ) hψ_smooth l
       have hψ_l_cs : HasCompactSupport ψ_l :=
-        hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
+        hasCompactSupport_partial (ψ := ψ) hψ_cs l
       have hψ_l_support : tsupport ψ_l ⊆ Ω :=
-        (tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
+        (tsupport_partial_subset ψ l).trans hψ_support
       have h_level_m :=
         D_m.m_diff_variational_identity ψ_l hψ_l_smooth hψ_l_cs hψ_l_support
       set A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
@@ -579,15 +501,15 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
         fun j => (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
       have hψ_partial_support : ∀ j : Fin (Module.finrank ℝ E),
           tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) ⊆ K :=
-        fun j => tsupport_fderiv_apply_single_subset ψ j
+        fun j => tsupport_partial_subset ψ j
       have hψ_l_partial_cont : ∀ j : Fin (Module.finrank ℝ E),
           Continuous (fun y : EuclN => (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)) :=
         fun j => (hψ_l_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
       have hψ_l_partial_support : ∀ j : Fin (Module.finrank ℝ E),
           tsupport (fun y : EuclN => (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)) ⊆ K :=
         fun j =>
-          (tsupport_fderiv_apply_single_subset ψ_l j).trans
-            (tsupport_fderiv_apply_single_subset ψ l)
+          (tsupport_partial_subset ψ_l j).trans
+            (tsupport_partial_subset ψ l)
       have hvolK_finite : (volume : Measure EuclN) K < (⊤ : ℝ≥0∞) :=
         hK_compact.measure_lt_top
       have hvolK_finite' :

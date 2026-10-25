@@ -361,15 +361,6 @@ variable {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ V]
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-private theorem mem_map_linearEquiv (e : E ≃L[ℝ] F) {P : Submodule ℝ E} {v : E} :
-    e v ∈ P.map e.toLinearMap ↔ v ∈ P := by
-  constructor
-  · rintro ⟨w, hw, heq⟩
-    exact e.injective heq ▸ hw
-  · intro hv
-    exact ⟨v, hv, rfl⟩
-
 private theorem boundary_crossing_image_linearEquiv {M A B : Set E} {x : E}
     (hAB : HasPLBoundaryCrossingAt M A B x) (e : E ≃L[ℝ] F) :
     HasPLBoundaryCrossingAt (e '' M) (e '' A) (e '' B) (e x) := by
@@ -400,7 +391,7 @@ private theorem boundary_crossing_image_linearEquiv {M A B : Set E} {x : E}
       (y ∈ e '' B ↔ e (h (e.symm y)) ∈ Q.map e.toLinearMap ∧
         0 ≤ ℓ (e.symm (e (h (e.symm y)))))
     simpa only [e.image_eq_preimage_symm, mem_preimage, Function.comp_apply,
-      mem_map_linearEquiv, e.symm_apply_apply] using hy
+      mem_map_continuousLinearEquiv, e.symm_apply_apply] using hy
 
 omit [FiniteDimensional ℝ E] in
 private theorem normal_double_crossing_postcomp_linearEquiv {f : E → F} {P : Set E}
@@ -473,7 +464,7 @@ private theorem vertical_segment (b : ℝ) :
     simp [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add]
 
 open Classical in
-private theorem exists_vertical_complex (b : ℝ) :
+theorem exists_vertical_complex (b : ℝ) :
     ∃ K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)),
       K.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 1 K ∧
         K.space = spliceEmbedding '' ({((0 : ℝ), b)} ×ˢ Icc (0 : ℝ) 1) ∧
@@ -629,15 +620,6 @@ theorem hasPLBoundaryCrossingAt_coordinate_rectangles_one {l b u : ℝ}
       ((Icc (-1 : ℝ) 1 ×ˢ {b}) ×ˢ Icc (0 : ℝ) 1)
       (({0} ×ˢ Icc l u) ×ˢ Icc (0 : ℝ) 1) ((0, b), 1) :=
   coordinate_rectangles_boundary_one hl hu
-
-open Classical in
-theorem exists_simplicialComplex_vertical_interval (b : ℝ) :
-    ∃ K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)),
-      K.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 1 K ∧
-        K.space = spliceEmbedding '' ({((0 : ℝ), b)} ×ˢ Icc (0 : ℝ) 1) ∧
-          (boundaryComplex 1 K).space =
-            {spliceEmbedding ((0, b), 0), spliceEmbedding ((0, b), 1)} :=
-  exists_vertical_complex b
 
 theorem HasPLNormalDoubleCrossingAt.postcomp_continuousLinearEquiv
     {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

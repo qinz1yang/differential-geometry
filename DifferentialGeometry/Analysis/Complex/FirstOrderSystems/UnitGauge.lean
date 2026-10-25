@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-private theorem fderiv_complex_clm_apply
+theorem fderiv_complex_clm_apply
     {P : ℂ → V →L[ℂ] V} {f : ℂ → V} {z : ℂ}
     (hP : DifferentiableAt ℝ P z) (hf : DifferentiableAt ℝ f z) (v : ℂ) :
     fderiv ℝ (fun w => P w (f w)) z v =

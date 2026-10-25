@@ -8,39 +8,12 @@ open Set
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-private theorem exists_nested_Ioo_of_isCompact_subset_Ioi
-    {K : Set ℝ} {r : ℝ} (hK : IsCompact K) (hKr : K ⊆ Ioi r) :
-    ∃ a a' c' c : ℝ, r < a ∧ a < a' ∧ a' ≤ c' ∧ c' < c ∧ K ⊆ Ioo a' c' :=
-  DifferentialGeometry.Topology.exists_nested_Ioo_of_isCompact_subset_Ioi hK hKr
-
-private theorem exists_nested_Ioo_of_hasCompactSupport
-    {E : Type*} [TopologicalSpace E] {ψ : ℝ × E → ℝ} {r : ℝ} {T : Set E}
-    (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ioi r ×ˢ T) :
-    ∃ a a' c' c : ℝ, r < a ∧ a < a' ∧ a' ≤ c' ∧ c' < c ∧
-      tsupport ψ ⊆ Ioo a' c' ×ˢ T :=
-  DifferentialGeometry.Topology.exists_nested_Ioo_of_hasCompactSupport hψc hψs
-
 end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis
 
 open Filter
 open scoped _root_.Topology
-
-private theorem time_spatial_derivatives_eq_zero
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (ψ : ℝ × E → ℝ) {z : ℝ × E} (hz : z ∉ tsupport ψ) :
-    deriv (fun t => ψ (t, z.2)) z.1 = 0 ∧
-      fderiv ℝ (fun y => ψ (z.1, y)) z.2 = 0 := by
-  have ht : z.1 ∉ tsupport (fun t => ψ (t, z.2)) := by
-    intro ht
-    exact hz (tsupport_comp_subset_preimage ψ
-      (continuous_id.prodMk continuous_const) ht)
-  have hx : z.2 ∉ tsupport (fun y => ψ (z.1, y)) := by
-    intro hx
-    exact hz (tsupport_comp_subset_preimage ψ
-      (continuous_const.prodMk continuous_id) hx)
-  exact ⟨deriv_of_notMem_tsupport ht, fderiv_of_notMem_tsupport ℝ hx⟩
 
 end DifferentialGeometry.Analysis
 
@@ -137,7 +110,7 @@ theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_on_Ioi_of_
       ∂(volume : Measure ℝ).prod (modelHaar (E := E))) = 0 := by
   intro f u
   obtain ⟨a, a', c', c, ha, haa, hac, hcc, hψtime⟩ :=
-    DifferentialGeometry.Analysis.Parabolic.exists_nested_Ioo_of_hasCompactSupport hψc hψsupp
+    DifferentialGeometry.Topology.exists_nested_Ioo_of_hasCompactSupport hψc hψsupp
   let r : ℝ × E → ℝ := fun z =>
     chartDensity (co.gInf (1 - z.1)) x ((extChartAt I x).symm z.2) * u z *
       (deriv (fun t => ψ (t, z.2)) z.1 +

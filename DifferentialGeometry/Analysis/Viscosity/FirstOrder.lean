@@ -26,7 +26,7 @@ theorem subsolution_le_zero_of_differentiableAt
       0 < H q.1 (u q.1) q.2 := hJ (hH 0 hpos)
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hn
   obtain ⟨y, hy, φ, hφ, hm, hp⟩ :=
-    exists_smooth_upper_test_near_differentiable_point hOmega hu hx hd hr
+    Calculus.exists_contDiff_isLocalMax_fderiv_near hOmega hu hx hd hr
   have hj : (y, fderiv ℝ φ y) ∈ Metric.ball (x, fderiv ℝ u x) r := by
     rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
     exact ⟨hy.1, by simpa only [dist_eq_norm] using hp⟩
@@ -44,7 +44,7 @@ theorem ae_subsolution_le_zero_of_locallyLipschitzOn
     ∀ᵐ x ∂μ.restrict Ω, H x (u x) (fderiv ℝ u x) ≤ 0 := by
   filter_upwards [hu.ae_differentiableAt hOmega, ae_restrict_mem hOmega.measurableSet]
     with x hd hx
-  apply subsolution_le_zero_of_differentiableAt hOmega
+  apply DifferentialGeometry.Analysis.Viscosity.subsolution_le_zero_of_differentiableAt hOmega
     hu.continuousOn.upperSemicontinuousOn hsub hx hd
   intro a ha
   have h := hH (x, u x, fderiv ℝ u x) ⟨hx, mem_univ _⟩ a ha

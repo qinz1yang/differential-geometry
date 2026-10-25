@@ -155,7 +155,7 @@ theorem lowerScaleActions_covariantDerivative_four_tame_bound (hDim : Module.fin
       Finset.sum_insert (show (0 : ℕ) ∉ ({1, 2, 3} : Finset ℕ) by norm_num),
       Finset.sum_insert (show (1 : ℕ) ∉ ({2, 3} : Finset ℕ) by norm_num),
       Finset.sum_pair (show (2 : ℕ) ≠ 3 by norm_num)] using
-        (iteratedCovGrad_l2_window_mono (I := I) (M := M) (m := 4) (n := 5) g (by norm_num) T)
+        (Spectral.iteratedCovGrad_l2_window_mono (I := I) (M := M) (m := 4) (n := 5) g (by norm_num) T)
   have hJ4V : J4 ≤ V := le_trans hJ45 hJ5V
   let A : ℝ := (1 + V) ^ 3
   let B : ℝ := 1 + Z
@@ -384,7 +384,7 @@ theorem exists_galerkin_action_h4_tame_bound_constants (hDim : Module.finrank �
   obtain ⟨A3top, A3r2, A3r1, A3rem, hA3top, hA3r2, hA3r1, hA3rem, hq3⟩ :=
     lowerScaleActions_covariantDerivative_three_tame_bound (I := I) (M := M) hDim g₀
   obtain ⟨Ltop, Lr2, Lr1, Lrem, hLtop, hLr2, hLr1, hLrem, hlow⟩ :=
-    lowerScaleActions_covariantJetNorm_two_tame_bound (I := I) (M := M) hDim g₀
+    Spectral.lower_scale_action_h2_tame_bound (I := I) (M := M) hDim g₀
   obtain ⟨Kcap, hKcap, hsplit⟩ := lowData_split (I := I) (M := M) g₀ g₀
   obtain ⟨Chs, hChs, hhs⟩ := hs_le_jet (I := I) (M := M) g₀ 2 4
   obtain ⟨C6, hC6, hjet6⟩ := galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 6

@@ -264,16 +264,16 @@ private theorem exists_fibreClass_commute_of_three_fillings
     eq_univ_of_forall fun w => hNcases w.1 w.2
   have i01 : PathConnectedSpace (Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀N
+    pi1PathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀N
   have i02 : PathConnectedSpace (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage hpcM hMN
+    pi1PathConnectedSpace_preimage hpcM hMN
   have i03 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) ∩
       Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁) ∩
         G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
+    pi1PathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
       (inter_subset_left.trans hL₀N)
   let ιV₀ : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)) :
@@ -290,12 +290,12 @@ private theorem exists_fibreClass_commute_of_three_fillings
   have hcomp : f'.comp ιV₀ = ContinuousMap.id _ := ContinuousMap.ext fun q => hfMx q _
   have hid : Function.Bijective (FundamentalGroup.map (f'.comp ιV₀) p₀) := by
     rw [hcomp]
-    exact bijective_map_homeomorph (Homeomorph.refl _) p₀
+    exact bijective_fundamentalGroupMap_homeomorph (Homeomorph.refl _) p₀
   rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
   have hf' : Function.Bijective (FundamentalGroup.map f' (ιV₀ p₀)) := by
     change Function.Bijective (FundamentalGroup.map (fM.comp ⟨eM, eM.continuous⟩) (ιV₀ p₀))
     rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-    exact (hfMb _).comp (bijective_map_homeomorph eM _)
+    exact (hfMb _).comp (bijective_fundamentalGroupMap_homeomorph eM _)
   have hιV₀ : Function.Bijective (FundamentalGroup.map ιV₀ p₀) :=
     (Function.Bijective.of_comp_iff' hf' _).mp hid
   have hinner₀ := commute_of_cover _ _
@@ -305,7 +305,7 @@ private theorem exists_fibreClass_commute_of_three_fillings
     hcov₀ B.product.turn ιV₀ p₀
     (fun u a b => by
       let e := preimageValHomeo _ _ hL₀N
-      have hinj := (bijective_map_homeomorph e u).1
+      have hinj := (bijective_fundamentalGroupMap_homeomorph e u).1
       have hc := B.commute_leftRegion m₀ (e u)
       apply hinj
       rw [map_mul, map_mul]
@@ -334,14 +334,14 @@ private theorem exists_fibreClass_commute_of_three_fillings
       exact Or.inr ⟨B.seamCollar_subset_rightRegion h12 hc, w.2⟩
   have i11 : PathConnectedSpace (Subtype.val ⁻¹' G.leftRegion (B.seam m₁) :
       Set (G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₁R₂
+    pi1PathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₁R₂
   have i12 : PathConnectedSpace (Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
       G.rightRegion (B.seam m₂)) : Set (G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage hpcN hNR₂
+    pi1PathConnectedSpace_preimage hpcN hNR₂
   have i13 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₁) :
       Set (G.rightRegion (B.seam m₂))) ∩ Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
         G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (hL₁N ▸ G.isPathConnected_seamCollar (B.seam m₁))
+    pi1PathConnectedSpace_preimage (hL₁N ▸ G.isPathConnected_seamCollar (B.seam m₁))
       (inter_subset_left.trans hL₁R₂)
   let e₁ := (preimageValHomeo _ _ hNR₂).symm
   let ιV₁ : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
@@ -353,7 +353,7 @@ private theorem exists_fibreClass_commute_of_three_fillings
     hcov₁ B.product.turn ιV₁ p₁
     (fun u a b => by
       let e := preimageValHomeo _ _ hL₁R₂
-      have hinj := (bijective_map_homeomorph e u).1
+      have hinj := (bijective_fundamentalGroupMap_homeomorph e u).1
       have hc := B.commute_leftRegion m₁ (e u)
       apply hinj
       rw [map_mul, map_mul]
@@ -362,7 +362,7 @@ private theorem exists_fibreClass_commute_of_three_fillings
       have h := commute_map_of_surjective (e₁ : C(↥(G.rightRegion (B.seam m₁) ∩
         G.rightRegion (B.seam m₂)), ↥(Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
           G.rightRegion (B.seam m₂)) : Set (G.rightRegion (B.seam m₂))))) _
-        (bijective_map_homeomorph e₁ _).2 _ hcen₀ g
+        (bijective_fundamentalGroupMap_homeomorph e₁ _).2 _ hcen₀ g
       rwa [← MonoidHom.comp_apply, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h)
     (fun θ => Or.inr (hloop m₁ _ θ))
   have hcen₁ := commute_iff_of_conj _ _ _ (turnLoop_naturality B.product.turn

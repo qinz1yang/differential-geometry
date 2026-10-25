@@ -29,7 +29,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem subtype_norm_lip
+theorem subtype_norm_lip
     {X Y : Type*} [SeminormedAddCommGroup X] [SeminormedAddCommGroup Y]
     {D : Set X} {C : ℝ} (hC : 0 ≤ C) (F : D → Y)
     (hF : ∀ x y : D, ‖F x - F y‖ ≤ C * ‖(x : X) - (y : X)‖) :

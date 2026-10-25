@@ -128,7 +128,7 @@ theorem extendedCuspMap_injective :
     · exact congrArg (fun z : CuspHalfSpace => z.1) he
     · have hh := congrArg (fun x : CuspHalfSpace => x.2.val 0) he
       change (halfSpaceOneLift p.2).val 0 = (halfSpaceOneLift q.2).val 0 at hh
-      rwa [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (le_of_not_gt hpn), DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (le_of_not_gt hqn)] at hh
+      rwa [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (le_of_not_gt hpn), DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (le_of_not_gt hqn)] at hh
 
 end Extension
 

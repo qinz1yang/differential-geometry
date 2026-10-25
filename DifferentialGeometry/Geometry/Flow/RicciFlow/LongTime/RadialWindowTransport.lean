@@ -5,11 +5,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRadialCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.RadialWindowTransport
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransport
 
-open private TerminalStaticPresentation TerminalStaticPresentation.ofPresented
-  TerminalStaticPresentation.toPresented TerminalStaticPresentation.castOpen
-  TerminalStaticPresentation.witness metric_event_heq_of_retained_event_heq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+open private TerminalStaticPresentation TerminalStaticPresentation.ofPresented TerminalStaticPresentation.toPresented TerminalStaticPresentation.castOpen TerminalStaticPresentation.witness from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+open DifferentialGeometry.RicciFlow.Surgery (metric_event_heq_of_retained_event_heq)
 
 set_option autoImplicit false
 
@@ -99,24 +98,6 @@ theorem translate_presented_static_cap_radial
     (translated_terminal_open E.incoming c).symm
     (TerminalStaticPresentation.ofPresented S) hS
 
-theorem cover_events_C12X {K J : RetainedCoreHistory.{v}} {c : ℝ} {n : ℕ}
-    (A : AffineEventPrefix K J c n (Fin.last K.eventCount)) (hn : n ≤ J.eventCount)
-    {Pr : Fin J.eventCount → Prop} (hold : ∀ i : Fin n, Pr (i.castLE hn))
-    (htail : ∀ i : Fin K.eventCount, Pr (A.eventIndex i)) (j : Fin J.eventCount) : Pr j := by
-  by_cases hj : j.val < n
-  · have hji : (⟨j.val, hj⟩ : Fin n).castLE hn = j := Fin.ext rfl
-    rw [← hji]
-    exact hold _
-  · have hc := A.count_eq
-    have hl : (Fin.last K.eventCount).val = K.eventCount := rfl
-    let i : Fin K.eventCount := ⟨j.val - n, by omega⟩
-    have hji : A.eventIndex i = j := by
-      apply Fin.ext
-      change n + (j.val - n) = j.val
-      omega
-    rw [← hji]
-    exact htail i
-
 theorem joined_static_radial
     {H K J : RetainedCoreHistory.{v}} {c : ℝ} (I : RawInitialPrefix H J)
     (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
@@ -134,8 +115,8 @@ theorem joined_static_radial
       (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b)))
     (hradOld : RadialWindows H old) (hradCoarse : RadialWindows K coarse) :
     RadialWindows J records := by
-  refine cover_events_C12X A I.count_le
-    (Pr := fun j => ∀ b, ((records j).static b).witness.HasRadialCoordinates) ?_ ?_
+  refine cover_events A I.count_le
+    (P := fun j => ∀ b, ((records j).static b).witness.HasRadialCoordinates) ?_ ?_
   · intro i
     exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
       (I.stage_eq i.castSucc) (I.stage_eq i.succ)

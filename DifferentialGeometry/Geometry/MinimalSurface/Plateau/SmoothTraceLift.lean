@@ -8,6 +8,7 @@ import Mathlib.Topology.Instances.ZMultiples
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
 
 noncomputable section
 
@@ -59,38 +60,6 @@ theorem DiskWeakJordanTrace.exists_smooth_signed_lift {γ : freeLoop M}
   obtain ⟨σ, ⟨ψ, hc, hlift, hsign⟩, htrace⟩ := h
   exact ⟨σ, ψ, hγ.contDiff_weakTraceLift hu htrace hc hlift, hlift, htrace, hsign⟩
 
-private theorem exists_int_shift_of_lift_eq {ψ ψ₀ : ℝ → ℝ}
-    (hψ : Continuous ψ) (hψ₀ : Continuous ψ₀)
-    (h : ∀ t : ℝ, (ψ t : loopCircle) = (ψ₀ t : loopCircle)) :
-    ∃ n : ℤ, ∀ t : ℝ, ψ t = ψ₀ t + (n : ℝ) := by
-  have hcont : Continuous (fun t : ℝ => ψ t - ψ₀ t) := hψ.sub hψ₀
-  have hInt : ∀ t : ℝ, ψ t - ψ₀ t ∈ Set.range (fun n : ℤ => (n : ℝ)) := by
-    intro t
-    have hz : ((ψ t - ψ₀ t : ℝ) : loopCircle) = 0 := by
-      rw [AddCircle.coe_sub, h t, sub_self]
-    obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp hz
-    exact ⟨n, by simpa using hn⟩
-  have hrange : Set.range (fun n : ℤ => (n : ℝ)) =
-      (AddSubgroup.zmultiples (1 : ℝ) : Set ℝ) := by
-    ext x
-    constructor
-    · rintro ⟨n, rfl⟩
-      exact AddSubgroup.mem_zmultiples_iff.mpr ⟨n, by simp⟩
-    · intro hx
-      obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp hx
-      exact ⟨n, by simpa using hn⟩
-  have hdisc : IsDiscrete (Set.range (fun n : ℤ => (n : ℝ))) := by
-    rw [hrange]
-    exact SetLike.isDiscrete_iff_discreteTopology.mpr inferInstance
-  have hconst (t : ℝ) : ψ 0 - ψ₀ 0 = ψ t - ψ₀ t :=
-    isPreconnected_univ.constant_of_mapsTo hdisc hcont.continuousOn
-      (fun s _ => hInt s) trivial trivial
-  obtain ⟨n, hn⟩ := hInt 0
-  refine ⟨n, fun t => ?_⟩
-  have ht := hconst t
-  have hdiff : ψ t - ψ₀ t = (n : ℝ) := by rw [← ht, ← hn]
-  linarith
-
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
 theorem SmoothDiskExtension.deriv_ne_zero_of_boundary_rank {γ : freeLoop M}
     {u : C(closedDisk, M)} {U : ℂ → M}
@@ -105,7 +74,7 @@ theorem SmoothDiskExtension.deriv_ne_zero_of_boundary_rank {γ : freeLoop M}
       ((StrictMono ψ ∧ (∀ t, ψ (t + 1) = ψ t + 1)) ∨
         (StrictAnti ψ ∧ ∀ t, ψ (t + 1) = ψ t - 1)) := by
   obtain ⟨ψ₀, hψ₀c, hψ₀lift, hsign₀⟩ := hσ
-  obtain ⟨n, hn⟩ := exists_int_shift_of_lift_eq hψ.continuous hψ₀c
+  obtain ⟨n, hn⟩ := RicciFlow.LongTime.lift_eq_add_int hψ.continuous hψ₀c
     (fun t => (hlift t).trans (hψ₀lift t).symm)
   have hderne (t : ℝ) : deriv ψ t ≠ 0 := by
     intro hzero

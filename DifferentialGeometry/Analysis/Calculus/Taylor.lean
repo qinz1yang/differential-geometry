@@ -418,7 +418,7 @@ namespace Calculus
 
 open Asymptotics
 
-private theorem coefficient_zero_of_monomial_littleO {c : ℝ} {n : ℕ}
+theorem coefficient_zero_of_monomial_littleO {c : ℝ} {n : ℕ}
     (h : (fun t : ℝ => c * t ^ n) =o[𝓝 (0 : ℝ)] (fun t => t ^ n)) : c = 0 := by
   by_contra hc
   have hcpos : 0 < |c| := abs_pos.mpr hc
@@ -429,7 +429,7 @@ private theorem coefficient_zero_of_monomial_littleO {c : ℝ} {n : ℕ}
   simp only [norm_mul, norm_pow, Real.norm_eq_abs, abs_of_pos htpos] at ht
   nlinarith
 
-private theorem taylor_eq_last_of_lower_zero (f : ℝ → ℝ) (n : ℕ)
+theorem taylor_eq_last_of_lower_zero (f : ℝ → ℝ) (n : ℕ)
     (h : ∀ j < n, iteratedDeriv j f 0 = 0) (t : ℝ) :
     taylorWithinEval f n univ 0 t =
       (n.factorial : ℝ)⁻¹ * iteratedDeriv n f 0 * t ^ n := by
@@ -443,7 +443,7 @@ private theorem taylor_eq_last_of_lower_zero (f : ℝ → ℝ) (n : ℕ)
   simp only [zero_add, sub_zero, iteratedDerivWithin_univ, smul_eq_mul]
   ring
 
-private theorem scalar_jets_of_monomial_asymptotic {f : ℝ → ℝ}
+theorem scalar_jets_of_monomial_asymptotic {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) {n : ℕ} {c : ℝ}
     (h : (fun t : ℝ => f t - c * t ^ n) =o[𝓝 (0 : ℝ)] (fun t => t ^ n)) :
     (∀ j < n, iteratedDeriv j f 0 = 0) ∧
@@ -479,7 +479,7 @@ private theorem scalar_jets_of_monomial_asymptotic {f : ℝ → ℝ}
     ring
   exact sub_eq_zero.mp hc
 
-private theorem scalar_jets_of_derivative_factor {f : ℝ → ℝ}
+theorem scalar_jets_of_derivative_factor {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hvalue : f 0 = 0) {k : ℕ} {c : ℝ → ℝ}
     (hc : ContinuousAt c 0)
     (hfactor : deriv f =ᶠ[𝓝 (0 : ℝ)] (fun t => t ^ k * c t)) :

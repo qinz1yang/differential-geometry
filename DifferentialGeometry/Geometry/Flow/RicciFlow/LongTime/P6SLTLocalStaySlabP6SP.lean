@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SLTLocalProdP6SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -88,7 +89,7 @@ theorem ObservedHistory.stay_slab_of_top_P6SP {eps C1' C2' : ℝ} {Ctime' : ℝ�
       _ ≤ _ := add_le_add le_rfl h4
   have hact : H.activeStage s = j.castSucc :=
     H.activeStage_eq_of_slab j s (hτ1.le.trans hs.1) (hs.2.trans_lt hv2)
-  have hsd := point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
+  have hsd := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   exact (edist_stage_eq j hact s _ x' _ x hsd hx').trans_le hinc
 

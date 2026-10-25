@@ -627,8 +627,5 @@ theorem a12EnhancedFull_v11m_hpc_hcol
             @hTRs pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq
               (hacc.trans (min_le_min (min_le_left _ _) le_rfl))))))
 
-theorem a12_v11m_hpc_hcol_apply (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (a12EnhancedFull_v11m_hpc_hcol P g) :=
-  a12EnhancedFull_v11m_hpc_hcol P g
 end ObservedHistory
 end DifferentialGeometry.RicciFlow.Surgery.Topology

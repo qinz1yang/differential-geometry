@@ -30,7 +30,7 @@ private theorem endpoints_of_continuousOn_bijOn_Icc {u : ℝ → ℝ}
     rw [hus] at hright
     exact Or.inr ⟨le_antisymm hu0.2 hleft, le_antisymm hright hu1.1⟩
 
-private theorem isPLHomeomorphOn_one_sub :
+theorem isPLHomeomorphOn_one_sub :
     IsPLHomeomorphOn (fun x : ℝ => 1 - x) (Icc 0 1) (Icc 0 1) := by
   refine isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn isHPolytope_Icc.isPolyhedron
     (isPiecewiseAffineOn_of_affine_of_isHPolytope

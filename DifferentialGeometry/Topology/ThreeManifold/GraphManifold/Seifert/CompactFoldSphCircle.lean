@@ -22,16 +22,6 @@ theorem re_conj_mul_rot_sph (b ζ : ℂ) (t : ℝ) : (conj b * (ζ * exp ((t : �
     (conj b * ζ).re * Real.cos t - (conj b * ζ).im * Real.sin t := by
   rw [← mul_assoc, mul_re, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
 
-theorem hasDerivAt_re_conj_mul_rot_sph (b ζ : ℂ) :
-    HasDerivAt (fun t : ℝ => (conj b * (ζ * exp ((t : ℂ) * I))).re) (-(conj b * ζ).im) 0 := by
-  have e : (fun t : ℝ => (conj b * (ζ * exp ((t : ℂ) * I))).re) =
-      fun t => (conj b * ζ).re * Real.cos t - (conj b * ζ).im * Real.sin t :=
-    funext (re_conj_mul_rot_sph b ζ)
-  rw [e]
-  refine (((Real.hasDerivAt_cos 0).const_mul _).sub
-    ((Real.hasDerivAt_sin 0).const_mul _)).congr_deriv ?_
-  simp
-
 theorem hasDerivAt_norm_sphMoeb_rot {b ζ : ℂ} (h1 : 1 + conj b * ζ ≠ 0)
     (h0 : sphMoeb b ζ ≠ 0) :
     HasDerivAt (fun t : ℝ => ‖sphMoeb b (ζ * exp ((t : ℂ) * I))‖)
@@ -41,12 +31,12 @@ theorem hasDerivAt_norm_sphMoeb_rot {b ζ : ℂ} (h1 : 1 + conj b * ζ ≠ 0)
   set Y := (conj b * ζ).im with hY
   set A := ‖b‖ ^ 2 + ‖ζ‖ ^ 2 with hA
   set B := 1 + ‖b‖ ^ 2 * ‖ζ‖ ^ 2 with hB
-  have hc := hasDerivAt_re_conj_mul_rot_sph b ζ
+  have hc := HypFold.hasDerivAt_re_conj_mul_circle b ζ
   have e : (fun t : ℝ => ‖sphMoeb b (ζ * exp ((t : ℂ) * I))‖) = fun t : ℝ =>
       Real.sqrt ((A - 2 * (conj b * (ζ * exp ((t : ℂ) * I))).re) /
         (B + 2 * (conj b * (ζ * exp ((t : ℂ) * I))).re)) := by
     funext t
-    rw [norm_sphMoeb_eq_sqrt, norm_mul_exp_I_sph]
+    rw [norm_sphMoeb_eq_sqrt, DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
   have hD : B + 2 * X = ‖1 + conj b * ζ‖ ^ 2 := by rw [sq_norm_one_add_eq_sph]
   have hN : A - 2 * X = ‖ζ - b‖ ^ 2 := by rw [sq_norm_sub_eq_sph]
   have hDpos : 0 < ‖1 + conj b * ζ‖ := norm_pos_iff.2 h1
@@ -108,7 +98,7 @@ theorem one_sub_conj_mul_sphMoeb_ne {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
 theorem hasDerivAt_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     HasDerivAt (sphCirc a z)
       ((1 + conj a * a) / (1 - conj a * sphMoeb a z) ^ 2 * (sphMoeb a z * I)) 0 := by
-  have hr := hasDerivAt_rot_sph (sphMoeb a z)
+  have hr := DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph (sphMoeb a z)
   have hm : HasDerivAt (sphMoebInv a) ((1 + conj a * a) / (1 - conj a * sphMoeb a z) ^ 2)
       (sphMoeb a z * exp (((0 : ℝ) : ℂ) * I)) := by
     simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
@@ -138,7 +128,7 @@ theorem eventually_sphMoeb_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
 theorem eventually_norm_sphMoeb_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     ∀ᶠ t in 𝓝 (0 : ℝ), ‖sphMoeb a (sphCirc a z t)‖ = ‖sphMoeb a z‖ := by
   filter_upwards [eventually_sphMoeb_sphCirc h] with t ht
-  rw [ht, norm_mul_exp_I_sph]
+  rw [ht, DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
 
 theorem eventually_ne_sphCirc {a z b : ℂ} (h : 1 + conj a * z ≠ 0) (hb : 1 + conj b * z ≠ 0) :
     ∀ᶠ t in 𝓝 (0 : ℝ), 1 + conj b * sphCirc a z t ≠ 0 := by

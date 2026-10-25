@@ -3,6 +3,8 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import DifferentialGeometry.Geometry.Measure.Area.Riemannian
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 noncomputable section
 
@@ -14,30 +16,19 @@ namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Geometry.Curvature
 
-private theorem real_inner_complex (v w : ℂ) :
-    inner ℝ v w = v.re * w.re + v.im * w.im := by
-  simp [Complex.inner, Complex.mul_re, mul_comm]
-
-private theorem covector_complex (L : ℂ →L[ℝ] ℝ) (v : ℂ) :
-    L v = v.re * L 1 + v.im * L Complex.I := by
-  have hv : v = v.re • (1 : ℂ) + v.im • Complex.I := by
-    simp [Complex.real_smul]
-  conv_lhs => rw [hv]
-  simp only [map_add, map_smul, smul_eq_mul]
-
 private theorem correction_one_re (f : ℂ → ℝ) (z w : ℂ) :
     (conformalEuclideanCorrection f z 1 w).re =
       fderiv ℝ f z 1 * w.re + fderiv ℝ f z Complex.I * w.im := by
   simp only [conformalEuclideanCorrection, Complex.add_re, Complex.sub_re,
-    Complex.smul_re, smul_eq_mul, real_inner_complex, Complex.one_re,
-    Complex.one_im, DifferentialGeometry.Analysis.gradient_complex_re, covector_complex (fderiv ℝ f z) w]
+    Complex.smul_re, smul_eq_mul, inner_complex, Complex.one_re,
+    Complex.one_im, DifferentialGeometry.Analysis.gradient_complex_re, Analysis.Sobolev.Euclidean.clm_complex_apply (fderiv ℝ f z) w]
   ring
 
 private theorem correction_I_re (f : ℂ → ℝ) (z w : ℂ) :
     (conformalEuclideanCorrection f z Complex.I w).re =
       fderiv ℝ f z Complex.I * w.re - fderiv ℝ f z 1 * w.im := by
   simp only [conformalEuclideanCorrection, Complex.add_re, Complex.sub_re,
-    Complex.smul_re, smul_eq_mul, real_inner_complex, Complex.I_re,
+    Complex.smul_re, smul_eq_mul, inner_complex, Complex.I_re,
     Complex.I_im, DifferentialGeometry.Analysis.gradient_complex_re]
   ring
 
@@ -135,8 +126,8 @@ theorem planeGaussianCurvature_conformal {f : ℂ → ℝ} (hf : ContDiff ℝ �
     planeGaussianCurvature (conformalEuclideanMetric f hf) z =
       -Real.exp (-2 * f z) * Laplacian.laplacian f z := by
   erw [planeGaussianCurvature, eq_inner_riem, conformalEuclideanMetric_inner,
-    real_inner_complex, riemann_conformalPlane_re hf]
-  simp only [conformalEuclideanMetric_inner, real_inner_complex, Complex.one_re,
+    inner_complex, riemann_conformalPlane_re hf]
+  simp only [conformalEuclideanMetric_inner, inner_complex, Complex.one_re,
     Complex.one_im, Complex.I_re, Complex.I_im, mul_one, mul_zero, zero_mul,
     one_mul, add_zero, zero_add, zero_pow (by decide : 2 ≠ 0), sub_zero]
   rw [show -2 * f z = -(2 * f z) by ring, Real.exp_neg]

@@ -689,8 +689,5 @@ theorem exists_enhancedSurgeryProfile_of_fiveResidualEstimates_withCoarseCeiling
             hTRs hfine he1 he2 Cdist εR T hbud hS F q hFT hq
               (hacc.trans (min_le_min (min_le_left _ _) le_rfl))))))
 
-theorem a12_v11m_hpc_hcol_apply_V11_CHN_HPC (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (exists_enhancedSurgeryProfile_of_fiveResidualEstimates_withCoarseCeiling P g) :=
-  exists_enhancedSurgeryProfile_of_fiveResidualEstimates_withCoarseCeiling P g
 end ObservedHistory
 end DifferentialGeometry.RicciFlow.Surgery.Topology

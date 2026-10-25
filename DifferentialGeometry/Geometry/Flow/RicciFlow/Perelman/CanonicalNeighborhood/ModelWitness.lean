@@ -255,14 +255,6 @@ theorem modelOrder_anti {delta eps : Real} (hd : 0 < delta) (hde : delta ≤ eps
     exact div_le_div_of_nonneg_left zero_le_one hd hde
   exact Nat.add_le_add_right (Nat.ceil_le_ceil hinv) 1
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
-  [SigmaCompactSpace M] in
-theorem inner_self_nonneg (g : SmoothRiemannianMetric I M) (y : M) (v : TangentSpace I y) :
-    0 ≤ g.inner y v v := by
-  rcases eq_or_ne v 0 with rfl | hv
-  · simp
-  · exact (g.pos y v hv).le
-
 def rescaledMetric (S : SolutionOn (I := I) (M := M) D) (t Q : Real) (hQ : 0 < Q) :
     Real → SmoothRiemannianMetric I M :=
   fun s => scaleMetric (I := I) Q hQ (S.base.metric (parabolicTime t Q s))
@@ -336,7 +328,7 @@ def ModelComparison.mono {delta eps : Real} (hd : 0 < delta) (hde : delta ≤ ep
     have hball : y ∈ riemannianClosedBallOf (I := I) (h 0) p (modelRadius delta) :=
       riemannianClosedBallOf_mono (I := I) (h 0) p (modelRadius_anti hd hde) hy
     obtain ⟨hlow, hhigh⟩ := C.metric_equivalence s hwin y hball v
-    have hnn : 0 ≤ (h s).inner y v v := inner_self_nonneg (I := I) (h s) y v
+    have hnn : 0 ≤ (h s).inner y v v := HasCurvDerivBound.inner_self_nonneg (I := I) (h s) y v
     have hgap : 0 ≤ (eps - delta) * (h s).inner y v v :=
       mul_nonneg (sub_nonneg.2 hde) hnn
     constructor
@@ -356,7 +348,7 @@ def ModelComparison.mono {delta eps : Real} (hd : 0 < delta) (hde : delta ≤ ep
     exact le_trans (C.cm_close a b horder s hwin y hball) hde
   source_capture :=
     Set.Subset.trans
-      (riemannianBallOf_mono (I := I) (ghat 0) x
+      (DifferentialGeometry.riemannianBallOf_mono (I := I) (ghat 0) x
         (by have := modelRadius_anti hd hde; linarith))
       C.source_capture
 

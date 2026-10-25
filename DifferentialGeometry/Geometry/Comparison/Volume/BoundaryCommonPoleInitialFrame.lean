@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPoleContinuity
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseRadialFrame
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -24,12 +25,10 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem commonPoleInitial_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem exists_boundary_common_pole_initial_frame (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      commonPoleInitial_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -97,7 +96,7 @@ theorem exists_boundary_common_pole_initial_frame (g : SmoothRiemannianMetric I 
                       (fun r => (⟨boundaryPhasePoint k σ u r, boundaryPhaseJacobiLinear k σ u r w⟩ :
                         TangentBundle 𝓘(ℝ, E) U)) t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    commonPoleInitial_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

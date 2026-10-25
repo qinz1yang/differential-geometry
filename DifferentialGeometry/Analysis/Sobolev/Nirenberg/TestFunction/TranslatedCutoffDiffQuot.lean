@@ -217,10 +217,6 @@ theorem eLpNorm_translatedCutoffSqDiffQuot_le
   rwa [heq] at hb
 
 omit [NeZero d] in
-private lemma volume_compact_lt_top {K : Set EuclN} (hK : IsCompact K) :
-    (volume : Measure EuclN) K < ∞ := hK.measure_lt_top
-
-omit [NeZero d] in
 theorem eLpNorm_translatedCutoffSqDiffQuot_restrict_le
     (k : Fin d) (h : ℝ) {η u : EuclN → ℝ}
     {M_η : ℝ} (hM_η : ∀ x, |η x| ≤ M_η)

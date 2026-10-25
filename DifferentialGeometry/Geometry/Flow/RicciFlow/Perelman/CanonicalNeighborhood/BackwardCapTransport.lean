@@ -260,7 +260,7 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_backward_comparisons
     change Phi.map i '' K.domain.carrier ⊆ riemannianBallOf (g i 0)
       ((Phi.partialDiffeomorph i) P.basepoint) ((1 + eta) * c) at hout
     rw [hbase] at hout
-    exact hout.trans (riemannianBallOf_mono _ _ (by simpa only [div_inv_eq_mul] using htrans.le))
+    exact hout.trans (DifferentialGeometry.riemannianBallOf_mono _ _ (by simpa only [div_inv_eq_mul] using htrans.le))
   have hscale (z : ℝ) : riemannianBallOf (g i 0) (q (rho i)) z =
       riemannianBallOf (F.S.base.metric (-tau (rho i))) (q (rho i))
         (Real.sqrt (tau (rho i) + b) * z) := by
@@ -364,7 +364,7 @@ theorem CanonicalWitness.eventually_image_scalar_bounds_of_backward_comparisons
   have hrm : normSq0S (Sm.base.metric 0) y 4 (metricRm04At (Sm.base.metric 0) y) ≤ C2 ^ 2 := by
     have hh := K.rm_bound y hy
     rw [hscalar, mul_one] at hh
-    exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
+    exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
   have hric := ricciSq_le_rm04 (Sm.base.metric 0) (Sm.base.metric 0) y
   change normSq0S (Sm.base.metric 0) y 2 (metricRicciAt (Sm.base.metric 0) y) ≤
     (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *

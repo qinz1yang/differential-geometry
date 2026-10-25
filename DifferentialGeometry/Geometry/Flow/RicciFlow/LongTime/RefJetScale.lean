@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
 import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShorterMetricTimeBounds
 
 set_option autoImplicit false
 
@@ -47,7 +48,7 @@ theorem qSeq_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M)
     {τ : ℝ} (hτ : t * τ ∈ D.regular) (x : M) (v : Fin (q + 2) → TangentSpace I x) :
     HasDerivAt (fun τ' => metricCovDeriv (I := I) (qSeq S t ht i τ') h q x v)
       (((-2 : ℝ) • nablaRicReal (I := I) (qSeq S t ht) h q i τ x) v) τ := by
-  have hF := metricCovDeriv_hasDerivAt S hS h q hτ x v
+  have hF := reference_metric_interior_evolution S hS h q hτ x v
   have hc : HasDerivAt (fun τ' : ℝ => t * τ') t τ := by
     simpa using (hasDerivAt_id τ).const_mul t
   have hcomp := (hF.comp τ hc).const_mul t⁻¹

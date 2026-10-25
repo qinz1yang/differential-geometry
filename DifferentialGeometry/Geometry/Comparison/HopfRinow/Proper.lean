@@ -85,7 +85,7 @@ theorem closedEBall_isCompact
     change riemannianEDist I O x ≤ ENNReal.ofReal R at hx
     exact hx
   obtain ⟨v, hv_exp, hv_len⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+    minExp_of_ne_top
       (I := I) g hEnorm O x hfin
   refine ⟨v, ?_, hv_exp⟩
   rw [Metric.mem_closedBall, dist_zero_right]

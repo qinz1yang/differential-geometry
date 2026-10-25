@@ -40,354 +40,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma weight_natCast (g₀ : SmoothRiemannianMetric I M)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g₀ 0 2) (n : ℕ) :
-    tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) =
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ n := by
-  unfold tensorSobolevWeight
-  rw [Real.rpow_natCast]
-
-private lemma smoothCcToTensorHs_rawConnLap_coeff (g₀ : SmoothRiemannianMetric I M)
-    (σ : ℝ) (T₀ : SmoothCcTensor g₀ 0 2)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g₀ 0 2) :
-    (smoothCcToTensorHs (I := I) (M := M) g₀ σ
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)).coeff i =
-      -(TensorEigenIdx.lambda (I := I) (M := M) i) *
-        (smoothCcToTensorHs (I := I) (M := M) g₀ σ T₀).coeff i := by
-  classical
-  have hdiag := tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter (I := I) (M := M) g₀
-    (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2) T₀ i 1
-  have hiter1 : oneMinusConnLapSmoothIter (I := I) g₀ 0 2 1 T₀ =
-      oneMinusConnLapSmooth (I := I) g₀ 0 2 T₀ := by
-    rw [show (1 : ℕ) = 0 + 1 from rfl, oneMinusConnLapSmoothIter_succ,
-      oneMinusConnLapSmoothIter_zero]
-  have hsub : SmoothCcTensor.toL2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 T₀) =
-      SmoothCcTensor.toL2 T₀ -
-        SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀) := by
-    unfold oneMinusConnLapSmooth
-    exact map_sub _ _ _
-  rw [hiter1, hsub] at hdiag
-  rw [tensorL2Coeff_eq_inner, inner_sub_right, ← tensorL2Coeff_eq_inner,
-    ← tensorL2Coeff_eq_inner] at hdiag
-  rw [smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
-  rw [pow_one] at hdiag
-  linear_combination -hdiag
-
-private lemma hs_zero_norm_eq (g₀ : SmoothRiemannianMetric I M)
-    (X : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ 0 X‖ =
-      ‖SmoothCcTensor.toL2 X‖ := by
-  classical
-  have hnn_lhs : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ 0 X‖ := norm_nonneg _
-  have hnn_rhs : 0 ≤ ‖SmoothCcTensor.toL2 X‖ := norm_nonneg _
-  have hsq : ‖smoothCcToTensorHs (I := I) (M := M) g₀ 0 X‖ ^ 2 =
-      ‖SmoothCcTensor.toL2 X‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum]
-    rw [show (fun i => tensorSobolevWeight (I := I) (M := M) i (0 : ℝ) *
-          ((smoothCcToTensorHs (I := I) (M := M) g₀ 0 X).coeff i) ^ 2) =
-        fun i => (tensorL2Coeff (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-          (SmoothCcTensor.toL2 X) i) ^ 2 by
-      funext i
-      rw [tensorSobolevWeight_zero, one_mul, smoothCcToTensorHs_coeff]]
-    exact tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-      (SmoothCcTensor.toL2 X)
-  nlinarith only [hsq, hnn_lhs, hnn_rhs, sq_nonneg
-    (‖smoothCcToTensorHs (I := I) (M := M) g₀ 0 X‖ - ‖SmoothCcTensor.toL2 X‖)]
-
-private lemma hs_norm_order_congr (g₀ : SmoothRiemannianMetric I M)
-    {σ σ' : ℝ} (h : σ = σ') (T : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ T‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ' T‖ := by
-  subst h; rfl
-
-private lemma hs_norm_mono (g₀ : SmoothRiemannianMetric I M)
-    {σ τ : ℝ} (hστ : σ ≤ τ) (w : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ w‖ ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ τ w‖ := by
-  have hbσ : smoothCcToTensorHs (I := I) (M := M) g₀ σ w =
-      ccSpectralEmbed (I := I) (M := M) g₀ σ w := TensorHs.ext (funext fun i => rfl)
-  have hbτ : smoothCcToTensorHs (I := I) (M := M) g₀ τ w =
-      ccSpectralEmbed (I := I) (M := M) g₀ τ w := TensorHs.ext (funext fun i => rfl)
-  rw [hbσ, hbτ]
-  exact ccSpectralEmbed_norm_mono (I := I) (M := M) g₀ hστ w
-
-private lemma hs_connLap_shift_le (g₀ : SmoothRiemannianMetric I M)
-    (k : ℕ) (u : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u‖ ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-          (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)‖ +
-        Real.sqrt 2 * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u‖ := by
-  classical
-  have hsumA : Summable (fun i => tensorSobolevWeight (I := I) (M := M) i ((k + 2 : ℕ) : ℝ) *
-      ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u).coeff i) ^ 2) :=
-    (smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u).weighted_summable
-  have hsumB : Summable (fun i => tensorSobolevWeight (I := I) (M := M) i ((k : ℕ) : ℝ) *
-      ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)).coeff i) ^ 2) :=
-    (smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-      (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)).weighted_summable
-  have hsumC : Summable (fun i => tensorSobolevWeight (I := I) (M := M) i ((k + 1 : ℕ) : ℝ) *
-      ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u).coeff i) ^ 2) :=
-    (smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u).weighted_summable
-  have hsq : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u‖ ^ 2 ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-          (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)‖ ^ 2 +
-        2 * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum, TensorHs.norm_sq_eq_tsum, TensorHs.norm_sq_eq_tsum]
-    have hterm : ∀ i, tensorSobolevWeight (I := I) (M := M) i ((k + 2 : ℕ) : ℝ) *
-        ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u).coeff i) ^ 2 ≤
-        tensorSobolevWeight (I := I) (M := M) i ((k : ℕ) : ℝ) *
-            ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-              (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)).coeff i) ^ 2 +
-          2 * (tensorSobolevWeight (I := I) (M := M) i ((k + 1 : ℕ) : ℝ) *
-            ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u).coeff i) ^ 2) := by
-      intro i
-      have hlam_nn : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
-        tensor_lambda_nonneg (I := I) (M := M) i
-      rw [smoothCcToTensorHs_rawConnLap_coeff (I := I) (M := M) g₀ ((k : ℕ) : ℝ) u i,
-        weight_natCast (I := I) (M := M) g₀ i (k + 2),
-        weight_natCast (I := I) (M := M) g₀ i k,
-        weight_natCast (I := I) (M := M) g₀ i (k + 1)]
-      set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-      set ci := (smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u).coeff i with hci_def
-      have hc2 : (smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u).coeff i = ci := rfl
-      have hc0 : (smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) u).coeff i = ci := rfl
-      rw [hc2, hc0]
-      have hbase_nn : (0 : ℝ) ≤ (1 + lam) ^ k := by positivity
-      have e2 : (1 + lam) ^ (k + 2) = (1 + lam) ^ k * (1 + lam) ^ 2 := by rw [pow_add]
-      have e1 : (1 + lam) ^ (k + 1) = (1 + lam) ^ k * (1 + lam) := by rw [pow_succ]
-      rw [e2, e1]
-      nlinarith only [hbase_nn, sq_nonneg ci, hlam_nn,
-        mul_nonneg hbase_nn (sq_nonneg ci),
-        mul_nonneg (mul_nonneg hbase_nn (sq_nonneg ci)) hlam_nn]
-    calc (∑' i, tensorSobolevWeight (I := I) (M := M) i ((k + 2 : ℕ) : ℝ) *
-          ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u).coeff i) ^ 2)
-        ≤ ∑' i, (tensorSobolevWeight (I := I) (M := M) i ((k : ℕ) : ℝ) *
-              ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-                (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)).coeff i) ^ 2 +
-            2 * (tensorSobolevWeight (I := I) (M := M) i ((k + 1 : ℕ) : ℝ) *
-              ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u).coeff i) ^ 2)) :=
-          Summable.tsum_le_tsum hterm hsumA (hsumB.add (hsumC.mul_left 2))
-      _ = (∑' i, tensorSobolevWeight (I := I) (M := M) i ((k : ℕ) : ℝ) *
-              ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-                (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)).coeff i) ^ 2) +
-            2 * ∑' i, tensorSobolevWeight (I := I) (M := M) i ((k + 1 : ℕ) : ℝ) *
-              ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u).coeff i) ^ 2 := by
-          rw [Summable.tsum_add hsumB (hsumC.mul_left 2), tsum_mul_left]
-  have hb_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-      (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)‖ := norm_nonneg _
-  have hc_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u‖ := norm_nonneg _
-  have hs2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  have hsqrt2_nn : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg _
-  refine le_of_sq_le_sq ?_ (by positivity)
-  nlinarith only [hsq, hs2, mul_nonneg (mul_nonneg hsqrt2_nn hb_nn) hc_nn]
-
-private lemma hs_rawConnLap_order_le (g₀ : SmoothRiemannianMetric I M)
-    (k : ℕ) (u : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)‖ ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u‖ := by
-  classical
-  have hnn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u‖ := norm_nonneg _
-  have hsq : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)‖ ^ 2 ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum, TensorHs.norm_sq_eq_tsum]
-    refine Summable.tsum_le_tsum (fun i => ?_)
-      ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 u)).weighted_summable)
-      ((smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u).weighted_summable)
-    have hlam_nn : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
-      tensor_lambda_nonneg (I := I) (M := M) i
-    rw [smoothCcToTensorHs_rawConnLap_coeff (I := I) (M := M) g₀ ((k : ℕ) : ℝ) u i,
-      weight_natCast (I := I) (M := M) g₀ i k, weight_natCast (I := I) (M := M) g₀ i (k + 2)]
-    set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-    set ci := (smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u).coeff i with hci_def
-    have hc : (smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) u).coeff i = ci := rfl
-    rw [hc]
-    have hbase_nn : (0 : ℝ) ≤ (1 + lam) ^ k := by positivity
-    have e2 : (1 + lam) ^ (k + 2) = (1 + lam) ^ k * (1 + lam) ^ 2 := by rw [pow_add]
-    rw [e2]
-    nlinarith only [hbase_nn, sq_nonneg ci, hlam_nn, mul_nonneg hbase_nn (sq_nonneg ci)]
-  exact le_of_sq_le_sq hsq hnn
-
-private lemma iteratedCovGrad_le_connLap_add (g₀ : SmoothRiemannianMetric I M) (k : ℕ) :
-    ∃ Cj : ℝ, 0 ≤ Cj ∧ ∀ (S : SmoothCcTensor g₀ 0 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 (k + 2) S‖ ≤
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)‖ +
-          Cj * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) S‖ := by
-  classical
-  obtain ⟨Cgap, hCgap_nn, hgap⟩ :=
-    exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower (I := I) (M := M) g₀
-      (k + 1)
-  refine ⟨Real.sqrt 2 + Real.sqrt Cgap, by positivity, fun S => ?_⟩
-  have hgapS := hgap S
-  have hJeq : SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 2 (k + 1 + 1) S) =
-      SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 2 (k + 2) S) := rfl
-  rw [hJeq, SmoothCcTensor.norm_toL2] at hgapS
-  have hcast_succ : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((k + 1 : ℕ) : ℝ) + 1) S‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) S‖ :=
-    hs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
-  have hb_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) S‖ := norm_nonneg _
-  have hc_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) S‖ := norm_nonneg _
-  have hjet_two : ‖iteratedCovGrad (I := I) g₀ 0 2 (k + 2) S‖ ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) S‖ +
-        Real.sqrt Cgap * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) S‖ := by
-    have hsqrt_nn : 0 ≤ Real.sqrt Cgap := Real.sqrt_nonneg _
-    have hsC : Real.sqrt Cgap ^ 2 = Cgap := Real.sq_sqrt hCgap_nn
-    rw [← hcast_succ]
-    refine le_of_sq_le_sq ?_ (by positivity)
-    nlinarith only [hgapS, hsC, mul_nonneg (mul_nonneg hsqrt_nn
-      (norm_nonneg (smoothCcToTensorHs (I := I) (M := M) g₀ (((k + 1 : ℕ) : ℝ) + 1) S)))
-      hc_nn, hcast_succ, hb_nn, hc_nn]
-  have hshift := hs_connLap_shift_le (I := I) (M := M) g₀ k S
-  calc ‖iteratedCovGrad (I := I) g₀ 0 2 (k + 2) S‖
-      ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) S‖ +
-          Real.sqrt Cgap * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) S‖ :=
-        hjet_two
-    _ ≤ (‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)‖ +
-          Real.sqrt 2 * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) S‖) +
-          Real.sqrt Cgap * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) S‖ := by
-        linarith [hshift]
-    _ = ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)‖ +
-          (Real.sqrt 2 + Real.sqrt Cgap) *
-            ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) S‖ := by ring
-
-private lemma hs_norm_family_shift (g₀ : SmoothRiemannianMetric I M)
-    (T₀ : SmoothCcTensor g₀ 0 2) :
-    ∀ (p σ : ℕ),
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((σ : ℕ) : ℝ)
-          (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p T₀)‖ =
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((σ + 2 * p : ℕ) : ℝ) T₀‖ := by
-  intro p
-  induction p with
-  | zero => intro σ; simp only [oneMinusConnLapSmoothIter_zero, Nat.mul_zero, Nat.add_zero]
-  | succ p ih =>
-    intro σ
-    rw [oneMinusConnLapSmoothIter_succ]
-    calc
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (σ : ℝ)
-          (oneMinusConnLapSmooth (I := I) g₀ 0 2
-            (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p T₀))‖ =
-          ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((σ + 2 : ℕ) : ℝ)
-            (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p T₀)‖ :=
-        by
-          exact (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-            (E := E) (H := H) (I := I) (M := M) g₀ σ
-            (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p T₀)).symm
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g₀
-          (((σ + 2) + 2 * p : ℕ) : ℝ) T₀‖ := ih (σ + 2)
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g₀
-          ((σ + 2 * (p + 1) : ℕ) : ℝ) T₀‖ :=
-        hs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
-
-private lemma hs_logConvex (g₀ : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g₀ 0 2) (k : ℕ) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) T₀‖ ^ 2 ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) T₀‖ *
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖ := by
-  have hv := DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorHsInclusion_norm_sq_le
-    (I := I) (M := M) (g := g₀) (r := 0) (s := 2) (a := (k : ℝ))
-    (smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℝ) + 2) T₀)
-  rw [tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀
-        (show (k : ℝ) + 1 ≤ (k : ℝ) + 2 by linarith) T₀,
-      tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀
-        (show (k : ℝ) ≤ (k : ℝ) + 2 by linarith) T₀] at hv
-  rw [hs_norm_order_congr (I := I) (M := M) g₀
-        (show ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 by push_cast; ring) T₀,
-      hs_norm_order_congr (I := I) (M := M) g₀
-        (show ((k + 2 : ℕ) : ℝ) = (k : ℝ) + 2 by push_cast; ring) T₀]
-  exact hv
-
-private lemma hs_extreme_interp {f : ℕ → ℝ} (hf_nn : ∀ k, 0 ≤ f k)
-    (hlc : ∀ k, f (k + 1) ^ 2 ≤ f (k + 2) * f k)
-    (hmono : ∀ {k k' : ℕ}, k ≤ k' → f k ≤ f k')
-    {B : ℝ} {m₀ : ℕ} (hB : ∀ k, k ≤ m₀ → f k ≤ B)
-    {α β γ : ℕ} (hαγ : α ≤ γ) (hβγ : β ≤ γ) (hsum : α + β ≤ m₀ + γ) :
-    f α * f β ≤ B * f γ := by
-  have hkey : ∀ σ₁ σ₂ : ℕ, σ₁ ≤ σ₂ → σ₁ ≤ γ → σ₂ ≤ γ → σ₁ + σ₂ ≤ m₀ + γ →
-      f σ₁ * f σ₂ ≤ B * f γ := by
-    intro σ₁ σ₂ hle h1γ h2γ hs
-    by_cases hge : γ ≤ σ₁ + σ₂
-    · have hex := DifferentialGeometry.Analysis.Convex.logConvex_extreme_pair
-        hf_nn hlc (σ₁ := σ₁) (σ₂ := σ₂) (τ₁ := σ₁ + σ₂ - γ) (τ₂ := γ)
-        (by omega) hle (by omega)
-      have hlowB : f (σ₁ + σ₂ - γ) ≤ B := hB _ (by omega)
-      exact le_trans hex (mul_le_mul_of_nonneg_right hlowB (hf_nn γ))
-    · have hex := DifferentialGeometry.Analysis.Convex.logConvex_extreme_pair
-        hf_nn hlc (σ₁ := σ₁) (σ₂ := σ₂) (τ₁ := 0) (τ₂ := σ₁ + σ₂)
-        (Nat.zero_le _) hle (by omega)
-      have hf0B : f 0 ≤ B := hB 0 (Nat.zero_le _)
-      have hαβγ : f (σ₁ + σ₂) ≤ f γ := hmono (by omega)
-      exact le_trans hex (mul_le_mul hf0B hαβγ (hf_nn _) (le_trans (hf_nn 0) hf0B))
-  rcases le_total α β with hab | hab
-  · exact hkey α β hab hαγ hβγ hsum
-  · rw [mul_comm]; exact hkey β α hab hβγ hαγ (by omega)
-
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma iteratedCovGrad_norm_comp (g₀ : SmoothRiemannianMetric I M) (r s l m : ℕ)
-    (Ψ : SmoothCcTensor g₀ r s) :
-    ‖iteratedCovGrad (I := I) g₀ r (s + l) m (iteratedCovGrad (I := I) g₀ r s l Ψ)‖ =
-      ‖iteratedCovGrad (I := I) g₀ r s (l + m) Ψ‖ := by
-  have hnn1 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ r (s + l) m
-      (iteratedCovGrad (I := I) g₀ r s l Ψ)‖ := norm_nonneg _
-  have hnn2 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ r s (l + m) Ψ‖ := norm_nonneg _
-  have hsq : ‖iteratedCovGrad (I := I) g₀ r (s + l) m
-        (iteratedCovGrad (I := I) g₀ r s l Ψ)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g₀ r s (l + m) Ψ‖ ^ 2 := by
-    simp only [SmoothCcTensor.norm_def]
-    rw [tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ r
-      ((s + l) + m),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ r
-        (s + (l + m))]
-    refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ r s l m Ψ x
-  nlinarith only [hsq, hnn1, hnn2,
-    sq_nonneg (‖iteratedCovGrad (I := I) g₀ r (s + l) m (iteratedCovGrad (I := I) g₀ r s l Ψ)‖ -
-      ‖iteratedCovGrad (I := I) g₀ r s (l + m) Ψ‖)]
-
-private lemma iteratedCovGrad_slotExtend_norm_le (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
-    (Φ : SmoothCcTensor g₀ r s) :
-    ‖iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i
-        (slotExtend (I := I) (M := M) g₀ r s Φ)‖ ≤
-      Real.sqrt (Module.finrank ℝ E) * ‖iteratedCovGrad (I := I) g₀ r s i Φ‖ := by
-  classical
-  set F : M → ℝ := fun x => (Module.finrank ℝ E : ℝ) *
-    riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-      ((iteratedCovGrad (I := I) g₀ r s i Φ).toSection x) with hF
-  have hFint : MeasureTheory.Integrable F
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-    rw [hF]
-    exact (integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ r (s + i)
-      (iteratedCovGrad (I := I) g₀ r s i Φ)).const_mul _
-  have hpt : ∀ x, riemannianFiberNormSq (I := I) (M := M) g₀ (r + 1) ((s + 1) + i) x
-      ((iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i
-        (slotExtend (I := I) (M := M) g₀ r s Φ)).toSection x) ≤ F x :=
-    fun x => riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ r s Φ i x
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ (r + 1)
-    ((s + 1) + i) (iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i
-      (slotExtend (I := I) (M := M) g₀ r s Φ)) F hFint hpt
-  have hint_eq : ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-        ((iteratedCovGrad (I := I) g₀ r s i Φ).toSection x)
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) =
-      ‖iteratedCovGrad (I := I) g₀ r s i Φ‖ ^ 2 := by
-    rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ r (s + i)]
-  rw [hF, MeasureTheory.integral_const_mul, hint_eq] at hsq
-  refine le_of_sq_le_sq ?_ (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
-  rw [mul_pow, Real.sq_sqrt (by positivity : (0:ℝ) ≤ (Module.finrank ℝ E : ℝ))]
-  exact hsq
-
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -402,7 +54,7 @@ private lemma coeffContraction_secondCovGrad_sub (g₀ : SmoothRiemannianMetric 
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private lemma rawConnLap_oneMinusConnLap_comm (g₀ : SmoothRiemannianMetric I M)
+lemma rawConnLap_oneMinusConnLap_comm (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) :
     rawTensorConnLapSmooth (I := I) g₀ 0 2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 S) =
       oneMinusConnLapSmooth (I := I) g₀ 0 2 (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) := by
@@ -523,10 +175,10 @@ private lemma master_operatorFieldApplication_jet_le_sharp
   have hlc : ∀ k, f (k + 1) ^ 2 ≤ f (k + 2) * f k := fun k => hs_logConvex (I := I) (M := M) g₀ T₀ k
   have hmono : ∀ {k k' : ℕ}, k ≤ k' → f k ≤ f k' := by
     intro k k' hk
-    exact hs_norm_mono (I := I) (M := M) g₀ (by exact_mod_cast hk) T₀
+    exact smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀ (by exact_mod_cast hk) T₀
   have hballf : ∀ k, k ≤ a + 2 → f k ≤ R₀ := by
     intro k hk
-    refine le_trans (hs_norm_mono (I := I) (M := M) g₀
+    refine le_trans (smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀
       (show ((k : ℕ) : ℝ) ≤ (a : ℝ) + 2 by exact_mod_cast hk) T₀) hball
   have hfam : ∀ σ : ℕ, ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((σ : ℕ) : ℝ)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p T₀)‖ = f (σ + 2 * p) :=
@@ -856,7 +508,7 @@ private lemma coeffContraction_Hs_bound_sharp
           have hqj : q ≤ j := Nat.lt_succ_iff.mp (Finset.mem_range.mp hq)
           refine le_trans (hjet q) (mul_le_mul_of_nonneg_left ?_
             (mul_nonneg (hCm_nn q) (by linarith)))
-          exact hs_norm_mono (I := I) (M := M) g₀
+          exact smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀
             (by exact_mod_cast (by omega : q + 3 ≤ j + 3)) _
       _ = (C1 * ∑ q ∈ Finset.range (j + 1), Cm q) * (1 + R₀) *
             ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ)
@@ -918,7 +570,7 @@ private lemma fixed_coeffContraction_Hs_of_jet_le
             rw [mul_assoc]
             refine mul_le_mul_of_nonneg_left ?_ (hKw_nn l)
             refine mul_le_mul_of_nonneg_left ?_ (by linarith)
-            exact hs_norm_mono (I := I) (M := M) g₀
+            exact smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀
               (by exact_mod_cast (by omega : l + 3 ≤ j + 3)) S
           _ = (∑ l ∈ Finset.range (q + 1), Kw l) * ((1 + R₀) * Q) := by
             rw [Finset.sum_mul]
@@ -1029,7 +681,7 @@ theorem exists_coeffContraction_covGrad_secondCovGrad_affine_l2_le
   set Bsq : ℝ := (CbrA * R₀) ^ 2 with hBsq_def
   have hBsq_nn : 0 ≤ Bsq := sq_nonneg _
   have hballA : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ ≤ R₀ := by
-    rw [hs_norm_order_congr (I := I) (M := M) g₀
+    rw [smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
       (show ((a + 2 : ℕ) : ℝ) = (a : ℝ) + 2 by push_cast; ring) T₀]
     exact hball
   have hjetball : ∀ m : ℕ, m ≤ a →
@@ -1106,13 +758,13 @@ theorem exists_coeffContraction_covGrad_secondCovGrad_affine_l2_le
       (iteratedCovGrad (I := I) g₀ 0 2 2 S) (Backgroundrad * (1 + R₀))
       (mul_nonneg hBackgroundrad_nn (by linarith)) hΦ
   have hjet := hCj0 S
-  have hdrop := hs_rawConnLap_order_le (I := I) (M := M) g₀ 0 S
+  have hdrop := smoothCcToTensorHs_rawConnLap_order_le (I := I) (M := M) g₀ 0 S
   have hdrop_congr : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 + 2 : ℕ) : ℝ) S‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) S‖ :=
-    hs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
+    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
   have hmono : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 + 1 : ℕ) : ℝ) S‖ ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) S‖ :=
-    hs_norm_mono (I := I) (M := M) g₀ (by push_cast; norm_num) S
+    smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀ (by push_cast; norm_num) S
   have hΔ0 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 : ℕ) : ℝ)
       (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)‖ ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) S‖ := by
@@ -1580,7 +1232,7 @@ theorem exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_l
           (iteratedCovGrad (I := I) g₀ 0 2 2 S))‖ =
         ‖operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2 C₂
           (iteratedCovGrad (I := I) g₀ 0 2 2 S)‖ := by
-      rw [show ((0 : ℕ) : ℝ) = (0 : ℝ) by norm_num, hs_zero_norm_eq,
+      rw [show ((0 : ℕ) : ℝ) = (0 : ℝ) by norm_num, smoothCcToTensorHs_zero_norm_eq,
         SmoothCcTensor.norm_toL2]
     have hjet := hCj0 S
     have hP0_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 : ℕ) : ℝ)
@@ -1635,11 +1287,11 @@ theorem exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_l
     norm_num at ha2
     dsimp only [W] at ha2
     have hA2jet := hCj0 S
-    have hdrop := hs_rawConnLap_order_le (I := I) (M := M) g₀ 0 S
+    have hdrop := smoothCcToTensorHs_rawConnLap_order_le (I := I) (M := M) g₀ 0 S
     have hdrop_congr : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 + 2 : ℕ) : ℝ) S‖ = Q :=
-      hs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
+      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
     have hmono01 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 + 1 : ℕ) : ℝ) S‖ ≤ Q :=
-      hs_norm_mono (I := I) (M := M) g₀ (by push_cast; norm_num) S
+      smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀ (by push_cast; norm_num) S
     have hΔ0_le : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 : ℕ) : ℝ)
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)‖ ≤ Q := by
       rw [← hdrop_congr]; exact hdrop
@@ -1673,7 +1325,7 @@ theorem exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_l
         (iteratedCovGrad (I := I) g₀ 0 2 2 S), hcov3]
     have hgrad := hCgrad hR₀ C₂ T₀ hball hjets S
     have hgrad_congr : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) S‖ = Q :=
-      hs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
+      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
     rw [hgrad_congr] at hgrad
     have hprinc := coeffContraction_slotExtend_l2_le_of_pointwise (I := I) (M := M) g₀ (2 + 2) 2 C₂
       hεC_nn hsup (iteratedCovGrad (I := I) g₀ 0 2 3 S)
@@ -1814,7 +1466,7 @@ theorem exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_l
       have hE := hCEcomm hR₀ i C₂ T₀ hball hjets S hSfam
       have hcast_goal : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i + 2 + 1 : ℕ) : ℝ) S‖ =
           ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i + 3 : ℕ) : ℝ) S‖ :=
-        hs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) _
+        smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) _
       rw [hcast_goal]
       have hQ3_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i + 3 : ℕ) : ℝ) S‖ :=
         norm_nonneg _

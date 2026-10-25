@@ -34,12 +34,4 @@ theorem prismQuotientGroupMap_action (n : ℕ) [NeZero n]
     (q : QuaternionGroup n) :
     (prismQuotientGroupMap n q).val = quaternionLeftHom (value n q) := rfl
 
-theorem prismQuotientGroupMap_axis_normalizer (n : ℕ) [NeZero n]
-    (q : QuaternionGroup n) :
-    star (value n q : Quaternion ℝ) * axisI *
-        (value n q : Quaternion ℝ) = axisI ∨
-      star (value n q : Quaternion ℝ) * axisI *
-        (value n q : Quaternion ℝ) = -axisI :=
-  value_normalizes_axisI n q
-
 end DifferentialGeometry.Geometry.QuaternionPrismQuotientAction

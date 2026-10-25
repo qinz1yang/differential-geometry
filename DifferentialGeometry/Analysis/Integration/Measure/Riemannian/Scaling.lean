@@ -26,7 +26,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private theorem sqrt_pow (c : Real) (hc : 0 ≤ c) (n : Nat) :
+theorem sqrt_pow (c : Real) (hc : 0 ≤ c) (n : Nat) :
     Real.sqrt (c ^ n) = Real.sqrt c ^ n := by
   induction n with
   | zero => simp

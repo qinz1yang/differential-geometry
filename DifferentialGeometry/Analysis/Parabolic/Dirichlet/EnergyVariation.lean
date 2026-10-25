@@ -73,7 +73,7 @@ private theorem deriv_gradient_inner_self
         (mvfderiv (I := I_half n) (fun _ : M => (0 : ℝ)) x v) t := by
     rw [mvfderiv_const, zero_apply]
     exact hasDerivAt_const t (mvfderiv (I := I_half n) u.toFun x v)
-  have hd := normGradSq_time (I := I_half n) G.metric
+  have hd := Geometry.hasDerivAt_normGradSq (I := I_half n) G.metric
     (fun _ x => u.toFun x) (fun _ => 0) Q hmetric hdf
   rw [hd.deriv, gradientFun_const, map_zero, zero_apply, mul_zero, add_zero]
   change 2 * (- (1 / 2 : ℝ) *
@@ -134,7 +134,7 @@ theorem abs_dirichletEnergyVariation_self_le
   · rw [Real.norm_eq_abs, integral_const_mul] at hb
     exact hb
   · filter_upwards [] with x
-    have hpos : 0 ≤ e x := metric_inner_self_nonneg (g t) x _
+    have hpos : 0 ≤ e x := DifferentialGeometry.metric_inner_self_nonneg (g t) x _
     rw [Real.norm_eq_abs]
     calc
       _ ≤ |deriv (fun s => (g s).inner x) t

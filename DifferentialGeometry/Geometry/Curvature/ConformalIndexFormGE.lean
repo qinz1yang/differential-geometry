@@ -151,18 +151,12 @@ theorem hasDerivAt_potZ {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : �
   have hR0 : ρ (c s) ≠ 0 := (hρpos _).ne'
   field_simp
 
-theorem laplacian_second (ρ : ℂ → ℝ) (z : ℂ) :
-    Laplacian.laplacian ρ z =
-      fderiv ℝ (fderiv ℝ ρ) z 1 1 + fderiv ℝ (fderiv ℝ ρ) z Complex.I Complex.I := by
-  rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane]
-  simp [iteratedFDeriv_two_apply]
-
 theorem laplacian_log_second {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : ∀ z, 0 < ρ z)
     (z : ℂ) :
     Laplacian.laplacian (fun p => Real.log (ρ p)) z =
       (fderiv ℝ (fderiv ℝ ρ) z 1 1 + fderiv ℝ (fderiv ℝ ρ) z Complex.I Complex.I) / ρ z -
         (fderiv ℝ ρ z 1 ^ 2 + fderiv ℝ ρ z Complex.I ^ 2) / ρ z ^ 2 := by
-  rw [laplacian_log hρ.contDiffAt (hρpos z).ne', laplacian_second]
+  rw [laplacian_log hρ.contDiffAt (hρpos z).ne', laplacian_complex_eq_fderiv]
 
 theorem index_integrand_eq {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : ∀ z, 0 < ρ z)
     {c : ℝ → ℂ} (hc : ContDiff ℝ 2 c) (hreg : ∀ s, deriv c s ≠ 0)

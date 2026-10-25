@@ -12,13 +12,6 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem le_sub_dist_of_lipschitz_level_curve {X : Type*} [PseudoMetricSpace X] {p : X}
-    {η : X → ℝ} {ε : ℝ≥0} (hlip : LipschitzWith ε (fun x => η x - dist p x)) {γ : ℝ → X}
-    {L s t : ℝ} (hγ : dist (γ s) (γ t) ≤ L * (t - s)) (hs : η (γ s) = s)
-    (ht : η (γ t) = t) :
-    (1 - ε * L) * (t - s) ≤ dist p (γ t) - dist p (γ s) :=
-  DifferentialGeometry.Geometry.le_sub_dist_of_lipschitz_level_curve hlip hγ hs ht
-
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 

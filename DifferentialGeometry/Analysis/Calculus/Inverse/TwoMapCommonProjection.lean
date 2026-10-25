@@ -1,5 +1,6 @@
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
 
 set_option autoImplicit false
 noncomputable section
@@ -11,31 +12,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-
-private theorem invertible_comp_of_range_le
-    (P : E →L[ℝ] V) (L₁ L₂ : V →L[ℝ] E)
-    (h₁ : (P.comp L₁).IsInvertible) (h₂ : Function.Injective L₂)
-    (hrange : LinearMap.range L₂.toLinearMap ≤ LinearMap.range L₁.toLinearMap) :
-    (P.comp L₂).IsInvertible := by
-  have hinj : Function.Injective (P.comp L₂) := by
-    intro u v huv
-    obtain ⟨u', hu'⟩ := hrange (LinearMap.mem_range_self L₂.toLinearMap u)
-    obtain ⟨v', hv'⟩ := hrange (LinearMap.mem_range_self L₂.toLinearMap v)
-    change L₁ u' = L₂ u at hu'
-    change L₁ v' = L₂ v at hv'
-    have heq : u' = v' := h₁.injective (by
-      change P (L₁ u') = P (L₁ v')
-      rw [hu', hv']
-      exact huv)
-    apply h₂
-    rw [← hu', ← hv', heq]
-  have hbij : Function.Bijective (P.comp L₂) :=
-    ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
-  let D : V ≃L[ℝ] V :=
-    (LinearEquiv.ofBijective (P.comp L₂).toLinearMap hbij).toContinuousLinearEquiv
-  refine ⟨D, ?_⟩
-  ext z
-  rfl
 
 theorem exists_two_map_common_projection_inverse_germs
     {X₁ X₂ : V → E} {s₁ s₂ : Set V}

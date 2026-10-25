@@ -181,15 +181,6 @@ private lemma diffQuot_dx_chi_uChart_vanishes
     rw [h1, h2, sub_zero, zero_div, mul_zero]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma eLpNorm_diffQuot_le_local
-    (k : Fin (Module.finrank ℝ E)) {h : ℝ} (hh : h ≠ 0) {F : EuclN → ℝ} :
-    eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
-      (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) ≤
-      (2 / ENNReal.ofReal |h|) * eLpNorm F 2 (volume : Measure EuclN) := by
-  exact DifferentialGeometry.Analysis.Sobolev.eLpNorm_diffQuot_le
-    (d := Module.finrank ℝ E) (p := 2) (by norm_num) k hh F
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma eLpNorm_mul_bounded
     (M : ℝ) (hM_nn : 0 ≤ M) {f g : EuclN → ℝ}
     (hf_bound : ∀ x, |f x| ≤ M)
@@ -643,7 +634,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
         (2 / ENNReal.ofReal |h|) *
           eLpNorm (fun y => uSeq n y - χ y * D.uChart y) 2
             (volume : Measure EuclN) :=
-      eLpNorm_diffQuot_le_local k hh
+      SubstitutionDischargeSmoothApprox.eLpNorm_diffQuot_le_local k hh
     exact h_step1.trans
       (mul_le_mul_of_nonneg_left h_step2
         (show (0 : ℝ≥0∞) ≤ ENNReal.ofReal (2 * M_η * M_dη) from zero_le))
@@ -687,7 +678,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
             (fderiv ℝ (uSeq n) y) (EuclideanSpace.single j 1) -
               ((fderiv ℝ χ y) (EuclideanSpace.single j 1) * D.uChart y +
                 χ y * D.weakPartial j y)) 2 (volume : Measure EuclN) :=
-      eLpNorm_diffQuot_le_local k hh
+      SubstitutionDischargeSmoothApprox.eLpNorm_diffQuot_le_local k hh
     exact h_step1.trans
       (mul_le_mul_of_nonneg_left h_step2
         (show (0 : ℝ≥0∞) ≤ ENNReal.ofReal (M_η^2) from zero_le))
@@ -700,7 +691,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
     intro n
     have h_neg_h_ne : -h ≠ 0 := neg_ne_zero.mpr hh
     have habs_neg_h : |(-h)| = |h| := by rw [abs_neg]
-    have := eLpNorm_diffQuot_le_local k h_neg_h_ne (F := F_n n - B)
+    have := SubstitutionDischargeSmoothApprox.eLpNorm_diffQuot_le_local k h_neg_h_ne (F := F_n n - B)
     rw [habs_neg_h] at this
     exact this
   have h_FB_bound : ∀ n,

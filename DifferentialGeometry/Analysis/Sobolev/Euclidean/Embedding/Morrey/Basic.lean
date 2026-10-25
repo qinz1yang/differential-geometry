@@ -19,7 +19,7 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private theorem exists_smooth_cutoff_ball
+theorem exists_smooth_cutoff_ball
     {x₀ : EuclideanSpace ℝ (Fin d)} {R : ℝ} (hR : 0 < R) :
     ∃ η : EuclideanSpace ℝ (Fin d) → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) η ∧
@@ -128,20 +128,6 @@ private lemma partial_deriv_norm_le_fderiv
   have h := (fderiv ℝ f x).le_opNorm (EuclideanSpace.single i (1 : ℝ))
   rw [euclideanBasis_norm_one, mul_one] at h
   rwa [Real.norm_eq_abs] at h
-
-omit [NeZero d] in
-private lemma euclidean_norm_le_sum_abs (v : EuclideanSpace ℝ (Fin d)) :
-    ‖v‖ ≤ ∑ i : Fin d, |v i| := by
-  exact euclidean_norm_le_sum_norms v
-
-omit [NeZero d] in
-private lemma norm_fderiv_eq_partial_norm
-    {f : EuclideanSpace ℝ (Fin d) → ℝ} (x : EuclideanSpace ℝ (Fin d)) :
-    ‖fderiv ℝ f x‖ =
-      ‖(WithLp.toLp 2
-        (fun i : Fin d => (fderiv ℝ f x) (EuclideanSpace.single i 1)) :
-          EuclideanSpace ℝ (Fin d))‖ :=
-  norm_fderiv_eq_norm_partials_local (ψ := f) x
 
 private theorem smooth_pointwise_holder_bound_components
     {p : ℝ} (hp : (d : ℝ) < p) {z : E} {r : ℝ} (hr : 0 < r)
@@ -1456,7 +1442,7 @@ theorem abs_setAverage_sub_setAverage_le_of_memW1p
     exact h_final
 
 omit [NeZero d] in
-private theorem exists_smooth_cutoff_inner
+theorem exists_smooth_cutoff_inner
     {x₀ : EuclideanSpace ℝ (Fin d)} {R : ℝ} (hR : 0 < R) :
     ∃ χ : EuclideanSpace ℝ (Fin d) → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) χ ∧

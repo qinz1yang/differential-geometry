@@ -377,7 +377,7 @@ private lemma eventually_memLp_of_forall_subseq_tendsto
   exact hbad (σ N) hu
 
 omit [NeZero d] in
-private lemma tendsto_toLp_iff_tendsto_eLpNorm_two
+lemma tendsto_toLp_iff_tendsto_eLpNorm_two
     {Ω : Set E}
     {u : ℕ → E → ℝ} {v : E → ℝ}
     (hu : ∀ n, MemLp (u n) 2 (volume.restrict Ω))
@@ -493,50 +493,6 @@ lemma exists_diagonal_extraction_lp
   have hF0 : Tendsto F atTop (𝓝 0) :=
     (ENNReal.tendsto_toReal_zero_iff hFfin).mp hrealF
   exact ⟨a, Lp.memLp a, (Filter.tendsto_congr' hF_eq).mp hF0⟩
-
-lemma eLpNorm_grad_eq_restrict
-    {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
-    {φ : E → ℝ} (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ)
-    (hφ_sub : tsupport φ ⊆ Ω)
-    {p : ℝ≥0∞} (i : Fin d) :
-    eLpNorm (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) p volume =
-      eLpNorm (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) p
-        (volume.restrict Ω) := by
-  have hgrad_eq_indicator :
-      (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) =
-        Ω.indicator (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) := by
-    funext x
-    by_cases hx : x ∈ Ω
-    · simp [hx]
-    · have hzero :=
-        DeGiorgi.fderiv_apply_zero_outside_of_tsupport_subset
-          (Ω := Ω) (hf := hφ_smooth) (hsub := hφ_sub) hx i
-      simp [hx, hzero]
-  conv_lhs => rw [hgrad_eq_indicator]
-  exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-    (μ := volume) (s := Ω) (p := p)
-    (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) hΩ_meas
-
-omit [NeZero d] in
-lemma eLpNorm_phi_sub_indicator_eq
-    {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
-    {φ u : E → ℝ}
-    (hφ_sub : tsupport φ ⊆ Ω)
-    {p : ℝ≥0∞} :
-    eLpNorm (fun x => φ x - Ω.indicator u x) p volume =
-      eLpNorm (fun x => φ x - u x) p (volume.restrict Ω) := by
-  have hEq :
-      (fun x => φ x - Ω.indicator u x) =
-        Ω.indicator (fun x => φ x - u x) := by
-    funext x
-    by_cases hx : x ∈ Ω
-    · simp [hx]
-    · have hφx : φ x = 0 :=
-        DeGiorgi.zero_outside_of_tsupport_subset (Ω := Ω) hφ_sub hx
-      simp [hx, hφx]
-  conv_lhs => rw [hEq]
-  exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-    (μ := volume) (s := Ω) (p := p) (f := fun x => φ x - u x) hΩ_meas
 
 theorem rellich_kondrachov_W01p_seq_smooth
     {Ω : Set E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)

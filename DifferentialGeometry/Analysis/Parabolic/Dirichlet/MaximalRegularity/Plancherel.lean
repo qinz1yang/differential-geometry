@@ -32,11 +32,6 @@ open DifferentialGeometry.Analysis.Sobolev.Hs
 
 variable {g : SmoothRiemannianMetric (I_half n) M}
 
-private lemma ae_all_coeff_eq {ι : Type*} [Countable ι] {μ : Measure ℝ}
-    {gfam f : ι → ℝ → ℝ} (h : ∀ i, gfam i =ᵐ[μ] f i) :
-    ∀ᵐ t ∂μ, ∀ i, gfam i t = f i t :=
-  (MeasureTheory.ae_all_iff).2 h
-
 private lemma dirichletHsWeightMulCoeffSqLeNormSq {a : ℝ}
     (T : DirichletHs g a)
     (i : DirichletLaplacianEigenIndex g) :

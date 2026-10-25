@@ -55,7 +55,7 @@ theorem gradInnerCLM_eq_H1ComplToLp_resolvent_smooth_of_hessHypothesis
             (smoothToH1Compl_mem_laplacianDomainPow_two
               (I := I) (M := M) g v))) :=
   gradInnerCLM_smoothToH1Compl_eq_resolvent_of_rhs_identification (I := I) (M := M) g φ v
-    (gradInnerLaplacianRhs_smooth_eq_of_hessPairing
+    (gradInnerLaplacianRhs_smooth_of_hessPairing
       (I := I) (M := M) g φ v h_hess)
 
 theorem gradInnerCLM_smoothToH1Compl_mem_image_laplacianDomain_of_hessHypothesis
@@ -73,7 +73,7 @@ theorem gradInnerCLM_smoothToH1Compl_mem_image_laplacianDomain_of_hessHypothesis
         (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
   gradInnerCLM_smoothToH1Compl_mem_image_laplacianDomain_of_rhs_identification
     (I := I) (M := M) g φ v
-    (gradInnerLaplacianRhs_smooth_eq_of_hessPairing
+    (gradInnerLaplacianRhs_smooth_of_hessPairing
       (I := I) (M := M) g φ v h_hess)
 
 theorem smoothMulH1Compl_smoothToH1Compl_mem_laplacianDomainPow_two_of_rhs_identification
@@ -93,25 +93,6 @@ theorem smoothMulH1Compl_smoothToH1Compl_mem_laplacianDomainPow_two_of_rhs_ident
     (smoothToH1Compl_mem_laplacianDomainPow_two (I := I) (M := M) g v)
     (gradInnerCLM_eq_H1ComplToLp_resolvent_smooth_of_hessHypothesis
       (I := I) (M := M) g φ v h_hess)
-
-theorem smoothCase_variational_identity_of_hessHypothesis
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_hess :
-      hessPairingLpOnLapDom (I := I) (M := M) g φ
-          (laplacianDomainPow_succ_subset_laplacianDomain
-            (I := I) (M := M) g 1
-            (smoothToH1Compl_mem_laplacianDomainPow_two
-              (I := I) (M := M) g v)) =
-        hessPairingSmoothLp (I := I) (M := M) g φ v) :
-    gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) =
-      H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
-          (gradInnerLaplacianRhs (I := I) (M := M) g φ
-            (smoothToH1Compl_mem_laplacianDomainPow_two
-              (I := I) (M := M) g v))) :=
-  gradInnerCLM_eq_H1ComplToLp_resolvent_smooth_of_hessHypothesis
-    (I := I) (M := M) g φ v h_hess
 
 end GradInnerLaplacianSmooth
 end Laplacian

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -52,7 +53,7 @@ theorem segmentDom_no_conj
     simpa only [L] using h.symm
   have hu_unit : g.inner x u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self (I := I) g x, hinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hinner]
     field_simp [hL_ne]
   have hscale : L • u = v := by
     dsimp only [u]

@@ -351,14 +351,5 @@ theorem equation_local_on {s : Set X} {qstar : X → M}
 
 end centerAverage
 
-theorem finite_cover_two_tail {J Y : Type*} [Finite J]
-    {S : J → Set Y}
-    (Q : J → Nat → Nat → Y → Prop)
-    (hlocal : ∀ j, ∃ Nj : Nat, ∀ a ≥ Nj, ∀ b ≥ Nj,
-      ∀ y ∈ S j, Q j a b y) :
-    ∃ N : Nat, ∀ a ≥ N, ∀ b ≥ N,
-      ∀ j, ∀ y ∈ S j, Q j a b y :=
-  DifferentialGeometry.exists_forall_two_tail_of_finite Q hlocal
-
 end CheegerGromovCompactness
 end DifferentialGeometry

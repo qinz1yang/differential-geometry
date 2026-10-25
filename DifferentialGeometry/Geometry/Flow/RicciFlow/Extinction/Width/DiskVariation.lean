@@ -98,7 +98,7 @@ private theorem sqrt_exp_two_mul (a : ℝ) : Real.sqrt (Real.exp (2 * a)) = Real
     ring
   rw [h, Real.sqrt_sq (Real.exp_nonneg _)]
 
-private theorem diskMapPartial_self (z v : ℂ) :
+theorem diskMapPartial_self (z v : ℂ) :
     diskMapPartial id z v = v := by
   rw [diskMapPartial]
   have h : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) id z = ContinuousLinearMap.id ℝ ℂ :=

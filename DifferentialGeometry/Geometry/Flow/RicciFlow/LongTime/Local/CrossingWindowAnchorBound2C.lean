@@ -16,59 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem depth_schedule_facts_bC_P6L2 {T : ℝ} (hT : 0 < T) :
-    (∀ k : ℕ, 0 < T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) ∧
-    (∀ k : ℕ, T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) < T) ∧
-    (∀ k : ℕ, 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
-      (T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) ∧
-    (∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
-      (T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) < T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) ∧
-    Monotone (fun k : ℕ => ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
-      (T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) ∧
-    (∀ s < T, ∃ k : ℕ, s < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
-      (T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) := by
-  have hβ (n : ℕ) : ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) = 1 - 1 / ((n + 2 : ℕ) : ℝ) := by
-    have : (0 : ℝ) < ((n + 2 : ℕ) : ℝ) := by positivity
-    field_simp
-    push_cast
-    ring
-  have hβ1 (n : ℕ) : ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) < 1 := by
-    rw [div_lt_one (by positivity)]
-    push_cast
-    linarith
-  have hβ0 (n : ℕ) : 0 < ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) := by positivity
-  have hτ (n : ℕ) : 0 < T * ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) := by positivity
-  have hτT (n : ℕ) : T * ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) < T := by
-    rw [mul_div_assoc]
-    nlinarith [hβ1 n]
-  refine ⟨hτ, hτT, fun n => mul_pos (hβ0 n) (hτ n), fun n => ?_, fun n m hnm => ?_,
-    fun s hs => ?_⟩
-  · nlinarith [hβ1 n, hτ n]
-  · have h1 : 1 / ((m + 2 : ℕ) : ℝ) ≤ 1 / ((n + 2 : ℕ) : ℝ) :=
-      one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hnm 2)
-    have h3 : 0 ≤ 1 - 1 / ((n + 2 : ℕ) : ℝ) := by
-      rw [← hβ]
-      positivity
-    have h4 : 1 - 1 / ((n + 2 : ℕ) : ℝ) ≤ 1 - 1 / ((m + 2 : ℕ) : ℝ) := by linarith
-    change ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) * (T * ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ)) ≤
-      ((m + 1 : ℕ) : ℝ) / ((m + 2 : ℕ) : ℝ) * (T * ((m + 1 : ℕ) : ℝ) / ((m + 2 : ℕ) : ℝ))
-    rw [mul_div_assoc, mul_div_assoc, hβ, hβ]
-    exact mul_le_mul h4 (mul_le_mul_of_nonneg_left h4 hT.le) (mul_nonneg hT.le h3) (h3.trans h4)
-  · by_cases hs0 : s < 0
-    · exact ⟨0, hs0.trans (mul_pos (hβ0 0) (hτ 0))⟩
-    push Not at hs0
-    obtain ⟨n, hn⟩ := exists_nat_gt (2 * T / (T - s))
-    refine ⟨n, ?_⟩
-    have hTs : 0 < T - s := by linarith
-    have hn2 : 2 * T / (T - s) < ((n + 2 : ℕ) : ℝ) := by push_cast; linarith
-    have hx : 2 * T * (1 / ((n + 2 : ℕ) : ℝ)) < T - s := by
-      rw [div_lt_iff₀ hTs] at hn2
-      rw [mul_one_div, div_lt_iff₀ (by positivity)]
-      linarith
-    have hx0 : 0 ≤ 1 / ((n + 2 : ℕ) : ℝ) := by positivity
-    rw [mul_div_assoc, hβ]
-    nlinarith [mul_nonneg hT.le (sq_nonneg (1 / ((n + 2 : ℕ) : ℝ)))]
-
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
 private local instance opensSigmaCompactAnchor_bC_P6L2 {Y : Type*} [TopologicalSpace Y]
@@ -196,7 +143,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_bcadC
           M * R (σ (ψ i)) := by
   have hRσ : Tendsto (fun m => R (σ m)) atTop atTop := hRlim.comp hσ.tendsto_atTop
   have hRpos : ∀ m, 0 < R (σ m) := fun m => hR (σ m)
-  obtain ⟨hτs0, hτsT, hc0, hcτ, hcmono, hcex⟩ := depth_schedule_facts_bC_P6L2 hT
+  obtain ⟨hτs0, hτsT, hc0, hcτ, hcmono, hcex⟩ := depth_schedule_facts hT
   have hcT' : ∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) < Tstar := fun k => (hcτ k).trans (hτsT k)
   have hcT : ∀ s ∈ Ioc (-Tstar) 0, ∃ k : ℕ, -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *

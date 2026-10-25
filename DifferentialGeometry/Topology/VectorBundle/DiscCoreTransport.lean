@@ -209,31 +209,28 @@ theorem exists_eventually_compact_subset_discCore_interior {K : Set N} (hK : IsC
   intro T hT
   exact hR T ((le_max_left R 1).trans hT)
 
-private theorem circleLineBundle_core_dimension :
-    Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1)) × ℝ) = 1 + 1 := by simp
-
 def circleLineAmbientCoreRadiusTwo :
     let e := Diffeomorph.refl ((𝓡 1).prod 𝓘(ℝ, ℝ)) (TotalSpace ℝ (Bundle.Trivial Circle ℝ)) ∞
     let := normClosedDiscBundleChartedSpace (IB := 𝓡 1) (V := Bundle.Trivial Circle ℝ)
-      circleLineBundle_core_dimension 1 (by norm_num)
-    let := discCoreChartedSpace e circleLineBundle_core_dimension 2 (by norm_num)
+      circleLineBundle_total_dimension 1 (by norm_num)
+    let := discCoreChartedSpace e circleLineBundle_total_dimension 2 (by norm_num)
     Diffeomorph (morseModelWithCornersHalfSpace 1) (morseModelWithCornersHalfSpace 1)
       {z : TotalSpace ℝ (Bundle.Trivial Circle ℝ) // ‖z.2‖ ≤ 1}
       {z : TotalSpace ℝ (Bundle.Trivial Circle ℝ) // ‖(e.symm z).2‖ ≤ 2} ∞ :=
   unitDiscCoreDiffeomorph (IB := 𝓡 1)
     (Diffeomorph.refl ((𝓡 1).prod 𝓘(ℝ, ℝ)) (TotalSpace ℝ (Bundle.Trivial Circle ℝ)) ∞)
-    circleLineBundle_core_dimension 2 (by norm_num)
+    circleLineBundle_total_dimension 2 (by norm_num)
 
 theorem circleLineAmbientCoreRadiusTwo_apply
     (z : {z : TotalSpace ℝ (Bundle.Trivial Circle ℝ) // ‖z.2‖ ≤ 1}) :
     let e := Diffeomorph.refl ((𝓡 1).prod 𝓘(ℝ, ℝ)) (TotalSpace ℝ (Bundle.Trivial Circle ℝ)) ∞
     let := normClosedDiscBundleChartedSpace (IB := 𝓡 1) (V := Bundle.Trivial Circle ℝ)
-      circleLineBundle_core_dimension 1 (by norm_num)
-    let := discCoreChartedSpace e circleLineBundle_core_dimension 2 (by norm_num)
+      circleLineBundle_total_dimension 1 (by norm_num)
+    let := discCoreChartedSpace e circleLineBundle_total_dimension 2 (by norm_num)
     (circleLineAmbientCoreRadiusTwo z).val =
       (⟨z.val.proj, (2 : ℝ) • z.val.2⟩ : TotalSpace ℝ (Bundle.Trivial Circle ℝ)) := by
   exact unitDiscCoreDiffeomorph_apply (IB := 𝓡 1)
     (Diffeomorph.refl ((𝓡 1).prod 𝓘(ℝ, ℝ)) (TotalSpace ℝ (Bundle.Trivial Circle ℝ)) ∞)
-    circleLineBundle_core_dimension 2 (by norm_num) z
+    circleLineBundle_total_dimension 2 (by norm_num) z
 
 end DifferentialGeometry.Topology.VectorBundle

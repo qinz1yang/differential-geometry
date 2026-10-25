@@ -36,7 +36,7 @@ theorem ProjectivePresentation.not_simplyConnectedSpace_ball_complement
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
 
-private theorem exists_ball_of_simplyConnected_capCore [SimplyConnectedSpace M] {K : Set M} (cap : CapCore K) :
+theorem exists_ball_of_simplyConnected_capCore [SimplyConnectedSpace M] {K : Set M} (cap : CapCore K) :
     ∃ F : PartialDiffeomorph I3 I3 ThreeSpace M ∞,
       Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source ∧
       F '' Metric.closedBall (0 : ThreeSpace) 1 = K := by
@@ -79,15 +79,5 @@ theorem CapCore.exists_ball_of_componentwiseSimplyConnected
     exact hz
   · intro y hy
     exact ⟨⟨y, hKU hy⟩, hy, rfl⟩
-
-theorem CapCore.exists_ball_of_simplyConnected [SimplyConnectedSpace M]
-    {K : Set M} (cap : CapCore K) :
-    ∃ F : PartialDiffeomorph I3 I3 ThreeSpace M ∞,
-      Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source ∧
-      F '' Metric.closedBall (0 : ThreeSpace) 1 = K := by
-  apply cap.exists_ball_of_componentwiseSimplyConnected
-  intro x
-  rw [PreconnectedSpace.connectedComponent_eq_univ]
-  exact (Homeomorph.Set.univ M).toHomotopyEquiv.simplyConnectedSpace
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

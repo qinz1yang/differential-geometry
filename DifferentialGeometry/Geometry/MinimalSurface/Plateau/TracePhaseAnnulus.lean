@@ -14,13 +14,13 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-private theorem periodic_lift_continuous {f : ℝ → ℝ}
+theorem periodic_lift_continuous {f : ℝ → ℝ}
     (hf : Function.Periodic f 1) (hc : Continuous f) : Continuous hf.lift := by
   apply isQuotientMap_quotient_mk'.continuous_iff.mpr
   change Continuous (fun x : ℝ => hf.lift (x : loopCircle))
   simpa only [Function.Periodic.lift_coe] using hc
 
-private theorem periodic_smooth_lift_lipschitz {f : ℝ → ℝ}
+theorem periodic_smooth_lift_lipschitz {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f 1) :
     ∃ L : ℝ≥0, LipschitzWith L hp.lift := by
   have hderiv := hf.continuous_deriv (by simp)

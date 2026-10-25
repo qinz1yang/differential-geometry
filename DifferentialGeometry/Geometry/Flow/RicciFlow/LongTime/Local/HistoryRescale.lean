@@ -18,26 +18,6 @@ namespace RetainedCoreEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a b : ℝ}
 
-private theorem cast_continuousMap_val_P6N {X : Type*} [TopologicalSpace X]
-    {U V : TopologicalSpace.Opens P.Carrier} (h : U = V) (f : C(X, U)) (x : X) :
-    ((h ▸ f) x).1 = (f x).1 := by
-  cases h
-  rfl
-
-private theorem cast_metric_inner_P6N {X : Type*} [TopologicalSpace X]
-    [ChartedSpace (EuclideanHalfSpace 3) X]
-    {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
-    (q : ∀ U : TopologicalSpace.Opens P.Carrier, SmoothRiemannianMetric ThreeModel U → Prop)
-    (g : {g : SmoothRiemannianMetric ThreeModel U // q U g}) (f : C(X, U))
-    (x : X) (v w : TangentSpace (𝓡∂ 3) x) :
-    (h ▸ g).1.inner ((h ▸ f) x)
-        (mfderiv (𝓡∂ 3) ThreeModel (h ▸ f) x v)
-        (mfderiv (𝓡∂ 3) ThreeModel (h ▸ f) x w) =
-      g.1.inner (f x) (mfderiv (𝓡∂ 3) ThreeModel f x v)
-        (mfderiv (𝓡∂ 3) ThreeModel f x w) := by
-  cases h
-  rfl
-
 def rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
     RetainedCoreEvent P Q (a / r) (b / r) where
   discarded := E.discarded
@@ -49,7 +29,7 @@ def rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
   oldTerminal := (E.incoming.rescale_terminalRegularOpen r hr).symm ▸ E.oldTerminal
   oldTerminal_eq := by
     intro x
-    exact (cast_continuousMap_val_P6N _ E.oldTerminal x).trans (E.oldTerminal_eq x)
+    exact (MetricCutCapEvent.cast_continuousMap_val _ E.oldTerminal x).trans (E.oldTerminal_eq x)
   oldOutput := E.oldOutput
   oldOutput_eq := E.oldOutput_eq
   old_metric_eq := by
@@ -63,7 +43,7 @@ def rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
     let old : {gbar : SmoothRiemannianMetric ThreeModel E.incoming.terminalRegularOpen //
         q E.incoming.terminalRegularOpen gbar} :=
       ⟨scaleMetric r⁻¹ (inv_pos.mpr hr) E.terminal.metric, E.terminal.rescale_converges r hr⟩
-    have ht := cast_metric_inner_P6N (E.incoming.rescale_terminalRegularOpen r hr).symm
+    have ht := MetricCutCapEvent.cast_metric_inner (E.incoming.rescale_terminalRegularOpen r hr).symm
       q old E.oldTerminal x v w
     apply ht.trans
     simpa only [old, scaleMetric_inner] using

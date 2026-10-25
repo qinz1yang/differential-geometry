@@ -50,14 +50,14 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma smoothAddOfTwoSmooth
+lemma smoothAddOfTwoSmooth
     (φ v : C^∞⟮I, M; ℝ⟯) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => φ x + v x) :=
   φ.contMDiff.add v.contMDiff
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma smoothSubOfTwoSmooth
+lemma smoothSubOfTwoSmooth
     (φ v : C^∞⟮I, M; ℝ⟯) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => φ x - v x) :=
   φ.contMDiff.sub v.contMDiff

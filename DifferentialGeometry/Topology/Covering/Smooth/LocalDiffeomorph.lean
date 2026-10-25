@@ -24,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [ConnectedSpace M] in
-private theorem proj_deriv_id
+theorem proj_deriv_id
     (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
     HasMFDerivAt I I
       (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)

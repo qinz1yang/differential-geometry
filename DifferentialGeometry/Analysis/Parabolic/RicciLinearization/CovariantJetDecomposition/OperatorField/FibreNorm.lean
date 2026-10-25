@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDe
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricFibreBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.CovariantDerivativeFrameSum
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply fiberNormSqComponent
   riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -57,7 +58,6 @@ private abbrev cometricDualBasisTangent (g : SmoothRiemannianMetric I M) (x : M)
     (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
       ((Module.finBasis ℝ E).cDualBasis k)))
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma gFibreOpBound_mono_local
@@ -73,60 +73,6 @@ lemma gFibreOpBound_mono_local
     mul_nonneg hsv hsw
   simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hle hprod
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private theorem exists_orthoFrame_basis_local (g : SmoothRiemannianMetric I M) (x : M) :
-    ∃ (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
-      (bse : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x)),
-      (∀ i : Fin (Module.finrank ℝ E), bse i = e i) ∧
-      (∀ a b : Fin (Module.finrank ℝ E),
-        g.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) := by
-  classical
-  obtain ⟨n, e0, hn, horth0, _hpars, _hrepr⟩ :=
-    DifferentialGeometry.Analysis.Elliptic.exists_orthonormal_frame_riemannianFiberNormSq
-      (I := I) (M := M) g 0 0 x
-  have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  subst hnE
-  set e : Fin (Module.finrank ℝ E) → TangentSpace I x := e0 with he_def
-  have horth : ∀ a b : Fin (Module.finrank ℝ E),
-      g.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0 := horth0
-  have : Nonempty (Fin (Module.finrank ℝ (TangentSpace I x))) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  have he_li : LinearIndependent ℝ e := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g.inner x (e k) (∑ j ∈ fs, c j • e j) = 0 := by rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g.inner x (e k) (c j • e j) = c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [map_smul, horth k j, smul_eq_mul]
-    rw [Finset.sum_congr rfl h_pull] at h_zero
-    rw [Finset.sum_eq_single k (fun j _ hj => by rw [ite_eq_right (Ne.symm hj), mul_zero])
-      (fun hk => absurd hk_mem hk)] at h_zero
-    rwa [ite_eq_left rfl, mul_one] at h_zero
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
-      Module.finrank ℝ (TangentSpace I x) := by
-    rw [Fintype.card_fin, hn]
-  refine ⟨e, basisOfLinearIndependentOfCardEqFinrank he_li hcard, fun i => ?_, horth⟩
-  rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma metricInner_injective_local (g₁ : SmoothRiemannianMetric I M) (x : M)
-    {a b : TangentSpace I x}
-    (hab : ∀ w : TangentSpace I x, g₁.inner x a w = g₁.inner x b w) : a = b := by
-  by_contra hne
-  have hsub : a - b ≠ 0 := sub_ne_zero.mpr hne
-  have hpos := g₁.pos x (a - b) hsub
-  have hzero : g₁.inner x (a - b) (a - b) = 0 := by
-    have hsymm₁ : g₁.inner x (a - b) (a - b) =
-        g₁.inner x (a - b) a - g₁.inner x (a - b) b := by rw [← map_sub]
-    rw [hsymm₁, g₁.symm x (a - b) a, g₁.symm x (a - b) b]
-    have e1 : g₁.inner x a (a - b) = g₁.inner x b (a - b) := hab (a - b)
-    rw [e1]; ring
-  exact absurd hzero (ne_of_gt hpos)
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma cometric_sum_eq_invSharp (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
@@ -136,7 +82,7 @@ private lemma cometric_sum_eq_invSharp (g₀ g₁ : SmoothRiemannianMetric I M) 
           cometricDualBasisTangent (I := I) g₁ x k =
       inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x b) := by
   classical
-  apply metricInner_injective_local (I := I) g₁ x
+  apply g1_inner_injective (I := I) g₁ x
   intro w
   have hcoord : ∀ k : Fin (Module.finrank ℝ E),
       (Module.finBasis ℝ E).cDualBasis k
@@ -196,7 +142,7 @@ private lemma abs_g0_inner_invSharp_le (g₀ g₁ : SmoothRiemannianMetric I M)
       1 / (1 - δ) := by
   set f : TangentSpace I x :=
     inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x b) with hf
-  have hcs := DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
+  have hcs := _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
     (I := I) (M := M) g₀ x a f
   have hfbound := norm_inverseMetricSharpFib_g0Flat_le (I := I) g₀ g₁ h htie
     hδ_lt hδ_nn hδ x b
@@ -585,7 +531,7 @@ theorem riemannianFiberNormSq_ricciDeTurckPrincipalCoefficientFiber_le
   set S : TensorRSSpace 4 2 I x :=
     (show TensorRSSpace 4 2 I x from
       TensorRSSpace.ofCLM (ricciDeTurckPrincipalCoefficientAtPoint (I := I) g₁ x))
-  obtain ⟨e, _bse, _hbse, horth⟩ := exists_orthoFrame_basis_local (I := I) (M := M) g₀ x
+  obtain ⟨e, _bse, _hbse, horth⟩ := exists_orthoFrame_basis (I := I) (M := M) g₀ x
   rw [DifferentialGeometry.Analysis.Sobolev.Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
     (I := I) (M := M) g₀ 4 2 x S e rfl horth]
   calc (∑ K : Fin 4 → Fin (Module.finrank ℝ E),
@@ -791,7 +737,7 @@ theorem riemannianFiberNormSq_traceHessianFib_le
       ≤ ((Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ))) ^ 2 := by
   set S : TensorRSSpace 4 2 I x :=
     (show TensorRSSpace 4 2 I x from traceHessianFib (I := I) g₁ x)
-  obtain ⟨e, _bse, _hbse, horth⟩ := exists_orthoFrame_basis_local (I := I) (M := M) g₀ x
+  obtain ⟨e, _bse, _hbse, horth⟩ := exists_orthoFrame_basis (I := I) (M := M) g₀ x
   rw [DifferentialGeometry.Analysis.Sobolev.Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
     (I := I) (M := M) g₀ 4 2 x S e rfl horth]
   calc (∑ K : Fin 4 → Fin (Module.finrank ℝ E),
@@ -956,7 +902,7 @@ lemma riemannianFiberNormSq_cometricDoubleTraceFib_le
       ≤ ((Module.finrank ℝ E : ℝ) ^ 3) * (1 / (1 - δ)) ^ 2 := by
   set S : TensorRSSpace 3 1 I x :=
     (show TensorRSSpace 3 1 I x from cometricDoubleTraceFib (I := I) g₁ 1 x)
-  obtain ⟨e, _bse, _hbse, horth⟩ := exists_orthoFrame_basis_local (I := I) (M := M) g₀ x
+  obtain ⟨e, _bse, _hbse, horth⟩ := exists_orthoFrame_basis (I := I) (M := M) g₀ x
   rw [DifferentialGeometry.Analysis.Sobolev.Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
     (I := I) (M := M) g₀ 3 1 x S e rfl horth]
   calc (∑ K : Fin 3 → Fin (Module.finrank ℝ E),

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metri
 import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
@@ -196,13 +197,6 @@ private theorem metricTensorField_eq_metricTensor0S
   intro slots
   simp [component0S_apply]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem fin_cons_vec2_eq_vec3_local {x : M}
-    (X Y Z : TangentSpace I x) :
-    Fin.cons X (vec2 (I := I) Y Z) = vec3 (I := I) X Y Z := by
-  funext a
-  fin_cases a <;> rfl
-
 omit [FiniteDimensional ℝ E] in
 private theorem curry_three_apply_vec2 {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -217,7 +211,7 @@ private theorem curry_three_apply_vec2 {x : M}
         TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
           (T := T) (v0 := X) (vs := vec2 (I := I) Y Z)
     _ = T (vec3 (I := I) X Y Z) := by
-      rw [fin_cons_vec2_eq_vec3_local]
+      rw [Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3]
 
 private theorem freezeLastTwo0S3_eq_curry {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -287,7 +281,7 @@ theorem extDeriv_metricTrace_eq_traceNabla
       fin_cases a <;> rfl
     simp only [component0S_apply]
     rw [hslots, curry_three_apply_vec2]
-    rw [← fin_cons_vec2_eq_vec3_local]
+    rw [← Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3]
     exact (hA X x (vec2 (I := I) (basis (slots 0)) (basis (slots 1)))).symm
   have hmetricZero := nabla_metric_zero (I := I) cov g hmc X x
   rw [hfun] at hinner
@@ -826,29 +820,6 @@ theorem oneForm_norm_product_rule_of_trace
   rw [hlap, htrace]
   ring
 
-theorem oneForm_norm_product_rule_of_metric_compatible
-    {Idx : Type*} [Fintype Idx]
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (g : SmoothRiemannianMetric I M)
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (alphaRaw : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 y)
-    (nablaAlpha : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
-    (nabla2Alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (normSecond :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (hlap : ScalarLaplacianRealizesTraceAtInBasis (I := I) cov g basis gInv
-      (fun y : M => inner0S (I := I) g y 1 (alphaRaw y) (alphaRaw y)) normSecond)
-    (htrace : MetricTraceInnerProductRuleAt (I := I) basis gInv
-      (alphaRaw x) (nablaAlpha x) nabla2Alpha normSecond) :
-    OneFormNormProductRuleInBasis (I := I) cov g basis gInv
-      alphaRaw nablaAlpha nabla2Alpha :=
-  oneForm_norm_product_rule_of_trace (I := I) cov g basis gInv
-    alphaRaw nablaAlpha nabla2Alpha normSecond hlap htrace
-
 omit [FiniteDimensional ℝ E] in
 theorem oneForm_norm_second_product_of_metric_compatible
     {Idx : Type*} [Fintype Idx]
@@ -892,27 +863,6 @@ theorem oneForm_norm_bochner_coord
   rw [rough_inner_eq_coord_of_trace (I := I) g basis gInv hinv
     (α x) (roughAlpha x) nabla2Alpha _hrough]
   rw [nabla_norm_eq_coord (I := I) g basis gInv hinv (nablaAlpha x)]
-
-theorem oneForm_norm_bochner_at
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (g : SmoothRiemannianMetric I M)
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (α roughAlpha : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 y)
-    (nablaAlpha : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
-    (nabla2Alpha : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      3 x)
-    (hprod : OneFormNormProductRuleInBasis (I := I) cov g basis gInv
-      α nablaAlpha nabla2Alpha)
-    (hrough : RoughLap0SRealizesMetricTraceInBasis (I := I) basis gInv
-      (s := 1) (roughAlpha x) nabla2Alpha) :
-    OneFormNormBochnerAt (I := I) cov g α roughAlpha nablaAlpha x :=
-  oneForm_norm_bochner_coord (I := I) cov g basis gInv hinv
-    α roughAlpha nablaAlpha nabla2Alpha hprod hrough
 
 theorem hessian_realizes_nabla_du
     (g : SmoothRiemannianMetric I M)
@@ -1185,7 +1135,7 @@ theorem fundamental_bochner
     rough_lap_one_form_realizes_metric_trace (I := I) g basis gInvAt
       nabla2Du (roughDu x) hrough hinv
   refine half_laplacian_gradNormSq_eq (I := I) cov g Ric u Hess nablaDu roughDu x ?_ ?_ ?_
-  · exact oneForm_norm_bochner_at (I := I) cov g basis gInvAt hinv
+  · exact oneForm_norm_bochner_coord (I := I) cov g basis gInvAt hinv
       (differential1FormFun (I := I) u) roughDu nablaDu nabla2Du
       (oneForm_norm_product_rule_of_trace (I := I) cov g basis gInvAt
         (differential1FormFun (I := I) u) nablaDu nabla2Du normSecond hlapBasis htrace)

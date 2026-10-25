@@ -85,7 +85,7 @@ private theorem negDiffSlot_model
   rw [negDiffSlot_eq_neg (I := I) g₀ g₁ s x W, TensorRSSpace.toModel_neg]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
-private theorem negDiffEndo_adjoint
+theorem negDiffEndo_adjoint
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (a b : TangentSpace I x) :
     g₀.inner x ((-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x) a) b =
@@ -94,7 +94,7 @@ private theorem negDiffEndo_adjoint
   rw [metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ x a b]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
-private theorem negDiffEndo_le
+theorem negDiffEndo_le
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -108,7 +108,7 @@ private theorem negDiffEndo_le
   have hbnd := abs_inner_metricComparisonDifferenceEndomorphism_le
     (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v v
   have hv_nn : 0 ≤ g₀.inner x v v :=
-    metric_inner_self_nonneg (I := I) (M := M) g₀ x v
+    DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x v
   have hsq : Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x v v) =
       g₀.inner x v v := by
     rw [← Real.sqrt_mul hv_nn, Real.sqrt_mul_self hv_nn]

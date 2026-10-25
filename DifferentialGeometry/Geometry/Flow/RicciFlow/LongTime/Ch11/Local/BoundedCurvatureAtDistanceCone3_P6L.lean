@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTermina
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 
 set_option autoImplicit false
 
@@ -33,21 +34,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
-
-private theorem localPullMetric_restrict_inner_P6L {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
-    (g : SmoothRiemannianMetric ThreeModel N) (Φ : PartialDiffeomorph ThreeModel ThreeModel M N ∞)
-    (V : TopologicalSpace.Opens M)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : V => Φ z.val))
-    (z : V) (v w : TangentSpace ThreeModel z) :
-    (localPullMetric g (fun z : V => Φ z.val) hf).inner z v w =
-      g.inner (Φ z) (mfderiv ThreeModel ThreeModel Φ z v)
-        (mfderiv ThreeModel ThreeModel Φ z w) := by
-  rw [localPullMetric_inner]
-  have hd := DifferentialGeometry.mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel) Φ V z
-  rw [hd]
-  rfl
 
 theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
@@ -254,7 +240,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
       intro j z v w
       refine (congrArg (fun g : SmoothRiemannianMetric ThreeModel V => g.inner z v w)
         (hzero j)).trans ?_
-      exact localPullMetric_restrict_inner_P6L _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w
+      exact localPullMetric_restrict_inner _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w
     have hcurv' : ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∃ B' : ℝ, 0 ≤ B' ∧ ∀ᶠ j in atTop,
         ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
       fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩

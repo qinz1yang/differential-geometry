@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.HigherOrderSobolevBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.ArbitraryOrderChartSobolev
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.EigenvalueInverse
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.NumeratorBound
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -222,7 +223,7 @@ private lemma sharp_memWkp_finset_sum
 
 omit [CompleteSpace E] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma sharp_wkpNorm_sub_le
+lemma sharp_wkpNorm_sub_le
     {K : ℕ} {Ω : Set EuclN}
     (hΩ : IsOpen Ω) {u v : EuclN → ℝ}
     (hu : MemWkp (d := Module.finrank ℝ E) K 2 u Ω)
@@ -245,48 +246,8 @@ private lemma sharp_wkpNorm_sub_le
     simp
   rw [h_neg_eq]
 
-omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma sharp_layerA_coeff_contDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M) (m : ℕ)
-    (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (a b : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
-            (l (Fin.last m))) y)
-          (EuclideanSpace.single b 1))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_diffOn : ContDiffOn ℝ (⊤ : ℕ∞)
-      (weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α a b (l (Fin.last m))
-  have h_fderiv : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun y => fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
-          (l (Fin.last m))) y)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    ((contDiffOn_infty_iff_fderiv_of_isOpen h_open).1 h_diffOn).2
-  have h_eval : ContDiff ℝ (⊤ : ℕ∞)
-      (fun (L : EuclN →L[ℝ] ℝ) => L (EuclideanSpace.single b 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single b (1 : ℝ))).contDiff
-  exact h_eval.contDiffOn.comp h_fderiv (mapsTo_univ _ _)
-
-
 omit [CompleteSpace E] in
-lemma sharp_ofReal_const_pow_eigen_inv_le
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    {C : ℝ} (hC_nn : 0 ≤ C) {k e : ℕ} (hke : k ≤ e) :
-    ENNReal.ofReal (C * (i.fst.val)⁻¹ ^ k) ≤
-      ENNReal.ofReal (C * (i.fst.val)⁻¹ ^ e) := by
-  refine ENNReal.ofReal_le_ofReal ?_
-  refine mul_le_mul_of_nonneg_left ?_ hC_nn
-  exact pow_le_pow_right₀
-    (eigen_inv_one_le (I := I) (M := M) g r s i) hke
-
-omit [CompleteSpace E] in
-private lemma sharp_iter_memWkp
+lemma sharp_iter_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (j K : ℕ)
@@ -360,7 +321,7 @@ lemma sharp_invGramDerivCoeff_mul_iteratedPartial_wkpNorm_le
             iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 factor
               (chartTargetEuclid (I := I) (M := M) α) :=
     fun a b => sharp_wkpNorm_coef_mul_factor_le_uniform (I := I) (M := M) α K
-      (sharp_layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
+      (layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
   let Kab : Fin n → Fin n → ℝ := fun a b => (h_per_pair_exists a b).choose
   have hKab_nn : ∀ a b : Fin n, 0 ≤ Kab a b :=
     fun a b => (h_per_pair_exists a b).choose_spec.1
@@ -1134,7 +1095,7 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
     refine sharp_memWkp_finset_sum (α := α) (K := K) Finset.univ
       (fun b _ => ?_)
     exact hmul_mem
-      (sharp_layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
+      (layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
       (sharp_iter_memWkp (I := I) (M := M) g r s i α P₀ (m + 1) K
         (Fin.cons a (Fin.init l)))
       (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
@@ -1208,31 +1169,31 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
       (chartTargetEuclid (I := I) (M := M) α) ≤
       ENNReal.ofReal (CA * CatomA * (i.fst.val)⁻¹ ^ e) * Rhs := by
     refine le_trans (hCA i) (mul_le_mul' ?_ (le_refl _))
-    exact sharp_ofReal_const_pow_eigen_inv_le (I := I) (M := M)
+    exact ofReal_const_pow_eigen_inv_le (I := I) (M := M)
       g r s i hCA_prod_nn heA
   have hCB_e : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerB
       (chartTargetEuclid (I := I) (M := M) α) ≤
       ENNReal.ofReal (CB * CatomB * (i.fst.val)⁻¹ ^ e) * Rhs := by
     refine le_trans (hCB i) (mul_le_mul' ?_ (le_refl _))
-    exact sharp_ofReal_const_pow_eigen_inv_le (I := I) (M := M)
+    exact ofReal_const_pow_eigen_inv_le (I := I) (M := M)
       g r s i hCB_prod_nn heB
   have hCC_e : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerC
       (chartTargetEuclid (I := I) (M := M) α) ≤
       ENNReal.ofReal (CC * CatomC * (i.fst.val)⁻¹ ^ e) * Rhs := by
     refine le_trans (hCC i) (mul_le_mul' ?_ (le_refl _))
-    exact sharp_ofReal_const_pow_eigen_inv_le (I := I) (M := M)
+    exact ofReal_const_pow_eigen_inv_le (I := I) (M := M)
       g r s i hCC_prod_nn heC
   have hCD_e : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerD
       (chartTargetEuclid (I := I) (M := M) α) ≤
       ENNReal.ofReal (CD * CatomD * (i.fst.val)⁻¹ ^ e) * Rhs := by
     refine le_trans (hCD i) (mul_le_mul' ?_ (le_refl _))
-    exact sharp_ofReal_const_pow_eigen_inv_le (I := I) (M := M)
+    exact ofReal_const_pow_eigen_inv_le (I := I) (M := M)
       g r s i hCD_prod_nn heD
   have hCE_e : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerE
       (chartTargetEuclid (I := I) (M := M) α) ≤
       ENNReal.ofReal (CE * CatomE * (i.fst.val)⁻¹ ^ e) * Rhs := by
     refine le_trans (hCE i) (mul_le_mul' ?_ (le_refl _))
-    exact sharp_ofReal_const_pow_eigen_inv_le (I := I) (M := M)
+    exact ofReal_const_pow_eigen_inv_le (I := I) (M := M)
       g r s i hCE_prod_nn heE
   rw [h_num_eq]
   set sAB : EuclN → ℝ := fun y => layerA y + layerB y with hsAB_def

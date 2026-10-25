@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 
 set_option autoImplicit false
 noncomputable section
@@ -8,35 +9,6 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
-
-private theorem pinching_localPullMetric
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric ThreeModel N) (f : M → N)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (Phi : ℝ → ℝ)
-    (hpinch : ∀ x : N, curvatureOperatorLowerBoundAt g x
-      (metricAlgebraicCurvatureTensorAt g x) (Phi (metricScalarAt g x))) :
-    ∀ x : M, curvatureOperatorLowerBoundAt (localPullMetric g f hf) x
-      (metricAlgebraicCurvatureTensorAt (localPullMetric g f hf) x)
-      (Phi (metricScalarAt (localPullMetric g f hf) x)) := by
-  intro x
-  rw [metricScalarAt_localPull, curvatureOperatorLowerBoundAt_localPullMetric_iff]
-  exact hpinch (f x)
-
-private theorem pinching_restrictOpen
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M)
-    (Phi : ℝ → ℝ)
-    (hpinch : ∀ x : M, curvatureOperatorLowerBoundAt g x
-      (metricAlgebraicCurvatureTensorAt g x) (Phi (metricScalarAt g x))) :
-    ∀ x : U, curvatureOperatorLowerBoundAt (g.restrictOpen U) x
-      (metricAlgebraicCurvatureTensorAt (g.restrictOpen U) x)
-      (Phi (metricScalarAt (g.restrictOpen U) x)) := by
-  rw [← DifferentialGeometry.localPullMetric_subtype_val]
-  exact pinching_localPullMetric g Subtype.val _ Phi hpinch
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))

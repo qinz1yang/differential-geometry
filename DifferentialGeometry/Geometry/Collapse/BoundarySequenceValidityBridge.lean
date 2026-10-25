@@ -42,7 +42,7 @@ def boundaryThresholdsSrc (D : BoundaryEarlyData) : BoundaryThresholdsV2 D where
       lc18 := threeSplittingExclusionThreshold.{0, 0}
       lc18_pos := threeSplittingExclusionThreshold_pos
       I₁ := ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
-      I₁_pos := integral_sinh_sq_pos }
+      I₁_pos := VolumeComparison.sectionalThree_hyperbolic_integral_pos }
   cuspUp := fun _ _ _ _ _ => 1
   cuspUp_pos := fun _ _ _ _ _ => one_pos
   cuspRadii := fun _ _ _ _ _ _ => 0

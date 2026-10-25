@@ -170,7 +170,7 @@ private noncomputable def transverseEndGram
       (radialJacobiField (I := I) g p (r • u) (B (some i)) 1)
       (radialJacobiField (I := I) g p (r • u) (B (some j)) 1)
 
-private lemma bilin_smul_left
+lemma bilin_smul_left
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (β : V →L[ℝ] V →L[ℝ] ℝ) (a : ℝ) (x y : V) :
     β (a • x) y = a * β x y := by

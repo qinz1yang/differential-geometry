@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
 import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -81,7 +82,7 @@ theorem covGradBundleEquiv_tensorCov_unit_curry_eq_abstractCovDeriv
         x v := by
   rw [tensor0S_curry_covGradBundleEquiv_unit (I := I) (M := M) x
     (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) (fun y : M => σ y) x) v]
-  exact tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g 2 σ x v
+  exact DifferentialGeometry.Geometry.Curvature.covDeriv_unit_eval_eq (I := I) (M := M) g 2 σ x v
 
 end Curvature
 end Geometry

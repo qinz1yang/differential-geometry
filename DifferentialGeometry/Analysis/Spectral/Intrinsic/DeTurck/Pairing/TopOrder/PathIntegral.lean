@@ -181,7 +181,7 @@ private theorem joint_app
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem perm_app
+theorem perm_app
     (g : SmoothRiemannianMetric I M) {d : ℕ}
     (rho : Equiv.Perm (Fin d)) (A : SmoothCcTensor g 0 d) :
     ccOperatorFieldComp (I := I) (M := M) g 0 d d

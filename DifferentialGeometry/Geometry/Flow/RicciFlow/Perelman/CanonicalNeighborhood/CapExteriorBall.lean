@@ -26,12 +26,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private theorem eq_of_connected_open_of_frontier_eq
-    {X : Type*} [TopologicalSpace X] {A B : Set X}
-    (hA : IsOpen A) (hB : IsOpen B) (hcA : IsPreconnected A) (hcB : IsPreconnected B)
-    (hF : frontier A = frontier B) (hAB : (A ∩ B).Nonempty) : A = B :=
-  DifferentialGeometry.Topology.eq_of_isOpen_isPreconnected_of_frontier_eq hA hB hcA hcB hF hAB
-
 theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slice
     (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
@@ -99,9 +93,9 @@ theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slic
       rw [← hc.isOpen_compl.interior_eq, ← compl_frontier_eq_union_interior]
       exact hyF
     rcases hycases with hyU | hyU
-    · exact Or.inl (eq_of_connected_open_of_frontier_eq hBo isOpen_interior
+    · exact Or.inl (Topology.eq_of_isOpen_isPreconnected_of_frontier_eq hBo isOpen_interior
         hBc.isPreconnected hUi.1.isPreconnected (hBfr.trans hfrontUi.symm) ⟨y, hy, hyU⟩)
-    · exact Or.inr (eq_of_connected_open_of_frontier_eq hBo hc.isOpen_compl
+    · exact Or.inr (Topology.eq_of_isOpen_isPreconnected_of_frontier_eq hBo hc.isOpen_compl
         hBc.isPreconnected hUi.2.isPreconnected (hBfr.trans (frontier_compl U).symm) ⟨y, hy, hyU⟩)
   have hBext : B = Uᶜ := by
     rcases hBside with hinside | hout

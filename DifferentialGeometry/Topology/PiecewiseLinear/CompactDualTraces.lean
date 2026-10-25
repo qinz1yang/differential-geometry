@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem subset_of_section34Incident {K : Geometry.SimplicialComplex ℝ E3}
+theorem subset_of_section34Incident {K : Geometry.SimplicialComplex ℝ E3}
     {e s : Finset E3} (he : e ∈ K.faces) (hs : s ∈ K.faces)
     (h : Incident e s) : e ⊆ s := by
   classical

@@ -267,7 +267,7 @@ theorem EdgeFamilyOn.test_phys (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ
     rw [hrdef]
     exact rescale_length_inverse _ _ hr.ne' hd.ne'
   have hw1 : (ρ j)⁻¹ ^ 2 * g.inner x ((ρ j / dist x y) • v) ((ρ j / dist x y) • v) = 1 := by
-    rw [gInner_smul_self, hvv]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]
     exact rescale_unit_factor _ _ hr.ne' hd.ne'
   have hsm : mvfderiv 𝓘(ℝ, E3) (F.coord j) x ((ρ j / dist x y) • v) =
       r⁻¹ * mvfderiv 𝓘(ℝ, E3) (F.coord j) x v := by
@@ -397,7 +397,7 @@ theorem egp04_zero_saturation_KC3_BAUGP
   have hli := lower_i ha₀ hD hD1 hD2 hE0 Ti hV
   have hd0 : 0 < d := by linarith only [hd399, hΔρi]
   refine ⟨hb0, hE0, hσc0, (ρ i / d) • v, ?_, ?_, ?_⟩
-  · rw [gInner_smul_self, hvv, ← hd]
+  · rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, ← hd]
     exact rescale_unit_factor _ _ hri.ne' hd0.ne'
   · rw [(D₀).map_smul, smul_eq_mul]
     have he : (P.zero.zero k hk).radius / ρ i *

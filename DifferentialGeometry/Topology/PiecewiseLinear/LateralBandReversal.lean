@@ -80,7 +80,7 @@ theorem IsPLHomeomorphOn.lateralBandReverse {E : Type*} [NormedAddCommGroup E]
   have hpoly : IsPolyhedron (stdSimplexBoundary 2) := by
     rw [← simplexBoundary_stdVertices_space 1]
     exact isPolyhedron_space _
-  exact (hpoly.isPLHomeomorphOn_id.prodMap isPLHomeomorphOn_one_sub_Icc).trans hg
+  exact (hpoly.isPLHomeomorphOn_id.prodMap isPLHomeomorphOn_one_sub).trans hg
 
 theorem exists_lateral_PL_band_reversal {E M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (u : E → M) {P : Set E}

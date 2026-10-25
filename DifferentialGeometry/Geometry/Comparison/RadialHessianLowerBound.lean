@@ -10,8 +10,8 @@ open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
-open private branchHess_perp_radial_eq_zero
-  branchHess_symm from DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+open DifferentialGeometry.Geometry.Riemannian (branchHess_perp_radial_eq_zero)
+open DifferentialGeometry.Geometry.Riemannian (branchHess_symm)
 
 noncomputable section
 
@@ -758,7 +758,7 @@ private theorem branchHess_perp_le_of_minimizing_of_sectional_lower_bound
       (I := I) g hEnorm p u w L K hK hL hu huw hmin hsec
   have huL_pos : 0 < g.inner p uL uL := by
     dsimp only [uL]
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have hroot : Real.sqrt (g.inner p uL uL) = L := by
     dsimp only [uL]
@@ -819,7 +819,7 @@ theorem branchHess_sharp_le_of_minimizing_of_sectional_lower_bound
   let Hess := hessFun (I := I) g (branchRadius (I := I) g B) q
   have hv : 0 < g.inner p v v := by
     dsimp only [v]
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have hVsq : g.inner q V V = L ^ 2 := by
     calc
@@ -828,7 +828,7 @@ theorem branchHess_sharp_le_of_minimizing_of_sectional_lower_bound
           intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
       _ = L ^ 2 := by
         dsimp only [v]
-        rw [gInner_smul_self (I := I) g p L u, hu, mul_one]
+        rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu, mul_one]
   let a : Real := g.inner q V Y / L ^ 2
   let Z : TangentSpace I q := Y - a • V
   have hZperp : g.inner q V Z = 0 := by
@@ -1021,7 +1021,7 @@ theorem branchHess_gradient_le_of_minimizing_of_sectional_lower_bound
     curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p v) 1
   have hvsq : g.inner p v v = L ^ 2 := by
     dsimp only [v]
-    rw [gInner_smul_self (I := I) g p L u, hu, mul_one]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu, mul_one]
   have hv : 0 < g.inner p v v := hvsq.symm ▸ sq_pos_of_pos hL
   have hgrad : gradientFun (I := I) g (branchRadius (I := I) g B) q =
       L⁻¹ • V := by

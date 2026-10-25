@@ -46,7 +46,7 @@ theorem contMDiffOn_stageCusp (x : SliceIdx D) :
   have h := D.deep_domain x.1 x.2 (p.1, halfSpaceOneLift (p.2.val 0 + D.level)) (by
     have h1 : p.2.val 0 < 100 := hp
     have h2 : 0 ≤ p.2.val 0 + D.level := by linarith [p.2.2, D.two_le]
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg h2]; linarith)
+    rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg h2]; linarith)
   exact h
 
 theorem exists_phi
@@ -60,7 +60,7 @@ theorem exists_phi
     (by change (0 : ℝ) < 100; norm_num) ?_
   have h0 := stageCollar_zero D ht x.1 (1, 1)
   have hsrc : ((1, 1), (0 : ℝ)) ∈ (stageCollar D ht x.1).source := by
-    rw [stageCollar_source]; exact zero_mem_source _
+    rw [stageCollar_source]; exact GraphManifold.TwistedCover.zero_mem_signedCollarSource _
   have hmem := stageCollar_target_subset_comp D ht x.1 ((stageCollar D ht x.1).map_source hsrc)
   rw [h0] at hmem
   exact hmem.trans x.2
@@ -93,7 +93,7 @@ theorem stageCusp_mem_domain (x : SliceIdx D) {p : CuspHalfSpace} (hp : p ∈ cu
   have h1 : p.2.val 0 < 100 := hp
   have h2 : 0 ≤ p.2.val 0 + D.level := by linarith [p.2.2, D.two_le]
   exact D.deep_domain x.1 x.2 (p.1, halfSpaceOneLift (p.2.val 0 + D.level)) (by
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg h2]; linarith)
+    rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg h2]; linarith)
 
 theorem phi_emb
     (C : ConnectedComponents (postStage F.observation t).toClosedOrientedManifold.Carrier)

@@ -41,101 +41,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private theorem MemWkp_two_extend_via_cutoff_aux
-    (k : ℕ)
-    {Ω Ω' K : Set EuclN}
-    (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
-    (hΩ'_in_Ω : Ω' ⊆ Ω)
-    (hK_compact : IsCompact K) (hK_in_Ω' : K ⊆ Ω')
-    {u : EuclN → ℝ}
-    (hu_local : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) k 2 u Ω')
-    (hu_ae_zero : ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ K)),
-      u y = 0) :
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) k 2 u Ω := by
-  classical
-  obtain ⟨δ, η, hδ_pos, hδ_in_Ω', hη_smooth, hη_compact_support, hη_range,
-    hη_one_on_cthick, hη_tsupp_in_Ω'⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
-      (d := Module.finrank ℝ E) hK_compact hΩ'_open hK_in_Ω'
-  obtain ⟨C, hC_nn, hη_bound⟩ :=
-    Analysis.Sobolev.Euclidean.exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
-      (d := Module.finrank ℝ E) hη_smooth hη_compact_support k
-  have h_eta_u_in_Ω' : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) k 2 (fun x => η x * u x) Ω' :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.smul_smooth_bounded
-      (d := Module.finrank ℝ E) k (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ'_open hη_smooth
-      (fun j _hj x _hx => hη_bound x j _hj) hu_local
-  have h_tsupp_prod_in_tsupp_eta : tsupport (fun x => η x * u x) ⊆ tsupport η := by
-    refine closure_mono ?_
-    intro x hx
-    have hx_ne : η x * u x ≠ 0 := hx
-    intro hx_eta_zero
-    apply hx_ne
-    rw [hx_eta_zero]
-    ring
-  have h_tsupp_prod_in_Ω' : tsupport (fun x => η x * u x) ⊆ Ω' :=
-    h_tsupp_prod_in_tsupp_eta.trans hη_tsupp_in_Ω'
-  have h_compactSupport_prod : HasCompactSupport (fun x => η x * u x) :=
-    hη_compact_support.of_isClosed_subset (isClosed_tsupport _)
-      h_tsupp_prod_in_tsupp_eta
-  have h_eta_u_in_Ω : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) k 2 (fun x => η x * u x) Ω :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.extend_zero
-      (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-      hΩ'_open hΩ_open hΩ'_in_Ω h_eta_u_in_Ω' h_tsupp_prod_in_Ω'
-      h_compactSupport_prod
-  have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  set U_K : Set EuclN := Metric.cthickening δ K with hU_K_def
-  have hU_K_compact : IsCompact U_K := hK_compact.cthickening
-  have hU_K_closed : IsClosed U_K := Metric.isClosed_cthickening
-  have hU_K_meas : MeasurableSet U_K := hU_K_closed.measurableSet
-  have hK_in_U_K : K ⊆ U_K := Metric.self_subset_cthickening _
-  have hU_K_in_Ω' : U_K ⊆ Ω' := hδ_in_Ω'
-  have hU_K_in_Ω : U_K ⊆ Ω := hU_K_in_Ω'.trans hΩ'_in_Ω
-  have h_eta_u_ae_eq_u : (fun x => η x * u x) =ᵐ[(volume : Measure EuclN).restrict Ω] u := by
-    have h_eq_on_U_K : (fun x => η x * u x) =ᵐ[(volume : Measure EuclN).restrict U_K] u := by
-      refine (ae_restrict_iff' hU_K_meas).mpr ?_
-      refine Filter.Eventually.of_forall fun x hx => ?_
-      have hx_eta : η x = 1 := hη_one_on_cthick x hx
-      change η x * u x = u x
-      rw [hx_eta]; ring
-    have h_diff_meas : MeasurableSet (Ω \ U_K) := hΩ_meas.diff hU_K_meas
-    have h_K_in_U_K : Ω \ U_K ⊆ Ω \ K := by
-      intro x hx
-      exact ⟨hx.1, fun hxK => hx.2 (hK_in_U_K hxK)⟩
-    have hu_ae_zero_diff : ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ U_K)),
-        u y = 0 := by
-      have h_abs : (volume : Measure EuclN).restrict (Ω \ U_K) ≪
-          (volume : Measure EuclN).restrict (Ω \ K) :=
-        MeasureTheory.Measure.absolutelyContinuous_of_le
-          (MeasureTheory.Measure.restrict_mono h_K_in_U_K le_rfl)
-      exact h_abs.ae_le hu_ae_zero
-    have h_eq_on_diff : (fun x => η x * u x) =ᵐ[(volume : Measure EuclN).restrict (Ω \ U_K)] u := by
-      filter_upwards [hu_ae_zero_diff] with x hx
-      rw [hx]; ring
-    have h_cover : Ω = U_K ∪ (Ω \ U_K) := by
-      ext x; constructor
-      · intro hx
-        by_cases h : x ∈ U_K
-        · exact Or.inl h
-        · exact Or.inr ⟨hx, h⟩
-      · rintro (hx | hx)
-        · exact hU_K_in_Ω hx
-        · exact hx.1
-    have hΩ_restrict_eq : (volume : Measure EuclN).restrict Ω =
-        (volume : Measure EuclN).restrict (U_K ∪ (Ω \ U_K)) := by
-      rw [← h_cover]
-    rw [hΩ_restrict_eq]
-    rw [MeasureTheory.Measure.restrict_union (Set.disjoint_sdiff_right) h_diff_meas]
-    exact (MeasureTheory.ae_add_measure_iff).mpr ⟨h_eq_on_U_K, h_eq_on_diff⟩
-  exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_congr_ae
-    (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open
-    h_eta_u_ae_eq_u).mp h_eta_u_in_Ω
-
 theorem chosenSecondPartialChartPushedU_memWkp_two_two_of_twice_diff_identity
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -188,7 +93,7 @@ theorem chosenSecondPartialChartPushedU_memWkp_two_two_of_twice_diff_identity
           (I := I) (M := M) g α u_h l₁ l₂ y = 0 :=
     chosenSecondPartialChartPushedU_ae_zero_off_chartImagePOUTsupport
       (I := I) (M := M) g α hu_h l₁ l₂
-  exact MemWkp_two_extend_via_cutoff_aux (E := E) 2
+  exact MemWkp_two_extend_via_cutoff (E := E) 2
     h_chart_open hΩ''_open hΩ''_in_chart hK_α_compact hK_α_in_Ω''
     h_memWkp22_Ω'' h_ae_zero_off_K_α
 
@@ -273,7 +178,7 @@ theorem chartPushed_memWkp_four_two_of_laplacianDomainPow_two_of_twice_diff_iden
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) := by
   classical
-  refine ⟨chartPushed_memW1p_two_of_laplacianDomainPow_two
+  refine ⟨chartPushed_memW1p_of_laplacianDomainPow_two
     (I := I) (M := M) g α hu_h, ?_⟩
   intro l₁
   change DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp

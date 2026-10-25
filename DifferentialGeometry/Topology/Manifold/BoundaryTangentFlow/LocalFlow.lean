@@ -15,17 +15,6 @@ namespace DifferentialGeometry.Manifold.BoundaryTangentFlow
 
 open DifferentialGeometry.Manifold.BoundaryCollar
 
-theorem contMDiff_tangentSection_of_contDiff {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {v : E → E} (hv : ContDiff ℝ ∞ v) :
-    ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞
-      (fun x : E => (⟨x, v x⟩ : TangentBundle 𝓘(ℝ, E) E)) := by
-  intro x
-  rw [Bundle.contMDiffAt_totalSpace]
-  refine ⟨contMDiffAt_id, ?_⟩
-  refine hv.contMDiff.contMDiffAt.congr_of_eventuallyEq ?_
-  filter_upwards with y
-  rw [trivializationAt_model_space_apply]
-
 theorem exists_halfSpace_tangent_flow {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [FiniteDimensional ℝ G] (g : ℝ × G → ℝ × G) (hg : ContDiff ℝ ∞ g)
     (hgK : HasCompactSupport g) (htan : ∀ z : ℝ × G, z.1 = 0 → (g z).1 = 0) :

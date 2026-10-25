@@ -21,14 +21,14 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem chartGram_scale
+theorem chartGram_scale
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ x : M) :
     DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (scaleMetric (I := I) c hc g) x₀ x =
       c • DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x₀ x := by
   ext i j
   simp [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
 
-private theorem chartInvGram_scale
+theorem chartInvGram_scale
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ x : M) :
     chartInvGramMatrix (I := I) (scaleMetric (I := I) c hc g) x₀ x =
       c⁻¹ • chartInvGramMatrix (I := I) g x₀ x := by
@@ -45,7 +45,7 @@ private theorem chartInvGram_scale
     rw [Matrix.nonsing_inv_apply_not_isUnit _ hscaled,
       Matrix.nonsing_inv_apply_not_isUnit _ hA, smul_zero]
 
-private theorem partialDeriv_const_mul_ne
+theorem partialDeriv_const_mul_ne
     (c : Real) (hc : c ≠ 0) (u : E → Real)
     (i : Fin (Module.finrank Real E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z => c * u z) y =
@@ -66,7 +66,7 @@ private theorem partialDeriv_const_mul_ne
       fderiv_zero_of_not_differentiableAt hcu]
     simp
 
-private theorem chartGramOnE_scale
+theorem chartGramOnE_scale
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (x₀ : M) (i j : Fin (Module.finrank Real E)) :
     chartGramOnE (I := I) (scaleMetric (I := I) c hc g) x₀ i j =

@@ -75,7 +75,7 @@ lemma smoothFChartResidual_memWkp_two_two
     have hCP_compact : HasCompactSupport
         (chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun)) :=
-      chartPushedRaw_smooth_hasCompactSupport_local (I := I) (M := M) h_support
+      DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M) h_support
     have hCP_tsupp : tsupport (chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun)) ⊆
         chartTargetEuclid (I := I) (M := M) α :=
@@ -99,7 +99,7 @@ lemma smoothFChartResidual_memWkp_two_two
     have hCP_compact : HasCompactSupport
         (chartPushedRaw (I := I) (M := M) α
           (lapPiece (I := I) (M := M) g α v.toFun)) :=
-      chartPushedRaw_smooth_hasCompactSupport_local (I := I) (M := M) h_support
+      DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M) h_support
     have hCP_tsupp : tsupport (chartPushedRaw (I := I) (M := M) α
           (lapPiece (I := I) (M := M) g α v.toFun)) ⊆
         chartTargetEuclid (I := I) (M := M) α :=

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereShortConnector
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
 
 set_option autoImplicit false
 noncomputable section
@@ -27,25 +28,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
   {d : normalizedDatum g x₀ δ k}
   {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
-
-private theorem canonical_window_inner_bounds
-    (w : StandardCap.CanonicalStaticInsertionWitness d A hA D m ε) (heps : ε ≤ 1 / 2)
-    {x : standardCapWindow D} (hx : ‖x.val‖ < D) (v : TangentSpace ThreeModel x) :
-    (1 / 2 : ℝ) * (standardCapMetric.restrictOpen (standardCapWindow D)).inner x v v ≤
-      w.windowMetric.inner x v v ∧
-    w.windowMetric.inner x v v ≤
-      (3 / 2 : ℝ) * (standardCapMetric.restrictOpen (standardCapWindow D)).inner x v v := by
-  have hclose := w.properties.window_close
-  change metricDerivENormSupOn
-    {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
-    w.windowMetric (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at hclose
-  simp only [distance_zero] at hclose
-  have hb := inner_bounds_of_metricDerivENormSupOn_lt
-    (metric.restrictOpen (standardCapWindow D)) w.windowMetric hclose hx v
-  rw [standardCapMetric_eq_metric]
-  have hn := metric_inner_self_nonneg (metric.restrictOpen (standardCapWindow D)) x v
-  constructor <;> nlinarith [hb.1, hb.2]
 
 end WindowQuadraticBound
 
@@ -125,7 +107,7 @@ private theorem actual_window_quad_bounds
           (mfderiv ThreeModel ThreeModel S.window x v) ≤
         (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v := by
   obtain ⟨_, _, _, _, w, _, hmetric, _⟩ := hcanonical
-  have h := canonical_window_inner_bounds w hε hx v
+  have h := StandardCap.CanonicalStaticInsertionWitness.window_inner_bounds w hε hx v
   rw [standardCapMetric_eq_metric, SmoothRiemannianMetric.restrictOpen_inner,
     hmetric x v v] at h
   exact h
@@ -595,7 +577,7 @@ private theorem exists_post_minimizing_curve
     intro x v
     exact Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := ThreeModel) g x v
   obtain ⟨v, hv, hnorm⟩ :=
-    Riemannian.Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+    Riemannian.Exponential.minExp_of_ne_top
       g hEnorm p q hfin
   let γ : ℝ → Q.Carrier := Riemannian.Exponential.intrinsicGeodesic g hEnorm p v
   let c : ℝ := Real.sqrt (g.inner p v v)

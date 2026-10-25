@@ -142,7 +142,7 @@ theorem shellChart_closedBall_subset (t : Fin 2) :
     refine Or.inr ⟨_, (X.B.sphere _).map_source ?_, rfl⟩
     rw [X.B.sphere_source]
     change (halfSpaceOneLift (X.shellBase t + X.shellSlope t * (‖x‖ - 1))).val 0 < 1
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left (add_nonneg (X.shellBase_pos t).le
+    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (add_nonneg (X.shellBase_pos t).le
       (mul_nonneg (X.shellSlope_pos t).le (by linarith)))]
     have := X.shellBase_add_slope_lt_one t
     have := X.shellSlope_pos t

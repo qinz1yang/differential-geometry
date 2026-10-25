@@ -32,41 +32,6 @@ variable [PseudoEMetricSpace M]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem intrinsicRm04Bound_of_ball
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    (p : M) {R K : ℝ}
-    (hRm : ∀ y : M, riemannianEDist I p y < ENNReal.ofReal R →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
-        (metricRm04At (I := I) g y)) ≤ K)
-    {z : E} (hz : ‖z‖ < R) :
-    IntrinsicRm04Bound (I := I) g hEnorm p (normalFrame (I := I) g p z) K :=
-  DifferentialGeometry.Geometry.Comparison.Jacobi.intrinsicRm04Bound_of_curvature_le
-    (I := I) g hEnorm p hRm hz
-
-theorem intrinsicFrameMetric_bounds_of_local_curvature
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    (p : M) {R K : ℝ} (hK : 0 ≤ K)
-    (hRm : ∀ y : M, riemannianEDist I p y < ENNReal.ofReal R →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
-        (metricRm04At (I := I) g y)) ≤ K)
-    {z : E} (hz : ‖z‖ < R)
-    (herr : gronwallBound 0
-      (max (Real.sqrt (Module.finrank ℝ E : ℝ) * K * ‖z‖ ^ 2) 1)
-      (Real.sqrt (Module.finrank ℝ E : ℝ) * K * ‖z‖ ^ 2) 1 ≤ 1 / 4)
-    (v : E) :
-    (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) g hEnorm p z v v ∧
-      intrinsicFrameMetric (I := I) g hEnorm p z v v ≤ 2 * ‖v‖ ^ 2 :=
-  DifferentialGeometry.Geometry.Comparison.Jacobi.intrinsicFrameMetric_bounds_of_gronwall
-    (I := I) g hEnorm p hK hRm hz herr v
-
-theorem exists_uniform_local_jacobi_scale (n : ℕ) {R K : ℝ}
-    (hR : 0 < R) (hK : 0 ≤ K) :
-    ∃ r : ℝ, 0 < r ∧ r ≤ R ∧ ∀ s : ℝ, 0 ≤ s → s ≤ r →
-      gronwallBound 0 (max (Real.sqrt (n : ℝ) * K * s ^ 2) 1)
-        (Real.sqrt (n : ℝ) * K * s ^ 2) 1 ≤ 1 / 4 :=
-  DifferentialGeometry.Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale
-    n hR hK
-
 theorem exists_uniform_gronwall_scale (n : ℕ) (hn : 0 < n) :
     ∃ c : ℝ, 0 < c ∧ ∀ K : ℝ, 0 < K → ∀ s : ℝ,
       0 ≤ s → s ≤ c / Real.sqrt K →
@@ -99,36 +64,4 @@ theorem exists_uniform_gronwall_scale (n : ℕ) (hn : 0 < n) :
   simp only [mul_one] at hbound
   linarith
 
-theorem intrinsicFrame_localOn_of_local_curvature
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    (p : M) {R K r : ℝ} (hK : 0 ≤ K) (hrR : r ≤ R)
-    (hRm : ∀ y : M, riemannianEDist I p y < ENNReal.ofReal R →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
-        (metricRm04At (I := I) g y)) ≤ K)
-    (herror : ∀ s : ℝ, 0 ≤ s → s ≤ r →
-      gronwallBound 0 (max (Real.sqrt (Module.finrank ℝ E : ℝ) * K * s ^ 2) 1)
-        (Real.sqrt (Module.finrank ℝ E : ℝ) * K * s ^ 2) 1 ≤ 1 / 4) :
-    IsLocalDiffeomorphOn (modelWithCornersSelf ℝ E) I ∞
-      (intrinsicFramedExp (I := I) g hEnorm p) (Metric.ball (0 : E) r) :=
-  DifferentialGeometry.Geometry.Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall
-    (I := I) g hEnorm p hK hrR hRm herror
-
-theorem exists_uniform_local_intrFrame_control
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {R K : ℝ} (hR : 0 < R) (hK : 0 ≤ K) :
-    ∃ r : ℝ, 0 < r ∧ r ≤ R ∧ ∀ p : M,
-      (∀ y : M, riemannianEDist I p y < ENNReal.ofReal R →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
-          (metricRm04At (I := I) g y)) ≤ K) →
-      (∀ z ∈ Metric.ball (0 : E) r, ∀ v : E,
-        (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) g hEnorm p z v v ∧
-          intrinsicFrameMetric (I := I) g hEnorm p z v v ≤ 2 * ‖v‖ ^ 2) ∧
-      (∀ z ∈ Metric.ball (0 : E) r,
-        ¬ IsConjVec (I := I) g hEnorm p (normalFrame (I := I) g p z : E)) ∧
-      (∀ z ∈ Metric.ball (0 : E) r, ∃ B : ExponentialInverseBranch (I := I) g hEnorm p,
-        (normalFrame (I := I) g p z : E) ∈ B.hom.source) ∧
-      IsLocalDiffeomorphOn (modelWithCornersSelf ℝ E) I ∞
-        (intrinsicFramedExp (I := I) g hEnorm p) (Metric.ball (0 : E) r) :=
-  DifferentialGeometry.Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_metric_bounds_and_localDiffeomorph
-    (I := I) g hEnorm hR hK
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates

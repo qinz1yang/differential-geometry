@@ -24,12 +24,6 @@ private theorem prefix_stage_zero_eq {H K : ObservedHistory.{u}} (h : H.IsPrefix
   have hh := h.presentation.stage_eq 0
   simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
 
-private theorem prefix_metric_zero_heq {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
-    HEq (K.initialMetric 0) (H.initialMetric 0) := by
-  have hh := h.presentation.initialMetric_heq 0
-  simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero,
-    ObservedHistory.restrict_stage_zero] using hh
-
 theorem initial_scalar_barrier_for_stage
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ c : ℝ, 0 < c ∧ InitialScalarBarrier g c := by
@@ -107,7 +101,7 @@ theorem finite_geometric_horizon_of_production
           E.incoming = G ∧ H.appendEvent E.incoming.lt E hinit ∈ S := by
     intro H hH hHB s G hs hinit hsing
     let A := (InitialIdentification.atZero P g).ofStageZero
-      (prefix_stage_zero_eq hH.1) (prefix_metric_zero_heq hH.1)
+      (prefix_stage_zero_eq hH.1) (prefix_initial_metric hH.1)
     obtain ⟨Q, E, hE, q, hincoming, hInvNext, hqfixed, hqradius, hqorder, hqaccuracy, hqrecenter,
       ⟨R⟩, hbfrE, hctrlE, hgeometryE, F, hF, hvol⟩ :=
       hstep H A hH.2.2.2.1 (p H hH) hH.2.2.1 hHB (hfixed H hH) (hradius H hH) (horder H hH)
@@ -152,7 +146,7 @@ theorem finite_geometric_horizon_of_production
         -(3 / (2 * c)) ≤ metricScalarAt ((K.coreEvent i).incoming.flow.base.metric t) x := by
     intro K hK i t ht x
     let A' := (InitialIdentification.atZero P g).ofStageZero (prefix_stage_zero_eq hK.1)
-      (prefix_metric_zero_heq hK.1)
+      (prefix_initial_metric hK.1)
     have hstage := DifferentialGeometry.RicciFlow.stageInitial_scalarLowerBound_of_history
       (Classical.choice (hrecords K hK)) hc (A'.stageZero_scalarLowerBound hscalar0)
     have hinit : ∀ y : (K.stage i.castSucc).Carrier,
@@ -178,7 +172,7 @@ theorem finite_geometric_horizon_of_production
       (fun K hK => hK.1) (fun K hK => hK.2.1) (fun K hK => hK.2.2.1)
       hscalar hdebit hclosed
   · let A := (InitialIdentification.atZero P g).ofStageZero
-      (prefix_stage_zero_eq hJ.1) (prefix_metric_zero_heq hJ.1)
+      (prefix_stage_zero_eq hJ.1) (prefix_initial_metric hJ.1)
     refine ⟨J,A,p J hJ,hJB,?_,hrecords J hJ,hbfr J hJ,hctrl J hJ,?_⟩
     · exact ⟨hJ.1,((InitialIdentification.atZero P g).map_of_stageZero_heq _ _).symm⟩
     · intro i
@@ -186,7 +180,7 @@ theorem finite_geometric_horizon_of_production
         (hbfr J hJ i) (hctrl J hJ i)
   · let K := J.extendHorizon B hJB G hG
     let A := (InitialIdentification.atZero P g).ofStageZero
-      (prefix_stage_zero_eq hprefix) (prefix_metric_zero_heq hprefix)
+      (prefix_stage_zero_eq hprefix) (prefix_initial_metric hprefix)
     refine ⟨K,A,p J hJ,rfl,?_,?_,hbfr J hJ,hctrl J hJ,?_⟩
     · exact ⟨hprefix,((InitialIdentification.atZero P g).map_of_stageZero_heq _ _).symm⟩
     · refine ⟨fun i => ?_⟩

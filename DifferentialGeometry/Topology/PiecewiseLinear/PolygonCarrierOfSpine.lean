@@ -8,6 +8,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.MaximalPolygonHomologyImage
 import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCycleResolution
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHurewiczOne
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusInteriorHomology
+import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology
 
 open Set Topology
 open scoped BigOperators ContinuousMap
@@ -19,18 +20,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 private noncomputable def spineCarrierHomologyInclusion {A B : Set E3} (h : A ⊆ B) :
     integralSingularHomology 1 A →ₗ[ℤ] integralSingularHomology 1 B :=
   integralSingularHomologyMap 1 ⟨inclusion h, continuous_inclusion h⟩
-
-private theorem nonempty_integralFirstHomology_equiv_int {S : Set E3}
-    (hS : IsTopologicalSolidTorus S) : Nonempty (integralSingularHomology 1 S ≃+ ℤ) := by
-  obtain ⟨φ⟩ := hS
-  let D := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1
-  let C := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
-  let p : D := ⟨0, by simp [D]⟩
-  let e : S ≃ₕ C := φ.toHomotopyEquiv.trans
-    ((Homeomorph.prodComm D C).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex C (convex_closedBall _ _) p))
-  exact ⟨((integralSingularHomologyHomotopyEquiv 1 e).trans
-    (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))).toAddEquiv⟩
 
 private theorem carriesFirstHomologyOnto_subset_of_injective {P A S : Set E3}
     (hPS : CarriesFirstHomologyOnto P S) (hPA : P ⊆ A) (hAS : A ⊆ S)
@@ -83,7 +72,7 @@ private theorem exists_polygon_carrier_of_firstHomology {S U : Set E3}
     ∃ K : Set E3, IsPLSphere 1 K ∧ K ⊆ frontier S ∩ U ∧
       CarriesFundamentalGroupOnto K S := by
   classical
-  obtain ⟨e⟩ := nonempty_integralFirstHomology_equiv_int hS.1
+  obtain ⟨e⟩ := TorusLinking.nonempty_solidTorus_homology_equiv_int hS.1
   obtain ⟨a, ha⟩ := hcarry.2 hcarry.1 (e.symm 1)
   obtain ⟨c, rfl⟩ := integralOneCycleClass_surjective a
   have hc : spineCarrierHomologyInclusion hcarry.1 (integralOneCycleClass c) = e.symm 1 := ha

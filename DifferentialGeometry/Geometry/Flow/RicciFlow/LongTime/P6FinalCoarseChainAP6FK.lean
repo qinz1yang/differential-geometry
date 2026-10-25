@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedDepthHIP6LT
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
 
 set_option autoImplicit false
 
@@ -26,15 +27,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem scalar_congr_P6HFH (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
-    (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
-    (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
-    metricScalarAt g p = metricScalarAt (H.stageMetric m' v) p' := by
-  subst hg
-  subst hm
-  obtain rfl := eq_of_heq hp
-  rfl
-
 private theorem scalar_eq_final_P6HFH (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
@@ -51,7 +43,7 @@ private theorem scalar_eq_final_P6HFH (K : RetainedCoreHistory.{u})
   have hmet : E.stageMetric (E.activeStage τ) τ' =
       K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric hfin hT hTs _ _
   rw [hττ]
-  exact scalar_congr_P6HFH K.toHistory hidx τ' _ hmet p p' hp
+  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
 theorem false_of_selection_finalSlab_lateHI_prefix_exp :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →

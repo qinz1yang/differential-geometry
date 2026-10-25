@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeFibreExtraction
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic
   metric_inner_cauchy_schwarz_sq)
@@ -43,25 +44,9 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TensorRSSpace r s I y) x
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma coframeS_one_eq_g0FlatCLM (g₀ : SmoothRiemannianMetric I M) (x : M)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin 1 → Fin n) :
-    coframeS (I := I) (M := M) g₀ x 1 e K = g0FlatCLM (I := I) g₀ x (e (K 0)) := by
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply, cotangentToDual_apply,
-    cotangentToDual_apply]
-  rw [show coframeS (I := I) (M := M) g₀ x 1 e K (fun _ : Fin 1 => w) =
-      ∏ k : Fin 1, g₀.inner x (e (K k)) w from coframeS_apply (I := I) (M := M) g₀ x 1 e K _]
-  rw [Fin.prod_univ_one]
-  rw [g0FlatCLM_apply, dualToCotangent_apply]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma fiberNormSqComponent_sharpFlatEndoCc
+lemma fiberNormSqComponent_sharpFlatEndoCc
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) {n : ℕ}
     (e : Fin n → TangentSpace I x)
     (K : Fin 1 → Fin n) (J : Fin 1 → Fin n) :
@@ -75,7 +60,7 @@ private lemma fiberNormSqComponent_sharpFlatEndoCc
           (sharpFlatEndoCc (I := I) g₀ g₁).toSection x)
         (coframeS (I := I) (M := M) g₀ x 1 e K))
         (fun k => e (J k)) from rfl]
-  rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
+  rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
   rw [sharpFlatEndoCc_toSection]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         TensorRSSpace.ofCLM
@@ -282,7 +267,7 @@ private lemma fiberNormSqComponent_raisedKoszul
           (raisedKoszul (I := I) g₀ g₁).toSection x)
         (coframeS (I := I) (M := M) g₀ x 1 e K))
         (fun k => e (J k)) from rfl]
-  rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
+  rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
   rw [raisedKoszul_toSection]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         raisedKoszulFib (I := I) g₀ g₁ x) (g0FlatCLM (I := I) g₀ x (e (K 0)))
@@ -458,53 +443,13 @@ private lemma fiberNormSqComponent_covGrad_raisedKoszul
         · exact j'.elim0
   rw [hcomp]
   rw [raisedKoszul_covGrad_eq_covDerivRaisedKoszulVec (I := I) g₀ g₁ om X Y Z x]
-  rw [homx, coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
+  rw [homx, coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
   rw [show (g0FlatCLM (I := I) g₀ x (e (K 0)))
         (fun _ : Fin 1 => covDerivRaisedKoszulVec (I := I) g₀ g₁ X Y Z x) =
       cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x (e (K 0)))
         (covDerivRaisedKoszulVec (I := I) g₀ g₁ X Y Z x) from
     (cotangentToDual_apply (I := I) (x := x) _ _).symm]
   rw [cotangentToDual_g0FlatCLM (I := I) g₀ x (e (K 0))]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma sqrt_g0_inner_add_le
-    (g₀ : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
-    Real.sqrt (g₀.inner x (a + b) (a + b)) ≤
-      Real.sqrt (g₀.inner x a a) + Real.sqrt (g₀.inner x b b) := by
-  set na := Real.sqrt (g₀.inner x a a) with hna
-  set nb := Real.sqrt (g₀.inner x b b) with hnb
-  have haa_nn : 0 ≤ g₀.inner x a a := metric_inner_self_nonneg (I := I) (M := M) g₀ x a
-  have hbb_nn : 0 ≤ g₀.inner x b b := metric_inner_self_nonneg (I := I) (M := M) g₀ x b
-  have hna_nn : 0 ≤ na := Real.sqrt_nonneg _
-  have hnb_nn : 0 ≤ nb := Real.sqrt_nonneg _
-  have hna_sq : na ^ 2 = g₀.inner x a a := by rw [hna, Real.sq_sqrt haa_nn]
-  have hnb_sq : nb ^ 2 = g₀.inner x b b := by rw [hnb, Real.sq_sqrt hbb_nn]
-  have hcross : g₀.inner x a b ≤ na * nb := by
-    have habs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x a b
-    rw [← hna, ← hnb] at habs
-    exact le_trans (le_abs_self _) habs
-  have hexpand : g₀.inner x (a + b) (a + b) =
-      g₀.inner x a a + 2 * g₀.inner x a b + g₀.inner x b b := by
-    have h1 : g₀.inner x (a + b) (a + b)
-        = g₀.inner x a (a + b) + g₀.inner x b (a + b) := by
-      rw [map_add (g₀.inner x), add_apply]
-    have h2 : g₀.inner x a (a + b) = g₀.inner x a a + g₀.inner x a b :=
-      map_add (g₀.inner x a) a b
-    have h3 : g₀.inner x b (a + b) = g₀.inner x b a + g₀.inner x b b :=
-      map_add (g₀.inner x b) a b
-    have h4 : g₀.inner x b a = g₀.inner x a b := g₀.symm x b a
-    rw [h1, h2, h3, h4]; ring
-  have hle_sq : g₀.inner x (a + b) (a + b) ≤ (na + nb) ^ 2 := by
-    rw [hexpand]
-    have hsq : (na + nb) ^ 2 = na ^ 2 + 2 * (na * nb) + nb ^ 2 := by ring
-    rw [hsq, hna_sq, hnb_sq]
-    linarith [hcross]
-  have hsum_pos_nn : 0 ≤ na + nb := add_nonneg hna_nn hnb_nn
-  calc Real.sqrt (g₀.inner x (a + b) (a + b))
-      ≤ Real.sqrt ((na + nb) ^ 2) := Real.sqrt_le_sqrt hle_sq
-    _ = na + nb := by rw [Real.sqrt_sq hsum_pos_nn]
 
 def sharpFlatRaiseEndoField (g₀ g₁ : SmoothRiemannianMetric I M) :
     ContMDiffSection I (E →L[ℝ] E) ∞
@@ -616,24 +561,6 @@ private lemma covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat
         gradY (Z x) = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x gradY (Z x) from rfl]
   abel_nf
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem cotangent_g0FlatY_mdiffAtCotangent_g1
-    (g₁ : SmoothRiemannianMetric I M)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    MDiffAtCotangent (I := I)
-      (fun b : M => cotangentToCLM (I := I) (g0FlatCLM (I := I) g₁ b (Y b))) x := by
-  have heq : (fun b : M => cotangentToCLM (I := I) (g0FlatCLM (I := I) g₁ b (Y b))) =
-      metricFlat (I := I) g₁ (fun b : M => Y b) := by
-    funext b
-    apply ContinuousLinearMap.ext
-    intro w
-    rw [metricFlat_apply]
-    change cotangentToDual (I := I) (g0FlatCLM (I := I) g₁ b (Y b)) w = _
-    exact cotangentToDual_g0FlatCLM (I := I) g₁ b (Y b) w
-  rw [heq]
-  exact metricFlat_mdiff (I := I) g₁ (Y.contMDiff.mdifferentiableAt (by norm_num))
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem endoCov_sharpFlatRaiseField_apply
@@ -664,7 +591,7 @@ private theorem endoCov_sharpFlatRaiseField_apply
           ((sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ y) (Y y))) := by
       funext y; rw [hΛval y]
     rw [hcong]
-    exact (endoApplySection_contMDiff (I := I) (M := M)
+    exact (endoApplySection_contMDiff_aux (I := I) (M := M)
       (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁) Y x).mdifferentiableAt (by norm_num)
   have hLeibniz := endoCovariantDerivative_apply (I := I) (M := M) g₀
     (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁) Y x v
@@ -725,7 +652,7 @@ private theorem g0_inner_endoCov_sharpFlatRaise_eq
     rw [inverseMetricSharpFib_inner (I := I) g₀ x _ z, cotangentToDualLinear_apply,
       cotangentToDual_g0FlatCLM (I := I) g₁ x gradY₀ z]
   rw [map_sub, sub_apply, hA, hBb]
-  have hθmd : MDiffAtCotangent (I := I) θ x := cotangent_g0FlatY_mdiffAtCotangent_g1 (I := I) g₁ Y x
+  have hθmd : MDiffAtCotangent (I := I) θ x := cotangent_g0FlatY_mdiffAtCotangent (I := I) g₁ Y x
   have hsplit := cotangentCov_leviCivita_connectionDifference (I := I) g₀ g₁ hθmd v z
   have hflatθ : θ = metricFlat (I := I) g₁ (fun b => Y b) := by
     funext b
@@ -1709,7 +1636,7 @@ private lemma sqrt_inner_covDerivRaisedKoszulVec_le
       (Real.sqrt (g₀.inner x D D)) hδ0 hδ hCcdc0 hR1Q_nn hneumann hDbound'
   have htri : Real.sqrt (g₀.inner x (A + B) (A + B)) ≤ NA + NB := by
     rw [hNA_def, hNB_def]
-    exact sqrt_g0_inner_add_le (I := I) (M := M) g₀ x A B
+    exact SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x A B
   rw [hsplit]
   refine htri.trans ?_
   have hG1sq_le := sq_le_one_add_mul_of_le G1 Q R hG1_nn hR0 hjet' hG1_le_Q
@@ -1871,7 +1798,7 @@ private lemma fiberNormSqComponent_flatTermCc
           (flatTermCc (I := I) g₀ g₁ kind).toSection x)
         (coframeS (I := I) (M := M) g₀ x 1 e K))
         (fun k => e (J k)) from rfl]
-  rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
+  rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
   rw [flatTermCc_toSection]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         flatTermFib (I := I) g₀ g₁ kind x) (g0FlatCLM (I := I) g₀ x (e (K 0)))

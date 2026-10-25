@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceHistoryBridgeP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminalWindow_P6WB
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 
 set_option autoImplicit false
 
@@ -119,14 +120,6 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv
         Fin.le_def.mpr (Fin.le_def.mp hl), K.backwardPointTraceOfPrefix j.castSucc Btr, b, x, h1,
         h2, h3⟩)
 
-private theorem sqrt_le_two_mul_sqrt_P6F3 {a b : ℝ} (h : a ≤ 4 * b) :
-    Real.sqrt a ≤ 2 * Real.sqrt b := by
-  have h4 : Real.sqrt (4 * b) = 2 * Real.sqrt b := by
-    rw [Real.sqrt_mul (by norm_num) b, show (4 : ℝ) = 2 ^ 2 by norm_num,
-      Real.sqrt_sq (by norm_num)]
-  rw [← h4]
-  exact Real.sqrt_le_sqrt h
-
 theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
     (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
     (hκ : 0 < κ) (Cder Cgrad : ℝ≥0) {phi : ℝ → ℝ}
@@ -227,9 +220,9 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
   have hsRt : 0 < Real.sqrt Rt := Real.sqrt_pos.mpr hRt0
   have hsRk : 0 < Real.sqrt Rk := Real.sqrt_pos.mpr hRk
   have hkt : Real.sqrt Rk ≤ 2 * Real.sqrt Rt :=
-    sqrt_le_two_mul_sqrt_P6F3 (by linarith only [hRk, hRt'.1])
+    LongTime.sqrt_le_two_sqrt (by linarith only [hRk, hRt'.1])
   have htk : Real.sqrt Rt ≤ 2 * Real.sqrt Rk :=
-    sqrt_le_two_mul_sqrt_P6F3 (by linarith only [hRk, hRt'.2])
+    LongTime.sqrt_le_two_sqrt (by linarith only [hRk, hRt'.2])
   have hpinchW : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
       (K.toHistory.event i).incoming.flow
       (Ico (K.time i.castSucc) (K.time i.succ) ∩ Ici T₀) phi :=

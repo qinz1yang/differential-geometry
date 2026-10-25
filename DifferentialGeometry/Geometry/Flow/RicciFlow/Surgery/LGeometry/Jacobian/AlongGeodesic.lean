@@ -15,8 +15,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private bounds_of_action_eq_cost le_of_mem_stageDomain from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (bounds_of_action_eq_cost)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (le_of_mem_stageDomain)
 open private exists_mem_Ioo_not_mem_range eq_of_mem_Ioo_of_mem_Icc mem_regularizedStage_Ioo
   not_mem_range_of_mem_Ioo from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity

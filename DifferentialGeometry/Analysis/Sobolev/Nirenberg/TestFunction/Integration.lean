@@ -137,21 +137,6 @@ theorem neg_integral_weight_mul_nirenbergTestFunction_ge
       ((hηdqSq.const_mul _).sub (hηuSq.const_mul _)) hR
       (fun x => weighted_diffQuot_coercivity_pointwise k h hlam hA x (ha x) (hda x))
 
-private theorem diffQuot_indicator_eq_on_cutoff
-    {Ω : Set E} {η u : E → ℝ} (k : Fin d) (h : ℝ)
-    (hηs : cthickening |h| (tsupport η) ⊆ Ω) {x : E} (hx : η x ≠ 0) :
-    diffQuot k h (Ω.indicator u) x = diffQuot k h u x := by
-  by_cases hh : h = 0
-  · simp [hh]
-  have hxs : x ∈ tsupport η := subset_tsupport η hx
-  have hbase : x ∈ Ω := hηs (self_subset_cthickening _ hxs)
-  have hshift : x + h • EuclideanSpace.single k (1 : ℝ) ∈ Ω := by
-    apply hηs
-    apply closedBall_subset_cthickening hxs |h|
-    rw [mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul]
-    simp only [PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs, le_refl]
-  simp only [diffQuot_apply_of_ne k hh, indicator_of_mem hbase, indicator_of_mem hshift]
-
 private theorem nirenbergTestFunction_indicator_eq
     {Ω : Set E} {η u : E → ℝ} (k : Fin d) (h : ℝ)
     (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
@@ -184,8 +169,8 @@ theorem integral_mul_nirenbergTestFunction_eq_local
   filter_upwards with x
   by_cases hx : η x = 0
   · simp [hx]
-  · rw [diffQuot_indicator_eq_on_cutoff k h hηs hx,
-      diffQuot_indicator_eq_on_cutoff k h hηs hx]
+  · rw [Elliptic.diffQuot_indicator_eq_on_support k h hηs hx,
+      Elliptic.diffQuot_indicator_eq_on_support k h hηs hx]
 
 theorem integral_weight_mul_nirenbergTestFunction_eq_local
     {Ω : Set E} (hΩ : MeasurableSet Ω) {a u v η : E → ℝ}
@@ -251,7 +236,7 @@ theorem neg_integral_weight_mul_nirenbergTestFunction_ge_local
     funext x
     by_cases hx : η x = 0
     · simp [hx]
-    · rw [diffQuot_indicator_eq_on_cutoff k h hηs hx]
+    · rw [Elliptic.diffQuot_indicator_eq_on_support k h hηs hx]
   have hU : (fun x => (η x * Ω.indicator u x)^2) = fun x => (η x * u x)^2 := by
     funext x
     by_cases hx : η x = 0

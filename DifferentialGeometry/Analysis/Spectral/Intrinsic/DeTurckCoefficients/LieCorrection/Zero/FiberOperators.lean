@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
 import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.DomainPermutation
 import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.SecondOrderTraceCoefficient
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.RicciFlow
@@ -236,34 +237,6 @@ noncomputable def lieCorrectionZeroRiemFib
       (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 4) x
         (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x))))
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem lieCorrectionZero_ddc_section_contMDiff
-    {d : ℕ} (ρ : Equiv.Perm (Fin d)) (Z : ∀ x : M, Tensor0SSpace d I x)
-    (hZ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) x (Z x))) :
-    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) x
-        (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-          (ContinuousMultilinearMap.domDomCongr ρ (Tensor0SSpace.toModel (Z x))))) := by
-  let Zsec : MultilinearSection ℝ E I (TangentSpace I) ∞ d := ⟨Z, hZ⟩
-  refine (MultilinearSection.domDomCongr (IB := I) ∞ ρ Zsec).contMDiff.congr
-    (fun x => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z) x t) ?_
-  ext v
-  rw [MultilinearSection.domDomCongr_apply]
-  change (Z x) (fun i => v (ρ i)) =
-    Tensor0SSpace.eval
-      (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-        (ContinuousMultilinearMap.domDomCongr ρ
-          (Tensor0SSpace.toModel (Z x)))) v
-  rw [Tensor0SSpace.eval_ofModel, ContinuousMultilinearMap.domDomCongr_apply,
-    Tensor0SSpace.toModel_apply]
-  simp only [tangentSpaceModelContinuousLinearEquiv_apply]
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem productModel_eq_productFun {p q : ℕ}
@@ -346,7 +319,7 @@ theorem lieCorrectionZeroTraceStep_section_contMDiff
       (fun x : M => TotalSpace.mk' (Tensor0SModel p ℝ E)
         (E := fun z : M => Tensor0SSpace p I z) x
         (lieCorrectionZeroTraceStep (I := I) g p σ x (Z x))) := by
-  have hZρ := lieCorrectionZero_ddc_section_contMDiff (I := I) σ (fun x => Z x) hZ
+  have hZρ := domDomCongr_section_contMDiff_local (I := I) σ (fun x => Z x) hZ
   have hfield := ContMDiff.clm_bundle_apply (b := id)
     (cometricDoubleTraceFib_contMDiff (I := I) g p) hZρ
   refine hfield.congr (fun x => ?_)
@@ -459,7 +432,7 @@ theorem lieCorrectionZeroMixedConnectionFib_contMDiff
     (φ := fun x => lieCorrectionZeroMixedConnectionFib (I := I) g₀ g₁ g_bg x)
   intro Y
   have hhalf := lieCorrectionZeroMixedConnectionHalfFib_section_contMDiff (I := I) g₀ g₁ g_bg Y
-  have hswap := lieCorrectionZero_ddc_section_contMDiff (I := I) (Equiv.swap 0 1)
+  have hswap := domDomCongr_section_contMDiff_local (I := I) (Equiv.swap 0 1)
     (fun x => lieCorrectionZeroMixedConnectionHalfFib (I := I) g₀ g₁ g_bg x (Y x)) hhalf
   have hswap' : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)

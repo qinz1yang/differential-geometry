@@ -14,23 +14,6 @@ open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry Differenti
 
 universe u
 
-theorem locallyPathConnectedSpace_of_open_cover {X : Type*} [TopologicalSpace X]
-    {κ : Type*} (V : κ → Set X) (hV : ∀ k, IsOpen (V k)) (hcov : ∀ x, ∃ k, x ∈ V k)
-    (hlpc : ∀ k, LocallyPathConnectedSpace ↥(V k)) : LocallyPathConnectedSpace X where
-  path_connected_basis x := by
-    rw [hasBasis_self]
-    intro t ht
-    obtain ⟨k, hk⟩ := hcov x
-    have ht' : (Subtype.val ⁻¹' t : Set ↥(V k)) ∈ 𝓝 (⟨x, hk⟩ : ↥(V k)) :=
-      continuous_subtype_val.continuousAt.preimage_mem_nhds ht
-    obtain ⟨N, ⟨hN, hNpc⟩, hNt⟩ := ((hlpc k).path_connected_basis ⟨x, hk⟩).mem_iff.mp ht'
-    refine ⟨Subtype.val '' N, ?_, hNpc.image continuous_subtype_val, ?_⟩
-    · have := (hV k).isOpenEmbedding_subtypeVal.map_nhds_eq ⟨x, hk⟩
-      rw [← this]
-      exact Filter.image_mem_map hN
-    · rintro _ ⟨y, hy, rfl⟩
-      exact hNt hy
-
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
 
@@ -108,7 +91,7 @@ theorem locallyPathConnectedSpace_region (E : PersistentCuspExterior cores)
     infer_instance
   have hV₂l : LocallyPathConnectedSpace ↥(range e') :=
     he'.toHomeomorph.locallyPathConnectedSpace
-  refine locallyPathConnectedSpace_of_open_cover (κ := Bool)
+  refine locallyPathConnectedSpace_of_openCover (ι := Bool)
     (fun b => if b then V₁ else range e') ?_ ?_ ?_
   · intro b; cases b
     · exact hV₂o

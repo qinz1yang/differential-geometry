@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderProduct
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
+import DifferentialGeometry.Geometry.Curvature.UniversalCover
 
 set_option autoImplicit false
 
@@ -85,7 +86,7 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_product_diffeomorph
       (proj : Riemannian.Topology.UniversalCover M → M) := by
     refine ⟨hlift, h, proj_localDiffeo (I := I), hprojSurj, proj_isCoveringMap, ?_, ?_⟩
     · intro x v w
-      rw [liftedMetric_eq_localPullMetric, localPullMetric_inner]
+      rw [DifferentialGeometry.Geometry.universalCover_liftedMetric_eq_localPull, localPullMetric_inner]
     · intro x
       rfl
   refine ⟨proj ∘ Phi ∘ Psi, ?_⟩

@@ -44,7 +44,7 @@ theorem exists_zero_of_pos_radial_boundary
   dsimp only [q]
   rw [← mul_assoc, hunit, one_mul]
 
-private theorem exists_fixedPoint_closed_unitDisk_aux
+theorem exists_fixedPoint_closed_unitDisk_aux
     (f : C(closedBall (0 : ℂ) 1, closedBall (0 : ℂ) 1)) : ∃ z, f z = z := by
   by_contra h
   push Not at h
@@ -102,9 +102,5 @@ theorem exists_fixedPoint_closedBall (c : ℂ) {r : ℝ} (hr : 0 ≤ r)
     ring
   obtain ⟨z, hz⟩ := exists_fixedPoint_closed_unitDisk_aux (b.comp (f.comp a))
   exact ⟨a z, (hab (f (a z))).symm.trans (congrArg a hz)⟩
-
-theorem exists_fixedPoint_closed_unitDisk
-    (f : C(closedBall (0 : ℂ) 1, closedBall (0 : ℂ) 1)) : ∃ z, f z = z :=
-  exists_fixedPoint_closedBall 0 zero_le_one f
 
 end DifferentialGeometry.Topology.FixedPoint

@@ -33,10 +33,6 @@ theorem contMDiffAt_circleRootOf (p : ℕ) {t : Circle} (ht : (t : ℂ) ∈ Comp
     ContMDiffAt (𝓡 1) (𝓡 1) ∞ (circleRootOf p) t :=
   DifferentialGeometry.Circle.contMDiffAt_circleRootOf p ht
 
-theorem exists_toCircle_mul_of_pow_eq {p : ℕ} [NeZero p] {v w : Circle} (h : v ^ p = w ^ p) :
-    ∃ j : ZMod p, w = ZMod.toCircle j * v :=
-  DifferentialGeometry.Circle.exists_toCircle_mul_of_pow_eq h
-
 def localRoot (p : ℕ) (t₀ t : Circle) : Circle := circleRootOf p t₀ * circleRootOf p (t * t₀⁻¹)
 
 theorem localRoot_pow (p : ℕ) [NeZero p] (t₀ t : Circle) : localRoot p t₀ t ^ p = t :=
@@ -119,7 +115,7 @@ theorem contMDiffAt_descend {F G X : Type*} [NormedAddCommGroup F] [NormedSpace 
 theorem cover_root_eq {Ψ : Circle → LensSphere}
     (hΨ : ∀ v j, Ψ (ZMod.toCircle j * v) = lensTwist p e j (Ψ v)) {v w : Circle}
     (h : v ^ p = w ^ p) : T.cover (Ψ w) = T.cover (Ψ v) := by
-  obtain ⟨j, rfl⟩ := exists_toCircle_mul_of_pow_eq h
+  obtain ⟨j, rfl⟩ := Circle.exists_toCircle_mul_of_pow_eq h
   rw [hΨ, T.cover_lensTwist]
 
 theorem cover_root_eq_of_pow {Ψ : Circle → LensSphere}

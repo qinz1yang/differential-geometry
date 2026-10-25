@@ -126,11 +126,11 @@ theorem laplacian_family_contMDiffOn [SigmaCompactSpace M] {D : RealTimeInterval
       rwa [extChartAt_source (I := I) α] at hsrc
     simp only [Function.comp_apply]
     rw [laplacian_levi_eq (g r.1) (hus r.1 hr.1) r.2,
-      voss_weyl_laplacian_formula_pointwise (g r.1) α (hus r.1 hr.1) hsrc',
+      voss_weyl_laplacian_formula_of_closed (g r.1) α (hus r.1 hr.1) hsrc',
       chartVossWeylLaplacian_def, chartDensityOnE, (extChartAt I α).left_inv hsrc]
   · simp only [Function.comp_apply]
     rw [laplacian_levi_eq (g z.1) (hus z.1 hz.1) z.2,
-      voss_weyl_laplacian_formula_pointwise (g z.1) α (hus z.1 hz.1) (mem_chart_source H α),
+      voss_weyl_laplacian_formula_of_closed (g z.1) α (hus z.1 hz.1) (mem_chart_source H α),
       chartVossWeylLaplacian_def, chartDensityOnE,
       (extChartAt I α).left_inv (mem_extChartAt_source α)]
 

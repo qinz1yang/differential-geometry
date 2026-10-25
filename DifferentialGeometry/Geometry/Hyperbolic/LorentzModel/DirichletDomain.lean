@@ -168,7 +168,7 @@ theorem isCompact_preimage_cube (c : ℝ) :
     (MatrixSum.isClosed_unitary (Fin n) (Fin 1) ℝ).isClosedEmbedding_subtypeVal
   exact hce.isCompact_preimage hK
 
-private theorem isCompact_orbit_preimage_aux (hn : 1 ≤ n) (R : ℝ) :
+theorem isCompact_orbit_preimage_aux (hn : 1 ≤ n) (R : ℝ) :
     letI := poMulAction hn
     IsCompact {g : PO n 1 | dist (g • (basepointH : HUpper n)) basepointH ≤ R} := by
   let := poMulAction hn
@@ -251,14 +251,6 @@ private theorem properSMul_po (hn : 1 ≤ n) :
       _ ≤ R + S := add_le_add (by simpa [dist_comm] using hUR huU) (hVS hguV)
   · rintro ⟨⟨g, u⟩, ⟨⟨hgC, huU⟩, hguV⟩, rfl⟩
     exact ⟨g • u, ⟨u, huU, rfl⟩, hguV⟩
-
-theorem isCompact_orbit_preimage (hn : 1 ≤ n) (R : ℝ) :
-    letI := poMulAction hn
-    IsCompact {g : PO n 1 | dist (g • (basepointH : HUpper n)) basepointH ≤ R} := by
-  let := poMulAction hn
-  let : ProperSMul (PO n 1) (HUpper n) := properSMul_po hn
-  exact DifferentialGeometry.Geometry.Metric.isCompact_setOf_dist_smul_le
-    (G := PO n 1) (X := HUpper n) basepointH R
 
 theorem finite_setOf_coe_le (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) (R : ℝ) :

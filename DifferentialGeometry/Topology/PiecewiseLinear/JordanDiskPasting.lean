@@ -8,6 +8,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
 import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLevel
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
 import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
 open Set Topology Metric
 
@@ -39,7 +40,7 @@ theorem exists_homeomorph_image_closure_inside_eq_closedBall {J : Set Schoenflie
   have hJe : e '' J = sphere 0 1 := by
     rw [← PlanarJordan.frontier_closure_inside hJ, e.image_frontier, he, hfr]
   refine ⟨e, hJe, he, ?_⟩
-  rw [PlanarJordan.image_inside, hJe, hint]
+  rw [Schoenflies.image_inside_homeomorph, hJe, hint]
 
 theorem isConnected_setOf_one_lt_norm_lt {ε : ℝ} (hε : 0 < ε) :
     IsConnected {z : Schoenflies.Plane | 1 < ‖z‖ ∧ ‖z‖ < 1 + ε} := by

@@ -43,7 +43,7 @@ private theorem ball_volume_eq_of_metric_heq
   cases eq_of_heq hp
   rfl
 
-private theorem curvature_sq_eq_of_metric_heq
+theorem curvature_sq_eq_of_metric_heq
     {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
     (hg : HEq g h) {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x') :
     normSq0S g x 4 (metricRm04At g x) =
@@ -53,7 +53,7 @@ private theorem curvature_sq_eq_of_metric_heq
   cases eq_of_heq hx
   rfl
 
-private theorem trace_point_heq_of_index_eq
+theorem trace_point_heq_of_index_eq
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {p : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle p)
     {j k : Fin (H.eventCount + 1)} (hjk : j = k)

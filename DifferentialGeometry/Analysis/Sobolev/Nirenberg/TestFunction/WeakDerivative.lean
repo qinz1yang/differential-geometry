@@ -15,7 +15,7 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem memLp_cutoff_mul
+theorem memLp_cutoff_mul
     {Ω : Set E} (hΩ : IsOpen Ω) {u χ : E → ℝ}
     (hu : MemLp u 2 (volume.restrict Ω))
     (hχ : Continuous χ) (hχc : HasCompactSupport χ) (hχs : tsupport χ ⊆ Ω) :

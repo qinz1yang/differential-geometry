@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodSurgery
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
+import DifferentialGeometry.Topology.Compactness.Tube
 
 open Set Topology
 
@@ -124,7 +125,7 @@ theorem exists_relative_collar_extension_of_polyhedral_mark_with_support
     hpositive, -⟩ :=
     exists_relative_collar_extension_of_polyhedral_mark K H hK hH hHK hZ hZH hP hab
       hρ₀ hW₀K hbottom₀ htrace₀
-  obtain ⟨c, hac, hcb, hcO⟩ := exists_short_product_image_subset_of_compact
+  obtain ⟨c, hac, hcb, hcO⟩ := IsCompact.exists_image_prod_Icc_subset
     (isPolyhedron_space H).isCompact hab hρ.isPiecewiseAffineOn.continuousOn
     (hρ.bijOn.mapsTo.mono_right hWK) (fun x hx => by rw [hbottom x hx]; exact hx) hO
   let W' := ρ '' (H.space ×ˢ Icc a c)

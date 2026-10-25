@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientLpNormPerIndex
+import DifferentialGeometry.Analysis.Normed.FiniteSum
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -45,13 +47,6 @@ private lemma a3_pouTsupport_isCompact (α : M) :
     IsCompact (tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
   (isClosed_tsupport _).isCompact
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma a3_pouTsupport_subset_chartSource (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      (chartAt H α).source :=
-  chartAtlasPOU_isSubordinate (I := I) (M := M) α
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
@@ -151,7 +146,7 @@ private lemma chartTensorRSCovariantDerivative_pouWeightedNorm_aestronglyMeasura
     (a3_pouTsupport_isCompact (I := I) (M := M) α)
     h_meas
   have hsub : tsupport ρ ⊆ (chartAt H α).source :=
-    a3_pouTsupport_subset_chartSource (I := I) (M := M) α
+    Elliptic.pouTsupport_subset_chartAt_source (I := I) (M := M) α
   have h_pou_on : ContinuousOn ρ (tsupport ρ) := by
     rw [hρ_def]
     exact ((chartAtlasPOU I M α).contMDiff.continuous).continuousOn
@@ -239,10 +234,10 @@ private lemma chartTensorRSSlotCorrection_norm_sq_le
         2 * (‖∑ i : Fin r, a i‖ ^ 2 + ‖∑ l : Fin s, c l‖ ^ 2) :=
     norm_sq_neg_sum_add_sum_le_two_mul a c
   have h_u_pm : ‖∑ i : Fin r, a i‖ ^ 2 ≤ (r : ℝ) * ∑ i : Fin r, ‖a i‖ ^ 2 := by
-    simpa using sum_norm_sq_le_card_mul_sum_norm_sq
+    simpa using Finset.norm_sum_sq_le_card_mul_sum_norm_sq
       (s := (Finset.univ : Finset (Fin r))) a
   have h_v_pm : ‖∑ l : Fin s, c l‖ ^ 2 ≤ (s : ℝ) * ∑ l : Fin s, ‖c l‖ ^ 2 := by
-    simpa using sum_norm_sq_le_card_mul_sum_norm_sq
+    simpa using Finset.norm_sum_sq_le_card_mul_sum_norm_sq
       (s := (Finset.univ : Finset (Fin s))) c
   have h_r_le : (r : ℝ) ≤ (r : ℝ) + (s : ℝ) := by
     have : (0 : ℝ) ≤ (s : ℝ) := by positivity
@@ -264,7 +259,6 @@ private lemma chartTensorRSSlotCorrection_norm_sq_le
             ((r : ℝ) + (s : ℝ)) * (∑ l : Fin s, ‖c l‖ ^ 2) :=
           mul_le_mul_of_nonneg_right h_s_le h_c_sum_nn
         nlinarith only [h1, h2]
-
 
 end HebeyBlock
 end Sobolev

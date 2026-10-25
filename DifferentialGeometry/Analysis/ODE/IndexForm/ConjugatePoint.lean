@@ -9,51 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.ODE
 
-private theorem exists_norm_bound_shifted
-    {F : Type*} [NormedAddCommGroup F] {f : ℝ → F}
-    (hf : ContinuousOn f (Icc (0 : ℝ) 1)) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc (0 : ℝ) 1, ‖f t‖ ≤ C := by
-  have hnorm : ContinuousOn (fun t : ℝ => ‖f t‖) (Icc (0 : ℝ) 1) :=
-    continuous_norm.comp_continuousOn hf
-  obtain ⟨C, hC⟩ := isCompact_Icc.bddAbove_image hnorm
-  refine ⟨max C 0, le_max_right _ _, ?_⟩
-  intro t ht
-  exact (hC ⟨t, ht, rfl⟩).trans (le_max_left _ _)
-
-private theorem indexForm_abs_le_shifted
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {R : ℝ → F →L[ℝ] F} {W V : ℝ → F} {a b KR KW KV : ℝ}
-    (hKR : 0 ≤ KR) (hKW : 0 ≤ KW) (hKV : 0 ≤ KV)
-    (hR : ∀ t ∈ uIcc a b, ‖R t‖ ≤ KR)
-    (hW : ∀ t ∈ uIcc a b, ‖W t‖ ≤ KW)
-    (hV : ∀ t ∈ uIcc a b, ‖V t‖ ≤ KV) :
-    |indexForm R a b W V W V| ≤ (KV ^ 2 + KR * KW ^ 2) * |b - a| := by
-  have hpoint {t : ℝ} (ht : t ∈ uIcc a b) :
-      |indexIntegrand R W V W V t| ≤ KV ^ 2 + KR * KW ^ 2 := by
-    have hRW : ‖R t (W t)‖ ≤ KR * KW :=
-      ((R t).le_opNorm (W t)).trans
-        (mul_le_mul (hR t ht) (hW t ht) (norm_nonneg _) hKR)
-    have hVV : ‖V t‖ * ‖V t‖ ≤ KV * KV := by
-      nlinarith only [mul_nonneg (sub_nonneg.mpr (hV t ht))
-        (add_nonneg hKV (norm_nonneg (V t)))]
-    have hRWW : ‖R t (W t)‖ * ‖W t‖ ≤ (KR * KW) * KW :=
-      mul_le_mul hRW (hW t ht) (norm_nonneg _) (mul_nonneg hKR hKW)
-    unfold indexIntegrand
-    calc
-      |⟪V t, V t⟫ - ⟪R t (W t), W t⟫|
-          ≤ |⟪V t, V t⟫| + |⟪R t (W t), W t⟫| := abs_sub _ _
-      _ ≤ ‖V t‖ * ‖V t‖ + ‖R t (W t)‖ * ‖W t‖ :=
-        add_le_add (abs_real_inner_le_norm _ _) (abs_real_inner_le_norm _ _)
-      _ ≤ KV * KV + (KR * KW) * KW := add_le_add hVV hRWW
-      _ = KV ^ 2 + KR * KW ^ 2 := by ring
-  unfold indexForm
-  have hbound := intervalIntegral.norm_integral_le_of_norm_le_const
-    (f := indexIntegrand R W V W V) (C := KV ^ 2 + KR * KW ^ 2)
-    (fun t ht => by
-      simpa only [Real.norm_eq_abs] using hpoint (uIoc_subset_uIcc ht))
-  simpa only [Real.norm_eq_abs] using hbound
-
-private theorem indexForm_affine_comp
+theorem indexForm_affine_comp
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {R : ℝ → F →L[ℝ] F} {W V : ℝ → F} (a ℓ s t : ℝ) :
     indexForm (fun q => ℓ ^ 2 • R (a + ℓ * q)) s t
@@ -78,7 +34,7 @@ private theorem indexForm_affine_comp
         (a := s) (b := t) (fun q => indexIntegrand R W V W V q) ℓ a
       simpa only [smul_eq_mul] using congrArg (fun x : ℝ => ℓ * x) hchange
 
-private theorem deriv_affine_comp
+theorem deriv_affine_comp
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : ℝ → F} (hf : ContDiff ℝ ∞ f) (a ℓ t : ℝ) :
     deriv (fun q => f (a + ℓ * q)) t = ℓ • deriv f (a + ℓ * t) := by
@@ -108,9 +64,9 @@ theorem IsJacobiFieldOn.exists_indexForm_neg_shifted
       isOpen_univ (subset_univ _) hya hyc hne
   have hDcont : ContinuousOn (deriv W) (Icc (0 : ℝ) 1) :=
     (hW.of_le (by simp)).continuous_deriv_one.continuousOn
-  obtain ⟨KR, hKR, hKRbound⟩ := exists_norm_bound_shifted hR
-  obtain ⟨KW, hKW, hKWbound⟩ := exists_norm_bound_shifted hW.continuous.continuousOn
-  obtain ⟨KV, hKV, hKVbound⟩ := exists_norm_bound_shifted hDcont
+  obtain ⟨KR, hKR, hKRbound⟩ := exists_norm_bound hR
+  obtain ⟨KW, hKW, hKWbound⟩ := exists_norm_bound hW.continuous.continuousOn
+  obtain ⟨KV, hKV, hKVbound⟩ := exists_norm_bound hDcont
   let Cstart : ℝ := KV ^ 2 + KR * KW ^ 2
   let Cleft : ℝ := (2 * KV) ^ 2 + KR * (2 * KV) ^ 2
   let Ctotal : ℝ := 2 * Cstart + Cleft
@@ -193,7 +149,7 @@ theorem IsJacobiFieldOn.exists_indexForm_neg_shifted
       intro t ht
       rw [uIcc_of_le (by linarith only [ha0] : a ≤ 2 * a)] at ht
       exact hQderBound t ht
-    have hraw := indexForm_abs_le_shifted hKR (mul_nonneg (mul_nonneg (by norm_num) hKV) ha0.le) (mul_nonneg (by norm_num) hKV) hR' hQ' hQD'
+    have hraw := index_abs_le hKR (mul_nonneg (mul_nonneg (by norm_num) hKV) ha0.le) (mul_nonneg (by norm_num) hKV) hR' hQ' hQD'
     have hlen : |2 * a - a| = a := by rw [show 2 * a - a = a by ring, abs_of_pos ha0]
     have hsmall : 2 * KV * a ≤ 2 * KV := by
       nlinarith only [hKV, ha0, haSmall,
@@ -225,7 +181,7 @@ theorem IsJacobiFieldOn.exists_indexForm_neg_shifted
       intro t ht
       rw [uIcc_of_le (by linarith only [ha0] : (0 : ℝ) ≤ 2 * a)] at ht
       exact hVbound t ⟨ht.1, ht.2.trans h2a.le⟩
-    have hraw := indexForm_abs_le_shifted hKR hKW hKV hR' hW' hV'
+    have hraw := index_abs_le hKR hKW hKV hR' hW' hV'
     have hlen : |2 * a - 0| = 2 * a := by
       rw [sub_zero]
       exact abs_of_nonneg (by linarith only [ha0])
@@ -417,7 +373,7 @@ theorem IsJacobiFieldOn.not_conjugate_of_indexForm_nonneg_shifted
     ∀ c ∈ Ioo (0 : ℝ) 1, y c ≠ 0 := by
   intro c hc hyc
   obtain ⟨a, ha0, ha2, Z, hZ, hZa, hZ1, hneg⟩ :=
-    IsJacobiFieldOn.exists_indexForm_neg_shifted hsol hc hR hSym hy hya hyc hne
+    _root_.DifferentialGeometry.Analysis.ODE.IsJacobiFieldOn.exists_indexForm_neg_shifted hsol hc hR hSym hy hya hyc hne
   have ha : a ∈ Ioo (0 : ℝ) 1 := ⟨ha0, by linarith only [ha2]⟩
   exact (not_lt_of_ge (hnonneg a ha Z hZ hZa hZ1)) hneg
 

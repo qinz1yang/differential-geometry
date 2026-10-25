@@ -19,7 +19,7 @@ universe u
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-private theorem volume_ball_restrictOpen_eq_of_subset
+theorem volume_ball_restrictOpen_eq_of_subset
     {P : OrientedThreeStage.{u}} (g : P.Metric) (U : Opens P.Carrier)
     [SigmaCompactSpace U] (p : U) (r : ℝ)
     (hball : riemannianBallOf g p.val r ⊆ U) :
@@ -103,7 +103,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
     (mul_le_mul_of_nonneg_right hα1 hr.le).trans (by simpa only [one_mul] using hrR)
   have hsubset : riemannianBallOf (H.stageMetric (H.activeStage t) t) p (α * r) ⊆ U := by
     rw [hU]
-    exact riemannianBallOf_mono _ _ (hαrR.trans hRρ)
+    exact DifferentialGeometry.riemannianBallOf_mono _ _ (hαrR.trans hRρ)
   have hterminalVolume : ENNReal.ofReal κ * ENNReal.ofReal (α * r) ^ 3 ≤
       riemannianVolumeMeasure ThreeModel U (S.base.metric t)
         (riemannianBallOf (S.base.metric t) x (α * r)) := by
@@ -141,7 +141,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
             (A.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) r) := by
     refine hterminalVolume.trans (hcomparison.trans ?_)
     exact mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor)
-      ((MeasureTheory.measure_mono (riemannianBallOf_mono _ _ hradius)).trans hmap)
+      ((MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ hradius)).trans hmap)
   have hcancel : ENNReal.ofReal (Real.exp (-27 * K * τ)) *
       ENNReal.ofReal (Real.exp (27 * K * τ)) = 1 := by
     rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]

@@ -12,6 +12,7 @@ import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
 import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
 import DifferentialGeometry.Topology.UniformConvergence
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
 
 set_option autoImplicit false
 
@@ -23,21 +24,6 @@ open scoped Manifold Topology ContDiff
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 open DifferentialGeometry.CheegerGromovCompactness
-
-private theorem eventually_forall_of_isCompact_local {X : Type*} [TopologicalSpace X] {S : Set X}
-    (hS : IsCompact S) {P : ℕ → X → Prop}
-    (hP : ∀ x ∈ S, ∃ N ∈ 𝓝 x, ∀ᶠ n in atTop, ∀ z ∈ N, P n z) :
-    ∀ᶠ n in atTop, ∀ z ∈ S, P n z := by
-  refine hS.induction_on (p := fun T => ∀ᶠ n in atTop, ∀ z ∈ T, P n z) ?_ ?_ ?_ ?_
-  · exact Eventually.of_forall fun _ _ hz => hz.elim
-  · intro s t hst ht
-    exact ht.mono fun n hn z hz => hn z (hst hz)
-  · intro s t hs ht
-    filter_upwards [hs, ht] with n hn1 hn2 z hz
-    exact hz.elim (hn1 z) (hn2 z)
-  · intro x hx
-    obtain ⟨N, hN, hev⟩ := hP x hx
-    exact ⟨N, mem_nhdsWithin_of_mem_nhds hN, hev⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -171,7 +157,7 @@ theorem eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp {k : ℕ} {s : 
   have hcov : ∀ y ∈ L, y ∈ U (j ((extChartAt I p).symm y)) := fun y hy =>
     ⟨(hLO hy).1, (hLO hy).2, mem_extChartAt_source _⟩
   refine ⟨?_, ?_⟩
-  · have hev := eventually_forall_of_isCompact_local hL (P := fun n y =>
+  · have hev := eventually_forall_of_isCompact hL (P := fun n y =>
       hs n ((extChartAt I p).symm y) ∈ j.target ∧
         j.symm (hs n ((extChartAt I p).symm y)) ∈ (extChartAt I p).source) (by
       intro y hy

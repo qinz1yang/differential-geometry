@@ -23,24 +23,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem tensorChartComp_eq_zero_of_notMem_finset
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) {α : M}
-    (hα : α ∉ chartAtlasPOUFinset (I := I) (M := M))
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tensorChartComp (I := I) (M := M) g r s T α Idx Jdx = (fun _ => (0 : ℝ)) := by
-  have hρ_zero : ∀ x : M, (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x = 0 :=
-    fun x => chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
-  funext y
-  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [tensorChartComp_apply_of_mem (I := I) (M := M) g r s T α Idx Jdx hy]
-    unfold tensorChartComponentPou
-    rw [hρ_zero]
-    ring
-  · exact tensorChartComp_apply_of_notMem (I := I) (M := M) g r s T α Idx Jdx hy
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wtwokTwoNorm_chartTerm_eq_zero_of_notMem_finset
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (k : ℕ)
@@ -55,7 +37,7 @@ theorem wtwokTwoNorm_chartTerm_eq_zero_of_notMem_finset
   intro Idx _
   refine Finset.sum_eq_zero ?_
   intro Jdx _
-  rw [tensorChartComp_eq_zero_of_notMem_finset (I := I) (M := M) g r s T hα Idx Jdx]
+  rw [tensorChartComp_eq_zero_of_notMem_chartAtlasPOU_finset (I := I) (M := M) g r s T hα Idx Jdx]
   exact wkpNorm_zero_fun_zero (d := Module.finrank ℝ E) (by norm_num)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
 
@@ -69,7 +51,7 @@ theorem memWkp_tensorChartComp_of_notMem_finset
     MemWkp (d := Module.finrank ℝ E) (2 * k) 2
       (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  rw [tensorChartComp_eq_zero_of_notMem_finset (I := I) (M := M) g r s T hα Idx Jdx]
+  rw [tensorChartComp_eq_zero_of_notMem_chartAtlasPOU_finset (I := I) (M := M) g r s T hα Idx Jdx]
   exact MemWkp_zero_fun (d := Module.finrank ℝ E) (by norm_num)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
 
@@ -131,7 +113,6 @@ theorem MemWtwokTwo.memWkp_chartComp
       (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
       (chartTargetEuclid (I := I) (M := M) α) :=
   hT α Idx Jdx
-
 
 def wtwokTwoChartTerm
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
@@ -222,18 +203,6 @@ theorem wkpNorm_tensorChartComp_le_wtwokTwoNorm
     (fun Jdx _ => zero_le) (Finset.mem_univ Jdx)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem tensorChartComp_reconstruct
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    tensorChartPushed (I := I) (M := M) g r s T α y =
-      ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y •
-            tensorChartBasisElement (E := E) r s Idx Jdx :=
-  tensorChartPushed_eq_sum_tensorChartComp (I := I) (M := M) g r s T α y
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartPushed_eqOn_zero_of_tensorChartComp_eqOn_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
@@ -245,7 +214,7 @@ theorem tensorChartPushed_eqOn_zero_of_tensorChartComp_eqOn_zero
       (fun _ => (0 : TensorRSModel r s ℝ E))
       (chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
-  rw [tensorChartComp_reconstruct (I := I) (M := M) g r s T α y]
+  rw [tensorChartPushed_eq_sum_tensorChartComp (I := I) (M := M) g r s T α y]
   refine Finset.sum_eq_zero ?_
   intro Idx _
   refine Finset.sum_eq_zero ?_

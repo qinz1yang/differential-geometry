@@ -228,7 +228,7 @@ private theorem exists_global_ext
       rw [hs, one_smul]
     exact hWgW.deriv_eq
 
-private theorem exists_norm_bound
+theorem exists_norm_bound
     {G : Type*} [NormedAddCommGroup G]
     {f : ℝ → G}
     (hf : ContinuousOn f (Icc (0 : ℝ) 1)) :
@@ -320,7 +320,7 @@ private theorem integrand_abs_le
     _ ≤ KV * KV + (KR * KW) * KW := add_le_add hVV hRWW
     _ = KV ^ 2 + KR * KW ^ 2 := by ring
 
-private theorem index_abs_le
+theorem index_abs_le
     {R : ℝ → F →L[ℝ] F} {W V : ℝ → F}
     {a b KR KW KV : ℝ}
     (hKR : 0 ≤ KR) (hKW : 0 ≤ KW) (hKV : 0 ≤ KV)

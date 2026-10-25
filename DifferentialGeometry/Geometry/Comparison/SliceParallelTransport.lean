@@ -199,7 +199,7 @@ theorem hasDerivAt_inner_gradFun
           (covDerivAlong (I := I) g γ V t)) t := by
   have hgrad : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% fun x => gradFun (I := I) g F x) :=
-    gradFun_contMDiff_total_section (I := I) g hF
+    gradFun_contMDiff_total (I := I) g hF
   have hGdiff : DifferentiableAt ℝ
       (chartRepAt (I := I) γ (fun s => gradFun (I := I) g F (γ s)) t) t :=
     chartRep_sec_diff (I := I) hγ (fun x => gradFun (I := I) g F x) hgrad t
@@ -516,7 +516,7 @@ private theorem exists_local_sliceTangent_iff
   classical
   set ν : Fin m → ∀ z : M, TangentSpace I z := fun i z => gradFun (I := I) g (F i) z with hνdef
   have hνsm : ∀ i : Fin m, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (ν i)) := fun i =>
-    gradFun_contMDiff_total_section (I := I) g (hfam.contMDiff i)
+    gradFun_contMDiff_total (I := I) g (hfam.contMDiff i)
   set S : Fin m → Fin m → ∀ z : M, TangentSpace I z := fun i j =>
     covApply (LeviCivita (I := I) g) (ν j) (ν i) with hSdef
   have hSsm : ∀ i j : Fin m, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (S i j)) := by

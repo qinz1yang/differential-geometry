@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiFiel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.SectionOperations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 
 set_option autoImplicit false
 
@@ -277,7 +278,7 @@ private theorem mfderiv_covDerivAlong_jacobiField {k : ℕ} (hk : k < ch.n)
   have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (ch.γ k) r :=
     (ch.contMDiff k).mdifferentiableAt (by simp)
   have hV := differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-    ((ch.contMDiff_jacobiField i hk).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)) r
+    ((ch.contMDiff_jacobiField i hk).of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) r
   rw [mfderiv_covDerivAlong_of_isLocalDiffeomorph _ _ ((ch.W k).localDiffeomorph j) hmet (ch.γ k)
     (ch.jacobiField i k) hγ hV]
   have hU : ∀ᶠ s in 𝓝 r, s ∈ ch.K k ∧ 0 < s ∧ s ∈ Ioo (H.regularizedStageStart T (ch.W k).a j.val)

@@ -204,7 +204,7 @@ theorem closedPantsLeftCircle_val (t : Circle) :
 theorem bijective_map_closedPantsLeftCircle (t : Circle) :
     Function.Bijective (FundamentalGroup.map closedPantsLeftCircle t) := by
   rw [closedPantsLeftCircle, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  exact (bijective_map_homeomorph closedPantsLeftRadialHomeomorph _).comp
+  exact (bijective_fundamentalGroupMap_homeomorph closedPantsLeftRadialHomeomorph _).comp
     (bijective_map_radialAnnulusCircle _ _ _ (by norm_num)
       closedPantsLeftConvex_sphere convex_closedPantsLeftConvex t)
 
@@ -277,7 +277,7 @@ theorem closedPantsRightCircle_val (t : Circle) :
 theorem bijective_map_closedPantsRightCircle (t : Circle) :
     Function.Bijective (FundamentalGroup.map closedPantsRightCircle t) := by
   rw [closedPantsRightCircle, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  exact (bijective_map_homeomorph closedPantsRightRadialHomeomorph _).comp
+  exact (bijective_fundamentalGroupMap_homeomorph closedPantsRightRadialHomeomorph _).comp
     (bijective_map_radialAnnulusCircle _ _ _ (by norm_num)
       closedPantsRightConvex_sphere convex_closedPantsRightConvex t)
 

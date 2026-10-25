@@ -11,6 +11,7 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAn
 import DifferentialGeometry.Geometry.Comparison.Toponogov.SupportAlgebra
 import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
 import DifferentialGeometry.Geometry.Curvature.Nonnegative
+import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 set_option autoImplicit false
 
@@ -45,43 +46,7 @@ def squaredRiemannianDistanceDefect (g : SmoothRiemannianMetric I M)
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
-private theorem riemannianEDistOf_toReal_sq_le_curveEnergy_of_contMDiffOn
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
-    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b))
-    (hE : IntegrableOn (fun t : ℝ => g.inner (γ t)
-      (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
-      (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))) (Icc a b) (MeasureTheory.volume)) :
-    (riemannianEDistOf (I := I) g (γ a) (γ b)).toReal ^ 2 ≤
-      (b - a) * curveEnergy (I := I) g γ a b := by
-  have hENN := edistOf_le_energy (I := I) g hab hγ hE
-  have hright : ENNReal.ofReal (Real.sqrt (b - a) *
-      Real.sqrt (curveEnergy (I := I) g γ a b)) ≠ (⊤ : ℝ≥0∞) := ENNReal.ofReal_ne_top
-  have hleft : riemannianEDistOf (I := I) g (γ a) (γ b) ≠ (⊤ : ℝ≥0∞) :=
-    ne_top_of_le_ne_top hright hENN
-  have hreal := (ENNReal.toReal_le_toReal hleft hright).2 hENN
-  rw [ENNReal.toReal_ofReal
-    (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))] at hreal
-  have hlen : 0 ≤ b - a := sub_nonneg.mpr hab
-  have henergy : 0 ≤ curveEnergy (I := I) g γ a b := by
-    apply intervalIntegral.integral_nonneg hab
-    intro t _ht
-    let v := mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)
-    rcases eq_or_ne v 0 with hv | hv
-    · simp only [v, hv, map_zero]
-      exact le_rfl
-    · exact (g.pos (γ t) v hv).le
-  have hsquare := (sq_le_sq₀ ENNReal.toReal_nonneg
-    (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).2 hreal
-  calc
-    (riemannianEDistOf (I := I) g (γ a) (γ b)).toReal ^ 2 ≤
-        (Real.sqrt (b - a) * Real.sqrt (curveEnergy (I := I) g γ a b)) ^ 2 := hsquare
-    _ = (b - a) * curveEnergy (I := I) g γ a b := by
-      rw [mul_pow, Real.sq_sqrt hlen, Real.sq_sqrt henergy]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem inner_congr_of_base_eq (g : SmoothRiemannianMetric I M) {a b : M}
+theorem inner_congr_of_base_eq (g : SmoothRiemannianMetric I M) {a b : M}
     {v w : TangentSpace I a} {v' w' : TangentSpace I b}
     (hab : a = b) (hv : v = v') (hw : w = w') :
     g.inner a v w = g.inner b v' w' := by
@@ -213,7 +178,7 @@ theorem exists_squaredDistanceLowerSupport_of_positive
     have hc0 : (fun t : ℝ => D.variation (r - r₀) t) 0 = p := by
       change D.variation (r - r₀) 0 = p
       rw [D.fixedInitial (r - r₀), D.central 0, D.agrees 0 ⟨le_rfl, hL.le⟩, hγ0]
-    have hbound := riemannianEDistOf_toReal_sq_le_curveEnergy_of_contMDiffOn (I := I) g
+    have hbound := riemannianEDistOf_toReal_sq_le_curveEnergy (I := I) g
       (γ := fun t : ℝ => D.variation (r - r₀) t) hL.le (hslice_smooth (r - r₀))
       (integrableOn_inner_mfderiv_self_of_contMDiffOn (I := I) g (hslice_smooth (r - r₀)))
     have hbound' : (riemannianEDistOf (I := I) g p (β r)).toReal ^ 2 ≤

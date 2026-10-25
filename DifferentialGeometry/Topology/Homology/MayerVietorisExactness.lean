@@ -10,20 +10,6 @@ namespace DifferentialGeometry.Homology
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
   (X : TopCat.{u}) (s t : Set X)
 
-private theorem mv_twoSetFamily_open (hs : IsOpen s) (ht : IsOpen t) :
-    ∀ b, IsOpen (twoSetFamily X s t b) := by
-  intro b
-  cases b
-  · exact ht
-  · exact hs
-
-private theorem mv_twoSetFamily_cover (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) :
-    ∀ x : X, ∃ b, x ∈ twoSetFamily X s t b := by
-  intro x
-  rcases hcover x with h | h
-  · exact ⟨true, h⟩
-  · exact ⟨false, h⟩
-
 private theorem homology_map_comp_apply
     {K L M : ChainComplex (ModuleCat.{u} k) ℕ} (f : K ⟶ L) (g : L ⟶ M)
     (n : ℕ) (a : K.homology n) :
@@ -129,7 +115,7 @@ theorem singularMayerVietoris_exact_sum
   let e := homologyBiprodEquiv ((TopCat.toSSet.obj (TopCat.of s)).chainComplex R)
     ((TopCat.toSSet.obj (TopCat.of t)).chainComplex R) n
   let i := smallChainHomologyIso X (twoSetFamily X s t) R
-    (mv_twoSetFamily_open X s t hs ht) (mv_twoSetFamily_cover X s t hcover) n
+    (twoSetFamily_open X s t hs ht) (twoSetFamily_cover X s t hcover) n
   have hexact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp
     ((subspaceSmallShortExact X s t R).homology_exact₂ n)
   intro p
@@ -161,7 +147,7 @@ theorem singularMayerVietoris_exact_connecting
   let e := homologyBiprodEquiv ((TopCat.toSSet.obj (TopCat.of s)).chainComplex R)
     ((TopCat.toSSet.obj (TopCat.of t)).chainComplex R) (n + 1)
   let i := smallChainHomologyIso X (twoSetFamily X s t) R
-    (mv_twoSetFamily_open X s t hs ht) (mv_twoSetFamily_cover X s t hcover) (n + 1)
+    (twoSetFamily_open X s t hs ht) (twoSetFamily_cover X s t hcover) (n + 1)
   have hexact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp
     ((subspaceSmallShortExact X s t R).homology_exact₃ (n + 1) n (by simp))
   intro x
@@ -189,7 +175,7 @@ theorem singularMayerVietoris_exact_difference
   let e := homologyBiprodEquiv ((TopCat.toSSet.obj (TopCat.of s)).chainComplex R)
     ((TopCat.toSSet.obj (TopCat.of t)).chainComplex R) n
   let i := smallChainHomologyIso X (twoSetFamily X s t) R
-    (mv_twoSetFamily_open X s t hs ht) (mv_twoSetFamily_cover X s t hcover) (n + 1)
+    (twoSetFamily_open X s t hs ht) (twoSetFamily_cover X s t hcover) (n + 1)
   have hexact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp
     ((subspaceSmallShortExact X s t R).homology_exact₁ (n + 1) n (by simp))
   intro z
@@ -223,7 +209,7 @@ theorem singularMayerVietorisSumMap_zero_surjective
     (HomologicalComplex.homologyMap (subspaceSmallShortComplex X s t R).g 0)).mp
       inferInstance
   have := isIso_smallChainMap_f_zero X (twoSetFamily X s t) R
-    (mv_twoSetFamily_cover X s t hcover)
+    (twoSetFamily_cover X s t hcover)
   have := HomologicalComplex.epi_homologyMap_of_epi_of_not_rel
     (smallChainMap X (twoSetFamily X s t) R) 0 (by simp)
   have hsmall := (ModuleCat.epi_iff_surjective

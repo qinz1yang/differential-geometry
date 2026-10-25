@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 
 set_option autoImplicit false
 
@@ -229,15 +230,6 @@ theorem reversesBoundaryOrientation_congr {C : CompactCarrier.{u}}
 theorem isOpen_halfCollar_lt (a : ℝ) :
     IsOpen {p : Torus × EuclideanHalfSpace 1 | p.2.1 0 < a} :=
   isOpen_lt (contMDiff_halfSpaceOneCoordinate.continuous.comp continuous_snd) continuous_const
-
-private theorem halfSpaceOneLift_val (h : EuclideanHalfSpace 1) : halfSpaceOneLift (h.1 0) = h := by
-  rw [halfSpaceOneLift_eq]
-  have he : (⟨max 0 (h.1 0), mem_Ici.mpr (le_max_left _ _)⟩ : Ici (0 : ℝ)) =
-      halfSpaceOneHomeomorph h :=
-    Subtype.ext (max_eq_right h.2)
-  rw [he]
-  exact halfSpaceOneHomeomorph.symm_apply_apply h
-
 
 section Linearize
 
@@ -498,9 +490,6 @@ end ElementaryPresentation
 
 section LinearSlopes
 
-theorem zpow_zpow_of_unit {n : ℤ} (hn : n = 1 ∨ n = -1) (z : Circle) : (z ^ n) ^ n = z := by
-  rcases hn with rfl | rfl <;> simp
-
 theorem delta_smul_meridianSlope (B : GL (Fin 2) ℤ) :
     PrimitiveSlope.delta (B • meridianSlope) fiberSlope =
       ((B : Matrix (Fin 2) (Fin 2) ℤ) 0 0).natAbs := by
@@ -537,16 +526,16 @@ theorem range_linearTorusMap_eq_fiber (B : Matrix (Fin 2) (Fin 2) ℤ) (h0 : B 0
   · rintro ⟨v, hv⟩
     refine ⟨(v * (w ^ B 1 1)⁻¹) ^ B 1 0, ?_⟩
     rw [← hv]
-    simp only [linearTorusMap, h0, zpow_zero, one_mul, zpow_zpow_of_unit h1, inv_mul_cancel_right]
+    simp only [linearTorusMap, h0, zpow_zero, one_mul, AnnulusStraightening.zpow_sign_zpow_sign h1, inv_mul_cancel_right]
 
 theorem existsUnique_linearTorusMap_fst (B : Matrix (Fin 2) (Fin 2) ℤ)
     (h : B 0 0 = 1 ∨ B 0 0 = -1) (w s : Circle) :
     ∃! z : Circle, (linearTorusMap B (z, w)).1 = s := by
   refine ⟨(s * (w ^ B 0 1)⁻¹) ^ B 0 0, ?_, fun z hz => ?_⟩
   · change ((s * (w ^ B 0 1)⁻¹) ^ B 0 0) ^ B 0 0 * w ^ B 0 1 = s
-    rw [zpow_zpow_of_unit h, inv_mul_cancel_right]
+    rw [AnnulusStraightening.zpow_sign_zpow_sign h, inv_mul_cancel_right]
   · change z ^ B 0 0 * w ^ B 0 1 = s at hz
-    rw [← hz, mul_inv_cancel_right, zpow_zpow_of_unit h]
+    rw [← hz, mul_inv_cancel_right, AnnulusStraightening.zpow_sign_zpow_sign h]
 
 end LinearSlopes
 
@@ -687,7 +676,7 @@ theorem IsLinearSeam.meridianCircle_eq_hostFibre {j : Fin E.toTorus.pairing.coun
     (hlin : E.IsLinearSeam j) {b : Bool} (h0 : E.fillingDistance j b = 0) (w : Circle) :
     E.meridianCircle j b w =
       E.hostFibre j b (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1) := by
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
   rw [meridianCircle_eq_image, hostFibre_eq_image]
   congr 1
   rw [← range_linearTorusMap_eq_fiber _ h0 (units_entries_of_zero _ h0).1]
@@ -702,16 +691,16 @@ theorem IsLinearSeam.exists_hostFibre_eq_meridianCircle {j : Fin E.toTorus.pairi
     (hlin : E.IsLinearSeam j) {b : Bool} (h0 : E.fillingDistance j b = 0) (s : Circle) :
     ∃ w, E.meridianCircle j b w = E.hostFibre j b s := by
   have h0' := h0
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0'
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0'
   refine ⟨s ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, ?_⟩
-  rw [hlin.meridianCircle_eq_hostFibre h0, zpow_zpow_of_unit (units_entries_of_zero _ h0').2]
+  rw [hlin.meridianCircle_eq_hostFibre h0, AnnulusStraightening.zpow_sign_zpow_sign (units_entries_of_zero _ h0').2]
 
 theorem IsLinearSeam.existsUnique_mem_hostFibre {j : Fin E.toTorus.pairing.count}
     (hlin : E.IsLinearSeam j) {b : Bool} (h1 : E.fillingDistance j b = 1) (w s : Circle) :
     ∃! z : Circle, E.toTorus.cutMap ((E.piece (E.seamPiece j b)).trivialization
       ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfZero), w) :
         E.toTorus.cutCarrier.Carrier) ∈ E.hostFibre j b s := by
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_iff] at h1
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_iff] at h1
   have hB : (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = 1 ∨
       (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = -1 := by exact_mod_cast h1
   have key : ∀ z : Circle, E.toTorus.cutMap ((E.piece (E.seamPiece j b)).trivialization
@@ -785,7 +774,7 @@ theorem IsLinearSeam.seam_junction {j : Fin E.toTorus.pairing.count} (hlin : E.I
             E.toTorus.cutCarrier.Carrier) =
         E.toTorus.seam j (E.leftOfSide j (!b)
           ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v)), -sideHeight b s) := by
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
   refine ⟨?_, fun z s hs hs1 => ?_, fun v s hs hs1 => ?_⟩
   · have hr := range_linearTorusMap_eq_fiber _ h0 (units_entries_of_zero _ h0).1 w
     calc range (fun v : Circle =>

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 noncomputable section
@@ -13,8 +14,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-
-private lemma infty_ne_zero_NK : (∞ : WithTop ℕ∞) ≠ 0 := by decide
 
 universe u
 
@@ -183,11 +182,11 @@ theorem NormalizedNeck.height_dz_sq_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k
   rw [N.height_chart] at hz
   have hx : x ∈ neckClosedTest δ := abs_le.mp (hz.le.trans h20)
   let e : TangentSpace NeckCylinderModel x ≃L[ℝ] TangentSpace ThreeModel (N.chart x) :=
-    N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv infty_ne_zero_NK x
+    N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x
   have he : (e : TangentSpace NeckCylinderModel x →L[ℝ]
       TangentSpace ThreeModel (N.chart x)) =
       mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x :=
-    N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv_coe infty_ne_zero_NK x
+    N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv_coe Analysis.inftyW_ne_zero x
   have hsurj : Function.Surjective
       (mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x) :=
     (congrArg (fun f : TangentSpace NeckCylinderModel x →L[ℝ]

@@ -219,33 +219,4 @@ theorem flat_christoffel_correction_equation
   rw [hjet t ht x v, negCovariantSlotValue, hbridge']
   abel
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem flat_value_jet_identity
-    (X : Cₛ^∞⟮I; E, (TangentSpace I)⟯)
-    (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (t : ℝ) (x : M) (v : TangentSpace I x)
-    (T' P' : E →L[ℝ] E)
-    (hflat : RawVariationalIdentityFlat (I := I) Φ_fam t x v T' P')
-    (hodejet : HasDerivAt (fun s : ℝ => (mfderiv I I (Φ_fam s : M → M) x v : E))
-      (fderiv ℝ (fun z => -(chartTrivRepr (I := I) (Φ_fam t x)
-          (X : ∀ y : M, TangentSpace I y) z))
-        (extChartAt I (Φ_fam t x) (Φ_fam t x))
-        (mfderiv I I (Φ_fam t : M → M) x v)) t)
-    (hRdiff : DifferentiableAt ℝ
-      (chartRawRepr (I := I) (Φ_fam t x) (X : ∀ y : M, TangentSpace I y))
-      (extChartAt I (Φ_fam t x) (Φ_fam t x)))
-    (hCdiff : DifferentiableAt ℝ
-      (fun z => chartMovingTriv (I := I) (Φ_fam t x) z)
-      (extChartAt I (Φ_fam t x) (Φ_fam t x))) :
-    T' (mfderiv I I (Φ_fam t : M → M) x v) + P' v
-      = -(fderiv ℝ (chartRawRepr (I := I) (Φ_fam t x)
-              (X : ∀ y : M, TangentSpace I y))
-            (extChartAt I (Φ_fam t x) (Φ_fam t x))
-            (mfderiv I I (Φ_fam t : M → M) x v)
-          + movingTrivCorrection (I := I) (Φ_fam t x)
-              (X : ∀ y : M, TangentSpace I y)
-              (mfderiv I I (Φ_fam t : M → M) x v)) :=
-  flatVariationalIdentity_eq_rawFderiv_add_movingTrivCorrection (I := I) X Φ_fam t x v T' P'
-    hflat hodejet hRdiff hCdiff
-
 end DifferentialGeometry.RicciFlow

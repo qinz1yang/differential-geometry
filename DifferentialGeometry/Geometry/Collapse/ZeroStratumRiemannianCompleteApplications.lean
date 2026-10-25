@@ -68,22 +68,4 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem exists_line_unit_ball_splitting_parameter_riemannian_of_compact' {β : ℝ} (hβ : 0 < β)
-    (hβone : β < 1) :
-    ∃ δℓ Λℓ : ℝ, 0 < δℓ ∧ 0 < Λℓ ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
-        [SigmaCompactSpace M] [ConnectedSpace M] [CompactSpace M]
-        (g : SmoothRiemannianMetric I M) (p : M),
-      (∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
-      letI m := inducedMetricSpace g
-      ∀ {δ o : ℝ}, KleinerLottApprox p o δ → δ < δℓ →
-      ∀ q ∈ ball p 1, ∀ (lam : ℝ) (hlam : 0 < lam), Λℓ ≤ lam →
-        @HasEuclideanSplitting.{u, 0} M (m.rescale lam hlam) q 1 β := by
-  obtain ⟨δℓ, Λℓ, hδℓ, hΛℓ, hK⟩ :=
-    exists_line_unit_ball_splitting_parameter_riemannian_of_complete.{u} (I := I) hβ hβone
-  refine ⟨δℓ, Λℓ, hδℓ, hΛℓ, ?_⟩
-  intro M _ _ _ _ _ _ _ g p hsec
-  exact hK M g (riemannianMetricComplete_iff_inducedEMetricSpace.mpr
-    (inducedEMetricSpace_completeSpace g)) p hsec
-
 end DifferentialGeometry.Geometry.Collapse

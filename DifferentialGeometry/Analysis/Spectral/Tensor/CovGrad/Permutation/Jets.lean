@@ -191,7 +191,7 @@ theorem monoExtSub (g : SmoothRiemannianMetric I M) (r s w : ℕ)
       monoExt (I := I) (M := M) g r s w τ A -
         monoExt (I := I) (M := M) g r s w τ B := by
   rw [monoExt, slotExtendIter_sub,
-    CurvatureCoefficientDifferenceJetTower.rsDomDomCongrSection_sub_cc]
+    Analysis.Sobolev.rsDomDomCongr_sub]
   rfl
 
 theorem monoExtJet (g : SmoothRiemannianMetric I M) (r s w m : ℕ)

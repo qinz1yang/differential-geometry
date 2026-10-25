@@ -52,7 +52,7 @@ theorem surface_soul_twisted [CompactSpace B] [ConnectedSpace B] [T2Space B]
       IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj)) := by
   let contMetric_LFR54ROW : IsContinuousRiemannianBundle F V :=
     RankOneQuotient.isContinuousRiemannianBundle_of_contMDiff (EB := E2)
-  have sphereConnected_LFR54ROW : ConnectedSpace S2 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
+  have sphereConnected_LFR54ROW : ConnectedSpace S2 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
   obtain ⟨-, -, hS⟩ := oriented_finite_soul_bundle_types.{0, 0, 0, uB, uF, uV}
   obtain ⟨-, -, -, -, h5⟩ := twisted_core_identifications_and_ends.{0, uB, uF, uV, uN, 0}
   rcases hS hd oN hn k hK with ⟨-, Ψ, hΨ, -⟩ | ⟨-, -, Ψ, hΨ, -⟩ |

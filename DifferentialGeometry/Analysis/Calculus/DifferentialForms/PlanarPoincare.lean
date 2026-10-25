@@ -151,7 +151,7 @@ private theorem exists_stream_function_of_uniform_smooth_approximation
     simpa only [t, sub_self] using (tendsto_const_nhds (x := (0 : ℝ)))
   exact tendsto_nhds_unique (hts a (mem_ball_self hr)) hz
 
-private theorem exists_contDiff_one_streamFunction_direct_of_continuousOn_hasWeakDiv_zero
+theorem exists_contDiff_one_streamFunction_direct_of_continuousOn_hasWeakDiv_zero
     (a : V) (R : ℝ) (hR : 0 < R) {F : V → V}
     (hF : ContinuousOn F (ball a R)) (hdiv : DeGiorgi.HasWeakDiv 0 F (ball a R)) :
     ∃ s : V → ℝ, ContDiffOn ℝ 1 s (ball a (R / 2)) ∧ s a = 0 ∧
@@ -310,47 +310,5 @@ theorem exists_contDiff_one_potential_of_continuousOn_hasWeakClosed
   intro x hx
   have h := hds x hx
   rwa [hαeq x] at h
-
-
-theorem exists_contDiff_one_streamFunction_of_continuousOn_hasWeakDiv_zero
-    (a : V) (R : ℝ) (hR : 0 < R) {F : V → V}
-    (hF : ContinuousOn F (ball a R)) (hdiv : DeGiorgi.HasWeakDiv 0 F (ball a R)) :
-    ∃ s : V → ℝ, ContDiffOn ℝ 1 s (ball a (R / 2)) ∧ s a = 0 ∧
-      ∀ x ∈ ball a (R / 2), HasFDerivAt s (planarFluxForm F x) x := by
-  have hα : ContinuousOn (fun x => planarFluxForm F x) (ball a R) := by
-    simpa only [Function.comp_def, planarFluxMap_apply] using planarFluxMap.continuous.comp_continuousOn hF
-  apply exists_contDiff_one_potential_of_continuousOn_hasWeakClosed a R hR hα
-  intro φ hφ hφc hφs
-  have hpoint (x : V) : planarFluxForm F x (planarRotation (planarGradient φ x)) =
-      ∑ i : Fin 2, F x i * fderiv ℝ φ x (EuclideanSpace.single i 1) := by
-    have hcoord (i : Fin 2) : ((InnerProductSpace.toDual ℝ V).symm
-        (fderiv ℝ φ x)).ofLp i = fderiv ℝ φ x (EuclideanSpace.single i 1) := by
-      rw [← EuclideanSpace.inner_basisFun_real (x := (InnerProductSpace.toDual ℝ V).symm
-        (fderiv ℝ φ x)) (i := i), EuclideanSpace.basisFun_apply,
-        InnerProductSpace.toDual_symm_apply]
-    simp only [planarFluxForm, planarRotation, planarGradient, Fin.sum_univ_two]
-    rw [hcoord 0, hcoord 1]
-    norm_num
-    ring
-  have hzero : ∀ x, x ∉ ball a R →
-      planarFluxForm F x (planarRotation (planarGradient φ x)) = 0 := by
-    intro x hx
-    have hxt : x ∉ tsupport φ := fun h => hx (hφs h)
-    have hd : fderiv ℝ φ x = 0 := fderiv_of_notMem_tsupport ℝ hxt
-    have hg : planarGradient φ x = 0 := by simp [planarGradient, hd]
-    rw [hg]
-    simp [planarRotation, planarFluxForm]
-  calc
-    ∫ x, planarFluxForm F x (planarRotation (planarGradient φ x))
-        = ∫ x in ball a R, planarFluxForm F x (planarRotation (planarGradient φ x)) :=
-      (setIntegral_eq_integral_of_forall_compl_eq_zero hzero).symm
-    _ = ∫ x in ball a R, ∑ i : Fin 2, F x i *
-        fderiv ℝ φ x (EuclideanSpace.single i 1) := by
-      apply setIntegral_congr_fun measurableSet_ball
-      intro x _
-      exact hpoint x
-    _ = -∫ x in ball a R, (0 : ℝ) * φ x := hdiv φ hφ hφc hφs
-    _ = 0 := by simp
-
 
 end DifferentialGeometry.Analysis

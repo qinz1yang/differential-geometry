@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
 
 noncomputable section
 open Set Manifold
@@ -30,26 +31,6 @@ private lemma toEuclidean_symm_toLp (c : Fin (Module.finrank ℝ E) → ℝ) :
   simp_rw [hsingle]
   rw [← (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).sum_repr (WithLp.toLp 2 c)]
   simp [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply]
-
-private theorem toEuclidean_chartCoord (v : E) (k : Fin (Module.finrank ℝ E)) :
-    toEuclidean (E := E) v k = chartCoord (E := E) k v := by
-  unfold chartCoord chartModelBasis
-  rw [Module.Basis.map_repr]
-  change toEuclidean (E := E) v k =
-    (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).repr
-      (toEuclidean (E := E) v) k
-  exact (EuclideanSpace.basisFun_repr _ _ _ k).symm
-
-private theorem toEuclidean_christoffelContraction
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) (v w y : E)
-    (k : Fin (Module.finrank ℝ E)) :
-    toEuclidean (E := E) (chartChristoffelContraction (I := 𝓘(ℝ, E)) g p v w y) k =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := 𝓘(ℝ, E)) g p a b k y *
-          toEuclidean (E := E) v a * toEuclidean (E := E) w b := by
-  rw [toEuclidean_chartCoord]
-  simp only [chartChristoffelContraction, chartCoord, Module.Basis.repr_sum_self]
-  simp only [toEuclidean_chartCoord, chartCoord]
 
 private lemma chartSource_eq (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
     (q : V × H × (V →L[ℝ] H)) :
@@ -122,7 +103,7 @@ theorem contDiffOn_chart_harmonic_map_source
       refine ⟨?_, Set.mem_univ _⟩
       have htarget := toEuclidean_symm_mem_target (I := 𝓘(ℝ, E)) hq.2.1
       simpa [φ, (chartAt E p).open_target.interior_eq] using htarget
-    have hcomp := (chartChristoffelContraction_contDiffOn (I := 𝓘(ℝ, E)) g p).comp hφ hφmaps
+    have hcomp := (uniqChartChristoffelContraction_contDiffOn (I := 𝓘(ℝ, E)) g p).comp hφ hφmaps
     simpa [φ, Function.comp_def] using hcomp
   have hsum : ContDiffOn ℝ ∞
       (fun q : V × H × (V →L[ℝ] H) => ∑ j : Fin 2,

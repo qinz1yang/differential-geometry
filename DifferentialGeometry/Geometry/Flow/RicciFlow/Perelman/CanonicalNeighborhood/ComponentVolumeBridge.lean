@@ -44,7 +44,7 @@ theorem exists_ball_volume_of_normalizedComponentVolume (C1 C2 ν : ℝ) (hν : 
     exact DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen
       (I := I3) g x L
   have hdomain : W.domain.carrier ⊆ riemannianBallOf g x L := by
-    refine W.inside_ball.trans (riemannianBallOf_mono g x ?_)
+    refine W.inside_ball.trans (DifferentialGeometry.riemannianBallOf_mono g x ?_)
     have hrad : W.radius ≤ A / Real.sqrt Q :=
       W.radius_upper.trans (div_le_div_of_nonneg_right (le_max_left _ _) hsQ.le)
     have hApos : 0 ≤ A / Real.sqrt Q := by positivity
@@ -99,23 +99,6 @@ theorem exists_ball_volume_of_normalizedComponentVolume (C1 C2 ν : ℝ) (hν : 
     ring
   rw [hcoef, ENNReal.ofReal_mul (by positivity)]
   exact (mul_le_mul' le_rfl hU).trans hmain
-
-theorem roundConsumer (C1 C2 : ℝ) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-      {x : P.Carrier} {eps : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x),
-      W.domain.carrier = connectedComponent x →
-      SpatialRoundComponent g eps x W.domain.carrier →
-      SimplyConnectedSpace (connectedComponent x) → ∀ r : ℝ, 0 < r →
-      r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
-      ENNReal.ofReal (κ * r ^ 3) ≤
-        riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r) := by
-  obtain ⟨κ, hκ, hball⟩ :=
-    exists_ball_volume_of_normalizedComponentVolume.{u} C1 C2 (4 * Real.sqrt 3 * Real.pi)
-      (by positivity)
-  refine ⟨κ, hκ, ?_⟩
-  intro P g x eps W whole D hsc r hr hcurv
-  have : SimplyConnectedSpace W.domain.carrier := whole.symm ▸ hsc
-  exact hball W whole D.volume_lower_of_simplyConnected r hr hcurv
 
 theorem canonicalConsumer (ε C1 C2 ν : ℝ) (hν : 0 < ν) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}

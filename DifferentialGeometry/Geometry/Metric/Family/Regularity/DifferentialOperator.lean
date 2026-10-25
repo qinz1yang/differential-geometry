@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 import DifferentialGeometry.Geometry.Operator.Family.Basic
+import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
 
 set_option autoImplicit false
 
@@ -65,45 +66,6 @@ theorem chartGramMatrix_continuousOn
       (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
   exact (hG.chartGramMatrix_continuousOn_carrier α i j).mono
     (Set.prod_mono (hJ.trans D.regular_subset) Set.Subset.rfl)
-
-omit [CompleteSpace E] in
-private theorem partialDeriv_contDiffOn
-    {f : E → Real} {V : Set E} (hV : IsOpen V)
-    (hf : ContDiffOn Real ∞ f V) (i : Fin (Module.finrank Real E)) :
-    ContDiffOn Real ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i f) V := by
-  have hfd : ContDiffOn Real ∞ (fderiv Real f) V :=
-    hf.fderiv_of_isOpen hV (by rw [ENat.coe_top_add_one])
-  exact hfd.clm_apply contDiffOn_const
-
-omit [CompleteSpace E] in
-private theorem scalarPartialOnE_continuousOn
-    (α : M) {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
-    (J : Set Real) (i : Fin (Module.finrank Real E)) :
-    ContinuousOn
-      (fun p : Real × E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α ρ) p.2)
-      (J ×ˢ interior (extChartAt I α).target) := by
-  have hρE : ContDiffOn Real ∞ (scalarOnE (I := I) α ρ)
-      (interior (extChartAt I α).target) :=
-    (scalarOnE_contDiffOn (I := I) α hρ).mono interior_subset
-  have hpartial := partialDeriv_contDiffOn isOpen_interior hρE i
-  exact hpartial.continuousOn.comp continuousOn_snd fun p hp => hp.2
-
-omit [CompleteSpace E] in
-private theorem scalarSecondPartialOnE_continuousOn
-    (α : M) {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
-    (J : Set Real) (i j : Fin (Module.finrank Real E)) :
-    ContinuousOn
-      (fun p : Real × E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α ρ)) p.2)
-      (J ×ˢ interior (extChartAt I α).target) := by
-  have hρE : ContDiffOn Real ∞ (scalarOnE (I := I) α ρ)
-      (interior (extChartAt I α).target) :=
-    (scalarOnE_contDiffOn (I := I) α hρ).mono interior_subset
-  have hfirst := partialDeriv_contDiffOn isOpen_interior hρE j
-  have hsecond := partialDeriv_contDiffOn isOpen_interior hfirst i
-  exact hsecond.continuousOn.comp continuousOn_snd fun p hp => hp.2
 
 omit [CompleteSpace E] in
 theorem gradient_continuousOn

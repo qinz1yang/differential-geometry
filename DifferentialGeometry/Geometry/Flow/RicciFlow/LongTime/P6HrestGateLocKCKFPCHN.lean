@@ -947,7 +947,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_KC_KFP_V11_CHN :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ :=
-      hrerunE8'_of_hgapJ8_loc_KC_CHN.{u}
+      false_of_jointPrefix_eventRerun8_loc_KC_CHN.{u}
   obtain ⟨hepsW, hF⟩ := not_finalSegmentFailure.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
@@ -980,7 +980,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_KC_KFP_V11_CHN :
         A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
-      h11 h12 h13 hsel => hrerunF8'_of_hgapJF8_KFP_CHN hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt
+      h11 h12 h13 hsel => false_of_jointPrefix_finalRerun8_KFP_CHN hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt
         hgapJF8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
     (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm

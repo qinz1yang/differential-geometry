@@ -49,7 +49,7 @@ theorem timeL2Map_coeFn
   (S σ hσ).coeFn_compLpL (p := 2) (μ := timeMeasure T) F
 
 omit [BoundarylessManifold I M] in
-private lemma coeFn_smul_sum {ι : Type*} {T : ℝ} (s : Finset ι) (c : ι → ℝ)
+lemma coeFn_smul_sum {ι : Type*} {T : ℝ} (s : Finset ι) (c : ι → ℝ)
     (f : ι → timeL2 ℝ T) :
     ⇑(∑ k ∈ s, c k • f k) =ᵐ[timeMeasure T]
       fun t => ∑ k ∈ s, c k * (f k) t := by
@@ -120,7 +120,7 @@ private lemma homModeCoeff_coeFn {a T : ℝ}
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma perModeConvolution_congr {lam lam' T : ℝ} (h : lam = lam')
+lemma perModeConvolution_congr {lam lam' T : ℝ} (h : lam = lam')
     (hlam : 0 ≤ lam) (hlam' : 0 ≤ lam') (hT : 0 ≤ T) (f : timeL2 ℝ T) :
     perModeConvolutionL2 lam hlam hT f = perModeConvolutionL2 lam' hlam' hT f := by
   subst h
@@ -164,7 +164,6 @@ theorem homModeCoeff_timeL2Map
   rw [ht3 j hj, hblock i j hj]
   ring
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem solutionModeCoeff_timeL2Map
@@ -197,7 +196,6 @@ theorem solutionModeCoeff_timeL2Map
     (tensor_lambda_nonneg (I := I) (M := M) j)
     (tensor_lambda_nonneg (I := I) (M := M) i) hT
     (timeModeCoeff (I := I) (M := M) f j)).symm
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -261,7 +259,6 @@ theorem solutionField_timeL2Map
   rw [maximalRegularitySolutionField_timeModeCoeff (I := I) (M := M) (a := a)
     hT hCompact f j]
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem commute_duhamel_of_eigenspace_invariant
@@ -291,6 +288,5 @@ theorem commute_duhamel_of_eigenspace_invariant
       hCompact h2 hT.le u₀,
     solutionField_timeL2Map (I := I) (M := M) (g := g) S block A hblock hS
       hCompact ha h2 hT.le f]
-
 
 end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation

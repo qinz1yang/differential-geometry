@@ -398,7 +398,7 @@ theorem boundary_packets
     ((hnR.eventually_ge_atTop (32 * ηE⁻¹)).and ((hnR.eventually_ge_atTop (32 * ηS⁻¹)).and
     ((eventually_ratio_succ_le δ₀ hβsq).and ((eventually_ratio_succ_le δ₀ hθsq).and
     ((hnR.eventually_ge_atTop (32 * (1000000 * Δ))).and
-    (eventually_ratio_sq_lt hδ₀ hRHS)))))))
+    (eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt hδ₀ hRHS)))))))
   hev.mono fun n hn =>
   Exists.elim hn.1 fun P v1 =>
   Exists.elim v1.2.2 fun ρ v2 =>

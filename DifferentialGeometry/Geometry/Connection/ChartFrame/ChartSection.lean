@@ -11,7 +11,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.WithDensity
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Bundle.SectionMFDeriv
+import DifferentialGeometry.Geometry.Bundle.SectionMFDeriv
 
 noncomputable section
 

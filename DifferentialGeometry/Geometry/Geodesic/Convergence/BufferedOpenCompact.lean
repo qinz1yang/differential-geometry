@@ -63,11 +63,6 @@ theorem bufferedOpen_native_near
   apply ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg |>.2
   simpa only [Metric.mem_ball, dist_comm] using hq
 
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
 theorem realOpen_native_closedBall_compact :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
     let n : U := ⟨0, by constructor <;> norm_num⟩

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyGuard
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyFinalP6HF
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardKernelA2B
 
 set_option autoImplicit false
 
@@ -181,7 +182,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
         GF.flow.scalar v z ≤
           Q * GF.flow.scalar v w) := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, hmain⟩ :=
-    hWBlocStarG_of_shortSLT_guarded_P6HK.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
+    DifferentialGeometry.RicciFlow.Surgery.Topology.hWBlocStarG_of_shortSLT_guarded.{u} ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
       (1 / 2) (by norm_num)
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hD, hDR, hζ₀, hBw, ?_, ?_⟩
   · intro K j p T₀ records hcan hR hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ U hU hW

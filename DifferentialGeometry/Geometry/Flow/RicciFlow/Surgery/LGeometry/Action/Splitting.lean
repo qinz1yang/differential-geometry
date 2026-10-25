@@ -14,10 +14,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open private mem_regularizedStage_Icc LWindow.mem_range_of_mem_Icc from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open private le_of_mem_stageDomain bounds_of_action_eq_cost absolutelyContinuous_truncate from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+open private absolutelyContinuous_truncate from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (le_of_mem_stageDomain)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (bounds_of_action_eq_cost)
 
 universe u
 

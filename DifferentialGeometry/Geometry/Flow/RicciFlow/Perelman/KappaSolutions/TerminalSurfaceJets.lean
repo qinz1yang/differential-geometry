@@ -27,43 +27,15 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [IsManifold I₁ ∞ M₁]
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem edistOf_le_of_pullback_inner
-    (g : SmoothRiemannianMetric I₁ M₁) (h : SmoothRiemannianMetric I₂ M₂)
-    (f : M₁ → M₂) (hf : ContMDiff I₁ I₂ ∞ f)
-    (hmetric : ∀ (x : M₁) (v w : TangentSpace I₁ x),
-      h.inner (f x) (mfderiv I₁ I₂ f x v) (mfderiv I₁ I₂ f x w) = g.inner x v w)
-    (x y : M₁) :
-    riemannianEDistOf (I := I₂) h (f x) (f y) ≤ riemannianEDistOf (I := I₁) g x y := by
-  rw [edistOf_iInf, edistOf_iInf]
-  refine le_iInf fun gamma => le_iInf fun hgamma => ?_
-  have hmap : ContMDiff (𝓡∂ 1) I₂ 1 (gamma.map hf.continuous) := by
-    change ContMDiff (𝓡∂ 1) I₂ 1 (f ∘ gamma)
-    exact (hf.of_le (by simp)).comp hgamma
-  refine iInf_le_of_le (gamma.map hf.continuous) (iInf_le_of_le hmap ?_)
-  apply le_of_eq
-  apply lintegral_congr
-  intro t
-  have hderiv : mfderiv (𝓡∂ 1) I₂ (gamma.map hf.continuous) t 1 =
-      mfderiv I₁ I₂ f (gamma t) (mfderiv (𝓡∂ 1) I₁ gamma t 1) := by
-    change mfderiv (𝓡∂ 1) I₂ (f ∘ gamma) t 1 = _
-    exact mfderiv_comp_apply t (hf.mdifferentiable (by simp) (gamma t))
-      (hgamma.mdifferentiable one_ne_zero t) 1
-  change ENNReal.ofReal (Real.sqrt (h.inner (f (gamma t))
-    (mfderiv (𝓡∂ 1) I₂ (gamma.map hf.continuous) t 1)
-    (mfderiv (𝓡∂ 1) I₂ (gamma.map hf.continuous) t 1))) = _
-  rw [hderiv, hmetric]
-
 private theorem riemannianEDistOf_proj_le [LocallyPathConnectedSpace M₁]
     [SemilocallySimplyConnectedSpace M₁] [Inhabited M₁]
     (g : SmoothRiemannianMetric I₁ M₁) (x' y' : UniversalCover M₁) :
     riemannianEDistOf (I := I₁) g (UniversalCover.proj x') (UniversalCover.proj y') ≤
       riemannianEDistOf (I := I₁) (UniversalCover.liftedMetric (I := I₁) g) x' y' := by
-  refine edistOf_le_of_pullback_inner (UniversalCover.liftedMetric (I := I₁) g) g
+  refine crossModelBall_edist_le_of_pullback_inner (UniversalCover.liftedMetric (I := I₁) g) g
     UniversalCover.proj UniversalCover.proj_contMDiff ?_ x' y'
   intro z v w
-  rw [(UniversalCover.hasMFDerivAt_proj (I := I₁) (M := M₁) z).mfderiv]
+  rw [(UniversalCover.proj_deriv_id (I := I₁) (M := M₁) z).mfderiv]
   rfl
 
 private theorem riemannianEDistOf_prodMk_le
@@ -74,7 +46,7 @@ private theorem riemannianEDistOf_prodMk_le
     (s : ℝ) (z y : M₁) :
     riemannianEDistOf (I := I₁.prod 𝓘(ℝ, ℝ)) gP (z, s) (y, s) ≤
       riemannianEDistOf (I := I₁) h z y := by
-  refine edistOf_le_of_pullback_inner h gP (fun p : M₁ => (p, s))
+  refine crossModelBall_edist_le_of_pullback_inner h gP (fun p : M₁ => (p, s))
     (contMDiff_id.prodMk contMDiff_const) ?_ z y
   intro p v w
   have hd : ∀ t : TangentSpace I₁ p,

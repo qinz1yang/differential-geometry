@@ -66,7 +66,7 @@ theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
     exact ⟨C, by rintro _ ⟨i, rfl⟩; exact hC (centers i)⟩
   obtain ⟨S, _hSne, hScompact, _hconv, _hboundary, r, hrange, hr, _hfix⟩ :=
     exists_soul_homotopic_retraction h hEnorm hsec
-  have hrad := tendsto_dist_atTop_of_continuous_values_atTop hcont hscalar (centers 0)
+  have hrad := Topology.tendsto_dist_atTop_of_continuous_values_atTop hcont hscalar (centers 0)
   obtain ⟨R, hSR⟩ := hScompact.isBounded.subset_closedBall (centers 0)
   have hevent : ∀ᶠ i in atTop,
       (W i).core ⊆ Metric.ball (centers i) 1 ∧ Disjoint S (W i).core := by

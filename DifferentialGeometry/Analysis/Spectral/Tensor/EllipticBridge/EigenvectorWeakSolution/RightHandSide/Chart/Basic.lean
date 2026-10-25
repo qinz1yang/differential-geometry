@@ -143,7 +143,7 @@ lemma crossRightGradCoeffDivLimit_eq_zero_off_chartPouKernel
     add_zero]
 
 omit [CompleteSpace E] in
-private lemma crossRightGradCoeffDivLimit_memLp_weighted
+lemma crossRightGradCoeffDivLimit_memLp_weighted
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :

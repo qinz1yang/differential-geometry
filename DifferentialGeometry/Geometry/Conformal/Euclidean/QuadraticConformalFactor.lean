@@ -73,7 +73,6 @@ theorem exists_ne_index {m : ℕ} (hm2 : 2 ≤ m) (k : Fin m) : ∃ a : Fin m, a
 
 theorem sum_coord_stdBasis (v : ES m) : ∑ i, (v i) • stdBasis m i = v := coord_expand v
 
-
 theorem clm2_eq_zero_of_stdBasis (B : ES m →L[ℝ] (ES m →L[ℝ] ES m))
     (h : ∀ i j : Fin m, B (stdBasis m j) (stdBasis m i) = 0) (v w : ES m) :
     B v w = 0 := by
@@ -220,7 +219,6 @@ private theorem bilin_stdBasis_eq_smul_inner
   · intro hj
     exact absurd (Finset.mem_univ j) hj
 
-
 variable (hm : 3 ≤ m) (F : ES m → ES m) (hF : ContDiff ℝ 3 F) {U : Set (ES m)}
   (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) (hU : IsOpen U)
 
@@ -273,8 +271,6 @@ private theorem recipConfFactor_hessian_eq_smul
   intro v w
   exact bilin_stdBasis_eq_smul_inner hdiag hoff v w
 
-
-
 include hF hconf hU
 
 theorem recipPartial_factoring {c : ES m} {r : ℝ} (_hr : 0 < r)
@@ -286,7 +282,7 @@ theorem recipPartial_factoring {c : ES m} {r : ℝ} (_hr : 0 < r)
   have hzero : ∀ z ∈ Metric.ball c r, ∀ j : Fin m, j ≠ k →
       fderiv ℝ (dρ hm F k) z (stdBasis m j) = 0 :=
     fun z hz j hjk => recipConfFactor_offdiag hm F hF hconf hU (hball hz) hjk
-  exact apply_eq_of_off_partial_eq_zero Metric.isOpen_ball (convex_ball c r) hdiff hzero hx hy hk
+  exact eq_of_forall_fderiv_basis_ne_eq_zero Metric.isOpen_ball (convex_ball c r) hdiff hzero hx hy hk
 
 theorem ddρ_const {c : ES m} {r : ℝ} (hr : 0 < r) (hball : Metric.ball c r ⊆ U)
     {z : ES m} (hz : z ∈ Metric.ball c r) (k : Fin m) :

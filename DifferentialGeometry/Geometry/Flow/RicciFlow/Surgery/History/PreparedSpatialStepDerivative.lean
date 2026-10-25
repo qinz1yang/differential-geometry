@@ -19,6 +19,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRest
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEventMetricAlignment
 
 set_option autoImplicit false
 noncomputable section
@@ -29,12 +30,10 @@ open scoped Manifold ContDiff NNReal Topology Pointwise
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open private retained_event_incoming_heq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
 
-private theorem event_samePresentation_of_prefix
+theorem event_samePresentation_of_prefix
     {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
     (hn : H.eventCount ≤ J.eventCount) (i : Fin H.eventCount) :
     (J.event (i.castLE hn)).SamePresentation (H.event i) := by
@@ -165,7 +164,7 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
         ((L.history.toHistory.event (L.affine.eventIndex i)).incoming.flow.base.metric u)
         ((L.native.toHistory.event i).incoming.flow.base.metric (u - L.shift)) at hAff
       rw [hiOld] at hAff
-      have hRaw := retained_event_incoming_heq
+      have hRaw := DifferentialGeometry.RicciFlow.Surgery.Topology.heq_retainedCoreEvent_incoming_metric
         (W.oldNativeRawPrefix.stage_eq i.castSucc)
         (W.oldNativeRawPrefix.stage_eq i.succ)
         (W.oldNativeRawPrefix.time_eq i.castSucc)

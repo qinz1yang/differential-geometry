@@ -116,7 +116,7 @@ theorem exists_common_minimizing_direction_for_circle_tests
     linarith
   have hunit : (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner x (ρ j • w₀)
       (ρ j • w₀) = 1 := by
-    rw [scaleMetric_inner, gInner_smul_self, hw₀]
+    rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   have hT := htest x hxR z hzR hdR (ρ j • w₀) hunit hgj
   rw [circleRaw_KA3_eq_BAUGP P hj, circleRaw_KA3_eq_BAUGP P hj]
@@ -300,7 +300,7 @@ theorem circle_derivative_comparison_KA4_BAUGP
         A hA
       hTR a
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
-    · rw [hnorm, gInner_smul_self, hw₀]
+    · rw [hnorm, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
       have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by field_simp
       rw [this, Real.sqrt_one]
     · have hfe : f (ρ i • w₀) =

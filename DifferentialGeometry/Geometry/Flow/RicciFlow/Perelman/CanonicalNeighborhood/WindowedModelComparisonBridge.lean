@@ -19,13 +19,6 @@ universe u
 theorem modelDepth_pos {eps : ℝ} (heps : 0 < eps) : 0 < modelDepth eps :=
   inv_pos.mpr heps
 
-theorem derivWithin_Icc_eq_derivWithin_Iic {G : Type*} [NormedAddCommGroup G]
-    [NormedSpace ℝ G] {d : ℝ} (hd : 0 < d) (f : ℝ → G) {s : ℝ}
-    (hs : s ∈ Set.Icc (-d) 0)
-    (hleft : s = -d → DifferentiableWithinAt ℝ f (Set.Iic 0) s) :
-    derivWithin f (Set.Icc (-d) 0) s = derivWithin f (Set.Iic 0) s := by
-  exact DifferentialGeometry.Analysis.derivWithin_Icc_eq_derivWithin_Iic hd f hs hleft
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
@@ -70,7 +63,7 @@ def ModelComparison.toMetricComparisonOn {eps : ℝ}
   jet_zero := C.jet_zero
   jet_succ := fun b s hs y hy v =>
     (C.jet_succ b s y v).trans
-      (derivWithin_Icc_eq_derivWithin_Iic (modelDepth_pos heps)
+      (Analysis.derivWithin_Icc_eq_derivWithin_Iic (modelDepth_pos heps)
         (fun a => C.jet b a y v) hs (fun hsd => hsd.symm ▸ hext b y hy v)).symm
   equivalence := C.metric_equivalence
   close := C.cm_close
@@ -145,7 +138,7 @@ def modelComparisonRefl (g : ℝ → SmoothRiemannianMetric I3 M) (p : M) {eps :
       jet_succ := by intro b s hs y hy v; simp
       equivalence := by
         intro s hs y hy v
-        have hnn := inner_self_nonneg (g s) y v
+        have hnn := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (g s) y v
         simp only [metricTensorField_apply]
         constructor <;> nlinarith
       close := by

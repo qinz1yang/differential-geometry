@@ -45,27 +45,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-theorem sectionalBoundedBelowAt_restrictOpen_iff
-    (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
-    (p : U) (K : ℝ) :
-    SectionalBoundedBelowAt (g.restrictOpen U) p K ↔
-      SectionalBoundedBelowAt g p.val K := by
-  have hRm (v w : TangentSpace I p) :
-      metricRm04StandardAt (g.restrictOpen U) p v w w v =
-        metricRm04StandardAt g p.val v w w v := by
-    simpa only [mfderiv_subtype_val_apply] using
-      metricRm04StandardAt_restrictOpen g U p v w w v
-  have hGram (v w : TangentSpace I p) :
-      K * ((g.restrictOpen U).inner p v v * (g.restrictOpen U).inner p w w -
-        (g.restrictOpen U).inner p v w ^ 2) =
-      K * (g.inner p.val v v * g.inner p.val w w - g.inner p.val v w ^ 2) := by
-    simp only [SmoothRiemannianMetric.restrictOpen_inner]
-  constructor
-  · intro h v w
-    exact (hGram v w).symm.trans_le ((h v w).trans_eq (hRm v w))
-  · intro h v w
-    exact (hGram v w).trans_le ((h v w).trans_eq (hRm v w).symm)
-
 end Restrict
 
 namespace LateCutFamily

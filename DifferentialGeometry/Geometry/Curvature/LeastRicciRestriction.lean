@@ -14,13 +14,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-omit [BoundarylessManifold I M] in
-private theorem restrict_inner (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
-    (x : U) (v w : TangentSpace I x) :
-    (g.restrictOpen U).inner x v w = g.inner (x : M)
-      (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
-  rw [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
-
 theorem least_ricci_eigenpair_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (μ : ℝ) (w : TangentSpace I x)

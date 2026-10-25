@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSlice
 
 set_option autoImplicit false
 
@@ -74,15 +75,6 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_P
     hcan hscale hacc hphi hpinch hut h hlastA hfinalPinch pc δ hδ hchain z ⟨j, hj, hz⟩
     (not_nonempty_iff.mp hne) U hchainU hslabs hfinal hM hqcan hspace htime hDstar hDmodel hθ
     hwin)
-
-private theorem sum_range_ite_add_P6L {Nc N : ℕ} (a b : ℕ → ℝ) :
-    ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then a j else b (j - Nc)) =
-      ∑ j ∈ Finset.range Nc, a j + ∑ j ∈ Finset.range (N + 1), b j := by
-  rw [show Nc + N + 1 = Nc + (N + 1) by ring, Finset.sum_range_add]
-  congr 1
-  · exact Finset.sum_congr rfl fun j hj => ite_eq_left (Finset.mem_range.mp hj)
-  · refine Finset.sum_congr rfl fun j _ => ?_
-    rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
 
 theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_P6L
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
@@ -231,7 +223,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_P6L
       rw [ite_eq_right hjc, ite_eq_right hjc] at hw
       exact hUpp _ (by omega) w hw
   have hsum : ∑ j ∈ Finset.range (Nc + N + 1), Δ j ≤ lamc + ∑ j ∈ Finset.range (N + 1), δ j := by
-    have := sum_range_ite_add_P6L (Nc := Nc) (N := N) δc δ
+    have := sum_range_ite_add (Nc := Nc) (N := N) δc δ
     change ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then δc j else δ (j - Nc)) ≤ _
     rw [this]
     linarith

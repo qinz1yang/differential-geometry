@@ -397,7 +397,7 @@ private theorem exists_larger_parabolicallyRmControlledBall_of_closed_trace_buff
     rw [hterminalPoint] at hbound
     exact hbound.le
 
-private theorem closedBall_subset_closure_ball_of_stage
+theorem closedBall_subset_closure_ball_of_stage
     (P : OrientedThreeStage) (g : P.Metric) (p : P.Carrier) {r : ℝ} (hr : 0 < r) :
     riemannianClosedBallOf g p r ⊆ closure (riemannianBallOf g p r) := by
   intro x hx
@@ -1538,7 +1538,7 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
     rw [hfz]
     change riemannianBallOf gT z ρ ⊆ π '' {y : U | y.val ∈ riemannianBallOf gT z (r / 2)} ∧ _
     have hsub : riemannianBallOf gT z ρ ⊆ riemannianBallOf gT z (r / 2) :=
-      riemannianBallOf_mono gT z hρr.le
+      DifferentialGeometry.riemannianBallOf_mono gT z hρr.le
     constructor
     · intro x hx
       have hxclosed : x ∈ riemannianClosedBallOf gT z (r / 2) := by
@@ -2017,7 +2017,7 @@ private theorem terminal_ball_volume_lower_of_initial_time_contact
     _ hr hrρ
   have hsub : riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p (σ / 2) ⊆
       riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ :=
-    riemannianBallOf_mono _ _ (by linarith only [hσ])
+    DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith only [hσ])
   have hbound := (mul_le_mul_right hinit (ENNReal.ofReal (Real.exp (-27)))).trans
     (hv.trans (MeasureTheory.measure_mono hsub))
   have he :

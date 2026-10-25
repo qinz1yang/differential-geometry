@@ -224,22 +224,6 @@ section LinearGram
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
-theorem rankTwo_gram_operator_bound (L : V →L[ℝ] EuclideanSpace ℝ (Fin 2))
-    (w : Fin 2 → V) {c : ℝ} (hc : 0 ≤ c)
-    (hL : ∀ v i, L v i = inner ℝ (w i) v)
-    (hgram : ∀ i j, |inner ℝ (w i) (w j) - (if i = j then 1 else 0)| ≤ c) :
-    ‖L.comp L.adjoint - ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))‖ ≤ 4 * c := by
-  exact DifferentialGeometry.Analysis.InnerProductSpace.rank_two_gram_operator_bound
-    L w hc hL hgram
-
-theorem rankTwo_operator_bound_of_gram (L : V →L[ℝ] EuclideanSpace ℝ (Fin 2))
-    {c : ℝ} (hc : 0 ≤ c)
-    (hgram : ‖L.comp L.adjoint -
-      ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))‖ ≤ c) :
-    ‖L‖ ≤ Real.sqrt (1 + c) := by
-  exact DifferentialGeometry.Analysis.InnerProductSpace.rank_two_operator_bound_of_gram
-    L hc hgram
-
 end LinearGram
 
 section Packing
@@ -292,8 +276,8 @@ theorem edgeReferenceCoordinates_operator_bound
     (hgram : ∀ i j, |g.inner x (gradFun g (f i) x) (gradFun g (f j) x) -
       (if i = j then 1 else 0)| ≤ c) :
     ‖mvfderiv (I := I) (edgeReferenceCoordinates f) x‖ ≤ Real.sqrt (1 + 4 * c) := by
-  apply rankTwo_operator_bound_of_gram _ (by positivity)
-  apply rankTwo_gram_operator_bound _ (fun j => gradFun g (f j) x) hc
+  apply Analysis.InnerProductSpace.rank_two_operator_bound_of_gram _ (by positivity)
+  apply Analysis.InnerProductSpace.rank_two_gram_operator_bound _ (fun j => gradFun g (f j) x) hc
   · intro v i
     rw [edgeReferenceCoordinates_derivative hf]
     have hg := inner_gradFun g (f i) x v

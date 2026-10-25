@@ -488,7 +488,7 @@ private theorem sphereGraphParametrization_image_subset (hv : ‖v‖ = 1)
     have := mem_ball_zero_iff.mp hy
     nlinarith [norm_nonneg y])
 
-private theorem sphereGraphParametrization_image_eq (hv : ‖v‖ = 1)
+theorem sphereGraphParametrization_image_eq (hv : ‖v‖ = 1)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) :
     sphereGraphParametrization hv R '' ball (0 : E2) 1 =
       {x : sphere (0 : E3) 1 | 0 < ⟪(x : E3), v⟫} :=

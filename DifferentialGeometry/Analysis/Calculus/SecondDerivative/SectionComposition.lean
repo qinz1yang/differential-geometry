@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
+import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
 
 set_option autoImplicit false
 
@@ -9,17 +10,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry
 namespace Analysis
-
-private theorem fderiv_clm_const
-    {P X Y : Type*}
-    [NormedAddCommGroup P] [NormedSpace Real P]
-    [NormedAddCommGroup X] [NormedSpace Real X]
-    [NormedAddCommGroup Y] [NormedSpace Real Y]
-    {c : P → X →L[Real] Y} {p : P}
-    (hc : DifferentiableAt Real c p) (x : X) (a : P) :
-    fderiv Real (fun z ↦ c z x) p a = fderiv Real c p a x := by
-  rw [fderiv_clm_apply hc (differentiableAt_const x)]
-  simp [ContinuousLinearMap.flip_apply]
 
 theorem sectionCompD2
     {P X Y : Type*}
@@ -73,7 +63,7 @@ theorem sectionCompD2
     dsimp only [U]
     rw [DifferentiableAt.fderiv_prodMk (differentiableAt_const b) hvApply]
     simp only [ContinuousLinearMap.prod_apply]
-    rw [fderiv_clm_const hvDeriv b a]
+    rw [Calculus.fderiv_clm_apply_const hvDeriv b a]
     simp
   have hA_apply :
       fderiv Real A p a =
@@ -114,7 +104,7 @@ theorem sectionCompD2
   have hleft :
       fderiv Real (fun z ↦ fderiv Real H z b) p a =
         fderiv Real (fderiv Real H) p a b :=
-    fderiv_clm_const hHDeriv b a
+    Calculus.fderiv_clm_apply_const hHDeriv b a
   have hright :
       fderiv Real (fun z ↦ A z (U z)) p a =
         partialFDeriv₂ F p (v p)

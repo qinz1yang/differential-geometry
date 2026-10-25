@@ -23,36 +23,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-private theorem observation_initial_budget_eq {H K : ObservedHistory.{u}}
-    (hp : H.IsPrefixOf K) (v C B : ℝ) :
-    (Nat.card (ConnectedComponents (K.stage 0).Carrier) : ℝ) +
-        2 * (Real.exp (C * B) *
-          (riemannianVolumeMeasure ThreeModel (K.stage 0).Carrier
-            (K.initialMetric 0) univ).toReal / v) =
-      Nat.card (ConnectedComponents (H.stage 0).Carrier) +
-        2 * (Real.exp (C * B) *
-          (riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier
-            (H.initialMetric 0) univ).toReal / v) := by
-  have hs : K.stage 0 = H.stage 0 := by
-    simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero]
-      using hp.presentation.stage_eq 0
-  have hm : HEq (K.initialMetric 0) (H.initialMetric 0) := by
-    simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero,
-      ObservedHistory.restrict_stage_zero] using hp.presentation.initialMetric_heq 0
-  have key : ∀ (P Q : OrientedThreeStage.{u}) (g : P.Metric) (g' : Q.Metric),
-      P = Q → HEq g g' →
-      (Nat.card (ConnectedComponents P.Carrier) : ℝ) +
-        2 * (Real.exp (C * B) *
-          (riemannianVolumeMeasure ThreeModel P.Carrier g univ).toReal / v) =
-      (Nat.card (ConnectedComponents Q.Carrier) : ℝ) +
-        2 * (Real.exp (C * B) *
-          (riemannianVolumeMeasure ThreeModel Q.Carrier g' univ).toReal / v) := by
-    intro P Q g g' hPQ hgg'
-    subst hPQ
-    cases eq_of_heq hgg'
-    rfl
-  exact key _ _ _ _ hs hm
-
 theorem exists_geometric_observation_extension_preserving_control
     (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
@@ -144,7 +114,7 @@ theorem exists_geometric_observation_extension_preserving_control
     obtain ⟨hfixedK, hlowerK⟩ := A'.fixedHamiltonIveyRegion_and_scalar_lower_bound hfixed hlower
     have hb := K.toHistory.eventCount_le_card_initial_add_volume_bound_of_fixedHamiltonIveyRegion
       records ha hfixedK hlowerK hd hKB hdebit
-    rw [observation_initial_budget_eq hA'.1 d (3 / a) B] at hb
+    rw [prefix_initial_budget hA'.1 d (3 / a) B] at hb
     exact_mod_cast hb.trans (Nat.le_ceil budget)
   have hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab

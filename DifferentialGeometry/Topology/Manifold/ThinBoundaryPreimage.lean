@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
 
 set_option autoImplicit false
 
@@ -18,22 +19,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem eq_halfZero_C4 {q : EuclideanHalfSpace 1} (h : q.val 0 = 0) : q = halfZero := by
-  apply Subtype.ext
-  ext i
-  fin_cases i
-  exact h
-
-theorem halfCollar_interior {p : CuspHalfSpace} (hpos : 0 < p.2.val 0) :
-    halfCollarModel.IsInteriorPoint p := by
-  change p ∈ (torusModel.prod (𝓡∂ 1)).interior (Topology.Torus × EuclideanHalfSpace 1)
-  rw [ModelWithCorners.interior_prod]
-  refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
-  change (𝓡∂ 1).IsInteriorPoint p.2
-  simpa only [ModelWithCorners.IsInteriorPoint, extChartAt_self_apply,
-    interior_range_modelWithCornersEuclideanHalfSpace, mem_ofPred_eq,
-    modelWithCornersEuclideanHalfSpace_apply] using hpos
-
 theorem interior_of_pos {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Carrier}
     (hcont : ContinuousOn toFun cuspDomain) (hinj : InjOn toFun cuspDomain)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hpos : 0 < p.2.val 0) :
@@ -41,7 +26,7 @@ theorem interior_of_pos {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Ca
   let ψ := extChartAt halfCollarModel p
   let φ := extChartAt W.model (toFun p)
   have hψp : ψ p ∈ interior ψ.target :=
-    halfCollarModel.isInteriorPoint_iff.mp (halfCollar_interior hpos)
+    halfCollarModel.isInteriorPoint_iff.mp (Geometry.Collapse.cusp_isInteriorPoint_of_height_pos hpos)
   have hV : IsOpen (cuspDomain ∩ toFun ⁻¹' φ.source) :=
     hcont.isOpen_inter_preimage DifferentialGeometry.Geometry.Collapse.isOpen_cuspDomain (isOpen_extChartAt_source (toFun p))
   have hU : IsOpen (interior ψ.target ∩ ψ.symm ⁻¹' (cuspDomain ∩ toFun ⁻¹' φ.source)) :=
@@ -102,7 +87,7 @@ theorem boundary_preimage {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.
     have hi := interior_of_pos hcont hinj hp hpos
     exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi) hb
   · intro h0
-    have : p = (p.1, halfZero) := Prod.ext rfl (eq_halfZero_C4 h0)
+    have : p = (p.1, halfZero) := Prod.ext rfl (Seifert.TorusPresentation.eq_halfZero_of_coord h0)
     rw [this]
     exact hslice p.1
 

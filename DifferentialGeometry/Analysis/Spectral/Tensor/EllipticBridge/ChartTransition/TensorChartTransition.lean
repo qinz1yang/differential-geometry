@@ -5,6 +5,7 @@ import Mathlib.Topology.VectorBundle.Hom
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 import DifferentialGeometry.Analysis.Calculus.Manifold.AtlasUniformBounds
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -295,13 +296,6 @@ theorem tensorChartComponentRaw_chartTransition_decomp
 
 section UniformBound
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouTsupport_subset_chartSource (γ : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      (chartAt H γ).source :=
-  DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M γ
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma chartAtlasPOU_tsupport_eq_empty_of_notMem_finset
     {γ : M} (hγ : γ ∉ chartAtlasPOUFinset (I := I) (M := M)) :
@@ -363,7 +357,7 @@ private lemma exists_uniform_bound_on_pouTsupport_fintype
   let f : ι → ι → M → ℝ := fun i j b => g i.1.1 j.1.1 j.1.2 b
   have hρ : ∀ i, tsupport (ρ i) ⊆ U i := by
     intro i
-    simpa [ρ, U] using pouTsupport_subset_chartSource (I := I) (M := M) i.1.1
+    simpa [ρ, U] using Elliptic.pouTsupport_subset_chartAt_source (I := I) (M := M) i.1.1
   have hf : ∀ i j, ContinuousOn (f i j) (U i ∩ U j) := by
     intro i j
     simpa [f, U] using hg i.1.1 j.1.1 j.1.2
@@ -482,7 +476,6 @@ theorem chartTransition_fderiv_le_uniform_on_pouTsupport :
   rwa [abs_of_nonneg (norm_nonneg _)] at h
 
 end UniformBound
-
 
 end TensorSpectral
 end Parabolic

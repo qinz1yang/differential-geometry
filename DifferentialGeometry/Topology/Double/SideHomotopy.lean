@@ -136,14 +136,4 @@ theorem exists_homotopyEquiv_doublePositive_neighborhood
   exact exists_homotopyEquiv_nonneg_of_collar (doubleHeight B r hr) (doubleFold B) (doublePositive B)
     (fun x => doubleFold_positive B x) hcover ha haε s hs
 
-theorem exists_doublePositive_neighborhood_homotopyEquiv
-    {X : Type} [TopologicalSpace X]
-    (B : Set X) (r : C(X, ℝ)) (hr : ∀ b : B, r b.val = 0)
-    (hn : ∀ x, 0 ≤ r x) (hz : ∀ x, r x = 0 → x ∈ B)
-    {ε a : ℝ} (ha : 0 < a) (haε : a < ε)
-    (s : B × Ioo (-ε) ε ≃ₜ {z : Double B | |doubleHeight B r hr z| < ε})
-    (hs : ∀ q, doubleHeight B r hr (s q).val = q.2.val) :
-    Nonempty (ContinuousMap.HomotopyEquiv {z : Double B | -a < doubleHeight B r hr z} X) :=
-  exists_homotopyEquiv_doublePositive_neighborhood B r hr hn hz ha haε s hs
-
 end DifferentialGeometry.Topology

@@ -2,6 +2,8 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Real.Sqrt
 import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 
@@ -32,60 +34,6 @@ omit [FiniteDimensional Real E] in
 @[simp] theorem gaussianPotential_apply (x : E) :
     gaussianPotential x = ‖x‖ ^ 2 / 4 := by
   rfl
-
-private lemma euclideanMetric_chartGramOnE
-    (x : E) (i j : Fin (Module.finrank Real E)) :
-    chartGramOnE (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j =
-      fun _ => inner Real (chartModelBasis E i) (chartModelBasis E j) := by
-  funext y
-  simp only [chartGramOnE, chartGramMatrix, Matrix.of_apply,
-    chartBasisVecFiber]
-  simp only [TangentBundle.symmL_model_space]
-  rw [DifferentialGeometry.euclideanMetric_inner]
-  change inner Real ((1 : E →L[Real] E) (chartModelBasis E i))
-      ((1 : E →L[Real] E) (chartModelBasis E j)) = _
-  rfl
-
-private lemma euclideanMetric_chartChristoffel
-    (x : E) (i j k : Fin (Module.finrank Real E)) :
-    chartChristoffel (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j k = 0 := by
-  funext y
-  rw [chartChristoffel_def]
-  simp_rw [euclideanMetric_chartGramOnE]
-  simp [partialDeriv]
-
-private lemma euclideanMetric_chartRiemannTensor
-    (x : E) (i j k l : Fin (Module.finrank Real E)) :
-    chartRiemannTensor (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j k l = 0 := by
-  funext y
-  rw [chartRiemannTensor_def]
-  simp_rw [euclideanMetric_chartChristoffel]
-  simp [partialDeriv]
-
-theorem euclideanMetric_metricRm04At_eq_zero (x : E) :
-    metricRm04At (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  ext v
-  have hv : v = vec4 (I := 𝓘(Real, E)) (v 0) (v 1) (v 2) (v 3) := by
-    ext i
-    fin_cases i <;> rfl
-  rw [hv]
-  change metricRm04StandardAt (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x
-    (v 0) (v 1) (v 2) (v 3) = 0
-  rw [metricRm04StandardAt_eq_chartRiemannCLM,
-    chartRiemannCLM_apply]
-  simp only [euclideanMetric_chartRiemannTensor, Pi.zero_apply, mul_zero, zero_smul,
-    Finset.sum_const_zero, map_zero]
-
-theorem euclideanMetric_ricciTensor
-    (x : E) (v w : TangentSpace 𝓘(Real, E) x) :
-    ricciTensor (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x v w = 0 := by
-  rw [Connection.ricciTensor_eq_chartRicciSwap_of_basis_identity
-    (euclideanMetric (E := E)) x
-    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita
-      (euclideanMetric (E := E)) x)]
-  simp only [chartRicciTensor_def, euclideanMetric_chartRiemannTensor]
-  simp
 
 private lemma gaussianPotential_partialDeriv
     (i : Fin (Module.finrank Real E)) (y : E) :
@@ -144,7 +92,7 @@ private lemma gaussianPotential_chartHessianTensor
     rw [extChartAt_model_space_eq_id]
     rfl
   rw [hscalar, gaussianPotential_iteratedPartialDeriv]
-  simp_rw [euclideanMetric_chartChristoffel]
+  simp_rw [chartChristoffel_euclideanMetric]
   simp
 
 private lemma gaussianPotential_hessFun_eq (x : E) :
@@ -223,35 +171,6 @@ theorem gaussianPotential_normGradSqFun (x : E) :
         (gaussianPotential (E := E)) x) = gaussianPotential x
   rw [gaussianPotential_gradFun, real_inner_smul_right,
     gaussianPotential_apply, real_inner_self_eq_norm_sq]
-  ring
-
-theorem euclideanMetric_scalarCurvature (x : E) :
-    metricScalarAt (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x = 0 := by
-  have hRicci : metricRicciAt (I := 𝓘(Real, E))
-      (euclideanMetric (E := E)) x = 0 := by
-    apply Tensor0SBundle.ext0S_basis
-      (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
-    intro slots
-    simp only [Tensor0SBundle.component0S_apply]
-    change metricRicciAt (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x
-      (fun a : Fin 2 => centeredChartTangentBasis (I := 𝓘(Real, E)) x (slots a)) = 0
-    have hslots :
-        (fun a : Fin 2 => centeredChartTangentBasis (I := 𝓘(Real, E)) x (slots a)) =
-          vec2 (I := 𝓘(Real, E))
-            (centeredChartTangentBasis (I := 𝓘(Real, E)) x (slots 0))
-            (centeredChartTangentBasis (I := 𝓘(Real, E)) x (slots 1)) := by
-      funext a
-      fin_cases a <;> rfl
-    rw [hslots]
-    rw [metricRicciAt_apply_eq_ricciTensor]
-    exact euclideanMetric_ricciTensor x _ _
-  rw [metricScalarAt_def, hRicci]
-  change Tensor0SBundle.inner0S (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x 2
-    (metricTensor0S (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x) 0 = 0
-  rw [show (0 : Tensor0SBundle.Tensor0SSpace 2 𝓘(Real, E) x) =
-      (0 : Real) • metricTensor0S (I := 𝓘(Real, E))
-        (euclideanMetric (E := E)) x by simp,
-    DifferentialGeometry.Tensor0SBundle.inner0S_smul_right]
   ring
 
 theorem gradientRicciSoliton_gaussian :

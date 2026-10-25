@@ -12,7 +12,7 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-private theorem eventually_singleton_fiber
+theorem eventually_singleton_fiber
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [CompactSpace X] [T2Space Y] {f : X → Y} (hf : Continuous f)
     {x : X} {U : Set X} (hU : IsOpen U) (hxU : x ∈ U)

@@ -31,14 +31,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [IsContMDiffRiemannianBundle IB' ∞ F' V']
 
 omit [IB.Boundaryless] [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-theorem contMDiff_fiberRadiusSquared_boundaryModel {m : ℕ}
-    (hd : Module.finrank ℝ (EB × F) = m + 1) :
-    ContMDiff (bundleRadiusBoundaryModel (IB := IB) hd) 𝓘(ℝ, ℝ) ∞
-      (fiberRadiusSquared (F := F) (V := V)) :=
-  (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_left.mpr
-    contMDiff_fiberRadiusSquared
-
-omit [IB.Boundaryless] [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
 theorem mfderiv_fiberRadiusSquared_boundaryModel_ne_zero {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) {R : ℝ} (hR : 0 < R) (z : TotalSpace F V)
     (hz : fiberRadiusSquared z = R ^ 2) :
@@ -75,9 +67,9 @@ theorem exists_closedDisc_diffeomorph_of_norm_eq {m : ℕ}
         Φ.symm.contMDiff)
   exact exists_sublevel_diffeomorph_of_contMDiffOn
     (bundleRadiusBoundaryModel (IB := IB) hd) (bundleRadiusBoundaryModel (IB := IB') hd')
-    (contMDiff_fiberRadiusSquared_boundaryModel hd)
+    (radiusSquared_smooth hd)
     (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz)
-    (contMDiff_fiberRadiusSquared_boundaryModel hd')
+    (radiusSquared_smooth hd')
     (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd' hR z hz)
     isOpen_univ isOpen_univ (subset_univ _) (subset_univ _) hfwd.contMDiffOn hbwd.contMDiffOn
     (fun z hz => by rwa [hsq])

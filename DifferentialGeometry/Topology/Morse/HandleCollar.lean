@@ -59,7 +59,7 @@ private theorem continuous_collarModelPoint {n k : ℕ} (hk : k ≤ n) (ε r : �
 private theorem collarModelPoint_neg_norm {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (p : CollarDomain k (n - k)) :
     ‖negPart hk (collarModelPoint hk ε r p)‖ = Real.sqrt (collarRadicand ε r p) := by
-  rw [collarModelPoint, negPart_recombine, norm_smul, p.1.1.property, mul_one,
+  rw [collarModelPoint, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, norm_smul, p.1.1.property, mul_one,
     Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
 
 private theorem collarModelPoint_neg_ne_zero {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
@@ -89,7 +89,7 @@ private theorem collarModelInverse_left {n k : ℕ} (hk : k ≤ n) [NeZero k]
     · apply Subtype.ext
       change (collarUnit hk (collarModelPoint hk ε r p)).val = p.1.1.val
       rw [collarUnit_val hk (collarModelPoint_neg_ne_zero hk ε r p hp),
-        collarModelPoint_neg_norm, collarModelPoint, negPart_recombine,
+        collarModelPoint_neg_norm, collarModelPoint, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine,
         smul_smul, inv_mul_cancel₀ hpos.ne', one_smul]
     · change r⁻¹ • posPart hk (collarModelPoint hk ε r p) = p.1.2
       rw [collarModelPoint, posPart_recombine, smul_smul, inv_mul_cancel₀ hr, one_smul]
@@ -172,17 +172,6 @@ private theorem contDiff_collarPosPart {n k : ℕ} (hk : k ≤ n) :
   change ContDiff ℝ ∞ (fun y : MorseModel n => y (posIdx hk i))
   fun_prop
 
-private theorem contDiff_collarRecombine {n k : ℕ} (hk : k ≤ n) :
-    ContDiff ℝ ∞ (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-      recombine hk p.1 p.2) := by
-  apply contDiff_pi.2
-  intro i
-  by_cases hi : i.val < k
-  · simp only [recombine, dite_eq_left hi]
-    fun_prop
-  · simp only [recombine, dite_eq_right hi]
-    fun_prop
-
 section Smooth
 
 variable {n k : ℕ} (hk : k ≤ n) [NeZero k]
@@ -257,7 +246,7 @@ private theorem contMDiffOn_collarModelPoint (ε r : ℝ) :
       {p | 0 < collarRadicand ε r p} := by
     apply (contMDiffOn_prod_module_iff _).mpr
     exact ⟨hs.smul hu.contMDiffOn, (hrconst.smul hv).contMDiffOn⟩
-  exact (contDiff_collarRecombine hk).contMDiff.comp_contMDiffOn hpair
+  exact (recombine_pair_contDiff hk).contMDiff.comp_contMDiffOn hpair
 
 end Smooth
 

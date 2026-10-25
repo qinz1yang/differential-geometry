@@ -256,12 +256,6 @@ theorem shiftReactBlock3_nonneg_of_lt
     (DifferentialGeometry.Geometry.Curvature.shiftedPinchingQuadratic_nonneg
       delta a b c hdelta13)
 
-theorem shiftReactBlock3_nonneg
-    (delta a b c : Real)
-    (hdelta13 : delta < (1 : Real) / 3) :
-    0 <= shiftReactBlock3 delta a b c := by
-  exact shiftReactBlock3_nonneg_of_lt delta a b c hdelta13
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
@@ -386,7 +380,6 @@ theorem exists_nullOrthonormalBasis3At
     rw [mul_inv_cancel₀ (norm_ne_zero_iff.mpr hv)]
     simp
   exact ⟨⟨basis, horth_basis, ⟨‖v‖, norm_ne_zero_iff.mpr hv, hscale⟩⟩⟩
-
 
 def shiftScalar3At
     (δ : Real) (g : SmoothRiemannianMetric I M) {x : M}
@@ -1531,16 +1524,6 @@ theorem shiftNRaw_null_symm_of_lt
     rw [heval]
     exact mul_nonneg (sq_nonneg r)
       (shiftReactBlock3_nonneg_of_lt delta a b c hdelta13)
-
-omit [IsManifold I 2 M] in
-theorem shiftNRaw_null_symm
-    {G : Real -> SmoothRiemannianMetric I M} {U : Set Real} {delta : Real}
-    (hdelta13 : delta < (1 : Real) / 3)
-    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3) :
-    TensorNullEigenvectorConditionSymm (I := I) (M := M) G
-      (shiftNRaw (I := I) (M := M) delta) U := by
-  exact shiftNRaw_null_symm_of_lt (I := I) (M := M)
-    (G := G) (U := U) hdelta13 hdim
 
 def tensor02FromBasis
     {x : M}

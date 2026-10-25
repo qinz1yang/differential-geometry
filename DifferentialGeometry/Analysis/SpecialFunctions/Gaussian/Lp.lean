@@ -17,7 +17,7 @@ variable {V : Type*}
   [MeasurableSpace V] [BorelSpace V]
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-private theorem baseHeat_pow_eq {p : ℝ} (x : V) :
+theorem baseHeat_pow_eq {p : ℝ} (x : V) :
     (baseHeat x) ^ p =
       ((baseHeatMass V)⁻¹) ^ p *
         Real.exp (-((4 : ℝ)⁻¹ * p) * ‖x‖ ^ 2) := by
@@ -29,7 +29,7 @@ private theorem baseHeat_pow_eq {p : ℝ} (x : V) :
   ring
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-private theorem heatKernel_pow_eq {t p : ℝ} (ht : 0 < t) (x : V) :
+theorem heatKernel_pow_eq {t p : ℝ} (ht : 0 < t) (x : V) :
     (heatKernel t x) ^ p =
       ((((heatScale t) ^ Module.finrank ℝ V)⁻¹) ^ p) *
         (baseHeat ((heatScale t)⁻¹ • x)) ^ p := by
@@ -39,7 +39,7 @@ private theorem heatKernel_pow_eq {t p : ℝ} (ht : 0 < t) (x : V) :
     (baseHeat_nonneg _)]
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-private theorem heatScale_factor {t p : ℝ} (ht : 0 < t) :
+theorem heatScale_factor {t p : ℝ} (ht : 0 < t) :
     ((((heatScale t) ^ Module.finrank ℝ V)⁻¹) ^ p) *
         (heatScale t) ^ Module.finrank ℝ V =
       t ^ ((Module.finrank ℝ V : ℝ) * (1 - p) / 2) := by

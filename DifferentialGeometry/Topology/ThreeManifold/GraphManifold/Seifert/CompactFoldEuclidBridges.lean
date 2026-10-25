@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -638,9 +639,9 @@ theorem norm_bridgeTwo_lt {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vert
   obtain ⟨e1, e2⟩ := σ.norm_bridgeTwo (σ.triangle_subset_domTwo hz h1 h2)
   have hA := σ.modOne_mem hz
   have hB := σ.modTwo_mem hz
-  have q1 := normSq_eq_sq_norm (σ.bridgeTwo z - 3 / 2)
-  have q2 := normSq_eq_sq_norm (σ.bridgeTwo z + 3 / 2)
-  have q := normSq_eq_sq_norm (σ.bridgeTwo z)
+  have q1 := DifferentialGeometry.Geometry.sq_norm_complex (σ.bridgeTwo z - 3 / 2)
+  have q2 := DifferentialGeometry.Geometry.sq_norm_complex (σ.bridgeTwo z + 3 / 2)
+  have q := DifferentialGeometry.Geometry.sq_norm_complex (σ.bridgeTwo z)
   rw [e1] at q1
   rw [e2] at q2
   simp only [sub_re, add_re, sub_im, add_im, div_ofNat_re, div_ofNat_im, Complex.re_ofNat,

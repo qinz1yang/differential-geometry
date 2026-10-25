@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
 import DifferentialGeometry.Analysis.Complex.PrimitiveCurveJordanPlane
 import DifferentialGeometry.Topology.Homeomorph.JordanAnnulus
+import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
 set_option autoImplicit false
 noncomputable section
@@ -66,7 +67,7 @@ theorem degree_zero_of_outside (Ω : loopCircle → Plane) (hΩc : Continuous Ω
           exact ⟨sph θ, (sph θ).2, (hΩFp θ).symm⟩
       apply hout
       have h1 : (0 : Plane) ∈ Fp '' inside (sphere (0 : Plane) 1) := ⟨x, hxin, h0⟩
-      rwa [image_inside, himg] at h1
+      rwa [image_inside_homeomorph, himg] at h1
     · have hxs : x ∈ sphere (0 : Plane) 1 := by simpa using heq
       have := hFp ⟨x, hxs⟩
       change Fp x = Ω (sph.symm ⟨x, hxs⟩) at this

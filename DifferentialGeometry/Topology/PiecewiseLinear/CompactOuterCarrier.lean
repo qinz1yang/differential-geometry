@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodResidual
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSeparation
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualVertexBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
 
 open Set Topology
 
@@ -240,7 +241,7 @@ theorem compactDualOuterFace_eq_inter_frontier_complement
   have hres := closure_sdiff_derivedNeighborhood_inter_subcomplex M M Q L
     Subset.rfl hQM hLM
   rw [← hN] at hres
-  rw [derivedNeighborhood_restrict_right M Q L hQM hLM, ← hres, ← hCG] at hgen
+  rw [DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhood_restrict_core_eq M Q L hQM hLM, ← hres, ← hCG] at hgen
   have hCN : C ⊆ N := compactDualVertexBall_subset_neighborhood M K o.1
   have hNint : N ⊆ interior M.space := by
     rw [hN]

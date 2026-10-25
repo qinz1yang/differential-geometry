@@ -20,14 +20,6 @@ universe u
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem preparedSpatialHorizon_lt_succ_C12H (n : ℕ) :
-    preparedSpatialHorizon n < preparedSpatialHorizon (n + 1) := by
-  cases n with
-  | zero => norm_num [preparedSpatialHorizon]
-  | succ k =>
-    change (3 : ℝ) ^ k < 3 ^ (k + 1)
-    exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self k)
-
 theorem chainState_delta_eq_accuracy (S : PreparedSpatialChain pBase C P g) (N : ℕ) :
     ∀ t : ℝ, 0 < t → ∃ n : ℕ, n ≤ N ∧ (S.state (N + 1)).parameters.delta t = S.accuracy n := by
   induction N with
@@ -60,7 +52,7 @@ theorem tower_accuracy_le_base {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     have h := BlockTower.toChain_accuracy_le_quarter T (n + 1)
     have hd : (T.block (n + 1)).parameters.delta (preparedSpatialHorizon (n + 1)) =
         T.accuracy n :=
-      (T.extension n).successor.delta_after _ (preparedSpatialHorizon_lt_succ_C12H n)
+      (T.extension n).successor.delta_after _ (preparedSpatialHorizon_lt_succ n)
     have hpos : 0 < T.accuracy n := (T.extension n).accuracy_pos
     change T.accuracy (n + 1) ≤ _ at h
     rw [hd] at h

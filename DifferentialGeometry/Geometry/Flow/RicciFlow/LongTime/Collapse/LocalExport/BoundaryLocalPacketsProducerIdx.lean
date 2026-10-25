@@ -193,7 +193,7 @@ theorem eventually_nonempty_boundaryLocalPackets_BDRY1_IDX
   obtain ⟨N, C, mN, cN, mC, o, Fz, hFz⟩ := hzn (ρ n) hρpos hsm.continuous (fun p => (hlc' p).2)
     hcn'
   let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
-  refine ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', connectedSpace_pieceInterior_top (W n), ĝ n, O n,
+  refine ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', Seifert.connectedSpace_pieceInterior_top (W n), ĝ n, O n,
     hO n, hKO n, heqO n, hle n, hcN,
     { toChartFamilyEOn := L
       circleAdapted := hAd

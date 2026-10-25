@@ -269,7 +269,7 @@ private theorem compact_union_lower_eq_halfOpen
     · exact Or.inr ⟨p, ⟨hp.1, hp.2.2⟩, rfl⟩
 
 omit [TopologicalSpace N] in
-private theorem axialIcc_isCompact (s t : AxialInterval a) :
+theorem axialIcc_isCompact (s t : AxialInterval a) :
     IsCompact (Icc s t : Set (AxialInterval a)) := by
   let f : Icc (s : ℝ) (t : ℝ) → AxialInterval a := fun r =>
     ⟨r.1, lt_of_lt_of_le s.2.1 r.2.1, lt_of_le_of_lt r.2.2 t.2.2⟩

@@ -10,14 +10,6 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem tsum_lt_tsum_enat_of_embedding
-    {α β : Type*} [Finite α] [Finite β] (f : α → ℕ∞) (g : β → ℕ∞)
-    (e : α ↪ β) (hf : ∀ a, f a ≠ ⊤) (hg : ∀ b, g b ≠ ⊤)
-    (hle : ∀ a, f a ≤ g (e a))
-    (hstrict : (∃ a, f a < g (e a)) ∨ ∃ b, b ∉ Set.range e ∧ 0 < g b) :
-    ∑' a, f a < ∑' b, g b := by
-  exact ENat.tsum_lt_tsum_of_embedding f g e hf hg hle hstrict
-
 theorem heightIndex_lt_of_embedding
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (K R : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite R.faces]

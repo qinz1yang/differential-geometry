@@ -18,14 +18,6 @@ variable {E F P H M : Type*}
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ F H}
 
-private theorem mapsTo_of_injective_of_fix_compl {X : Type*} {f : X → X}
-    (hf : Function.Injective f) {K U : Set X} (hKU : K ⊆ U)
-    (hfix : ∀ x, x ∉ K → f x = x) : MapsTo f U U := by
-  intro x hx
-  by_contra hfx
-  have he : f (f x) = f x := hfix _ (fun h ↦ hfx (hKU h))
-  exact hfx ((hf he).symm ▸ hx)
-
 theorem contMDiff_extendChartById_of_mapsTo [T2Space M]
     (e : OpenPartialHomeomorph M E)
     (he : ContMDiffOn I 𝓘(ℝ, E) ∞ e e.source)

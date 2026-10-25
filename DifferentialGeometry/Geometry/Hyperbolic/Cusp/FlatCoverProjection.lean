@@ -60,9 +60,9 @@ theorem exists_flat_cover_projection (C : HyperbolicCusp) :
     change mfderiv 𝓘(ℝ, TorusCoverVector) torusModel
       ((UniversalCover.proj : UniversalCover Topology.Torus → Topology.Torus) ∘ F) z a = _
     rw [mfderiv_comp_apply z
-      (UniversalCover.hasMFDerivAt_proj (I := torusModel) (F z)).mdifferentiableAt
+      (UniversalCover.proj_deriv_id (I := torusModel) (F z)).mdifferentiableAt
       (F.mdifferentiable (by decide) z) a,
-      (UniversalCover.hasMFDerivAt_proj (I := torusModel) (F z)).mfderiv]
+      (UniversalCover.proj_deriv_id (I := torusModel) (F z)).mfderiv]
     rfl
   rw [hderiv v, hderiv w]
   exact hF z v w

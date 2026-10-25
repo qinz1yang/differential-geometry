@@ -173,7 +173,7 @@ theorem CuspEmbedding.exists_localized_height (e : CuspEmbedding W g K δ X) {η
     rw [heq] at h3 h97
     exact ⟨p, hpd, by linarith [hb.1], by linarith [hb.2], rfl, heq⟩
 
-private theorem collarLevels_hasMFDerivAt_lift {t : ℝ} (ht : 0 < t) :
+theorem collarLevels_hasMFDerivAt_lift {t : ℝ} (ht : 0 < t) :
     HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))) := by
   let T := PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)
@@ -334,7 +334,7 @@ theorem CuspEmbedding.levels_of_height {W : CompactCarrier.{0}}
     intro y h3 h97
     obtain ⟨p, -, h1, h2, rfl, -⟩ := hin y h3 h97
     refine ⟨p.1, p.2.val 0, ⟨h1, h2⟩, ?_⟩
-    rw [halfSpaceOneLift_val_zero_self p.2]
+    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero_self p.2]
   refine ⟨η', hη', heq, hin, fun t ht3 ht97 => ?_, fun a b hab ha3 hb97 => ?_⟩
   · exact e.exists_diffeomorph_level_torus hη' (by norm_num) (by norm_num [cuspDepth]) hvert'
       (hcross t ht3 ht97) (fun y hy => hband y (hy ▸ ht3) (hy ▸ ht97))

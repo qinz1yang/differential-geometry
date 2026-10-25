@@ -431,7 +431,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
+lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun x : M => TensorRSSpace r s I x) α).baseSet =
       (chartAt H α).source := by
@@ -689,7 +689,7 @@ private lemma tensorChartComponentPou_smul
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartPushedRaw_add_fn (α : M) (u₁ u₂ : M → ℝ) :
+lemma chartPushedRaw_add_fn (α : M) (u₁ u₂ : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
         (M := M) α (u₁ + u₂) =
       DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
@@ -718,7 +718,7 @@ private lemma chartPushedRaw_add_fn (α : M) (u₁ u₂ : M → ℝ) :
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartPushedRaw_smul_fn (α : M) (c : ℝ) (u : M → ℝ) :
+lemma chartPushedRaw_smul_fn (α : M) (c : ℝ) (u : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
         (M := M) α (c • u) =
       c • DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)

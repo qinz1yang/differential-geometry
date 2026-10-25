@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedCoreIdentity
 import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CurvatureMonomialJetBounds
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Sobolev
@@ -44,13 +45,7 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma lrSingle_b_le_grid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (q : ℕ) (hq : 1 ≤ q) :
-    b q ≤ Combinatorics.antidiagonalTupleGrid b q := by
-  have h := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 q hq
-  rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
-  rwa [zero_add] at h
-
-private lemma lrBFGW_mono_of_le (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
+lemma lrBFGW_mono_of_le (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     (hbb : ∀ j, b j ≤ b' j) (K w : ℕ) :
     Combinatorics.boundedFactorGridWindow b K w ≤
       Combinatorics.boundedFactorGridWindow b' K w := by
@@ -85,7 +80,7 @@ private lemma lrTcell_bfgw (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {Λ0 : ℝ}
   · subst hn0
     nlinarith [hΛ0, hone, h0, hb 0]
   · have hsingle : b n ≤ Combinatorics.antidiagonalTupleGrid b n :=
-      lrSingle_b_le_grid b hb n hn1
+      Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb n hn1
     have hgw : Combinatorics.antidiagonalTupleGrid b n ≤
         Combinatorics.boundedFactorGridWindow b K W :=
       Combinatorics.antidiagonalTupleGrid_le_boundedFactorGridWindow b hb hnK (by omega)
@@ -209,9 +204,9 @@ private theorem riemannCurvatureCoefficientFieldGridWindow (g₀ : SmoothRiemann
             (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
               ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x)) K (w + 2) := by
   classical
-  obtain ⟨cW1, hcW1_nn, hcW1⟩ := exists_iteratedCovGrad_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 2 4
+  obtain ⟨cW1, hcW1_nn, hcW1⟩ := DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound (I := I) (M := M) g₀ 2 4
     (riemannLoweredContractionA (I := I) (M := M) g₀)
-  obtain ⟨cW2, hcW2_nn, hcW2⟩ := exists_iteratedCovGrad_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 2 4
+  obtain ⟨cW2, hcW2_nn, hcW2⟩ := DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound (I := I) (M := M) g₀ 2 4
     (riemannLoweredContractionB (I := I) (M := M) g₀)
   refine ⟨fun w => 2 * (diagonalGridGrowthFactor (E := E) w * ∑ i' ∈ Finset.range (w + 1),
       cW1 i' * (((w + 1 - i' : ℕ) : ℝ) * (Λ0 + 1)))
@@ -302,7 +297,7 @@ private theorem riemannCurvatureCoefficientFieldGridWindow (g₀ : SmoothRiemann
                 (riemannLoweredContractionB (I := I) (M := M) g₀)
                 T)).toSection x) := by
     rw [riemannCurvatureCoefficientField]
-    exact palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w _ _ x
+    exact riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 w _ _ x
   refine le_trans hsplit ?_
   have h1 := hpart (riemannLoweredContractionA (I := I) (M := M) g₀) cW1 hcW1_nn hcW1
   have h2 := hpart (riemannLoweredContractionB (I := I) (M := M) g₀) cW2 hcW2_nn hcW2
@@ -685,11 +680,11 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
         ((iteratedCovGrad (I := I) g₀ 0 4 w
           (F1 + F2 + F3 + F4 + F5 + F6)).toSection x) ≤ 94 * (CQ w * W) := by
     intro F1 F2 F3 F4 F5 F6 h1 h2 h3 h4 h5 h6
-    have ha1 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3 + F4 + F5) F6 x
-    have ha2 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3 + F4) F5 x
-    have ha3 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3) F4 x
-    have ha4 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w (F1 + F2) F3 x
-    have ha5 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w F1 F2 x
+    have ha1 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3 + F4 + F5) F6 x
+    have ha2 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3 + F4) F5 x
+    have ha3 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3) F4 x
+    have ha4 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 w (F1 + F2) F3 x
+    have ha5 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 w F1 F2 x
     have hnn : (0 : ℝ) ≤ CQ w * W := mul_nonneg (hCQ_nn w) hW_nn
     nlinarith only [ha1, ha2, ha3, ha4, ha5, h1, h2, h3, h4, h5, h6,
       riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + w) x
@@ -716,17 +711,6 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
     (hddcQ _ _ hQA')
   refine le_trans h6 (le_of_eq ?_)
   ring
-
-private lemma lrGridWindow_mono_of_le (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
-    (hbb : ∀ j, b j ≤ b' j) (w : ℕ) :
-    Combinatorics.antidiagonalTupleGridWindow b w ≤
-      Combinatorics.antidiagonalTupleGridWindow b' w := by
-  rw [Combinatorics.antidiagonalTupleGridWindow, Combinatorics.antidiagonalTupleGridWindow]
-  refine Finset.sum_le_sum fun k _ => ?_
-  rw [Combinatorics.antidiagonalTupleGrid, Combinatorics.antidiagonalTupleGrid]
-  refine Finset.sum_le_sum fun n _ => ?_
-  refine Finset.sum_le_sum fun e _ => ?_
-  exact Finset.prod_le_prod₀ (fun m _ => hb (e m)) (fun m _ => hbb (e m))
 
 private theorem riemannCurvatureRemainderGridWindow (g₀ : SmoothRiemannianMetric I M) (Λ0 : ℝ)
     (hΛ0 : 0 ≤ Λ0)
@@ -802,7 +786,7 @@ private theorem riemannCurvatureRemainderGridWindow (g₀ : SmoothRiemannianMetr
               (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))).toSection x) := by
     rw [deTurckLieCovariantDerivativeRemainderTensor]
-    exact palatiniRiemannianFiberNormSq_iteratedCovGrad_sub_le (I := I) (M := M) g₀ 0 4 w _ _ x
+    exact riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 w _ _ x
   have hA : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
       ((iteratedCovGrad (I := I) g₀ 0 4 w
         ((-(s / 2) : ℝ) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ T)).toSection x) ≤
@@ -1028,7 +1012,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
             ((iteratedCovGrad (I := I) g₀ 0 2 l
               (convexPerturbation (I := I) g₀ T 0 s)).toSection x)) (u + 1) ≤
           Combinatorics.antidiagonalTupleGridWindow b (u + 1) :=
-        lrGridWindow_mono_of_le _ b
+        antidiagonalTupleGridWindow_mono _ b
           (fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _)
           (fun l => hPT l x) (u + 1)
       have hmono2 : Combinatorics.antidiagonalTupleGridWindow b (u + 1) ≤

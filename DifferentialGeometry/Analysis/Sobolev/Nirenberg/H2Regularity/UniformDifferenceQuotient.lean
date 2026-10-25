@@ -19,7 +19,7 @@ private lemma sq_le_finset_sum_sq
   Finset.single_le_sum (f := fun l => (f l x)^2)
     (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
 
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
+lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
     {α : Type*} [MeasurableSpace α] (μ : Measure α) (f : α → ℝ)
     (hf : AEStronglyMeasurable f μ) :
     (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
@@ -82,7 +82,7 @@ private lemma sq_eLpNorm_two_le_of_integral_sum_sq_le
   rw [h_sum_int_eq]
   exact ENNReal.ofReal_le_ofReal h_sum_le
 
-private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
+lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
     x ≤ y ^ ((1 : ℝ) / 2) := by
   have h_xpow : x = (x^ 2) ^ ((1 : ℝ) / 2) := by
     rw [← ENNReal.rpow_natCast x 2]
@@ -91,7 +91,7 @@ private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
   conv_lhs => rw [h_xpow]
   exact ENNReal.rpow_le_rpow h (by norm_num)
 
-private lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
+lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
     (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
   rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm]
   rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
@@ -101,7 +101,7 @@ private lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
   rw [← ENNReal.rpow_mul]
   norm_num
 
-private lemma eLpNorm_two_le_ofReal_sqrt
+lemma eLpNorm_two_le_ofReal_sqrt
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ}
     {S : ℝ} (hS : 0 ≤ S)
     (h_sq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal S) :

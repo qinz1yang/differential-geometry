@@ -145,12 +145,12 @@ theorem oldTerminal_edist_le_mul_of_buffer (E : MetricCutCapEvent P Q a s)
         (hlen.trans (mul_le_mul' hCsCb le_rfl))
     · have hlt' : riemannianEDistOf E.outputMetric (E.oldOutput w) (E.oldOutput u) <
           ENNReal.ofReal (c / Real.sqrt (S b₀).neck.scale) := by
-        rw [DifferentialGeometry.Toponogov.riemannianEDistOf_comm]
+        rw [DifferentialGeometry.riemannianEDistOf_comm]
         exact hlt
       obtain ⟨γ, hγ, hγ0, hγ1, hmap, hlen⟩ := hshort w u b₀ x hx1 hx2 hxw hlt'
       have h := (terminal_distance_le_of_interior_curve E w u γ hγ hγ0 hγ1 hmap).trans hlen
-      rw [DifferentialGeometry.Toponogov.riemannianEDistOf_comm E.terminal.metric,
-        DifferentialGeometry.Toponogov.riemannianEDistOf_comm E.outputMetric] at h
+      rw [DifferentialGeometry.riemannianEDistOf_comm E.terminal.metric,
+        DifferentialGeometry.riemannianEDistOf_comm E.outputMetric] at h
       exact h.trans (mul_le_mul' hCsCb le_rfl)
   simp only [not_or, not_exists, not_and, not_lt] at hnear
   obtain ⟨hfarU, hfarW⟩ := hnear
@@ -184,14 +184,14 @@ theorem oldTerminal_edist_le_mul_of_buffer (E : MetricCutCapEvent P Q a s)
     calc riemannianEDistOf E.outputMetric (E.oldOutput u') (E.oldOutput w')
         ≤ riemannianEDistOf E.outputMetric (E.oldOutput u') (E.oldOutput u) +
             riemannianEDistOf E.outputMetric (E.oldOutput u) (E.oldOutput w') :=
-          DifferentialGeometry.Toponogov.riemannianEDistOf_triangle _ _ _ _
+          DifferentialGeometry.riemannianEDistOf_triangle _ _ _ _
       _ ≤ riemannianEDistOf E.outputMetric (E.oldOutput u') (E.oldOutput u) +
             (riemannianEDistOf E.outputMetric (E.oldOutput u) (E.oldOutput w) +
               riemannianEDistOf E.outputMetric (E.oldOutput w) (E.oldOutput w')) :=
-          add_le_add le_rfl (DifferentialGeometry.Toponogov.riemannianEDistOf_triangle _ _ _ _)
+          add_le_add le_rfl (DifferentialGeometry.riemannianEDistOf_triangle _ _ _ _)
       _ ≤ ENNReal.ofReal Lu + (ENNReal.ofReal Dr + ENNReal.ofReal Lw) := by
           refine add_le_add ?_ (add_le_add hdoutDr.le houtW)
-          rw [DifferentialGeometry.Toponogov.riemannianEDistOf_comm]
+          rw [DifferentialGeometry.riemannianEDistOf_comm]
           exact houtU
       _ = ENNReal.ofReal (Lu + Dr + Lw) := by
           rw [← ENNReal.ofReal_add hDr0 hLw0, ← ENNReal.ofReal_add hLu0 (add_nonneg hDr0 hLw0),
@@ -201,14 +201,14 @@ theorem oldTerminal_edist_le_mul_of_buffer (E : MetricCutCapEvent P Q a s)
     calc riemannianEDistOf E.terminal.metric (E.oldTerminal u) (E.oldTerminal w)
         ≤ riemannianEDistOf E.terminal.metric (E.oldTerminal u) (E.oldTerminal u') +
             riemannianEDistOf E.terminal.metric (E.oldTerminal u') (E.oldTerminal w) :=
-          DifferentialGeometry.Toponogov.riemannianEDistOf_triangle _ _ _ _
+          DifferentialGeometry.riemannianEDistOf_triangle _ _ _ _
       _ ≤ riemannianEDistOf E.terminal.metric (E.oldTerminal u) (E.oldTerminal u') +
             (riemannianEDistOf E.terminal.metric (E.oldTerminal u') (E.oldTerminal w') +
               riemannianEDistOf E.terminal.metric (E.oldTerminal w') (E.oldTerminal w)) :=
-          add_le_add le_rfl (DifferentialGeometry.Toponogov.riemannianEDistOf_triangle _ _ _ _)
+          add_le_add le_rfl (DifferentialGeometry.riemannianEDistOf_triangle _ _ _ _)
       _ ≤ ENNReal.ofReal Lu + (ENNReal.ofReal (Lu + Dr + Lw) + ENNReal.ofReal Lw) := by
           refine add_le_add htermU (add_le_add (hmid.trans hout') ?_)
-          rw [DifferentialGeometry.Toponogov.riemannianEDistOf_comm]
+          rw [DifferentialGeometry.riemannianEDistOf_comm]
           exact htermW
       _ = ENNReal.ofReal (Lu + (Lu + Dr + Lw) + Lw) := by
           have h1 : 0 ≤ Lu + Dr + Lw := by linarith

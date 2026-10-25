@@ -20,17 +20,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private theorem hasNonnegativeSectionalCurvature_of_secLower
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] (g : SmoothRiemannianMetric I3 M)
-    (h : SecLower g 0 univ) : HasNonnegativeSectionalCurvature g := by
-  apply (hasNonnegativeSectionalCurvature_iff g).mpr
-  intro x v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
-    funext i
-    fin_cases i <;> simp [vec4]
-  simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using h x (mem_univ x) v w
-
 theorem exists_far_point_separating_neck
     (kappa : ℝ) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
@@ -68,7 +57,7 @@ theorem exists_far_point_separating_neck
   let _ : ConnectedSpace L.space.M := L.connected
   let _ : NoncompactSpace L.space.M := ⟨fun h => hnoncompact (isCompact_univ_iff.mp h)⟩
   have hcomplete0 : RiemannianMetricComplete L.space.metric := ⟨L.complete.complete⟩
-  have hsec0 := hasNonnegativeSectionalCurvature_of_secLower L.space.metric L.nonnegative
+  have hsec0 := sectional_nonnegative_of_secLower_zero L.space.metric L.nonnegative
   obtain ⟨Rn, hRn, hcenter⟩ := hneck heps X L hnoncompact D hD p
   obtain ⟨Rs, Cs, hRs, hCs, hsep⟩ := hseparate L.space.M L.space.metric hcomplete0 hsec0 p D hD
   obtain ⟨Cd, hCd, hdiam⟩ := exists_uniform_spatial_neck_core_diameter (M := L.space.M)
@@ -105,7 +94,7 @@ theorem exists_far_point_separating_neck
   obtain ⟨neck⟩ := hcenter J B s hs (hdist s hs) y hyn hq4
   have hcomplete : RiemannianMetricComplete (B.solution.base.metric s) :=
     ⟨(B.complete s hs).complete⟩
-  have hsec := hasNonnegativeSectionalCurvature_of_secLower
+  have hsec := sectional_nonnegative_of_secLower_zero
     (B.solution.base.metric s) (B.nonnegative s hs)
   obtain ⟨z, hzfar, hzcomp⟩ := hsep (B.solution.base.metric s) hcomplete hsec
     (2 * alpha) y neck hatol (hdist s hs) hys hqs (metricDistance L.space.metric p y)

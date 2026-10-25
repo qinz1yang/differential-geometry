@@ -45,8 +45,8 @@ theorem prefixDt_rescale_seq_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
         (j n).castSucc)).trans (hjt n).le
     exact mul_le_mul_of_nonneg_left (inv_sq_neckRadius_le hanti
       (mul_nonneg (hc n).le ht0) (mul_le_mul_of_nonneg_left (htT n) (hc n).le)) (hc n).le
-  exact ⟨fun n e he => derivativeBoundBefore_mono_qcan _ (hle n) (h1 n e he),
-    fun n => derivativeBoundBefore_mono_qcan _ (hle n) (h2 n)⟩
+  exact ⟨fun n e he => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he),
+    fun n => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)⟩
 
 theorem hpre_of_supply_tower_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Ctime : ℝ≥0}
@@ -71,7 +71,7 @@ theorem hpre_of_supply_tower_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hle : ∀ n, c n * (q.neckRadius (c n * Tn n) ^ 2)⁻¹ ≤
       max ((n : ℝ) + 1) ((q.neckRadius (c n * Tn n) / Real.sqrt (c n)) ^ 2)⁻¹ :=
     fun n => (heq n) ▸ le_max_right _ _
-  exact ⟨fun n e he => derivativeBoundBefore_mono_qcan _ (hle n) (h1 n e he),
-    fun n => derivativeBoundBefore_mono_qcan _ (hle n) (h2 n)⟩
+  exact ⟨fun n e he => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he),
+    fun n => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

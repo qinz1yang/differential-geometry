@@ -24,7 +24,7 @@ section Output
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
   [BoundarylessManifold I M] in
-private lemma centeredChartTangentBasis_repr_apply_add (x : M)
+lemma centeredChartTangentBasis_repr_apply_add (x : M)
     (v₁ v₂ : TangentSpace I x)
     (i : Fin (Module.finrank ℝ E)) :
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) i =
@@ -35,7 +35,7 @@ private lemma centeredChartTangentBasis_repr_apply_add (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
   [BoundarylessManifold I M] in
-private lemma centeredChartTangentBasis_repr_apply_smul (x : M) (a : ℝ)
+lemma centeredChartTangentBasis_repr_apply_smul (x : M) (a : ℝ)
     (v : TangentSpace I x)
     (i : Fin (Module.finrank ℝ E)) :
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (a • v) i =

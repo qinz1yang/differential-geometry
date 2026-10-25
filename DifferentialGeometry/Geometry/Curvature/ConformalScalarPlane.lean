@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormal
 import DifferentialGeometry.Geometry.Operator.Restriction
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 noncomputable section
@@ -32,7 +33,7 @@ theorem laplacian_euclidean_complex {F : ℂ → ℝ} {z : ℂ} (hF : ContDiffAt
     simp
   have hgrad : gradientFun (euclideanMetric ℂ) F = fun x => gradient F x := by
     funext x
-    apply Curvature.SmoothRiemannianMetric.eq_of_inner_eq_gen (euclideanMetric ℂ)
+    apply Connection.SmoothRiemannianMetric.eq_of_inner_eq (euclideanMetric ℂ)
     intro v
     rw [inner_gradientFun]
     have h := inner_gradient_left (f := F) (x := x) (y := (v : ℂ))

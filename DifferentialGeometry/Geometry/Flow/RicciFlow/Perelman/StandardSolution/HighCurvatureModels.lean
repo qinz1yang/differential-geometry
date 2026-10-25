@@ -210,7 +210,7 @@ private theorem nonempty_standard_tangent_orientation :
     cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation (𝓡 3) E3 n) hdim) O
   exact ⟨{ orientation := O₃.orientation, locally_constant := O₃.locally_constant }⟩
 
-private theorem standard_regular_window_of_model
+theorem standard_regular_window_of_model
     (S : PartialStandardSolution) {a b : ℝ}
     (h : Icc a b ⊆ S.domain) :
     Ioo a b ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular := by

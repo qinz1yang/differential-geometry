@@ -62,7 +62,7 @@ def deTurckLieConnectionDifferenceDerivativeInputPermutation : Equiv.Perm (Fin 6
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (x : M) (t : Tensor0SSpace 0 I x) :
+lemma tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (x : M) (t : Tensor0SSpace 0 I x) :
     t = (Tensor0SSpace.toModel t (fun i : Fin 0 => i.elim0)) • unitTensor (I := I) (M := M) x := by
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
@@ -236,61 +236,6 @@ lemma toModel_cons_cons_sum_smul_deTurckLieConnectionDifferenceDerivative {n : �
   rw [h1, h2]
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [← h1 (u c)]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma smoothOrthoFrame_center_repr (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) :
-    v = ∑ i : Fin (Module.finrank ℝ E),
-      g.inner x (smoothOrthoFrame (I := I) g x i x) v • smoothOrthoFrame (I := I) g x i x := by
-  classical
-  have : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  have : Nonempty (Fin (Module.finrank ℝ E)) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  set B : Fin (Module.finrank ℝ E) → TangentSpace I x :=
-    fun i => smoothOrthoFrame (I := I) g x i x with hB_def
-  have horth : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
-    fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
-  have hlin : LinearIndependent ℝ B := by
-    rw [Fintype.linearIndependent_iff]
-    intro c hc j
-    have hpair : g.inner x (∑ i, c i • B i) (B j) = 0 := by
-      rw [hc]
-      simp
-    rw [map_sum, sum_apply] at hpair
-    have hsimp : ∀ i, g.inner x (c i • B i) (B j) = c i * (if i = j then (1 : ℝ) else 0) := by
-      intro i
-      rw [map_smul, smul_apply, smul_eq_mul, horth i j]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)] at hpair
-    have hcol : (∑ i, c i * (if i = j then (1 : ℝ) else 0)) = c j := by simp
-    rw [hcol] at hpair
-    exact hpair
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
-      Module.finrank ℝ (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
-  set bB : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    basisOfLinearIndependentOfCardEqFinrank hlin hcard with hbB_def
-  have hbB_coe : ∀ i, bB i = B i := by
-    intro i
-    rw [hbB_def]
-    change (basisOfLinearIndependentOfCardEqFinrank hlin hcard :
-        Fin (Module.finrank ℝ E) → TangentSpace I x) i = B i
-    rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-  have hrepr : ∀ (w : TangentSpace I x) (j : Fin (Module.finrank ℝ E)),
-      bB.repr w j = g.inner x (B j) w := by
-    intro w j
-    conv_rhs => rw [← bB.sum_repr w]
-    rw [map_sum]
-    have hsimp : ∀ i, g.inner x (B j) (bB.repr w i • bB i) =
-        bB.repr w i * (if j = i then (1 : ℝ) else 0) := by
-      intro i
-      rw [map_smul, smul_eq_mul, hbB_coe i, horth j i]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)]
-    simp
-  conv_lhs => rw [← bB.sum_repr v]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [hrepr v i, hbB_coe i]
 
 end DeTurckLieConnectionDifferenceDerivativeGridBrick
 

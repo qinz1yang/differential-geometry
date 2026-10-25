@@ -82,24 +82,6 @@ private lemma basisTupleE_prod_norms {m : ℕ}
   Finset.prod_eq_one (fun i _ => basisTupleE_norm_one (E := E) α i)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclN_coord_abs_le_norm (v : EuclN) (i : Fin (Module.finrank ℝ E)) :
-    |v i| ≤ ‖v‖ := by
-  classical
-  have h_sq : (v i) ^ 2 ≤ ∑ j : Fin (Module.finrank ℝ E), (v j) ^ 2 := by
-    have h_single : (v i) ^ 2 = ∑ j ∈ ({i} : Finset (Fin (Module.finrank ℝ E))),
-        (v j) ^ 2 := by simp
-    rw [h_single]
-    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
-      (fun j _ _ => sq_nonneg _)
-  have h_norm_eq : ‖v‖ = Real.sqrt (∑ j : Fin (Module.finrank ℝ E), (v j) ^ 2) := by
-    rw [EuclideanSpace.norm_eq v]
-    congr 1
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [Real.norm_eq_abs, sq_abs]
-  rw [h_norm_eq, ← Real.sqrt_sq_eq_abs]
-  exact Real.sqrt_le_sqrt h_sq
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private theorem opNorm_le_sum_basisE {m : ℕ}
     (f : ContinuousMultilinearMap ℝ (fun _ : Fin m => EuclN) ℝ) :
     ‖f‖ ≤ ∑ α : Fin m → Fin (Module.finrank ℝ E), |f (basisTupleE (E := E) α)| := by
@@ -158,7 +140,7 @@ private theorem opNorm_le_sum_basisE {m : ℕ}
     rw [Finset.abs_prod]
     apply Finset.prod_le_prod₀
     · intro i _; exact abs_nonneg _
-    · intro i _; exact euclN_coord_abs_le_norm (v i) (α i)
+    · intro i _; exact euclN_coord_le_norm (v i) (α i)
   refine le_trans (Finset.sum_le_sum (fun α _ => h_each α)) ?_
   rw [← Finset.sum_mul]
 

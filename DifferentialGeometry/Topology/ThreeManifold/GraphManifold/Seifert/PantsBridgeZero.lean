@@ -31,7 +31,7 @@ private theorem hasDerivAt_bridgeSigma (s : ℝ) :
   field_simp
   ring
 
-private theorem hasDerivAt_bridgeRho (s : ℝ) :
+theorem hasDerivAt_bridgeRho (s : ℝ) :
     HasDerivAt bridgeRho (16 * s / (1 + 4 * s ^ 2) ^ 2) s := by
   have h1 : HasDerivAt (fun s : ℝ => 1 + 4 * s ^ 2) (8 * s) s := by
     convert ((hasDerivAt_pow 2 s).const_mul 4).const_add 1 using 1

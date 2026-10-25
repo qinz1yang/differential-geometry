@@ -18,11 +18,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Topology
 
-private theorem affine_of_convex_of_neg_convex {f : ℝ → ℝ}
-    (hf : ConvexOn ℝ univ f) (hn : ConvexOn ℝ univ (fun t => -f t)) (x : ℝ) :
-    f x = f 0 + x * (f 1 - f 0) :=
-  ConvexOn.affine_of_neg hf hn x
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
@@ -135,7 +130,7 @@ theorem busemann_comp_geodesic_affine
     dsimp only [Function.comp_apply]
     linarith
   rw [heq] at hm
-  exact affine_of_convex_of_neg_convex hp hm t
+  exact ConvexOn.affine_of_neg hp hm t
 
 end DifferentialGeometry.Geometry.Topology
 

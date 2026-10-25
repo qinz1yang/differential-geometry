@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.ParallelRaise
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_zero)
@@ -242,7 +244,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
           exact mul_le_mul hphi0 hsum_le hsum_nn hcS_nn
       | (m'' + 1) =>
           rw [ite_eq_right (by omega)]
-          rw [iteratedCovGrad_zero_of_covGrad_zero (I := I) (M := M) g₀ (ss + 2) ss
+          rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_eq_zero_of_covGrad_eq_zero (I := I) (M := M) g₀ (ss + 2) ss
             (cometricDoubleTraceField (I := I) g₀ ss)
             (cometricDoubleTraceField_covGrad_eq_zero (I := I) g₀ ss) m'']
           rw [show ((0 : SmoothCcTensor g₀ (ss + 2) (ss + (m'' + 1))).toSection x) =
@@ -302,7 +304,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
         refine le_trans (hc2 x) ?_
         simpa only [mul_one] using mul_le_mul_of_nonneg_left (hGgrid_one 0) hc2_nn
     | (m' + 1) =>
-        rw [iteratedCovGrad_zero_of_covGrad_zero (I := I) (M := M) g₀ 4 2
+        rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_eq_zero_of_covGrad_eq_zero (I := I) (M := M) g₀ 4 2
           (cometricDoubleTraceField (I := I) g₀ 2)
           (cometricDoubleTraceField_covGrad_eq_zero (I := I) g₀ 2) m']
         rw [show ((0 : SmoothCcTensor g₀ 4 (2 + (m' + 1))).toSection x) =
@@ -346,7 +348,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
           refine le_trans (hc4 x) ?_
           simpa only [mul_one] using mul_le_mul_of_nonneg_left (hGgrid_one 0) hc4_nn
       | (l' + 1) =>
-          rw [iteratedCovGrad_zero_of_covGrad_zero (I := I) (M := M) g₀ 6 4
+          rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_eq_zero_of_covGrad_eq_zero (I := I) (M := M) g₀ 6 4
             (cometricDoubleTraceField (I := I) g₀ 4)
             (cometricDoubleTraceField_covGrad_eq_zero (I := I) g₀ 4) l']
           rw [show ((0 : SmoothCcTensor g₀ 6 (4 + (l' + 1))).toSection x) =
@@ -374,7 +376,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
           (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 2)
           (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4) from rfl]
     rw [pureDoubleTraceField_cross_split (I := I) (M := M) g₀ g₁ 2]
-    rw [operatorFieldComposition_add_left_cc (I := I) (M := M) g₀ 6 4 2]
+    rw [operatorFieldComposition_add_left (I := I) (M := M) g₀ 6 4 2]
     conv_lhs =>
       rw [show pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4 =
           ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
@@ -693,7 +695,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
     rw [riemannMixedCoeff_eq_pairTrace (I := I) (M := M) g₀ g₁]
     rw [← smul_sub]
     congr 1
-    rw [operatorFieldComposition_sub_left_cc (I := I) (M := M) g₀ 2 6 2]
+    rw [operatorFieldComposition_sub_left (I := I) (M := M) g₀ 2 6 2]
     have hWsub : rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff) =
         rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
@@ -714,12 +716,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
             slotExtendIter (I := I) (M := M) g₀ 0 4 2 Y =
             slotExtend (I := I) (M := M) g₀ 1 5
               (slotExtend (I := I) (M := M) g₀ 0 4 Y) from fun Y => rfl]
-        rw [slotExtend_sub_cc (I := I) (M := M) g₀ 0 4]
-        rw [slotExtend_sub_cc (I := I) (M := M) g₀ 1 5]
+        rw [slotExtend_sub (I := I) (M := M) g₀ 0 4]
+        rw [slotExtend_sub (I := I) (M := M) g₀ 1 5]
         rfl]
-      rw [rsDomDomCongrSection_sub_cc (I := I) (M := M) g₀ 2 6 sigmaE0]
+      rw [rsDomDomCongr_sub (I := I) (M := M) g₀ 2 6 sigmaE0]
     rw [hWsub]
-    rw [operatorFieldComposition_sub_right_cc (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)]
+    rw [ccOperatorFieldComp_sub_right (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)]
     abel
   rw [hdecomp]
   have hsmulsec : (iteratedCovGrad (I := I) g₀ 2 2 i
@@ -741,10 +743,10 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 sigmaE0
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff)))).toSection x) := by
-    rw [iteratedCovGrad_smul_pt, iteratedCovGrad_add]
+    rw [iteratedCovGrad_smul, iteratedCovGrad_add]
     rw [SmoothCcTensor.toSection_smul, SmoothCcTensor.toSection_add]
     rfl
-  rw [hsmulsec, riemannianFiberNormSq_smul_b]
+  rw [hsmulsec, riemannianFiberNormSq_smul_local]
   have hT2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (pairTraceOp (I := I) (M := M) g₀ g₀)
@@ -752,7 +754,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 Ldiff)))).toSection x) ≤
       (cB i * (dim * dim)) * RHS := by
     rw [pairTraceOp_self_eq (I := I) (M := M) g₀]
-    rw [iteratedCovGrad_operatorFieldComposition_parallel (I := I) (M := M) g₀ 2 6 2
+    rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.iteratedCovGrad_operatorFieldComposition_parallel (I := I) (M := M) g₀ 2 6 2
       (phiDtPair (I := I) (M := M) g₀) (phiDtPair_covGrad_zero (I := I) (M := M) g₀) _ i]
     have hcomp : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)

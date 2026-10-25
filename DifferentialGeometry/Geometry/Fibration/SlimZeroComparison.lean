@@ -225,7 +225,7 @@ theorem LocalChartPacketsZ.zero_adapted_phys
           (((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y))⁻¹ • v)
           (((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y))⁻¹ • v)) =
         1 := by
-      rw [gInner_smul_self, hvv]
+      rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]
       field_simp
     have hyb : (P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist y x) <
         ζ⁻¹ := by
@@ -418,7 +418,7 @@ theorem zero_derivative_comparison
   have hcr : ρ i / d = r⁻¹ := by rw [hr]; field_simp
   have hw : B ((ρ i / d) • v) ((ρ i / d) • v) = 1 := by
     change (ρ i)⁻¹ ^ 2 * g.inner x ((ρ i / d) • v) ((ρ i / d) • v) = 1
-    rw [gInner_smul_self, hvv, ← hd, hdeq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, ← hd, hdeq]
     field_simp
   have hV : 10 * (1000000 * Δ) - 2 * δr + δr < a₀ * (uiy - uix) := by linarith only [hay]
   have hfw : 1 - ε ≤ f ((ρ i / d) • v) := by

@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHis
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
 import DifferentialGeometry.Geometry.Metric.QuadraticComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 
 set_option autoImplicit false
 noncomputable section
@@ -65,7 +66,7 @@ theorem windowQuad_eq (T : ObservationTower P g) (N : ℕ)
           (hst t (hJh t ht).1 (hJh t ht).2 ht).1 (hst t (hJh t ht).1 (hJh t ht).2 ht).2) x u) :=
   inner_comp_carrierHomeo
     (postStage_eq_stage_active T N ⟨t, (hJh t ht).1, (hJh t ht).2⟩).symm
-    (postMetric_heq_stageMetric_ST T N ⟨t, (hJh t ht).1, (hJh t ht).2⟩).symm _ x u u
+    (DifferentialGeometry.RicciFlow.LongTime.postMetric_heq_stageMetric T N ⟨t, (hJh t ht).1, (hJh t ht).2⟩).symm _ x u u
 
 end Bridge
 

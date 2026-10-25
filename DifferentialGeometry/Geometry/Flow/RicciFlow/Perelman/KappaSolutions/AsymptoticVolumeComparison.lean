@@ -16,13 +16,6 @@ open DifferentialGeometry.Integral.Measure
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
-private theorem avrComparison_sqrt_pow (Q : ℝ) (hQ : 0 ≤ Q) (n : ℕ) :
-    Real.sqrt (Q ^ n) = Real.sqrt Q ^ n := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ, Real.sqrt_mul (pow_nonneg hQ n), ih, pow_succ]
-
 private theorem avrComparison_denominator_tendsto_top (n : ℕ) (hn : n ≠ 0) :
     Tendsto (fun r : ℝ => euclideanUnitBallVolume n * ENNReal.ofReal (r ^ n))
       atTop (𝓝 (⊤ : ℝ≥0∞)) := by
@@ -69,7 +62,7 @@ private theorem avrComparison_ballVolume_le_add
       k * riemannianVolumeMeasure (I := I) (M := M) g A := by
     rw [volume_scale_apply]
     dsimp only [k]
-    rw [avrComparison_sqrt_pow Q hQ.le, ENNReal.ofReal_pow (Real.sqrt_nonneg Q)]
+    rw [sqrt_pow Q hQ.le, ENNReal.ofReal_pow (Real.sqrt_nonneg Q)]
   rw [hscale] at hlocal
   simp only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hlocal
   have hAsubset : A ⊆ riemannianBallOf h p r := by

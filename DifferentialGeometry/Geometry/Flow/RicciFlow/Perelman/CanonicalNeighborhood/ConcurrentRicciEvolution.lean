@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentKernelHessian
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 
 set_option autoImplicit false
 noncomputable section
@@ -68,24 +69,6 @@ private theorem tensor04_last_basis {J : Type*} [Fintype J] {x : M}
     funext i
     fin_cases i <;> rfl
   simpa only [hu] using tensor_eval_update_basis b T (vec4 u v w 0) 3 z
-
-private theorem sum_pair_exchange {J : Type*} [Fintype J] (f : J → J → J → J → ℝ) :
-    (∑ i, ∑ j, ∑ a, ∑ b, f i j a b) = ∑ a, ∑ b, ∑ i, ∑ j, f i j a b := by
-  calc
-    _ = ∑ i, ∑ a, ∑ j, ∑ b, f i j a b := by
-      apply Finset.sum_congr rfl
-      intro i _
-      rw [Finset.sum_comm]
-    _ = ∑ a, ∑ i, ∑ j, ∑ b, f i j a b := by rw [Finset.sum_comm]
-    _ = ∑ a, ∑ b, ∑ i, ∑ j, f i j a b := by
-      apply Finset.sum_congr rfl
-      intro a _
-      calc
-        _ = ∑ i, ∑ b, ∑ j, f i j a b := by
-          apply Finset.sum_congr rfl
-          intro i _
-          rw [Finset.sum_comm]
-        _ = _ := by rw [Finset.sum_comm]
 
 theorem coordNab2Ric_eq_metricNabla2Ric
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -175,7 +158,7 @@ theorem ricciPairRHS_concurrent
     change (∑ i, ∑ j, c i * c j * ∑ a, ∑ d,
       G t x a d * coordNab2Ric S x t x a d i j) = _
     simp_rw [Finset.mul_sum]
-    rw [sum_pair_exchange]
+    rw [sum4Swap]
     have heq : (∑ a, ∑ d, ∑ i, ∑ j,
         c i * c j * (G t x a d * coordNab2Ric S x t x a d i j)) =
         ∑ a, ∑ d, G t x a d *

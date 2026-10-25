@@ -102,7 +102,7 @@ private theorem diagonalInverseBranch_eventually_branchEnergy_eq_half_dist_sq
     exact heq ▸ hh
   have hsq : (riemannianEDist I yz.1 yz.2).toReal ^ 2 = g.inner yz.1 v v := by
     rw [← hvdist]
-    exact Real.sq_sqrt (metric_inner_self_nonneg g yz.1 v)
+    exact Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g yz.1 v)
   exact ⟨htarget, henergy.trans (congrArg (fun a : ℝ => (1 / 2 : ℝ) * a) hsq.symm)⟩
 
 private theorem exists_open_contMDiff_riemannianEDist_sq_of_complete_on_nhds
@@ -226,14 +226,6 @@ theorem exists_open_contMDiff_riemannianEDistOf_sq
     refine ⟨U, (hA.inter hB).inter hV, ⟨⟨hpA, hpB⟩, hpV⟩, (hdZ.mono hUZ).congr ?_⟩
     intro yz hyz
     rw [← riemannianEDistOf_eq_riemannianEDist g' hEnorm, (hdV yz.1 hyz.1.2 yz.2 hyz.2.2).1]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem exists_open_contMDiff_riemannianEDistOf_sq_of_nonzero_finrank
-    (g : SmoothRiemannianMetric I M) (p : M) :
-    ∃ U : Set M, IsOpen U ∧ p ∈ U ∧
-      ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
-        (fun yz : M × M => (riemannianEDistOf g yz.1 yz.2).toReal ^ 2) (U ×ˢ U) :=
-  exists_open_contMDiff_riemannianEDistOf_sq (I := I) g p
 
 section CompleteSpecialization
 

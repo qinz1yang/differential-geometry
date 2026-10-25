@@ -23,41 +23,6 @@ section
 variable [NeZero (Module.finrank ℝ E)]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem wkpNormChart_cauchy_of_seminormCauchySeq
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    {k : ℕ} {p : ℝ≥0∞} {hp : 1 ≤ p}
-    {f : ℕ → WkpChart (I := I) (M := M) k p hp}
-    (hf : CauchySeq f) :
-    ∀ ε > 0, ∃ N, ∀ m n, N ≤ m → N ≤ n →
-      wkpNormChart (I := I) (M := M) k p
-        (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x) ≤
-        ENNReal.ofReal ε := by
-  intro ε hε_pos
-  rw [Metric.cauchySeq_iff] at hf
-  obtain ⟨N, hN⟩ := hf ε hε_pos
-  refine ⟨N, ?_⟩
-  intro m n hm hn
-  have hdist := hN m hm n hn
-  rw [dist_eq_norm] at hdist
-  have h_norm_eq : ‖f m - f n‖ =
-      (wkpNormChart (I := I) (M := M) k p (wkpChartFun (f m - f n))).toReal := rfl
-  rw [h_norm_eq] at hdist
-  have h_sub_val :
-      wkpChartFun (f m - f n) =
-        fun x => wkpChartFun (f m) x - wkpChartFun (f n) x := by
-    ext x; rfl
-  rw [h_sub_val] at hdist
-  have h_lt_top : wkpNormChart (I := I) (M := M) k p
-      (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x) < ⊤ :=
-    wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp
-      (MemWkpChart_sub (I := I) (M := M) hp
-        (wkpChartFun_memWkpChart (f m)) (wkpChartFun_memWkpChart (f n)))
-  have h_ne_top : wkpNormChart (I := I) (M := M) k p
-      (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x) ≠ ⊤ := h_lt_top.ne
-  rw [← ENNReal.ofReal_toReal h_ne_top]
-  exact ENNReal.ofReal_le_ofReal hdist.le
-
-omit [NeZero (Module.finrank ℝ E)] in
 private theorem chartPushed_cauchy_of_wkpNormChart_cauchy
     [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     {k : ℕ} {p : ℝ≥0∞} {hp : 1 ≤ p}
@@ -118,44 +83,6 @@ private theorem chartPushed_cauchy_of_wkpNormChart_cauchy
           (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x))
         (chartTargetEuclid (I := I) (M := M) α')) α
   exact le_trans h_summand_le_tsum h_le
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem exists_chart_limit
-    [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    {k : ℕ} {p : ℝ≥0∞} (hp_one : 1 ≤ p)
-    {hp : 1 ≤ p}
-    {f : ℕ → WkpChart (I := I) (M := M) k p hp}
-    (h_cauchy : ∀ ε > 0, ∃ N, ∀ m n, N ≤ m → N ≤ n →
-      wkpNormChart (I := I) (M := M) k p
-        (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x) ≤
-        ENNReal.ofReal ε)
-    (α : M) :
-    ∃ v_α : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ,
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) k p v_α
-        (chartTargetEuclid (I := I) (M := M) α) ∧
-      Tendsto
-        (fun n =>
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-            (d := Module.finrank ℝ E) k p
-            (fun y => chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-              (wkpChartFun (f n)) y - v_α y)
-            (chartTargetEuclid (I := I) (M := M) α))
-        atTop (𝓝 0) := by
-  have h_chart_cauchy := chartPushed_cauchy_of_wkpNormChart_cauchy
-    (I := I) (M := M) (hp := hp) h_cauchy α
-  have h_chart_mem : ∀ n,
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) k p
-        (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-          (wkpChartFun (f n)))
-        (chartTargetEuclid (I := I) (M := M) α) := fun n =>
-    (wkpChartFun_memWkpChart (f n)) α
-  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.exists_limit_of_wkpNorm_cauchy
-    (chartTargetEuclid_isOpen (I := I) (M := M) α)
-    k p hp_one h_chart_mem h_chart_cauchy
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem chartPushed_tendstoInMeasure

@@ -31,7 +31,7 @@ private def affineTorusAmbientDiffeomorph (g : E3 ≃ᵃⁱ[ℝ] E3) : E3 ≃ₘ
       L.contDiff.contMDiff.add contMDiff_const
     exact hs.congr (fun x => affineIsometry_apply g.symm x)
 
-private theorem affineTorus_period_eq {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
+theorem affineTorus_period_eq {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
     {b : Basis (Fin 3) ℝ E3}
     {hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G} {x y : E3} :
     periodicTriple b x = periodicTriple b y ↔ y - x ∈ affineTranslationModule G := by

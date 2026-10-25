@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeChartSTR
 
 noncomputable section
 
@@ -67,17 +68,12 @@ private theorem horosphericalCoordinate_point (u : U) :
   · field_simp [(show 0 < u.val 0 from u.property).ne']
     ring
 
-private theorem contDiff_euclideanCoordinate (i : Fin 3) :
-    ContDiff ℝ ∞ (fun u : E₃ => u i) :=
-  (contDiff_apply ℝ ℝ i).comp
-    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).contDiff
-
 private theorem contMDiff_horosphericalCoordinate :
     ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, E₃) ∞ horosphericalCoordinate := by
   apply (ContMDiff.subtypeVal_comp_iff U horosphericalCoordinate).mp
   have hc (i : Fin 3) : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, ℝ) ∞
       (fun x : Hyperboloid E₃ => x.space i) :=
-    (contDiff_euclideanCoordinate i).contMDiff.comp contMDiff_space
+    (Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR.contDiff_coord i).contMDiff.comp contMDiff_space
   have hh := contMDiff_time.sub (hc 0)
   have hf : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, Fin 3 → ℝ) ∞
       (fun x : Hyperboloid E₃ => ![x.time - x.space 0,
@@ -94,7 +90,7 @@ private theorem contMDiff_horosphericalPoint :
     ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, E₃) ∞ horosphericalPoint := by
   have hc (i : Fin 3) : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, ℝ) ∞
       (fun u : U => u.val i) :=
-    (contDiff_euclideanCoordinate i).contMDiff.comp contMDiff_subtype_val
+    (Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR.contDiff_coord i).contMDiff.comp contMDiff_subtype_val
   have hf : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, Fin 3 → ℝ) ∞
       (fun u : U => ![-u.val 0 / 2 + 1 / (2 * u.val 0) +
         u.val 0 * ((u.val 1) ^ 2 + (u.val 2) ^ 2) / 8,

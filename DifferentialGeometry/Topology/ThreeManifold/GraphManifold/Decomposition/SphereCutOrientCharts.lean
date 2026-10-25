@@ -80,7 +80,7 @@ theorem shellChart_smul (j : Fin 2) (z : Metric.sphere (0 : EuclideanSpace ℝ (
   refine h.trans ?_
   congr 3
   exact halfPoint_eq_self _ _ (by
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left (add_nonneg (X.shellBase_pos j).le
+    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (add_nonneg (X.shellBase_pos j).le
       (mul_nonneg (X.shellSlope_pos j).le (sub_nonneg.mpr hr)))]
     rfl)
 

@@ -44,7 +44,7 @@ theorem intrinsicFrameMetric_sqrt_le_of_local_curvature
   let A : ℝ := Real.sqrt (Module.finrank ℝ E : ℝ) * K * r ^ 2
   have hA : 0 ≤ A := mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) hK) (sq_nonneg _)
   have hODE := intrinsicJacobi_ode (I := I) g hEnorm p u w hK
-    (intrinsicRm04Bound_of_ball (I := I) g hEnorm p hRm (hz.trans_lt hrR))
+    (Comparison.Jacobi.intrinsicRm04Bound_of_curvature_le (I := I) g hEnorm p hRm (hz.trans_lt hrR))
   have hcoef : Real.sqrt (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) *
       K * g.inner p u u ≤ A := by
     dsimp only [u, A]
@@ -53,7 +53,7 @@ theorem intrinsicFrameMetric_sqrt_le_of_local_curvature
       (mul_nonneg (Real.sqrt_nonneg _) hK)
   have hcoef0 : 0 ≤ Real.sqrt (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) *
       K * g.inner p u u :=
-    mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) hK) (metric_inner_self_nonneg g p u)
+    mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) hK) (DifferentialGeometry.metric_inner_self_nonneg g p u)
   have hcoefSq := (sq_le_sq₀ hcoef0 hA).2 hcoef
   have hODE' : ∀ t ∈ Ico (0 : ℝ) 1,
       g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
@@ -72,7 +72,7 @@ theorem intrinsicFrameMetric_sqrt_le_of_local_curvature
           (intrinsicJacobi (I := I) g hEnorm p u w t) := by
     intro t ht
     exact (hODE t ht).trans (mul_le_mul_of_nonneg_right hcoefSq
-      (metric_inner_self_nonneg g _ _))
+      (DifferentialGeometry.metric_inner_self_nonneg g _ _))
   have hupper := (intrinsicJacobi_bounds (I := I) g hEnorm p u w
     hA zero_lt_one hODE').1 1 (by norm_num)
   have hwNorm : Real.sqrt (g.inner p w w) = ‖v‖ := by

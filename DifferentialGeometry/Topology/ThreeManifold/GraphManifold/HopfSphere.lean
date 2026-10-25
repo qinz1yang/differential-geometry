@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
-private theorem fact_finrank_euclideanSpace_three :
+theorem fact_finrank_euclideanSpace_three :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 

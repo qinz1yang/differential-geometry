@@ -115,12 +115,12 @@ theorem cap_window_scalar_lower_bound_of_diagonal_choice :
       hqage_of n hq hage
     have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
     have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (j n).castSucc :=
-      fun j' hj' => derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
+      fun j' hj' => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _)
         (hslabK n j' (hj'.trans_le (Fin.le_last _)))
     have hcur : ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore C (max (Q n) 1)
         (t n) :=
       ((K n).toHistory.event (j n)).incoming.derivativeBoundBefore_mono (htj n).le
-        (derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
+        (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _)
           (hslabK n (j n) (Fin.castSucc_lt_last (j n))))
     have hbirth' : max (Q n) 1 ≤ Cb n * q :=
       (hbirth n i hi b).trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
@@ -144,10 +144,10 @@ theorem cap_window_scalar_lower_bound_of_diagonal_choice :
       hqage_of n hq hage
     have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
     have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (Fin.last (K n).eventCount) :=
-      fun j' hj' => derivativeBoundBefore_mono_qcan _ (le_max_left _ _) (hslabK n j' hj')
+      fun j' hj' => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _) (hslabK n j' hj')
     have hcur : (G n).DerivativeBoundBefore C (max (Q n) 1) (t n) :=
       (G n).derivativeBoundBefore_mono (htK n).le
-        (derivativeBoundBefore_mono_qcan _ (le_max_left _ _) (hderF n))
+        (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _) (hderF n))
     have hGi : (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
         (K n).initialMetric (Fin.last (K n).eventCount) := by
       rw [hG n]

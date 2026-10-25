@@ -75,7 +75,7 @@ theorem image_closedBall_subset_endpoint_ball
     change dist y (z, t) ≤ r at hy
     rw [hd, pow_one]
     linarith
-  have hb := radius_comparison_pow_two hH hf 1 (w, t - r / 2) y (w, t + r / 2) hy'
+  have hb := dist_le_mul_dist_of_dist_le_two_pow_mul hH hf 1 (w, t - r / 2) y (w, t + r / 2) hy'
   simpa only [mem_closedBall, pow_one, dist_comm (f (w, t + r / 2))] using hb
 
 omit [Nontrivial V] in

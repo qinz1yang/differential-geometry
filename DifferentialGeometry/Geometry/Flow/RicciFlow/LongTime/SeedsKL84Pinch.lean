@@ -19,26 +19,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem curvatureOperatorLowerBoundAt_of_fixedHI {X : Type u} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
-    {a₀ : ℝ} {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
-    (hbound : ∀ a : ℝ, a₀ ≤ a → ∀ R ν : ℝ,
-      (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
-    (gm : SmoothRiemannianMetric ThreeModel X) {a : ℝ} (ha : a₀ ≤ a) (x : X)
-    (hx : InFixedHamiltonIveyRegion gm a x) :
-    curvatureOperatorLowerBoundAt gm x (metricAlgebraicCurvatureTensorAt gm x)
-      (Phi (metricScalarAt gm x)) := by
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt gm x hdim
-  have hr := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion gm a x).mp hx
-  have hb := hbound a ha _ _ hr
-  have hp := hPhi.pos (metricScalarAt gm x)
-  rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin gm x basis horth] at hb
-  refine (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le gm basis horth).mpr ?_
-  linarith
-
 section Slice
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -55,7 +35,7 @@ theorem hpinchS {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ 
       Hp.pinchingShift_pos
   refine ⟨Phi, hPhi, fun s v _ x => ?_⟩
   have ha : Hp.pinchingShift ≤ Hp.pinchingShift + v := le_add_of_nonneg_right v.2.1
-  exact curvatureOperatorLowerBoundAt_of_fixedHI hPhi hbound _ ha x
+  exact Perelman.curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion hPhi hbound _ ha x
     (DifferentialGeometry.RicciFlow.LongTime.slice_history_fixedHI Hp s v x)
 
 end Slice

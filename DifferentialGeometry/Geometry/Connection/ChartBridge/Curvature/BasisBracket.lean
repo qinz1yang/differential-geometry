@@ -23,11 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional ℝ E] in
-private lemma chartBasis_baseSet_eq_chartSource (x₀ : M) :
-    (trivializationAt E (TangentSpace I) x₀).baseSet = (chartAt H x₀).source := by
-  rfl
-
 private lemma chartBasisVecFiber_symmL_apply (x₀ : M) (i : Fin (Module.finrank ℝ E)) (x : M) :
     DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x =
       (trivializationAt E (TangentSpace I) x₀).symmL ℝ x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
@@ -40,7 +35,7 @@ private lemma chartBasisVecFiber_apply_of_mem {x₀ x : M}
       (mfderiv[Set.range I] (extChartAt I x₀).symm (extChartAt I x₀ x))
         ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
   have hx_source : x ∈ (chartAt H x₀).source := by
-    rwa [chartBasis_baseSet_eq_chartSource (I := I) x₀] at hx
+    rwa [Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source (I := I) x₀] at hx
   rw [chartBasisVecFiber_symmL_apply (I := I) x₀ i x]
   exact congrArg (fun L : E →L[ℝ] TangentSpace I x => L ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
     (TangentBundle.symmL_trivializationAt (I := I) (𝕜 := ℝ) hx_source)
@@ -59,7 +54,7 @@ private lemma chartBasisVecFiber_pullback_eq_const (x₀ : M) (i : Fin (Module.f
     exact (extChartAt I x₀).map_target hy
   have hy_base : (extChartAt I x₀).symm y ∈
       (trivializationAt E (TangentSpace I) x₀).baseSet := by
-    rwa [chartBasis_baseSet_eq_chartSource (I := I) x₀]
+    rwa [Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source (I := I) x₀]
   rw [chartBasisVecFiber_apply_of_mem (I := I) hy_base i]
   rw [(extChartAt I x₀).right_inv hy]
   exact ContinuousLinearMap.IsInvertible.inverse_apply_self

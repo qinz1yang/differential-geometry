@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 noncomputable section
@@ -35,13 +36,6 @@ private theorem locallyIntegrable_logGradient_apply (v : ℂ) :
   intro K hK
   exact (ContinuousLinearMap.apply ℝ ℝ v).integrable_comp
     (locallyIntegrable_logGradient.integrableOn_isCompact hK)
-
-private theorem realLinear_apply (L : ℂ →L[ℝ] ℝ) (v : ℂ) :
-    L v = v.re * L 1 + v.im * L Complex.I := by
-  have hv : v = v.re • (1 : ℂ) + v.im • Complex.I := by
-    simpa only [Complex.real_smul, mul_one] using (Complex.re_add_im v).symm
-  conv_lhs => rw [hv, map_add, map_smul, map_smul]
-  rfl
 
 private theorem continuous_angular_integral {f : ℝ × ℝ → ℝ}
     (hf : Continuous f) :
@@ -99,7 +93,7 @@ private theorem divergence_log_test {ψ : ℂ → ℝ} (hψ : ContDiff ℝ 1 ψ)
   rw [fderiv_mul_const hdprod, fderiv_mul_const hdprod,
     fderiv_fun_mul hdψ hdlog, (hasFDerivAt_log_norm_complex hz).fderiv]
   simp only [_root_.smul_apply, _root_.add_apply, smul_eq_mul]
-  rw [realLinear_apply (fderiv ℝ ψ z) v, realLinear_apply (logGradient z) v]
+  rw [Geometry.clm1_expand (fderiv ℝ ψ z) v, Geometry.clm1_expand (logGradient z) v]
   dsimp only [logGradient]
   simp only [_root_.smul_apply, smul_eq_mul]
   ring

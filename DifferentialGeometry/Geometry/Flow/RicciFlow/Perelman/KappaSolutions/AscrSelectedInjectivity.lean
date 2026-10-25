@@ -61,7 +61,7 @@ def terminalCurvatureNormalizedFlowSeq_three_baseInjBound
     (hlarge : ∀ i, 1 / 4 < r i * Real.sqrt (F.S.scalar 0 (x i))) :
     FlowScaleInjectivityBound (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ) := by
   classical
-  let hscale := exists_uniform_local_jacobi_scale
+  let hscale := Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale
     (Module.finrank ℝ E) (R := (1 / 4 : ℝ)) (K := 7) (by norm_num) (by norm_num)
   let rJ : ℝ := hscale.choose
   have hrJ : 0 < rJ := hscale.choose_spec.1

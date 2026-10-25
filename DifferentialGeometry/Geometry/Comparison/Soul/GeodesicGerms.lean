@@ -46,13 +46,13 @@ private theorem exists_lift_of_eventually_geodesic_equation
     apply hγ_cont.self_of_nhds.preimage_mem_nhds
     exact (chartAt H y).open_source.mem_nhds (by rw [hy_def]; exact hy_src)
   have hev_first : ∀ᶠ s in 𝓝 t, HasDerivAt w (deriv w s) s :=
-    hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt (I := I) g y
+    hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq (I := I) g y
       hγ_cont.self_of_nhds (by rw [hy_def]; exact hy_src) hγ.self_of_nhds
   have hev_second : ∀ᶠ s in 𝓝 t,
       HasDerivAt (deriv w)
         (- chartChristoffelContraction (I := I) g y (deriv w s) (deriv w s) (w s)) s := by
     filter_upwards [hγ_src_ev, hγ_cont, hγ] with s hs hsc hsg
-    exact hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity (I := I) g y
+    exact hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g y
       hsc hs hsg
   have hc₁_phase : ∀ᶠ s in 𝓝 t,
       HasDerivAt c₁ (chartPhaseVF (I := I) g y (c₁ s)) s ∧

@@ -196,32 +196,6 @@ theorem tensorChartComponent_rellich_extraction_of_uniform_bound
   rcases hP ⟨⟨α, hα⟩, Idx, Jdx⟩ hmem with ⟨u_lim, hu_lim_memLp, h_tendsto⟩
   exact ⟨u_lim, hu_lim_memLp, h_tendsto⟩
 
-theorem tensorChartComponent_rellich_extraction
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {S : ℕ → SmoothCcTensorH1 g r s}
-    {R : ℝ}
-    (hu_bdd : ∀ (α : M)
-        (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx : Fin s → Fin (Module.finrank ℝ E)) (n : ℕ),
-      wkpNormChart (I := I) (M := M) 1 2
-          (tensorChartComponentScalar (I := I) (M := M)
-            g r s (S n).toCcTensor α Idx Jdx) ≤
-        ENNReal.ofReal R) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
-          (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-        ∃ u_lim : M → ℝ,
-          MemLp u_lim 2 (riemannianVolumeMeasure (I := I) (M := M) g) ∧
-          Filter.Tendsto
-            (fun j => eLpNorm
-                (fun b => tensorChartComponentScalar (I := I) (M := M)
-                  g r s (S (φ j)).toCcTensor α Idx Jdx b - u_lim b)
-                2 (riemannianVolumeMeasure (I := I) (M := M) g))
-            Filter.atTop (𝓝 0) :=
-  tensorChartComponent_rellich_extraction_of_uniform_bound
-    (I := I) (M := M) g r s (S := S) (R := R) hu_bdd
-
 theorem tensorChartComponent_rellich_extraction_restricted
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {S : ℕ → SmoothCcTensorH1 g r s}

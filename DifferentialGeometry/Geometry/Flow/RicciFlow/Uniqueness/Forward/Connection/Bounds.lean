@@ -55,7 +55,7 @@ private theorem tensor02_expand_eval {Idx : Type*} [Fintype Idx] {x : M}
   exact h
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem repr_inner {Idx : Type*} [Finite Idx] [DecidableEq Idx]
+theorem repr_inner {Idx : Type*} [Finite Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (b : Module.Basis Idx Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0)
@@ -991,18 +991,6 @@ private theorem connSpeed_arith
         200 * ((n ^ 6 + 1) * ((1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac))) := by ring
   rw [hexp]
   linarith only [hb1, hb2, hs1, hs2, hs3]
-
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem normSq0S_sub_le (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
-    (A B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x) :
-    normSq0S (I := I) g x s (A - B) ≤
-      2 * normSq0S (I := I) g x s A + 2 * normSq0S (I := I) g x s B := by
-  have hAB : A - B = A + (-1 : Real) • B := by
-    rw [neg_one_smul, ← sub_eq_add_neg]
-  rw [hAB]
-  refine (normSq0S_add_le (I := I) g x s A _).trans ?_
-  rw [normSq0S_smul]
-  norm_num
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem connectionDifferenceDot_le_speed

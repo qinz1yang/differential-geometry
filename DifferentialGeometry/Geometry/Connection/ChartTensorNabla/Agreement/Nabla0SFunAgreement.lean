@@ -39,28 +39,6 @@ private def VecSmooth (Y : Π b : M, TangentSpace I b) : Prop :=
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma tensor0Iso_symm_apply_empty' (x : M) (a : ℝ) :
-    (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I x) ℝ from
-        ((tensor0Iso (I := I) (M := M) x).symm a))
-      (fun i => Fin.elim0 i) = a := by
-  classical
-  let T₀ : Π y : M, Tensor0SSpace 0 I y :=
-    fun y => if h : y = x then h ▸ ((tensor0Iso (I := I) (M := M) x).symm a) else 0
-  have hT0x : T₀ x = (tensor0Iso (I := I) (M := M) x).symm a := by simp [T₀]
-  have hscalarFn :
-      (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I x) ℝ from
-          T₀ x) (0 : Fin 0 → TangentSpace I x) = scalarFn I M T₀ x :=
-    (scalarFn_eq_apply_zero (I := I) (M := M) T₀ x).symm
-  have hscalar : scalarFn I M T₀ x = a := by
-    change (tensor0Iso (I := I) (M := M) x) (T₀ x) = a
-    rw [hT0x]
-    exact (tensor0Iso (I := I) (M := M) x).apply_symm_apply a
-  have h_inputs : (fun i : Fin 0 => Fin.elim0 i) = (0 : Fin 0 → TangentSpace I x) :=
-    Subsingleton.elim _ _
-  rw [h_inputs, ← hT0x, hscalarFn, hscalar]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-  [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma curry_symm_cons (s : ℕ) {b : M}
     (Φ : TangentSpace I b →L[ℝ] Tensor0SSpace s I b)
     (v : TangentSpace I b) (m : Fin s → TangentSpace I b) :

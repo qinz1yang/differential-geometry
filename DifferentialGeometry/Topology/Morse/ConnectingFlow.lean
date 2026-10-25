@@ -7,26 +7,12 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 import DifferentialGeometry.Topology.Diffeomorph.Flow
 import DifferentialGeometry.Topology.Manifold.CompactCutoff
+import DifferentialGeometry.Topology.Compactness.TimeInterval
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Morse
-
-private theorem exists_interval_thickening {a b : ℝ} (hab : a ≤ b)
-    {U : Set ℝ} (hU : IsOpen U) (hsub : Icc a b ⊆ U) :
-    ∃ l u : ℝ, l < a ∧ b < u ∧ Ioo l u ⊆ U := by
-  obtain ⟨l, a', ⟨hla, haa'⟩, hl⟩ :=
-    mem_nhds_iff_exists_Ioo_subset.mp (hU.mem_nhds (hsub ⟨le_rfl, hab⟩))
-  obtain ⟨b', u, ⟨hb'b, hbu⟩, hu⟩ :=
-    mem_nhds_iff_exists_Ioo_subset.mp (hU.mem_nhds (hsub ⟨hab, le_rfl⟩))
-  refine ⟨l, u, hla, hbu, ?_⟩
-  intro t ht
-  by_cases hta : t < a
-  · exact hl ⟨ht.1, hta.trans haa'⟩
-  by_cases hbt : b < t
-  · exact hu ⟨hb'b.trans hbt, ht.2⟩
-  exact hsub ⟨le_of_not_gt hta, le_of_not_gt hbt⟩
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -76,7 +62,7 @@ theorem exists_descending_flow_tube {f : M → ℝ}
     Diffeomorph.contMDiff_compactSupportFlow w hw hwc
   have hz (x : M) : Φ 0 x = x :=
     DFunLike.congr_fun (Diffeomorph.compactSupportFlow_zero w hw hwc) x
-  obtain ⟨α, upper, hα, hupper, hstay⟩ := exists_interval_thickening hab.le
+  obtain ⟨α, upper, hα, hupper, hstay⟩ := Topology.Compactness.exists_larger_interval_subset_of_isOpen hab.le
     (hU.preimage hγ.continuous) (fun t ht => hKU ⟨t, ht, rfl⟩)
   have hcurve : IsMIntegralCurveOn (fun t => γ (t + a)) w (Ioo (α - a) (upper - a)) := by
     intro t ht
@@ -99,7 +85,7 @@ theorem exists_descending_flow_tube {f : M → ℝ}
         change Φ t (γ a) ∈ U
         rw [hcentral t ht]
         exact hKU ⟨t + a, ⟨by linarith [ht.1], by linarith [ht.2]⟩, rfl⟩)
-  obtain ⟨l, u, hl, hu, hlu⟩ := exists_interval_thickening (by linarith : 0 ≤ b - a) hW hIW
+  obtain ⟨l, u, hl, hu, hlu⟩ := Topology.Compactness.exists_larger_interval_subset_of_isOpen (by linarith : 0 ≤ b - a) hW hIW
   exact ⟨w, hw, hwc, hs.trans hβO, U, V, l, u, hU, hV, hKU,
     fun _ hx => hx.1.2, haV (mem_singleton _), hl, hu,
     fun x hx => ⟨hsame x hx, hx.2⟩, hcentral,

@@ -44,7 +44,7 @@ private theorem real_mem_fold_halfdisk {p r s : ℝ} (hs : s ∈ Icc (p - r) (p 
   rw [Metric.mem_closedBall, Complex.isometry_ofReal.dist_eq, Real.dist_eq]
   exact abs_le.mpr ⟨by linarith [hs.1], by linarith [hs.2]⟩
 
-private theorem uniqueDiffOn_fold_halfdisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
+theorem uniqueDiffOn_fold_halfdisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
     UniqueDiffOn ℝ (closedHalfDisk p r) := by
   apply uniqueDiffOn_convex
     ((convex_halfSpace_im_ge 0).inter (convex_closedBall (p : ℂ) r))
@@ -101,42 +101,6 @@ private theorem common_within_tangent_of_eqOn_seam
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Fminus Sminus (p + q • v)
         ((1 : ℝ) • v)) at heval
   simpa only [one_smul] using! heval
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem inner_cast_seam
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
-    (v w : TangentSpace 𝓘(ℝ, E) y) :
-    g.inner x (tangentSpaceCast 𝓘(ℝ, E) y x v)
-      (tangentSpaceCast 𝓘(ℝ, E) y x w) = g.inner y v w := by
-  subst y
-  rfl
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem inner_section_cast_seam
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
-    (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (w : TangentSpace 𝓘(ℝ, E) y) :
-    g.inner x (Y x) (tangentSpaceCast 𝓘(ℝ, E) y x w) = g.inner y (Y y) w := by
-  subst y
-  rfl
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem continuousOn_seam_gram
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H : Set ℂ}
-    (hH : UniqueDiffOn ℝ H) (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 F H) :
-    ContinuousOn (fun z => gramWithin g F H z 1 1) H := by
-  have hT := contMDiffOn_source_partialWithin hH hF (m := 0) (by simp) (1 : ℂ)
-  have hc : ContDiffOn ℝ 0 (fun z => gramWithin g F H z 1 1) H := by
-    intro z hz
-    have h : ContMDiffWithinAt 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) 0
-        (fun q => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (F q)
-          (gramWithin g F H q 1 1)) H z := by
-      apply ContMDiffWithinAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E)
-      · exact (g.contMDiff.contMDiffAt.of_le (by simp)).comp_contMDiffWithinAt z
-          ((hF.of_le (by simp)) z hz)
-      · exact hT z hz
-      · exact hT z hz
-    exact (contMDiffWithinAt_totalSpace.mp h).2.contDiffWithinAt
-  exact hc.continuousOn
 
 omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem fold_seam_tangent_speed

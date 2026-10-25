@@ -129,7 +129,7 @@ theorem rellich_kondrachov_W01p_seq_coordinates
   choose v hv ht using fun i => h i (Finset.mem_univ i)
   exact ⟨φ, v, hφ, hv, ht⟩
 
-private theorem euclidean_norm_le_sum_norm {ι : Type*} [Fintype ι]
+theorem euclidean_norm_le_sum_norm {ι : Type*} [Fintype ι]
     (v : EuclideanSpace ℝ ι) : ‖v‖ ≤ ∑ i, ‖v i‖ := by
   classical
   have hsum : (∑ i, EuclideanSpace.single i (v i)) = v := by

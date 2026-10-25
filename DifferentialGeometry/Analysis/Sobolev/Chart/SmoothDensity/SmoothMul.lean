@@ -179,27 +179,6 @@ private lemma smoothExtensionScalar_eq_zero_off_image_tsupport
   · exact smoothExtensionScalar_apply_of_notMem_chartTargetEuclid
       (I := I) (M := M) α f hy_target
 
-omit [IsManifold I ∞ M] in
-private lemma image_extChartAt_tsupport_isCompact_local
-    [CompactSpace M] {f : M → ℝ} {α : M}
-    (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    IsCompact ((toEuclidean (E := E)) ''
-      ((extChartAt I α) '' (tsupport f))) := by
-  have hKE :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.image_extChartAt_tsupport_compact_subset_target
-      (I := I) (M := M) (u := f) (α := α) hf_support
-  exact hKE.1.image (toEuclidean (E := E)).continuous
-
-omit [IsManifold I ∞ M] in
-private lemma image_extChartAt_tsupport_subset_chartTargetEuclid_local
-    {f : M → ℝ} {α : M}
-    (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    (toEuclidean (E := E)) ''
-        ((extChartAt I α) '' (tsupport f)) ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-  Analysis.Sobolev.Chart.image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
-    (I := I) (M := M) (u := f) (α := α) hf_support
-
 lemma contDiff_smoothExtensionScalar
     [CompactSpace M] [I.Boundaryless]
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -214,12 +193,12 @@ lemma contDiff_smoothExtensionScalar
         ((extChartAt I α) '' (tsupport f)) := by
       intro hy_in
       apply hy_target
-      exact image_extChartAt_tsupport_subset_chartTargetEuclid_local
-        (I := I) (M := M) (f := f) (α := α) hf_support hy_in
+      exact image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
+        (I := I) (M := M) (u := f) (α := α) hf_support hy_in
     have hK_compact : IsCompact ((toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) :=
-      image_extChartAt_tsupport_isCompact_local
-        (I := I) (M := M) (f := f) (α := α) hf_support
+      image_toEuclidean_extChartAt_tsupport_compact
+        (I := I) (M := M) (u := f) (α := α) hf_support
     have hK_compl_open : IsOpen _ := hK_compact.isClosed.isOpen_compl
     apply ContDiffAt.congr_of_eventuallyEq
       (f := fun _ : EuclN => (0 : ℝ)) contDiffAt_const
@@ -236,7 +215,7 @@ private lemma hasCompactSupport_smoothExtensionScalar
   set K : Set EuclN :=
     (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) with hK_def
   have hK_compact : IsCompact K :=
-    image_extChartAt_tsupport_isCompact_local (I := I) (M := M) (f := f) (α := α) hf_support
+    image_toEuclidean_extChartAt_tsupport_compact (I := I) (M := M) (u := f) (α := α) hf_support
   apply HasCompactSupport.of_support_subset_isCompact hK_compact
   intro y hy_support
   by_contra hyK

@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpa
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FineCapRealization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRawCapsPort
 
 set_option autoImplicit false
 
@@ -51,16 +52,6 @@ theorem capPoint_eq_of_heq {P Q : OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hf
   rfl
 
-theorem translate_terminal_metric_heq {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : RetainedCoreEvent P Q a s) (c : ℝ) :
-    HEq (translate_retained_event E c).terminal.metric E.terminal.metric := by
-  have key : ∀ {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-      (m : SmoothRiemannianMetric ThreeModel U), HEq (hUV ▸ m) m := by
-    intro U V hUV m
-    cases hUV
-    exact HEq.rfl
-  exact key (translated_terminal_open E.incoming c).symm E.terminal.metric
-
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
   {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
@@ -70,7 +61,7 @@ theorem translate_presented_static_cap_scale
     (translate_presented_static_cap E c S).neck.scale = S.neck.scale := by
   obtain ⟨hδ, hk, hN, -⟩ := translate_presented_static_cap_geometry E c S
   exact normalizedNeck_scale_eq_of_heq (translated_terminal_open E.incoming c)
-    (translate_terminal_metric_heq E c) hδ hk hN
+    (translated_terminal_metric_heq E c) hδ hk hN
 
 theorem translate_presented_static_cap_capPoint
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b) (z : ThreeBall) :
@@ -79,7 +70,7 @@ theorem translate_presented_static_cap_capPoint
       S.inclusion (S.witness.cap z) := by
   obtain ⟨hδ, hk, hN, hw, -, -, hf, -⟩ := translate_presented_static_cap_geometry E c S
   exact capPoint_eq_of_heq (translated_terminal_open E.incoming c)
-    (translate_terminal_metric_heq E c) hδ hk hN hw hf z
+    (translated_terminal_metric_heq E c) hδ hk hN hw hf z
 
 end Translate
 

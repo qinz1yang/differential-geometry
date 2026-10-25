@@ -363,15 +363,6 @@ lemma eigenvectorChartRHS_ae_zero_off_chartPouKernel
       (I := I) (M := M) g r s i α P₀ l hy)]
   ring
 
-private lemma thickening_mono_of_lt
-    {β : Type*} [PseudoEMetricSpace β]
-    {ρ ρ' : ℝ} (hρ_lt : ρ < ρ') (K : Set β) :
-    Metric.thickening ρ K ⊆ Metric.thickening ρ' K := by
-  intro y hy
-  refine Metric.mem_thickening_iff_infEDist_lt.mpr ?_
-  exact lt_of_lt_of_le (Metric.mem_thickening_iff_infEDist_lt.mp hy)
-    (ENNReal.ofReal_le_ofReal hρ_lt.le)
-
 omit [CompleteSpace E] in
 private lemma tensorChartBilinear_uniform_diffQuot_bound_of_data
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
@@ -434,7 +425,7 @@ private lemma tensorChartBilinear_uniform_diffQuot_bound_of_data
   have hη_in_Ω' : tsupport η ⊆ Ω' := by
     refine hη_tsupp_in_Ω_η.trans ?_
     rw [hΩ_η_def, hΩ'_def]
-    exact thickening_mono_of_lt (by linarith) K_α
+    exact Laplacian.thickening_mono_of_lt (by linarith) K_α
   have hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ ε →
       Metric.cthickening |h| (tsupport η) ⊆ Ω' := by
     intro h hh

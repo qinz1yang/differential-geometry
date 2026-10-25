@@ -239,7 +239,7 @@ theorem dirichletCometricDifferenceForm_smul_left
     intro x
     change gradFun (I := I_half n) q (c • u.toFun) x =
       c • gradFun (I := I_half n) q u.toFun x
-    exact DifferentialGeometry.Geometry.Connection.gradFun_const_smul (I := I_half n) q c
+    exact DifferentialGeometry.Geometry.Operator.gradFun_const_smul (I := I_half n) q c
       (u.smooth.mdifferentiable (by simp) x)
   simp_rw [hgrad, map_smul]
   exact integral_const_mul c _

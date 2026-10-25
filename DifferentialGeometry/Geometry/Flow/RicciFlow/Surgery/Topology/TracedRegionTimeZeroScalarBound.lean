@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalFlowLi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitNeckAlternatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionLocalLimitDepthSchedule
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -13,13 +14,11 @@ open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.scaleMetric_restrictOpen
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpen from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 universe u
 
-private theorem closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
+theorem closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
     (hW : (W : Set M) = riemannianBallOf g b ((k + 3 : ℕ) : ℝ)) (z : M)
@@ -60,7 +59,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem eventually_scalar_le_on_ball_of_limit_scalar_le
+theorem eventually_scalar_le_on_ball_of_limit_scalar_le
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
@@ -265,7 +264,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
         simpa using (H m).activeStage_mem (t m)
       rw [h0eq 0 ⟨neg_nonpos.mpr (hτ k).le, le_rfl⟩ hdom, zero_div, add_zero,
         ObservedHistory.scaleMetric_restrictOpen]
-      exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _
+      exact FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset _ _ _ _
         (closedBall_one_subset_of_ball_eq _ _ _ k hWset _ hz)
     have hsmall := lt_of_le_of_lt
       (mul_le_mul_of_nonneg_left

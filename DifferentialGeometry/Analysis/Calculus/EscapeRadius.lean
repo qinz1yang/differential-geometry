@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Analysis
 
 universe u
 
-private theorem abs_sub_lt_div_of_escapeRadii {R d : ℝ} {k : ℕ} (hR : 0 < R)
+theorem abs_sub_lt_div_of_escapeRadii {R d : ℝ} {k : ℕ} (hR : 0 < R)
     (hlo : R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) ≤ d)
     (hhi : d < R * (((k : ℝ) + 2) / ((k : ℝ) + 1))) :
     |d - R| < R / ((k : ℝ) + 1) := by
@@ -34,7 +34,7 @@ private theorem abs_sub_lt_div_of_escapeRadii {R d : ℝ} {k : ℕ} (hR : 0 < R)
   rw [abs_lt]
   constructor <;> linarith
 
-private theorem exists_subsequence_escape_points {M : ℕ → Type u}
+theorem exists_subsequence_escape_points {M : ℕ → Type u}
     (distance curvature : ∀ i : ℕ, M i → ℝ) {R : ℝ} (hR : 0 < R)
     (hinner : ∀ r : ℝ, 0 < r → r < R → ∃ C : ℝ, ∀ i : ℕ, ∀ y : M i,
       distance i y < r → curvature i y ≤ C)
@@ -153,17 +153,6 @@ private theorem exists_subsequence_escape_points {M : ℕ → Type u}
     rwa [Real.dist_eq]
   · refine tendsto_atTop_atTop.mpr (fun b => ⟨Nat.ceil b, fun k hk => ?_⟩)
     exact le_trans (Nat.le_ceil b) (le_trans (by exact_mod_cast hk) (le_of_lt (hpts k).2.2))
-
-theorem exists_subsequence_tendsto_distance_curvature_atTop
-    {M : ℕ → Type u} (distance curvature : ∀ i, M i → ℝ) {R : ℝ} (hR : 0 < R)
-    (hinner : ∀ r, 0 < r → r < R → ∃ C, ∀ i y, distance i y < r → curvature i y ≤ C)
-    (houter : ∀ r, R < r → ∀ C, ∃ i y, distance i y < r ∧ C < curvature i y)
-    (hprefix : ∀ N, ∃ C, ∀ i < N, ∀ y, curvature i y ≤ C) :
-    ∃ (subseq : ℕ → ℕ), StrictMono subseq ∧
-      ∃ (points : ∀ k, M (subseq k)),
-        Tendsto (fun k => distance (subseq k) (points k)) atTop (𝓝 R) ∧
-        Tendsto (fun k => curvature (subseq k) (points k)) atTop atTop :=
-  exists_subsequence_escape_points distance curvature hR hinner houter hprefix
 
 private theorem nonneg_of_unbounded_beyond {M : ℕ → Type u}
     (distance curvature : ∀ i, M i → ℝ) (hdist_nonneg : ∀ i y, 0 ≤ distance i y)

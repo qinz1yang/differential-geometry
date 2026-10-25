@@ -8,6 +8,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
 
 set_option autoImplicit false
 
@@ -32,18 +33,6 @@ theorem complexDbar_ofReal {φ : ℂ → ℝ} {z : ℂ}
     congrArg (fun L : ℂ →L[ℝ] ℂ => L t) hh
   simp only [complexDbar, hd, smul_eq_mul, div_eq_mul_inv]
   ring
-
-private theorem fderiv_complex_clm_apply
-    {P : ℂ → V →L[ℂ] V} {f : ℂ → V} {z : ℂ}
-    (hP : DifferentiableAt ℝ P z) (hf : DifferentiableAt ℝ f z) (v : ℂ) :
-    fderiv ℝ (fun w => P w (f w)) z v =
-      P z (fderiv ℝ f z v) + (fderiv ℝ P z v) (f z) := by
-  let r : (V →L[ℂ] V) →L[ℝ] (V →L[ℝ] V) :=
-    (ContinuousLinearMap.restrictScalarsIsometry ℂ V V ℝ ℝ).toContinuousLinearMap
-  have hPr : HasFDerivAt (fun w => (P w).restrictScalars ℝ)
-      (r.comp (fderiv ℝ P z)) z :=
-    r.hasFDerivAt.comp z hP.hasFDerivAt
-  exact congrArg (fun L : ℂ →L[ℝ] V => L v) (hPr.clm_apply hf.hasFDerivAt).fderiv
 
 private theorem complexDbar_clm_apply
     {P : ℂ → V →L[ℂ] V} {f : ℂ → V} {z : ℂ}

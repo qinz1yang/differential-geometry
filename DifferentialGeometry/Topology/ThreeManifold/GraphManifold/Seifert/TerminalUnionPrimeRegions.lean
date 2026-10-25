@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsIndecomposable
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 import DifferentialGeometry.Topology.VanKampen.InclusionInjective
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
 
 set_option autoImplicit false
 
@@ -78,11 +79,6 @@ theorem indecomposableNoncyclic_iff_of_bijective (f : C(Y, Z)) (y : Y)
   ⟨fun h => h.of_mulEquiv (MulEquiv.ofBijective _ hb),
     fun h => h.of_mulEquiv (MulEquiv.ofBijective _ hb).symm⟩
 
-theorem bijective_map_homeomorph (e : Y ≃ₜ Z) (y : Y) :
-    Function.Bijective (FundamentalGroup.map (e : C(Y, Z)) y) :=
-  bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e.symm.toHomotopyEquiv
-    (e : C(Y, Z)) e.symm_apply_apply y
-
 theorem nontrivial_of_injective_comp {T : Type*} [TopologicalSpace T] (f : C(T, Y)) (g : C(Y, Z))
     (t : T) [Nontrivial (FundamentalGroup T t)]
     (h : Function.Injective (FundamentalGroup.map (g.comp f) t)) :
@@ -128,7 +124,7 @@ theorem RegionFI.preimage {X S : Set M} (h : S ⊆ X) (hS : RegionFI S)
     (x : (Subtype.val ⁻¹' S : Set X)) :
     IndecomposableNoncyclic (FundamentalGroup (Subtype.val ⁻¹' S : Set X) x) :=
   (indecomposableNoncyclic_iff_of_bijective _ x
-    (bijective_map_homeomorph (preimageValHomeo X S h) x)).mpr (hS _)
+    (DifferentialGeometry.Topology.bijective_fundamentalGroupMap_homeomorph (preimageValHomeo X S h) x)).mpr (hS _)
 
 theorem RegionFI.union_of_amalgam {U V : Set M} (hU : IsOpen U) (hV : IsOpen V)
     (hUpc : IsPathConnected U) (hVpc : IsPathConnected V) (hUVpc : IsPathConnected (U ∩ V))
@@ -146,10 +142,10 @@ theorem RegionFI.union_of_amalgam {U V : Set M} (hU : IsOpen U) (hV : IsOpen V)
     hV.preimage continuous_subtype_val
   have hcov : (Subtype.val ⁻¹' U : Set (U ∪ V : Set M)) ∪ Subtype.val ⁻¹' V = Set.univ :=
     Set.eq_univ_of_forall fun y => y.2
-  have := pathConnectedSpace_preimage hUpc hUX
-  have := pathConnectedSpace_preimage hVpc hVX
+  have := pi1PathConnectedSpace_preimage hUpc hUX
+  have := pi1PathConnectedSpace_preimage hVpc hVX
   have hI : PathConnectedSpace ↑((Subtype.val ⁻¹' U : Set (U ∪ V : Set M)) ∩
-      Subtype.val ⁻¹' V) := pathConnectedSpace_preimage hUVpc hIX
+      Subtype.val ⁻¹' V) := pi1PathConnectedSpace_preimage hUVpc hIX
   let F := liftTo (U ∪ V) (U ∩ V) hIX f hf
   have hFs : Function.Surjective (FundamentalGroup.map F t₀) :=
     surjective_liftTo (U ∪ V) (U ∩ V) hIX f hf t₀ hsurj
@@ -213,14 +209,14 @@ theorem RegionFI.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOp
       (Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) (Subtype.val ⁻¹' V)).comp F₁) t₀) :=
     (injective_liftTo_iff (A ∪ V) V hVX f₁ (fun t => (hf₁ t).2) t₀).mpr (hi₁V.2 t₀)
   let K : TwoComponentCover (Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) (Subtype.val ⁻¹' V) :=
-    { left_connected := pathConnectedSpace_preimage hApc hAX
-      right_connected := pathConnectedSpace_preimage hVpc hVX
+    { left_connected := pi1PathConnectedSpace_preimage hApc hAX
+      right_connected := pi1PathConnectedSpace_preimage hVpc hVX
       isOpen_left := hA.preimage continuous_subtype_val
       isOpen_right := hV.preimage continuous_subtype_val
       cover := Set.eq_univ_of_forall fun y => y.2
       base := F₀ t₀
       far := F₁ t₀
-      not_joined := not_joined_of_separated
+      not_joined := pi1Not_joined_of_separated
         ⟨fun y : ↑((Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) ∩ Subtype.val ⁻¹' V) => y.1.1,
           continuous_subtype_val.comp continuous_subtype_val⟩ hN₀ hN₁ hdisj
         (fun y => hN ▸ y.2) hf₀N hf₁N

@@ -10,10 +10,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
-private theorem eq_of_eqvGen_of_no_relation {X : Type*} {r : X → X → Prop} {x y : X}
-    (hl : ∀ z, ¬ r x z) (hr : ∀ z, ¬ r z x) (h : Relation.EqvGen r x y) : x = y :=
-  DifferentialGeometry.Topology.eq_of_eqvGen_of_no_relation hl hr h
-
 universe u v w
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)

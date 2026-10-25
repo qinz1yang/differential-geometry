@@ -229,7 +229,7 @@ def klimThreeBaseInjBoundOfUnitScalarBound [NeZero (Module.finrank ℝ E)]
   have hrho : 0 < rho := (seed_control_radius C hC).1
   have hrhoOne : rho ≤ 1 := (seed_control_radius C hC).2.1
   have hcontrol : rho ^ 4 * (3 * C ^ 2) ≤ 1 := (seed_control_radius C hC).2.2
-  let hscale := exists_uniform_local_jacobi_scale (Module.finrank ℝ E)
+  let hscale := Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E)
     (R := rho) (K := 2 * C + 1) hrho (by linarith)
   let rJ : ℝ := hscale.choose
   have hrJ : 0 < rJ := hscale.choose_spec.1

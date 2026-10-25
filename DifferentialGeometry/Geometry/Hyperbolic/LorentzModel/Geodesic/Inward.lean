@@ -36,16 +36,6 @@ theorem cosh_displacement_axisRadialFlow (hn : 1 ≤ n) (g : PO n 1)
     rw [hs, mul_div_cancel_right₀ _ hd] at he
     exact he
 
-theorem monotoneOn_displacement_normal_geod (hn : 1 ≤ n) (g : PO n 1)
-    (ξ η : BoundaryH n) (hne : ξ ≠ η)
-    (hpair : (poBoundaryMulAction hn).smul g ξ ∈ ({ξ, η} : Set (BoundaryH n)) ∧
-      (poBoundaryMulAction hn).smul g η ∈ ({ξ, η} : Set (BoundaryH n)))
-    (y : HUpper n) (hy : axisFoot ξ η hne y ≠ y) :
-    MonotoneOn (fun t : ℝ => dist ((poMulAction hn).smul g
-      (geodFromTo (axisFoot ξ η hne y) y hy t)) (geodFromTo (axisFoot ξ η hne y) y hy t))
-        (Set.Ici 0) :=
-  monotoneOn_dist_geodFromTo_axis hn g ξ η hne hpair y hy
-
 theorem monotone_displacement_axisRadialFlow (hn : 1 ≤ n) (g : PO n 1)
     (ξ η : BoundaryH n) (hne : ξ ≠ η)
     (hpair : (poBoundaryMulAction hn).smul g ξ ∈ ({ξ, η} : Set (BoundaryH n)) ∧
@@ -79,7 +69,7 @@ theorem monotone_displacement_axisRadialFlow (hn : 1 ≤ n) (g : PO n 1)
       dist ((poMulAction hn).smul g (axisRadialFlow ξ η hne t y))
         (axisRadialFlow ξ η hne t y)
     rw [hs, ht]
-  · have hmono := monotoneOn_displacement_normal_geod hn g ξ η hne hpair y hy
+  · have hmono := monotoneOn_dist_geodFromTo_axis hn g ξ η hne hpair y hy
     have hs : φ s ∈ Set.Ici 0 := dist_nonneg
     have ht : φ t ∈ Set.Ici 0 := dist_nonneg
     have h := hmono hs ht (hphi hst)

@@ -288,11 +288,11 @@ theorem fillingComparison_preservesOrientation (T : TorusPresentation W)
   change Orientation.map (Fin 3) LT (T.cutCarrier.orientation.orientation x) =
     W.orientation.orientation (T.cutMap x) at hoT
   rw [← hoT]
-  exact (orientation_map_trans_fin_three LT LF
+  exact (DifferentialGeometry.Topology.orientation_map_trans LT LF
     (T.cutCarrier.orientation.orientation x)).symm.trans
     ((congrArg (fun L => Orientation.map (Fin 3) L
       (T.cutCarrier.orientation.orientation x)) he).trans
-      ((orientation_map_trans_fin_three LH LD
+      ((DifferentialGeometry.Topology.orientation_map_trans LH LD
         (T.cutCarrier.orientation.orientation x)).trans
           ((congrArg (Orientation.map (Fin 3) LD) (hH x)).trans hoD)))
 

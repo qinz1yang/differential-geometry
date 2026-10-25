@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.Manifold.Components
 import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
 import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
 import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 
 set_option autoImplicit false
 
@@ -14,19 +16,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.SphericalCapping
 
 universe u
-
-private theorem map_comp_eq {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X) :
-    FundamentalGroup.map (g.comp f) x =
-      (FundamentalGroup.map g (f x)).comp (FundamentalGroup.map f x) := by
-  ext a
-  exact Path.Homotopic.Quotient.map_comp
-
-private theorem bijective_map_homeomorph {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] (e : X ≃ₜ Y) (x : X) :
-    Bijective (FundamentalGroup.map (e : C(X, Y)) x) :=
-  bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e.symm.toHomotopyEquiv
-    (e : C(X, Y)) (fun z => e.symm_apply_apply z) x
 
 private theorem bijective_map_val_of_isClopen {X : Type*} [TopologicalSpace X] {U : Set X}
     (hU : IsClopen U) (x : U) :
@@ -105,9 +94,9 @@ private theorem bijective_map_inclusion_of_cell {Y : Type*} [TopologicalSpace Y]
       (ThreeManifold.embeddedCellComplementInclusion c').comp (φ : C(Z, _)) := by
     ext z
     rfl
-  rw [hfac, map_comp_eq]
+  rw [hfac, fundamentalGroup_map_comp]
   exact (ThreeManifold.fundamentalGroup_embeddedCellComplementInclusion_bijective c' hc' hcont'
-    hopen' (φ x)).comp (bijective_map_homeomorph φ x)
+    hopen' (φ x)).comp (bijective_fundamentalGroupMap_homeomorph φ x)
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
@@ -200,7 +189,7 @@ private theorem capPiece_attach (x : T.core) (s : Finset T.Boundary)
       ext
       rfl
     rw [← heq]
-    exact bijective_map_homeomorph _ _
+    exact bijective_fundamentalGroupMap_homeomorph _ _
   | insert b s hb ih =>
     have hs' : ∀ b ∈ s, ∃ z, T.coreBoundarySphere b z ∈ connectedComponent x :=
       fun b' hb' => hs b' (Finset.mem_insert_of_mem hb')
@@ -252,7 +241,7 @@ private theorem capPiece_attach (x : T.core) (s : Finset T.Boundary)
           (⟨inclusion hZ, continuous_inclusion hZ⟩ : C(_, _)).comp (C.coreToPiece x s) := by
         ext
         rfl
-      rw [hfac, map_comp_eq]
+      rw [hfac, fundamentalGroup_map_comp]
       exact (bijective_map_inclusion_of_cell hZ (C.cap b) (C.cap_embedding b).isEmbedding.injective
         (C.cap b).continuous hrange hopen hcompl hpc _).comp hbij
 
@@ -320,9 +309,9 @@ theorem fundamentalGroup_map_coreInclusion_bijective (x : T.core) :
     rfl
   have hcomp : Bijective
       (FundamentalGroup.map (C.coreInclusion.comp ιD) ⟨x, mem_connectedComponent⟩) := by
-    rw [hsq, map_comp_eq]
+    rw [hsq, fundamentalGroup_map_comp]
     exact (bijective_map_val_of_isClopen (C.isClopen_capPiece x s hs) _).comp hbij
-  rw [map_comp_eq] at hcomp
+  rw [fundamentalGroup_map_comp] at hcomp
   exact (Bijective.of_comp_iff _
     (bijective_map_val_of_isClopen isClopen_connectedComponent _)).mp hcomp
 
@@ -375,10 +364,10 @@ theorem fundamentalGroup_map_coreComponentCapMap_bijective
     ⟨E.capped.isClosed_componentSet K, E.capped.isOpen_componentSet K⟩
   have hcomp : Function.Bijective
       (FundamentalGroup.map (ιK.comp (E.coreComponentCapMap K x hx)) y) := by
-    rw [hsq, SphericalCapping.map_comp_eq]
+    rw [hsq, Topology.fundamentalGroup_map_comp]
     exact (E.fundamentalGroup_map_coreInclusion_bijective y.val).comp
       (SphericalCapping.bijective_map_val_of_isClopen isClopen_connectedComponent y)
-  rw [SphericalCapping.map_comp_eq] at hcomp
+  rw [Topology.fundamentalGroup_map_comp] at hcomp
   exact (Function.Bijective.of_comp_iff'
     (SphericalCapping.bijective_map_val_of_isClopen (U := E.capped.componentSet K) hK _)
       _).mp hcomp

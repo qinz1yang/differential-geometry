@@ -66,7 +66,7 @@ theorem exists_age_normalized_pinching :
       congr 1 <;> field_simp
     rw [hpair₀]
     exact hscaled
-  have hg₀ := DifferentialGeometry.RicciFlow.LongTime.curvatureOperatorLowerBoundAt_of_fixedHI hPhi hbound g₀ le_rfl x hfixed₀
+  have hg₀ := DifferentialGeometry.RicciFlow.Perelman.curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion hPhi hbound g₀ le_rfl x hfixed₀
   have hscaledbound :
       curvatureOperatorLowerBoundAt (scaleMetric (a * Q) (mul_pos ha hQ) g₀) x
         (metricAlgebraicCurvatureTensorAt (scaleMetric (a * Q) (mul_pos ha hQ) g₀) x)

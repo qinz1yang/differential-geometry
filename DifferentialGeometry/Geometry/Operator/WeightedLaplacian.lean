@@ -201,7 +201,7 @@ theorem weightedLaplacian_mul
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
     [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [IsManifold I ∞ M] in
-private theorem contMDiff_rpow_const_of_pos
+theorem contMDiff_rpow_const_of_pos
     {u : C^∞⟮I, M; Real⟯} {p : Real} (hpos : ∀ y : M, 0 < u y) :
     ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => u y ^ p) := by
   intro y

@@ -170,7 +170,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
       (𝓝 (t - (eps * S₀.scalar t x)⁻¹)) :=
     tendsto_const_nhds.sub ((tendsto_const_nhds.mul hscalar).inv₀
       (mul_ne_zero W.eps_pos.ne' W.scalar_pos.ne'))
-  have hBuff := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
+  have hBuff := Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint (add_nonneg hR.le zero_le_one) W.embedding.open_source
     W.buffered_ball (fun z => W.model.S.scalar 0 z) hscalarModel hcone
   have hOldSmall : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
@@ -180,7 +180,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
     have hyR : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
         ENNReal.ofReal (modelRadius eps) := hy
     exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (add_pos hR zero_lt_one)).mpr (lt_add_one _))
-  have hCmp := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
+  have hCmp := Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint hR.le (isOpen_lt (continuous_riemannianEDist (W.model.S.base.metric 0)
       W.model.basepoint) continuous_const) hOldSmall (fun z => W.model.S.scalar 0 z)
       hscalarModel hcone

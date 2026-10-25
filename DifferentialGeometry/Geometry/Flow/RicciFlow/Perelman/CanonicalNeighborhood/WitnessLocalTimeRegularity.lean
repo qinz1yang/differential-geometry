@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
 import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
+import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
+import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
 
 set_option autoImplicit false
 noncomputable section
@@ -57,7 +59,7 @@ private theorem local_time_tower_chart_contDiffOn_closed
       OpenPartialHomeomorph.subtypeRestr_source] at hxlocal
     exact hxlocal
   have hxcoe : (x : M) = (extChartAt I (p : M)).symm z :=
-    extChartAt_opens_symm_coe U p (hVt hz)
+    openRestrictionVolume_inverse_chart U p (hVt hz)
   let v : Fin 2 → TangentSpace I (x : M) :=
     fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)
   have hbase (s : ℝ) (_hs : s ∈ Icc c b) :
@@ -68,8 +70,8 @@ private theorem local_time_tower_chart_contDiffOn_closed
     change (T.base.metric s).inner x
       (chartBasisVecFiber (I := I) p (slots 0) x)
       (chartBasisVecFiber (I := I) p (slots 1) x) = _
-    rw [chartBasisVecFiber_restrictOpen U p x hxchart,
-      chartBasisVecFiber_restrictOpen U p x hxchart]
+    rw [chartBasisVec_open U p x hxchart,
+      chartBasisVec_open U p x hxchart]
   have heq := derivWithin_tower_eq_of_genuine (uniqueDiffOn_Icc hcb)
     (fun k s => iteratedDerivWithin k
       (fun r => chartGramOnE (I := I) (T.base.metric r) p (slots 0) (slots 1) z) (Icc c b) s)

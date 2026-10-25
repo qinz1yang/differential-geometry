@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 
 set_option autoImplicit false
 noncomputable section
@@ -27,14 +28,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem metricDistance (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-
 private theorem acute_hinge_distance_lt {d l b c : ℝ} (hd : 0 ≤ d) (hl : 0 < l)
     (hb : 0 < b) (hsmall : b < 2 * l * c)
     (hhinge : d ^ 2 ≤ l ^ 2 + b ^ 2 - 2 * l * b * c) : d < l := by
@@ -57,9 +50,9 @@ private theorem nearest_inner_nonpos
   have hthr : 0 < 2 * l * g.inner p u v := by positivity
   obtain ⟨b, hbS, hb⟩ := (hvS.and (Ioo_mem_nhdsGT hthr)).exists
   have hmin' : (riemannianEDist I p (intrinsicGeodesic g hEnorm p u l)).toReal = l := by
-    rw [metricDistance, hend, hmin]
+    rw [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian, hend, hmin]
   have hh := complete_hinge_sq g hEnorm hsec p u v l b hl hb.1 hu hv hmin'
-  rw [metricDistance, hend] at hh
+  rw [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian, hend] at hh
   have hlt := acute_hinge_distance_lt dist_nonneg hl hb.1 hb.2 hh
   have hle : l ≤ dist q (intrinsicGeodesic g hEnorm p v b) := by
     rw [← hnearest]
@@ -81,7 +74,7 @@ theorem nearest_geodesic_inner_eq_zero
   have hr : 0 < r := Real.sqrt_pos.2 (g.pos p w hw0)
   let v := r⁻¹ • w
   have hv : g.inner p v v = 1 := by
-    rw [gInner_smul_self (I := I) g p r⁻¹ w,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p r⁻¹ w,
       ← Real.sq_sqrt (gInner_self_nonneg (I := I) g p w), inv_pow,
       inv_mul_cancel₀ (pow_ne_zero 2 hr.ne')]
   have hvT : v ∈ sliceTangent I S p := (sliceTangent I S p).smul_mem r⁻¹ hw
@@ -125,7 +118,7 @@ theorem exists_minimizing_normal_exp
     rwa [hpq] at hend
   refine ⟨p, hp, Metric.infDist q S • u, ?_, ?_, ?_⟩
   · simpa only [expMapIntrinsic_def, intrinsicGeodesic_smul] using hend'
-  · rw [gInner_smul_self (I := I), hu, mul_one]
+  · rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I), hu, mul_one]
   · intro w hw
     have hnormal := nearest_geodesic_inner_eq_zero g hEnorm hsec hSconv hB hp hd hu hend' hpq rfl hw
     rw [map_smul, _root_.smul_apply, smul_eq_mul, hnormal, mul_zero]

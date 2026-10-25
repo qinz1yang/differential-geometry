@@ -23,22 +23,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem modelVolume_neg_one_mono {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) (n : ℕ) :
-    modelVolume (-(1 ^ 2)) n r ≤ modelVolume (-(1 ^ 2)) n t := by
-  unfold modelVolume
-  apply intervalIntegral.integral_mono_interval le_rfl hr hrt
-  · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioc] with x hx
-    unfold modelArea
-    exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (euclideanUnitBallVolume_pos n).le)
-      (pow_nonneg (modelRadius_nonneg hx.1.le ⟨hx.1.le, by norm_num⟩) _)
-  · exact (modelArea_continuous _ n).intervalIntegrable _ _
-
 theorem fc08Ratio_mono {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) :
     modelVolume (-(1 ^ 2)) 3 r / modelVolume (-(1 ^ 2)) 3 (1 / 3) ≤
       modelVolume (-(1 ^ 2)) 3 t / modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
   have hden : 0 < modelVolume (-(1 ^ 2)) 3 (1 / 3) :=
     modelVolume_pos (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩
-  exact div_le_div_of_nonneg_right (modelVolume_neg_one_mono hr hrt 3) hden.le
+  exact div_le_div_of_nonneg_right (negative_modelVolume_mono_radius hr hrt 3) hden.le
 
 theorem fc08Ratio_nonneg {t : ℝ} (ht : 0 ≤ t) :
     0 ≤ modelVolume (-(1 ^ 2)) 3 t / modelVolume (-(1 ^ 2)) 3 (1 / 3) := by

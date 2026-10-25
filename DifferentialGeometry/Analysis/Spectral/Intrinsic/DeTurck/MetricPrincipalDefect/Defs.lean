@@ -29,14 +29,14 @@ def deTurckMetricPrincipalDefectTotal (g₀ g : SmoothRiemannianMetric I M) :
     - (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g
         + ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g)
 
-private theorem trace_perm_comp (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
+theorem trace_perm_comp (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
     traceHessianSlotPerm ((traceHessianSlotPerm⁻¹ * σ) j) = σ j := by
   rw [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem lieTrace_reindex (g₀ g₁ : SmoothRiemannianMetric I M)
+theorem lieTrace_reindex (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ ρ : Equiv.Perm (Fin 4))
     (hcomp : ∀ j : Fin 4, traceHessianSlotPerm (ρ j) = σ j) :
     deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ =

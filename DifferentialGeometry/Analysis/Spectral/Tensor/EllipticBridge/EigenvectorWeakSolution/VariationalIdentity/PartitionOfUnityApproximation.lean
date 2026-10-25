@@ -74,19 +74,6 @@ def eigenvectorPouApprox
     (eigenvectorSmoothApprox (I := I) (M := M)
       g r s i n).toCcTensor
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-lemma euclidPartial_zero_off_tsupport
-    {u : EuclN → ℝ} (l : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∉ tsupport u) :
-    euclidPartial (E := E) l u y = 0 := by
-  classical
-  have hopen_c : IsOpen (tsupport u)ᶜ := (isClosed_tsupport u).isOpen_compl
-  have hu_evt : u =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
-    Filter.eventually_of_mem (hopen_c.mem_nhds hy)
-      (fun z hz => image_eq_zero_of_notMem_tsupport hz)
-  rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hu_evt,
-    fderiv_const_apply, zero_apply]
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
 lemma densityOnEuclid_mul_test_memLp
@@ -100,7 +87,7 @@ lemma densityOnEuclid_mul_test_memLp
     contDiff_mul_chartTest (I := I) (M := M) α
       (densityOnEuclid_contDiffOn (I := I) g α) hψ hψ_support
   have h_cs : HasCompactSupport (fun y => densityOnEuclid (I := I) g α y * ψ y) :=
-    hasCompactSupport_mul_chartTest (E := E) hψ_cs
+    hasCompactSupport_coeff_mul_test (E := E) hψ_cs
   rw [chartLebesgueMeasure]
   exact (h_cd.continuous.memLp_of_hasCompactSupport h_cs).restrict _
 
@@ -141,7 +128,7 @@ private lemma principalSymbolTest_memLp
     intro y hy
     rw [Function.mem_support] at hy
     by_contra hyψ
-    exact hy (euclidPartial_zero_off_tsupport j hyψ)
+    exact hy (euclidPartial_eq_zero_of_notMem_tsupport j hyψ)
   have hdψ_support : ∀ j : Fin (Module.finrank ℝ E),
       tsupport (euclidPartial (E := E) j ψ) ⊆
         chartTargetEuclid (I := I) (M := M) α := by
@@ -150,7 +137,7 @@ private lemma principalSymbolTest_memLp
     intro z hz
     rw [Function.mem_support] at hz
     by_contra hz'
-    exact hz (euclidPartial_zero_off_tsupport j hz')
+    exact hz (euclidPartial_eq_zero_of_notMem_tsupport j hz')
   have hgram : ∀ j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
       (fun y => weightedInvGramOnEuclid (I := I) g α i' j y)
       (chartTargetEuclid (I := I) (M := M) α) := by
@@ -178,7 +165,7 @@ private lemma principalSymbolTest_memLp
       contDiff_mul_chartTest (I := I) (M := M) α (hgram j) (hdψ_cd j) (hdψ_support j)
     have hcs : HasCompactSupport (fun y => weightedInvGramOnEuclid (I := I) g α i' j y *
         euclidPartial (E := E) j ψ y) :=
-      hasCompactSupport_mul_chartTest (E := E) (hdψ_cs j)
+      hasCompactSupport_coeff_mul_test (E := E) (hdψ_cs j)
     exact hcd.continuous.memLp_of_hasCompactSupport hcs
   exact hsum_memLp.restrict _
 
@@ -623,7 +610,7 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
     refine Finset.sum_eq_zero (fun a _ => Finset.sum_eq_zero (fun b _ => ?_))
     rw [show (fderiv ℝ ψ y) (EuclideanSpace.single b 1) =
         euclidPartial (E := E) b ψ y from (euclidPartial_def _ _ _).symm,
-      euclidPartial_zero_off_tsupport (E := E) b hyψ]
+      euclidPartial_eq_zero_of_notMem_tsupport (E := E) b hyψ]
     exact mul_zero _
   have hPI_volume_to_target :
       ∫ y, Bform.principalIntegrand uₙ ψ y ∂(volume : Measure EuclN) =

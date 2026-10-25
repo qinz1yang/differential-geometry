@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToCh
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.PartitionOfUnityWeightedBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.CovariantChartSource
+import DifferentialGeometry.Analysis.Normed.FiniteSum
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
@@ -76,23 +77,6 @@ lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
   rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
     ← ofReal_norm x]
 
-lemma sum_norm_sq_le_card_mul_sum_norm_sq
-    {ι : Type*} {X : Type*} [SeminormedAddCommGroup X]
-    (s : Finset ι) (x : ι → X) :
-    ‖∑ i ∈ s, x i‖ ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, ‖x i‖ ^ 2 := by
-  classical
-  have h_tri : ‖∑ i ∈ s, x i‖ ≤ ∑ i ∈ s, ‖x i‖ := norm_sum_le _ _
-  have h_lhs_nn : 0 ≤ ‖∑ i ∈ s, x i‖ := norm_nonneg _
-  have h_rhs_nn : 0 ≤ ∑ i ∈ s, ‖x i‖ :=
-    Finset.sum_nonneg (fun i _ => norm_nonneg _)
-  have h_sq_tri : ‖∑ i ∈ s, x i‖ ^ 2 ≤ (∑ i ∈ s, ‖x i‖) ^ 2 := by
-    have := mul_self_le_mul_self h_lhs_nn h_tri
-    rw [← sq, ← sq] at this
-    exact this
-  have h_pmi : (∑ i ∈ s, ‖x i‖) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, ‖x i‖ ^ 2 :=
-    sq_sum_le_card_mul_sum_sq
-  exact h_sq_tri.trans h_pmi
-
 lemma norm_sq_neg_sum_add_sum_le_two_mul
     {r' s' : ℕ} {X : Type*} [SeminormedAddCommGroup X]
     (x : Fin r' → X) (y : Fin s' → X) :
@@ -160,11 +144,11 @@ private lemma norm_sq_map_neg_sum_add_sum_le
     simpa [hu_def] using norm_sq_neg_sum_add_sum_le_two_mul a c
   have ha_sum : ‖∑ i : Fin r', a i‖ ^ 2 ≤
       (r' : ℝ) * ∑ i : Fin r', ‖a i‖ ^ 2 := by
-    simpa using sum_norm_sq_le_card_mul_sum_norm_sq
+    simpa using Finset.norm_sum_sq_le_card_mul_sum_norm_sq
       (s := (Finset.univ : Finset (Fin r'))) a
   have hc_sum : ‖∑ l : Fin s', c l‖ ^ 2 ≤
       (s' : ℝ) * ∑ l : Fin s', ‖c l‖ ^ 2 := by
-    simpa using sum_norm_sq_le_card_mul_sum_norm_sq
+    simpa using Finset.norm_sum_sq_le_card_mul_sum_norm_sq
       (s := (Finset.univ : Finset (Fin s'))) c
   have ha_each : ∀ i, ‖a i‖ ^ 2 ≤ M ^ 2 * t ^ 2 := by
     intro i
@@ -669,7 +653,7 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
     exact eLpNorm_sqrt_sq_le_of_three_atoms μ Tinner rawInd h2 TIP
       A B C₃ C₄ C₂ ‖S‖ hA_nn hB_nn hC₃_nn hC₄_nn hC₂_nn (norm_nonneg S)
       hTinner_nn
-      (Sobolev.EquivalenceReverse.continuous_sqrt_g_inner_gradFun_self g
+      (Sobolev.Equivalence.continuous_g_norm_gradFun g
         (tensorChartComponentScalar_contMDiff g r s S.toCcTensor α Idx Jdx)).aestronglyMeasurable
       h_G4_S h_G2_S h_TIP_int hTIP_nn h_int_TIP_le h_pt3
   have h_eLpNorm_le := eLpNorm_two_le_ofReal_sqrt

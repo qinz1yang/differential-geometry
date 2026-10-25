@@ -10,6 +10,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Strong
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 import DifferentialGeometry.Analysis.Parabolic.MassConservation
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq
@@ -415,56 +416,6 @@ theorem galerkinLimExt_zero
   rw [galerkinLimExt_coeff hτ hlim m ⟨le_rfl, hτ⟩,
     ccTensorToHs_coeff, hlim.lim_initial i]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem covGrad0_apply
-    (g : SmoothRiemannianMetric I M) (U : SmoothCcTensor g 0 0)
-    (x : M) (X : TangentSpace I x) :
-    Tensor0SSpace.eval
-        ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 1 I x from
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
-            (I := I) (M := M) g 0 0 U).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
-        (fun _ : Fin 1 => X) =
-      mvfderiv (I := I)
-        (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection) x X := by
-  let f := TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection
-  let hf := TensorRSField.scalar0_smooth
-    (n := (∞ : WithTop ℕ∞)) U.toSection
-  let A : Tensor0SField ∞ 0 (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) :=
-    Tensor0SField.fromScalarField ∞ f hf
-  have hunit (y : M) :
-      tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) y
-        (unitZeroSec (I := I) (M := M) y) = 1 := by
-    rw [Tensor0SSpace.evalScalar_apply, unitZeroSec_apply]
-    change ContinuousMultilinearMap.constOfIsEmpty Real (fun _ : Fin 0 => E) 1
-      Fin.elim0 = 1
-    rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
-  have hsection :
-      (fun y : M =>
-        (show Tensor0SSpace 0 I y →L[Real] Tensor0SSpace 0 I y from
-          U.toSection y) (unitZeroSec (I := I) (M := M) y)) =
-        fun y : M => A y := by
-    funext y
-    have hlift := TensorRSField.lift_scalar0
-      (n := (∞ : WithTop ℕ∞)) U.toSection
-    change U.toSection y (unitZeroSec (I := I) (M := M) y) = A y
-    rw [← hlift, Tensor0SField.toRS0_apply, hunit, one_smul]
-  have hscalar : Tensor0SNabla.scalarFn I M (fun y : M => A y) = f := by
-    funext y
-    rw [Tensor0SNabla.scalarFn_eq_apply_zero]
-    change Tensor0SField.toScalarField ∞ A y = f y
-    exact congrFun (Tensor0SField.toScalarField_fromScalarField ∞ f hf) y
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_toSection_apply_natural
-    (I := I) (M := M) g 0 0 U x
-    (unitZeroSec (I := I) (M := M) x) (fun _ : Fin 1 => X)]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorCovDerivAt_def,
-    tensorRSCovariantDerivative_zeroS_unit_eval, hsection,
-    Tensor0SNabla.tensor0SCovariantDerivative_apply_zero, hscalar]
-  change Tensor0SNabla.tensor0Iso I M x
-      ((Tensor0SNabla.tensor0Iso I M x).symm
-        (mvfderiv (I := I) f x X)) = _
-  rw [ContinuousLinearEquiv.apply_symm_apply]
-
 theorem galerkinLim_jet_mass
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -858,7 +809,7 @@ theorem galerkinLim_d_zero
     have hpoint := sq_unit_eval_le (I := I) (M := M) q x
       ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
         (I := I) (M := M) q 0 0 DU).toSection x) X
-    rw [covGrad0_apply (I := I) (M := M) q DU x X] at hpoint
+    rw [Analysis.Parabolic.TensorSpectral.covGrad_scalar0_apply (I := I) (M := M) q DU x X] at hpoint
     have hDU : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU =
         galerkinLimExt hτ hlim D0 t - galerkinLimExt hτ hlim D0 0 := by
       have hU3 : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) U =
@@ -1006,7 +957,7 @@ theorem galerkinLim_d_joint
     have hpoint := sq_unit_eval_le (I := I) (M := M) q p.2
       ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
         (I := I) (M := M) q 0 0 DU).toSection p.2) (Xf p.2)
-    rw [covGrad0_apply (I := I) (M := M) q DU p.2 (Xf p.2)] at hpoint
+    rw [Analysis.Parabolic.TensorSpectral.covGrad_scalar0_apply (I := I) (M := M) q DU p.2 (Xf p.2)] at hpoint
     have hDU : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU =
         galerkinLimExt hτ hlim D0 p.1 - galerkinLimExt hτ hlim D0 0 := by
       have hU3 : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) U =

@@ -136,13 +136,6 @@ theorem NormalizedNeck.exists_spatialNeck
     exact ⟨(sub_lt_self _ zero_lt_one).trans (neg_lt_zero.mpr hp), hp.trans (lt_add_one _)⟩
   exact (hF ⟨(N.sphereMark,0),hm⟩).trans N.marked
 
-private theorem compactSide_cast
-    {X : Type*} [TopologicalSpace X] {S T : Set X} (h : S = T)
-    (d : DifferentialGeometry.Topology.SphereSeparation.SphereSides S) :
-    (h ▸ d).compactSide = d.compactSide := by
-  cases h
-  rfl
-
 theorem exists_normalized_neck_compact_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →

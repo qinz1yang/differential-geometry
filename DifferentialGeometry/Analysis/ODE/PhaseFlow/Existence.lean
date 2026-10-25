@@ -279,7 +279,7 @@ theorem exists_fenced [CompleteSpace E]
   obtain ⟨hΦ0, hΦcont, hΦderiv, hΦmem⟩ := hΦ z hz
   refine ⟨hΦ0, hΦcont, ?_, hΦmem⟩
   intro t ht
-  exact Analysis.ODE.Flow.hasDerivWithinAt_Ici_of_Icc
+  exact DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Icc'
     (hΦderiv t ⟨ht.1, ht.2.le⟩) ht
 
 theorem exists_fenced_on [CompleteSpace E]

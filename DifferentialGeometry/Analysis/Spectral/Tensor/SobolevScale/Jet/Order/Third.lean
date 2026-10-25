@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Second
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 
 set_option autoImplicit false
 
@@ -37,16 +38,6 @@ private theorem norm_iterCovGrad_comp_three
           (covGrad (I := I) (M := M) g 0 2 S))‖ =
       ‖iteratedCovGrad (I := I) g 0 2 3 S‖ := by
   rfl
-
-private theorem norm_ccHs_eq_smoothHs_three
-    (g : SmoothRiemannianMetric I M) (σ : ℝ)
-    (S : SmoothCcTensor g 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g 2 σ S‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g σ S‖ := by
-  have h : ccTensorToHs (I := I) (M := M) g 2 σ S =
-      smoothCcToTensorHs (I := I) (M := M) g σ S :=
-    TensorHs.ext (funext fun _ => rfl)
-  rw [h]
 
 theorem hs_three_le_jet
     (g : SmoothRiemannianMetric I M) {K : ℝ}
@@ -135,7 +126,7 @@ theorem hs_three_le_jet
   have hsq : N ^ 2 = ‖L‖ ^ 2 +
       ‖covGrad (I := I) (M := M) g 0 2 L‖ ^ 2 := by
     simpa only [N, L, Nat.reduceMul, Nat.reduceAdd, Nat.cast_ofNat,
-      norm_ccHs_eq_smoothHs_three, oneMinusConnLapSmoothIter_succ,
+      norm_ccHs_eq_smoothHs, oneMinusConnLapSmoothIter_succ,
       oneMinusConnLapSmoothIter_zero, SmoothCcTensor.norm_toL2] using hodd
   have hroot : N ≤ ‖L‖ +
       ‖covGrad (I := I) (M := M) g 0 2 L‖ := by

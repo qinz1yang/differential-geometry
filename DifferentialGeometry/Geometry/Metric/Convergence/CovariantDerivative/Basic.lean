@@ -174,18 +174,6 @@ theorem metricCovDeriv_one_eval_smooth_slots
   rw [hdir, heval]
   simp [hzero, cov, Tensor0SBundle.metricTensorField_apply]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] in
-private theorem mvfderiv_congr_eventually_real
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (h : f =ᶠ[𝓝 x] g) :
-    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(Real, Real)) h
-  have hx : f x = g x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
-
 omit [SigmaCompactSpace M] in
 theorem metricCovDeriv_one_eval_localFrame
     {Idx : Type*} {u : Set M}
@@ -302,7 +290,7 @@ theorem metricCovDeriv_one_eval_localFrame
           (fun y : M => h.inner y (frame a y) (frame b y)) x
           (frame d x) := by
     rw [hXx]
-    exact mvfderiv_congr_eventually_real (I := I) (x := x)
+    exact Tensor.Coordinates.deriv_congr_nhds (I := I) (x := x)
       (frame d x) hpair_ev
   calc
     metricCovDeriv (I := I) h gRef 1 x

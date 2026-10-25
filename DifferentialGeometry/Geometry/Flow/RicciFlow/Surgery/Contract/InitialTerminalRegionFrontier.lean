@@ -314,13 +314,4 @@ theorem exists_one_le_forall_le_of_finite {ι : Type u} [Finite ι] (f : ι → 
     obtain ⟨j, -, hj⟩ := Finset.exists_max_image Finset.univ f Finset.univ_nonempty
     exact ⟨f j, hf j, fun i => hj i (Finset.mem_univ i)⟩
 
-theorem exists_pos_forall_le_of_finite {ι : Type u} [Finite ι] (f : ι → ℝ)
-    (hf : ∀ i, 0 < f i) : ∃ c : ℝ, 0 < c ∧ ∀ i, c ≤ f i := by
-  classical
-  rcases isEmpty_or_nonempty ι with hι | hι
-  · exact ⟨1, one_pos, fun i => (hι.false i).elim⟩
-  · have : Fintype ι := Fintype.ofFinite ι
-    obtain ⟨j, -, hj⟩ := Finset.exists_min_image Finset.univ f Finset.univ_nonempty
-    exact ⟨f j, hf j, fun i => hj i (Finset.mem_univ i)⟩
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

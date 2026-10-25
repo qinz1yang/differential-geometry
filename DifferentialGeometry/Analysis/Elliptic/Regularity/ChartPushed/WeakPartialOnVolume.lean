@@ -82,7 +82,7 @@ private lemma exists_density_inf_pos_on_compact
   classical
   by_cases hKne : K.Nonempty
   · have h_dens_contOn : ContinuousOn (densityOnEuclid (I := I) g α) K :=
-      (densityOnEuclid_continuousOn (I := I) g α).mono hK_in
+      (DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl.densityOnEuclid_continuousOn (I := I) g α).mono hK_in
     obtain ⟨y₀, hy₀_mem, hy₀_min⟩ :=
       hK_compact.exists_isMinOn hKne h_dens_contOn
     have h_pos : 0 < densityOnEuclid (I := I) g α y₀ :=
@@ -230,32 +230,6 @@ theorem chartPushedWeakPartialLp_locally_memLp
       (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h)
   exact memLp_of_chartPulledWeighted_on_compact (I := I) (M := M) g α
     hK_compact hK_in hf_memLp_weighted
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_smoothApprox_seq
-    (g : SmoothRiemannianMetric I M) (u_h : H1Compl g) :
-    ∃ v : ℕ → SmoothScalar g,
-      Tendsto (fun n => smoothToH1Compl (I := I) (M := M) g (v n))
-        atTop (𝓝 u_h) := by
-  classical
-  have h_dense : DenseRange (smoothToH1Compl (I := I) (M := M) g) := by
-    unfold smoothToH1Compl
-    rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-        ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-        UniformSpace.Completion.coe_toComplL]
-    exact UniformSpace.Completion.denseRange_coe
-  have h_in_closure : u_h ∈ closure
-      (Set.range (smoothToH1Compl (I := I) (M := M) g)) := by
-    rw [h_dense.closure_range]
-    trivial
-  rw [mem_closure_iff_seq_limit] at h_in_closure
-  obtain ⟨xs, hxs_in_range, hxs_tendsto⟩ := h_in_closure
-  choose v hv using fun n => hxs_in_range n
-  refine ⟨v, ?_⟩
-  have h_eq : (fun n => smoothToH1Compl (I := I) (M := M) g (v n)) = xs := by
-    funext n; exact hv n
-  rw [h_eq]
-  exact hxs_tendsto
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartPushed_lp_tendsto_of_smoothApprox
@@ -665,23 +639,6 @@ private lemma hasWeakPartialDeriv_chartPushedPartial_smooth
   unfold smoothChartExtPartial
   exact h_identity
 
-private lemma hasWeakPartialDeriv_of_tendsto_of_eLpNorm_bound
-    {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
-    {μ : Measure (EuclideanSpace ℝ (Fin d))} {C : ℝ}
-    (hC : ∀ f : EuclideanSpace ℝ (Fin d) → ℝ,
-      eLpNorm f 2 (volume.restrict Ω) ≤ ENNReal.ofReal C * eLpNorm f 2 μ)
-    (j : Fin d)
-    {u_n g_n : ℕ → EuclideanSpace ℝ (Fin d) → ℝ}
-    {u g : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hu_n : ∀ n, MemLp (u_n n) 2 μ) (hg_n : ∀ n, MemLp (g_n n) 2 μ)
-    (hu : MemLp u 2 μ) (hg : MemLp g 2 μ)
-    (hweak : ∀ n, DeGiorgi.HasWeakPartialDeriv j (g_n n) (u_n n) Ω)
-    (hu_lim : Tendsto (fun n => eLpNorm (fun y => u_n n y - u y) 2 μ) atTop (𝓝 0))
-    (hg_lim : Tendsto (fun n => eLpNorm (fun y => g_n n y - g y) 2 μ) atTop (𝓝 0)) :
-    DeGiorgi.HasWeakPartialDeriv j g u Ω := by
-  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_of_tendsto_eLpNorm_of_measure_le
-    hC j hu_n hg_n hu hg hweak hu_lim hg_lim
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -699,7 +656,7 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
         ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) Ω := by
   classical
   obtain ⟨v, h_tendsto⟩ :=
-    exists_smoothApprox_seq (I := I) (M := M) g u_h
+    ChartBilinearH1ComplFromDom.exists_smooth_approx_seq (I := I) (M := M) g u_h
   obtain ⟨C_vol, _hC_vol_pos, hC_vol_bd⟩ :=
     eLpNorm_volume_restrict_le_eLpNorm_chartPulledWeighted_compact
       (I := I) (M := M) g α hK_compact hK_in
@@ -765,7 +722,7 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
     refine hasWeakPartialDeriv_chartPushedPartial_smooth
       (I := I) (M := M) g α j (v n) hΩ_open ?_
     exact hΩ_in_K.trans hK_in
-  exact hasWeakPartialDeriv_of_tendsto_of_eLpNorm_bound hC_vol_Ω
+  exact Sobolev.Euclidean.hasWeakPartialDeriv_of_tendsto_eLpNorm_of_measure_le hC_vol_Ω
     (d := Module.finrank ℝ E)
     j
     (u_n := u_n_chart) (g_n := g_n_chart)

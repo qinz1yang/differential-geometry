@@ -301,7 +301,7 @@ theorem bijective_pieceInteriorToCutOpen (hext : G.externalCount = 0)
       (G.cutMap_mem_cutOpen_empty z.2.2))
   have hb := bijective_inclusion_of_isClopen hPI hcl x
   rw [← he, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hb
-  exact (Function.Bijective.of_comp_iff' (bijective_map_homeomorph _ _) _).mp hb
+  exact (Function.Bijective.of_comp_iff' (bijective_fundamentalGroupMap_homeomorph _ _) _).mp hb
 
 theorem regionFI_cutOpen_empty (hext : G.externalCount = 0)
     (hvert : ∀ i (x : G.components.piece i),
@@ -332,7 +332,7 @@ theorem indecomposableNoncyclic_of_vertex (hext : G.externalCount = 0)
     (G.regionFI_cutOpen_empty hext hvert) Finset.univ
   rw [G.cutOpen_univ] at h
   exact (indecomposableNoncyclic_iff_of_bijective _ _
-    (bijective_map_homeomorph (Homeomorph.Set.univ W.Carrier) ⟨y, Set.mem_univ y⟩)).mp
+    (bijective_fundamentalGroupMap_homeomorph (Homeomorph.Set.univ W.Carrier) ⟨y, Set.mem_univ y⟩)).mp
     (h ⟨y, Set.mem_univ y⟩)
 
 end TorusPresentation

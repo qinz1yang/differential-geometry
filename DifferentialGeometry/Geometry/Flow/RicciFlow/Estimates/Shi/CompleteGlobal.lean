@@ -18,11 +18,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
 section ScalarMonotonicity
 
-private theorem sqrt_le_div_of_weighted (m : ℕ) {a N C : Real} (ha : 0 < a)
-    (h : Real.sqrt (a ^ m * N) ≤ C) :
-    Real.sqrt N ≤ C / Real.sqrt a ^ m :=
-  DifferentialGeometry.Analysis.sqrt_le_div_sqrt_pow_of_sqrt_mul_le m ha h
-
 end ScalarMonotonicity
 
 section Shift
@@ -176,7 +171,7 @@ theorem shi_complete_global_of_solution
   have htomega : t < omega := lt_of_le_of_lt ht.2 hTomega
   rcases le_total t K⁻¹ with hle | hle
   · rw [min_eq_left hle]
-    refine sqrt_le_div_of_weighted m ht.1 ?_
+    refine sqrt_le_div_sqrt_pow_of_sqrt_mul_le m ht.1 ?_
     refine shi_centre_bound_of_solution (I := I) S hS x halpha ht.1 htomega hK ?_
       hcomplete ?_ m
     · calc K * t ≤ K * K⁻¹ := mul_le_mul_of_nonneg_left hle hK.le
@@ -225,7 +220,7 @@ theorem shi_complete_global_of_solution
     rw [nablaKRm04NormSqIntrinsic_timeShiftSolution] at hcore
     have hsum : K⁻¹ + (t - K⁻¹) = t := by ring
     rw [hsum] at hcore
-    exact sqrt_le_div_of_weighted m hKinv hcore
+    exact sqrt_le_div_sqrt_pow_of_sqrt_mul_le m hKinv hcore
 
 theorem shi_complete_global_sum_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}

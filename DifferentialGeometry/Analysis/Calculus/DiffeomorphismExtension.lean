@@ -15,7 +15,6 @@ namespace Calculus
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-
 private lemma isCompact_univ_euclid_zero :
     IsCompact (Set.univ : Set (EuclideanSpace ℝ (Fin 0))) := by
   have h : (Set.univ : Set (EuclideanSpace ℝ (Fin 0))) = {0} := by
@@ -23,55 +22,6 @@ private lemma isCompact_univ_euclid_zero :
     simp [Subsingleton.elim x 0]
   rw [h]
   exact isCompact_singleton
-
-private lemma exists_smooth_cutoff_all {d : ℕ} {K U : Set (EuclideanSpace ℝ (Fin d))}
-    (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
-    ∃ (δ : ℝ) (η : EuclideanSpace ℝ (Fin d) → ℝ),
-      0 < δ ∧
-      Metric.cthickening δ K ⊆ U ∧
-      ContDiff ℝ ∞ η ∧
-      HasCompactSupport η ∧
-      Set.range η ⊆ Set.Icc (0 : ℝ) 1 ∧
-      (∀ x ∈ Metric.cthickening δ K, η x = 1) ∧
-      tsupport η ⊆ U := by
-  by_cases hd : d = 0
-  · subst hd
-    by_cases hKne : K.Nonempty
-    · have hUuniv : U = univ := by
-        rcases hKne with ⟨x, hx⟩
-        refine Set.eq_univ_of_forall fun y => ?_
-        simpa [Subsingleton.elim y x] using hKU hx
-      have hts_one : tsupport (fun _ : EuclideanSpace ℝ (Fin 0) => (1 : ℝ)) = univ := by
-        rw [tsupport, Function.support_const one_ne_zero, closure_univ]
-      refine ⟨1, fun _ => 1, one_pos, ?_, contDiff_const, ?_, ?_, ?_, ?_⟩
-      · rw [hUuniv]
-        exact subset_univ _
-      · rw [HasCompactSupport, hts_one]
-        exact isCompact_univ_euclid_zero
-      · rintro x ⟨y, rfl⟩
-        norm_num
-      · intro x _
-        rfl
-      · rw [hUuniv]
-        exact subset_univ _
-    · have hKempty : K = ∅ := Set.not_nonempty_iff_eq_empty.mp hKne
-      have hts_zero : tsupport (fun _ : EuclideanSpace ℝ (Fin 0) => (0 : ℝ)) = ∅ := by
-        simp [tsupport, Function.support]
-      refine ⟨1, fun _ => 0, one_pos, ?_, contDiff_const, ?_, ?_, ?_, ?_⟩
-      · rw [hKempty]
-        simp
-      · rw [HasCompactSupport, hts_zero]
-        exact isCompact_empty
-      · rintro x ⟨y, rfl⟩
-        norm_num
-      · intro x hx
-        rw [hKempty] at hx
-        simp at hx
-      · rw [hts_zero]
-        exact Set.empty_subset U
-  · have : NeZero d := ⟨hd⟩
-    exact DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
-      hK hU hKU
 
 theorem exists_bounded_diffeomorph_eqOn_of_contDiffOn {d kmax : ℕ}
     {U V : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U) (hV : IsOpen V)
@@ -86,7 +36,7 @@ theorem exists_bounded_diffeomorph_eqOn_of_contDiffOn {d kmax : ℕ}
       K ⊆ Ω ∧ closure Ω ⊆ U ∧ Set.EqOn Φ.toFun φ Ω := by
   classical
   obtain ⟨δ, η, hδ_pos, hδ_sub, hη_smooth, hη_compact, hη_range, hη_one, hη_supp⟩ :=
-    exists_smooth_cutoff_all hK hU hKU
+    exists_smooth_cutoff_with_neighborhood hK hU hKU
   have hδ_half_pos : 0 < δ / 2 := by linarith
   set Ω : Set (EuclideanSpace ℝ (Fin d)) := Metric.thickening (δ / 2) K with hΩ_def
   have hΩ_open : IsOpen Ω := Metric.isOpen_thickening
@@ -143,7 +93,7 @@ theorem exists_bounded_diffeomorph_eqOn_of_contDiffOn {d kmax : ℕ}
     rintro y ⟨x, hx, rfl⟩
     exact hφU (hΩ_closure_sub_U hx)
   obtain ⟨δ', η', hδ'_pos, hδ'_sub, hη'_smooth, hη'_compact, hη'_range, hη'_one, hη'_supp⟩ :=
-    exists_smooth_cutoff_all hclosure_Ω'_compact hV hclosure_Ω'_sub_V
+    exists_smooth_cutoff_with_neighborhood hclosure_Ω'_compact hV hclosure_Ω'_sub_V
   have hη'_one_Ω' : ∀ y ∈ Ω', η' y = 1 := fun y hy =>
     hη'_one y (Metric.self_subset_cthickening (δ := δ') (closure Ω') (subset_closure hy))
   set Φ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) := fun x => η x • φ x

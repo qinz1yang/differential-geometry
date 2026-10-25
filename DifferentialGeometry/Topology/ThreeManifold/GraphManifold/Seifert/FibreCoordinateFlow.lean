@@ -641,7 +641,7 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
   have hwidth : R / 8 < R := div_lt_self hR (by norm_num)
   have hhalf : R / 2 ≤ R := div_le_self hR.le (by norm_num)
   obtain ⟨X, hrel, hsupp⟩ :=
-    DifferentialGeometry.Topology.Ehresmann.exists_smoothDerivativeLift_of_surjective
+    DifferentialGeometry.Geometry.Submersion.exists_vector_field_lift_of_surjective
       (collarMap F c) contMDiff_collarMap surjective_mfderiv_collarMap (collarField R)
       (contMDiff_collarField R)
   have hXc : IsCompact (tsupport X) :=

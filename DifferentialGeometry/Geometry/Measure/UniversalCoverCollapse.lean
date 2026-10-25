@@ -51,7 +51,7 @@ theorem nat_mul_volume_ball_le_of_short_deck_displacement
   have hpull : localPullMetric g proj hp = ĝ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [localPullMetric_inner, (hasMFDerivAt_proj (I := I) y).mfderiv]
+    rw [localPullMetric_inner, (proj_deriv_id (I := I) y).mfderiv]
     rfl
   exact Geometry.Measure.nat_mul_volume_ball_le_of_short_deck_displacement
     ĝ g hp proj_isCoveringMap hpull

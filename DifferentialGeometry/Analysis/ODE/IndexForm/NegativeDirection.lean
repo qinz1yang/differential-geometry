@@ -107,7 +107,7 @@ theorem contDiffOn_infty_jacobi_system
   ⟨contDiffOn_infty.mpr fun n => (contDiffOn_jacobi_system hJ hR hy hv n).1,
     contDiffOn_infty.mpr fun n => (contDiffOn_jacobi_system hJ hR hy hv n).2⟩
 
-private theorem exists_quad_neg {κ Q : ℝ} (hκ : 0 < κ) :
+theorem exists_quad_neg {κ Q : ℝ} (hκ : 0 < κ) :
     ∃ s : ℝ, 2 * s * κ + s ^ 2 * Q < 0 := by
   have hden : 0 < |Q| + 1 := by positivity
   let s : ℝ := -κ / (|Q| + 1)

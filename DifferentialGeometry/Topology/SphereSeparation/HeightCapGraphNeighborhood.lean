@@ -35,23 +35,6 @@ theorem eq_height_cap_vertex_of_image_connectedComponentIn_superlevel
   have hρ : 0 < ρ := ((norm_nonneg y).trans (mem_closedBall_zero_iff.mp hy)).trans_lt hrρ
   exact hvertex.trans (hDA c (by nlinarith [sq_nonneg r]) 0 (mem_ball_self hρ)).symm
 
-theorem image_connectedComponentIn_superlevel_eq_height_cap
-    {E P H M : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-    [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-    {I : ModelWithCorners ℝ P H} [I.Boundaryless] [IsManifold I ∞ M]
-    {e : M → E × ℝ} (he : IsSmoothEmbedding I 𝓘(ℝ, E × ℝ) ∞ e)
-    (hdim : Module.finrank ℝ E = Module.finrank ℝ P)
-    (D : (E × ℝ) ≃ₘ[ℝ] (E × ℝ)) (hD : ∀ z, (D z).2 = z.2)
-    {a c d : ℝ} (had : a < d) (hdc : d ≤ c)
-    (hcap : (D '' {z | a ≤ z.2 ∧ z.2 ≤ c - ‖z.1‖ ^ 2 / 2}) ∩ range e =
-      D '' {z | a ≤ z.2 ∧ z.2 = c - ‖z.1‖ ^ 2 / 2})
-    {p : M} (hp : e p = D (0, c)) :
-    e '' connectedComponentIn {x | d ≤ (e x).2} p =
-      D '' {z | d ≤ z.2 ∧ z.2 = c - ‖z.1‖ ^ 2 / 2} :=
-  image_connectedComponentIn_superlevel_eq_quadratic_cap he hdim D hD had hdc hcap hp
-
 open DifferentialGeometry.Analysis.ODE in
 theorem image_connectedComponentIn_superlevel_inter_level_eq_image_sphere
     {E P H M : Type*}
@@ -84,7 +67,7 @@ theorem image_connectedComponentIn_superlevel_inter_level_eq_image_sphere
     rw [mul_pow, Real.sq_sqrt hratio.le, Real.sq_sqrt (by linarith : 0 ≤ 2 * (c - d)),
       div_mul_eq_mul_div, div_eq_iff (sub_ne_zero.mpr hbc.ne), hb]
     ring
-  have hcomponent := image_connectedComponentIn_superlevel_eq_height_cap
+  have hcomponent := image_connectedComponentIn_superlevel_eq_quadratic_cap
     he hdim D hD had hdc.le hcap hp
   apply Subset.antisymm
   · rintro z ⟨x, ⟨hx, hxd⟩, rfl⟩
@@ -111,26 +94,5 @@ theorem image_connectedComponentIn_superlevel_inter_level_eq_image_sphere
     obtain ⟨x, hx, hfx⟩ := hcomponent.symm.subset (mem_image_of_mem D hq)
     have heq : e x = (G y, d) := hfx.trans (hlo y)
     exact ⟨x, ⟨hx, congrArg Prod.snd heq⟩, congrArg Prod.fst heq⟩
-
-theorem exists_isOpen_inter_range_eq_paraboloid_of_cylinder
-    {E P H M : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-    [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-    {I : ModelWithCorners ℝ P H} [I.Boundaryless] [IsManifold I ∞ M]
-    {e : M → E × ℝ} (he : IsSmoothEmbedding I 𝓘(ℝ, E × ℝ) ∞ e)
-    (hdim : Module.finrank ℝ E = Module.finrank ℝ P)
-    (Q : (E × ℝ) ≃ₘ[ℝ] (E × ℝ)) (G : E ≃ E) (ψ : ℝ ≃ ℝ)
-    {a d b m r : ℝ} (hdb : d ≤ b)
-    (hbm : b < m) (hr : 0 ≤ r) (hrsq : r ^ 2 = 2 * (m - b))
-    (hψ : StrictMono ψ) (hψb : ψ b = b)
-    (hQfull : ∀ t ≤ b, ∀ y, Q (y, t) =
-      (quadraticLevelScaling b m (G.symm y) (ψ t), ψ t))
-    {A : Set E} (hA : IsClosed A)
-    (hwall : (G '' sphere 0 r \ A) ×ˢ Ioo a d ⊆ range e) :
-    ∃ W : Set (E × ℝ), IsOpen W ∧ Q '' ((G '' sphere 0 r \ A) ×ˢ Ioo a d) ⊆ W ∧
-      W ∩ range (Q ∘ e) = W ∩ {z : E × ℝ | z.2 = m - ‖z.1‖ ^ 2 / 2} :=
-  Manifold.IsSmoothEmbedding.exists_isOpen_inter_range_eq_paraboloid he hdim Q G ψ hdb hbm hr
-    hrsq hψ hψb hQfull hA hwall
 
 end DifferentialGeometry.Topology.SphereSeparation

@@ -83,7 +83,7 @@ private abbrev cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
   shrinkingCylinderTimeJet δ q v
 
-private theorem background_eq_surgery_metric (δ v : ℝ) :
+theorem background_eq_surgery_metric (δ v : ℝ) :
     strongNeckBackgroundMetric δ v =
       (shrinkingCylinderMetric ⟨min v 0, (min_le_right v 0).trans_lt zero_lt_one⟩).restrictOpen
         (neckBuffer δ) := by

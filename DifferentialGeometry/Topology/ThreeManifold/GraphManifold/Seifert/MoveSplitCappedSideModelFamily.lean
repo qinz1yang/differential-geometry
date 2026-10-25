@@ -115,6 +115,7 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import DifferentialGeometry.Analysis.ODE.NestedCircles
+import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
 
 set_option autoImplicit false
 
@@ -225,7 +226,7 @@ theorem strictAntiOn_vRadius (l : Fin 3) : StrictAntiOn (vRadius l) (Ici 0) := b
     simp only [id, Pi.div_apply, zero_mul, zero_sub, mul_neg, mul_one, neg_mul]
     have hχ0 : 0 ≤ vBlend ρ := Real.smoothTransition.nonneg _
     have hχ1 : vBlend ρ ≤ 1 := Real.smoothTransition.le_one _
-    have hd0 := smoothTransition_deriv_nonneg' (ρ - 1)
+    have hd0 := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (ρ - 1)
     have key : deriv Real.smoothTransition (ρ - 1) * (6 / ρ - (7 - ρ)) ≤ 0 := by
       by_cases h1 : ρ < 1
       · rw [deriv_smoothTransition_eq_zero_of_lt (by linarith), zero_mul]
@@ -303,7 +304,7 @@ theorem hasDerivAt_sideBlend (ρ : ℝ) :
   · ring
 
 theorem deriv_sideBlend_nonneg (ρ : ℝ) : 0 ≤ 2 * deriv Real.smoothTransition (2 * ρ - 4) := by
-  have := smoothTransition_deriv_nonneg' (2 * ρ - 4)
+  have := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (2 * ρ - 4)
   linarith
 
 theorem deriv_sideBlend_of_ge {ρ : ℝ} (h : 5 / 2 < ρ) :

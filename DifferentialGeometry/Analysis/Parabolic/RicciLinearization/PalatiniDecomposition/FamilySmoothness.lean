@@ -748,10 +748,10 @@ private lemma curvatureDecompositionMonomialBiContrFibAppY_chartCoord_jointContM
                 (σp i)))))
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ)) := by
     refine contMDiffOn_finsetSum (fun m _ => contMDiffOn_finsetSum (fun n _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T 0
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T 0
       hδ hδZ α m n).mul ?_
     refine contMDiffOn_finsetSum (fun k _ => contMDiffOn_finsetSum (fun l _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T 0
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T 0
       hδ hδZ α k l).mul ?_
     refine (hWpair m k).mul ?_
     refine (hYtuple (fun i => (Fin.cons n (Fin.cons l ![σc 0, σc 1]) :

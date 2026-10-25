@@ -21,7 +21,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-private theorem eventually_nat_add_one_ge (c : ℝ) :
+theorem eventually_nat_add_one_ge (c : ℝ) :
     ∀ᶠ n : ℕ in atTop, c ≤ (n : ℝ) + 1 := by
   obtain ⟨N, hN⟩ := exists_nat_ge c
   filter_upwards [eventually_ge_atTop N] with n hn

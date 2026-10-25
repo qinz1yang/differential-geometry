@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementRegister
 import DifferentialGeometry.Geometry.Fibration.StageChainRow
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 
 set_option autoImplicit false
 
@@ -341,7 +342,7 @@ def chiRequests (χ : BoundaryChainThresholds) : C14StagedRequestsSTG where
     have := χ.eg_pos 1
     have := χ.eg_pos 2
     have := edgeGraphBound_pos
-    have := slim_graph_bound_pos
+    have := sgpGraphBound_pos
     have := one_le_tcpGraphConst
     have hΔ : 0 < p.Δ := by linarith
     have hC : 0 < tcpGraphConst := by linarith

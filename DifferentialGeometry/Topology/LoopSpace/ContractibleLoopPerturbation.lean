@@ -17,15 +17,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [CompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_pos_forall_riemannianEDistOf_lt_of_norm_sub_lt
-    (g : SmoothRiemannianMetric I M) (e : M → F) (he : Topology.IsEmbedding e)
-    {ρ : ℝ≥0∞} (hρ : 0 < ρ) :
-    ∃ δ > 0, ∀ x y : M, ‖e x - e y‖ < δ → riemannianEDistOf g x y < ρ := by
-  exact DifferentialGeometry.SmoothRiemannianMetric.exists_pos_forall_riemannianEDistOf_lt_of_norm_sub_lt
-    g e he hρ
-
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)]
 

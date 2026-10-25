@@ -9,6 +9,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 import DifferentialGeometry.Topology.PlanarJordan.Regions
+import DifferentialGeometry.Topology.PlanarJordan.CutPair
 
 open Set Topology
 
@@ -256,7 +257,7 @@ theorem boundaryComplex_space_eq_of_isPLBall_of_frontier
     hK.isCombinatorialManifoldWithBoundary
   have hsub : (boundaryComplex 2 K).space ⊆ frontier K.space :=
     boundaryComplex_space_subset_frontier_of_finrank (n := 1) (by simp) K hman
-  exact DifferentialGeometry.Topology.PlanarJordan.eq_of_isJordanCurve_of_subset
+  exact _root_.Schoenflies.IsJordanCurve.eq_of_subset
     (isJordanCurve_of_isPLSphere_one (isPLSphere_boundaryComplex_space_of_isPLBall K hK))
     (isJordanCurve_of_isPLSphere_one hJ)
     (hsub.trans hfrontier.subset)
@@ -949,7 +950,7 @@ theorem isPLBall_or_exists_isCrosscut_of_triangulation
                 aesop
               rw [herase] at hxv
               exact hprJ.2 hxv
-        have hboundary := PlanarJordan.eq_of_isJordanCurve_of_subset
+        have hboundary := _root_.Schoenflies.IsJordanCurve.eq_of_subset
           (isJordanCurve_of_isPLSphere_one hS) hJordan hSJ
         rw [space_eq_convexHull_of_simplexBoundary_eq K hJordan hK hT hcard hboundary]
         exact isPLBall_convexHull_of_affineIndependent T (K.indep hT) hcard

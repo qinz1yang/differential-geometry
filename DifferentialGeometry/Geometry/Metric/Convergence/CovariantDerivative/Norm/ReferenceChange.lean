@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
 
 noncomputable section
 
@@ -66,16 +67,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem metric_deriv_norm_eq_iterCov
-    (A B R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
-    metricDerivNorm q A B R x =
-      Real.sqrt (normSq0S R x (2 + q)
-        (iterCov R 2 (metricTensorField A - metricTensorField B) q x)) := by
-  classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis R x
-  exact metricDerivNorm_eq_iterCov A B R q b
-    (metricInverseInBasis_identity_of_orthonormal R b hb)
-
 theorem exists_uniform_metric_deriv_norm_reference_bound
     (p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ (u : Set M), IsOpen u →
@@ -119,7 +110,7 @@ theorem exists_uniform_metric_deriv_norm_reference_bound
       _ ≤ (F * (1 + Cc)) * S := by nlinarith [mul_nonneg hF (mul_nonneg hCc hS)]
   · have hc := hcomp u hu g gRef heq hb (metricTensorField A - metricTensorField B)
       x hx r (Nat.pos_of_ne_zero hr0) hr
-    simp_rw [← metric_deriv_norm_eq_iterCov] at hc
+    simp_rw [← metricDerivNorm_eq_sqrt_normSq_iterCov] at hc
     calc
       metricDerivNorm r A B g x ≤ Real.sqrt (C ^ (2 + r)) *
           (metricDerivNorm r A B gRef x + Cc *
@@ -229,7 +220,7 @@ theorem iterCov_metricTensorField_bound_of_metric_jets
     intro x hx v
     have hb := inner_bounds_of_metricTensorErrorNorm_le g h
       (K := U) (fun y hy => hjets y hy 0 (Nat.zero_le p)) x hx v
-    have hnonneg := metric_inner_self_nonneg h x v
+    have hnonneg := DifferentialGeometry.metric_inner_self_nonneg h x v
     norm_num at hb ⊢
     constructor <;> linarith
   have hCc : 0 ≤ metricCovariantDerivativeComparisonConstant (E := E) 2 p :=
@@ -303,8 +294,8 @@ theorem exists_uniform_reference_bounds_of_scaled_metric_jets
     have hb := inner_bounds_of_metricTensorErrorNorm_le (scaleMetric Q hQ g) h
       (K := U) (fun y hy => hjets y hy 0 (Nat.zero_le p)) x hx v
     rw [scaleMetric_inner] at hb
-    have hg0 := metric_inner_self_nonneg g x v
-    have hh0 := metric_inner_self_nonneg h x v
+    have hg0 := DifferentialGeometry.metric_inner_self_nonneg g x v
+    have hh0 := DifferentialGeometry.metric_inner_self_nonneg h x v
     have hratio : g.inner x v v ≤ (2 / qmin) * h.inner x v v := by
       have hq := mul_le_mul_of_nonneg_right hlower hg0
       have hq' : qmin * g.inner x v v ≤ 2 * h.inner x v v := by

@@ -6,6 +6,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.J
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ThirdCovariantDerivative
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
 import DifferentialGeometry.Geometry.Metric.Trace
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.Bounds
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
@@ -922,7 +924,7 @@ theorem uniformConnectionDifferenceTwo
     _ = connectionDifferenceTwoC (E := E) Λ := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem connLow_self_zero
+theorem connLow_self_zero
     (g : SmoothRiemannianMetric I M) :
     metricLoweredConnectionDifferenceCoefficient (I := I) g g = 0 := by
   apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
@@ -988,57 +990,9 @@ private theorem wOmega_trace
       (-metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase).toSection x)
       (unitZeroSec (I := I) (M := M) x))
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem wAlphaA_shift
-    (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 i
-          (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g₀ g₁ g_bg)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (1 + (i + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 0 1 (i + 1)
-          (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg)).toSection x) := by
-  calc
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 i
-          (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g₀ g₁ g_bg)).toSection x)
-        =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 i
-          (covGrad (I := I) (M := M) g₀ 0 1
-            (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg))).toSection x) := by
-          rw [deTurckVectorFieldCovariantDerivativeLoweredBase]
-          exact riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-            (I := I) (M := M) g₀ (Equiv.swap (0 : Fin 2) 1)
-            (covGrad (I := I) (M := M) g₀ 0 1
-              (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg)) i x
-    _ =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (1 + (i + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 0 1 (i + 1)
-          (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg)).toSection x) :=
-      riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 0 1 i
-        (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg) x
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_neg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x (-v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_neg]
-  rw [← neg_one_smul ℝ
-    (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-      (r := r) (s := s) (x := x) v),
-    tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
-
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem riemannianFiberNormSq_iter_neg
+theorem riemannianFiberNormSq_iter_neg
     (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (W : SmoothCcTensor g r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
@@ -1051,7 +1005,7 @@ private theorem riemannianFiberNormSq_iter_neg
         -((iteratedCovGrad (I := I) g r s j W).toSection x) from by
       rw [SmoothCcTensor.toSection_neg]
       rfl]
-  exact riemannianFiberNormSq_neg (I := I) g r (s + j) x _
+  exact riemannianFiberNormSq_neg_local' (I := I) g r (s + j) x _
 
 noncomputable def alphaOneC (Λ : ℝ) : ℝ :=
   Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5 * connectionDifferenceTwoC (E := E) Λ)
@@ -1159,7 +1113,7 @@ private theorem uniformAlphaOne_of
   have hK := uniformOmegaTwo_of (I := I) gBase g₀
     hΛ hcomp hjet1 hjet2 hjet3
   intro x
-  rw [wAlphaA_shift (I := I) g₀ g₀ gBase 1 x]
+  rw [riemannianFiberNormSq_iteratedCovGrad_wAlphaA_eq_succ_wOmega (I := I) g₀ g₀ gBase 1 x]
   simpa using hK x
 
 omit [SigmaCompactSpace M] in
@@ -1300,16 +1254,6 @@ private lemma unit_add2
   rw [Tensor0SSpace.toModel_add]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma unit_add2_apply
-    (g : SmoothRiemannianMetric I M)
-    (S T : SmoothCcTensor g 0 2) (x : M)
-    (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g 2 (S + T) x v =
-      unitModel (I := I) (M := M) g 2 S x v +
-        unitModel (I := I) (M := M) g 2 T x v := by
-  rw [unit_add2, add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma unit_smul2
     (g : SmoothRiemannianMetric I M)
     (c : ℝ) (T : SmoothCcTensor g 0 2) (x : M) :
@@ -1405,7 +1349,7 @@ private theorem rhs_split
             Fin 2 → TangentSpace I x) i) := by
     funext i
     fin_cases i <;> simp
-  rw [rhs_unit, unit_add2_apply, unit_add2_apply,
+  rw [rhs_unit, IntrinsicSpectral.unitModel_add_app, IntrinsicSpectral.unitModel_add_app,
     unit_smul2_apply, ricci_unit]
   rw [domDomCongrSection_unitModel, ContinuousMultilinearMap.domDomCongr_apply]
   rw [hswap, hv]

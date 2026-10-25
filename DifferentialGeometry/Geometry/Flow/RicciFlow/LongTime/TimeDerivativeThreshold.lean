@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDiagonalDerivativePort
 
 set_option autoImplicit false
 
@@ -20,10 +21,11 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 
-open private quality_common_prefix_open_stage PreparedSpatialChain.quality_state_prefix from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
+open private quality_common_prefix_open_stage from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (quality_state_prefix)
 open DifferentialGeometry.RicciFlow.Surgery (quality_prefix_stage)
-open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
 open private derivative_bound_of_translated_germ from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
 open private own_threshold_native_tail_stageMetric from
@@ -38,19 +40,6 @@ theorem qcan_le_threshold {pBase : CutoffParameters} {C : ClosedBirthConstants}
     ((le_max_right 1 (max L.prepared.qcan L.prepared.qs)).trans L.prepared.Qbirth_ge))
   rw [L.prepared.Qall_eq]
   exact le_max_left _ _
-
-theorem exists_band (s : ℝ) (hs : 0 ≤ s) :
-    ∃ m : ℕ, preparedSpatialHorizon m ≤ s ∧ s < (3 : ℝ) ^ m := by
-  classical
-  have hex : ∃ m : ℕ, s < (3 : ℝ) ^ m :=
-    ⟨Nat.ceil s, (Nat.le_ceil s).trans_lt (nat_lt_three_pow (Nat.ceil s))⟩
-  obtain ⟨m, hm, hmin⟩ : ∃ m : ℕ, s < (3 : ℝ) ^ m ∧
-      ∀ k : ℕ, k < m → ¬ s < (3 : ℝ) ^ k :=
-    ⟨Nat.find hex, Nat.find_spec hex, fun k hk => Nat.find_min hex hk⟩
-  refine ⟨m, ?_, hm⟩
-  cases m with
-  | zero => exact hs
-  | succ k => exact le_of_not_gt (hmin k (Nat.lt_succ_self k))
 
 theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -312,7 +301,7 @@ theorem timeDerivativeSupply_of_astra_const_threshold {pBase : CutoffParameters}
     TimeDerivativeSupplyAt F (fun _ => c) C.Ctime :=
   timeDerivativeSupply_of_astra_threshold S εcut Dcut mcut W hshift hoffset F hTower
     (fun _ => c) fun v hv => by
-      obtain ⟨m, h1, h2⟩ := exists_band v hv
+      obtain ⟨m, h1, h2⟩ := PreparedSpatialChain.exists_geometric_open_band v hv
       exact ⟨m, h1, h2, hc m⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

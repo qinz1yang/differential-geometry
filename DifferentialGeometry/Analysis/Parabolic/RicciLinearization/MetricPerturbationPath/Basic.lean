@@ -541,49 +541,6 @@ theorem metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn
     rw [Function.comp_apply, chartInvGramOnE_def, (extChartAt I α).left_inv hqx]
   · rw [Function.comp_apply, chartInvGramOnE_def, (extChartAt I α).left_inv hxsrc]
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-theorem metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ')
-    (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ => chartInvGramMatrix (I := I)
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 i j)
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
-  have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' α
-  have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
-    refine ContMDiffOn.prodMk contMDiffOn_snd ?_
-    exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
-  intro p hp
-  obtain ⟨hx, hs⟩ := hp
-  have hxsrc : p.1 ∈ (extChartAt I α).source := by rw [extChartAt_source (I := I)]; exact hx
-  have hy : extChartAt I α p.1 ∈ interior (extChartAt I α).target :=
-    extChartAt_target_subset_interior_of_boundaryless (I := I) α
-      ((extChartAt I α).map_source hxsrc)
-  have hentry := chartInvGramOnE_joint_contDiffAt (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ') α hG i j hs hy
-  have hentryM : ContMDiffAt (𝓘(ℝ, ℝ × E)) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => chartInvGramOnE (I := I)
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) α i j r.2) (p.2, extChartAt I α p.1) :=
-    hentry.contMDiffAt
-  have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p := by
-    have hm := hmove p ⟨hx, hs⟩
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
-    exact hm
-  refine (hentryM.comp_contMDiffWithinAt p hmoveAt).congr ?_ ?_
-  · intro q hq
-    have hqx : q.1 ∈ (extChartAt I α).source := by rw [extChartAt_source (I := I)]; exact hq.1
-    rw [Function.comp_apply, chartInvGramOnE_def, (extChartAt I α).left_inv hqx]
-  · rw [Function.comp_apply, chartInvGramOnE_def, (extChartAt I α).left_inv hxsrc]
-
 open DifferentialGeometry.Integral.DivergenceTheorem in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [SigmaCompactSpace M] in
@@ -611,7 +568,7 @@ theorem inverseMetricSharpField_metricPerturbationPath_jointContMDiffOn
         (fun p : M × ℝ => chartInvGramMatrix (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 i j)
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
-    fun α i j => metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free
+    fun α i j => metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn
       (I := I) g₀ T T' hδ hδ' α i j
   have hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
@@ -1286,7 +1243,7 @@ theorem ricEndoRaisedFib_metricPerturbationPath_jointContMDiffOn [BoundarylessMa
         (fun p : M × ℝ => chartInvGramMatrix (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 i j)
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
-    fun α i j => metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free
+    fun α i j => metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn
       (I := I) g₀ T T' hδ hδ' α i j
   have hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞

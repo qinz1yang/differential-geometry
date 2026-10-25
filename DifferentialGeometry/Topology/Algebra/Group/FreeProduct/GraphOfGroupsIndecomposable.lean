@@ -131,11 +131,6 @@ theorem exists_le_conjugateSubgroup_of_freelyIndecomposable {ι : Type v} (M : �
           rw [← heq, htop]; trivial
         exact hi.2
 
-private theorem neWord_fstIdx_toWord {ι : Type u} {M : ι → Type v} [∀ i, Monoid (M i)]
-    {i j : ι} (w : NeWord M i j) : w.toWord.fstIdx = some i := by
-  change w.toList.head?.map Sigma.fst = some i
-  simp
-
 private theorem neWord_toWord_eq_of_prod_eq {ι : Type u} {M : ι → Type v}
     [∀ i, Monoid (M i)] {i j k l : ι} (w₁ : NeWord M i j) (w₂ : NeWord M k l)
     (h : w₁.prod = w₂.prod) : w₁.toWord = w₂.toWord := by

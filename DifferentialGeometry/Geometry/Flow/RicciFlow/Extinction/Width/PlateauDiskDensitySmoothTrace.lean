@@ -15,19 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-private theorem contMDiff_diskBoundary_coe :
-    ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
-      (fun t : ℝ => (diskBoundary (t : Surgery.Topology.Circle) : ℂ)) := by
-  let _ := (Complex.finrank_real_complex_fact : Fact (Module.finrank ℝ ℂ = 1 + 1))
-  have h1 : ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞
-      (fun t : ℝ => _root_.Circle.exp (2 * Real.pi * t)) :=
-    contMDiff_circleExp.comp (contDiff_const.mul contDiff_id).contMDiff
-  have h2 : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
-      (fun t : ℝ => ((_root_.Circle.exp (2 * Real.pi * t) : _root_.Circle) : ℂ)) :=
-    (contMDiff_coe_sphere (E := ℂ) (n := 1) (m := ∞)).comp h1
-  exact h2.congr fun t => diskBoundary_coe t
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
 theorem SmoothDisk.contMDiff_trace (u : SmoothDisk (I := I) (Q := Q)) :
     ContMDiff 𝓘(ℝ, ℝ) I ∞
       (fun t : ℝ => u.map (diskBoundary (t : Surgery.Topology.Circle))) := by

@@ -34,17 +34,17 @@ private theorem pathConnectedSpace_of_homeomorph {A B : Type u} [TopologicalSpac
     rwa [Set.image_univ, e.surjective.range_eq] at h3
   exact pathConnectedSpace_iff_univ.mpr h2
 
-private theorem simplyConnectedSpace_of_subtype_preimage {X : Type u} [TopologicalSpace X]
+theorem simplyConnectedSpace_of_subtype_preimage {X : Type u} [TopologicalSpace X]
     {A B : Set X} (hAB : A ⊆ B) (hA : SimplyConnectedSpace ↥A) :
     SimplyConnectedSpace {x : ↥B // x.1 ∈ A} :=
   simplyConnectedSpace_of_homeomorph (subtypePreimageHomeomorph hAB).symm hA
 
-private theorem pathConnectedSpace_of_subtype_preimage {X : Type u} [TopologicalSpace X]
+theorem pathConnectedSpace_of_subtype_preimage {X : Type u} [TopologicalSpace X]
     {A B : Set X} (hAB : A ⊆ B) (hA : PathConnectedSpace ↥A) :
     PathConnectedSpace {x : ↥B // x.1 ∈ A} :=
   pathConnectedSpace_of_homeomorph (subtypePreimageHomeomorph hAB).symm hA
 
-private theorem fin_castSucc_ne_last {n : ℕ} (i : Fin n) : i.castSucc ≠ Fin.last n := by
+theorem fin_castSucc_ne_last {n : ℕ} (i : Fin n) : i.castSucc ≠ Fin.last n := by
   intro h
   have hval := congrArg Fin.val h
   simp at hval

@@ -190,7 +190,7 @@ private theorem boundaryPortMatchedCollar_source {S : CompactCarrier.{u}}
   simp only [mem_univ, true_and]
   rfl
 
-private theorem boundaryPortPullback {S : CompactCarrier.{u}}
+theorem boundaryPortPullback {S : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel S.model
       (Torus × EuclideanHalfSpace 1) S.Carrier ∞)
     (hc : c.source = halfCollarSource)

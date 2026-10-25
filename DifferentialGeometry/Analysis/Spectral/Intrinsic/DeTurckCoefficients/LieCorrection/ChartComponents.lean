@@ -3,7 +3,8 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDe
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartRicciDerivative
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.MetricGramDifference
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.BasisEvaluation
-import DifferentialGeometry.Tensor.Multilinear.SlotBilinear
+import DifferentialGeometry.Analysis.Multilinear.SlotBilinear
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -143,44 +144,6 @@ lemma unitModel4SlotBilin_apply
     f (Function.update (Function.update base i c) j v)
   rw [ContinuousMultilinearMap.slotBilinear_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma partialDeriv_scalarOnE_eq_euclidPartial_local
-    (f : M → ℝ) (α : M) (m : Fin (Module.finrank ℝ E))
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α f)
-        (extChartAt I α ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      euclidPartial (E := E) m
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f) y := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-    DifferentialGeometry.Analysis.Laplacian.MetricExtension.toEuclidean_symm_mem_target
-      (I := I) hy
-  have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  rw [euclidPartial_def]
-  have hpushed_eq :
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f =ᶠ[𝓝 y]
-        ((scalarOnE (I := I) α f) ∘ (toEuclidean (E := E)).symm) := by
-    have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid_isOpen
-        (I := I) (M := M) α
-    filter_upwards [hopen.mem_nhds hy] with z hz
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α f hz]
-    rfl
-  rw [Filter.EventuallyEq.fderiv_eq hpushed_eq]
-  rw [(toEuclidean (E := E)).symm.comp_right_fderiv
-    (f := scalarOnE (I := I) α f) (x := y)]
-  rw [ContinuousLinearMap.comp_apply]
-  rw [show (toEuclidean (E := E)).symm.toContinuousLinearMap
-      (EuclideanSpace.single m (1 : ℝ)) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m from by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]; rfl]
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
-  rw [show (toEuclidean (E := E)).symm y = extChartAt I α b from hphi_b.symm]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 lemma euclidPartial2_chartPushedRaw_eq_partialDeriv2_scalarOnE
@@ -214,7 +177,7 @@ lemma euclidPartial2_chartPushedRaw_eq_partialDeriv2_scalarOnE
     change euclidPartial (E := E) m₁ (chartPushedRaw I x f) y' =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m₁ (scalarOnE (I := I) x f)
         (extChartAt I x ((extChartAt I x).symm ((toEuclidean (E := E)).symm y')))
-    rw [partialDeriv_scalarOnE_eq_euclidPartial_local f x m₁ hy']
+    rw [partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw f x m₁ hy']
   have hinner_ev :
       (fun y' => euclidPartial (E := E) m₁ (chartPushedRaw I x f) y') =ᶠ[𝓝
         ((toEuclidean (E := E)) (extChartAt I x x))]
@@ -226,7 +189,7 @@ lemma euclidPartial2_chartPushedRaw_eq_partialDeriv2_scalarOnE
       euclidPartial (E := E) m₂ (chartPushedRaw I x gm)
         ((toEuclidean (E := E)) (extChartAt I x x)) from by
     rw [euclidPartial_def, euclidPartial_def, hinner_ev.fderiv_eq] ]
-  rw [← partialDeriv_scalarOnE_eq_euclidPartial_local gm x m₂ hYmem]
+  rw [← partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw gm x m₂ hYmem]
   have hscalarOnE_gm : scalarOnE (I := I) x gm =ᶠ[𝓝 (extChartAt I x x)]
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m₁ (scalarOnE (I := I) x f) := by
     have htarget : extChartAt I x x ∈ (extChartAt I x).target :=
@@ -566,23 +529,17 @@ lemma partialDeriv_realizedGramDeriv_eq_half_sum_euclidPartial
   have hPab : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) x fab) (extChartAt I x x) =
       euclidPartial (E := E) m (chartPushedRaw I x fab)
         (toEuclidean (E := E) (extChartAt I x x)) := by
-    have h := partialDeriv_scalarOnE_eq_euclidPartial_local fab x m hYmem
+    have h := partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw fab x m hYmem
     rw [hround] at h
     exact h
   have hPba : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) x fba) (extChartAt I x x) =
       euclidPartial (E := E) m (chartPushedRaw I x fba)
         (toEuclidean (E := E) (extChartAt I x x)) := by
-    have h := partialDeriv_scalarOnE_eq_euclidPartial_local fba x m hYmem
+    have h := partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw fba x m hYmem
     rw [hround] at h
     exact h
   rw [hPab, hPba]
   ring
-
-private lemma sum_pi_fin_succ' {n : ℕ} {β : Type*} [AddCommMonoid β]
-    {N : ℕ} (g : (Fin (N + 1) → Fin n) → β) :
-    (∑ p : Fin (N + 1) → Fin n, g p)
-      = ∑ a : Fin n, ∑ q : Fin N → Fin n, g (Fin.cons a q) :=
-  sum_fin_succ_fun N g
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -753,7 +710,7 @@ lemma covDerivLowerOrderTerm03_center_hout
     chartChristoffel_symm (I := I) g₀ x d m (J' 2) (extChartAt I x x)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma sum_fin3_collapse_gen
+lemma sum_fin3_collapse_gen
     (F : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → ℝ) :
     (∑ J' : Fin 3 → Fin (Module.finrank ℝ E), F (J' 0) (J' 1) (J' 2)) =

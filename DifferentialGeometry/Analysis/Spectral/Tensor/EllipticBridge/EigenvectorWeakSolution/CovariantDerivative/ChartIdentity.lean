@@ -45,19 +45,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma covGradBundle_trivFibre_eq'
-    (r s : ℕ) (α : M) (b : M)
-    (Φ : TangentSpace I b →L[ℝ] TensorRSSpace r s I b) :
-    (trivializationAt (E →L[ℝ] TensorRSModel r s ℝ E)
-        (fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y) α
-        ⟨b, Φ⟩).2 =
-      ((trivializationAt (TensorRSModel r s ℝ E)
-          (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b).comp
-        (Φ.comp ((trivializationAt E (TangentSpace I) α).symmL ℝ b)) :=
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private lemma tensorChartComponentRaw_covGrad_at_chart
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -96,7 +83,7 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
   rw [covGradBundleEquiv_trivializationAt_eq (I := I) (M := M) r s α hb_chart Φ]
   rw [tensorChartComponentProjection_apply,
     covGradModelEquiv_apply (E := E) r s]
-  rw [covGradBundle_trivFibre_eq' (I := I) (M := M) r s α b Φ]
+  rw [covGradBundle_trivFibre_eq (I := I) (M := M) r s α b Φ]
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
   have hsymmL : (trivializationAt E (TangentSpace I) α).symmL ℝ b
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx 0)) =
@@ -146,7 +133,7 @@ theorem tensorChartComponentRaw_covGrad
     g r s S α b Idx Jdx hb_chart]
   rw [tensorCovDerivAt_eq_chartTensorRSCovariantDerivative (I := I) (M := M)
     g r s S α (Jdx 0) hb_good]
-  exact DifferentialGeometry.Geometry.Connection.chartComponent_covariantDerivative_eq_partial_add_christoffel
+  exact DifferentialGeometry.Analysis.Laplacian.TensorRegularity.covDerivComponent_eq_euclidPartial_add_lowerOrder
     (I := I) (M := M) g r s S α (Jdx 0) Idx (Matrix.vecTail Jdx) hy
 
 end TensorSpectral

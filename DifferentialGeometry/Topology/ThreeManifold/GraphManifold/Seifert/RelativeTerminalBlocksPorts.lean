@@ -46,7 +46,7 @@ theorem incompressible (h : (T.pieceBoundaryTori i).incompressible) :
   intro a t
   obtain ⟨b, rfl⟩ := τ.portIndexEquiv.surjective a
   rw [τ.boundaryMap_portIndexEquiv, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-  exact (bijective_map_homeomorph τ.carrierHomeomorph
+  exact (bijective_fundamentalGroupMap_homeomorph τ.carrierHomeomorph
     ((T.pieceBoundaryTori i).boundaryMap b t)).1.comp (h b t)
 
 include τ in

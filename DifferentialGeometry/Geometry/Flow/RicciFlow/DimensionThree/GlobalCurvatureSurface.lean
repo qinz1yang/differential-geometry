@@ -144,7 +144,7 @@ theorem exists_positive_surface_global_product_of_curvatureOperatorImage_rank_eq
   refine ⟨N, htop, hcs, hmanifold, ht2, hσ, h, F, hconn, hsimply,
     hcomp, hprod, ?_, ?_, hpositive, ?_⟩
   · intro t ht y u v
-    exact metric_hasDerivWithinAt_fst_of_local_product S hS F F.isLocalDiffeomorph h
+    exact PDE.RicciFlow.metric_hasDerivWithinAt_fst_of_prod S hS F F.isLocalDiffeomorph h
       (fun _ => euclideanMetric (E := ℝ)) ht (hreg (hJsub ht)) hlocal y 0 u v
   · intro a b t ht hsub
     exact isSolutionOn_fst_of_local_product S hS h (fun _ => euclideanMetric (E := ℝ))

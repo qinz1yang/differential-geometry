@@ -109,7 +109,7 @@ private theorem tendsto_fderiv_chartGram_joint
     apply Finset.sum_congr rfl
     intro k _
     congr 1
-    exact partialDeriv_chartGramOnE_eq_chartChristoffel_sum (I := I) (g n) α i j k (hchart hx)
+    exact chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) (g n) α i j k (hchart hx)
   have hDprod : ∀ x ∈ U, ∀ i j,
       Tendsto (fun nx : ι × E => fderiv ℝ (chartGramOnE (I := I) (g nx.1) α i j) nx.2)
         (l ×ˢ 𝓝 x) (𝓝 (D i j x)) := by

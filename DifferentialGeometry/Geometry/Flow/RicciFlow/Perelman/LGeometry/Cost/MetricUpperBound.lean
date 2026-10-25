@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Appr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
@@ -95,7 +96,7 @@ theorem lCost_le_riemannianEDistOf_sq_div_add_of_metric_le
           (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p w) u 1) = _
         rw [intrinsicGeodesic_speedSq_eq]
         change g.inner p (r⁻¹ • v) (r⁻¹ • v) = _
-        rw [gInner_smul_self, hvnormSq]
+        rw [SmoothRiemannianMetric.metric_inner_smul_self, hvnormSq]
         simp only [div_eq_mul_inv, inv_pow, mul_comm]
       exact ⟨alpha, halpha, hzero, hend, hspeed⟩
   have hR : 0 ≤ R :=

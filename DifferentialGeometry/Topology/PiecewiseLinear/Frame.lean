@@ -111,26 +111,6 @@ theorem section34Dim_eq_three {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
 
 section Generator
 
-theorem fundamentalGroup_map_continuousMap_comp {X Y Z : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X) :
-    FundamentalGroup.map (g.comp f) x =
-      (FundamentalGroup.map g (f x)).comp (FundamentalGroup.map f x) := by
-  apply MonoidHom.ext
-  intro p
-  induction p using Path.Homotopic.Quotient.ind with
-  | mk p =>
-    change Path.Homotopic.Quotient.mk (p.map (g.comp f).continuous) =
-      Path.Homotopic.Quotient.mk ((p.map f.continuous).map g.continuous)
-    congr 1
-
-theorem carriesFundamentalGroupOnto_of_homeomorph {Y Z : Type*} [TopologicalSpace Y]
-    [TopologicalSpace Z] {J T : Set Y} {J' T' : Set Z} (hJT : J ⊆ T) (hJT' : J' ⊆ T')
-    (Φ : T ≃ₜ T') (hΦ : ∀ y : T, (y : Y) ∈ J ↔ (Φ y : Z) ∈ J')
-    (hcarry : CarriesFundamentalGroupOnto J' T') :
-    CarriesFundamentalGroupOnto J T :=
-  (DifferentialGeometry.Topology.carriesFundamentalGroupOnto_iff_of_homeomorph
-    hJT hJT' Φ hΦ).mpr hcarry
-
 theorem carriesFundamentalGroupOnto_of_nestedSolidTorus {Y : Type*} [TopologicalSpace Y]
     {J T : Set Y} {S₁ S₂ Te Je : Set (EuclideanSpace ℝ (Fin 3))} (hJT : J ⊆ T)
     (Φ : T ≃ₜ Te) (hΦ : ∀ y : T, (y : Y) ∈ J ↔ (Φ y : EuclideanSpace ℝ (Fin 3)) ∈ Je)

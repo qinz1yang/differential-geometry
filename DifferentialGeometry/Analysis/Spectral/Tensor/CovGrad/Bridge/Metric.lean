@@ -40,7 +40,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma tensorRSSpace_toModel_apply
+lemma tensorRSSpace_toModel_apply
     (r s : ℕ) (x : M) (T : TensorRSSpace r s I x)
     (Dm : Tensor0SModel r ℝ E) :
     (show Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E from
@@ -51,7 +51,7 @@ private lemma tensorRSSpace_toModel_apply
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma covGrad_toModel_apply
+lemma covGrad_toModel_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (x : M)
     (Dm : Tensor0SModel r ℝ E) (v : Fin (s + 1) → E) :

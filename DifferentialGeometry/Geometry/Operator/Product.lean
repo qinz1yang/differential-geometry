@@ -154,9 +154,9 @@ theorem Operator.hessFun_prod
     exact (productLift_apply (I := I) (J := J)
       (fun p : M => Operator.gradFun (I := I) g f p)
       (fun p : N => Operator.gradFun (I := J) h k p) q).symm
-  have hgradM := Connection.gradFun_contMDiff_total_section
+  have hgradM := Geometry.Operator.gradFun_contMDiff_total
     (I := I) g f.contMDiff
-  have hgradN := Connection.gradFun_contMDiff_total_section
+  have hgradN := Geometry.Operator.gradFun_contMDiff_total
     (I := J) h k.contMDiff
   let X := Curvature.smoothExtensionTangent (I := I) x.1 uM
   let Y := Curvature.smoothExtensionTangent (I := J) x.2 uN
@@ -213,7 +213,6 @@ theorem Operator.hessFun_prod
       ((Connection.LeviCivita (I := J) h).toFun
         (fun p => Operator.gradFun (I := J) h k p) x.2 (Y x.2)) vN = _
   rw [hXx, hYx]
-
 
 theorem Operator.laplacian_prod
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

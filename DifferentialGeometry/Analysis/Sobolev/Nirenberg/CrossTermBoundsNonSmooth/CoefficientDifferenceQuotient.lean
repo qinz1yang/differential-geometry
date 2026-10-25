@@ -296,102 +296,6 @@ private lemma integrable_const_eta_sq_indicator_g_sq
     refine mul_nonneg (mul_nonneg (abs_nonneg _) hM_nn) h_g_sq_nn
 
 omit [NeZero d] in
-private lemma integrable_const_eta_sq_diffQuot_g_sq_cross2
-    {g : Fin d → E → ℝ}
-    (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
-    (j k : Fin d) (h : ℝ) (c : ℝ) :
-    Integrable (fun x : E => c * (η x)^2 *
-      (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := by
-  classical
-  have hη_sq_cont : Continuous (fun x : E => η x ^ 2) := hη.continuous.pow 2
-  have hη_sq_support : HasCompactSupport (fun x : E => η x ^ 2) := by
-    have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
-      funext y; ring
-    rw [heq]; exact hη_support.mul_right
-  obtain ⟨M, hM_nn, hM⟩ :=
-    exists_bound_of_continuous_compactSupport hη_sq_cont hη_sq_support
-  have h_dq_g_l2 : MemLp (diffQuot k h (g j)) 2 (volume : Measure E) :=
-    memLp_diffQuot_two k h (hg_l2 j)
-  have h_dq_g_sq_int : Integrable (fun x : E => (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := by
-    have h_dq_norm_sq_int : Integrable
-        (fun x : E => ‖diffQuot k h (g j) x‖ ^ (2 : ℕ)) (volume : Measure E) := by
-      have hh := h_dq_g_l2.integrable_norm_rpow
-        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
-      have h_pow_eq : (2 : ℝ≥0∞).toReal = 2 := by
-        show ENNReal.toReal 2 = 2; rfl
-      rw [h_pow_eq] at hh
-      have heq : (fun x : E => ‖diffQuot k h (g j) x‖ ^ (2 : ℝ)) =
-          (fun x : E => ‖diffQuot k h (g j) x‖ ^ (2 : ℕ)) := by
-        funext x
-        rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_cast,
-          Real.rpow_natCast]
-      rw [heq] at hh
-      exact hh
-    have heq2 : (fun x : E => (diffQuot k h (g j) x)^2) =
-        (fun x : E => ‖diffQuot k h (g j) x‖ ^ (2 : ℕ)) := by
-      funext x
-      rw [Real.norm_eq_abs, sq_abs]
-    rw [heq2]
-    exact h_dq_norm_sq_int
-  have h_aesm : AEStronglyMeasurable
-      (fun x : E => c * (η x)^2 * (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := by
-    have h1 : AEStronglyMeasurable (fun x : E => c * (η x)^2)
-        (volume : Measure E) :=
-      (continuous_const.mul hη_sq_cont).aestronglyMeasurable
-    have h_dq_aesm : AEStronglyMeasurable (diffQuot k h (g j))
-        (volume : Measure E) :=
-      aestronglyMeasurable_diffQuot (d := d) k h (hg_l2 j).aestronglyMeasurable
-    have h2 : AEStronglyMeasurable (fun x : E => (diffQuot k h (g j) x)^2)
-        (volume : Measure E) := h_dq_aesm.pow 2
-    exact h1.mul h2
-  have h_const_mul_int : Integrable
-      (fun x : E => |c| * M * (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := h_dq_g_sq_int.const_mul (|c| * M)
-  refine h_const_mul_int.mono' h_aesm ?_
-  refine Filter.Eventually.of_forall ?_
-  intro x
-  have h_eta_sq_nn : 0 ≤ (η x)^2 := sq_nonneg _
-  have h_dq_sq_nn : 0 ≤ (diffQuot k h (g j) x)^2 := sq_nonneg _
-  have h_eta_sq_le : (η x)^2 ≤ M := by
-    have hM_apply := hM x
-    rw [abs_of_nonneg h_eta_sq_nn] at hM_apply
-    exact hM_apply
-  rw [Real.norm_eq_abs]
-  have h_LHS_eq : |c * (η x)^2 * (diffQuot k h (g j) x)^2| =
-      |c| * (η x)^2 * (diffQuot k h (g j) x)^2 := by
-    rw [show c * (η x)^2 * (diffQuot k h (g j) x)^2 =
-      c * ((η x)^2 * (diffQuot k h (g j) x)^2) from by ring]
-    rw [abs_mul, abs_mul]
-    rw [abs_of_nonneg h_eta_sq_nn, abs_of_nonneg h_dq_sq_nn]
-    ring
-  rw [h_LHS_eq]
-  have h_ic_nn : 0 ≤ |c| := abs_nonneg _
-  have h_ic_eta_sq : |c| * (η x)^2 ≤ |c| * M :=
-    mul_le_mul_of_nonneg_left h_eta_sq_le h_ic_nn
-  exact mul_le_mul_of_nonneg_right h_ic_eta_sq h_dq_sq_nn
-
-omit [NeZero d] in
-private lemma integrable_eta_sq_diffQuot_g_sq_cross2
-    {g : Fin d → E → ℝ}
-    (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
-    (j k : Fin d) (h : ℝ) :
-    Integrable (fun x : E => (η x)^2 *
-      (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := by
-  have hint := integrable_const_eta_sq_diffQuot_g_sq_cross2 (d := d)
-    hg_l2 hη hη_support j k h 1
-  have h_eq : (fun x : E => (η x)^2 * (diffQuot k h (g j) x)^2) =
-      fun x : E => 1 * (η x)^2 * (diffQuot k h (g j) x)^2 := by
-    funext x; ring
-  rw [h_eq]
-  exact hint
-
-omit [NeZero d] in
 private lemma cross2_abs_sum_integral_bound
     {α : Type*} [MeasurableSpace α] (μ : Measure α)
     (F : Fin d → Fin d → α → ℝ) (P Q : Fin d → α → ℝ) (a b : ℝ)
@@ -464,7 +368,7 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
   have hF (i j : Fin d) : Integrable (F i j) volume :=
     integrable_cross_2_summand_nonsmooth (d := d) B hg_l2 hη hη_support i j k hh
   have hP (j : Fin d) : Integrable (P j) volume :=
-    integrable_eta_sq_diffQuot_g_sq_cross2 (d := d) hg_l2 hη hη_support j k h
+    integrable_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support j k h
   have hQ (i : Fin d) : Integrable (Q i) volume := by
     simpa only [Q, one_mul] using
       integrable_const_eta_sq_indicator_g_sq (d := d) hg_l2 hη hη_support i 1

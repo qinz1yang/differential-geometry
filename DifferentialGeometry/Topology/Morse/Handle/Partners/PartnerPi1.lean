@@ -226,7 +226,7 @@ theorem exists_level_nullhomotopy [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mor
       rw [hF0 θ s (by linarith)]; exact hγlev θ
     · have : 7 / 8 ≤ s := hs
       rw [hF1 θ s (by linarith)]; exact hγlev 0
-  obtain ⟨⟨V, hVo, hVeq⟩, r, hrc, hrlev, hrid⟩ := exists_levelRetraction hf D hc hcU
+  obtain ⟨⟨V, hVo, hVeq⟩, r, hrc, hrlev, hrid⟩ := Morse.exists_level_retraction hf D hc hcU
   set T : Set M := {x | f x ∈ Icc a b ∧ ∀ t, f (D.flow t x) ≠ c} with hTdef
   have hTc : IsClosed T := by
     have hcl : IsClosed (f ⁻¹' Icc a b ∩ Vᶜ) :=
@@ -246,8 +246,8 @@ theorem exists_level_nullhomotopy [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mor
       have : x ∈ {x | f x ∈ Icc a b ∧ ∃ t, f (D.flow t x) = c} := ⟨hx, t, ht⟩
       rw [hVeq] at this
       exact this.1
-  have hT₁ := isThin_nonReaching_below hf D hcrit hc hcU (kdn := 2) hdn
-  have hT₂ := isThin_nonReaching_above hf D hcrit hc hcU (kup := 3) hup
+  have hT₁ := Morse.isThin_forall_flow_ne_level hf D hcrit hc hcU (kdn := 2) hdn
+  have hT₂ := Morse.isThin_forall_flow_ne_level_of_index_ge hf D hcrit hc hcU (kup := 3) hup
   have hT₁₂ := isThin_union_of_le (d := n - 3) (by omega) le_rfl hT₁ hT₂
   have hTthin : isThin I (n - 3) T := by
     obtain ⟨ι, hι, Us, g, hUs, hg, hcov⟩ := hT₁₂

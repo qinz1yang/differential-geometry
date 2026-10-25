@@ -26,7 +26,7 @@ private theorem closed_bound (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T
       t ∈ (lifetimeInterval S.lifetime S.lifetime_pos).regular :=
     (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos t).mpr
       ⟨hp, (ENNReal.ofReal_le_ofReal ht.2).trans_lt hTl⟩
-  have hgram := chartGram_contMDiffOn_of_cartesian S.metric (Icc 0 T)
+  have hgram := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric (Icc 0 T)
     (S.smooth.mono (prod_mono hslab subset_rfl))
   have hsmall := compactCurvatureControlTime_reaction_bound (Module.finrank ℝ E3) K T hcontrol
   let u := nablaKRm04NormSqIntrinsic Q 0

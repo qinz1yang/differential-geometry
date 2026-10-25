@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
+import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
 
 noncomputable section
 
@@ -21,19 +22,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [IsManifold I ∞ M] in
-lemma chartPushed_eq_chartPushedRaw_pou_mul_on_target
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M) (u : M → ℝ)
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushed (I := I) (M := M) ρ α u y =
-      chartPushedRaw (I := I) (M := M) α
-        (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) y := by
-  classical
-  unfold chartPushed
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
-    (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) hy]
 
 omit [IsManifold I ∞ M] in
 lemma chartPushedRaw_pou_mul_eq_zero_off_target
@@ -61,7 +49,7 @@ lemma chartPushed_eq_chartPushedRaw_pou_ae
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]
 
 omit [I.Boundaryless] in
-private lemma extChartAt_image_tsupport_pou_compact
+lemma extChartAt_image_tsupport_pou_compact
     (α : M) :
     IsCompact ((extChartAt I α) ''
       (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
@@ -384,13 +372,6 @@ lemma pullbackToM_tsupport_subset_of_support_in_chartCompact
     rw [tsupport]
     exact h_P_closed.closure_subset_iff.mpr h_support_sub
   exact h_tsupp_sub_P.trans hP_subset_source
-
-omit [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-lemma pullbackToM_eq_zero_off_chart_source
-    (α : M) (w : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ) {x : M}
-    (hx : x ∉ (chartAt H α).source) :
-    pullbackToM (M := M) I α w x = 0 :=
-  pullbackToM_apply_of_notMem (M := M) (I := I) α w hx
 
 lemma memW1p_chartPushedRaw_pou_mul_of_memWkpChart
     {p : ℝ≥0∞}

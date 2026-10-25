@@ -3,23 +3,11 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Order.Fin.Basic
 import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
 
 open Set
 
 namespace DifferentialGeometry
-
-private theorem exists_pos_lt_of_finset {ι : Type*} (s : Finset ι) (g : ι → ℝ)
-    (hg : ∀ i ∈ s, 0 < g i) : ∃ δ : ℝ, 0 < δ ∧ ∀ i ∈ s, δ < g i := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨1, one_pos, by simp⟩
-  | insert a s ha ih =>
-    obtain ⟨δ, hδ, hδs⟩ := ih (fun i hi => hg i (Finset.mem_insert_of_mem hi))
-    have ha' := hg a (Finset.mem_insert_self a s)
-    refine ⟨min δ (g a / 2), lt_min hδ (half_pos ha'), fun i hi => ?_⟩
-    rcases Finset.mem_insert.mp hi with rfl | hi
-    · exact (min_le_right _ _).trans_lt (half_lt_self ha')
-    · exact (min_le_left _ _).trans_lt (hδs i hi)
 
 theorem exists_strictMono_levels_separating_finset (C : Finset ℝ) {ε : ℝ} (hε : 0 < ε)
     (hεC : ∀ c ∈ C, ε < c) (hgap : ∀ c ∈ C, ∀ c' ∈ C, c ≠ c' → 2 * ε < |c - c'|) :
@@ -30,7 +18,7 @@ theorem exists_strictMono_levels_separating_finset (C : Finset ℝ) {ε : ℝ} (
       (∀ c ∈ C, ∀ i : Fin m, c ∈ Ioo (level i.castSucc) (level i.succ) →
         level i.castSucc = c - ε ∧ level i.succ = c + ε) := by
   classical
-  obtain ⟨a, ha, haC⟩ := exists_pos_lt_of_finset C (fun c => c - ε)
+  obtain ⟨a, ha, haC⟩ := Finset.exists_pos_lt_bounds C (fun c => c - ε)
     (fun c hc => sub_pos.mpr (hεC c hc))
   set S : Finset ℝ := insert a (C.image (· - ε) ∪ C.image (· + ε))
   have haS : a ∈ S := Finset.mem_insert_self _ _

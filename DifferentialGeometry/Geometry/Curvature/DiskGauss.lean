@@ -45,7 +45,7 @@ theorem diskMap_gauss_identity [T2Space M]
       (hs.mem_nhds hz)).of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
   have ht := diskMapCovariantPartial_tangent_components g hs hU hconf hz
   rw [DifferentialGeometry.Analysis.laplacian_log hreg ha.ne',
-    laplacian_diskMapConformalCoefficient_of_harmonic g hs hU hharm hz]
+    laplacian_conformalCoefficient_of_harmonic g hs hU hharm hz]
   unfold diskMapNormalPartial
   rw [orthogonalPlaneNormal_inner_self g (U z) _ _ _ hc.1 ha.ne' hq,
     orthogonalPlaneNormal_inner_self g (U z) _ _ _ hc.1 ha.ne' hq]

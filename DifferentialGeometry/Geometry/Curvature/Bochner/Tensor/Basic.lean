@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Metric.Family.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
+import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
+import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoTensor
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
@@ -508,30 +510,6 @@ private theorem tensor0S_curry_apply_cons_local
       A (Fin.cons X tail) := by
   exact Tensor0SBundle.tensor0S_curry_apply_cons (I := I) s A X tail
 
-omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] in
-private theorem fin_cons_vec2_eq_vec3
-    {x : M} (X Y Z : TangentSpace I x) :
-    Fin.cons X (vec2 (I := I) Y Z) =
-      vec3 (I := I) X Y Z := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] in
-private theorem fin_cons_vec3_eq_vec4
-    {x : M} (X Y Z W : TangentSpace I x) :
-    Fin.cons X (vec3 (I := I) Y Z W) =
-      vec4 (I := I) X Y Z W := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] in
-private theorem metricTraceInput_vec2_eq_vec4
-    {x : M} (X Y Z W : TangentSpace I x) :
-    metricTraceInput (I := I) X Y (vec2 (I := I) Z W) =
-      vec4 (I := I) X Y Z W := by
-  funext a
-  fin_cases a <;> rfl
-
 private theorem sum_six_rotate_two
     {Idx A : Type*} [Fintype Idx] [AddCommMonoid A]
     (F : Idx -> Idx -> Idx -> Idx -> Idx -> Idx -> A) :
@@ -706,7 +684,7 @@ theorem tensor02FreezeNabla_eq_curry
     fin_cases a <;> rfl
   rw [hv, tensor02FreezeNabla_apply, tensor0S_curry_apply_cons_local]
   congr 1
-  exact (fin_cons_vec2_eq_vec3 (I := I) X (v 0) (v 1)).symm
+  exact (Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) X (v 0) (v 1)).symm
 
 noncomputable def freeze02Field
     (nablaA :
@@ -934,7 +912,7 @@ omit [FiniteDimensional ℝ E] in
     Tensor0SSpace.eval nabla2A (vec4 (I := I) X Y Z W)
   rw [TensorMultilinear.tensor0S_curry_apply_eval]
   congr 1
-  exact fin_cons_vec3_eq_vec4 (I := I) X Y Z W
+  exact Tensor.RSTensor.metricTrace_finCons_vec3_eq_vec4 (I := I) X Y Z W
 
 theorem freeze02_deriv
     [T2Space M]
@@ -1069,12 +1047,12 @@ theorem freeze02_deriv
               funext a
               fin_cases a <;> rfl
         _ = vec3 (I := I) (Y x) (v 0) (v 1) :=
-              fin_cons_vec2_eq_vec3 (I := I) (Y x) (v 0) (v 1)
+              Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) (Y x) (v 0) (v 1)
     have h4 :
         Fin.cons (X x) (fun a : Fin 3 => V3 a x) =
           vec4 (I := I) (X x) (Y x) (v 0) (v 1) := by
       rw [hV3x]
-      exact fin_cons_vec3_eq_vec4 (I := I) (X x) (Y x) (v 0) (v 1)
+      exact Tensor.RSTensor.metricTrace_finCons_vec3_eq_vec4 (I := I) (X x) (Y x) (v 0) (v 1)
     have hfree :
         (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov X B x) v = D - (CZ + CW) := by
@@ -1162,7 +1140,7 @@ theorem freeze02_deriv
         nablaA x
             (Fin.cons ((cov (fun y : M => Y y) x) (X x))
               (vec2 (I := I) (v 0) (v 1))) = CY
-      rw [fin_cons_vec2_eq_vec3]
+      rw [Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3]
     calc
       (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X B x) v = D - (CZ + CW) := hfree
@@ -1267,7 +1245,7 @@ theorem hess_norm02
       funext a
       fin_cases a <;> rfl
     rw [hv, tensor02FreezeNabla2_apply, freezeFirstTwoArgs0S_apply,
-      metricTraceInput_vec2_eq_vec4]
+      Tensor.RSTensor.metricTrace_input_vec2_eq_vec4]
   have hterm1 :
       coordInner0S (I := I) (x := x) 2 gInv
           (freezeFirstTwoArgs0S (I := I) (nabla2A x) (basis i) (basis j)) (A x) basis =
@@ -1380,7 +1358,7 @@ theorem Tensor02NormSecondProductInBasis.of_hessian_product
             congr 1
             rw [tensor02FreezeNabla2_apply]
             congr 1
-            exact metricTraceInput_vec2_eq_vec4 (I := I)
+            exact Tensor.RSTensor.metricTrace_input_vec2_eq_vec4 (I := I)
               (basis i) (basis j) (basis p) (basis q)
           let R : Real :=
             ∑ i : Idx, ∑ j : Idx,

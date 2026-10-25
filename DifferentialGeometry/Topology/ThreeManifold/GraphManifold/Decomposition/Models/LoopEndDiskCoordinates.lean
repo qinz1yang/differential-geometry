@@ -22,7 +22,7 @@ private theorem endDiskCap_model (b : Bool) (w : ClosedCell 2) :
       ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (w,iccEnd b) := by
   have ht := endDiskCap_target w
   have hn : ‖capInv b (w.val,0)‖ = 1 := by
-    simpa using loopCapInverse_norm b (w.val,0) (by norm_num)
+    simpa using capInv_norm b (w.val,0) (by norm_num)
   let x : ClosedCell 3 := ⟨capInv b (w.val,0), hn.le⟩
   have hx : x ∈ neckCapRegion (1/16) b := by
     refine ⟨?_,capInv_mem_capSource ht,?_⟩
@@ -57,7 +57,7 @@ theorem loopHandleEnd_ballInverse (b : Bool) (w : ClosedCell 2) :
     loopBallChart.symm ((standardLoopBallHandleCycle.handle
       ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (w,iccEnd b)) = capInv b (w.val,0) := by
   have hn : ‖capInv b (w.val,0)‖ = 1 := by
-    simpa using loopCapInverse_norm b (w.val,0) (by norm_num)
+    simpa using capInv_norm b (w.val,0) (by norm_num)
   have hs : capInv b (w.val,0) ∈ loopBallChart.source := by
     rw [loopBallChart_source,Metric.mem_ball,dist_zero_right,hn]
     norm_num
@@ -68,7 +68,7 @@ theorem loopHandleEnd_ballHeight (b : Bool) (w : ClosedCell 2) :
     (ballCoord (loopBallChart.symm ((standardLoopBallHandleCycle.handle
       ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (w,iccEnd b)))).2 =
     if b then capCos ‖w.val‖ else -capCos ‖w.val‖ := by
-  rw [loopHandleEnd_ballInverse,loopCapInverse_height]
+  rw [loopHandleEnd_ballInverse,capInv_height]
   cases b <;> norm_num
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

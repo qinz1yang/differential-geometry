@@ -13,7 +13,7 @@ private theorem pieceInterior_ballSource (x : ClosedCell 3) :
   rw [loopBallChart_source,Metric.mem_ball,dist_zero_right]
   linarith [x.property]
 
-private theorem pieceInterior_handleSource (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1) :
+theorem pieceInterior_handleSource (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1) :
     (y.1.val,y.2.val) ∈ loopHandleChart.source := by
   rw [loopHandleChart_source]
   change ‖y.1.val‖ < 13/10 ∧ -1/4 < y.2.val ∧ y.2.val < 5/4

@@ -11,12 +11,6 @@ open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow
 
-private theorem compact_tower_mono_time (c K t T : ℝ) (A : ℕ → ℝ)
-    (hc : 0 ≤ c) (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) (N : ℕ) :
-    DifferentialGeometry.Analysis.endpointTowerBound c K t A N ≤
-      DifferentialGeometry.Analysis.endpointTowerBound c K T A N := by
-  exact DifferentialGeometry.Analysis.endpointTowerBound_mono_time c K t T A hc hK ht htT N
-
 private theorem complete_tower_mono_time (c K t T : ℝ) (A : ℕ → ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) (N : ℕ) :
     DifferentialGeometry.Analysis.endpointTowerBoundWithGradient c K t A N ≤
@@ -34,7 +28,7 @@ theorem compactCurvatureEndpointBound_mono_time (n N : ℕ) (t T K : ℝ) (A : �
     (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) :
     compactCurvatureEndpointBound n N t K A ≤ compactCurvatureEndpointBound n N T K A := by
   apply Real.sqrt_le_sqrt
-  exact compact_tower_mono_time _ K t T A
+  exact Analysis.endpointTowerBound_mono_time _ K t T A
     (Finset.sum_nonneg fun k _ => rmTowerCost_nonneg n k) hK ht htT N
 
 theorem completeCurvatureEndpointBound_mono_time (n N : ℕ) (t T K : ℝ) (A : ℕ → ℝ)

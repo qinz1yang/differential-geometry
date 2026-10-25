@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 
 set_option autoImplicit false
 
@@ -9,23 +10,7 @@ open Set
 
 namespace DifferentialGeometry.Analysis
 
-private theorem surjective_of_inner_pos {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin 2))
-    (h : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W, 0 < inner ℝ (A W) ξ) :
-    Function.Surjective A := by
-  rw [← LinearMap.range_eq_top]
-  by_contra hne
-  have hK : (LinearMap.range A)ᗮ ≠ ⊥ := by
-    rwa [Ne, Submodule.orthogonal_eq_bot_iff]
-  obtain ⟨ξ, hξK, hξ0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
-  have hζ : ‖‖ξ‖⁻¹ • ξ‖ = 1 := norm_smul_inv_norm hξ0
-  obtain ⟨W, hW⟩ := h (‖ξ‖⁻¹ • ξ) hζ
-  have hζK : ‖ξ‖⁻¹ • ξ ∈ (LinearMap.range A)ᗮ := Submodule.smul_mem _ _ hξK
-  have h0 : inner ℝ (A W) (‖ξ‖⁻¹ • ξ) = 0 :=
-    Submodule.inner_right_of_mem_orthogonal (LinearMap.mem_range_self A W) hζK
-  linarith
-
-private theorem inner_toLp_two (x y : ℝ) (ξ : EuclideanSpace ℝ (Fin 2)) :
+theorem inner_toLp_two (x y : ℝ) (ξ : EuclideanSpace ℝ (Fin 2)) :
     inner ℝ (WithLp.toLp 2 ![x, y] : EuclideanSpace ℝ (Fin 2)) ξ = x * ξ 0 + y * ξ 1 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
     RCLike.inner_apply, conj_trivial]
@@ -47,7 +32,7 @@ theorem surjective_prod_of_conorm_perturbation
         ext i
         fin_cases i <;> simp }
   have hA : Function.Surjective A := by
-    refine surjective_of_inner_pos A fun ξ hξ => ?_
+    refine Geometry.Collapse.surjective_of_conorm_pos A fun ξ hξ => ?_
     obtain ⟨W, hW, h9⟩ := hco ξ hξ
     refine ⟨W, ?_⟩
     change 0 < inner ℝ (WithLp.toLp 2 ![dgq W, dT W] : EuclideanSpace ℝ (Fin 2)) ξ

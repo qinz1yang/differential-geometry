@@ -145,7 +145,7 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
     intro y hy
     have hh := K.rm_bound y (hVK hy)
     rw [hscalar, mul_one] at hh
-    exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
+    exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
   have hsecimage := cmp.secLower_image V hVsrc hVK
     (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 0) (by linarith only [heta4]) le_rfl hc.le hC2.le hsecmodel hrmmodel
   have hsecsource : SecLower ((S (phi i)).base.metric (t (phi i)))

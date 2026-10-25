@@ -171,14 +171,6 @@ theorem cutMap_rightCollar (G : TorusPresentation W) (k : Fin G.pairing.count)
     halfPoint_eq_self p.2 _ rfl]
   rfl
 
-private theorem neg_mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
-    (t, -a) ∈ signedCollarSource :=
-  ⟨neg_lt_neg h1, lt_of_le_of_lt (neg_nonpos.mpr h0) one_pos⟩
-
-private theorem mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
-    (t, a) ∈ signedCollarSource :=
-  ⟨lt_of_lt_of_le (neg_lt_zero.mpr one_pos) h0, h1⟩
-
 def sideIndex (G : TorusPresentation W) : G.Side → Fin G.pairing.count ⊕ Fin G.externalCount
   | .inl k => .inl k
   | .inr (.inl k) => .inl k
@@ -204,13 +196,13 @@ theorem cutMap_mem_sideRegion (G : TorusPresentation W) :
       exists_eq_of_mem_target_of_source_eq _ (G.pairing.left_source k) hx
     change G.cutMap (G.pairing.leftCollar k p) ∈ (G.seam k).target
     rw [G.cutMap_leftCollar k hp]
-    exact (G.seam k).map_source' (G.seam_source k ▸ neg_mem_signedCollarSource _ p.2.2 hp)
+    exact (G.seam k).map_source' (G.seam_source k ▸ RawGraphPresentation.neg_mem_signedCollarSource _ p.2.2 hp)
   | .inr (.inl k), x, hx => by
     obtain ⟨p, hp, rfl⟩ :=
       exists_eq_of_mem_target_of_source_eq _ (G.pairing.right_source k) hx
     change G.cutMap (G.pairing.rightCollar k p) ∈ (G.seam k).target
     rw [G.cutMap_rightCollar k hp]
-    exact (G.seam k).map_source' (G.seam_source k ▸ mem_signedCollarSource _ p.2.2 hp)
+    exact (G.seam k).map_source' (G.seam_source k ▸ RawGraphPresentation.mem_signedCollarSource _ p.2.2 hp)
   | .inr (.inr k), x, hx => by
     obtain ⟨p, hp, rfl⟩ :=
       exists_eq_of_mem_target_of_source_eq _ (G.cutExternal.source_eq k) hx
@@ -229,8 +221,8 @@ theorem disjoint_leftCollar_rightCollar (G : TorusPresentation W) (k : Fin G.pai
   have he : G.seam k (t, -(a.val 0)) = G.seam k ((G.pairing.matching k).symm t', a'.val 0) := by
     rw [← G.cutMap_leftCollar k hp, ← G.cutMap_rightCollar k hq, hpq]
   have h2 := congrArg Prod.snd ((G.seam k).toPartialEquiv.injOn
-    (G.seam_source k ▸ neg_mem_signedCollarSource t a.2 hp)
-    (G.seam_source k ▸ mem_signedCollarSource _ a'.2 hq) he)
+    (G.seam_source k ▸ RawGraphPresentation.neg_mem_signedCollarSource t a.2 hp)
+    (G.seam_source k ▸ RawGraphPresentation.mem_signedCollarSource _ a'.2 hq) he)
   have h0 : a.val 0 = 0 := by
     have := a.2
     have := a'.2

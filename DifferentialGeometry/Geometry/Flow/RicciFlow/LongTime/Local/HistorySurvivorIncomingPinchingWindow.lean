@@ -88,35 +88,6 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingS
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-private theorem pinching_localPullMetric_window_P6WA
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric ThreeModel N) (f : M → N)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (Phi : ℝ → ℝ)
-    (hpinch : ∀ x : N, curvatureOperatorLowerBoundAt g x
-      (metricAlgebraicCurvatureTensorAt g x) (Phi (metricScalarAt g x))) :
-    ∀ x : M, curvatureOperatorLowerBoundAt (localPullMetric g f hf) x
-      (metricAlgebraicCurvatureTensorAt (localPullMetric g f hf) x)
-      (Phi (metricScalarAt (localPullMetric g f hf) x)) := by
-  intro x
-  rw [metricScalarAt_localPull, curvatureOperatorLowerBoundAt_localPullMetric_iff]
-  exact hpinch (f x)
-
-private theorem pinching_restrictOpen_window_P6WA
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M)
-    (Phi : ℝ → ℝ)
-    (hpinch : ∀ x : M, curvatureOperatorLowerBoundAt g x
-      (metricAlgebraicCurvatureTensorAt g x) (Phi (metricScalarAt g x))) :
-    ∀ x : U, curvatureOperatorLowerBoundAt (g.restrictOpen U) x
-      (metricAlgebraicCurvatureTensorAt (g.restrictOpen U) x)
-      (Phi (metricScalarAt (g.restrictOpen U) x)) := by
-  rw [← DifferentialGeometry.localPullMetric_subtype_val]
-  exact pinching_localPullMetric_window_P6WA g Subtype.val _ Phi hpinch
-
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s c : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
@@ -146,9 +117,9 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window
         (Phi (metricScalarAt (gflow t) x)) := by
   by_cases hlasttime : H.time last ≤ t
   · rw [hlast t ⟨hlasttime, ht.2⟩]
-    apply pinching_restrictOpen_window_P6WA
+    apply pinching_restrictOpen
     unfold backwardSurvivorIncomingMetric
-    apply pinching_localPullMetric_window_P6WA
+    apply pinching_localPullMetric
     exact L.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
       hPhi hcs hpinchFinal ⟨hlasttime, ht.2⟩ ht.1
   · have hti : t < H.time last := lt_of_not_ge hlasttime
@@ -166,10 +137,10 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window
       ⟨H.activeStage_time_le tH,
         H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)⟩
     rw [hslabs j hf hl t (Ico_subset_Icc_self htj)]
-    apply pinching_restrictOpen_window_P6WA
-    apply pinching_restrictOpen_window_P6WA
+    apply pinching_restrictOpen
+    apply pinching_restrictOpen
     unfold backwardSurvivorSlabMetric
-    apply pinching_localPullMetric_window_P6WA
+    apply pinching_localPullMetric
     let Lj := (H.event j).terminal
     exact Lj.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
       hPhi (ht.1.trans_lt htj.2) (hpinch j hf hl) (Ico_subset_Icc_self htj) ht.1

@@ -11,7 +11,7 @@ namespace DifferentialGeometry
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "P" => {ξ : S2 // ξ ≠ sphereNorthPole}
 
-private theorem nonpole_iff (Q : S2 ≃ₜ S2) (hQ : Q sphereNorthPole = sphereNorthPole)
+theorem nonpole_iff (Q : S2 ≃ₜ S2) (hQ : Q sphereNorthPole = sphereNorthPole)
     (ξ : S2) : ξ ≠ sphereNorthPole ↔ Q ξ ≠ sphereNorthPole := by
   constructor
   · intro hξ h

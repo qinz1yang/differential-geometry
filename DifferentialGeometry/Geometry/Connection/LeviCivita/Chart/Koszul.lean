@@ -35,7 +35,7 @@ private theorem chart_gram_basis (g : SmoothRiemannianMetric I M) (p x : M)
   (chartGramBilin_eq_innerJinv g p x _ _).trans
     (chartGramMatrix_eq_innerJinv g p x i j).symm
 
-private theorem chart_gram_differentiable (g : SmoothRiemannianMetric I M) (p : M)
+theorem chart_gram_differentiable (g : SmoothRiemannianMetric I M) (p : M)
     {y : E} (hy : y ∈ interior (extChartAt I p).target) :
     DifferentiableAt ℝ (fun u => chartGramBilin g p ((extChartAt I p).symm u)) y := by
   classical
@@ -70,9 +70,9 @@ theorem chartChristoffel_lowered_eq (g : SmoothRiemannianMetric I M) (p : M)
         (1 / 2 : ℝ) * (partialDeriv i (chartGramOnE g p j k) y +
           partialDeriv j (chartGramOnE g p i k) y -
           partialDeriv k (chartGramOnE g p i j) y) := by
-  have hi := partialDeriv_chartGramOnE_eq_chartChristoffel_sum g p j k i hy
-  have hj := partialDeriv_chartGramOnE_eq_chartChristoffel_sum g p i k j hy
-  have hk := partialDeriv_chartGramOnE_eq_chartChristoffel_sum g p i j k hy
+  have hi := Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split g p j k i hy
+  have hj := Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split g p i k j hy
+  have hk := Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split g p i j k hy
   simp_rw [chartChristoffel_symm g p j i] at hj
   simp_rw [chartChristoffel_symm g p k i, chartChristoffel_symm g p k j] at hk
   linarith

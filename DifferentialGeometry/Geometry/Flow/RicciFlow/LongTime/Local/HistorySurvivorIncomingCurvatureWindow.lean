@@ -16,14 +16,6 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem scalar_le_four_mul_of_reciprocal_bound_window_P6WA
-    {q Q R Rlast Δ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    (hscalar : Rlast ≤ 2 * Q)
-    (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ C * Δ)
-    (htime : 4 * C * Δ * Q ≤ 1) : R ≤ 4 * Q :=
-  DifferentialGeometry.Analysis.Calculus.le_four_mul_of_inv_max_sub_le
-    hq hqQ hscalar hrec htime
-
 private theorem incoming_riemannNorm_le_of_scalar_le_window_P6WA
     {P : OrientedThreeStage} {a s c : ℝ} (G : P.IncomingSlab a s)
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
@@ -77,7 +69,7 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le_window
     (fun v hv htv => hfinal v hv (hct.trans htv))
   exact incoming_riemannNorm_le_of_scalar_le_window_P6WA (H.event j).incoming hPhi (hpinch j hf hl)
     (hq.trans_le hqQ) ht hct _
-    (scalar_le_four_mul_of_reciprocal_bound_window_P6WA hq hqQ hscalar hrec htime)
+    (Analysis.Calculus.le_four_mul_of_inv_max_sub_le hq hqQ hscalar hrec htime)
 
 end BackwardPointTrace
 
@@ -99,7 +91,7 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_window_P6
       (fun v hv => hfinal v ⟨hu.1.trans_lt hv.1, hv.2⟩ (hcu.trans hv.1.le))
       (show u ∈ Ico u s from ⟨le_rfl, hu.2⟩)
     exact incoming_riemannNorm_le_of_scalar_le_window_P6WA G hPhi hpinch hQ hu hcu x.val
-      (scalar_le_four_mul_of_reciprocal_bound_window_P6WA hq hqQ hscalar hrec htimeu)
+      (Analysis.Calculus.le_four_mul_of_inv_max_sub_le hq hqQ hscalar hrec htimeu)
   rcases lt_or_eq_of_le ht.2 with hts | hts
   · rw [L.extendedMetric_before hts, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hts⟩ hct htime

@@ -69,7 +69,7 @@ theorem exists_finset_closedBall_relativeHomologyMap_eq {A : Set (EU.{u} n)} (hA
       ∃ (hsub : A ⊆ ⋃ a ∈ F, closedBall a r)
         (β : relativeHomology R (TopCat.of (EU n)) (⋃ a ∈ F, closedBall a r)ᶜ (j + 1)),
         relativeHomologyMap R (𝟙 (TopCat.of (EU n)))
-          (mapsTo_id_of_subset (Set.compl_subset_compl.2 hsub)) (j + 1) β = α := by
+          (id_mapsTo (Set.compl_subset_compl.2 hsub)) (j + 1) β = α := by
   obtain ⟨Kz, hKz, hKzA, hrange⟩ :=
     exists_isCompact_subset_forall_mem_range R (TopCat.of (EU n)) Aᶜ j
       (δ R (TopCat.of (EU n)) Aᶜ j α)
@@ -102,7 +102,7 @@ theorem exists_finset_closedBall_relativeHomologyMap_eq {A : Set (EU.{u} n)} (hA
   apply (ModuleCat.mono_iff_injective _).1 hmono
   rw [← ModuleCat.comp_apply, ← δ_natural R (𝟙 (TopCat.of (EU n))) _ j, ModuleCat.comp_apply,
     hβ]
-  have hrestr : restr (𝟙 (TopCat.of (EU n))) (mapsTo_id_of_subset hKA) = inclOfLE hKA := by
+  have hrestr : restr (𝟙 (TopCat.of (EU n))) (id_mapsTo hKA) = inclOfLE hKA := by
     ext x
     rfl
   rw [hrestr, hγ]
@@ -122,7 +122,7 @@ theorem localGood.of_isCompact_EU (hn : 1 ≤ n) {A : Set (EU.{u} n)} (hA : IsCo
       have hD : closedBall a r ⊆ ⋃ a ∈ F, closedBall a r :=
         Set.subset_iUnion₂ (s := fun a (_ : a ∈ F) => closedBall a r) a ha
       have hβD : relativeHomologyMap R (𝟙 (TopCat.of (EU (j + 1))))
-          (mapsTo_id_of_subset (Set.compl_subset_compl.2 hD)) (j + 1) β = 0 := by
+          (id_mapsTo (Set.compl_subset_compl.2 hD)) (j + 1) β = 0 := by
         have hiso := isIso_ptRes_of_convex R hn (convex_closedBall a r) (isCompact_closedBall a r)
           (mem_closedBall_self hr.le) (j + 1)
         apply (ModuleCat.mono_iff_injective (relativeHomologyMap R (𝟙 (TopCat.of (EU (j + 1))))
@@ -130,10 +130,10 @@ theorem localGood.of_isCompact_EU (hn : 1 ≤ n) {A : Set (EU.{u} n)} (hA : IsCo
         have ha' : a ∈ closedBall a r := mem_closedBall_self hr.le
         rw [map_zero, relativeHomologyMap_id_apply_relativeHomologyMap_id_apply _ _ (compl_mapsTo (hD ha')),
           ← relativeHomologyMap_id_apply_relativeHomologyMap_id_apply
-            (mapsTo_id_of_subset (Set.compl_subset_compl.2 hsub)) (compl_mapsTo (hF a ha))
+            (id_mapsTo (Set.compl_subset_compl.2 hsub)) (compl_mapsTo (hF a ha))
             (compl_mapsTo (hD ha'))]
         exact hα a (hF a ha)
-      rw [← relativeHomologyMap_id_apply_relativeHomologyMap_id_apply (mapsTo_id_of_subset (Set.compl_subset_compl.2 hD))
+      rw [← relativeHomologyMap_id_apply_relativeHomologyMap_id_apply (id_mapsTo (Set.compl_subset_compl.2 hD))
         (compl_mapsTo hxa) (compl_mapsTo hx), hβD, map_zero]
     rw [hβ, map_zero]
 

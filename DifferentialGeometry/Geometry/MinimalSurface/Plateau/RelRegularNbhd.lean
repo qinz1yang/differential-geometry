@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
 import DifferentialGeometry.Topology.PiecewiseLinear.ImageSubcomplex
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
 
 set_option autoImplicit false
 noncomputable section
@@ -129,10 +130,6 @@ section PL
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem isCompact_space_of_finite (K : _root_.Geometry.SimplicialComplex ℝ F)
-    (hK : K.faces.Finite) : IsCompact K.space :=
-  hK.isCompact_biUnion fun s _ => s.finite_toSet.isCompact_convexHull (𝕜 := ℝ)
-
 def preparedImageComplex (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ : ℂ → F)
     (A : _root_.Geometry.SimplicialComplex ℝ F) : _root_.Geometry.SimplicialComplex ℝ F where
   faces := {t | t ∈ A.faces ∧ ∃ s ∈ T.faces, (t : Set F) ⊆ φ '' (s : Set ℂ)}
@@ -236,7 +233,7 @@ theorem relative_regular_nbhd_spine [T2Space M] {f : C(closedDisk, M)} {F : ℂ 
   obtain ⟨Ab, P, Hm, hfin, hman, hsub, hLsub, hnhds, hPc, hPm, hPfix, hHc, hH0, hH1, hHfix,
     hHm⟩ := exists_derivedNbhd_collapse A L hprep.A_finite hprep.A_manifold hLA
   obtain ⟨g, hgc, hgm, hgh, hhg⟩ := exists_continuousOn_leftInverse
-    (isCompact_space_of_finite A hprep.A_finite) hprep.h_cont hprep.h_inj
+    (DifferentialGeometry.Topology.Engulfing.isCompact_space_of_finite_faces A hprep.A_finite) hprep.h_cont hprep.h_inj
   have hrange : Set.range f = h '' L.space := hprep.range_eq
   have hNbA : h '' Ab.space ⊆ h '' A.space := image_mono hsub
   have hgNb : MapsTo g (h '' Ab.space) Ab.space := by
@@ -255,7 +252,7 @@ theorem relative_regular_nbhd_spine [T2Space M] {f : C(closedDisk, M)} {F : ℂ 
     exact image_mono hLsub
   refine ⟨h '' Ab.space, fun y => h (P (g y)), ?_, hNbA⟩
   refine IsRelRegularNbhd.of_collapse
-    ((isCompact_space_of_finite Ab hfin).image_of_continuousOn (hprep.h_cont.mono hsub))
+    ((DifferentialGeometry.Topology.Engulfing.isCompact_space_of_finite_faces Ab hfin).image_of_continuousOn (hprep.h_cont.mono hsub))
     ⟨N, Ab, h, hfin, hman, hprep.h_cont.mono hsub, hprep.h_inj.mono hsub, rfl⟩ ?_ ?_ hLN ?_ ?_ ?_
     (fun p => h (Hm (p.1, g p.2))) ?_ ?_ ?_ ?_ ?_
   · intro θ

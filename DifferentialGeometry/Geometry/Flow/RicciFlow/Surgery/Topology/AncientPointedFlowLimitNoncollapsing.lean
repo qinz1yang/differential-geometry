@@ -92,15 +92,15 @@ theorem MetricComparisonOn.volume_ball_ge_of_image_parabolic_volume_bound
       have hy' := hsmall hy
       have he := (C.equivalence t httimes y hy' v).1
       rw [C.pullback_eq t y hy' (fun _ => v)] at he
-      exact le_sq_mul_of_one_sub_mul_le (inner_self_nonneg (G t) y v) heps10 he
-    have hcap := ball_subset_image_of_metric_lower_crossModel (G t) (g t) E p
+      exact le_sq_mul_of_one_sub_mul_le (HasCurvDerivBound.inner_self_nonneg (G t) y v) heps10 he
+    have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (G t) (g t) E p
       (R := r / 4) (L := 10 / 9) (by positivity) (by norm_num) (hcpt _) (hsmall.trans hsrc)
       hlower
     have hrad : r / 4 / (10 / 9) = 9 * r / 40 := by ring
     rwa [hrad] at hcap
   have hball5 : riemannianBallOf (g t) (E p) (r / 5) ⊆
       riemannianBallOf (g t) (E p) (9 * r / 40) :=
-    riemannianBallOf_mono _ _ (by linarith)
+    DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith)
   have hcpt5 : IsCompact (riemannianClosedBallOf (g t) (E p) (r / 5)) := by
     refine IsCompact.of_isClosed_subset ((hcpt (r / 4)).image_of_continuousOn
       (E.contMDiffOn_toFun.continuousOn.mono (hsmall.trans hsrc)))
@@ -427,7 +427,7 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit
     change z ∈ (V l : Set P.M)
     have hz' : z ∈ (V k : Set P.M) := hz
     rw [hV] at hz' ⊢
-    refine riemannianBallOf_mono _ _ ?_ hz'
+    refine DifferentialGeometry.riemannianBallOf_mono _ _ ?_ hz'
     have : ((k + 1 : ℕ) : ℝ) ≤ ((l + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.add_le_add_right hkl 1
     linarith
   have hcover : ∀ x : P.M, ∃ k, x ∈ V k := by

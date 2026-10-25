@@ -162,31 +162,13 @@ theorem noPositiveDistanceCurvatureEscapeShell_of_boundedAtDistanceShell
   noPositiveDistanceCurvatureEscapeShell_iff_noSubsequenceCurvatureEscapeShell.mpr
     (noSubsequenceCurvatureEscapeShell_of_boundedAtDistanceShell h)
 
-private theorem scalar_at_zero_le_of_pointedFlowRmNormSqBounded
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (i : ℕ) {C : ℝ} (hC : PointedFlowRmNormSqBounded (X.term i) C) (y : (X.term i).M) :
-    (X.term i).S.scalar 0 y ≤
-      (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C 0) := by
-  have h0 : (0 : ℝ) ∈ (X.interval i).carrier := by
-    rw [X.carrier_eq i]
-    exact ⟨by linarith [X.depth_pos i], le_rfl⟩
-  have hrm : Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-      (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y) ≤ max C 0 :=
-    le_trans (hC 0 h0 y) (le_max_left _ _)
-  have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := I3)
-    ((X.term i).S.base.metric 0) y
-  have hdim : Module.finrank ℝ (TangentSpace I3 y) = Module.finrank ℝ ThreeSpace := rfl
-  rw [hdim] at hscal
-  exact le_trans (le_abs_self _) (le_trans hscal
-    (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
-
 theorem boundedAtDistance_of_uniformRmNormSqBound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (h : UniformRmNormSqBound X) : BoundedAtDistance X := by
   obtain ⟨K, hK⟩ := h
   refine fun rho _hrho =>
     ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max K 0), fun i y _hy =>
-      scalar_at_zero_le_of_pointedFlowRmNormSqBounded X i (hK i) y⟩
+      scalar_le_of_rmNormSqBounded X i (hK i) y⟩
 
 theorem not_nonempty_finiteControlledRadius_of_uniformRmNormSqBound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)

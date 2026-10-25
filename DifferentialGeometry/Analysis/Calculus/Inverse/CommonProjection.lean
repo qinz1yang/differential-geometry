@@ -38,7 +38,7 @@ theorem comp_eq_comp_of_rightInverse_of_range_le
   change L₁ (R₁ v) = L₂ (R₂ v)
   rw [heq, hw]
 
-private theorem invertible_comp_of_range_le
+theorem invertible_comp_of_range_le
     (P : E →L[ℝ] V) (L₁ L₂ : V →L[ℝ] E)
     (h₁ : (P.comp L₁).IsInvertible) (h₂ : Function.Injective L₂)
     (hrange : LinearMap.range L₂.toLinearMap ≤ LinearMap.range L₁.toLinearMap) :

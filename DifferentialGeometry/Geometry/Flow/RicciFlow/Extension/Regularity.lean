@@ -185,40 +185,6 @@ private lemma partialDeriv_jointContDiffOn {G : ℝ × E → ℝ} {U : Set (ℝ 
   rw [hslice.fderiv]
   simp [ContinuousLinearMap.inr_apply]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma spatialJet_set
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {G : ℝ → E → F} {J : Set ℝ} {V : Set E}
-    (hJ : UniqueDiffOn ℝ J) (hV : IsOpen V)
-    (hG : ContDiffOn ℝ ∞ (Function.uncurry G) (J ×ˢ V)) (k : ℕ) (hk : k ≤ 2) :
-    ContDiffOn ℝ ∞
-      (Function.uncurry (fun t y => iteratedFDeriv ℝ k (G t) y)) (J ×ˢ V) := by
-  interval_cases k
-  · refine ((continuousMultilinearCurryFin0 ℝ E F).symm.contDiff.comp_contDiffOn hG).congr ?_
-    rintro ⟨t, y⟩ _
-    rfl
-  · have hfd := DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn hJ hV hG
-    refine ((continuousMultilinearCurryFin1 ℝ E F).symm.contDiff.comp_contDiffOn hfd).congr ?_
-    rintro ⟨t, y⟩ _
-    ext v
-    simp only [Function.comp_apply, Function.uncurry_apply_pair,
-      continuousMultilinearCurryFin1_symm_apply, iteratedFDeriv_one_apply]
-  · have hfd := DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn hJ hV hG
-    have hfd2 := DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
-      (G := fun t y => fderiv ℝ (G t) y) hJ hV hfd
-    have hcurried :=
-      (continuousMultilinearCurryFin1 ℝ E (E →L[ℝ] F)).symm.contDiff.comp_contDiffOn hfd2
-    let :
-        NormedAddCommGroup
-          (ContinuousMultilinearMap ℝ (fun _ : Fin 1 => E) (E →L[ℝ] F)) :=
-      ContinuousMultilinearMap.normedAddCommGroup
-    refine ((continuousMultilinearCurryRightEquiv' ℝ 1 E F).symm.contDiff.comp_contDiffOn
-      hcurried).congr ?_
-    rintro ⟨t, y⟩ _
-    ext v
-    simp only [Function.comp_apply, Function.uncurry_apply_pair, iteratedFDeriv_two_apply]
-    rfl
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_set {G : ℝ × E → ℝ} {J : Set ℝ} {V : Set E}
     (hJ : UniqueDiffOn ℝ J) (hV : IsOpen V)
@@ -541,7 +507,7 @@ theorem chartGram_jet_set
           (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g q.1) α i j)
           (extChartAt I α q.2)) Sp := by
   have hF := chartGramOnE_set (I := I) g J α hsmooth i j
-  have hcore := (spatialJet_set
+  have hcore := (MetricFamilySmoothOn.spatialJet_contDiffOn
     (G := fun t y => DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g t) α i j y)
     hJ isOpen_interior hF k hk).continuousOn
   have hΨcont : ContinuousOn (fun q : ℝ × M => (q.1, extChartAt I α q.2)) Sp :=
@@ -858,7 +824,7 @@ theorem rm04Cont_of_joint [I.Boundaryless]
             DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 (idx 3) l)
       (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
     refine continuousOn_finsetSum _ (fun l _ => ?_)
-    refine (chartRiemann_jointContinuousOn (I := I) g x₀
+    refine (JointRicciContinuity.jointRiemann_continuousOn (I := I) g x₀
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) (fun q hq => hq.2)
         (fun a' b' => chartGram_jet_set
           (I := I) g J hJ x₀ hsmooth subset_rfl 0 (by omega) a' b')

@@ -34,7 +34,7 @@ private lemma gronwallBound_le_exp_mul_add
             gcongr
       _ = Real.exp (a * t) * (A + b * t) := by ring
 
-private lemma Icc_mem_nhdsWithin_Ici {T x : ℝ} (hx : x ∈ Ico 0 T) :
+lemma Icc_mem_nhdsWithin_Ici {T x : ℝ} (hx : x ∈ Ico 0 T) :
     Icc 0 T ∈ 𝓝[Ici x] x := by
   rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
   refine ⟨Iio ((x + T) / 2), Iio_mem_nhds (by linarith [hx.2]), ?_⟩

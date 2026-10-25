@@ -24,7 +24,7 @@ theorem locallyLipschitzOn_perelmanDensity
   have hcomp : LocallyLipschitzOn s (fun x => perelmanDensityPrefactor n (t x)) :=
     hpref.comp ht (fun x hx => hpos x hx)
   simpa only [perelmanDensity] using
-    DifferentialGeometry.Analysis.LocallyLipschitzOn.mul_exp_neg hcomp hf
+    DifferentialGeometry.Analysis.locallyLipschitzOn_mul_exp_neg hcomp hf
 
 theorem locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

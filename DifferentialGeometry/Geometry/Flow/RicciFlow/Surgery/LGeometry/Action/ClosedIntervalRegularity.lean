@@ -13,61 +13,9 @@ section
 open Set Filter
 open scoped Topology
 
-private theorem exists_finite_action_vector_limit
-    {ι : Type*} [Fintype ι] (f : ℕ → ι → ℝ) (lower upper : ι → ℝ) (ell : ℝ)
-    (hbound : ∀ n i, lower i ≤ f n i ∧ f n i ≤ upper i)
-    (hsum : Tendsto (fun n => ∑ i, f n i) atTop (𝓝 ell)) :
-    ∃ (phi : ℕ → ℕ) (values : ι → ℝ), StrictMono phi ∧
-      (∀ i, Tendsto (fun n => f (phi n) i) atTop (𝓝 (values i))) ∧
-      ∑ i, values i = ell := by
-  obtain ⟨phi, hphi, values, hvalues, hvaluesSum⟩ :=
-    DifferentialGeometry.Analysis.exists_strictMono_subsequence_tendsto_of_bounded_sum
-      f lower upper ell (fun n i => ⟨(hbound n i).1, (hbound n i).2⟩) hsum
-  exact ⟨phi, values, hphi, hvalues, hvaluesSum⟩
-
-private theorem exists_finset_subsequence_limits
-    {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
-    (s : Finset ι) (f : (i : ι) → ℕ → X i) (R : (i : ι) → X i → Prop)
-    (h : ∀ i ∈ s, ∀ phi : ℕ → ℕ, StrictMono phi →
-      ∃ (psi : ℕ → ℕ) (x : X i), StrictMono psi ∧ R i x ∧
-        Tendsto (f i ∘ phi ∘ psi) atTop (𝓝 x)) :
-    ∃ phi : ℕ → ℕ, StrictMono phi ∧ ∀ i ∈ s,
-      ∃ x : X i, R i x ∧ Tendsto (f i ∘ phi) atTop (𝓝 x) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨id, strictMono_id, by simp⟩
-  | @insert i s _ ih =>
-    obtain ⟨phi, hphi, hlim⟩ := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
-    obtain ⟨psi, x, hpsi, hx, hconv⟩ := h i (Finset.mem_insert_self _ _) phi hphi
-    refine ⟨phi ∘ psi, hphi.comp hpsi, ?_⟩
-    intro j hj
-    rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact ⟨x, hx, hconv⟩
-    · obtain ⟨y, hy, hconvj⟩ := hlim j hj
-      exact ⟨y, hy, hconvj.comp hpsi.tendsto_atTop⟩
-
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
-
-private theorem exists_old_of_tendsto
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
-    {ι : Type*} {l : Filter ι} [NeBot l]
-    {alpha : ι → P.Carrier} {beta : ι → Q.Carrier} {p : P.Carrier} {q : Q.Carrier}
-    (halpha : Tendsto alpha l (𝓝 p)) (hbeta : Tendsto beta l (𝓝 q))
-    (hnode : ∀ᶠ n in l, ∃ z : E.old, z.val.val = alpha n ∧ E.oldOutput z = beta n) :
-    ∃ z : E.old, z.val.val = p ∧ E.oldOutput z = q := by
-  let : CompactSpace E.old := isCompact_iff_compactSpace.mp E.old_compact
-  let f : E.old → P.Carrier × Q.Carrier := fun z => (z.val.val, E.oldOutput z)
-  have hf : Continuous f :=
-    (continuous_subtype_val.comp continuous_subtype_val).prodMk E.oldOutput.continuous
-  have hmem : (p, q) ∈ range f := (isCompact_range hf).isClosed.mem_of_tendsto
-    (halpha.prodMk_nhds hbeta) (by
-      filter_upwards [hnode] with n hn
-      obtain ⟨z, hz1, hz2⟩ := hn
-      exact ⟨z, Prod.ext hz1 hz2⟩)
-  obtain ⟨z, hz⟩ := hmem
-  exact ⟨z, congrArg Prod.fst hz, congrArg Prod.snd hz⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
@@ -85,197 +33,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe uOldLimit
 variable (H : ObservedHistory.{uOldLimit})
 
-private theorem exists_subsequence_old_stage_action_le_of_tendsto_action
-    {first last : Fin (H.eventCount + 1)} {T u v : ℝ}
-    (j : H.StageInterval first last) (hj : j.val < last)
-    (hu : 0 ≤ u) (huv : u ≤ v)
-    (hupper : T - u ^ 2 ∈ H.stageDomain last)
-    (hpast : T - v ^ 2 ∈ H.stageDomain first)
-    (A B ell : ℝ) (hB : 0 ≤ B)
-    (alpha : ℕ → (k : H.StageInterval first last) → ℝ → (H.stage k.val).Carrier)
-    (halpha : ∀ n k, ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 (alpha n k)
-      (Icc (H.regularizedStageStart T u k.val) (H.regularizedStageEnd T v k.val)))
-    (hnodes : ∀ n (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
-      ∃ z : (H.event i).old,
-        z.val.val = alpha n ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩
-          (Real.sqrt (T - H.time i.succ)) ∧
-        (H.event i).oldOutput z = alpha n ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩
-          (Real.sqrt (T - H.time i.succ)))
-    (hint : ∀ n, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (alpha n j)) volume
-      (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))
-    (hscalar : ∀ n, ∀ r ∈ Ioo (H.regularizedStageStart T u j.val)
-      (H.regularizedStageEnd T v j.val),
-      -B ≤ metricScalarAt (H.stageMetric j.val (T - r ^ 2)) (alpha n j r))
-    (hact : ∀ n, H.stageRegularizedAction j.val T (alpha n j)
-      (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ≤ A)
-    (haction : Tendsto (fun n => H.stageRegularizedAction j.val T (alpha n j)
-      (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) atTop (𝓝 ell)) :
-    ∃ (phi : ℕ → ℕ) (gamma : ℝ → (H.stage j.val).Carrier) (hgamma : Continuous gamma),
-      StrictMono phi ∧
-      Tendsto (fun n => (⟨fun r => alpha (phi n) j r.val,
-        (halpha (phi n) j).continuousOn.domRestrict⟩ :
-        C(Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-          (H.stage j.val).Carrier))) atTop
-        (𝓝 ⟨fun r => gamma r.val, hgamma.comp continuous_subtype_val⟩) ∧
-      Manifold.absolutelyContinuousOnInterval ThreeModel gamma
-        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ∧
-      IntervalIntegrable (H.stageRegularizedLagrangian j.val T gamma) volume
-        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ∧
-      H.stageRegularizedAction j.val T gamma
-        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ≤ ell := by
-  rcases j with ⟨k, hk⟩
-  cases k using Fin.lastCases with
-  | last => exact False.elim ((not_lt_of_ge (Fin.le_last last)) hj)
-  | cast i =>
-    have hl : i.succ ≤ last := by
-      change i.val + 1 ≤ last.val
-      exact hj
-    have hupperIcc : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) :=
-      ⟨H.time_le_of_mem_stageDomain hupper, H.le_stageEndTime_of_mem_stageDomain hupper⟩
-    have hstart := H.regularizedStageStart_castSucc_eq_event_clock hupperIcc i hl
-    have hclocks := H.regularizedStage_endpoint_clocks hupperIcc huv hu
-      (⟨i.castSucc, hk⟩ : H.StageInterval first last)
-    have hterminal : T - (H.regularizedStageStart T u i.castSucc) ^ 2 = H.time i.succ := by
-      rw [hclocks.1, H.stageEndTime_castSucc]
-      exact min_eq_right ((H.time_strictMono.monotone hl).trans hupperIcc.1)
-    have hpastlt : T - v ^ 2 < H.time i.succ := by
-      let tPast : Icc (0 : ℝ) H.horizon := ⟨T - v ^ 2, H.stageDomain_subset first hpast⟩
-      have hactive : H.activeStage tPast = first := (H.mem_stageDomain_iff tPast first).mp hpast
-      by_contra hn
-      have hle : i.succ ≤ first := by
-        simpa only [hactive] using H.le_activeStage tPast i.succ (not_lt.mp hn)
-      exact (not_le_of_gt (hk.1.trans_lt i.castSucc_lt_succ)) hle
-    have hmaxlt : max (T - v ^ 2) (H.time i.castSucc) < H.time i.succ :=
-      max_lt hpastlt (H.time_strictMono i.castSucc_lt_succ)
-    have hstart0 : 0 ≤ H.regularizedStageStart T u i.castSucc := Real.sqrt_nonneg _
-    have hend0 : 0 ≤ H.regularizedStageEnd T v i.castSucc := Real.sqrt_nonneg _
-    have hstrict : H.regularizedStageStart T u i.castSucc <
-        H.regularizedStageEnd T v i.castSucc := by
-      by_contra hn
-      have hsq := (sq_le_sq₀ hend0 hstart0).mpr (not_lt.mp hn)
-      nlinarith only [hterminal, hclocks.2, hmaxlt, hsq]
-    have hphysicalPast : H.time i.castSucc ≤ T - (H.regularizedStageEnd T v i.castSucc) ^ 2 := by
-      rw [hclocks.2]
-      exact le_max_right _ _
-    let E := H.event i
-    let : CompactSpace E.old := isCompact_iff_compactSpace.mp E.old_compact
-    let K : Set E.incoming.terminalRegularOpen := range E.oldTerminal
-    have hK : IsCompact K := isCompact_range E.oldTerminal.continuous
-    have hstartK (n : ℕ) : alpha n ⟨i.castSucc, hk⟩
-        (H.regularizedStageStart T u i.castSucc) ∈ Subtype.val '' K := by
-      obtain ⟨z, hz, _⟩ := hnodes n i hk.1 hl
-      refine ⟨E.oldTerminal z, mem_range_self z, ?_⟩
-      rw [E.oldTerminal_eq, hstart]
-      exact hz
-    have hlag (gamma : ℝ → (H.stage i.castSucc).Carrier) :
-        H.stageRegularizedLagrangian i.castSucc T gamma =
-          lRegularizedLagrangian E.incoming.flow T gamma :=
-      funext (H.stageRegularizedLagrangian_castSucc i T gamma)
-    obtain ⟨phi, gamma, hgamma, hphi, hconv, _, hAC, hInt, hbound⟩ :=
-      E.terminal.exists_subsequence_action_le_of_tendsto_action K hK hstart0 hstrict
-        hterminal hphysicalPast A B ell hB (fun n => alpha n ⟨i.castSucc, hk⟩)
-        (fun n => halpha n ⟨i.castSucc, hk⟩) hstartK
-        (fun n => by simpa only [hlag] using hint n)
-        (fun n r hr => by
-          change -B ≤ metricScalarAt ((H.event i).incoming.flow.base.metric (T - r ^ 2))
-            (alpha n ⟨i.castSucc, hk⟩ r)
-          simpa only [stageMetric, Fin.lastCases_castSucc] using hscalar n r hr)
-        (fun n => by simpa only [H.stageRegularizedAction_castSucc] using hact n)
-        (by simpa only [H.stageRegularizedAction_castSucc] using haction)
-    refine ⟨phi, gamma, hgamma, hphi, hconv, hAC, ?_, ?_⟩
-    · simpa only [hlag] using hInt
-    · simpa only [H.stageRegularizedAction_castSucc] using hbound
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uFinal
-
-private theorem exists_subsequence_stageAction_le_of_tendsto_at_observed_time
-    (H : ObservedHistory.{uFinal}) (t : Icc (0 : ℝ) H.horizon)
-    {T u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hTu : T - u ^ 2 = t.val)
-    (ha : H.time (H.activeStage t) ≤ T - v ^ 2)
-    (p : (H.stageAt t).Carrier) (A B ell : ℝ) (hB : 0 ≤ B)
-    (alpha : ℕ → ℝ → (H.stageAt t).Carrier)
-    (halpha : ∀ n, ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 (alpha n) (Icc u v))
-    (hstart : ∀ n, alpha n u = p)
-    (hscalar : ∀ n, ∀ r ∈ Ioo u v,
-      -B ≤ metricScalarAt (H.stageMetric (H.activeStage t) (T - r ^ 2)) (alpha n r))
-    (hact : ∀ n, H.stageRegularizedAction (H.activeStage t) T (alpha n) u v ≤ A)
-    (haction : Tendsto
-      (fun n => H.stageRegularizedAction (H.activeStage t) T (alpha n) u v)
-      atTop (𝓝 ell)) :
-    ∃ (phi : ℕ → ℕ) (gamma : ℝ → (H.stageAt t).Carrier) (hgamma : Continuous gamma),
-      StrictMono phi ∧
-      Tendsto (fun n => (⟨fun r => alpha (phi n) r.val,
-        (halpha (phi n)).continuousOn.domRestrict⟩ : C(Icc u v, (H.stageAt t).Carrier)))
-        atTop (𝓝 ⟨fun r => gamma r.val, hgamma.comp continuous_subtype_val⟩) ∧
-      gamma u = p ∧
-      Manifold.absolutelyContinuousOnInterval ThreeModel gamma u v ∧
-      IntervalIntegrable (H.stageRegularizedLagrangian (H.activeStage t) T gamma)
-        volume u v ∧
-      H.stageRegularizedAction (H.activeStage t) T gamma u v ≤ ell := by
-  let : TopologicalSpace.MetrizableSpace (H.stageAt t).Carrier :=
-    Manifold.metrizableSpace ThreeModel (H.stageAt t).Carrier
-  let : MetricSpace (H.stageAt t).Carrier := TopologicalSpace.metrizableSpaceMetric _
-  have ht : H.time (H.activeStage t) < t.val := by
-    have hsq : u ^ 2 < v ^ 2 := (sq_lt_sq₀ hu (hu.trans huv.le)).2 huv
-    linarith only [ha, hTu, hsq]
-  generalize hS : H.closedPrefixAt t ht = S
-  let G : (H.stageAt t).IncomingSlab (H.time (H.activeStage t)) t.val :=
-    S.restrictIncoming le_rfl S.lt le_rfl
-  let L : G.TerminalLimitMetric := S.endpointTerminalLimitMetric (H.stageAt t)
-  have hmetric (r : ℝ) : G.flow.base.metric r = H.stageMetric (H.activeStage t) r := by
-    change S.flow.base.metric r = _
-    rw [← hS]
-    exact H.closedPrefixAt_metric t ht r
-  have hlag (beta : ℝ → (H.stageAt t).Carrier) :
-      lRegularizedLagrangian G.flow T beta =
-        H.stageRegularizedLagrangian (H.activeStage t) T beta := by
-    funext r
-    simp only [lRegularizedLagrangian, stageRegularizedLagrangian,
-      SolutionOn.scalar, SolutionFamily.scalar, hmetric]
-  have hactionEq (beta : ℝ → (H.stageAt t).Carrier) :
-      lRegularizedAction G.flow T beta u v =
-        H.stageRegularizedAction (H.activeStage t) T beta u v := by
-    unfold lRegularizedAction stageRegularizedAction
-    rw [hlag]
-  let pG : G.terminalRegularOpen := ⟨p, by
-    change p ∈ G.terminalRegularRegion
-    rw [S.terminalRegularRegion_eq_univ]
-    exact mem_univ _⟩
-  have hclock (r : ℝ) (hr : r ∈ Icc u v) :
-      T - r ^ 2 ∈ Icc (H.time (H.activeStage t)) t.val := by
-    have hl := pow_le_pow_left₀ hu hr.1 2
-    have hr' := pow_le_pow_left₀ (hu.trans hr.1) hr.2 2
-    constructor <;> linarith only [ha, hTu, hl, hr']
-  have hint (n : ℕ) :
-      IntervalIntegrable (lRegularizedLagrangian G.flow T (alpha n)) volume u v := by
-    change IntervalIntegrable (lRegularizedLagrangian S.flow T (alpha n)) volume u v
-    have hMet : MetricFamilySmoothOn (I := ThreeModel)
-        (RealTimeInterval.closed (H.time (H.activeStage t)) t.val ht.le) S.flow.family.metric :=
-      S.equation.smoothMetric
-    have hSc : ScalarSTContOn S.flow := ⟨S.equation.scalarCont⟩
-    exact intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
-      (I := ThreeModel) S.flow hMet hSc
-      T u v huv.le (alpha n) (halpha n) hclock
-  obtain ⟨phi, gamma, hgamma, hphi, hconv, hpoint, hAC, hInt, hle⟩ :=
-    L.exists_subsequence_action_le_of_tendsto_action (P := H.stageAt t) (G := G) {pG} isCompact_singleton
-      hu huv hTu ha A B ell hB alpha halpha
-      (fun n => ⟨pG, mem_singleton pG, (hstart n).symm⟩) hint
-      (fun n r hr => by
-        change -B ≤ metricScalarAt (G.flow.base.metric (T - r ^ 2)) (alpha n r)
-        rw [hmetric]
-        exact hscalar n r hr)
-      (fun n => by rw [hactionEq]; exact hact n)
-      (by simpa only [hactionEq] using haction)
-  refine ⟨phi, gamma, hgamma, hphi, hconv, ?_, hAC, ?_, ?_⟩
-  · rcases hpoint with ⟨z, hz, heq⟩
-    have hz' : z = pG := mem_singleton_iff.mp hz
-    simpa only [hz'] using heq.symm
-  · rwa [hlag] at hInt
-  · rwa [hactionEq] at hle
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
@@ -342,98 +104,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uStageLimit
 variable (H : ObservedHistory.{uStageLimit})
-
-private theorem exists_subsequence_stage_action_le_of_tendsto_action
-    {first last : Fin (H.eventCount + 1)} {T u v : ℝ}
-    (hle : first ≤ last) (j : H.StageInterval first last)
-    (hu : 0 ≤ u) (huv : u ≤ v)
-    (hupper : T - u ^ 2 ∈ H.stageDomain last)
-    (hpast : T - v ^ 2 ∈ H.stageDomain first)
-    (p : (H.stage last).Carrier) (A B ell : ℝ) (hB : 0 ≤ B)
-    (alpha : ℕ → (k : H.StageInterval first last) → ℝ → (H.stage k.val).Carrier)
-    (halpha : ∀ n k, ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 (alpha n k)
-      (Icc (H.regularizedStageStart T u k.val) (H.regularizedStageEnd T v k.val)))
-    (hstart : ∀ n, alpha n ⟨last, hle, le_rfl⟩ u = p)
-    (hnodes : ∀ n (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
-      ∃ z : (H.event i).old,
-        z.val.val = alpha n ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩
-          (Real.sqrt (T - H.time i.succ)) ∧
-        (H.event i).oldOutput z = alpha n ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩
-          (Real.sqrt (T - H.time i.succ)))
-    (hint : ∀ n, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (alpha n j)) volume
-      (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))
-    (hscalar : ∀ n, ∀ r ∈ Ioo (H.regularizedStageStart T u j.val)
-      (H.regularizedStageEnd T v j.val),
-      -B ≤ metricScalarAt (H.stageMetric j.val (T - r ^ 2)) (alpha n j r))
-    (hact : ∀ n, H.stageRegularizedAction j.val T (alpha n j)
-      (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ≤ A)
-    (haction : Tendsto (fun n => H.stageRegularizedAction j.val T (alpha n j)
-      (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) atTop (𝓝 ell)) :
-    ∃ (phi : ℕ → ℕ) (gamma : ℝ → (H.stage j.val).Carrier) (hgamma : Continuous gamma),
-      StrictMono phi ∧
-      Tendsto (fun n => (⟨fun r => alpha (phi n) j r.val,
-        (halpha (phi n) j).continuousOn.domRestrict⟩ :
-        C(Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-          (H.stage j.val).Carrier))) atTop
-        (𝓝 ⟨fun r => gamma r.val, hgamma.comp continuous_subtype_val⟩) ∧
-      Manifold.absolutelyContinuousOnInterval ThreeModel gamma
-        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ∧
-      IntervalIntegrable (H.stageRegularizedLagrangian j.val T gamma) volume
-        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ∧
-      H.stageRegularizedAction j.val T gamma
-        (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ≤ ell := by
-  rcases lt_or_eq_of_le j.property.2 with hj | hj
-  · exact H.exists_subsequence_old_stage_action_le_of_tendsto_action j hj hu huv hupper hpast
-      A B ell hB alpha halpha hnodes hint hscalar hact haction
-  rcases j with ⟨k, hk⟩
-  dsimp only at hj
-  subst k
-  have hupperIcc : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) :=
-    ⟨H.time_le_of_mem_stageDomain hupper, H.le_stageEndTime_of_mem_stageDomain hupper⟩
-  have hs : H.regularizedStageStart T u last = u :=
-    H.regularizedStageStart_eq_of_mem_Icc hu hupperIcc
-  have hbounds := H.regularizedStage_bounds hu huv hupperIcc hpast
-    (⟨last, hle, le_rfl⟩ : H.StageInterval first last)
-  rcases hbounds.2.1.eq_or_lt with hcollapsed | hstrict
-  · obtain ⟨_, _, hzero, phi, gamma, hgamma, _, _, hphi, hconv, _, hAC, hInt, hbound⟩ :=
-      H.exists_zero_final_stage_limit hu hupper hcollapsed p
-        (fun n => alpha n ⟨last, hle, le_rfl⟩)
-        (fun n => halpha n ⟨last, hle, le_rfl⟩) hstart
-    have hell : ell = 0 := tendsto_nhds_unique haction (by
-      simpa only [hzero] using
-        (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0)))
-    exact ⟨phi, gamma, hgamma, hphi, hconv, hAC, hInt, hbound.le.trans_eq hell.symm⟩
-  · generalize ht : (⟨T - u ^ 2, H.stageDomain_subset last hupper⟩ :
-        Icc (0 : ℝ) H.horizon) = t
-    have hTu : T - u ^ 2 = t.val := congrArg Subtype.val ht
-    have hactive : H.activeStage t = last := (H.mem_stageDomain_iff t last).mp (by
-      rw [← hTu]
-      exact hupper)
-    subst last
-    have hclocks := H.regularizedStage_endpoint_clocks hupperIcc huv hu
-      (⟨H.activeStage t, hle, le_rfl⟩ : H.StageInterval first (H.activeStage t))
-    have hphysicalPast : H.time (H.activeStage t) ≤
-        T - (H.regularizedStageEnd T v (H.activeStage t)) ^ 2 := by
-      rw [hclocks.2]
-      exact le_max_right _ _
-    obtain ⟨phi, gamma, hgamma, hphi, hconv, _, hAC, hInt, hbound⟩ :=
-      H.exists_subsequence_stageAction_le_of_tendsto_at_observed_time t
-        hu (by simpa only [hs] using hstrict) hTu hphysicalPast p A B ell hB
-        (fun n => alpha n ⟨H.activeStage t, hle, le_rfl⟩)
-        (fun n => by simpa only [hs] using halpha n ⟨H.activeStage t, hle, le_rfl⟩) hstart
-        (fun n r hr => hscalar n r (by simpa only [hs] using hr))
-        (fun n => by simpa only [hs] using hact n)
-        (by simpa only [hs] using haction)
-    refine ⟨phi, gamma, hgamma, hphi, ?_, ?_, ?_, ?_⟩
-    · let e : C(Icc (H.regularizedStageStart T u (H.activeStage t))
-          (H.regularizedStageEnd T v (H.activeStage t)),
-          Icc u (H.regularizedStageEnd T v (H.activeStage t))) :=
-        ⟨fun r => ⟨r.val, by simpa only [hs] using r.property⟩,
-          continuous_subtype_val.subtype_mk (fun r => by simpa only [hs] using r.property)⟩
-      exact (ContinuousMap.continuous_precomp e).continuousAt.tendsto.comp hconv
-    · simpa only [hs] using hAC
-    · simpa only [hs] using hInt
-    · simpa only [hs] using hbound
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
@@ -516,7 +186,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action_of_te
       H.stageRegularizedAction_le_of_sum_le hu huv hupperIcc hpast
         (alpha n) (hint n) (hscalarC n) (hact n) j⟩
   obtain ⟨psi, values, hpsi, hvalues, hvaluesSum⟩ :=
-    exists_finite_action_vector_limit action lower upper ell hbound haction
+    Topology.exists_finite_action_vector_limit action lower upper ell hbound haction
   let F (j : H.StageInterval first last) (n : ℕ) :
       C(Icc (a j) (b j), (H.stage j.val).Carrier) :=
     ⟨fun r => alpha (psi n) j r.val, (halpha (psi n) j).continuousOn.domRestrict⟩
@@ -542,7 +212,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action_of_te
     exact ⟨theta, ⟨fun r => gamma r.val, hgamma.comp continuous_subtype_val⟩,
       htheta, ⟨gamma, hgamma, rfl, hAC, hInt, hleAction⟩, hconv⟩
   obtain ⟨chi, hchi, hlimits⟩ :=
-    exists_finset_subsequence_limits Finset.univ F R hcoordinate
+    Topology.exists_finset_subsequence_limits Finset.univ F R hcoordinate
   choose maps hmapsR hmapsConv using fun j => hlimits j (Finset.mem_univ j)
   choose gamma hgamma hgammaEq hgammaAC hgammaInt hgammaAction using hmapsR
   let phi := psi ∘ chi

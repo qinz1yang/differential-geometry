@@ -12,12 +12,8 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.activeStage_eq_of_time_mem
-  ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
-  ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp
-  BackwardPointTrace.apply_point_eq_of_stage_eq
-  RetainedCoreHistory.exists_window_point_of_edist_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open private ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
 
 namespace RetainedCoreHistory
 

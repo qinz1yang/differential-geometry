@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -100,17 +101,6 @@ variable [T2Space M'] [BoundarylessManifold I M']
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private theorem sum_diagonalInvMetric_mul {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (μ : Idx → ℝ) (i : Idx) (F : Idx → ℝ) :
-    (∑ k : Idx, diagonalInvMetric μ i k * F k) = μ i * F i := by
-  classical
-  rw [Finset.sum_eq_single i]
-  · rw [diagonalInvMetric_apply_self]
-  · intro j _ hj
-    rw [diagonalInvMetric_eq_zero_of_ne (fun hh => hj hh.symm), zero_mul]
-  · intro hi
-    exact absurd (Finset.mem_univ i) hi
-
 theorem metricScalarAt_eq_sum_ricciTensor
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M') {z : M'}
@@ -136,7 +126,7 @@ theorem metricScalarAt_eq_sum_ricciTensor_diagonal
   classical
   rw [metricScalarAt_eq_sum_ricciTensor (I := I) g basis (diagonalInvMetric μ) hinv]
   exact Finset.sum_congr rfl fun i _ =>
-    sum_diagonalInvMetric_mul μ i (fun j => ricciTensor (I := I) g z (basis i) (basis j))
+    KappaSolutions.compactScalar_diagonal_sum μ i (fun j => ricciTensor (I := I) g z (basis i) (basis j))
 
 theorem metricScalarAt_eq_sum_ricciTensor_orthonormal
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -152,16 +142,6 @@ theorem metricScalarAt_eq_sum_ricciTensor_orthonormal
   rw [metricScalarAt_eq_sum_ricciTensor_diagonal (I := I) g basis
     (fun _ : Idx => (1 : ℝ)) hinv]
   exact Finset.sum_congr rfl fun i _ => one_mul _
-
-private theorem sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
-    Real.sqrt A ≤ F * Real.sqrt a * Real.sqrt b * Real.sqrt c := by
-  have hprod : F ^ 2 * a * b * c = (F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2 := by
-    rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt ha, Real.sq_sqrt hb, Real.sq_sqrt hc]
-  calc Real.sqrt A ≤ Real.sqrt ((F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2) := by
-        rw [← hprod]
-        exact Real.sqrt_le_sqrt hA
-    _ = F * Real.sqrt a * Real.sqrt b * Real.sqrt c := Real.sqrt_sq (by positivity)
 
 omit [T2Space M'] [BoundarylessManifold I M'] in
 private theorem exists_orthoFrame_finrank (g : SmoothRiemannianMetric I M') (z : M') :
@@ -355,13 +335,13 @@ theorem abs_metricScalarAt_sub_le_of_jetBounds
       g₂.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
     have hh := (hginvGen i j).1
-    rw [sum_diagonalInvMetric_mul] at hh
+    rw [KappaSolutions.compactScalar_diagonal_sum] at hh
     simpa using hh
   have hONd : ∀ i j : Fin (Module.finrank ℝ (TangentSpace I z)),
       μ i * g₁.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
     have hh := (hhinvGen i j).1
-    rw [sum_diagonalInvMetric_mul] at hh
+    rw [KappaSolutions.compactScalar_diagonal_sum] at hh
     exact hh
   have hBii : ∀ i, g₂.inner z (basis i) (basis i) = 1 := by
     intro i

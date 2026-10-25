@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.DifferentiatedTower
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.Proportional
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.SmoothTensor
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Estimates.RankRaisingBilinearGrid
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)
@@ -33,52 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [CompleteSpace E]
 
 section RankCast
-
-omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem covGrad_heq_congr_lg (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
-    (h : a = b) {Y : SmoothCcTensor g r a} {Z : SmoothCcTensor g r b} (hYZ : HEq Y Z) :
-    HEq (covGrad g r a Y) (covGrad g r b Z) := by
-  subst h
-  rw [eq_of_heq hYZ]
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_covGrad_comm_heq_lg (g : SmoothRiemannianMetric I M) (r s m : ℕ)
-    (X : SmoothCcTensor g r s) :
-    HEq (iteratedCovGrad g r (s + 1) m (covGrad g r s X))
-      (iteratedCovGrad g r s (m + 1) X) := by
-  induction m with
-  | zero =>
-      rw [iteratedCovGrad_zero, iteratedCovGrad_succ, iteratedCovGrad_zero]
-      exact HEq.rfl
-  | succ k ih =>
-      rw [iteratedCovGrad_succ (g := g) (r := r) (s := s + 1) (j := k) (covGrad g r s X)]
-      rw [iteratedCovGrad_succ (g := g) (r := r) (s := s) (j := k + 1) X]
-      exact covGrad_heq_congr_lg g r (by omega : (s + 1) + k = s + (k + 1)) ih
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-private theorem riemannianFiberNormSq_toSection_heq_congr_lg (g : SmoothRiemannianMetric I M)
-    (r : ℕ) {a b : ℕ} (h : a = b) {Y : SmoothCcTensor g r a} {Z : SmoothCcTensor g r b}
-    (hYZ : HEq Y Z) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r a x (Y.toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r b x (Z.toSection x) := by
-  subst h
-  rw [eq_of_heq hYZ]
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_lg (g : SmoothRiemannianMetric I M)
-    (r s m : ℕ) (W : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r ((s + 1) + m) x
-        ((iteratedCovGrad g r (s + 1) m (covGrad g r s W)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + (m + 1)) x
-        ((iteratedCovGrad g r s (m + 1) W).toSection x) :=
-  riemannianFiberNormSq_toSection_heq_congr_lg g r (by omega : (s + 1) + m = s + (m + 1))
-    (iteratedCovGrad_covGrad_comm_heq_lg g r s m W) x
 
 private def castRankCc_lg (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ} (h : a = b)
     (W : SmoothCcTensor g r a) : SmoothCcTensor g r b :=
@@ -395,11 +350,6 @@ theorem exists_proportional_diffCurvOp :
     exact Finset.sum_nonneg fun q _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x
                                          _
 
-private lemma sum_range_le_succ_of_nonneg (n : ℕ) (f : ℕ → ℝ) (hf : 0 ≤ f n) :
-    ∑ i ∈ Finset.range n, f i ≤ ∑ i ∈ Finset.range (n + 1), f i := by
-  rw [Finset.sum_range_succ]
-  exact le_add_of_nonneg_right hf
-
 private lemma sum_range_shift_le (n : ℕ) (f : ℕ → ℝ)
     (hf : ∀ i ∈ Finset.range (n + 1), 0 ≤ f i) :
     ∑ i ∈ Finset.range n, f (i + 1) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
@@ -498,7 +448,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_diffCurvOp_grid (j : ℕ) :
             riemannianFiberNormSq (I := I) (M := M) g 0 (r + (q + 1)) x
               ((iteratedCovGrad g 0 r (q + 1) W).toSection x) :=
         Finset.sum_congr rfl fun q _ =>
-          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_lg g 0 r q W x
+          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS g 0 r q W x
       rw [hshift] at hB
       have hscalar := grid_step_scalar_bound_lg kappa hkappa_nn p r j
         (fun q => riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
@@ -506,7 +456,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_diffCurvOp_grid (j : ℕ) :
         (fun q => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x _)
         _ _ (ih (p + 1) r W x) hB
       refine le_trans ?_ hscalar
-      have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_lg g 0 (r + p) j
+      have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS g 0 (r + p) j
         (diffCurvOp (I := I) (M := M) g hX hY p r W) x
       have hrec := congrArg
         (fun U : SmoothCcTensor g 0 ((r + p) + 1) =>

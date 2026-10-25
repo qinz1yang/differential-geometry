@@ -426,18 +426,6 @@ def scalarCoordSecondAt
   mvfderiv (I := I) (scalarCoordDerivFun (I := I) f x0 j) x0
     (coordinateFrameAt (I := I) x0 i x0)
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-    [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
-private theorem mvfderiv_congr_eventually_real
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (h : f =ᶠ[nhds x] g) :
-    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(Real, Real)) h
-  have hx : f x = g x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem traceExtSum
@@ -613,7 +601,7 @@ theorem traceDerivAt
             x (frame d x) *
           metricDot x p l) := by
   classical
-  have hcongr := mvfderiv_congr_eventually_real
+  have hcongr := deriv_congr_nhds
     (I := I) (x := x) (frame d x) htrace
   rw [hcongr]
   have hmdiffInner : ∀ p : Idx,
@@ -693,7 +681,7 @@ theorem traceDerivAt
   rw [hinner]
   refine Finset.sum_congr rfl fun l _hl => ?_
   simpa [mul_comm, mul_left_comm, mul_assoc] using
-    DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real
+    DifferentialGeometry.Geometry.Operator.mvfderiv_mul
       (I := I) (x := x) (frame d x)
       (hgInv_mdiff p l) (hmetricDot_mdiff p l)
 
@@ -943,7 +931,7 @@ theorem gammaTraceDeriv
         x0 (coordinateFrameAt (I := I) x0 i x0) =
       (1 / 2 : Real) *
         scalarCoordSecondAt (I := I) metricTrace x0 i j := by
-  have hcongr := mvfderiv_congr_eventually_real
+  have hcongr := deriv_congr_nhds
     (I := I) (x := x0)
     (coordinateFrameAt (I := I) x0 i x0) htrace_eventual
   rw [hcongr]

@@ -104,7 +104,7 @@ theorem paramDensity_eq_abs_det_mul_chartDensity_of_mdifferentiableAt
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
 
 omit [Module.Finite ℝ E] in
-private lemma contDiffOn_extChartAt_comp
+lemma contDiffOn_extChartAt_comp
     {f : E → M} {U s : Set E} (hf : ContMDiffOn (modelWithCornersSelf ℝ E) I 1 f U)
     (hsU : s ⊆ U) (y₀ : M) (hs_chart : ∀ x ∈ s, f x ∈ (chartAt H y₀).source) :
     ContDiffOn ℝ 1 (fun x : E => extChartAt I y₀ (f x)) s := by

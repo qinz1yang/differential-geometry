@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.D
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskRimApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
+import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskLiftDiffeoAT
 
 set_option autoImplicit false
 
@@ -30,38 +31,13 @@ local notation "𝔸" => Complex.orthonormalBasisOneI.repr
 local instance closedCellPreconnectedOriented : PreconnectedSpace (ClosedCell 2) :=
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
 
-theorem surjective_of_continuous_of_map_add_one {h : ℝ → ℝ} (hc : Continuous h)
-    (hp : ∀ x, h (x + 1) = h x + 1) : Surjective h := by
-  intro y
-  have hperiodic : Periodic (fun t => h t - t) 1 := by
-    intro t
-    simp only [hp]
-    ring
-  have hint : ∀ n : ℤ, h n = h 0 + n := by
-    intro n
-    have hn := hperiodic.int_mul n 0
-    simp only [zero_add, mul_one, sub_zero] at hn
-    linarith
-  set n : ℤ := ⌊y - h 0⌋ with hn
-  have hlo : h n ≤ y := by
-    rw [hint]
-    linarith [Int.floor_le (y - h 0)]
-  have hhi : y ≤ h ((n : ℝ) + 1) := by
-    have h1 := hint (n + 1)
-    push_cast at h1
-    rw [h1]
-    linarith [Int.lt_floor_add_one (y - h 0)]
-  obtain ⟨c, -, hc'⟩ := intermediate_value_Icc (by linarith : (n : ℝ) ≤ (n : ℝ) + 1)
-    hc.continuousOn ⟨hlo, hhi⟩
-  exact ⟨c, hc'⟩
-
 theorem addCircle_diffeomorphCircle_neg (w : AddCircle (1 : ℝ)) :
     AddCircle.diffeomorphCircle (-w) = (AddCircle.diffeomorphCircle w)⁻¹ := by
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective w
   rw [← QuotientAddGroup.mk_neg]
   change AddCircle.diffeomorphCircle ((-x : ℝ) : AddCircle (1 : ℝ)) =
     (AddCircle.diffeomorphCircle (x : AddCircle (1 : ℝ)))⁻¹
-  rw [DifferentialGeometry.Topology.Ehresmann.CircleFibre.diffeomorphCircle_coe, DifferentialGeometry.Topology.Ehresmann.CircleFibre.diffeomorphCircle_coe, mul_neg, Circle.exp_neg]
+  rw [AddCircle.diffeomorphCircle_apply_coe, AddCircle.diffeomorphCircle_apply_coe, mul_neg, Circle.exp_neg]
 
 theorem norm_le_one_iff_of_image_closedBall {Ψ : ℂ → ℂ} (hΨ : Injective Ψ)
     (h : Ψ '' closedBall (0 : ℂ) 1 = closedBall 0 1) {w : ℂ} : ‖Ψ w‖ ≤ 1 ↔ ‖w‖ ≤ 1 := by
@@ -199,7 +175,7 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
     apply (Φ s).toHomeomorph.image_closedBall_of_image_sphere_eq_of_map_center zero_lt_one
       zero_lt_one ?_ (hΦzero s)
     have hsurj : Surjective (fun x : ℝ => (1 - s) * x + s * F x) :=
-      surjective_of_continuous_of_map_add_one
+      DifferentialGeometry.Geometry.MinimalSurface.surjective_of_periodic_lift
         ((continuous_const.mul continuous_id).add (continuous_const.mul hF.continuous))
         (fun x => by rw [hper]; ring)
     rw [← hrangef]

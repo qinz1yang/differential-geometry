@@ -30,13 +30,6 @@ theorem ObservedHistory.lt_time_succ_of_le_castSucc (H : ObservedHistory.{u})
   simp only [Fin.val_castSucc] at this
   omega
 
-theorem ObservedHistory.activeStage_eq_of_mem (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
-    H.activeStage v = e.castSucc :=
-  (H.mem_stageDomain_iff v e.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
-
 theorem ObservedHistory.hprotC_of_ceiling_guarded
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
@@ -103,7 +96,7 @@ theorem ObservedHistory.hprotC_of_ceiling_guarded
     rw [← he2]
     exact H.time_strictMono e2.castSucc_lt_succ
   have hact : H.activeStage τI = e.succ :=
-    (Topology.ObservedHistory.activeStage_eq_of_mem H e2 τI (by rw [he2]) hlt).trans he2
+    (Topology.ObservedHistory.activeStage_eq_of_slab H e2 τI (by rw [he2]) hlt).trans he2
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hXle : ∀ X : ℝ≥0∞, X + ENNReal.ofReal (L / 2 / Real.sqrt R) ≤
       X + ENNReal.ofReal (L / Real.sqrt R) := fun X =>

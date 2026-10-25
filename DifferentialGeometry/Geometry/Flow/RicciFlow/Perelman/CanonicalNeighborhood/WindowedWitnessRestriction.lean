@@ -131,12 +131,12 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
     exact (hpull.sub hmodel).congr (fun a _ => W.comparison.jet_zero a y v)
   · intro s hs y hy v
     obtain ⟨hl, hu⟩ := W.comparison.equivalence s (htimes hs) y (hball hy) v
-    have hn := inner_self_nonneg (I := I3) (W.model.S.base.metric s) y v
+    have hn := HasCurvDerivBound.inner_self_nonneg (I := I3) (W.model.S.base.metric s) y v
     constructor <;> nlinarith
   · intro a b hab s hs y hy
     exact (W.comparison.close a b (hab.trans (modelOrder_anti W.eps_pos hde))
       s (htimes hs) y (hball hy)).trans hde
-  · exact (riemannianBallOf_mono _ _
+  · exact (DifferentialGeometry.riemannianBallOf_mono _ _
       (sub_le_sub_right (modelRadius_anti W.eps_pos hde) 1)).trans W.source_capture
 
 theorem orientedWitness_mono_closed {T : ℝ} {hT : 0 ≤ T}

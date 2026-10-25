@@ -304,99 +304,6 @@ theorem cometricCastG0_order0sup_jetL2_radiusFree
           Finset.sum_le_sum hterm
       _ = (∑ l ∈ Finset.range (i + 1), (2 * aL l + 2 * kd l)) * (1 + S) := by rw [Finset.sum_mul]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma metricComparisonEndomorphism_self_rf (g₀ : SmoothRiemannianMetric I M) (x : M) :
-    metricComparisonEndomorphism (I := I) g₀ g₀ x =
-      ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM, ContinuousLinearMap.id_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma metricComparisonEndomorphismField_decomp_rf (g₀ g₁ : SmoothRiemannianMetric I M) :
-    metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ := by
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) x) =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ x from by
-    rw [ContMDiffSection.coe_add]; rfl]
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphismField_apply, add_apply]
-  rw [show (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x) =
-      metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x from rfl]
-  rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_self_rf, ContinuousLinearMap.id_apply]
-  rw [metricComparisonEndomorphism_eq_diff_add_id]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma slotInsertEndoCc_add_rf (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    slotInsertEndoCc (I := I) (M := M) g₀ s (A + B) =
-      slotInsertEndoCc (I := I) (M := M) g₀ s A +
-        slotInsertEndoCc (I := I) (M := M) g₀ s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((slotInsertEndoCc (I := I) (M := M) g₀ s A +
-        slotInsertEndoCc (I := I) (M := M) g₀ s B).toSection x) =
-      (slotInsertEndoCc (I := I) (M := M) g₀ s A).toSection x +
-        (slotInsertEndoCc (I := I) (M := M) g₀ s B).toSection x from by
-    rw [SmoothCcTensor.toSection_add]; rfl]
-  rw [add_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A + B) x) = A x + B x from by rw [ContMDiffSection.coe_add]; rfl]
-  rw [slotInsertEndoFib_add_left, add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma sharpFlatEndoCc_eq_insert_fullRaised_rf (g₀ g₁ : SmoothRiemannianMetric I M) :
-    sharpFlatEndoCc (I := I) g₀ g₁ =
-      slotInsertEndoCc (I := I) (M := M) g₀ 0
-        (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply tensorRSSpace_ext 1 1 x
-  intro om
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (slotInsertEndoCc (I := I) (M := M) g₀ 0
-          (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) om =
-      slotInsertEndoFib (I := I) (M := M) 1 0 x
-        (metricComparisonEndomorphism (I := I) g₀ g₁ x) om from rfl]
-  rw [cotangent_slot_apply (I := I) (M := M) x
-    (metricComparisonEndomorphism (I := I) g₀ g₁ x) om w]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (sharpFlatEndoCc (I := I) g₀ g₁).toSection x) om =
-      g0FlatCLM (I := I) g₀ x (inverseMetricSharpFib (I := I) g₁ x om) from rfl]
-  rw [cotangentToDual_g0FlatCLM]
-  rw [show cotangentToDual (I := I) om (metricComparisonEndomorphism (I := I) g₀ g₁ x w) =
-      g₁.inner x (inverseMetricSharpFib (I := I) g₁ x om)
-        (metricComparisonEndomorphism (I := I) g₀ g₁ x w) from by
-    rw [← cotangentToDualLinear_apply]
-    exact (inverseMetricSharpFib_inner (I := I) g₁ x om
-      (metricComparisonEndomorphism (I := I) g₀ g₁ x w)).symm]
-  rw [show metricComparisonEndomorphism (I := I) g₀ g₁ x w =
-      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x w) from by
-    rw [metricComparisonEndomorphism_apply]]
-  rw [g₁.symm x (inverseMetricSharpFib (I := I) g₁ x om)
-    (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x w))]
-  rw [inverseMetricSharpFib_inner (I := I) g₁ x (g0FlatCLM (I := I) g₀ x w)
-    (inverseMetricSharpFib (I := I) g₁ x om)]
-  rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
-  rw [g₀.symm x w (inverseMetricSharpFib (I := I) g₁ x om)]
-
 set_option backward.isDefEq.respectTransparency false in
 theorem sharpFlatEndoCc_lowOrder_jetL2_radiusFree
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -446,9 +353,9 @@ theorem sharpFlatEndoCc_lowOrder_jetL2_radiusFree
     slotInsertEndoCc (I := I) (M := M) g₀ 0
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) with hDiffIns_def
   have hdecomp : sharpFlatEndoCc (I := I) g₀ g₁ = DiffIns + IdIns := by
-    rw [sharpFlatEndoCc_eq_insert_fullRaised_rf (I := I) (M := M) g₀ g₁,
-      metricComparisonEndomorphismField_decomp_rf (I := I) (M := M) g₀ g₁,
-      slotInsertEndoCc_add_rf (I := I) (M := M) g₀ 0]
+    rw [sharpFlatEndoCc_eq_insert_fullRaised (I := I) (M := M) g₀ g₁,
+      metricComparisonEndomorphismField_decomp' (I := I) (M := M) g₀ g₁,
+      slotInsertEndoCc_add' (I := I) (M := M) g₀ 0]
   have hDiff_pt : ∀ (n : ℕ) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + n) x
           ((iteratedCovGrad (I := I) g₀ 1 1 n DiffIns).toSection x) ≤
@@ -1238,7 +1145,7 @@ theorem deTurckVectorFieldCovector_lowOrder_iteratedCovGrad_norm_sq_le
         rw [Finset.sum_mul]
 
 omit [SigmaCompactSpace M] in
-private lemma exists_riemannianFiberNormSq_connectionDifference_topsep_rf
+lemma exists_riemannianFiberNormSq_connectionDifference_topsep_rf
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ l, 0 ≤ Kc l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1849,7 +1756,7 @@ theorem deTurckVectorFieldCovector_iteratedCovGrad_norm_sq_topOrderSeparated
             Kwin n *
               ∑ k ∈ Finset.range (n + 2), K_rf k) * (1 + S') := by ring
 
-private lemma riemannianFiberNormSq_iteratedCovGrad_wOmega_antidiagonalTupleGridWindow_rf
+lemma riemannianFiberNormSq_iteratedCovGrad_wOmega_antidiagonalTupleGridWindow_rf
     (g₀ g_bg : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kwo : ℕ → ℝ, (∀ n, 0 ≤ Kwo n) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

@@ -14,87 +14,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem nominal_bound_of_samePresentation
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
-    (R : E.SamePresentation F)
-    (f : Nonempty E.transition.trace.tubes.Index → ℝ)
-    (f' : Nonempty F.transition.trace.tubes.Index → ℝ)
-    (hf : HEq f f') (hbound : ∀ h, f' h ≤ bound) :
-    ∀ h, f h ≤ bound := by
-  cases R.incomingStage_eq
-  cases R.outgoingStage_eq
-  cases R.leftTime_eq
-  cases R.eventTime_eq
-  cases E
-  cases F
-  cases R.discarded_eq
-  cases R.capped_eq
-  cases eq_of_heq R.transition_heq
-  cases eq_of_heq hf
-  exact hbound
-
-theorem eventCount_le_of_isPrefixOf {H J : ObservedHistory.{u}}
-    (hp : H.IsPrefixOf J) : H.eventCount ≤ J.eventCount := by
-  rw [← hp.presentation.count_eq]
-  exact Nat.le_of_lt_succ (J.activeStage _).isLt
-
-theorem event_samePresentation_of_prefix
-    {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
-    (hn : H.eventCount ≤ J.eventCount) (i : Fin H.eventCount) :
-    (J.event (i.castLE hn)).SamePresentation (H.event i) := by
-  let a : Icc (0 : ℝ) J.horizon := ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩
-  let iR : Fin (J.restrict a).eventCount := Fin.cast hp.presentation.count_eq.symm i
-  have hi : Fin.cast hp.presentation.count_eq iR = i := Fin.ext rfl
-  have hE := hp.presentation.event_eq iR
-  change (J.event (i.castLE hn)).SamePresentation
-    (H.event (Fin.cast hp.presentation.count_eq iR)) at hE
-  have key : ∀ j : Fin H.eventCount, j = i →
-      (J.event (i.castLE hn)).SamePresentation (H.event j) →
-      (J.event (i.castLE hn)).SamePresentation (H.event i) := by
-    intro j hj h
-    subst hj
-    exact h
-  exact key _ hi hE
-
-theorem record_bound_of_prefix
-    {H J : ObservedHistory.{u}} {pH pJ : CutoffParameters}
-    (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i pH)
-    (records : ∀ i : Fin J.eventCount, GeometricCutoffRecord J i pJ)
-    (hp : H.IsPrefixOf J) (hn : H.eventCount ≤ J.eventCount)
-    (hrecords : ∀ i : Fin H.eventCount,
-      HEq (records (i.castLE hn)).nominalRadius (old i).nominalRadius)
-    {cut bound : ℝ}
-    (hbound : ∀ i : Fin H.eventCount, cut < H.time i.succ →
-      ∀ h, (old i).nominalRadius h ≤ bound)
-    (i : Fin J.eventCount) (hpast : J.time i.succ ≤ H.horizon)
-    (hafter : cut < J.time i.succ) :
-    ∀ h, (records i).nominalRadius h ≤ bound := by
-  let a : Icc (0 : ℝ) J.horizon := ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩
-  have hi : i.val < (J.restrict a).eventCount :=
-    (J.event_reached_iff a i).mp hpast
-  let iR : Fin (J.restrict a).eventCount := ⟨i.val, hi⟩
-  let j : Fin H.eventCount := Fin.cast hp.presentation.count_eq iR
-  have hj : j.castLE hn = i := Fin.ext rfl
-  have hE : (J.event i).SamePresentation (H.event j) :=
-    hp.presentation.event_eq iR
-  have hnom : HEq (records i).nominalRadius (old j).nominalRadius := by
-    have key : ∀ i' : Fin J.eventCount, i' = j.castLE hn →
-        HEq (records i').nominalRadius (old j).nominalRadius := by
-      intro i' h
-      subst h
-      exact hrecords j
-    exact key i hj.symm
-  exact nominal_bound_of_samePresentation hE _ _ hnom
-    (hbound j (by rw [← hE.eventTime_eq]; exact hafter))
-
 theorem tail_records_bound
     {Hs : ℕ → ObservedHistory.{u}} {ps : ℕ → CutoffParameters}
     (recs : ∀ m (i : Fin (Hs m).eventCount), GeometricCutoffRecord (Hs m) i (ps m))
     (r : ℕ → ℝ) (hr_nonneg : ∀ m, 0 ≤ r m) (hr_anti : Antitone r)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
-      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
+      HEq (recs (m + 1) (i.castLE (PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
         (recs m i).nominalRadius)
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →

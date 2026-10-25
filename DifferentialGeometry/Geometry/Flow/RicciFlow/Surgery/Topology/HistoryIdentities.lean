@@ -8,7 +8,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u})
-private theorem stageDomain_of_le (j : Fin (H.eventCount + 1))
+theorem stageDomain_of_le (j : Fin (H.eventCount + 1))
     {a τ : ℝ} (ha : a ∈ H.stageDomain j) (hleft : H.time j ≤ τ) (hright : τ ≤ a) :
     τ ∈ H.stageDomain j := by
   cases j using Fin.lastCases with

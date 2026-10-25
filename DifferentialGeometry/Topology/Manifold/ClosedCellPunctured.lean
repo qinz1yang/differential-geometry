@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.Manifold.ModelImmersion
+import DifferentialGeometry.Topology.Manifold.HalfLine
 
 set_option autoImplicit false
 noncomputable section
@@ -23,10 +24,6 @@ private abbrev puncturedCell : TopologicalSpace.Opens (ClosedCell (m + 1)) :=
 
 private def halfScalar : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
   PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)
-
-private theorem half_height_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞
-    (fun h : EuclideanHalfSpace 1 => h.val 0) :=
-  halfScalar.contDiff.contMDiff.comp (𝓡∂ 1).contMDiff
 
 private def radialPunctured (p : Sphere × EuclideanHalfSpace 1) : puncturedCell m :=
   ⟨⟨(1 + p.2.val 0)⁻¹ • p.1.val, by
@@ -53,7 +50,7 @@ private theorem radialPunctured_contMDiff :
     ContMDiff PI (𝓡∂ (m + 1)) ∞ (radialPunctured m) := by
   have hr : ContMDiff PI 𝓘(ℝ) ∞
       (fun p : Sphere × EuclideanHalfSpace 1 => (1 + p.2.val 0)⁻¹) :=
-    (contMDiff_const.add (half_height_smooth.comp contMDiff_snd)).inv₀
+    (contMDiff_const.add (contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd)).inv₀
       (fun p => by
         change (1 : ℝ) + p.2.val 0 ≠ 0
         linarith [p.2.property])

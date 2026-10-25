@@ -12,20 +12,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem norm_gradient_le_iff_differential_le
-    (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) {A : ℝ} (hA : 0 ≤ A) :
-    g.inner x (gradientFun g f x) (gradientFun g f x) ≤ A ^ 2 ↔
-      ∀ v : TangentSpace I x, |(show ℝ from mfderiv I 𝓘(ℝ, ℝ) f x v)| ≤
-        A * Real.sqrt (g.inner x v v) := by
-  exact gradient_normSq_le_iff_mfderiv_le g f x hA
-
-private theorem exists_gradient_direction_of_norm_gradient_eq
-    (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) {A : ℝ} (hA : 0 < A)
-    (hcontact : g.inner x (gradientFun g f x) (gradientFun g f x) = A ^ 2) :
-    ∃ v : TangentSpace I x, v ≠ 0 ∧
-      A * Real.sqrt (g.inner x v v) = |(show ℝ from mfderiv I 𝓘(ℝ, ℝ) f x v)| := by
-  exact exists_gradient_direction_of_gradient_normSq_eq g f x hA hcontact
-
 end DifferentialGeometry.Geometry.Operator
 
 end
@@ -114,7 +100,7 @@ theorem exists_first_scalar_derivative_contact_above_scalar_bound
     have hRy : 0 < S.scalar t y := hq.trans_le hy
     have hA : 0 ≤ C * S.scalar t y * Real.sqrt (S.scalar t y) :=
       mul_nonneg (mul_nonneg hC.le hRy.le) (Real.sqrt_nonneg _)
-    apply (DifferentialGeometry.Geometry.Operator.norm_gradient_le_iff_differential_le _ _ _ hA).mp
+    apply (DifferentialGeometry.Geometry.Operator.gradient_normSq_le_iff_mfderiv_le _ _ _ hA).mp
     rwa [hsqrt t y hy]
   refine ⟨τ, hτ, x, hhigh, ?_, ?_, ?_⟩
   · have hqx : q ≤ S.scalar τ x := hqQ.trans hhigh.le
@@ -130,7 +116,7 @@ theorem exists_first_scalar_derivative_contact_above_scalar_bound
       have hRx : 0 < S.scalar τ x := hq.trans_le hqx
       have hA : 0 < C * S.scalar τ x * Real.sqrt (S.scalar τ x) :=
         mul_pos (mul_pos hC hRx) (Real.sqrt_pos.2 hRx)
-      exact DifferentialGeometry.Geometry.Operator.exists_gradient_direction_of_norm_gradient_eq _ _ _ hA hg'
+      exact DifferentialGeometry.Geometry.Operator.exists_gradient_direction_of_gradient_normSq_eq _ _ _ hA hg'
     · exact Or.inr (sub_eq_zero.mp ht)
   · intro t ht y hy
     have hb := max_lt_iff.mp (hbefore t ht y)

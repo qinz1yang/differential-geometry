@@ -172,11 +172,11 @@ theorem hessFun_pullbackCross
   let Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     ⟨fun y => gradientFun (I := I) gΦ fΦ y,
-      gradFun_contMDiff_total_section (I := I) gΦ fΦ.contMDiff⟩
+      gradFun_contMDiff_total (I := I) gΦ fΦ.contMDiff⟩
   let Z : ContMDiffSection J F (∞ : WithTop ℕ∞)
       (TangentSpace J : N → Type _) :=
     ⟨fun q => gradientFun (I := J) g f q,
-      gradFun_contMDiff_total_section (I := J) g f.contMDiff⟩
+      gradFun_contMDiff_total (I := J) g f.contMDiff⟩
   have hpush :
       (fun q : N => pushFwdSectionCross (I := I) (J := J) Φ Y q) =
         fun q : N => Z q := by
@@ -220,7 +220,7 @@ theorem hessFun_restrictOpen
   let Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     ⟨fun y ↦ gradFun (I := I) g f y,
-      Connection.gradFun_contMDiff_total_section (I := I) g f.contMDiff⟩
+      Operator.gradFun_contMDiff_total (I := I) g f.contMDiff⟩
   have hgrad :
       (fun y : U ↦ gradFun (I := I) (g.restrictOpen (I := I) U) fU y) =
         Curvature.restrictOpenTangentField (I := I) U (fun y : M ↦ Y y) := by

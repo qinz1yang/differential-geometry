@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardFinalAlignedG9S
 
 set_option autoImplicit false
 
@@ -391,7 +392,7 @@ theorem hcloseF_plus_kappaOnly :
   have hnc := hnc_window hfin hG htl σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]
-  have hW := hW_final_Cg_P6HF hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
+  have hW := hW_Cg hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
   have hgrad := hgrad_Cg hC20 hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT
     has pT seedTrace L hL hgood hwin hdist

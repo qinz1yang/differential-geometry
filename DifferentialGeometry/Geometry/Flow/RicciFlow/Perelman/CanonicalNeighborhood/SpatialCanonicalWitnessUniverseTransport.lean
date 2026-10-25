@@ -482,11 +482,6 @@ private theorem scaleMetric_isometryOn (e : PartialDiffeomorph I3 I3 N M ∞)
   rw [scaleMetric_inner, scaleMetric_inner, metricScalarAt_eq_of_isometryOn_lift e hiso hp,
     hiso z hz v w]
 
-omit [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N] in
-private theorem center_mem_neckWindow {eps : ℝ} (heps : 0 < eps) (c : Sphere 2) :
-    ((c, 0) : Cylinder) ∈ (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ : Set Cylinder) :=
-  ⟨trivial, neg_neg_of_pos (inv_pos.mpr heps), inv_pos.mpr heps⟩
-
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private def SpatialNeck.pushforwardLift {p : N} (nk : SpatialNeck h eps p) (e : PartialDiffeomorph I3 I3 N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace I3 z,
@@ -945,14 +940,6 @@ private theorem SpatialCanonicalAlternative.pushforwardLift_eq_cap {x : N} {V : 
     exact ⟨data, deep, rfl, fun _ => rfl⟩
   | positive whole data sec => cases heq
   | round whole data => cases heq
-
-private theorem SpatialCanonicalWitness.domain_subset_of_ball_subset {x : N}
-    (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
-    (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
-  have hr : 0 < W.radius :=
-    (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  refine W.inside_ball.trans (fun y hy => hsrc ?_)
-  exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
 
 omit [SigmaCompactSpace M] in
 private theorem SpatialCanonicalWitness.metricDistance_le_image {x : N}

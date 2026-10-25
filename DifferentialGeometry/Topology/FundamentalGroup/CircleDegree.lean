@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.FundamentalGroup.Circle
 import DifferentialGeometry.Topology.FundamentalGroup.CircleLoopGenerator
+import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
 set_option autoImplicit false
 noncomputable section
@@ -7,11 +8,6 @@ open AddSubgroup
 open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology
-
-private theorem intCast_eq_zero_unitAddCircle (k : ℤ) :
-    (((k : ℝ) : loopCircle)) = 0 := by
-  rw [show (k : ℝ) = k • (1 : ℝ) by simp,
-    AddCircle.coe_zsmul, AddCircle.coe_period, smul_zero]
 
 def circleDegreePath (k : ℤ) : Path (0 : loopCircle) 0 where
   toFun t := (((k : ℝ) * (t : ℝ) : ℝ) : loopCircle)
@@ -21,7 +17,7 @@ def circleDegreePath (k : ℤ) : Path (0 : loopCircle) 0 where
   target' := by simp
 
 def circleFiberInteger (k : ℤ) : ((↑) : ℝ → loopCircle) ⁻¹' {(0 : loopCircle)} :=
-  ⟨k, intCast_eq_zero_unitAddCircle k⟩
+  ⟨k, loopCircle_coe_intCast k⟩
 
 theorem monodromy_circleDegreePath (k : ℤ) :
     circleQuotientCovering.isCoveringMap.monodromy

@@ -19,15 +19,6 @@ namespace Riemannian
 open DifferentialGeometry.Geometry.Operator
 open Exponential Variation VolumeComparison
 
-private theorem hasFDerivAt_of_le
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace Real X]
-    {l f u : X → Real} {x : X} {D : X →L[Real] Real}
-    (hl : HasFDerivAt l D x) (hu : HasFDerivAt u D x)
-    (hlx : l x = f x) (hux : f x = u x)
-    (hord : ∀ᶠ y in 𝓝 x, l y ≤ f y ∧ f y ≤ u y) :
-    HasFDerivAt f D x := by
-  exact _root_.HasFDerivAt.of_le_of_le hl hu hlx hux hord
-
 private theorem hasMFDerivAt_of_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     {H : Type*} [TopologicalSpace H]
@@ -67,7 +58,7 @@ private theorem hasMFDerivAt_of_le
   have hfF : HasFDerivAt
       (writtenInExtChartAt I 𝓘(Real, Real) x f) D
       ((extChartAt I x) x) := by
-    apply hasFDerivAt_of_le hlF huF
+    apply HasFDerivAt.of_le_of_le hlF huF
     · simp only [writtenInExtChartAt, Function.comp_apply,
         PartialEquiv.left_inv _
           (mem_extChartAt_source (I := I) x), hlx]

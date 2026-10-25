@@ -62,7 +62,7 @@ theorem continuousOn_diskMobius {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
   apply ContinuousAt.div
   · fun_prop
   · fun_prop
-  · exact one_sub_conj_mul_ne_zero ha (mem_closedBall_zero_iff.mp hz)
+  · exact Complex.diskMoebius_denominator_ne_zero ha (mem_closedBall_zero_iff.mp hz)
 
 theorem diskMobius_mem_closedBall {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖ = 1)
     (hz : z ∈ closedBall (0 : ℂ) 1) : diskMobius a c z ∈ closedBall (0 : ℂ) 1 := by

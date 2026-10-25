@@ -469,7 +469,7 @@ theorem continuousWithinAt_paramIntervalIntegral {F : ℝ → ℝ → ℝ} {S : 
   · exact Eventually.of_forall fun ρ _ => (hslice2 ρ).continuousWithinAt hx₀
 
 open Set in
-private theorem hasDerivWithinAt_unitIntervalIntegral {F G : ℝ → ℝ → ℝ} {s u : ℝ}
+theorem hasDerivWithinAt_unitIntervalIntegral {F G : ℝ → ℝ → ℝ} {s u : ℝ}
     (hFc : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2) ((univ : Set ℝ) ×ˢ Icc s u))
     (hGc : ContinuousOn (fun p : ℝ × ℝ => G p.1 p.2) ((univ : Set ℝ) ×ˢ Icc s u))
     (hderiv : ∀ x t, t ∈ Icc s u → HasDerivWithinAt (fun τ => F x τ) (G x t) (Icc s u) t) :
@@ -596,17 +596,5 @@ theorem hasDerivWithinAt_paramIntervalIntegral_on_interval {F G : ℝ → ℝ �
       (fun τ => ∫ x in p..q, F x τ) := funext (fun τ => hchange (fun x => F x τ))
   rw [heq] at hd
   exact hd
-
-open Set in
-theorem hasDerivWithinAt_paramIntervalIntegral {F G : ℝ → ℝ → ℝ} {s u : ℝ}
-    (hFc : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2) ((univ : Set ℝ) ×ˢ Icc s u))
-    (hGc : ContinuousOn (fun p : ℝ × ℝ => G p.1 p.2) ((univ : Set ℝ) ×ˢ Icc s u))
-    (hderiv : ∀ x t, t ∈ Icc s u → HasDerivWithinAt (fun τ => F x τ) (G x t) (Icc s u) t) :
-    ∀ t ∈ Icc s u, HasDerivWithinAt (fun τ => ∫ x in (0 : ℝ)..1, F x τ)
-      (∫ x in (0 : ℝ)..1, G x t) (Icc s u) t :=
-  hasDerivWithinAt_paramIntervalIntegral_on_interval zero_le_one
-    (hFc.mono (Set.prod_mono (Set.subset_univ _) Subset.rfl))
-    (hGc.mono (Set.prod_mono (Set.subset_univ _) Subset.rfl))
-    (fun x _ t ht => hderiv x t ht)
 
 end DifferentialGeometry.Analysis.Calculus

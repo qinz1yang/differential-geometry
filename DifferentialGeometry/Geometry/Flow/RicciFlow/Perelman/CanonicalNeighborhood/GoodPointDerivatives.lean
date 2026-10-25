@@ -548,10 +548,6 @@ theorem modelRadius_quarter : modelRadius (1 / 4 : ℝ) = 2 := by
   rw [h, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 1 / 2)]
   norm_num
 
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
-theorem le_sq_of_sqrt_le {a c : ℝ} (ha : 0 ≤ a) (h : Real.sqrt a ≤ c) : a ≤ c ^ 2 := by
-  nlinarith [Real.sq_sqrt ha, Real.sqrt_nonneg a]
-
 def goodPointConst (n : ℕ) (clap C1 C2 K : ℝ) : ℝ :=
   max ((n : ℝ) ^ 2 * (C1 * sourceCurvatureBound n K))
     (clap * (C2 * sourceCurvatureBound n K) +
@@ -749,7 +745,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
         mul_nonneg (by norm_num) (by
           unfold nablaKRm04NormSqIntrinsic
           exact normSq0S_nonneg (I := I) _ _ _ _)
-      have h := le_sq_of_sqrt_le hA hshi1
+      have h := Analysis.le_sq_of_sqrt_le hA hshi1
       have h2 : (2 : ℝ) ^ (1 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x =
           2 * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x := by norm_num
       rw [h2] at h
@@ -768,7 +764,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
         mul_nonneg (by norm_num) (by
           unfold nablaKRm04NormSqIntrinsic
           exact normSq0S_nonneg (I := I) _ _ _ _)
-      have h := le_sq_of_sqrt_le hA hshi2
+      have h := Analysis.le_sq_of_sqrt_le hA hshi2
       have h2 : (2 : ℝ) ^ (2 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x =
           4 * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x := by norm_num
       rw [h2] at h

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coef
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceSecondDerivativePairingBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Lipschitz
 import DifferentialGeometry.Analysis.Integration.Integral.IntervalAverage
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.FirstOrderPathBounds
 
 set_option autoImplicit false
 
@@ -138,15 +139,6 @@ theorem riem_action_h2_split
         mul_nonneg (mul_nonneg (mul_nonneg hCa hCp) hR) hA,
         mul_nonneg (mul_nonneg hCa hQ) hA]
 
-private theorem hs_two_norm_le_of_low_jet
-    (g : SmoothRiemannianMetric I M) (Y : SmoothCcTensor g 0 2)
-    {A : ℝ} (hA : 0 ≤ A)
-    (hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ A ^ 2) :
-    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
-      3 * hsTwoJetC (Module.finrank ℝ E) * A :=
-  DifferentialGeometry.Analysis.Spectral.hs_two_norm_le_of_covariantJetNormSq_le
-    (I := I) (M := M) g Y hA hY
-
 theorem rhs_self_bg_correction_action_h2
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M)
@@ -239,7 +231,7 @@ theorem rhs_self_bg_correction_action_h2
           RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
             g g T hδ hδZ s)
         T A (C2 * x) hA (mul_nonneg hC2 hx) hcoeff hTlow
-  have hsp := hs_two_norm_le_of_low_jet (I := I) (M := M) g Y hQ hY
+  have hsp := Analysis.Spectral.hs_two_norm_le_of_covariantJetNormSq_le (I := I) (M := M) g Y hQ hY
   change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
     D * x * (1 + y)
   calc
@@ -457,7 +449,7 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
       happ (S + C) T (Q * (1 + y ^ 2)) (C2 * x)
         (mul_nonneg hQ (add_nonneg (by norm_num) (sq_nonneg y)))
         (mul_nonneg hC2 hx) hSC hT2
-  have hsp := hs_two_norm_le_of_low_jet (I := I) (M := M) g Y
+  have hsp := Analysis.Spectral.hs_two_norm_le_of_covariantJetNormSq_le (I := I) (M := M) g Y
     (mul_nonneg
       (mul_nonneg hCa
         (mul_nonneg hQ (add_nonneg (by norm_num) (sq_nonneg y))))
@@ -470,18 +462,6 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
     _ = D * x * (1 + y ^ 2) := by
       dsimp only [D]
       ring
-
-private lemma two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
-    2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-  have hinv : 0 ≤ eta⁻¹ := inv_nonneg.mpr heta.le
-  have hs := mul_nonneg hinv (sq_nonneg (eta * x - y))
-  have hexpand :
-      eta⁻¹ * (eta * x - y) ^ 2 =
-        eta * x ^ 2 - 2 * x * y + eta⁻¹ * y ^ 2 := by
-    field_simp [ne_of_gt heta]
-    ring
-  rw [hexpand] at hs
-  linarith
 
 theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
     (g : SmoothRiemannianMetric I M)

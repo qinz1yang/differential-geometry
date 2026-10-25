@@ -765,8 +765,8 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       · intro u hu
         change ModelField.recombineL (D.chart q hq).hk (u, 0) ∈ _
         rw [ModelField.recombineL_apply]
-        exact ⟨ModelField.posPart_recombine _ _ _, by
-          rw [ModelField.negPart_recombine]; exact hu⟩
+        exact ⟨Morse.CellAttachment.posPart_recombine _ _ _, by
+          rw [Morse.CellAttachment.negPart_recombine]; exact hu⟩
     · refine gen p hp _ ((ModelField.recombineL (D.chart p hp).hk).comp
         (ContinuousLinearMap.inr ℝ _ _)) ((D.chart p hp).rightModelSphere ε) (f p + ε - c)
         ?_ ?_ ?_
@@ -781,8 +781,8 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       · intro u hu
         change ModelField.recombineL (D.chart p hp).hk (0, u) ∈ _
         rw [ModelField.recombineL_apply]
-        exact ⟨ModelField.negPart_recombine _ _ _, by
-          rw [ModelField.posPart_recombine]; exact hu⟩
+        exact ⟨Morse.CellAttachment.negPart_recombine _ _ _, by
+          rw [Morse.CellAttachment.posPart_recombine]; exact hu⟩
   choose Gm Ωm Km hΩm hKm hKΩ hGm hcov1 hcov2 using hex
   let s : Finset Ix := (Finset.univ.filter (fun q : {q // q ∈ crit} => q.1 ∈ L)).disjSum
     (Finset.univ.filter (fun p : {p // p ∈ crit} => p.1 ∈ R))
@@ -1545,7 +1545,7 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     intro u
     have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
       (D.chart p hp).hk (recombine (D.chart p hp).hk u 0)
-    rw [ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero] at h
+    rw [Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero] at h
     exact (sq_eq_sq₀ (ModelField.morseNorm_nonneg _) (norm_nonneg _)).1 (by rw [h]; ring)
   have hnfgen : ∀ (h : M → ℝ) (e : MorseNormalChart I h p), e.χ = (D.chart p hp).χ →
       e.k = (D.chart p hp).k → ∀ u : EuclideanSpace ℝ (Fin (D.chart p hp).k), ‖u‖ ≤ e.R →
@@ -1559,7 +1559,7 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     refine ⟨hsrc _ (by rw [hmn]; exact hu), ?_⟩
     rw [hnorm _ (by rw [hmn]; exact hu),
       DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero]
+      Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero]
     ring
   have hRD : Real.sqrt (2 * ε) ≤ (D.chart p hp).R := by
     have h1 := (D.hrm p hp).2
@@ -3846,13 +3846,6 @@ theorem mem_leftSphere_iff_coord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
     linarith only [hn]
 
 end GradientLikeStrip
-
-theorem zero_set_eq_of_fderiv {m s : ℕ} (F : (Fin m → ℝ) → EuclideanSpace ℝ (Fin s))
-    (y₀ : Fin m → ℝ) (hF : ContDiffAt ℝ 1 F y₀) (J : Finset (Fin m))
-    (hP : ∀ᶠ y in 𝓝 y₀, (∀ j ∈ J, y j = y₀ j) → F y = 0)
-    (hinj : ∀ v : Fin m → ℝ, (∀ j, j ∉ J → v j = 0) → fderiv ℝ F y₀ v = 0 → v = 0) :
-    ∀ᶠ y in 𝓝 y₀, F y = 0 ↔ ∀ j ∈ J, y j = y₀ j :=
-  DifferentialGeometry.Analysis.Calculus.eventually_eq_zero_iff_coord_eq_of_fderiv_injective F y₀ hF J hP hinj
 
 theorem exists_adaptedFields {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {s k : ℕ}
     (hsk : k + s + 1 = n) (G : M → EuclideanSpace ℝ (Fin s)) (z₀ : M)

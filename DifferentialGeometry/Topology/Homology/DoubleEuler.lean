@@ -39,7 +39,7 @@ theorem finiteHomologyType_and_eulerChar_double_of_collar
     by_cases hz' : -a < h z
     · exact Or.inl hz'
     · exact Or.inr (by linarith)
-  obtain ⟨eU⟩ := exists_doublePositive_neighborhood_homotopyEquiv B r hr hn hz ha haε s hs
+  obtain ⟨eU⟩ := exists_homotopyEquiv_doublePositive_neighborhood B r hr hn hz ha haε s hs
   let eUV : U ≃ₜ V := (doubleReflection B).subtype (fun z => by
     change -a < h z ↔ h (doubleReflection B z) < a
     change -a < doubleHeight B r hr z ↔ doubleHeight B r hr (doubleReflection B z) < a

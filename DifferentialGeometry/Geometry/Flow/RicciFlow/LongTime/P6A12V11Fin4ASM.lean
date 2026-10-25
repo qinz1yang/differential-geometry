@@ -165,10 +165,6 @@ theorem a12EnhancedFull_v11fin4
     exact hresJF8 (pB := pB) (Γ := Γ) (Γf := Γf)
       hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
 
-theorem a12_v11fin4_apply (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (a12EnhancedFull_v11fin4 P g) :=
-  a12EnhancedFull_v11fin4 P g
-
 theorem fin_of_fin4 (P : OrientedThreeStage.{u}) (g : P.Metric) :
     type_of% (a12EnhancedFull_v11fin4 P g) → type_of% (a12EnhancedFull_v11fin P g) :=
   fun h h1 h2 h3 h4 _ => h h1 h2 h3 h4

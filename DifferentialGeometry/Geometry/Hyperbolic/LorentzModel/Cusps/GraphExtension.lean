@@ -44,7 +44,7 @@ open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
 private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (by decide) Δ
 
-private theorem pair_stabilizer_preserves (Λ : Subgroup (PO 3 1))
+theorem pair_stabilizer_preserves (Λ : Subgroup (PO 3 1))
     (a b : BoundaryH 3) (γ : CuspCrossSections.endStabilizer (by decide) Λ {a, b}) :
     (poBoundaryMulAction (by decide)).smul (γ : PO 3 1) a ∈ ({a, b} : Set (BoundaryH 3)) ∧
     (poBoundaryMulAction (by decide)).smul (γ : PO 3 1) b ∈ ({a, b} : Set (BoundaryH 3)) := by

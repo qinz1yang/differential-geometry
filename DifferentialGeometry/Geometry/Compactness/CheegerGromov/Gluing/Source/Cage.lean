@@ -427,16 +427,6 @@ theorem hat_source_cage_subset_normalChartAt_source
       exact NetLimitData.hat_source_cage_subset_normalChartAt_source_of_radius (I := I) (X := X) hd P L pb r n center
         gamma hc hrad
 
-private theorem compact_closure_support_properties
-    {Y Z : Type*} [TopologicalSpace Y] [T2Space Y] [TopologicalSpace Z]
-    {support cage : Set Y} {f : Y -> Z} {V : Set Z}
-    (hCage : IsCompact cage) (hSupport : support ⊆ cage)
-    (hf : ContinuousOn f cage) (hV : IsClosed V)
-    (hSupportV : ∀ x ∈ support, f x ∈ V) :
-    IsCompact (closure support) ∧ closure support ⊆ cage ∧
-      ∀ x ∈ closure support, f x ∈ V :=
-  DifferentialGeometry.Topology.isCompact_closure_support hCage hSupport hf hV hSupportV
-
 omit [Module.Finite ℝ E] in
 theorem exists_compact_source_cages_for_weight_support
     [FiniteDimensional Real E]
@@ -530,7 +520,7 @@ theorem exists_compact_source_cages_for_weight_support
   have hK (gamma : ι) : IsCompact (sourceK gamma) ∧
       sourceK gamma ⊆ sourceCage gamma ∧
       ∀ x ∈ sourceK gamma, Binf gamma (chart gamma x) ∈ V' gamma := by
-    refine compact_closure_support_properties (hCageCompact gamma) ?_ ?_
+    refine Topology.isCompact_closure_support (hCageCompact gamma) ?_ ?_
       (hV'closed gamma) ?_
     · intro x hx
       exact hSupportCage gamma x hx.1 hx.2

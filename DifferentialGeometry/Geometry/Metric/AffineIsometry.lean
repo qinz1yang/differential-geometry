@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Normed.Affine.Isometry
 import Mathlib.Tactic
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 
 noncomputable section
 
@@ -40,11 +41,6 @@ end AffineIsometryEquiv
 
 namespace DifferentialGeometry.AffineCrystallographic
 
-private theorem affine_eq_linear_add {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (u : E ≃ᵃⁱ[ℝ] E) (x : E) :
-    u x = u.linearIsometryEquiv x + u 0 := by
-  simpa only [vadd_eq_add, add_zero] using u.map_vadd (0 : E) x
-
 theorem exists_common_fixed_point_of_finite_range {G E : Type*} [Group G]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     (θ : G →* (E ≃ᵃⁱ[ℝ] E)) [Finite θ.range] :
@@ -70,11 +66,11 @@ theorem exists_common_fixed_point_of_finite_range {G E : Type*} [Group G]
         rw [show (∑ h : θ.range, θ g ((h : E ≃ᵃⁱ[ℝ] E) 0)) =
             ∑ h : θ.range,
               ((θ g).linearIsometryEquiv ((h : E ≃ᵃⁱ[ℝ] E) 0) + θ g 0) from
-          Finset.sum_congr rfl (fun h _ => affine_eq_linear_add (θ g) _)]
+          Finset.sum_congr rfl (fun h _ => Geometry.FlatSurface.affineIsometry_apply (θ g) _)]
         simp only [map_sum, Finset.sum_add_distrib, Finset.sum_const,
           Finset.card_univ, Nat.cast_smul_eq_nsmul]
       _ = S := hperm
-  rw [affine_eq_linear_add, map_smul]
+  rw [Geometry.FlatSurface.affineIsometry_apply, map_smul]
   calc
     N⁻¹ • (θ g).linearIsometryEquiv S + θ g 0 =
         N⁻¹ • ((θ g).linearIsometryEquiv S + N • θ g 0) := by

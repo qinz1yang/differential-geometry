@@ -28,7 +28,7 @@ private theorem capWindowPoint_of_stage_eq
   cases hy
   exact h
 
-private theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} {Ctime : ℝ≥0} {q t₀ : ℝ} (hq : 0 ≤ q)
     (h : G.DerivativeBoundBefore Ctime q t₀) :
     G.DerivativeBoundBefore (2 * Ctime) (2 * q) t₀ := by

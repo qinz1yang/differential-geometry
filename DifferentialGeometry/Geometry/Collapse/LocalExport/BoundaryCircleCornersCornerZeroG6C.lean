@@ -98,7 +98,7 @@ theorem remainder_inter_eq_corner {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bd
       exact (hUM.subset ⟨hqM.1, hq⟩).1
     · intro h0
       refine ⟨(hUM.symm.subset ⟨h0, hq⟩).1, fun hrel => ?_⟩
-      exact Set.disjoint_left.mp hUS hq (relInterior_BIF_subset _ _ hrel)
+      exact Set.disjoint_left.mp hUS hq (relInterior_subset_BIF _ _ hrel)
   have hPe : ∀ q, q ∈ Kc.edgePiece → C.toChain.heightRatio q ≤ 4 * Δ := fun q hq => by
     have hqX := hq.2
     rw [Bs.parent.edgeParent_cut] at hqX

@@ -66,36 +66,6 @@ private theorem exists_cutoff_ball
     exact (hχ_one_iff x).1 hx
 
 omit [NeZero d] in
-private lemma exists_uniform_iteratedFDeriv_bound
-    {χ : EuN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hχ_compact : HasCompactSupport χ)
-    (m : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ j ≤ m, ∀ x : EuN, ‖iteratedFDeriv ℝ j χ x‖ ≤ C := by
-  classical
-  have h_per_j : ∀ j, ∃ Cj : ℝ, 0 ≤ Cj ∧
-      ∀ x : EuN, ‖iteratedFDeriv ℝ j χ x‖ ≤ Cj := by
-    intro j
-    have h_cont : Continuous (fun x : EuN => iteratedFDeriv ℝ j χ x) :=
-      hχ.continuous_iteratedFDeriv (by exact_mod_cast le_top)
-    have h_support : HasCompactSupport (fun x : EuN => iteratedFDeriv ℝ j χ x) :=
-      hχ_compact.iteratedFDeriv (𝕜 := ℝ) j
-    obtain ⟨Mj, hMj⟩ := h_support.exists_bound_of_continuous h_cont
-    exact ⟨max 0 Mj, le_max_left _ _, fun x => (hMj x).trans (le_max_right _ _)⟩
-  let Cj : ℕ → ℝ := fun j => Classical.choose (h_per_j j)
-  have hCj_nn : ∀ j, 0 ≤ Cj j := fun j => (Classical.choose_spec (h_per_j j)).1
-  have hCj_bound : ∀ j, ∀ x : EuN, ‖iteratedFDeriv ℝ j χ x‖ ≤ Cj j := fun j =>
-    (Classical.choose_spec (h_per_j j)).2
-  have h_nonempty : (Finset.range (m + 1)).Nonempty :=
-    ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ _)⟩
-  let C : ℝ := (Finset.range (m + 1)).sup' h_nonempty Cj
-  have hC_ge : ∀ j ∈ Finset.range (m + 1), Cj j ≤ C := fun j hj =>
-    Finset.le_sup' Cj hj
-  refine ⟨C, le_trans (hCj_nn 0)
-    (hC_ge 0 (Finset.mem_range.mpr (Nat.zero_lt_succ _))), ?_⟩
-  intro j hj x
-  exact le_trans (hCj_bound j x)
-    (hC_ge j (Finset.mem_range.mpr (Nat.lt_succ_of_le hj)))
-
-omit [NeZero d] in
 private lemma cutoff_memWkp_two
     {x₀ : EuN} {R : ℝ} (hR : 0 < R)
     {χ : EuN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hχ_compact : HasCompactSupport χ)
@@ -109,7 +79,7 @@ private lemma cutoff_memWkp_two
   have hu_ball : MemWkp (d := d) k 2 u (Metric.ball x₀ (2 * R)) :=
     MemWkp.mono_set (d := d) hp_one hball_open hball (hu k)
   obtain ⟨C, _hC_nn, hC_bound⟩ :=
-    exists_uniform_iteratedFDeriv_bound (d := d) hχ hχ_compact k
+    exists_iter_deriv_bound_of_smooth_compactSupport (d := d) hχ hχ_compact k
   have hχ_bound : ∀ j ≤ k, ∀ x ∈ Metric.ball x₀ (2 * R),
       ‖iteratedFDeriv ℝ j χ x‖ ≤ C := fun j hj x _ => hC_bound j hj x
   exact MemWkp.smul_smooth_bounded (d := d) k hp_one hball_open hχ hχ_bound hu_ball
@@ -158,7 +128,7 @@ private theorem tower_to_supercritical
             rw [hkp_cast] at hkp
             exact hkp
           have h_id :=
-            IterationCalc.kp1_real_gt_d_of_kp1p_gt_d d (s + 1) p hp_pos hp_lt h_form
+            DifferentialGeometry.Analysis.Sobolev.Chart.IterationCalc.kp1_real_gt_d_of_kp1p_gt_d d (s + 1) p hp_pos hp_lt h_form
           rw [hp_1_def]
           exact h_id
         have hreg_p_1 : RegularExponent.IsRegular (d : ℝ) p_1 (s + 1) := by

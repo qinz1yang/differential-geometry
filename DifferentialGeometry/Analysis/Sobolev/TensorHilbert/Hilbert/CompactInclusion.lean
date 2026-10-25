@@ -33,27 +33,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompleteSpace E] in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_smooth_close_to_TensorH1_intrinsic
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (v : TensorH1Compl g r s) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ S : SmoothCcTensorH1 g r s,
-      ‖v - smoothToTensorH1Compl (I := I) (M := M) g r s S‖ < δ := by
-  have h_dense : DenseRange (smoothToTensorH1Compl (I := I) (M := M) g r s) :=
-    denseRange_smoothToTensorH1Compl (I := I) (M := M) g r s
-  rw [denseRange_iff_closure_range, Set.eq_univ_iff_forall] at h_dense
-  have hv_in : v ∈ closure
-      (Set.range (smoothToTensorH1Compl (I := I) (M := M) g r s)) :=
-    h_dense v
-  rw [Metric.mem_closure_iff] at hv_in
-  obtain ⟨q, ⟨S, hS_eq⟩, hS_close⟩ := hv_in δ hδ
-  refine ⟨S, ?_⟩
-  rw [show smoothToTensorH1Compl (I := I) (M := M) g r s S = q from hS_eq]
-  rw [dist_eq_norm] at hS_close
-  exact hS_close
-
-omit [CompleteSpace E] in
 theorem tensorH1ComplToTensorL2_isCompactOperator_intrinsic
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     IsCompactOperator (TensorH1ComplToTensorL2 (I := I) (M := M) g r s) := by
@@ -85,7 +64,7 @@ theorem tensorH1ComplToTensorL2_isCompactOperator_intrinsic
         1 / (n + 1 : ℝ) := by
     intro n
     have h_pos : (0 : ℝ) < 1 / (n + 1) := by positivity
-    exact exists_smooth_close_to_TensorH1_intrinsic
+    exact exists_smooth_close_to_TensorH1
       (I := I) (M := M) g r s (x n) h_pos
   choose S hS_close using h_choose_S
   have h_xn_norm : ∀ n : ℕ, ‖x n‖ ≤ 1 := by

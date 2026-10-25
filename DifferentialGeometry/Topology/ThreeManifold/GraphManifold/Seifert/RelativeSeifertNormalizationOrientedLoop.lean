@@ -190,9 +190,9 @@ theorem loopDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifol
   change Orientation.map (Fin 3) eK (M.orientation.orientation y.val : Orientation ℝ E3 (Fin 3)) =
     O (K y.val)
   rw [congrArg O hKy, heK]
-  have step1 := orientation_map_trans' ((eV.symm.trans eJ).trans eB) eF
+  have step1 := orientation_map_trans ((eV.symm.trans eJ).trans eB) eF
     (M.orientation.orientation y.val : Orientation ℝ E3 (Fin 3))
-  have step2 := orientation_map_trans' (eV.symm.trans eJ) eB
+  have step2 := orientation_map_trans (eV.symm.trans eJ) eB
     (M.orientation.orientation y.val : Orientation ℝ E3 (Fin 3))
   have step3 : Orientation.map (Fin 3) (eV.symm.trans eJ)
       (M.orientation.orientation y.val : Orientation ℝ E3 (Fin 3)) =

@@ -16,7 +16,7 @@ universe u
 
 private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
-private theorem mem_bufferedCylinder_half (q : bufferedCylinder (1 / 2)) :
+theorem mem_bufferedCylinder_half (q : bufferedCylinder (1 / 2)) :
     -3 < q.1.2 ∧ q.1.2 < 3 := by
   have h : -(1 / 2 : ℝ)⁻¹ - 1 < q.1.2 ∧ q.1.2 < (1 / 2 : ℝ)⁻¹ + 1 := q.2
   norm_num at h

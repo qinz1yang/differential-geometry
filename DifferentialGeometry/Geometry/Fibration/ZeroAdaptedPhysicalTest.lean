@@ -114,7 +114,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem intrinsicGeodesic_radialScaled_eq_c (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {c : ℝ} (hc : 0 < c) (p : M)
     (v : TangentSpace I p) :
-    (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    (have hmetric := simultaneousMetricAlignment g hEnorm
     letI := m.rescale c hc
     letI := radialScaledBundle g c hc
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -126,7 +126,7 @@ theorem intrinsicGeodesic_radialScaled_eq_c (g : SmoothRiemannianMetric I M)
     intrinsicGeodesic (I := I) gc hnc p v) =
       intrinsicGeodesic (I := I) g hEnorm p v := by
   have key : ∀ (a : ℝ) (ha : 0 < a), a = c →
-      (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+      (have hmetric := simultaneousMetricAlignment g hEnorm
       letI := m.rescale a ha
       letI := radialScaledBundle g a ha
       letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -137,7 +137,7 @@ theorem intrinsicGeodesic_radialScaled_eq_c (g : SmoothRiemannianMetric I M)
       have hna : IsMetricNorm (I := I) (M := M) ga := isMetricNorm_of_riemannianBundle ga
       intrinsicGeodesic (I := I) ga hna p v) =
         intrinsicGeodesic (I := I) g hEnorm p v →
-      (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+      (have hmetric := simultaneousMetricAlignment g hEnorm
       letI := m.rescale c hc
       letI := radialScaledBundle g c hc
       letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -156,7 +156,7 @@ theorem intrinsicGeodesic_radialScaled_eq_c (g : SmoothRiemannianMetric I M)
 theorem intrinsicGeodesic_radialScaled_hit_c (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {c : ℝ} (hc : 0 < c) {p q : M}
     (v : TangentSpace I p) (hpq : intrinsicGeodesic (I := I) g hEnorm p v (dist p q) = q) :
-    (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    (have hmetric := simultaneousMetricAlignment g hEnorm
     letI := m.rescale c hc
     letI := radialScaledBundle g c hc
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -306,7 +306,7 @@ theorem zero_adapted_test_phys
       (scaleMetric ((P.zero.zero k hk).radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g)).inner x
       (((P.zero.zero k hk).radius / r)⁻¹ • ((P.zero.zero k hk).radius • w₀))
       (((P.zero.zero k hk).radius / r)⁻¹ • ((P.zero.zero k hk).radius • w₀)) = 1 := by
-    rw [scaleMetric_inner, scaleMetric_inner, gInner_smul_self, gInner_smul_self, hw₀]
+    rw [scaleMetric_inner, scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   have hT := htest x hx1 y hy hsep _ hu
     (zero_double_geodesic g hmetric hR hlam ((P.zero.zero k hk).radius • w₀)

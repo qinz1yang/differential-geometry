@@ -14,19 +14,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Topology
 
-private theorem positive_ray_isometry {X : Type*} [MetricSpace X]
-    {γ : ℝ → X} (hγ : Isometry γ) : Isometry (fun t : ℝ≥0 => γ t) := by
-  apply Isometry.of_dist_eq
-  intro s t
-  exact hγ.dist_eq s t
-
-private theorem negative_ray_isometry {X : Type*} [MetricSpace X]
-    {γ : ℝ → X} (hγ : Isometry γ) : Isometry (fun t : ℝ≥0 => γ (-(t : ℝ))) := by
-  apply Isometry.of_dist_eq
-  intro s t
-  rw [hγ.dist_eq, dist_neg_neg]
-  rfl
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 

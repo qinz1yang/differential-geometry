@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiate
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.ChosenFirstPartialW1p
 import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.MemW1pResidual
 import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBoundChartInvGramPartialCoeff
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -48,35 +49,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma contDiff_fderiv_apply_single
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (l : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) := by
-  have h_fderiv : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN => fderiv ℝ ψ y) :=
-    (contDiff_infty_iff_fderiv.1 hψ).2
-  have h_eval : ContDiff ℝ (⊤ : ℕ∞)
-      (fun (L : EuclN →L[ℝ] ℝ) => L (EuclideanSpace.single l 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single l (1 : ℝ))).contDiff
-  exact h_eval.comp h_fderiv
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasCompactSupport_fderiv_apply_single
-    {ψ : EuclN → ℝ} (hψ_cs : HasCompactSupport ψ)
-    (l : Fin (Module.finrank ℝ E)) :
-    HasCompactSupport (fun y : EuclN =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) :=
-  hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma tsupport_fderiv_apply_single_subset_ψ
-    (ψ : EuclN → ℝ) (l : Fin (Module.finrank ℝ E)) :
-    tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) ⊆
-      tsupport ψ :=
-  tsupport_fderiv_apply_subset (𝕜 := ℝ) (EuclideanSpace.single l 1)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma mixed_smooth_classical_partial_swap
+lemma mixed_smooth_classical_partial_swap
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (i l : Fin (Module.finrank ℝ E)) (x : EuclN) :
     (fderiv ℝ (fun y : EuclN =>
@@ -149,11 +122,11 @@ private lemma integral_chosenSecondPartial_mul_eq_integral_chartPushed_mixed
   set ψl : EuclN → ℝ := fun y =>
     (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψl_def
   have hψl_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl :=
-    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
+    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth l
   have hψl_cs : HasCompactSupport ψl :=
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
+    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs l
   have hψl_support : tsupport ψl ⊆ Ω :=
-    (tsupport_fderiv_apply_single_subset_ψ ψ l).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_partial_subset ψ l).trans hψ_support
   set uChart : EuclN → ℝ := chartPushed (I := I) (M := M)
     (chartAtlasPOU I M) α
     ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) with hu_chart_def
@@ -469,7 +442,7 @@ private lemma derived_weak_partial_isWeakPartial
     (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h) l
   rw [h_base_eq]
   have h_bridge :=
-    chosenSecondPartialChartPushedU_isWeakPartial_of_chartPushedWeakPartialLp
+    hasWeakPartialDeriv_chosenSecond_of_chartPushedWeakPartialLp
       (I := I) (M := M) g α hu_h l i
   intro φ hφ_smooth hφ_cs hφ_support
   have h_id_bridge := h_bridge φ hφ_smooth hφ_cs hφ_support

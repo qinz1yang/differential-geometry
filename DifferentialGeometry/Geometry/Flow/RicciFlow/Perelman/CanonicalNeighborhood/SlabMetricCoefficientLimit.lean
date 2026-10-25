@@ -38,7 +38,7 @@ private theorem mappedMetricQuadratic_continuousOn
   exact ((X.term (L.subseq (k i))).isSolution.smoothMetric.coeff_cont _ _ _).mono
     (hsub.trans (L.window_subset_carrier hle _))
 
-private theorem symmetricBilin_polarization {V : Type*}
+theorem symmetricBilin_polarization {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] (B : V →L[ℝ] V →L[ℝ] ℝ)
     (hB : ∀ v w, B v w = B w v) (v w : V) :
     B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by

@@ -76,14 +76,14 @@ theorem abstractSpectralDuhamel_repr_apply
     abstractSpectralSemigroup_repr_apply b hlam htτ]
   rfl
 
-private lemma abstractSpectralDuhamel_exp_factor
+lemma abstractSpectralDuhamel_exp_factor
     (lam t s : ℝ) :
     Real.exp (-lam * (t - s)) = Real.exp (-lam * t) * Real.exp (lam * s) := by
   rw [← Real.exp_add]
   congr 1
   ring
 
-private lemma abstractSpectralDuhamel_integral_factor
+lemma abstractSpectralDuhamel_integral_factor
     (lam : ℝ) {t : ℝ} (h : ℝ → ℝ)
     (_h_int : IntervalIntegrable (fun s => Real.exp (lam * s) * h s)
       MeasureTheory.volume 0 t) :

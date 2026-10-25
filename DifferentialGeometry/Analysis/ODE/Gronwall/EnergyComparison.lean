@@ -9,7 +9,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis.ODE
 
-private theorem exists_first_zero_of_nonneg_on_interval
+theorem exists_first_zero_of_nonneg_on_interval
     {energy : ℝ → ℝ} {a b : ℝ} (hab : a < b)
     (hcont : ContinuousOn energy (Icc a b))
     (hnonneg : ∀ t ∈ Icc a b, 0 ≤ energy t)

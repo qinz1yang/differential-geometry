@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellBoundaryRemain
 import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellResidualTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSubcomplex
+import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
 
 open Set
 
@@ -90,7 +91,7 @@ theorem exists_isPLHomeomorphOn_compactDualPatch_with_boundary
   have hres : compactDualResidualCell M K t.1 =
       closure (S.space \ (derivedNeighborhood S G).space) := by
     rw [compactDualResidualCell, hN,
-      ← hSsp, derivedNeighborhood_restrict_right M S L hSM hLM]
+      ← hSsp, DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhood_restrict_core_eq M S L hSM hLM]
     congr 1
     rw [← derivedNeighborhood_space_inter_subcomplex M S L hSM]
     ext z

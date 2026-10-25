@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ theorem isOpen_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) : IsOpen (pairDom t
   obtain ⟨hW1, h1, h2⟩ := hW
   have hne : 1 - conj (t : ℂ) * W ≠ 0 := by
     rw [Complex.conj_ofReal]
-    exact one_sub_ofReal_mul_ne_zero ht0 ht1 hW1
+    exact Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW1
   have cm : ContinuousAt (fun u : ℂ => ‖mob (t : ℂ) u‖) W :=
     (contDiffAt_mob hne).continuousAt.norm
   have c1 : ContinuousAt (fun u : ℂ => ‖u‖) W := continuous_norm.continuousAt
@@ -51,7 +52,7 @@ theorem mob_ne_zero_of_mem_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : �
     rcases h0 with h0 | h0
     · exact sub_eq_zero.1 h0
     · rw [Complex.conj_ofReal] at h0
-      exact absurd h0 (one_sub_ofReal_mul_ne_zero ht0 ht1 hW.1)
+      exact absurd h0 (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW.1)
   rw [h0, norm_zero, zero_mul, zero_add, hW0, ofReal_re, sub_self] at h2
   exact lt_irrefl _ h2
 
@@ -63,7 +64,7 @@ theorem contDiffAt_pairCof {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < 
   obtain ⟨hW1, h1, h2⟩ := hW
   have hne : 1 - conj (t : ℂ) * W ≠ 0 := by
     rw [Complex.conj_ofReal]
-    exact one_sub_ofReal_mul_ne_zero ht0 ht1 hW1
+    exact Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW1
   have hm1 := norm_mob_ofReal_lt_one ht0 ht1 hW1
   have hX1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW1
   have hD : 0 < 1 - t * W.re := by nlinarith
@@ -350,9 +351,9 @@ theorem norm_bridgeTwo_lt {z : ℂ} (hz : z ∈ domOneTwo σ) : ‖bridgeTwo σ 
   obtain ⟨e1, e2⟩ := norm_bridgeTwo h hz
   have hA := modOne_mem h (norm_lt_one_of_domOneTwo hz)
   have hB := modTwo_mem h (norm_lt_one_of_domOneTwo hz)
-  have q1 := EuclidShape.normSq_eq_sq_norm (bridgeTwo σ z - 3 / 2)
-  have q2 := EuclidShape.normSq_eq_sq_norm (bridgeTwo σ z + 3 / 2)
-  have q := EuclidShape.normSq_eq_sq_norm (bridgeTwo σ z)
+  have q1 := Geometry.sq_norm_complex (bridgeTwo σ z - 3 / 2)
+  have q2 := Geometry.sq_norm_complex (bridgeTwo σ z + 3 / 2)
+  have q := Geometry.sq_norm_complex (bridgeTwo σ z)
   rw [e1] at q1
   rw [e2] at q2
   simp only [sub_re, add_re, sub_im, add_im, div_ofNat_re, div_ofNat_im, Complex.re_ofNat,

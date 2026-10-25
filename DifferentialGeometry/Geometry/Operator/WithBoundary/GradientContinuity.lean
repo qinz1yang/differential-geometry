@@ -3,6 +3,8 @@ import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Topology.ContinuousOn
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.ChartEquivalence
 
 noncomputable section
 
@@ -25,95 +27,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Integral.Measure
-
-private lemma partialDerivWithin_scalarOnE_continuousOn_target
-    (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn
-      (partialDerivWithin (E := E) (extChartAt I α).target j
-        (scalarOnE (I := I) α f))
-      (extChartAt I α).target := by
-  have hUD : UniqueDiffOn ℝ (extChartAt I α).target :=
-    uniqueDiffOn_extChartAt_target (I := I) α
-  have hbase : ContDiffOn ℝ ∞ (scalarOnE (I := I) α f)
-      (extChartAt I α).target :=
-    scalarOnE_contDiffOn (I := I) α hf
-  have hpartial_target : ContDiffOn ℝ ∞
-      (partialDerivWithin (E := E) (extChartAt I α).target j
-        (scalarOnE (I := I) α f))
-      (extChartAt I α).target :=
-    partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := j) hbase hUD
-  exact hpartial_target.continuousOn
-
-private lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
-    (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn
-      (fun y : M =>
-        partialDerivWithin (E := E) (extChartAt I α).target j
-          (scalarOnE (I := I) α f) (extChartAt I α y))
-      (chartAt H α).source := by
-  have hpartial : ContinuousOn
-      (partialDerivWithin (E := E) (extChartAt I α).target j
-        (scalarOnE (I := I) α f))
-      (extChartAt I α).target :=
-    partialDerivWithin_scalarOnE_continuousOn_target (I := I) α hf j
-  have hchart : ContinuousOn (extChartAt I α : M → E) (chartAt H α).source := by
-    have h1 : ContinuousOn (extChartAt I α : M → E) (extChartAt I α).source :=
-      continuousOn_extChartAt (I := I) α
-    refine h1.mono ?_
-    intro x hx
-    rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
-  have hmaps : Set.MapsTo (extChartAt I α : M → E) (chartAt H α).source
-      (extChartAt I α).target := by
-    intro x hx
-    have hxsrc : x ∈ (extChartAt I α).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
-    exact (extChartAt I α).map_source hxsrc
-  exact hpartial.comp hchart hmaps
-
-private lemma gradChartCoeffWithin_continuousOn_source
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (i : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (gradChartCoeffWithin (I := I) g α f i) (chartAt H α).source := by
-  classical
-  have heq : ∀ y ∈ (chartAt H α).source,
-      gradChartCoeffWithin (I := I) g α f i y =
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α y i j *
-            partialDerivWithin (E := E) (extChartAt I α).target j
-              (scalarOnE (I := I) α f) (extChartAt I α y) := by
-    intro y _; rfl
-  refine ContinuousOn.congr ?_ heq
-  refine continuousOn_finsetSum _ (fun j _ => ?_)
-  refine ContinuousOn.mul ?_ ?_
-  · have h1 : ContMDiffOn I 𝓘(ℝ) ∞
-        (fun y => chartInvGramMatrix (I := I) g α y i j)
-        (trivializationAt E (TangentSpace I) α).baseSet :=
-      chartInvGramMatrix_entry_contMDiffOn (I := I) g α i j
-    have h2 : ContinuousOn
-        (fun y => chartInvGramMatrix (I := I) g α y i j)
-        (trivializationAt E (TangentSpace I) α).baseSet := h1.continuousOn
-    refine h2.mono ?_
-    intro y hy
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    exact hy
-  · exact partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
-      (I := I) α hf j
-
-private lemma chartGramMatrix_entry_continuousOn_source
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j)
-      (chartAt H α).source := by
-  have h := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
-  have hcont : ContinuousOn (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j)
-      (trivializationAt E (TangentSpace I) α).baseSet := h.continuousOn
-  refine hcont.mono ?_
-  intro y hy
-  rw [trivializationAt_baseSet_eq_chartAt_source]
-  exact hy
 
 private lemma g_inner_gradChartLocalWithin_expand
     (g : SmoothRiemannianMetric I M) (α : M) (f h : M → ℝ) (y : M) :
@@ -197,9 +110,9 @@ private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
   refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
-  · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hf i
-  · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hh j
-  · exact chartGramMatrix_entry_continuousOn_source (I := I) g α i j
+  · exact Analysis.Sobolev.WithBoundary.Equivalence.gradChartCoeffWithin_continuousOn_source (I := I) g α hf i
+  · exact Analysis.Sobolev.WithBoundary.Equivalence.gradChartCoeffWithin_continuousOn_source (I := I) g α hh j
+  · exact Analysis.Parabolic.TensorSpectral.chartGramMatrix_entry_continuousOn_chartSource (I := I) g α i j
 
 theorem continuous_g_inner_gradFun_gradFun
     (g : SmoothRiemannianMetric I M)
@@ -268,7 +181,7 @@ private lemma gradChartCoeffWithin_family_continuousOn_goodSet
       (fun p : ℝ × M =>
         partialDerivWithin (E := E) (extChartAt I α).target j
           (scalarOnE (I := I) α f) (extChartAt I α p.2)) S :=
-    (partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+    (Analysis.Sobolev.WithBoundary.Equivalence.partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
       (I := I) α hf j).comp continuous_snd.continuousOn
         (fun p hp => hp.2.1)
   exact hinv'.mul hpartial

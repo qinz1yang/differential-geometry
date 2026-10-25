@@ -26,40 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem curveVelocity_affine
-    (γ : ℝ → M) (c d t : ℝ)
-    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ (c * t + d)) :
-    curveVelocity (I := I) (fun s => γ (c * s + d)) t =
-      c • curveVelocity (I := I) γ (c * t + d) := by
-  let a : ℝ → ℝ := fun s => c * s + d
-  have ha : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) a t := by
-    have ha_inf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ a := by
-      exact contMDiff_const.mul contMDiff_id |>.add contMDiff_const
-    exact ha_inf.contMDiffAt.mdifferentiableAt (by simp)
-  have hcomp :=
-    mfderiv_comp_apply (f := a) (g := γ) (x := t) hγ ha (1 : ℝ)
-  have ha_one : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) a t (1 : ℝ) = c := by
-    rw [mfderiv_eq_fderiv]
-    have hfd : HasFDerivAt a (c • (1 : ℝ →L[ℝ] ℝ)) t := by
-      let : NormedAddCommGroup ℝ := Real.normedAddCommGroup
-      let : NormedSpace ℝ ℝ := NormedAlgebra.toNormedSpace ℝ
-      change HasFDerivAt (fun s : ℝ => c * s + d) (c • (1 : ℝ →L[ℝ] ℝ)) t
-      exact ((hasFDerivAt_id t).const_mul c).add_const d
-    rw [hfd.fderiv]
-    change c • ((1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) = c
-    rw [one_apply_eq_self, smul_eq_mul, mul_one]
-  change mfderiv 𝓘(ℝ, ℝ) I (γ ∘ a) t (1 : ℝ) =
-    c • mfderiv 𝓘(ℝ, ℝ) I γ (a t) (1 : ℝ)
-  rw [hcomp, ha_one]
-  change mfderiv 𝓘(ℝ, ℝ) I γ (a t) c =
-    c • mfderiv 𝓘(ℝ, ℝ) I γ (a t) (1 : ℝ)
-  calc
-    mfderiv 𝓘(ℝ, ℝ) I γ (a t) c =
-        mfderiv 𝓘(ℝ, ℝ) I γ (a t) (c • (1 : ℝ)) := by
-      rw [smul_eq_mul, mul_one]
-    _ = c • mfderiv 𝓘(ℝ, ℝ) I γ (a t) (1 : ℝ) :=
-      map_smul (mfderiv 𝓘(ℝ, ℝ) I γ (a t)) c (1 : ℝ)
-
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
@@ -104,7 +70,7 @@ private theorem prescribed_tail_velocity
   have hdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma ((1 - s) * 1 + s) :=
     (intrinsicGeodesic_contMDiff (I := I) g hEnorm p v).contMDiffAt.mdifferentiableAt
       (by simp)
-  have hvel := curveVelocity_affine (I := I) gamma (1 - s) s 1 hdiff
+  have hvel := curveVelocity_comp_affine (I := I) gamma (1 - s) s 1 hdiff
   have htime : (1 - s) * 1 + s = 1 := by ring
   rw [htime] at hvel
   change (curveVelocity (I := I) eta 1 : E) =

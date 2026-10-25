@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Topology.Instances.AddCircle.Real
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimitR7A
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.CircleArc
 
 set_option autoImplicit false
 noncomputable section
@@ -9,21 +10,6 @@ open Set Filter
 open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry
-
-theorem lift_add_int {ψ : ℝ → ℝ} (hψp : ∀ t, ψ (t + 1) = ψ t + 1) (t : ℝ) (k : ℤ) :
-    ψ (t + k) = ψ t + k := by
-  induction k using Int.induction_on with
-  | zero => simp
-  | succ n ih =>
-    push_cast at ih ⊢
-    rw [← add_assoc, hψp, ih]
-    ring
-  | pred n ih =>
-    push_cast at ih ⊢
-    have h := hψp (t + (-(n : ℝ) - 1))
-    have h1 : t + (-(n : ℝ) - 1) + 1 = t + -(n : ℝ) := by ring
-    rw [h1, ih] at h
-    linarith
 
 theorem increment_small {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ t, ψ (t + 1) = ψ t + 1)
     {x c : Fin 3 → ℝ} {g₀ : ℝ} (hg₀ : g₀ ≤ 1 / 4)
@@ -66,7 +52,7 @@ theorem increment_small {ψ : ℝ → ℝ} (hψm : Monotone ψ) (hψp : ∀ t, �
       linarith
     have hψy : ∀ j, ∃ m : ℤ, ψ (y j) = c j + m := fun j => by
       obtain ⟨m, hm⟩ := hmark j
-      exact ⟨m + k j, by simp only [y]; rw [lift_add_int hψp, hm]; push_cast; ring⟩
+      exact ⟨m + k j, by simp only [y]; rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof.add_int_of_add_one hψp, hm]; push_cast; ring⟩
     have hysep : ∀ i j, i ≠ j → g₀ ≤ |y i - y j| := fun i j hij => by
       have := hx i j hij (-(k i - k j))
       simp only [y]

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.FiniteOrderBound
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.EnergyBound
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
@@ -39,74 +40,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma sharpDiffExplicit_wkpNorm_sub_le
-    {K : ℕ} {Ω : Set EuclN}
-    (hΩ : IsOpen Ω) {u v : EuclN → ℝ}
-    (hu : MemWkp (d := Module.finrank ℝ E) K 2 u Ω)
-    (hv : MemWkp (d := Module.finrank ℝ E) K 2 v Ω) :
-    iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (fun y => u y - v y) Ω ≤
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 u Ω
-        + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 v Ω := by
-  classical
-  have h_fun : (fun y => u y - v y) = (fun y => u y + (fun y => - v y) y) := by
-    funext y; ring
-  rw [h_fun]
-  have hv_neg : MemWkp (d := Module.finrank ℝ E) K 2 (fun y => - v y) Ω :=
-    MemWkp.neg (d := Module.finrank ℝ E) (by norm_num) hΩ hv
-  refine le_trans (wkpNorm_add_le (d := Module.finrank ℝ E) (by norm_num) hΩ hu hv_neg) ?_
-  have h_neg_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (fun y => - v y) Ω =
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 v Ω := by
-    have h_smul : (fun y => - v y) = (fun y => (-1 : ℝ) * v y) := by
-      funext y; ring
-    rw [h_smul, wkpNorm_const_smul (d := Module.finrank ℝ E) (by norm_num) hΩ hv (-1)]
-    simp
-  rw [h_neg_eq]
-
-omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma sharpDiffExplicit_layerA_coeff_contDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M) (m : ℕ)
-    (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (a b : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
-            (l (Fin.last m))) y)
-          (EuclideanSpace.single b 1))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_diffOn : ContDiffOn ℝ (⊤ : ℕ∞)
-      (weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α a b (l (Fin.last m))
-  have h_fderiv : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun y => fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
-          (l (Fin.last m))) y)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    ((contDiffOn_infty_iff_fderiv_of_isOpen h_open).1 h_diffOn).2
-  have h_eval : ContDiff ℝ (⊤ : ℕ∞)
-      (fun (L : EuclN →L[ℝ] ℝ) => L (EuclideanSpace.single b 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single b (1 : ℝ))).contDiff
-  exact h_eval.contDiffOn.comp h_fderiv (mapsTo_univ _ _)
-
-private lemma rhsZeroAggregate_sum_const_le
-    {ι : Type*} (t : Finset ι) (f : ι → ℝ≥0∞) (C : ℝ) (R : ℝ≥0∞)
-    (hC : 0 ≤ C) (hf : ∀ a ∈ t, f a ≤ ENNReal.ofReal C * R) :
-    (∑ a ∈ t, f a) ≤ ENNReal.ofReal ((t.card : ℝ) * C) * R := by
-  classical
-  have h := sum_le_of_le_ofReal_mul t f (fun _ => C) R (fun _ _ => hC) hf
-  simpa only [Finset.sum_const, nsmul_eq_mul] using h
-
-private lemma rhsZeroAggregate_fintype_sum_const_le
-    {ι : Type*} [Fintype ι] (f : ι → ℝ≥0∞) (C : ℝ) (R : ℝ≥0∞)
-    (hC : 0 ≤ C) (hf : ∀ a, f a ≤ ENNReal.ofReal C * R) :
-    (∑ a, f a) ≤ ENNReal.ofReal ((Fintype.card ι : ℝ) * C) * R := by
-  classical
-  simpa only [Finset.card_univ] using
-    rhsZeroAggregate_sum_const_le Finset.univ f C R hC (fun a _ => hf a)
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
@@ -218,7 +151,7 @@ private lemma rhsZeroAggregate_le_at_target
       (chartTargetEuclid (I := I) (M := M) β)
   have h_high (β : M) :
       (∑ Q, resolventNorm (K + 1) β Q) ≤ ENNReal.ofReal Cqtot * Rhs_effective := by
-    exact (rhsZeroAggregate_fintype_sum_const_le (resolventNorm (K + 1) β)
+    exact (sum_univ_le_ofReal_card_mul (resolventNorm (K + 1) β)
       (H.highResolventConstant K) Rhs_effective (H.highResolventConstant_nonneg K)
       (fun Q => h_bridge _ (H.highResolventConstant K) (H.highResolventExponent K)
         (H.highResolventConstant_nonneg K) hResH_le_K
@@ -228,7 +161,7 @@ private lemma rhsZeroAggregate_le_at_target
         ∑ Q, resolventNorm (K + 1) β' Q) ≤
       ENNReal.ofReal (((transportChartCenters (I := I) (M := M) β).card : ℝ) * Cqtot) *
         Rhs_effective :=
-    rhsZeroAggregate_sum_const_le (transportChartCenters (I := I) (M := M) β)
+    energy_sum_const_bound (transportChartCenters (I := I) (M := M) β)
       (fun β' => ∑ Q, resolventNorm (K + 1) β' Q) Cqtot Rhs_effective hCqtot_nn
       (fun β' _ => h_high β')
   have h_high_both (β : M) :
@@ -262,7 +195,7 @@ private lemma rhsZeroAggregate_le_at_target
       ENNReal.ofReal
         ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * H.lowResolventConstant K) *
         Rhs_effective :=
-    rhsZeroAggregate_fintype_sum_const_le (resolventNorm K β)
+    sum_univ_le_ofReal_card_mul (resolventNorm K β)
       (H.lowResolventConstant K) Rhs_effective (H.lowResolventConstant_nonneg K)
       (fun Q => h_bridge _ (H.lowResolventConstant K) (H.lowResolventExponent K)
         (H.lowResolventConstant_nonneg K) hResL_le
@@ -270,7 +203,7 @@ private lemma rhsZeroAggregate_le_at_target
   have hS3 :
       (∑ β ∈ transportChartCenters (I := I) (M := M) α,
         ∑ Q, resolventNorm K β Q) ≤ ENNReal.ofReal Clow_α * Rhs_effective := by
-    exact (rhsZeroAggregate_sum_const_le (transportChartCenters (I := I) (M := M) α)
+    exact (energy_sum_const_bound (transportChartCenters (I := I) (M := M) α)
       (fun β => ∑ Q, resolventNorm K β Q)
       ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * H.lowResolventConstant K)
       Rhs_effective (mul_nonneg (Nat.cast_nonneg _) (H.lowResolventConstant_nonneg K))
@@ -286,13 +219,13 @@ private lemma rhsZeroAggregate_le_at_target
       ENNReal.ofReal
         ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * H.partialConstant K) *
         Rhs_effective :=
-    rhsZeroAggregate_fintype_sum_const_le (partialNorm P)
+    sum_univ_le_ofReal_card_mul (partialNorm P)
       (H.partialConstant K) Rhs_effective (H.partialConstant_nonneg K)
       (fun k => h_bridge _ (H.partialConstant K) (H.partialExponent K)
         (H.partialConstant_nonneg K) hPar_le (H.partial_bound i P k K hKN))
   have hS4 : (∑ P, ∑ k, partialNorm P k) ≤
       ENNReal.ofReal partialConstant' * Rhs_effective := by
-    exact (rhsZeroAggregate_fintype_sum_const_le (fun P => ∑ k, partialNorm P k)
+    exact (sum_univ_le_ofReal_card_mul (fun P => ∑ k, partialNorm P k)
       ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * H.partialConstant K)
       Rhs_effective (mul_nonneg (Nat.cast_nonneg _) (H.partialConstant_nonneg K))
       h_partial).trans_eq (by rw [hCpar'_def])
@@ -303,7 +236,7 @@ private lemma rhsZeroAggregate_le_at_target
       (chartTargetEuclid (I := I) (M := M) α)
   have hS5 : (∑ P, componentNorm P) ≤
       ENNReal.ofReal componentConstant' * Rhs_effective := by
-    exact (rhsZeroAggregate_fintype_sum_const_le componentNorm
+    exact (sum_univ_le_ofReal_card_mul componentNorm
       (H.componentConstant K) Rhs_effective (H.componentConstant_nonneg K)
       (fun P => h_bridge _ (H.componentConstant K) (H.componentExponent K)
         (H.componentConstant_nonneg K) hCom_le
@@ -315,7 +248,7 @@ private lemma rhsZeroAggregate_le_at_target
       (chartTargetEuclid (I := I) (M := M) α)
   have hS6 : (∑ P, crossRightNorm P) ≤
       ENNReal.ofReal crossRightConstant' * Rhs_effective := by
-    exact (rhsZeroAggregate_fintype_sum_const_le crossRightNorm
+    exact (sum_univ_le_ofReal_card_mul crossRightNorm
       (H.crossRightConstant K) Rhs_effective (H.crossRightConstant_nonneg K)
       (fun P => h_bridge _ (H.crossRightConstant K) (H.crossRightExponent K)
         (H.crossRightConstant_nonneg K) hCcR_le
@@ -331,13 +264,13 @@ private lemma rhsZeroAggregate_le_at_target
       ENNReal.ofReal
         ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * H.cutoffConstant K) *
         Rhs_effective :=
-    rhsZeroAggregate_fintype_sum_const_le (cutoffNorm P)
+    sum_univ_le_ofReal_card_mul (cutoffNorm P)
       (H.cutoffConstant K) Rhs_effective (H.cutoffConstant_nonneg K)
       (fun k => h_bridge _ (H.cutoffConstant K) (H.cutoffExponent K)
         (H.cutoffConstant_nonneg K) hCcut_le (H.cutoff_bound i P k K hKN))
   have hS7 : (∑ P, ∑ k, cutoffNorm P k) ≤
       ENNReal.ofReal cutoffConstant' * Rhs_effective := by
-    exact (rhsZeroAggregate_fintype_sum_const_le (fun P => ∑ k, cutoffNorm P k)
+    exact (sum_univ_le_ofReal_card_mul (fun P => ∑ k, cutoffNorm P k)
       ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * H.cutoffConstant K)
       Rhs_effective (mul_nonneg (Nat.cast_nonneg _) (H.cutoffConstant_nonneg K))
       h_cutoff).trans_eq (by rw [hCcut'_def])
@@ -438,25 +371,6 @@ private lemma sharpDiffBdd_level_zero_wkpNorm_at_target
       ENNReal.ofReal_mul hCmu_nn]]
   ring_nf
   exact le_refl _
-
-open DifferentialGeometry.Analysis.Spectral in
-omit [CompleteSpace E] in
-private lemma sharpDiffExplicit_iter_memWkp
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (j K : ℕ)
-    (idx : Fin j → Fin (Module.finrank ℝ E)) :
-    MemWkp (d := Module.finrank ℝ E) K 2
-      (eigenvectorChartIteratedPartial (I := I) (M := M)
-        g r s i α P₀ j idx)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have h_chart_compact : MemWkp (d := Module.finrank ℝ E) (K + j) 2
-      (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    eigenvector_chartComponent_memWkp_arbitrary (I := I) (M := M)
-      g r s i (K + j) α P₀
-  exact (eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
-    (I := I) (M := M) g r s i α P₀ j K h_chart_compact idx).1
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
@@ -622,9 +536,9 @@ private lemma eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_at_target
       (Finset.univ : Finset (Fin (Module.finrank ℝ E))) _ (fun b _ => ?_)
     obtain ⟨_Kc_ab, _hKc_ab_nn, hKc_ab⟩ := sharp_wkpNorm_coef_mul_factor_le_uniform
       (I := I) (M := M) α K
-      (sharpDiffExplicit_layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
+      (layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
     exact (hKc_ab _
-      (sharpDiffExplicit_iter_memWkp (I := I) (M := M) g r s i α P₀
+      (sharp_iter_memWkp (I := I) (M := M) g r s i α P₀
         (m + 1) K (Fin.cons a (Fin.init l)))
       (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ (m + 1)
@@ -646,7 +560,7 @@ private lemma eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_at_target
             g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
           (chartTargetEuclid (I := I) (M := M) α))
         (chartTargetEuclid (I := I) (M := M) α) :=
-      (sharpDiffExplicit_iter_memWkp (I := I) (M := M) g r s i α P₀
+      (sharp_iter_memWkp (I := I) (M := M) g r s i α P₀
         (m + 1) (K + 1) (Fin.cons a (Fin.init l))).chosenWeakPartial_mem b
     have h_chosen_ae_zero :
         DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
@@ -670,7 +584,7 @@ private lemma eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_at_target
       (I := I) (M := M) α K
       (densityDerivOnEuclid_contDiffOn (I := I) g α (l (Fin.last m)))
     exact (hKc _
-      (sharpDiffExplicit_iter_memWkp (I := I) (M := M) g r s i α P₀
+      (sharp_iter_memWkp (I := I) (M := M) g r s i α P₀
         m K (Fin.init l))
       (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ m (Fin.init l))).1
@@ -743,7 +657,7 @@ private lemma eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_at_target
           (chartTargetEuclid (I := I) (M := M) α)
         + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerC
           (chartTargetEuclid (I := I) (M := M) α) :=
-    sharpDiffExplicit_wkpNorm_sub_le hΩ_open hAB_mem hC_mem
+    sharp_wkpNorm_sub_le hΩ_open hAB_mem hC_mem
   have h_sABCD_le : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sABCD
       (chartTargetEuclid (I := I) (M := M) α) ≤
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sABC
@@ -858,20 +772,6 @@ private lemma eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_at_target
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
-private lemma sharpDiffExplicit_diff_memWkp
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (N : ℕ)
-    (H : EigenvectorChartRightHandSideDifferentiatedSharpWkpBoundsUpToOrder (I := I) (M := M) g r s α P₀ N)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (m K' : ℕ) (hN : m + 1 + K' ≤ N) (l : Fin m → Fin (Module.finrank ℝ E)) :
-    MemWkp (d := Module.finrank ℝ E) K' 2
-      (eigenvectorChartRHSDiff (I := I) (M := M) g r s i α P₀ m l)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  eigenvectorChartRHSDiff_memWkp (I := I) (M := M) g r s i α P₀
-    m K' l (fun β Q => H.resolventComponentRegularity i (m + 1 + K') β Q hN)
-
-open DifferentialGeometry.Analysis.Spectral in
-omit [CompleteSpace E] in
 private lemma sharpDiffBdd_recursion_at_target
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (N eAtomMax : ℕ)
@@ -922,7 +822,7 @@ private lemma sharpDiffBdd_recursion_at_target
             (eigenvectorChartRHSDiff (I := I) (M := M)
               g r s i α P₀ m (Fin.init l))
             (chartTargetEuclid (I := I) (M := M) α) := fun i =>
-        sharpDiffExplicit_diff_memWkp (I := I) (M := M) g r s α P₀ N
+        sharpDiffBdd_diff_memWkp (I := I) (M := M) g r s α P₀ N
           H i m (K + 1) hKN_diff (Fin.init l)
       have h_prev_ae_zero : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
           eigenvectorChartRHSDiff (I := I) (M := M) g r s i α P₀ m
@@ -966,7 +866,7 @@ private lemma sharpDiffBdd_recursion_at_target
         rw [h_arith]
         refine le_trans h_eig ?_
         refine mul_le_mul_of_nonneg_right ?_ (zero_le)
-        exact sharp_ofReal_const_pow_eigen_inv_le
+        exact ofReal_const_pow_eigen_inv_le
           (I := I) (M := M) g r s i (H.eigenvectorConstant_nonneg _)
           (le_trans (h_atom_bd (K + (m + 1)) (by omega)).1 (Nat.le_succ _))
       have hAtomB_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -1009,7 +909,7 @@ private lemma sharpDiffBdd_recursion_at_target
         rw [h_arith]
         refine le_trans h_eig ?_
         refine mul_le_mul_of_nonneg_right ?_ (zero_le)
-        exact sharp_ofReal_const_pow_eigen_inv_le
+        exact ofReal_const_pow_eigen_inv_le
           (I := I) (M := M) g r s i (H.eigenvectorConstant_nonneg _)
           (le_trans (h_atom_bd ((K + 1) + (m + 1)) (by omega)).1 (Nat.le_succ _))
       have hAtomC_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),
@@ -1040,7 +940,7 @@ private lemma sharpDiffBdd_recursion_at_target
         refine le_trans h_bridge ?_
         refine le_trans (H.eigenvector_bound i (K + m) (by omega)) ?_
         refine mul_le_mul_of_nonneg_right ?_ (zero_le)
-        exact sharp_ofReal_const_pow_eigen_inv_le
+        exact ofReal_const_pow_eigen_inv_le
           (I := I) (M := M) g r s i (H.eigenvectorConstant_nonneg _)
           (le_trans (h_atom_bd (K + m) (by omega)).1 (Nat.le_succ _))
       have hAtomD_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),
@@ -1086,7 +986,7 @@ private lemma sharpDiffBdd_recursion_at_target
           C_K1 hC_K1_nn hAtomE_bd
           h_prev_mem_succ h_prev_ae_zero
       obtain ⟨Cden, hCden_nn, hCden_bd⟩ :=
-        sharpDiff_wkpNorm_coef_mul_factor_le_uniform (I := I) (M := M) α K
+        sharp_wkpNorm_coef_mul_factor_le_uniform (I := I) (M := M) α K
           (one_div_densityOnEuclid_contDiffOn
             (I := I) (M := M) g α)
       refine ⟨Cden * Cnum, mul_nonneg hCden_nn hCnum_nn, fun i => ?_⟩

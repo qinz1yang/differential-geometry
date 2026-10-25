@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Flow
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+import DifferentialGeometry.Geometry.Comparison.Variation.Variation
 
 noncomputable section
 
@@ -111,7 +112,7 @@ private theorem spatial_pushforward_chartCoord_contMDiffAt
     (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v]
 
 omit [SigmaCompactSpace M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
-private theorem flow_metric_pairing_hasDerivWithinAt_of_neg_velocity_aux
+theorem flow_metric_pairing_hasDerivWithinAt_of_neg_velocity_aux
     (g : SmoothRiemannianMetric I M)
     (X : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
@@ -186,8 +187,8 @@ private theorem flow_metric_pairing_hasDerivWithinAt_of_neg_velocity_aux
     exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
   have hmc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I)
     g γ V W t hγ_at.continuousAt hchartDeriv (hchartRepDiff v) (hchartRepDiff w)
-  have hG2v := flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x v
-  have hG2w := flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
+  have hG2v := DifferentialGeometry.RicciFlow.flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x v
+  have hG2w := DifferentialGeometry.RicciFlow.flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
   have hAval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
       = -g.inner ((Φ_fam t : M → M) x)
           ((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
@@ -251,34 +252,6 @@ theorem flow_metric_pairing_hasDerivWithinAt
   rw [show -X t = (-1 : ℝ) • X t by simp,
     lieDerivMetric_smul_vectorField]
   ring
-
-omit [SigmaCompactSpace M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
-theorem flow_metric_pairing_hasDerivWithinAt_of_neg_velocity
-    (g : SmoothRiemannianMetric I M)
-    (X : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hΦode : ∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x)
-        (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (-(X t ((Φ_fam t : M → M) x)))))
-    (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
-    (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (v w : TangentSpace I x) :
-    HasDerivWithinAt
-      (fun s : ℝ => g.inner ((Φ_fam s : M → M) x)
-        (mfderiv I I (Φ_fam s : M → M) x v) (mfderiv I I (Φ_fam s : M → M) x w))
-      (-lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v)
-          (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t := by
-  have h := flow_metric_pairing_hasDerivWithinAt (I := I) g (fun s => -X s) T Φ_fam
-    (by
-      intro z s hs
-      simpa using hΦode z s hs) hjoint t ht x v w
-  convert h using 1
-  rw [show -X t = (-1 : ℝ) • X t by simp,
-    lieDerivMetric_smul_vectorField]
-  ring
-
 
 end DifferentialGeometry.Geometry.Riemannian.Variation
 

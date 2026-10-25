@@ -102,7 +102,7 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
     (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0) with hQ3
   have t1 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x (A1 - A2 + Q1 - Q2) Q3
   have t2 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x (A1 - A2 + Q1) Q2
-  have t3 := sqrt_metric_inner_add_le (I := I) (M := M) g₀ x (A1 - A2) Q1
+  have t3 := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x (A1 - A2) Q1
   have t4 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x A1 A2
   have hA1_le : Real.sqrt (g₀.inner x A1 A1) ≤ Cq * (κ * κ) := by
     have h := hquad v0 Bb Ba
@@ -246,7 +246,7 @@ private theorem deTurckLieConnectionDifferenceDerivCoeffField_component_sq_le
     exact mul_le_mul_of_nonneg_left (hkernel (e i) (hunit i) a' b') (by norm_num)
   have hframe (i : Fin n) (a' : Fin (Module.finrank ℝ E)) :
       |g₀.inner x (e i) (B a')| ≤ κ := by
-    refine le_trans (abs_metric_inner_le (I := I) (M := M) g₀ x _ _) ?_
+    refine le_trans (SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x _ _) ?_
     rw [hunit_sqrt i, one_mul]
     exact hpinch a'
   have hcoframe (a' b' : Fin (Module.finrank ℝ E)) : |c a' b'| ≤ κ * κ := by

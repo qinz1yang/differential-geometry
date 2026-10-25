@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedBuffer
 
 set_option autoImplicit false
 
@@ -26,51 +27,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private theorem exists_ray_chain_times_P6L {T ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ N : ℕ, 0 < N ∧ T / N < ρ := by
-  refine ⟨⌈T / ρ⌉₊ + 1, Nat.succ_pos _, ?_⟩
-  have hN : T / ρ < (⌈T / ρ⌉₊ + 1 : ℕ) := by
-    push_cast
-    exact (Nat.le_ceil _).trans_lt (lt_add_one _)
-  have hNpos : (0 : ℝ) < (⌈T / ρ⌉₊ + 1 : ℕ) := by positivity
-  rw [div_lt_iff₀ hNpos]
-  rw [div_lt_iff₀ hρ] at hN
-  linarith
-
-private theorem isCompact_image_Iic_of_ray_P6L {X : Type*} [TopologicalSpace X] {rho : ℝ}
-    (g : C(Ico 0 rho, X)) (T : Ico 0 rho) :
-    IsCompact (g '' {s : Ico 0 rho | (s : ℝ) ≤ T}) := by
-  refine IsCompact.image ?_ g.continuous
-  have hcl : {s : Ico 0 rho | (s : ℝ) ≤ T} =
-      (Subtype.val : Ico 0 rho → ℝ) ⁻¹' Icc 0 (T : ℝ) := by
-    ext s
-    simp only [mem_ofPred_eq, mem_preimage, mem_Icc]
-    exact ⟨fun h => ⟨s.2.1, h⟩, fun h => h.2⟩
-  rw [hcl]
-  apply (Topology.IsInducing.subtypeVal).isCompact_preimage' isCompact_Icc
-  intro r hr
-  exact ⟨⟨r, hr.1, hr.2.trans_lt T.2.2⟩, rfl⟩
-
-private theorem ray_chain_step_P6L {rho T : ℝ} {N : ℕ} (hN : 0 < N) (hT : 0 ≤ T)
-    {ρ : ℝ} (hNT : T / N < ρ) (sk : ℕ → Ico 0 rho)
-    (hsk : ∀ k, (sk k : ℝ) = min (k * T / N) T) (k : ℕ) (hk : k < N) :
-    edist (sk k) (sk (k + 1)) < ENNReal.ofReal ρ := by
-  have hNr : (0 : ℝ) < N := by exact_mod_cast hN
-  have h1 : (k : ℝ) * T / N ≤ T := by
-    rw [div_le_iff₀ hNr]
-    have : (k : ℝ) ≤ N := by exact_mod_cast hk.le
-    nlinarith
-  have h2 : ((k + 1 : ℕ) : ℝ) * T / N ≤ T := by
-    rw [div_le_iff₀ hNr]
-    have : ((k + 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast hk
-    nlinarith
-  rw [edist_dist, Subtype.dist_eq, Real.dist_eq, hsk, hsk, min_eq_left h1, min_eq_left h2]
-  have heq : (k : ℝ) * T / N - ((k + 1 : ℕ) : ℝ) * T / N = -(T / N) := by
-    push_cast
-    ring
-  rw [heq, abs_neg, abs_of_nonneg (by positivity)]
-  exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt (by positivity) hNT)).mpr hNT
-
 private theorem sqrt_mul_chain_radius_le_P6L {Q K L c : ℝ} (hQ : 0 < Q) (hK : 1 ≤ K)
     (hL : 3 ≤ L) (hc0 : 0 ≤ c) (hc : c ≤ 1 / 20) :
     Real.sqrt Q * (2 * (2 * (c / Real.sqrt (2 * ((K + 1) * L * Q))))) ≤ 2 := by
@@ -83,37 +39,6 @@ private theorem sqrt_mul_chain_radius_le_P6L {Q K L c : ℝ} (hQ : 0 < Q) (hK : 
     rw [mul_div_assoc', div_le_iff₀ hpos]
     nlinarith
   nlinarith
-
-private theorem terminal_ball_subset_of_scaled_dist_lt_P6L {P : OrientedThreeStage.{u}}
-    {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
-    (x c : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
-    {rho Rad r : ℝ} (hrho : 0 ≤ rho) (hr0 : 0 ≤ r)
-    (hc : riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x c <
-      ENNReal.ofReal rho)
-    (hr : rho + Real.sqrt Q * r ≤ Rad)
-    (hU : ∀ y ∈ riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
-      Rad, y.val ∈ U) :
-    riemannianBallOf (A.flow.base.metric s) c.val r ⊆ U := by
-  let U' : Set ((A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :=
-    {y | y.val ∈ U}
-  have hU' : riemannianBallOf (scaleMetric Q hQ
-      (A.endpointTerminalLimitMetric P).metric) x Rad ⊆ U' := by
-    intro y hy
-    exact hU y hy
-  have hsub : riemannianBallOf (A.endpointTerminalLimitMetric P).metric c r ⊆ U' :=
-    DifferentialGeometry.riemannianBallOf_subset_of_scaled_edist_lt
-      (g := (A.endpointTerminalLimitMetric P).metric) (Q := Q) (rho := rho)
-      (Rad := Rad) (r := r) (x := x) (c := c) (U := U') hQ hc hrho hr0 hr hU'
-  intro w hw
-  have hmem : w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen := by
-    change w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
-    rw [A.terminalRegularRegion_eq_univ P]
-    trivial
-  have hw' : riemannianEDistOf (A.endpointTerminalLimitMetric P).metric c ⟨w, hmem⟩ <
-      ENNReal.ofReal r := by
-    rw [A.riemannianEDistOf_endpointTerminalLimitMetric]
-    exact hw
-  exact hsub hw'
 
 theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6L
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -190,7 +115,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6L
       (2 * Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m))))) :=
     div_pos (localPropagationRadius_pos Cgrad.coe_nonneg) (by positivity)
   have hT0 : (0 : ℝ) ≤ times m := (times m).2.1
-  obtain ⟨N, hN0, hNT⟩ := exists_ray_chain_times_P6L (T := (times m : ℝ)) hρ
+  obtain ⟨N, hN0, hNT⟩ := exists_ray_chain_times (T := (times m : ℝ)) hρ
   have hNr : (0 : ℝ) < N := by exact_mod_cast hN0
   obtain ⟨sk, hsk⟩ : ∃ sk : ℕ → Ico 0 rho,
       ∀ k, (sk k : ℝ) = min (k * (times m : ℝ) / N) (times m) :=
@@ -201,7 +126,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6L
   have hskN : sk N = times m := Subtype.ext (by
     rw [hsk, mul_div_cancel_left₀ _ hNr.ne', min_self])
   have hskle (k : ℕ) : (sk k : ℝ) ≤ times m := by rw [hsk]; exact min_le_right _ _
-  have hKset := isCompact_image_Iic_of_ray_P6L g (times m)
+  have hKset := isCompact_image_Iic_of_ray g (times m)
   have href : ∀ k, (M.domain k).referenceMetric = (M.domain k).limitMetric := fun k => by
     rw [hcanonical k]
     rfl
@@ -218,7 +143,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6L
     refine (Filter.eventually_all_finset _).mpr fun k hk => ?_
     refine eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ ?_
     rw [hg]
-    exact ray_chain_step_P6L hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
+    exact ray_chain_step hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
   have hrho0 : 0 < rho := by
     have h := s0.2.2
     rw [hs0] at h
@@ -294,7 +219,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6L
         rw [hskN]
       rw [hL] at h1
       exact h1)
-    (fun k hk => terminal_ball_subset_of_scaled_dist_lt_P6L (A (f n)) hQn (x (f n))
+    (fun k hk => OrientedThreeStage.ClosedSlab.ball_subset_of_scaled_dist_lt (A (f n)) hQn (x (f n))
       (F.map n (g (sk k))) (U (f n)) hrho0.le hr0 (hd k hk.le) (by linarith)
       (hU (f n)))
     (hU (f n) _ ((hd N le_rfl).trans_le (ENNReal.ofReal_le_ofReal (by linarith))))

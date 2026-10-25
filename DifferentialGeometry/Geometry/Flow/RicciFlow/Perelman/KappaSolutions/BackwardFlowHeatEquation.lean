@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowDensityFlux
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHeatDistribution
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.Integration.Integral.SubtypeSupport
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -111,16 +112,6 @@ private theorem tendsto_backward_flow_cutoff_tensor_mass
   simp_rw [heq] at hlimit
   exact hlimit
 
-private theorem integral_subtype_comap_smul_eq_of_tsupport_subset
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {a b : ℝ} (ψ : ℝ → ℝ) (f : ℝ → F) (hs : tsupport ψ ⊆ Icc a b) :
-    (∫ t : Icc a b, ψ t • f t ∂volume.comap Subtype.val) =
-      ∫ t, ψ t • f t := by
-  rw [integral_subtype_comap (f := fun t => ψ t • f t) measurableSet_Icc]
-  apply setIntegral_eq_integral_of_forall_compl_eq_zero
-  intro t ht
-  rw [image_eq_zero_of_notMem_tsupport (fun h => ht (hs h)), zero_smul]
-
 private theorem tendsto_backward_flow_cutoff_defect
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -187,7 +178,7 @@ private theorem tendsto_backward_flow_cutoff_defect
   have hdcc : tsupport (deriv ψ) ⊆ Icc 1 T := tsupport_deriv_subset.trans hψcc
   have heq (φ : ℝ → ℝ) (f : ℝ → ℝ) (hs : tsupport φ ⊆ Icc 1 T) :
       (∫ t : Icc (1 : ℝ) T, φ t * f t ∂μ) = ∫ t, φ t * f t := by
-    exact integral_subtype_comap_smul_eq_of_tsupport_subset φ f hs
+    exact Analysis.integral_subtype_comap_smul_eq_of_tsupport_subset φ f hs
   convert hresult using 1
   funext i
   congr 1

@@ -107,6 +107,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restric
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryBoundary
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -614,26 +615,6 @@ def restrictAlongBoundaryCollar
   exact (T.contMDiffOn_restrictAlongHalfCollar S K hK hext a).mono
     (le_of_eq (T.restrictAlongHalfCollar_source S K hK a))
 
-private theorem alongHalfCollar_isBoundaryPoint_iff (p : Torus × EuclideanHalfSpace 1) :
-    halfCollarModel.IsBoundaryPoint p ↔ p.2.val 0 = 0 := by
-  have hi : halfCollarModel.IsInteriorPoint p ↔ 0 < p.2.val 0 := by
-    change p ∈ halfCollarModel.interior (Torus × EuclideanHalfSpace 1) ↔ 0 < p.2.val 0
-    rw [ModelWithCorners.interior_prod]
-    constructor
-    · intro hp
-      have hh := hp.2
-      change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint p.2 at hh
-      rw [ModelWithCorners.IsInteriorPoint,
-        interior_range_modelWithCornersEuclideanHalfSpace] at hh
-      exact hh
-    · intro hp
-      refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
-      change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint p.2
-      rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
-      exact hp
-  rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, hi, not_lt]
-  exact ⟨fun hp => le_antisymm hp p.2.property, fun hp => hp.le⟩
-
 theorem restrictAlongHalfCollar_isBoundaryPoint_iff
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
     (hext : ∀ i, T.externalPiece i ∉ S) (a : T.AlongBoundarySide S K)
@@ -653,7 +634,7 @@ theorem restrictAlongHalfCollar_isBoundaryPoint_iff
   change halfCollarModel.IsBoundaryPoint (e.symm q) ↔
     (modelWithCornersEuclideanHalfSpace 3).IsBoundaryPoint (e (e.symm q)) at hh
   rw [e.right_inv hq] at hh
-  exact hh.symm.trans (alongHalfCollar_isBoundaryPoint_iff (e.symm q))
+  exact hh.symm.trans (surgeryHalfCollar_isBoundaryPoint_iff (e.symm q))
 
 theorem restrictAlong_secondCountable
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
@@ -811,7 +792,7 @@ theorem restrictAlongHalfCollar_zero_boundary
   have hloc := (T.restrictAlongBoundaryCollar S K hK hext a).isLocalDiffeomorphAt
     halfCollarModel (modelWithCornersEuclideanHalfSpace 3) ∞ hs
   exact (hloc.isBoundaryPoint_iff (by simp)).mp
-    ((alongHalfCollar_isBoundaryPoint_iff (t, halfZero)).mpr rfl)
+    ((surgeryHalfCollar_isBoundaryPoint_iff (t, halfZero)).mpr rfl)
 
 theorem restrictAlong_isBoundaryPoint_iff
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)

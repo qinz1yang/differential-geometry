@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -21,10 +22,6 @@ theorem wallSide_one_apply_sph (z : ℂ) :
   change (exp ((σ.θ₃ : ℂ) * I) * conj z).im = _
   rw [Complex.mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
     Complex.conj_re, Complex.conj_im]
-  ring
-
-theorem sq_norm_eq_sph (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
-  rw [Complex.sq_norm, Complex.normSq_apply]
   ring
 
 theorem wallSide_zero_zero_sph : σ.wallSide 0 0 = 0 := by
@@ -51,7 +48,7 @@ theorem im_exp_mul_conj_sph (θ : ℝ) (w : ℂ) :
 theorem re_nonneg_of_sector_sph {θ : ℝ} (h0 : 0 < θ) (hθ : θ ≤ Real.pi / 2) {w : ℂ}
     (h1 : 0 ≤ w.im) (h2 : 0 ≤ (exp ((θ : ℂ) * I) * conj w).im) : 0 ≤ w.re := by
   rw [im_exp_mul_conj_sph] at h2
-  have hs := EuclidShape.sin_pos_aux h0 hθ
+  have hs := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.sin_pos_aux h0 hθ
   have hc := EuclidShape.cos_nonneg_aux h0 hθ
   have := mul_nonneg hc h1
   by_contra h
@@ -162,8 +159,8 @@ theorem norm_sphMoeb_le_one {a z : ℂ} (ha : ‖a‖ ≤ 1) (hz : ‖z‖ ≤ 1
       simp [mul_re]
     rw [h1, h2, h3, h4]
     rw [h5] at hre
-    have ha' : a.re ^ 2 + a.im ^ 2 ≤ 1 := by rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph]; nlinarith [norm_nonneg a]
-    have hz' : z.re ^ 2 + z.im ^ 2 ≤ 1 := by rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph]; nlinarith [norm_nonneg z]
+    have ha' : a.re ^ 2 + a.im ^ 2 ≤ 1 := by rw [← _root_.DifferentialGeometry.Geometry.sq_norm_complex]; nlinarith [norm_nonneg a]
+    have hz' : z.re ^ 2 + z.im ^ 2 ≤ 1 := by rw [← _root_.DifferentialGeometry.Geometry.sq_norm_complex]; nlinarith [norm_nonneg z]
     nlinarith [mul_nonneg (sub_nonneg.2 ha') (sub_nonneg.2 hz')]
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 key
 
@@ -245,7 +242,7 @@ theorem wallSide_two_apply_sph (z : ℂ) : σ.wallSide 2 z =
       Real.cos σ.θ₂ * (1 + σ.sphTTwoThree ^ 2) * z.im := by
   change (-(exp ((σ.θ₂ : ℂ) * I) * ((z - σ.vertexTwo) *
     conj (1 - σ.eps * conj σ.vertexTwo * z)))).im = _
-  rw [eps_sph hs, conj_vertexTwo_sph, vertexTwo_eq_sph, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph]
+  rw [eps_sph hs, conj_vertexTwo_sph, vertexTwo_eq_sph, _root_.DifferentialGeometry.Geometry.sq_norm_complex]
   simp only [neg_im, mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, conj_re, conj_im,
     one_re, one_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, neg_re,
     ofReal_neg, ofReal_one]
@@ -596,7 +593,7 @@ theorem refl_two_eq_self_sph {z : ℂ} (hw : σ.wallSide 2 z = 0) (h1 : 1 + σ.v
 theorem norm_sphMoeb_vertexTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     ‖sphMoeb σ.vertexTwo (σ.refl 2 z)‖ = ‖sphMoeb σ.vertexTwo z‖ := by
   rw [sphMoeb_refl_two hs hz, reflTwoAux_sph hs, norm_mul, Complex.norm_conj,
-    norm_exp_neg_two_mul_sph, one_mul]
+    _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_exp_neg_two_mul_sph, one_mul]
 
 theorem sphMoeb_vertexTwo_vertexOne :
     sphMoeb σ.vertexTwo σ.vertexOne = -(exp (-((σ.θ₂ : ℂ) * I)) * σ.sphTOneTwo) := by

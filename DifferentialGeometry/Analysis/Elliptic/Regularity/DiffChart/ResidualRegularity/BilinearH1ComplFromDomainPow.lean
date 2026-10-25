@@ -130,7 +130,7 @@ private noncomputable def chosenInnerPartialChartPushedU
     (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α)
 
-private lemma chartPushed_memW1p_of_laplacianDomainPow_two
+lemma chartPushed_memW1p_of_laplacianDomainPow_two
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
@@ -195,7 +195,7 @@ private lemma chosenInnerPartialChartPushedU_isWeakPartial
     h_chartPushed_memW1p i
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma locallyIntegrable_of_memLp_two_compact_open_subset
+lemma locallyIntegrable_of_memLp_two_compact_open_subset
     (K Ω' : Set EuclN) (_hK_compact : IsCompact K) (hΩ'_subset_K : Ω' ⊆ K)
     (hΩ'_meas : MeasurableSet Ω')
     {f : EuclN → ℝ}
@@ -938,7 +938,7 @@ private lemma base_f_chart_ae_eq_piecePreimage_add_residual_chartPulled
   rw [hy_add, hy_piece1]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma vol_abs_chartPulledWeighted_on_chartTarget
+lemma vol_abs_chartPulledWeighted_on_chartTarget
     (g : SmoothRiemannianMetric I M) (α : M) :
     (volume : Measure EuclN).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid

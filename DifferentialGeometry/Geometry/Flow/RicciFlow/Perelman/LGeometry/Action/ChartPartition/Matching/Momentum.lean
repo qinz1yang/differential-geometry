@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Ch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.InitialSegment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.TwoPieces
 import DifferentialGeometry.Topology.Manifold.CurveChart.InitialSegment
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.RefinedSegments
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.StrictChartPartition
 
 set_option autoImplicit false
 
@@ -27,21 +29,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 variable {D : RealTimeInterval}
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] in
-private theorem nodeMatch_toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
-    ((h.symm ▸ v : timeH1 E a).toFun) = v.toFun := by
-  subst b
-  rfl
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
-    [CompactSpace M] in
-private theorem nodeMatch_act_cast {a b : Real} (h : a = b)
-    (S : SolutionOn (I := I) (M := M) D) (T s : Real) (p : M)
-    (v : timeH1 E b) :
-    lChartAction S T s p (h.symm ▸ v : timeH1 E a) = lChartAction S T s p v := by
-  subst b
-  rfl
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_momentum_pairing_eq
@@ -255,10 +242,10 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     rfl
   have huh0Fun : (uh 0).toFun = (u 0).toFun := by
     rw [huh0]
-    exact nodeMatch_toFun_cast hthLen0 (u 0)
+    exact toFun_cast hthLen0 (u 0)
   have huh1Fun : (uh 1).toFun = uHead.toFun := by
     rw [huh1]
-    exact nodeMatch_toFun_cast hthLen1 uHead
+    exact toFun_cast hthLen1 uHead
   have hthpos : ∀ i : Fin 2, th i.castSucc < th i.succ := by
     refine Fin.cases ?_ (Fin.cases ?_ (fun i ↦ Fin.elim0 i))
     · exact ht01
@@ -365,9 +352,9 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     let v0 : timeH1 E (t 1 - t 0) := hthLen0' ▸ v 0
     let v1 : timeH1 E (c - t 1) := hthLen1 ▸ v 1
     have hv0Fun : v0.toFun = (v 0).toFun := by
-      exact nodeMatch_toFun_cast hthLen0'.symm (v 0)
+      exact toFun_cast hthLen0'.symm (v 0)
     have hv1Fun : v1.toFun = (v 1).toFun := by
-      exact nodeMatch_toFun_cast hthLen1.symm (v 1)
+      exact toFun_cast hthLen1.symm (v 1)
     have hv0tar : MapsTo v0.toFun (Icc (0 : Real) (t 1 - t 0))
         (extChartAt I (p 0)).target := by
       rw [hv0Fun]
@@ -397,17 +384,17 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     have huh0Act : lChartAction S T (t 0) (p 0) (uh 0) =
         lChartAction S T (t 0) (p 0) (u 0) := by
       rw [huh0]
-      exact nodeMatch_act_cast hthLen0 S T (t 0) (p 0) (u 0)
+      exact act_cast hthLen0 S T (t 0) (p 0) (u 0)
     have huh1Act : lChartAction S T (t 1) (p 0) (uh 1) =
         lChartAction S T (t 1) (p 0) uHead := by
       rw [huh1]
-      exact nodeMatch_act_cast hthLen1 S T (t 1) (p 0) uHead
+      exact act_cast hthLen1 S T (t 1) (p 0) uHead
     have hv0Act : lChartAction S T (t 0) (p 0) v0 =
         lChartAction S T (t 0) (p 0) (v 0) := by
-      exact nodeMatch_act_cast hthLen0'.symm S T (t 0) (p 0) (v 0)
+      exact act_cast hthLen0'.symm S T (t 0) (p 0) (v 0)
     have hv1Act : lChartAction S T (t 1) (p 0) v1 =
         lChartAction S T (t 1) (p 0) (v 1) := by
-      exact nodeMatch_act_cast hthLen1.symm S T (t 1) (p 0) (v 1)
+      exact act_cast hthLen1.symm S T (t 1) (p 0) (v 1)
     simpa only [Fin.sum_univ_two, hfin0c, hfin1c, hth0, hth1, huh0Act,
       huh1Act, hv0Act, hv1Act] using hhead
   have hmom := lChartAction_momentum_eq_of_pair_minimality (I := I) S hS T th (p 0) uh hthpos hthreg

@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Manifold.FibreDiffeo
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 
 set_option autoImplicit false
 
@@ -72,16 +73,6 @@ theorem periodicTriple_surjective (b : Module.Basis (Fin 3) ℝ E3) :
   change (((b.repr _ 0 : A1), (b.repr _ 1 : A1)), (b.repr _ 2 : A1)) = _
   exact congrArg (fun q : (ℝ × ℝ) × ℝ => (((q.1.1 : A1), (q.1.2 : A1)), (q.2 : A1))) h
 
-private theorem unit_period_iff {a d : ℝ} :
-    (a : A1) = (d : A1) ↔ ∃ m : ℤ, d - a = m := by
-  rw [QuotientAddGroup.eq, AddSubgroup.mem_zmultiples_iff]
-  simp only [zsmul_eq_mul, mul_one]
-  constructor
-  · rintro ⟨m, hm⟩
-    exact ⟨m, by linarith⟩
-  · rintro ⟨m, hm⟩
-    exact ⟨m, by linarith⟩
-
 theorem periodicTriple_eq_iff {b : Module.Basis (Fin 3) ℝ E3} {x y : E3} :
     periodicTriple b x = periodicTriple b y ↔
       ∃ m : Fin 3 → ℤ, y - x = ∑ i, m i • b i := by
@@ -98,7 +89,7 @@ theorem periodicTriple_eq_iff {b : Module.Basis (Fin 3) ℝ E3} {x y : E3} :
   rw [hcoord]
   constructor
   · intro h
-    choose m hm using fun i => (unit_period_iff (a := b.repr x i) (d := b.repr y i)).mp (h i)
+    choose m hm using fun i => (Geometry.FlatSurface.addCircle_coe_eq_coe_iff (a := b.repr x i) (b := b.repr y i)).mp (h i)
     refine ⟨m, ?_⟩
     calc
       y - x = ∑ i, b.repr (y - x) i • b i := (b.sum_repr _).symm
@@ -109,7 +100,7 @@ theorem periodicTriple_eq_iff {b : Module.Basis (Fin 3) ℝ E3} {x y : E3} :
           simpa only [map_sub, Finsupp.sub_apply] using hm i
         rw [hi, Int.cast_smul_eq_zsmul]
   · rintro ⟨m, hm⟩ i
-    apply (unit_period_iff (a := b.repr x i) (d := b.repr y i)).mpr
+    apply (Geometry.FlatSurface.addCircle_coe_eq_coe_iff (a := b.repr x i) (b := b.repr y i)).mpr
     refine ⟨m i, ?_⟩
     have hi := congrArg (fun v : E3 => b.repr v i) hm
     simpa only [map_sub, Finsupp.sub_apply, map_sum, map_zsmul, b.repr_self,

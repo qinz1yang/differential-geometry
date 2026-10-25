@@ -264,7 +264,7 @@ private def alignedPrincipalEndoCrossMetric (g₀ gop gcov : SmoothRiemannianMet
               Module.Dual ℝ (TangentSpace I x)) +
             ((A (e.symm v') : TangentSpace I x →L[ℝ] ℝ) :
               Module.Dual ℝ (TangentSpace I x))))) = _
-    rw [dualToCotangent_addC, map_add, map_add]
+    rw [dualToCotangent_add', map_add, map_add]
   map_smul' := fun c v => by
     let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
     let A := (cotangentCov (LeviCivita (I := I) g₀)).toFun
@@ -349,7 +349,7 @@ private lemma g1Principal_splitCcross
   rw [g1PrincipalVecCcross, alignCorrectionVecCrossMetric]
   rw [← map_add]
   congr 1
-  rw [← dualToCotangent_addC]
+  rw [← dualToCotangent_add']
   congr 1
   ext w
   rw [LinearMap.add_apply]

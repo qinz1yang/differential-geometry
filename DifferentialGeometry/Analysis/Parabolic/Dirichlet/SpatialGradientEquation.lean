@@ -23,14 +23,14 @@ variable {𝕜 Z E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-private theorem fderiv_prod_right {f : Z × E → F} {p : Z × E}
+theorem fderiv_prod_right {f : Z × E → F} {p : Z × E}
     (hf : DifferentiableAt 𝕜 f p) :
     fderiv 𝕜 (fun x => f (p.1, x)) p.2 =
       (fderiv 𝕜 f p).comp (ContinuousLinearMap.inr 𝕜 Z E) := by
   exact (hf.hasFDerivAt.comp p.2
     ((hasFDerivAt_const p.1 p.2).prodMk (hasFDerivAt_id p.2))).fderiv
 
-private theorem fderiv_prod_right_apply {f : Z × E → F} {p : Z × E}
+theorem fderiv_prod_right_apply {f : Z × E → F} {p : Z × E}
     (hf : DifferentiableAt 𝕜 f p) (v : E) :
     fderiv 𝕜 (fun x => f (p.1, x)) p.2 v = fderiv 𝕜 f p (0, v) := by
   rw [fderiv_prod_right hf]
@@ -49,7 +49,7 @@ private theorem weak_gradient_equation_of_scalar_identities
   rw [hcomm, hsplit, hdiv, hlower, hsource]
   ring
 
-private theorem spatial_gradient_integral_of_memLp
+theorem spatial_gradient_integral_of_memLp
     {Y ι : Type*} [MeasurableSpace Y] [Fintype ι]
     {ν : Measure Y} [IsFiniteMeasure ν]
     (A dA : ι → ι → Y → ℝ) (H V dφ : ι → Y → ℝ)

@@ -138,18 +138,6 @@ private theorem spatialNeck_metric_cast_map_CXSP
   cases h
   rfl
 
-private theorem trace_normSq_eq_of_stage_eq_CXSP {H : ObservedHistory.{u}}
-    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
-    (A : BackwardPointTrace H first last hle x) {j k : Fin (H.eventCount + 1)}
-    (hjk : j = k) (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last)
-    (v : ℝ) :
-    normSq0S (H.stageMetric j v) (A.point j hj hjl) 4
-        (metricRm04At (H.stageMetric j v) (A.point j hj hjl)) =
-      normSq0S (H.stageMetric k v) (A.point k hk hkl) 4
-        (metricRm04At (H.stageMetric k v) (A.point k hk hkl)) := by
-  subst hjk
-  rfl
-
 theorem native_strong_branch_traced
     (H : ObservedHistory.{u}) {eps : ℝ}
     {y : (H.stage (Fin.last H.eventCount)).Carrier}
@@ -199,7 +187,7 @@ theorem native_strong_branch_traced
   have hball : ∀ z ∈ riemannianBallOf g y (1 / (2 * Real.sqrt Q)),
       ∃ w ∈ (univ : Set (Sphere 2)) ×ˢ Icc (-1 : ℝ) 1, (nk.map w).val = z := by
     intro z hz
-    have hz' := riemannianBallOf_mono g y hrad hz
+    have hz' := DifferentialGeometry.riemannianBallOf_mono g y hrad hz
     obtain ⟨w, hw, hwz⟩ := ns.ofRestrictOpen.ball_subset_image_slab
       (by norm_num : (0 : ℝ) < 1) hinv (by simpa using hz')
     exact ⟨w, hw, (hnsmap w).symm.trans hwz⟩
@@ -276,7 +264,7 @@ theorem native_strong_branch_traced
     have hav : a ≤ v := hi.1.le
     have hvt : v ≤ ⟨H.horizon, H.horizon_nonneg, le_rfl⟩ := hi.2
     have hb := hall v hav hvt
-    rw [trace_normSq_eq_of_stage_eq_CXSP B hv (H.activeStage_mono hav)
+    rw [RetainedCoreHistory.trace_normSq_eq_of_stage_eq B hv (H.activeStage_mono hav)
       (Fin.le_last _) (hf.trans i.castSucc_lt_succ.le) hl] at hb
     rw [MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i) (p := x)
       (B.crossing i hf hl), H.event_output i, ← H.stageMetric_initial]

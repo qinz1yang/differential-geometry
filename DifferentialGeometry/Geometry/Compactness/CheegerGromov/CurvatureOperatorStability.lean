@@ -21,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 
-private theorem rescalePinchingFunction_tendsto_zero_of_eventually_bounded
+theorem rescalePinchingFunction_tendsto_zero_of_eventually_bounded
     {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
     {Q scal : ℕ → ℝ} (hQpos : ∀ i, 0 < Q i)
     (hQ : Tendsto Q atTop atTop) {B : ℝ}

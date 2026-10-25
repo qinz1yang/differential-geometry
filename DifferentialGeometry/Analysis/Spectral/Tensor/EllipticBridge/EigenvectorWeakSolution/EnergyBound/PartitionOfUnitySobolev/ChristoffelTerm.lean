@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.Iter
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.ChristoffelLimit
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.ComponentNormComparison
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedIntegrability
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.WeakPartials
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -190,18 +191,6 @@ private lemma wkpNorm_coef_mul_factor_le
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae_eq).symm
   rw [h_norm_eq]
   exact hKc_bd hfactor_memWkp
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma eigenIdx_val_pos
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val := by
-  obtain ⟨u, hu_mem, hu_ne⟩ := i.fst.hasEigenvalue.exists_hasEigenvector
-  have hu_in : u ∈ tensorResolventEigenspace
-      (I := I) (M := M) g r s i.fst.val := hu_mem
-  exact (tensorResolvent_eigenvalue_mem_unit_interval
-    (I := I) (M := M) g r s hu_in hu_ne).1
 
 omit [CompleteSpace E] in
 private lemma wkpNorm_coef_mul_factor_le_uniform

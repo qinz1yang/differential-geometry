@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-private theorem pinching_localPullMetric
+theorem pinching_localPullMetric
     {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N]
@@ -29,7 +29,7 @@ private theorem pinching_localPullMetric
   rw [metricScalarAt_localPull, curvatureOperatorLowerBoundAt_localPullMetric_iff]
   exact hpinch (f x)
 
-private theorem pinching_restrictOpen
+theorem pinching_restrictOpen
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M)

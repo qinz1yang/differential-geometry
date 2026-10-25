@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
 import DifferentialGeometry.Geometry.Metric.MinimizingSegment
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -27,44 +28,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
-
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless]
-  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-  [T2Space (TangentBundle I M)] in
-private theorem curveVelocity_affine
-    (γ : ℝ → M) (c d t : ℝ)
-    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ (c * t + d)) :
-    curveVelocity (I := I) (fun s => γ (c * s + d)) t =
-      c • curveVelocity (I := I) γ (c * t + d) := by
-  let a : ℝ → ℝ := fun s => c * s + d
-  have ha : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) a t := by
-    have ha_inf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ a := by
-      exact contMDiff_const.mul contMDiff_id |>.add contMDiff_const
-    exact ha_inf.contMDiffAt.mdifferentiableAt (by simp)
-  have hcomp :=
-    mfderiv_comp_apply (f := a) (g := γ) (x := t) hγ ha (1 : ℝ)
-  have ha_one : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) a t (1 : ℝ) = c := by
-    rw [mfderiv_eq_fderiv]
-    have hfd : HasFDerivAt a (c • (1 : ℝ →L[ℝ] ℝ)) t := by
-      let : NormedAddCommGroup ℝ := Real.normedAddCommGroup
-      let : NormedSpace ℝ ℝ := NormedAlgebra.toNormedSpace ℝ
-      change HasFDerivAt (fun s : ℝ => c * s + d) (c • (1 : ℝ →L[ℝ] ℝ)) t
-      exact ((hasFDerivAt_id t).const_mul c).add_const d
-    rw [hfd.fderiv]
-    change c • ((1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) = c
-    rw [one_apply_eq_self, smul_eq_mul, mul_one]
-  change mfderiv 𝓘(ℝ, ℝ) I (γ ∘ a) t (1 : ℝ) =
-    c • mfderiv 𝓘(ℝ, ℝ) I γ (a t) (1 : ℝ)
-  rw [hcomp, ha_one]
-  change mfderiv 𝓘(ℝ, ℝ) I γ (a t) c =
-    c • mfderiv 𝓘(ℝ, ℝ) I γ (a t) (1 : ℝ)
-  calc
-    mfderiv 𝓘(ℝ, ℝ) I γ (a t) c =
-        mfderiv 𝓘(ℝ, ℝ) I γ (a t) (c • (1 : ℝ)) := by
-      rw [smul_eq_mul, mul_one]
-    _ = c • mfderiv 𝓘(ℝ, ℝ) I γ (a t) (1 : ℝ) :=
-      map_smul (mfderiv 𝓘(ℝ, ℝ) I γ (a t)) c (1 : ℝ)
 
 omit [CompleteSpace E] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -150,7 +113,7 @@ private theorem tailVelocity_one
       MDifferentiableAt 𝓘(ℝ, ℝ) I γ ((1 - s₀) * 1 + s₀) :=
     ((intrinsicGeodesic_contMDiffOn (I := I) g hEnorm O v).contMDiffAt
       Filter.univ_mem).mdifferentiableAt (by norm_num)
-  have hvel := curveVelocity_affine (I := I) γ (1 - s₀) s₀ 1 hγdiff
+  have hvel := curveVelocity_comp_affine (I := I) γ (1 - s₀) s₀ 1 hγdiff
   have htime : (1 - s₀) * 1 + s₀ = 1 := by ring
   rw [htime] at hvel
   change (curveVelocity (I := I) δ 1 : E) =
@@ -365,7 +328,7 @@ theorem tail_not_conj_of_min
     simpa only [r] using hsqrt_sq.symm
   have heRev_unit : g.inner z₁.proj eRev eRev = 1 := by
     dsimp only [eRev]
-    rw [gInner_smul_self (I := I) g z₁.proj, hspeed₁, hinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g z₁.proj, hspeed₁, hinner]
     field_simp [hr_ne]
   have hback :
       intrinsicGeodesic (I := I) g hEnorm z₁.proj z₁.snd (-1) = O := by
@@ -524,7 +487,7 @@ theorem tail_no_conj
     simpa only [r] using hsqrt_sq.symm
   have heTail_unit : g.inner z.proj eTail eTail = 1 := by
     dsimp only [eTail]
-    rw [gInner_smul_self (I := I) g z.proj, hspeed, hinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g z.proj, hspeed, hinner]
     field_simp [hr_ne]
   have hscale : ell • eTail = uTail := by
     dsimp only [ell, eTail, uTail]

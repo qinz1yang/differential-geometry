@@ -14,13 +14,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Orient
 
-theorem orientation_map_trans_fin_three {A B C : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C]
-    (e : A ≃ₗ[ℝ] B) (f : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin 3)) :
-    Orientation.map (Fin 3) (e.trans f) o =
-      Orientation.map (Fin 3) f (Orientation.map (Fin 3) e o) := by
-  induction o using Module.Ray.ind with | h v hv => rfl
-
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
@@ -56,7 +49,7 @@ theorem preservesOrientation_of_comp (f : M ≃ₘ⟮I, I'⟯ N) (FM : M → X) 
     rfl
   have hDL : D.trans LN = LM := LinearEquiv.ext key
   apply (Orientation.map (Fin 3) LN).injective
-  have h1 := orientation_map_trans_fin_three D LN (oM.orientation x)
+  have h1 := DifferentialGeometry.Topology.orientation_map_trans D LN (oM.orientation x)
   have e3 : O.orientation (FN (f x)) = O.orientation (FM x) := by rw [hcomp x]
   exact h1.symm.trans ((congrArg (fun L => Orientation.map (Fin 3) L (oM.orientation x))
     hDL).trans (hoM.trans (e3.symm.trans hoN.symm)))
@@ -1021,7 +1014,7 @@ private theorem orientation_reverse_trans {A B C D : Type*}
       -Orientation.map (Fin 3) L.symm oL :=
     (neg_neg _).symm.trans (congrArg Neg.neg h).symm
   rw [LinearEquiv.trans_symm, LinearEquiv.trans_symm,
-    orientation_map_trans_fin_three, orientation_map_trans_fin_three]
+    DifferentialGeometry.Topology.orientation_map_trans, DifferentialGeometry.Topology.orientation_map_trans]
   exact (congrArg (Orientation.map (Fin 3) S.symm) hswap).trans (Orientation.map_neg _ _)
 
 theorem reversesBoundaryOrientation_swap {C : CompactCarrier.{u}}

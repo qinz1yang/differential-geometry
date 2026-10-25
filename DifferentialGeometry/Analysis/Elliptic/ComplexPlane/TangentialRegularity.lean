@@ -39,7 +39,7 @@ private theorem exists_holderOnWith_fderivWithin_iteratedFDerivWithin_apply
   rw [he x hx, he y hy]
   simpa only [Function.comp_def, one_mul, NNReal.coe_one, NNReal.rpow_one] using! h x hx y hy
 
-private theorem halfDisk_geometry {R : ℝ} (hR : 0 < R) :
+theorem halfDisk_geometry {R : ℝ} (hR : 0 < R) :
     Convex ℝ {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} ∧
       UniqueDiffOn ℝ {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} ∧
       closure {z : ℂ | ‖z‖ < R ∧ 0 < z.im} = {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} := by

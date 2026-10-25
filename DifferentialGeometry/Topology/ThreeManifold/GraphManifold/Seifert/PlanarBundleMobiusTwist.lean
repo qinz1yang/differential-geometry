@@ -123,6 +123,7 @@ import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -352,28 +353,6 @@ theorem productTangentBasis_orientation_neg_left {E E' H H' M N : Type*}
     Module.Basis.orientation_neg_single, Orientation.reindex_neg]
   rfl
 
-theorem productOrientation_opposite_left {E E' H H' M N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
-    [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
-    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
-    [IsManifold I ∞ M] [IsManifold J ∞ N] {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
-    (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n) :
-    (DifferentialGeometry.productOrientation I J hm hn oM oN).opposite
-      = DifferentialGeometry.productOrientation I J hm hn oM.opposite oN := by
-  refine productOrientation_unique I J hm hn oM.opposite oN
-    (DifferentialGeometry.productOrientation I J hm hn oM oN).opposite ?_
-  intro x y b c hb hc
-  have hb1 : (b.unitsSMul (Function.update 1 (⟨0, hm⟩ : Fin m) (-1))).orientation
-      = oM.orientation x := by
-    rw [Module.Basis.orientation_neg_single, hb, ManifoldOrientation.opposite_orientation]
-    exact neg_neg (oM.orientation x)
-  have hchar := productOrientation_characterization I J hm hn oM oN x y
-    (b.unitsSMul (Function.update 1 (⟨0, hm⟩ : Fin m) (-1))) c hb1 hc
-  rw [ManifoldOrientation.opposite_orientation, ← hchar,
-    productTangentBasis_orientation_neg_left b c ⟨0, hm⟩]
-  exact (neg_neg ((productTangentBasis I J b c).orientation)).symm
-
 theorem productOrientation_opposite_opposite {E E' H H' M N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
@@ -383,7 +362,7 @@ theorem productOrientation_opposite_opposite {E E' H H' M N : Type*} [NormedAddC
     (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n) :
     DifferentialGeometry.productOrientation I J hm hn oM.opposite oN.opposite
       = DifferentialGeometry.productOrientation I J hm hn oM oN := by
-  rw [← productOrientation_opposite_right, ← productOrientation_opposite_left,
+  rw [← productOrientation_opposite_right, ← productOrientation_opposite,
     ManifoldOrientation.opposite_opposite]
 
 def sector : Set ℂ := {w | 0 < w.re + w.im ∧ 0 < w.im - w.re}
@@ -395,10 +374,6 @@ theorem sqrt_sq_add_one_pos (a : ℝ) : 0 < Real.sqrt (a ^ 2 + 1) :=
 
 theorem sq_sqrt_sq_add_one (a : ℝ) : Real.sqrt (a ^ 2 + 1) ^ 2 = a ^ 2 + 1 :=
   Real.sq_sqrt (by positivity)
-
-theorem norm_sq_eq (w : ℂ) : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
-  rw [Complex.sq_norm, Complex.normSq_apply]
-  ring
 
 def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
   toFun w := ⟨(w.1.re / w.1.im, ‖w.1‖), by
@@ -415,7 +390,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
     have hr : 0 < p.1.2 := by linarith
     have hn : ‖(⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)‖ = p.1.2 := by
-      have h := norm_sq_eq (⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
+      have h := DifferentialGeometry.Geometry.sq_norm_complex (⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)
       simp only at h
       have e : (p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 +
@@ -441,7 +416,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
     have hs : Real.sqrt ((w.1.re / w.1.im) ^ 2 + 1) = ‖w.1‖ / w.1.im := by
       rw [Real.sqrt_eq_iff_mul_self_eq (by positivity) (div_nonneg (norm_nonneg _) him.le)]
       field_simp
-      rw [norm_sq_eq]
+      rw [DifferentialGeometry.Geometry.sq_norm_complex]
     have hn : 0 < ‖w.1‖ := by linarith [h3]
     apply Subtype.ext
     apply Complex.ext
@@ -457,7 +432,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
     have hr : 0 < p.1.2 := by linarith
     have hn : ‖(⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)‖ = p.1.2 := by
-      have h := norm_sq_eq (⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
+      have h := DifferentialGeometry.Geometry.sq_norm_complex (⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)
       simp only at h
       have e : (p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 +
@@ -552,7 +527,7 @@ theorem half_lt_cosAnn {x : annulusSurface.{u}.Carrier} (h1 : |(annEmb x).im| �
     (h2 : 0 < (annEmb x).re) : 1 / 2 < cosAnn x := by
   have hn := norm_pos_of_mem_annulus (annEmb_mem x)
   rw [cosAnn, lt_div_iff₀ hn]
-  have hsq := norm_sq_eq (annEmb x)
+  have hsq := DifferentialGeometry.Geometry.sq_norm_complex (annEmb x)
   have h3 : (annEmb x).im ^ 2 ≤ (annEmb x).re ^ 2 := by
     have h := pow_le_pow_left₀ (abs_nonneg (annEmb x).im) h1 2
     simpa only [pow_two, abs_mul_abs_self] using h
@@ -567,7 +542,7 @@ theorem cosAnn_lt_neg_half {x : annulusSurface.{u}.Carrier}
     (h1 : |(annEmb x).im| ≤ -(annEmb x).re) (h2 : (annEmb x).re < 0) : cosAnn x < -(1 / 2) := by
   have hn := norm_pos_of_mem_annulus (annEmb_mem x)
   rw [cosAnn, div_lt_iff₀ hn]
-  have hsq := norm_sq_eq (annEmb x)
+  have hsq := DifferentialGeometry.Geometry.sq_norm_complex (annEmb x)
   have h3 : (annEmb x).im ^ 2 ≤ (annEmb x).re ^ 2 := by
     have h := pow_le_pow_left₀ (abs_nonneg (annEmb x).im) h1 2
     simpa only [pow_two, abs_mul_abs_self, neg_mul_neg] using h

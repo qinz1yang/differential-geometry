@@ -156,11 +156,6 @@ theorem inverseIntrinsicGeodesic_velocityLift_zero
 
 private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
 private instance realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
   realMetricNorm.isContinuousRiemannianBundle

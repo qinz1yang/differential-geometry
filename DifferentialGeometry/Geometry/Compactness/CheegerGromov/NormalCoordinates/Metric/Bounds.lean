@@ -286,25 +286,6 @@ theorem koszul_vec_pair_le
       ring
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
-private theorem fderiv_eval3
-    {G : E → E →L[Real] E →L[Real] Real} {q : E}
-    (hG : DifferentiableAt Real (fderiv Real G) q)
-    (d u v w : E) :
-    fderiv Real (fun p ↦ fderiv Real G p u v w) q d =
-      fderiv Real (fderiv Real G) q d u v w := by
-  have hu : HasFDerivAt (fun _ : E ↦ u) 0 q :=
-    hasFDerivAt_const (𝕜 := Real) (x := q) u
-  have hv : HasFDerivAt (fun _ : E ↦ v) 0 q :=
-    hasFDerivAt_const (𝕜 := Real) (x := q) v
-  have hw : HasFDerivAt (fun _ : E ↦ w) 0 q :=
-    hasFDerivAt_const (𝕜 := Real) (x := q) w
-  have hfirst := hG.hasFDerivAt.clm_apply hu
-  have hsecond := hfirst.clm_apply hv
-  have hthird := hsecond.clm_apply hw
-  have happ := DFunLike.congr_fun hthird.fderiv d
-  simpa using happ
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 private theorem metric_jet_pair_le
     {G : E → E →L[Real] E →L[Real] Real} {r C₁ C₂ : Real}
     (hsm : ContDiffOn Real (⊤ : ℕ∞) G (Metric.ball (0 : E) r))

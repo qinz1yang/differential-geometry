@@ -208,7 +208,7 @@ theorem WindowedModelWitness.normalized_terminal_curvature_derivative_bound
   apply solution_nablaKRm04NormSqIntrinsic_le_terminal P hP
     (a := -4) (b := 0) (by norm_num) hslab hreg m x
   filter_upwards [Ioo_mem_nhdsLT (show (-1 : ℝ) < 0 by norm_num)] with r hr
-  exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _)
+  exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _)
     (W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel m hr)
 
 theorem WindowedModelWitness.terminal_curvature_derivative_bound

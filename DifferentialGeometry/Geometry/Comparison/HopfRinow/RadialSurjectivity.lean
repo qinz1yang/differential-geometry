@@ -4,6 +4,7 @@ import Mathlib.Analysis.Convex.Star
 import Mathlib.Analysis.Convex.PathConnected
 import DifferentialGeometry.Geometry.Exponential.CompactBall
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -87,27 +88,6 @@ private theorem p_mem_radialMinSet [T2Space (TangentBundle I M)]
   rw [h0, Real.sqrt_zero, ENNReal.ofReal_zero, riemannianEDist_self]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private lemma gInner_self_nonneg (g : SmoothRiemannianMetric I M) (p : M)
-    (v : TangentSpace I p) : 0 ≤ g.inner p v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · subst hv; simp
-  · exact (g.pos p v hv).le
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] in
-private lemma continuous_gInner_self (g : SmoothRiemannianMetric I M) (p : M) :
-    Continuous (fun v : TangentSpace I p => g.inner p v v) :=
-  (g.inner p).continuous.clm_apply continuous_id
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] in
-private lemma continuous_sqrt_gInner_self (g : SmoothRiemannianMetric I M)
-    (p : M) :
-    Continuous (fun v : TangentSpace I p => Real.sqrt (g.inner p v v)) :=
-  Real.continuous_sqrt.comp (continuous_gInner_self (I := I) g p)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
 private lemma isClosed_gBall (g : SmoothRiemannianMetric I M) (p : M)
     (R : ℝ) : IsClosed (gBall (I := I) g p R) := by
@@ -132,14 +112,14 @@ private lemma isBounded_gBall (g : SmoothRiemannianMetric I M) (p : M)
     rw [isBounded_iff_forall_norm_le]
     refine ⟨(R + 1) * r, fun v hv => ?_⟩
     have hsqrt : Real.sqrt (g.inner p v v) ≤ R := hv
-    have hnonneg : 0 ≤ g.inner p v v := gInner_self_nonneg (I := I) g p v
+    have hnonneg : 0 ≤ g.inner p v v := metric_inner_self_nonneg (I := I) g p v
     have hgvv : g.inner p v v ≤ R ^ 2 := by
       nlinarith [Real.sq_sqrt hnonneg, Real.sqrt_nonneg (g.inner p v v), hsqrt]
     have hRpos : (0 : ℝ) < R + 1 := by linarith
     set w : TangentSpace I p := (R + 1)⁻¹ • v with hw
     have hgw : g.inner p w w < 1 := by
       have hsmul : g.inner p w w = (R + 1)⁻¹ ^ 2 * g.inner p v v :=
-        gInner_smul_self (I := I) g p _ v
+        SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p _ v
       rw [hsmul]
       have hinv_sq_pos : (0 : ℝ) < (R + 1)⁻¹ ^ 2 :=
         pow_pos (inv_pos.mpr hRpos) 2
@@ -215,7 +195,7 @@ private theorem sphere_jump_raw
       Real.mul_self_sqrt (inv_nonneg.mpr hc_pos.le)
     refine ⟨s • a, ?_⟩
     change g.inner x (s • a) (s • a) = 1
-    rw [gInner_smul_self (I := I) g x s a, show s ^ 2 = s * s by ring,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x s a, show s ^ 2 = s * s by ring,
       hs_sq, inv_mul_cancel₀ (ne_of_gt hc_pos)]
   have hsph_compact : IsCompact sph := by
     have hsph_closed : IsClosed sph := by
@@ -333,18 +313,18 @@ private theorem sphere_jump_raw
       rw [hdxz_real]
       exact hδ_R
     obtain ⟨vz, _hvz_target, _hvz_dom, hvz_norm, hz_eq⟩ :=
-      metricBall_subset_normalBall (I := I) g x hEnorm hz_fin hz_lt_R
+      metricBall_subset_normalBall_of_exp (I := I) g x hEnorm hz_fin hz_lt_R
     rw [hdxz_real] at hvz_norm
     set wz : TangentSpace I x :=
       (δ⁻¹ : ℝ) • (show TangentSpace I x from vz) with hwz_def
     have hgvz : g.inner x (show TangentSpace I x from vz)
         (show TangentSpace I x from vz) = δ ^ 2 := by
       have hsquare := Real.sq_sqrt
-        (gInner_self_nonneg (I := I) g x (show TangentSpace I x from vz))
+        (metric_inner_self_nonneg (I := I) g x (show TangentSpace I x from vz))
       rw [hvz_norm] at hsquare
       linarith
     have hwz_unit : g.inner x wz wz = 1 := by
-      rw [hwz_def, gInner_smul_self (I := I) g x δ⁻¹
+      rw [hwz_def, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x δ⁻¹
         (show TangentSpace I x from vz), hgvz,
         show (δ⁻¹) ^ 2 = (δ ^ 2)⁻¹ by rw [inv_pow]]
       exact inv_mul_cancel₀ (by positivity)
@@ -458,7 +438,7 @@ omit [NeZero (Module.finrank ℝ E)]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     [IsRiemannianManifold I M] [ConnectedSpace M] [CompleteSpace M] in
-private lemma geo_init_deriv
+lemma geo_init_deriv
     (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {J : Set ℝ} {p : M} {v : TangentSpace I p}
     (hJ : IsOpen J) (h0J : (0 : ℝ) ∈ J)

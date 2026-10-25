@@ -52,7 +52,7 @@ private theorem continuous_rotatePoint :
   · simp only [Fin.reduceFinMk, Fin.isValue, Fin.reduceEq, ↓reduceIte]
     fun_prop
 
-private theorem circle_coord_sq_eq_one (c : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
+theorem circle_coord_sq_eq_one (c : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
     (c : EuclideanSpace ℝ (Fin 2)) 0 ^ 2 + (c : EuclideanSpace ℝ (Fin 2)) 1 ^ 2 = 1 := by
   have hc : ‖(c : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
     simpa only [mem_sphere, dist_zero_right] using c.property

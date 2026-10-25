@@ -50,7 +50,7 @@ private theorem convolution_fderiv_apply
     (hc.fderiv ℝ) (hρ.continuous_fderiv (by simp)) z v]
   rfl
 
-private theorem reflected_test_fderiv
+theorem reflected_test_fderiv
     {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (z y v : ℂ) :
     fderiv ℝ (fun t => ρ (z - t)) y v = -(fderiv ℝ ρ (z - y) v) := by
   have hd := ((hρ.differentiable (by simp)) (z - y)).hasFDerivAt.comp y

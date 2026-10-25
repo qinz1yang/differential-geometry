@@ -1,4 +1,4 @@
-import DifferentialGeometry.Tensor.Multilinear.Curry
+import DifferentialGeometry.Analysis.Multilinear.Curry
 
 noncomputable section
 

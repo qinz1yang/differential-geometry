@@ -13,13 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem continuous_tangentMap_family [IsManifold I ∞ M] (f : ℝ × M → M)
-    (hf : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ f) :
-    Continuous (fun p : ℝ × TangentBundle I M =>
-      (TotalSpace.mk' E (f (p.1, p.2.proj))
-        (mfderiv I I (fun x => f (p.1, x)) p.2.proj p.2.2) : TangentBundle I M)) := by
-  exact DifferentialGeometry.Geometry.Metric.continuous_tangentMap_family f hf
-
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
 theorem exists_near_id_quadratic (h : SmoothRiemannianMetric I M) (f : ℝ × M → M)

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
 import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
+import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 
 open Set Topology Metric
 open scoped Manifold
@@ -59,7 +60,7 @@ theorem PLPieceIn.isPLSphere_geometricLink_of_image_mem_nhds [FiniteDimensional 
   obtain ⟨φ', hφ'⟩ := exists_isGlueIso_simplicialImage St' (e ∘ T.map) hind hinj'
   have hfinL := (simplicialImage_faces_finite St' (e ∘ T.map) hind hinj').to_subtype
   have hvSt' : {v} ∈ St'.faces := hSt'.singleton_mem hvSt
-  have hgv : T.map v ∈ e.source := hstar (mem_closedStar_self T.complex hv)
+  have hgv : T.map v ∈ e.source := hstar (mem_closedStar_of_singleton_mem T.complex hv)
   have hLnhds : (simplicialImage St' (e ∘ T.map) hind hinj').space ∈ 𝓝 ((e ∘ T.map) v) := by
     rw [simplicialImage_space, hsimp.image_eq, hSt'.space_eq, hStspace]
     have hpre : e.symm ⁻¹' (T.map '' closedStar T.complex v) ∈ 𝓝 (e (T.map v)) :=

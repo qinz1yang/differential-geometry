@@ -2,6 +2,7 @@ import Mathlib.Analysis.Normed.Lp.ProdLp
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Topology.UniformSpace.UniformConvergence
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 
 set_option autoImplicit false
 
@@ -13,13 +14,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 section PlaneDistance
 
-private theorem dist_withLp_two_prod {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
-    (f g : WithLp 2 (α × β)) :
-    dist f g = Real.sqrt (dist f.fst g.fst ^ 2 + dist f.snd g.snd ^ 2) := by
-  rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
-  norm_num
-
-private theorem abs_dist_sub_abs_snd_le (a b : WithLp 2 (ℝ × ℝ)) :
+theorem abs_dist_sub_abs_snd_le (a b : WithLp 2 (ℝ × ℝ)) :
     |dist a b - abs (a.snd - b.snd)| ≤ |a.fst - b.fst| := by
   rw [WithLp.prod_dist_eq_of_L2, Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
   set u := a.fst - b.fst
@@ -32,28 +27,28 @@ private theorem abs_dist_sub_abs_snd_le (a b : WithLp 2 (ℝ × ℝ)) :
   rw [abs_le]
   constructor <;> linarith [abs_nonneg u]
 
-private theorem abs_fst_sub_le_dist (a b : WithLp 2 (ℝ × ℝ)) : |a.fst - b.fst| ≤ dist a b := by
+theorem abs_fst_sub_le_dist (a b : WithLp 2 (ℝ × ℝ)) : |a.fst - b.fst| ≤ dist a b := by
   rw [WithLp.prod_dist_eq_of_L2, Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
   exact Real.abs_le_sqrt (by nlinarith [sq_nonneg (a.snd - b.snd)])
 
-private theorem abs_snd_sub_le_dist (a b : WithLp 2 (ℝ × ℝ)) : |a.snd - b.snd| ≤ dist a b := by
+theorem abs_snd_sub_le_dist (a b : WithLp 2 (ℝ × ℝ)) : |a.snd - b.snd| ≤ dist a b := by
   rw [WithLp.prod_dist_eq_of_L2, Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
   exact Real.abs_le_sqrt (by nlinarith [sq_nonneg (a.fst - b.fst)])
 
-private theorem dist_le_abs_fst_add_abs_snd (a b : WithLp 2 (ℝ × ℝ)) :
+theorem dist_le_abs_fst_add_abs_snd (a b : WithLp 2 (ℝ × ℝ)) :
     dist a b ≤ |a.fst - b.fst| + |a.snd - b.snd| := by
   have h := abs_dist_sub_abs_snd_le a b
   linarith [(abs_le.mp h).2]
 
-private theorem dist_toLp_same_snd {W : Type*} [PseudoMetricSpace W] (t t' : ℝ) (w : W) :
+theorem dist_toLp_same_snd {W : Type*} [PseudoMetricSpace W] (t t' : ℝ) (w : W) :
     dist (WithLp.toLp 2 (t, w)) (WithLp.toLp 2 (t', w)) = |t - t'| := by
-  rw [dist_withLp_two_prod]
+  rw [Collapse.dist_withLp_two_prod]
   simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self, Real.dist_eq]
   rw [sq_abs, show (0 : ℝ) ^ 2 = 0 by norm_num, add_zero, Real.sqrt_sq_eq_abs]
 
-private theorem dist_toLp_zero_fst {W : Type*} [PseudoMetricSpace W] (w w' : W) :
+theorem dist_toLp_zero_fst {W : Type*} [PseudoMetricSpace W] (w w' : W) :
     dist (WithLp.toLp 2 ((0 : ℝ), w)) (WithLp.toLp 2 ((0 : ℝ), w')) = dist w w' := by
-  rw [dist_withLp_two_prod]
+  rw [Collapse.dist_withLp_two_prod]
   simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self]
   rw [show (0 : ℝ) ^ 2 = 0 by norm_num, zero_add, Real.sqrt_sq dist_nonneg]
 

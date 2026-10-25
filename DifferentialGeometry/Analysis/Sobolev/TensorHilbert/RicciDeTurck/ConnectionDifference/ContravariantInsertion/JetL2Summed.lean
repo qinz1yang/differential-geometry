@@ -38,22 +38,6 @@ open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPath convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem
     Icc_subset_metricPerturbationPathDomain)
 
-private lemma connectionDifferenceResidualGridSum_le_boundedFactorGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
-    ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤
-      (j : ℝ) * Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-  calc ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1)
-      ≤ ∑ _k ∈ Finset.range j, Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-        refine Finset.sum_le_sum (fun k hk => ?_)
-        rw [Finset.mem_range] at hk
-        rw [Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid b
-          (show k + 1 ≤ j from by omega)]
-        refine le_trans (Combinatorics.single_factor_mul_boundedFactorGrid_le b hb
-          (k + 1) (j - k) (by omega) (by omega)) ?_
-        rw [show (k + 1) + (j - k) = j + 1 from by omega]
-        exact Combinatorics.boundedFactorGrid_le_boundedFactorGridWindow b hb (by omega)
-    _ = (j : ℝ) * Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-
 private lemma sum_shift_le (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
     ∑ i ∈ Finset.range m, g (i + c) ≤ ∑ j ∈ Finset.range (m + c), g j := by
   classical
@@ -108,16 +92,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iteratedCovGrad_smul_real (g : SmoothRiemannianMetric I M) (r s j : ℕ) (c : ℝ)
-    (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
 
 theorem connectionDifferenceContravariantInsertionField_perOrder_l2_topOrderSeparated
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -263,7 +237,7 @@ theorem connectionDifferenceContravariantInsertionField_perOrder_l2_topOrderSepa
                     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (k + 1)) ≤
             (i : ℝ) * Wgrid := by
           rw [hWgrid_def]
-          refine le_trans (connectionDifferenceResidualGridSum_le_boundedFactorGridWindow
+          refine le_trans (CurvatureCoefficientDifferenceJetTower.connectionDifferenceResidualGridSum_le_boundedFactorGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) hb i) ?_
           exact mul_le_mul_of_nonneg_left
@@ -392,7 +366,7 @@ theorem connectionDifferenceContravariantInsertionField_metricPerturbationPath_j
         = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
           + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
+        iteratedCovGrad_add, iteratedCovGrad_smul, iteratedCovGrad_smul]
     rw [heq]
     calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
@@ -420,7 +394,7 @@ theorem connectionDifferenceContravariantInsertionField_metricPerturbationPath_j
         = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
           + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
+        iteratedCovGrad_add, iteratedCovGrad_smul, iteratedCovGrad_smul]
     have hnorm_le : az ≤ (1 - s) * q + s * p := by
       rw [haz_def, heq]
       calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'

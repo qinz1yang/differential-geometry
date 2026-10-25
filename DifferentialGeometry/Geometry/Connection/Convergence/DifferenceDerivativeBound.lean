@@ -48,7 +48,7 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 set_option backward.isDefEq.respectTransparency false in
-private theorem covGrad_connectionDifferenceSection_flat_eval_eq_inner
+theorem covGrad_connectionDifferenceSection_flat_eval_eq_inner
     (g₂ g₁ : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
@@ -132,7 +132,7 @@ theorem covDerivConnectionDifference_fibreNorm_le
       (smoothExtensionTangent (I := I) x v)
       (smoothExtensionTangent (I := I) x w)
       (smoothExtensionTangent (I := I) x u) x with hA_def
-  have hAA_nn : 0 ≤ g₂.inner x A A := metric_inner_self_nonneg (I := I) (M := M) g₂ x A
+  have hAA_nn : 0 ≤ g₂.inner x A A := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₂ x A
   set NA : ℝ := Real.sqrt (g₂.inner x A A) with hNA_def
   have hNA_nn : 0 ≤ NA := Real.sqrt_nonneg _
   have hbridge := covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M) g₂ g₁ x v w u
@@ -142,9 +142,9 @@ theorem covDerivConnectionDifference_fibreNorm_le
   rw [hbridge] at hprim
   rw [abs_of_nonneg hAA_nn] at hprim
   have hAA_sq : g₂.inner x A A = NA ^ 2 := by rw [hNA_def, Real.sq_sqrt hAA_nn]
-  have hvv_nn : 0 ≤ g₂.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g₂ x v
-  have hww_nn : 0 ≤ g₂.inner x w w := metric_inner_self_nonneg (I := I) (M := M) g₂ x w
-  have huu_nn : 0 ≤ g₂.inner x u u := metric_inner_self_nonneg (I := I) (M := M) g₂ x u
+  have hvv_nn : 0 ≤ g₂.inner x v v := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₂ x v
+  have hww_nn : 0 ≤ g₂.inner x w w := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₂ x w
+  have huu_nn : 0 ≤ g₂.inner x u u := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₂ x u
   set Sv : ℝ := Real.sqrt (g₂.inner x v v) with hSv_def
   set Sw : ℝ := Real.sqrt (g₂.inner x w w) with hSw_def
   set Su : ℝ := Real.sqrt (g₂.inner x u u) with hSu_def
@@ -395,7 +395,7 @@ theorem covDerivConnectionDifference_g1_le
     exact Tensor0SBundle.connectionDifferenceVec_norm_le (I := I) g₁
       (leviCivitaConnectionOfMetric (I := I) g₁)
       (leviCivitaConnectionOfMetric (I := I) g₂) w u
-  have hBB_nn : 0 ≤ g₁.inner x B B := metric_inner_self_nonneg (I := I) (M := M) g₁ x B
+  have hBB_nn : 0 ≤ g₁.inner x B B := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₁ x B
   have hBBsq : g₁.inner x B B = Real.sqrt (g₁.inner x B B) ^ 2 := (Real.sq_sqrt hBB_nn).symm
   rw [hBBsq] at hkos
   have hT1 := hcs4 v w u B

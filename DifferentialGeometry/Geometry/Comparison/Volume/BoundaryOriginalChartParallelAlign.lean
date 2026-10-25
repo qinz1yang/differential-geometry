@@ -28,7 +28,7 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
   [IsManifold I₂ ∞ M₂] [IsManifold I₂ 1 M₂] [T2Space M₂]
 
-private theorem x124_chartTangent_cast
+theorem x124_chartTangent_cast
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {x y : M}

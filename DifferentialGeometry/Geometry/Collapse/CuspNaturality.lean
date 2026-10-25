@@ -79,7 +79,7 @@ theorem isLocalDiffeomorph_cuspInterior :
     IsLocalDiffeomorph halfCollarModel (𝓡 3) ∞ (cuspInteriorMap T i) := fun x =>
   isLocalDiffeomorphAt_of_isInteriorPoint_of_injective_mfderiv
     (contMDiff_cuspInteriorMap T i)
-    ((halfCollarModel.isInteriorPoint_iff_isInteriorPoint_val).mpr (halfCollar_interior x.2.1))
+    ((halfCollarModel.isInteriorPoint_iff_isInteriorPoint_val).mpr (Geometry.Collapse.cusp_isInteriorPoint_of_height_pos x.2.1))
     (finrank_cusp) (cuspInteriorMap_immersion T i x)
 
 def cuspInteriorDiffeo :

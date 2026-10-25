@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimatesNK
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 noncomputable section
@@ -11,8 +12,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-
-private lemma infty_ne_zero_NK2 : (∞ : WithTop ℕ∞) ≠ 0 := by decide
 
 universe u
 
@@ -118,10 +117,10 @@ theorem chart_band_estimates {δ : ℝ} {c : neckBuffer δ → M}
     rwa [hEq, metricScalarAt_localPull] at this
   · rintro _ ⟨x, rfl⟩ hz w
     rw [chartHeight_chart hc.isEmbedding.injective] at hz
-    obtain ⟨v, hv⟩ := (hlocal.mfderivToContinuousLinearEquiv infty_ne_zero_NK2 x).surjective w
+    obtain ⟨v, hv⟩ := (hlocal.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x).surjective w
     have hv' : mfderiv NeckCylinderModel ThreeModel c x v = w := by
       rw [← hv]
-      exact (hlocal.mfderivToContinuousLinearEquiv_coe infty_ne_zero_NK2 x ▸ rfl)
+      exact (hlocal.mfderivToContinuousLinearEquiv_coe Analysis.inftyW_ne_zero x ▸ rfl)
     have hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) (c x) :=
       (((contMDiffOn_chartHeight hc) _ ⟨x, rfl⟩).contMDiffAt
         ((isOpen_range_chart_of_embedding hc).mem_nhds ⟨x, rfl⟩)).mdifferentiableAt

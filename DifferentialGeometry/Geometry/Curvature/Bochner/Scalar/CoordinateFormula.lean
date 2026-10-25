@@ -102,110 +102,6 @@ private lemma g_inner_centeredBasis_first_decomp
   rw [smul_apply, smul_eq_mul]
   rw [g_inner_centeredBasis_eq_chartGram (I := I) g x p n]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
-private lemma centeredBasis_repr_eq_invGram_sum
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) (n : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v n =
-      ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x n m *
-          g.inner x v ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) m) := by
-  classical
-  set b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x with hb_def
-  have h_inner : ∀ m : Fin (Module.finrank ℝ E),
-      g.inner x v (b m) =
-        ∑ p : Fin (Module.finrank ℝ E),
-          b.repr v p *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m :=
-    g_inner_centeredBasis_first_decomp (I := I) g x v
-  rw [show (∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x n m *
-          g.inner x v (b m)) =
-      ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x n m *
-          (∑ p : Fin (Module.finrank ℝ E),
-            b.repr v p * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m) from by
-    refine Finset.sum_congr rfl ?_
-    intro m _
-    rw [h_inner m]]
-  rw [show (∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x n m *
-          (∑ p : Fin (Module.finrank ℝ E),
-            b.repr v p * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m)) =
-      ∑ p : Fin (Module.finrank ℝ E),
-        b.repr v p *
-          (∑ m : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g x x n m *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m) from by
-    rw [show (∑ m : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g x x n m *
-              (∑ p : Fin (Module.finrank ℝ E),
-                b.repr v p * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m)) =
-        ∑ m : Fin (Module.finrank ℝ E),
-          ∑ p : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g x x n m *
-              (b.repr v p * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m) from by
-      refine Finset.sum_congr rfl ?_
-      intro m _
-      rw [Finset.mul_sum]]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl ?_
-    intro p _
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl ?_
-    intro m _
-    ring]
-  have h_inner_collapse : ∀ p : Fin (Module.finrank ℝ E),
-      (∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x n m *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m) =
-        (if n = p then (1 : ℝ) else 0) := by
-    intro p
-    have hsymm : ∀ m : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m =
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x m p := by
-      intro m
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-      exact g.symm x _ _
-    rw [show (∑ m : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g x x n m *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m) =
-        ∑ m : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g x x n m *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x m p from by
-      refine Finset.sum_congr rfl ?_
-      intro m _
-      rw [hsymm m]]
-    have hxbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
-      mem_baseSet_trivializationAt E (TangentSpace I) x
-    have hidentity := chartInvGramMatrix_mul_chartGramMatrix
-      (I := I) g x hxbase
-    rw [show (∑ m : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g x x n m *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x m p) =
-        (chartInvGramMatrix (I := I) g x x *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x) n p from by
-      rw [Matrix.mul_apply]]
-    rw [hidentity]
-    rw [Matrix.one_apply]
-  rw [show (∑ p : Fin (Module.finrank ℝ E),
-        b.repr v p *
-          (∑ m : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g x x n m *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p m)) =
-      ∑ p : Fin (Module.finrank ℝ E),
-        b.repr v p * (if n = p then (1 : ℝ) else 0) from by
-    refine Finset.sum_congr rfl ?_
-    intro p _
-    rw [h_inner_collapse p]]
-  rw [Finset.sum_eq_single n]
-  · rw [ite_eq_left rfl, mul_one]
-  · intro p _ hpn
-    rw [ite_eq_right (fun h => hpn h.symm), mul_zero]
-  · intro hn
-    exact absurd (Finset.mem_univ n) hn
-
 omit [SigmaCompactSpace M] in
 theorem frobeniusSq_grad_vector_eq_chartHessFrobeniusSq
     (g : SmoothRiemannianMetric I M)
@@ -285,7 +181,7 @@ theorem frobeniusSq_grad_vector_eq_chartHessFrobeniusSq
         ∑ m : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x n m *
             g.inner x (T (b l)) (b m) :=
-    fun l n => centeredBasis_repr_eq_invGram_sum (I := I) g x (T (b l)) n
+    fun l n => finBasis_repr_eq_invGram_inner_sum (I := I) g x (T (b l)) n
   rw [show (∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x k l *

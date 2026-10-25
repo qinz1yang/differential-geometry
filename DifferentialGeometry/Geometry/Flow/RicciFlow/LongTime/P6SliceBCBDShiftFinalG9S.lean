@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardFin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDShiftGG9S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 set_option autoImplicit false
 
@@ -49,7 +50,7 @@ theorem hsepT_hsep4_ev_of_sepRhoF {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
   intro i hi b hij hy
   have hX1 : 4 * max (max 1 Cg) 1 ≤ X := le_max_left _ _
   have hX2 : θ₀ * (max (max 1 Cg) 1 * (2 * max (Ctime' : ℝ) 1)) ≤ X := le_max_right _ _
-  exact sepT_sep4_of_sepRho_ceiling (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
+  exact theta_mul_le_and_four_mul_lt_of_neck_scale_bound (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
     (by linarith) (by linarith)
 
 theorem sliceBCBD_fresh_sep_noProtC_alignedG_seq_ev
@@ -235,7 +236,7 @@ theorem sliceBCBD_fresh_sep_noProtC_alignedG_seq_ev
           (ρs (m + N) (t (m + N)) ^ 2)⁻¹))⁻¹ ^ 2)⁻¹) (t (m + N))
       rw [hmax]
       exact h) A hA
-  exact ⟨Q, hQ, DifferentialGeometry.RicciFlow.Surgery.Topology.eventually_of_add_P6R2 (P := fun n =>
+  exact ⟨Q, hQ, DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat (P := fun n =>
     ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
         (yG n)
         (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),

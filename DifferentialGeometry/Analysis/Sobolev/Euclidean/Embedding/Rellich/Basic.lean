@@ -199,7 +199,7 @@ lemma eLpNorm_translate_sub_le_sum_components
     eLpNorm_fderiv_le_sum_components (d := d) hp_one hφ
   gcongr
 
-private lemma eLpNorm_grad_eq_restrict
+lemma eLpNorm_grad_eq_restrict
     {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
     {φ : E → ℝ} (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφ_sub : tsupport φ ⊆ Ω)
@@ -223,7 +223,7 @@ private lemma eLpNorm_grad_eq_restrict
     (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) hΩ_meas
 
 omit [NeZero d] in
-private lemma eLpNorm_phi_sub_indicator_eq
+lemma eLpNorm_phi_sub_indicator_eq
     {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
     {φ u : E → ℝ}
     (hφ_sub : tsupport φ ⊆ Ω)

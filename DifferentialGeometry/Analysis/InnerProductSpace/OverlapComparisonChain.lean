@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
+import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
+import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 
 set_option autoImplicit false
 
@@ -9,28 +11,6 @@ open Module
 namespace InnerProductSpace
 
 variable {k m : ℕ}
-
-private theorem norm_le_one_of_coisometry
-    {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
-    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [CompleteSpace G] (A : F →L[ℝ] G)
-    (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ G) : ‖A‖ ≤ 1 := by
-  have hiso : ∀ y, ‖ContinuousLinearMap.adjoint A y‖ = ‖y‖ := fun y => by
-    have h : ⟪ContinuousLinearMap.adjoint A y, ContinuousLinearMap.adjoint A y⟫_ℝ = ⟪y, y⟫_ℝ := by
-      rw [ContinuousLinearMap.adjoint_inner_right]
-      have := congrArg (fun T : G →L[ℝ] G => T y) hA
-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at this
-      rw [this]
-    rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h
-    exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h
-  have hadj : ‖ContinuousLinearMap.adjoint A‖ ≤ 1 :=
-    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y => by rw [hiso, one_mul]
-  rwa [LinearIsometryEquiv.norm_map] at hadj
-
-private theorem norm_proj_le {ι : Type*} [Fintype ι] (i : ι) :
-    ‖(EuclideanSpace.proj i : StrongDual ℝ (EuclideanSpace ℝ ι))‖ ≤ 1 :=
-  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-    rw [one_mul]
-    exact PiLp.norm_apply_le v i
 
 theorem norm_sub_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T] [InnerProductSpace ℝ T]
     [CompleteSpace T] (f g : StrongDual ℝ T) (w : T) (hw : ‖w‖ = 1)
@@ -70,7 +50,7 @@ theorem norm_sub_comp_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T]
     ‖dF - A.comp dG‖ ≤ 2 * Real.sqrt (k * (4 * max (αF + β / ℓ₀) (αG + (β + δ + 2 * E) / t) +
       max (αF + β / ℓ₀) (αG + (β + δ + 2 * E) / t) ^ 2)) := by
   set ε := max (αF + β / ℓ₀) (αG + (β + δ + 2 * E) / t)
-  have hAn := norm_le_one_of_coisometry A hA
+  have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
   have hcoord : ∀ (v : EuclideanSpace ℝ (Fin k)) i, |v i| ≤ ‖v‖ := fun v i => by
     simpa [Real.norm_eq_abs] using PiLp.norm_apply_le v i
   have hrow : ∀ i, ‖(EuclideanSpace.proj i : StrongDual ℝ _).comp (dF - A.comp dG)‖ ≤
@@ -86,7 +66,7 @@ theorem norm_sub_comp_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T]
               (mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _))
         _ ≤ 1 * (1 * (1 + αG)) := by
             gcongr
-            · exact norm_proj_le i
+            · exact DifferentialGeometry.Geometry.Collapse.norm_euclideanProj_le i
         _ = 1 + αG := by ring
     have hxi : |Ψ x i - ((A (u x)) i + b₀ i)| ≤ E := by
       refine le_trans (le_of_eq ?_) ((hcoord _ i).trans hx)

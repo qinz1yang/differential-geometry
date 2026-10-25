@@ -13,6 +13,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
 import DifferentialGeometry.Geometry.Measure.Product
 import DifferentialGeometry.Geometry.Metric.Product
+import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
 
 set_option autoImplicit false
 noncomputable section
@@ -36,19 +37,6 @@ section
 open scoped Matrix
 
 variable [T2Space M] [T2Space N]
-
-omit [FiniteDimensional ℝ E] [T2Space M] in
-private lemma inner_sum_sum (g : SmoothRiemannianMetric I M) (x : M)
-    {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (c : ι → ℝ) (d : κ → ℝ) (u : ι → TangentSpace I x) (v : κ → TangentSpace I x) :
-    g.inner x (∑ i, c i • u i) (∑ j, d j • v j) =
-      ∑ i, ∑ j, c i * d j * g.inner x (u i) (v j) := by
-  rw [map_sum]
-  simp only [_root_.sum_apply, map_sum, map_smul, _root_.smul_apply, smul_eq_mul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl (fun j _ => by ring)
 
 private noncomputable def prodChartGramCoeff (i : Fin (Module.finrank ℝ (E × E₂))) :
     Fin (Module.finrank ℝ E) ⊕ Fin (Module.finrank ℝ E₂) → ℝ :=
@@ -77,8 +65,8 @@ private theorem chartGramMatrix_prod_eq
       (y, s) (y', s') hz j]
   refine (SmoothRiemannianMetric.prod_inner (I := I) (J := J)
     (g := h) (h := k) (x := (y', s')) _ _).trans ?_
-  rw [inner_sum_sum (g := h) (x := y'),
-    inner_sum_sum (g := k) (x := s')]
+  rw [RicciFlow.Perelman.KappaSolutions.inner_sum_sum (g := h) (x := y'),
+    RicciFlow.Perelman.KappaSolutions.inner_sum_sum (g := k) (x := s')]
   simp only [Fintype.sum_sum_type, prodChartGramCoeff, Sum.elim_inl, Sum.elim_inr,
     Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₁,
     Matrix.fromBlocks_apply₂₂, Matrix.zero_apply, mul_zero, Finset.sum_const_zero, add_zero,
@@ -243,50 +231,6 @@ private theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_source
     simp only [Function.mem_support, ne_eq, ENNReal.ofReal_eq_zero, not_le] at hβ
     exact ⟨x, ne_of_gt hβ⟩
 
-private theorem riemannianVolumeMeasure_restrict_chartAt_source_eq_chartLocalMeasure_restrict
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    (riemannianVolumeMeasure (I := I) (M := M) g).restrict (chartAt H α).source =
-      (chartLocalMeasure (I := I) g α).restrict (chartAt H α).source := by
-  refine Measure.ext_of_lintegral _ (fun F hF => ?_)
-  rw [← lintegral_indicator (chartAt H α).open_source.measurableSet,
-    ← lintegral_indicator (chartAt H α).open_source.measurableSet]
-  exact riemannianMeasure_lintegral_eq_chartLocalMeasure_of_source (I := I) g
-    (chartAtlasPOU I M) (chartAtlasPOU_isSubordinate I M) α
-    (hF.indicator (chartAt H α).open_source.measurableSet)
-    (fun x hx => Set.indicator_of_notMem (fun hxs => hx hxs) F)
-
-private theorem cast_measure_restrict {X : Type*} {m₁ m₂ : MeasurableSpace X}
-    (hm : m₁ = m₂) (μ : @Measure X m₁) (s : Set X) :
-    (@Measure.restrict X m₂
-        (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) s)
-      = cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) (μ.restrict s) := by
-  cases hm
-  rfl
-
-private theorem cast_measure_withDensity {X : Type*} {m₁ m₂ : MeasurableSpace X}
-    (hm : m₁ = m₂) (μ : @Measure X m₁) (f : X → ENNReal) :
-    (@Measure.withDensity X m₂
-        (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) f)
-      = cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm)
-          (@Measure.withDensity X m₁ μ f) := by
-  cases hm
-  rfl
-
-private theorem cast_measure_map {X Y : Type*} {m₁ m₂ : MeasurableSpace X} {mY : MeasurableSpace Y}
-    (hm : m₁ = m₂) (μ : @Measure X m₁) (f : X → Y) :
-    @Measure.map X Y m₂ mY f (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ)
-      = @Measure.map X Y m₁ mY f μ := by
-  cases hm
-  rfl
-
-private theorem cast_map_codomain {X Y : Type*} {mX : MeasurableSpace X} {m₁ m₂ : MeasurableSpace Y}
-    (hm : m₁ = m₂) (μ : @Measure X mX) (f : X → Y) :
-    cast (congrArg (fun m : MeasurableSpace Y => @Measure Y m) hm)
-        (@Measure.map X Y mX m₁ f μ)
-      = @Measure.map X Y mX m₂ f μ := by
-  cases hm
-  rfl
-
 private theorem prodMap_ae_eq {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β]
     {μ : Measure α} {ν : Measure β} [SFinite ν] {f f' : α → γ} {g g' : β → δ}
     (hf : f =ᵐ[μ] f') (hg : g =ᵐ[ν] g') :
@@ -430,16 +374,16 @@ private theorem chartLocalMeasure_prod
   have hX₂ : X' = cast (congrArg (fun m : MeasurableSpace (E × E₂) => @Measure (E × E₂) m) hpMeas)
       (Y.withDensity (fun w : E × E₂ => d₁ w.1 * d₂ w.2)) := by
     rw [hX'def, hhaar, Measure.restrict_smul,
-      cast_measure_restrict hpMeas P (extChartAt (I.prod J) p).target,
+      RicciFlow.Perelman.KappaSolutions.cast_measure_restrict hpMeas P (extChartAt (I.prod J) p).target,
       htarget_eq, ← Measure.prod_restrict, ← hYdef]
     rw [MeasureTheory.withDensity_smul_measure, MeasureTheory.withDensity_smul' _ _ hrtop,
       ← smul_assoc, smul_eq_mul, ENNReal.inv_mul_cancel hr0 hrtop, one_smul,
-      cast_measure_withDensity hpMeas Y (fun w : E × E₂ => d₁ w.1 * d₂ w.2)]
+      RicciFlow.Perelman.KappaSolutions.cast_measure_withDensity hpMeas Y (fun w : E × E₂ => d₁ w.1 * d₂ w.2)]
   have hX₃ : Y.withDensity (fun w : E × E₂ => d₁ w.1 * d₂ w.2) = Q.prod Q₂ := by
     rw [hYdef, ← MeasureTheory.prod_withDensity₀ hd₁ hd₂, ← hQdef, ← hQ₂def]
   rw [hX, hX₂, hX₃]
-  rw [cast_measure_map hpMeas (Q.prod Q₂) (⇑(extChartAt (I.prod J) p).symm), hsymm_fun]
-  rw [← cast_map_codomain (productBorelEq (M := M) (N := N) J) (Q.prod Q₂)
+  rw [RicciFlow.Perelman.KappaSolutions.cast_measure_map hpMeas (Q.prod Q₂) (⇑(extChartAt (I.prod J) p).symm), hsymm_fun]
+  rw [← RicciFlow.Perelman.KappaSolutions.cast_map_codomain (productBorelEq (M := M) (N := N) J) (Q.prod Q₂)
     (Prod.map ⇑(extChartAt I p.1).symm ⇑(extChartAt J p.2).symm)]
   congr 1
   rw [← Measure.map_congr (prodMap_ae_eq hae₁ hae₂), ← Measure.map_prod_map Q Q₂ hmeas₁ hmeas₂,
@@ -488,16 +432,16 @@ theorem riemannianVolumeMeasure_prod
     have hsfQ₂ : SFinite (chartLocalMeasure (I := J) k α.2) := by
       rw [chartLocalMeasure_def]
       infer_instance
-    rw [riemannianVolumeMeasure_restrict_chartAt_source_eq_chartLocalMeasure_restrict
+    rw [RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrict_chartSource
         (I := I.prod J) (h.prod k) α,
-      cast_measure_restrict (productBorelEq (M := M) (N := N) J)
+      RicciFlow.Perelman.KappaSolutions.cast_measure_restrict (productBorelEq (M := M) (N := N) J)
         ((riemannianVolumeMeasure (I := I) (M := M) h).prod (riemannianVolumeMeasure (I := J) (M := N) k))
         (chartAt (ModelProd H H₂) α).source,
       hU, ← Measure.prod_restrict,
-      riemannianVolumeMeasure_restrict_chartAt_source_eq_chartLocalMeasure_restrict (I := I) h α.1,
-      riemannianVolumeMeasure_restrict_chartAt_source_eq_chartLocalMeasure_restrict (I := J) k α.2,
+      RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrict_chartSource (I := I) h α.1,
+      RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrict_chartSource (I := J) k α.2,
       Measure.prod_restrict,
-      ← cast_measure_restrict (productBorelEq (M := M) (N := N) J)
+      ← RicciFlow.Perelman.KappaSolutions.cast_measure_restrict (productBorelEq (M := M) (N := N) J)
         ((chartLocalMeasure (I := I) h α.1).prod
           (chartLocalMeasure (I := J) k α.2))
         ((chartAt H α.1).source ×ˢ (chartAt H₂ α.2).source),

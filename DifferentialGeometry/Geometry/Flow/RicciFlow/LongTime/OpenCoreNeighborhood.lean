@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
 
 set_option autoImplicit false
 
@@ -32,7 +33,7 @@ theorem cusp_subset_endNeighborhood (i : Fin T.count) :
     range (T.cuspMap i) ⊆ endNeighborhood T i := by
   rintro _ ⟨q, rfl⟩
   rcases q.2.property.eq_or_lt with hzero | hpos
-  · have hq := DifferentialGeometry.RicciFlow.LongTime.halfZero_of_height_zero' hzero.symm
+  · have hq := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation.eq_halfZero_of_coord hzero.symm
     left
     refine ⟨⟨(q.1, 0), by constructor <;> norm_num⟩, ?_⟩
     exact (theta_zero T i q.1).trans
@@ -51,7 +52,7 @@ theorem endNeighborhood_subset (i : Fin T.count) :
     · left
       have hneg : z.val.2 < 0 := not_le.mp hz
       have hheight : (halfSpaceOneLift (-z.val.2)).val 0 < 1 := by
-        rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith)]
+        rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith)]
         linarith [z.property.1]
       refine ⟨T.boundary.collar i (z.val.1, halfSpaceOneLift (-z.val.2)), ⟨?_, ?_⟩,
         (theta_of_neg T i hneg).symm⟩

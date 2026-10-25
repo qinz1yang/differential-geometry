@@ -259,7 +259,7 @@ theorem IsEmbeddedSliceOfOrder.exists_ball_affine_subset [FiniteDimensional ℝ 
     have hUev : ∀ᶠ t in 𝓝 (0 : ℝ), t • u ∈ U := by
       refine (continuous_id.smul continuous_const).continuousAt.preimage_mem_nhds ?_
       simpa using hUopen.mem_nhds h0U
-    refine mem_of_hasDerivAt_of_eventually_sub_mem hLclosed hcurve ?_
+    refine mem_of_hasDerivAt_of_eventually hLclosed hcurve ?_
     filter_upwards [hUev.filter_mono nhdsWithin_le_nhds] with t ht
     have hb2 : f ((0 : ℝ) • u) = x := by rw [zero_smul, hf0]
     rw [hb2]

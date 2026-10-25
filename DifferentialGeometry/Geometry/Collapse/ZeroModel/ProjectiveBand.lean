@@ -90,8 +90,6 @@ theorem norm_sq_e4Head_sphere (x : S3) : ‖e4Head (x : E4)‖ ^ 2 = 1 - (x : E4
   rw [mem_sphere_zero_iff_norm.mp x.2, one_pow] at h
   linarith
 
-theorem norm_sphere_two (x : S2) : ‖(x : E3)‖ = 1 := mem_sphere_zero_iff_norm.mp x.2
-
 theorem antipodal_neg_mem : (LinearIsometryEquiv.neg ℝ : E4 ≃ₗᵢ[ℝ] E4) ∈ rpGroup.group :=
   Or.inr rfl
 
@@ -257,7 +255,7 @@ theorem projParam_mem (x : S2) (t : ℝ) : (√(1 + t ^ 2))⁻¹ • e4Join x t 
   rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, Real.norm_eq_abs,
     abs_of_nonneg (Real.sqrt_nonneg _)]
   have h := norm_sq_e4Join (x : E3) t
-  rw [norm_sphere_two x, one_pow] at h
+  rw [ConnectedSumQuotient.norm_coe_sphere x, one_pow] at h
   rw [← Real.sqrt_sq (norm_nonneg (e4Join (x : E3) t)), h]
   exact inv_mul_cancel₀ (Real.sqrt_pos.mpr (by positivity)).ne'
 
@@ -323,7 +321,7 @@ theorem unitS2_smul {c : ℝ} (hc : 0 < c) {v : E3} (hv : v ≠ 0) : unitS2 (c �
 theorem unitS2_coe (x : S2) : unitS2 (x : E3) = x := by
   have hx : (x : E3) ≠ 0 := ne_zero_of_mem_unit_sphere x
   apply Subtype.ext
-  rw [coe_unitS2 hx, norm_sphere_two x, inv_one, one_smul]
+  rw [coe_unitS2 hx, ConnectedSumQuotient.norm_coe_sphere x, inv_one, one_smul]
 
 theorem contMDiffAt_unitS2 {v : E3} (hv : v ≠ 0) :
     ContMDiffAt 𝓘(ℝ, E3) (𝓡 2) ∞ unitS2 v := by
@@ -442,7 +440,7 @@ theorem projInvMap_projTheta (ν : S2 → TotalSpace F V)
     unitS2_coe]
   congr 2
   change ((√(1 + q.2 ^ 2))⁻¹ • e4Join q.1 q.2) 3 / ‖(√(1 + q.2 ^ 2))⁻¹ • (q.1 : E3)‖ = q.2
-  rw [PiLp.smul_apply, e4Join_last, norm_smul, Real.norm_of_nonneg hc.le, norm_sphere_two,
+  rw [PiLp.smul_apply, e4Join_last, norm_smul, Real.norm_of_nonneg hc.le, ConnectedSumQuotient.norm_coe_sphere,
     mul_one, smul_eq_mul]
   field_simp
 

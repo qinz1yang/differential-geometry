@@ -495,7 +495,7 @@ private lemma linearizedKoszulCovec_eq_endpoint_flat
   field_simp
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma linearizedKoszulCovec_basis_contMDiffOn
+lemma linearizedKoszulCovec_basis_contMDiffOn
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
@@ -599,7 +599,7 @@ private lemma sharpPsiField_jointContMDiffOn
         (fun p : M × ℝ => chartInvGramMatrix (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 i j)
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
-    fun α i j => metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free
+    fun α i j => metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn
       (I := I) g₀ T T' hδ hδ' α i j
   have hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
@@ -766,7 +766,7 @@ private lemma continuousOn_metricPerturbationPath_invGram_slice
     ContinuousOn
       (fun s : ℝ => chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x i j)
       (metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
-  have hjoint := metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free
+  have hjoint := metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn
     (I := I) g₀ T T' hδ hδ' x i j
   have hmap : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞ (fun s : ℝ => (x, s)) :=
     contMDiff_const.prodMk contMDiff_id

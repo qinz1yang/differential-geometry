@@ -18,24 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
 
-omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] in
-private theorem iterated_ds_add_eq (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
-    {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    (f h : ℝ → ℝ → ℝ) (t : ℝ) (ht : t ∈ J)
-    (hf : ContDiff ℝ ∞ (fun x => f x t)) (hh : ContDiff ℝ ∞ (fun x => h x t))
-    (m : ℕ) (x : ℝ) :
-    (c.ds g)^[m] (fun y τ => f y τ + h y τ) x t =
-      (c.ds g)^[m] f x t + (c.ds g)^[m] h x t := by
-  induction m generalizing x with
-  | zero => rfl
-  | succ m ih =>
-    simp only [Function.iterate_succ_apply']
-    change (c.speed g x t)⁻¹ * deriv (fun y => (c.ds g)^[m] (fun z τ => f z τ + h z τ) y t) x = _
-    rw [funext ih, deriv_fun_add
-      ((c.iterated_ds_contDiff g hc hi f t ht hf m).differentiable (by simp) x)
-      ((c.iterated_ds_contDiff g hc hi h t ht hh m).differentiable (by simp) x), mul_add]
-    rfl
-
 variable [CompactSpace M] {D : RealTimeInterval} {a b : ℝ}
 
 theorem exists_iterated_ds_q_bounds_on_Ico_of_curvature_le
@@ -70,7 +52,7 @@ theorem exists_iterated_ds_q_bounds_on_Ico_of_curvature_le
         hsm (c.unitTangent B.family.metric) (c.unitTangent B.family.metric) y t ht hTs hTs)
   change |(c.ds B.family.metric)^[m]
     (fun y τ => c.curvatureSq B.family.metric y τ + c.ricciTangent B.family y τ) x t| ≤ _
-  rw [iterated_ds_add_eq c B.family.metric hsm him _ _ t ht
+  rw [iterated_ds_add c B.family.metric hsm him _ _ t ht
     (c.curvatureSq_contDiff B.family.metric (Ico s T) hsm him t ht) hRs m x]
   exact ((abs_add_le _ _).trans (add_le_add (hCH x t ht) (hbR x t ht))).trans
     (le_max_right _ _)

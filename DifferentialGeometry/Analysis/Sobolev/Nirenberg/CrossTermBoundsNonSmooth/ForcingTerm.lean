@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
 import DifferentialGeometry.Analysis.Integration.L2
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Operator
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmoothCTerm
 
 noncomputable section
 
@@ -17,32 +18,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma nirenbergTestFunction_tsupport_subset_of_thickening_nonsmooth_fterm
-    {u : E → ℝ}
-    {η : E → ℝ}
-    {Ω' : Set E}
-    {R₀ : ℝ}
-    (hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ R₀ →
-      Metric.cthickening |h| (tsupport η) ⊆ Ω')
-    (k : Fin d) {h : ℝ} (hh_le : |h| ≤ R₀) :
-    tsupport
-      (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
-        k h η u) ⊆ Ω' :=
-  (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.tsupport_nirenbergTestFunction_subset
-    (d := d) η u k h).trans (hh_support_in_Ω' hh_le)
-
-omit [NeZero d] in
-private lemma memLp_v_test_nonsmooth_fterm
-    {u : E → ℝ} (hu_l2 : MemLp u 2 (volume : Measure E))
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
-    (k : Fin d) (h : ℝ) :
-    MemLp
-      (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
-        k h η u) 2 (volume : Measure E) := by
-  exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.memLp_nirenbergTestFunction
-    hη.continuous hη_support hu_l2 k h
 
 omit [NeZero d] in
 theorem forcing_term_bound_nonsmooth_quantitative
@@ -102,9 +77,9 @@ theorem forcing_term_bound_nonsmooth_quantitative
     DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
       k h η u with hv_test_def
   have h_v_test_support : tsupport v_test ⊆ Ω' :=
-    nirenbergTestFunction_tsupport_subset_of_thickening_nonsmooth_fterm (d := d) hh_support_in_Ω' k hh_le
+    nirenbergTestFunction_tsupport_subset_of_thickening (d := d) hh_support_in_Ω' k hh_le
   have h_v_test_memLp : MemLp v_test 2 (volume : Measure E) :=
-    memLp_v_test_nonsmooth_fterm (d := d) hu_l2 hη hη_support k h
+    memLp_two_v_test (d := d) hu_l2 hη hη_support k h
   have h_v_test_zero_outside : ∀ x ∉ Ω, v_test x = 0 := fun x hx =>
     image_eq_zero_of_notMem_tsupport
       (fun hy => hx (hΩ'_closure (subset_closure (h_v_test_support hy))))

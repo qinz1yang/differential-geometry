@@ -62,7 +62,7 @@ theorem exists_unit_intrinsic_vector_of_pos_distance
     rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hvlen]
   have hwunit : g.inner p w w = 1 := by
     dsimp only [w]
-    rw [gInner_smul_self (I := I) g p d⁻¹ v, hvnorm, ← mul_pow,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hvnorm, ← mul_pow,
       inv_mul_cancel₀ hdpos.ne', one_pow]
   have hsmul : d • w = v := by
     dsimp only [w]

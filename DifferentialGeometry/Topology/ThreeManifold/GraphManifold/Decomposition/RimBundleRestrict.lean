@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Bundle.Restrict
+import DifferentialGeometry.Geometry.Bundle.Restrict
 
 set_option autoImplicit false
 

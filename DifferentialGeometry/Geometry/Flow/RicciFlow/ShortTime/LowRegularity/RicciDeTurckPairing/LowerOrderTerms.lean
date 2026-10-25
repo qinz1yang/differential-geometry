@@ -18,10 +18,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
-private theorem mul_two_common_factors (c a b p : ℝ) :
-    c * (a * p) * (b * p) = (c * a * b) * (p * p) := by
-  ring
-
 private theorem two_term_mul_scale_factor (c a b t d p u : ℝ) :
     2 * (c * (a * u) * (b * p) + c * t * (d * (p * u))) =
       2 * ((c * a * b) * (p * u) + (c * t * d) * (p * u)) := by
@@ -607,7 +603,7 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
           (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
           (mul_nonneg hCa3 (mul_nonneg (hE3b R hR) hpl20))
       _ = S3b R * (pl2 * pl2) := by
-        exact mul_two_common_factors Ca3 (E3b R) (S4b R) pl2
+        exact operator_composition_scalar_factor Ca3 (E3b R) (S4b R) pl2
   have hS2T2 : covariantJetNormSq (I := I) (M := M) g 2 S2T ≤
       S2b R * (pl2 * pl2) := by
     rw [hS2Tdef]
@@ -1156,8 +1152,8 @@ theorem RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNo
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) := by
     rw [hgmU]
     exact lieCov_residual (I := I) (M := M) g U hδ_lt hδU hδZ hU hs
-  rw [deTurckLieEdgePairingFamily_eq_deTurckLieCovariantDerivativeExpansionPairTraceFamily (I := I) (M := M) g T hδT hδZ s,
-    deTurckLieEdgePairingFamily_eq_deTurckLieCovariantDerivativeExpansionPairTraceFamily (I := I) (M := M) g U hδU hδZ s, hUT, hUU]
+  rw [edgePair_eq (I := I) (M := M) g T hδT hδZ s,
+    edgePair_eq (I := I) (M := M) g U hδU hδZ s, hUT, hUU]
   have htel :
       (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT)
@@ -1433,7 +1429,7 @@ theorem RicciDeTurckLowOrder.exists_lieCorrectionZeroVectorBundle_covariantJetNo
   obtain ⟨W0, W1, hW0, hW1, hwxip⟩ :=
     exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
-  obtain ⟨Bs, hBs, hwxib⟩ := exists_metricLoweredConnectionDifference_covariantJetNormSq_bound (I := I) (M := M) hDim g
+  obtain ⟨Bs, hBs, hwxib⟩ := wXi_self_tame (I := I) (M := M) hDim g
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfrdef
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
   have hfr2 : (0 : ℝ) ≤ fr ^ 2 := sq_nonneg _
@@ -1872,7 +1868,7 @@ theorem RicciDeTurckLowOrder.exists_lieCorrectionZeroVectorBundle_covariantJetNo
         ring
   have hVmT2 : covariantJetNormSq (I := I) (M := M) g 2 VmT ≤ Vb R * pl2 := by
     rw [hVmT]
-    refine (covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_le (I := I) (M := M) g gmT).trans ?_
+    refine (vbmcd_h2_lip (I := I) (M := M) g gmT).trans ?_
     calc
       fr * covariantJetNormSq (I := I) (M := M) g 2
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gmT g) ≤
@@ -1885,7 +1881,7 @@ theorem RicciDeTurckLowOrder.exists_lieCorrectionZeroVectorBundle_covariantJetNo
         ring
   have hVmU2 : covariantJetNormSq (I := I) (M := M) g 2 VmU ≤ Vb R * pl2 := by
     rw [hVmU]
-    refine (covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_le (I := I) (M := M) g gmU).trans ?_
+    refine (vbmcd_h2_lip (I := I) (M := M) g gmU).trans ?_
     calc
       fr * covariantJetNormSq (I := I) (M := M) g 2
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gmU g) ≤

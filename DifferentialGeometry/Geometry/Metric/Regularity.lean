@@ -34,11 +34,6 @@ theorem riemannianEDistOfRegular_weaken (g : SmoothRiemannianMetric I X) (n : �
 theorem riemannianEDistOfRegular_eq (g : SmoothRiemannianMetric I X) (a b : X) :
     riemannianEDistOfRegular g a b = riemannianEDistOf g a b := rfl
 
-theorem riemannianEDistOf_weaken (g : SmoothRiemannianMetric I X) (n : ℕ∞ω)
-    (hn : n ≤ (∞ : ℕ∞ω)) (a b : X) :
-    riemannianEDistOfRegular (weaken g n hn) a b = riemannianEDistOf g a b :=
-  riemannianEDistOfRegular_weaken g n hn a b
-
 variable [MetricSpace X]
 
 theorem isRiemannianManifold_weaken (g : SmoothRiemannianMetric I X) (n : ℕ∞ω)

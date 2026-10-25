@@ -70,12 +70,12 @@ theorem ipLowCc_sub
     slotExtend_sub, slotExtend_sub,
     show ccOperatorFieldComp (I := I) (M := M) g 2 3 1 =
       ccOperatorFieldComp (I := I) (M := M) g 2 3 1 from rfl,
-    operatorFieldComposition_sub_right]
+    ccOperatorFieldComp_sub_right]
 
 section Eval
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma ipjb_rank0_smul_unit (x : M) (c : Tensor0SSpace 0 I x) :
+lemma ipjb_rank0_smul_unit (x : M) (c : Tensor0SSpace 0 I x) :
     c = Tensor0SSpace.toModel c (fun i : Fin 0 => i.elim0) •
       unitTensor (I := I) (M := M) x := by
   apply Tensor0SSpace.toModel_injective
@@ -122,7 +122,7 @@ private theorem ipjb_orthoFrame_basis (g : SmoothRiemannianMetric I M) (x : M) :
     fun i => congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i⟩
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem ipjb_orthoFrame_expansion (g : SmoothRiemannianMetric I M) (x : M)
+theorem ipjb_orthoFrame_expansion (g : SmoothRiemannianMetric I M) (x : M)
     (u : TangentSpace I x) :
     u = ∑ i : Fin (Module.finrank ℝ E),
       g.inner x u (smoothOrthoFrame (I := I) g x i x) •
@@ -231,7 +231,7 @@ private lemma ipjb_slotExt2_toModel (g : SmoothRiemannianMetric I M)
   rw [unitModel]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma ipjb_cons_sum_smul {n : ℕ}
+lemma ipjb_cons_sum_smul {n : ℕ}
     (Zm : Tensor0SModel (n + 1) ℝ E) (d : ℕ) (t : Fin d → ℝ)
     (u : Fin d → E) (rest : Fin n → E) :
     Zm (Fin.cons (∑ c, t c • u c) rest) =
@@ -405,7 +405,7 @@ theorem ipLowCc_toSec_ip (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
-private lemma ipjb_iteratedCovGrad_zero (g : SmoothRiemannianMetric I M) (r s j : ℕ) :
+lemma ipjb_iteratedCovGrad_zero (g : SmoothRiemannianMetric I M) (r s j : ℕ) :
     iteratedCovGrad (I := I) g r s j (0 : SmoothCcTensor g r s) = 0 := by
   induction j with
   | zero => rfl
@@ -418,7 +418,7 @@ private lemma ipjb_riemannianFiberNormSq_trace_succ (g : SmoothRiemannianMetric 
     riemannianFiberNormSq (I := I) (M := M) g 3 (1 + (i + 1)) x
         ((iteratedCovGrad (I := I) g 3 1 (i + 1)
           (cometricDoubleTraceField (I := I) g 1)).toSection x) = 0 := by
-  rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g 3 1 i
+  rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g 3 1 i
     (cometricDoubleTraceField (I := I) g 1) x]
   rw [show covGrad (I := I) (M := M) g 3 1 (cometricDoubleTraceField (I := I) g 1) =
       (0 : SmoothCcTensor g 3 2) from

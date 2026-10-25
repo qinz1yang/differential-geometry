@@ -182,7 +182,7 @@ private lemma eLpNorm_volume_restrict_compact_le_weighted_uniform
   exact h_mono
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
+lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) {m : ℕ} :
     ∃ C : ℝ, 0 < C ∧
@@ -883,44 +883,6 @@ theorem eigenvectorChartIteratedPartial_wkpNorm_two_two_le
       (I := I) (M := M) (m := m) g r s α P₀
   obtain ⟨h_mem, h_norm⟩ := h_bound i directions D_m h_dir h_parent
   exact ⟨h_mem, C, hC_pos, h_norm⟩
-
-omit [CompleteSpace E] in
-theorem eigenvectorChartIteratedPartial_wkpNorm_two_two_le_uniform
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) {m : ℕ} :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
-        (directions : Fin m → Fin (Module.finrank ℝ E))
-        (D_m : EigenvectorIteratedTensorChartBilinearData (I := I) (M := M)
-          g r s i α P₀ m)
-        (_h_dir : D_m.directions = directions)
-        (h_parent : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) (m + 1) 2
-          (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
-          (chartTargetEuclid (I := I) (M := M) α)),
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) 2 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ m directions)
-          (chartTargetEuclid (I := I) (M := M) α)
-        ∧ DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-            (d := Module.finrank ℝ E) 2 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ m directions)
-            (chartTargetEuclid (I := I) (M := M) α)
-          ≤ ENNReal.ofReal C *
-              (DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-                (d := Module.finrank ℝ E) 1 2
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ m directions)
-                (chartTargetEuclid (I := I) (M := M) α)
-              + eLpNorm
-                  ((EigenvectorIteratedTensorChartBilinearData.toTensorChartBilinearH1ComplData
-                      (I := I) (M := M) g r s i α P₀ D_m h_parent).fChart)
-                  2 ((chartPulledWeightedMeasure (I := I) g α).restrict
-                      (chartTargetEuclid (I := I) (M := M) α))) := by
-  exact eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
-    (I := I) (M := M) (m := m) g r s α P₀
 
 end TensorSpectral
 end Parabolic

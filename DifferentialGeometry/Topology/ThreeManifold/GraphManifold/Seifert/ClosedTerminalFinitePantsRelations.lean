@@ -272,16 +272,6 @@ theorem eq_marked_circleLoop_zpow_of_bijective {Y : Type*} [TopologicalSpace Y]
   conv_lhs => rw [eq_circleLoop_zpow b]
   rw [map_zpow]
 
-private theorem subgroup_eq_top_of_openCover {X : Type*} [TopologicalSpace X]
-    (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
-    (x : ↥(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace ↥(U ∩ V)] (S : Subgroup (FundamentalGroup X x.1))
-    (hL : ∀ a, FundamentalGroup.map (subsetToAmbient U) (interToLeft U V x) a ∈ S)
-    (hR : ∀ a, FundamentalGroup.map (subsetToAmbient V) (interToRight U V x) a ∈ S) :
-    S = ⊤ := by
-  exact DifferentialGeometry.Topology.VanKampen.subgroup_eq_top_of_openCover
-    U V hU hV hcover x S hL hR
-
 theorem exists_closedPants_outerBoundaryPath :
     ∃ β : Path closedPantsBase.1 (closedPantsCircle 0 1),
       DifferentialGeometry.Topology.markedMap (closedPantsCircle 0) 1 β

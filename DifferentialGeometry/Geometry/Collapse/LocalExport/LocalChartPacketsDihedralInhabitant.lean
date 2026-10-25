@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
 
 set_option autoImplicit false
 
@@ -125,11 +126,6 @@ theorem dihedralTiny_not_isEdgePoint {Δ b s : ℝ} (hb : b ≤ 1 / 4) (a : dihe
       (inv_pos.mpr (dihedralTinyRho_pos a))) _ _ _ mY (2 : ℝ) (by norm_num) a q b hb
     (fun x => dihedralTiny_rescaled_dist_lt a x) F
 
-theorem dihedralTiny_multiplicity_ratio_nonneg (K r₁ r₂ : ℝ) (hK : K < 0) (h₁ : 0 < r₁)
-    (h₂ : 0 < r₂) : 0 ≤ modelVolume K 3 r₁ / modelVolume K 3 r₂ :=
-  div_nonneg (modelVolume_pos (by norm_num) h₁ ⟨h₁.le, fun h => absurd h (not_lt.mpr hK.le)⟩).le
-    (modelVolume_pos (by norm_num) h₂ ⟨h₂.le, fun h => absurd h (not_lt.mpr hK.le)⟩).le
-
 theorem tiny_radial_spec {M : Type} [mM : MetricSpace M] [ChartedSpace E3 M]
     [IsManifold 𝓘(ℝ, E3) ∞ M] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (c : M) {r ε e : ℝ}
     (hr : 0 < r) (hε : 0 ≤ ε) (he : 0 < e) (hsmall : ∀ x, dist x c < r / 1000) :
@@ -244,7 +240,7 @@ def dihedralTinyCircle (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) :
   tsupport_subset_ball := fun j hj => absurd hj (notMem_empty j)
   multiplicity := fun x => by
     rw [empty_inter, ncard_empty, Nat.cast_zero]
-    exact dihedralTiny_multiplicity_ratio_nonneg _ _ _ (by norm_num) (by norm_num)
+    exact multiplicity_ratio_nonneg _ _ _ (by norm_num) (by norm_num)
       (by norm_num)
 
 def dihedralTinySlim (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) :
@@ -258,7 +254,7 @@ def dihedralTinySlim (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) :
   centre := fun j hj => absurd hj (notMem_empty j)
   multiplicity := fun x => by
     rw [empty_inter, ncard_empty, Nat.cast_zero]
-    exact dihedralTiny_multiplicity_ratio_nonneg _ _ _ (by norm_num) (by norm_num)
+    exact multiplicity_ratio_nonneg _ _ _ (by norm_num) (by norm_num)
       (by norm_num)
 
 def dihedralTinyEdge (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hb : b ≤ 1 / 4) :
@@ -272,7 +268,7 @@ def dihedralTinyEdge (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hb :
   covers_nonslim := fun p hp => absurd hp (dihedralTiny_not_mem_stratum hβ (by decide) p)
   multiplicity := fun x => by
     rw [empty_inter, ncard_empty, Nat.cast_zero]
-    exact dihedralTiny_multiplicity_ratio_nonneg _ _ _ (by norm_num) (by norm_num)
+    exact multiplicity_ratio_nonneg _ _ _ (by norm_num) (by norm_num)
       (by norm_num)
   smoothing := fun _ => 0
   smoothing_nonneg := fun _ => le_rfl

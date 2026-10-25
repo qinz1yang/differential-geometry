@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
 import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
 import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusDistance
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircleR7A
+import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 
 set_option autoImplicit false
 
@@ -14,30 +16,6 @@ namespace Bundle.ContMDiffRiemannianMetric
 section Cover
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-private theorem injective_mfderiv_addCircle_comp (L : E →L[ℝ] ℝ) (y : E) :
-    ∀ u u', mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u =
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u' → L u = L u' := by
-  have hc : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y) :=
-    AddCircle.contMDiff_coe.mdifferentiable (by simp) (L y)
-  have hl : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y :=
-    (L.contDiff (n := 1)).contMDiff.mdifferentiable (by simp) y
-  have hcomp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y =
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y)).comp
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y) :=
-    mfderiv_comp (f := fun z => L z) (g := fun t : ℝ => (t : AddCircle (1 : ℝ))) y hc hl
-  have hL : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y = L := by
-    rw [mfderiv_eq_fderiv]
-    exact L.fderiv
-  intro u u' h
-  rw [hcomp, hL] at h
-  exact (AddCircle.bijective_mfderiv_coe (L y)).1 h
-
-private theorem exists_int_of_coe_eq {a b : ℝ} (h : (a : AddCircle (1 : ℝ)) = b) :
-    ∃ m : ℤ, b = a + m := by
-  have e : ((b - a : ℝ) : AddCircle (1 : ℝ)) = 0 := by rw [AddCircle.coe_sub, h, sub_self]
-  obtain ⟨m, hm⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp e
-  exact ⟨m, by rw [zsmul_eq_mul, mul_one] at hm; linarith⟩
 
 variable [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -64,8 +42,8 @@ theorem exists_periodic_cover_of_diffeomorph_addCircle_prod (hE : Module.finrank
     intro y u u' h
     rw [mfderiv_prodMk (h₁.mdifferentiableAt (by decide)) (h₂.mdifferentiableAt (by decide))]
       at h
-    have e1 := injective_mfderiv_addCircle_comp L₁ y u u' (congrArg Prod.fst h)
-    have e2 := injective_mfderiv_addCircle_comp L₂ y u u' (congrArg Prod.snd h)
+    have e1 := DifferentialGeometry.Geometry.FlatSurface.injective_mfderiv_coe_comp L₁ y u u' (congrArg Prod.fst h)
+    have e2 := DifferentialGeometry.Geometry.FlatSurface.injective_mfderiv_coe_comp L₂ y u u' (congrArg Prod.snd h)
     exact T.injective (Prod.ext e1 e2)
   have hcov_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) I cov y) := by
     intro y
@@ -108,8 +86,8 @@ theorem exists_periodic_cover_of_diffeomorph_addCircle_prod (hE : Module.finrank
   refine ⟨cov, T.symm (1, 0), T.symm (0, 1), hcov, hsurj, hli, hper₁, hper₂,
     fun y y' h => ?_⟩
   have hp : pair y = pair y' := Φ.injective h
-  obtain ⟨n₁, hn₁⟩ := exists_int_of_coe_eq (congrArg Prod.fst hp)
-  obtain ⟨n₂, hn₂⟩ := exists_int_of_coe_eq (congrArg Prod.snd hp)
+  obtain ⟨n₁, hn₁⟩ := DifferentialGeometry.Geometry.exists_int_of_coe_eq (congrArg Prod.fst hp)
+  obtain ⟨n₂, hn₂⟩ := DifferentialGeometry.Geometry.exists_int_of_coe_eq (congrArg Prod.snd hp)
   refine ⟨n₁, n₂, T.injective ?_⟩
   rw [map_add, map_add, map_zsmul, map_zsmul, hT₁, hT₂]
   refine Prod.ext ?_ ?_

@@ -180,7 +180,7 @@ theorem exists_soul_normal_openDisk_partialDiffeomorph
     (fun z => gInner_self_nonneg g z.proj.1 z.snd.1)
     (fun c z => by
       change g.inner z.proj.1 (c • z.snd.1) (c • z.snd.1) = _
-      rw [gInner_smul_self])
+      rw [SmoothRiemannianMetric.metric_inner_smul_self])
   exact ⟨Ψ, hs, ht, hΨ⟩
 
 end SoulNormalBundle

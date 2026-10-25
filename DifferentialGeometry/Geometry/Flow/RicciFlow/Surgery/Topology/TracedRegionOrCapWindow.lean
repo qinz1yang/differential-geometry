@@ -17,12 +17,8 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.activeStage_eq_of_time_mem
-  ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
-  ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp
-  BackwardPointTrace.apply_point_eq_of_stage_eq
-  RetainedCoreHistory.exists_window_point_of_edist_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open private ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
 
 namespace RetainedCoreHistory
 
@@ -270,7 +266,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace :
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem initialMetric_inner_le_exp_of_normSq_le_at (K : ObservedHistory.{u})
+theorem initialMetric_inner_le_exp_of_normSq_le_at (K : ObservedHistory.{u})
     (t : Icc (0 : ℝ) K.horizon) (x : (K.stage (K.activeStage t)).Carrier) {C : ℝ}
     (hbound : ∀ r ∈ Icc (K.time (K.activeStage t)) (t : ℝ),
       normSq0S (K.stageMetric (K.activeStage t) r) x 4
@@ -292,7 +288,7 @@ private theorem exp_metric_distortion_compose (L a b c v : ℝ) :
   congr 2
   ring
 
-private theorem sqrt_exp_metric_distortion (L T : ℝ) :
+theorem sqrt_exp_metric_distortion (L T : ℝ) :
     Real.sqrt (Real.exp (18 * L * T)) = Real.exp (9 * L * T) := by
   rw [show 18 * L * T = 9 * L * T + 9 * L * T by ring,
     Real.exp_add, Real.sqrt_mul_self (Real.exp_pos _).le]
@@ -671,7 +667,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces :
     exact hscal y hyB u' huj hu't (A.restrictFirst (le_of_eq hau'.symm)
       (H.toHistory.activeStage_mono hu't)) v hu'v hvt
 
-private theorem sqrt_mul_exp_mul_div_sqrt_eq {K Q R T A : ℝ} (hQ : 0 ≤ Q) (hR : 0 < R) :
+theorem sqrt_mul_exp_mul_div_sqrt_eq {K Q R T A : ℝ} (hQ : 0 ≤ Q) (hR : 0 < R) :
     Real.sqrt (8 * (Q * R)) * Real.exp (9 * (K * (Q * R)) * (T / R)) * (A / Real.sqrt R) =
       Real.sqrt (8 * Q) * Real.exp (9 * K * Q * T) * A := by
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
@@ -681,7 +677,7 @@ private theorem sqrt_mul_exp_mul_div_sqrt_eq {K Q R T A : ℝ} (hQ : 0 ≤ Q) (h
   rw [h1, h2]
   field_simp
 
-private theorem two_mul_mul_one_sub_le_of_le {c T Q R θcap : ℝ} (hc : 0 < c) (hT : 0 < T)
+theorem two_mul_mul_one_sub_le_of_le {c T Q R θcap : ℝ} (hc : 0 < c) (hT : 0 < T)
     (hQ : 0 < Q) (hR : 0 < R) (hθ4 : 1 / 4 ≤ θcap) (hθ : 1 - c / (8 * T * Q) ≤ θcap) :
     2 * (Q * R) * (T / R) * (1 - θcap) ≤ c * θcap := by
   have h1 : 2 * (Q * R) * (T / R) = 2 * Q * T := by field_simp

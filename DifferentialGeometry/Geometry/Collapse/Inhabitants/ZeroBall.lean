@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 

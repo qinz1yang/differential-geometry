@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -55,7 +56,7 @@ theorem exists_edgeCharts_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β) (h�
         {x | @isEdgePoint.{uM, 0} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ J, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
-          (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+          (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -95,7 +96,7 @@ theorem exists_edgeCharts_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β) (h�
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs p (hJE p hp)).choose_spec.2.2.2.2.1
   obtain ⟨Y, mY, q, Fp, Qn, hQn, hcl⟩ := (hcent p hp).2
   have hsecbR := radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
-  have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+  have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let _ := m.rescale (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

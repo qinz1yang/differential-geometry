@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 
 noncomputable section
 
@@ -116,7 +117,6 @@ private theorem ricciEnd_diagVec_fin3 {x : M}
               DifferentialGeometry.Geometry.Curvature.delta3, horth 2 0, horth 2 1, horth 2 2]
   exact ⟨h0, h1, h2⟩
 
-
 theorem ricci_eq_smul_metric_of_traceFreeRicciNormSq_eq_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -185,34 +185,6 @@ private theorem metricRm04LowersRm13At_leviCivita
       (metricCurvatureSections g).rm13Realizes
       (metricCurvatureSections g).rm04Realizes x)
 
-private theorem riemannFromRicci3DTraceDataAt_metric
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace I x))
-    (hB : OrthonormalBasisAt (I := I) g x B) :
-    RiemannFromRicci3DTraceDataAt g
-      (-metricRicciAt g x) (-metricScalarAt g x) (metricRm04At g x) B := by
-  have hcurv : AlgebraicCurvatureSymmetries3
-      (standardRmCompAt B (metricRm04 g x)) :=
-    algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
-      (g := g) (Rm04 := metricRm04 g)
-      (hRm04 := (metricCurvatureSections g).rm04Realizes) B
-  have hinv : MetricInverseInBasis g x B delta3 :=
-    orthonormal_invBasis3 g B hB
-  have hRicFirst : RicciRealizesRm04FirstTraceAt
-      (metricRicciAt g x) (metricRm04At g x) delta3 B :=
-    ricciFirstTraceAt_of_rm13 g B delta3 hinv
-      (metricRicciAt g x) (metricRm13At g x) (metricRm04At g x)
-      (metricRicciAt_eq_trace (I := I) g x) (metricRm04LowersRm13At_leviCivita g x)
-  have hScalar : ScalarRealizesRicciTraceAt
-      (metricScalarAt g x) (metricRicciAt g x) delta3 B := by
-    unfold ScalarRealizesRicciTraceAt
-    exact DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis (I := I) g B delta3 hinv (metricRicciAt g x)
-  apply traceDataOfFirst hB
-  · simpa only [metricRm04_apply] using hcurv
-  · exact hRicFirst
-  · exact hScalar
-
-
 theorem constantPositiveSectionalCurvatureMetric_of_einstein_of_pos_scalar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -253,7 +225,7 @@ theorem constantPositiveSectionalCurvatureMetric_of_einstein_of_pos_scalar
     metricRicciAt_symm (I := I) g x
   rcases ricciEigen3 (I := I) g (metricRicciAt g x) hdimT hsym with
     ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩
-  have htrace := riemannFromRicci3DTraceDataAt_metric (I := I) g x basis horth
+  have htrace := metricRiemannFromRicci3DTraceDataAt (I := I) g x basis horth
   have hEinCompNeg : forall i j : Fin 3,
       ricciCompAt (I := I) basis (-(metricRicciAt g x)) i j =
         ((-metricScalarAt g x) / 3) * delta3 i j := by
@@ -314,7 +286,6 @@ theorem scalarDerivative_eq_zero_of_einstein {V : Type*}
         ring
       _ = (1 / 2 : Real) * dScalar X := hBianchi X
   linarith
-
 
 end DimensionThree
 

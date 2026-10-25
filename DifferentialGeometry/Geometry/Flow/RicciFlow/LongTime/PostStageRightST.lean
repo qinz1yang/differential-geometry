@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostMetricSmoothST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 
 set_option autoImplicit false
 noncomputable section
@@ -66,7 +67,7 @@ theorem postMetric_heq_outgoing_initial (O : ObservationTower P g) (n : ℕ)
     (i : Fin (O.history n).eventCount)
     (hn : (O.history n).time i.succ ≤ (O.history n).horizon) :
     HEq (postMetric O ((O.history n).time i.succ)) ((O.history n).initialMetric i.succ) := by
-  have h := postMetric_heq_stageMetric_ST O n
+  have h := DifferentialGeometry.RicciFlow.LongTime.postMetric_heq_stageMetric O n
     ⟨(O.history n).time i.succ, (O.history n).time_nonneg _, hn⟩
   have hact := (O.history n).activeStage_at_time i.succ
   have key : ∀ j : Fin ((O.history n).eventCount + 1), j = i.succ →

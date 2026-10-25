@@ -29,13 +29,6 @@ theorem radialStrongCertificate_counts :
     radialStrongCertificate.val.loopFaceCount = 1 := by
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem radialStrong_raw_or_aux_nonneg :
-    Nonempty (RawGraphPresentation carrier) ∨
-      (carrier.model.boundary carrier.Carrier = ∅ ∧
-        ∃ g : SmoothRiemannianMetric carrier.model carrier.Carrier,
-          DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :=
-  StrongCertificate.raw_or_aux_nonneg carrier radialStrongCertificate
-
 theorem radialStrong_fc42 :
     Nonempty (RawGraphPresentation carrier) ∨
       (carrier.model.boundary carrier.Carrier = ∅ ∧

@@ -7,9 +7,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
-open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp operatorFieldComposition_sub_left operatorFieldComposition_sub_right covGrad_sub
-  metricComparisonEndomorphismField metricComparisonEndomorphismField_apply inverseMetricDifferenceSlotCoefficient permCoeff
-  ccTensor02Symm_eq_self)
+open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp operatorFieldComposition_sub_left ccOperatorFieldComp_sub_right covGrad_sub metricComparisonEndomorphismField metricComparisonEndomorphismField_apply inverseMetricDifferenceSlotCoefficient permCoeff ccTensor02Symm_eq_self)
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
@@ -213,9 +212,9 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
   let Y : SmoothCcTensor g 2 2 :=
     ccOperatorFieldComp (I := I) (M := M) g 2 2 2 LU X
   have hsymm : ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
-    have hTs := ccTensor02Symm_eq_self
+    have hTs := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self
       (I := I) (M := M) g T hT
-    have hUs := ccTensor02Symm_eq_self
+    have hUs := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self
       (I := I) (M := M) g U hU
     change ccTensor02Symm (I := I) (M := M) g T = T at hTs
     change ccTensor02Symm (I := I) (M := M) g U = U at hUs
@@ -450,7 +449,7 @@ private theorem exists_connectionDifferenceLowOrderOperator_covariantJetNormSq_t
               (slotInsertEndoCc (I := I) (M := M) g 2
                 (metricComparisonEndomorphismField (I := I) (M := M) g gU)) K) =
         ccOperatorFieldComp (I := I) (M := M) g 3 3 3 P Mid
-    rw [← operatorFieldComposition_sub_right, ← operatorFieldComposition_sub_left]
+    rw [← Analysis.Spectral.ccOperatorFieldComp_sub_right, ← operatorFieldComposition_sub_left]
     simp only [Mid, D, Λ, slotInsertEndoCc_sub]
   rw [heq]
   calc
@@ -553,7 +552,7 @@ theorem exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_tame_diff
           (covGrad (I := I) (M := M) g 3 3
             (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gU)) =
         ccOperatorFieldComp (I := I) (M := M) g 3 4 4 P G
-    rw [← operatorFieldComposition_sub_right, ← covGrad_sub]
+    rw [← Analysis.Spectral.ccOperatorFieldComp_sub_right, ← covGrad_sub]
   rw [heq]
   calc
     covariantJetNormSq (I := I) (M := M) g 2

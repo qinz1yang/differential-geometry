@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private theorem contMDiffOn_of_normalized_exponential
+theorem contMDiffOn_of_normalized_exponential
     {k : WithTop ℕ∞} (n : ℝ) (ell : M × ℝ → ℝ)
     {J : Set ℝ} (hJ : J ⊆ Set.Ioi 0)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) k

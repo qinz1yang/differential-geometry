@@ -33,26 +33,6 @@ private local instance pointedLimitRegular_O2 (L : PointedRiemannianManifold.{u,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O2 {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) {f : M → ℝ} (hf : Continuous f) {y z : M}
-    {r : ℝ} (hyz : riemannianEDistOf g y z < ENNReal.ofReal r) {c : ℝ}
-    (hc : c ∈ Icc (f y) (f z)) :
-    ∃ x, f x = c ∧ riemannianEDistOf g x z < ENNReal.ofReal r := by
-  have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hyz)
-  have hconn := (isPathConnected_riemannianBallOf g z hr).isConnected.isPreconnected
-  have hy : y ∈ riemannianBallOf g z r := by
-    change riemannianEDistOf g z y < _
-    rwa [riemannianEDistOf_comm]
-  have hz : z ∈ riemannianBallOf g z r := by
-    change riemannianEDistOf g z z < _
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr hr
-  obtain ⟨x, hx, hfx⟩ := hconn.intermediate_value hy hz hf.continuousOn hc
-  refine ⟨x, hfx, ?_⟩
-  have hx' : riemannianEDistOf g z x < ENNReal.ofReal r := hx
-  rwa [riemannianEDistOf_comm]
-
 theorem exists_scalar_bound_at_distance_explicit
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
@@ -107,7 +87,7 @@ theorem exists_scalar_bound_at_distance_explicit
     · nlinarith [hbad n, hRpos n, hn0 n]
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
     (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
-  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O2
+  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc_scalar
     ((S n).flow.base.metric (t n)) (hcontR n)
       (show riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) from hz n) (hcmem n)

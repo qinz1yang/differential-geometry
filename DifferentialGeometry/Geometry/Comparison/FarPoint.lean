@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Curvature.CompactPositive
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Metric.CurveEnergy
 import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -176,7 +177,7 @@ theorem farPoint_noLocalMin_of_geodesicAt
   let w : TangentSpace I q := L⁻¹ • v
   have hwUnit : g.inner q w w = 1 := by
     dsimp only [w]
-    rw [gInner_smul_self (I := I) g q L⁻¹ v, hvInner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g q L⁻¹ v, hvInner]
     rw [← mul_pow, inv_mul_cancel₀ hLpos.ne', one_pow]
   have hLw : L • w = v := by
     dsimp only [w]

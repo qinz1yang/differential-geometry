@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Decomposition
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
 
 open DifferentialGeometry.TensorMetric (
   coframeS coframeS_zero_eq_unitZeroSec fiberNormSqComponent tensorInnerPointwise
@@ -51,20 +52,6 @@ theorem topOrderBilinearPairingAdjointCoefficient_self (g gm : SmoothRiemannianM
     (S : SmoothCcTensor g 0 2) (sigma : Equiv.Perm (Fin 4)) :
     topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm S S sigma =
       topOrderPairingAdjointCoefficient (I := I) (M := M) g gm S sigma := rfl
-
-private lemma edge_sum4_comm
-    {A B C D : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype D]
-    (F : A → B → C → D → Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-  classical
-  calc
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-        ∑ p : A × B, ∑ q : C × D, F p.1 p.2 q.1 q.2 := by
-          simp only [Fintype.sum_prod_type]
-    _ = ∑ q : C × D, ∑ p : A × B, F p.1 p.2 q.1 q.2 := Finset.sum_comm
-    _ = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-          simp only [Fintype.sum_prod_type]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma edge_bitrace_move
@@ -167,7 +154,7 @@ private lemma edge_bitrace_move
       ring
     _ = ∑ i, ∑ j, ∑ a, ∑ b,
           (c i a * c j b) * (S (f a) (f b) * Z (e i) (e j)) :=
-      edge_sum4_comm (fun a b i j =>
+      sum_sum_sum_sum_comm (fun a b i j =>
         (c i a * c j b) * (S (f a) (f b) * Z (e i) (e j)))
     _ = ∑ i, ∑ j,
         S (metricComparisonEndomorphism (I := I) g gm x (e i))
@@ -230,52 +217,6 @@ private lemma edgePairEvaluationCLM_apply (s : Nat) (x : M)
       (T := G) (v0 := p)
       (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v)]
 
-private lemma edge_sum_succ {A R : Type*} [Fintype A] [AddCommMonoid R]
-    (s : Nat) (F : (Fin (s + 1) → A) → R) :
-    (∑ J : Fin (s + 1) → A, F J) =
-      ∑ a : A, ∑ J : Fin s → A, F (Fin.cons a J) := by
-  classical
-  calc
-    (∑ J : Fin (s + 1) → A, F J) =
-        ∑ p : A × (Fin s → A),
-          F ((Fin.consEquiv (fun _ : Fin (s + 1) => A)) p) :=
-      ((Fin.consEquiv (fun _ : Fin (s + 1) => A)).sum_comp F).symm
-    _ = ∑ a : A, ∑ J : Fin s → A, F (Fin.cons a J) := by
-      rw [Fintype.sum_prod_type]
-      rfl
-
-private lemma edge_sum2 {A : Type*} [Fintype A] (F : (Fin 2 → A) → Real) :
-    (∑ J : Fin 2 → A, F J) = ∑ a : A, ∑ b : A, F ![a, b] := by
-  classical
-  calc
-    (∑ J : Fin 2 → A, F J) =
-        ∑ p : A × A, F ((finTwoArrowEquiv A).symm p) :=
-      ((finTwoArrowEquiv A).symm.sum_comp F).symm
-    _ = ∑ a : A, ∑ b : A, F ![a, b] := by
-      rw [Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun a _ => ?_
-      refine Finset.sum_congr rfl fun b _ => ?_
-      congr 1
-
-private lemma edge_sum4 {A : Type*} [Fintype A] (F : (Fin 4 → A) → Real) :
-    (∑ J : Fin 4 → A, F J) =
-      ∑ a : A, ∑ b : A, ∑ c : A, ∑ d : A, F ![a, b, c, d] := by
-  classical
-  rw [edge_sum_succ (s := 3)]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [edge_sum_succ (s := 2)]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [edge_sum_succ (s := 1)]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [edge_sum_succ (s := 0)]
-  refine Finset.sum_congr rfl fun d _ => ?_
-  rw [Finset.sum_eq_single (fun i : Fin 0 => i.elim0)]
-  · congr 1
-  · intro q _ hq
-    exact absurd (Subsingleton.elim q (fun i : Fin 0 => i.elim0)) hq
-  · intro h
-    exact absurd (Finset.mem_univ _) h
-
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -296,51 +237,6 @@ theorem topOrderBilinearPairingAdjointCoefficient_apply (g gm : SmoothRiemannian
   all_goals
     funext k
     fin_cases k <;> rfl
-
-set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma edge_inner0 (g : SmoothRiemannianMetric I M) (s : Nat)
-    (A B : SmoothCcTensor g 0 s) (x : M)
-    (e : Fin (Module.finrank Real E) → TangentSpace I x)
-    (bse : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x))
-    (hbse : ∀ i, bse i = e i)
-    (horth : ∀ a b, g.inner x (e a) (e b) = if a = b then (1 : Real) else 0) :
-    tensorInnerPointwise (I := I) (M := M) g 0 s x (A.toFun x) (B.toFun x) =
-      ∑ J : Fin s → Fin (Module.finrank Real E),
-        unitModel (I := I) (M := M) g s A x (fun k => (e (J k) : E)) *
-          unitModel (I := I) (M := M) g s B x (fun k => (e (J k) : E)) := by
-  classical
-  rw [SmoothCcTensor.toFun_apply, SmoothCcTensor.toFun_apply]
-  rw [tensorInnerPointwise_eq_sum_componentS_mul
-    (I := I) (M := M) g 0 s x e bse rfl hbse horth
-    (A.toSection x) (B.toSection x)]
-  have hcomp : ∀ (T : SmoothCcTensor g 0 s)
-      (K : Fin 0 → Fin (Module.finrank Real E))
-      (J : Fin s → Fin (Module.finrank Real E)),
-      fiberNormSqComponent (I := I) (M := M) g x 0 s
-          (T.toSection x) (Module.finrank Real E) e K J =
-        unitModel (I := I) (M := M) g s T x
-          (fun k => (e (J k) : E)) := by
-    intro T K J
-    rw [show fiberNormSqComponent (I := I) (M := M) g x 0 s
-        (T.toSection x) (Module.finrank Real E) e K J =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
-          T.toSection x) (coframeS (I := I) (M := M) g x 0 e K))
-        (fun k => (e (J k) : E)) from rfl]
-    rw [coframeS_zero_eq_unitZeroSec (I := I) (M := M) g x e K]
-    rfl
-  have hK : ∀ F : (Fin 0 → Fin (Module.finrank Real E)) → Real,
-      (∑ K : Fin 0 → Fin (Module.finrank Real E), F K) = F Fin.elim0 := by
-    intro F
-    rw [Finset.sum_eq_single Fin.elim0]
-    · intro q _ hq
-      exact absurd (Subsingleton.elim q Fin.elim0) hq
-    · intro h
-      exact absurd (Finset.mem_univ _) h
-  rw [hK]
-  refine Finset.sum_congr rfl fun J _ => ?_
-  rw [hcomp A Fin.elim0 J, hcomp B Fin.elim0 J]
 
 set_option backward.isDefEq.respectTransparency false in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -373,7 +269,7 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
         (topOrderPairingCoefficient (I := I) (M := M) g gm G σ) P) x e bse hbse horth,
     edge_inner0 (I := I) (M := M) g 4
       (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm P V σ) G x e bse hbse horth,
-    edge_sum2]
+    ricSum2]
   simp_rw [heE]
   have hvec2 : ∀ i j : Fin (Module.finrank Real E),
       (fun k => eE (![i, j] k)) = ![eE i, eE j] := by
@@ -492,7 +388,7 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl fun a _ => ?_
               rw [Finset.mul_sum]]
-        rw [edge_sum4_comm (fun i j a b =>
+        rw [sum_sum_sum_sum_comm (fun i j a b =>
           unitModel (I := I) (M := M) g 2 V x ![eE i, eE j] *
             (unitModel (I := I) (M := M) g 2 P x
                 ![mE a, mE b] *
@@ -509,7 +405,7 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
               ![mE (K 0), mE (K 1)] *
             unitModel (I := I) (M := M) g 2 V x ![eE (K 2), eE (K 3)]) *
           unitModel (I := I) (M := M) g 4 G x (fun k => eE (K (σ k))) := by
-        rw [edge_sum4]
+        rw [ricSum4]
         refine Finset.sum_congr rfl fun a _ => ?_
         refine Finset.sum_congr rfl fun b _ => ?_
         refine Finset.sum_congr rfl fun i _ => ?_

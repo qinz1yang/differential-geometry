@@ -13,17 +13,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-theorem exists_planar_coordinates_of_isPLBall_two {D : Set E} (hD : IsPLBall 2 D) :
-    ∃ (J : Set (EuclideanSpace ℝ (Fin 2))) (σ : E → EuclideanSpace ℝ (Fin 2)),
-      IsPLSphere 1 J ∧ IsPLHomeomorphOn σ D (closure (Schoenflies.inside J)) := by
-  obtain ⟨T, hT, hcard, -, -, -⟩ := exists_affineIndependent_openSimplex_subset
-    (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1)
-    (0 : EuclideanSpace ℝ (Fin 2)) (Filter.univ_mem : univ ∈ 𝓝 (0 : EuclideanSpace ℝ (Fin 2)))
-  have hC := (isPLBall_convexHull_of_affineIndependent T hT hcard).isPLSphere_frontier
-  obtain ⟨u, hu⟩ := hD
-  obtain ⟨v, hv⟩ := isPLBall_closure_inside_of_isPLSphere_one hC
-  exact ⟨_, _, hC, hu.symm.trans hv⟩
-
 theorem exists_isPLHomeomorphOn_fourSpokeSphere {Λ : Set E} {Λ' : Set F} {t : E → ℝ}
     {t' : F → ℝ} {ℓ : E → ℝ} (hℓ : Continuous ℓ) {uP uN : (Fin 3 → ℝ) → E}
     {u'P u'N : (Fin 3 → ℝ) → F}
@@ -133,8 +122,8 @@ theorem exists_isPLHomeomorphOn_fourSpokeSphere {Λ : Set E} {Λ' : Set F} {t : 
   have hDP : IsPLBall 2 (Λ ∩ {x | 0 ≤ t x}) := ⟨uP, huP⟩
   have hDN : IsPLBall 2 (Λ ∩ {x | t x ≤ 0}) := ⟨uN, huN⟩
   have hD'P : IsPLBall 2 (Λ' ∩ {x | 0 ≤ t' x}) := ⟨u'P, hu'P⟩
-  obtain ⟨J, σ, hJ, hσ⟩ := exists_planar_coordinates_of_isPLBall_two hDP
-  obtain ⟨J', σ', hJ', hσ'⟩ := exists_planar_coordinates_of_isPLBall_two hD'P
+  obtain ⟨J, σ, hJ, hσ⟩ := exists_planar_disk_coordinates hDP
+  obtain ⟨J', σ', hJ', hσ'⟩ := exists_planar_disk_coordinates hD'P
   have hσC : σ '' (Λ ∩ {x | t x = 0}) = J := by
     have h := (huP.trans hσ).image_stdSimplexBoundary
     rwa [frontier_closure_inside_of_isPLSphere_one hJ, image_comp, hbP] at h

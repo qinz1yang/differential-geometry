@@ -61,7 +61,7 @@ theorem exists_fixed_cutoff_eventually_chart_patch
     (∀ x ∈ W ∩ T, (e i).symm (g x) = q x + χ x • ((e i).symm (f i x) - q x))
   have hpatch (i : ℕ) (hi : Valid i) : ∃ g : X → Y i, Patch i g := by
     obtain ⟨g, hg, hχone, hχzero, htarget, hformula, hinverse⟩ :=
-      exists_contMDiffOn_eqOn_of_convex_chartInterpolation hA hW hT hi.1 hq
+      exists_contMDiffOn_supported_chart_interpolation hA hW hT hi.1 hq
         hχ.contMDiffOn (fun x _ => hχrange x) (fun _ hx => hχA hx.2) hχT
         (e i) (he i) (heinv i) hD (hDe i) hqD
         (fun x hx => hi.2 x ⟨hx.1, hχA hx.2⟩)

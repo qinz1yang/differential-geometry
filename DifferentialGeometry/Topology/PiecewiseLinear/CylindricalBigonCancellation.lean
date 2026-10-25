@@ -38,7 +38,7 @@ theorem exists_cylindrical_cancellation_of_two_crossing_crosscuts
         γ' 0 = γ 0 ∧ γ' 1 = γ 1 ∧ Disjoint J' L ∧
         H '' (X ∩ S) = f '' (J' ×ˢ Icc (0 : ℝ) 1) := by
   obtain ⟨A, hA, hAN, hside, hA₀, hA₁, h₀L, h₁L⟩ :=
-    exists_bigon_side_disk_of_two_crossing_charts hN hγ hJN hJends hδ hLN hLends
+    exists_isPLBall_side_of_ordered_crossing_crosscuts hN hγ hJN hJends hδ hLN hLends
       t h₀ h₀₁ h₁ htrace e ε hε hsource hcenter hcurve haxis
   obtain ⟨r, hr⟩ := hA
   obtain ⟨J', γ', hγ', hJ'A, hγ'₀, hγ'₁, hJ'ends⟩ :=

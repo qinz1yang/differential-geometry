@@ -53,13 +53,13 @@ theorem reindexedPureTrace_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (p
   congr 1
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma unitTensor_model (x : M) (m : Fin 0 → E) :
+lemma unitTensor_model (x : M) (m : Fin 0 → E) :
     Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x) m = 1 := by
   rw [unitTensor, Tensor0SSpace.toModel_ofModel]
   rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma curry_zero (x : M) (D : Tensor0SSpace 1 I x) (v₀ : E) :
+lemma curry_zero (x : M) (D : Tensor0SSpace 1 I x) (v₀ : E) :
     tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x D
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v₀) =
       (Tensor0SSpace.toModel D (fun _ : Fin 1 => v₀)) •
@@ -82,13 +82,13 @@ private lemma curry_zero (x : M) (D : Tensor0SSpace 1 I x) (v₀ : E) :
   rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma clm_unit_smul (x : M) (s : ℕ)
+lemma clm_unit_smul (x : M) (s : ℕ)
     (A : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x) (c : ℝ) :
     A (c • unitTensor (I := I) (M := M) x) =
       c • A (unitTensor (I := I) (M := M) x) := A.map_smul c _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma slotExtendIter_rank_two_by_rank_three_apply (g₀ : SmoothRiemannianMetric I M)
+lemma slotExtendIter_rank_two_by_rank_three_apply (g₀ : SmoothRiemannianMetric I M)
     (K : SmoothCcTensor g₀ 0 3) (x : M) (D : Tensor0SSpace 2 I x) :
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2 K).toSection x) D =
@@ -158,7 +158,7 @@ private lemma slotExtendIter_rank_two_by_rank_three_apply (g₀ : SmoothRiemanni
       | (congr 1; funext k; fin_cases k <;> rfl)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma slotExtendIter_rank_three_by_rank_three_apply (g₀ : SmoothRiemannianMetric I M)
+lemma slotExtendIter_rank_three_by_rank_three_apply (g₀ : SmoothRiemannianMetric I M)
     (K : SmoothCcTensor g₀ 0 3) (x : M) (D : Tensor0SSpace 3 I x) :
     (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 6 I x from
       (slotExtendIter (I := I) (M := M) g₀ 0 3 3 K).toSection x) D =
@@ -217,7 +217,7 @@ private lemma slotExtendIter_rank_three_by_rank_three_apply (g₀ : SmoothRieman
       | (congr 1; funext k; fin_cases k <;> rfl)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private lemma metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (g₀ g₁ gB : SmoothRiemannianMetric I M) (x : M) :
+lemma metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (g₀ g₁ gB : SmoothRiemannianMetric I M) (x : M) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
       (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB).toSection x)
         (unitTensor (I := I) (M := M) x) =
@@ -428,7 +428,7 @@ theorem lieCorrectionZeroMixedConnectionHalfExpansion_sub_eq_backgroundDifferenc
         lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g₀ g₁ g₀ σ =
       lieCorrectionZeroMixedConnectionBackgroundDifferenceHalfExpansion (I := I) (M := M) g₀ g₁ gB σ := by
   unfold lieCorrectionZeroMixedConnectionHalfExpansion lieCorrectionZeroMixedConnectionBackgroundDifferenceHalfExpansion lieCorrectionZeroMixedConnectionBackgroundDifferenceCoefficient
-  rw [← operatorFieldComposition_sub_right, ← operatorFieldComposition_sub_right,
+  rw [← ccOperatorFieldComp_sub_right, ← ccOperatorFieldComp_sub_right,
     ← operatorFieldComposition_sub_left,
     ← DifferentialGeometry.Analysis.Spectral.slotExtendIter_sub]
 

@@ -16,7 +16,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {D : RealTimeInterval}
 
-private theorem integrable_scalar_floor (B a b : ℝ) :
+theorem integrable_scalar_floor (B a b : ℝ) :
     Integrable (fun s : ℝ ↦ -2 * B * s ^ 2) (volume.restrict (Ioo a b)) := by
   exact (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
 
@@ -26,7 +26,7 @@ private theorem scalar_floor_le_lRegularizedLagrangian
     (fun s ↦ -2 * B * s ^ 2) ≤ᵐ[volume.restrict (Ioo a b)]
       lRegularizedLagrangian S T α := by
   filter_upwards [hscalar] with s hs
-  have hkin := metric_inner_self_nonneg (S.base.metric (T - s ^ 2)) (α s) (lVelocity α s)
+  have hkin := DifferentialGeometry.metric_inner_self_nonneg (S.base.metric (T - s ^ 2)) (α s) (lVelocity α s)
   have hscalar' := mul_le_mul_of_nonneg_left hs (show 0 ≤ 2 * s ^ 2 by positivity)
   dsimp only [lRegularizedLagrangian]
   nlinarith

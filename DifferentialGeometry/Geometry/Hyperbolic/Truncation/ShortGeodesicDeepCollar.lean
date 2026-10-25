@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
 set_option autoImplicit false
 noncomputable section
@@ -84,14 +85,6 @@ def collarInv (i : Fin T.count) (p : deepSet T b) : Torus × EuclideanHalfSpace 
 def collarTarget (i : Fin T.count) : Set (deepSet T b) :=
   {p | p.val ∈ cuspW T i ∧ b - 1 < cuspHeight T i p.val}
 
-open DifferentialGeometry.Topology.Manifold in
-theorem halfSpaceOneLift_coord (u : EuclideanHalfSpace 1) : halfSpaceOneLift (u.val 0) = u := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  change max (u.val 0) 0 = u.val 0
-  exact max_eq_left u.2
-
 include hb in
 theorem collarPoint_mem_target (i : Fin T.count) {q : Torus × EuclideanHalfSpace 1}
     (hq : q.2.val 0 < 1) : collarPoint T hb i q ∈ collarTarget T i := by
@@ -109,7 +102,7 @@ theorem collarInv_apply (i : Fin T.count) {p : deepSet T b}
     (hp : p ∈ collarTarget T i) :
     (collarInv T i p).2.val 0 = b - cuspHeight T i p.val := by
   have hle := cuspHeight_le_of_mem_deepSet T (by linarith) i p.2 hp.1
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith)
+  exact DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith)
 
 include hb in
 theorem collarInv_mem_source (i : Fin T.count) {p : deepSet T b}
@@ -137,7 +130,7 @@ theorem collarInv_collarPoint (i : Fin T.count) {q : Torus × EuclideanHalfSpace
   · change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
       (b - cuspHeight T i (T.cuspMap i (reflect b q))) = q.2
     rw [hheight, sub_sub_cancel]
-    exact halfSpaceOneLift_coord q.2
+    exact DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero_self q.2
 
 include hb in
 theorem collarPoint_collarInv (i : Fin T.count) {p : deepSet T b}
@@ -156,7 +149,7 @@ theorem collarPoint_collarInv (i : Fin T.count) {p : deepSet T b}
   · change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
         (max (b - (collarInv T i p).2.val 0) (b - 1)) = ((cuspChart_CPA2 T i).symm p.val).2
     rw [collarInv_apply T hb i hp, sub_sub_cancel, max_eq_left (le_of_lt hp.2)]
-    exact halfSpaceOneLift_coord _
+    exact DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero_self _
 
 include hclosed hb in
 theorem contMDiffOn_collarPoint (i : Fin T.count) :

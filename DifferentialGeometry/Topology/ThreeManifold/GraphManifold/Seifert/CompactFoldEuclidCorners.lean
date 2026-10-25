@@ -250,7 +250,7 @@ theorem exists_hasDerivAt_angleCornerOne_circ {a b β β' : ℝ} (hβ : β < β'
   obtain ⟨d₂, hd₂, h₂⟩ := σ.exists_hasDerivAt_angleTwoAtOne hz2 hpos2
   have hψd := σ.hasDerivAt_psiOne_circ hψ
   have hsw := σ.hasDerivAt_lensSwitch_circOne β β' z
-  have hsw' := lensSwitch_deriv_nonpos hβ hlam
+  have hsw' := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.lensSwitch_deriv_nonpos hβ hlam
   set τ₀ := coneStep a b ‖z - σ.vertexOne‖ with hτ₀
   set sw' := deriv (coneStep β β') (σ.wallSide 2 z) * ((σ.rotTwo z).re - Real.sin σ.θ₃)
   have hΘγ : HasDerivAt (fun t => σ.angleCornerOne a b β β' (circ σ.vertexOne z t))
@@ -333,7 +333,7 @@ theorem exp_two_pi_sub (Θ : ℝ) :
 
 theorem polar_pow {w : ℂ} (h : 0 < ‖w‖ + w.re) (p : ℕ) :
     w ^ p = ((‖w‖ ^ p : ℝ) : ℂ) * exp ((((p : ℝ) * discAngle w : ℝ) : ℂ) * I) := by
-  conv_lhs => rw [halfArg_polar_self (ne_zero_of_norm_add_re_pos h) h]
+  conv_lhs => rw [halfArg_polar_self (ne_zero_of_pos_norm_add_re_sph h) h]
   rw [mul_pow, ← Complex.exp_nat_mul]
   push_cast
   ring_nf
@@ -811,7 +811,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
 
 theorem conj_div_norm_eq_exp {z : ℂ} (h : 0 < ‖z‖ + z.re) :
     conj z / ‖z‖ = exp (((-discAngle z : ℝ) : ℂ) * I) := by
-  have hz := ne_zero_of_norm_add_re_pos h
+  have hz := ne_zero_of_pos_norm_add_re_sph h
   have hn : (‖z‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 hz)
   have hc : conj z = (‖z‖ : ℂ) * exp (((-discAngle z : ℝ) : ℂ) * I) := by
     conv_lhs => rw [halfArg_polar_self hz h]
@@ -825,7 +825,7 @@ theorem conj_div_norm_eq_exp {z : ℂ} (h : 0 < ‖z‖ + z.re) :
 theorem cornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
     (hψ : 0 < ‖z‖ + z.re) : σ.cornerThree a b w δ z = compactOuterGerm σ.p₃ z := by
   rw [cornerThree, angleCornerThree, outerRadial, coneStep_eq_zero hab hd, compactOuterGerm,
-    conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
+    _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rw [show ((Real.pi - σ.p₃ * discAngle z : ℝ) : ℂ) * I =
       Real.pi * I + (σ.p₃ : ℂ) * (((-discAngle z : ℝ) : ℂ) * I) by push_cast; ring,

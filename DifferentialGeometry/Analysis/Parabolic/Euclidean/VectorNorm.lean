@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import DifferentialGeometry.Analysis.Calculus.Derivative.NormSq
 import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
+import DifferentialGeometry.Analysis.Calculus.VectorNorm
 
 open Filter
 open scoped Topology InnerProductSpace ContDiff
@@ -9,17 +10,6 @@ open scoped Topology InnerProductSpace ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-theorem norm_sq_parabolic_eq {u : ℝ → ℝ → E} {x t a : ℝ}
-    (hx : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ (fun y => u y t) y)
-    (hxx : DifferentiableAt ℝ (deriv (fun y => u y t)) x)
-    (ht : DifferentiableAt ℝ (fun s => u x s) t) :
-    deriv (fun s => ‖u x s‖ ^ 2) t - a * deriv (deriv (fun y => ‖u y t‖ ^ 2)) x =
-      2 * ⟪u x t, deriv (fun s => u x s) t - a • deriv (deriv (fun y => u y t)) x⟫_ℝ -
-        2 * a * ‖deriv (fun y => u y t) x‖ ^ 2 := by
-  rw [ht.hasDerivAt.norm_sq.deriv, deriv_deriv_norm_sq hx hxx,
-    inner_sub_right, real_inner_smul_right]
-  ring
 
 theorem second_derivative_norm_sq_parabolic_eq {f b : ℝ → ℝ → E} {a : ℝ → ℝ → ℝ}
     {U V : Set ℝ} (hU : IsOpen U) (hV : IsOpen V)
@@ -67,7 +57,7 @@ theorem second_derivative_norm_sq_parabolic_eq {f b : ℝ → ℝ → E} {a : �
     (deriv_deriv_deriv_time_comm hU hV hf hx ht).trans hpeq.deriv.deriv_eq
   change deriv (fun s => ‖q x s‖ ^ 2) t - a x t *
     deriv (deriv (fun y => ‖q y t‖ ^ 2)) x = _
-  rw [norm_sq_parabolic_eq hqe hqxx hqt, hcomm]
+  rw [DifferentialGeometry.Analysis.Calculus.deriv_norm_sq_sub_second_deriv_eq hqe hqxx hqt, hcomm]
   change deriv (deriv (fun y => a y t • q y t + b y t)) x =
     deriv (deriv (fun y => a y t • q y t)) x + deriv (deriv (fun y => b y t)) x at hadd
   change deriv (deriv (fun y => a y t • q y t)) x = _ at hprod

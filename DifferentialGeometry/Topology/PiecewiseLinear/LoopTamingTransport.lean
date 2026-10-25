@@ -20,29 +20,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Topology
 universe u
 
-theorem plPieceAtlas_of_homeomorph_set {X : Type u} [TopologicalSpace X] (G : X ≃ₜ X)
-    {Y Y' : Set X} (hY : G ⁻¹' Y' = Y)
-    (h : ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X,
-      letI := A
-      HasGroupoid X (plGroupoid 3) ∧
-        ∃ N : ℕ, Nonempty (PLPieceIn (EuclideanSpace ℝ (Fin N)) 3 X Y')) :
-    ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X,
-      letI := A
-      HasGroupoid X (plGroupoid 3) ∧
-        ∃ N : ℕ, Nonempty (PLPieceIn (EuclideanSpace ℝ (Fin N)) 3 X Y) :=
-  _root_.DifferentialGeometry.Topology.PiecewiseLinear.plPieceAtlas_of_homeomorph_set G hY h
-
-theorem plPieceAtlas_of_isPLHomeomorphInto_set {X : Type u} [TopologicalSpace X]
-    (A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X) (hA : letI := A; HasGroupoid X (plGroupoid 3))
-    {W : Set (EuclideanSpace ℝ (Fin 3))} {f : EuclideanSpace ℝ (Fin 3) → X}
-    (hf : letI := A; IsPLHomeomorphInto 3 f W) {Q : Set (EuclideanSpace ℝ (Fin 3))}
-    (hQ : IsPolyhedron Q) (hQW : Q ⊆ W) (Y : Set X) (hτ : Y = f '' Q) :
-    ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X,
-      letI := A
-      HasGroupoid X (plGroupoid 3) ∧
-        ∃ N : ℕ, Nonempty (PLPieceIn (EuclideanSpace ℝ (Fin N)) 3 X Y) :=
-  _root_.DifferentialGeometry.Topology.PiecewiseLinear.plPieceAtlas_of_isPLHomeomorphInto_set A hA hf hQ hQW Y hτ
-
 theorem plPresentation_of_plPieceAtlas_set {X : Type u} [TopologicalSpace X] [T2Space X]
     [CompactSpace X] [Nonempty X] {Y : Set X}
     (hA : ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X,

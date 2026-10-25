@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
 import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
 
 open Set
 open scoped ContinuousMap
@@ -15,21 +16,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 universe u v
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-private theorem bijective_fundamentalGroup_map_homeomorph
-    {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
-    (e : X ≃ₜ Y) (x : X) :
-    Function.Bijective (FundamentalGroup.map (e : C(X, Y)) x) := by
-  have h := fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
-    e.toHomotopyEquiv x (e x) rfl
-  change Function.Bijective (FundamentalGroup.mapOfEq (e : C(X, Y))
-    (rfl : e x = e x)) at h
-  have heq : FundamentalGroup.mapOfEq (e : C(X, Y)) (rfl : e x = e x) =
-      FundamentalGroup.map (e : C(X, Y)) x := by
-    ext a
-    rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
-    rfl
-  rwa [heq] at h
 
 theorem IsPLHomeomorphInto.carriesFundamentalGroupOnto_of_image
     {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace E3 M]
@@ -54,8 +40,8 @@ theorem IsPLHomeomorphInto.carriesFundamentalGroupOnto_of_image
     rfl
   obtain ⟨β, hβ⟩ := hcarry.2 (image_mono hsub) (eJ x)
     (FundamentalGroup.map (eP : C(P, u '' P)) (i x) γ)
-  obtain ⟨α, hα⟩ := (bijective_fundamentalGroup_map_homeomorph eJ x).2 β
-  refine ⟨α, (bijective_fundamentalGroup_map_homeomorph eP (i x)).1 ?_⟩
+  obtain ⟨α, hα⟩ := (bijective_fundamentalGroupMap_homeomorph eJ x).2 β
+  refine ⟨α, (bijective_fundamentalGroupMap_homeomorph eP (i x)).1 ?_⟩
   rw [← hmap, hα]
   exact hβ
 

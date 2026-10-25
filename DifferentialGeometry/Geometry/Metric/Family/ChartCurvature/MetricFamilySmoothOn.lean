@@ -27,7 +27,7 @@ variable [IsManifold I ∞ M]
 namespace MetricFamilySmoothOn
 
 omit [FiniteDimensional Real E] [CompleteSpace E] in
-private theorem spatialJet_contDiffOn
+theorem spatialJet_contDiffOn
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
     {G : Real → E → F} {J : Set Real} {V : Set E}
     (hJ : UniqueDiffOn Real J) (hV : IsOpen V)
@@ -167,7 +167,7 @@ theorem chartGramPartialOnE_contDiffOn
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 omit [FiniteDimensional Real E] [CompleteSpace E] in
-private theorem matrixDet_contDiffOn {s : Set (Real × E)}
+theorem matrixDet_contDiffOn {s : Set (Real × E)}
     {A : Real × E → Matrix n n Real}
     (hA : ∀ i j, ContDiffOn Real ∞ (fun p : Real × E => A p i j) s) :
     ContDiffOn Real ∞ (fun p : Real × E => (A p).det) s := by
@@ -177,7 +177,7 @@ private theorem matrixDet_contDiffOn {s : Set (Real × E)}
   exact contDiffOn_const.mul (contDiffOn_prod fun i _ => hA (σ i) i)
 
 omit [FiniteDimensional Real E] [CompleteSpace E] in
-private theorem matrixAdjugate_contDiffOn {s : Set (Real × E)}
+theorem matrixAdjugate_contDiffOn {s : Set (Real × E)}
     {A : Real × E → Matrix n n Real}
     (hA : ∀ i j, ContDiffOn Real ∞ (fun p : Real × E => A p i j) s)
     (a b : n) :
@@ -193,7 +193,7 @@ private theorem matrixAdjugate_contDiffOn {s : Set (Real × E)}
   · simpa only [Matrix.updateRow_ne hij] using hA i j
 
 omit [FiniteDimensional Real E] [CompleteSpace E] in
-private theorem matrixInv_entry_contDiffOn {s : Set (Real × E)}
+theorem matrixInv_entry_contDiffOn {s : Set (Real × E)}
     {A : Real × E → Matrix n n Real}
     (hA : ∀ i j, ContDiffOn Real ∞ (fun p : Real × E => A p i j) s)
     (hdet : ∀ p ∈ s, (A p).det ≠ 0) (a b : n) :

@@ -134,7 +134,7 @@ theorem exists_smooth_geodesic_minimizer_of_compact_trapping
   · intro t ht
     rw [← heqU (gamma t) (hKU (hmem t ht)), hspeedAll]
     calc
-      _ = (Real.sqrt (g'.inner p v v)) ^ 2 := (Real.sq_sqrt (metric_inner_self_nonneg g' p v)).symm
+      _ = (Real.sqrt (g'.inner p v v)) ^ 2 := (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g' p v)).symm
       _ = _ := by rw [hspeed, ← hdist', heqdist]
 
 theorem exists_smooth_minimizer_with_subinterval_lengths
@@ -376,7 +376,7 @@ theorem exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
   let u : TangentSpace I p := L⁻¹ • v
   have hunit : g.inner p u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self g p, hvv, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self g p, hvv, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
   have hLv : L • u = v := by
     dsimp only [u]
     rw [smul_smul, mul_inv_cancel₀ hL.ne', one_smul]

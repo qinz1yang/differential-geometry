@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
 import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianCoordinates
 
 noncomputable section
 
@@ -26,29 +27,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "V" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private theorem chartGradientBilin_fderiv_toEuclidean
-    (g : SmoothRiemannianMetric I M) (α : M) (f : E → ℝ) (φ : V → ℝ) (y : E) :
-    chartGradientBilin g α ((extChartAt I α).symm y)
-      (fderiv ℝ f y) (fderiv ℝ (φ ∘ toEuclidean (E := E)) y) =
-        ∑ i, ∑ j, invGramOnEuclid g α i j ((toEuclidean (E := E)) y) *
-          fderiv ℝ (f ∘ (toEuclidean (E := E)).symm) ((toEuclidean (E := E)) y)
-            (EuclideanSpace.single j 1) *
-          fderiv ℝ φ ((toEuclidean (E := E)) y) (EuclideanSpace.single i 1) := by
-  have hf (j : Fin (Module.finrank ℝ E)) :
-      fderiv ℝ (f ∘ (toEuclidean (E := E)).symm) ((toEuclidean (E := E)) y)
-          (EuclideanSpace.single j 1) = fderiv ℝ f y (chartModelBasis E j) := by
-    rw [(toEuclidean (E := E)).symm.comp_right_fderiv]
-    simp only [ContinuousLinearEquiv.symm_apply_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearEquiv.coe_coe, chartModelBasis_apply]
-  have hφ (i : Fin (Module.finrank ℝ E)) :
-      fderiv ℝ (φ ∘ toEuclidean (E := E)) y (chartModelBasis E i) =
-        fderiv ℝ φ ((toEuclidean (E := E)) y) (EuclideanSpace.single i 1) := by
-    rw [(toEuclidean (E := E)).comp_right_fderiv]
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-      chartModelBasis_apply, ContinuousLinearEquiv.apply_symm_apply]
-  rw [chartGradientBilin_apply]
-  simp only [hf, hφ, invGramOnEuclid, ContinuousLinearEquiv.symm_apply_apply]
 
 private theorem integrable_toEuclidean_chartGaussianResidual
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)

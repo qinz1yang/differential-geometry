@@ -31,32 +31,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-private lemma endoSlotZeroCcTensor_sub (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ s (A - B) =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ s A -
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((endoSlotZeroCcTensor (I := I) (M := M) g₀ s A -
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x) =
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ s A).toSection x -
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x from by
-    rw [SmoothCcTensor.toSection_sub]
-    rfl]
-  rw [sub_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A - B) x) = A x - B x from by
-    rw [ContMDiffSection.coe_sub]
-    rfl]
-  rw [slotInsertEndoFib_sub_left, sub_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
 private lemma rsDomDomCongrSection_sub (g₀ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 2)) (X Y : SmoothCcTensor g₀ 2 2) :
     rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 σ (X - Y) =
@@ -70,24 +44,6 @@ private lemma rsDomDomCongrSection_sub (g₀ : SmoothRiemannianMetric I M)
   rw [SmoothCcTensor.toSection_sub]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma reindexCoefficientInputSlots_sub (g₀ : SmoothRiemannianMetric I M)
-    (A B : SmoothCcTensor g₀ 2 2) (ρ : Equiv.Perm (Fin 2)) :
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2 (A - B) ρ =
-      reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2 A ρ -
-        reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2 B ρ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlots_toSection,
-    SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [sub_apply, reindexCoefficientInputSlotsFiber_apply, reindexCoefficientInputSlotsFiber_apply,
-    reindexCoefficientInputSlotsFiber_apply, sub_apply]
-
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lieCorrectionZeroNEndoSec_sub_insert_eq_lieCorrectionZeroCdVField_sub
     (g₀ g₁ gB : SmoothRiemannianMetric I M) :
@@ -96,7 +52,7 @@ theorem lieCorrectionZeroNEndoSec_sub_insert_eq_lieCorrectionZeroCdVField_sub
           lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀) =
       lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ g₀ -
         lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ gB := by
-  rw [endoSlotZeroCcTensor_sub (I := I) (M := M) g₀ 0,
+  rw [deTurckLieCovariantDerivativeInsertion_endoSlotZeroCcTensor_sub (I := I) (M := M) g₀ 0,
     lieCorrectionZero_NEndoIns_decomp (I := I) (M := M) g₀ g₁ gB,
     lieCorrectionZero_NEndoIns_decomp (I := I) (M := M) g₀ g₁ g₀]
   abel
@@ -116,9 +72,9 @@ theorem lieCorrectionZeroInsertionField_sub_eq_nEndoInsert
                 (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ gB -
                   lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀)))
             (Equiv.swap (0 : Fin 2) 1) := by
-  rw [endoSlotZeroCcTensor_sub (I := I) (M := M) g₀ 1,
+  rw [deTurckLieCovariantDerivativeInsertion_endoSlotZeroCcTensor_sub (I := I) (M := M) g₀ 1,
     rsDomDomCongrSection_sub (I := I) (M := M) g₀ (Equiv.swap (0 : Fin 2) 1),
-    reindexCoefficientInputSlots_sub (I := I) (M := M) g₀]
+    deTurckLieCovariantDerivativeInsertion_reindex_sub (I := I) (M := M) g₀]
   change (_ + _) - (_ + _) = _
   abel
 

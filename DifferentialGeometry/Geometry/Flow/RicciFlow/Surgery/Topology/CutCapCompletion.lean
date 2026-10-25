@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
 
 set_option autoImplicit false
 noncomputable section
@@ -16,13 +17,6 @@ local instance : ChartedSpace (EuclideanHalfSpace 3) (DifferentialGeometry.Topol
 
 local instance : IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
-
-private theorem sphereToClosedCell_norm
-    (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-    ‖(DifferentialGeometry.Topology.sphereToClosedCell z).1‖ = 1 := by
-  have h : dist z.1 (0 : EuclideanSpace ℝ (Fin 3)) = 1 := z.2
-  rw [dist_eq_norm, sub_zero] at h
-  exact h
 
 private theorem closedCell_mem_closure_ballInterior (z : DifferentialGeometry.Topology.ClosedCell 3) :
     z ∈ closure {w : DifferentialGeometry.Topology.ClosedCell 3 | ‖w.1‖ < 1} := by
@@ -163,7 +157,7 @@ theorem SmoothCutCapCompletion.retained_complement_of_sphericalCapping
         exact (K.cap_embedding b).isEmbedding.injective (hb.trans hy'')
       have hnorm : ‖w.1‖ = 1 := by
         rw [← hw']
-        exact sphereToClosedCell_norm w'
+        exact Topology.sphereToClosedCell_norm w'
       exact absurd hnorm (by linarith)
     have hcl := closure_mono hsubc himg
     rw [closure_compl] at hcl

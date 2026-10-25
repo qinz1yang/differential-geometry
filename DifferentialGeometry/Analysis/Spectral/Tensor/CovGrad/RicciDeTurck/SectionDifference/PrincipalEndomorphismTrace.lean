@@ -239,16 +239,6 @@ private lemma unitModelTangent_update_smul
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma dualToCotangent_addC {x : M} (α β : Module.Dual ℝ (TangentSpace I x)) :
-    dualToCotangent (I := I) (x := x) (α + β)
-      = dualToCotangent (I := I) (x := x) α + dualToCotangent (I := I) (x := x) β := by
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  rw [map_add, cotangentToDualLinear_apply, cotangentToDualLinear_apply,
-    cotangentToDualLinear_apply, cotangentToDual_dualToCotangent,
-    cotangentToDual_dualToCotangent, cotangentToDual_dualToCotangent]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 lemma dualToCotangent_smulC {x : M} (c : ℝ) (α : Module.Dual ℝ (TangentSpace I x)) :
     dualToCotangent (I := I) (x := x) (c • α)
       = c • dualToCotangent (I := I) (x := x) α := by
@@ -300,7 +290,7 @@ private def alignedPrincipalEndo (g₀ g₁ : SmoothRiemannianMetric I M)
               Module.Dual ℝ (TangentSpace I x)) +
             ((A (e.symm v') : TangentSpace I x →L[ℝ] ℝ) :
               Module.Dual ℝ (TangentSpace I x))))) = _
-    rw [dualToCotangent_addC, map_add, map_add]
+    rw [dualToCotangent_add', map_add, map_add]
   map_smul' := fun c v => by
     let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
     let A := (cotangentCov (LeviCivita (I := I) g₀)).toFun
@@ -385,7 +375,7 @@ private lemma g1Principal_splitC
   rw [g1PrincipalVec, alignedPrincipalCorrectionVec]
   rw [← map_add]
   congr 1
-  rw [← dualToCotangent_addC]
+  rw [← dualToCotangent_add']
   congr 1
   ext w
   rw [LinearMap.add_apply]
@@ -1136,7 +1126,7 @@ def alignedPrincipalEndoZSlot (g₀ g₁ : SmoothRiemannianMetric I M) (S : Smoo
       exact congrArg (fun A : TangentSpace I x →L[ℝ] ℝ =>
         (A : Module.Dual ℝ (TangentSpace I x)))
           (zPrincipalCovec_add (I := I) (M := M) g₀ S V W x (m.symm e) (m.symm e')),
-      dualToCotangent_addC, map_add, map_add]
+      dualToCotangent_add', map_add, map_add]
   map_smul' := fun c e => by
     let m := tangentSpaceModelContinuousLinearEquiv (I := I) x
     change m (inverseMetricSharpFib (I := I) g₁ x

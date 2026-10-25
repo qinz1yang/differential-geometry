@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallKappaC1
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StayFixTR4K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StayTRpcP6KA
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 
 set_option autoImplicit false
 
@@ -22,11 +23,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sqrt_le_two_mul_sqrt {a b : ℝ} (h : a ≤ 4 * b) :
-    Real.sqrt a ≤ 2 * Real.sqrt b := by
-  have h1 : Real.sqrt a ≤ Real.sqrt (2 ^ 2 * b) := Real.sqrt_le_sqrt (by linarith)
-  rwa [Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)] at h1
-
 theorem rc_factor_two {R Rc L T : ℝ} (hR : 0 < R) (hlo : R / 2 < Rc) (hhi : Rc < 2 * R)
     (hL8 : 8 ≤ L) (hT : 0 < T) :
     T / Rc ≤ 2 * T / R ∧ 1 / R < 3 / 4 * ((L / 2) ^ 2 / Rc) ∧
@@ -35,8 +31,8 @@ theorem rc_factor_two {R Rc L T : ℝ} (hR : 0 < R) (hlo : R / 2 < Rc) (hhi : Rc
   have hRc : 0 < Rc := by linarith
   have hsR := Real.sqrt_pos.2 hR
   have hsRc := Real.sqrt_pos.2 hRc
-  have hsq1 : Real.sqrt R ≤ 2 * Real.sqrt Rc := sqrt_le_two_mul_sqrt (by linarith)
-  have hsq2 : Real.sqrt Rc ≤ 2 * Real.sqrt R := sqrt_le_two_mul_sqrt (by linarith)
+  have hsq1 : Real.sqrt R ≤ 2 * Real.sqrt Rc := LongTime.sqrt_le_two_sqrt (by linarith)
+  have hsq2 : Real.sqrt Rc ≤ 2 * Real.sqrt R := LongTime.sqrt_le_two_sqrt (by linarith)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [div_le_div_iff₀ hRc hR]
     have := mul_le_mul_of_nonneg_left (show R ≤ 2 * Rc by linarith) hT.le
@@ -275,7 +271,7 @@ theorem hkappaC_R4frame_Rc_of_fresh :
       (Kh k).activeStage_eq_of_mem_slab (i k) (t k) ht1.le ht2
     have hx2 : x ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (t k)) (t k)) (y' k)
         (2 * D / Real.sqrt (Rc k)) :=
-      riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (by linarith only [hD]) hsRc.le) hx
+      DifferentialGeometry.riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (by linarith only [hD]) hsRc.le) hx
     have hP : ∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq x z →
         z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric (t k)) (pm k)
           (2 * D / Real.sqrt (Rc k)) := by

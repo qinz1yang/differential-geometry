@@ -2647,7 +2647,7 @@ private theorem exists_growing_selected_neck_trace_subsequence
     · exact lt_inv_of_lt_inv₀ (O i).delta_pos hsmalli
     · simpa only [Nat.cast_add] using htr
   obtain ⟨f,hf,hfP⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_forall_of_eventually hP
+    DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_forall_le_of_eventually hP
   have hi := fun i => hfP i i le_rfl
   choose first hle hstart htr using fun i => (hi i).2.2.2
   refine ⟨f,hf,first,hle,radius,?_,?_,?_,?_,?_,?_,?_,?_,hstart,htr⟩

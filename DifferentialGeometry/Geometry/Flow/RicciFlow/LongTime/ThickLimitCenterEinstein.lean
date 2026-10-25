@@ -15,14 +15,6 @@ section Algebra
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
-theorem ricci_eq_of_normSq_le [T2Space M] (g : SmoothRiemannianMetric ThreeModel M) (x : M)
-    (h : normSq0S g x 2 (metricRicciAt g x) ≤ (metricScalarAt g x) ^ 2 / 3) :
-    ∀ v w : TangentSpace ThreeModel x,
-      ricciTensor g x v w = metricScalarAt g x / 3 * g.inner x v w := by
-  intro v w
-  exact DifferentialGeometry.PDE.RicciFlow.ricci_eq_of_normSq_le g x h v w
-
-
 end Algebra
 
 section Flow
@@ -39,7 +31,6 @@ theorem ricci_of_scalar_eq_flow (g : ℝ → SmoothRiemannianMetric ThreeModel V
   intro s hs
   exact DifferentialGeometry.PDE.RicciFlow.ricci_eq_of_scalar_eq_of_ricci_flow
     hab hpos hS hR s hs
-
 
 omit [SigmaCompactSpace V] in
 theorem continuousOn_scalar_time (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b : ℝ}

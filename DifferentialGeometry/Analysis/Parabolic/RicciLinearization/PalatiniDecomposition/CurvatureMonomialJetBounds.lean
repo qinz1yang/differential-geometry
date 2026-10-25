@@ -241,12 +241,6 @@ lemma antidiagonalTupleGridWindow_mono (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b
   refine Finset.sum_le_sum fun e _ => ?_
   exact Finset.prod_le_prod₀ (fun m _ => hb (e m)) (fun m _ => hbb (e m))
 
-lemma le_antidiagonalTupleGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (q : ℕ) (hq : 1 ≤ q) :
-    b q ≤ Combinatorics.antidiagonalTupleGrid b q := by
-  have h := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 q hq
-  rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
-  rwa [zero_add] at h
-
 private theorem curvatureDecomposition_gridWindow_convolution_le
     (b : ℕ → ℝ) (hb : ∀ l, 0 ≤ b l) (c : ℝ) (hc : 0 ≤ c)
     (k : ℕ → ℝ) (hk : ∀ l, 0 ≤ k l) (i i' : ℕ) (hi' : i' ≤ i) :
@@ -443,9 +437,9 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
         have hcs_nn : (0 : ℝ) ≤ fr ^ 2 * δ₀ ^ 2 :=
           mul_nonneg (sq_nonneg _) (sq_nonneg _)
         simpa only [mul_one] using mul_le_mul_of_nonneg_left hone hcs_nn
-      · have hsymm := riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ S l x
+      · have hsymm := Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ S l x
         have hsingle : b l ≤ Combinatorics.antidiagonalTupleGrid b l :=
-          le_antidiagonalTupleGrid b hb l hl1
+          Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb l hl1
         have hgw : Combinatorics.antidiagonalTupleGrid b l ≤
             Combinatorics.antidiagonalTupleGridWindow b (l + 2) :=
           Combinatorics.antidiagonalTupleGrid_le_window b hb (by omega)

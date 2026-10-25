@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 
 set_option autoImplicit false
 
@@ -20,14 +21,6 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
-
-private theorem sqrt_le_two_mul_sqrt_P6HP2 {a b : ℝ} (h : a ≤ 4 * b) :
-    Real.sqrt a ≤ 2 * Real.sqrt b := by
-  have h4 : Real.sqrt (4 * b) = 2 * Real.sqrt b := by
-    rw [Real.sqrt_mul (by norm_num) b, show (4 : ℝ) = 2 ^ 2 by norm_num,
-      Real.sqrt_sq (by norm_num)]
-  rw [← h4]
-  exact Real.sqrt_le_sqrt h
 
 theorem RetainedCoreHistory.terminal_scalar_bound_local_late {ε : ℝ}
     (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
@@ -134,9 +127,9 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late {ε : ℝ}
   have hsRt : 0 < Real.sqrt Rt := Real.sqrt_pos.mpr hRt0
   have hsRk : 0 < Real.sqrt Rk := Real.sqrt_pos.mpr hRk
   have hkt : Real.sqrt Rk ≤ 2 * Real.sqrt Rt :=
-    sqrt_le_two_mul_sqrt_P6HP2 (by linarith only [hRt'.1, hRt0])
+    LongTime.sqrt_le_two_sqrt (by linarith only [hRt'.1, hRt0])
   have htk : Real.sqrt Rt ≤ 2 * Real.sqrt Rk :=
-    sqrt_le_two_mul_sqrt_P6HP2 (by linarith only [hRt'.2, hRk])
+    LongTime.sqrt_le_two_sqrt (by linarith only [hRt'.2, hRk])
   have hBt : Bw / Rt ≤ 2 * Bw / Rk := by
     rw [div_le_div_iff₀ hRt0 hRk]
     nlinarith only [hRt'.1, hBw]

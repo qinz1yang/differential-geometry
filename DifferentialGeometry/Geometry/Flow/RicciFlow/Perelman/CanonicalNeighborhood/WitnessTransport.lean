@@ -179,15 +179,6 @@ theorem openPullback_metricCovDerivNorm
   congr 1
   exact normSq0S_restrictOpen_apply (I := I) gRef U (a + 2) y _
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N]
-  [BoundarylessManifold I N] [FiniteDimensional ℝ E] in
-private theorem metricSelfNonneg {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M']
-    [IsManifold I ∞ M'] (g : SmoothRiemannianMetric I M') (y : M') (v : TangentSpace I y) :
-    0 ≤ g.inner y v v := by
-  rcases eq_or_ne v 0 with rfl | hv
-  · simp
-  · exact (g.pos y v hv).le
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N]
   [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [IsManifold I ∞ N] [T2Space N] in
@@ -229,7 +220,7 @@ theorem modelComparison_metricUniformEquivalentOn
     exact (C.pullback_apply s (y : N) y.2 (fun _ => v)).symm
   have href : (witnessModelMetric (I := I) F h s).inner y v v =
       (h s).inner (y : N) v v := rfl
-  have hnn : 0 ≤ (h s).inner (y : N) v v := metricSelfNonneg (I := I) (h s) (y : N) v
+  have hnn : 0 ≤ (h s).inner (y : N) v v := localInner_self_nonneg (I := I) (h s) (y : N) v
   have hinv : (witnessLambda eps)⁻¹ = 1 - eps := by
     rw [witnessLambda, inv_inv]
   refine ⟨?_, ?_⟩
@@ -285,7 +276,7 @@ theorem modelComparison_metricCovDerivOrderBoundOn
   rw [hfield]
   exact hclose
 
-private theorem sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
+theorem sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
     Real.sqrt A ≤ F * Real.sqrt a * Real.sqrt b * Real.sqrt c := by
   have hprod : F ^ 2 * a * b * c = (F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2 := by
@@ -368,8 +359,8 @@ theorem modelComparison_riemannOp_sub_norm_le
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y w w) *
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y u u) :=
   sqrt_le_of_sq_bound (witnessRiemannC_nonneg heps0.le (by linarith))
-    (metricSelfNonneg (I := I) _ _ _) (metricSelfNonneg (I := I) _ _ _)
-    (metricSelfNonneg (I := I) _ _ _)
+    (localInner_self_nonneg (I := I) _ _ _) (localInner_self_nonneg (I := I) _ _ _)
+    (localInner_self_nonneg (I := I) _ _ _)
     (modelComparison_riemannOp_sub_sq_le (I := I) heps0 heps1 C hs hy v w u)
 
 private theorem sqrt_scale_triple_le
@@ -460,8 +451,8 @@ theorem modelComparison_riemannOp_norm_le
   have hRhb : Real.sqrt (hU.inner y Rh Rh) ≤
       Real.sqrt Kb * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
         Real.sqrt (hU.inner y u u) := by
-    refine sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb) (metricSelfNonneg (I := I) _ _ _)
-      (metricSelfNonneg (I := I) _ _ _) (metricSelfNonneg (I := I) _ _ _) ?_
+    refine sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb) (localInner_self_nonneg (I := I) _ _ _)
+      (localInner_self_nonneg (I := I) _ _ _) (localInner_self_nonneg (I := I) _ _ _) ?_
     rw [Real.sq_sqrt hKb0]
     exact hKb v w u
   have hCsum0 : 0 ≤ witnessRiemannC eps + Real.sqrt Kb :=

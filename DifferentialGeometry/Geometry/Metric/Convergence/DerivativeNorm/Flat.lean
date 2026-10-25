@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem codRestr_mdiffAt
+theorem codRestr_mdiffAt
     {A B : Type*} [TopologicalSpace A] [ChartedSpace H A]
     [TopologicalSpace B] [ChartedSpace H B]
     {W : Opens B} {f : A → B} (hmem : ∀ y, f y ∈ W) {x : A}
@@ -125,7 +125,7 @@ theorem restrictSubset_pull
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem norm_eq_of_pull
+theorem norm_eq_of_pull
     {P Q : Type*} [TopologicalSpace P] [ChartedSpace H P]
     [TopologicalSpace Q] [ChartedSpace H Q]
     [IsManifold I ∞ P] [IsManifold I ∞ Q]

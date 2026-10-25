@@ -200,32 +200,6 @@ theorem tensorBarrier_nonnegative_on_short_slab
     hnull hinit
 
 omit [IsManifold I 2 M] in
-theorem tensor_weak_maximum_principle_of_barrier_limit
-    {G : Real -> SmoothRiemannianMetric I M}
-    {S : TwoTensorFamily (I := I) (M := M)}
-    {X : TimeDependentVectorField (I := I) (M := M)}
-    {N : TwoTensorReaction (I := I) (M := M)}
-    {nabla2S : TensorNabla2Family (I := I) (M := M)}
-    {nablaS : TensorNabla1Family (I := I) (M := M)}
-    {T : Real}
-    (hreg : TensorWeakMaximumPrincipleRegularityOn (I := I) (M := M) G S X N T)
-    (hparabolic : TensorParabolicSupersolutionWithDriftOn
-      (I := I) (M := M) G S X N nabla2S nablaS T)
-    (hnull : TensorNullEigenvectorCondition (I := I) (M := M) G N (Set.Icc 0 T))
-    (hinit : TwoTensorFamilyNonnegativeAtTime (I := I) (M := M) S 0) :
-    TwoTensorFamilyNonnegativeOn (I := I) (M := M) S (Set.Icc 0 T) := by
-  exact tensor_nonnegative_on_of_barrier_continuation (I := I) (M := M)
-    (G := G) (S := S) hreg.barrierRegularity.tensor_eval_continuous hinit
-    (fun t0 ht0 ht0T hinit_t0 =>
-      shortSlab_cert (I := I) (M := M)
-        (G := G) (S := S) (X := X) (N := N)
-        ht0 hreg.toCompactness
-        (certSlab_of_regularity (I := I) (M := M)
-          (G := G) (S := S) (X := X) (N := N)
-          ht0 ht0T hreg hparabolic)
-        hnull hinit_t0)
-
-omit [IsManifold I 2 M] in
 theorem weak_maximum_principle_of_cert
     {G : Real -> SmoothRiemannianMetric I M}
     {S : TwoTensorFamily (I := I) (M := M)}

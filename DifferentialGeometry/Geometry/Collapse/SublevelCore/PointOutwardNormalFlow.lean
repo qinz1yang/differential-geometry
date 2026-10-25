@@ -40,7 +40,7 @@ theorem normalFlowMap_ray (g : SmoothRiemannianMetric I M)
   have hnorm : ∀ s : ℝ, 0 ≤ s → Real.sqrt (g.inner q.1 (s • v).1 (s • v).1) = s := by
     intro s hs
     change Real.sqrt (g.inner q.1 (s • v.1) (s • v.1)) = s
-    rw [gInner_smul_self, hv, mul_one, Real.sqrt_sq hs]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hv, mul_one, Real.sqrt_sq hs]
   simp only [normalFlowMap, hnorm t ht.le, hnorm ℓ hℓ, le_refl, ite_true, not_le.mpr hℓt,
     ite_false]
   congr 2
@@ -202,7 +202,7 @@ theorem exists_point_outward_normalFlow_data [NoncompactSpace M]
         Real.sq_sqrt (gInner_self_nonneg g z.proj.1 z.snd.1)
       have hv : g.inner z.proj.1 v.1 v.1 = 1 := by
         change g.inner z.proj.1 (R⁻¹ • z.snd.1) (R⁻¹ • z.snd.1) = 1
-        rw [gInner_smul_self, ← hR2]
+        rw [SmoothRiemannianMetric.metric_inner_smul_self, ← hR2]
         field_simp [hR.ne']
       have hcal : ∀ t ∈ Ioo (r / 4) (r / 2),
           infDist (intrinsicGeodesic g hEnorm z.proj.1 v.1 t) S = t := by

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 import DifferentialGeometry.Geometry.Hyperbolic.Stability
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
+import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterBasicHGA
 
 set_option autoImplicit false
 noncomputable section
@@ -10,15 +11,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeHyperbolicModel
 
 universe u v
-
-private theorem curvature_identity (H : FiniteVolumeHyperbolicModel)
-    (x : H.Carrier) (v w : TangentSpace (𝓡 3) x) :
-    Curvature.metricRm04StandardAt H.metric x v w w v =
-      (-1 / 4 : ℝ) * (H.metric.inner x v v * H.metric.inner x w w -
-        H.metric.inner x v w * H.metric.inner x v w) := by
-  simpa only [neg_div] using
-    Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
-      H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

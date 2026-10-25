@@ -207,13 +207,6 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
       have h5 : C ≤ max C 1 := le_max_left _ _
       linarith only [h2, h3, h4, h5]
 
-private theorem compactSpace_of_isCompact_isOpen_subset_target {A B : Type*}
-    [TopologicalSpace A] [T2Space A] [ConnectedSpace A] [TopologicalSpace B]
-    (e : OpenPartialHomeomorph A B) {Z : Set B} (hZc : IsCompact Z) (hZo : IsOpen Z)
-    (hZt : Z ⊆ e.target) {x : A} (hx : x ∈ e.source) (hxZ : e x ∈ Z) : CompactSpace A :=
-  DifferentialGeometry.Topology.compactSpace_of_isCompact_isOpen_subset_target
-    e hZc hZo hZt hx hxZ
-
 private local instance opensSigmaCompactWindow {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
@@ -372,7 +365,7 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
     have hZo : IsOpen (Subtype.val '' connectedComponent (φ k (ψ i) hi xk) :
         Set (X.obj (f (ψ i))).M) :=
       (W k (f (ψ i))).isOpen.isOpenMap_subtype_val _ isOpen_connectedComponent
-    refine compactSpace_of_isCompact_isOpen_subset_target e (hZ.image continuous_subtype_val)
+    refine Topology.compactSpace_of_isCompact_isOpen_subset_target e (hZ.image continuous_subtype_val)
       hZo (fun y hy => ?_) (hVF k (ψ i) hi xk.2) ?_
     · obtain ⟨y', -, rfl⟩ := hy
       exact hWFi y'.2

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -82,7 +83,7 @@ theorem roundSphere_greatCircle_rescaled_speed
       (c (L * t)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c (L * t) 1)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c (L * t) 1) = 1 :=
     greatCircle_speed p v hv hpv (L * t)
-  exact (gInner_smul_self _ _ L _).trans
+  exact (SmoothRiemannianMetric.metric_inner_smul_self _ _ L _).trans
     ((congrArg (fun a : ℝ => L ^ 2 * a) hspeed).trans (mul_one _))
 
 theorem roundSphere_exists_chord_controlled_geodesic

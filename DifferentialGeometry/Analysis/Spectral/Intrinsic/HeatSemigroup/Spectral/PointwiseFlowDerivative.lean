@@ -147,89 +147,9 @@ theorem ccTensorBilinSymm_finiteEigenCombo_eq_sum_eigenBilinScalar
         rw [zero_smul]
       rw [h0, ccTensorBilinSymm_smul, zero_mul]
   | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha, ccTensorBilinSymm_add,
+      rw [Finset.sum_insert ha, Finset.sum_insert ha, RicciFlow.DeTurck.RicciLinearization.ccTensorBilinSymm_add,
         ccTensorBilinSymm_smul, ih]
       rfl
-
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral in
-open DifferentialGeometry.Analysis.Sobolev.Chart in
-theorem spectralPartialSum_ccTensorBilinSymm_tendsto_of_representative
-    (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
-    (hu : ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
-      ∃ vH : TensorHs (I := I) (M := M) g 0 2 σ,
-        tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) hσ vH = u)
-    (Trep : SmoothCcTensor g 0 2)
-    (hTrep : (Trep : TensorL2 0 2 g) = u)
-    (x : M) (v w : TangentSpace I x) :
-    Filter.Tendsto
-      (fun n => ccTensorBilinSymm (I := I) g
-          (spectralPartialSum (I := I) (M := M) g u n) x v w)
-      Filter.atTop
-      (𝓝 (ccTensorBilinSymm (I := I) g Trep x v w)) := by
-  classical
-  set F : ℕ → SmoothCcTensor g 0 2 :=
-    fun n => spectralPartialSum (I := I) (M := M) g u n with hF_def
-  have hcauchy : ∀ k : ℕ, CauchySeq (fun n =>
-      SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (2 * k) (F n)) :=
-    fun k => spectralPartialSum_toHs_cauchy (I := I) (M := M) g u hu (2 * k)
-  have hF_L2 : Tendsto (fun n => (F n : TensorL2 0 2 g)) atTop (𝓝 u) :=
-    spectralPartialSum_toL2_tendsto (I := I) (M := M) g u
-  have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
-  have hexists : ∃ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-      0 < ((chartAtlasPOU I M) β : C^∞⟮I, M; ℝ⟯) x := by
-    by_contra hcon
-    push Not at hcon
-    have hzero : ∀ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ((chartAtlasPOU I M) β : M → ℝ) x = 0 := by
-      intro β hβ
-      have hle := hcon β hβ
-      have hnn := (chartAtlasPOU I M).nonneg β x
-      linarith
-    rw [Finset.sum_congr rfl hzero, Finset.sum_const_zero] at hsum
-    exact absurd hsum (by norm_num)
-  obtain ⟨β, _hβmem, hβpos⟩ := hexists
-  set ρ : ℝ := ((chartAtlasPOU I M) β : C^∞⟮I, M; ℝ⟯) x with hρ_def
-  have hx_source : x ∈ (chartAt H β).source := by
-    have hsub := chartAtlasPOU_isSubordinate (I := I) (M := M) β
-    apply hsub
-    exact subset_tsupport _ (Function.mem_support.mpr (ne_of_gt hβpos))
-  set yx : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-    toEuclidean (extChartAt I β x) with hyx_def
-  have hyx_mem : yx ∈ chartTargetEuclid (I := I) (M := M) β :=
-    toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) β hx_source
-  have hround : (extChartAt I β).symm (toEuclidean.symm yx) = x := by
-    rw [hyx_def, ContinuousLinearEquiv.symm_apply_apply]
-    exact (extChartAt I β).left_inv (by rw [extChartAt_source (I := I)]; exact hx_source)
-  have hcomp_eq : ∀ (Z : SmoothCcTensor g 0 2) (Q : CompIdx E 0 2),
-      tensorChartComponent (I := I) (M := M) g 0 2 Z β Q.1 Q.2 yx =
-        ρ * tensorChartComponentRaw (I := I) (M := M) g 0 2 Z β Q.1 Q.2 x := by
-    intro Z Q
-    rw [tensorChartComponent_def,
-      chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hyx_mem, hround]
-    rfl
-  have hraw_tendsto : ∀ Q : CompIdx E 0 2,
-      Tendsto (fun n => tensorChartComponentRaw (I := I) (M := M) g 0 2 (F n) β Q.1 Q.2 x)
-        atTop (𝓝 (tensorChartComponentRaw (I := I) (M := M) g 0 2 Trep β Q.1 Q.2 x)) := by
-    intro Q
-    have hct := spectralChartComponent_tendsto (I := I) (M := M) g u hcauchy hF_L2 Trep hTrep
-      β Q hyx_mem
-    simp only [hcomp_eq] at hct
-    have hρne : ρ ≠ 0 := ne_of_gt hβpos
-    have hscaled := hct.const_mul ρ⁻¹
-    simp only [← mul_assoc, inv_mul_cancel₀ hρne, one_mul] at hscaled
-    exact hscaled
-  rw [ccTensorBilinSymm_eq_sum_chartBasis (I := I) (M := M) g Trep β hx_source v w]
-  have hrw : (fun n => ccTensorBilinSymm (I := I) g (F n) x v w) =
-      fun n => ∑ Q : CompIdx E 0 2,
-        tensorChartComponentRaw (I := I) (M := M) g 0 2 (F n) β Q.1 Q.2 x *
-          fibreSymmBilinForm (I := I) x
-            (chartBasisFiberSection (I := I) (M := M) 0 2 β Q x) v w := by
-    funext n
-    exact ccTensorBilinSymm_eq_sum_chartBasis (I := I) (M := M) g (F n) β hx_source v w
-  rw [hrw]
-  refine tendsto_finsetSum _ (fun Q _ => ?_)
-  exact (hraw_tendsto Q).mul_const _
 
 theorem ccTensorBilinSymm_eigenSeries_eq
     (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
@@ -263,7 +183,7 @@ theorem ccTensorBilinSymm_eigenSeries_eq
             eigenBilinScalar (I := I) g x v w i)
       Filter.atTop
       (𝓝 (ccTensorBilinSymm (I := I) g Trep x v w)) := by
-    have h := spectralPartialSum_ccTensorBilinSymm_tendsto_of_representative
+    have h := spectralPartialSum_ccTensorBilinSymm_tendsto
       (I := I) (M := M) g u hu Trep hTrep x v w
     exact h.congr (fun n => hpartial n)
   have htend_tsum : Filter.Tendsto

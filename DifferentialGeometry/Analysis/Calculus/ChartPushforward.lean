@@ -19,7 +19,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [IsManifold I ∞ M] in
-private lemma isCompact_chartImage_tsupport (α : M) {f : M → ℝ}
+lemma isCompact_chartImage_tsupport (α : M) {f : M → ℝ}
     (hfc : HasCompactSupport f) (hsupp : tsupport f ⊆ (chartAt H α).source) :
     IsCompact ((toEuclidean (E := E)) '' ((extChartAt I α) '' tsupport f)) := by
   have hsub_target : tsupport f ⊆ (extChartAt I α).source := by
@@ -32,7 +32,7 @@ private lemma isCompact_chartImage_tsupport (α : M) {f : M → ℝ}
   exact h2.image (toEuclidean (E := E)).continuous
 
 omit [IsManifold I ∞ M] in
-private lemma chartPushedRaw_eq_zero_of_notMem_chartImage_tsupport (α : M) {f : M → ℝ}
+lemma chartPushedRaw_eq_zero_of_notMem_chartImage_tsupport (α : M) {f : M → ℝ}
     {z : EuclN}
     (hz : z ∉ (toEuclidean (E := E)) '' ((extChartAt I α) '' tsupport f)) :
     chartPushedRaw (I := I) (M := M) α f z = 0 := by

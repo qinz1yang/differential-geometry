@@ -53,7 +53,7 @@ theorem intrinsicRm04Bound_of_curvature_le
   exact (hbound.trans (ENNReal.ofReal_le_ofReal htlen)).trans_lt
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg (norm_nonneg z)).2 hz)
 
-private lemma local_quarter_models {A s : ℝ} (hs : 0 ≤ s)
+lemma local_quarter_models {A s : ℝ} (hs : 0 ≤ s)
     (herr : gronwallBound 0 (max A 1) A 1 ≤ 1 / 4) :
     s + gronwallBound 0 (max A 1) (A * s) 1 ≤ (5 / 4) * s ∧
       (3 / 4) * s ≤ s - gronwallBound 0 (max A 1) (A * s) 1 := by
@@ -90,7 +90,7 @@ theorem intrinsicFrameMetric_bounds_of_gronwall
   obtain ⟨hmodelLe, hmodelGe⟩ :=
     local_quarter_models (s := ‖v‖) (norm_nonneg _) herror
   have hODE := intrinsicJacobi_ode (I := I) g hEnorm p u w hK
-    (intrinsicRm04Bound_of_curvature_le (I := I) g hEnorm p hRm hz)
+    (DifferentialGeometry.Geometry.Comparison.Jacobi.intrinsicRm04Bound_of_curvature_le (I := I) g hEnorm p hRm hz)
   obtain ⟨hupper, hlower⟩ := intrinsicJacobi_bounds (I := I) g hEnorm p u w
     hA zero_lt_one (by simpa only [A] using hODE)
   have hupper1 := hupper 1 (by norm_num)
@@ -125,7 +125,7 @@ theorem intrinsicFrameMetric_bounds_of_gronwall
   rw [hmetric]
   constructor <;> nlinarith [sq_nonneg ‖v‖]
 
-private lemma local_exists_pos_mul_sq_le {S κ : ℝ} (hκ : 0 < κ) :
+lemma local_exists_pos_mul_sq_le {S κ : ℝ} (hκ : 0 < κ) :
     ∃ r : ℝ, 0 < r ∧ S * r ^ 2 ≤ κ := by
   let T : ℝ := max S 1
   have hT : 0 < T := lt_of_lt_of_le zero_lt_one (le_max_right S 1)
@@ -216,7 +216,7 @@ theorem exists_uniform_intrinsicFrame_metric_bounds_and_localDiffeomorph
     intro z hz
     exact branch_of_not_conj (I := I) g hEnorm (hnot z hz)
   exact ⟨hmetric, hnot, hbranches,
-    intrinsicFrame_localOn_of_gronwall (I := I) g hEnorm p hK hrR hRm herror⟩
+    DifferentialGeometry.Geometry.Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall (I := I) g hEnorm p hK hrR hRm herror⟩
 
 theorem intrinsicFrameMetric_bounds_of_curvature_le
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
@@ -228,7 +228,7 @@ theorem intrinsicFrameMetric_bounds_of_curvature_le
       (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) g hEnorm p z v v ∧
         intrinsicFrameMetric (I := I) g hEnorm p z v v ≤ 2 * ‖v‖ ^ 2 := by
   obtain ⟨r, hr, hrR, hcontrol⟩ :=
-    exists_uniform_intrinsicFrame_metric_bounds_and_localDiffeomorph (I := I) g hEnorm hR hK
+    DifferentialGeometry.Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_metric_bounds_and_localDiffeomorph (I := I) g hEnorm hR hK
   refine ⟨r, hr, hrR, ?_⟩
   intro z hz v
   have hz' : z ∈ Metric.ball (0 : E) r := by

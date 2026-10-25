@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Loc
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformWindowJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowMetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
 
 set_option autoImplicit false
 
@@ -46,66 +47,6 @@ private theorem window_inclusion_isSmoothEmbedding_S54 {D D' : ℝ} (hDD : D ≤
   apply Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hl
   intro x y h
   exact Subtype.ext (congrArg (fun z : standardCapWindow D' => z.val) h)
-
-private theorem prepared_window_restriction_bounds_S54
-    {D Dbig : ℝ} (hD : 0 < D) (hmargin : D + 1 ≤ Dbig)
-    {E : Type uE} {H : Type uH} {M : Type uM} {N : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
-    {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
-    {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {m : ℕ} {ζ : ℝ}
-    (w : StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ) (hζ : ζ ≤ 1 / 2)
-    (h : SmoothRiemannianMetric ThreeModel N)
-    (Jbig : standardCapWindow Dbig → N) (hJbig : IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig)
-    {q C₀ : ℝ}
-    (hzero : ∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-      q * h.inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-        (mfderiv ThreeModel ThreeModel Jbig x z))
-    (hscalarbig : ∀ x : standardCapWindow Dbig, ‖x.val‖ < Dbig → metricScalarAt h (Jbig x) ≤ C₀*q) :
-    let hDD : D ≤ Dbig := by linarith only [hmargin];
-    let inc := TopologicalSpace.Opens.inclusion
-      (show standardCapWindow D ≤ standardCapWindow Dbig from by
-        intro x hx
-        change ‖x‖ < Dbig+1
-        change ‖x‖ < D+1 at hx
-        linarith only [hx,hmargin]);
-    let ws := w.restrictWindow hD hDD;
-    let J := Jbig ∘ inc;
-    IsSmoothEmbedding ThreeModel ThreeModel ∞ J ∧
-    (∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
-      ws.windowMetric.inner x v v ≤ (3/2:ℝ)*StandardCap.metric.inner x.val v v) ∧
-    (∀ x (v z : TangentSpace ThreeModel x), ws.windowMetric.inner x v z =
-      q*h.inner (J x) (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z)) ∧
-    ∀ x : standardCapWindow D, metricScalarAt h (J x) ≤ C₀*q := by
-  intro hDD inc ws J
-  have hJ := hJbig.comp (window_inclusion_isSmoothEmbedding_S54 hDD) (by simp)
-  have hpoint (x : standardCapWindow D) : ‖(inc x).val‖ < Dbig := x.property.trans_le hmargin
-  refine ⟨hJ,?_,?_,fun x => hscalarbig (inc x) (hpoint x)⟩
-  · intro x v
-    rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
-    change w.windowMetric.inner (inc x) v v ≤ _
-    have hb := (w.window_inner_bounds hζ (hpoint x) v).2
-    rw [standardCapMetric_eq_metric] at hb
-    change w.windowMetric.inner (inc x) v v ≤ (3/2:ℝ)*StandardCap.metric.inner x.val v v at hb
-    exact hb
-  · intro x v z
-    rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
-    change w.windowMetric.inner (inc x) v z = _
-    have hz := hzero (inc x) (show TangentSpace ThreeModel (inc x) from v)
-      (show TangentSpace ThreeModel (inc x) from z)
-    let hs : standardCapWindow D ≤ standardCapWindow Dbig := by
-      intro y hy
-      change ‖y‖ < Dbig + 1
-      change ‖y‖ < D + 1 at hy
-      linarith only [hy,hmargin]
-    have hd := mfderiv_comp x (hJbig.contMDiff.mdifferentiableAt (by simp))
-      ((contMDiff_inclusion (I := ThreeModel) (n := ∞) hs).mdifferentiableAt (by simp))
-    simp only [mfderiv_opens_incl] at hd
-    dsimp only [TangentSpace] at hd hz ⊢
-    rw [hd]
-    exact hz
 
 theorem exists_uniform_incoming_cap_window_flow_with_curvature_derivative_bounds_uniform
     (C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀) :
@@ -413,7 +354,7 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivati
   have hDD : D ≤ Dbig := by linarith only [hmargin]
   obtain ⟨wsmall,hwsmall⟩ : ∃ ws : StandardCap.CanonicalStaticInsertionWitness d A hA D m ζ,
       ws = w.restrictWindow hD hDD := ⟨_,rfl⟩
-  obtain ⟨hJ,hupperRaw,hmetricRaw,hscalar⟩ := prepared_window_restriction_bounds_S54
+  obtain ⟨hJ,hupperRaw,hmetricRaw,hscalar⟩ := prepared_window_restriction_bounds
     (E := E) (H := H0) (M := M) (N := (H.stage first).Carrier) (I := I)
     (g := g) (x₀ := x₀) (δ := δ) (k := k) (d := d) (A := A) (hA := hA) (m := m) (ζ := ζ)
     hD hmargin w

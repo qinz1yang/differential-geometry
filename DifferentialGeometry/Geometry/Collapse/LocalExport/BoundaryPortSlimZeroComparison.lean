@@ -284,7 +284,7 @@ theorem LocalPacketsOnBF.zero_adapted_phys
           (((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y))⁻¹ • v)
           (((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y))⁻¹ • v)) =
         1 := by
-      rw [gInner_smul_self, hvv]
+      rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]
       field_simp
     have hyb : (P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist y x) <
         ζ⁻¹ := by

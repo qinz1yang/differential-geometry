@@ -35,17 +35,6 @@ private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := �
 
 namespace ObservedHistory
 
-private theorem normSq_trace_eq_of_index_eq {H : ObservedHistory.{u}}
-    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
-    (A : BackwardPointTrace H first last hle x) {j k : Fin (H.eventCount + 1)} (hjk : j = k)
-    (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last) (v : ℝ) :
-    normSq0S (H.stageMetric j v) (A.point j hj hjl) 4
-      (metricRm04At (H.stageMetric j v) (A.point j hj hjl)) =
-    normSq0S (H.stageMetric k v) (A.point k hk hkl) 4
-      (metricRm04At (H.stageMetric k v) (A.point k hk hkl)) := by
-  subst hjk
-  rfl
-
 private theorem sqrt_exp_two : Real.sqrt (Real.exp 2) = Real.exp 1 := by
   rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add, Real.sqrt_mul_self (Real.exp_pos 1).le]
 
@@ -174,7 +163,7 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     have hbT : b ≤ vT := hIoc.1.le
     have hTv : vT ≤ t' := hIoc.2
     have hb := hslabA vT hbT hTv
-    rw [normSq_trace_eq_of_index_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
+    rw [RetainedCoreHistory.trace_normSq_eq_of_stage_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
       (hf'.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
     have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
       (p := ⟨A.point i.castSucc hf' (i.castSucc_lt_succ.le.trans hl),

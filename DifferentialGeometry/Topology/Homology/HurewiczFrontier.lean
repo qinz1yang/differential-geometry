@@ -1,6 +1,7 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
 import DifferentialGeometry.Topology.Homology.SphereGenerator
 import DifferentialGeometry.Topology.Homology.SphereHurewicz
+import DifferentialGeometry.Topology.LoopSpace.HigherConnectivity
 
 noncomputable section
 
@@ -132,17 +133,13 @@ theorem sphereHurewicz_three_isomorphism_of_canonical_generator
         sphereHurewicz 2 x c (a * b) = sphereHurewicz 2 x c a + sphereHurewicz 2 x c b :=
   IsSphereHurewiczIsomorphism.of_isSphereHomologyGenerator 2 x hc (h x hπ₂)
 
-theorem subsingleton_homotopyGroup_one [SimplyConnectedSpace X] (x : X) :
-    Subsingleton (HomotopyGroup (Fin 1) X x) :=
-  (HomotopyGroup.pi1EquivFundamentalGroup (X := X) (x := x)).injective.subsingleton
-
 theorem hurewicz_one_isomorphism [SimplyConnectedSpace X] (x : X)
     (c : integralSingularHomology 1 (liftedHomotopySphere.{u} 0))
     (_ : IsSphereHomologyGenerator 0 c) :
     Function.Bijective (sphereHurewicz 0 x c) ∧
       ∀ a b : HomotopyGroup (Fin 1) X x,
         sphereHurewicz 0 x c (a * b) = sphereHurewicz 0 x c a + sphereHurewicz 0 x c b := by
-  have hπ : Subsingleton (HomotopyGroup (Fin 1) X x) := subsingleton_homotopyGroup_one x
+  have hπ : Subsingleton (HomotopyGroup (Fin 1) X x) := DifferentialGeometry.Topology.piOne_subsingleton_of_simplyConnected x
   have hH : Subsingleton (integralSingularHomology 1 X) := integralSingularHomology_one_subsingleton
   exact IsSphereHurewiczIsomorphism.of_subsingleton 0 x c
 

@@ -12,64 +12,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-private theorem twoSidedCollar_halves_of_upper_inside {J Q C : Set (EuclideanSpace ℝ (Fin 2))}
-    {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)} (hQ : IsClosed Q)
-    (hfrontQ : frontier Q = J) (hρ : IsPLHomeomorphOn ρ (J ×ˢ Icc (-1 : ℝ) 1) C)
-    (hρ0 : ∀ x ∈ J, ρ (x, 0) = x) (hup : ρ '' (J ×ˢ Ioc (0 : ℝ) 1) ⊆ interior Q)
-    (hlo : Disjoint (ρ '' (J ×ˢ Ico (-1 : ℝ) 0)) Q) :
-    C ∩ Q = ρ '' (J ×ˢ Icc (0 : ℝ) 1) ∧ C \ interior Q = ρ '' (J ×ˢ Icc (-1 : ℝ) 0) := by
-  have hJQ : ∀ x ∈ J, x ∈ Q ∧ x ∉ interior Q := by
-    intro x hx
-    have hxfr : x ∈ frontier Q := hfrontQ.symm.subset hx
-    rw [hQ.frontier_eq] at hxfr
-    exact hxfr
-  constructor
-  · apply Subset.antisymm
-    · intro y hy
-      obtain ⟨⟨x, t⟩, hmem, rfl⟩ := hρ.bijOn.surjOn hy.1
-      have hx : x ∈ J := hmem.1
-      have ht : t ∈ Icc (-1 : ℝ) 1 := hmem.2
-      rcases lt_or_ge t 0 with h | h
-      · exact absurd hy.2 (Set.disjoint_left.mp hlo ⟨(x, t), ⟨hx, ht.1, h⟩, rfl⟩)
-      · exact ⟨(x, t), ⟨hx, h, ht.2⟩, rfl⟩
-    · rintro _ ⟨⟨x, t⟩, hmem, rfl⟩
-      have hx : x ∈ J := hmem.1
-      have ht : t ∈ Icc (0 : ℝ) 1 := hmem.2
-      refine ⟨hρ.bijOn.mapsTo ⟨hx, by constructor <;> linarith [ht.1, ht.2]⟩, ?_⟩
-      rcases eq_or_lt_of_le ht.1 with h | h
-      · rw [← h, hρ0 x hx]
-        exact (hJQ x hx).1
-      · exact interior_subset (hup ⟨(x, t), ⟨hx, h, ht.2⟩, rfl⟩)
-  · apply Subset.antisymm
-    · intro y hy
-      obtain ⟨⟨x, t⟩, hmem, rfl⟩ := hρ.bijOn.surjOn hy.1
-      have hx : x ∈ J := hmem.1
-      have ht : t ∈ Icc (-1 : ℝ) 1 := hmem.2
-      rcases le_or_gt t 0 with h | h
-      · exact ⟨(x, t), ⟨hx, ht.1, h⟩, rfl⟩
-      · exact absurd (hup ⟨(x, t), ⟨hx, h, ht.2⟩, rfl⟩) hy.2
-    · rintro _ ⟨⟨x, t⟩, hmem, rfl⟩
-      have hx : x ∈ J := hmem.1
-      have ht : t ∈ Icc (-1 : ℝ) 0 := hmem.2
-      refine ⟨hρ.bijOn.mapsTo ⟨hx, by constructor <;> linarith [ht.1, ht.2]⟩, ?_⟩
-      rcases eq_or_lt_of_le ht.2 with h | h
-      · rw [h, hρ0 x hx]
-        exact (hJQ x hx).2
-      · exact fun hcon =>
-          Set.disjoint_left.mp hlo ⟨(x, t), ⟨hx, ht.1, h⟩, rfl⟩ (interior_subset hcon)
-
-private theorem isPLHomeomorphOn_neg_Icc_symm :
-    IsPLHomeomorphOn (fun t : ℝ => -t) (Icc (-1 : ℝ) 1) (Icc (-1 : ℝ) 1) := by
-  apply isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn isHPolytope_Icc.isPolyhedron
-    (isPiecewiseAffineOn_of_affine_of_isHPolytope
-      (-LinearMap.id : ℝ →ₗ[ℝ] ℝ).toAffineMap isHPolytope_Icc)
-  refine ⟨?_, fun _ _ _ _ h => neg_injective h, ?_⟩
-  · intro t ht
-    change -1 ≤ -t ∧ -t ≤ 1
-    exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
-  · intro t ht
-    exact ⟨-t, ⟨by linarith [ht.2], by linarith [ht.1]⟩, neg_neg t⟩
-
 open Classical in
 theorem exists_twoSidedCollar_of_frontier_eq {P Q G : Set (EuclideanSpace ℝ (Fin 2))}
     (hP : IsPLBall 2 P) (hQ : IsPLBall 2 Q) (hJP : frontier Q ⊆ interior P)
@@ -175,7 +117,7 @@ theorem exists_twoSidedCollar_of_frontier_eq {P Q G : Set (EuclideanSpace ℝ (F
     · rcases hlodich with hloin | hloout
       · refine ⟨ρ ∘ Prod.map (id : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
           fun t : ℝ => -t,
-          (hJ.isPolyhedron.isPLHomeomorphOn_id.prodMap isPLHomeomorphOn_neg_Icc_symm).trans hρ,
+          (hJ.isPolyhedron.isPLHomeomorphOn_id.prodMap isPLHomeomorphOn_neg_Icc).trans hρ,
           fun x hx => ?_, ?_, ?_⟩
         · change ρ (x, -(0 : ℝ)) = x
           rw [neg_zero]
@@ -197,7 +139,7 @@ theorem exists_twoSidedCollar_of_frontier_eq {P Q G : Set (EuclideanSpace ℝ (F
         · exact absurd hyQ (hJQ y h).2
         · exact absurd (interior_subset hyQ) (Set.disjoint_left.mp hupout h)
   obtain ⟨hCQ, hCout⟩ :=
-    twoSidedCollar_halves_of_upper_inside hQclosed hJdef.symm hρ' hρ'0 hup hlo
+    collar_halves_of_upper_inside hQclosed hJdef.symm hρ' hρ'0 hup hlo
   exact ⟨W, ρ', hWpoly, hWU, hWnhd, hρ', hρ'0, hCQ, hCout⟩
 
 private theorem interior_union_eq_of_isClosed_of_disjoint {X : Type*} [TopologicalSpace X]

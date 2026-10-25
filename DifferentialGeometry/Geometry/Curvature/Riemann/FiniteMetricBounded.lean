@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+import DifferentialGeometry.Analysis.Analytic.GaussianTensorApproxF3B1
 
 set_option autoImplicit false
 
@@ -30,7 +31,7 @@ theorem exists_abs_coefficientSectional_le {U L : Set E} {c : E → E →L[ℝ] 
   obtain ⟨C, hC0, hCev⟩ := exists_eventually_abs_coefficientRm04_le hU hL hLU (fun _ => hc) hc
     hpos (mapCPConvergenceOn_const L 2 c)
   obtain ⟨k, hC⟩ := hCev.exists
-  obtain ⟨lam, hlam, hco⟩ := exists_uniform_coercive_of_continuousOn hL (hc.continuousOn.mono hLU)
+  obtain ⟨lam, hlam, hco⟩ := Analytic.exists_pos_lower_bound hL (hc.continuousOn.mono hLU)
     (fun y hy => hpos y (hLU hy))
   refine ⟨C / lam ^ 2, by positivity, fun y hy v w => ?_⟩
   have hyU := hLU hy

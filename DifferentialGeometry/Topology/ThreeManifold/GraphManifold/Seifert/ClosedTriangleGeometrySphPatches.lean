@@ -56,7 +56,6 @@ def mainSet : Set ℂ := K.σ.openTriangle ∪ patchZero K ∪ patchOne K ∪ pa
 
 section Continuity
 
-
 theorem continuousAt_rotOne {z : ℂ} (h : 1 + conj K.σ.vertexOne * z ≠ 0) :
     ContinuousAt K.σ.rotOne z := by
   have e : K.σ.rotOne = fun z => -exp (-((K.σ.θ₃ : ℂ) * I)) * discV K.σ.vertexOne z :=
@@ -89,17 +88,11 @@ theorem continuousAt_psiS (v : ℂ) {z : ℂ} (h : 0 < (1 + conj v * z).re) :
   change ContinuousAt (fun y => -arg (1 + conj v * y)) z
   exact h2.neg
 
-theorem ev_lt {g : ℂ → ℝ} {z : ℂ} {a : ℝ} (hg : ContinuousAt g z) (h : a < g z) :
-    ∀ᶠ y in 𝓝 z, a < g y := hg.tendsto.eventually (lt_mem_nhds h)
-
-theorem ev_gt {g : ℂ → ℝ} {z : ℂ} {a : ℝ} (hg : ContinuousAt g z) (h : g z < a) :
-    ∀ᶠ y in 𝓝 z, g y < a := hg.tendsto.eventually (gt_mem_nhds h)
-
 theorem ev_wedge {g g' : ℂ → ℂ} {z : ℂ} {r a : ℝ} (ha : a ≤ Real.pi) (hg : ContinuousAt g z)
     (hg' : ContinuousAt g' z) (h : r < ‖g z‖ ∨ g' z ∈ wedgeSet a) :
     ∀ᶠ y in 𝓝 z, r < ‖g y‖ ∨ g' y ∈ wedgeSet a := by
   rcases h with h | h
-  · filter_upwards [ev_lt hg.norm h] with y hy
+  · filter_upwards [EuclidShape.ev_lt hg.norm h] with y hy
     exact Or.inl hy
   · filter_upwards [hg'.tendsto.eventually ((isOpen_wedgeSet ha).mem_nhds h)] with y hy
     exact Or.inr hy
@@ -127,12 +120,12 @@ theorem ev_goodZero {z : ℂ} (hU : z ∈ K.D.U) (hz : goodZero K z) :
     continuous_re.continuousAt.comp (continuousAt_f K hU)
   have hi : ContinuousAt (fun y : ℂ => |y.im|) z := Complex.continuous_im.abs.continuousAt
   have hr := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
-  exact (ev_lt (continuousAt_wall K 1) h1).and
-    ((ev_lt (continuousAt_wall K 2) h2).and
-      ((ev_lt (continuousAt_reOne K) h3).and
-        ((ev_lt (continuousAt_reTwo K) h4).and
-          ((ev_gt hf h5).and
-            ((ev_gt hi h6).and
+  exact (EuclidShape.ev_lt (continuousAt_wall K 1) h1).and
+    ((EuclidShape.ev_lt (continuousAt_wall K 2) h2).and
+      ((EuclidShape.ev_lt (continuousAt_reOne K) h3).and
+        ((EuclidShape.ev_lt (continuousAt_reTwo K) h4).and
+          ((EuclidShape.ev_gt hf h5).and
+            ((EuclidShape.ev_gt hi h6).and
               ((ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr
                   (continuousAt_const.mul hr) h7).and
                 (ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
@@ -144,11 +137,11 @@ theorem ev_goodOne {z : ℂ} (hU : z ∈ K.D.U) (hz : goodOne K z) :
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
     continuous_re.continuousAt.comp (continuousAt_f K hU)
   have hr := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
-  exact (ev_lt (continuousAt_wall K 0) h1).and
-    ((ev_lt (continuousAt_wall K 2) h2).and
-      ((ev_lt (continuousAt_reOne K) h3).and
-        ((ev_lt (continuousAt_reTwo K) h4).and
-          ((ev_lt hf h5).and
+  exact (EuclidShape.ev_lt (continuousAt_wall K 0) h1).and
+    ((EuclidShape.ev_lt (continuousAt_wall K 2) h2).and
+      ((EuclidShape.ev_lt (continuousAt_reOne K) h3).and
+        ((EuclidShape.ev_lt (continuousAt_reTwo K) h4).and
+          ((EuclidShape.ev_lt hf h5).and
             ((ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr hr h6).and
               (ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
                 (continuousAt_const.mul continuousAt_id) h7))))))
@@ -162,13 +155,13 @@ theorem ev_goodTwo {z : ℂ} (hU : z ∈ K.D.U) (hz : goodTwo K z) :
     Complex.continuous_normSq.continuousAt.comp (continuousAt_f K hU)
   have hr1 := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
   have hr2 := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
-  exact (ev_lt (continuousAt_wall K 0) h1).and
-    ((ev_lt (continuousAt_wall K 1) h2).and
-      ((ev_lt (continuousAt_reOne K) h3).and
-        ((ev_lt (continuousAt_reTwo K) h4).and
-          ((ev_lt hf h5).and
-            ((ev_gt hf h6).and
-              ((ev_gt hn h7).and
+  exact (EuclidShape.ev_lt (continuousAt_wall K 0) h1).and
+    ((EuclidShape.ev_lt (continuousAt_wall K 1) h2).and
+      ((EuclidShape.ev_lt (continuousAt_reOne K) h3).and
+        ((EuclidShape.ev_lt (continuousAt_reTwo K) h4).and
+          ((EuclidShape.ev_lt hf h5).and
+            ((EuclidShape.ev_gt hf h6).and
+              ((EuclidShape.ev_gt hn h7).and
                 ((ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr1
                     (continuousAt_const.mul hr1) h8).and
                   (ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr2 hr2 h9))))))))
@@ -217,7 +210,7 @@ theorem isOpen_patchTwo : IsOpen (patchTwo K) := by
   have hd : ContinuousAt (fun y => |defect K y - 2 * arg (1 + K.σ.vertexTwo * K.σ.vertexOne)|)
       z :=
     continuous_abs.continuousAt.comp ((continuousAt_defect K hc hg hg').sub continuousAt_const)
-  filter_upwards [(K.D.isOpen_V 2).mem_nhds hV, e1, e2, ev_gt hd hw] with y a b c d
+  filter_upwards [(K.D.isOpen_V 2).mem_nhds hV, e1, e2, EuclidShape.ev_gt hd hw] with y a b c d
   exact ⟨a, b, c, d⟩
 
 end Continuity

@@ -76,7 +76,7 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
       (Q.S.base.metric 0).inner (F.map i z)
         (mfderiv I3 I3 (F.map i) z v) (mfderiv I3 I3 (F.map i) z v) at hh
     exact metric_lower_of_quarter_comparison _ _
-      (inner_self_nonneg (I := I3) (L.S.base.metric 0) z v) hh
+      (HasCurvDerivBound.inner_self_nonneg (I := I3) (L.S.base.metric 0) z v) hh
   have hcapture := closedBall_subset_image_of_metric_lower
     (L.S.base.metric 0) (Q.S.base.metric 0) (F.partialDiffeomorph i)
     L.basepoint (R := 9) (L := 2) (r := 2) (by norm_num) (by norm_num)
@@ -88,7 +88,7 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
   have hrm : normSq0S (L.S.base.metric 0) z 4 (metricRm04At (L.S.base.metric 0) z) ≤ C2 ^ 2 := by
     have hh := K.rm_bound z (hBK hz)
     rw [hscalar, mul_one] at hh
-    exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
+    exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
   have hnorm := MetricComparisonOn.rmNormSq_le_on_closedBall
     (N := L.M) (M := Q.M) (L.S.base.metric 0) hc L.basepoint
     (by norm_num : (0 : ℝ) < 9) (h := L.S.base.metric)

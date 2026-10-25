@@ -479,7 +479,7 @@ private theorem neg_one_smul_add_self_eq_neg_two_smul
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
-private theorem intrJetResidual_two_zero_internal
+theorem intrJetResidual_two_zero_internal
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)

@@ -33,12 +33,6 @@ theorem expFactorDeriv_le {a t : ℝ} (ht : 0 < t) :
     have hpos : 0 < 1 / (Real.exp 1 * t) := by positivity
     linarith
 
-theorem abs_expFactorDeriv_le_of_ge {a τ s : ℝ} (ha : 0 ≤ a) (hτ : 0 < τ)
-    (hs : τ ≤ s) :
-    |a * Real.exp (-a * s)| ≤ 1 / (Real.exp 1 * τ) :=
-  (DifferentialGeometry.Analysis.Calculus.abs_exp_neg_mul_le_and_lipschitzOn
-    ha hτ).1 s hs
-
 theorem expFactor_hasDerivAt (a t : ℝ) :
     HasDerivAt (fun s : ℝ => Real.exp (-a * s)) (-a * Real.exp (-a * t)) t := by
   have h1 : HasDerivAt (fun s : ℝ => -a * s) (-a) t := by

@@ -81,7 +81,7 @@ private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
   rw [h_inner_eq, ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
   norm_num
 
-private lemma ofReal_sq_eq_enorm_sq (r : ℝ) :
+lemma ofReal_sq_eq_enorm_sq (r : ℝ) :
     ENNReal.ofReal (r ^ 2) = (‖r‖ₑ : ℝ≥0∞) ^ 2 := by
   rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
 

@@ -181,7 +181,7 @@ private lemma ccModel_add (g : SmoothRiemannianMetric I M)
   rw [ccMultilinear_add, Tensor0SSpace.toModel_add]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma ccBilinSymm_add (g : SmoothRiemannianMetric I M)
+lemma ccBilinSymm_add (g : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2) (x : M)
     (v w : TangentSpace I x) :
     ccTensorBilinSymm (I := I) g (T + U) x v w =

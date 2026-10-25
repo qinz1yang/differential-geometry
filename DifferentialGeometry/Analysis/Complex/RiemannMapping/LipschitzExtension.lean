@@ -72,7 +72,7 @@ theorem exists_deriv_bound_of_buffered_disk
       intro y hy
       have h := hgrowth p hp y ⟨hballU hy, mem_ball.mpr ((hynear y hy).trans_le (by linarith))⟩
       exact h.trans ((mul_le_mul_of_nonneg_left (hynear y hy).le hC).trans_eq (by ring))
-    have hgrad := norm_gradient_le_of_harmonicOnNhd_ball (half_pos hd) hu huBound
+    have hgrad := norm_gradient_le_of_harmonicOnNhd_ball_complex (half_pos hd) hu huBound
     have hgrad' : ‖gradient (fun y => Real.log ‖f y‖) z‖ ≤ 32 * C := by
       convert hgrad using 1
       field_simp

@@ -25,13 +25,6 @@ theorem finiteConnectedSum_append_orientedDiffeomorph
       (connectedSum (finiteConnectedSum L) (finiteConnectedSum K)).toClosedOrientedManifold) :=
   finiteConnectedSum_append_of_connectedSumLaws connectedSumLaws_holds L K
 
-theorem finiteConnectedSum_perm_orientedDiffeomorph
-    {L K : List (ConnectedClosedOrientedManifold.{u} 3)} (hp : L.Perm K) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum L).toClosedOrientedManifold
-      (finiteConnectedSum K).toClosedOrientedManifold) :=
-  finiteConnectedSum_perm_of_connectedSumLaws connectedSumLaws_holds hp
-
 theorem finiteConnectedSum_unique
     (f : List (ConnectedClosedOrientedManifold.{u} 3) → ConnectedClosedOrientedManifold.{u} 3)
     (h0 : f [] = standardThreeSphereLift.{u})

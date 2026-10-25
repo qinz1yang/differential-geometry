@@ -128,13 +128,6 @@ lemma pullbackToM_support_subset_source (α : M)
   exact pullbackToM_apply_of_notMem (M := M) (I := I) α w h
 
 omit [IsManifold I ∞ M] in
-lemma pullbackToM_zero_of_notMem_source (α : M)
-    (w : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ)
-    {x : M} (hx : x ∉ (chartAt H α).source) :
-    pullbackToM (M := M) I α w x = 0 :=
-  pullbackToM_apply_of_notMem (M := M) (I := I) α w hx
-
-omit [IsManifold I ∞ M] in
 lemma pullbackToM_add (α : M)
     (w₁ w₂ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ) :
     pullbackToM (M := M) I α (fun y => w₁ y + w₂ y) =

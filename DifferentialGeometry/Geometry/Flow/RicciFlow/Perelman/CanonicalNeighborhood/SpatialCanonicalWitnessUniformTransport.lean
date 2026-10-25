@@ -43,8 +43,8 @@ theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
     intro a b c
     have hh := riemannOp_normSq_le_of_rmNormSq_le g y hB a b c
     refine (Real.sqrt_le_sqrt hh).trans (le_of_eq ?_)
-    rw [Real.sqrt_mul' _ (inner_self_nonneg g y c), Real.sqrt_mul' _ (inner_self_nonneg g y b),
-      Real.sqrt_mul' _ (inner_self_nonneg g y a), Real.sqrt_sq hK0]
+    rw [Real.sqrt_mul' _ (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg g y c), Real.sqrt_mul' _ (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg g y b),
+      Real.sqrt_mul' _ (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg g y a), Real.sqrt_sq hK0]
   have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
     rw [show Module.finrank ℝ ThreeSpace = 3 from finrank_euclideanSpace_fin]
     norm_num
@@ -278,7 +278,7 @@ private theorem ball_subset_image_of_comparison
     rw [heq] at hcm
     rw [Real.sq_sqrt hLsq.le, ← div_eq_inv_mul, le_div_iff₀ hpos]
     linarith
-  have hcap := ball_subset_image_of_metric_lower_crossModel g g' F x hR0pos hL hcpt0
+  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower g g' F x hR0pos hL hcpt0
     (hsub0.trans hUF) hlower
   have hrL : r ≤ (1 + m / 2) * r / Real.sqrt ((1 - δ)⁻¹) := by
     rw [le_div_iff₀ hL]
@@ -289,7 +289,7 @@ private theorem ball_subset_image_of_comparison
     calc r * Real.sqrt ((1 - δ)⁻¹) ≤ r * (1 + m / 2) := mul_le_mul_of_nonneg_left hLle hr.le
       _ = (1 + m / 2) * r := by ring
   intro y' hy'
-  obtain ⟨y, hy, rfl⟩ := hcap (riemannianBallOf_mono g' (F x) hrL hy')
+  obtain ⟨y, hy, rfl⟩ := hcap (DifferentialGeometry.riemannianBallOf_mono g' (F x) hrL hy')
   refine ⟨y, hin ?_, rfl⟩
   change riemannianEDistOf g x y < ENNReal.ofReal ((1 + m) * r)
   refine lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr ?_)

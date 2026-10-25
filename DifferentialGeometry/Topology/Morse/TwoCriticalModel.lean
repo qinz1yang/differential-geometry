@@ -265,18 +265,6 @@ private theorem exists_birth_profile {α' β' S : ℝ} (hαβ : α' < β') (hS :
     rw [hback, hback]
     nlinarith only [hval, hlam0]
 
-theorem hessian_diagModel {F : (Fin n → ℝ) → ℝ} {g : ℝ → ℝ} (i₀ : Fin n) (w : Fin n → ℝ)
-    (t : ℝ) (hg : ContDiff ℝ ∞ g) (hgt : deriv g t = 0) (hg2 : deriv (deriv g) t ≠ 0)
-    (hw : ∀ j, j ≠ i₀ → w j ≠ 0)
-    (hF : F =ᶠ[𝓝 (t • Pi.single i₀ (1 : ℝ))]
-      fun y => g (y i₀) + ∑ j, (if j = i₀ then 0 else w j * y j ^ 2)) :
-    fderiv ℝ F (t • Pi.single i₀ (1 : ℝ)) = 0 ∧
-      (QuadraticMap.associated (R := ℝ)
-        (DifferentialGeometry.Topology.Morse.chartHessianAt F (t • Pi.single i₀ (1 : ℝ)))).SeparatingLeft ∧
-      sigNeg (DifferentialGeometry.Topology.Morse.chartHessianAt F (t • Pi.single i₀ (1 : ℝ))) =
-        {j | j ≠ i₀ ∧ w j < 0}.ncard + (if deriv (deriv g) t < 0 then 1 else 0) := by
-  exact DifferentialGeometry.Topology.Morse.hessian_add_sum_sq i₀ w t hg hgt hg2 hw hF
-
 private theorem fderiv_taperedModel_eq_zero_iff (i₀ : Fin n) {κ : ℝ} (hκ : 0 < κ) {w : Fin n → ℝ}
     (hw : ∀ j, j ≠ i₀ → |w j| = κ) {s a b γ : ℝ → ℝ} (hs : ContDiff ℝ ∞ s)
     (ha : ContDiff ℝ ∞ a) (hb : ContDiff ℝ ∞ b) (hγ : ContDiff ℝ ∞ γ) {t₁ t₂ : ℝ}
@@ -467,7 +455,7 @@ private theorem fderiv_taperedModel_eq_zero_iff (i₀ : Fin n) {κ : ℝ} (hκ :
     · exact hback t₁ ((hs' t₁).2 (Or.inl rfl))
     · exact hback t₂ ((hs' t₂).2 (Or.inr rfl))
 
-private theorem exists_two_critical_model_fat {l : ℕ} (hl : l < n) (i₀ : Fin n) {α β : ℝ} (hαβ : α < β) :
+theorem exists_two_critical_model_fat {l : ℕ} (hl : l < n) (i₀ : Fin n) {α β : ℝ} (hαβ : α < β) :
     ∃ (F : (Fin n → ℝ) → ℝ) (K : Set (Fin n → ℝ)) (t₁ t₂ : ℝ),
       ContDiff ℝ ∞ F ∧ IsCompact K ∧ K ⊆ {y | α < y i₀ ∧ y i₀ < β} ∧
       (∀ y, y ∉ K → F y = y i₀) ∧ (∀ y ∈ K, α < F y ∧ F y < β) ∧ t₁ < t₂ ∧
@@ -704,9 +692,9 @@ private theorem exists_two_critical_model_fat {l : ℕ} (hl : l < n) (i₀ : Fin
     have := hwabs j
     rw [h, abs_zero] at this
     norm_num at this
-  obtain ⟨-, hsep₁, hsig₁⟩ := hessian_diagModel (F := F) (g := g) i₀ w t₁ hg
+  obtain ⟨-, hsep₁, hsig₁⟩ := hessian_add_sum_sq (F := F) (g := g) i₀ w t₁ hg
     ((hgcrit t₁).2 (Or.inl rfl)) hg₁.ne hw0 (hloc t₁ ⟨ht₁, by linarith⟩)
-  obtain ⟨-, hsep₂, hsig₂⟩ := hessian_diagModel (F := F) (g := g) i₀ w t₂ hg
+  obtain ⟨-, hsep₂, hsig₂⟩ := hessian_add_sum_sq (F := F) (g := g) i₀ w t₂ hg
     ((hgcrit t₂).2 (Or.inr rfl)) hg₂.ne' hw0 (hloc t₂ ⟨by linarith, ht₂⟩)
   have hs' : ∀ x, deriv s x = -1 ↔ x = t₁ ∨ x = t₂ := by
     intro x

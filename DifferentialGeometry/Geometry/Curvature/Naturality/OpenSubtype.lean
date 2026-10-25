@@ -23,20 +23,6 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 private lemma infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by
   decide
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem SmoothRiemannianMetric.eq_of_inner_eq_gen
-    (g : SmoothRiemannianMetric I M) {x : M} {v w : TangentSpace I x}
-    (h : ∀ ζ : TangentSpace I x, g.inner x v ζ = g.inner x w ζ) : v = w := by
-  have hpair : ∀ ζ : TangentSpace I x, g.inner x (v - w) ζ = 0 := by
-    intro ζ
-    have hsub : g.inner x (v - w) ζ = g.inner x v ζ - g.inner x w ζ := by
-      simp [map_sub, sub_apply]
-    rw [hsub, h ζ, sub_self]
-  have hself : g.inner x (v - w) (v - w) = 0 := hpair (v - w)
-  by_contra hne
-  have hne' : v - w ≠ 0 := sub_ne_zero.mpr hne
-  exact (lt_irrefl (0 : Real)) (hself ▸ g.pos x _ hne')
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] in
 theorem mvfderiv_restrictOpen
@@ -235,7 +221,7 @@ theorem metricCov_restrictOpen_apply_section
         (restrictOpenTangentField (I := I) U (fun y : M => Y y)) x)
         (restrictOpenTangentField (I := I) U (fun y : M => X y) x) =
       (metricCov (I := I) (M := M) g (fun y : M => Y y) (x : M)) (X (x : M)) := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq_gen (g.restrictOpen (I := I) U)
+  apply SmoothRiemannianMetric.eq_of_inner_eq (g.restrictOpen (I := I) U)
   intro ζ
   let ζM : TangentSpace I (x : M) := ζ
   obtain ⟨Z, hZx⟩ :=

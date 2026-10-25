@@ -299,12 +299,6 @@ theorem injective_of_norm_sub_le {L T : E →L[ℝ] F} {c : ℝ} (hc : 0 < c)
   have : ‖v - w‖ = 0 := by nlinarith [norm_nonneg (v - w)]
   exact sub_eq_zero.mp (norm_eq_zero.mp this)
 
-theorem injOn_of_hasFDerivWithinAt_close {s : Set E} (hs : Convex ℝ s) {f : E → F}
-    {f' : E → E →L[ℝ] F} (hf : ∀ z ∈ s, HasFDerivWithinAt f (f' z) s z) {L : E →L[ℝ] F}
-    {c : ℝ} (hc : 0 < c) (hL : ∀ v, c * ‖v‖ ≤ ‖L v‖) (hclose : ∀ z ∈ s, ‖f' z - L‖ ≤ c / 2) :
-    InjOn f s := by
-  exact DifferentialGeometry.Analysis.injOn_of_norm_fderivWithin_sub_le hs hf hc hL hclose
-
 theorem comp_collarBlend_close {S : Set E} {z₀ : E} {G : E → F} (hGc : ContinuousWithinAt G S z₀)
     {L : E →L[ℝ] F} {X : ℕ → E → F} {X' : ℕ → E → E →L[ℝ] F} {δ : ℕ → ℝ}
     (hδ : ∀ᶠ j in atTop, δ j ≤ 1)

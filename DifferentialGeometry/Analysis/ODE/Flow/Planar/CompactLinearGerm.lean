@@ -351,12 +351,6 @@ theorem realizesGerm_matEnd_prod (l : List (Matrix (Fin n) (Fin n) ℝ))
       simp only [Function.comp_apply]
       rw [List.prod_cons, matEnd_mul, mul_apply_eq_comp]
 
-theorem coordProjM_mul_self' (i : Fin n) : coordProjM i * coordProjM i = coordProjM i := by
-  rw [coordProjM, Matrix.diagonal_mul_diagonal]
-  congr 1
-  funext k
-  by_cases hk : k = i <;> simp [hk]
-
 theorem coordProjM_mul_diagonal (i : Fin n) (d : Fin n → ℝ) :
     coordProjM i * Matrix.diagonal d = Matrix.diagonal (Pi.single i (d i)) := by
   rw [coordProjM, Matrix.diagonal_mul_diagonal]

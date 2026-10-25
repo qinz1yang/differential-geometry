@@ -325,7 +325,7 @@ section TraceIdentity
 variable (g : SmoothRiemannianMetric I M) (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma finBasis_repr_eq_invGram_inner_sum
+lemma finBasis_repr_eq_invGram_inner_sum
     (X : TangentSpace I x) (k : Fin (Module.finrank ℝ E)) :
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X k =
       ∑ l : Fin (Module.finrank ℝ E),
@@ -612,8 +612,8 @@ theorem smoothOrthoFrame_cov_skew
           ((LeviCivita (I := I) g).toFun
             (smoothOrthoFrame (I := I) g x j) x v) := by
   classical
-  have hBi := smoothOrthoFrame_smooth (I := I) g x i
-  have hBj := smoothOrthoFrame_smooth (I := I) g x j
+  have hBi := DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x i
+  have hBj := DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x j
   have h_constant_on_neighborhood : ∀ᶠ b in 𝓝 x,
       g.inner b (smoothOrthoFrame (I := I) g x i b)
         (smoothOrthoFrame (I := I) g x j b) =

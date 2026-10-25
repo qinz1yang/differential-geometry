@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeChain
+import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
 set_option autoImplicit false
 
@@ -45,7 +46,7 @@ theorem ballVolume_chain_rev (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ
         _ = ENNReal.ofReal ((N + 4) * h) := by
             rw [← ENNReal.ofReal_add (by positivity) (by linarith)]; ring_nf
     refine ballVolume_step g hq hh huy ?_ ?_
-    · refine hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf g y _) ?_
+    · refine hcpt.of_isClosed_subset (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf g y _) ?_
       intro z hz
       exact (hin z hz).le
     · intro z hz v

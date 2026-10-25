@@ -34,22 +34,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem vec3_update_zero {y : M} (p q r z : TangentSpace I y) :
-    Function.update (vec3 (I := I) p q r) 0 z = vec3 (I := I) z q r := by
-  funext a
-  fin_cases a <;> simp [vec3, Function.update]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
 private theorem vec3_update_one {y : M} (p q r z : TangentSpace I y) :
     Function.update (vec3 (I := I) p q r) 1 z = vec3 (I := I) p z r := by
-  funext a
-  fin_cases a <;> simp [vec3, Function.update]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem vec3_update_two {y : M} (p q r z : TangentSpace I y) :
-    Function.update (vec3 (I := I) p q r) 2 z = vec3 (I := I) p q z := by
   funext a
   fin_cases a <;> simp [vec3, Function.update]
 

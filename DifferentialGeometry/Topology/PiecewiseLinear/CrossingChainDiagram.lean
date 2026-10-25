@@ -6,7 +6,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem inter_eq_of_subset_of_inter_eq {E : Type*} {C N A B : Set E}
+theorem inter_eq_of_subset_of_inter_eq {E : Type*} {C N A B : Set E}
     (hCN : C ⊆ N) (hN : N ∩ A = N ∩ B) : C ∩ A = C ∩ B := by
   have h := congrArg (fun S => C ∩ S) hN
   rwa [← inter_assoc, inter_eq_left.mpr hCN, ← inter_assoc, inter_eq_left.mpr hCN] at h

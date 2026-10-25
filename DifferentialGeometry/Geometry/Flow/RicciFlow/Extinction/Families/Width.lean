@@ -213,7 +213,7 @@ theorem incoming_component_integrated_width (G : P.IncomingSlab a b)
     rcases eq_or_lt_of_le ht.1 with rfl | hst
     · simp only [componentFactor, intervalIntegral.integral_same, Real.exp_zero,
         one_mul, mul_zero, sub_zero, le_refl]
-    · apply integrated_comparison_le_endpoints hst
+    · apply Analysis.exp_integral_mul_le_of_forall_subinterval hst
         (hrho_cont.mono (fun r hr => ⟨hs.1.trans hr.1, hr.2.trans_lt ht.2⟩))
         (hwidth_cont.mono (fun r hr => ⟨hs.1.trans hr.1, hr.2.trans_lt ht.2⟩))
       intro u hu v hv
@@ -222,25 +222,15 @@ theorem incoming_component_integrated_width (G : P.IncomingSlab a b)
   refine ⟨hnonneg, ?_, hbound⟩
   exact (le_inv_mul_iff₀ (Real.exp_pos _)).mpr hbound
 
-private theorem component_primitive_deriv {f : ℝ → ℝ} {l r s t : ℝ}
-    (hf : ContinuousOn f (Icc l r)) (hs : s ∈ Icc l r) (ht : t ∈ Icc l r) :
-    HasDerivWithinAt (fun v => ∫ w in s..v, f w) (f t) (Icc l r) t := by
-  let : Fact (t ∈ Icc l r) := ⟨ht⟩
-  have hi : IntervalIntegrable f volume s t :=
-    (hf.mono (uIcc_subset_Icc hs ht)).intervalIntegrable
-  have hm : StronglyMeasurableAtFilter f (𝓝[Icc l r] t) volume :=
-    ⟨Icc l r, self_mem_nhdsWithin, hf.aestronglyMeasurable measurableSet_Icc⟩
-  exact intervalIntegral.integral_hasDerivWithinAt_right hi hm (hf t ht)
-
-private theorem componentFactor_continuousOn
+theorem componentFactor_continuousOn
     (F : SolutionFamily (I := ThreeModel) (M := P.Carrier))
     (c : ConnectedComponents P.Carrier) {l r s : ℝ}
     (hf : ContinuousOn (componentHalfScalar P F c) (Icc l r)) (hs : s ∈ Icc l r) :
     ContinuousOn (componentFactor P F c s) (Icc l r) := by
   intro t ht
-  exact ((component_primitive_deriv hf hs ht).exp).continuousWithinAt
+  exact ((Analysis.primitive_deriv hf hs ht).exp).continuousWithinAt
 
-private theorem componentAffine_hasDerivWithinAt
+theorem componentAffine_hasDerivWithinAt
     (F : SolutionFamily (I := ThreeModel) (M := P.Carrier))
     (c : ConnectedComponents P.Carrier) {l r s t : ℝ}
     (hf : ContinuousOn (componentHalfScalar P F c) (Icc l r))
@@ -254,11 +244,11 @@ private theorem componentAffine_hasDerivWithinAt
     change HasDerivWithinAt (fun v => Real.exp (∫ r in s..v, componentHalfScalar P F c r))
       (componentHalfScalar P F c t * Real.exp (∫ r in s..t, componentHalfScalar P F c r))
       (Icc l r) t
-    simpa only [mul_comm] using (component_primitive_deriv hf hs ht).exp
+    simpa only [mul_comm] using (Analysis.primitive_deriv hf hs ht).exp
   have hne : componentFactor P F c s t ≠ 0 := (Real.exp_pos _).ne'
   have hd := (hfac.inv hne).mul
     ((hasDerivWithinAt_const t (Icc l r) z).sub
-      ((component_primitive_deriv hcont hs ht).const_mul (2 * Real.pi)))
+      ((Analysis.primitive_deriv hcont hs ht).const_mul (2 * Real.pi)))
   convert! hd using 1
   simp only [componentAffine, Pi.inv_apply, Pi.sub_apply]
   field_simp [hne]
@@ -398,7 +388,7 @@ theorem closed_component_smooth_width (G : P.ClosedSlab a b)
           Width.componentWidth P (G.flow.base.metric v) c hSC ≤
         Width.componentWidth P (G.flow.base.metric t) c hSC -
           2 * Real.pi * ∫ r in t..v, componentFactor P G.flow.base c t r := by
-      apply integrated_comparison_le_endpoints hv.1 (hrho.mono hsub) (hw.mono hsub)
+      apply Analysis.exp_integral_mul_le_of_forall_subinterval hv.1 (hrho.mono hsub) (hw.mono hsub)
       intro s hs r hr
       exact (hintegrated s ⟨ht.1.trans hs.1.le, hs.2.trans_le hv.2⟩
         r ⟨hr.1.le, hr.2.trans_le hv.2⟩).2.2

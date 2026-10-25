@@ -13,57 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem isInvertible_of_injective_realLine (f : ℝ →L[ℝ] ℝ)
-    (hf : Function.Injective f) : f.IsInvertible := by
-  have hf1 : f 1 ≠ 0 := by
-    intro h
-    refine one_ne_zero (hf ?_)
-    rw [h, map_zero]
-  refine ContinuousLinearMap.IsInvertible.of_inverse
-    (g := (f 1)⁻¹ • ContinuousLinearMap.id ℝ ℝ) ?_ ?_
-  · refine ContinuousLinearMap.ext fun x => ?_
-    have hx : ∀ y : ℝ, f y = y * f 1 := fun y => by
-      simpa [smul_eq_mul] using f.map_smul y (1 : ℝ)
-    have hgy : ∀ y : ℝ, ((f 1)⁻¹ • ContinuousLinearMap.id ℝ ℝ) y = (f 1)⁻¹ * y :=
-      fun y => rfl
-    rw [ContinuousLinearMap.comp_apply, hgy, hx ((f 1)⁻¹ * x),
-      ContinuousLinearMap.id_apply]
-    field_simp
-  · refine ContinuousLinearMap.ext fun x => ?_
-    have hx : ∀ y : ℝ, f y = y * f 1 := fun y => by
-      simpa [smul_eq_mul] using f.map_smul y (1 : ℝ)
-    have hgy : ∀ y : ℝ, ((f 1)⁻¹ • ContinuousLinearMap.id ℝ ℝ) y = (f 1)⁻¹ * y :=
-      fun y => rfl
-    rw [ContinuousLinearMap.comp_apply, hx x, hgy, ContinuousLinearMap.id_apply]
-    field_simp
-
-private theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
-      (fun s : ℝ => (s : AddCircle (1 : ℝ))) t := by
-  have hinv : ∀ y ∈ (univ : Set ℝ),
-      (fderiv ℝ
-        (writtenInExtChartAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) y
-          (fun s : ℝ => (s : AddCircle (1 : ℝ))))
-        (extChartAt 𝓘(ℝ, ℝ) y y)).IsInvertible := by
-    intro y _
-    have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
-        (fun s : ℝ => (s : AddCircle (1 : ℝ))) y :=
-      AddCircle.contMDiff_coe.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0)
-    have hderiv : fderiv ℝ
-          (writtenInExtChartAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) y
-            (fun s : ℝ => (s : AddCircle (1 : ℝ))))
-          (extChartAt 𝓘(ℝ, ℝ) y y) =
-        mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) y := by
-      rw [hmd.mfderiv_abuse, ModelWithCorners.Boundaryless.range_eq_univ, fderivWithin_univ]
-    rw [hderiv]
-    exact isInvertible_of_injective_realLine _
-      (AddCircle.bijective_mfderiv_coe y).1
-  obtain ⟨Φ, htΦ, -, hEq⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
-      (I := 𝓘(ℝ, ℝ)) (J := 𝓘(ℝ, ℝ)) (M := ℝ) (N := AddCircle (1 : ℝ))
-      (x := t) isOpen_univ (mem_univ t) AddCircle.contMDiff_coe.contMDiffOn hinv
-  exact ⟨Φ, htΦ, hEq⟩
-
 private theorem exists_contDiffWithinAt_addCircle_lift {U : Set (ℝ × ℝ)} {q : ℝ × ℝ}
     {f : ℝ × ℝ → AddCircle (1 : ℝ)}
     (hf : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ f U q) :
@@ -91,62 +40,6 @@ private theorem exists_contDiffWithinAt_addCircle_lift {U : Set (ℝ × ℝ)} {q
         Φ ((Φ.symm : AddCircle (1 : ℝ) → ℝ) (f p)) :=
       hΦ (Φ.toPartialEquiv.map_target hfp)
     exact h2.trans h1
-
-omit [CompleteSpace E] in
-private theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
-    letI := A.charts
-    letI := A.smoothManifold
-    ContMDiff (I.prod 𝓘(ℝ, ℝ)) I ∞
-      (Prod.fst : M × Surgery.Topology.Circle → M) := by
-  let := A.charts
-  let := A.smoothManifold
-  intro z
-  obtain ⟨w, hw⟩ := surjective_productCoverProjection (M := M) z
-  obtain ⟨Φ, hwΦ, hEqΦ⟩ := isLocalDiffeomorph_productCoverProjection (I := I) (M := M) A w
-  have hzΦ : z ∈ Φ.target := by
-    rw [← hw, hEqΦ hwΦ]
-    exact Φ.toPartialEquiv.map_source hwΦ
-  have hsmooth : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞
-      (Prod.fst : M × Surgery.Topology.Circle → M) Φ.target := by
-    refine ((contMDiff_fst (I := I) (J := 𝓘(ℝ, ℝ)) (M := M) (N := ℝ)).comp_contMDiffOn
-      Φ.symm.contMDiffOn_toFun).congr (fun z' hz' => ?_)
-    have h1 : Φ (Φ.symm z') = z' := Φ.toPartialEquiv.right_inv hz'
-    have h2 : productCoverProjection (Φ.symm z') = Φ (Φ.symm z') :=
-      hEqΦ (Φ.toPartialEquiv.map_target hz')
-    change Prod.fst z' = Prod.fst ((Φ.symm : M × Surgery.Topology.Circle → M × ℝ) z')
-    calc Prod.fst z' = Prod.fst (Φ (Φ.symm z')) := by rw [h1]
-      _ = Prod.fst (productCoverProjection (Φ.symm z')) := by rw [h2]
-      _ = Prod.fst (Φ.symm z') := rfl
-  exact hsmooth.contMDiffAt (Φ.open_target.mem_nhds hzΦ)
-
-omit [CompleteSpace E] in
-private theorem contMDiff_snd_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
-    letI := A.charts
-    letI := A.smoothManifold
-    ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-      (Prod.snd : M × Surgery.Topology.Circle → Surgery.Topology.Circle) := by
-  let := A.charts
-  let := A.smoothManifold
-  intro z
-  obtain ⟨w, hw⟩ := surjective_productCoverProjection (M := M) z
-  obtain ⟨Φ, hwΦ, hEqΦ⟩ := isLocalDiffeomorph_productCoverProjection (I := I) (M := M) A w
-  have hzΦ : z ∈ Φ.target := by
-    rw [← hw, hEqΦ hwΦ]
-    exact Φ.toPartialEquiv.map_source hwΦ
-  have hsmooth : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-      (Prod.snd : M × Surgery.Topology.Circle → Surgery.Topology.Circle) Φ.target := by
-    refine (AddCircle.contMDiff_coe.comp_contMDiffOn
-      ((contMDiff_snd (I := I) (J := 𝓘(ℝ, ℝ)) (M := M) (N := ℝ)).comp_contMDiffOn
-        Φ.symm.contMDiffOn_toFun)).congr (fun z' hz' => ?_)
-    have h1 : Φ (Φ.symm z') = z' := Φ.toPartialEquiv.right_inv hz'
-    have h3 : productCoverProjection (Φ.symm z') = Φ (Φ.symm z') :=
-      hEqΦ (Φ.toPartialEquiv.map_target hz')
-    calc (Prod.snd : M × Surgery.Topology.Circle → Surgery.Topology.Circle) z'
-        = Prod.snd (Φ (Φ.symm z')) := by rw [h1]
-      _ = Prod.snd (productCoverProjection (Φ.symm z')) := by rw [h3]
-      _ = (((Φ.symm : M × Surgery.Topology.Circle → M × ℝ) z').2 :
-          Surgery.Topology.Circle) := rfl
-  exact hsmooth.contMDiffAt (Φ.open_target.mem_nhds hzΦ)
 
 variable (A : QuotientProductAtlas I M)
 

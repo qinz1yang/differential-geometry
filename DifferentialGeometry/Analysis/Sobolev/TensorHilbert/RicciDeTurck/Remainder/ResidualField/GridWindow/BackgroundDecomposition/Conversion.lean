@@ -90,7 +90,7 @@ def ricciContractionWeightB (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 
 
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private lemma ricciContractionWeight_unitModel_gen (σ : Equiv.Perm (Fin 6))
+lemma ricciContractionWeight_unitModel_gen (σ : Equiv.Perm (Fin 6))
     (S : SmoothCcTensor g₀ 0 2) (x : M) (m : Fin 4 → E) :
     unitModel (I := I) (M := M) g₀ 4
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
@@ -588,11 +588,11 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciContractionWeight_bounde
               refine mul_le_mul_of_nonneg_left hW_one ?_
               positivity
     | (k + 1), hw₄ =>
-        refine le_trans (CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P
+        refine le_trans (Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P
           (k + 1) x) ?_
         calc b (k + 1)
             ≤ Combinatorics.antidiagonalTupleGrid b (k + 1) :=
-              single_b_le_grid b hb_nn (k + 1) (by omega)
+              Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb_nn (k + 1) (by omega)
           _ ≤ Combinatorics.boundedFactorGridWindow b K (w + 1) :=
               Combinatorics.antidiagonalTupleGrid_le_boundedFactorGridWindow b hb_nn
                 (by omega) (by omega)
@@ -789,7 +789,7 @@ lemma bgRCommCoeffField_eq_decomposition (g : SmoothRiemannianMetric I M) :
         (riemannOp (LeviCivita (I := I) g₀) x
           (smoothOrthoFrame (I := I) g x c x) v0 v1))
   rw [hu_exp]
-  rw [toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel D)
+  rw [toModel_cons_sum_smul_deTurckLieConnectionDifferenceDerivative (E := E) (Tensor0SSpace.toModel D)
     (Module.finrank ℝ E)
     (fun e => g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
         (smoothOrthoFrame (I := I) g x c x) v0 v1)
@@ -1446,7 +1446,7 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
         (DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise (I := I) (M := M) g₀ P w₃ x)
         hfr_nn) hfr_nn) hfr_nn) ?_
     have hb1 : b (w₃ + 1) ≤ Combinatorics.boundedFactorGridWindow b K (w₃ + 2) := by
-      refine le_trans (single_b_le_grid b hb_nn (w₃ + 1) (by omega)) ?_
+      refine le_trans (Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb_nn (w₃ + 1) (by omega)) ?_
       exact Combinatorics.antidiagonalTupleGrid_le_boundedFactorGridWindow b hb_nn
         (by omega) (by omega)
     calc fr * (fr * (fr * (10 * b (w₃ + 1))))
@@ -1460,7 +1460,7 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
             (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x) ≤
         CA w₄ * Combinatorics.boundedFactorGridWindow b K (w₄ + 2) := by
     intro w₄ hw₄
-    rw [riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceLowered_eq_connectionDifferenceSection (I := I) (M := M) g₀ g₁ w₄ x]
+    rw [metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ w₄ x]
     refine le_trans (hCA g₁ P htie hδ_le hδ0 hbound w₄ x) ?_
     refine mul_le_mul_of_nonneg_left ?_ (hCA_nn w₄)
     have heq : (∑ k ∈ Finset.range (w₄ + 2), Combinatorics.antidiagonalTupleGrid b k) =

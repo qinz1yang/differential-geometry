@@ -195,7 +195,7 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
   · obtain ⟨φ⟩ := hP
     exact exists_disk_of_homeomorph_recognition φ
       (fun D' hD' hint' c' hc' hinj' hfr'' =>
-        exists_disk_of_jordan_frontier_plane hD' hint' hc' hinj' hfr'') hD hint hc₁c hc₁i hfr
+        exists_disk_of_jordan_frontier_plane_core hD' hint' hc' hinj' hfr'') hD hint hc₁c hc₁i hfr
   · obtain ⟨φ⟩ := hC
     exact exists_disk_of_homeomorph_recognition
       (φ.trans ((AddCircle.homeomorphCircle one_ne_zero).prodCongr (Homeomorph.refl ℝ)))

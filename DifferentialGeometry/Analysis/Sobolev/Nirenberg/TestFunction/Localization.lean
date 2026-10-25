@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
 import DifferentialGeometry.External.DeGiorgi.Localization
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Localization
 
 noncomputable section
 
@@ -15,12 +16,6 @@ namespace DeGiorgi
 variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-private theorem memLp_mul_compact
-    {f g : E → ℝ} (hf : Continuous f) (hf_cpt : HasCompactSupport f)
-    (hg : MemLp g 2 (volume : Measure E)) :
-    MemLp (fun x => f x * g x) 2 (volume : Measure E) := by
-  exact (hf.memLp_top_of_hasCompactSupport hf_cpt volume).fun_mul hg
 
 private noncomputable def nirenbergTestWitnessUniv
     {u : E → ℝ} (hu : MemW1pWitness 2 u Set.univ)
@@ -48,7 +43,7 @@ private noncomputable def nirenbergTestWitnessUniv
     simpa only [pow_two, Pi.mul_def] using heta_cpt.mul_right (f' := eta)
   have hF_l2 : MemLp (fun x => (eta x) ^ 2 * diffQuot k h u x) 2
       (volume : Measure E) :=
-    memLp_mul_compact heta_sq_cont heta_sq_cpt hdq_u
+    NirenbergEuclidean.memLp_mul_cpt heta_sq_cont heta_sq_cpt hdq_u
   have htest_l2 : MemLp (NirenbergTestFunction.nirenbergTestFunction k h eta u) 2
       (volume : Measure E) := by
     change MemLp (diffQuot k (-h) (fun x => (eta x) ^ 2 * diffQuot k h u x)) 2
@@ -63,7 +58,7 @@ private noncomputable def nirenbergTestWitnessUniv
     have hterm1 : MemLp
         (fun x => (eta x) ^ 2 * diffQuot k h (fun y => hu.weakGrad y j) x) 2
         (volume : Measure E) :=
-      memLp_mul_compact heta_sq_cont heta_sq_cpt hdq_g
+      NirenbergEuclidean.memLp_mul_cpt heta_sq_cont heta_sq_cpt hdq_g
     let coeff : E → ℝ := fun x =>
       2 * eta x * (fderiv ℝ eta x) (EuclideanSpace.single j 1)
     have hcoeff_cont : Continuous coeff := by
@@ -77,7 +72,7 @@ private noncomputable def nirenbergTestWitnessUniv
       simp [coeff, hetax]
     have hterm2 : MemLp
         (fun x => coeff x * diffQuot k h u x) 2 (volume : Measure E) :=
-      memLp_mul_compact hcoeff_cont hcoeff_cpt hdq_u
+      NirenbergEuclidean.memLp_mul_cpt hcoeff_cont hcoeff_cpt hdq_u
     have hsum : MemLp
         (fun x =>
           (eta x) ^ 2 * diffQuot k h (fun y => hu.weakGrad y j) x +
@@ -101,27 +96,6 @@ private noncomputable def nirenbergTestWitnessUniv
         (by simpa using hu_l2.locallyIntegrable (by norm_num))
         (by simpa using (hgrad_l2 j).locallyIntegrable (by norm_num))
         (hu.isWeakGrad j))
-
-private theorem fderiv_cutoff_zero
-    {K : Set E} {delta : ℝ} (hdelta : 0 < delta)
-    {chi : E → ℝ}
-    (hchi_one : ∀ x ∈ Metric.cthickening delta K, chi x = 1)
-    {x : E} (hx : x ∈ K) (i : Fin d) :
-    (fderiv ℝ chi x) (EuclideanSpace.single i 1) = 0 := by
-  have hchi_eq : chi =ᶠ[nhds x] fun _ => (1 : ℝ) := by
-    refine Filter.mem_of_superset
-      (Metric.ball_mem_nhds x (by linarith : 0 < delta / 2)) ?_
-    intro y hy
-    rw [Metric.mem_ball] at hy
-    have hy_closed : y ∈ Metric.closedBall x (delta / 2) := by
-      rw [Metric.mem_closedBall]
-      exact le_of_lt hy
-    have hy_thick_half : y ∈ Metric.cthickening (delta / 2) K :=
-      Metric.closedBall_subset_cthickening hx (delta / 2) hy_closed
-    exact hchi_one y
-      (Metric.cthickening_mono (by linarith : delta / 2 ≤ delta) K hy_thick_half)
-  rw [Filter.EventuallyEq.fderiv_eq hchi_eq]
-  simp
 
 noncomputable def MemW1pWitness.nirenbergTestFunction
     {Omega : Set E} (hOmega : IsOpen Omega)
@@ -240,8 +214,8 @@ noncomputable def MemW1pWitness.nirenbergTestFunction
     have hxOmega : x ∈ Omega := hroom hx
     have hchi_x : chi x = 1 := hchi_one_K x hx
     have hfd_x : (fderiv ℝ chi x) (EuclideanSpace.single i 1) = 0 := by
-      exact fderiv_cutoff_zero (K := K) (delta := delta) hdelta
-        (chi := chi) hchi_one hx i
+      exact Euclidean.fderiv_cutoff_apply_zero_on_cthickening (K := K) (δ := delta) hdelta
+        (η := chi) hchi_one hx i
     simp [huvExt, huvExtRaw2, huvExtRaw, huv_real, huv,
       MemW1pWitness.ofAeEq,
       zeroExtendMemW1pWitnessP,

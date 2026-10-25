@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-private theorem diffeomorph_sphere_of_simplyConnected
+theorem diffeomorph_sphere_of_simplyConnected
     (A : ConnectedClosedOrientedManifold.{u} 3) [SimplyConnectedSpace A.Carrier] :
     Nonempty (A.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
   obtain ⟨f⟩ := smooth_poincare_conjecture A.Carrier

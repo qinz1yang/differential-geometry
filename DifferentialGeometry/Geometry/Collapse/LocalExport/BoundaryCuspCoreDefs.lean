@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
 
 set_option autoImplicit false
 
@@ -81,11 +82,6 @@ theorem abs_height_sub_forty_lt {u v : W.Carrier → ℝ} {εd : ℝ} {x : W.Car
   rw [lt_div_iff₀ hpos]
   rcases abs_cases (P.height b x - 40) with ⟨h, hs⟩ | ⟨h, hs⟩ <;> rw [h] <;> nlinarith
 
-theorem loc_constant_lt {εd : ℝ} (h : εd < 1 / 1000000) :
-    41 * εd / (9 / 10 - εd) < 1 / 1000 := by
-  rw [div_lt_iff₀ (by linarith)]
-  nlinarith
-
 theorem front_height {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ} {x : W.Carrier}
     (hεd : εd < 1 / 1000000) (hu : |u b x - (P.block b x).1| < εd)
     (hv : |v b x - (P.block b x).2| < εd) (hx : x ∈ P.cuspFront b u v) :
@@ -93,7 +89,7 @@ theorem front_height {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ} 
   have hε0 : 0 ≤ εd := (abs_nonneg _).trans hu.le
   refine ⟨(P.mem_collarBand_of_marker b (by linarith) hv hx.1).2.1, ?_⟩
   exact (P.abs_height_sub_forty_lt b (by linarith) hu hv hx.1 hx.2).trans
-    (loc_constant_lt hεd)
+    (BoundaryCloud.height_frontier_bound hεd)
 
 theorem exists_height_lt_of_mem_cuspNbhd35 {x : W.Carrier}
     (hx : x ∈ P.cuspNbhd35 b) :
@@ -107,8 +103,8 @@ theorem exists_height_lt_of_mem_cuspNbhd35 {x : W.Carrier}
       rfl, hq⟩
   have h1 := (P.cusp.collar b).ofReal_le_riemannianEDistOf_of_not_mem_image_height_lt
     (h := 3501 / 100) (by norm_num [cuspDepth]) (p := (t, halfZero))
-    (by rw [halfZero_val_zero]; norm_num) hnot'
-  rw [halfZero_val_zero, sub_zero] at h1
+    (by rw [Seifert.halfZero_coord]; norm_num) hnot'
+  rw [Seifert.halfZero_coord, sub_zero] at h1
   have hw := P.threshold
   have hw0 : 0 ≤ w₀ := (P.cusp.collar b).delta_nonneg
   have hs : (35 / (3501 / 100) : ℝ) ≤ Real.sqrt (1 - w₀) :=
@@ -123,7 +119,7 @@ theorem mem_cuspNbhd35_of_height_le {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
   refine ⟨(P.cusp.collar b).toFun (p.1, halfZero), ?_, ?_⟩
   · exact (Set.ext_iff.mp (P.cusp.collar b).boundary_image _).mp ⟨p.1, rfl⟩
   · have h := (P.cusp.collar b).riemannianEDistOf_le_flat (mem_cuspDomain_halfZero p.1) hp
-    rw [riemannianEDistOf_self, ENNReal.toReal_zero, halfZero_val_zero] at h
+    rw [riemannianEDistOf_self, ENNReal.toReal_zero, Seifert.halfZero_coord] at h
     have hz0 : 0 ≤ p.2.val 0 := p.2.2
     have hsq : Real.sqrt ((0 - p.2.val 0) ^ 2 + 0 ^ 2) = p.2.val 0 := by
       rw [show (0 - p.2.val 0) ^ 2 + (0 : ℝ) ^ 2 = (p.2.val 0) ^ 2 by ring, Real.sqrt_sq hz0]
@@ -163,7 +159,7 @@ theorem cuspCore_eq_strict {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd :
       by_contra h
       exact hN (P.mem_cuspNbhd35_of_mem_band b hband (not_le.mp h))
     have hlt0 := P.height_lt_of_marked b (by linarith) (hBI x).1 (hBI x).2 h9 hle
-    have hlt : P.height b x < 40 + 1 / 1000 := by linarith [loc_constant_lt hεd]
+    have hlt : P.height b x < 40 + 1 / 1000 := by linarith [BoundaryCloud.height_frontier_bound hεd]
     have h1 := hBFM x ⟨hband, h32, by linarith⟩
     rw [← heq] at h1
     norm_num at h1

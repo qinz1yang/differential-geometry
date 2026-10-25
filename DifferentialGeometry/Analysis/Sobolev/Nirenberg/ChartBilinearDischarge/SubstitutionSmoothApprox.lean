@@ -537,7 +537,7 @@ theorem nirenbergTestFunction_smooth_seq
       (d := Module.finrank ℝ E) hη_support k h
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma eLpNorm_diffQuot_le_local
+lemma eLpNorm_diffQuot_le_local
     (k : Fin (Module.finrank ℝ E)) {h : ℝ} (hh : h ≠ 0) {F : EuclN → ℝ} :
     eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
       (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) ≤

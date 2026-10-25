@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
 import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.SlotInsertion
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
@@ -300,42 +301,6 @@ private lemma slotInsert_sqsum_kroneckerDelta_eq_dim_mul_sqsum (n : ℕ) (f : Fi
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma slotEndo_fiberComponent_endo_eq (g₀ : SmoothRiemannianMetric I M) (x : M)
-    (Λ : TangentSpace I x →L[ℝ] TangentSpace I x)
-    {n : ℕ} (e : Fin n → TangentSpace I x)
-    (horth : ∀ i j : Fin n, g₀.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
-    (K J : Fin 2 → Fin n) :
-    fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-        (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) 2 0 x Λ)) n e K J =
-      g₀.inner x (Λ (e (J 0))) (e (K 0)) * (if K 1 = J 1 then (1 : ℝ) else 0) := by
-  have hcomp : fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-      (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) 2 0 x Λ)) n e K J =
-      Tensor0SSpace.eval
-        ((slotInsertEndoFib (I := I) (M := M) 2 0 x Λ) (coframeS (I := I) (M := M) g₀ x 2 e K))
-        (fun k => e (J k)) := by
-    unfold fiberNormSqComponent coframeS; rfl
-  rw [hcomp]
-  change Tensor0SSpace.eval
-      ((slotInsertEndoFib (I := I) (M := M) 2 0 x Λ)
-        (coframeS (I := I) (M := M) g₀ x 2 e K))
-      (fun k => e (J k)) = _
-  have hslot := slotInsertEndoFib_apply_natural (I := I) (M := M) 2 0 x Λ
-    (coframeS (I := I) (M := M) g₀ x 2 e K)
-    (fun k => e (J k))
-  rw [hslot]
-  rw [show Tensor0SSpace.eval (coframeS (I := I) (M := M) g₀ x 2 e K)
-        (Function.update (fun k => e (J k)) 0 (Λ (e (J 0))))
-      = coframeS (I := I) (M := M) g₀ x 2 e K
-        (Function.update (fun k => e (J k)) 0 (Λ (e (J 0)))) from rfl]
-  rw [coframeS_apply, Fin.prod_univ_two, Function.update_self,
-    Function.update_of_ne (by decide : (1 : Fin 2) ≠ 0)]
-  rw [g₀.symm x (e (K 0)) (Λ (e (J 0))), horth (K 1) (J 1)]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_slotInsert_eq_dim_mul (g₀ : SmoothRiemannianMetric I M) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) :
     ∃ (n : ℕ) (e : Fin n → TangentSpace I x),
@@ -369,7 +334,7 @@ private lemma riemannianFiberNormSq_slotInsert_eq_dim_mul (g₀ : SmoothRiemanni
           (g₀.inner x (Λ (e (J 0))) (e (K 0)) *
             (if K 1 = J 1 then (1 : ℝ) else 0)) ^ 2 := by
     refine Finset.sum_congr rfl (fun K _ => Finset.sum_congr rfl (fun J _ => ?_))
-    rw [slotEndo_fiberComponent_endo_eq (I := I) g₀ x Λ e horth K J]
+    rw [fiberComponent_slotInsertEndoFib_eq_two (I := I) g₀ x Λ e horth K J]
   rw [h22',
     slotInsert_sqsum_kroneckerDelta_eq_dim_mul_sqsum n (fun a b => g₀.inner x (Λ (e a)) (e b))]
 
@@ -403,7 +368,7 @@ theorem riemannianFiberNormSq_gInvDiffSlotEndo_le
     have he1 : g₀.inner x (e i) (e i) = 1 := by rw [horth i i]; simp
     rw [he1, Real.sqrt_one, mul_one] at hsqrt
     have hLnn : 0 ≤ g₀.inner x (Λ (e i)) (Λ (e i)) :=
-      metric_inner_self_nonneg (I := I) (M := M) g₀ x (Λ (e i))
+      DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x (Λ (e i))
     have hsq := Real.sq_sqrt hLnn
     nlinarith [Real.sqrt_nonneg (g₀.inner x (Λ (e i)) (Λ (e i))), hsqrt, hsq, hr_nn]
   have hJsplit : (∑ J : Fin 2 → Fin n, (g₀.inner x (Λ (e (J 0))) (e (J 1))) ^ 2)
@@ -526,10 +491,10 @@ theorem sqrt_inner_metricComparisonEndomorphism_le
   set Dv : TangentSpace I x := metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v with hDv
   set Nv : ℝ := Real.sqrt (g₀.inner x v v) with hNv
   have hNv_nn : 0 ≤ Nv := Real.sqrt_nonneg _
-  have haa_nn : 0 ≤ g₀.inner x Dv Dv := metric_inner_self_nonneg (I := I) (M := M) g₀ x Dv
-  have hbb_nn : 0 ≤ g₀.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g₀ x v
+  have haa_nn : 0 ≤ g₀.inner x Dv Dv := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x Dv
+  have hbb_nn : 0 ≤ g₀.inner x v v := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x v
   have hsum_nn : 0 ≤ g₀.inner x (Dv + v) (Dv + v) :=
-    metric_inner_self_nonneg (I := I) (M := M) g₀ x (Dv + v)
+    DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x (Dv + v)
   have hND_nn : 0 ≤ Real.sqrt (g₀.inner x Dv Dv) := Real.sqrt_nonneg _
   have hND_sq : (Real.sqrt (g₀.inner x Dv Dv)) ^ 2 = g₀.inner x Dv Dv :=
     Real.sq_sqrt haa_nn
@@ -632,7 +597,7 @@ theorem riemannianFiberNormSq_gInvSlotEndo_le
     have he1 : g₀.inner x (e i) (e i) = 1 := by rw [horth i i]; simp
     rw [he1, Real.sqrt_one, mul_one] at hsqrt
     have hLnn : 0 ≤ g₀.inner x (Λ (e i)) (Λ (e i)) :=
-      metric_inner_self_nonneg (I := I) (M := M) g₀ x (Λ (e i))
+      DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x (Λ (e i))
     have hsq := Real.sq_sqrt hLnn
     nlinarith [Real.sqrt_nonneg (g₀.inner x (Λ (e i)) (Λ (e i))), hsqrt, hsq, hr_nn]
   have hJsplit : (∑ J : Fin 2 → Fin n, (g₀.inner x (Λ (e (J 0))) (e (J 1))) ^ 2)

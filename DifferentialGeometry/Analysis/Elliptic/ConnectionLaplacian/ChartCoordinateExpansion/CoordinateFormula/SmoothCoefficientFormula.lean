@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinat
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness.ChartFrameCoordMatrixPullback
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness.ChartInvGramMatrixPullback
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion.SecondCovDerivChartProjEuclidGlobal
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -491,19 +492,6 @@ private lemma linearFormula_sum_two_one_comm
       Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
     _ = _ := Finset.sum_comm
 
-private lemma linearFormula_sum_two_two_comm
-    {A B C D : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype D]
-    (f : A → B → C → D → ℝ) :
-    (∑ a, ∑ b, ∑ c, ∑ d, f a b c d) = ∑ c, ∑ d, ∑ a, ∑ b, f a b c d := by
-  calc
-    _ = ∑ a, ∑ c, ∑ b, ∑ d, f a b c d :=
-      Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
-    _ = ∑ c, ∑ a, ∑ b, ∑ d, f a b c d := Finset.sum_comm
-    _ = ∑ c, ∑ a, ∑ d, ∑ b, f a b c d :=
-      Finset.sum_congr rfl (fun c _ =>
-        Finset.sum_congr rfl (fun a _ => Finset.sum_comm))
-    _ = _ := Finset.sum_congr rfl (fun c _ => Finset.sum_comm)
-
 private lemma linearFormula_sum_three_two_comm
     {A B C D F : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype D] [Fintype F]
     (f : A → B → C → D → F → ℝ) :
@@ -513,7 +501,7 @@ private lemma linearFormula_sum_three_two_comm
     _ = ∑ a, ∑ b, ∑ d, ∑ e, ∑ c, f a b c d e :=
       Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
         (linearFormula_sum_two_one_comm (fun d e c => f a b c d e)).symm))
-    _ = _ := linearFormula_sum_two_two_comm (fun a b d e => ∑ c, f a b c d e)
+    _ = _ := sum_sum_sum_sum_comm (fun a b d e => ∑ c, f a b c d e)
 
 private lemma linearFormula_reassemble (a b c d e f h : ℝ) :
     (a + b + c) + (d + e) - (f + h) = a + (b + d - f) + (c + e - h) := by
@@ -628,7 +616,7 @@ private lemma linearFormula_algebra
     simp_rw [Finset.mul_sum, Finset.sum_mul, ← mul_assoc]
     calc
       _ = ∑ I', ∑ J', ∑ k, ∑ l, ∑ m, IG k l * GC k l I' J' m * P I' J' m :=
-        linearFormula_sum_two_two_comm
+        sum_sum_sum_sum_comm
           (fun k l I' J' => ∑ m, IG k l * GC k l I' J' m * P I' J' m)
       _ = _ := Finset.sum_congr rfl (fun I' _ => Finset.sum_congr rfl (fun J' _ =>
         linearFormula_sum_two_one_comm (fun k l m => IG k l * GC k l I' J' m * P I' J' m)))
@@ -642,7 +630,7 @@ private lemma linearFormula_algebra
           ∑ J' : Y,
             (∑ k, ∑ l, IG k l * GC0 k l I' J') * R I' J' := by
     simp_rw [Finset.mul_sum, Finset.sum_mul, ← mul_assoc]
-    exact linearFormula_sum_two_two_comm (fun k l I' J' => IG k l * GC0 k l I' J' * R I' J')
+    exact sum_sum_sum_sum_comm (fun k l I' J' => IG k l * GC0 k l I' J' * R I' J')
   have hLeib_split :
       (∑ i, ∑ l, ∑ k,
           CF i l * DCF i k l *

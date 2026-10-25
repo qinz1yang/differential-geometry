@@ -151,7 +151,7 @@ theorem slimOnly_localData {Bs : Bases C.toChain}
       exact le_of_not_gt fun hpos => (hM.mp hqR.1) ((hintS q hqU).mpr hpos)
     · intro hle
       refine ⟨hM.mpr fun hqi => absurd ((hintS q hqU).mp hqi) (not_lt.mpr hle), fun hrel => ?_⟩
-      exact hqU.2 (relInterior_BIF_subset _ _ hrel)
+      exact hqU.2 (relInterior_subset_BIF _ _ hrel)
   have hcomp : ∀ z, χ ((actualSlots S).stageProj 2 (C.toChain.stageMap 0 z)) =
       χ (C.toChain.stageMap 2 z) := fun z => by
     rw [C.toChain.stageMap_zero_eq_E]

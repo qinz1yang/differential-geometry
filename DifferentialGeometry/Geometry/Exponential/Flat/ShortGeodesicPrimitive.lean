@@ -1,21 +1,12 @@
 import DifferentialGeometry.Topology.Quotient.ShortGeodesicPrimitiveBasic
 import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicTorusExp
+import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-private theorem addCircle_coe_eq_coe_iff_CPA2 {a b : ℝ} :
-    (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ)) ↔ ∃ m : ℤ, b - a = m := by
-  rw [QuotientAddGroup.eq, AddSubgroup.mem_zmultiples_iff]
-  constructor
-  · rintro ⟨m, hm⟩
-    rw [zsmul_eq_mul, mul_one] at hm
-    exact ⟨m, by linarith⟩
-  · rintro ⟨m, hm⟩
-    exact ⟨m, by rw [zsmul_eq_mul, mul_one]; linarith⟩
 
 abbrev phiC : AddCircle (1 : ℝ) ≃ₜ Circle :=
   AddCircle.homeomorphCircle (show (1 : ℝ) ≠ 0 from one_ne_zero)
@@ -55,7 +46,7 @@ theorem exists_homeo_of_lattice_cover (F : TorusPlane → Torus) (v₁ v₂ : To
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective u
     exact ⟨t, rfl⟩
   have hψeq : ∀ a c : ℝ, ψ a = ψ c ↔ ∃ m : ℤ, c - a = m := fun a c => by
-    rw [← addCircle_coe_eq_coe_iff_CPA2]
+    rw [← Geometry.FlatSurface.addCircle_coe_eq_coe_iff]
     exact phiC.injective.eq_iff
   let Q : TorusPlane → Torus := fun y => (ψ (L y).1, ψ (L y).2)
   have hQc : Continuous Q :=

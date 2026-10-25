@@ -200,7 +200,7 @@ theorem hasDerivAt_norm_mob_hrad {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 
 
 theorem lensForm_mob {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W‖ < 1) :
     2 * (mob (t : ℂ) W).im / (1 - normSq (mob (t : ℂ) W)) = 2 * W.im / (1 - normSq W) := by
-  have hne := one_sub_ofReal_mul_ne_zero ht0 ht1 hW
+  have hne := Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW
   have hN : 0 < normSq (1 - (t : ℂ) * W) := normSq_pos.2 hne
   have hne' : 1 - conj (t : ℂ) * W ≠ 0 := by rwa [Complex.conj_ofReal]
   have e1 := im_mob_ofReal t W
@@ -433,22 +433,6 @@ theorem contDiffAt_angleZeroAtThree {z : ℂ} (hz : z ∈ domZeroThree σ)
 omit h in
 theorem one_le_p₁ : 1 ≤ σ.p₁ := le_trans (by norm_num) σ.two_le_p₁
 
-omit h in
-theorem lensSwitch_deriv_nonpos' {β β' : ℝ} (hβ : β < β') {x y : ℝ}
-    (hy : y ≤ 0 ∨ β' < x ∨ x < β) : deriv (coneStep β β') x * y ≤ 0 := by
-  rcases hy with hy | hy | hy
-  · exact mul_nonpos_of_nonneg_of_nonpos (deriv_coneStep_nonneg hβ x) hy
-  · rw [deriv_coneStep_eq_zero_of_lt hβ hy, zero_mul]
-  · rw [deriv_coneStep_eq_zero_of_gt hβ hy, zero_mul]
-
-omit h in
-theorem lensSwitch_deriv_nonneg' {β β' : ℝ} (hβ : β < β') {x y : ℝ}
-    (hy : 0 ≤ y ∨ β' < x ∨ x < β) : 0 ≤ deriv (coneStep β β') x * y := by
-  rcases hy with hy | hy | hy
-  · exact mul_nonneg (deriv_coneStep_nonneg hβ x) hy
-  · rw [deriv_coneStep_eq_zero_of_lt hβ hy, zero_mul]
-  · rw [deriv_coneStep_eq_zero_of_gt hβ hy, zero_mul]
-
 theorem hd_hcirc (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (t : ℝ) :
     hd σ j (hcirc (vtx σ j) z t) = hd σ j z := by
   rw [hd_eq, hd_eq, norm_mob_hcirc (norm_vtx_lt_one h j) hz]
@@ -512,7 +496,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
   set sw' := deriv (coneStep β β') (lensCoord σ z) *
     -(2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re / (1 - normSq (σ.rotOne z))) with hsw'
   have hsw0 : sw' ≤ 0 := by
-    apply lensSwitch_deriv_nonpos' hβ
+    apply EuclidShape.lensSwitch_deriv_nonpos hβ
     rcases hlam with hl | hl | hl
     · left
       have : 0 ≤ 2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re / (1 - normSq (σ.rotOne z)) :=
@@ -607,17 +591,6 @@ theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
     hd0 hd1
   exact EuclidShape.det_pos_of_polar hN key (by positivity)
 
-omit h in
-theorem polar_pow' {w : ℂ} (hpos : 0 < ‖w‖ + w.re) (p : ℕ) :
-    w ^ p = ((‖w‖ ^ p : ℝ) : ℂ) * exp ((((p : ℝ) * discAngle w : ℝ) : ℂ) * I) := by
-  have hw0 : w ≠ 0 := by
-    rintro rfl
-    simp at hpos
-  conv_lhs => rw [halfArg_polar_self hw0 hpos]
-  rw [mul_pow, ← Complex.exp_nat_mul]
-  push_cast
-  ring_nf
-
 theorem norm_rotOne_eq_hd (z : ℂ) : ‖σ.rotOne z‖ = hd σ 0 z := norm_rotOne h z
 
 theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
@@ -633,7 +606,7 @@ theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
     have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, mob_self, mul_zero]
     rw [cornerOne, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
     simp [zero_pow (by omega : σ.p₁ ≠ 0)]
-  · rw [cornerOne, angleCornerOne, hypInnerRadial, hτ, polar_pow' hz, norm_rotOne_eq_hd h, psiOne]
+  · rw [cornerOne, angleCornerOne, hypInnerRadial, hτ, EuclidShape.polar_pow hz, norm_rotOne_eq_hd h, psiOne]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
     push_cast
     ring
@@ -753,7 +726,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
   set sw' := deriv (coneStep β β') (lensCoord σ z) *
     (2 * (σ.rotTwo z).re / (1 - normSq (σ.rotTwo z))) with hsw'
   have hsw0 : 0 ≤ sw' := by
-    apply lensSwitch_deriv_nonneg' hβ
+    apply EuclidShape.lensSwitch_deriv_nonneg hβ
     rcases hlam with hl | hl | hl
     · exact Or.inl (div_nonneg (by linarith) hden.le)
     · exact Or.inr (Or.inl hl)
@@ -856,10 +829,10 @@ theorem cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
     have h0 : HypFold.hd σ 1 σ.vertexTwo = 0 := by
       change ‖mob σ.vertexTwo σ.vertexTwo‖ = 0
       rw [mob_self, norm_zero]
-    have hr : σ.rotTwo σ.vertexTwo = 0 := rotTwo_vertexTwo h
+    have hr : σ.rotTwo σ.vertexTwo = 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h
     rw [cornerTwo, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
     simp [zero_pow (by omega : σ.p₂ ≠ 0)]
-  · rw [cornerTwo, angleCornerTwo, hypInnerRadial, hτ, polar_pow' hz, norm_rotTwo_eq_hd h,
+  · rw [cornerTwo, angleCornerTwo, hypInnerRadial, hτ, EuclidShape.polar_pow hz, norm_rotTwo_eq_hd h,
       psiTwo]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
     push_cast
@@ -1016,7 +989,7 @@ theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 
           (fun t => nuThree σ w δ (hcirc 0 z t)) *
           (fun t => angleOneAtThree σ (hcirc 0 z t))) := by
       funext t
-      have : ‖hcirc 0 z t‖ = ‖z‖ := by rw [hcirc_zero_left, norm_mul_exp]
+      have : ‖hcirc 0 z t‖ = ‖z‖ := by rw [hcirc_zero_left, norm_mul_exp_I_sph]
       simp only [angleCornerThree, Pi.add_apply, Pi.mul_apply, Pi.sub_apply, this, hτ₀]
     rw [e]
     convert hh using 1
@@ -1065,7 +1038,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
   have hΘd : DifferentiableAt ℝ (angleCornerThree σ a b w δ) z :=
     (contDiffAt_angleCornerThree h a b w δ hz1 hz0 hψ hpos1 hpos0).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
-    Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp]
+    Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp_I_sph]
   have hm0 : mob 0 z ≠ 0 := by rwa [mob_zero_left]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz hm0
@@ -1090,26 +1063,10 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
   exact EuclidShape.det_pos_of_polar hN key hpos
 
 omit h in
-theorem conj_div_norm_eq_exp' {z : ℂ} (hpos : 0 < ‖z‖ + z.re) :
-    conj z / ‖z‖ = exp (((-discAngle z : ℝ) : ℂ) * I) := by
-  have hz : z ≠ 0 := by
-    rintro rfl
-    simp at hpos
-  have hn : (‖z‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 hz)
-  have hc : conj z = (‖z‖ : ℂ) * exp (((-discAngle z : ℝ) : ℂ) * I) := by
-    conv_lhs => rw [halfArg_polar_self hz hpos]
-    rw [map_mul, Complex.conj_ofReal, ← Complex.exp_conj]
-    congr 2
-    simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
-    push_cast
-    ring
-  rw [hc, mul_div_cancel_left₀ _ hn]
-
-omit h in
 theorem cornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
     (hψ : 0 < ‖z‖ + z.re) : cornerThree σ a b w δ z = compactOuterGerm σ.p₃ z := by
   rw [cornerThree, angleCornerThree, hypOuterRadial, coneStep_eq_zero hab hd, compactOuterGerm,
-    conj_div_norm_eq_exp' hψ, ← Complex.exp_nat_mul]
+    EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rw [show ((Real.pi - σ.p₃ * discAngle z : ℝ) : ℂ) * I =
       Real.pi * I + (σ.p₃ : ℂ) * (((-discAngle z : ℝ) : ℂ) * I) by push_cast; ring,

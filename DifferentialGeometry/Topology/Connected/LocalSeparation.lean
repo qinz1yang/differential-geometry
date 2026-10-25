@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.NhdsWithin
+import DifferentialGeometry.Topology.Connected.ComponentIn
 
 open Set Topology
 
@@ -136,18 +137,6 @@ theorem inter_closure_connectedComponentIn_sdiff_nonempty [LocallyConnectedSpace
     rw [heq]
     exact mem_univ _
   exact (hAsub hpA).2 hp
-
-theorem closure_connectedComponentIn_inter (T : Set X) (x : X) :
-    closure (connectedComponentIn T x) ∩ T = connectedComponentIn T x := by
-  by_cases hx : x ∈ T
-  · have hsub : connectedComponentIn T x ⊆ closure (connectedComponentIn T x) ∩ T :=
-      fun z hz => ⟨subset_closure hz, connectedComponentIn_subset T x hz⟩
-    have hpre : IsPreconnected (closure (connectedComponentIn T x) ∩ T) :=
-      isPreconnected_connectedComponentIn.subset_closure hsub inter_subset_left
-    exact Subset.antisymm
-      (hpre.subset_connectedComponentIn ⟨subset_closure (mem_connectedComponentIn hx), hx⟩
-        inter_subset_right) hsub
-  · rw [connectedComponentIn_eq_empty hx, closure_empty, empty_inter]
 
 theorem exists_connectedComponentIn_pair_sdiff_of_local_separation [LocallyConnectedSpace N]
     (hN : IsPreconnected N) (hNclosed : IsClosed N) (hS : IsConnected S) (hSclosed : IsClosed S)

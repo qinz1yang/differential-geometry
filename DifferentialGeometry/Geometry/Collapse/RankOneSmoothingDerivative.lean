@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.MeasureTheory.Function.L2Space
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
+import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
 
 set_option autoImplicit false
 
@@ -15,15 +16,6 @@ open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-private theorem derivative_le_of_right_increment {f : ℝ → ℝ} {v a : ℝ}
-    (hf : HasDerivAt f v 0)
-    (hinc : ∀ᶠ t in 𝓝[>] (0 : ℝ), f t - f 0 ≤ a * t) : v ≤ a := by
-  apply le_of_tendsto hf.tendsto_slope_zero_right
-  filter_upwards [hinc, self_mem_nhdsWithin] with t ht hpos
-  have ht0 : 0 < t := hpos
-  simpa only [zero_add, smul_eq_mul, div_eq_mul_inv, mul_comm] using
-    (div_le_iff₀ ht0).mpr ht
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -70,7 +62,7 @@ private theorem smoothing_upper_support_derivative_le
     simp only [hspeed] at hFl hρl
     rw [hγ0] at hFl hρl
     exact hFl.sub hρl
-  apply derivative_le_of_right_increment hline
+  apply deriv_le_of_eventually_sub_le hline
   have hupperγ : ∀ᶠ t in 𝓝 (0 : ℝ), Metric.infDist (γ t) Y ≤ ρ (γ t) := by
     have hc : Tendsto γ (𝓝 0) (𝓝 x) := by
       have hc := hγ.continuous.tendsto 0

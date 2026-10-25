@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGood
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedBallSurvivalP6E
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -73,7 +74,7 @@ theorem seed_trace_edist_le_of_traced_ball_survival (H : ObservedHistory.{u})
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
   obtain ⟨A', hA'⟩ := exists_trace_of_eq_first H hact.symm hjσ (H.activeStage_mono hvs) A
-  have hs := point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hpt : HEq (A'.point (H.activeStage τI) le_rfl (H.activeStage_mono hvs)) x :=
     hA'.trans (heq_of_eq hA)

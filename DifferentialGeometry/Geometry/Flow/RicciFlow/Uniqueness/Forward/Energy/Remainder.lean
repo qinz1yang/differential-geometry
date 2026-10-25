@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductN
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Bounds
 
 set_option autoImplicit false
 
@@ -224,30 +225,6 @@ private theorem rem_onFrame (g : SmoothRiemannianMetric I M) (x : M) :
   rw [← hinner]
   exact ob.inner_eq_ite i j
 
-omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
-private theorem rem_repr_inner {Idx : Type*} [Finite Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (v : TangentSpace I x) (k : Idx) :
-    basis.repr v k = g.inner x v (basis k) := by
-  classical
-  let := Fintype.ofFinite Idx
-  have hval : g.inner x v (basis k) =
-      metricTensorField (I := I) g x (fun a : Fin 2 => if a = 0 then v else basis k) := by
-    rw [metricTensorField_apply]
-    simp
-  rw [hval, tensor02_expand (I := I) (metricTensorField (I := I) g x) basis v (basis k)]
-  have hbb : ∀ l : Idx,
-      metricTensorField (I := I) g x
-          (fun a : Fin 2 => if a = 0 then basis l else basis k) =
-        (if l = k then (1 : Real) else 0) := by
-    intro l
-    rw [metricTensorField_apply]
-    simpa using hON l k
-  simp only [hbb, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, ite_true]
-
 end ReLowerRemainder
 
 section LowerTriBound
@@ -369,7 +346,7 @@ theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
         Tensor0SSpace.eval Q (fun a : Fin 2 => if a = 0 then basis k else u 3) at hQ
     rw [hQ]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [rem_repr_inner (I := I) g basis hON]
+    rw [repr_inner (I := I) g basis hON]
     simp [lowerTri_apply]
   rw [htrace]
   have htr := traceNormSq_le (I := I) (s := 4) g x V

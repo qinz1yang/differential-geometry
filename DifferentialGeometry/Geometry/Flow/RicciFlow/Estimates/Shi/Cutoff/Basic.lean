@@ -24,7 +24,7 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff _root_.Topology Bundle
 
-private theorem cutoff_par_bound
+theorem cutoff_par_bound
     (a U c Q Cη E r P ep epp G : Real)
     (ha0 : 0 ≤ a)
     (hU : 0 ≤ U) (hc : 0 ≤ c) (hQ : 0 ≤ Q) (hCη : 0 ≤ Cη)
@@ -318,7 +318,7 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
           hρ.space_diff_nhds.self_of_nhds
       have hG2_nonneg : 0 ≤ G2 := by
         dsimp only [G2]
-        exact metric_inner_self_nonneg (I := I) (M := M) (S.base.metric t) x _
+        exact DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) (S.base.metric t) x _
       have hG2 : G2 ≤ a ^ 2 * U ^ 2 := by
         dsimp only [G2]
         rw [hgrad_u, metric_inner_smul_self (I := I) (S.base.metric t) x]
@@ -524,7 +524,7 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
               (S.base.metric s).inner z v v :=
           mul_le_mul_of_nonneg_left hlo' (Real.exp_pos _).le
     have hdist :=
-      edistOf_le_of_quad
+      DifferentialGeometry.edistOf_le_of_quad
         (I := I) (S.base.metric s) (S.base.metric 0)
         (Real.exp_pos (2 * Λ * s)) hmetric O y
     have hsqrt :

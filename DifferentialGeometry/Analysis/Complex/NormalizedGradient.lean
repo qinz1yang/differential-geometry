@@ -9,6 +9,7 @@ import Mathlib.Tactic.NormNum
 import Lean.Elab.Tactic.Omega
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+import DifferentialGeometry.Analysis.Calculus.Composition.VanishingHessian
 
 set_option autoImplicit false
 
@@ -22,33 +23,7 @@ namespace DifferentialGeometry.Analysis
 def complexPowerNormalizedGradient (m : ℕ) (H : ℂ → ℝ) (w : ℂ) : ℂ →L[ℝ] ℝ :=
   (fderiv ℝ H w).comp (ContinuousLinearMap.mul ℝ ℂ ((w ^ m)⁻¹))
 
-private theorem norm_fderiv_order_of_hessian_order
-    {h : ℂ → ℝ} {a : ℂ} {m : ℕ} {C : ℝ}
-    (hh : ContDiffAt ℝ 2 h a) (ha : fderiv ℝ h a = 0) (hC : 0 ≤ C)
-    (hbound : ∀ᶠ z in 𝓝 a,
-      ‖fderiv ℝ (fderiv ℝ h) z‖ ≤ C * ‖z - a‖ ^ m) :
-    ∀ᶠ z in 𝓝 a, ‖fderiv ℝ h z‖ ≤ C * ‖z - a‖ ^ (m + 1) := by
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp
-    ((hh.eventually (by norm_num)).and hbound)
-  filter_upwards [ball_mem_nhds a hr] with z hz
-  have hzlt : ‖z - a‖ < r := by simpa only [mem_ball, dist_eq_norm] using hz
-  have hsub : closedBall a ‖z - a‖ ⊆ ball a r := closedBall_subset_ball hzlt
-  have hd (y : ℂ) (hy : y ∈ closedBall a ‖z - a‖) :
-      DifferentiableAt ℝ (fderiv ℝ h) y :=
-    ((hball (hsub hy)).1.fderiv_right (m := 1) (by norm_num)).differentiableAt_one
-  have hnorm (y : ℂ) (hy : y ∈ closedBall a ‖z - a‖) :
-      ‖fderiv ℝ (fderiv ℝ h) y‖ ≤ C * ‖z - a‖ ^ m := by
-    have hrad : ‖y - a‖ ≤ ‖z - a‖ := by
-      simpa only [mem_closedBall, dist_eq_norm] using hy
-    exact (hball (hsub hy)).2.trans
-      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hrad _) hC)
-  have hmean := Convex.norm_image_sub_le_of_norm_fderiv_le hd hnorm
-    (convex_closedBall a ‖z - a‖)
-    (mem_closedBall_self (norm_nonneg (z - a)))
-    (show z ∈ closedBall a ‖z - a‖ by simp only [mem_closedBall, dist_eq_norm, le_refl])
-  simpa only [ha, sub_zero, pow_succ, mul_assoc] using hmean
-
-private theorem inverse_power_fderiv
+theorem inverse_power_fderiv
     (m : ℕ) {w : ℂ} (hw : w ≠ 0) :
     HasFDerivAt (fun z : ℂ => (z ^ m)⁻¹)
       ((ContinuousLinearMap.toSpanSingleton ℂ

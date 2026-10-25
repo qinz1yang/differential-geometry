@@ -409,30 +409,6 @@ theorem deriv_liftFamily_pos (hG : ContDiff ℝ ∞ G)
     linarith
   · nlinarith
 
-theorem bijective_of_deriv_pos_of_add_int {f : ℝ → ℝ} (hpos : ∀ x, 0 < deriv f x)
-    (hper : ∀ x (n : ℤ), f (x + n) = f x + n) : Function.Bijective f := by
-  have hmono : StrictMono f := strictMono_of_deriv_pos hpos
-  have hcont : Continuous f :=
-    continuous_iff_continuousAt.mpr fun x =>
-      (differentiableAt_of_deriv_ne_zero (hpos x).ne').continuousAt
-  refine ⟨hmono.injective, fun y => ?_⟩
-  obtain ⟨n, hn⟩ := exists_int_gt (|y - f 0|)
-  have ha : f (0 + (-n : ℤ)) ≤ y := by
-    rw [hper]
-    push_cast
-    have := neg_abs_le (y - f 0)
-    linarith
-  have hb : y ≤ f (0 + (n : ℤ)) := by
-    rw [hper]
-    have := le_abs_self (y - f 0)
-    linarith
-  have hle : (0 : ℝ) + (-n : ℤ) ≤ 0 + (n : ℤ) := by
-    push_cast
-    have : (0 : ℝ) ≤ n := le_trans (abs_nonneg _) hn.le
-    linarith
-  obtain ⟨c, -, hc⟩ := intermediate_value_Icc hle hcont.continuousOn ⟨ha, hb⟩
-  exact ⟨c, hc⟩
-
 theorem exists_liftFamily_inverse (hG : ContDiff ℝ ∞ G)
     (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1)
     (hpos : ∀ p x, 0 < deriv (fun y => G (p, y)) x) :
@@ -445,7 +421,7 @@ theorem exists_liftFamily_inverse (hG : ContDiff ℝ ∞ G)
     (h := liftFamily G s₁ s₂) (V := univ) isOpen_univ hH.contDiffOn
     (by
       intro p hp
-      exact bijective_of_deriv_pos_of_add_int (deriv_liftFamily_pos hG hpos p)
+      exact Analysis.bijective_of_deriv_pos_of_add_int (deriv_liftFamily_pos hG hpos p)
         (liftFamily_add_int hper p))
     (by
       intro p hp x
@@ -618,9 +594,9 @@ def fibreRotate (σ : P → Circle) (hσ : ContMDiff I' (𝓡 1) ∞ σ) (ε : �
   toFun u := (u.1, σ u.1 * u.2 ^ ε)
   invFun u := (u.1, ((σ u.1)⁻¹ * u.2) ^ ε)
   left_inv u := by
-    simp only [inv_mul_cancel_left, zpow_sign_zpow_sign hε]
+    simp only [inv_mul_cancel_left, DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε]
   right_inv u := by
-    simp only [zpow_sign_zpow_sign hε, mul_inv_cancel_left]
+    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε, mul_inv_cancel_left]
   contMDiff_toFun := contMDiff_fst.prodMk ((hσ.comp contMDiff_fst).mul
     ((contMDiff_zpow_sign hε).comp contMDiff_snd))
   contMDiff_invFun := contMDiff_fst.prodMk ((contMDiff_zpow_sign hε).comp
@@ -841,7 +817,7 @@ theorem exists_straightening
       hv]
     refine Prod.ext (hΨ₀ u).symm ?_
     change (Ψ₀ (u.1, (u.2 ^ ε) ^ ε)).2 = _
-    rw [zpow_sign_zpow_sign hε]
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε]
   · obtain ⟨v, hv, hvr⟩ := hcov u
     rw [hΨ, ← hv, straightenMap_coverMap hper hwind, liftFamily_of_ge hs v (hvr ▸ hu), cexp_add,
       hlift]
@@ -857,7 +833,7 @@ theorem exists_straightening
   · intro θ r F hF hFl x
     obtain ⟨θ', rfl⟩ := cexp_surjective θ
     have hv : ((cexp θ', r), (cexp x ^ ε) ^ ε) = coverMap ((θ', r), x) := by
-      rw [zpow_sign_zpow_sign hε]
+      rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε]
       rfl
     rw [hΨ]
     simp only
@@ -1258,7 +1234,7 @@ theorem symm_eq_outerChart_symm
   rw [hx, show P.angle (F.projection x) = P.angle y by rw [hpx]] at h2
   have h2' : f = P.rotation s₂ (P.angle y) * (P.outerChart ⟨x, hxo.1⟩).2 ^ ε := h2
   have h4 : (P.outerChart ⟨x, hxo.1⟩).2 = ((P.rotation s₂ (P.angle y))⁻¹ * f) ^ ε := by
-    rw [h2', inv_mul_cancel_left, zpow_sign_zpow_sign hε]
+    rw [h2', inv_mul_cancel_left, DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε]
   have hc : P.outerChart ⟨x, hxo.1⟩ = (⟨y, hy.1⟩, ((P.rotation s₂ (P.angle y))⁻¹ * f) ^ ε) := by
     rw [CircleFibration.chart_eq_mk F P.outerChart P.outerChart_fst x hxo.1, h4]
     exact Prod.ext (Subtype.ext hpx) rfl

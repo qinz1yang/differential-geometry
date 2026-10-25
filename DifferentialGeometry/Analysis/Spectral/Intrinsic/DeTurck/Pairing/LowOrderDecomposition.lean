@@ -40,36 +40,12 @@ def firstOrderCoefficientAction (g : SmoothRiemannianMetric I M)
     operatorFieldApply (I := I) (M := M) g 3 2 C₁
       (iteratedCovGrad (I := I) g 0 2 1 W)
 
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem zero_metricPerturbation_bound (g : SmoothRiemannianMetric I M) :
-    metricCauchySchwarzBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) 0 := by
-  intro x v w
-  have h0 : (0 : SmoothCcTensor g 0 2) =
-      (0 : Real) • (0 : SmoothCcTensor g 0 2) := (zero_smul Real _).symm
-  rw [h0, ccTensorBilinSymm_smul]
-  simp only [zero_mul, abs_zero, le_refl]
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem zero_metricPerturbation_symmetric (g : SmoothRiemannianMetric I M) :
-    ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g (0 : SmoothCcTensor g 0 2) x v w =
-        smoothCcTensorBilinForm (I := I) g (0 : SmoothCcTensor g 0 2) x w v := by
-  intro x v w
-  have h0 : (0 : SmoothCcTensor g 0 2) =
-      (0 : Real) • (0 : SmoothCcTensor g 0 2) := (zero_smul Real _).symm
-  rw [h0]
-  simp only [ccTensorBilin_apply, ccTensorModel_smul,
-    smul_apply, smul_eq_mul, zero_mul]
-
 def metricPerturbationPathFromZero (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
     {δ : Real}
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g W) δ) (s : Real) :
     SmoothRiemannianMetric I M :=
-  metricPerturbationPath (I := I) g W 0 hδ (zero_metricPerturbation_bound (I := I) (M := M) g) s
+  metricPerturbationPath (I := I) g W 0 hδ (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) s
 
 def backgroundZeroOrderCoefficient (g g_bg : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 2 :=
@@ -186,7 +162,7 @@ theorem ricciDeTurckRhsSlope_decomposition
     (x : M) (v w : TangentSpace I x) {s : Real} (hs : s ∈ Set.Ioo (0 : Real) 1) :
     DeTurckCoefficients.rhsSumSlope (I := I) g g_bg W 0
         hδ_lt hδ (show (0 : Real) < 1 by norm_num)
-        (zero_metricPerturbation_bound (I := I) (M := M) g) x v w s =
+        (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) x v w s =
       unitModel (I := I) (M := M) g 2
         ((rawTensorConnLapSmooth (I := I) g 0 2 W +
             deTurckPrincipalCometricTerm (I := I) (M := M) g
@@ -198,10 +174,10 @@ theorem ricciDeTurckRhsSlope_decomposition
     metricPerturbationPathFromZero (I := I) (M := M) g W hδ s
   let R0 : SmoothCcTensor g 2 2 :=
     DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M)
-      g g_bg W 0 hδ (zero_metricPerturbation_bound (I := I) (M := M) g) s
+      g g_bg W 0 hδ (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) s
   let R1 : SmoothCcTensor g 3 2 :=
     DeTurckCoefficients.ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M)
-      g g_bg W 0 hδ (zero_metricPerturbation_bound (I := I) (M := M) g) s
+      g g_bg W 0 hδ (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) s
   have hlow0 : R0 + metricPrincipalDefectCurvCoeff (I := I) g gs =
       backgroundZeroOrderCoefficient (I := I) (M := M) g g_bg +
         metricDependentZeroOrderCoefficient (I := I) (M := M) g gs g_bg := by
@@ -256,9 +232,9 @@ theorem ricciDeTurckRhsSlope_decomposition
                   rw [edgeLower_add]
                   rfl
   have hslope := DeTurckCoefficients.ricciDeTurckRemainderSlope_eq_terms
-    (I := I) g g_bg W 0 hWsymm (zero_metricPerturbation_symmetric (I := I) (M := M) g)
+    (I := I) g g_bg W 0 hWsymm (zero_tensor_bilinear_symm (I := I) (M := M) g)
       hδ_lt hδ (show (0 : Real) < 1 by norm_num)
-      (zero_metricPerturbation_bound (I := I) (M := M) g) x v w hs
+      (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) x v w hs
   simp only [sub_zero, iteratedCovGrad_zero] at hslope
   rw [hslope]
   change unitModel (I := I) (M := M) g 2

@@ -9,6 +9,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidT
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
 import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
 import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+import DifferentialGeometry.Topology.PiecewiseLinear.PrismLateralCircleSides
 
 open Set Topology
 open scoped ContinuousMap
@@ -88,7 +89,7 @@ theorem carriesFundamentalGroupOnto_image_zero_of_image_one {X Y : Type*} [Topol
   let i₁ : C((fun x => f (x, 1)) '' C, T) := ⟨inclusion hE₁T, continuous_inclusion hE₁T⟩
   have hF₁ : F₁ = i₁.comp ec := ContinuousMap.ext fun _ => rfl
   have hsurj₁ : Function.Surjective (FundamentalGroup.map F₁ c₀') := by
-    rw [hF₁, fundamentalGroup_map_continuousMap_comp, MonoidHom.coe_comp]
+    rw [hF₁, fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact (hcarry.2 hE₁T (ec c₀')).comp
       (bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e.symm.toHomotopyEquiv ec
         (fun c => e.symm_apply_apply c) c₀').2
@@ -99,7 +100,7 @@ theorem carriesFundamentalGroupOnto_image_zero_of_image_one {X Y : Type*} [Topol
   obtain ⟨ℓ, hℓ⟩ := hsurj₀ γ
   refine ⟨FundamentalGroup.map g₀ c₀' ℓ, ?_⟩
   rw [← hℓ]
-  exact (DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp g₀
+  exact (DFunLike.congr_fun (fundamentalGroup_map_comp g₀
     (⟨inclusion hsub, continuous_inclusion hsub⟩ : C((fun x => f (x, 0)) '' C, T)) c₀') ℓ).symm
 
 end Transfer
@@ -142,7 +143,7 @@ theorem IsTopologicalSolidTorus.not_simplyConnectedSpace {E : Type*} [Topologica
         Complex.orthonormalBasisOneI.repr.norm_map]).symm
   have hcirc : SimplyConnectedSpace Circle := c.symm.toHomotopyEquiv.simplyConnectedSpace
   let g := fundamentalGroupCircleEquivInt
-  have hg := (simplyConnectedSpace_iff_fundamentalGroup_eq_one (1 : Circle)).mp hcirc
+  have hg := (DifferentialGeometry.Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one (1 : Circle)).mp hcirc
     (g.symm (Multiplicative.ofAdd (1 : ℤ)))
   have he := congrArg (fun x => Multiplicative.toAdd (g x)) hg
   simp only [MulEquiv.apply_symm_apply, map_one, toAdd_ofAdd, toAdd_one] at he
@@ -158,44 +159,17 @@ theorem IsTopologicalSolidTorus.not_carriesFundamentalGroupOnto_of_subset_isPLBa
   have hDsc : SimplyConnectedSpace D := hD.simplyConnectedSpace
   let _ : PathConnectedSpace S := isPathConnected_iff_pathConnectedSpace.mp hS.isPathConnected
   apply hS.not_simplyConnectedSpace
-  refine (simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hKS hb⟩ : S)).mpr fun g => ?_
+  refine (DifferentialGeometry.Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hKS hb⟩ : S)).mpr fun g => ?_
   obtain ⟨a, rfl⟩ := hsurj g
   let iKD : C(K, D) := ⟨inclusion hKD, continuous_inclusion hKD⟩
   let iDS : C(D, S) := ⟨inclusion hDS, continuous_inclusion hDS⟩
-  have hcomp := DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp iKD iDS ⟨b, hb⟩) a
+  have hcomp := DFunLike.congr_fun (fundamentalGroup_map_comp iKD iDS ⟨b, hb⟩) a
   rw [MonoidHom.comp_apply, Subsingleton.elim (FundamentalGroup.map iKD _ a) 1, map_one] at hcomp
   exact hcomp
 
 end SolidTorus
 
 section Prism
-
-open Classical in
-private theorem isPLSphere_prism_frontier :
-    IsPLSphere 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ ({0, 1} : Set ℝ) ∪
-      stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := by
-  have hΔ : IsPLBall 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := isPLBall_stdSimplex 2
-  have hΔpoly : IsPolyhedron (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := hΔ.isPolyhedron
-  obtain ⟨Kd, hKdfin, hKdspace⟩ := hΔpoly.exists_simplicialComplex
-  let _ : Finite Kd.faces := hKdfin.to_subtype
-  have hKd : IsPLBall 2 Kd.space := hKdspace ▸ hΔ
-  have hid : IsPLHomeomorphOn id (Convexity.StdSimplex.coordinateSet ℝ (Fin (1 + 2))) Kd.space := by
-    rw [hKdspace]
-    exact isPLHomeomorphOn_id_of_isHPolytope (isHPolytope_stdSimplex _)
-  have hprism := isPLBall_three_prod hΔ (isPLBall_Icc (zero_lt_one' ℝ))
-  obtain ⟨A, hAfin, hAspace⟩ := hprism.isPolyhedron.exists_simplicialComplex
-  let _ : Finite A.faces := hAfin.to_subtype
-  have hA : IsPLBall 3 A.space := hAspace ▸ hprism
-  have hAbd : (boundaryComplex 3 A).space = Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ {0, 1} ∪
-      stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1 := by
-    have h := boundaryComplex_space_prism Kd hKd (zero_lt_one' ℝ) A (by rw [hAspace, hKdspace])
-    have h2 := boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex (n := 1) Kd hid
-    rw [image_id, simplexBoundary_stdVertices_space] at h2
-    rw [← hKdspace, ← h2]
-    convert h using 5
-  have hS : IsPLSphere 2 (boundaryComplex 3 A).space := by
-    convert isPLSphere_boundaryComplex_space_of_isPLBall A hA
-  rwa [hAbd] at hS
 
 theorem IsPLSphere.exists_disk_or_annulus_of_subset_prism_lateral
     {K : Set ((Fin 3 → ℝ) × ℝ)} (hK : IsPLSphere 1 K)
@@ -209,7 +183,7 @@ theorem IsPLSphere.exists_disk_or_annulus_of_subset_prism_lateral
         ψ '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) ⊆ stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1 ∧
         (∀ x ∈ stdSimplexBoundary 2, ψ (x, 0) = (x, 0)) ∧
         ψ '' (stdSimplexBoundary 2 ×ˢ {1}) = K := by
-  have hSig := isPLSphere_prism_frontier
+  have hSig := isPLSphere_stdSimplex_prism_boundary
   have hΔ : IsPLBall 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := isPLBall_stdSimplex 2
   have hΔpoly : IsPolyhedron (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := hΔ.isPolyhedron
   let _ : Finite (simplexBoundary (stdVertices 1) (stdVertices_affineIndependent 1)).faces :=

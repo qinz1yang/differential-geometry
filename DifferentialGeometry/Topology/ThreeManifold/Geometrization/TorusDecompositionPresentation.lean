@@ -374,8 +374,6 @@ namespace DecompositionPresentation
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {D : TorusDecomposition M}
   (P : DecompositionPresentation D)
 
-private theorem halfZero_coord : (halfZero : EuclideanHalfSpace 1).val 0 = 0 := rfl
-
 theorem seam_zero_eq (j : Fin D.boundary.count) (t : Torus) :
     P.presentation.seam (P.seamIndex j) (t, 0) =
       D.reconstructionAtlas.torusInPrime D.reconstruction j t := by

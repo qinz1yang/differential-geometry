@@ -35,14 +35,6 @@ theorem not_mem_relInt_of_exists {Y : Type*} [TopologicalSpace Y] {M₂ Ed : Set
   obtain ⟨p, hpO, hpM, hpE⟩ := h O hO hxO
   exact hpE (hOE ⟨hpO, hpM⟩)
 
-private theorem not_mem_relInt_of_pair_nhds_JN74 {Y : Type*} [TopologicalSpace Y]
-    {M₂ Ed N : Set Y} {x : Y} {T F : Y → ℝ} {a : ℝ}
-    (hmap : Filter.map (fun y => (T y - a, F y)) (𝓝 x) = 𝓝 (T x - a, F x))
-    (hTx : T x = a) (hFx : F x = 0) (hN : N ∈ 𝓝 x)
-    (hdef : ∀ p ∈ N, F p = 0 → p ∈ M₂) (hsub : ∀ p ∈ Ed, T p ≤ a) :
-    x ∉ Subtype.val '' interior (Subtype.val ⁻¹' Ed : Set M₂) :=
-  not_mem_relativeInterior_of_isOpenMap_level hmap hTx hFx hN hdef hsub
-
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -163,7 +155,7 @@ theorem edge_rim_not_relInt
         (fun y : X => (C.edgeHeightGlobal y - 4 * Δ, hh (C.edgeBlockProj y))) x :=
       (((hTg.contMDiffAt.sub contMDiffAt_const).prodMk_space hF)).of_le (by simp)
     have hmap := map_nhds_eq_of_mfderiv_surjective_at hΨ hrank
-    exact not_mem_relInt_of_pair_nhds_JN74 hmap hxT hzero
+    exact not_mem_relativeInterior_of_isOpenMap_level hmap hxT hzero
       ((hN.preimage C.toGaf02ChainE.continuous_edgeBlockProj).mem_nhds hxN)
       (fun p hpN hp0 => (hdef p hpN).mpr hp0.ge) hsub
 

@@ -1,6 +1,9 @@
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFold
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PairedReplacementFold
+import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphCauchy
 
 set_option autoImplicit false
 noncomputable section
@@ -27,22 +30,6 @@ private def arcSourceDiffeomorph (x : ℝ) : ℂ ≃ₘ[ℝ] ℂ where
   contMDiff_toFun := (contDiff_const.add (contDiff_const_smul (1 / 8 : ℝ))).contMDiff
   contMDiff_invFun := (contDiff_const_smul (8 : ℝ)).contMDiff.comp
     (contMDiff_id.sub contMDiff_const)
-
-private theorem arc_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
-  apply UniqueDiffOn.uniqueMDiffOn
-  apply uniqueDiffOn_convex
-    ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) (1 / 4)))
-  have hinside : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ interior (closedHalfDisk 0 (1 / 4)) := by
-    intro z hz
-    apply mem_interior_iff_mem_nhds.mpr
-    exact mem_of_superset ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds hz)
-      (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
-  refine ⟨(1 / 8 : ℂ) * Complex.I, hinside ?_⟩
-  constructor
-  · change 0 < ((1 / 8 : ℂ) * Complex.I).im
-    norm_num
-  · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
-    norm_num [norm_mul, norm_div]
 
 private theorem arcSource_norm_le (x : ℝ) (z : ℂ) :
     ‖arcSourceDiffeomorph x z‖ ≤ |x| + (1 / 8 : ℝ) * ‖z‖ := by
@@ -186,7 +173,7 @@ private theorem arc_mfderivWithin_comp {F : ℂ → M}
   have hdF := hF.mdifferentiableOn (by simp) _ (arcSource_maps_closed x hx hz)
   have hdT := (arcSourceDiffeomorph x).contMDiff.mdifferentiableAt (by simp) (x := z)
   rw [mfderivWithin_comp z hdF hdT.mdifferentiableWithinAt (arcSource_maps_closed x hx)
-    (arc_uniqueMDiff z hz), mfderivWithin_eq_mfderiv (arc_uniqueMDiff z hz) hdT]
+    (seam_uniqueMDiff z hz), mfderivWithin_eq_mfderiv (seam_uniqueMDiff z hz) hdT]
   ext v
   let A : ℂ →L[ℝ] E := mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F
     (closedHalfDisk 0 (1 / 4)) (arcSourceDiffeomorph x z)
@@ -232,33 +219,6 @@ private theorem arc_rank_comp {F : ℂ → M}
   simpa only [smul_smul,
     show (8 : ℝ) * (1 / 8) = 1 by norm_num, one_smul] using h
 
-private theorem arc_real_mem_half {x : ℝ} (hx : |x| < 1 / 16) :
-    (x : ℂ) ∈ closedHalfDisk 0 (1 / 4) := by
-  refine ⟨(show 0 ≤ (x : ℂ).im from le_rfl), ?_⟩
-  rw [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right,
-    Complex.norm_real, Real.norm_eq_abs]
-  exact hx.le.trans (by norm_num : (1 / 16 : ℝ) ≤ 1 / 4)
-
-private theorem arc_chart_image_ball_eq_interior
-    (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ 1)
-    (hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ e.source) :
-    e '' Metric.ball (0 : ℂ) 1 = interior (e '' Metric.closedBall (0 : ℂ) 1) := by
-  let K := e '' Metric.closedBall (0 : ℂ) 1
-  have htarget : K ⊆ e.target := by
-    rintro _ ⟨z, hz, rfl⟩
-    exact e.map_source' (hsrc hz)
-  have himage : e.toOpenPartialHomeomorph.IsImage (Metric.closedBall (0 : ℂ) 1) K := by
-    apply OpenPartialHomeomorph.IsImage.of_image_eq
-    change e '' (e.source ∩ Metric.closedBall (0 : ℂ) 1) = e.target ∩ K
-    rw [inter_eq_right.mpr hsrc, inter_eq_right.mpr htarget]
-  have h := himage.interior.image_eq
-  change e '' (e.source ∩ interior (Metric.closedBall (0 : ℂ) 1)) =
-    e.target ∩ interior K at h
-  rw [inter_eq_right.mpr (interior_subset.trans hsrc),
-    inter_eq_right.mpr (interior_subset.trans htarget),
-    interior_closedBall (0 : ℂ) one_ne_zero] at h
-  exact h
-
 private theorem arc_bijective_comp {ψ : ℂ → ℂ}
     (hψ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ψ (openHalfDisk 0 (1 / 4)))
     (hbij : ∀ z ∈ (openHalfDisk 0 (1 / 4) : Set ℂ), Function.Bijective
@@ -290,7 +250,7 @@ private theorem arc_chart_boundary_eq (d u : C(closedDisk, M))
     apply le_of_not_gt
     intro hlt
     apply houter
-    rw [← arc_chart_image_ball_eq_interior e hsrc]
+    rw [← paired_chart_image_ball_eq_interior e hsrc]
     exact ⟨w, by simpa only [Metric.mem_ball, dist_zero_right] using hlt, rfl⟩
   exact (congrArg (diskExtension d) (e.toPartialEquiv.left_inv (hsrc hw))).trans
     (hboundary w (by simpa only [Metric.mem_sphere, dist_zero_right] using hwnorm))
@@ -399,7 +359,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero_on_arc
   have heqx : EqOn (diskExtension d ∘ e.symm ∘ χx)
       (diskExtension qAlt ∘ (ψAlt ∘ T)) (openHalfDisk 0 (1 / 4)) :=
     fun _ hz => heqAlt (hTopen hz)
-  have hpoint : (x : ℂ) ∈ closedHalfDisk 0 (1 / 4) := arc_real_mem_half hx
+  have hpoint : (x : ℂ) ∈ closedHalfDisk 0 (1 / 4) := cauchy_real_mem_halfdisk hx
   have hcenterEq : diskExtension d (e.symm (χ (x : ℂ))) = diskExtension u (χ (x : ℂ)) := by
     apply arc_chart_boundary_eq d u e hsrc hboundary (hinner hpoint)
     simpa only [Complex.conj_ofReal] using houter (x : ℂ) hpoint

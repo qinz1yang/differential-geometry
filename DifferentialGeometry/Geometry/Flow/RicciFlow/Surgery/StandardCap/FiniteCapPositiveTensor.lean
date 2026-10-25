@@ -72,13 +72,13 @@ theorem finiteCapWitnessMetric_positive_inner :
         (mfderiv TensorIC (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) q v)
         (mfderiv TensorIC (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) q z) =
       g.inner (d.oriented.controlledMap
-        (Opens.inclusion (insertionCylinder_le_openCylinder w.properties.cut_fit)
+        (Opens.inclusion (insertionCylinder_le_original w.properties.cut_fit)
           (Opens.inclusion (positiveCuttingCylinder_subset_insertion hA hstatic) q)))
         (mfderiv TensorIC J d.oriented.controlledMap
-          (Opens.inclusion (insertionCylinder_le_openCylinder w.properties.cut_fit)
+          (Opens.inclusion (insertionCylinder_le_original w.properties.cut_fit)
             (Opens.inclusion (positiveCuttingCylinder_subset_insertion hA hstatic) q)) v)
         (mfderiv TensorIC J d.oriented.controlledMap
-          (Opens.inclusion (insertionCylinder_le_openCylinder w.properties.cut_fit)
+          (Opens.inclusion (insertionCylinder_le_original w.properties.cut_fit)
             (Opens.inclusion (positiveCuttingCylinder_subset_insertion hA hstatic) q)) z) := by
   let : ChartedSpace TensorE3 TensorQ := finiteCapChartedSpace I hdim transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ TensorQ := finiteCapQuotient_isManifold hdim transitionEnd_pos hδ f hf hdisj hs

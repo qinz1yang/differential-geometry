@@ -6,19 +6,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis.HamiltonJacobi
 
-theorem le_zero_of_upper_tests_of_differentiableAt
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {u : E → ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hu : UpperSemicontinuousOn u Ω)
-    {H : E → ℝ → (E →L[ℝ] ℝ) → ℝ}
-    (hsub : ∀ y ∈ Ω, ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
-      IsLocalMax (fun z => u z - φ z) y → H y (u y) (fderiv ℝ φ y) ≤ 0)
-    {x : E} (hx : x ∈ Ω) (hd : DifferentiableAt ℝ u x)
-    (hH : LowerSemicontinuousAt (fun q : E × ℝ × (E →L[ℝ] ℝ) => H q.1 q.2.1 q.2.2)
-      (x, u x, fderiv ℝ u x)) :
-    H x (u x) (fderiv ℝ u x) ≤ 0 := by
-  exact Viscosity.subsolution_le_zero_of_differentiableAt hΩ hu hsub hx hd hH
-
-
 theorem nonneg_of_lower_tests_of_differentiableAt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {u : E → ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hu : LowerSemicontinuousOn u Ω)
@@ -66,7 +53,6 @@ theorem nonneg_of_lower_tests_of_differentiableAt
       simpa only [Pi.neg_apply, neg_neg] using neg_nonpos.mpr hs
     simpa only [Pi.neg_apply, neg_neg] using hneg0
 
-
 theorem eq_zero_of_tests_of_differentiableAt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {u : E → ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hu : ContinuousOn u Ω)
@@ -80,11 +66,10 @@ theorem eq_zero_of_tests_of_differentiableAt
       (x, u x, fderiv ℝ u x)) :
     H x (u x) (fderiv ℝ u x) = 0 := by
   exact le_antisymm
-    (le_zero_of_upper_tests_of_differentiableAt hΩ hu.upperSemicontinuousOn hsub hx hd
+    (Viscosity.subsolution_le_zero_of_differentiableAt hΩ hu.upperSemicontinuousOn hsub hx hd
       hH.lowerSemicontinuousAt)
     (nonneg_of_lower_tests_of_differentiableAt hΩ hu.lowerSemicontinuousOn hsuper hx hd
       hH.upperSemicontinuousAt)
-
 
 section
 
@@ -100,7 +85,6 @@ theorem ae_le_zero_of_upper_tests_of_locallyLipschitzOn
       (Ω ×ˢ univ)) :
     ∀ᵐ x ∂μ.restrict Ω, H x (u x) (fderiv ℝ u x) ≤ 0 := by
   exact Viscosity.ae_subsolution_le_zero_of_locallyLipschitzOn hΩ hu hsub hH
-
 
 theorem ae_nonneg_of_lower_tests_of_locallyLipschitzOn
     (hΩ : IsOpen Ω) (hu : LocallyLipschitzOn Ω u)
@@ -152,7 +136,6 @@ theorem ae_nonneg_of_lower_tests_of_locallyLipschitzOn
       simpa only [Pi.neg_apply, neg_neg] using neg_nonpos.mpr hs
     simpa only [Pi.neg_apply, neg_neg] using hneg0
 
-
 theorem ae_eq_zero_of_tests_of_locallyLipschitzOn
     (hΩ : IsOpen Ω) (hu : LocallyLipschitzOn Ω u)
     (hsub : ∀ y ∈ Ω, ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
@@ -164,7 +147,6 @@ theorem ae_eq_zero_of_tests_of_locallyLipschitzOn
   filter_upwards [ae_le_zero_of_upper_tests_of_locallyLipschitzOn hΩ hu hsub hH.lowerSemicontinuousOn,
     ae_nonneg_of_lower_tests_of_locallyLipschitzOn hΩ hu hsuper hH.upperSemicontinuousOn] with x hle hge
   exact le_antisymm hle hge
-
 
 end
 

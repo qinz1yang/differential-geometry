@@ -12,6 +12,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -25,84 +26,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem shifted_curvature_norm {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (a t : ℝ) (k : ℕ) (x : M) :
-    nablaKRm04NormSqIntrinsic (S.timeShift a) k t x =
-      nablaKRm04NormSqIntrinsic S k (t + a) x := by
-  unfold nablaKRm04NormSqIntrinsic
-  rw [nablaKRm_eq_iterCov, nablaKRm_eq_iterCov]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
-private theorem shifted_parabolic_operator {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (F : ℝ → M → ℝ)
-    {T η t : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (ht : t ∈ Ioc 0 T)
-    (hF : ∀ x : M, DifferentiableAt ℝ (fun s => F s x) (t + η)) (x : M) :
-    parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0)
-        (fun s y => F (s + η) y) t x =
-      parabolicOperatorWithDrift (flowG (S.timeShift (-η))) (T + η)
-        (fun _ _ => 0) F (t + η) x := by
-  have hTf : 0 < T + η := add_pos_of_pos_of_nonneg hT hη
-  have htc : t ∈ Icc 0 T := ⟨ht.1.le, ht.2⟩
-  have htη : t + η ∈ Icc 0 (T + η) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  have hd := (hF x).hasDerivAt.comp t ((hasDerivAt_id t).add_const η)
-  have hd' : HasDerivAt (fun s => F (s + η) x) (deriv (fun s => F s x) (t + η)) t := by
-    simpa only [mul_one, id_eq, Function.comp_def] using hd
-  have hd0 : derivWithin (fun s => F (s + η) x) (Icc 0 T) t =
-      deriv (fun s => F s x) (t + η) :=
-    hd'.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t htc)
-  have hd1 : derivWithin (fun s => F s x) (Icc 0 (T + η)) (t + η) =
-      deriv (fun s => F s x) (t + η) :=
-    (hF x).hasDerivAt.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hTf) (t + η) htη)
-  have hmetric_shift : ∀ (τ s : ℝ),
-      (flowG (S.timeShift τ)).metric s = (flowG S).metric (s + τ) := fun _ _ => rfl
-  have hconn_shift : ∀ (τ s : ℝ),
-      (flowG (S.timeShift τ)).connection s = (flowG S).connection (s + τ) := fun _ _ => rfl
-  have hmetric : (flowG (S.timeShift (-η))).metric (t + η) = (flowG S).metric t := by
-    rw [hmetric_shift]
-    simp only [add_neg_cancel_right]
-  have hconn : (flowG (S.timeShift (-η))).connection (t + η) = (flowG S).connection t := by
-    rw [hconn_shift]
-    simp only [flowG, SolutionFamily.connection, add_neg_cancel_right]
-  have hheat : heatOperatorWithDrift (flowG S) t (fun y : M => (0 : TangentSpace I y))
-      (fun y : M => F (t + η) y) x =
-      heatOperatorWithDrift (flowG (S.timeShift (-η))) (t + η)
-        (fun y : M => (0 : TangentSpace I y)) (F (t + η)) x := by
-    simp only [heatOperatorWithDrift, laplacianAt, driftTerm, map_zero, zero_apply,
-      add_zero, hmetric, hconn]
-  rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq, hd0, hd1, hheat]
-
-private theorem shifted_bernstein_reaction
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    {T η Astar : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (hAstar : 1 ≤ Astar)
-    (m : ℕ) {t : ℝ} (ht : t ∈ Ioc 0 T) (hreg : t ∈ D.regular) (x : M)
-    (hu0 : nablaKRm04NormSqIntrinsic S 0 t x ≤ 1)
-    (hIH : ∀ j : ℕ, 1 ≤ j → j ≤ m →
-      (t + η) ^ j * nablaKRm04NormSqIntrinsic S j t x ≤ Astar ^ 2) :
-    let F := fun s y =>
-      shiHigherBernsteinQuantity (S.timeShift (-η)) m (shiHigherShift Astar) (s + η) y
-    parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0) F t x ≤
-      -(shiHigherBernsteinCoeff Astar / (t + η)) * F t x ^ 2 +
-        shiHigherBernsteinConst (Module.finrank ℝ E) m (T + η) Astar / (t + η) := by
-  have hreg' : t + η ∈ (D.timeShift (-η)).regular := by
-    change t + η + -η ∈ D.regular
-    simpa only [add_neg_cancel_right] using hreg
-  let F := shiHigherBernsteinQuantity (S.timeShift (-η)) m (shiHigherShift Astar)
-  have hd : ∀ y : M, DifferentiableAt ℝ (fun s => F s y) (t + η) :=
-    fun y => differentiableAt_shiHigherBernsteinQuantity (S.timeShift (-η))
-      (isSolutionOn_timeShift hS (-η)) m (shiHigherShift Astar) hreg' y
-  dsimp only
-  rw [shifted_parabolic_operator S F hT hη ht hd x]
-  apply parabolicOperatorWithDrift_shiHigherBernsteinQuantity_sq_le
-    (S.timeShift (-η)) (isSolutionOn_timeShift hS (-η))
-    (add_pos_of_pos_of_nonneg hT hη) hAstar m
-    (show t + η ∈ Icc 0 (T + η) from ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-    (by linarith [ht.1]) hreg' x
-  · simpa only [shifted_curvature_norm, add_neg_cancel_right] using hu0
-  · intro j hj hjm
-    simpa only [shifted_curvature_norm, add_neg_cancel_right] using hIH j hj hjm
 
 private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

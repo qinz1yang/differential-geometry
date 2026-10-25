@@ -144,7 +144,7 @@ theorem nabla0SFun_one_eval_smooth_slots
 
 omit [IsManifold I 2 M] in
 omit [CompleteSpace 𝕜] in
-private theorem coordinateFrame_covariantDeriv_apply_contMDiffAt
+theorem coordinateFrame_covariantDeriv_apply_contMDiffAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))

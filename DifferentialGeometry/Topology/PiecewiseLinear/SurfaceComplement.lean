@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.Connected.LocalSeparation
 import DifferentialGeometry.Topology.Connected.TwoSided
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeparation
+import DifferentialGeometry.Topology.Connected.ComponentIn
 
 open Set Topology
 
@@ -74,7 +75,7 @@ theorem IsCombinatorialManifold.exists_connectedComponentIn_pair_compl
     constructor
     · rintro ⟨hz, hnot⟩
       by_contra hzL
-      exact hnot ((Topology.closure_connectedComponentIn_inter L.spaceᶜ c).subset ⟨hz, hzL⟩)
+      exact hnot ((closure_connectedComponentIn_inter L.spaceᶜ c).subset ⟨hz, hzL⟩)
     · intro hz
       exact ⟨hsub hz, fun hzC => connectedComponentIn_subset L.spaceᶜ c hzC hz⟩
   exact ⟨a, ha, b, hb, hdis, hunion, hclunion, hinter,

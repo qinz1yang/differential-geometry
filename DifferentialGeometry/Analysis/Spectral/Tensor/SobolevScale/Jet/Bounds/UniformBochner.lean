@@ -41,34 +41,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem norm_iterCovGrad_comp
-    (g₀ : SmoothRiemannianMetric I M) (s j i : ℕ) (S : SmoothCcTensor g₀ 0 s) :
-    ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ := by
-  have hsq :
-      ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i
-          (iteratedCovGrad (I := I) g₀ 0 s j S)‖ ^ 2 =
-        ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ ^ 2 := by
-    rw [← DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-        (I := I) (M := M) g₀
-        (iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)),
-      ← DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-        (I := I) (M := M) g₀
-        (iteratedCovGrad (I := I) g₀ 0 s (j + i) S),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-        ((s + j) + i) (iteratedCovGrad (I := I) g₀ 0 (s + j) i
-          (iteratedCovGrad (I := I) g₀ 0 s j S)),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-        (s + (j + i)) (iteratedCovGrad (I := I) g₀ 0 s (j + i) S)]
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 s j i S x
-  have h1 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i
-      (iteratedCovGrad (I := I) g₀ 0 s j S)‖ := norm_nonneg _
-  have h2 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ := norm_nonneg _
-  nlinarith [hsq, h1, h2]
-
-omit [CompactSpace M] in
 private theorem rawLap_le_secGrad_dim
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖rawTensorConnLapSmooth (I := I) g₀ 0 s S‖ ≤
@@ -353,7 +325,7 @@ theorem roughLapComm_uniform
       have hreindex : ∀ a, ‖iteratedCovGrad (I := I) g₀ 0 (s + m) a gradm‖ =
           ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ := by
         intro a
-        rw [hgradm, norm_iterCovGrad_comp (I := I) (M := M) g₀ s m a S]
+        rw [hgradm, iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s m a S]
       rw [Finset.sum_congr rfl (fun a _ => hreindex a)] at hKb
       have hsub : ∑ a ∈ Finset.range (p + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ ≤ fullSum := by
@@ -385,7 +357,7 @@ theorem roughLapComm_uniform
           ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
               (covGrad (I := I) (M := M) g₀ 0 (s + m) comm_m)‖ =
             ‖iteratedCovGrad (I := I) g₀ 0 (s + m) (p + 1) comm_m‖ := by
-        have h := norm_iterCovGrad_comp (I := I) (M := M) g₀ (s + m) 1 p comm_m
+        have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ (s + m) 1 p comm_m
         rw [Nat.add_comm 1 p] at h
         exact h
       rw [hcomp]
@@ -441,7 +413,7 @@ theorem rawConnLapIter_uniform
         ‖covGrad (I := I) (M := M) g₀ 0 (s + a + 1)
             (covGrad (I := I) (M := M) g₀ 0 (s + a) (iteratedCovGrad (I := I) g₀ 0 s a S))‖ =
           ‖iteratedCovGrad (I := I) g₀ 0 s (a + 2) S‖ := by
-      have h := norm_iterCovGrad_comp (I := I) (M := M) g₀ s a 2 S
+      have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s a 2 S
       have heq :
           iteratedCovGrad (I := I) g₀ 0 (s + a) 2 (iteratedCovGrad (I := I) g₀ 0 s a S) =
             covGrad (I := I) (M := M) g₀ 0 (s + a + 1)
@@ -757,40 +729,6 @@ theorem iterRawLap_uniform
           mul_le_mul_of_nonneg_left hinner (hCfun_nn p)
       _ = (Cfun p * ∑ a ∈ Finset.range (2 * i + p + 1), coef a) * FULL := by ring
 
-private theorem mode_summable_inl
-    (g₀ : SmoothRiemannianMetric I M) (s j : ℕ) (S : SmoothCcTensor g₀ 0 s) :
-    Summable (fun m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-        (I := I) (M := M) g₀ 0 s =>
-      (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-          (I := I) (M := M) m) ^ j *
-        (tensorL2Coeff (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 s)
-          (SmoothCcTensor.toL2 S) m) ^ 2) := by
-  have hfull := (ccTensorToHs (I := I) (M := M) g₀ s (j : ℝ) S).weighted_summable
-  refine Summable.of_nonneg_of_le ?_ ?_ hfull
-  · intro m
-    have hbase_nn : (0 : ℝ) ≤
-        DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-          (I := I) (M := M) m := tensor_lambda_nonneg (I := I) (M := M) m
-    positivity
-  · intro m
-    have hbase_nn : (0 : ℝ) ≤
-        DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-          (I := I) (M := M) m := tensor_lambda_nonneg (I := I) (M := M) m
-    have hbase_le :
-        DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-            (I := I) (M := M) m ≤
-          1 + DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-            (I := I) (M := M) m := by linarith
-    have hweight : tensorSobolevWeight (I := I) (M := M) m (j : ℝ) =
-        (1 + DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-          (I := I) (M := M) m) ^ j := by
-      unfold tensorSobolevWeight
-      rw [Real.rpow_natCast]
-    rw [hweight, ccTensorToHs_coeff]
-    exact mul_le_mul_of_nonneg_right
-      (pow_le_pow_left₀ hbase_nn hbase_le j) (sq_nonneg _)
-
 theorem modeLeJet_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -926,7 +864,7 @@ theorem hsCovsum_uniform
         (SmoothCcTensor.toL2 S) m) ^ 2 with hterm_def
   set mass : ℕ → ℝ := fun j => ∑' m, term j m with hmass_def
   have hterm_sum (j : ℕ) : Summable (term j) := by
-    simpa only [hterm_def] using mode_summable_inl (I := I) (M := M) g₀ s j S
+    simpa only [hterm_def] using mode_summable (I := I) (M := M) g₀ s j S
   have hsum₀ : ∑ a ∈ Finset.range (0 + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ ≤ Sall := by
     rw [hSall_def]
@@ -1197,13 +1135,6 @@ theorem rawConnLapCovComm_uniform
   refine ⟨Cfun 0, hCfun_nn 0, fun S => ?_⟩
   have h := hbound 0 S
   simpa only [iteratedCovGrad_zero, Nat.add_zero] using h
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-private theorem norm_iteratedCovGrad_order_eq
-    (g₀ : SmoothRiemannianMetric I M) (s : ℕ) {n n' : ℕ} (h : n = n')
-    (S : SmoothCcTensor g₀ 0 s) :
-    ‖iteratedCovGrad (I := I) g₀ 0 s n S‖ = ‖iteratedCovGrad (I := I) g₀ 0 s n' S‖ := by
-  subst h; rfl
 
 end Spectral
 end Analysis
@@ -1884,7 +1815,7 @@ theorem roughLapComm_const
       have hreindex : ∀ a, ‖iteratedCovGrad (I := I) g₀ 0 (s + m) a gradm‖ =
           ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ := by
         intro a
-        rw [hgradm, norm_iterCovGrad_comp (I := I) (M := M) g₀ s m a S]
+        rw [hgradm, iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s m a S]
       rw [Finset.sum_congr rfl (fun a _ => hreindex a)] at hKb
       have hsub : ∑ a ∈ Finset.range (p + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ ≤ fullSum := by
@@ -1916,7 +1847,7 @@ theorem roughLapComm_const
           ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
               (covGrad (I := I) (M := M) g₀ 0 (s + m) comm_m)‖ =
             ‖iteratedCovGrad (I := I) g₀ 0 (s + m) (p + 1) comm_m‖ := by
-        have h := norm_iterCovGrad_comp (I := I) (M := M) g₀ (s + m) 1 p comm_m
+        have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ (s + m) 1 p comm_m
         rw [Nat.add_comm 1 p] at h
         exact h
       rw [hcomp]
@@ -1963,7 +1894,7 @@ theorem rawConnLapIter_const
         ‖covGrad (I := I) (M := M) g₀ 0 (s + a + 1)
             (covGrad (I := I) (M := M) g₀ 0 (s + a) (iteratedCovGrad (I := I) g₀ 0 s a S))‖ =
           ‖iteratedCovGrad (I := I) g₀ 0 s (a + 2) S‖ := by
-      have h := norm_iterCovGrad_comp (I := I) (M := M) g₀ s a 2 S
+      have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s a 2 S
       have heq :
           iteratedCovGrad (I := I) g₀ 0 (s + a) 2 (iteratedCovGrad (I := I) g₀ 0 s a S) =
             covGrad (I := I) (M := M) g₀ 0 (s + a + 1)
@@ -2633,7 +2564,7 @@ theorem hsCovsum_uniform_const
         (SmoothCcTensor.toL2 S) m) ^ 2 with hterm_def
   set mass : ℕ → ℝ := fun j => ∑' m, term j m with hmass_def
   have hterm_sum (j : ℕ) : Summable (term j) := by
-    simpa only [hterm_def] using mode_summable_inl (I := I) (M := M) g₀ s j S
+    simpa only [hterm_def] using mode_summable (I := I) (M := M) g₀ s j S
   have hsum₀ : ∑ a ∈ Finset.range (0 + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ ≤ Sall := by
     rw [hSall_def]

@@ -106,7 +106,7 @@ private lemma chartPushedRaw_smooth_eq_zero_off_image_tsupport
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartPushedRaw_smooth_hasCompactSupport
+lemma chartPushedRaw_smooth_hasCompactSupport
     {α : M} {f : M → ℝ}
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
     HasCompactSupport (chartPushedRaw (I := I) (M := M) α f) := by
@@ -596,15 +596,6 @@ theorem memW1p_fChartResidual_smoothToH1Compl
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     h_fChart_smooth_ae_vol.symm).mp h_smooth_w1p
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem memW1p_fChartResidual_smoothCase
-    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-      (DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl.fChartResidual
-        (I := I) (M := M) g α (smoothToH1Compl (I := I) (M := M) g v))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  memW1p_fChartResidual_smoothToH1Compl (I := I) (M := M) g α v
 
 end DiffChartBilinearH1ComplResidualMemW1p
 end Laplacian

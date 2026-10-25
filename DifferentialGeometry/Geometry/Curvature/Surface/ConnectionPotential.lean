@@ -56,7 +56,7 @@ theorem surfaceGramDet_pos [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E �
   bilin_gram_pos_of_linearIndependent (hsymm y)
     ((b y).isCoercive_of_posDef (hpos y)) hli
 
-private theorem fderiv_comp_add_period (f : E → ℝ) {w : E} (hf : ∀ y, f (y + w) = f y)
+theorem fderiv_comp_add_period (f : E → ℝ) {w : E} (hf : ∀ y, f (y + w) = f y)
     (y : E) : fderiv ℝ f (y + w) = fderiv ℝ f y := by
   have h : (fun z => f (z + w)) = f := funext hf
   rw [← fderiv_comp_add_right, h]

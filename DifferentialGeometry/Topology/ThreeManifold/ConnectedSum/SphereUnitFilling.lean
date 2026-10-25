@@ -316,9 +316,6 @@ def sphereChartPartial (P : S3) : PartialDiffeomorph 𝓘(ℝ, E3) (𝓡 3) E3 S
     have h := ContMDiff.comp_contMDiffOn hlin (contMDiffOn_stereographic P)
     simpa only [Function.comp_def] using h
 
-lemma sphereChartPartial_toFun (P : S3) (u : E3) :
-    (sphereChartPartial P).toPartialEquiv u = (stereographic' 3 P).symm (-((2 : ℝ) • u)) := rfl
-
 lemma sphereChartPartial_apply (P : S3) (u : E3) :
     sphereChartPartial P u = (stereographic' 3 P).symm (-((2 : ℝ) • u)) := rfl
 

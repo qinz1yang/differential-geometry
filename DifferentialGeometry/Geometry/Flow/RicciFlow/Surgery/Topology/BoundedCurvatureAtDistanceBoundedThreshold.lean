@@ -35,41 +35,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X L f) (M : MetricConvergenceData F)
-    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    {rho : ℝ} (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
-      IsCompact (riemannianClosedBallOf L.metric L.basepoint R))
-    {R : ℝ} (hR : 0 < R) (hRrho : R < rho) :
-    ∃ B : ℝ, ∀ᶠ n in atTop, ∀ y : (X.obj (f n)).M,
-      riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint y < ENNReal.ofReal R →
-        metricScalarAt (X.obj (f n)).metric y ≤ B := by
-  exact DifferentialGeometry.CheegerGromovCompactness.exists_eventually_scalar_bound_on_ball_of_pointed_convergence
-    F M hcanonical hR hRrho hcompact
-
-private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
-    scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  simp only [scaleMetric_inner]
-  rw [habc]
-  ring
-
-private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
-    {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
-    (hcover : Metric.closedBall q d ⊆
-      insert q (range (fun z : W => (z : UniformSpace.Completion W))))
-    (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
-    (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
-    IsCompact (Metric.closedBall x r) := by
-  exact (UniformSpace.Completion.coe_isometry (α := W)).isCompact_closedBall_of_punctured_closedBall
-    hK hcover hr hd
-
-private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar {M : Type*} [TopologicalSpace M]
+theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) {f : M → ℝ} (hf : Continuous f) {y z : M}
     {r : ℝ} (hyz : riemannianEDistOf g y z < ENNReal.ofReal r) {c : ℝ}
@@ -207,7 +173,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold
   have hAbig := (hAlim.comp hφ.tendsto_atTop).eventually_gt_atTop
     (C2 * (metricScalarAt Pl.metric (g τ) + 1))
   have hRτup := hRτ.eventually (eventually_lt_nhds (lt_add_one (metricScalarAt Pl.metric (g τ))))
-  apply nonempty_spatial_neck_at_limit_of_endpoint_blowup M2 hcanonical2 halpha halpha1
+  apply Geometry.SpatialNeck.nonempty_of_pointed_limit_blowup M2 hcanonical2 halpha halpha1
     (fun n => γ (φ n) τ) (fun n => γ (φ n) (ell (φ n))) (g τ) τ.property.1 τ.property.2
     hcompact ((le_max_left _ _).trans_lt hτ)
     ((hconv {τ} isCompact_singleton).tendsto_at (mem_singleton τ)) ?_ (fun n => ell (φ n))
@@ -507,7 +473,7 @@ private theorem punctured_cone_rescaled_distance_bounds {c Q A d B : ℝ}
       exact (by nlinarith only [hupper, hmul] : A * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
     exact ((Real.le_sqrt_of_sq_le hup).trans_lt (lt_add_one _)).le
 
-private theorem secLower_zero_of_nonnegative_curvatureOperator
+theorem secLower_zero_of_nonnegative_curvatureOperator
     {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
     [IsManifold ThreeModel ∞ Z] [T2Space Z] (g : SmoothRiemannianMetric ThreeModel Z)
     (hnonneg : ∀ z, metricAlgebraicCurvatureTensorAt g z ∈

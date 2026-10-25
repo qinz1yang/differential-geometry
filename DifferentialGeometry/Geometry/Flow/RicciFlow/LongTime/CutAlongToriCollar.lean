@@ -80,7 +80,7 @@ theorem levelSignedCollar_height {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) {y :
   have h2 : p.2 < 1 := hp'.2
   refine ⟨(p.1, halfSpaceOneLift (p.2 + S)), ?_, (levelSignedCollar_apply T S i p).symm⟩
   change (halfSpaceOneLift (p.2 + S)).val 0 ≤ S + 1
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith)]
+  rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith)]
   linarith
 
 end DifferentialGeometry.RicciFlow.LongTime

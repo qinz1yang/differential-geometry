@@ -88,13 +88,13 @@ private theorem maximum_morse_index_eq_dimension_model (hf : ContMDiff I 𝓘(�
   let y := recombine hk 0 (R • u)
   have hRu : ‖R • u‖ = R := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos hR, hu, mul_one]
   have hbound : morseNorm n y ≤ R := by
-    have hs := morseNorm_recombine_sq hk 0 (R • u)
+    have hs := morseNorm_sq_recombine hk 0 (R • u)
     rw [norm_zero, zero_pow (by decide : 2 ≠ 0), zero_add, hRu] at hs
     change morseNorm n (recombine hk 0 (R • u)) ≤ R
     nlinarith
   have he := hnormal y hbound
   rw [morseNormalForm_split, show posPart hk y = R • u from posPart_recombine hk 0 (R • u),
-    show negPart hk y = 0 from negPart_recombine hk 0 (R • u), hRu, norm_zero,
+    show negPart hk y = 0 from DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine hk 0 (R • u), hRu, norm_zero,
     zero_pow (by decide : 2 ≠ 0), sub_zero] at he
   have hm := hsmall' y hbound
   nlinarith [sq_pos_of_pos hR]

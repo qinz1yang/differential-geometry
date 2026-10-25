@@ -17,7 +17,7 @@ open DifferentialGeometry.RicciFlow.Perelman
 universe u
 variable {H : ObservedHistory.{u}}
 
-private theorem mem_regularizedStage_Icc {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Icc a b)
+theorem mem_regularizedStage_Icc {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Icc a b)
     {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Icc (H.time j) (H.stageEndTime j)) :
     r ∈ Icc (H.regularizedStageStart T a j) (H.regularizedStageEnd T b j) := by
   have hr0 : 0 ≤ r := ha.trans hr.1
@@ -57,7 +57,7 @@ namespace LWindow
 
 variable {lo hi lo₁ hi₁ lo₂ hi₂ : Fin (H.eventCount + 1)} {T : ℝ}
 
-private theorem mem_range_of_mem_Icc (W : H.LWindow lo hi T) {r : ℝ} (hr : r ∈ Ioo W.a W.b)
+theorem mem_range_of_mem_Icc (W : H.LWindow lo hi T) {r : ℝ} (hr : r ∈ Ioo W.a W.b)
     {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Icc (H.time j) (H.stageEndTime j)) :
     lo ≤ j ∧ j ≤ hi := by
   have ha := W.nonneg
@@ -726,7 +726,7 @@ private theorem bounds_of_regularizedCost_eq
   obtain ⟨A, -, -, hupper, hlower, -⟩ := hne
   exact ⟨hupper, hlower⟩
 
-private theorem node_of_regularCrossing
+theorem node_of_regularCrossing
     (hcross : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
       (H.event i).RegularCrossing
         (α ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ (Real.sqrt (T - H.time i.succ)))

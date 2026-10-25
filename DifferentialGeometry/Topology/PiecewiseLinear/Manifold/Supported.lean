@@ -1,35 +1,10 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 
 open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-private theorem image_eq_of_eqOn_compl_of_subset {X : Type*} [TopologicalSpace X]
-    (h : X ≃ₜ X) {C A : Set X} (hfix : EqOn h id Cᶜ) (hCA : C ⊆ A) : h '' A = A := by
-  apply Subset.antisymm
-  · rintro y ⟨x, hxA, rfl⟩
-    by_cases hxC : x ∈ C
-    · apply hCA
-      by_contra hnot
-      have hfixed : h (h x) = h x := hfix hnot
-      have heq : h x = x := h.injective hfixed
-      exact hnot (heq.symm ▸ hxC)
-    · rw [hfix hxC]
-      exact hxA
-  · intro y hyA
-    refine ⟨h.symm y, ?_, h.apply_symm_apply y⟩
-    by_cases hyC : y ∈ C
-    · apply hCA
-      by_contra hnot
-      have hfixed : h (h.symm y) = h.symm y := hfix hnot
-      have heq : y = h.symm y := (h.apply_symm_apply y).symm.trans hfixed
-      exact hnot (heq ▸ hyC)
-    · have hfixed : h y = y := hfix hyC
-      have heq : h.symm y = y := by
-        apply h.injective
-        rw [h.apply_symm_apply, hfixed]
-      simpa only [heq] using hyA
 
 theorem IsPLOn.symm_of_supported_homeomorph {n : ℕ} {M : Type*}
     [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
@@ -52,7 +27,7 @@ theorem IsPLOn.symm_of_supported_homeomorph {n : ℕ} {M : Type*}
     IsPLOn.isPLHomeomorphInto_model hplu hP.isPolyhedron.isCompact
       (fun x hx y hy hxy => hu.injOn hx hy (ψ.injective hxy))
   have hψP : ψ '' (u '' P) = u '' P :=
-    image_eq_of_eqOn_compl_of_subset ψ hfix (hKP.trans interior_subset)
+    image_eq_of_homeomorph_eqOn_compl_of_subset ψ hfix (hKP.trans interior_subset)
   let τ := Function.invFunOn u P
   have hleft : LeftInvOn τ u P := hu.injOn.leftInvOn_invFunOn
   have hright : RightInvOn τ u (u '' P) := hu.injOn.bijOn_image.invOn_invFunOn.2

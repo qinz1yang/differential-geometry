@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+import DifferentialGeometry.Topology.Manifold.CollarStretch
 
 set_option autoImplicit false
 
@@ -13,14 +14,6 @@ universe u v
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-private theorem surgeryContinuousHalfLift : Continuous halfSpaceOneLift := by
-  have he : halfSpaceOneLift = fun t : ℝ =>
-      halfSpaceOneHomeomorph.symm ⟨max 0 t, le_max_left 0 t⟩ :=
-    funext halfSpaceOneLift_eq
-  rw [he]
-  exact halfSpaceOneHomeomorph.symm.continuous.comp
-    ((continuous_const.max continuous_id).subtype_mk (fun t => le_max_left 0 t))
-
 private def surgeryClampedHalfPoint (s : {r : ℝ // 0 ≤ r}) : EuclideanHalfSpace 1 :=
   halfSpaceOneLift (min (s : ℝ) (1 / 2))
 
@@ -30,7 +23,7 @@ private theorem surgeryClampedHalfPoint_coord (s : {r : ℝ // 0 ≤ r}) :
   exact max_eq_left (le_min s.property (by norm_num))
 
 private theorem surgeryClampedHalfPoint_continuous : Continuous surgeryClampedHalfPoint :=
-  surgeryContinuousHalfLift.comp (continuous_subtype_val.min continuous_const)
+  continuous_lift.comp (continuous_subtype_val.min continuous_const)
 
 private theorem surgeryClampedHalfPoint_zero :
     surgeryClampedHalfPoint 0 = halfZero := by

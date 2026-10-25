@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.Alternating.Curry
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FinCases
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation.Split
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation.Split
 import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
 
 set_option autoImplicit false

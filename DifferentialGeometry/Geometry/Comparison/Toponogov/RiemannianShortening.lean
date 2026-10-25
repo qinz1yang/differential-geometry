@@ -6,6 +6,7 @@ Authors: Bennett Chow, OpenAI
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
 import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+import DifferentialGeometry.Geometry.Comparison.Toponogov.HingeComparison
 
 set_option autoImplicit false
 
@@ -33,19 +34,6 @@ def squaredRiemannianPairDefect (g : SmoothRiemannianMetric I M)
     (alpha beta : ℝ → M) (s t : ℝ) : ℝ :=
   s ^ 2 + t ^ 2 -
     riemannianDistance (I := I) g (alpha s) (beta t) ^ 2
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E]
-    [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem riemannianEDistOf_ne_top_of_distance_pos
-    (g : SmoothRiemannianMetric I M) {x y : M}
-    (hpos : 0 < riemannianDistance (I := I) g x y) :
-    riemannianEDistOf (I := I) g x y ≠ (⊤ : ℝ≥0∞) := by
-  intro htop
-  unfold riemannianDistance at hpos
-  rw [htop] at hpos
-  simp at hpos
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]

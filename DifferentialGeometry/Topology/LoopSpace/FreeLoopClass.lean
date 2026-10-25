@@ -48,7 +48,7 @@ private lemma sphereCubeVector_eq_param (x : I^(Fin 2)) (hx : x ∉ Cube.boundar
   classical
   simp only [sphereCubeVector, ite_eq_right hx, sphereCubeInteriorParam, openCubeCoordinate]
 
-private lemma vec3_two (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 2 = c := by
+lemma vec3_two (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 2 = c := by
   rw [Matrix.cons_val_two]
   rfl
 
@@ -286,7 +286,7 @@ private def sfParam (p : ℝ × ℝ) : ThreeSpace :=
   WithLp.toLp 2 ![2 * p.1 / (1 + p.1 ^ 2 + p.2 ^ 2), -2 * p.2 / (1 + p.1 ^ 2 + p.2 ^ 2),
     (p.1 ^ 2 + p.2 ^ 2 - 1) / (1 + p.1 ^ 2 + p.2 ^ 2)]
 
-private lemma sf_single_eq : (EuclideanSpace.single 2 1 : ThreeSpace) = PiLp.single 2 2 1 := rfl
+lemma sf_single_eq : (EuclideanSpace.single 2 1 : ThreeSpace) = PiLp.single 2 2 1 := rfl
 
 private lemma sf_coe (x : I^(Fin 2)) :
     ((sphereCubeParameter x : Sphere 2) : ThreeSpace) = sphereCubeVector x := rfl
@@ -296,20 +296,20 @@ private lemma sf_sphereCubeVector_eq_param (x : I^(Fin 2)) (hx : x ∉ Cube.boun
   classical
   simp only [sphereCubeVector, ite_eq_right hx, sfParam, sfMap]
 
-private lemma sf_sphereCubeVector_eq_north (x : I^(Fin 2)) (hx : x ∈ Cube.boundary (Fin 2)) :
+lemma sf_sphereCubeVector_eq_north (x : I^(Fin 2)) (hx : x ∈ Cube.boundary (Fin 2)) :
     sphereCubeVector x = EuclideanSpace.single 2 1 := by
   classical
   simp only [sphereCubeVector, ite_eq_left hx]
 
-private lemma sf_north_zero : ((EuclideanSpace.single 2 1 : ThreeSpace)) 0 = 0 := by
+lemma sf_north_zero : ((EuclideanSpace.single 2 1 : ThreeSpace)) 0 = 0 := by
   have h : ¬ ((0 : Fin 3) = 2) := by decide
   simp only [sf_single_eq, PiLp.single_apply, h, ite_false]
 
-private lemma sf_north_one : ((EuclideanSpace.single 2 1 : ThreeSpace)) 1 = 0 := by
+lemma sf_north_one : ((EuclideanSpace.single 2 1 : ThreeSpace)) 1 = 0 := by
   have h : ¬ ((1 : Fin 3) = 2) := by decide
   simp only [sf_single_eq, PiLp.single_apply, h, ite_false]
 
-private lemma sf_north_two : ((EuclideanSpace.single 2 1 : ThreeSpace)) 2 = 1 := by
+lemma sf_north_two : ((EuclideanSpace.single 2 1 : ThreeSpace)) 2 = 1 := by
   simp only [sf_single_eq, PiLp.single_apply]
   norm_num
 
@@ -329,7 +329,7 @@ private lemma sf_param_two (p : ℝ × ℝ) :
 
 private lemma sf_denom_pos (p : ℝ × ℝ) : 0 < p.1 ^ 2 + p.2 ^ 2 + 1 := by positivity
 
-private lemma sf_denom_ne (p : ℝ × ℝ) : p.1 ^ 2 + p.2 ^ 2 + 1 ≠ 0 :=
+lemma sf_denom_ne (p : ℝ × ℝ) : p.1 ^ 2 + p.2 ^ 2 + 1 ≠ 0 :=
   ne_of_gt (sf_denom_pos p)
 
 private lemma sf_norm_sq (p : ℝ × ℝ) : ‖sfParam p‖ ^ 2 = 1 := by
@@ -443,7 +443,7 @@ private lemma sf_not_boundary_coords {y : I^(Fin 2)} (hy : y ∉ Cube.boundary (
   have h1 : ((y i : I) : ℝ) ≠ 1 := fun hc => hy ⟨i, Or.inr (Subtype.ext hc)⟩
   exact ⟨lt_of_le_of_ne (y i).2.1 (Ne.symm h0), lt_of_le_of_ne (y i).2.2 h1⟩
 
-private lemma sf_sphereCubeVector_eq_iff (a b : I^(Fin 2)) :
+lemma sf_sphereCubeVector_eq_iff (a b : I^(Fin 2)) :
     sphereCubeVector a = sphereCubeVector b ↔
       a = b ∨ (a ∈ Cube.boundary (Fin 2) ∧ b ∈ Cube.boundary (Fin 2)) := by
   classical
@@ -525,7 +525,7 @@ private lemma sf_param_recover (v : ThreeSpace) (hv : ‖v‖ = 1)
     rw [PiLp.toLp_apply, Matrix.cons_val_two]
     rfl
 
-private lemma sf_sphereCubeParameter_surjective : Function.Surjective sphereCubeParameter := by
+lemma sf_sphereCubeParameter_surjective : Function.Surjective sphereCubeParameter := by
   intro z
   by_cases hz : (z : ThreeSpace) = EuclideanSpace.single 2 1
   · refine ⟨0, ?_⟩
@@ -821,23 +821,6 @@ theorem forgetBasedSphere_natural {P Q : Type u} [TopologicalSpace P] [Topologic
     change FreeHomotopyClass.mk ((loopPostcompose g).comp (sphereFactor c)) =
       FreeHomotopyClass.mk (sphereFactor (genLoopPostcompose (loopPostcompose g) c))
     rw [sphereFactor_natural g c]
-
-private theorem pathTransportClass_eq_mk_genLoopTransport {x y : X} (n : ℕ) (p : Path x y)
-    (c : GenLoop (Fin (n + 1)) X x) :
-    pathTransportClass p c = Quotient.mk _
-      (DifferentialGeometry.Topology.genLoopTransport n p c) :=
-  ((Classical.choose_spec (exists_unique_pathTransportClass p c)).2 _
-    ⟨DifferentialGeometry.Topology.genLoopTransport n p c, rfl,
-      ⟨⟨DifferentialGeometry.Topology.cubePathHomotopy n p c,
-        DifferentialGeometry.Topology.cubePathHomotopy_boundary n p c⟩⟩⟩).symm
-
-private theorem pathTransport_eq_homotopyGroupTransport {x y : X} (n : ℕ) (p : Path x y)
-    (a : HomotopyGroup (Fin (n + 1)) X x) :
-    pathTransport (k := n + 1) p a = DifferentialGeometry.Topology.homotopyGroupTransport n p a := by
-  induction a using Quotient.inductionOn with
-  | h c =>
-    rw [pathTransport_pathTransportClass, pathTransportClass_eq_mk_genLoopTransport n p c]
-    rfl
 
 theorem sphereFactor_genLoopTransport_homotopic {x y : X} (γ : Path x y)
     (c : GenLoop (Fin 2) X x) :
@@ -1208,7 +1191,7 @@ theorem positiveFreeLoopClass_eq (o : TangentOrientationSection M) (q : M) :
   rw [hbase]
   have htransport : DifferentialGeometry.Topology.homotopyGroupTransport 2 p
       (positiveHomotopyClass o q₀) = positiveHomotopyClass o q := by
-    rw [← pathTransport_eq_homotopyGroupTransport 2 p (positiveHomotopyClass o q₀)]
+    rw [← pathTransport_class_eq 2 p (positiveHomotopyClass o q₀)]
     exact positiveHomotopyClass_pathTransport o p
   have hmain : positiveBasedLoopClass o q =
       DifferentialGeometry.Topology.homotopyGroupTransport 1 (p.map constantLoops.continuous)

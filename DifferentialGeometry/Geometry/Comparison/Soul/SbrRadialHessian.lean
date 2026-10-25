@@ -3,8 +3,9 @@ import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
 
 set_option autoImplicit false
 
-open private branchHess_perp_le_of_minimizing branchHess_perp_radial_eq_zero branchHess_symm
-  from DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+open DifferentialGeometry.Geometry.Riemannian (branchHess_perp_le_of_minimizing)
+open DifferentialGeometry.Geometry.Riemannian (branchHess_perp_radial_eq_zero)
+open DifferentialGeometry.Geometry.Riemannian (branchHess_symm)
 
 noncomputable section
 
@@ -73,7 +74,7 @@ theorem branchHess_le_perpendicular_sq_of_minimizing
   let Hess := hessFun (I := I) g (branchRadius (I := I) g B) q
   have hv : 0 < g.inner p v v := by
     dsimp only [v]
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have hVsq : g.inner q V V = L ^ 2 := by
     calc
@@ -81,7 +82,7 @@ theorem branchHess_le_perpendicular_sq_of_minimizing
         exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
       _ = L ^ 2 := by
         dsimp only [v]
-        rw [gInner_smul_self (I := I) g p L u, hu, mul_one]
+        rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu, mul_one]
   let a : Real := g.inner q V Y / L ^ 2
   let Z : TangentSpace I q := Y - a • V
   have hZperp : g.inner q V Z = 0 := by
@@ -225,7 +226,7 @@ theorem branchHess_le_gradient_sq_of_minimizing
   let q := intrinsicGeodesic (I := I) g hEnorm p (L • u) 1
   let V := curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p (L • u)) 1
   have hv : 0 < g.inner p (L • u) (L • u) := by
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have hroot : Real.sqrt (g.inner p (L • u) (L • u)) = L := by
     rw [sqrt_gInner_smul_self (I := I) g p hL.le u, hu, Real.sqrt_one, mul_one]

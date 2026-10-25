@@ -182,7 +182,7 @@ private theorem seam_halfdisk_subset_buffer {r : ℝ} (hr : 0 < r) :
   intro z hz
   exact lt_of_le_of_lt (show dist z (0 : ℂ) ≤ r from hz.2) (by linarith)
 
-private theorem inner_cast_seam
+theorem inner_cast_seam
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
     (v w : TangentSpace 𝓘(ℝ, E) y) :
     g.inner x (tangentSpaceCast 𝓘(ℝ, E) y x v)
@@ -190,14 +190,14 @@ private theorem inner_cast_seam
   subst y
   rfl
 
-private theorem inner_section_cast_seam
+theorem inner_section_cast_seam
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
     (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (w : TangentSpace 𝓘(ℝ, E) y) :
     g.inner x (Y x) (tangentSpaceCast 𝓘(ℝ, E) y x w) = g.inner y (Y y) w := by
   subst y
   rfl
 
-private theorem continuousOn_seam_gram
+theorem continuousOn_seam_gram
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H : Set ℂ}
     (hH : UniqueDiffOn ℝ H) (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 F H) :
     ContinuousOn (fun z => gramWithin g F H z 1 1) H := by

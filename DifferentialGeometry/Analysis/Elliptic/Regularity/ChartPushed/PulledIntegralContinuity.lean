@@ -715,60 +715,6 @@ theorem rhs_integral_smooth_tendsto_chartPulledIntegralCLM_fHLeibniz
   exact chartPulledIntegralCLM_RHS_tendsto_of_fHLeibniz_tendsto
     (I := I) (M := M) g α u_h hu_h hθ_cont hθ_cs hθ_support h_fHLeibniz_tendsto
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem laplacianDomain_variational_identity_partial
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (u_h : H1Compl g) (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α)
-    {v : ℕ → SmoothScalar g}
-    (h_fHLeibniz_tendsto :
-      Tendsto (fun n => leibnizCompensatedSource (I := I) (M := M) g α
-          (smoothToH1Compl (I := I) (M := M) g (v n))
-          (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (v n)))
-        atTop (𝓝 (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h))) :
-    Tendsto (fun n => ∫ y in chartTargetEuclid (I := I) (M := M) α,
-        densityOnEuclid (I := I) g α y *
-          ((pouScalar (I := I) (M := M) α (v n)).oneSubLapClassical.toFun)
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-          ψ y ∂(volume : Measure EuclN))
-      atTop (𝓝 (chartPulledIntegralCLM (I := I) (M := M) g α
-        (θ := fun y : EuclN => densityOnEuclid (I := I) g α y * ψ y)
-        (by
-          refine continuous_iff_continuousAt.mpr fun y => ?_
-          by_cases hy : y ∈ tsupport ψ
-          · have hy_T : y ∈ chartTargetEuclid (I := I) (M := M) α := hψ_support hy
-            have hOpen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-              Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
-            have h_dens : ContinuousAt (densityOnEuclid (I := I) g α) y :=
-              ((densityOnEuclid_contDiffOn (I := I) g α).continuousOn).continuousAt
-                (hOpen.mem_nhds hy_T)
-            exact h_dens.mul hψ.continuous.continuousAt
-          · have h_compl_open : IsOpen (tsupport ψ)ᶜ := (isClosed_tsupport _).isOpen_compl
-            have h_ev : (fun y => densityOnEuclid (I := I) g α y * ψ y) =ᶠ[𝓝 y]
-                (fun _ => (0 : ℝ)) := by
-              filter_upwards [h_compl_open.mem_nhds hy] with z hz
-              have hψ_z : ψ z = 0 := image_eq_zero_of_notMem_tsupport hz
-              rw [hψ_z, mul_zero]
-            refine ContinuousAt.congr ?_ h_ev.symm
-            exact continuousAt_const)
-        (by
-          refine HasCompactSupport.intro (hψ_cs : IsCompact (tsupport ψ)) (fun y hy => ?_)
-          have hψ_y : ψ y = 0 := image_eq_zero_of_notMem_tsupport hy
-          rw [hψ_y, mul_zero])
-        (by
-          refine subset_trans (closure_mono ?_) hψ_support
-          intro y hy
-          rw [Function.mem_support] at hy
-          by_contra hyψ
-          apply hy
-          have hψ_y : ψ y = 0 := Function.notMem_support.mp hyψ
-          rw [hψ_y, mul_zero])
-        (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h))) := by
-  exact rhs_integral_smooth_tendsto_chartPulledIntegralCLM_fHLeibniz
-    (I := I) (M := M) g α u_h hu_h hψ hψ_cs hψ_support h_fHLeibniz_tendsto
-
 end ChartPulledIntegralContinuity
 end Laplacian
 end Analysis

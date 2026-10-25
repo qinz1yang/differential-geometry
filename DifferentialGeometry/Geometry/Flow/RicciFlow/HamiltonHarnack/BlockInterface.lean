@@ -28,7 +28,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Spectral
 open scoped Manifold ContDiff BigOperators
@@ -264,19 +264,6 @@ theorem hamiltonBlockExactEvolution_eq_gram_reaction_add_sigma_square
   rw [hamiltonBlock_exact_evolution_eq_j_add_sigma_square,
     hamiltonBlockJ_eq_gram_reaction Y X U W hY hU]
 
-theorem hamiltonBlock_exact_evolution_nonneg_of_gram
-    {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (Y : κ -> ι -> ι -> Real) (X : κ -> ι -> Real)
-    (U : ι -> ι -> Real) (W : ι -> Real)
-    (hY : ∀ r a b, Y r a b = -Y r b a)
-    (hU : ∀ a b, U a b = -U b a) :
-    0 ≤ hamiltonBlockExactEvolution
-      (DifferentialGeometry.Analysis.Spectral.hamiltonGramK Y)
-      (DifferentialGeometry.Analysis.Spectral.hamiltonGramP Y X)
-      (DifferentialGeometry.Analysis.Spectral.hamiltonGramM X) U W := by
-  unfold hamiltonBlockExactEvolution
-  exact hamiltonBlock_pre_square_nonneg_of_gram Y X U W hY hU
-
 theorem hamiltonBlock_exact_evolution_nonneg_of_psd
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
@@ -293,7 +280,7 @@ theorem hamiltonBlock_exact_evolution_nonneg_of_psd
     (hamiltonBlockPSD_iff_exists_gram_factorization
       (K := K) (P := P) (M := M) hKPair hKSkew hPSkew hMSymm).mp hPSD
   rw [hK, hP, hM]
-  exact hamiltonBlock_exact_evolution_nonneg_of_gram Y X U W hY hU
+  exact hamiltonBlockPSD_reaction_nonneg_of_gram Y X U W hY hU
 
 theorem hamiltonBlockSigma_eq_zero_of_psd_quadratic_eq_zero
     (K : Idx -> Idx -> Idx -> Idx -> Real)
@@ -517,23 +504,6 @@ def hamiltonCoordinateTwoForm
     (U : HamiltonHarnackTwoForm (TangentSpace I x))
     (a b : Idx) : Real :=
   U (vec2 (I := I) (basis a) (basis b))
-
-private theorem sum_fin_three_fun {A : Type*} [Fintype A]
-    {B : Type*} [AddCommMonoid B] (F : (Fin 3 -> A) -> B) :
-    (∑ slots : Fin 3 -> A, F slots) =
-      ∑ a, ∑ b, ∑ c, F ![a, b, c] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 2]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Tensor0SBundle.sum_fin_succ_fun 1]
-  apply Finset.sum_congr rfl
-  intro b _
-  rw [Tensor0SBundle.sum_fin_one_fun]
-  apply Finset.sum_congr rfl
-  intro c _
-  congr 1
-  funext i
-  fin_cases i <;> rfl
 
 private theorem sum_fin_two_fun {A : Type*} [Fintype A]
     {B : Type*} [AddCommMonoid B] (F : (Fin 2 -> A) -> B) :

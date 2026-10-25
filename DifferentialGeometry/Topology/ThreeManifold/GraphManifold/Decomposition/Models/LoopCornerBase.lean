@@ -33,7 +33,7 @@ theorem loopCircleCornerBase_compact : IsCompact loopCircleCornerBase := by
   rw [loopBaseCorner_source]
   exact loopCornerFill_source
 
-private theorem baseCorners_pairwise : Pairwise fun b b' : Bool =>
+theorem baseCorners_pairwise : Pairwise fun b b' : Bool =>
     Disjoint (loopBaseCorner b).target (loopBaseCorner b').target := by
   intro b b' h
   cases b <;> cases b'

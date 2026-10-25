@@ -55,13 +55,10 @@ theorem swap_blendFn (hθ : 0 < σ.θ₂) (z : ℂ) :
     field_simp
     ring
 
-theorem continuousAt_discAngle' {z : ℂ} (hz : z ∈ σ.domOne) :
-    ContinuousAt (fun u => discAngle (σ.discOne u)) z := σ.continuousAt_discAngle hz
-
 theorem isOpen_wallSetOneC (hθ : 0 < σ.θ₂) : IsOpen σ.wallSetOneC := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨hz0, h2, hz1⟩
-  have hup := isOpen_upper.mem_nhds hz0
+  have hup := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper.mem_nhds hz0
   have h2e := continuousAt_const.eventually_lt (σ.continuousAt_etaTwoC hθ hz0) h2
   change σ.wallSetOneC ∈ 𝓝 z
   rcases hz1 with h | ⟨hd, hφ, h'⟩
@@ -88,7 +85,7 @@ theorem isOpen_wallSetZeroC (hθ : 0 < σ.θ₂) : IsOpen (σ.wallSetZeroC hθ) 
 theorem isOpen_conePartTwo : IsOpen σ.conePartTwo := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨hz0, h⟩
-  have hup := isOpen_upper.mem_nhds hz0
+  have hup := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper.mem_nhds hz0
   change σ.conePartTwo ∈ 𝓝 z
   rcases h with h | ⟨hd, hc⟩
   · filter_upwards [hup, (σ.continuousAt_etaOne hz0).eventually_lt continuousAt_const h]

@@ -82,20 +82,6 @@ theorem smoothMulH1Compl_smoothToH1Compl_mem_laplacianDomainPow_two_of_christoff
     (hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_connector
       (I := I) (M := M) g φ v h_transfer h_discharge)
 
-theorem smoothCase_variational_identity_of_christoffel_discharge
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_transfer : perChartAeTransferableSmoothCase (I := I) (M := M) g φ v)
-    (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
-    gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) =
-      H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
-          (gradInnerLaplacianRhs (I := I) (M := M) g φ
-            (smoothToH1Compl_mem_laplacianDomainPow_two
-              (I := I) (M := M) g v))) :=
-  gradInnerCLM_eq_H1ComplToLp_resolvent_smooth_of_christoffel_discharge
-    (I := I) (M := M) g φ v h_transfer h_discharge
-
 theorem gradInnerCLM_eq_H1ComplToLp_resolvent_smoothCase_of_discharge
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
     (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
@@ -130,19 +116,6 @@ theorem smoothMulH1Compl_smoothToH1Compl_mem_laplacianDomainPow_two_of_discharge
   smoothMulH1Compl_smoothToH1Compl_mem_laplacianDomainPow_two_of_christoffel_discharge
     (I := I) (M := M) g φ v
     (perChartAeTransferableSmoothCase_holds (I := I) (M := M) g φ v) h_discharge
-
-theorem smoothCase_variational_identity_of_discharge
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
-    gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) =
-      H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
-          (gradInnerLaplacianRhs (I := I) (M := M) g φ
-            (smoothToH1Compl_mem_laplacianDomainPow_two
-              (I := I) (M := M) g v))) :=
-  gradInnerCLM_eq_H1ComplToLp_resolvent_smoothCase_of_discharge
-    (I := I) (M := M) g φ v h_discharge
 
 end GradInnerLaplacianSmoothCanonical
 end Laplacian

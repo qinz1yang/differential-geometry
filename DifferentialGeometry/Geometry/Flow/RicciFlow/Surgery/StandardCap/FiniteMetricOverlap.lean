@@ -13,7 +13,7 @@ private abbrev AgreementIC := (𝓡 2).prod 𝓘(ℝ)
 private def controlledInclusion {A B r : ℝ} (hA : 0 < A) (hAB : 2 * A < B) (hstatic : r ≤ B) :
     positiveCuttingCylinder r → openCylinder B :=
   Opens.inclusion (le_trans (positiveCuttingCylinder_subset_insertion hA hstatic)
-    (insertionCylinder_le_openCylinder hAB))
+    (insertionCylinder_le_original hAB))
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -75,7 +75,7 @@ private theorem positive_inner
     contMDiff_finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj I hdim hs U R hRet
   have hC : ContMDiff AgreementIC I ∞ C := d.oriented.controlledMap_smooth
   have hrho : ContMDiff AgreementIC AgreementIC ∞ rho := contMDiff_inclusion
-    (le_trans (positiveCuttingCylinder_subset_insertion hA hstatic) (insertionCylinder_le_openCylinder w.properties.cut_fit))
+    (le_trans (positiveCuttingCylinder_subset_insertion hA hstatic) (insertionCylinder_le_original w.properties.cut_fit))
   have he : G ∘ alpha = C ∘ rho := by
     funext p
     apply Subtype.ext

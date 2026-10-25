@@ -72,7 +72,7 @@ theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
       (X.obj (f n)).metric.inner (maps.partialDiffeomorph n z)
         (mfderiv I3 I3 (maps.partialDiffeomorph n) z v)
         (mfderiv I3 I3 (maps.partialDiffeomorph n) z v) - L.metric.inner z v v at hh
-    have hnonneg := inner_self_nonneg (X.obj (f n)).metric
+    have hnonneg := HasCurvDerivBound.inner_self_nonneg (X.obj (f n)).metric
       (maps.partialDiffeomorph n z) (mfderiv I3 I3 (maps.partialDiffeomorph n) z v)
     nlinarith
   have houter (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹) :

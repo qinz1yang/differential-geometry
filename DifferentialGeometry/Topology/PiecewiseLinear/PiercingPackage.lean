@@ -83,7 +83,7 @@ theorem exists_section34PiercingPackage [T2Space M₁] [SecondCountableTopology 
     linarith [hG₀dist w x hx, hδ w]
   have hG₀chart := hcharts G₀ (fun w x hx =>
     (hG₀δ w x hx).trans_le ((min_le_right _ _).trans (min_le_left _ _)))
-  obtain ⟨G, hG, hGG₀, -, hboundaryCross⟩ := exists_section34_relative_vertex_crossings hprep
+  obtain ⟨G, hG, hGG₀, -, hboundaryCross⟩ := exists_pl_surface_general_position hprep
     hG₀ (fun w x hx => (hG₀δ w x hx).trans (hδε w)) hc hG₀chart
     (fun w => div_pos (hδ w) (show (0 : ℝ) < 3 by norm_num))
   have hGδ : ∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < δ w := by

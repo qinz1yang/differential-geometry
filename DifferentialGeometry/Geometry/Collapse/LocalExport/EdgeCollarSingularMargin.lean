@@ -173,7 +173,7 @@ theorem EdgeChart.collar_lower {g : SmoothRiemannianMetric I M} {hEnorm : IsMetr
   have hfin : riemannianEDist I y z ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist]
     exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm y z
+  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm y z
     hfin
   have hdlen : (riemannianEDist I y z).toReal = dist y z := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
@@ -184,7 +184,7 @@ theorem EdgeChart.collar_lower {g : SmoothRiemannianMetric I M} {hEnorm : IsMetr
   have hvv : g.inner y v v = dist y z ^ 2 := by
     rw [← hlen, Real.sq_sqrt hvpos.le]
   have hW : g.inner y W W = 1 := by
-    rw [gInner_smul_self, hvv]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]
     field_simp
   have hgeo : intrinsicGeodesic g hEnorm y W (dist y z) = z := by
     rw [← intrinsicGeodesic_smul g hEnorm y W (dist y z)]

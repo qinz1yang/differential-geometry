@@ -93,7 +93,7 @@ theorem nonempty_flowScaleInjectivityBound_of_noncollapsed_unit_curvature
   let K : ℝ := C + 1
   have hK : 0 < K := by dsimp only [K]; positivity
   obtain ⟨rJ, hrJ, hrJrho, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E) hrho hK.le
+    Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E) hrho hK.le
   let R : ℝ := min rJ (Real.pi / Real.sqrt K)
   have hR : 0 < R := lt_min hrJ (div_pos Real.pi_pos (Real.sqrt_pos.mpr hK))
   have hRj : R ≤ rJ := min_le_left _ _

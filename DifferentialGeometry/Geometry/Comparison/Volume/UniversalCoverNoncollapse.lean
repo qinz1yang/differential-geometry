@@ -39,12 +39,12 @@ private local instance universalCoverNoncollapseLiftC1 :
 
 omit [T2Space M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
   [SemilocallySimplyConnectedSpace M] [Inhabited M] in
-private theorem universalCoverNoncollapseSecondCountable
+theorem universalCoverNoncollapseSecondCountable
     (I : ModelWithCorners ℝ E H) : SecondCountableTopology M := by
   let _ : SecondCountableTopology H := I.secondCountableTopology
   exact ChartedSpace.secondCountable_of_sigmaCompact H M
 
-private theorem universalCover_volume_image_le_geometry
+theorem universalCover_volume_image_le_geometry
     [SecondCountableTopology M] (g : SmoothRiemannianMetric I M)
     (U : Set (UniversalCover M)) (hU : IsOpen U) :
     riemannianVolumeMeasure (I := I) (M := M) g
@@ -164,7 +164,7 @@ private theorem universalCover_volume_image_le_geometry
       intro x _ v w
       have hd : mfderiv I I Φ₁ x = ContinuousLinearMap.id ℝ E := by
         rw [show (Φ₁ : UniversalCover M → M) = proj from hcoe₁]
-        exact (UniversalCover.hasMFDerivAt_proj (I := I) (M := M) x).mfderiv
+        exact (UniversalCover.proj_deriv_id (I := I) (M := M) x).mfderiv
       have hcoe_x : Φ₁ x = proj x := congrFun hcoe₁ x
       change g.inner (proj x) v w =
         g.inner (Φ₁ x) (mfderiv I I Φ₁ x v) (mfderiv I I Φ₁ x w)

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -20,11 +21,9 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem birthPhaseContinuation_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryBirth_phase_continuation (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      birthPhaseContinuation_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -47,7 +46,7 @@ theorem boundaryBirth_phase_continuation (g : SmoothRiemannianMetric I M) :
                 (fun r => (⟨boundaryPhasePoint k σ v r,
                   boundaryPhaseJacobiLinear k σ v r w⟩ : TangentBundle 𝓘(ℝ, E) U)) t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    birthPhaseContinuation_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
@@ -55,7 +54,7 @@ theorem boundaryBirth_phase_continuation (g : SmoothRiemannianMetric I M) :
   intro V ρ hρ hgeo v₀ a hva
   let R := fun q : E × ℝ => (ρ q : M)
   have hval := DifferentialGeometry.Manifold.contMDiff_intrinsicInterior_val I ∞
-    birthPhaseContinuation_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   have hR : ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) I ∞ R V :=
     hval.comp_contMDiffOn hρ
   have henter : ∀ q ∈ V, I.IsInteriorPoint (R q) := fun q _hq => (ρ q).property

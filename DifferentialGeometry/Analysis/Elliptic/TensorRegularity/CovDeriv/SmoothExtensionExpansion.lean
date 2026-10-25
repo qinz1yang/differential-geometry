@@ -201,7 +201,7 @@ private lemma chartPushedRaw_tensorChartComponentRaw_S_k_packed_eqOn
   exact h
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclidPartial_eqOn_of_eqOn_open
+lemma euclidPartial_eqOn_of_eqOn_open
     (V : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
     (hV_open : IsOpen V)
     (u v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ)
@@ -262,22 +262,6 @@ private lemma euclidPartial_covDerivComponentEuclid_T₀_contDiffOn
       (EuclideanSpace.single n 1)).contDiff.comp_contDiffOn hfderiv
   refine hcomp.congr (fun z _ => ?_)
   rfl
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma covDerivComponentEuclid_T₀_eqOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (T₀ : SmoothCcTensor g r s) (k : Fin (Module.finrank ℝ E))
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    Set.EqOn (covDerivComponentEuclid (I := I) (M := M) g r s α T₀ k Idx Jdx)
-      (fun y =>
-        euclidPartial (E := E) k
-          (chartPushedRaw I α
-            (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y
-          + covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α k Idx Jdx y)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  covDerivComponentEuclid_eqOn (I := I) (M := M) g r s α T₀ k Idx Jdx
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -387,7 +371,7 @@ theorem covDerivComponentEuclid_smoothExtension_eq_iteratedFDeriv_add_lowerOrder
       euclidPartial_eqOn_of_eqOn_open (E := E) V hV_open _ _
         hChartPushedRaw_eq l hy
     rw [hPartialEq]
-    have hT₀_eqOn := covDerivComponentEuclid_T₀_eqOn
+    have hT₀_eqOn := covDerivComponentEuclid_eqOn
       (I := I) (M := M) g r s α T₀ k Idx Jdx
     have hT₀_partial_eq :
         euclidPartial (E := E) l

@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
+import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -56,7 +57,7 @@ theorem least_ricci_eigenpair_of_scaleMetric
     intro v
     change ricciSharp (scaleMetric c hc g) x ((Real.sqrt c)⁻¹ • v) =
       (Real.sqrt c)⁻¹ • (c⁻¹ • ricciSharp g x v)
-    rw [ricciSharp_scaleMetric]
+    rw [RicciFlow.Perelman.KappaSolutions.ricciSharp_scaleMetric]
     change c⁻¹ • ricciSharp g x ((Real.sqrt c)⁻¹ • v) =
       (Real.sqrt c)⁻¹ • (c⁻¹ • ricciSharp g x v)
     rw [map_smul, smul_smul, smul_smul]

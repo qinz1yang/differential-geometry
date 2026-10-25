@@ -54,6 +54,7 @@ import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Geometry.TensorField.Product.Basis
 import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TensorSlotSwap
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature
@@ -79,25 +80,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M] in
-private theorem homTensorTangentSpaceFiniteDimensional {x : M} :
-    FiniteDimensional ℝ (TangentSpace I x) :=
-  Tensor0SBundle.tangentSpace_finiteDimensional x
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem homTensorRSSpaceFiniteDimensional {r t : ℕ} {x : M} :
-    FiniteDimensional ℝ (TensorRSSpace r t I x) :=
-  Tensor0SBundle.tensorRSSpace_finiteDimensional r t x
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem homTensorRSSpaceT2 {r t : ℕ} {x : M} :
-    T2Space (TensorRSSpace r t I x) := by
-  unfold TensorRSSpace
-  exact ContinuousLinearMap.instT2Space
 
 def homTensorRSApplyFib (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x)
@@ -201,9 +183,9 @@ noncomputable def slotInsertHomTensorRSFib (r a c : ℕ) (x : M)
     (A : TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) :
     TensorRSSpace r (a + 1) I x →L[ℝ] TensorRSSpace r (c + 1) I x :=
   haveI : FiniteDimensional ℝ (TensorRSSpace r (a + 1) I x) :=
-    homTensorRSSpaceFiniteDimensional (I := I) (M := M)
+    tensorRSSpaceFiniteDimensional (I := I) (M := M)
   haveI : T2Space (TensorRSSpace r (a + 1) I x) :=
-    homTensorRSSpaceT2 (I := I) (M := M)
+    tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun D =>
         covGradBundleEquiv (I := I) (M := M) r c x

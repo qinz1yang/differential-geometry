@@ -134,7 +134,7 @@ theorem inter_frontier_eq_sdiff_interior {Y : Type*} [TopologicalSpace Y] (K : S
   · rintro ⟨hy, hyi⟩
     exact ⟨hy, subset_closure hy, hyi⟩
 
-private theorem inter_interior_eq_of_inter_eq {Y : Type*} [TopologicalSpace Y] {O A B : Set Y}
+theorem inter_interior_eq_of_inter_eq {Y : Type*} [TopologicalSpace Y] {O A B : Set Y}
     (hO : IsOpen O) (h : O ∩ A = O ∩ B) : O ∩ interior A = O ∩ interior B := by
   have key : ∀ C D : Set Y, O ∩ C = O ∩ D → O ∩ interior C ⊆ O ∩ interior D := by
     intro C D hCD

@@ -22,38 +22,6 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem contMDiffOn_finsetSum {ι : Type*} {u : Set M} (t : Finset ι)
-    (f : ι → M → ℝ) (hf : ∀ i ∈ t, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => f i y) u) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ t, f i y) u := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using (contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ => (0 : ℝ)) u)
-  | insert a t ha ih =>
-    rw [show (fun y => ∑ i ∈ insert a t, f i y) = fun y => f a y + ∑ i ∈ t, f i y from by
-      funext y; rw [Finset.sum_insert ha]]
-    exact (hf a (Finset.mem_insert_self a t)).add
-      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
-omit [DecidableEq Idx] in
-private theorem component_l2_finset_sum_le {ι : Type*} {r : ℕ} (t : Finset ι)
-    (f : ι → (Fin r → Idx) → ℝ) :
-    compL2 (fun n : Fin r → Idx => ∑ i ∈ t, f i n) ≤ ∑ i ∈ t, compL2 (f i) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    have h0 : compL2 (fun _ : Fin r → Idx => (0 : ℝ)) = 0 := by
-      simp [compL2, compL2Sq]
-    exact le_of_eq h0
-  | insert b t hb ih =>
-    have hrw : (fun n : Fin r → Idx => ∑ i ∈ insert b t, f i n) =
-        fun n => f b n + ∑ i ∈ t, f i n := by
-      funext n; rw [Finset.sum_insert hb]
-    rw [hrw, Finset.sum_insert hb]
-    exact le_trans (compL2_add_le _ _) (by linarith [ih])
-
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in
 theorem iterCov_succ_le_of_connection_change_tower_lt_top
@@ -98,7 +66,7 @@ theorem iterCov_succ_le_of_connection_change_tower_lt_top
     fun s m => cont_mdiff_on_christoffel_correction_field D hDsm X hX s m
   have hcorrSum_sm : ∀ m : Fin (r + 1) → Idx,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ s : Fin r, christoffelCorrectionField D X s y m) u :=
-    fun m => contMDiffOn_finsetSum Finset.univ _ (fun s _ => hcorr_sm s m)
+    fun m => cont_mdiff_on_finset_sum' Finset.univ _ (fun s _ => hcorr_sm s m)
   have htri : compL2 (iterCovComp (I := I) frame chrH
       (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x) ≤
       compL2 (iterCovComp (I := I) frame chrH

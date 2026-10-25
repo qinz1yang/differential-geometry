@@ -79,7 +79,7 @@ private lemma chartTarget_diff_K_α_subset_target (α : M) :
       chartTargetEuclid (I := I) (M := M) α := fun _ hy => hy.1
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma weakPartial_ae_zero_on_open_of_ae_zero_on_open
+lemma weakPartial_ae_zero_on_open_of_ae_zero_on_open
     {Ω U : Set EuclN} (hΩ_open : IsOpen Ω) (hU_open : IsOpen U)
     (hU_sub : U ⊆ Ω)
     {f w : EuclN → ℝ}
@@ -143,7 +143,7 @@ private lemma vol_restrict_complement_absCont_chartTarget (α : M) :
     (MeasureTheory.Measure.restrict_mono
       (chartTarget_diff_K_α_subset_target (I := I) (M := M) α) le_rfl)
 
-private lemma base_u_chart_aeEq_chartPushed
+lemma base_u_chart_aeEq_chartPushed
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
@@ -333,7 +333,7 @@ private lemma chartPushed_first_weak_partial_ae_zero_off_K_α
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
         ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    chartPushed_memW1p_two_of_laplacianDomainPow_two
+    chartPushed_memW1p_of_laplacianDomainPow_two
       (I := I) (M := M) g α hu_h
   have h_isWeak :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
@@ -408,7 +408,7 @@ private lemma chosenSecondPartialChartPushedU_ae_zero_on_chart_target_complement
     hΩ_open hU_open hU_sub (i := j) h_isWeak hw_li h_g_i_ae_zero
 
 omit [SigmaCompactSpace M] in
-private lemma base_f_chart_locally_memLp
+lemma base_f_chart_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)

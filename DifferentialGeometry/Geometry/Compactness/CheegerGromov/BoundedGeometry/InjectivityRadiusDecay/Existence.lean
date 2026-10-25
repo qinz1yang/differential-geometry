@@ -31,114 +31,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-private lemma hyperbolic_shift_le
-    (d : Nat) {q s D : Real} (hq : 0 ≤ q) (hs : 0 < s) (hD : 0 ≤ D) :
-    hyperbolicRadialVolume q d (D + s) ≤
-      (2 ^ (d + 1) * Real.exp (q * (d : Real) * s)) *
-        Real.exp ((q * (d : Real) + (d + 1 : Nat) / s) * D) *
-          hyperbolicRadialVolume q d s := by
-  have hsR : s ≤ D + s := by linarith
-  have hratio := hyperbolicRadialVolume_ratio_le d hq hs hsR
-  have hsdiv : 0 ≤ D / s := div_nonneg hD hs.le
-  have hone :
-      1 + D / s ≤ Real.exp (D / s) := by
-    simpa only [add_comm] using Real.add_one_le_exp (D / s)
-  have hfrac :
-      (D + s) / (s / 2) = 2 * (1 + D / s) := by
-    field_simp
-    ring
-  have hbase :
-      0 ≤ 2 * (1 + D / s) := by positivity
-  have hpow :
-      ((D + s) / (s / 2)) ^ (d + 1) ≤
-        (2 * Real.exp (D / s)) ^ (d + 1) := by
-    rw [hfrac]
-    exact pow_le_pow_left₀ hbase
-      (mul_le_mul_of_nonneg_left hone (by norm_num)) _
-  calc
-    hyperbolicRadialVolume q d (D + s)
-        ≤ Real.exp (q * (d : Real) * (D + s)) *
-            ((D + s) / (s / 2)) ^ (d + 1) *
-              hyperbolicRadialVolume q d s := hratio
-    _ ≤ Real.exp (q * (d : Real) * (D + s)) *
-            (2 * Real.exp (D / s)) ^ (d + 1) *
-              hyperbolicRadialVolume q d s := by
-          exact mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left hpow (Real.exp_pos _).le)
-            ((pow_nonneg (by positivity : 0 ≤ s / 2) _).trans
-              (hyperbolicRadialVolume_ge d hq hs))
-    _ = (2 ^ (d + 1) * Real.exp (q * (d : Real) * s)) *
-          Real.exp ((q * (d : Real) + (d + 1 : Nat) / s) * D) *
-            hyperbolicRadialVolume q d s := by
-          rw [mul_pow, ← Real.exp_nat_mul (D / s) (d + 1)]
-          calc
-            Real.exp (q * (d : Real) * (D + s)) *
-                  (2 ^ (d + 1) *
-                    Real.exp ((d + 1 : Nat) * (D / s))) *
-                  hyperbolicRadialVolume q d s =
-                2 ^ (d + 1) *
-                  (Real.exp (q * (d : Real) * (D + s)) *
-                    Real.exp ((d + 1 : Nat) * (D / s))) *
-                  hyperbolicRadialVolume q d s := by ring
-            _ = 2 ^ (d + 1) *
-                  Real.exp
-                    (q * (d : Real) * (D + s) +
-                      (d + 1 : Nat) * (D / s)) *
-                  hyperbolicRadialVolume q d s := by
-                rw [Real.exp_add]
-            _ = 2 ^ (d + 1) *
-                  Real.exp
-                    (q * (d : Real) * s +
-                      (q * (d : Real) + (d + 1 : Nat) / s) * D) *
-                  hyperbolicRadialVolume q d s := by
-                congr 3
-                ring
-            _ = (2 ^ (d + 1) * Real.exp (q * (d : Real) * s)) *
-                  Real.exp
-                    ((q * (d : Real) + (d + 1 : Nat) / s) * D) *
-                  hyperbolicRadialVolume q d s := by
-                rw [Real.exp_add]
-                ring
-
-private lemma ofReal_add_mul {a b c : Real}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    ENNReal.ofReal a * ENNReal.ofReal c +
-        ENNReal.ofReal b * ENNReal.ofReal c =
-      ENNReal.ofReal ((a + b) * c) := by
-  rw [← add_mul, ← ENNReal.ofReal_add ha hb,
-    ← ENNReal.ofReal_mul (add_nonneg ha hb)]
-
-private lemma cheeger_gromov_taylor_fit {s : Real} (hs : 0 < s) :
-    s + 2 * s < 5 * s := by
-  nlinarith
-
-private lemma cheeger_gromov_taylor_quarter {s : Real} (hs : 0 < s) :
-    s < (5 * s) / 4 := by
-  nlinarith
-
-private lemma shift_exp_mul_decay
-    {shift lower s C D : Real} (hshift : shift ≠ 0) :
-    (shift * Real.exp (C * D)) *
-        ((lower / shift) * s * Real.exp (-C * D)) = lower * s := by
-  field_simp
-  calc
-    Real.exp (C * D) * lower * s * Real.exp (-(C * D)) =
-        lower * s * (Real.exp (C * D) * Real.exp (-(C * D))) := by ring
-    _ = lower * s := by
-      rw [← Real.exp_add]
-      ring_nf
-      norm_num
-
-private lemma decay_ratio_eq
-    {lower tau b shift spheres upper e : Real} (n : Nat)
-    (hshift : shift ≠ 0) (hspheres : spheres ≠ 0)
-    (hupper : upper ≠ 0) (htau : tau ≠ 0) (hb : b ≠ 0) :
-    ((tau * b) / 2) *
-          ((lower / shift) * (tau * b) ^ n * e) /
-        (spheres * (upper * (tau * b) ^ n)) =
-      (lower * tau / (2 * shift * spheres * upper)) * b * e := by
-  field_simp
-
 noncomputable def riemannianSequenceDistance
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) :
     PointedRiemannianSeq.Distance (I := I) X :=
@@ -524,7 +416,7 @@ def injectivityRadiusDecayOfBoundedGeometry
       hyperbolicRadialVolume q d (D + s) ≤
         (shiftC * Real.exp (C * D)) * hyperbolicRadialVolume q d s := by
     simpa only [shiftC, C, hdSucc, mul_assoc] using
-      (hyperbolic_shift_le d hq hs hD)
+      (InjectivityRadius.hyperbolic_shift_le d hq hs hD)
   have hcoeffNonneg :
       0 ≤ shiftC * Real.exp (C * D) :=
     mul_nonneg hshift.le (Real.exp_pos _).le
@@ -569,7 +461,7 @@ def injectivityRadiusDecayOfBoundedGeometry
       (shiftC * Real.exp (C * D)) * low =
         lowerC * s ^ n := by
     dsimp only [low]
-    exact shift_exp_mul_decay hshift.ne'
+    exact InjectivityRadius.shift_exp_mul_decay hshift.ne'
   have hVxLow : ENNReal.ofReal low ≤ Vx := by
     apply
       (ENNReal.mul_le_mul_iff_right
@@ -708,12 +600,12 @@ def injectivityRadiusDecayOfBoundedGeometry
             ENNReal.ofReal sphereP * ENNReal.ofReal T :=
         add_le_add hVxUpper hPUpper
       _ = ENNReal.ofReal ((sphereB + sphereP) * T) :=
-        ofReal_add_mul hsphereB.le hsphereP
+        InjectivityRadius.ofReal_add_mul hsphereB.le hsphereP
       _ = ENNReal.ofReal den := rfl
   have hfivePos : 0 < 5 * s :=
     mul_pos (by norm_num) hs
-  have hfit : s + 2 * s < 5 * s := cheeger_gromov_taylor_fit hs
-  have hquarter : s < (5 * s) / 4 := cheeger_gromov_taylor_quarter hs
+  have hfit : s + 2 * s < 5 * s := InjectivityRadius.cheeger_gromov_taylor_fit hs
+  have hquarter : s < (5 * s) / 4 := InjectivityRadius.cheeger_gromov_taylor_quarter hs
   have hcgt :
       ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤
         intrinsicInjRadius (I := I) Y.metric hEnorm x := by
@@ -737,7 +629,7 @@ def injectivityRadiusDecayOfBoundedGeometry
         a * b * Real.exp (-C * D) := by
     dsimp only [low, den, T, a]
     rw [show s = tau * b from rfl]
-    exact decay_ratio_eq n hshift.ne' hspheres.ne' hupper.ne'
+    exact InjectivityRadius.decay_ratio_eq n hshift.ne' hspheres.ne' hupper.ne'
       htau.ne' hb.ne'
   have hprofileRatio :
       a * b ^ n * Real.exp (-C * D) ≤

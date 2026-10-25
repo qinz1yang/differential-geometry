@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
+import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
 
 set_option autoImplicit false
 
@@ -131,7 +132,7 @@ theorem cuspCore_subset_collar {u v : Fin P.cusp.count → W.Carrier → ℝ} {�
     exact ⟨q, by change q.2.val 0 < 42; linarith, hqx⟩
   · obtain ⟨-, hband, -, -⟩ := P.mem_collarBand_of_marker b (by linarith) (hBI x).2 h9
     have hlt := P.height_lt_of_marked b (by linarith) (hBI x).1 (hBI x).2 h9 hle
-    have hloc := loc_constant_lt hεd
+    have hloc := BoundaryCloud.height_frontier_bound hεd
     obtain ⟨p, hp, rfl⟩ := hband
     have hpd : p ∈ cuspDomain :=
       cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hp.2.le

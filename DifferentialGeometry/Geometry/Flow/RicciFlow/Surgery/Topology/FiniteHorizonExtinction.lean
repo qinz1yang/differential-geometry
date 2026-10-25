@@ -61,12 +61,6 @@ theorem prefix_initial_stage {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
   have hh := h.presentation.stage_eq 0
   simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
 
-private theorem prefix_initial_metric {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
-    HEq (K.initialMetric 0) (H.initialMetric 0) := by
-  have hh := h.presentation.initialMetric_heq 0
-  simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero,
-    ObservedHistory.restrict_stage_zero] using hh
-
 theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_volume_debit
     {P : OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
     {g : P.Metric} (H : RetainedCoreHistory.{u})

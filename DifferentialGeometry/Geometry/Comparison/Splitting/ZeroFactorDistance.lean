@@ -223,7 +223,7 @@ private theorem zero_induced_riemannianEDist_le_ambient_edist
   have h := (riemannianEDist_le_pathELength (I := IZ) hα hα0 hαL hL).trans_eq hlength
   simpa only [edist_dist] using h
 
-private theorem zero_isRiemannianManifold_inducedMetric
+theorem zero_isRiemannianManifold_inducedMetric
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -300,6 +300,5 @@ theorem isRiemannianManifold_inducedMetric_coordinate_level
       (TangentSpace IZ : {x : M // (coordinateShiftIsometry e c x).fst = 0} → Type _) :=
     ⟨(inducedMetric g hr hnorm (coordinateShiftIsometry e c)).toRiemannianMetric⟩
   exact zero_isRiemannianManifold_inducedMetric g hr hnorm (coordinateShiftIsometry e c)
-
 
 end DifferentialGeometry.Geometry.ExactSplitting

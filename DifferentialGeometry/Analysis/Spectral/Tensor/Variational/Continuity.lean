@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
 import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
 
 open DifferentialGeometry.TensorMetric
   (lowerAllUpperIndices
@@ -125,65 +126,6 @@ lemma tensorCovDeriv_chartBasis_trivImage_contMDiffOn
           (fun y : M => TensorRSSpace r s I y) α)]
   rw [hbase_eq]
   exact hsection
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
-    {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
-    (h : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>
-        Φ b (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k))) U) :
-    ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
-  let B : Module.Basis (Fin n → Fin (Module.finrank ℝ E)) ℝ (Tensor0SModel n ℝ E) :=
-    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) n
-  have hB : ∀ (φ : Fin n → Fin (Module.finrank ℝ E)) (Φ : Tensor0SModel n ℝ E),
-      B.coord φ Φ =
-        Φ (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) := by
-    intro φ Φ
-    rw [Module.Basis.coord_apply,
-      DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_basis_repr]
-  exact (ContMDiffOn.iff_components (b := B)).mpr
-    (fun φ => (h φ).congr (fun b _ => hB φ (Φ b)))
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma loweredCompose_at_basis_tuple_local
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
-    (T : TensorRSModel r s ℝ E)
-    (φ : Fin (r + s) → Fin (Module.finrank ℝ E)) :
-    loweredCompose (I := I) (M := M) g r s α b T
-        (fun i : Fin (r + s) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ i)) =
-      lowerAllUpperIndices (I := I) (M := M) g r s b T
-        (fun i : Fin (r + s) =>
-          DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
-            (I := I) (M := M) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ i))) := by
-  rw [loweredCompose_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma chartGramMatrixInv_entry_contMDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j)
-      (trivializationAt E (TangentSpace I) α).baseSet := by
-  classical
-  have hexp :
-      (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j)
-        = (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).det⁻¹ *
-              (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).adjugate i j) := by
-    funext b
-    rw [Matrix.inv_def]
-    simp [Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
-  rw [hexp]
-  intro b hb
-  have hdet := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_contMDiffOn (I := I) g α b hb
-  have hadj := chartGramMatrix_adjugate_entry_contMDiffOn (I := I) g α i j b hb
-  have hpos : 0 < (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).det :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) g α hb
-  have hpos_ne : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).det ≠ 0 := ne_of_gt hpos
-  exact (ContMDiffWithinAt.inv₀ hdet hpos_ne).mul hadj
 
 private noncomputable def separableFormBundleSectionLocal
     (g : SmoothRiemannianMetric I M) (r : ℕ) (α : M)
@@ -373,7 +315,7 @@ private lemma contMDiffOn_loweredCompose_chartCov
     (I := I) (M := M) _ ?_
   intro φ
   refine ContMDiffOn.congr ?_ (fun b _ =>
-    (loweredCompose_at_basis_tuple_local
+    (TensorMetricLowering.loweredCompose_at_basis_tuple
       (I := I) (M := M) g r s α b
       (TensorRSSpace.toModel
         (tensorCovDerivAt (I := I) (M := M) g r s S b
@@ -446,7 +388,7 @@ private lemma chartTensorCovDerivPointwiseInner_continuousOn
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
   refine ContinuousOn.mul ?_ ?_
-  · exact (chartGramMatrixInv_entry_contMDiffOn (I := I) (M := M) g α i j).continuousOn
+  · exact (Tensor.Tensor0SRiemannian.chartGramMatrix_inv_entry_contMDiffOn (I := I) (M := M) g α i j).continuousOn
   · exact continuousOn_tensorInnerPointwise_chartCov (I := I) (M := M) g r s S T α i j
 
 omit [CompactSpace M] in

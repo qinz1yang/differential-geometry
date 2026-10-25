@@ -10,7 +10,7 @@ open scoped ContinuousMap Matrix
 
 namespace DifferentialGeometry.Topology
 
-private theorem markedMap_constant_path {X Y : Type*}
+theorem markedMap_constant_path {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y))
     (x : X) {y : Y} (h : f x = y) :
     markedMap f x ((Path.refl y).cast rfl h) = FundamentalGroup.mapOfEq f h := by

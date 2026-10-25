@@ -38,20 +38,6 @@ def RicciSymAt
   forall X Y : TangentSpace I x,
     Ric (vec2 X Y) = Ric (vec2 Y X)
 
-private theorem sum_fin_two_fun {Idx : Type*} [Fintype Idx]
-    {α : Type*} [AddCommMonoid α]
-    (F : (Fin 2 -> Idx) -> α) :
-    (∑ I0 : Fin 2 -> Idx, F I0) =
-      ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
-  classical
-  rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
-    (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro I0
-    congr
-    funext a
-    fin_cases a <;> simp [finTwoArrowEquiv]
-
 private def fin4SlotsEquiv :
     (Fin 4 -> Fin 3) ≃ (((Fin 3 × Fin 3) × Fin 3) × Fin 3) where
   toFun f := (((f 0, f 1), f 2), f 3)
@@ -127,7 +113,7 @@ theorem inner_eq_sum_repr3
           simp [Fin.sum_univ_three, delta3, h00, h01, h02, h10, h11, h12, h20, h21, h22]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem vec2_update_zero {x : M}
+theorem vec2_update_zero {x : M}
     (X Y X' : TangentSpace I x) :
     Function.update (vec2 (I := I) X Y) (0 : Fin 2) X' =
       vec2 (I := I) X' Y := by
@@ -135,7 +121,7 @@ private theorem vec2_update_zero {x : M}
   fin_cases a <;> simp [DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem vec2_update_one {x : M}
+theorem vec2_update_one {x : M}
     (X Y Y' : TangentSpace I x) :
     Function.update (vec2 (I := I) X Y) (1 : Fin 2) Y' =
       vec2 (I := I) X Y' := by

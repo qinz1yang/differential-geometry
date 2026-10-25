@@ -228,31 +228,6 @@ lemma coord_christoffelCorrection_chartBasis_pair
     exact absurd (Finset.mem_univ k) h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma tangent_vector_eq_chartBasisVecFiber_sum
-    (α : M) {x : M}
-    (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
-    (w : TangentSpace I x) :
-    w =
-      ∑ p : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x w)) p •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x := by
-  classical
-  have hround : trivFromE (I := I) α x (trivToE (I := I) α x w) = w :=
-    trivFromE_trivToE (I := I) α hx w
-  conv_lhs => rw [← hround]
-  set u : E := trivToE (I := I) α x w with hu_def
-  have hexp : u =
-      ∑ p : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr u) p • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p := by
-    exact ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_equivFun u).symm
-  conv_lhs => rw [hexp]
-  rw [map_sum]
-  refine Finset.sum_congr rfl ?_
-  intro p _
-  rw [ContinuousLinearMap.map_smul]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma trivFromE_eq_chartBasisVecFiber_sum
     (α : M) (x : M) (y : E) :
     trivFromE (I := I) α x y =

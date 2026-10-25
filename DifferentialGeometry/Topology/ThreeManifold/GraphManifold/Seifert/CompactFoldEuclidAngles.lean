@@ -42,7 +42,6 @@ theorem hasDerivAt_norm_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ 
   simp only [Complex.inner, mul_re, conj_re, conj_im, sub_re, sub_im]
   ring
 
-
 theorem eventually_circ_mem {c z : ℂ} {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) :
     ∀ᶠ t in 𝓝 (0 : ℝ), circ c z t ∈ s := by
   have hc : ContinuousAt (circ c z) 0 := (continuous_circ c z).continuousAt
@@ -900,13 +899,9 @@ def psiOne (z : ℂ) : ℝ := discAngle (σ.rotOne z)
 
 def psiTwo (z : ℂ) : ℝ := discAngle (σ.rotTwo z)
 
-theorem ne_zero_of_norm_add_re_pos {w : ℂ} (h : 0 < ‖w‖ + w.re) : w ≠ 0 := by
-  rintro rfl
-  simp at h
-
 theorem contDiffAt_discAngle_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z)
     (h : 0 < ‖f z‖ + (f z).re) : ContDiffAt ℝ ∞ (fun u => discAngle (f u)) z :=
-  ConeShape.contDiffAt_halfArg_comp (hf.norm ℝ (ne_zero_of_norm_add_re_pos h))
+  ConeShape.contDiffAt_halfArg_comp (hf.norm ℝ (ne_zero_of_pos_norm_add_re_sph h))
     (contDiffAt_re_comp hf) (contDiffAt_im_comp hf) h
 
 theorem contDiff_rotOne : ContDiff ℝ ∞ σ.rotOne := by
@@ -937,7 +932,7 @@ theorem hasDerivAt_discAngle_mul_exp {w : ℂ} (h : 0 < ‖w‖ + w.re) :
     hc.eventually (gt_mem_nhds (by simpa using hm.2))
   have hev : ∀ᶠ t : ℝ in 𝓝 0, discAngle w + t = discAngle (w * exp ((t : ℂ) * I)) := by
     filter_upwards [h1, h2] with t ht1 ht2
-    exact (discAngle_mul_exp (ne_zero_of_norm_add_re_pos h) h ht1 ht2).symm
+    exact (discAngle_mul_exp (ne_zero_of_pos_norm_add_re_sph h) h ht1 ht2).symm
   have hlin : HasDerivAt (fun t : ℝ => discAngle w + t) 1 0 := by
     simpa using (hasDerivAt_id' (0 : ℝ)).const_add (discAngle w)
   exact hlin.congr_of_eventuallyEq (hev.mono fun t ht => ht.symm)
@@ -989,7 +984,7 @@ theorem discAngle_exp_mul_conj {w : ℂ} (h : 0 < ‖w‖ + w.re) {θ : ℝ}
     (h1 : -Real.pi < θ - discAngle w) (h2 : θ - discAngle w < Real.pi) :
     discAngle (exp ((θ : ℂ) * I) * conj w) = θ - discAngle w := by
   have hc : 0 < ‖conj w‖ + (conj w).re := by rwa [Complex.norm_conj, conj_re]
-  rw [mul_comm, discAngle_mul_exp (ne_zero_of_norm_add_re_pos hc) hc
+  rw [mul_comm, discAngle_mul_exp (ne_zero_of_pos_norm_add_re_sph hc) hc
     (by rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]; linarith) (by rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]; linarith), _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
   ring
 

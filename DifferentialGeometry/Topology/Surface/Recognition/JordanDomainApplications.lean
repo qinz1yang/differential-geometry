@@ -60,7 +60,7 @@ theorem round_plane_disk_recognized :
       range e = closedBall 0 1 ∧ e '' diskSphere 2 = range unitPlaneCircle := by
   have h := round_image_data (Homeomorph.refl Schoenflies.Plane).isOpenEmbedding
   simp only [Homeomorph.refl_apply, image_id, Function.id_comp] at h
-  exact exists_disk_of_jordan_frontier_plane h.1 h.2.1 unitPlaneCircle_data.1
+  exact exists_disk_of_jordan_frontier_plane_core h.1 h.2.1 unitPlaneCircle_data.1
     unitPlaneCircle_data.2.1 h.2.2
 
 private instance sphereFinrank :

@@ -44,14 +44,6 @@ theorem TerminalLimitMetric.extendedMetric_before (L : G.TerminalLimitMetric)
     L.extendedMetric t = (G.flow.base.metric t).restrictOpen G.terminalRegularOpen :=
   ite_eq_left ht
 
-private theorem continuousWithinAt_terminal_of_uniform
-    {Y Z : Type*} [TopologicalSpace Y] [PseudoMetricSpace Z]
-    {F : ℝ → Y → Z} {W : Set Y} {b : ℝ} {y : Y}
-    (hF : TendstoUniformlyOn F (F b) (𝓝[<] b) W)
-    (hcont : ContinuousWithinAt (F b) W y) :
-    ContinuousWithinAt (fun q : ℝ × Y => F q.1 q.2) (Iic b ×ˢ W) (b, y) :=
-  DifferentialGeometry.Analysis.continuousWithinAt_prod_of_tendstoUniformlyOn hF hcont
-
 private theorem terminal_chartJet_error_lt {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε)
     (r : ℕ) :
     C * (((r : ℝ) + 1) * (ε / (2 * (C + 1) * ((r : ℝ) + 1)))) < ε := by
@@ -266,7 +258,7 @@ theorem TerminalLimitMetric.chartGram_jets_continuousOn_closed
         (chartGramOnE (I := ThreeModel) (L.extendedMetric t) p i j))
         (iteratedFDeriv ℝ r (chartGramOnE (I := ThreeModel) (L.extendedMetric s) p i j))
         (𝓝[<] s) W := by simpa only [L.extendedMetric_terminal] using hlim r i j
-    have hlocal := continuousWithinAt_terminal_of_uniform hlim'
+    have hlocal := continuousWithinAt_prod_of_tendstoUniformlyOn hlim'
       (by simpa only [L.extendedMetric_terminal] using hspatial.continuousWithinAt)
     have hfull : ContinuousWithinAt (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
         (chartGramOnE (I := ThreeModel) (L.extendedMetric q.1) p i j) q.2)
@@ -368,7 +360,7 @@ theorem TerminalLimitMetric.chartGram_timeJets_contDiffOn_closed
     ContDiffOn ℝ ∞ (fun q : ℝ × ThreeSpace => iteratedDerivWithin m
       (fun t => chartGramOnE (I := ThreeModel) (L.extendedMetric t) p i j q.2)
       (Icc b s) q.1) (Icc b s ×ˢ (extChartAt ThreeModel p).target) :=
-  Perelman.CanonicalNeighborhood.FiniteHorn.contDiffOn_iteratedDerivWithin_time
+  Geometry.Metric.TimeJets.contDiffOn_iteratedDerivWithin_time
     (uniqueDiffOn_Icc hbs) (isOpen_extChartAt_target p)
     (L.chartGram_contDiffOn_closed hab hbs p i j) m
 
@@ -434,7 +426,7 @@ private theorem exists_metric_timeJet_field
     ∃ B : Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) (n := ∞) 2,
       ∀ x, B x = iteratedDerivWithin q
         (fun s => metricTensorField (L.extendedMetric s) x) (Icc c s) t := by
-  obtain ⟨B, -, hB⟩ := DifferentialGeometry.Geometry.Metric.exists_metric_time_jet_fields
+  obtain ⟨B, -, hB⟩ := DifferentialGeometry.Geometry.Metric.exists_time_derivative_fields
     (I := ThreeModel) (M := G.terminalRegularOpen) (g := L.extendedMetric)
     (c := c) (b := s) (L.extendedMetric_jointContMDiffOn (b := c) hac hcb) hcb
   exact ⟨B q t, fun x => (hB q t ht x).1⟩
@@ -447,7 +439,7 @@ theorem TerminalLimitMetric.exists_time_derivative_fields
         B q t x = iteratedDerivWithin q
           (fun s => metricTensorField (L.extendedMetric s) x) (Icc c s) t ∧
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c s) t :=
-  DifferentialGeometry.Geometry.Metric.exists_metric_time_jet_fields
+  DifferentialGeometry.Geometry.Metric.exists_time_derivative_fields
     (I := ThreeModel) (M := G.terminalRegularOpen) (g := L.extendedMetric)
     (c := c) (b := s) (L.extendedMetric_jointContMDiffOn (b := c) hac hcb) hcb
 

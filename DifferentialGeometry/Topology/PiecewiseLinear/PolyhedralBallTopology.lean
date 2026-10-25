@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Convex.PathConnected
 import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
 open Set Topology
 
@@ -10,20 +11,6 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} {X : Type u} [TopologicalSpace X]
   [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X] [T2Space X]
-
-omit [FiniteDimensional ℝ E] in
-private theorem convex_openSimplex' (s : Finset E) : Convex ℝ (openSimplex s) := by
-  rintro x ⟨a, ha, ha₁, hax⟩ y ⟨b, hb, hb₁, hby⟩ u v hu hv huv
-  refine ⟨fun z => u * a z + v * b z, ?_, ?_, ?_⟩
-  · intro z hz
-    rcases hu.eq_or_lt with rfl | hu'
-    · have hv' : v = 1 := by simpa using huv
-      simpa [hv'] using hb z hz
-    · exact add_pos_of_pos_of_nonneg (mul_pos hu' (ha z hz)) (mul_nonneg hv (hb z hz).le)
-  · rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ha₁, hb₁]
-    simpa using huv
-  · simp_rw [add_smul, mul_smul]
-    rw [Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.smul_sum, hax, hby]
 
 open Classical in
 theorem PLPieceIn.interior_eq_image_openSimplex
@@ -72,7 +59,7 @@ theorem IsPolyhedralBall.isPreconnected_interior {P : Set X}
   obtain ⟨f, hf⟩ := hT
   rw [T.piece.interior_eq_image_openSimplex (⟨f, hf⟩ : IsPLBall (n + 1)
     T.piece.complex.space) hf]
-  exact (convex_openSimplex' (stdVertices n)).isPreconnected.image (T.piece.map ∘ f)
+  exact (convex_openSimplex (stdVertices n)).isPreconnected.image (T.piece.map ∘ f)
     (T.piece.continuousOn.comp
       (hf.isPiecewiseAffineOn.continuousOn.mono openSimplex_stdVertices_subset_stdSimplex)
       fun x hx => hf.bijOn.mapsTo (openSimplex_stdVertices_subset_stdSimplex hx))

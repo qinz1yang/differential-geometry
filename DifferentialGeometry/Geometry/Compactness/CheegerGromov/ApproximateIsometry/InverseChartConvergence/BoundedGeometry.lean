@@ -237,7 +237,7 @@ theorem BoundedGeometryNormalChartData.inv_chart_convergence
       have hraw : mapDerivNorm 1 (A n) id z ≤ (1 / 2 : Real) :=
         (hjet z hz).2.2 1 le_rfl
       have hneu := neumannOfDerivNorm hdiff hraw
-      apply Coordinates.isInvertible_of_norm_id_sub_lt
+      apply ContinuousLinearMap.invertible_of_id_sub
       simpa only [writtenInExtChartAt_model_space, ext_chart_model_space_apply] using
         hneu.trans_lt (by norm_num)
     have hAloc : IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞

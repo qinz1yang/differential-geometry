@@ -61,7 +61,7 @@ theorem exists_trivialization_over_lineBall_of_proper {r : ℝ}
   let Z : (z : N) → TangentSpace 𝓘(ℝ, ℝ) z := fun z => V z.1
   have hZ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
       (fun z : N => (⟨z, Z z⟩ : TangentBundle 𝓘(ℝ, ℝ) N)) :=
-    DifferentialGeometry.VectorField.contMDiff_tangentSection_restrict_opens N
+    DifferentialGeometry.VectorField.contMDiff_restrict N
       (contMDiff_modelTangentSection_of_contDiff hV).contMDiffOn
   have hZc : IsCompact (tsupport Z) := by
     have hsub : tsupport V ⊆ (N : Set ℝ) := by

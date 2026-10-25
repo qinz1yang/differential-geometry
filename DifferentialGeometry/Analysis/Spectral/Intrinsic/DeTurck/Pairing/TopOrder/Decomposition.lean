@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecomposition
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Algebra
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
 
 open DifferentialGeometry.TensorMetric (
   coframeS coframeS_zero_eq_unitZeroSec fiberNormSqComponent riemannianFiberNormSq
@@ -116,30 +117,11 @@ theorem metricComparisonEndomorphism_pairing_balance
   intro x v w
   change
     (metricPerturbationPath (I := I) g W 0 hdelta
-        (zero_metricPerturbation_bound (I := I) (M := M) g) s).inner x v w =
+        (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) s).inner x v w =
       (metricPerturbationPath (I := I) g W 0 hdelta hdeltaZ s).inner x v w
   rw [metricPerturbationPath_inner_of_mem (I := I) g W 0 hdelta
-      (zero_metricPerturbation_bound (I := I) (M := M) g) hs0 x v w,
+      (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) hs0 x v w,
     metricPerturbationPath_inner_of_mem (I := I) g W 0 hdelta hdeltaZ hsdelta x v w]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
-  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private lemma edge_rank0_decomp (x : M) (t : Tensor0SSpace 0 I x) :
-    t = (Tensor0SSpace.toModel t (fun i : Fin 0 => i.elim0)) •
-      unitTensor (I := I) (M := M) x := by
-  apply Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  beta_reduce
-  rw [show m = (fun i : Fin 0 => i.elim0 : Fin 0 → E) from by
-    funext k
-    exact k.elim0]
-  rw [Tensor0SSpace.toModel_smul, smul_apply]
-  rw [show Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x)
-      (fun i : Fin 0 => i.elim0) = 1 from by
-    rw [unitTensor, Tensor0SSpace.toModel_ofModel]
-    rfl]
-  rw [smul_eq_mul, mul_one]
 
 omit [NeZero (Module.finrank Real E)] [TopologicalSpace M] [CompactSpace M]
   [T2Space M] [SigmaCompactSpace M] in
@@ -174,127 +156,6 @@ private lemma edge_cons_sum (_x : M) {n : Nat}
   rw [h1, h2]
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [← h1 (u c)]
-
-omit [NeZero (Module.finrank Real E)] [TopologicalSpace M] [CompactSpace M]
-  [T2Space M] [SigmaCompactSpace M] in
-private lemma edge_cons2_sum (_x : M) {n : Nat}
-    (Zm : Tensor0SModel (n + 2) Real E) (aa : E) (d : Nat)
-    (t : Fin d → Real) (u : Fin d → E) (rest : Fin n → E) :
-    Zm (Fin.cons aa (Fin.cons (∑ c, t c • u c) rest)) =
-      ∑ c, t c * Zm (Fin.cons aa (Fin.cons (u c) rest)) := by
-  classical
-  have h1 : ∀ v : E, (Fin.cons aa (Fin.cons v rest) : Fin (n + 2) → E) =
-      Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 v := by
-    intro v
-    rw [show (1 : Fin (n + 2)) = Fin.succ 0 from rfl]
-    rw [← Fin.cons_update]
-    rw [Fin.update_cons_zero]
-  have hgen : ∀ ss : Finset (Fin d),
-      Zm (Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1
-          (∑ c ∈ ss, t c • u c)) =
-        ∑ c ∈ ss, t c *
-          Zm (Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 (u c)) := by
-    intro ss
-    induction ss using Finset.induction_on with
-    | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty]
-        rw [show (0 : E) = ((0 : Real) • (0 : E)) from (zero_smul Real (0 : E)).symm]
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [zero_smul]
-    | @insert a ss ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha]
-        rw [ContinuousMultilinearMap.map_update_add]
-        rw [ih]
-        congr 1
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [smul_eq_mul]
-  have h2 := hgen Finset.univ
-  rw [h1, h2]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [← h1 (u c)]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private lemma edge_frame_repr (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) :
-    v = ∑ i : Fin (Module.finrank Real E),
-      g.inner x (smoothOrthoFrame (I := I) g x i x) v •
-        smoothOrthoFrame (I := I) g x i x := by
-  classical
-  have : FiniteDimensional Real (TangentSpace I x) :=
-    inferInstanceAs (FiniteDimensional Real E)
-  have : Nonempty (Fin (Module.finrank Real E)) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E))⟩⟩
-  set B : Fin (Module.finrank Real E) → TangentSpace I x :=
-    fun i => smoothOrthoFrame (I := I) g x i x with hB_def
-  have horth : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : Real) else 0 :=
-    fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
-  have hlin : LinearIndependent Real B := by
-    rw [Fintype.linearIndependent_iff]
-    intro c hc j
-    have hpair : g.inner x (∑ i, c i • B i) (B j) = 0 := by
-      rw [hc]
-      simp
-    rw [map_sum, sum_apply] at hpair
-    have hsimp : ∀ i, g.inner x (c i • B i) (B j) =
-        c i * (if i = j then (1 : Real) else 0) := by
-      intro i
-      rw [map_smul, smul_apply, smul_eq_mul, horth i j]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)] at hpair
-    have hcol : (∑ i, c i * (if i = j then (1 : Real) else 0)) = c j := by simp
-    rw [hcol] at hpair
-    exact hpair
-  have hcard : Fintype.card (Fin (Module.finrank Real E)) =
-      Module.finrank Real (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
-  set bB : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x) :=
-    basisOfLinearIndependentOfCardEqFinrank hlin hcard with hbB_def
-  have hbB_coe : ∀ i, bB i = B i := by
-    intro i
-    rw [hbB_def]
-    change (basisOfLinearIndependentOfCardEqFinrank hlin hcard :
-        Fin (Module.finrank Real E) → TangentSpace I x) i = B i
-    rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-  have hrepr : ∀ (w : TangentSpace I x) (j : Fin (Module.finrank Real E)),
-      bB.repr w j = g.inner x (B j) w := by
-    intro w j
-    conv_rhs => rw [← bB.sum_repr w]
-    rw [map_sum]
-    have hsimp : ∀ i, g.inner x (B j) (bB.repr w i • bB i) =
-        bB.repr w i * (if j = i then (1 : Real) else 0) := by
-      intro i
-      rw [map_smul, smul_eq_mul, hbB_coe i, horth j i]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)]
-    simp
-  conv_lhs => rw [← bB.sum_repr v]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [hrepr v i, hbB_coe i]
-
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-omit [I.Boundaryless] in
-theorem metricComparison_trace_contraction (g gm : SmoothRiemannianMetric I M) (s : Nat) :
-    secondMetricCometricDoubleTraceField (I := I) (M := M) g gm s =
-      ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
-        (cometricDoubleTraceField (I := I) g s)
-        (endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
-          (metricComparisonEndomorphismField (I := I) (M := M) g gm)) := by
-  exact pairTrace_decomposition (I := I) (M := M) g gm s
-
-private lemma edge_sum4_comm
-    {A B C D : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype D]
-    (F : A → B → C → D → Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-  classical
-  calc
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-        ∑ p : A × B, ∑ q : C × D, F p.1 p.2 q.1 q.2 := by
-          simp only [Fintype.sum_prod_type]
-    _ = ∑ q : C × D, ∑ p : A × B, F p.1 p.2 q.1 q.2 := Finset.sum_comm
-    _ = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-          simp only [Fintype.sum_prod_type]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
@@ -380,7 +241,7 @@ private lemma edge_bitrace_move
       ring
     _ = ∑ i, ∑ j, ∑ a, ∑ b,
           (c i a * c j b) * (S (f a) (f b) * Z (e i) (e j)) :=
-      edge_sum4_comm (fun a b i j =>
+      sum_sum_sum_sum_comm (fun a b i j =>
         (c i a * c j b) * (S (f a) (f b) * Z (e i) (e j)))
     _ = ∑ i, ∑ j,
         S (metricComparisonEndomorphism (I := I) g gm x (e i))
@@ -454,7 +315,7 @@ theorem topOrderPairingCoefficient_decomposition (g gm : SmoothRiemannianMetric 
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro v
-  rw [edge_rank0_decomp (I := I) (M := M) x t]
+  rw [tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t]
   simp only [map_smul, Tensor0SSpace.toModel_smul,
     smul_apply, smul_eq_mul]
   congr 1
@@ -538,33 +399,6 @@ theorem secondSlotMetricComparisonCoefficient_apply (g gm : SmoothRiemannianMetr
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma edge_extend_cons
-    (g : SmoothRiemannianMetric I M) (r s : Nat)
-    (Φ : SmoothCcTensor g r s) (x : M)
-    (D : Tensor0SSpace (r + 1) I x) (v0 : E)
-    (vs : Fin s → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace (r + 1) I x →L[Real]
-            Tensor0SSpace (s + 1) I x from
-          (slotExtend (I := I) (M := M) g r s Φ).toSection x) D)
-        (Fin.cons v0 vs) =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace r I x →L[Real] Tensor0SSpace s I x from
-          Φ.toSection x)
-          (tensor0SCurry (I := I) (M := M) (𝕜 := Real) r x D
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0))) vs := by
-  rw [show ((show Tensor0SSpace (r + 1) I x →L[Real]
-      Tensor0SSpace (s + 1) I x from
-      (slotExtend (I := I) (M := M) g r s Φ).toSection x) D) =
-      slotExtendPointwise (I := I) (M := M) r s x
-        (show Tensor0SSpace r I x →L[Real] Tensor0SSpace s I x from
-          Φ.toSection x) D from rfl]
-  exact slotExtendFib_apply_eval (I := I) (M := M) r s x
-    (show Tensor0SSpace r I x →L[Real] Tensor0SSpace s I x from
-      Φ.toSection x) D v0 vs
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [BoundarylessManifold I M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
 private lemma edge_extend2_eval (g : SmoothRiemannianMetric I M)
     (B : SmoothCcTensor g 0 2) (x : M) (D : Tensor0SSpace 2 I x)
@@ -586,7 +420,7 @@ private lemma edge_extend2_eval (g : SmoothRiemannianMetric I M)
     funext k
     fin_cases k <;> rfl
   rw [hu]
-  rw [edge_extend_cons (I := I) (M := M) g 1 3
+  rw [CurvatureCoefficientDifferenceJetTower.slotExtend_toModel_cons_pairTrace (I := I) (M := M) g 1 3
     (slotExtendIter (I := I) (M := M) g 0 2 1 B) x D (u 0)]
   rw [show ((show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 3 I x from
       (slotExtendIter (I := I) (M := M) g 0 2 1 B).toSection x)
@@ -596,7 +430,7 @@ private lemma edge_extend2_eval (g : SmoothRiemannianMetric I M)
         (slotExtend (I := I) (M := M) g 0 2 B).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := Real) 1 x D
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 0)))) from rfl]
-  rw [edge_extend_cons (I := I) (M := M) g 0 2 B x
+  rw [CurvatureCoefficientDifferenceJetTower.slotExtend_toModel_cons_pairTrace (I := I) (M := M) g 0 2 B x
     (tensor0SCurry (I := I) (M := M) (𝕜 := Real) 1 x D
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 0))) (u 1)]
   set t : Tensor0SSpace 0 I x :=
@@ -616,7 +450,7 @@ private lemma edge_extend2_eval (g : SmoothRiemannianMetric I M)
       (T := D) (v0 := u 0)
       (vs := Fin.cons (u 1) (fun i : Fin 0 => i.elim0))]
     congr 1
-  have hdecomp := tensor0S_rank0_eq_smul_unit (I := I) (M := M) x t
+  have hdecomp := tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t
   rw [htval] at hdecomp
   rw [hdecomp, map_smul]
   rw [Tensor0SSpace.toModel_smul, smul_apply,
@@ -768,56 +602,10 @@ private lemma edgePairEvaluationCLM_apply (s : Nat) (x : M)
     finSumFinEquiv_symm_apply_natAdd, Sum.elim_inr]
   rfl
 
-private lemma edge_sum_succ {A R : Type*} [Fintype A] [AddCommMonoid R]
-    (s : Nat) (F : (Fin (s + 1) → A) → R) :
-    (∑ J : Fin (s + 1) → A, F J) =
-      ∑ a : A, ∑ J : Fin s → A, F (Fin.cons a J) := by
-  classical
-  calc
-    (∑ J : Fin (s + 1) → A, F J) =
-        ∑ p : A × (Fin s → A),
-          F ((Fin.consEquiv (fun _ : Fin (s + 1) => A)) p) :=
-      ((Fin.consEquiv (fun _ : Fin (s + 1) => A)).sum_comp F).symm
-    _ = ∑ a : A, ∑ J : Fin s → A, F (Fin.cons a J) := by
-      rw [Fintype.sum_prod_type]
-      rfl
-
-private lemma edge_sum2 {A : Type*} [Fintype A] (F : (Fin 2 → A) → Real) :
-    (∑ J : Fin 2 → A, F J) = ∑ a : A, ∑ b : A, F ![a, b] := by
-  classical
-  calc
-    (∑ J : Fin 2 → A, F J) =
-        ∑ p : A × A, F ((finTwoArrowEquiv A).symm p) :=
-      ((finTwoArrowEquiv A).symm.sum_comp F).symm
-    _ = ∑ a : A, ∑ b : A, F ![a, b] := by
-      rw [Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun a _ => ?_
-      refine Finset.sum_congr rfl fun b _ => ?_
-      congr 1
-
-private lemma edge_sum4 {A : Type*} [Fintype A] (F : (Fin 4 → A) → Real) :
-    (∑ J : Fin 4 → A, F J) =
-      ∑ a : A, ∑ b : A, ∑ c : A, ∑ d : A, F ![a, b, c, d] := by
-  classical
-  rw [edge_sum_succ (s := 3)]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [edge_sum_succ (s := 2)]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [edge_sum_succ (s := 1)]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [edge_sum_succ (s := 0)]
-  refine Finset.sum_congr rfl fun d _ => ?_
-  rw [Finset.sum_eq_single (fun i : Fin 0 => i.elim0)]
-  · congr 1
-  · intro q _ hq
-    exact absurd (Subsingleton.elim q (fun i : Fin 0 => i.elim0)) hq
-  · intro h
-    exact absurd (Finset.mem_univ _) h
-
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
-private lemma edge_inner0 (g : SmoothRiemannianMetric I M) (s : Nat)
+lemma edge_inner0 (g : SmoothRiemannianMetric I M) (s : Nat)
     (A B : SmoothCcTensor g 0 s) (x : M)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
     (bse : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x))
@@ -886,7 +674,7 @@ private theorem edgePair_point (g gm : SmoothRiemannianMetric I M)
         (topOrderPairingCoefficient (I := I) (M := M) g gm G σ) S) x e bse hbse horth,
     edge_inner0 (I := I) (M := M) g 4
       (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm S σ) G x e bse hbse horth,
-    edge_sum2]
+    ricSum2]
   have hmove : ∀ i j : Fin (Module.finrank Real E),
       (∑ a : Fin (Module.finrank Real E),
         ∑ b : Fin (Module.finrank Real E),
@@ -989,7 +777,7 @@ private theorem edgePair_point (g gm : SmoothRiemannianMetric I M)
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl fun a _ => ?_
               rw [Finset.mul_sum]]
-        rw [edge_sum4_comm (fun i j a b =>
+        rw [sum_sum_sum_sum_comm (fun i j a b =>
           unitModel (I := I) (M := M) g 2 S x ![em i, em j] *
             (unitModel (I := I) (M := M) g 2 S x
                 ![cm a, cm b] *
@@ -1009,7 +797,7 @@ private theorem edgePair_point (g gm : SmoothRiemannianMetric I M)
               ![em (K 2), em (K 3)]) *
           unitModel (I := I) (M := M) g 4 G x
             (fun k => em (K (σ k))) := by
-        rw [edge_sum4]
+        rw [ricSum4]
         refine Finset.sum_congr rfl fun a _ => ?_
         refine Finset.sum_congr rfl fun b _ => ?_
         refine Finset.sum_congr rfl fun i _ => ?_
@@ -1584,7 +1372,7 @@ theorem exists_ricciDeTurck_top_order_pairing_lipschitz_bound
           DeTurckCoefficients.rhsSumSlope (I := I) g g_bg W 0
               (lt_of_le_of_lt hdelta_half (by norm_num : (1 / 2 : Real) < 1)) hdelta
               (show (0 : Real) < 1 by norm_num)
-              (zero_metricPerturbation_bound (I := I) (M := M) g) x v w s =
+              (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) x v w s =
             unitModel (I := I) (M := M) g 2
               ((rawTensorConnLapSmooth (I := I) g 0 2 W +
                   deTurckPrincipalCometricTerm (I := I) (M := M) g

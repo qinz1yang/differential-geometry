@@ -1025,7 +1025,7 @@ theorem riemannOp_section_continuous (g : SmoothRiemannianMetric I M) :
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [CompleteSpace E] in
-private lemma trace_eq_chart_sum
+lemma trace_eq_chart_sum
     (x : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet)
     (F : TangentSpace I b →L[ℝ] TangentSpace I b) :

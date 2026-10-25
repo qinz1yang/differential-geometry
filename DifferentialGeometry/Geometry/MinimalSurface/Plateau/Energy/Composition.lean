@@ -14,40 +14,9 @@ namespace DifferentialGeometry.Geometry
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem norm_sq_le_two_mul_norm_one_sq_add_norm_I_sq (A : ℂ →L[ℝ] F) :
-    ‖A‖ ^ 2 ≤ 2 * (‖A 1‖ ^ 2 + ‖A Complex.I‖ ^ 2) := by
-  have hA : ‖A‖ ≤ ‖A 1‖ + ‖A Complex.I‖ := by
-    refine A.opNorm_le_bound (by positivity) fun z => ?_
-    have hz : z = z.re • (1 : ℂ) + z.im • Complex.I := by
-      simpa only [Complex.real_smul, mul_one] using (Complex.re_add_im z).symm
-    have hAz := congrArg A hz
-    simp only [map_add, map_smul] at hAz
-    calc
-      ‖A z‖ ≤ |z.re| * ‖A 1‖ + |z.im| * ‖A Complex.I‖ := by
-        rw [hAz]
-        simpa only [norm_smul, Real.norm_eq_abs] using
-          norm_add_le (z.re • A 1) (z.im • A Complex.I)
-      _ ≤ ‖z‖ * ‖A 1‖ + ‖z‖ * ‖A Complex.I‖ :=
-        add_le_add
-          (mul_le_mul_of_nonneg_right (Complex.abs_re_le_norm z) (norm_nonneg _))
-          (mul_le_mul_of_nonneg_right (Complex.abs_im_le_norm z) (norm_nonneg _))
-      _ = (‖A 1‖ + ‖A Complex.I‖) * ‖z‖ := by ring
-  have hsq := mul_self_le_mul_self (norm_nonneg A) hA
-  nlinarith [sq_nonneg (‖A 1‖ - ‖A Complex.I‖)]
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
-
-omit [FiniteDimensional ℝ E] in
-private theorem norm_fderiv_comp_sq_le_diskMapEnergyDensity
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Φ : M → F} {C : ℝ≥0}
-    (hΦ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 Φ)
-    (hC : ∀ p (v : TangentSpace 𝓘(ℝ, E) p),
-      ‖(mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) Φ p v : F)‖ ≤ C * Real.sqrt (g.inner p v v))
-    {u : ℂ → M} {z : ℂ} (hu : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u z) :
-    ‖fderiv ℝ (Φ ∘ u) z‖ ^ 2 ≤ 4 * (C : ℝ) ^ 2 * diskMapEnergyDensity g u z := by
-  exact DifferentialGeometry.Geometry.norm_fderiv_comp_sq_le_diskMapEnergyDensity_of_metric_bound g hΦ hC hu
 
 variable [T2Space M] [CompactSpace M]
 
@@ -75,7 +44,7 @@ theorem exists_lipschitzWith_comp_and_ae_norm_fderiv_sq_le
           (C : ℝ≥0∞) * ((K : ℝ≥0∞) * edist x y) := by gcongr; exact hu x y
       _ = (↑(C * K) : ℝ≥0∞) * edist x y := by simp only [ENNReal.coe_mul, mul_assoc]
   · filter_upwards [ae_mdifferentiableAt_of_riemannian_lipschitz g hu] with z hz
-    exact norm_fderiv_comp_sq_le_diskMapEnergyDensity g hΦ hbound hz
+    exact norm_fderiv_comp_sq_le_diskMapEnergyDensity_of_metric_bound g hΦ hbound hz
 
 variable [CompleteSpace F]
 
@@ -142,7 +111,7 @@ theorem integrableOn_norm_fderiv_comp_of_hasCompactSupport_of_disk_energy
     ((measurable_fderiv ℝ (Φ ∘ u)).norm.pow_const 2).aestronglyMeasurable
   filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with z hz
   rw [Real.norm_of_nonneg (sq_nonneg _)]
-  exact norm_fderiv_comp_sq_le_diskMapEnergyDensity g hΦ hC
+  exact norm_fderiv_comp_sq_le_diskMapEnergyDensity_of_metric_bound g hΦ hC
     ((hu.contMDiffAt (Metric.isOpen_ball.mem_nhds hz)).mdifferentiableAt one_ne_zero)
 
 end DifferentialGeometry.Geometry
@@ -192,7 +161,7 @@ theorem exists_lipschitzWith_comp_and_ae_norm_fderiv_sq_le_of_hasCompactSupport
           (C : ℝ≥0∞) * ((K : ℝ≥0∞) * edist x y) := by gcongr; exact hu x y
       _ = (↑(C * K) : ℝ≥0∞) * edist x y := by simp only [ENNReal.coe_mul, mul_assoc]
   · filter_upwards [ae_mdifferentiableAt_of_metric_lipschitz g hu] with z hz
-    exact norm_fderiv_comp_sq_le_diskMapEnergyDensity g hΦ hbound hz
+    exact norm_fderiv_comp_sq_le_diskMapEnergyDensity_of_metric_bound g hΦ hbound hz
 
 variable [CompleteSpace F]
 

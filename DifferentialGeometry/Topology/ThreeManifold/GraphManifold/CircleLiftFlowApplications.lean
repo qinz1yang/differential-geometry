@@ -22,7 +22,7 @@ theorem exists_liftField_flow_of_edgeCirclePiece {W : CompactCarrier.{u}}
         (∀ q, Φ 0 q = q) ∧ (∀ s t q, Φ (s + t) q = Φ s (Φ t q)) ∧
         ∀ q, IsMIntegralCurve (fun t => Φ t q) X := by
   obtain ⟨X, hX, htan, hXp⟩ := exists_circleLiftField_of_edgeCirclePiece P
-  exact ⟨X, hXp, @exists_flow_of_boundary_tangent_field 2 P.piece.Piece _ P.piece.charts
+  exact ⟨X, hXp, @Manifold.BoundaryTangentFlow.exists_flow_of_boundary_curve_tangent_field 2 P.piece.Piece _ P.piece.charts
     P.piece.manifold P.piece.compact P.piece.hausdorff X hX htan⟩
 
 theorem exists_circleLiftFlow_of_edgeCirclePiece {W : CompactCarrier.{u}}

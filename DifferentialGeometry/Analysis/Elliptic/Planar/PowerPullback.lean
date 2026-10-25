@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -19,19 +20,6 @@ def planarComplexMulMatrix (q : ℂ) : Matrix (Fin 2) (Fin 2) ℝ :=
 
 def planarMatrixSpin (K : Matrix (Fin 2) (Fin 2) ℝ) : ℂ :=
   (K 0 0 - K 1 1 : ℝ) + (K 0 1 + K 1 0 : ℝ) * Complex.I
-
-private theorem complex_bilinear_coordinates
-    (T : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) (z t : ℂ) :
-    T z t = z.re * t.re * T 1 1 + z.re * t.im * T 1 Complex.I +
-      z.im * t.re * T Complex.I 1 + z.im * t.im * T Complex.I Complex.I := by
-  have hdecomp (v : ℂ) : v = v.re • (1 : ℂ) + v.im • Complex.I := by
-    apply Complex.ext <;> simp
-  calc
-    T z t = T (z.re • (1 : ℂ) + z.im • Complex.I)
-        (t.re • (1 : ℂ) + t.im • Complex.I) := by rw [← hdecomp z, ← hdecomp t]
-    _ = _ := by
-      simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul]
-      ring
 
 theorem planar_principal_contraction_complex_conjugate
     (A : Matrix (Fin 2) (Fin 2) ℝ) {q : ℂ} (hq : q ≠ 0)
@@ -47,10 +35,10 @@ theorem planar_principal_contraction_complex_conjugate
   rw [← Complex.normSq_eq_norm_sq]
   simp only [K, planarComplexMulMatrix, Matrix.mul_apply, Fin.sum_univ_two,
     Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  rw [complex_bilinear_coordinates T (q * 1) (q * 1),
-    complex_bilinear_coordinates T (q * 1) (q * Complex.I),
-    complex_bilinear_coordinates T (q * Complex.I) (q * 1),
-    complex_bilinear_coordinates T (q * Complex.I) (q * Complex.I)]
+  rw [Geometry.clm2_expand T (q * 1) (q * 1),
+    Geometry.clm2_expand T (q * 1) (q * Complex.I),
+    Geometry.clm2_expand T (q * Complex.I) (q * 1),
+    Geometry.clm2_expand T (q * Complex.I) (q * Complex.I)]
   simp only [Complex.inv_re, Complex.inv_im,
     Complex.mul_re, Complex.mul_im,
     Complex.I_re, Complex.I_im, mul_one, mul_zero, add_zero, zero_sub]

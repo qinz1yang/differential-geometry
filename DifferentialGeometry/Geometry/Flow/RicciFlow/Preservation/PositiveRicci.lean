@@ -67,7 +67,7 @@ theorem shiftNullSymm_of_block
   intro t ht A x hsym hbilin hA v hv
   rcases hreal t ht A x hsym hbilin hA v hv with ⟨a, b, c, hreact⟩
   rw [hreact]
-  exact shiftReactBlock3_nonneg delta a b c hdelta13
+  exact shiftReactBlock3_nonneg_of_lt delta a b c hdelta13
 
 def ShiftBlockReactRealizesScaled
     (G : Real -> SmoothRiemannianMetric I M)
@@ -98,7 +98,7 @@ theorem shiftNullSymm_of_block_scaled
   rcases hreal t ht A x hsym hbilin hA v hv with ⟨r, a, b, c, hreact⟩
   rw [hreact]
   exact mul_nonneg (sq_nonneg r)
-    (shiftReactBlock3_nonneg delta a b c hdelta13)
+    (shiftReactBlock3_nonneg_of_lt delta a b c hdelta13)
 
 def pinchTensor
     (G : Real -> SmoothRiemannianMetric I M)
@@ -2051,7 +2051,7 @@ theorem ricciRoughTrace_coord
     simp [ricciNablaWeakMaximumPrinciple, ricciDerivsWeakMaximumPrinciple, nablaRicComp,
       CanonicalSpatialDerivs0S.ofSmoothConnection]
   have hnab2 :=
-    coordinate_second_ricci_covariant_derivative_of_realization (I := I) S t x
+    coordNab2Can (I := I) S t x
       (ricciNablaWeakMaximumPrinciple (I := I) S t)
       (ricciNabla2WeakMaximumPrinciple (I := I) S t)
       (by
@@ -2125,7 +2125,7 @@ theorem ricciRoughPair
     simp [ricciNablaWeakMaximumPrinciple, ricciDerivsWeakMaximumPrinciple, nablaRicComp,
       CanonicalSpatialDerivs0S.ofSmoothConnection]
   have hnab2 :=
-    coordinate_second_ricci_covariant_derivative_of_realization (I := I) S t x
+    coordNab2Can (I := I) S t x
       (ricciNablaWeakMaximumPrinciple (I := I) S t)
       (ricciNabla2WeakMaximumPrinciple (I := I) S t)
       (by

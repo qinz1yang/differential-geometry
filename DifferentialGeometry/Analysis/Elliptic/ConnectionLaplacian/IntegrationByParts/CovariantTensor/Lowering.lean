@@ -51,18 +51,6 @@ lemma tensor0SCovariantDerivative_natCast_transport
   subst h
   rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma toModel_natCast_transport
-    {a b : ℕ} (h : a = b) {x : M} (T : Tensor0SSpace b I x) :
-    Tensor0SSpace.toModel
-        (cast (congrArg (fun n => Tensor0SSpace n I x) h.symm) T) =
-      (Tensor0SSpace.toModel T).domDomCongr (finCongr h.symm) := by
-  cases h
-  refine ContinuousMultilinearMap.ext (fun u => ?_)
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rfl
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma liftedTensorSection_zero_eq_natCast_unit
@@ -81,7 +69,7 @@ lemma liftedTensorSection_zero_eq_natCast_unit
         ((S y : Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y)
           (Tensor0SSpace.ofModel
             (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))))
-  rw [toModel_natCast_transport (Nat.zero_add s)]
+  rw [toModel_cast_transport (Nat.zero_add s)]
   refine ContinuousMultilinearMap.ext (fun u => ?_)
   rw [toModel_liftedTensorSection_zero_eq_apply_unit_reindex (I := I) (M := M) g s S y u]
   rw [ContinuousMultilinearMap.domDomCongr_apply]

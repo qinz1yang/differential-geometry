@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChartBCF
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 
 set_option autoImplicit false
 
@@ -10,9 +11,6 @@ noncomputable section
 namespace DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
-private theorem contDiff_coord_BCF (i : Fin 2) : ContDiff ℝ ∞ (fun x : E2 => x i) :=
-  (EuclideanSpace.proj i : E2 →L[ℝ] ℝ).contDiff
 
 private theorem fderiv_coord_BCF (i : Fin 2) (y : E2) :
     fderiv ℝ (fun x : E2 => x i) 0 y = y i := by
@@ -41,8 +39,8 @@ theorem coordinates_independent :
 theorem exists_halfChart_axis_corner :
     ∃ (B : Set E2) (d : HalfChart B {x : E2 | x 0 = 0 ∧ x 1 ≤ 0}),
       (id (0 : E2)) ∈ d.O ∧ d.L (id (0 : E2)) + d.κ = 0 := by
-  have hu : ContDiff ℝ ∞ (fun x : E2 => x 0) := contDiff_coord_BCF 0
-  have hw : ContDiff ℝ ∞ (fun x : E2 => x 1) := contDiff_coord_BCF 1
+  have hu : ContDiff ℝ ∞ (fun x : E2 => x 0) := ThreeManifold.Seifert.contDiff_euclidean_apply 0
+  have hw : ContDiff ℝ ∞ (fun x : E2 => x 1) := ThreeManifold.Seifert.contDiff_euclidean_apply 1
   exact exists_halfChart_of_plane_corner (σ := (id : E2 → E2)) contDiff_id
     Topology.IsEmbedding.id injective_fderiv_id_BCF
     (Bs₀ := univ) (Oσ := univ) isOpen_univ (by simp) (subset_univ _) isOpen_univ (mem_univ _)
@@ -51,8 +49,8 @@ theorem exists_halfChart_axis_corner :
 theorem exists_halfChart_axis_interior :
     ∃ (B : Set E2) (d : HalfChart B {x : E2 | x 0 = 0}),
       (id (0 : E2)) ∈ d.O ∧ 0 < d.L (id (0 : E2)) + d.κ := by
-  have hu : ContDiff ℝ ∞ (fun x : E2 => x 0) := contDiff_coord_BCF 0
-  have hw : ContDiff ℝ ∞ (fun x : E2 => x 1) := contDiff_coord_BCF 1
+  have hu : ContDiff ℝ ∞ (fun x : E2 => x 0) := ThreeManifold.Seifert.contDiff_euclidean_apply 0
+  have hw : ContDiff ℝ ∞ (fun x : E2 => x 1) := ThreeManifold.Seifert.contDiff_euclidean_apply 1
   exact exists_halfChart_of_plane_interior (σ := (id : E2 → E2)) contDiff_id
     Topology.IsEmbedding.id injective_fderiv_id_BCF
     (Bs₀ := univ) (Oσ := univ) isOpen_univ (by simp) (subset_univ _) isOpen_univ (mem_univ _)

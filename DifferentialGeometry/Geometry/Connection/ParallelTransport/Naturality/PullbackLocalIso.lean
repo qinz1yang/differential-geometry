@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.OpenTarget
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
+import DifferentialGeometry.Geometry.Connection.GermInvariance
 
 set_option autoImplicit false
 
@@ -20,21 +21,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-  [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
-private theorem tangent_trivialization_open
-    (U : Opens M) (a x : U)
-    (hx : (x : M) ∈ (chartAt H (a : M)).source) :
-    (trivializationAt E (TangentSpace I (M := U)) a).continuousLinearMapAt ℝ x =
-      (trivializationAt E (TangentSpace I (M := M)) (a : M)).continuousLinearMapAt
-        ℝ (x : M) := by
-  have hxU : x ∈ (chartAt H a).source := by
-    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source]
-    exact hx
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hxU,
-    TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hx,
-    tangentCoordChange_opens x a x (mem_chart_source H (x : M))]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
@@ -133,7 +119,7 @@ theorem covDerivAlong_map_localIso
         (trivializationAt E (TangentSpace I (M := M)) ((γU t : U) : M)).continuousLinearMapAt
           ℝ ((γU s : U) : M) (VU s)
       exact congrArg (fun L => L (VU s))
-        (tangent_trivialization_open (I := I) U (γU t) (γU s) hs)
+        (RicciFlow.LongTime.tangent_trivialization_open (I := I) U (γU t) (γU s) hs)
     have h2 : chartRepAt (I := I) (fun s => ((γU s : U) : M)) VU t =ᶠ[𝓝 t]
         chartRepAt (I := I) γ V t :=
       chartRep_congr_curve (I := I)

@@ -761,7 +761,7 @@ private lemma partial_chartGramOnE_differentiableAt
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma christoffelFirstOrderCorrection_differentiableAt
+lemma christoffelFirstOrderCorrection_differentiableAt
     {g₀ : SmoothRiemannianMetric I M} {α : M} {h : ChartMetricPerturbation E}
     {i j k : Fin (Module.finrank ℝ E)} {y₀ : E}
     (hy : y₀ ∈ interior (extChartAt I α).target) :
@@ -776,9 +776,9 @@ private lemma christoffelFirstOrderCorrection_differentiableAt
     refine DifferentiableAt.fun_sum (fun q _ => ?_)
     refine DifferentiableAt.fun_sum (fun p _ => ?_)
     refine DifferentiableAt.mul (DifferentiableAt.mul ?_ ?_) ?_
-    · exact chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k p hy
+    · exact RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k p hy
     · exact (h.differentiableAt p q y₀)
-    · exact chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy
+    · exact RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy
   · unfold chartChristoffelBracket
     refine DifferentiableAt.sub (DifferentiableAt.add ?_ ?_) ?_
     · exact partial_chartGramOnE_differentiableAt (I := I) g₀ α i l j hy
@@ -852,7 +852,7 @@ def ricciDerivFirstOrderRemainder (g₀ : SmoothRiemannianMetric I M) (α : M)
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartChristoffel_differentiableAt
+lemma chartChristoffel_differentiableAt
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) {y₀ : E}
     (hy : y₀ ∈ interior (extChartAt I α).target) :
@@ -865,7 +865,7 @@ private lemma chartChristoffel_differentiableAt
   rw [heq]
   refine DifferentiableAt.const_mul ?_ _
   refine DifferentiableAt.fun_sum (fun l _ => ?_)
-  refine DifferentiableAt.mul (chartInvGramOnE_differentiableAt_interior (I := I) g α k l hy) ?_
+  refine DifferentiableAt.mul (RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g α k l hy) ?_
   unfold chartChristoffelBracket
   exact ((partial_chartGramOnE_differentiableAt (I := I) g α i l j hy).add
     (partial_chartGramOnE_differentiableAt (I := I) g α j l i hy)).sub
@@ -1115,12 +1115,12 @@ private lemma deTurckVFFirstOrderCorrection_differentiableAt
   · refine DifferentiableAt.neg ?_
     refine DifferentiableAt.fun_sum (fun q _ => ?_)
     refine DifferentiableAt.fun_sum (fun p _ => ?_)
-    exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a p hy).mul
+    exact ((RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a p hy).mul
       (h.differentiableAt p q y₀)).mul
-      (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
+      (RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
   · exact (chartChristoffel_differentiableAt (I := I) g₀ α a b k hy).sub
       (chartChristoffel_differentiableAt (I := I) g_bg α a b k hy)
-  · exact (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy).mul
+  · exact (RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy).mul
       (christoffelFirstOrderCorrection_differentiableAt (I := I) (g₀ := g₀) hy)
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
@@ -1413,8 +1413,8 @@ private lemma partialDeriv_invGram_h_invGram_vanish
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
       (fun y' => chartInvGramOnE (I := I) g₀ α a b y' * h b c y' *
         chartInvGramOnE (I := I) g₀ α c d y') y = 0 := by
-  have hG1 := chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy
-  have hG2 := chartInvGramOnE_differentiableAt_interior (I := I) g₀ α c d hy
+  have hG1 := RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy
+  have hG2 := RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α c d hy
   have hh := h.differentiableAt b c y
   rw [partialDeriv_mul (E := E)
         (fun y' => chartInvGramOnE (I := I) g₀ α a b y' * h b c y')
@@ -1442,9 +1442,9 @@ private lemma christoffelCorrectionCoeff_partial_vanish
   have hdiff_summand : ∀ q r : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ (fun y' => chartInvGramOnE (I := I) g₀ α a r y' * h r q y' *
         chartInvGramOnE (I := I) g₀ α q l y') y :=
-    fun q r => ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a r hy).mul
+    fun q r => ((RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a r hy).mul
       (h.differentiableAt r q y)).mul
-      (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy)
+      (RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy)
   rw [partialDeriv_const_mul (E := E) (-1 : ℝ) _
         (DifferentiableAt.fun_sum (fun q _ => DifferentiableAt.fun_sum (fun r _ =>
           hdiff_summand q r)))]
@@ -1480,9 +1480,9 @@ private lemma partialDeriv_christoffelFirstOrderCorrection_vanish
     rw [hC]
     refine DifferentiableAt.neg ?_
     refine DifferentiableAt.fun_sum (fun q _ => DifferentiableAt.fun_sum (fun r _ => ?_))
-    exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k r hy).mul
+    exact ((RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k r hy).mul
       (h.differentiableAt r q y)).mul
-      (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy)
+      (RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy)
   have hB_diff : ∀ l : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ (chartChristoffelBracket (I := I) g₀ α a b l) y := by
     intro l
@@ -1533,9 +1533,9 @@ private lemma partialDeriv_deTurckVFFirstOrderCorrection_vanish
     intro a b; rw [hC]
     refine DifferentiableAt.neg ?_
     refine DifferentiableAt.fun_sum (fun q _ => DifferentiableAt.fun_sum (fun r _ => ?_))
-    exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a r hy).mul
+    exact ((RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a r hy).mul
       (h.differentiableAt r q y)).mul
-      (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
+      (RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
   have hΓdiff : ∀ a b : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ (fun y' => chartChristoffel (I := I) g₀ α a b k y' -
         chartChristoffel (I := I) g_bg α a b k y') y :=
@@ -1551,7 +1551,7 @@ private lemma partialDeriv_deTurckVFFirstOrderCorrection_vanish
           chartInvGramOnE (I := I) g₀ α a b y' *
             christoffelFirstOrderCorrection (I := I) g₀ α h a b k y') y :=
     fun a b => ((hC_diff a b).mul (hΓdiff a b)).add
-      ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy).mul (hcorr_diff a b))
+      ((RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy).mul (hcorr_diff a b))
   rw [partialDeriv_sum Finset.univ _ (fun a _ => DifferentiableAt.fun_sum (fun b _ =>
     hsummand_diff a b))]
   refine Finset.sum_eq_zero (fun a _ => ?_)
@@ -1563,13 +1563,13 @@ private lemma partialDeriv_deTurckVFFirstOrderCorrection_vanish
         (fun y' => chartInvGramOnE (I := I) g₀ α a b y' *
           christoffelFirstOrderCorrection (I := I) g₀ α h a b k y')
         ((hC_diff a b).mul (hΓdiff a b))
-        ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy).mul (hcorr_diff a b))]
+        ((RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy).mul (hcorr_diff a b))]
   rw [partialDeriv_mul (E := E) (C a b)
     (fun y' => chartChristoffel (I := I) g₀ α a b k y' -
       chartChristoffel (I := I) g_bg α a b k y') (hC_diff a b) (hΓdiff a b)]
   rw [partialDeriv_mul (E := E) (chartInvGramOnE (I := I) g₀ α a b)
     (fun y' => christoffelFirstOrderCorrection (I := I) g₀ α h a b k y')
-    (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy) (hcorr_diff a b)]
+    (RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy) (hcorr_diff a b)]
   have hCval : C a b y = 0 := by
     rw [hC, neg_eq_zero]
     refine Finset.sum_eq_zero (fun q _ => Finset.sum_eq_zero (fun r _ => ?_))

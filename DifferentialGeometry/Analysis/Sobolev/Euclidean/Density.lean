@@ -538,7 +538,7 @@ theorem convolution_fderiv_eq_convolution_indicator_chosenWeakPartial
       ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] u) x =
       (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume]
         Ω.indicator (chosenWeakPartialOrZero p i u Ω)) x :=
-  convolution_fderiv_eq_convolution_weakPartial_univ
+  DifferentialGeometry.Analysis.Sobolev.convolution_fderiv_eq_convolution_weakPartial_univ
     (hasWeakPartialDeriv_indicator_chosenWeakPartial_univ
       (d := d) hp hΩ_open hu_W hu_compact hu_support i)
     hφ_smooth hφ_compact x
@@ -1027,14 +1027,6 @@ theorem iterClassicalPartial_convolution_eq_convolution_iteratedZeroExtension
         (u := u_K) hu_K_W hu_K_compact hu_K_support x
       rw [h_ih_tail]
       rw [iteratedZeroExtension_succ]
-
-omit [NeZero d] in
-theorem tendsto_eLpNorm_translate_sub_of_memLp
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
-    {f : E → ℝ} (hf : MemLp f p (volume : Measure E)) :
-    Filter.Tendsto (fun h : E => eLpNorm (fun x => f (x - h) - f x) p volume)
-      (𝓝 0) (𝓝 0) := by
-  exact MeasureTheory.tendsto_eLpNorm_translate_sub_of_memLp hp_one hp_top hf
 
 omit [NeZero d] in
 private lemma convolution_lsmul_comm

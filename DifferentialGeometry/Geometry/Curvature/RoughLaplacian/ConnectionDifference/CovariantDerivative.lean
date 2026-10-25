@@ -33,7 +33,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0SOne_apply_add (x : M) (om : Tensor0SSpace 1 I x)
+lemma tensor0SOne_apply_add (x : M) (om : Tensor0SSpace 1 I x)
     (a b : TangentSpace I x) :
     om (fun _ : Fin 1 => a + b) = om (fun _ : Fin 1 => a) + om (fun _ : Fin 1 => b) := by
   let φ := continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ
@@ -50,7 +50,7 @@ private lemma tensor0SOne_apply_add (x : M) (om : Tensor0SSpace 1 I x)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0SOne_apply_smul (x : M) (om : Tensor0SSpace 1 I x)
+lemma tensor0SOne_apply_smul (x : M) (om : Tensor0SSpace 1 I x)
     (c : ℝ) (a : TangentSpace I x) :
     om (fun _ : Fin 1 => c • a) = c • om (fun _ : Fin 1 => a) := by
   let φ := continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ
@@ -65,7 +65,7 @@ private lemma tensor0SOne_apply_smul (x : M) (om : Tensor0SSpace 1 I x)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0SOne_apply_neg (x : M) (om : Tensor0SSpace 1 I x)
+lemma tensor0SOne_apply_neg (x : M) (om : Tensor0SSpace 1 I x)
     (a : TangentSpace I x) :
     om (fun _ : Fin 1 => -a) = -om (fun _ : Fin 1 => a) := by
   have h := tensor0SOne_apply_smul (I := I) x om (-1) a
@@ -74,7 +74,7 @@ private lemma tensor0SOne_apply_neg (x : M) (om : Tensor0SSpace 1 I x)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0SOne_apply_sub (x : M) (om : Tensor0SSpace 1 I x)
+lemma tensor0SOne_apply_sub (x : M) (om : Tensor0SSpace 1 I x)
     (a b : TangentSpace I x) :
     om (fun _ : Fin 1 => a - b) = om (fun _ : Fin 1 => a) - om (fun _ : Fin 1 => b) := by
   rw [show (fun _ : Fin 1 => a - b) = (fun _ : Fin 1 => a + (-b)) from by

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Family.Pullback
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 section
 
@@ -177,21 +178,19 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-private lemma infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem gradientFun_pullback
     [SigmaCompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (f : N → ℝ) (y : M)
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (Φ y)) :
     gradientFun (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) (f ∘ (Φ : M → N)) y
-      = (Φ.mfderivToContinuousLinearEquiv infty_ne_zero y).symm
+      = (Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero y).symm
           (gradientFun (I := I) g f (Φ y)) := by
   let _ := (inferInstance : (SigmaCompactSpace M))
   have he : mfderiv I I (Φ : M → N) y
-      = ((Φ.mfderivToContinuousLinearEquiv infty_ne_zero y :
+      = ((Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero y :
           TangentSpace I y →L[ℝ] TangentSpace I (Φ y))) :=
-    (Φ.mfderivToContinuousLinearEquiv_coe infty_ne_zero (x := y)).symm
+    (Φ.mfderivToContinuousLinearEquiv_coe Analysis.inftyW_ne_zero (x := y)).symm
   apply (metricFlatEquiv (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) y).injective
   ext w
   rw [metricFlatEquiv_apply, metricFlatEquiv_apply, gradientFun_eq, inner_metricSharp,
@@ -199,8 +198,8 @@ theorem gradientFun_pullback
     ContinuousLinearEquiv.apply_symm_apply, gradientFun_eq, inner_metricSharp]
   change mvfderiv (I := I) (f ∘ (Φ : M → N)) y w =
     mvfderiv (I := I) f (Φ y)
-      ((Φ.mfderivToContinuousLinearEquiv infty_ne_zero y) w)
-  rw [mvfderiv_comp_apply y hf (Φ.contMDiff.mdifferentiableAt infty_ne_zero) w]
+      ((Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero y) w)
+  rw [mvfderiv_comp_apply y hf (Φ.contMDiff.mdifferentiableAt Analysis.inftyW_ne_zero) w]
   simp only [he]
   rfl
 
@@ -208,26 +207,26 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
     [IsManifold I ∞ M] [IsManifold I ∞ N] in
 theorem mfderiv_symm_apply
     (Φ : M ≃ₘ⟮I, I⟯ N) (y : M) (v : TangentSpace I (Φ y)) :
-    (Φ.mfderivToContinuousLinearEquiv infty_ne_zero y).symm v
+    (Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero y).symm v
       = mfderiv I I (Φ.symm : N → M) (Φ y) v := by
   have he : mfderiv I I (Φ : M → N) y
-      = ((Φ.mfderivToContinuousLinearEquiv infty_ne_zero y :
+      = ((Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero y :
           TangentSpace I y →L[ℝ] TangentSpace I (Φ y))) :=
-    (Φ.mfderivToContinuousLinearEquiv_coe infty_ne_zero (x := y)).symm
+    (Φ.mfderivToContinuousLinearEquiv_coe Analysis.inftyW_ne_zero (x := y)).symm
   have heq : ((Φ.symm : N → M) ∘ (Φ : M → N)) =ᶠ[nhds y] id :=
     Filter.Eventually.of_forall (fun z => Φ.symm_apply_apply z)
   have hli : (mfderiv I I (Φ.symm : N → M) (Φ y)
-      (mfderiv I I (Φ : M → N) y ((Φ.mfderivToContinuousLinearEquiv infty_ne_zero y).symm v))
+      (mfderiv I I (Φ : M → N) y ((Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero y).symm v))
         : TangentSpace I y)
-      = (Φ.mfderivToContinuousLinearEquiv infty_ne_zero y).symm v := by
+      = (Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero y).symm v := by
     rw [← ContinuousLinearMap.comp_apply,
-      ← mfderiv_comp y (Φ.symm.contMDiff.mdifferentiableAt infty_ne_zero)
-        (Φ.contMDiff.mdifferentiableAt infty_ne_zero),
+      ← mfderiv_comp y (Φ.symm.contMDiff.mdifferentiableAt Analysis.inftyW_ne_zero)
+        (Φ.contMDiff.mdifferentiableAt Analysis.inftyW_ne_zero),
       heq.mfderiv_eq, mfderiv_id]
     exact ContinuousLinearMap.id_apply
-      ((Φ.mfderivToContinuousLinearEquiv infty_ne_zero y).symm v)
+      ((Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero y).symm v)
   have h2 : mfderiv I I (Φ : M → N) y
-      ((Φ.mfderivToContinuousLinearEquiv infty_ne_zero y).symm v) = v := by
+      ((Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero y).symm v) = v := by
     rw [he, ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
   rw [h2] at hli
   exact hli.symm

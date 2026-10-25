@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbdLateP6HB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HtransEventCXHT
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -233,13 +234,6 @@ theorem edist_eq (h : H.time (Fin.last H.eventCount) < H.horizon)
   obtain rfl := eq_of_heq hz
   rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
 
-theorem trace_point_heq_P6LH {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
-    {endpoint : (H.stage last).Carrier} (T : BackwardPointTrace H first last hle endpoint)
-    {j k : Fin (H.eventCount + 1)} (e : j = k) (h1 : first ≤ j) (h2 : j ≤ last)
-    (h1' : first ≤ k) (h2' : k ≤ last) : HEq (T.point j h1 h2) (T.point k h1' h2') := by
-  subst e
-  rfl
-
 theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
@@ -334,7 +328,7 @@ theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥
   have hcond : aSeed ≤ tt ∧ tt ≤ Tn := ⟨hta.le, (show tt ≤ σ from ht2'.le).trans hsT⟩
   have hpt : HEq (seedTrace.point (H.activeStage tt) (H.activeStage_mono hcond.1)
       (H.activeStage_mono hcond.2)) o₀ :=
-    (trace_point_heq_P6LH seedTrace (httj.trans hσj.symm) _ _ _ _).trans ho
+    (trace_point_heq_of_index_eq seedTrace (httj.trans hσj.symm) _ _ _ _).trans ho
   have hWiff := exists_spatialCanonicalWitness_finalSlab_iff (η := η₁) (C1 := C1₁) (C2 := C2₁) (τ := (tt : ℝ)) hlast
     httj hz
   have hRt := scalar_eq hlast httj (tt : ℝ) hz

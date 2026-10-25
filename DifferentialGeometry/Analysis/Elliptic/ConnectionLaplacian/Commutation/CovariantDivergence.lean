@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.AllOrder
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.Divergence
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.HomFieldActionL2JetBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_smul_left
   tensorInnerPointwise_smul_right)
@@ -46,7 +47,7 @@ theorem covGrad_operatorFieldApplication_cometricDoubleTrace_eq (g₀ : SmoothRi
   rw [covGrad_operatorFieldApply_eq (I := I) (M := M) g₀ (p + 2) p
     (cometricDoubleTraceField (I := I) g₀ p) W]
   rw [cometricDoubleTraceField_covGrad_eq_zero (I := I) g₀ p]
-  exact add_eq_right.mpr (operatorFieldApplication_zero_left (I := I) (M := M) g₀ (p + 2) (p + 1) W)
+  exact add_eq_right.mpr (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_zero_left (I := I) (M := M) g₀ (p + 2) (p + 1) W)
 
 omit [SigmaCompactSpace M] in
 theorem covGrad_covGrad_operatorFieldApplication_cometricDoubleTrace_eq (g₀ : SmoothRiemannianMetric I M) (p : ℕ)
@@ -64,10 +65,10 @@ theorem covGrad_covGrad_operatorFieldApplication_cometricDoubleTrace_eq (g₀ : 
   rw [covGrad_operatorFieldApply_eq (I := I) (M := M) g₀ (p + 2 + 1) (p + 1)
     (slotExtend (I := I) (M := M) g₀ (p + 2) p (cometricDoubleTraceField (I := I) g₀ p))
     (covGrad (I := I) (M := M) g₀ 0 (p + 2) W)]
-  rw [covGrad_slotExtend_eq_zero_of_covGrad_eq_zero (I := I) (M := M) g₀ (p + 2) p
+  rw [DifferentialGeometry.Analysis.Spectral.covGrad_slotExtend_eq_zero_of_covGrad_eq_zero (I := I) (M := M) g₀ (p + 2) p
     (cometricDoubleTraceField (I := I) g₀ p)
     (cometricDoubleTraceField_covGrad_eq_zero (I := I) g₀ p)]
-  exact add_eq_right.mpr (operatorFieldApplication_zero_left (I := I) (M := M) g₀ (p + 2 + 1) (p + 1 + 1)
+  exact add_eq_right.mpr (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_zero_left (I := I) (M := M) g₀ (p + 2 + 1) (p + 1 + 1)
     (covGrad (I := I) (M := M) g₀ 0 (p + 2) W))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -191,18 +192,7 @@ theorem rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace_o
     (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
     (unitModel (I := I) (M := M) g₀ (t + 2) (iteratedCovGrad (I := I) g₀ 0 t 2 W) x) v).symm
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma toModel_contract_covariant_eval (s : ℕ) (b : M) (v : TangentSpace I b)
-    (A : TensorRSSpace 0 (s + 1) I b) (D : Tensor0SSpace 0 I b) (m : Fin s → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from
-          Tensor0SBundle.contractCovariant 0 s b v A) D) m =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (s + 1) I b from A) D)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b v) m) := rfl
-
-private lemma vecTail_cons_eq {α : Type*} {n : ℕ} (a : α) (w : Fin n → α) :
+lemma vecTail_cons_eq {α : Type*} {n : ℕ} (a : α) (w : Fin n → α) :
     Matrix.vecTail (Fin.cons a w) = w := by
   funext j
   simp [Matrix.vecTail, Fin.cons_succ]
@@ -251,7 +241,7 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
         (smoothOrthoFrame (I := I) g₀ x i z)) x :=
     (smoothOrthoFrame_smooth (I := I) g₀ x i).contMDiffAt.mdifferentiableAt (by simp)
   rw [codiffPsi_apply (I := I) (M := M) g₀ s V x hSmooth_at hSmooth_at]
-  rw [toModel_contract_covariant_eval (I := I) (M := M) s x
+  rw [contract_toModel_apply (I := I) (M := M) s x
     (smoothOrthoFrame (I := I) g₀ x i x)
     ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
         (LeviCivita (I := I) g₀)).toFun (fun z : M => V.toSection z) x
@@ -271,7 +261,7 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
     Fin.cons_zero] using hcov.symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem l2Inner_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
+theorem l2Inner_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ T : SmoothCcTensor g r s) :
     tensorL2Inner (I := I) (M := M) g r s (S₁.toFun - S₂.toFun) T.toFun =
       tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun -
@@ -299,7 +289,7 @@ private theorem l2Inner_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem l2Inner_sub_right_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
+theorem l2Inner_sub_right_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T₁ T₂ : SmoothCcTensor g r s) :
     tensorL2Inner (I := I) (M := M) g r s S.toFun (T₁.toFun - T₂.toFun) =
       tensorL2Inner (I := I) (M := M) g r s S.toFun T₁.toFun -
@@ -556,29 +546,6 @@ theorem rawConnLap_covDivergence_commutator_eq_operatorFieldApplication_pointwis
     (cometricDoubleTraceField (I := I) g₀ s)]
   rfl
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem norm_iteratedCovGrad_comp_cc (g : SmoothRiemannianMetric I M) (s j i : ℕ)
-    (S : SmoothCcTensor g 0 s) :
-    ‖iteratedCovGrad (I := I) g 0 (s + j) i (iteratedCovGrad (I := I) g 0 s j S)‖ =
-      ‖iteratedCovGrad (I := I) g 0 s (j + i) S‖ := by
-  have hsq : ‖iteratedCovGrad (I := I) g 0 (s + j) i (iteratedCovGrad (I := I) g 0 s j S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g 0 s (j + i) S‖ ^ 2 := by
-    rw [SmoothCcTensor.norm_def (I := I) (M := M), SmoothCcTensor.norm_def (I := I) (M := M),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g 0
-        ((s + j) + i)
-        (iteratedCovGrad (I := I) g 0 (s + j) i (iteratedCovGrad (I := I) g 0 s j S)),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g 0
-        (s + (j + i)) (iteratedCovGrad (I := I) g 0 s (j + i) S)]
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g 0 s j i S x
-  have ha : (0 : ℝ) ≤
-      ‖iteratedCovGrad (I := I) g 0 (s + j) i (iteratedCovGrad (I := I) g 0 s j S)‖ :=
-    norm_nonneg _
-  have hb : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g 0 s (j + i) S‖ := norm_nonneg _
-  rw [← Real.sqrt_sq ha, ← Real.sqrt_sq hb, hsq]
-
 theorem exists_iteratedCovGrad_covDivergence_l2_le
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) :
     ∃ K : ℕ → ℝ, (∀ p, 0 ≤ K p) ∧
@@ -600,7 +567,7 @@ theorem exists_iteratedCovGrad_covDivergence_l2_le
     have h0 : covGrad (I := I) (M := M) g₀ 0 (s + 1) V =
         iteratedCovGrad (I := I) g₀ 0 (s + 1) 1 V := rfl
     rw [h0]
-    exact norm_iteratedCovGrad_comp_cc (I := I) (M := M) g₀ (s + 1) 1 i V
+    exact iteratedCovGrad_comp_norm (I := I) (M := M) g₀ (s + 1) 1 i V
   rw [Finset.sum_congr rfl hterm]
   have hreindex : ∑ i ∈ Finset.range (p + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 (s + 1) (1 + i) V‖ =
@@ -676,7 +643,7 @@ theorem covDiv_operatorFieldApply (g₀ : SmoothRiemannianMetric I M)
           (covGrad (I := I) (M := M) g₀ 0 1 W) := by
   rw [covDivergence_eq_cometricDoubleTrace_apply_covGrad, covGrad_operatorFieldApply_eq,
     operatorFieldApplication_add_right]
-  rw [operatorFieldApplication_assoc, operatorFieldApplication_assoc]
+  rw [operatorFieldApply_assoc, operatorFieldApply_assoc]
 
 end Elliptic
 end Analysis

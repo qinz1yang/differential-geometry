@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Topology.Manifold.LinearRechart
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 

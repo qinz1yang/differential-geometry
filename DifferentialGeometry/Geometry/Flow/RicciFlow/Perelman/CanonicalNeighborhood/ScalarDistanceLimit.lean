@@ -8,15 +8,6 @@ noncomputable section
 open Filter
 open scoped Topology
 
-private theorem one_le_mul_sq_of_eventually_inv_sqrt_lt
-    {q r : ℕ → ℝ} {Q R : ℝ}
-    (hq : Tendsto q atTop (𝓝 Q))
-    (hr : Tendsto r atTop (𝓝 R))
-    (hQ : 0 < Q)
-    (hlower : ∀ᶠ i in atTop, 1 / Real.sqrt (q i) < r i) :
-    1 ≤ Q * R ^ 2 := by
-  exact DifferentialGeometry.Analysis.one_le_mul_sq_of_tendsto_inv_sqrt_lt hq hr hQ hlower
-
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
@@ -50,7 +41,7 @@ theorem exists_scalar_mul_sq_distance_limit_lower_bound
   intro eps heps hsmall sigma hsigma Phi hPhi X centers points hhigh hcurv Q r hQ hr
   have hQtwo : 2 ≤ Q := ge_of_tendsto hQ hhigh
   have hQpos : 0 < Q := by linarith
-  apply one_le_mul_sq_of_eventually_inv_sqrt_lt hQ hr hQpos
+  apply Analysis.one_le_mul_sq_of_tendsto_inv_sqrt_lt hQ hr hQpos
   filter_upwards [hhigh, hQ.eventually_lt_const (show Q < Q + 1 by linarith),
     hcurv.eventually_gt_atTop (D * (Q + 1))] with i hi hQi hpi
   let _ : ConnectedSpace (X.term i).M := X.connected i

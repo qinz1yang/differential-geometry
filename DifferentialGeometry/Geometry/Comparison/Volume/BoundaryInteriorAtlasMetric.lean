@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -19,16 +20,14 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem boundaryInterior_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 noncomputable def boundaryInteriorAtlasMetric (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      boundaryInterior_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     SmoothRiemannianMetric 𝓘(ℝ, E) U :=
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      boundaryInterior_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
@@ -36,7 +35,7 @@ noncomputable def boundaryInteriorAtlasMetric (g : SmoothRiemannianMetric I M) :
 
 theorem boundaryInteriorAtlasMetric_inner (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      boundaryInterior_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     ∀ x : U, ∀ v w : TangentSpace 𝓘(ℝ, E) x,
@@ -44,7 +43,7 @@ theorem boundaryInteriorAtlasMetric_inner (g : SmoothRiemannianMetric I M) :
         (mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) x v)
         (mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) x w) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      boundaryInterior_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
@@ -77,14 +76,14 @@ theorem boundaryInteriorAtlasMetric_inner (g : SmoothRiemannianMetric I M) :
 
 theorem boundaryInteriorAtlas_geodesicEquation (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      boundaryInterior_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     ∀ (γ : ℝ → U) (t : ℝ), ContMDiffAt 𝓘(ℝ) 𝓘(ℝ, E) ∞ γ t →
       HasGeodesicEquationAt (boundaryInteriorAtlasMetric g) γ t →
       HasGeodesicEquationAt g (fun s => (γ s : M)) t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      boundaryInterior_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
@@ -97,7 +96,7 @@ theorem boundaryInteriorAtlas_geodesicEquation (g : SmoothRiemannianMetric I M) 
 
 theorem boundaryInteriorAtlas_geodesicFlow (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      boundaryInterior_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -107,7 +106,7 @@ theorem boundaryInteriorAtlas_geodesicFlow (g : SmoothRiemannianMetric I M) :
       ∀ (seed : TangentBundle 𝓘(ℝ, E) U) (t : ℝ), (seed, t) ∈ k.geodesicFlowDomain →
         HasGeodesicEquationAt g (fun s => ((k.geodesicFlow seed s).proj : M)) t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      boundaryInterior_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

@@ -67,7 +67,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
         (fun a : Fin 2 => if a = 0 then v else w) = vec2 v w := by
       funext i
       fin_cases i <;> rfl
-    have h := normGradSq_time (x := x) (t := t) S.base.metric (fun _ => f) (fun _ => 0)
+    have h := Geometry.hasDerivAt_normGradSq (x := x) (t := t) S.base.metric (fun _ => f) (fun _ => 0)
       (S.ricci t x) ?_ ?_
     · rw [gradientFun_const, map_zero, zero_apply, mul_zero, add_zero] at h
       simp only [hslots, SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt,

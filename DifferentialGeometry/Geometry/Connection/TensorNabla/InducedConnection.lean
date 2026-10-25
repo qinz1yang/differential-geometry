@@ -362,18 +362,6 @@ def covariantDerivTensorRSModelWithin (r s : ℕ)
   covariantDerivTensorRSModelAt (𝕜 := 𝕜) (E := E) r s
     (fderivWithin 𝕜 T u x (X x)) (ΓX x) (T x)
 
-omit [CompleteSpace 𝕜] in
-lemma covariantSlotCorrection_modelProduct (s q : ℕ) (ΓX : E →L[𝕜] E)
-    (α : Tensor0SModel (𝕜 := 𝕜) (E := E) s)
-    (β : Tensor0SModel (𝕜 := 𝕜) (E := E) q) :
-    lieDerivCorrection (s + q) ΓX
-        (Bundle.continuousMultilinearMap.modelProduct s q α β) =
-      Bundle.continuousMultilinearMap.modelProduct s q
-          (lieDerivCorrection s ΓX α) β +
-        Bundle.continuousMultilinearMap.modelProduct s q
-          α (lieDerivCorrection q ΓX β) :=
-  lieDeriv_correction_modelProduct (𝕜 := 𝕜) (E := E) s q ΓX α β
-
 end ModelCovariantDerivative
 
 section TangentCovariantDerivative

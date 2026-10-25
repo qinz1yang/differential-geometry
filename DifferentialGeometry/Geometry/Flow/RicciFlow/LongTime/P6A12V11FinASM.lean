@@ -210,10 +210,6 @@ theorem a12EnhancedFull_v11fin
     exact hTRs hfine he1 he2 Cdist εR T hbud hS F q hFT hq
       (hacc.trans (min_le_min (min_le_left _ _) le_rfl))
 
-theorem a12_v11fin_apply (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (a12EnhancedFull_v11fin P g) :=
-  a12EnhancedFull_v11fin P g
-
 theorem hresJ_new_of_old (P : OrientedThreeStage.{u}) (g : P.Metric) :
     (∀ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
       (∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) →

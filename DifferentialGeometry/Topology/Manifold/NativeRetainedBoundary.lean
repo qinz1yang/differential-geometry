@@ -9,36 +9,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 
-theorem contMDiff_intoIntrinsicBoundary
-    {E H M F K N : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    [hI : HasSmoothBoundary E H I] [Nonempty hI.boundaryH] [IsManifold I ∞ M]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace K]
-    {J : ModelWithCorners ℝ F K} [TopologicalSpace N] [ChartedSpace K N]
-    (f : N → BoundaryManifold I M)
-    (hf : ContMDiff J I ∞ (fun x => (f x : M))) : ContMDiff J hI.boundaryI ∞ f := by
-  intro x
-  have hc : ContinuousAt f x := (continuous_induced_rng.mpr hf.continuous).continuousAt
-  rw [contMDiffAt_iff_target_of_mem_source (mem_chart_source hI.boundaryH (f x))]
-  refine ⟨hc, ?_⟩
-  have hext : ContMDiffAt J 𝓘(ℝ, E) ∞
-      (extChartAt I (f x : M) ∘ (fun y => (f y : M))) x :=
-    (contMDiffAt_extChartAt (I := I) (x := (f x : M))).comp x (hf x)
-  apply (hI.projE_contDiff.contMDiff.contMDiffAt.comp x hext).congr_of_eventuallyEq
-  have hevent : ∀ᶠ y in 𝓝 x, (f y : M) ∈ (chartAt H (f x : M)).source :=
-    (hf x).continuousAt.eventually
-      ((chartAt H (f x : M)).open_source.mem_nhds (mem_chart_source H (f x : M)))
-  filter_upwards [hevent] with y hy
-  change hI.boundaryI (chartAt hI.boundaryH (f x) (f y)) =
-    hI.projE (I (chartAt H (f x : M) (f y : M)))
-  have hchart : chartAt hI.boundaryH (f x) = BoundaryManifold.boundaryChart (I := I) (f x) :=
-    BoundaryManifold.defaultBoundaryChart_eq_boundaryChart (I := I) (f x)
-  rw [hchart]
-  have hincl := BoundaryManifold.inclH_boundaryChart_apply (I := I) (f x) (f y) hy
-  rw [← hincl]
-  exact (hI.proj_inclH_compat (BoundaryManifold.boundaryChart (I := I) (f x) (f y))).symm
-
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E1 := EuclideanSpace ℝ (Fin 1)
@@ -92,7 +62,7 @@ private theorem nativeFaceInverse_smooth {B : ℝ} (hB : 0 < B) :
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   let := retainedFaceChartedSpace hB
-  exact contMDiff_intoIntrinsicBoundary (nativeFaceInverse hB) (retainedFaceInclusion_contMDiff hB)
+  exact contMDiff_into_boundary (nativeFaceInverse hB) (retainedFaceInclusion_contMDiff hB)
 
 def retainedBoundaryFaceDiffeomorph {B : ℝ} (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB

@@ -207,7 +207,7 @@ private theorem christoffelCorrection_riem_norm_le_on_pouTsupport
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 include manifold in
-private lemma chrRiem_slotConjFactor_self_apply
+lemma chrRiem_slotConjFactor_self_apply
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Π b' : M, TangentSpace I b') {b : M}
     (hb : b ∈ (chartAt H α).source) (w : E) :
@@ -238,7 +238,7 @@ private lemma chrRiem_slotConjFactor_self_apply
 
 omit [CompleteSpace E] in
 include manifold in
-private lemma christoffelChartConjugationFactor_basisVector_norm_le_on_pouTsupport
+lemma christoffelChartConjugationFactor_basisVector_norm_le_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {b : M}, b ∈ tsupport (fun x : M =>
@@ -302,7 +302,7 @@ private lemma christoffelChartConjugationFactor_basisVector_norm_le_on_pouTsuppo
     (mul_nonneg hCχ_nn hCvec_nn) hpt
 
 omit [CompleteSpace E] in
-private lemma christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsupport
+lemma christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {b : M}, b ∈ tsupport (fun x : M =>
@@ -336,7 +336,7 @@ private lemma christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsuppor
     _ = (max C₀ 1) ^ r := by rw [Finset.prod_const]; simp
 
 omit [CompleteSpace E] in
-private lemma chrRiem_slotOutputConjCLM_prod_norm_le_on_pouTsupport
+lemma chrRiem_slotOutputConjCLM_prod_norm_le_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {b : M}, b ∈ tsupport (fun x : M =>
@@ -371,7 +371,7 @@ private lemma chrRiem_slotOutputConjCLM_prod_norm_le_on_pouTsupport
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma chrRiem_inputSlotChartKernel_apply_norm_le
+lemma chrRiem_inputSlotChartKernel_apply_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (X : Π b' : M, TangentSpace I b') (i : Fin r) (b : M)
     (S : TensorRSModel r s ℝ E) :
@@ -393,7 +393,7 @@ private lemma chrRiem_inputSlotChartKernel_apply_norm_le
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma chrRiem_outputSlotChartKernel_apply_norm_le
+lemma chrRiem_outputSlotChartKernel_apply_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (X : Π b' : M, TangentSpace I b') (l : Fin s) (b : M)
     (S : TensorRSModel r s ℝ E) :
@@ -413,7 +413,7 @@ private lemma chrRiem_outputSlotChartKernel_apply_norm_le
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma chrRiem_tensorRSTriv_baseSet_eq_chartSource (r s : ℕ) (α : M) :
+lemma chrRiem_tensorRSTriv_baseSet_eq_chartSource (r s : ℕ) (α : M) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun y : M => TensorRSSpace r s I y) α).baseSet =
       (chartAt H α).source := by

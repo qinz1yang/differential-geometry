@@ -94,7 +94,7 @@ theorem connLaplacian_function_eq_chartHessTrace [I.Boundaryless]
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
     connLaplacianFunction (I := I) g hf x = chartHessTrace (I := I) g f x := by
   rw [connLaplacian_function_def]
-  exact (chartHessTrace_eq_laplacian_pointwise_of_boundaryless
+  exact (chartHessTrace_eq_laplacian_of_boundaryless
     (I := I) g hf x).symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
@@ -163,24 +163,7 @@ theorem connLaplacian_grad_eq_grad_laplacian_plus_ricciSharp_of_inner
       gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x +
         ricciSharp (I := I) g x (gradFun (I := I) g f x) := by
   unfold connLaplacianVector
-  exact heart_of_bochner_smoothOrthoFrame (I := I) g hf x hInner
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem connLaplacian_grad_eq_grad_laplacian_plus_ricciSharp_of_inner_form
-    [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M)
-    (hInner : ∀ w : TangentSpace I x,
-      g.inner x (connLaplacianVector (I := I) g
-                  (fun b => gradFun (I := I) g f b) x) w =
-        g.inner x (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) w +
-          g.inner x (ricciSharp (I := I) g x (gradFun (I := I) g f x)) w) :
-    connLaplacianVector (I := I) g
-        (fun b => gradFun (I := I) g f b) x =
-      gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x +
-        ricciSharp (I := I) g x (gradFun (I := I) g f x) :=
-  connLaplacian_grad_eq_grad_laplacian_plus_ricciSharp_of_inner
-    (I := I) g hf x hInner
+  exact bochner_identity_smoothOrthoFrame_of_inner_form (I := I) g hf x hInner
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem connLaplacian_grad_iff_inner_form [I.Boundaryless]
@@ -203,51 +186,8 @@ theorem connLaplacian_grad_iff_inner_form [I.Boundaryless]
         g.inner x (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) w +
           g.inner x (ricciSharp (I := I) g x (gradFun (I := I) g f x)) w from
       by rw [map_add, add_apply]]
-  · exact connLaplacian_grad_eq_grad_laplacian_plus_ricciSharp_of_inner
+  · exact DifferentialGeometry.Geometry.Connection.connLaplacian_grad_eq_grad_laplacian_plus_ricciSharp_of_inner
       (I := I) g hf x h
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-theorem connLaplacian_grad_inner_hessian (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} {w : Π b : M, TangentSpace I b} (x : M) :
-    g.inner x (connLaplacianVector (I := I) g
-                  (fun b => gradFun (I := I) g f b) x) (w x) =
-      ∑ i : Fin (Module.finrank ℝ E),
-        (g.inner x ((LeviCivita (I := I) g).toFun
-                    (covApply (LeviCivita (I := I) g)
-                      (smoothOrthoFrame (I := I) g x i)
-                      (fun b => gradFun (I := I) g f b)) x
-                      (smoothOrthoFrame (I := I) g x i x)) (w x) -
-          g.inner x ((LeviCivita (I := I) g).toFun
-                      (fun b => gradFun (I := I) g f b) x
-                      ((LeviCivita (I := I) g).toFun
-                        (smoothOrthoFrame (I := I) g x i) x
-                        (smoothOrthoFrame (I := I) g x i x))) (w x)) :=
-  connLaplacian_grad_inner (I := I) g x
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-theorem connLaplacian_grad_hessian_symm [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    {X Y : Π b : M, TangentSpace I b} {x : M}
-    (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
-    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    g.inner x ((LeviCivita (I := I) g).toFun
-                  (fun b => gradFun (I := I) g f b) x (X x)) (Y x) =
-      g.inner x ((LeviCivita (I := I) g).toFun
-                  (fun b => gradFun (I := I) g f b) x (Y x)) (X x) :=
-  inner_cov_gradFun_symm (I := I) g hf hX hY
-
-
-
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem smoothOrthoFrame_isSmooth
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (i : Fin (Module.finrank ℝ E)) :
-    ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (smoothOrthoFrame (I := I) g x i)) :=
-  smoothOrthoFrame_smooth (I := I) g x i
 
 def frobeniusSqGradVector
     (g : SmoothRiemannianMetric I M)

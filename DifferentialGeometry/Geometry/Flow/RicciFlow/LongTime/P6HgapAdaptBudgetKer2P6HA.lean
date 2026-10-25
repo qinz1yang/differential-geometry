@@ -68,7 +68,7 @@ theorem hJ7_loc_of_kernelDeltaT {P : OrientedThreeStage.{u}} {g : P.Metric}
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hδ0.le hδτ 2) (by norm_num)).trans (hδ₀Cb n)
   have hρT := q.neckRadius_pos _ (hTno0 n)
   rw [qsLoc_eq (hc n) hρT (hRρ' n) (hlt n), hsc n i hi b]
-  exact birth_arith hρT hδ0 (q.neckRadius_pos _ hτ0) le_rfl
+  exact Analysis.Estimates.le_mul_of_inv_sq_and_two_mul_sq_le hρT hδ0 (q.neckRadius_pos _ hτ0) le_rfl
     (deltaRho_le_window_two hpc hτ0 (hTno0 n) hw) hCb
     (scale_gt_of_params (records (ind n) i) hΛ b)
 

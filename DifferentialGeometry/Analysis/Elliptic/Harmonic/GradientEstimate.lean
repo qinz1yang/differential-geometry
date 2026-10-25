@@ -15,7 +15,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem norm_gradient_le_of_harmonicOnNhd_ball_complex
+theorem norm_gradient_le_of_harmonicOnNhd_ball_complex
     {u : ℂ → ℝ} {c : ℂ} {R M : ℝ} (hR : 0 < R)
     (hu : HarmonicOnNhd u (ball c R))
     (hbound : ∀ z ∈ ball c R, |u z| ≤ M) :

@@ -202,7 +202,7 @@ end RetainedCoreObservationTower
 
 namespace ObservedHistory
 
-private theorem IsPrefixOf.restrict_prefix {H K : ObservedHistory.{u}}
+theorem IsPrefixOf.restrict_prefix {H K : ObservedHistory.{u}}
     (h : H.IsPrefixOf K) {t : Icc (0 : ℝ) K.horizon} (ht : H.horizon ≤ t.1) :
     H.IsPrefixOf (K.restrict t) := by
   refine ⟨ht, ?_⟩

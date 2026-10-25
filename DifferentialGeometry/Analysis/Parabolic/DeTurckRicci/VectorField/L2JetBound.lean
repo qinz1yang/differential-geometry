@@ -90,29 +90,13 @@ def deTurckVectorFieldCovariantDerivativeEndomorphismBilin (g₀ g₁ g_bg : Smo
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma connectionDifferenceLoweredCc_unitModel' (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x =
-      Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceCovector (I := I) g₀ g₁ x) := by
-  rw [unitModel]
-  rw [show (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁).toSection x (unitTensor (I := I) (M := M) x) =
-      (MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
-          (DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceField (I := I) g₀ g₁ x)
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
-      from rfl]
-  rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-    ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rfl
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
 lemma connectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (m : Fin 3 → TangentSpace I x) :
     unitModel (I := I) (M := M) g₀ 3
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) =
       g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
-  rw [connectionDifferenceLoweredCc_unitModel']
+  rw [connectionDifferenceLoweredCc_unitModel]
   rw [Tensor0SSpace.toModel_apply_model_vector]
   simp only [ContinuousLinearEquiv.symm_apply_apply,
     DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceCovector_apply]
@@ -488,7 +472,7 @@ private lemma deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference_u
     (g0FlatCLM (I := I) g₀ x (deTurckVFRaw (I := I) (M := M) g₁ g_bg x))]
   rw [inverseMetricSharpFib_g0FlatCLM (I := I) g₀ x (deTurckVFRaw (I := I) (M := M) g₁ g_bg x)]
   unfold tangentModel
-  rw [interior_product_toModel_eval (I := I) (M := M) (1 + 1) x
+  rw [DifferentialGeometry.RicciFlow.interior_product_toModel_eval (I := I) (M := M) (1 + 1) x
     (deTurckVFRaw (I := I) (M := M) g₁ g_bg x) D ![u, w]]
   have hDm : Tensor0SSpace.toModel D
       (tangentModel x ![deTurckVFRaw (I := I) (M := M) g₁ g_bg x, u, w]) =
@@ -566,7 +550,7 @@ private lemma cotangentToDual_cometricRaise_wAlpha
     rw [Tensor0SSpace.toModel_apply_model_vector]
     congr 1]
   unfold tangentModel
-  rw [interior_product_toModel_eval (I := I) (M := M) (0 + 1) x
+  rw [DifferentialGeometry.RicciFlow.interior_product_toModel_eval (I := I) (M := M) (0 + 1) x
     (inverseMetricSharpFib (I := I) g₀ x om)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
         (deTurckVectorFieldCovariantDerivativeEndomorphismBilin (I := I) (M := M) g₀ g₁ g_bg).toSection x)
@@ -599,7 +583,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise
         (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g_bg).toSection x) om =
       slotInsertEndoFib (I := I) (M := M) 1 0 x
         (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om from rfl]
-  rw [cotangent_slot_apply (I := I) (M := M) x
+  rw [DifferentialGeometry.Geometry.Connection.cotangent_slot_apply (I := I) (M := M) x
     (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om w]
   rw [wEndo_eq_covDeriv_add_connectionDifference (I := I) (M := M) g₀ g₁ g_bg x w]
   rw [deTurckVectorFieldCovariantDerivativeEndomorphismBilin, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, add_apply,

@@ -37,31 +37,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-theorem operatorFieldApplication_cap_hs_affine_le
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha : max 2 (Module.finrank ℝ E / 2 * 2 + 1) ≤ a)
-    (εC : ℝ) (hεC_nn : 0 ≤ εC) (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i) :
-    ∃ Cop : ℕ → ℝ, (∀ m, 0 ≤ Cop m) ∧
-      ∀ {R₀ : ℝ}, 0 ≤ R₀ → ∀
-        (C₂ : SmoothCcTensor g₀ (2 + 2) 2) (T₀ : SmoothCcTensor g₀ 0 2),
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ ≤ R₀ →
-        (∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g₀ (2 + 2) 2 x
-            (C₂.toSection x) ≤ εC ^ 2) →
-        (∀ i : ℕ,
-          ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 i C₂‖ ^ 2 ≤
-            Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)) →
-        ∀ m : ℕ,
-          ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ)
-              (operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2 C₂
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T₀))‖ ≤
-            εC * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 2) T₀‖ +
-              Cop m * (1 + R₀) *
-                ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 1) T₀‖ := by
-  exact exists_operatorFieldApplication_tame_bound (I := I) (M := M)
-    g₀ a ha εC hεC_nn Kc hKc_nn
-
 theorem operatorFieldApplication_cap_hs_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha : max 2 (Module.finrank ℝ E / 2 * 2 + 1) ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
@@ -254,7 +229,7 @@ theorem secondOrderAction_ladder_quadratic_background_affine
   have hεC_nn : (0 : ℝ) ≤ K * (δ / (1 - δ) ^ 2) :=
     mul_nonneg hK (div_nonneg hδ0 (sq_nonneg _))
   obtain ⟨Cop, hCop_nn, hop⟩ :=
-    operatorFieldApplication_cap_hs_affine_le (I := I) (M := M) g 3 (by omega)
+    exists_operatorFieldApplication_tame_bound (I := I) (M := M) g 3 (by omega)
       (K * (δ / (1 - δ) ^ 2)) hεC_nn Kc hKc_nn
   refine ⟨Cop, hCop_nn, ?_⟩
   intro T hT hδg hδZ m

@@ -193,7 +193,7 @@ theorem IsSlabLimit.isSolutionOn_of_spatialJets
   have hsmooth := slabMetricFamilySmooth_of_gram g (by linarith : -delta ≤ 0) hgram
     (IsSlabLimit.metricCoeff_continuousOn L hle hlim)
     (IsSlabLimit.metricTensor_cont L hle hlim)
-  exact isSolutionOn_of_regularity g hsmooth hpde
+  exact isSolutionOn_of_reg g hsmooth hpde
     (IsSlabLimit.scalar_continuousOn L hle hlim)
     (fun t ht x => scalarTime_of_joint g (Icc (-delta) 0)
       (uniqueDiffOn_Icc (by linarith)) hgram t ht x)

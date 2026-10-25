@@ -31,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private theorem pointwiseTensorCurv_iteratedCovGrad_fiberNormSq_bound
+theorem pointwiseTensorCurv_iteratedCovGrad_fiberNormSq_bound
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
     ∃ K : ℕ → ℝ, (∀ p, 0 ≤ K p) ∧
       ∀ (p : ℕ) (S : SmoothCcTensor g 0 s) (x : M),

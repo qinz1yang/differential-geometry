@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
 
 noncomputable section
 
@@ -97,7 +98,7 @@ theorem wkpNorm_sum_smul_iterWeakPartial_le
       (wkpNorm_mono_order (d := d) (by omega : m + j i ≤ m + r) u Ω)
   have h_sum_mem : MemWkp (d := d) m p
       (fun x => ∑ i, a i x * iterWeakPartial (d := d) p (j i) (β i) u Ω x) Ω :=
-    MemWkp.finset_sum (d := d) hp hΩ Finset.univ
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_finset_sum (d := d) hp hΩ Finset.univ
       (fun i x => a i x * iterWeakPartial (d := d) p (j i) (β i) u Ω x)
       (fun i _ => h_term_mem i)
   have h_sum_bound :

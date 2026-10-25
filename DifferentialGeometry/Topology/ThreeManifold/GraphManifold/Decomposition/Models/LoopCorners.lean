@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleRimInverse
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 
 set_option autoImplicit false
 
@@ -21,9 +23,6 @@ private def cornerHeight (b : Bool) (v : ℝ × ℝ) : ℝ :=
   if b then 4 - (1 + (1 / 16) * v.2) * capCos (1 + (1 / 16) * v.1)
   else (1 + (1 / 16) * v.2) * capCos (1 + (1 / 16) * v.1)
 
-private theorem cornerPlane_norm (θ : Circle) : ‖planeOfCircle θ‖ = 1 := by
-  rw [planeOfCircle, LinearIsometryEquiv.norm_map, Circle.norm_coe]
-
 private theorem cornerRadius_pos {v : ℝ × ℝ} (hv : v ∈ rimBox 2) : 0 < cornerRadius v := by
   have hx := (abs_lt.mp hv.1).1
   have hy := (abs_lt.mp hv.2).1
@@ -39,16 +38,6 @@ private theorem cornerRadius_bound {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
   change cornerRadius v ≤ 1 + (1 / 16 : ℝ) * v.1 at hr
   linarith
 
-private theorem cornerNeck_mem (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
-    neckRim (1 / 16) (θ, v) ∈ neckDomain (1 / 16) := by
-  have hx := abs_lt.mp hv.1
-  have hy := abs_lt.mp hv.2
-  have hs : 0 ≤ 1 + (1 / 16 : ℝ) * v.1 := by linarith [hx.1]
-  change ‖(1 + (1 / 16 : ℝ) * v.1) • planeOfCircle θ‖ < 1 + 2 * (1 / 16 : ℝ) ∧
-    |(1 / 16 : ℝ) * v.2| < 2 * (1 / 16 : ℝ)
-  rw [norm_smul, Real.norm_of_nonneg hs, cornerPlane_norm, mul_one, abs_lt]
-  exact ⟨by linarith [hx.2], by constructor <;> linarith [hy.1, hy.2]⟩
-
 private theorem cornerPoint_eq (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     actualLoopRim b (θ, v) =
       modelSphere.{0} 1 (cornerRadius v • planeOfCircle θ, cornerHeight b v) := by
@@ -59,10 +48,10 @@ private theorem cornerPoint_eq (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v
     (zoneChartMap (1 / 16) (modelBase (0 : Fin 1))
       (neckFlip b (neckRim (1 / 16) (θ, v)))) = _
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
-  rw [hb, zoneChartMap_neckFlip (by norm_num) (by norm_num) 0 b (cornerNeck_mem θ hv)]
+  rw [hb, zoneChartMap_neckFlip (by norm_num) (by norm_num) 0 b (handleRim_neck_domain θ hv)]
   have hs : 0 ≤ 1 + (1 / 16 : ℝ) * v.1 := by linarith [(abs_lt.mp hv.1).1]
   have hn : ‖(neckRim (1 / 16) (θ, v)).1‖ = 1 + (1 / 16 : ℝ) * v.1 := by
-    rw [neckRim, norm_smul, Real.norm_of_nonneg hs, cornerPlane_norm, mul_one]
+    rw [neckRim, norm_smul, Real.norm_of_nonneg hs, norm_planeOfCircle_eq_one, mul_one]
   rw [hn]
   change modelSphere.{0} 1
     (neckRatio (1 / 16) (1 + (1 / 16 : ℝ) * v.1) ((1 / 16 : ℝ) * v.2) •
@@ -74,7 +63,7 @@ private theorem cornerPoint_eq (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v
 
 private theorem cornerPoint_source (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     ‖cornerRadius v • planeOfCircle θ‖ ^ 2 ≤ 2 := by
-  rw [norm_smul, Real.norm_of_nonneg (cornerRadius_pos hv).le, cornerPlane_norm, mul_one]
+  rw [norm_smul, Real.norm_of_nonneg (cornerRadius_pos hv).le, norm_planeOfCircle_eq_one, mul_one]
   nlinarith [cornerRadius_pos hv, cornerRadius_bound hv]
 
 def loopRimOrbitBase (b : Bool) (v : ℝ × ℝ) : EuclideanSpace ℝ (Fin 2) :=
@@ -88,7 +77,7 @@ private theorem cornerBase_eq (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v 
     (p := (cornerRadius v • planeOfCircle 1, cornerHeight b v)) (cornerPoint_source 1 hv)
   rw [hs]
   congr 1
-  simp only [modelSecond, norm_smul, cornerPlane_norm]
+  simp only [modelSecond, norm_smul, norm_planeOfCircle_eq_one]
 
 theorem loopRimOrbit_inverse (b : Bool) (θ : Circle) (v : ℝ × ℝ) (hv : v ∈ rimBox 2) :
     loopCircleCoordinates.symm (actualLoopRim b (θ, v)) = (loopRimOrbitBase b v, θ) := by
@@ -116,7 +105,7 @@ private theorem cornerPoint_target (b : Bool) (θ : Circle) {v : ℝ × ℝ}
   rw [← modelPlaneComplex.map_zero]
   apply modelPlaneComplex.injective.ne
   apply smul_ne_zero (cornerRadius_pos hv).ne'
-  exact norm_ne_zero_iff.mp (by rw [cornerPlane_norm]; norm_num)
+  exact norm_ne_zero_iff.mp (by rw [norm_planeOfCircle_eq_one]; norm_num)
 
 private def cornerOrbit (b : Bool) :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 2).prod (𝓡 1))
@@ -226,7 +215,7 @@ theorem loopRim_core_disjoint (b : Bool) :
       cornerHeight b ((actualLoopRim b).symm p).2))
     (cornerPoint_source ((actualLoopRim b).symm p).1 hv)
   rw [norm_smul, Real.norm_of_nonneg (cornerRadius_pos hv).le,
-    cornerPlane_norm, mul_one] at hh
+    norm_planeOfCircle_eq_one, mul_one] at hh
   rw [loopComplementVertex_range] at hc
   change 3 / 4 ≤ cliffordHeight p at hc
   rw [he, hh] at hc

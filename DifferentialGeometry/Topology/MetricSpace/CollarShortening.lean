@@ -76,17 +76,4 @@ theorem exists_shorter_path_of_collar_excursion {a x y b : X}
   exact Path.exists_shorter_path_of_excursion prefixPath excursion suffix hprefix hsuffix
     hr hD hgap s hleft hright shortcut hshort hdelta
 
-theorem no_collar_return_of_near_minimal {x y : X} (p : Path x y)
-    {r D delta : ℝ} (hr : 0 ≤ r) (hD : 0 ≤ D) (hdelta : 0 ≤ delta)
-    (hgap : D + delta < 2 * r)
-    (hminimal : ∀ q : Path x y,
-      eVariationOn p.extend (Icc (0 : ℝ) 1) ≤
-        eVariationOn q.extend (Icc (0 : ℝ) 1) + ENNReal.ofReal delta)
-    (shortcut : Path x y)
-    (hshort : eVariationOn shortcut.extend (Icc (0 : ℝ) 1) ≤ ENNReal.ofReal D) :
-    ¬ ∃ s : unitInterval, ENNReal.ofReal r ≤ edist x (p s) ∧
-      ENNReal.ofReal r ≤ edist (p s) y := by
-  exact DifferentialGeometry.Topology.no_return_of_near_minimal_path p hr hD hdelta hgap
-    hminimal shortcut hshort
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

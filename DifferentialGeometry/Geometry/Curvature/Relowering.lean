@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [CompleteSpace E] [T2Space M] in
-private theorem trace_orthonormal (G : SmoothRiemannianMetric I M)
+theorem trace_orthonormal (G : SmoothRiemannianMetric I M)
     (T : Tensor0SField (I := I) (M := M) ∞ 6) (x : M)
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℝ (TangentSpace I x))

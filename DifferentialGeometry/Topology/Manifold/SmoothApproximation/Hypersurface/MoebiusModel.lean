@@ -16,6 +16,7 @@ import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSidedConsumers
+import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 
 set_option autoImplicit false
 
@@ -54,11 +55,6 @@ theorem holonomyPow_neg_one_odd (m : ℤ) : holonomyPow (-1) (2 * m + 1) = -1 :=
   rw [holonomyPow_add, holonomyPow_neg_one_even, holonomyPow_one]
   simp
 
-theorem addCircle_coe_add_int (s : ℝ) (m : ℤ) :
-    (((s + m : ℝ)) : AddCircle (1 : ℝ)) = (s : AddCircle (1 : ℝ)) := by
-  rw [QuotientAddGroup.eq]
-  exact ⟨-m, by simp⟩
-
 def moebiusHalf (x : AddCircle (1 : ℝ)) : AddCircle (1 : ℝ) :=
   x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ))
 
@@ -87,7 +83,7 @@ theorem moebiusHalf_coe (s : ℝ) :
 theorem moebiusHalf_moebiusHalf (v : AddCircle (1 : ℝ)) : moebiusHalf (moebiusHalf v) = v := by
   obtain ⟨s, rfl⟩ := QuotientAddGroup.mk_surjective v
   change ((s + 1 / 2 + 1 / 2 : ℝ) : AddCircle (1 : ℝ)) = (s : AddCircle (1 : ℝ))
-  have h := addCircle_coe_add_int s 1
+  have h := DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period s 1
   rw [show s + 1 / 2 + 1 / 2 = s + ((1 : ℤ) : ℝ) by push_cast; ring]
   exact h
 
@@ -112,11 +108,11 @@ theorem coe_eq_or_moebiusHalf_of_two_mul {s s' : ℝ} {n : ℤ} (h : 2 * s' = 2 
   · left
     refine ⟨?_, ⟨m, by ring⟩⟩
     rw [show s' = s + ((m : ℤ) : ℝ) by push_cast at h; linarith]
-    exact addCircle_coe_add_int s m
+    exact DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period s m
   · right
     refine ⟨?_, ⟨m, rfl⟩⟩
     rw [moebiusHalf_coe, show s' = s + 1 / 2 + ((m : ℤ) : ℝ) by push_cast at h; linarith]
-    exact addCircle_coe_add_int _ m
+    exact DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period _ m
 
 theorem moebiusTube_inj {p q : AddCircle (1 : ℝ) × ℝ} (h : moebiusTube p = moebiusTube q) :
     q = p ∨ q = (moebiusHalf p.1, -p.2) := by
@@ -170,7 +166,7 @@ theorem moebiusDouble_eq_iff {v w : AddCircle (1 : ℝ)} :
     · have h2 := congrArg moebiusDouble h
       rw [moebiusDouble_coe, moebiusHalf_coe, moebiusDouble_coe] at h2
       rw [h2, show 2 * (s + 1 / 2) = 2 * s + ((1 : ℤ) : ℝ) by push_cast; ring]
-      exact (addCircle_coe_add_int _ 1).symm
+      exact (DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period _ 1).symm
 
 section Smooth
 

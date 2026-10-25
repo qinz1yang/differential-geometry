@@ -156,7 +156,7 @@ theorem dirichletEnergy_smul_left
     intro x
     change gradFun (I := I_half n) h (c • u.toFun) x =
       c • gradFun (I := I_half n) h u.toFun x
-    exact DifferentialGeometry.Geometry.Connection.gradFun_const_smul
+    exact DifferentialGeometry.Geometry.Operator.gradFun_const_smul
       (I := I_half n) h c (u.smooth.mdifferentiable (by simp) x)
   simp_rw [hgrad, map_smul]
   exact integral_const_mul c _
@@ -264,7 +264,7 @@ theorem dirichletDrift_smul_left
     intro x
     change gradFun (I := I_half n) h (c • u.toFun) x =
       c • gradFun (I := I_half n) h u.toFun x
-    exact DifferentialGeometry.Geometry.Connection.gradFun_const_smul
+    exact DifferentialGeometry.Geometry.Operator.gradFun_const_smul
       (I := I_half n) h c (u.smooth.mdifferentiable (by simp) x)
   rw [show (fun x : M =>
       h.inner x (X x) (gradFun (I := I_half n) h (c • u).toFun x) * v.toFun x) =

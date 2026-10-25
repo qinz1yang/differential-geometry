@@ -13,19 +13,6 @@ local notation "S²" => Metric.sphere (0 : ℝ³) 1
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-private theorem image_cellBoundaryInclusion_eq_sphere :
-    (Subtype.val : ClosedCell 3 → ℝ³) '' Set.range (cellBoundaryInclusion 3) =
-      (S² : Set ℝ³) := by
-  ext x
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    obtain ⟨c, rfl⟩ := hy
-    simpa [Metric.mem_sphere, dist_eq_norm, cellBoundaryInclusion, Subtype.coe_mk] using c.2
-  · intro hx
-    let c : CellBoundary 3 :=
-      ⟨x, by simpa [Metric.mem_sphere, dist_eq_norm] using hx⟩
-    exact ⟨cellBoundaryInclusion 3 c, ⟨c, rfl⟩, rfl⟩
-
 private theorem range_comp_cellBoundaryInclusion_eq_range_sphereTwo :
     Set.range ((Subtype.val : ClosedCell 3 → ℝ³) ∘ cellBoundaryInclusion 3) =
       Set.range (Subtype.val : S² → ℝ³) := by
@@ -69,7 +56,7 @@ theorem smooth_schoenflies_three_of_boundsSmoothBall_and_extendsLocally
     (h₁ : smoothEmbeddedSphereBoundsSmoothBall) (h₂ : smoothBallFillingExtendsLocally)
     (e : S² → ℝ³) (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) :
     ∃ Φ : ℝ³ ≃ₘ[ℝ] ℝ³, Φ '' Metric.sphere (0 : ℝ³) 1 = Set.range e :=
-  smooth_schoenflies_three_of_smoothSchoenfliesCore
+  exists_ambient_diffeomorph_image_sphere_of_smoothSchoenfliesCore
     (smoothSchoenfliesCore_of_boundsSmoothBall_and_extendsLocally h₁ h₂) e he
 
 theorem image_sphere_eq_range_of_eqOn_closedCell

@@ -10,7 +10,7 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
@@ -312,7 +312,7 @@ private theorem hamilton_rm_components_symm
   have hLower := fun
       (tau : RealTimeInterval.RegularTime D) (y : M) =>
     solution_rm04LowersRm13At (I := I) S (tau : Real) y
-  have hInput := rm04InputSkew_regular
+  have hInput := rm04InputSkew_regular_first_two
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hOutput := rm04OutputSkew_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x

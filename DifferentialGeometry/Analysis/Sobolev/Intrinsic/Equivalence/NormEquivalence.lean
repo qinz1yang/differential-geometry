@@ -483,33 +483,6 @@ private lemma contDiff_chartSmoothExt_local
     exact chartSmoothExt_eq_zero_off_image_tsupport_local
       (I := I) (M := M) α (f := f) hz
 
-private lemma contDiff_chartSmoothExt_pou_mul_local
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    ContDiff ℝ ∞
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
-        (I := I) (M := M) α
-        (fun y : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) y * u y)) := by
-  classical
-  set f : M → ℝ := fun y : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-    : C^∞⟮I, M; ℝ⟯) y * u y with hf_def
-  have hf_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ f :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff.mul hu
-  have hf_support : tsupport f ⊆ (chartAt H α).source := by
-    have h1 : tsupport f ⊆ tsupport
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-      have h_eq : f = (fun y : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y • u y) := by funext y; rfl
-      rw [h_eq]
-      exact tsupport_smul_subset_left
-        (f := fun y : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) (g := u)
-    exact h1.trans
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
-  have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
-  exact contDiff_chartSmoothExt_local (I := I) (M := M) α hf_smooth hf_support hf_compact
-
 private lemma gNormGrad_pou_mul_le_sqrt_partial_sum
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -950,7 +923,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       exact chartSmoothExt_eq_zero_off_image_tsupport_local
         (I := I) (M := M) α (f := f) hy_off
     exact hK_compact.of_isClosed_subset (isClosed_tsupport _) h_sub_image
-  have h_fderiv_le := eLpNorm_norm_fderiv_le_d_mul_wkpNorm_local
+  have h_fderiv_le := eLpNorm_norm_fderiv_le_d_mul_wkpNorm
     (q := p) hp_one (Ω :=
       DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α)

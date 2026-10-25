@@ -104,11 +104,4 @@ theorem exists_monotone_lift_of_three_fixed {σ : C(loopCircle, loopCircle)}
     rw [show t + 1 - t₀ = (t - t₀) + 1 by ring, hψ'p]
     ring
 
-theorem lift_increment_lt_of_circle_modulus {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
-    (hψc : Continuous ψ) (hψl : ∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle))
-    {η ε : ℝ} (hε : ε ≤ 1 / 2)
-    (hmod : ∀ s t : loopCircle, dist s t < η → dist (σ s) (σ t) < ε) :
-    ∀ a b : ℝ, a ≤ b → b - a < η → ψ b - ψ a < ε :=
-  DifferentialGeometry.Topology.lift_increment_lt_of_dist_lt hψc hψl hε hmod
-
 end DifferentialGeometry.Geometry

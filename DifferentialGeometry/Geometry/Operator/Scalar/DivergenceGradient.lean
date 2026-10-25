@@ -30,7 +30,7 @@ private theorem mvfderiv_normGradSqFun_eq_two_hess
       2 * hessFun (I := I) g f x v (gradientFun (I := I) g f x) := by
   have hgrad_smooth : ContMDiff I (I.prod 𝓘(Real, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y (gradFun (I := I) g f y)) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    gradFun_contMDiff_total (I := I) g hf
   have hgrad_at : MDiffAt (T% fun y : M => gradFun (I := I) g f y) x :=
     (hgrad_smooth x).mdifferentiableAt (by simp)
   have heq : (fun y : M => g.inner y (gradFun (I := I) g f y) (gradFun (I := I) g f y)) =

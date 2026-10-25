@@ -10,13 +10,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingPresentation
 
-private theorem label_point_eq {C : CompactCarrier.{u}} {I : Type*}
-    (S : I → TopologicalSpace.Opens C.Carrier) (x : C.Carrier) (i j : I)
-    (hij : i = j) (hi : x ∈ S i) (hj : x ∈ S j) :
-    (⟨i, ⟨x, hi⟩⟩ : (a : I) × S a) = ⟨j, ⟨x, hj⟩⟩ := by
-  subst j
-  rfl
-
 variable {W W' : CompactCarrier.{u}} {n r : ℕ}
   (B : PrimitiveFillingPresentation W n r) (B' : PrimitiveFillingPresentation W' n r)
   (g : (i : Option (Fin n)) →
@@ -60,7 +53,7 @@ theorem cutDiffeomorph_piece (i : Option (Fin n))
     B.cutDiffeomorph B' g x.val = (g i x).val := by
   rw [cutDiffeomorph, PrimitiveFillingComponents.diffeomorph_piece]
   change (g (B.piece.symm (B.piece i)) ⟨x.val, _⟩).val = (g i x).val
-  have he := label_point_eq (fun a => B.presentation.components.piece (B.piece a)) x.val
+  have he := PrimitiveFillingComponents.piece_point_eq (fun a => B.presentation.components.piece (B.piece a)) x.val
     (B.piece.symm (B.piece i)) i (B.piece.symm_apply_apply i)
     (by rw [Equiv.apply_symm_apply]; exact x.property) x.property
   exact congrArg (fun z : (a : Option (Fin n)) ×

@@ -18,7 +18,7 @@ private theorem contDiffOn_deriv_fst {G : Type*} [NormedAddCommGroup G] [NormedS
     (contDiffOn_const : ContDiffOn ℝ ∞ (fun _ : ℝ × ℝ => ((1 : ℝ), (0 : ℝ))) (univ ×ˢ J))
   refine hd.congr ?_
   intro p hp
-  have h := derivWithin_slice_eq_fderivWithin_apply hp.2
+  have h := Analysis.derivWithin_slice_eq_fderivWithin_apply hp.2
     ((hF.differentiableOn (by simp) p hp).hasFDerivWithinAt)
   simpa only [derivWithin_univ] using h
 

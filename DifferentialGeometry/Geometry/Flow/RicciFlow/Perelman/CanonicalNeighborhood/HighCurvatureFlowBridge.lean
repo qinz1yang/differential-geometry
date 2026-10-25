@@ -174,10 +174,6 @@ theorem exists_ancientModelMixedBound_of_localCurvatureBound (a b : ℕ)
     exists_kappa_universal_derivatives_of_localCurvatureBound.{u} a b hlocal hgap
   exact ⟨C, hC, ancientModelMixedBound_of_jetBound a b hjet hne⟩
 
-theorem exists_roundShrinker_roundMixedJetBound (a b : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ RoundMixedJetBound.{u} a b C :=
-  exists_round_mixed_jet_bound.{u} a b
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

@@ -209,7 +209,7 @@ theorem grad_repr_apply
     (tensorHsSmoothRepr (I := I) (M := M) v hv) x
     (unitZeroSec (I := I) (M := M) x) (fun _ : Fin 1 => X)]
   rw [tensorCovDerivAt_def,
-    tensorRSCovariantDerivative_zeroS_unit_eval, hsection,
+    covDeriv_unit_eval_eq, hsection,
     Tensor0SNabla.tensor0SCovariantDerivative_apply_zero, hscalar,
     duSec_apply, differential1FormFun_apply_eq_mvfderiv]
   change Tensor0SNabla.tensor0Iso I M x

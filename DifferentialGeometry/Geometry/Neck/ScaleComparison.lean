@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Neck.Chart
 import DifferentialGeometry.Analysis.InnerProductSpace.Trace
+import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
 
 noncomputable section
 open Set
@@ -121,7 +122,7 @@ theorem cylindricalChart.scalar_comparison_of_metricCloseOn
       C.scale⁻¹ • (ricciSharp gV (C.chart x)).toLinearMap := by
     ext v
     exact congrArg (fun A : TangentSpace J (C.chart x) →L[ℝ] TangentSpace J (C.chart x) ↦ A v)
-      (ricciSharp_scaleMetric C.scale C.scale_pos gV (C.chart x))
+      (RicciFlow.Perelman.KappaSolutions.ricciSharp_scaleMetric C.scale C.scale_pos gV (C.chart x))
   have hrestrict : (ricciSharp gV (C.chart x)).toLinearMap =
       (ricciSharp g (C.chart x : M)).toLinearMap := by
     ext v
@@ -139,7 +140,7 @@ theorem cylindricalChart.scalar_comparison_of_metricCloseOn
     4323 * ε
   simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using h
 
-private theorem abs_ratio_sub_one_le_of_common_normalization
+theorem abs_ratio_sub_one_le_of_common_normalization
     (R Q₀ Q₁ η : ℝ) (hQ₀ : 0 < Q₀) (hQ₁ : 0 < Q₁) (hη : η ≤ 1 / 2)
     (h₀ : |R / Q₀ - 1| ≤ η) (h₁ : |R / Q₁ - 1| ≤ η) :
     |Q₀ / Q₁ - 1| ≤ 4 * η := by

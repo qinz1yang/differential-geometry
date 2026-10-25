@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem mvfderiv_eq_zero_of_notMem_tsupport
+theorem mvfderiv_eq_zero_of_notMem_tsupport
     {f : M → ℝ} {x : M} (hx : x ∉ tsupport f) : mvfderiv I f x = 0 := by
   have heq : f =ᶠ[𝓝 x] fun _ => (0 : ℝ) :=
     notMem_tsupport_iff_eventuallyEq.mp hx
@@ -30,7 +30,7 @@ private theorem mvfderiv_eq_zero_of_notMem_tsupport
   exact map_zero _
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem time_spatial_residual_eq_zero_of_notMem_tsupport
+theorem time_spatial_residual_eq_zero_of_notMem_tsupport
     (u ψ : ℝ × M → ℝ) (V : (t : ℝ) → (x : M) → TangentSpace I x)
     {z : ℝ × M} (hz : z ∉ tsupport ψ) :
     u z * (deriv (fun t => ψ (t, z.2)) z.1 +
@@ -49,7 +49,7 @@ private theorem time_spatial_residual_eq_zero_of_notMem_tsupport
   simp only [zero_apply, zero_add, mul_zero]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem tsupport_time_spatial_residual_subset
+theorem tsupport_time_spatial_residual_subset
     (u ψ : ℝ × M → ℝ) (V : (t : ℝ) → (x : M) → TangentSpace I x) :
     tsupport (fun z : ℝ × M => u z * (deriv (fun t => ψ (t, z.2)) z.1 +
       mvfderiv I (fun x => ψ (z.1, x)) z.2 (V z.1 z.2))) ⊆ tsupport ψ := by
@@ -74,7 +74,7 @@ private theorem tsupport_time_spatial_residual_slice_subset
   exact hslice.trans (Set.image_mono (tsupport_time_spatial_residual_subset u ψ V))
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem hasCompactSupport_time_spatial_residual_slice
+theorem hasCompactSupport_time_spatial_residual_slice
     [T2Space M] (u ψ : ℝ × M → ℝ)
     (V : (t : ℝ) → (x : M) → TangentSpace I x) (hψ : HasCompactSupport ψ) (t : ℝ) :
     HasCompactSupport (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
@@ -82,7 +82,7 @@ private theorem hasCompactSupport_time_spatial_residual_slice
   apply HasCompactSupport.of_support_subset_isCompact (hψ.image continuous_snd)
   exact (subset_tsupport _).trans (tsupport_time_spatial_residual_slice_subset u ψ V t)
 
-private theorem inner_gradientFun_eq_mvfderiv
+theorem inner_gradientFun_eq_mvfderiv
     (g : SmoothRiemannianMetric I M) (f ψ : M → ℝ) (x : M) :
     g.inner x (gradientFun g f x) (gradientFun g ψ x) =
       mvfderiv I ψ x (gradientFun g f x) := by
@@ -106,7 +106,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
+theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
     (g : ℝ → SmoothRiemannianMetric I M) (α : M)
     (u f ψ : ℝ × M → ℝ) {S : Set ℝ} {W : Set E}
     (hS : IsOpen S) (hW : IsOpen W) (hWt : W ⊆ (extChartAt I α).target)

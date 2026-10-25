@@ -64,8 +64,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology BigOperators NNReal
 
-open private ricciTensor_abs_le_dim_mul_sqrt_rmNormSq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPort
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (ricciTensor_abs_le_dim_mul_sqrt_rmNormSq)
 open private exists_closed_stage_action_splice_preserving_prefix from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedTimeACSplice
 

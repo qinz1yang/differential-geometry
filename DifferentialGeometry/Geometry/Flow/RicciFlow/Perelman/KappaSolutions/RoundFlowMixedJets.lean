@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Univ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Evolution.Curvature.MixedJetPolynomials
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 set_option autoImplicit false
 noncomputable section
@@ -148,12 +149,9 @@ private instance roundMixedJetsSphere4 :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
-private theorem roundThreeSpace_finrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 private local instance roundThreeSpace_finrank_neZero :
     NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by rw [roundThreeSpace_finrank]; norm_num⟩
+  ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 theorem exists_roundSphereQuotient_metricScalarAt_const
     (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3) :
@@ -220,21 +218,21 @@ theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
 theorem exists_round_mixed_jet_bound (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ RoundMixedJetBound.{u} a b C := by
   obtain ⟨C, hC, hbound⟩ := exists_mixed_jet_bound_of_rmNormSq_bound (I := I3)
-    roundThreeSpace_finrank (K := 2) (by norm_num) a b
+    finrank_threeSpace_eq_three (K := 2) (by norm_num) a b
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hround t ht x
   set Q : ℝ := F.S.scalar t x with hQdef
   have hQ : 0 < Q := ancientKappa_scalar_pos F hF ht x
   have hG : KLim kappa (universalNormalizedFlow F hF ht x) :=
     ancientKappaThree_toKLim (universalNormalizedFlow F hF ht x)
-      (universalNormalizedFlow_isAncientKappaSolution F hF ht x) roundThreeSpace_finrank
+      (universalNormalizedFlow_isAncientKappaSolution F hF ht x) finrank_threeSpace_eq_three
   have hcurv : ∀ s : ℝ, s ≤ 0 → ∀ z : (universalNormalizedFlow F hF ht x).M,
       (universalNormalizedFlow F hF ht x).rmNormSq (I := I3) s z ≤ (2 : ℝ) ^ 2 := by
     intro s hs z
     have hterm : (universalNormalizedFlow F hF ht x).S.scalar 0 z ≤ 1 :=
       le_of_eq (sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one F hF hround ht x z)
     exact (KLim.rmNormSq_le_of_terminal_scalar_le (universalNormalizedFlow F hF ht x) hG
-      roundThreeSpace_finrank hs z hterm).trans (by norm_num)
+      finrank_threeSpace_eq_three hs z hterm).trans (by norm_num)
   have hnorm := (hbound kappa ancientTimeInterval (universalNormalizedFlow F hF ht x)
     hG hcurv 0 le_rfl x).2
   have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ ht) a b 0 x ≤ C :=

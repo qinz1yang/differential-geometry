@@ -78,67 +78,12 @@ theorem hasCompactSupport_inner_cross
   rw [hSx_zero]
   exact tensorInnerPointwise_zero_left (I := I) (M := M) g r s x (T.toFun x)
 
-private lemma rs_baseSet_eq_chart_source (α : M) (r s : ℕ) :
-    (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α).baseSet =
-      (chartAt H α).source := by
-  change ((trivializationAt (Tensor0SModel r ℝ E) (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-      ((trivializationAt (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-        (chartAt H α).source
-  change (trivializationAt E (TangentSpace I) α).baseSet ∩
-        (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-  rw [Set.inter_self]
-  rfl
-
-omit [Module.Finite ℝ E] in
-private lemma tangent_baseSet_eq_chart_source (α : M) :
-    (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source := rfl
-
-private lemma contMDiffOn_trivProj_chart_source
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (S : SmoothCcTensor g r s) (α : M) :
-    ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun x : M => (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α
-          ⟨x, S.toSection x⟩).2)
-      ((chartAt H α).source) := by
-  have hbase := rs_baseSet_eq_chart_source (E := E) (I := I) (M := M) α r s
-  have hsmooth_total :
-      ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
-    S.toSection.contMDiff
-  have hrewrite := (Bundle.Trivialization.contMDiffOn_section_baseSet_iff
-    (e := trivializationAt (TensorRSModel r s ℝ E)
-      (fun x : M => TensorRSSpace r s I x) α)).mp hsmooth_total.contMDiffOn
-  rw [hbase] at hrewrite
-  exact hrewrite
-
-private lemma continuousOn_trivProj_chart_source
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (S : SmoothCcTensor g r s) (α : M) :
-    ContinuousOn
-      (fun x : M => (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α
-          ⟨x, S.toSection x⟩).2)
-      ((chartAt H α).source) :=
-  (contMDiffOn_trivProj_chart_source (I := I) (M := M) S α).continuousOn
-
 private lemma continuous_totalSpace_section
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) :
     Continuous
       (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
   S.toSection.contMDiff.continuous
-
-omit [Module.Finite ℝ E] in
-private lemma tangent_continuousLinearMapAt_self (x : M) :
-    (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x =
-      (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-    (b₀ := x) (b := x) (mem_chart_source H x)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H x) x
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H x) v
 
 omit [Module.Finite ℝ E] in
 private lemma tangent_symmL_self (x : M) :

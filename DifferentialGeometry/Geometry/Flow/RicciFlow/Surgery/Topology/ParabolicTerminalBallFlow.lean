@@ -188,7 +188,7 @@ open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-private theorem exists_uniform_pinching_test_radius {Phi : ℝ → ℝ}
+theorem exists_uniform_pinching_test_radius {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
       ∀ Q : ℝ, 1 ≤ Q →

@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
-private theorem hasDerivWithinAt_chartField
+theorem hasDerivWithinAt_chartField
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
     (I : ModelWithCorners ℝ E H) [IsManifold I 1 M]
@@ -137,7 +137,7 @@ theorem isMIntegralCurveOn_Icc_unique_of_interior
   apply hopen.of_subset_closure hγ.continuousOn hη.continuousOn Ioo_subset_Icc_self
   rw [closure_Ioo hb.ne]
 
-private theorem isMIntegralCurveOn_reverse
+theorem isMIntegralCurveOn_reverse
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
     (I : ModelWithCorners ℝ E H)

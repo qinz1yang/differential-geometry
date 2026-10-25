@@ -282,20 +282,6 @@ def heatD3Cancel (t : Real) (u v w : V) (f : V → F) (x : V) : F :=
 def heatD3Convolution (t : Real) (u v w : V) (f : V → F) (x : V) : F :=
   ∫ y : V, heatD3 t u v w y • f (x - y)
 
-omit [InnerProductSpace Real V] [FiniteDimensional Real V]
-  [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
-  [NormedSpace Real F] [CompleteSpace F] in
-private theorem holder_shift_bound_d3 {alpha K : NNReal} {f : V → F}
-    (hf : HolderWith K alpha f) (x y : V) :
-    ‖f (x - y) - f x‖ ≤ (K : Real) * ‖y‖ ^ (alpha : Real) := by
-  have hxy : dist (x - y) x = ‖y‖ := by
-    rw [dist_eq_norm]
-    have : (x - y) - x = -y := by abel
-    rw [this, norm_neg]
-  have h := hf.dist_le (x - y) x
-  rw [dist_eq_norm, hxy] at h
-  exact h
-
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] [CompleteSpace F] in
 omit [FiniteDimensional ℝ V] in
 private theorem d3_cancel_bound_of_holder {alpha K : NNReal}
@@ -308,7 +294,7 @@ private theorem d3_cancel_bound_of_holder {alpha K : NNReal}
         ‖heatD3 t u v w y‖ * ‖f (x - y) - f x‖ := by
       rw [norm_smul, Real.norm_eq_abs]
     _ ≤ ‖heatD3 t u v w y‖ * ((K : Real) * ‖y‖ ^ (alpha : Real)) :=
-      mul_le_mul_of_nonneg_left (holder_shift_bound_d3 hf x y) (norm_nonneg _)
+      mul_le_mul_of_nonneg_left (holder_bound hf x y) (norm_nonneg _)
     _ ≤ (‖u‖ * ‖v‖ * ‖w‖ * heatD3Maj t y) *
         ((K : Real) * ‖y‖ ^ (alpha : Real)) := by
       gcongr

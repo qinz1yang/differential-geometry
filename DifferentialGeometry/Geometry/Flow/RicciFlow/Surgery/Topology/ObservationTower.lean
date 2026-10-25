@@ -124,17 +124,13 @@ private theorem eventTimes_subset_of_same {H K : ObservedHistory.{u}}
   change H.time i.succ = K.time (Fin.cast R.count_eq i).succ at he
   exact ⟨Fin.cast R.count_eq i, he.symm⟩
 
-private theorem eventTimes_eq_of_same {H K : ObservedHistory.{u}}
-    (R : H.SamePresentation K) : H.eventTimes = K.eventTimes :=
-  Subset.antisymm (eventTimes_subset_of_same R) (eventTimes_subset_of_same R.symm)
-
 theorem atIndex_eventTimes (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) :
     (T.atIndex n b hb hbn).eventTimes = (T.history n).eventTimes ∩ Ioc 0 b :=
   (T.history n).restrict_eventTimes _
 
 theorem eventTimes_mono (n m : ℕ) (hnm : n ≤ m) :
     (T.history n).eventTimes ⊆ (T.history m).eventTimes := by
-  have he := eventTimes_eq_of_same (T.integer_restrict n m hnm)
+  have he := SamePresentation.eventTimes_eq (T.integer_restrict n m hnm)
   rw [T.atIndex_eventTimes] at he
   rw [← he]
   exact inter_subset_left
@@ -152,7 +148,7 @@ theorem eventTimes_inter (b : ℝ) (hb : 0 ≤ b) :
     have hm : t ∈ (T.atIndex m b hb hbm).eventTimes := by
       rw [T.atIndex_eventTimes]
       exact ⟨T.eventTimes_mono k m hkm hk, htb⟩
-    rw [eventTimes_eq_of_same (T.observe_eq_atIndex m b hb hbm)]
+    rw [SamePresentation.eventTimes_eq (T.observe_eq_atIndex m b hb hbm)]
     exact hm
   · intro t ht
     change t ∈ (T.atIndex (Nat.ceil b) b hb (Nat.le_ceil b)).eventTimes at ht

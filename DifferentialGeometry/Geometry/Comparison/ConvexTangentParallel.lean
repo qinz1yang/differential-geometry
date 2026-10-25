@@ -109,7 +109,7 @@ theorem parallelShift_mem_maxSliceLocus
       (intrinsicGeodesic (I := I) g hEnorm y u t)).smul_mem h hξt
   have hlen : Real.sqrt (g.inner (intrinsicGeodesic (I := I) g hEnorm y u t)
       (h • ξ t) (h • ξ t)) = |h| := by
-    rw [gInner_smul_self (I := I) g (intrinsicGeodesic (I := I) g hEnorm y u t) h (ξ t),
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (intrinsicGeodesic (I := I) g hEnorm y u t) h (ξ t),
       hunit, mul_one, Real.sqrt_sq_eq_abs]
   have hexp := expMapIntrinsic_mem_maxSliceLocus hEnorm hC hCclosed hτt hmem
     (by rw [hlen]; exact hh)

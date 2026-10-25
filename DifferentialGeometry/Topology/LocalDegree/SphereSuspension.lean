@@ -63,15 +63,6 @@ theorem poleIntersectionHomologyIso_suspension (v : sphere (0 : E) 1)
   rw [← Category.assoc, hh, Category.assoc, e.inv_hom_id, Category.comp_id,
     ← Category.assoc, e.inv_hom_id, Category.id_comp]
 
-private theorem poleCover (v : sphere (0 : E) 1) : ∀ x : sphere (0 : E) 1,
-    x ∈ (poleComplement v : Set (sphere (0 : E) 1)) ∨
-      x ∈ (poleComplement (-v) : Set (sphere (0 : E) 1)) := by
-  intro x
-  have h : x ∈ (poleComplement v ⊔ poleComplement (-v)) := by
-    rw [poleComplement_sup]
-    trivial
-  exact h
-
 theorem sphereEquatorReducedHomologyIso_suspension (v : sphere (0 : E) 1)
     (f : C(EquatorialSphere v, EquatorialSphere v)) (n : ℕ) :
     reducedSingularHomologyMap R (TopCat.ofHom (equatorSphereSuspension v f)) (n + 1) ≫
@@ -83,8 +74,8 @@ theorem sphereEquatorReducedHomologyIso_suspension (v : sphere (0 : E) 1)
   have h := reducedMayerVietorisConnectingMap_naturality R
     (TopCat.ofHom (equatorSphereSuspension v f))
     (equatorSphereSuspension_maps_first v f) (equatorSphereSuspension_maps_second v f)
-    (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleCover v)
-    (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleCover v) n
+    (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleComplement_cover v)
+    (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleComplement_cover v) n
   rw [reducedMayerVietorisConnectingMap_eq_iso] at h
   change _ ≫ (_ ≫ _) = (_ ≫ _) ≫ _
   rw [← Category.assoc, h, Category.assoc]
@@ -93,7 +84,7 @@ theorem sphereEquatorReducedHomologyIso_suspension (v : sphere (0 : E) 1)
     (reducedMayerVietorisConnectingIso R (TopCat.of (sphere (0 : E) 1))
       (poleComplement v : Set (sphere (0 : E) 1))
       (poleComplement (-v) : Set (sphere (0 : E) 1))
-      (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleCover v) n).hom ≫ g) hh
+      (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleComplement_cover v) n).hom ≫ g) hh
   simpa only [Category.assoc] using! hhh
 
 def euclideanSuspensionEquatorHomeomorph (d : ℕ) :

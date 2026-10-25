@@ -56,13 +56,4 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence
   obtain ⟨GQ⟩ := (hL Q (hL' Q hQ).1).2
   exact rawGraphPresentation_of_diffeomorph GQ g
 
-theorem rawGraphPresentation_of_sphere_summand_of_assumptions'
-    (hS : GraphPrimeStructure.{u}) (hO : NonsphereFactorOccurrence.{u})
-    (G₀ : RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}))
-    {M P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M))
-    (S : DifferentialGeometry.Topology.SphereSummand M P) (hP : IsPrime P) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier P)) :=
-  rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence hS hO G₀ G S hP
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

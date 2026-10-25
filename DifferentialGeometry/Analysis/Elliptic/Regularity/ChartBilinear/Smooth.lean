@@ -976,7 +976,7 @@ theorem chart_pulled_smooth_weak_solution
   have hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
     euclideanChartImageOfTsupport_subset_chartTargetEuclid (I := I) (M := M) α hf_support
   obtain ⟨_, _, _, _, _, B, hB_match, hB_c⟩ :=
-    exists_chart_metric_bilinearForm (I := I) (M := M) g α hK_compact hK_target
+    exists_smooth_metric_extension (I := I) (M := M) g α hK_compact hK_target
   refine ⟨B, hB_match, hB_c, ?_⟩
   refine chart_pulled_smooth_weak_solution_of_chartIdentity
     (I := I) (M := M) g α hf hf_cs hf_support B ?_

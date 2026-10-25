@@ -82,7 +82,7 @@ theorem exists_c1_principal_chart_of_noncritical_weak_conductivity_solution
     exact ((hA i j).comp L.symm.continuous.continuousOn (fun x hx => hLball hx)).mul
       ((hv.continuousOn_fderiv_of_isOpen isOpen_ball le_rfl).clm_apply continuousOn_const)
   obtain ⟨s, hs, _, hds⟩ :=
-    exists_contDiff_one_stream_function_of_continuousOn_hasWeakDiv_zero 0 R hR hflux hdiv
+    exists_contDiff_one_streamFunction_direct_of_continuousOn_hasWeakDiv_zero 0 R hR hflux hdiv
   have hhalf : ball (0 : V) (R / 2) ⊆ ball 0 R := ball_subset_ball (by linarith)
   have h0 : L (0 : ℂ) ∈ ball (0 : V) (R / 2) := by
     simpa only [map_zero] using mem_ball_self (half_pos hR)

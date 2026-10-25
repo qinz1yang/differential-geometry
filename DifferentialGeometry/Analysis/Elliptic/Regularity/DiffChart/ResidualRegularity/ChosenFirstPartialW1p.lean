@@ -71,22 +71,6 @@ theorem chartPushedChosenFirstPartial_memW1p_two
   rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p] at h_step
   exact h_step
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma locallyIntegrable_of_memLp_two_compact_open_subset
-    (K Ω' : Set EuclN) (_hK_compact : IsCompact K) (hΩ'_subset_K : Ω' ⊆ K)
-    (hΩ'_meas : MeasurableSet Ω')
-    {f : EuclN → ℝ}
-    (hf_memLp_K : MemLp f 2 ((volume : Measure EuclN).restrict K)) :
-    LocallyIntegrable f ((volume : Measure EuclN).restrict Ω') := by
-  have h_eq : ((volume : Measure EuclN).restrict K).restrict Ω' =
-      (volume : Measure EuclN).restrict Ω' := by
-    rw [Measure.restrict_restrict hΩ'_meas]
-    congr 1
-    exact Set.inter_eq_self_of_subset_left hΩ'_subset_K
-  have hf_memLp_Ω' : MemLp f 2 ((volume : Measure EuclN).restrict Ω') := by
-    rw [← h_eq]; exact hf_memLp_K.restrict Ω'
-  exact hf_memLp_Ω'.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-
 theorem chartPushedWeakPartialLp_ae_eq_chosenFirstPartial_on_precompact_open
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}

@@ -321,16 +321,6 @@ theorem scalar_mul_grad_mdiffAt
     MDiffAt (T% (f • fun y : M => gradientFun (I := I) g f y)) x := by
   simpa using (hf x).smul_section (hgrad x)
 
-theorem mdiffAt_smul_gradientFun
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (g : SmoothRiemannianMetric I M)
-    {f : M -> Real} {x : M}
-    (hf : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) f y)
-    (hgrad : ∀ y : M,
-      MDiffAt (T% fun z : M => gradientFun (I := I) g f z) y) :
-    MDiffAt (T% (f • fun y : M => gradientFun (I := I) g f y)) x :=
-  scalar_mul_grad_mdiffAt (I := I) g hf hgrad
-
 theorem mdiffAt_const_mul_sub_const_smul_gradientFun
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (g : SmoothRiemannianMetric I M)

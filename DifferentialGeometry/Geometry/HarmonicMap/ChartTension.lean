@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 local notation "H" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private theorem toEuclidean_chartCoord (v : E) (k : Fin (Module.finrank ℝ E)) :
+theorem toEuclidean_chartCoord (v : E) (k : Fin (Module.finrank ℝ E)) :
     toEuclidean v k = chartCoord k v := by
   unfold chartCoord chartModelBasis
   rw [Module.Basis.map_repr]
@@ -29,7 +29,7 @@ private theorem toEuclidean_chartCoord (v : E) (k : Fin (Module.finrank ℝ E)) 
     (toEuclidean v) k
   exact (EuclideanSpace.basisFun_repr _ _ _ k).symm
 
-private theorem toEuclidean_christoffelContraction
+theorem toEuclidean_christoffelContraction
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) (v w y : E)
     (k : Fin (Module.finrank ℝ E)) :
     toEuclidean (chartChristoffelContraction g p v w y) k =

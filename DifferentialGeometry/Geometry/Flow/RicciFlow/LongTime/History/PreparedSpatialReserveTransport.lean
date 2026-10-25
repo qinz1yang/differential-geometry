@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
 
 set_option autoImplicit false
 noncomputable section
@@ -16,12 +17,9 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private castPoint castPoint_heq normSq_eq_of_metric_heq ball_mem_iff_of_metric_heq
-  trace_point_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular
-  crossing_iff_of_translated_event from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
-open private event_samePresentation_of_prefix from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
+open private castPoint castPoint_heq ball_mem_iff_of_metric_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular crossing_iff_of_translated_event from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
+open DifferentialGeometry.RicciFlow.Surgery (normSq_eq_of_metric_heq)
+open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
 open private own_threshold_native_tail_stageMetric from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 open private regularCrossing_iff_of_samePresentation_heq controlled_ball_iff_of_prefix from
@@ -424,15 +422,6 @@ theorem PreparedSpatialStepRetention.full_native_query_transport
     eq_of_heq ((castPoint_heq hstage.symm y).trans hxy.symm)
   rwa [he] at hb
 
-private theorem reserve_state_prefix
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (m n : ℕ) (hmn : m ≤ n) :
-    (S.state m).history.toHistory.IsPrefixOf (S.state n).history.toHistory := by
-  induction n, hmn using Nat.le_induction with
-  | base => exact ObservedHistory.IsPrefixOf.refl _
-  | succ n _ ih => exact ih.trans (S.successor n).initial_prefix.1
-
 theorem PreparedSpatialChain.native_query_transport_to_observation
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -465,7 +454,7 @@ theorem PreparedSpatialChain.native_query_transport_to_observation
   have hUN : U ≤ (N : ℝ) := (Nat.le_ceil U).trans (by
     exact_mod_cast (le_max_right j (Nat.ceil U)))
   have hpR : R.history.toHistory.IsPrefixOf D :=
-    reserve_state_prefix S (j + 1) (N + 1) (Nat.succ_le_succ hjN)
+    quality_state_prefix S (j + 1) (N + 1) (Nat.succ_le_succ hjN)
   have hUD : U ≤ D.horizon := hUN.trans (by
     change (N : ℝ) ≤ (S.state (N + 1)).history.horizon
     rw [(S.state (N + 1)).horizon_eq]

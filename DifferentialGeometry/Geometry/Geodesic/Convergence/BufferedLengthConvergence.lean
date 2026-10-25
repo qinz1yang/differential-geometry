@@ -68,11 +68,6 @@ theorem bufferedPullback_lengths_tendsto
     (R := 10) (rho := 3) hSeq hInf hRef n (by norm_num) (by norm_num)
     hcpt hconv (g := g) j hsrc hmetric qSeq q hqSeq hq
 
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
 theorem realIdentity_buffered_lengths_tendsto :
     let g := euclideanMetric (E := ℝ)
     Tendsto (fun _i : ℕ => (riemannianEDistOf g (0 : ℝ) 1).toReal)

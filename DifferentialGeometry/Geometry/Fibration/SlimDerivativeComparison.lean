@@ -169,7 +169,7 @@ theorem exists_rescaled_minimizing (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
     exact ENNReal.ofReal_ne_top
   obtain ⟨v, hv, hlen⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm x y hfin
+    minExp_of_ne_top g hEnorm x y hfin
   have hdlen : (riemannianEDist 𝓘(ℝ, E3) x y).toReal = dist x y := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
   rw [hdlen] at hlen
@@ -263,7 +263,7 @@ theorem SlimCentre.test_phys {β₁ : ℝ} {j : X} (S : SlimCentre X g hmetric �
   have hct : ρ j / d * r = 1 := by rw [hrdef]; field_simp
   have hcr : ρ j / d = r⁻¹ := by rw [hrdef]; field_simp
   have hw1 : (ρ j)⁻¹ ^ 2 * g.inner x ((ρ j / d) • v) ((ρ j / d) • v) = 1 := by
-    rw [gInner_smul_self, hvv]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]
     field_simp
   have hsm : mvfderiv 𝓘(ℝ, E3) S.coord x ((ρ j / d) • v) =
       r⁻¹ * mvfderiv 𝓘(ℝ, E3) S.coord x v := by
@@ -625,7 +625,7 @@ theorem derivative (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {θ E δ : �
     rw [hr, mul_inv_rev, inv_inv, div_eq_mul_inv, mul_comm]
   have hw : B ((ρ i / d) • v) ((ρ i / d) • v) = 1 := by
     change (ρ i)⁻¹ ^ 2 * g.inner x ((ρ i / d) • v) ((ρ i / d) • v) = 1
-    rw [gInner_smul_self, hvv, hdeq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, hdeq]
     field_simp [hri.ne', hrpos.ne']
   have hfw : 1 - ε ≤ f ((ρ i / d) • v) := by
     change 1 - ε ≤ ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x ((ρ i / d) • v)

@@ -51,19 +51,6 @@ theorem smallPerturbationHomeomorph_symm_norm_sub_lt (u : E → E) {c : ℝ≥0}
   rw [hdiff, norm_neg]
   exact hε _
 
-theorem homeomorph_image_eq_of_fixed_compl {X : Type*} [TopologicalSpace X]
-    (H : X ≃ₜ X) {S : Set X} (hfix : ∀ x ∉ S, H x = x) : H '' S = S := by
-  apply Subset.antisymm
-  · rintro y ⟨x, hx, rfl⟩
-    by_contra hn
-    have he := H.injective (hfix (H x) hn)
-    exact hn (he.symm ▸ hx)
-  · intro y hy
-    refine ⟨H.symm y, ?_, H.apply_symm_apply y⟩
-    by_contra hn
-    have he : y = H.symm y := (H.apply_symm_apply y).symm.trans (hfix _ hn)
-    exact hn (he ▸ hy)
-
 end
 
 end DifferentialGeometry.Topology.Engulfing

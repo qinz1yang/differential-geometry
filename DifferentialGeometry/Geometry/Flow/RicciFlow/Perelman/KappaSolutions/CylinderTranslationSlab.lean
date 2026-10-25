@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Cove
 import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
 import DifferentialGeometry.Geometry.Measure.Product
 import DifferentialGeometry.Topology.Covering.DeckAction
+import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
+import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 
 set_option autoImplicit false
 
@@ -48,12 +50,6 @@ private theorem cylinderSlab_image_eq_range {X Y : Type*}
     rw [← hfu] at hx
     obtain ⟨y, hy⟩ := hx
     exact ⟨(y, u), ⟨mem_univ _, by change -|c| < u ∧ u < |c|; exact ⟨by linarith, huL⟩⟩, hy⟩
-
-private theorem cylinderSlab_cast_apply {X : Type*}
-    {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂) (mu : @Measure X m₁) (U : Set X) :
-    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) mu) U = mu U := by
-  cases hm
-  rfl
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
@@ -132,7 +128,7 @@ theorem cylinderDeck_translation_total_volume_le
       riemannianVolumeMeasure (I := I) (M := UniversalCover M)
         (UniversalCover.liftedMetric (I := I) g)
         ((Psi : SphereTwo × ℝ → UniversalCover M) '' U) := by
-    exact himage ▸ universalCover_volume_image_le g
+    exact himage ▸ Comparison.Volume.universalCover_volume_image_le_geometry g
       ((Psi : SphereTwo × ℝ → UniversalCover M) '' U) (Psi.toHomeomorph.isOpenMap U hU)
   have hPhiMeas : MeasurableEmbedding (Psi : SphereTwo × ℝ → UniversalCover M) :=
     Psi.toHomeomorph.toMeasurableEquiv.measurableEmbedding
@@ -167,7 +163,7 @@ theorem cylinderDeck_translation_total_volume_le
     _ = ENNReal.ofReal (2 * |c|) *
         riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ := by
       simp only [riemannianVolumeMeasure_product_real_of_inner_eq h gP hprodSeparate,
-        cylinderSlab_cast_apply
+        surfaceProductVolume_cast_apply
           (@BorelSpace.measurable_eq (SphereTwo × ℝ) _
             (@Prod.instMeasurableSpace SphereTwo ℝ _ _) inferInstance)]
       change ((riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h).prod

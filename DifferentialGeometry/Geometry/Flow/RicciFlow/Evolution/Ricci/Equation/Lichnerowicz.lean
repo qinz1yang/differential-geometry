@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateIdentities
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Tensor.Algebra.SymmetricContraction
+import DifferentialGeometry.Analysis.Multilinear.SymmetricContraction
 import DifferentialGeometry.Geometry.Operator.LichnerowiczLaplacian
 
 open DifferentialGeometry.RicciFlow
@@ -295,7 +295,6 @@ theorem ricciRightActionCompInFrame_eq_quadratic_of_symm
     (H := fun a b : Idx => ricciCompInFrame (I := I) S frame t x a b)
     (fun a b => hInv t x a b) (fun a b => hRic t x a b) i j
 
-
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciRightActionCompInFrame_eq_quadratic_at
@@ -316,29 +315,6 @@ theorem ricciRightActionCompInFrame_eq_quadratic_at
     (G := fun k a : Idx => gInv t x k a)
     (H := fun a b : Idx => ricciCompInFrame (I := I) S frame t x a b)
     hInv hRic i j
-
-
-omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem rightActAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (t : Real) (x : M) (i j : Idx)
-    (hInv : forall a b : Idx, gInv t x a b = gInv t x b a)
-    (hRic : forall a b : Idx,
-      ricciCompInFrame (I := I) S frame t x a b =
-        ricciCompInFrame (I := I) S frame t x b a) :
-    ricciRightActionCompInFrame (I := I) S gInv frame
-        (ricciCompInFrame (I := I) S frame) t x i j =
-      ricciQuadraticCompInFrame (I := I) S gInv frame t x i j := by
-  unfold ricciRightActionCompInFrame ricciQuadraticCompInFrame ricciOneUpCompInFrame
-  exact DifferentialGeometry.Tensor.symmetric_contraction_comm
-    (G := fun k a : Idx => gInv t x k a)
-    (H := fun a b : Idx => ricciCompInFrame (I := I) S frame t x a b)
-    hInv hRic i j
-
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -424,7 +400,6 @@ theorem ricciLichnerowiczSpecializesInFrame_of_actions
     (I := I) S Rm04 gInv frame roughLapRic t x i j
     (h_left t x i j) (h_right t x i j)
 
-
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciLichnerowiczSpecializesInFrame_of_symm
@@ -504,7 +479,7 @@ theorem ricciLichnerowiczSpecializesInFrame_lc
   have hPair :=
     rm04PairSymm_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hInput :=
-    rm04InputSkew_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    rm04InputSkew_regular_first_two (I := I) S Rm13 Rm04 hRm13 hLower
   have hRic : RicciSymmetricInFrameOnRegular (I := I) S frame :=
     ricciSymm_regular (I := I) S Rm04 gInv frame hframe
       hcover hinv
@@ -696,7 +671,7 @@ theorem evolution_ricci_lichnerowicz_coordFrameAt_of_christoffelEvolution_nabla2
           (t : Real) x₀ i j =
         ricciQuadraticCompInFrame (I := I) S gInv (coordinateFrameAt (I := I) x₀)
           (t : Real) x₀ i j :=
-    rightActAt (I := I) S gInv (coordinateFrameAt (I := I) x₀)
+    ricciRightActionCompInFrame_eq_quadratic_at (I := I) S gInv (coordinateFrameAt (I := I) x₀)
       (t : Real) x₀ i j hInvAt (fun a b => hRic (t : Real) x₀ a b)
   have hSpecAt :
       lichnerowiczRHSInFrame (I := I) S Rm04 gInv (coordinateFrameAt (I := I) x₀)

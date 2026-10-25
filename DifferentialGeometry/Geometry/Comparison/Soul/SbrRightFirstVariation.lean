@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrDini
 import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 
 set_option autoImplicit false
 noncomputable section
@@ -31,14 +32,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem intrinsic_edist_toReal (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
 private theorem unit_intrinsic_dist_le
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (p : M) (u : TangentSpace I p) (hu : g.inner p u u = 1)
@@ -48,7 +41,7 @@ private theorem unit_intrinsic_dist_le
   have h := intrinsicGeodesic_riemannianEDist_le g hEnorm p u hab
   rw [hu, Real.sqrt_one, one_mul] at h
   have ht := ENNReal.toReal_mono ENNReal.ofReal_ne_top h
-  simpa only [intrinsic_edist_toReal (I := I),
+  simpa only [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I),
     ENNReal.toReal_ofReal (sub_nonneg.mpr hab)] using ht
 
 private theorem affine_segment_distance_support
@@ -86,17 +79,17 @@ private theorem affine_segment_distance_support
     (intrinsicGeodesic_speedSq_eq g hEnorm p u a).trans hu
   have hW : g.inner z W W = (b - a) ^ 2 := by
     dsimp only [W]
-    rw [gInner_smul_self, hspeed, mul_one]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hspeed, mul_one]
   have hWpos : 0 < g.inner z W W := by
     rw [hW]
     exact sq_pos_of_ne_zero (sub_ne_zero.mpr hab)
   have hWmin : Real.sqrt (g.inner z W W) =
       (riemannianEDist I z (eta 1)).toReal := by
-    rw [hW, Real.sqrt_sq_eq_abs, heta1, intrinsic_edist_toReal]
+    rw [hW, Real.sqrt_sq_eq_abs, heta1, Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian]
     exact hmin.symm
   have hvel : (curveVelocity (I := I) eta 1 : E) =
       (b - a) • (curveVelocity (I := I) sigma b : E) := by
-    have h := curveVelocity_affine (I := I) sigma (b - a) a 1
+    have h := curveVelocity_comp_affine (I := I) sigma (b - a) a 1
       (hsigma.contMDiffAt.mdifferentiableAt (by simp))
     rw [htime] at h
     rw [heta]
@@ -110,7 +103,7 @@ private theorem affine_segment_distance_support
   rw [heta1, hW, Real.sqrt_sq_eq_abs] at hsupp
   obtain ⟨rho, hrho, hvalue, hupper, hgrad⟩ := hsupp
   refine ⟨rho, hrho, hvalue, ?_, ?_⟩
-  · simpa only [intrinsic_edist_toReal (I := I)] using hupper
+  · simpa only [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hupper
   · change (gradientFun g rho (sigma b) : E) = _ at hgrad ⊢
     rw [hvel] at hgrad
     exact hgrad

@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.ChartTensor0SCovariantDerivativeAgreementSucc
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise lowerAllUpperIndices
   lowerAllUpperIndices_apply riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -113,7 +114,7 @@ private lemma covDerivUnitModel_eq_tensor0SCovariantDerivative
   rw [covDerivUnitModel, tensorCovDerivAt_def,
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply]
   congr 1
-  exact tensorRSCovariantDerivative_zeroS_unit_eval
+  exact DifferentialGeometry.Geometry.Curvature.covDeriv_unit_eval_eq
     (I := I) (M := M) g s W.toSection x v
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]

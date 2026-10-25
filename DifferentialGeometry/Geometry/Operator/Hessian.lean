@@ -21,7 +21,7 @@ def smulGradSection [I.Boundaryless]
     (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ) :
     ContMDiffSection I E ∞ (TangentSpace I : N → Type _) :=
   ⟨fun y => φ y • gradFun (I := I) G ρ y,
-    hφ.smul_section (Connection.gradFun_contMDiff_total_section G hρ)⟩
+    hφ.smul_section (Operator.gradFun_contMDiff_total G hρ)⟩
 
 @[simp] theorem smulGradSection_apply [I.Boundaryless]
     (G : SmoothRiemannianMetric I N) (ρ φ : N → ℝ)
@@ -43,7 +43,7 @@ theorem lieDerivMetric_gradField_eq_two_hess
   have hgrad :
       MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun y : N => TotalSpace.mk' E y (gradFun G ρ y)) x :=
-    ((Connection.gradFun_contMDiff_total_section G hρ) x).mdifferentiableAt
+    ((Operator.gradFun_contMDiff_total G hρ) x).mdifferentiableAt
       (by simp)
   have hφd : MDifferentiableAt I 𝓘(ℝ, ℝ) φ x :=
     (hφ x).mdifferentiableAt (by simp)

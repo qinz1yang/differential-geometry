@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10FirstExitTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10HRicCGenCXJF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDProtCP6SB2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10TopCeilingCXJF2
 
 set_option autoImplicit false
 
@@ -16,137 +17,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-
-private theorem lt_time_succ_of_le_castSucc_CXJF5 (H : ObservedHistory.{u})
-    (v : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (h : H.activeStage v ≤ e.castSucc) :
-    (v : ℝ) < H.time e.succ :=
-  H.lt_time_succ_of_le_castSucc v e h
-
-private theorem activeStage_eq_of_mem_CXJF5 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
-    H.activeStage v = e.castSucc :=
-  H.activeStage_eq_of_mem_slab e v h1 h2
-
-theorem hprotC_gen_of_ceiling
-    {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (KH : RetainedCoreHistory.{u})
-    {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
-      (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
-    (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
-    (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
-      (KH.toHistory.activeStage Tn)
-      (KH.toHistory.activeStage_mono haT) pT)
-    (hσT : σ ≤ Tn) (has : aSeed ≤ σ) (y : (KH.toHistory.stageAt σ).Carrier) {R : ℝ} (L : ℝ) (hR :
-      0 < R)
-    (hL : 0 ≤ L)
-    (hgood : ∀ (v : Icc (0 : ℝ) KH.toHistory.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
-      (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
-      ∀ z : (KH.toHistory.stageAt v).Carrier,
-        riemannianEDistOf (KH.toHistory.stageMetric (KH.toHistory.activeStage v) v)
-            (seedTrace.point (KH.toHistory.activeStage v) (KH.toHistory.activeStage_mono hav)
-              (KH.toHistory.activeStage_mono (hvs.trans hσT))) z ≤
-          riemannianEDistOf (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ)
-              (seedTrace.point (KH.toHistory.activeStage σ) (KH.toHistory.activeStage_mono has)
-                (KH.toHistory.activeStage_mono hσT)) y +
-            ENNReal.ofReal (L / Real.sqrt R) →
-        Cg * R ≤ metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage v) v) z →
-        KH.toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
-    (hQb : max (max Cball Cg) 1 ≤ Qb) (hstep : 2 * Ctime' * Qb * T ≤ 1) (haS : aSeed ≤ a)
-    (haσ : a ≤ σ)
-    (haL : (σ : ℝ) - L ^ 2 / R ≤ a) (hdepth : (σ : ℝ) - a ≤ T / R) {z : (KH.toHistory.stageAt
-      σ).Carrier}
-    (hz : metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ) z ≤ Cball * R)
-    (A : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage a) (KH.toHistory.activeStage σ)
-      (KH.toHistory.activeStage_mono haσ) z)
-    {q : CutoffParameters} {T₀ : ℝ}
-    (records : ∀ e : Fin KH.toHistory.eventCount, T₀ ≤ KH.toHistory.time e.succ →
-      GeometricCutoffRecord KH.toHistory e q)
-    (hDm : StandardCap.transitionEnd + 10 < q.modelRadius)
-    (hnc : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀ ≤ KH.toHistory.time e.succ) (w :
-      (KH.toHistory.stage e.succ).Carrier),
-      (∀ b, metricScalarAt (KH.toHistory.event e).outputMetric w < ((records e he).static
-        b).neck.scale / 2) →
-      ¬ ∃ (b : (KH.toHistory.event e).RetainedBoundaryIndex) (x : standardCapWindow q.modelRadius),
-        w = ((records e he).static b).window x ∧ ‖x.val‖ < q.modelRadius)
-    (hscale : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀ ≤ KH.toHistory.time e.succ) b, (a : ℝ)
-      < KH.toHistory.time e.succ →
-      2 * max (3 / r ^ 2) (2 * (Qb * R)) < ((records e he).static b).neck.scale) :
-    ∀ (e : Fin KH.toHistory.eventCount) (h1 : KH.toHistory.activeStage aSeed ≤ e.castSucc)
-        (h2 : e.succ ≤ KH.toHistory.activeStage Tn) (h3 : KH.toHistory.activeStage a ≤ e.castSucc)
-        (h4 : e.succ ≤ KH.toHistory.activeStage σ) (he : T₀ ≤ KH.toHistory.time e.succ),
-        (∀ (v : Icc (0 : ℝ) KH.toHistory.horizon) (hav : a ≤ v) (hvσ : v ≤ σ), KH.toHistory.time
-          e.succ ≤ (v : ℝ) →
-          riemannianEDistOf (KH.toHistory.stageMetric (KH.toHistory.activeStage v) v)
-              (seedTrace.point (KH.toHistory.activeStage v) (KH.toHistory.activeStage_mono
-                (haS.trans hav))
-                (KH.toHistory.activeStage_mono (hvσ.trans hσT)))
-              (A.point (KH.toHistory.activeStage v) (KH.toHistory.activeStage_mono hav)
-                (KH.toHistory.activeStage_mono hvσ)) <
-            riemannianEDistOf (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ)
-                (seedTrace.point (KH.toHistory.activeStage σ) (KH.toHistory.activeStage_mono has)
-                  (KH.toHistory.activeStage_mono hσT)) y +
-              ENNReal.ofReal (L / 2 / Real.sqrt R)) → ∀ b,
-        seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
-            ((records e he).static b).window ''
-              {w : standardCapWindow q.modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10} ∧
-          A.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
-            ((records e he).static b).window ''
-              {w : standardCapWindow q.modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10} := by
-  intro e h1 h2 h3 h4 he hgoodE b
-  have hτσ : KH.toHistory.time e.succ ≤ σ :=
-    (KH.toHistory.time_strictMono.monotone h4).trans (KH.toHistory.activeStage_time_le σ)
-  have haτ : (a : ℝ) < KH.toHistory.time e.succ := lt_time_succ_of_le_castSucc_CXJF5 KH.toHistory
-    a e h3
-  let τI : Icc (0 : ℝ) KH.toHistory.horizon := ⟨KH.toHistory.time e.succ, KH.toHistory.time_nonneg
-    _, hτσ.trans σ.2.2⟩
-  have haτI : a ≤ τI := haτ.le
-  have hτIσ : τI ≤ σ := hτσ
-  have hact : KH.toHistory.activeStage τI = e.succ := by
-    rcases Fin.eq_castSucc_or_eq_last e.succ with ⟨e2, he2⟩ | hl
-    · have hlt : KH.toHistory.time e.succ < KH.toHistory.time e2.succ := by
-        rw [he2]
-        exact KH.toHistory.time_strictMono e2.castSucc_lt_succ
-      exact (activeStage_eq_of_mem_CXJF5 KH.toHistory e2 τI (by rw [← he2]) hlt).trans he2.symm
-    · rw [hl]
-      exact KH.toHistory.activeStage_eq_last_of_time_last_le τI (by rw [← hl])
-  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
-  have hXle : ∀ X : ℝ≥0∞, X + ENNReal.ofReal (L / 2 / Real.sqrt R) ≤
-      X + ENNReal.ofReal (L / Real.sqrt R) := fun X =>
-    add_le_add le_rfl (ENNReal.ofReal_le_ofReal
-      (div_le_div_of_nonneg_right (by linarith) hsR.le))
-  let A' := A.restrictFirst (KH.toHistory.activeStage_mono haτI) (KH.toHistory.activeStage_mono
-    hτIσ)
-  have hceil := scalar_le_two_mul_stopped_ceiling KH.toHistory haT hσT has seedTrace y L hR
-    hgood hQb
-    hstep hτIσ le_rfl (haS.trans haτI) (haL.trans haτ.le) (by
-      change (σ : ℝ) - KH.toHistory.time e.succ ≤ T / R
-      linarith) hz A' (fun v hav hvt => (hgoodE v (haτI.trans hav) hvt hav).le.trans (hXle _))
-  have key : ∀ (m : Fin (KH.toHistory.eventCount + 1)) (hm : KH.toHistory.activeStage τI = m)
-      (h3' : KH.toHistory.activeStage a ≤ m) (h4' : m ≤ KH.toHistory.activeStage σ),
-      metricScalarAt (KH.toHistory.stageMetric m (KH.toHistory.time e.succ)) (A.point m h3' h4') ≤
-        2 * (Qb * R) := by
-    intro m hm h3' h4'
-    subst hm
-    exact hceil τI le_rfl hτIσ
-  have hA := key e.succ hact (h3.trans e.castSucc_lt_succ.le) h4
-  rw [stageMetric_succ_time] at hA
-  have hS := KH.toHistory.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace τI
-    (haS.trans haτI) (hτIσ.trans hσT) e.succ hact (h1.trans e.castSucc_lt_succ.le) h2
-  change metricScalarAt (KH.toHistory.stageMetric e.succ (KH.toHistory.time e.succ)) _ ≤ _ at hS
-  rw [stageMetric_succ_time] at hS
-  have hsc := fun b' => hscale e he b' haτ
-  have hm1 : 3 / r ^ 2 ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_left _ _
-  have hm2 : 2 * (Qb * R) ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_right _ _
-  have hn1 := hnc e he (seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2)
-    fun b' => by linarith [hsc b']
-  have hn2 := hnc e he (A.point e.succ (h3.trans e.castSucc_lt_succ.le) h4)
-    fun b' => by linarith [hsc b']
-  refine ⟨fun ⟨x, hx, hzx⟩ => hn1 ⟨b, x, hzx.symm, ?_⟩,
-    fun ⟨x, hx, hzx⟩ => hn2 ⟨b, x, hzx.symm, ?_⟩⟩
-  · have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
-    linarith
-  · have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
-    linarith
 
 theorem hstop {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
@@ -454,7 +324,7 @@ theorem exists_finalSlab_ceiling :
   exact scalar_le_two_mul_finalSlab_ceiling hC2 KH haT hsmall hclock seedTrace ha₀ hpin hσT has
     y L hR hgood hQb hstep haS haσ hσH haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records
     hOld hcan (hacc.trans (min_le_right _ _)) hDm
-    (hprotC_gen_of_ceiling KH haT hsmall hclock seedTrace hσT has y L hR hL hgood hQb hstep
+    (hprotC_top_of_ceiling KH haT hsmall hclock seedTrace hσT has y L hR hL hgood hQb hstep
       haS haσ haL hdepth hz A records hDm hnc hscale)
     hzy hdσ hnum
 

@@ -146,7 +146,7 @@ theorem traceFun_abstractHessian_eq_laplacian [I.Boundaryless]
       chartHessTrace (I := I) g f x :=
     traceFun_hessFun_eq_chartHessTrace_of_orthonormal (I := I) g f x h_orth
   have h3 : chartHessTrace (I := I) g f x = ΔG (I := I) g ⟨_, hf⟩ x :=
-    chartHessTrace_eq_laplacian_pointwise_of_boundaryless (I := I) g hf x
+    chartHessTrace_eq_laplacian_of_boundaryless (I := I) g hf x
   rw [← h1, h2, h3]
 
 omit [NeZero (Module.finrank ℝ E)] in

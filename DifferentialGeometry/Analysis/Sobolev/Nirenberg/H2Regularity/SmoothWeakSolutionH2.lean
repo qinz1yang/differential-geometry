@@ -75,7 +75,7 @@ theorem uniform_nirenberg_estimate
   exact h_mul
 
 omit [NeZero d] in
-private lemma contDiff_secondPartialDeriv
+lemma contDiff_secondPartialDeriv
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (i k : Fin d) :
     ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ

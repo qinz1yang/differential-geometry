@@ -21,12 +21,12 @@ private theorem prefix_initial_stage {H K : ObservedHistory.{u}} (h : H.IsPrefix
   have hh := h.presentation.stage_eq 0
   simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
 
-private theorem prefix_initial_metric {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
+theorem prefix_initial_metric {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
     HEq (K.initialMetric 0) (H.initialMetric 0) := by
   have hh := h.presentation.initialMetric_heq 0
   simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero, ObservedHistory.restrict_stage_zero] using hh
 
-private theorem prefix_initial_budget {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K)
+theorem prefix_initial_budget {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K)
     (v C B : ℝ) :
     (Nat.card (ConnectedComponents (K.stage 0).Carrier) : ℝ) +
         2 * (Real.exp (C * B) *

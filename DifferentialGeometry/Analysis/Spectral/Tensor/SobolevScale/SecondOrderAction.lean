@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iteratedCovGradWinShift (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
+theorem iteratedCovGradWinShift (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
     (Ψ : SmoothCcTensor g r s) :
     (∑ l ∈ Finset.range (p + 1),
       ‖iteratedCovGrad (I := I) g r (s + m) l
@@ -58,7 +58,7 @@ private theorem iteratedCovGradWinShift (g : SmoothRiemannianMetric I M) (r s m 
     _ ≤ ∑ j ∈ Finset.range (p + m + 1), f j :=
         Finset.sum_le_sum_of_subset_of_nonneg himg (fun _ _ _ => sq_nonneg _)
 
-private theorem sqrtFinSum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
+theorem sqrtFinSum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
     (hf : ∀ i, 0 ≤ f i) :
     Real.sqrt (∑ i ∈ s, f i) ≤ ∑ i ∈ s, Real.sqrt (f i) := by
   classical
@@ -112,7 +112,7 @@ theorem iteratedCovGrad_secondOrderAction_bound
     · subst hi
       simpa only [iteratedCovGrad_zero] using h0 x
     · simpa only [iteratedCovGrad] using hjet i x
-  have happ := app_jet_sq_le (I := I) (M := M) g 4 2 q C
+  have happ := DifferentialGeometry.Analysis.Sobolev.app_jet_sq_le (I := I) (M := M) g 4 2 q C
     (iteratedCovGrad (I := I) g 0 2 2 W)
     (fun i => if i = 0 then Cδ ^ 2 else K i ^ 2) hB hsup
   have hdata : ∀ i ∈ Finset.range (q + 1),
@@ -194,7 +194,6 @@ theorem iteratedCovGrad_secondOrderAction_bound
         mul_le_mul_of_nonneg_right hle (Real.sqrt_nonneg _)
     _ = K i * (1 + Real.sqrt (J i)) * Real.sqrt (J (q - i)) := rfl
 
-
 theorem iteratedCovGrad_secondOrderAction_sq_bound_of_jet_bound
     (hDim : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric I M}
     (C : SmoothCcTensor g 4 2) {Cδ : ℝ}
@@ -239,7 +238,7 @@ theorem iteratedCovGrad_secondOrderAction_sq_bound_of_jet_bound
     · subst hi
       simpa only [iteratedCovGrad_zero] using h0 x
     · simpa only [hJ] using hjet i x
-  have happ := app_jet_sq_le (I := I) (M := M) g 4 2 q C
+  have happ := DifferentialGeometry.Analysis.Sobolev.app_jet_sq_le (I := I) (M := M) g 4 2 q C
     (iteratedCovGrad (I := I) g 0 2 2 W)
     (fun i => if i = 0 then Cδ ^ 2 else K i * (1 + J i)) hB hsup
   have hdata : ∀ i ∈ Finset.range (q + 1),
@@ -322,7 +321,7 @@ theorem iteratedCovGrad_secondOrderAction_bound_of_jet_bound
     · subst hi
       simpa only [iteratedCovGrad_zero] using h0 x
     · simpa only [hJ] using hjet i x
-  have happ := app_jet_sq_le (I := I) (M := M) g 4 2 q C
+  have happ := DifferentialGeometry.Analysis.Sobolev.app_jet_sq_le (I := I) (M := M) g 4 2 q C
     (iteratedCovGrad (I := I) g 0 2 2 W)
     (fun i => if i = 0 then Cδ ^ 2 else K i ^ 2 * (1 + J i)) hB hsup
   have hdata : ∀ i ∈ Finset.range (q + 1),

@@ -217,7 +217,7 @@ theorem maximalRegularityOp_solves_perMode {a : ℝ} (hT : 0 ≤ T)
         timeModeCoeff (I := I) (M := M) f i := by
   let D := maximalRegularitySpectralData (I := I) (M := M) (g := g) (r := r) (s := s)
     (a := a) (T := T) h_compact
-  have hsum := summable_solutionModeCoeff_of_compact (I := I) (M := M) (a := a)
+  have hsum := summable_solutionModeCoeff (I := I) (M := M) (a := a)
     (T := T) hT h_compact f
   have h := D.spectralOp_solves_perMode hT f hsum i
   simpa [D, maximalRegularitySpectralData, SpectralMaximalRegularity.spectralOp,
@@ -239,7 +239,7 @@ theorem maximalRegularityOp_solves {a : ℝ}
         f := by
   let D := maximalRegularitySpectralData (I := I) (M := M) (g := g) (r := r) (s := s)
     (a := a) (T := T) h_compact
-  have hsum := summable_solutionModeCoeff_of_compact (I := I) (M := M) (a := a)
+  have hsum := summable_solutionModeCoeff (I := I) (M := M) (a := a)
     (T := T) hT.le h_compact f
   have h := D.spectralOp_solves hT.le f hsum
   simpa [D, maximalRegularitySpectralData, SpectralMaximalRegularity.spectralOp,

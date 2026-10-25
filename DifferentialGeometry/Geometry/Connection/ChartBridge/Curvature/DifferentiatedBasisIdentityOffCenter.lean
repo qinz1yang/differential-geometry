@@ -28,6 +28,8 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Par
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.RicciEndomorphism
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Curvature.RiemannTensor
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -72,61 +74,6 @@ def nablaChartRiemannCoeff (g : SmoothRiemannianMetric I M) (α : M)
           chartChristoffel (I := I) g α p s m y *
             chartRiemannTensor (I := I) g α m q r l y)
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma partialDeriv_contDiffOn_interior_of_contDiffOn
-    (α : M) {f : E → ℝ}
-    (hf : ContDiffOn ℝ ∞ f (interior ((extChartAt I α).target : Set E)))
-    (a : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a f)
-      (interior ((extChartAt I α).target : Set E)) := by
-  have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ f)
-      (interior ((extChartAt I α).target : Set E)) :=
-    hf.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  have hrw : (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a f) =
-      fun y => fderiv ℝ f y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) := rfl
-  rw [hrw]
-  exact hfderiv.clm_apply contDiffOn_const
-
-omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartRiemannTensor_contDiffOn_interior
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j k l : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (chartRiemannTensor (I := I) g α i j k l)
-      (interior ((extChartAt I α).target : Set E)) := by
-  classical
-  set U : Set E := interior ((extChartAt I α).target : Set E) with hU_def
-  have hΓ : ∀ a b c : Fin (Module.finrank ℝ E),
-      ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α a b c) U :=
-    fun a b c => chartChristoffel_contDiffOn_interior (I := I) g α a b c
-  have hdΓ1 : ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartChristoffel (I := I) g α i k l)) U :=
-    partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α (hΓ i k l) j
-  have hdΓ2 : ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartChristoffel (I := I) g α i j l)) U :=
-    partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α (hΓ i j l) k
-  have hΓΓ : ContDiffOn ℝ ∞
-      (fun y : E => ∑ m : Fin (Module.finrank ℝ E),
-        (chartChristoffel (I := I) g α j m l y *
-            chartChristoffel (I := I) g α i k m y -
-          chartChristoffel (I := I) g α k m l y *
-            chartChristoffel (I := I) g α i j m y)) U := by
-    refine ContDiffOn.sum (fun m _ => ?_)
-    exact ((hΓ j m l).mul (hΓ i k m)).sub ((hΓ k m l).mul (hΓ i j m))
-  have hrw : (chartRiemannTensor (I := I) g α i j k l) =
-      fun y : E =>
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartChristoffel (I := I) g α i k l) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartChristoffel (I := I) g α i j l) y) +
-        (∑ m : Fin (Module.finrank ℝ E),
-          (chartChristoffel (I := I) g α j m l y *
-              chartChristoffel (I := I) g α i k m y -
-            chartChristoffel (I := I) g α k m l y *
-              chartChristoffel (I := I) g α i j m y)) := by
-    funext y; rw [chartRiemannTensor_def]
-  rw [hrw]
-  exact (hdΓ1.sub hdΓ2).add hΓΓ
-
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRicciTensor_contDiffOn_interior
@@ -159,7 +106,7 @@ theorem nablaChartRiemannCoeff_contDiffOn_interior
     fun a b c d => chartRiemannTensor_contDiffOn_interior (I := I) g α a b c d
   have hdR : ContDiffOn ℝ ∞
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (chartRiemannTensor (I := I) g α s q r l)) U :=
-    partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α (hR s q r l) p
+    Analysis.Spectral.DeTurckCoefficients.partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α (hR s q r l) p
   have hsum1 : ContDiffOn ℝ ∞
       (fun y : E => ∑ m : Fin (Module.finrank ℝ E),
         chartRiemannTensor (I := I) g α s q r m y *

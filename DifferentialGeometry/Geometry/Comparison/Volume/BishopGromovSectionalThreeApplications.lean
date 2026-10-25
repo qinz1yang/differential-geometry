@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 

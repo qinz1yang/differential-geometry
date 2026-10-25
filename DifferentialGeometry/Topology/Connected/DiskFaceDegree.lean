@@ -79,8 +79,4 @@ theorem base_components :
 
 end Manifold.OneManifold
 
-theorem internal_torus_subset {N : Type*} {H P R : Set N}
-    (hH : H ⊆ P ∪ R) (hHP : H ∩ P = ∅) : H ⊆ R :=
-  DifferentialGeometry.Geometry.Collapse.BoundaryCloud.subset_of_inter_eq_empty hH hHP
-
 end DifferentialGeometry.Topology

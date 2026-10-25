@@ -278,7 +278,7 @@ section StrictWitness
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private theorem nonempty_euclidean_tangentOrientation :
+theorem nonempty_euclidean_tangentOrientation :
     Nonempty (TangentOrientationSection ThreeSpace) := by
   let e := (finCongr (by simp : Module.finrank ℝ ThreeSpace = 3)).symm
   let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation ThreeSpace

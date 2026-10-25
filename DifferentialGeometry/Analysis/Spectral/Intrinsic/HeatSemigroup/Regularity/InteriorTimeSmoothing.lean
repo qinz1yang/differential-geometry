@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Duhamel.Smoothing
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.WeightedMass
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -33,18 +34,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {T : ℝ}
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem tensorSobolevWeight_add_two
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (σ + 2) =
-      tensorSobolevWeight (I := I) (M := M) i σ *
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 := by
-  have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  rw [tensorSobolevWeight, tensorSobolevWeight, Real.rpow_add hbase_pos,
-    show ((2 : ℝ)) = ((2 : ℕ) : ℝ) from by norm_num, Real.rpow_natCast]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem perModeConvolution_allOrder_timeDeriv_spectralMass_le (hT : 0 ≤ T)

@@ -51,7 +51,7 @@ lemma mapsTo_id_preimage_val {U A A' : Set X} (h : A' ⊆ A) :
 lemma excisionCompactIso_natural {U A A' : Set X} (hU : IsOpen U) (hA : IsCompact A)
     (hAU : A ⊆ U) (hA' : IsCompact A') (hA'U : A' ⊆ U) (h : A' ⊆ A) (k : ℕ) :
     (excisionCompactIso R hU hA hAU k).hom ≫
-        relativeHomologyMap R (𝟙 (TopCat.of X)) (mapsTo_id_of_subset (Set.compl_subset_compl.2 h)) k =
+        relativeHomologyMap R (𝟙 (TopCat.of X)) (id_mapsTo (Set.compl_subset_compl.2 h)) k =
       relativeHomologyMap R (𝟙 (TopCat.of U)) (mapsTo_id_preimage_val h) k ≫
         (excisionCompactIso R hU hA' hA'U k).hom :=
   relativeHomologyMap_comp_id R _ _ _ _ _ k
@@ -123,8 +123,8 @@ theorem chartTransportIso_natural {A A' : Set M} (hA : IsCompact A) (hAφ : A �
     (hA' : IsCompact A') (hA'φ : A' ⊆ φ.source) {B B' : Set (EU.{u} n)}
     (hB : chartUp φ '' A = B) (hB' : chartUp φ '' A' = B') (h : A' ⊆ A) (h' : B' ⊆ B) (k : ℕ) :
     (chartTransportIso R φ hA hAφ hB k).hom ≫
-        relativeHomologyMap R (𝟙 (TopCat.of (EU n))) (mapsTo_id_of_subset (Set.compl_subset_compl.2 h')) k =
-      relativeHomologyMap R (𝟙 (TopCat.of M)) (mapsTo_id_of_subset (Set.compl_subset_compl.2 h)) k ≫
+        relativeHomologyMap R (𝟙 (TopCat.of (EU n))) (id_mapsTo (Set.compl_subset_compl.2 h')) k =
+      relativeHomologyMap R (𝟙 (TopCat.of M)) (id_mapsTo (Set.compl_subset_compl.2 h)) k ≫
         (chartTransportIso R φ hA' hA'φ hB' k).hom := by
   have e₃ := excisionCompactIso_natural R (isOpen_liftedTarget φ)
     (hB ▸ isCompact_chartUp_image φ hA hAφ) (hB ▸ chartUp_image_subset φ hAφ)
@@ -149,8 +149,8 @@ theorem exists_relativeHomologyTransport :
       ∀ (A : Set M) (hA : IsCompact A) (hAφ : A ⊆ φ.source) (A' : Set M) (hA' : IsCompact A')
         (hA'φ : A' ⊆ φ.source) (h : A' ⊆ A) (k : ℕ),
         (i A hA hAφ k).hom ≫ relativeHomologyMap R (𝟙 (TopCat.of (EU n)))
-            (mapsTo_id_of_subset (Set.compl_subset_compl.2 (Set.image_mono h))) k =
-          relativeHomologyMap R (𝟙 (TopCat.of M)) (mapsTo_id_of_subset (Set.compl_subset_compl.2 h)) k ≫
+            (id_mapsTo (Set.compl_subset_compl.2 (Set.image_mono h))) k =
+          relativeHomologyMap R (𝟙 (TopCat.of M)) (id_mapsTo (Set.compl_subset_compl.2 h)) k ≫
             (i A' hA' hA'φ k).hom :=
   ⟨fun _ hA hAφ k => chartTransportIso R φ hA hAφ rfl k,
     fun _ hA hAφ _ hA' hA'φ h k =>
@@ -264,12 +264,12 @@ theorem exists_chartBall_isIso_ptRes (hn : 1 ≤ n) (x : M) :
       (Set.singleton_subset_iff.2 (hDφ hy)) hB Set.image_singleton
       (Set.singleton_subset_iff.2 hy) (Set.singleton_subset_iff.2 hyB) n
     have hiso : IsIso (relativeHomologyMap R (𝟙 (TopCat.of (EU n)))
-        (mapsTo_id_of_subset (Set.compl_subset_compl.2 (Set.singleton_subset_iff.2 hyB))) n) :=
+        (id_mapsTo (Set.compl_subset_compl.2 (Set.singleton_subset_iff.2 hyB))) n) :=
       isIso_ptRes_of_convex R hn (convex_closedBall _ _) (isCompact_closedBall _ _) hyB n
     have : relativeHomologyMap R (𝟙 (TopCat.of M)) (compl_mapsTo hy) n =
         (chartTransportIso R φ hD hDφ hB n).hom ≫
           relativeHomologyMap R (𝟙 (TopCat.of (EU n)))
-            (mapsTo_id_of_subset (Set.compl_subset_compl.2 (Set.singleton_subset_iff.2 hyB))) n ≫
+            (id_mapsTo (Set.compl_subset_compl.2 (Set.singleton_subset_iff.2 hyB))) n ≫
           (chartTransportIso R φ isCompact_singleton (Set.singleton_subset_iff.2 (hDφ hy))
             Set.image_singleton n).inv := by
       rw [← Category.assoc, Iso.eq_comp_inv, hnat]

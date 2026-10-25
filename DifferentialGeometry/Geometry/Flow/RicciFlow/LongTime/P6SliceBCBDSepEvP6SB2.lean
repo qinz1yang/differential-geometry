@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSepConst
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSepP6SB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 set_option autoImplicit false
 
@@ -192,7 +193,7 @@ theorem sliceBCBD_kernel_fresh_sep_ev
     fun T hT => hsh.eventually (hwinF T hT)) (hgate := hsh.eventually hgate) (hsepT := fun m i hi
     b hl hage => (hN (m + N) (Nat.le_add_left N m) i hi b hl hage).1) (hsep4 := fun m i hi b hl
     hage => (hN (m + N) (Nat.le_add_left N m) i hi b hl hage).2) A hA
-  exact ⟨Q, hQ, DifferentialGeometry.RicciFlow.Surgery.Topology.eventually_of_add_P6R2 (P := (fun n =>
+  exact ⟨Q, hQ, DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat (P := (fun n =>
         ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
             (yG n)
             (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),

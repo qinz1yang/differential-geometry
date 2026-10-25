@@ -65,7 +65,7 @@ private theorem eventually_source_ball_capture_near_completion_endpoint
   refine ⟨hQ, hK, hrad, ?_⟩
   filter_upwards [hsource _ hK, hcomp _ hK] with i hsrc hcmp
   refine ⟨?_, ?_⟩
-  · apply closedBall_subset_image_of_metric_lower_crossModel g ((X.term i).S.base.metric 0)
+  · apply PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower g ((X.term i).S.base.metric 0)
       (maps i) (x n) hR (by norm_num : 0 < (2 : ℝ))
       (show 2 * a / Real.sqrt (Q n) < (8 * a / Real.sqrt (Q n)) / 2 by
         simp only [div_eq_mul_inv] at hsmall ⊢

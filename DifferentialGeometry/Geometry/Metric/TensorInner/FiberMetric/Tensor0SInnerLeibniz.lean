@@ -344,8 +344,7 @@ section DirectionalDeriv
 
 variable {Idx : Type*} [Fintype Idx]
 
-open DifferentialGeometry.Tensor.Coordinates (mvfderiv_mul_real
-  mvfderiv_finset_sum_real)
+open DifferentialGeometry.Geometry.Operator (mvfderiv_mul) open DifferentialGeometry.Tensor.Coordinates (mvfderiv_finset_sum_real)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_finset_prod_real
@@ -388,7 +387,7 @@ theorem mvfderiv_finset_prod_real
           (fun y : M => ∏ j ∈ insert i t, f j y) =
             fun y : M => f i y * ∏ j ∈ t, f j y := by
         funext y; rw [Finset.prod_insert hit]
-      rw [hsplit, mvfderiv_mul_real (I := I) v hfi hprodt, ih hft]
+      rw [hsplit, Geometry.Operator.mvfderiv_mul (I := I) v hfi hprodt, ih hft]
       rw [Finset.sum_insert hit]
       rw [Finset.erase_insert hit]
       have hother :
@@ -434,8 +433,8 @@ theorem mvfderiv_coordContract_summand {s : Nat}
     simpa [Finset.prod_fn] using this
   have hAB : MDifferentiableAt I 𝓘(Real, Real)
       (fun y : M => (∏ a : Fin s, U y (I0 a) (J0 a)) * cA y I0) x := hprodU.mul hcA
-  rw [mvfderiv_mul_real (I := I) v hAB hcB]
-  rw [mvfderiv_mul_real (I := I) v hprodU hcA]
+  rw [Geometry.Operator.mvfderiv_mul (I := I) v hAB hcB]
+  rw [Geometry.Operator.mvfderiv_mul (I := I) v hprodU hcA]
   rw [mvfderiv_finset_prod_real (Finset.univ : Finset (Fin s))
     (fun a y => U y (I0 a) (J0 a)) v (fun a _ => hU (I0 a) (J0 a))]
   ring

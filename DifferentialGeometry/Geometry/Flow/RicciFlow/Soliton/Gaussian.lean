@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 
@@ -39,7 +40,7 @@ theorem canonicalFlowMap_gaussian (s : Real) (x : E) :
     unfold canonicalFlowMap
     exact curveAt_integralCurve _ _ x
   have hregular :=
-    (DifferentialGeometry.Geometry.Connection.gradFun_contMDiff_total_section
+    (DifferentialGeometry.Geometry.Operator.gradFun_contMDiff_total
       (euclideanMetric (E := E))
       (gaussianPotential (E := E)).contMDiff).of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)
   have hinitial : canonicalFlowMap (euclideanMetric (E := E)) gaussianPotential 1

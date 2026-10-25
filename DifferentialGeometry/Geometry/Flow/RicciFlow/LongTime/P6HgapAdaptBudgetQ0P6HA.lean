@@ -57,7 +57,7 @@ theorem hJ7_loc_of_qRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     (n := n) (t := τ) ((hT₀δ n).trans ((le_max_left _ _).trans hi))
   have hρT := q.neckRadius_pos _ (hTno0 n)
   rw [qsLoc_eq (hc n) hρT (hRρ' n) (hlt n), hsc n i hi b]
-  exact birth_arith hρT (q.delta_pos _ hτ0) (q.neckRadius_pos _ hτ0) le_rfl
+  exact Analysis.Estimates.le_mul_of_inv_sq_and_two_mul_sq_le hρT (q.delta_pos _ hτ0) (q.neckRadius_pos _ hτ0) le_rfl
     (deltaRho_le_window_two hpc hτ0 (hTno0 n) hw) hlate.2
     (scale_gt_of_params (records (ind n) i) hlate.1 b)
 

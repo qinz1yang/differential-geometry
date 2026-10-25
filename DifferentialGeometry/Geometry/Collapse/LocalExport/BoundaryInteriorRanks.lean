@@ -28,11 +28,11 @@ theorem scaledSplittingRank_completion_eq
     (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (β : ℕ → ℝ) {R : ℝ} (hR : 0 < R)
     (hβR : ∀ k ≤ 3, (β k)⁻¹ ≤ R) (q : W.pieceInterior ⊤)
     (hq : ENNReal.ofReal (4 * (R * ρ q) + 5) ≤ distanceToBoundary W g q) :
-    have := connectedSpace_pieceInterior_top W
+    have := Seifert.connectedSpace_pieceInterior_top W
     @scaledSplittingRank.{u, v} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
         (fun x => ρ x) (fun x => hρ x) β q =
       @scaledSplittingRank.{u, v} W.Carrier (inducedMetricSpace g) ρ hρ β q.val := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   have hRρ : 0 ≤ R * ρ q := (mul_pos hR (hρ q)).le
   have hq1 : ENNReal.ofReal (R * ρ q + 5) ≤ distanceToBoundary W g q :=
     (ENNReal.ofReal_le_ofReal (by linarith)).trans hq

@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
 import DifferentialGeometry.Geometry.TensorField.RankZero
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 
 section
 
@@ -123,7 +124,7 @@ theorem covGrad_scalar0_apply
     exact congrFun (Tensor0SField.toScalarField_fromScalarField ∞ f hf) y
   rw [covGrad_toSection_apply_natural (I := I) (M := M) g 0 0 S x
     (unitZeroSec (I := I) (M := M) x) (fun _ : Fin 1 => X)]
-  rw [tensorCovDerivAt_def, tensorRSCovariantDerivative_zeroS_unit_eval,
+  rw [tensorCovDerivAt_def, DifferentialGeometry.Geometry.Curvature.covDeriv_unit_eval_eq,
     hsection, (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply]
   have hvec : Matrix.vecTail (fun _ : Fin 1 => X) = (fun i : Fin 0 => Fin.elim0 i) := by
     funext i

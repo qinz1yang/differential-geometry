@@ -443,10 +443,10 @@ private theorem covGradCcTensor02SymmValueFam_jointContMDiffOn (g₀ : SmoothRie
     (covGradCcTensor02SymmValue_contMDiff (I := I) g₀ T).comp_contMDiffOn contMDiffOn_fst
   have hone : ContDiff ℝ ∞ (fun s : ℝ => 1 - s) := contDiff_const.sub contDiff_id
   have hids : ContDiff ℝ ∞ (fun s : ℝ => s) := contDiff_id
-  have h1 := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
+  have h1 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.jointTotalSpace0S_smulFun_local (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hone
     (fun p : M × ℝ => covGradCcTensor02SymmValue (I := I) g₀ T' p.1) hP'
-  have h2 := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
+  have h2 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.jointTotalSpace0S_smulFun_local (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hids
     (fun p : M × ℝ => covGradCcTensor02SymmValue (I := I) g₀ T p.1) hP
   have hsum := jointTotalSpace0S_add_local (I := I) (d := 3)
@@ -526,7 +526,7 @@ private theorem metricConnectionDifferenceLowered_fixedPair_affine (g₀ : Smoot
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private theorem metricConnectionDifferenceLowered_selfFam_aux
+theorem metricConnectionDifferenceLowered_selfFam_aux
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
@@ -566,7 +566,7 @@ private theorem metricConnectionDifferenceLowered_selfFam_aux
       (ContinuousMultilinearMap.domDomCongr firstOrderLowerSwapPermC
         (Tensor0SBundle.Tensor0SSpace.toModel (Vfam p))))
     hsum hU3
-  have hhalf := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
+  have hhalf := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.jointTotalSpace0S_smulFun_local (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (f := fun _ : ℝ => (1 / 2 : ℝ)) contDiff_const
     (fun p : M × ℝ =>
@@ -671,10 +671,10 @@ theorem metricConnectionDifferenceLowered_bgFam_jointContMDiffOn
     (ccBilinConnectionDifferenceLoweredFib_contMDiff (I := I) g₀ T g₀ g_bg).comp_contMDiffOn contMDiffOn_fst
   have hone : ContDiff ℝ ∞ (fun s : ℝ => 1 - s) := contDiff_const.sub contDiff_id
   have hids : ContDiff ℝ ∞ (fun s : ℝ => s) := contDiff_id
-  have h1 := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
+  have h1 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.jointTotalSpace0S_smulFun_local (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hone
     (fun p : M × ℝ => ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T' g₀ g_bg p.1) hfixT'
-  have h2 := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
+  have h2 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.jointTotalSpace0S_smulFun_local (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hids
     (fun p : M × ℝ => ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T g₀ g_bg p.1) hfixT
   have hsum1 := jointTotalSpace0S_add_local (I := I) (d := 3)
@@ -703,20 +703,6 @@ theorem metricConnectionDifferenceLowered_bgFam_jointContMDiffOn
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ g_bg p.1]
   congr 1
   exact metricConnectionDifferenceLowered_fixedPair_affine (I := I) g₀ T T' hδ hδ' g_bg hp.2 p.1
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem metricConnectionDifferenceLowered_selfFam_jointContMDiffOn
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ') :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 3 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1
-        (metricConnectionDifferenceLoweredFib (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
-  exact metricConnectionDifferenceLowered_bgFam_jointContMDiffOn (I := I) g₀ T T' hδ hδ' (g_bg := g₀)
 
 end TensorSpectral
 end Parabolic

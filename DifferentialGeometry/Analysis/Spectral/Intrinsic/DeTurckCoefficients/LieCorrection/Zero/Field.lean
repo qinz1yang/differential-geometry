@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieC
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.MetricJets.CovariantJetBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
 import DifferentialGeometry.Analysis.Calculus.Multilinear.SlotBilinear
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
 
 open DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
@@ -116,29 +117,9 @@ private lemma lieTerm_scalarOnE_ccTensor02Symm_eventuallyEq_realizedGramDeriv
   rw [lieTerm_ccTensor02Symm_rawComponent (I := I) (M := M) g₀ (T - T') x c d hb]
   rw [DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_def,
     DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_def]
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_chartInvGramOnE_center (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) : chartInvGramOnE (I := I) g x a b (extChartAt I x x) =
-      chartInvGramMatrix (I := I) g x x a b :=
-  RicciFlow.DeTurck.RicciLinearization.chartInvGramOnE_extChartAt_self (I := I) g x a b
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_chartGramOnE_center (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) : chartGramOnE (I := I) g x a b (extChartAt I x x) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x a b :=
-  RicciFlow.DeTurck.DeTurckLinearization.chartGramOnE_extChartAt_self (I := I) g x a b
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_chartInvGramMatrix_symm (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) :
-    chartInvGramMatrix (I := I) g x x a b = chartInvGramMatrix (I := I) g x x b a :=
-  RicciFlow.DeTurck.RicciLinearization.chartInvGramMatrix_self_symm (I := I) g x a b
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_gram_invGram_collapse (g : SmoothRiemannianMetric I M) (x : M)
+lemma lieTerm_gram_invGram_collapse (g : SmoothRiemannianMetric I M) (x : M)
     (l j : Fin (Module.finrank ℝ E)) :
     (∑ k : Fin (Module.finrank ℝ E),
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j *
@@ -182,7 +163,7 @@ private lemma lieTerm_connectionDifference_chartBasis_center (gA gB : SmoothRiem
   rw [DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x p]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_chartGramMatrix_symm (g : SmoothRiemannianMetric I M) (x : M)
+lemma lieTerm_chartGramMatrix_symm (g : SmoothRiemannianMetric I M) (x : M)
     (a b : Fin (Module.finrank ℝ E)) :
     DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x a b
     = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x b a := by
@@ -203,7 +184,7 @@ omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private lemma lieTerm_realizedGramDeriv_symm (g₀ : SmoothRiemannianMetric I M)
+lemma lieTerm_realizedGramDeriv_symm (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -353,12 +334,6 @@ private lemma lieCorrectionZeroNEndo_chartBasis (x : M) (i : Fin (Module.finrank
   rw [lieCorrectionZeroNScalar, sub_smul, sub_smul]
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NeZero (Module.finrank ℝ E)] in
-private lemma lieCorrectionZero_upd0 (a b w : E) :
-    Function.update ![a, b] (0 : Fin 2) w = ![w, b] := by
-  funext k
-  fin_cases k <;> simp [Function.update]
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [NeZero (Module.finrank ℝ E)] in
 private lemma lieCorrectionZero_upd1 (a b w : E) :
     Function.update ![a, b] (1 : Fin 2) w = ![a, w] := by
   funext k
@@ -373,7 +348,7 @@ private lemma lieCorrectionZero_cmm2_expand_slot0 (f : ContinuousMultilinearMap 
       Fin 2 → E) =
     Function.update ![w, w] (0 : Fin 2)
       (∑ p : Fin (Module.finrank ℝ E), c p • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p) from by
-    rw [lieCorrectionZero_upd0]]
+    rw [ricUpdate2Zero]]
   change f.toMultilinearMap (Function.update ![w, w] (0 : Fin 2)
     (∑ p : Fin (Module.finrank ℝ E), c p • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)) = _
   rw [f.toMultilinearMap.map_update_sum (t := Finset.univ) (i := (0 : Fin 2))
@@ -381,7 +356,7 @@ private lemma lieCorrectionZero_cmm2_expand_slot0 (f : ContinuousMultilinearMap 
   refine Finset.sum_congr rfl (fun p _ => ?_)
   rw [f.toMultilinearMap.map_update_smul (m := ![w, w]) (i := (0 : Fin 2)) (c := c p)
     (x := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)]
-  rw [lieCorrectionZero_upd0]
+  rw [ricUpdate2Zero]
   rfl
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma lieCorrectionZero_cmm2_expand_slot1 (f : ContinuousMultilinearMap ℝ (fun _ : Fin 2 => E) ℝ)
@@ -426,7 +401,7 @@ private lemma lieCorrectionZeroInsertionFib_basis_value (x : M) (D : Tensor0SSpa
           (lieCorrectionZeroNEndo (I := I) g₀ g₁ g_bg x
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)),
         (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] := by
-    rw [lieCorrectionZero_upd0, tangentLinearMapToModel_apply, Matrix.cons_val_zero,
+    rw [ricUpdate2Zero, tangentLinearMapToModel_apply, Matrix.cons_val_zero,
       lieTerm_tangentModel_symm_chartBasis]
   have h1 : Function.update
       (![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] : Fin 2 → E) (1 : Fin 2)
@@ -1286,7 +1261,7 @@ private lemma lieCorrectionZeroRiemFib_basis_value (x : M) (D : Tensor0SSpace 2 
             chartInvGramMatrix (I := I) g₀ x x kl k from
         Finset.sum_congr rfl (fun kl _ => by
           rw [lieTerm_chartGramMatrix_symm (I := I) g₀ x ρ kl,
-            lieTerm_chartInvGramMatrix_symm (I := I) g₀ x k kl])]
+            chartInvGramMatrix_self_symm (I := I) g₀ x k kl])]
       exact lieTerm_gram_invGram_collapse (I := I) g₀ x k ρ)]
   rw [Finset.sum_eq_single ρ]
   · rw [ite_eq_left rfl, mul_one]
@@ -1786,7 +1761,7 @@ private lemma lieCorrectionZero_pd_vfcomp_center (gA gB : SmoothRiemannianMetric
     RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x k from rfl,
     partialDeriv_chartDeTurckVFComp_eq (I := I) gA gB x m k hy]
   exact Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => by
-    rw [lieTerm_chartInvGramOnE_center (I := I) gA x a b]))
+    rw [chartInvGramOnE_extChartAt_self (I := I) gA x a b]))
 section LieCorrectionZeroMasterValue
 open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -1849,7 +1824,7 @@ private lemma lieCorrectionZero_center_interior (x : M) :
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieCorrectionZero_vfcomp_center (g₁ gP : SmoothRiemannianMetric I M) (x : M)
+lemma lieCorrectionZero_vfcomp_center (g₁ gP : SmoothRiemannianMetric I M) (x : M)
     (k : Fin (Module.finrank ℝ E)) :
     RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g₁ gP x k
         (extChartAt I x x) =
@@ -1859,7 +1834,7 @@ private lemma lieCorrectionZero_vfcomp_center (g₁ gP : SmoothRiemannianMetric 
             chartChristoffel (I := I) gP x a b k (extChartAt I x x)) := by
   rw [RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp_def]
   exact Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => by
-    rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x a b]))
+    rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x a b]))
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma lieCorrectionZero_chartChristoffelBracket_symm
@@ -1873,7 +1848,7 @@ private lemma lieCorrectionZero_chartChristoffelBracket_symm
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieCorrectionZero_hga1e (g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma lieCorrectionZero_hga1e (g₁ : SmoothRiemannianMetric I M) (x : M)
     (a b k : Fin (Module.finrank ℝ E)) :
     chartChristoffel (I := I) g₁ x a b k (extChartAt I x x) =
       (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
@@ -1882,7 +1857,7 @@ private lemma lieCorrectionZero_hga1e (g₁ : SmoothRiemannianMetric I M) (x : M
   rw [chartChristoffel_eq_sum_invGramOnE_chartChristoffelBracket (I := I) g₁ x a b k (extChartAt I x x)]
   refine congrArg (fun t : ℝ => (1 / 2 : ℝ) * t)
     (Finset.sum_congr rfl (fun l _ => ?_))
-  rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x k l]
+  rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x k l]
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma lieCorrectionZero_hdga1e (g₁ : SmoothRiemannianMetric I M) (x : M)
@@ -1897,11 +1872,11 @@ private lemma lieCorrectionZero_hdga1e (g₁ : SmoothRiemannianMetric I M) (x : 
   rw [partialDeriv_chartChristoffel_eq (I := I) g₁ x m a b k (lieCorrectionZero_center_interior (I := I) x)]
   refine congrArg (fun t : ℝ => (1 / 2 : ℝ) * t)
     (Finset.sum_congr rfl (fun l _ => ?_))
-  rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x k l,
+  rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x k l,
     partialDeriv_chartChristoffelBracket_eq (I := I) g₁ x m a b l (lieCorrectionZero_center_interior (I := I) x)]
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieCorrectionZero_hdige (g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma lieCorrectionZero_hdige (g₁ : SmoothRiemannianMetric I M) (x : M)
     (m a b : Fin (Module.finrank ℝ E)) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g₁ x a b) (extChartAt I x x) =
       -∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
@@ -1911,8 +1886,8 @@ private lemma lieCorrectionZero_hdige (g₁ : SmoothRiemannianMetric I M) (x : M
     (lieCorrectionZero_center_interior (I := I) x)]
   refine congrArg Neg.neg ?_
   refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-  rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x a p,
-    lieTerm_chartInvGramOnE_center (I := I) g₁ x q b]
+  rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x a p,
+    chartInvGramOnE_extChartAt_self (I := I) g₁ x q b]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma lieCorrectionZero_hdgbe (g₁ : SmoothRiemannianMetric I M) (x : M)
@@ -2029,8 +2004,8 @@ private lemma lieCorrectionZero_chrCorrection_center (g₁ : SmoothRiemannianMet
     (Finset.sum_congr rfl (fun l _ => ?_))
   refine congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) (congrArg Neg.neg
     (Finset.sum_congr rfl (fun q _ => Finset.sum_congr rfl (fun p _ => ?_)))) rfl
-  rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x k p,
-    lieTerm_chartInvGramOnE_center (I := I) g₁ x q l]
+  rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x k p,
+    chartInvGramOnE_extChartAt_self (I := I) g₁ x q l]
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -2057,9 +2032,9 @@ private lemma lieCorrectionZero_wc_center (g₁ g_bg : SmoothRiemannianMetric I 
     (congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) (congrArg Neg.neg
       (Finset.sum_congr rfl (fun q _ => Finset.sum_congr rfl (fun p _ => ?_)))) rfl)
     (congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) ?_ ?_)
-  · rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x a p,
-      lieTerm_chartInvGramOnE_center (I := I) g₁ x q b]
-  · exact lieTerm_chartInvGramOnE_center (I := I) g₁ x a b
+  · rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x a p,
+      chartInvGramOnE_extChartAt_self (I := I) g₁ x q b]
+  · exact chartInvGramOnE_extChartAt_self (I := I) g₁ x a b
   · exact lieCorrectionZero_chrCorrection_center (I := I) g₁ x F a b k
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -2113,17 +2088,17 @@ private lemma lieCorrectionZero_d0_center (g₁ g_bg : SmoothRiemannianMetric I 
   · refine congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) (congrArg Neg.neg
       (Finset.sum_congr rfl (fun q _ => Finset.sum_congr rfl (fun p _ => ?_)))) rfl
     refine congrArg₂ (fun t₁ t₂ : ℝ => t₁ + t₂) ?_ ?_
-    · rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x q b]
-    · rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x a p]
+    · rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x q b]
+    · rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x a p]
   · refine congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) (congrArg Neg.neg
       (Finset.sum_congr rfl (fun q _ => Finset.sum_congr rfl (fun p _ => ?_)))) ?_
-    · rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x a p,
-        lieTerm_chartInvGramOnE_center (I := I) g₁ x q b]
+    · rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x a p,
+        chartInvGramOnE_extChartAt_self (I := I) g₁ x q b]
     · exact lieCorrectionZero_pd_christoffel_sub (I := I) g₁ g_bg x m a b k
   · refine congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) rfl ?_
     exact lieCorrectionZero_chrCorrection_center (I := I) g₁ x F a b k
   · refine congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂)
-      (lieTerm_chartInvGramOnE_center (I := I) g₁ x a b)
+      (chartInvGramOnE_extChartAt_self (I := I) g₁ x a b)
       (congrArg (fun t : ℝ => (1 / 2 : ℝ) * t)
         (Finset.sum_congr rfl (fun l _ => ?_)))
     refine congrArg₂ (fun t₁ t₂ : ℝ => t₁ + t₂)
@@ -2132,10 +2107,10 @@ private lemma lieCorrectionZero_d0_center (g₁ g_bg : SmoothRiemannianMetric I 
       (congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) (congrArg Neg.neg
         (Finset.sum_congr rfl (fun q _ => Finset.sum_congr rfl (fun p _ => ?_)))) rfl)
     · refine congrArg₂ (fun t₁ t₂ : ℝ => t₁ + t₂) ?_ ?_
-      · rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x q l]
-      · rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x k p]
-    · rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x k p,
-        lieTerm_chartInvGramOnE_center (I := I) g₁ x q l]
+      · rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x q l]
+      · rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x k p]
+    · rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x k p,
+        chartInvGramOnE_extChartAt_self (I := I) g₁ x q l]
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma lieCorrectionZero_O0_center (g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
@@ -2165,10 +2140,10 @@ private lemma lieCorrectionZero_O0_center (g₁ g_bg : SmoothRiemannianMetric I 
   · refine Finset.sum_congr rfl (fun k _ => congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) rfl ?_)
     exact lieCorrectionZero_pd_vfcomp_center (I := I) g₁ g_bg x j k
   · refine Finset.sum_congr rfl (fun k _ => congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) ?_ ?_)
-    · exact lieTerm_chartGramOnE_center (I := I) g₁ x k j
+    · exact DeTurck.DeTurckLinearization.chartGramOnE_extChartAt_self (I := I) g₁ x k j
     · exact lieCorrectionZero_d0_center (I := I) g₁ g_bg x F i k
   · refine Finset.sum_congr rfl (fun k _ => congrArg₂ (fun t₁ t₂ : ℝ => t₁ * t₂) ?_ ?_)
-    · exact lieTerm_chartGramOnE_center (I := I) g₁ x i k
+    · exact DeTurck.DeTurckLinearization.chartGramOnE_extChartAt_self (I := I) g₁ x i k
     · exact lieCorrectionZero_d0_center (I := I) g₁ g_bg x F j k
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -2316,7 +2291,7 @@ private lemma lieCorrectionZero_master_inst (g₁ g_bg : SmoothRiemannianMetric 
         (lieCorrectionZeroGa (I := I) g₁ x) (lieCorrectionZeroGa (I := I) g_bg x)
         i j :=
   DeTurckCoefficients.LieCorrectionZeroNormalForm.lie_correction_zero_normal_form _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-    (fun a b => lieTerm_chartInvGramMatrix_symm (I := I) g₁ x a b)
+    (fun a b => chartInvGramMatrix_self_symm (I := I) g₁ x a b)
     (fun a b => lieTerm_chartGramMatrix_symm (I := I) g₁ x a b)
     (fun a b => congrFun (hFsym a b) (extChartAt I x x))
     (fun m a b => congrArg (fun G => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m G (extChartAt I x x))

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPhase
 
 set_option autoImplicit false
 
@@ -72,11 +73,8 @@ theorem hb_hyperboloidMap (l : ℝ) (g : ModelCoordinates) :
   rw [hp]
   exact cay_alg (g 0) (Real.exp (g 1)) (Real.exp (-g 1)) hEE
 
-theorem ne_zero_of_im_pos {w : ℂ} (h : 0 < w.im) : w ≠ 0 := by
-  intro h0; rw [h0, zero_im] at h; exact lt_irrefl _ h
-
 theorem add_I_ne_zero {Z : ℂ} (hZ : 0 < Z.im) : Z + I ≠ 0 := by
-  apply ne_zero_of_im_pos
+  apply ConeShape.ne_zero_of_im_pos
   simp only [add_im, I_im]; linarith
 
 theorem conj_sub_I_ne_zero {Z : ℂ} (hZ : 0 < Z.im) : conj Z - I ≠ 0 := by
@@ -226,7 +224,7 @@ theorem hypDisc_mul_circle (θ : ℝ) (p : ℂ) :
 
 theorem hb_screwDiffeomorph (θ s : ℝ) (y : ModelCoordinates) :
     hb (screwDiffeomorph θ s y) = (Circle.exp θ : ℂ) * hb y := by
-  rw [hb, screwDiffeomorph_apply', planeOf_add_fibreShift, planeOf_planeRotation,
+  rw [hb, screwDiffeomorph_apply, planeOf_add_fibreShift, planeOf_planeRotation,
     hypDisc_mul_circle]
   rfl
 
@@ -247,7 +245,7 @@ theorem screwAt_hyperbolicProduct_two (hm : ConnectionModel.hyperbolicProduct.ba
     screwAt .hyperbolicProduct hm v p q ℓ x 2 = x 2 - ℓ * q / p := by
   change recentre .hyperbolicProduct hm v (screwDiffeomorph (-2 * Real.pi / p)
     (-ℓ * q / p) ((recentre .hyperbolicProduct hm v).symm x)) 2 = _
-  rw [recentre_hyperbolicProduct_apply, screwDiffeomorph_apply',
+  rw [recentre_hyperbolicProduct_apply, screwDiffeomorph_apply,
     recentre_symm_hyperbolicProduct_apply]
   simp [hyperboloidMap, hyperboloidInv, coordinateShift, coordinateShiftLinear, fibreShift]
   ring

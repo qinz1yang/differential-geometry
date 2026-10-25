@@ -235,8 +235,8 @@ theorem edgeBase_frontier_facePoint (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ
       (cc.1.1 : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))) :=
     Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
   rw [← hC2eq] at hc₀
-  obtain ⟨y, hyD, hyF⟩ := exists_mem_frontier_of_mem_frontier_image hι hcont2
-    Ĉ.continuous_edgeHeightGlobal (L := 4 * Δ) (M := M₂)
+  obtain ⟨y, hyD, hyF⟩ := EdgeDisk.exists_face_point hι hcont2
+    Ĉ.continuous_edgeHeightGlobal (L := 4 * Δ) (M₂ := M₂)
     (fun cc => Subtype.val '' {x : Ĉ.edgeSource | Ĉ.edgeProj x = cc ∧
       Ĉ.edgeHeight x ≤ 4 * Δ})
     (fun cc => Ĉ.edgeDisk_eq hΔ2 cc) (fun cc => (hconnne cc).1) (fun cc => (hconnne cc).2)

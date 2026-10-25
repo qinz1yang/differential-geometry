@@ -48,14 +48,14 @@ theorem collar_ball_subset_image (C : CylinderReference)
   have hball : riemannianClosedBallOf (C.metric 0) (p, 0) R ⊆
       univ ×ˢ Icc (-R) R := by
     simpa only [zero_sub, zero_add] using C.closedBall_subset_slab (p, 0) hR.le
-  apply (ball_subset_image_of_metric_lower_crossModel (C.metric 0) (g 0) F (p, 0)
+  apply (PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (C.metric 0) (g 0) F (p, 0)
     (L := 2) hR (by norm_num) (C.isCompact_closedBall (p, 0) hR.le)
     (hball.trans (hslab.trans hsource)) ?_).trans (image_mono hball)
   intro y hy v
   have hlower := (cmp.equivalence 0 hzero y (hslab (hball hy)) v).1
   rw [hmetric, cmp.pullback_eq 0 y (hslab (hball hy))] at hlower
-  have hh := inner_self_nonneg (I := IC) (C.metric 0) y v
-  have hg := inner_self_nonneg (I := I3) (g 0) (F y) (mfderiv IC I3 (F : Cylinder → M) y v)
+  have hh := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := IC) (C.metric 0) y v
+  have hg := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := I3) (g 0) (F y) (mfderiv IC I3 (F : Cylinder → M) y v)
   nlinarith [mul_nonneg (sub_nonneg.mpr heps) hh]
 
 theorem collar_isCompact_closedBall (C : CylinderReference)

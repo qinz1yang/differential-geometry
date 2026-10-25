@@ -19,6 +19,7 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
+import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
 
 noncomputable section
 
@@ -47,7 +48,7 @@ theorem ricci_ode_parabolic_scaling
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
   have hd := (hZ.scomp s ha.hasDerivWithinAt (fun _ hr => hr)).const_smul (Real.sqrt c)⁻¹
   exact hd.congr_deriv (by
-    simp only [ricciSharp_scaleMetric, smul_apply, map_smul, smul_smul, mul_comm])
+    simp only [Perelman.KappaSolutions.ricciSharp_scaleMetric, smul_apply, map_smul, smul_smul, mul_comm])
 
 end DifferentialGeometry.RicciFlow
 

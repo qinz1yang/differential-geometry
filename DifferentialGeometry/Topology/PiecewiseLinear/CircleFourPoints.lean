@@ -12,19 +12,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-theorem isPLHomeomorphOn_one_sub_Icc :
-    IsPLHomeomorphOn (fun x : ℝ => 1 - x) (Icc 0 1) (Icc 0 1) := by
-  refine isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn isHPolytope_Icc.isPolyhedron
-    ((isPiecewiseAffineOn_of_affine_of_isHPolytope
-      (AffineMap.const ℝ ℝ 1 - AffineMap.id ℝ ℝ) isHPolytope_Icc).congr fun x _ => rfl)
-    ⟨?_, ?_, ?_⟩
-  · intro x hx
-    constructor <;> linarith [hx.1, hx.2]
-  · intro x _ y _ h
-    linarith [show 1 - x = 1 - y from h]
-  · intro y hy
-    exact ⟨1 - y, ⟨by linarith [hy.2], by linarith [hy.1]⟩, by ring⟩
-
 theorem isPLHomeomorphOn_comp_mul_add_Icc {A : Set E} {α : ℝ → E}
     (hα : IsPLHomeomorphOn α (Icc 0 1) A) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1) :
     IsPLHomeomorphOn (fun x => α ((b - a) * x + a)) (Icc 0 1) (α '' Icc a b) := by
@@ -35,7 +22,7 @@ theorem isPLHomeomorphOn_comp_mul_add_Icc {A : Set E} {α : ℝ → E}
 theorem isPLHomeomorphOn_comp_one_sub {A : Set E} {α : ℝ → E}
     (hα : IsPLHomeomorphOn α (Icc 0 1) A) :
     IsPLHomeomorphOn (fun x => α (1 - x)) (Icc 0 1) A :=
-  isPLHomeomorphOn_one_sub_Icc.trans hα
+  isPLHomeomorphOn_one_sub.trans hα
 
 theorem exists_isPLHomeomorphOn_Icc_concat {A B : Set E} {α β : ℝ → E}
     (hα : IsPLHomeomorphOn α (Icc 0 1) A) (hβ : IsPLHomeomorphOn β (Icc 0 1) B)

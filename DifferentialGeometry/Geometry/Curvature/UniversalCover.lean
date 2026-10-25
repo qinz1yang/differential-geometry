@@ -24,7 +24,7 @@ theorem universalCover_liftedMetric_eq_localPull (g : SmoothRiemannianMetric I M
       (UniversalCover.proj_localDiffeo (I := I)) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullMetric_inner, (UniversalCover.hasMFDerivAt_proj (I := I) x).mfderiv]
+  rw [localPullMetric_inner, (UniversalCover.proj_deriv_id (I := I) x).mfderiv]
   rfl
 
 omit [SigmaCompactSpace M] [ConnectedSpace M] in

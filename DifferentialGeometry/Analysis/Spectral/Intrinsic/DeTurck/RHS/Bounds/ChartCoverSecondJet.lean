@@ -52,21 +52,6 @@ theorem abstractRHSFrameComponent_diff_abs_le_jet2_chartCenter
       (singleton_chartCenter_subset_interior_target (I := I) α)
   exact ⟨C, hC_pos, fun i j => hC (extChartAt I α α) (Set.mem_singleton _) i j⟩
 
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem exists_finite_chartSource_cover :
-    ∃ s : Finset M, (⋃ α ∈ s, (chartAt H α).source) = Set.univ := by
-  classical
-  have hcover : (⋃ α : M, (chartAt H α).source) = Set.univ := by
-    refine Set.eq_univ_of_forall (fun x => ?_)
-    exact Set.mem_iUnion.mpr ⟨x, mem_chart_source H x⟩
-  have hopen : ∀ α : M, IsOpen ((chartAt H α).source) := fun α => (chartAt H α).open_source
-  obtain ⟨s, hs⟩ :=
-    IsCompact.elim_finite_subcover (isCompact_univ (X := M))
-      (fun α : M => (chartAt H α).source) hopen
-      (by rw [hcover])
-  refine ⟨s, Set.eq_univ_of_univ_subset ?_⟩
-  simpa using hs
-
 omit [CompactSpace M] in
 omit [SigmaCompactSpace M] in
 theorem exists_uniform_const_RHSFrameComponent_diff_jet2_on_finset

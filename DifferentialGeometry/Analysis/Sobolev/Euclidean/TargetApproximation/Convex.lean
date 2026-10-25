@@ -141,7 +141,7 @@ open scoped ContDiff Topology ENNReal NNReal InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-private theorem norm_plane_map_sq_le_columns
+theorem norm_plane_map_sq_le_columns
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] F) :
     ‖A‖ ^ 2 ≤ 2 * (‖A (EuclideanSpace.single 0 1)‖ ^ 2 +

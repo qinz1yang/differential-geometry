@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Comp
+import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingInner
 
 noncomputable section
 
@@ -51,10 +52,6 @@ namespace InnerProductSpace.Core
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-private theorem inner_comm_explicit (cd : InnerProductSpace.Core ℝ V) (x y : V) :
-    cd.inner x y = cd.inner y x := by
-  simpa using (cd.conj_inner_symm x y).symm
-
 private theorem inner_sub_left_explicit (cd : InnerProductSpace.Core ℝ V) (x y z : V) :
     cd.inner (x - y) z = cd.inner x z - cd.inner y z := by
   have hneg : cd.inner (-y) z = -cd.inner y z := by
@@ -64,8 +61,8 @@ private theorem inner_sub_left_explicit (cd : InnerProductSpace.Core ℝ V) (x y
 
 private theorem inner_sub_right_explicit (cd : InnerProductSpace.Core ℝ V) (x y z : V) :
     cd.inner x (y - z) = cd.inner x y - cd.inner x z := by
-  rw [inner_comm_explicit cd x (y - z), inner_sub_left_explicit cd y z x,
-    inner_comm_explicit cd y x, inner_comm_explicit cd z x]
+  rw [DifferentialGeometry.Analysis.inner_comm_core cd x (y - z), inner_sub_left_explicit cd y z x,
+    DifferentialGeometry.Analysis.inner_comm_core cd y x, DifferentialGeometry.Analysis.inner_comm_core cd z x]
 
 private theorem inner_smul_left_explicit (cd : InnerProductSpace.Core ℝ V) (x y : V) (r : ℝ) :
     cd.inner (r • x) y = r * cd.inner x y := by
@@ -73,7 +70,7 @@ private theorem inner_smul_left_explicit (cd : InnerProductSpace.Core ℝ V) (x 
 
 private theorem inner_smul_right_explicit (cd : InnerProductSpace.Core ℝ V) (x y : V) (r : ℝ) :
     cd.inner x (r • y) = r * cd.inner x y := by
-  rw [inner_comm_explicit cd x (r • y), cd.smul_left y x r, inner_comm_explicit cd y x]
+  rw [DifferentialGeometry.Analysis.inner_comm_core cd x (r • y), cd.smul_left y x r, DifferentialGeometry.Analysis.inner_comm_core cd y x]
   simp
 
 theorem inner_sub_smul_self_projection_le (cd : InnerProductSpace.Core ℝ V) (W T : V)
@@ -88,7 +85,7 @@ theorem inner_sub_smul_self_projection_le (cd : InnerProductSpace.Core ℝ V) (W
       cd.inner W W - 2 * c * cd.inner W T + c ^ 2 * cd.inner T T := by
     simp only [inner_sub_left_explicit, inner_sub_right_explicit, inner_smul_left_explicit,
       inner_smul_right_explicit]
-    rw [inner_comm_explicit cd T W]
+    rw [DifferentialGeometry.Analysis.inner_comm_core cd T W]
     ring
   have hdiff : cd.inner (W - a • T) (W - a • T) -
       cd.inner (W - (a / b) • T) (W - (a / b) • T) = a ^ 2 * (b - 1) ^ 2 / b := by

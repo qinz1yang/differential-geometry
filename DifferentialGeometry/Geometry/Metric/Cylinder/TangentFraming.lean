@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
 import DifferentialGeometry.Geometry.TensorField.Alternating.BundleCompSmooth
 import DifferentialGeometry.Geometry.DifferentialForm.Defs
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 
 set_option autoImplicit false
 noncomputable section
@@ -19,11 +20,6 @@ private theorem sphere_inner_self (y : Metric.sphere (0 : A) 1) :
   rw [real_inner_self_eq_norm_sq, (mem_sphere_zero_iff_norm.mp y.2)]
   norm_num
 
-private theorem sphere_inner_dIncl (y : Metric.sphere (0 : A) 1)
-    (v : TangentSpace (𝓡 n) y) : inner Real (y : A) (dIncl (n := n) y v) = 0 := by
-  rw [← dInclEquiv_coe (n := n) y]
-  exact Submodule.mem_orthogonal_singleton_iff_inner_right.mp (dInclEquiv (n := n) y v).property
-
 private def cylinderTangentFramingMap (x : Metric.sphere (0 : A) 1 × Real) :
     TangentSpace ((𝓡 n).prod 𝓘(Real, Real)) x →L[Real] A :=
   (dIncl (n := n) x.1).coprod ((ContinuousLinearMap.id Real Real).smulRight (x.1 : A))
@@ -36,7 +32,7 @@ private theorem cylinderTangentFramingMap_inner (x : Metric.sphere (0 : A) 1 × 
     (v : TangentSpace ((𝓡 n).prod 𝓘(Real, Real)) x) :
     inner Real (x.1 : A) (cylinderTangentFramingMap x v) = v.2 := by
   rw [cylinderTangentFramingMap_apply, inner_add_right, inner_smul_right]
-  erw [sphere_inner_dIncl, sphere_inner_self]
+  erw [dIncl_orth, sphere_inner_self]
   simp only [mul_one, zero_add]
 
 private theorem cylinderTangentFramingMap_bijective (x : Metric.sphere (0 : A) 1 × Real) :

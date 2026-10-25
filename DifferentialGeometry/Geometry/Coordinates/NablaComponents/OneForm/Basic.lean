@@ -176,7 +176,7 @@ theorem tensor0S_one_eval_finset_sum
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] in
-private theorem mdifferentiableAt_finset_sum
+theorem mdifferentiableAt_finset_sum
     {ι : Type*} (t : Finset ι) (f : ι -> M -> 𝕜) {x : M}
     (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(𝕜, 𝕜) (f i) x) :
     MDifferentiableAt I 𝓘(𝕜, 𝕜) (t.sum f) x := by
@@ -273,23 +273,6 @@ theorem oneForm_covariantDerivative_finset_sum
         _ = (insert i t).sum (fun j => (cov (σ j) x) v) := by
               rw [ih]
               simp [Finset.sum_insert, hit]
-
-omit [IsManifold I 1 M] [IsManifold I 2 M] in
-omit [CompleteSpace 𝕜] in
-theorem oneForm_coordinateFrame_coeff_at_base_eq_coord
-    (x₀ : M) (Z : TangentSpace I x₀) (j : CoordinateIdx (𝕜 := 𝕜) E) :
-    (coordinateFrameAt_isLocalFrame_one (I := I) x₀).coeff j x₀ Z =
-      (coordinateFrameAtToBasis (I := I) x₀).coord j Z := by
-  have hbasis :
-      (coordinateFrameAt_isLocalFrame_one (I := I) x₀).toBasisAt
-          (coordinateFrameAt_mem (I := I) x₀) =
-        coordinateFrameAtToBasis (I := I) x₀ := by
-    ext k
-    rw [IsLocalFrameOn.toBasisAt_coe]
-    rw [coordinateFrameAt_toBasis_apply]
-  unfold IsLocalFrameOn.coeff
-  rw [dite_eq_left (coordinateFrameAt_mem (I := I) x₀)]
-  rw [hbasis]
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] in

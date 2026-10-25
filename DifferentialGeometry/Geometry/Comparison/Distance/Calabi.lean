@@ -138,7 +138,7 @@ theorem CalabiTail.inner_normalized_tangent
       (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
     rw [tail.endpointVector_norm] at hsq
     exact hsq.symm
-  rw [gInner_smul_self (I := I) g tail.splitPoint, hu_sq]
+  rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g tail.splitPoint, hu_sq]
   field_simp [tail.terminalLength_pos.ne']
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -674,7 +674,7 @@ theorem calabi_support_of_tail_of_frame
           (gradientFun (I := I) g rho x)
           (gradientFun (I := I) g rho x) = 1 := by
     rw [hgrad_rho, hgrad_br,
-      gInner_smul_self (I := I) g x, hspeed, tail.endpointVector_norm,
+      SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hspeed, tail.endpointVector_norm,
       hu_sq]
     field_simp [tail.terminalLength_pos.ne']
   obtain ⟨U, hUopen, hxU, hbrU⟩ :=
@@ -1256,7 +1256,7 @@ theorem calabi_tail_of
         expMapIntrinsic (I := I) g hEnorm (tail s₀).proj (tail s₀).snd = x ∧
         B.inv ((tail s₀).proj, x) = tail s₀ := by
   obtain ⟨v, hvx, hvmin⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+    minExp_of_ne_top
       (I := I) g hEnorm O x hOx
   let velocity : Real → TangentBundle I M :=
     intrinsicVelocityLift (I := I) g hEnorm O v

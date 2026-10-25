@@ -2,6 +2,7 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -29,22 +30,6 @@ variable [I.Boundaryless]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma exists_chartPhaseVF_lipschitzOnWith_at
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {z : E × E} (hz : z ∈ (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :
-    ∃ L : ℝ≥0, ∃ t ∈ 𝓝 z, LipschitzOnWith L (chartPhaseVF (I := I) g α) t := by
-  have hC1 : ContDiffOn ℝ 1 (chartPhaseVF (I := I) g α)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    (chartPhaseVF_contDiffOn (I := I) g α).of_le
-      (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))
-  have hopen : IsOpen ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    isOpen_interior.prod isOpen_univ
-  have hC1_at : ContDiffAt ℝ 1 (chartPhaseVF (I := I) g α) z :=
-    hC1.contDiffAt (hopen.mem_nhds hz)
-  exact hC1_at.exists_lipschitzOnWith
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
 lemma chartPhaseVF_locallyLipschitzOn_of_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set (E × E)}
@@ -52,7 +37,7 @@ lemma chartPhaseVF_locallyLipschitzOn_of_compact
     LocallyLipschitzOn K (chartPhaseVF (I := I) g α) := by
   intro z hz
   obtain ⟨L, t, ht, hL⟩ :=
-    exists_chartPhaseVF_lipschitzOnWith_at (I := I) g α (hK_subset hz)
+    DifferentialGeometry.Geometry.Riemannian.Exponential.chartPhaseVF_lipschitzOnWith_locally (I := I) g α (hK_subset hz)
   refine ⟨L, t, ?_, hL⟩
   exact mem_nhdsWithin_of_mem_nhds ht
 

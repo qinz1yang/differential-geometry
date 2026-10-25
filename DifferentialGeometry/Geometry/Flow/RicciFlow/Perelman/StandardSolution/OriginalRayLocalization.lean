@@ -38,52 +38,6 @@ private theorem localization_metric_factor_le (n : ℕ) (epsilon : ℝ)
   apply (div_le_iff₀ (sub_pos.mpr hlt)).mpr
   nlinarith only [hquarter]
 
-private theorem first_exit_closed
-    {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsClosed K)
-    {gamma : ℝ → X} {b : ℝ} (hb : 0 < b)
-    (hgamma : ContinuousOn gamma (Icc (0 : ℝ) b))
-    (h0 : gamma 0 ∈ interior K) (hbK : gamma b ∉ K) :
-    ∃ t : ℝ, t ∈ Ioc (0 : ℝ) b ∧
-      (∀ s ∈ Icc (0 : ℝ) t, gamma s ∈ K) ∧ gamma t ∈ frontier K := by
-  let J := Icc (0 : ℝ) b
-  let : CompactSpace J := isCompact_iff_compactSpace.mp isCompact_Icc
-  let gammaJ : J → X := fun t ↦ gamma t
-  let A : Set J := gammaJ ⁻¹' (interior K)ᶜ
-  have hgammaJ : Continuous gammaJ := hgamma.domRestrict
-  have hA : IsClosed A := isOpen_interior.isClosed_compl.preimage hgammaJ
-  have hbA : (⟨b, by simp [J, hb.le]⟩ : J) ∈ A := by
-    change gamma b ∉ interior K
-    exact fun h ↦ hbK (interior_subset h)
-  obtain ⟨t, htA, htmin⟩ := hA.isCompact.exists_isMinOn
-    ⟨⟨b, by simp [J, hb.le]⟩, hbA⟩ continuous_subtype_val.continuousOn
-  have htNot : gamma (t : ℝ) ∉ interior K := htA
-  have htne : (t : ℝ) ≠ 0 := by
-    intro h
-    apply htNot
-    simpa only [h] using h0
-  have htpos : (0 : ℝ) < t := lt_of_le_of_ne t.property.1 (Ne.symm htne)
-  have hbefore : ∀ s ∈ Ico (0 : ℝ) t, gamma s ∈ interior K := by
-    intro s hs
-    by_contra hsNot
-    let sJ : J := ⟨s, hs.1, hs.2.le.trans t.property.2⟩
-    have hsA : sJ ∈ A := hsNot
-    exact (not_le_of_gt hs.2) (htmin hsA)
-  have htClosure : (t : ℝ) ∈ closure (Ico (0 : ℝ) t) := by
-    rw [closure_Ico (Ne.symm htne)]
-    exact ⟨htpos.le, le_rfl⟩
-  have hcont : ContinuousWithinAt gamma (Ico (0 : ℝ) t) t :=
-    (hgamma t t.property).mono fun s hs ↦ ⟨hs.1, hs.2.le.trans t.property.2⟩
-  have htK : gamma t ∈ K := by
-    have h := hcont.mem_closure htClosure fun s hs ↦ interior_subset (hbefore s hs)
-    simpa only [hK.closure_eq] using h
-  refine ⟨t, ⟨htpos, t.property.2⟩, ?_, ?_⟩
-  · intro s hs
-    by_cases hst : s = t
-    · simpa only [hst] using htK
-    · exact interior_subset (hbefore s ⟨hs.1, lt_of_le_of_ne hs.2 hst⟩)
-  · rw [frontier, hK.closure_eq]
-    exact ⟨htK, htNot⟩
-
 section Prefix
 
 variable {E H M : Type*}
@@ -300,7 +254,7 @@ theorem lRegCurve_mem_terminal_third_ball_of_fixed_rm
       apply hsNot
       simpa only [← h] using interior_subset (hOK hzero)
     have hc1 := lRegularizedCurve_c1On S hS (time : ℝ) B.center Z (hdomain s hs)
-    obtain ⟨a, ha, hprefix, hfront⟩ := first_exit_closed hK hspos hc1.continuousOn
+    obtain ⟨a, ha, hprefix, hfront⟩ := exists_first_exit_frontier hK hspos hc1.continuousOn
       (hOK hzero) hsNot
     have hascale : a ≤ b := ha.2.trans hs.2
     have haDom := hdomain a ⟨ha.1.le, hascale⟩

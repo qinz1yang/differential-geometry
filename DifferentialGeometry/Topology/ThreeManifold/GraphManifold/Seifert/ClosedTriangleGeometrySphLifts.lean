@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 
 set_option autoImplicit false
 
@@ -56,35 +57,10 @@ theorem rotTwo_conj_sph {σ : CompactShape} (hσ : σ.curv = .spherical) (z : �
     map_mul, map_neg, hc]
   linear_combination (conj (discV σ.vertexTwo z)) * e
 
-theorem rotOne_refl_one_sph {σ : CompactShape} (hσ : σ.curv = .spherical) (z : ℂ) :
-    σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z) := by
-  rw [rotOne_eq_of_sph hσ, rotOne_eq_of_sph hσ]
-  change -exp (-((σ.θ₃ : ℂ) * I)) * discV σ.vertexOne (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = _
-  set E := exp ((σ.θ₃ : ℂ) * I) with hE
-  have hE0 : E ≠ 0 := exp_ne_zero _
-  have hcE : conj E = E⁻¹ := by
-    rw [hE, ← exp_conj, map_mul, conj_ofReal, conj_I, ← exp_neg]
-    ring_nf
-  have h2 : exp (2 * (σ.θ₃ : ℂ) * I) = E * E := by rw [hE, ← exp_add]; ring_nf
-  have hm : exp (-((σ.θ₃ : ℂ) * I)) = E⁻¹ := by rw [hE, exp_neg]
-  have hv : σ.vertexOne = (σ.sideTan σ.θ₁ σ.θ₃ σ.θ₂ : ℂ) * E := rfl
-  rw [h2, hm, hv]
-  unfold discV
-  simp only [map_neg, map_mul, map_div₀, map_sub, map_add, map_one, conj_ofReal, hcE, map_inv₀,
-    inv_inv]
-  set t := (σ.sideTan σ.θ₁ σ.θ₃ σ.θ₂ : ℂ)
-  have d1 : 1 + t * E⁻¹ * (E * E * conj z) = 1 + t * E * conj z := by
-    field_simp
-  have n1 : E * E * conj z - t * E = E * (E * conj z - t) := by ring
-  have n2 : E * (conj z - t * E⁻¹) = E * conj z - t := by
-    field_simp
-  rw [d1, n1, mul_div_assoc', ← mul_assoc, neg_mul, inv_mul_cancel₀ hE0, neg_mul, one_mul,
-    mul_div_assoc', neg_mul, n2]
-
 theorem apexOneS_refl_one {σ : CompactShape} (hσ : σ.curv = .spherical) (z : ℂ) :
     apexOneS σ (σ.refl 1 z) = conj (apexOneS σ z) := by
   unfold apexOneS
-  rw [rotOne_refl_one_sph hσ]
+  rw [CompactShape.rotOne_refl_one_sph hσ]
   simp only [map_add, map_div₀, map_pow, map_ofNat]
 
 theorem apexTwoS_conj {σ : CompactShape} (hσ : σ.curv = .spherical) (z : ℂ) :
@@ -488,7 +464,7 @@ theorem conjPair_tubeOne_reflect {x : ModelCoordinates}
   · change conj (K.σ.rotOne w * (eC (K.a₁ * -K.sOne (K.rotThreeInv x)) : ℂ)) =
       K.σ.rotOne (planeOf (K.rotThreeInv x)) * (eC (K.a₁ * K.sOne (K.rotThreeInv x)) : ℂ)
     rw [map_mul, ← Circle.coe_inv_eq_conj, ← eC_neg, rotThreeInv, planeOf_ofPlane, ← hw,
-      rotOne_refl_one_sph K.hσ]
+      CompactShape.rotOne_refl_one_sph K.hσ]
     congr 3
     ring
   · change (eC (K.σ.p₁ * -K.sOne (K.rotThreeInv x)))⁻¹ = eC (K.σ.p₁ * K.sOne (K.rotThreeInv x))

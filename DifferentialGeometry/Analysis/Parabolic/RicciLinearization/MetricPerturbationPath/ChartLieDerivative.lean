@@ -125,16 +125,6 @@ private lemma hasDerivAt_fderiv_comm_at' (Φ : ℝ × E → ℝ) (s₀ : ℝ) (y
   rw [rhs_eq]
   exact h_sv'.congr_of_eventuallyEq lhs_eq
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma hasDerivAt_partialDeriv_comm_at'
-    (Φ : ℝ × E → ℝ) (p : Fin (Module.finrank ℝ E)) (s₀ : ℝ) (y₀ : E)
-    (hΦ : ContDiffAt ℝ ∞ Φ (s₀, y₀)) :
-    HasDerivAt
-      (fun s => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (fun y => Φ (s, y)) y₀)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (fun y => deriv (fun s => Φ (s, y)) s₀) y₀) s₀ := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  exact hasDerivAt_fderiv_comm_at' Φ s₀ y₀ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) hΦ
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem hasDerivAt_metricPerturbationPath_chartDeTurckVFComp (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -229,7 +219,7 @@ theorem hasDerivAt_metricPerturbationPath_partial_chartDeTurckVFComp (g₀ : Smo
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' x
   have hjoint := chartDeTurckVFComp_joint_contDiffAt (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ')
     x hG g_bg k hs₀ hy
-  have hcomm := hasDerivAt_partialDeriv_comm_at'
+  have hcomm := hasDerivAt_partialDeriv_comm_at
     (fun r : ℝ × E =>
       chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) g_bg x k r.2)
     m s₀ y hjoint

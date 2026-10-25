@@ -25,12 +25,6 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
 namespace ObservedHistory
 
-theorem eventually_le_natSucc (Tf : ℝ) : ∀ᶠ n : ℕ in atTop, Tf ≤ (n : ℝ) + 1 := by
-  filter_upwards [Filter.eventually_ge_atTop (Nat.ceil Tf)] with n hn
-  have h1 : Tf ≤ (Nat.ceil Tf : ℝ) := Nat.le_ceil Tf
-  have h2 : (Nat.ceil Tf : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
-  linarith only [h1, h2]
-
 theorem volume_lower_bound_of_seed_window_footprint {H : ObservedHistory.{u}} {nr : ℝ → ℝ} {A κ Tf : ℝ}
     (hsup : KappaSeedWindowFwd nr (A + 3) κ Tf H) (Tn : Icc (0 : ℝ) H.horizon)
     (pT : (H.stageAt Tn).Carrier) (hT : Tf ≤ (Tn : ℝ)) (h2 : 2 * (1 : ℝ) ^ 2 < (Tn : ℝ))
@@ -392,13 +386,13 @@ theorem hJ15_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro A' hA'
     obtain ⟨κ', hκ', Tf', hsup'⟩ := hfresh A' hA'
     refine ⟨κ', hκ', fun n => Tf' / c n, ?_, ?_⟩
-    · filter_upwards [eventually_le_natSucc Tf'] with n hn
+    · filter_upwards [RetainedCoreHistory.eventually_nat_add_one_ge Tf'] with n hn
       have hTf' : Tf' ≤ (Tno n : ℝ) := hn.trans (hk n)
       change Tf' / c n ≤ ((Tno n : ℝ) / c n)
       exact div_le_div_of_nonneg_right hTf' (hc n).le
     · intro n
       exact DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup' ind c hc n
-  have hprep := (eventually_le_natSucc Tf).mono fun n hn =>
+  have hprep := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
     _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
       (hn.trans (hk n)) (h2r n) (hvolo n)
       ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
@@ -537,13 +531,13 @@ theorem hJ15_8_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro A' hA'
     obtain ⟨κ', hκ', Tf', hsup'⟩ := hfresh A' hA'
     refine ⟨κ', hκ', fun n => Tf' / c n, ?_, ?_⟩
-    · filter_upwards [eventually_le_natSucc Tf'] with n hn
+    · filter_upwards [RetainedCoreHistory.eventually_nat_add_one_ge Tf'] with n hn
       have hTf' : Tf' ≤ (Tno n : ℝ) := hn.trans (hk n)
       change Tf' / c n ≤ ((Tno n : ℝ) / c n)
       exact div_le_div_of_nonneg_right hTf' (hc n).le
     · intro n
       exact DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup' ind c hc n
-  have hprep := (eventually_le_natSucc Tf).mono fun n hn =>
+  have hprep := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
     _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
       (hn.trans (hk n)) (h2r n) (hvolo n)
       ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
@@ -687,7 +681,7 @@ theorem exists_volume_lower_bound_terminal_of_fresh_window {P : OrientedThreeSta
   have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
   have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hprep := (eventually_le_natSucc Tf).mono fun n hn =>
+  have hprep := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
     _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
       (hn.trans (hk n)) (h2r n) (hvolo n)
       ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
@@ -843,7 +837,7 @@ theorem exists_volume_lower_bound_terminal_of_fresh_window_of_eight_mul_le_scala
   have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
   have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hprep := (eventually_le_natSucc Tf).mono fun n hn =>
+  have hprep := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
     _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
       (hn.trans (hk n)) (h2r n) (hvolo n)
       ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)

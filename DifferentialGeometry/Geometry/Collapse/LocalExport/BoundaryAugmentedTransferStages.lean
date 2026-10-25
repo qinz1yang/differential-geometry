@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferCloud
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecV3
+import DifferentialGeometry.Geometry.Fibration.EdgeGraph
 
 set_option autoImplicit false
 
@@ -30,19 +31,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-
-theorem egpGraphConst_pos : 0 < egpGraphConst := by
-  have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < VolumeComparison.modelVolume K 3 r := fun K r hK hr =>
-    VolumeComparison.modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (not_lt.mpr hK.le)⟩
-  have h1 : 0 < egp02ListBound := by
-    unfold egp02ListBound egp02EdgeCount egp02SlimCount
-    exact add_pos (div_pos (hV _ _ (by norm_num) (by norm_num)) (hV _ _ (by norm_num) (by norm_num)))
-      (div_pos (hV _ _ (by norm_num) (by norm_num)) (hV _ _ (by norm_num) (by norm_num)))
-  have h2 := one_le_egpProfileConst
-  unfold egpGraphConst
-  have h3 : 0 < egp02ListBound + 2 := by linarith
-  have h4 : 0 < egpProfileConst + 1 := by linarith
-  positivity
 
 theorem sgpGraphBound_pos : 0 < sgpGraphBound := by
   have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < VolumeComparison.modelVolume K 3 r := fun K r hK hr =>
@@ -369,7 +357,7 @@ theorem exists_boundaryEdgeSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
       (letI := inducedMetricSpace S.completion.metric
        dist (pre x) (ref x) < stageDomain_BIF Δ 1 * S.rho (ref x)) :=
     fun x => ⟨(hSEL2 x).2.2.2, (hSEL2 x).2.2.1⟩
-  have hnum := transfer_numbers hΓ egpGraphConst_pos hsgΓ hsgC heg hegΓ h16
+  have hnum := transfer_numbers hΓ DifferentialGeometry.Geometry.Collapse.edgeGraphBound_pos hsgΓ hsgC heg hegΓ h16
   have hM' : ∀ a ∈ S.stageCentres 1, ContDiff ℝ 2 (Kint a ∘ Ψ a) := fun a ha => (hM a ha).1
   have hin := S.edge_normal_inputs
   have hΔ0 : (0 : ℝ) ≤ Δ := zero_le_one.trans hΔ1
@@ -386,7 +374,7 @@ theorem exists_boundaryEdgeSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
       (by rw [Module.finrank_self]; rfl) Pc hM' (fun a ha => (hOWN a ha).2.1) hQ
   · exact portTable_cloudy (S := S) (E := ℝ) (Cj := egpGraphConst) (eg' := eg / 2) (Γ := Γ) (sg := sg)
       (actualSlots S) 1 S.edgeEta S.edgeRow Ψ Kint rpre pre ref href hSEL1 hpre
-      hΛ hΔ1 hβ1 hΛΔ hreq hsep hθ egpGraphConst_pos hΓ hΓ1 hsg hsgΓ hsgC hnum.2.2.2.2.2 hnum.2.2.2.1
+      hΛ hΔ1 hβ1 hΛΔ hreq hsep hθ DifferentialGeometry.Geometry.Collapse.edgeGraphBound_pos hΓ hΓ1 hsg hsgΓ hsgC hnum.2.2.2.2.2 hnum.2.2.2.1
       (fun a y => (letI := inducedMetricSpace S.completion.metric; dist y a < 100 * Δ * S.rho a) ∧
           |S.edgeEta a y| ≤ 8 * Δ ∧ S.edgeHeightRaw y ≤ 8 * Δ) Pc
       (fun a ha => ⟨(hM a ha).1, fun u => ((hM a ha).2 u).2⟩) hOWN
@@ -526,7 +514,7 @@ theorem exists_boundarySlimSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
       (letI := inducedMetricSpace S.completion.metric
        dist (pre x) (ref x) < stageDomain_BIF Δ 2 * S.rho (ref x)) :=
     fun x => ⟨(hSEL2 x).2.2.2, (hSEL2 x).2.2.1⟩
-  have hnum := transfer_numbers hΓ sgpGraphBound_pos hsgΓ hsgC heg hegΓ h16
+  have hnum := transfer_numbers hΓ DifferentialGeometry.Geometry.Collapse.sgpGraphBound_pos hsgΓ hsgC heg hegΓ h16
   have hM' : ∀ a ∈ S.stageCentres 2, ContDiff ℝ 2 (Kint a ∘ Ψ a) := fun a ha => (hM a ha).1
   have hin := S.slim_normal_inputs
   have hΔ0 : (0 : ℝ) ≤ Δ := zero_le_one.trans hΔ1
@@ -552,7 +540,7 @@ theorem exists_boundarySlimSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
   · exact portTable_dimension (actualSlots S) 2 S.slimEta S.slimRow Ψ Kint rpre pre ref href hSEL1 hpre
       (by rw [Module.finrank_self]; rfl) Pc hM' (fun a ha => (hOWN a ha).2.1) hQ
   · exact portTable_cloudy (actualSlots S) 2 S.slimEta S.slimRow Ψ Kint rpre pre ref href hSEL1 hpre
-      hΛ hΔ1 hβ1 hΛΔ hreq hsep hθ sgpGraphBound_pos hΓ hΓ1 hsg hsgΓ hsgC hnum.2.2.2.2.2 hnum.2.2.2.1
+      hΛ hΔ1 hβ1 hΛΔ hreq hsep hθ DifferentialGeometry.Geometry.Collapse.sgpGraphBound_pos hΓ hΓ1 hsg hsgΓ hsgC hnum.2.2.2.2.2 hnum.2.2.2.1
       (fun a y => (letI := inducedMetricSpace S.completion.metric; dist y a < 1000000 * Δ * S.rho a) ∧
           |S.slimEta a y| ≤ 8 * (100000 * Δ)) Pc
       (fun a ha => ⟨(hM a ha).1, fun u => ((hM a ha).2 u).2⟩) hOWN

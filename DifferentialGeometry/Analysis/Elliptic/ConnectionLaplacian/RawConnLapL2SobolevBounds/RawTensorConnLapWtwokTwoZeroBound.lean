@@ -43,7 +43,7 @@ private lemma tensorChartComp_eq_zero_of_notMem_finset
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tensorChartComp (I := I) (M := M) g r s S α Idx Jdx = (fun _ => (0 : ℝ)) := by
-  exact DifferentialGeometry.Analysis.Sobolev.Tensor.tensorChartComp_eq_zero_of_notMem_finset
+  exact DifferentialGeometry.Analysis.Sobolev.Tensor.tensorChartComp_eq_zero_of_notMem_chartAtlasPOU_finset
     (I := I) (M := M) g r s S hα Idx Jdx
 
 private lemma wtwokTwoNorm_zero_rawTensorConnLap_eq_finset_sum

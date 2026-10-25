@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem jetNN
+theorem jetNN
     (g : SmoothRiemannianMetric I M) {r s m : ℕ}
     (S : SmoothCcTensor g r s) :
     0 ≤ covariantJetNormSq (I := I) (M := M) g m S :=
@@ -146,30 +146,6 @@ theorem first_order_action_sobolev_extensions_commute
   obtain ⟨Q, hQ, hHi, hLo⟩ := firstOrderAction_jet_bound (I := I) (M := M) hDim g A
   exact (hpair A Q hQ hHi hLo).2.2.2.2
 
-theorem firstOrderActionThirdToSecondOrder_apply
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
-    (W : SmoothCcTensor g 0 2) :
-    A.firstOrderActionThirdToSecondOrder (I := I) (M := M)
-        (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
-      ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-        (A.firstOrderAction (I := I) (M := M) W) := by
-  obtain ⟨_, _, hpair⟩ := exists_firstOrderAction_spectralSobolev_extensions (I := I) (M := M) g
-  obtain ⟨Q, hQ, hHi, hLo⟩ := firstOrderAction_jet_bound (I := I) (M := M) hDim g A
-  exact (hpair A Q hQ hHi hLo).2.2.1 W
-
-theorem firstOrderActionSecondToFirstOrder_apply
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
-    (W : SmoothCcTensor g 0 2) :
-    A.firstOrderActionSecondToFirstOrder (I := I) (M := M)
-        (ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W) =
-      ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
-        (A.firstOrderAction (I := I) (M := M) W) := by
-  obtain ⟨_, _, hpair⟩ := exists_firstOrderAction_spectralSobolev_extensions (I := I) (M := M) g
-  obtain ⟨Q, hQ, hHi, hLo⟩ := firstOrderAction_jet_bound (I := I) (M := M) hDim g A
-  exact (hpair A Q hQ hHi hLo).2.2.2.1 W
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem firstOrderAction_add_core
     (g : SmoothRiemannianMetric I M) (A B F : LowerScaleActionCoefficients g)
@@ -197,9 +173,9 @@ theorem firstOrderActionThirdToSecondOrder_add
         B.firstOrderActionThirdToSecondOrder (I := I) (M := M)).continuous) ?_
   intro W
   rw [ccToHsLin_apply, add_apply,
-    firstOrderActionThirdToSecondOrder_apply (I := I) (M := M) hDim g F W,
-    firstOrderActionThirdToSecondOrder_apply (I := I) (M := M) hDim g A W,
-    firstOrderActionThirdToSecondOrder_apply (I := I) (M := M) hDim g B W,
+    firstOrderActionThirdToSecondOrder_apply_ccTensorToHs (I := I) (M := M) hDim g F W,
+    firstOrderActionThirdToSecondOrder_apply_ccTensorToHs (I := I) (M := M) hDim g A W,
+    firstOrderActionThirdToSecondOrder_apply_ccTensorToHs (I := I) (M := M) hDim g B W,
     firstOrderAction_add_core (I := I) (M := M) g A B F h0 h1 W,
     ccTensorToHs_add]
 
@@ -220,9 +196,9 @@ theorem firstOrderActionSecondToFirstOrder_add
         B.firstOrderActionSecondToFirstOrder (I := I) (M := M)).continuous) ?_
   intro W
   rw [ccToHsLin_apply, add_apply,
-    firstOrderActionSecondToFirstOrder_apply (I := I) (M := M) hDim g F W,
-    firstOrderActionSecondToFirstOrder_apply (I := I) (M := M) hDim g A W,
-    firstOrderActionSecondToFirstOrder_apply (I := I) (M := M) hDim g B W,
+    firstOrderActionSecondToFirstOrder_apply_ccTensorToHs (I := I) (M := M) hDim g F W,
+    firstOrderActionSecondToFirstOrder_apply_ccTensorToHs (I := I) (M := M) hDim g A W,
+    firstOrderActionSecondToFirstOrder_apply_ccTensorToHs (I := I) (M := M) hDim g B W,
     firstOrderAction_add_core (I := I) (M := M) g A B F h0 h1 W,
     ccTensorToHs_add]
 

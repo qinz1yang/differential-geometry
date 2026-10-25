@@ -267,20 +267,6 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
     (I := I) (M := M) g φ v
   exact h_LHS_coeFn.trans (h_global.trans h_RHS_coeFn.symm)
 
-theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_chart_global
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_chart_global :
-      hessPairingMOnLapDom (I := I) (M := M) g φ
-        (u_h := smoothToH1Compl (I := I) (M := M) g v)
-        =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
-        hessPairingChart (I := I) g φ
-          (smoothScalarToContMDiffMap (I := I) (g := g) v)) :
-    hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
-      hessPairingSmoothLp (I := I) (M := M) g φ v :=
-  hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
-    (I := I) (M := M) g φ v h_chart_global
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hessPairingMOnLapDom_eq_hessPairingChart_of_per_chart
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)

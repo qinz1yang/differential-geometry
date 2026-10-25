@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tow
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -47,19 +48,6 @@ theorem ricciSection_restrictOpen
   simpa only [metricRicci, metricCov, mfderiv_subtype_val_apply] using
     metricRicci_restrictOpen_eval (I := I) g U x slots
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [I.Boundaryless] [IsManifold I 2 M] in
-omit [SigmaCompactSpace M] in
-private theorem covDerivOfField_apply_eq_iterCov'
-    (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (m : ℕ) (x : M) (slots : Fin (m + 2) → TangentSpace I x) :
-    covDerivOfField (I := I) gRef A0 m x slots
-      = iterCov (I := I) gRef 2 A0 m x (slots ∘ ⇑(acEquiv m)) := by
-  rw [covDerivOfField_eq_iterCov]
-  rfl
-
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricCovTower_restrictOpen
@@ -98,8 +86,8 @@ theorem ricCovTower_restrictOpen
     funext i
     rfl
   rw [hslots] at hrestrict
-  rw [covDerivOfField_apply_eq_iterCov' (I := I),
-    covDerivOfField_apply_eq_iterCov' (I := I)] at hrestrict
+  rw [covDerivOfField_apply_eq_iterCov (I := I),
+    covDerivOfField_apply_eq_iterCov (I := I)] at hrestrict
   change
     (iterCov (I := I) (g.restrictOpen (I := I) U) 2
       (CovariantDerivative.ricciSection (I := I)

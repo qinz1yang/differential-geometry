@@ -112,6 +112,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneCone
 
 set_option autoImplicit false
 
@@ -193,8 +194,6 @@ theorem continuousOn_coneDisc {v : ℂ} (hv : 0 < v.im) :
   intro z hz
   exact ((continuous_id.sub continuous_const).continuousAt.div
     (continuous_id.sub continuous_const).continuousAt (sub_conj_ne_zero hv hz)).continuousWithinAt
-
-theorem isOpen_upper : IsOpen {z : ℂ | 0 < z.im} := isOpen_lt continuous_const continuous_im
 
 theorem isOpen_coneDisc_preimage {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : IsOpen S) :
     IsOpen {z : ℂ | 0 < z.im ∧ coneDisc v z ∈ S} := by

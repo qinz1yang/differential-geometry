@@ -112,7 +112,7 @@ theorem exists_boundary_interval_fiber_transport_by_flow
   let K := Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ
   obtain ⟨A, hA, D, hD, hD₀, hDadd, hDsymm, Θ, hΘ, hΘ₀, hforward, hreturn, _⟩ :=
     exists_boundary_interval_trivialization_by_flow hab hu hreg hboundary ha hb
-  obtain ⟨metric⟩ := DifferentialGeometry.Geometry.nonempty_smoothRiemannianMetric (I := I) (M := M)
+  obtain ⟨metric⟩ := DifferentialGeometry.Geometry.nonempty_contMDiffRiemannianMetric_of_sigmaCompact (I := I) (M := M)
   obtain ⟨C₀, hm, hi, hj, hf, hr⟩ := exists_smooth_intervalCompletion metric hab hu hreg hboundary ha hb
   let := C₀
   let := hm

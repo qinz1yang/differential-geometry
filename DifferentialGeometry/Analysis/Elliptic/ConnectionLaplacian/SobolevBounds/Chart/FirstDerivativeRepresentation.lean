@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.CovariantDerivative
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.PartitionOfUnityDerivative
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivative.SobolevNorm
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Representation
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -36,30 +37,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} {_ : MeasurableSpace α} (f : α → ℝ) (μ : Measure α)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-  classical
-  have h_rpow : eLpNorm f 2 μ = (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ≥0∞).toReal ∂μ) ^
-      (1 / (2 : ℝ≥0∞).toReal) :=
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) (f := f)
-      (by norm_num) (by norm_num) hf
-  have h_two_toReal : ((2 : ℝ≥0∞)).toReal = (2 : ℝ) := by norm_num
-  rw [h_rpow, h_two_toReal]
-  set I : ℝ≥0∞ := ∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ with hI_def
-  have hI_eq : I = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-    refine lintegral_congr ?_
-    intro x
-    rw [show ‖f x‖ₑ ^ (2 : ℝ) = ‖f x‖ₑ ^ ((2 : ℕ) : ℝ) from by norm_num,
-      ENNReal.rpow_natCast]
-  have h_step1 : (I ^ ((1 : ℝ) / 2)) ^ 2 = (I ^ ((1 : ℝ) / 2)) ^ ((2 : ℕ) : ℝ) := by
-    rw [ENNReal.rpow_natCast]
-  rw [h_step1]
-  rw [← ENNReal.rpow_mul]
-  have h_eq : ((1 : ℝ) / 2) * ((2 : ℕ) : ℝ) = 1 := by norm_num
-  rw [h_eq, ENNReal.rpow_one, hI_eq]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma tensorChartComp_tsupport_subset_chartTargetEuclid
@@ -125,7 +102,7 @@ lemma tensorChartComp_tsupport_subset_chartTargetEuclid
         (I := I) (M := M) α f hy_target
   refine (closure_minimal h_support_K hK_closed).trans hK_subset_target
 
-private lemma sq_eLpNorm_two_eq_lintegral_ofReal_sq
+lemma sq_eLpNorm_two_eq_lintegral_ofReal_sq
     {α : Type*} {_ : MeasurableSpace α} (f : α → ℝ) (μ : Measure α)
     (hf : AEStronglyMeasurable f μ) :
     (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ENNReal.ofReal ((f x) ^ 2) ∂μ := by
@@ -194,20 +171,6 @@ lemma repr_symm_differentiableAt
   rwa [he_eq] at hdiff
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma raw_symm_differentiableAt
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {e : E} (he : e ∈ (extChartAt I α).target) :
-    DifferentiableAt ℝ
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-        (extChartAt I α).symm) e :=
-  tensorChartComponentRaw_symm_differentiableAt
-    (I := I) (M := M) g r s T α Idx Jdx he
-
-omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma fderiv_pou_raw_symm_eq_chain
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -259,7 +222,7 @@ private lemma fderiv_pou_raw_symm_leibniz
   have hR_diff : DifferentiableAt ℝ
       (fun e' : E => tensorChartComponentRaw (I := I) (M := M) g r s T α
         Idx Jdx ((extChartAt I α).symm e')) e :=
-    raw_symm_differentiableAt (I := I) (M := M) g r s T α Idx Jdx he
+    tensorChartComponentRaw_symm_differentiableAt (I := I) (M := M) g r s T α Idx Jdx he
   exact fderiv_fun_mul hP_diff hR_diff
 
 private lemma sq_le_card_mul_sq_mul_sum_sq_of_le_sum_mul

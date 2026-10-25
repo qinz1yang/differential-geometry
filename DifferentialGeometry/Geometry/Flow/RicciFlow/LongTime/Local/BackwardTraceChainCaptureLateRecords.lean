@@ -19,12 +19,8 @@ universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-open private ObservedHistory.activeStage_eq_of_time_mem
-  ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
-  ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp
-  ObservedHistory.initialMetric_inner_le_exp_of_normSq_le
-  BackwardPointTrace.apply_point_eq_of_stage_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open private ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp ObservedHistory.initialMetric_inner_le_exp_of_normSq_le BackwardPointTrace.apply_point_eq_of_stage_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
 
 open private ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal

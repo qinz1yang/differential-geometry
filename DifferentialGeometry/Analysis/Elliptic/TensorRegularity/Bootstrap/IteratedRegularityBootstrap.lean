@@ -225,83 +225,6 @@ private theorem wkpNorm_assembly_le
               norm_num
       exact h_main
 
-omit [NeZero d] in
-private theorem tsupport_finsetSum_subset_of_forall
-    {ι : Type*} (S : Finset ι) (F : ι → EE → ℝ) {B : Set EE}
-    (hB_closed : IsClosed B) (hF : ∀ a ∈ S, tsupport (F a) ⊆ B) :
-    tsupport (fun x => ∑ a ∈ S, F a x) ⊆ B := by
-  classical
-  refine closure_minimal ?_ hB_closed
-  intro x hx
-  rw [Function.mem_support] at hx
-  by_contra hxB
-  exact hx (Finset.sum_eq_zero (fun a ha => by
-    have hax : x ∉ tsupport (F a) := fun h => hxB (hF a ha h)
-    exact image_eq_zero_of_notMem_tsupport hax))
-
-private theorem tsupport_perturbedSource_subset
-    (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
-    {u f : EE → ℝ} {S : Set EE} (hS_closed : IsClosed S)
-    (hu_S : tsupport u ⊆ S) (hf_S : tsupport f ⊆ S) (l : Fin d) :
-    tsupport (perturbedSource (d := d) B u f l) ⊆ S := by
-  classical
-  set termA : EE → ℝ :=
-    fun x => (fderiv ℝ f x) (EuclideanSpace.single l 1) with hA_def
-  set termB : EE → ℝ :=
-    fun x => (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x with hB_def
-  set termC : EE → ℝ :=
-    fun x => ∑ i : Fin d, ∑ j : Fin d, (fderiv ℝ (fun y : EE =>
-      (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1) *
-        (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-      (EuclideanSpace.single j 1) with hC_def
-  have h_dlf : tsupport termA ⊆ S := by
-    rw [hA_def]
-    exact (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single l 1)).trans hf_S
-  have h_dlc_u : tsupport termB ⊆ S := by
-    rw [hB_def]
-    exact (tsupport_mul_subset_right
-      (f := fun x : EE => (fderiv ℝ B.c x) (EuclideanSpace.single l 1))
-      (g := u)).trans hu_S
-  have h_div_summand : ∀ i j : Fin d, tsupport
-      (fun x : EE => (fderiv ℝ (fun y : EE =>
-        (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1) *
-          (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-        (EuclideanSpace.single j 1)) ⊆ S := by
-    intro i j
-    refine (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single j 1)).trans ?_
-    refine (tsupport_mul_subset_right
-      (f := fun y : EE =>
-        (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1))
-      (g := fun y : EE => (fderiv ℝ u y) (EuclideanSpace.single i 1))).trans ?_
-    exact (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i 1)).trans hu_S
-  have h_row : ∀ i : Fin d, tsupport
-      (fun x : EE => ∑ j : Fin d, (fderiv ℝ (fun y : EE =>
-        (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1) *
-          (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-        (EuclideanSpace.single j 1)) ⊆ S :=
-    fun i => tsupport_finsetSum_subset_of_forall Finset.univ _ hS_closed
-      (fun j _ => h_div_summand i j)
-  have h_div : tsupport termC ⊆ S := by
-    rw [hC_def]
-    exact tsupport_finsetSum_subset_of_forall Finset.univ _ hS_closed
-      (fun i _ => h_row i)
-  have h_pert_eq : perturbedSource (d := d) B u f l =
-      (fun x => (termA x - termB x) + termC x) := by
-    funext x; rw [hA_def, hB_def, hC_def]; unfold perturbedSource; rfl
-  rw [h_pert_eq]
-  refine closure_minimal ?_ hS_closed
-  intro x hx
-  rw [Function.mem_support] at hx
-  by_contra hxS
-  apply hx
-  have hx1 : termA x = 0 :=
-    image_eq_zero_of_notMem_tsupport (fun h => hxS (h_dlf h))
-  have hx2 : termB x = 0 :=
-    image_eq_zero_of_notMem_tsupport (fun h => hxS (h_dlc_u h))
-  have hx3 : termC x = 0 :=
-    image_eq_zero_of_notMem_tsupport (fun h => hxS (h_div h))
-  rw [hx1, hx2, hx3]; ring
-
 theorem tsupport_iteratedPerturbedSource_subset
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE)) (m : ℕ) :
     ∀ {u f : EE → ℝ} {S : Set EE}, IsClosed S →
@@ -321,7 +244,7 @@ theorem tsupport_iteratedPerturbedSource_subset
         (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single (idx 0) 1)).trans
           hu_S
       have h_ps_S : tsupport (perturbedSource (d := d) B u f (idx 0)) ⊆ S :=
-        tsupport_perturbedSource_subset (d := d) B hS_closed hu_S hf_S (idx 0)
+        Elliptic.Regularity.Iterated.tsupport_perturbedSource_subset (d := d) B hS_closed hu_S hf_S (idx 0)
       exact ih hS_closed h_du_S h_ps_S (fun i : Fin m => idx i.succ)
 
 theorem contDiff_iteratedPerturbedSource
@@ -346,22 +269,6 @@ theorem contDiff_iteratedPerturbedSource
           (EuclideanSpace.single (idx 0) (1 : ℝ))).contDiff.comp h_fderiv
       exact ih h_du (contDiff_perturbedSource (d := d) B hu hf (idx 0))
         (fun i : Fin m => idx i.succ)
-
-private theorem wkpNorm_iteratedPerturbedSource_zero_le
-    (B : SmoothEllipticBilinearForm d (Set.univ : Set EE)) (m : ℕ)
-    {Ω : Set EE} (hΩ_open : IsOpen Ω)
-    (hΩ_compact_closure : IsCompact (closure Ω)) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {u f : EE → ℝ},
-      ContDiff ℝ (⊤ : ℕ∞) u → HasCompactSupport u →
-      ContDiff ℝ (⊤ : ℕ∞) f → HasCompactSupport f →
-      ∀ idx : Fin m → Fin d,
-        iteratedWeakSobolevNorm (d := d) 0 2
-            (iteratedPerturbedSource (d := d) B m u f idx) Ω ≤
-          ENNReal.ofReal C *
-            (iteratedWeakSobolevNorm (d := d) m 2 f Ω + iteratedWeakSobolevNorm (d := d) (m + 1) 2 u
-              Ω) :=
-  DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.wkpNorm_iteratedPerturbedSource_le
-    (d := d) B m hΩ_open hΩ_compact_closure
 
 omit [NeZero d] in
 theorem tsupport_iterClassicalPartial_subset (m : ℕ) :
@@ -686,7 +593,7 @@ private theorem tensorComponent_aPriori_succ
   obtain ⟨Cw, hCw_nn, hCw⟩ :=
     smooth_cc_wkp2_wkpNorm_le (d := dimE) B hΩ''_open hΩ''_compact_closure
   obtain ⟨Cs, hCs_nn, hCs⟩ :=
-    wkpNorm_iteratedPerturbedSource_zero_le (d := dimE) B m hΩ''_open
+    Elliptic.Regularity.Iterated.wkpNorm_iteratedPerturbedSource_le (d := dimE) B m hΩ''_open
       hΩ''_compact_closure
   refine ⟨((dimE : ℝ) ^ m) * Cw * (Cs + 1) + N.toReal, by positivity, ?_⟩
   intro T F hT_support hF_support hT_K hF_K hweak

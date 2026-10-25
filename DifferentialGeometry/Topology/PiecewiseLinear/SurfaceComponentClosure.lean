@@ -9,6 +9,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
 import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceNeighborhood
+import DifferentialGeometry.Topology.Connected.ComponentIn
 
 open Set Topology
 
@@ -22,7 +23,7 @@ private theorem closure_component_mem_nhdsWithin {a p : E}
     (hpK : p ∈ K.space) (hpL : p ∉ L.space) :
     closure (connectedComponentIn (K.space \ L.space) a) ∈ 𝓝[K.space] p := by
   let _ : LocallyConnectedSpace K.space := locallyConnectedSpace_space K
-  have hpA := (Topology.closure_connectedComponentIn_inter (K.space \ L.space) a).subset
+  have hpA := (closure_connectedComponentIn_inter (K.space \ L.space) a).subset
     ⟨hp, hpK, hpL⟩
   have hopen := Topology.isOpen_preimage_connectedComponentIn_sdiff
     (N := K.space) (isPolyhedron_space L).isClosed a

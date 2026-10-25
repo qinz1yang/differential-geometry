@@ -56,12 +56,6 @@ theorem continuous_velocity (f : ℝ → M) (hf : ContMDiff 𝓘(ℝ, ℝ) I ∞
       (continuous_id.prodMk continuous_const)
   exact h1.comp h2
 
-theorem exists_speed_bound (g : SmoothRiemannianMetric I M) (f : ℝ → M)
-    (hf : ContMDiff 𝓘(ℝ, ℝ) I ∞ f) (hper : ∀ s, f (s + 1) = f s) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ s : ℝ,
-      g.inner (f s) (mfderiv 𝓘(ℝ, ℝ) I f s 1) (mfderiv 𝓘(ℝ, ℝ) I f s 1) ≤ B :=
-  DifferentialGeometry.Geometry.Metric.exists_speed_sq_le_of_periodic g f hf hper
-
 end Speed
 
 section Scaling

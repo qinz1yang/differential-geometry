@@ -217,7 +217,7 @@ theorem sgp05_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (
     have hl := lower_i (E := 0) (Or.inl rfl) hD hr1 hr2 le_rfl Ti hV
     have hcr : ρ i / d = r⁻¹ := by rw [hr]; field_simp
     refine ⟨(ρ i / d) • v, ?_, ?_⟩
-    · rw [gInner_smul_self, hvv, ← hd, hdeq]
+    · rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, ← hd, hdeq]
       field_simp
     · rw [map_smul, smul_eq_mul, hcr]
       have hb := sgp05_reference_budget_SGP3 hσs1 hL6

@@ -83,7 +83,7 @@ private theorem time_lt_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.ho
   rw [he] at h
   exact h
 
-private theorem normSq_le_of_sqrt_le {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
+theorem normSq_le_of_sqrt_le {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
     (hsqrt : Real.sqrt N ≤ C * max R 1) (hR : R ≤ 2 * M) (hM : 1 ≤ M) :
     N ≤ (2 * C * M) ^ 2 := by
   have hmax : max R 1 ≤ 2 * M := max_le hR (by linarith)
@@ -127,7 +127,7 @@ theorem sqrt_rmNormSq_stageMetric_le_of_pinched {phi : ℝ → ℝ}
     rw [ObservedHistory.stageMetric_castSucc_apply]
     exact hb
 
-private theorem trace_normSq_eq_of_stage_eq {K : ObservedHistory.{u}}
+theorem trace_normSq_eq_of_stage_eq {K : ObservedHistory.{u}}
     {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
     (A : BackwardPointTrace K first last hle x) {j k : Fin (K.eventCount + 1)} (hjk : j = k)
     (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last) (v : ℝ) :

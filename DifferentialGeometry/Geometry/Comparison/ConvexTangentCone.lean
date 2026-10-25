@@ -255,7 +255,7 @@ theorem isInnerDirection_of_eventually_mem
   have hn : 0 < n := Real.sqrt_pos.2 hzz
   have hnsq : n ^ 2 = g.inner p z z := Real.sq_sqrt hzz.le
   have hunit : g.inner p (n⁻¹ • z) (n⁻¹ • z) = 1 := by
-    rw [gInner_smul_self (I := I) g p n⁻¹ z, ← hnsq, inv_pow,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p n⁻¹ z, ← hnsq, inv_pow,
       inv_mul_cancel₀ (pow_ne_zero 2 (ne_of_gt hn))]
   have hwz : 0 < g.inner p w (n⁻¹ • z) := by
     rw [gInner_smul_right, g.symm p w z]
@@ -399,7 +399,7 @@ theorem hasSupportingHalfSpaces_relBoundary
         (Metric.infDist q (relBoundary I C)) 1)) := by
     refine ⟨?_, Metric.infDist q (relBoundary I C), hlpos, ?_, ?_⟩
     · rw [← neg_one_smul ℝ (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm q u)
-        (Metric.infDist q (relBoundary I C)) 1), gInner_smul_self (I := I) g _ (-1) _,
+        (Metric.infDist q (relBoundary I C)) 1), SmoothRiemannianMetric.metric_inner_smul_self (I := I) g _ (-1) _,
         hspeed]
       norm_num
     · rw [hback_eq]

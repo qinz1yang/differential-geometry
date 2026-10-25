@@ -21,40 +21,12 @@ universe u
 
 namespace LWindowChain
 
-private theorem exists_segment_partition {a b δ : ℝ} (hab : a < b) (hδ : 0 < δ) {F : Set ℝ}
-    (hF : F.Finite) :
-    ∃ (N : ℕ) (q : ℕ → ℝ), 0 < N ∧ q 0 = a ∧ q N = b ∧
-      (∀ i < N, q i < q (i + 1) ∧ q (i + 1) - q i < δ) ∧ (∀ i, 0 < i → i < N → q i ∉ F) ∧
-      (∀ i ≤ N, q i ∈ Icc a b) :=
-  DifferentialGeometry.Analysis.exists_strictMono_partition_avoiding_finite hab hδ hF
-
-private theorem exists_partition_of_cover {v w : ℝ} (hw : 0 < w) (hwv : w < v) {F : Set ℝ}
-    (hF : F.Finite) (hwF : w ∉ F) (O : ℝ → Set ℝ) (hO : ∀ s ∈ Icc 0 v, IsOpen (O s) ∧ s ∈ O s) :
-    ∃ (n : ℕ) (c : ℕ → ℝ), c 0 = 0 ∧ c n = v ∧ (∀ k < n, c k < c (k + 1)) ∧
-      (∀ m, 0 < m → m < n → c m ∉ F) ∧ (∃ m, 0 < m ∧ m < n ∧ c m = w) ∧
-      (∀ m ≤ n, c m ∈ Icc 0 v) ∧ (∀ k < n, ∃ s ∈ Icc 0 v, Icc (c k) (c (k + 1)) ⊆ O s) :=
-  DifferentialGeometry.Topology.exists_partition_subordinate_of_isCompact_Icc hw hwv hF hwF O hO
-
 private theorem exists_contMDiff_eqOn {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     {γ : ℝ → X} {a b r : ℝ} (hab : a ≤ b) (hr : 0 < r)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ γ (Ioo (a - r) (b + r))) :
     ∃ η : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ η ∧ EqOn η γ (Ioo (a - r / 2) (b + r / 2)) :=
   DifferentialGeometry.Geometry.Riemannian.Variation.exists_contMDiff_eqOn_of_contMDiffOn
     hab hr hγ
-
-private theorem le_of_mem_stageDomain' {H : ObservedHistory.{u}} {j k : Fin (H.eventCount + 1)}
-    {t t' : ℝ} (ht : t ∈ H.stageDomain j) (ht' : t' ∈ H.stageDomain k) (htt' : t ≤ t') :
-    j ≤ k := by
-  by_contra h
-  have h1 := H.stageEndTime_le_time_of_lt (not_le.1 h)
-  have h2 : t' < H.stageEndTime k := by
-    cases k using Fin.lastCases with
-    | last => exact absurd (not_le.1 h) (not_lt.2 (Fin.le_last j))
-    | cast i =>
-      simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht'
-      rw [stageEndTime_castSucc]
-      exact ht'.2
-  linarith [H.time_le_of_mem_stageDomain ht]
 
 private theorem mem_regularizedStage_Ioo' {H : ObservedHistory.{u}} {T a b r : ℝ} (ha : 0 ≤ a)
     (hr : r ∈ Ioo a b) {j : Fin (H.eventCount + 1)}
@@ -130,10 +102,10 @@ private theorem pieceData_of_window {first last fst : Fin (H.eventCount + 1)} (h
     exact heq ⟨j.val, hlo'.trans j.property.1, j.property.2.trans hhi'⟩ ht'
   · intro j hj
     have hy0 : 0 ≤ y := (W.nonneg.trans ha').trans (ha'x.trans hxy.le)
-    exact LWindowChain.le_of_mem_stageDomain' hdown hj (by nlinarith)
+    exact ObservedHistory.le_of_mem_stageDomain hdown hj (by nlinarith)
   · intro j hj
     have hx0' : 0 ≤ a' := W.nonneg.trans ha'
-    exact LWindowChain.le_of_mem_stageDomain' hj hup (by nlinarith)
+    exact ObservedHistory.le_of_mem_stageDomain hj hup (by nlinarith)
 
 private theorem exists_stage_of_le {fst last : Fin (H.eventCount + 1)} {T v b : ℝ}
     (hT : T ∈ H.stageDomain last) (hvf : H.time fst < T - v ^ 2) (hb : 0 ≤ b)
@@ -152,7 +124,7 @@ private theorem exists_stage_of_le {fst last : Fin (H.eventCount + 1)} {T v b : 
   have hmem : T - b ^ 2 ∈ Icc (0 : ℝ) H.horizon :=
     ⟨(H.time_nonneg fst).trans htime.le, by nlinarith [sq_nonneg b]⟩
   refine ⟨_, H.activeStage_mem ⟨_, hmem⟩, ?_⟩
-  exact LWindowChain.le_of_mem_stageDomain' (H.time_mem_stageDomain fst)
+  exact ObservedHistory.le_of_mem_stageDomain (H.time_mem_stageDomain fst)
     (H.activeStage_mem ⟨_, hmem⟩) htime.le
 
 private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first ≤ last)
@@ -202,8 +174,8 @@ private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first 
       exact heq₀
     refine pieceData_of_window hfst hlo₀ le_rfl W₀ _ (fun t ht => hgeo₀ t (hsubJ ht)) heq hxy
       ha₀.le hx (fun h => h) hb'y hb'b.le (by linarith) hb'b
-      (LWindowChain.le_of_mem_stageDomain' W₀.lower hlo'm (by nlinarith))
-      le_rfl (LWindowChain.le_of_mem_stageDomain' hlo'm hT (by nlinarith)) hfst'
+      (ObservedHistory.le_of_mem_stageDomain W₀.lower hlo'm (by nlinarith))
+      le_rfl (ObservedHistory.le_of_mem_stageDomain hlo'm hT (by nlinarith)) hfst'
       (by simpa using hT) hlo'm
   · obtain ⟨lo, hi, hlo, hhi, W, hsW, -, γ, hγ, heqW⟩ := hgeo.2.2.1 s ⟨hs0, hs.2.trans_lt hv₂⟩
     refine ⟨Ioo W.a W.b, isOpen_Ioo, hsW, fun x y hxy hU hI => ?_⟩
@@ -223,9 +195,9 @@ private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first 
     have hhi'm := H.activeStage_mem ⟨_, hmem⟩
     refine pieceData_of_window hfst hlo hhi W γ hγ heqW hxy (by linarith) (by linarith)
       (fun _ => by linarith) hb'y hb'b.le (by linarith) hb'b
-      (LWindowChain.le_of_mem_stageDomain' W.lower hlo'm (by nlinarith [W.nonneg]))
-      (LWindowChain.le_of_mem_stageDomain' hhi'm W.upper (by nlinarith [W.nonneg]))
-      (LWindowChain.le_of_mem_stageDomain' hlo'm hhi'm (by nlinarith [W.nonneg]))
+      (ObservedHistory.le_of_mem_stageDomain W.lower hlo'm (by nlinarith [W.nonneg]))
+      (ObservedHistory.le_of_mem_stageDomain hhi'm W.upper (by nlinarith [W.nonneg]))
+      (ObservedHistory.le_of_mem_stageDomain hlo'm hhi'm (by nlinarith [W.nonneg]))
       hfst' hhi'm hlo'm
 
 private theorem mem_Ioo_of_mem_stageDomain {j : Fin (H.eventCount + 1)} {t : ℝ}
@@ -272,7 +244,7 @@ theorem exists_lWindowChain {first last : Fin (H.eventCount + 1)} (hle : first �
     rw [← hi, Real.sq_sqrt hpos]
     ring
   obtain ⟨n, c, hc0, hcn, hlt, hcF, ⟨m, hm0, hmn, hcm⟩, hcI, hcO⟩ :=
-    LWindowChain.exists_partition_of_cover hw hwv (Set.finite_range _) hwF' O hO
+    Topology.exists_partition_subordinate_of_isCompact_Icc hw hwv (Set.finite_range _) hwF' O hO
   have hpd : ∀ k, PieceData T v (fun j : H.StageInterval fst last =>
       α ⟨j.val, hfst.trans j.property.1, j.property.2⟩) (c (min k (n - 1)))
         (c (min k (n - 1) + 1)) := by

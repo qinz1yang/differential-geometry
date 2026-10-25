@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 noncomputable section
 open Set Filter Manifold
@@ -11,26 +12,7 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem scalar_le_four_mul_of_reciprocal_bound
-    {q Q R Rlast Δ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    (hscalar : Rlast ≤ 2 * Q)
-    (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ C * Δ)
-    (htime : 4 * C * Δ * Q ≤ 1) : R ≤ 4 * Q := by
-  have hQ : 0 < Q := hq.trans_le hqQ
-  have hinv : (2 * Q)⁻¹ ≤ (max q Rlast)⁻¹ :=
-    inv_anti₀ (hq.trans_le (le_max_left _ _)) (max_le (by linarith) hscalar)
-  have hhalf : C * Δ ≤ (4 * Q)⁻¹ := by
-    rw [inv_eq_one_div]
-    apply (le_div_iff₀ (by positivity : 0 < 4 * Q)).mpr
-    nlinarith
-  have htwo : (2 * Q)⁻¹ = 2 * (4 * Q)⁻¹ := by field_simp; ring
-  have hlower : (4 * Q)⁻¹ ≤ (max q R)⁻¹ := by
-    rw [htwo] at hinv
-    linarith [(abs_le.mp hrec).1]
-  exact (le_max_right _ _).trans
-    ((inv_le_inv₀ (by positivity : 0 < 4 * Q) (hq.trans_le (le_max_left q R))).mp hlower)
-
-private theorem incoming_riemannNorm_le_of_scalar_le
+theorem incoming_riemannNorm_le_of_scalar_le
     {P : OrientedThreeStage} {a s : ℝ} (G : P.IncomingSlab a s)
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
@@ -96,7 +78,7 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le
         4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
   have hrec := A.inv_max_scalar_sub_incoming_terminal_le_at_time G L hinit x hq hderiv hfinal j hf hl ht
   exact incoming_riemannNorm_le_of_scalar_le (H.event j).incoming hPhi (hpinch j hf hl)
-    (hq.trans_le hqQ) ht _ (scalar_le_four_mul_of_reciprocal_bound hq hqQ hscalar hrec htime)
+    (hq.trans_le hqQ) ht _ (Analysis.Calculus.le_four_mul_of_inv_max_sub_le hq hqQ hscalar hrec htime)
 
 include hinit hq hqQ hderiv hfinal in
 theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le
@@ -129,7 +111,7 @@ theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le
 
 end BackwardPointTrace
 
-private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le
+theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le
     {P : OrientedThreeStage} {a s : ℝ} (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hfinal : ∀ t ∈ Ioo a s, q < G.flow.scalar t x.val →
@@ -145,7 +127,7 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le
       G.riemannNorm u x.val ≤ 4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
     have hrec := L.inv_max_scalar_sub_terminal_le G hq x hfinal hu
     exact incoming_riemannNorm_le_of_scalar_le G hPhi hpinch hQ hu x.val
-      (scalar_le_four_mul_of_reciprocal_bound hq hqQ hscalar hrec htimeu)
+      (Analysis.Calculus.le_four_mul_of_inv_max_sub_le hq hqQ hscalar hrec htimeu)
   rcases lt_or_eq_of_le ht.2 with hts | hts
   · rw [L.extendedMetric_before hts, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hts⟩ htime
@@ -313,7 +295,7 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le_on_time_window
     (fun k hk hkl v hv htv => hderiv k (hf.trans hk) hkl _ v hv (hct.trans htv))
     (fun v hv htv => hfinal v hv (hct.trans htv))
   exact incoming_riemannNorm_le_of_scalar_le (H.event j).incoming hPhi (hpinch j hf hl)
-    (hq.trans_le hqQ) ht _ (scalar_le_four_mul_of_reciprocal_bound hq hqQ hscalar hrec htime)
+    (hq.trans_le hqQ) ht _ (Analysis.Calculus.le_four_mul_of_inv_max_sub_le hq hqQ hscalar hrec htime)
 
 theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le_on_time_window
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
@@ -376,7 +358,7 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_on_time_w
       (fun v hv => hfinal v ⟨hu.1.trans_lt hv.1,hv.2⟩ (hcu.trans hv.1.le))
       (show u ∈ Ico u s from ⟨le_rfl,hu.2⟩)
     exact incoming_riemannNorm_le_of_scalar_le G hPhi hpinch hQ hu x.val
-      (scalar_le_four_mul_of_reciprocal_bound hq hqQ hscalar hrec htimeu)
+      (Analysis.Calculus.le_four_mul_of_inv_max_sub_le hq hqQ hscalar hrec htimeu)
   rcases lt_or_eq_of_le ht.2 with hts | hts
   · rw [L.extendedMetric_before hts, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hts⟩ hct htime

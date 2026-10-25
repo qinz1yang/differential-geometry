@@ -75,17 +75,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private theorem sectional_nonnegative_of_secLower_zero
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] (g : SmoothRiemannianMetric I3 M)
-    (h : SecLower g 0 univ) : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g := by
-  apply (DifferentialGeometry.Geometry.hasNonnegativeSectionalCurvature_iff g).mpr
-  intro x v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
-    funext i
-    fin_cases i <;> simp [vec4]
-  simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using h x (mem_univ x) v w
-
 theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ {eps sigma : ℝ} {Phi : ℝ → ℝ}, eps ≤ epsStar →

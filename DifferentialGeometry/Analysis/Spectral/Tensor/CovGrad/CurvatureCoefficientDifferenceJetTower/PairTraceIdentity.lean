@@ -29,19 +29,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma iteratedCovGrad_operatorFieldComposition_parallel (g₀ : SmoothRiemannianMetric I M)
-    (a b c : ℕ) (Φ : SmoothCcTensor g₀ b c)
-    (hΦ : covGrad (I := I) (M := M) g₀ b c Φ = 0) (W : SmoothCcTensor g₀ a b) :
-    ∀ j : ℕ, iteratedCovGrad (I := I) g₀ a c j
-        (ccOperatorFieldComp (I := I) (M := M) g₀ a b c Φ W) =
-      ccOperatorFieldComp (I := I) (M := M) g₀ a (b + j) (c + j)
-        (slotExtendIter (I := I) (M := M) g₀ b c j Φ)
-        (iteratedCovGrad (I := I) g₀ a b j W) :=
-  CurvatureCoefficientDifferenceJetTower.iteratedCovGrad_operatorFieldComposition_parallel
-    (I := I) (M := M) g₀ a b c Φ hΦ W
-
 def pairTraceKernel (g₀ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 6 2 :=
   CurvatureCoefficientDifferenceJetTower.phiDtPair (I := I) (M := M) g₀
 
@@ -54,21 +41,6 @@ lemma phiDtPair_covGrad_zero (g₀ : SmoothRiemannianMetric I M) :
 
 def pairTraceKernelSlotPerm : Equiv.Perm (Fin 6) :=
   CurvatureCoefficientDifferenceJetTower.sigmaE0
-
-set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-lemma slotExtendIter_two_toModel (g₀ : SmoothRiemannianMetric I M)
-    (X : SmoothCcTensor g₀ 0 4) (x : M) (D : Tensor0SSpace 2 I x)
-    (u : Fin 6 → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D) u =
-      Tensor0SSpace.toModel D ![u 0, u 1] *
-        unitModel (I := I) (M := M) g₀ 4 X x
-          (fun k : Fin 4 => u (Fin.natAdd 2 k)) :=
-  CurvatureCoefficientDifferenceJetTower.slotExtendIter_two_toModel
-    (I := I) (M := M) g₀ X x D u
 
 set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] in

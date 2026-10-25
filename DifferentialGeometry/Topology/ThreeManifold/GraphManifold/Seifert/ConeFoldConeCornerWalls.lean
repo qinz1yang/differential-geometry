@@ -13,10 +13,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 theorem discAngle_zero : discAngle 0 = 0 := by
   simp [discAngle, halfArg]
 
-theorem norm_exp_two_mul_I (θ : ℝ) : ‖exp (2 * (θ : ℂ) * I)‖ = 1 := by
-  rw [show 2 * (θ : ℂ) * I = ((2 * θ : ℝ) : ℂ) * I by push_cast; ring,
-    _root_.Complex.norm_exp_ofReal_mul_I]
-
 theorem exp_neg_mul_I_eq_conj (θ : ℝ) : exp (((-θ : ℝ) : ℂ) * I) = conj (exp ((θ : ℂ) * I)) := by
   rw [← Complex.exp_conj]
   congr 1

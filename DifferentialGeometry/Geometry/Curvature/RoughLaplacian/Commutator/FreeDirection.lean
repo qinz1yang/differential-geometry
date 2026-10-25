@@ -212,7 +212,7 @@ lemma covDeriv_unit_eval_eq_two
           (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from σ y)
             (unitZeroSec (I := I) (M := M) y))
         x v :=
-  tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g 2 σ x v
+  covDeriv_unit_eval_eq (I := I) (M := M) g 2 σ x v
 
 end Curvature
 end Geometry

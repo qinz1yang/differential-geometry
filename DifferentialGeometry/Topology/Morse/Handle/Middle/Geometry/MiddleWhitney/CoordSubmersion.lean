@@ -111,8 +111,8 @@ theorem leftCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     have hlevσ : ∀ s, morseNorm n (σ s) < d.R → f (d.χ (σ s)) = c₀ := by
       intro s hs
       rw [d.hnorm _ hs.le,
-        DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hσrec, ModelField.posPart_recombine,
-        ModelField.negPart_recombine, norm_smul, norm_smul, mul_pow, mul_pow, hu2]
+        DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hσrec, Morse.CellAttachment.posPart_recombine,
+        Morse.CellAttachment.negPart_recombine, norm_smul, norm_smul, mul_pow, mul_pow, hu2]
       have hl2 : ‖lam s‖ ^ 2 = 1 + s ^ 2 * ‖w‖ ^ 2 / (2 * ε) := by
         rw [Real.norm_eq_abs, sq_abs]
         exact Real.sq_sqrt (hlam_arg s).le
@@ -134,7 +134,7 @@ theorem leftCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       rw [h1]
       change posPart d.hk (d.χ.symm (D.flow (c - (f q - ε)) (D.flow (c₀ - c) (d.χ (σ s))))) = s • w
       rw [flow_flow, show c₀ - c + (c - (f q - ε)) = 0 by rw [hc₀]; ring, flow_zero,
-        d.χ.left_inv (d.hsrc _ hs.le), hσrec, ModelField.posPart_recombine]
+        d.χ.left_inv (d.hsrc _ hs.le), hσrec, Morse.CellAttachment.posPart_recombine]
     have hŷball : ŷ ∈ Metric.ball (0 : Fin n → ℝ) d.R' := d.mem_ball_of_le hŷR.le
     have hβd : MDifferentiableAt 𝓘(ℝ, ℝ) I β 0 := by
       have h1 : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin n → ℝ) σ 0 :=
@@ -270,8 +270,8 @@ theorem rightCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       f ((D.chart p hp).χ (σ s)) = f p + ε := by
     intro s hs
     rw [(D.chart p hp).hnorm _ (hs.le.trans hrmR), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
-    simp only [hσ, ModelField.recombineL_apply, ModelField.negPart_recombine,
-      ModelField.posPart_recombine, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs,
+    simp only [hσ, ModelField.recombineL_apply, Morse.CellAttachment.negPart_recombine,
+      Morse.CellAttachment.posPart_recombine, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs,
       Real.sq_sqrt (hpos s).le, hv₀n]
     linear_combination (1 / 2 * s ^ 2) * hα2
   set γ : ℝ → M := fun s => D.flow (f p + ε - c) ((D.chart p hp).χ (σ s)) with hγ
@@ -286,7 +286,7 @@ theorem rightCoord_submersion (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     simp only [hγ]
     rw [flow_flow, show f p + ε - c + (c - (f p + ε)) = 0 by ring, flow_zero,
       (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc _ (hs.le.trans hrmR))]
-    simp only [hσ, ModelField.recombineL_apply, ModelField.negPart_recombine]
+    simp only [hσ, ModelField.recombineL_apply, Morse.CellAttachment.negPart_recombine]
   have hγd : MDifferentiableAt 𝓘(ℝ, ℝ) I γ 0 := by
     have hχd : MDifferentiableAt 𝓘(ℝ, Fin n → ℝ) I (D.chart p hp).χ (σ 0) := by
       rw [hσ0]

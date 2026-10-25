@@ -31,7 +31,7 @@ theorem Rm04Symm.pair_symm {Rm : ι → ι → ι → ι → Real}
   ⟨hRm.swap12, hRm.swap34, hRm.pair⟩
 
 omit [DecidableEq ι] in
-private theorem sum4Swap (F : ι → ι → ι → ι → Real) :
+theorem sum4Swap (F : ι → ι → ι → ι → Real) :
     (∑ a : ι, ∑ b : ι, ∑ c : ι, ∑ d : ι, F a b c d)
       = ∑ c : ι, ∑ d : ι, ∑ a : ι, ∑ b : ι, F a b c d := by
   calc (∑ a : ι, ∑ b : ι, ∑ c : ι, ∑ d : ι, F a b c d)

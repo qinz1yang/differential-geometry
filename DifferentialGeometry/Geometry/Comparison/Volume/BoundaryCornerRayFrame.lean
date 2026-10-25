@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartNorm
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -115,8 +116,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {ι : Type*} [DecidableEq ι]
 
-private theorem cornerRayFrame_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem originalCorner_pole_frame_of_basis
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
@@ -125,7 +124,7 @@ theorem originalCorner_pole_frame_of_basis
         g p y v w)
     (a L : ℝ) (ha : 0 < a) (haL : a < L)
     (ρ : ℝ → DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      cornerRayFrame_infty_ne_zero (M := M))
+      Analysis.inftyW_ne_zero (M := M))
     (τ : ℝ → E)
     (hρchart : ∀ s ∈ Ioo (-a) (L - a), (ρ s : M) ∈
       (DifferentialGeometry.Manifold.interiorChart I ∞ p).source)
@@ -140,7 +139,7 @@ theorem originalCorner_pole_frame_of_basis
     (heON : ∀ i j, G.inner (τ 0) (e i) (e j) = if i = j then 1 else 0)
     (heperp : ∀ i, G.inner (τ 0) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ 0 1) (e i) = 0) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      cornerRayFrame_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -184,7 +183,7 @@ theorem originalCorner_pole_frame_of_basis
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (τ (r + a))) s)
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (τ (r + a))) s) = 1) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    cornerRayFrame_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   dsimp only
@@ -210,7 +209,7 @@ theorem originalCorner_pole_frame_of_basis
     (hZbundle i (s + a) (htime s hs)).comp s (hshift s)
   have hZdiff (i : ι) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) τ (Z i) t) t :=
-    chartRepAt_differentiableAt_of_total_contMDiffAt
+    differentiableAt_chartRepAt_of_contMDiffAt_two
       ((hZbundle i t ht).of_le (by norm_num))
   have hpar (i : ι) (s : ℝ) (hs : s ∈ J) :
       covDerivAlong G (fun r => τ (r + a)) (W i) s = 0 := by
@@ -295,8 +294,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem cornerRayBinding_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 omit ambientDimension in
 private theorem cornerRayBinding_transfer_frame
     {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
@@ -345,7 +342,7 @@ private theorem cornerRayBinding_transfer_frame
 theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      cornerRayBinding_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -467,7 +464,7 @@ theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (
                         (curveVelocity (I := 𝓘(ℝ, E)) (fun q => boundaryPhasePoint k σ v q) r) =
                         0)) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    cornerRayBinding_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k : SmoothRiemannianMetric 𝓘(ℝ, E) U := boundaryInteriorAtlasMetric g

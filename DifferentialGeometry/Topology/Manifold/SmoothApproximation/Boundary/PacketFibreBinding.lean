@@ -23,28 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-theorem exists_isotopy_image_source_fibre_Icc {r : ℕ} (hr : 2 ≤ r)
-    {Y : Type*} (j : M → Y) {f : Y → E'} {F : ℝ × M → E'}
-    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E') r F (Icc 0 1 ×ˢ univ))
-    {φ : E' → G} (hφ : ContDiff ℝ ∞ φ) {β : E' → ℝ} (hβ : ContDiff ℝ ∞ β)
-    (hF1 : ∀ x, F (1, x) = f (j x))
-    (htrans : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, φ (F (t, x)) = 0 → 0 ≤ β (F (t, x)) →
-      Surjective (mfderiv I 𝓘(ℝ, G) (fun y => φ (F (t, y))) x))
-    (htransb : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, φ (F (t, x)) = 0 → β (F (t, x)) = 0 →
-      Surjective (mfderiv I 𝓘(ℝ, G × ℝ) (fun y => (φ (F (t, y)), β (F (t, y)))) x))
-    {Q : Set M} (hQ : IsCompact Q)
-    (hencl : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, φ (F (t, x)) = 0 → 0 ≤ β (F (t, x)) → x ∈ Q)
-    {N : Set M} (hN : IsOpen N)
-    (hNsub : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, φ (F (t, x)) = 0 → 0 ≤ β (F (t, x)) → x ∈ N)
-    (henc : ∀ y, φ (f y) = 0 → 0 ≤ β (f y) → y ∈ range j) :
-    ∃ (K : Set M) (Φ : M ≃ₘ^((r - 1 : ℕ) : WithTop ℕ∞)⟮I, I⟯ M), IsCompact K ∧ K ⊆ N ∧
-      (∀ x ∉ K, Φ x = x) ∧
-      (fun x => j (Φ x)) '' {x | φ (F (0, x)) = 0 ∧ 0 ≤ β (F (0, x))} =
-        {y | φ (f y) = 0 ∧ 0 ≤ β (f y)} ∧
-      (fun x => j (Φ x)) '' {x | φ (F (0, x)) = 0 ∧ β (F (0, x)) = 0} =
-        {y | φ (f y) = 0 ∧ β (f y) = 0} := by
-  exact DifferentialGeometry.Topology.Manifold.RegularLevel.exists_isotopy_image_regularSublevel_Icc hr j hF hφ hβ hF1 htrans htransb hQ hencl hN hNsub henc
-
 end Ambient
 
 section Fibres

@@ -19,7 +19,7 @@ namespace TimeJets
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem derivWithin_time_eq_fderivWithin
+theorem derivWithin_time_eq_fderivWithin
     {f : ℝ × E → F} {J : Set ℝ} {V : Set E}
     (hJ : UniqueDiffOn ℝ J) (hf : ContDiffOn ℝ ∞ f (J ×ˢ V))
     {t : ℝ} (ht : t ∈ J) {x : E} (hx : x ∈ V) :
@@ -31,7 +31,7 @@ private theorem derivWithin_time_eq_fderivWithin
   have hmaps : MapsTo (fun s : ℝ => (s, x)) J (J ×ˢ V) := fun _ hs => ⟨hs, hx⟩
   exact (hd.comp_hasDerivWithinAt t hparam hmaps).derivWithin (hJ t ht)
 
-private theorem contDiffOn_iteratedDerivWithin_time
+theorem contDiffOn_iteratedDerivWithin_time
     {f : ℝ × E → F} {J : Set ℝ} {V : Set E}
     (hJ : UniqueDiffOn ℝ J) (hV : IsOpen V)
     (hf : ContDiffOn ℝ ∞ f (J ×ˢ V)) (k : ℕ) :
@@ -193,7 +193,7 @@ private theorem exists_metric_timeJet_field
   funext s
   simp only [chartGramOnE, chartGramMatrix_apply, (extChartAt I p).left_inv hxs]
 
-private theorem exists_time_derivative_fields
+theorem exists_time_derivative_fields
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (g q.1).inner q.2⟩ :
@@ -230,21 +230,5 @@ private theorem exists_time_derivative_fields
   rw [← iteratedDerivWithin_succ] at hd
   exact (hd.congr_deriv (hB (q + 1) t ht x).symm).congr_of_eventuallyEq
     (Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun s hs => hB q s hs x) (hB q t ht x)
-
-theorem exists_metric_time_jet_fields
-    (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
-      (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × M => (⟨q.2, (g q.1).inner q.2⟩ :
-        TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
-          (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
-      (Icc c b ×ˢ (univ : Set M)))
-    (hcb : c < b) :
-    ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
-      (∀ t, B 0 t = metricTensorField (g t)) ∧
-      ∀ q t, t ∈ Icc c b → ∀ x,
-        B q t x = iteratedDerivWithin q
-          (fun s => metricTensorField (g s) x) (Icc c b) t ∧
-        HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c b) t :=
-  exists_time_derivative_fields hg hcb
 
 end DifferentialGeometry.Geometry.Metric

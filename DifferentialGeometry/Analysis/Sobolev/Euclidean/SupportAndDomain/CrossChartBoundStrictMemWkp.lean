@@ -11,33 +11,6 @@ namespace Sobolev
 
 namespace Euclidean
 
-private lemma indicator_eq_of_tsupport_subset
-    {α : Type*} [Zero α]
-    {X : Type*} [TopologicalSpace X] {f : X → α}
-    {Ω Ω' : Set X} (hΩΩ' : Ω' ⊆ Ω)
-    (hf_support : tsupport f ⊆ Ω') :
-    Ω.indicator f = Ω'.indicator f := by
-  funext x
-  by_cases hxΩ' : x ∈ Ω'
-  · simp [Set.indicator_of_mem hxΩ', Set.indicator_of_mem (hΩΩ' hxΩ')]
-  · simp only [Set.indicator_of_notMem hxΩ']
-    by_cases hxΩ : x ∈ Ω
-    · rw [Set.indicator_of_mem hxΩ]
-      have hx_off : x ∉ tsupport f := fun h => hxΩ' (hf_support h)
-      exact image_eq_zero_of_notMem_tsupport hx_off
-    · simp [Set.indicator_of_notMem hxΩ]
-
-private lemma eLpNorm_restrict_eq_of_tsupport_subset_aux
-    {X : Type*} [MeasurableSpace X] [TopologicalSpace X] {μ : Measure X}
-    {α : Type*} [NormedAddCommGroup α] {p : ℝ≥0∞}
-    {f : X → α}
-    {Ω Ω' : Set X} (hΩ_meas : MeasurableSet Ω) (hΩ'_meas : MeasurableSet Ω')
-    (hΩΩ' : Ω' ⊆ Ω) (hf_support : tsupport f ⊆ Ω') :
-    eLpNorm f p (μ.restrict Ω) = eLpNorm f p (μ.restrict Ω') := by
-  rw [← eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas,
-      ← eLpNorm_indicator_eq_eLpNorm_restrict hΩ'_meas]
-  rw [indicator_eq_of_tsupport_subset hΩΩ' hf_support]
-
 private lemma eLpNorm_restrict_eq_of_ae_zero_off
     {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {α : Type*} [NormedAddCommGroup α] {p : ℝ≥0∞}

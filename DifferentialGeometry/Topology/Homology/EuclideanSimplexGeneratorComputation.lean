@@ -101,11 +101,6 @@ theorem euclideanStandardSimplexBoundarySphereClass_eq_classOf :
     integralSingularHomologyMap_integralHomologyClassOf]
   rfl
 
-theorem squareSphereFundamentalClass_eq_classOf :
-    integralHomologyClassOf 1 (integralChainHom 2 squareSphereFundamentalChain)
-        SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary =
-      squareSphereFundamentalClass.{u} := rfl
-
 def SimplexBoundarySphereAlignment : Prop :=
   integralHomologyClassOf 1 simplexBoundaryLiftedChain simplexBoundaryLiftedChain_boundary =
       squareSphereFundamentalClass.{u} ∨
@@ -127,12 +122,12 @@ theorem simplexBoundarySphereAlignment_of_filling (h : SimplexBoundarySphereFill
     refine (integralHomologyClassOf_eq_of_sub_eq 1 simplexBoundaryLiftedChain
       (integralChainHom 2 squareSphereFundamentalChain) simplexBoundaryLiftedChain_boundary
       SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary z hz.symm).trans ?_
-    exact squareSphereFundamentalClass_eq_classOf.symm
+    exact SimplexDegree.squareSphereFundamentalClass_eq_classOf.symm
   · left
     exact (integralHomologyClassOf_eq_of_sub_eq 1
       (integralChainHom 2 squareSphereFundamentalChain) simplexBoundaryLiftedChain
       SimplexDegree.integralChainHom_squareSphereFundamentalChain_boundary simplexBoundaryLiftedChain_boundary
-      z hz.symm).symm.trans squareSphereFundamentalClass_eq_classOf
+      z hz.symm).symm.trans SimplexDegree.squareSphereFundamentalClass_eq_classOf
 
 theorem isSphereHomologyGenerator_of_simplexBoundarySphereAlignment
     (halign : SimplexBoundarySphereAlignment.{u})

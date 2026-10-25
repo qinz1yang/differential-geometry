@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem grad_norm_le_lip_ne
+theorem grad_norm_le_lip_ne
     [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L : ℝ≥0} {x : M}
     (hu : ∀ y z, edist (u y) (u z) ≤
@@ -166,26 +166,6 @@ private theorem grad_norm_le_lip_ne
   · have hspos : 0 < s := lt_of_le_of_ne hs0 (Ne.symm hs)
     nlinarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem grad_norm_le_lip
-    [I.Boundaryless] [T2Space M]
-    (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L : ℝ≥0} {x : M}
-    (hu : ∀ y z, edist (u y) (u z) ≤
-      (L : ℝ≥0∞) * riemannianEDistOf (I := I) g y z)
-    (hux : MDifferentiableAt I 𝓘(ℝ, ℝ) u x) :
-    Real.sqrt (g.inner x (gradFun (I := I) g u x)
-      (gradFun (I := I) g u x)) ≤ (L : ℝ) := by
-  classical
-  by_cases hdim : Module.finrank ℝ E = 0
-  · have hvE : (show E from gradFun (I := I) g u x) = 0 :=
-      (finrank_zero_iff_forall_zero.mp hdim) _
-    have hv : gradFun (I := I) g u x = (0 : TangentSpace I x) := hvE
-    rw [hv]
-    simpa only [map_zero, Real.sqrt_zero] using NNReal.coe_nonneg L
-  · let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-    exact grad_norm_le_lip_ne (I := I) g hu hux
-
 theorem grad_norm_le_lip_all
     [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L : ℝ≥0} {x : M}
@@ -194,7 +174,7 @@ theorem grad_norm_le_lip_all
     Real.sqrt (g.inner x (gradFun (I := I) g u x)
       (gradFun (I := I) g u x)) ≤ (L : ℝ) := by
   by_cases hux : MDifferentiableAt I 𝓘(ℝ, ℝ) u x
-  · exact grad_norm_le_lip (I := I) g hu hux
+  · exact grad_norm_le_lip_ne (I := I) g hu hux
   · have hmf : mfderiv I 𝓘(ℝ, ℝ) u x = 0 :=
       mfderiv_zero_of_not_mdifferentiableAt hux
     have hgrad : gradFun (I := I) g u x = (0 : TangentSpace I x) :=
@@ -224,7 +204,7 @@ theorem grad_norm_sq_le_of_sqrt_lipschitz
         exact h
       have hn := grad_norm_le_lip_all g hLip (x := x)
       have hnonneg : 0 ≤ g.inner x (gradFun g (fun y => Real.sqrt (u y)) x)
-          (gradFun g (fun y => Real.sqrt (u y)) x) := metric_inner_self_nonneg g x _
+          (gradFun g (fun y => Real.sqrt (u y)) x) := DifferentialGeometry.metric_inner_self_nonneg g x _
       have hsq := (sq_le_sq₀ (Real.sqrt_nonneg _) K.coe_nonneg).mpr hn
       rw [Real.sq_sqrt hnonneg] at hsq
       rw [hgrad]

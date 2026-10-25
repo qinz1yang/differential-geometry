@@ -129,15 +129,6 @@ private theorem cov_neg_metric_radial (x : Hyperboloid E) (u v w : E) :
   rw [mvfderiv_neg, neg_apply, hm, cov_radialVectorField] at h
   simpa only [neg_smul, sub_eq_add_neg] using h
 
-private theorem bracket_spaceVectorField (x : Hyperboloid E) (v w : E) :
-    VectorField.mlieBracket 𝓘(ℝ, E) (spaceVectorField v) (spaceVectorField w) x = 0 := by
-  have h := Geometry.Connection.torsion_free_apply
-    (Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree riemannianMetric)
-    (mdifferentiableAt_spaceVectorField x v) (mdifferentiableAt_spaceVectorField x w)
-  rw [cov_spaceVectorField, cov_spaceVectorField,
-    riemannianMetric.symm x (spaceVectorField w x) (spaceVectorField v x), sub_self] at h
-  exact h.symm
-
 private theorem curvature_spaceVectorField (x : Hyperboloid E) (u v w : E) :
     Geometry.Curvature.connectionRiemannCurvatureField metricConnection
       (spaceVectorField u) (spaceVectorField v) (spaceVectorField w) x =

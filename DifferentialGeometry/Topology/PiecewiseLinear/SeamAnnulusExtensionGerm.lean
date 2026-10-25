@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
 import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionMatching
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCollar
+import DifferentialGeometry.Topology.Compactness.Tube
 
 open Set Topology
 
@@ -46,7 +47,7 @@ theorem IsPLHomeomorphOn.exists_annulus_map_matching_short_core_charts
       (hρ : IsPLHomeomorphOn ρ (S ×ˢ Icc (0 : ℝ) d) W)
       (hzero : ∀ x ∈ S, ρ (x, 0) = φ (x, 0)) (hWA : W ⊆ A) :
       ∃ e : ℝ, 0 < e ∧ e ≤ d ∧ ρ '' (S ×ˢ Icc (0 : ℝ) e) ⊆ J₁ᶜ := by
-    apply exists_short_product_image_subset_of_compact hS.isCompact hd
+    apply IsCompact.exists_image_prod_Icc_subset hS.isCompact hd
       hρ.isPiecewiseAffineOn.continuousOn (hρ.bijOn.mapsTo.mono_right hWA) _ hO
     intro x hx
     rw [hzero x hx]

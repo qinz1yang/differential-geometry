@@ -691,7 +691,7 @@ theorem cometricDoublePairTraceCoefficient_h3_uniform
       riemannianFiberNormSq (I := I) (M := M) g 6 2 x
         ((cometricDoublePairTraceCoefficient (I := I) (M := M) g gm).toSection x) ≤ (Ct ^ 2) ^ 2 := by
     intro x
-    rw [RicciDeTurckLowOrder.pairTrace_eq]
+    rw [IntrinsicSpectral.lcvPair_eq]
     calc
       _ ≤ riemannianFiberNormSq (I := I) (M := M) g 4 2 x (T2.toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g 6 4 x (T4.toSection x) :=
@@ -705,7 +705,7 @@ theorem cometricDoublePairTraceCoefficient_h3_uniform
       ‖iteratedCovGrad (I := I) g 6 2 j
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gm)‖ ^ 2) ≤
       K * (1 + N) ^ 2 := by
-    rw [RicciDeTurckLowOrder.pairTrace_eq]
+    rw [IntrinsicSpectral.lcvPair_eq]
     refine hraw.trans ?_
     calc
       Ca * (Ct ^ 2 * (∑ j ∈ Finset.range 4,
@@ -841,26 +841,6 @@ private theorem reindex_jet_four_eq
   rw [iteratedCovGrad_reindexCoefficientInputSlots,
     norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [BoundarylessManifold I M] [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-private theorem perm_app_eq_reindex
-    (g : SmoothRiemannianMetric I M) {d : ℕ}
-    (A : SmoothCcTensor g d d) (e : Equiv.Perm (Fin d)) :
-    ccOperatorFieldComp (I := I) (M := M) g d d d
-        A (permCoeff (I := I) (M := M) g e) =
-      reindexCoefficientInputSlots (I := I) (M := M) g d d A e := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply,
-    reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply]
-  change (show Tensor0SSpace d I x →L[ℝ] Tensor0SSpace d I x from
-      A.toSection x) (slotPermCLM (I := I) e x D) = _
-  rw [slotPermCLM_apply]
-
 omit [SigmaCompactSpace M] in
 private theorem perm_left_pointwise_jet
     (g : SmoothRiemannianMetric I M) {d : ℕ}
@@ -931,7 +911,7 @@ private theorem perm_left_jet_four_le
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem conn_low_nf
+theorem conn_low_nf
     (g gm : SmoothRiemannianMetric I M) :
     RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm =
       ccOperatorFieldComp (I := I) (M := M) g 3 3 3
@@ -1138,7 +1118,7 @@ theorem ricciConnectionPrincipalCoefficient_h3_uniform
             ccOperatorFieldComp (I := I) (M := M) g 3 3 3 E1
               (permCoeff (I := I) (M := M) g
                 (Equiv.swap (1 : Fin 3) 2)) :=
-          operatorFieldComposition_sub_right (I := I) (M := M) g 3 3 3 E1 _ _
+          ccOperatorFieldComp_sub_right (I := I) (M := M) g 3 3 3 E1 _ _
         _ = _ := congrArg
           (fun Z => Z - ccOperatorFieldComp (I := I) (M := M) g 3 3 3 E1
             (permCoeff (I := I) (M := M) g (Equiv.swap (1 : Fin 3) 2)))
@@ -1161,9 +1141,9 @@ theorem ricciConnectionPrincipalCoefficient_h3_uniform
         exact congrArg ((1 / 2 : ℝ) • ·) hinner
       _ = _ := by
         exact congrArg ((1 / 2 : ℝ) • ·) (by
-          rw [perm_app_eq_reindex (I := I) (M := M) g E1,
-            perm_app_eq_reindex (I := I) (M := M) g E1,
-            perm_app_eq_reindex (I := I) (M := M) g E1])
+          rw [operatorFieldComposition_permutation_eq_reindexCoefficient (I := I) (M := M) g E1,
+            operatorFieldComposition_permutation_eq_reindexCoefficient (I := I) (M := M) g E1,
+            operatorFieldComposition_permutation_eq_reindexCoefficient (I := I) (M := M) g E1])
   have hconn : (∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g 3 3 j
         (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm)‖ ^ 2) ≤

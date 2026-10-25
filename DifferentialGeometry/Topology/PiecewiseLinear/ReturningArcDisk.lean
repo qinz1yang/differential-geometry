@@ -69,7 +69,7 @@ theorem IsPLHomeomorphOn.exists_returning_crosscut_disk_avoiding_hole
       F ∩ r '' stdSimplexBoundary 2 = B := by
   have hD : IsPLBall 2 D := ⟨r, hr⟩
   have hA : IsPLBall 1 A := (isPLBall_Icc zero_lt_one).of_isPLHomeomorphOn hγ
-  obtain ⟨J, σ, hJ, hσ⟩ := exists_planar_coordinates_of_isPLBall_two hD
+  obtain ⟨J, σ, hJ, hσ⟩ := exists_planar_disk_coordinates hD
   let R := closure (Schoenflies.inside J)
   have hR : IsPLBall 2 R := isPLBall_closure_inside_of_isPLSphere_one hJ
   have hrimD : r '' stdSimplexBoundary 2 ⊆ D :=

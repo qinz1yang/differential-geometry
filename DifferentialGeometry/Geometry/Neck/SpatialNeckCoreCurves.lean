@@ -101,7 +101,7 @@ theorem core_edist_upper (hsmall : epsilon ≤ spatialNeckControlEpsilon)
   let _ : RiemannianBundle (fun q : N => TangentSpace I q) := ⟨h.toRiemannianMetric⟩
   exact (Manifold.riemannianEDist_le_pathELength hγ hγ0 hγ1 zero_le_one).trans hlength
 
-private theorem band_mem_core (hepsilon : 0 < epsilon)
+theorem band_mem_core (hepsilon : 0 < epsilon)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (x : spatialNeckBuffer epsilon) (hx : |x.val.2| ≤ 5 * Real.pi) :
     x ∈ spatialNeckClosedCore epsilon := by

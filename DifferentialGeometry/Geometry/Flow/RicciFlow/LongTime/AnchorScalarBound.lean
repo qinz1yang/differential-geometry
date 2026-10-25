@@ -53,8 +53,8 @@ theorem hpre_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
     refine le_trans ?_ (le_max_right _ _)
     exact mul_le_mul_of_nonneg_left (inv_sq_neckRadius_le hanti
       (mul_nonneg (hc n).le ht0) (mul_le_mul_of_nonneg_left (htT n) (hc n).le)) (hc n).le
-  exact ⟨fun n e he => derivativeBoundBefore_mono_qcan _ (hle n) (h1 n e he),
-    fun n => derivativeBoundBefore_mono_qcan _ (hle n) (h2 n)⟩
+  exact ⟨fun n e he => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he),
+    fun n => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)⟩
 
 theorem nr_le_one {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
     {c Tn w R : ℝ} (hc : 0 < c) (hT : 2 < Tn) (hw1 : Tn - 1 ^ 2 / 2 ≤ w) (hR1 : 1 ≤ R)

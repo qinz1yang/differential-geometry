@@ -72,7 +72,7 @@ noncomputable def ricciConnectionPrincipalCoefficient
       (connectionDifferenceLowOrderOperator (I := I) (M := M) g gm))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem operatorFieldComposition_permutation_eq_reindexCoefficient
+theorem operatorFieldComposition_permutation_eq_reindexCoefficient
     (g : SmoothRiemannianMetric I M) {d : ℕ}
     (Φ : SmoothCcTensor g d d) (ρ : Equiv.Perm (Fin d)) :
     ccOperatorFieldComp (I := I) (M := M) g d d d Φ
@@ -196,7 +196,7 @@ theorem ricciConnectionPrincipalCoefficient_fiberNormSq_le
         ccOperatorFieldComp (I := I) (M := M) g 3 3 3 E1 (A + Bp - C) =
             ccOperatorFieldComp (I := I) (M := M) g 3 3 3 E1 (A + Bp) -
               ccOperatorFieldComp (I := I) (M := M) g 3 3 3 E1 C :=
-          operatorFieldComposition_sub_right (I := I) (M := M) g 3 3 3 E1 (A + Bp) C
+          ccOperatorFieldComp_sub_right (I := I) (M := M) g 3 3 3 E1 (A + Bp) C
         _ = (ccOperatorFieldComp (I := I) (M := M) g 3 3 3 E1 A +
               ccOperatorFieldComp (I := I) (M := M) g 3 3 3 E1 Bp) -
               ccOperatorFieldComp (I := I) (M := M) g 3 3 3 E1 C := by

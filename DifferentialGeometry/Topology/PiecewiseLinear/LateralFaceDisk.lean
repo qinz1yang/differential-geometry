@@ -89,7 +89,7 @@ theorem IsPLHomeomorphOn.exists_crosscut_disk_with_cap_contact
   have hD : IsPLBall 2 D := ⟨r, hr⟩
   have hC : IsPLBall 2 C := ⟨c, hc⟩
   have hA : IsPLBall 1 A := (isPLBall_Icc zero_lt_one).of_isPLHomeomorphOn hγ
-  obtain ⟨J, σ, hJ, hσ⟩ := exists_planar_coordinates_of_isPLBall_two hD
+  obtain ⟨J, σ, hJ, hσ⟩ := exists_planar_disk_coordinates hD
   let R := closure (Schoenflies.inside J)
   have hR : IsPLBall 2 R := isPLBall_closure_inside_of_isPLSphere_one hJ
   have hrimD : r '' stdSimplexBoundary 2 ⊆ D :=
@@ -187,7 +187,7 @@ theorem exists_lateral_disk_of_crosscut
   rw [hKP, hJ] at hD
   obtain ⟨d, hd⟩ := hD
   have hrim : d '' stdSimplexBoundary 2 = (r '' stdSimplexBoundary 2) ×ˢ ({b} : Set ℝ) := by
-    apply IsPLHomeomorphOn.capped_prism_boundary K hK hrK hab
+    apply IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_side_of_complex K hK hrK hab
     rwa [hKP]
   let c : (Fin 3 → ℝ) → E × ℝ := fun z => (r z, a)
   have hc : IsPLHomeomorphOn c (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (P ×ˢ ({a} : Set ℝ)) :=

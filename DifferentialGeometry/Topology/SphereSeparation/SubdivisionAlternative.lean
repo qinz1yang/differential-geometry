@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.Perm.Fin
 import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
+import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
 
 set_option autoImplicit false
 
@@ -19,32 +20,6 @@ private theorem nonemptyFaceBarycenter_eq_of_finset_eq
   subst B
   rfl
 
-private theorem affineStandardSimplexMap_stdSimplexMap
-    {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fintype μ]
-    (v : κ → coordinateSet ℝ μ) (f : ι → κ)
-    (x : coordinateSet ℝ ι) :
-    affineStandardSimplexMap v (coordinateMap f x) =
-      affineStandardSimplexMap (v ∘ f) x := by
-  classical
-  apply Subtype.ext
-  funext k
-  change (∑ j, (coordinateMap f x).val j * v j k) =
-    ∑ i, x i * v (f i) k
-  change (∑ j, (FunOnFinite.linearMap ℝ ℝ f x) j * v j k) = _
-  simp only [FunOnFinite.linearMap_apply_apply]
-  simp_rw [Finset.sum_mul]
-  calc
-    (∑ j, ∑ i with f i = j, x i * v j k) =
-        ∑ j, ∑ i with f i = j, x i * v (f i) k := by
-      apply Finset.sum_congr rfl
-      intro j _
-      apply Finset.sum_congr rfl
-      intro i hi
-      rw [Finset.mem_filter] at hi
-      rw [hi.2]
-    _ = ∑ i, x i * v (f i) k :=
-      Finset.sum_fiberwise Finset.univ f (fun i ↦ x i * v (f i) k)
-
 noncomputable def barycentricPermutationFaceMap {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 2))) (j : Fin (n + 2)) :
     C(coordinateSet ℝ (Fin (n + 1)), coordinateSet ℝ (Fin (n + 2))) :=
@@ -57,7 +32,7 @@ private theorem barycentricPermutationSimplexMap_stdSimplexMap_succAbove
     (x : coordinateSet ℝ (Fin (n + 1))) :
     barycentricPermutationSimplexMap σ (coordinateMap j.succAbove x) =
       barycentricPermutationFaceMap σ j x := by
-  exact affineStandardSimplexMap_stdSimplexMap _ _ x
+  exact affineStandardSimplexMap_stdSimplex_map _ _ x
 
 noncomputable def barycentricFaceOfSingularSimplex
     (X : TopCat) {n : ℕ} (s : (TopCat.toSSet.obj X) _⦋n + 1⦌)
@@ -347,29 +322,6 @@ private theorem nonemptyFaceBarycenter_image_succAbove
     rw [hright]
     simp only [hmem]
 
-private theorem stdSimplexMap_affineStandardSimplexMap
-    {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fintype μ]
-    (f : κ → μ) (v : ι → coordinateSet ℝ κ)
-    (x : coordinateSet ℝ ι) :
-    coordinateMap f (affineStandardSimplexMap v x) =
-      affineStandardSimplexMap (fun i ↦ coordinateMap f (v i)) x := by
-  classical
-  apply Subtype.ext
-  funext l
-  change (FunOnFinite.linearMap ℝ ℝ f
-      (affineStandardSimplexMap v x)) l =
-    ∑ i, x i * (FunOnFinite.linearMap ℝ ℝ f (v i)) l
-  simp only [FunOnFinite.linearMap_apply_apply,
-    affineStandardSimplexMap_apply]
-  change (∑ k ∈ Finset.univ.filter (fun k ↦ f k = l),
-      ∑ i, x i * v i k) =
-    ∑ i, x i *
-      ∑ k ∈ Finset.univ.filter (fun k ↦ f k = l), v i k
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [Finset.mul_sum]
-
 noncomputable def standardSimplexFaceMap {n : ℕ} (r : Fin (n + 2)) :
     C(coordinateSet ℝ (Fin (n + 1)), coordinateSet ℝ (Fin (n + 2))) :=
   ⟨coordinateMap r.succAbove, continuous_coordinateMap _⟩
@@ -409,7 +361,7 @@ private theorem barycentricPermutationFaceMap_appendLastPerm_last
             (barycentricPrefix_nonempty τ k)) :=
         nonemptyFaceBarycenter_image_succAbove r _ _
   rw [hv]
-  exact (stdSimplexMap_affineStandardSimplexMap r.succAbove _ x).symm
+  exact (stdSimplex_map_affineStandardSimplexMap r.succAbove _ x).symm
 
 private theorem barycentricFaceOfSingularSimplex_appendLastPerm_last
     (X : TopCat) {n : ℕ}

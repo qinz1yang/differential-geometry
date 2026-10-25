@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-private theorem isEmbedding_domRestrict_of_subset {X Y : Type*} [TopologicalSpace X]
+theorem isEmbedding_domRestrict_of_subset {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} {K U : Set X}
     (hf : Topology.IsEmbedding (K.domRestrict f)) (hUK : U ⊆ K) :
     Topology.IsEmbedding (U.domRestrict f) :=

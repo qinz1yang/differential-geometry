@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Classification
 import DifferentialGeometry.Topology.Covering.CylindricalModel
 import DifferentialGeometry.Topology.Covering.SmoothLift
 import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.NoncompactShrinkerCylinderReduction
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 
@@ -77,56 +79,6 @@ private theorem roundTwoSphereShrinkerMetric_eq_scaleMetric :
     roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2)]
   norm_num
 
-private theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b : X) :
-    a ∈ MulAction.orbit (⊥ : Subgroup (Equiv.Perm X)) b ↔ a = b := by
-  constructor
-  · rintro ⟨g, rfl⟩
-    have hg : g = 1 := Subtype.ext (Subgroup.mem_bot.mp g.property)
-    simp [hg]
-  · intro h
-    rw [h]
-    exact MulAction.mem_orbit_self b
-
-private theorem mem_orbit_cylinderAntipodalGroup_iff {a b : Cylinder} :
-    a ∈ MulAction.orbit cylinderAntipodalGroup b ↔
-      a = b ∨ a = DifferentialGeometry.Geometry.cylinderAntipodalDiffeomorph b := by
-  constructor
-  · rintro ⟨g, rfl⟩
-    rcases cylinderAntipodalGroup_eq_one_or_generator g with h | h
-    · left
-      change g.1 b = b
-      rw [h]
-      rfl
-    · right
-      change g.1 b = DifferentialGeometry.Geometry.cylinderAntipodalDiffeomorph b
-      rw [h]
-      rfl
-  · rintro (ha | h)
-    · rw [ha]
-      exact MulAction.mem_orbit_self b
-    · rw [h]
-      exact ⟨cylinderAntipodalGroupGenerator, cylinderAntipodalGroupGenerator_smul b⟩
-
-private theorem mem_orbit_cylinderDiagonalGroup_iff {a b : Cylinder} :
-    a ∈ MulAction.orbit cylinderDiagonalGroup b ↔
-      a = b ∨ a = DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph b := by
-  constructor
-  · rintro ⟨g, rfl⟩
-    rcases cylinderDiagonalGroup_eq_one_or_generator g with h | h
-    · left
-      change g.1 b = b
-      rw [h]
-      rfl
-    · right
-      change g.1 b = DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph b
-      rw [h]
-      rfl
-  · rintro (ha | h)
-    · rw [ha]
-      exact MulAction.mem_orbit_self b
-    · rw [h]
-      exact ⟨cylinderDiagonalGroupGenerator, cylinderDiagonalGroupGenerator_smul b⟩
-
 section Glue
 
 omit [CompleteSpace E] [NoncompactSpace M] in
@@ -151,9 +103,9 @@ private theorem solitonModelCovering_lift_pullback
   have hd : mfderiv CylinderI I Lift x = mfderiv CylinderI I cover x := by
     ext v
     have hcomp := mfderiv_comp_apply x
-      (UniversalCover.hasMFDerivAt_proj (I := I) (Lift x)).mdifferentiableAt
+      (UniversalCover.proj_deriv_id (I := I) (Lift x)).mdifferentiableAt
       (Lift.mdifferentiable (by decide) x) v
-    rw [(UniversalCover.hasMFDerivAt_proj (I := I) (Lift x)).mfderiv, hfff] at hcomp
+    rw [(UniversalCover.proj_deriv_id (I := I) (Lift x)).mfderiv, hfff] at hcomp
     exact hcomp.symm
   rw [hd]
   have hm := solitonModelCovering_metric hcover x v w

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SLTLocalWBP6SL
 
 set_option autoImplicit false
 
@@ -24,129 +25,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-
-private theorem mem_of_edist_le_of_lt_P6L {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y w v : M) {a b r : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ r) (hU : ∀ x ∈ riemannianBallOf g y r, x ∈ U)
-    (hw : riemannianEDistOf g y w ≤ ENNReal.ofReal a)
-    (hv : riemannianEDistOf g w v < ENNReal.ofReal b) : v ∈ U := by
-  apply hU
-  change riemannianEDistOf g y v < ENNReal.ofReal r
-  calc riemannianEDistOf g y v ≤ riemannianEDistOf g y w + riemannianEDistOf g w v :=
-        riemannianEDistOf_triangle _ _ _ _
-    _ < ENNReal.ofReal a + ENNReal.ofReal b :=
-        ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hw) hw hv
-    _ = ENNReal.ofReal (a + b) := (ENNReal.ofReal_add ha hb).symm
-    _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hab
-
-private theorem edist_chain_le_P6L {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (p : ℕ → M) {r₀ : ℝ} (hr₀ : 0 ≤ r₀) {N : ℕ}
-    (hchain : ∀ k < N, p (k + 1) ∈ riemannianBallOf g (p k) r₀) :
-    ∀ k ≤ N, riemannianEDistOf g (p 0) (p k) ≤ ENNReal.ofReal (k * r₀) := by
-  intro k
-  induction k with
-  | zero =>
-    intro _
-    rw [riemannianEDistOf_self]
-    exact zero_le
-  | succ k ih =>
-    intro hk
-    have h1 := ih (by omega)
-    have h2 : riemannianEDistOf g (p k) (p (k + 1)) < ENNReal.ofReal r₀ := hchain k (by omega)
-    calc riemannianEDistOf g (p 0) (p (k + 1)) ≤
-          riemannianEDistOf g (p 0) (p k) + riemannianEDistOf g (p k) (p (k + 1)) :=
-          riemannianEDistOf_triangle _ _ _ _
-      _ ≤ ENNReal.ofReal (k * r₀) + ENNReal.ofReal r₀ := add_le_add h1 h2.le
-      _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) * r₀) := by
-          rw [← ENNReal.ofReal_add (by positivity) hr₀]
-          push_cast
-          ring_nf
-
-private theorem rebase_ball_subset_P6L {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) {A R m c Rad : ℝ}
-    (hA : 0 < A) (hR : 0 < R) (hRm : R ≤ m) (hc0 : 0 < c) (hc : c ≤ 1 / 20) (hRad : A + 1 ≤ Rad)
-    (hUy : ∀ w ∈ riemannianBallOf g y (Rad / Real.sqrt R), w ∈ U) :
-    ∀ w, riemannianEDistOf g y w < ENNReal.ofReal (A / Real.sqrt R) →
-      riemannianBallOf g w (2 * (2 * (c / Real.sqrt (2 * m)))) ⊆ U := by
-  intro w hw v hv
-  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
-  have hs : Real.sqrt R ≤ Real.sqrt (2 * m) := Real.sqrt_le_sqrt (by linarith)
-  have hb : c / Real.sqrt (2 * m) ≤ c / Real.sqrt R := div_le_div_of_nonneg_left hc0.le hsR hs
-  have hc' : c / Real.sqrt R ≤ (1 / 20) / Real.sqrt R := div_le_div_of_nonneg_right hc hsR.le
-  refine mem_of_edist_le_of_lt_P6L g U y w v (a := A / Real.sqrt R)
-    (b := 2 * (2 * (c / Real.sqrt (2 * m)))) (div_nonneg hA.le (Real.sqrt_nonneg R))
-    (by positivity) ?_ hUy hw.le hv
-  have hsum : A / Real.sqrt R + (1 / 20 + 1 / 20 + 1 / 20 + 1 / 20) / Real.sqrt R ≤
-      Rad / Real.sqrt R := by
-    rw [← add_div]
-    exact div_le_div_of_nonneg_right (by linarith) hsR.le
-  have h4 : (1 / 20 + 1 / 20 + 1 / 20 + 1 / 20) / Real.sqrt R = 4 * ((1 / 20) / Real.sqrt R) := by
-    ring
-  linarith
-
-private theorem chain_ball_subset_P6L {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) (pc : ℕ → M)
-    {A R m c Rad : ℝ} {Nc : ℕ} (hR : 0 < R) (hRm : R ≤ m) (hc0 : 0 < c) (hc : c ≤ 1 / 20)
-    (hpc0 : pc 0 = y)
-    (hchain : ∀ k < Nc, pc (k + 1) ∈ riemannianBallOf g (pc k) (c / (2 * Real.sqrt (2 * m))))
-    (hNc : (Nc : ℝ) * (c / (2 * Real.sqrt (2 * m))) ≤
-      2 * (A / Real.sqrt R) + 2 * (c / (2 * Real.sqrt (2 * m))))
-    (hRad : 2 * A + 1 ≤ Rad)
-    (hUy : ∀ w ∈ riemannianBallOf g y (Rad / Real.sqrt R), w ∈ U) :
-    ∀ k < Nc, ∀ w ∈ riemannianBallOf g (pc k) (c / (2 * Real.sqrt (2 * m))), w ∈ U := by
-  intro k hk w hw
-  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
-  have hs : Real.sqrt R ≤ Real.sqrt (2 * m) := Real.sqrt_le_sqrt (by linarith)
-  have hm : 0 < Real.sqrt (2 * m) := hsR.trans_le hs
-  have hr₀ : 0 < c / (2 * Real.sqrt (2 * m)) := by positivity
-  have hd := edist_chain_le_P6L g pc hr₀.le hchain k hk.le
-  rw [hpc0] at hd
-  have hkN : (k : ℝ) * (c / (2 * Real.sqrt (2 * m))) ≤
-      (Nc : ℝ) * (c / (2 * Real.sqrt (2 * m))) :=
-    mul_le_mul_of_nonneg_right (by exact_mod_cast hk.le) hr₀.le
-  have hr₀le : c / (2 * Real.sqrt (2 * m)) ≤ (1 / 20) / Real.sqrt R := by
-    have h2 : Real.sqrt R ≤ 2 * Real.sqrt (2 * m) := by linarith
-    calc _ ≤ c / Real.sqrt R := div_le_div_of_nonneg_left hc0.le hsR h2
-      _ ≤ _ := div_le_div_of_nonneg_right hc hsR.le
-  refine mem_of_edist_le_of_lt_P6L g U y (pc k) w (a := (k : ℝ) * (c / (2 * Real.sqrt (2 * m))))
-    (b := c / (2 * Real.sqrt (2 * m))) (by positivity) hr₀.le ?_ hUy hd hw
-  have hsum : 2 * (A / Real.sqrt R) + 3 * ((1 / 20) / Real.sqrt R) ≤ Rad / Real.sqrt R := by
-    rw [show 2 * (A / Real.sqrt R) + 3 * ((1 / 20) / Real.sqrt R) =
-      (2 * A + 3 / 20) / Real.sqrt R by ring]
-    exact div_le_div_of_nonneg_right (by linarith) hsR.le
-  linarith
-
-private theorem scaled_ball_subset_of_base_ball_P6L {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (A : P.ClosedSlab a s) {Q R Ar Rtp Rad : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hRQ : R ≤ Q)
-    (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (y : P.Carrier)
-    (U : Set P.Carrier)
-    (hxy : riemannianEDistOf (A.flow.base.metric s) y x.val < ENNReal.ofReal (Ar / Real.sqrt R))
-    (hAr : 0 ≤ Ar) (hRtp : 0 ≤ Rtp) (hRad : Ar + Rtp ≤ Rad)
-    (hUy : ∀ w ∈ riemannianBallOf (A.flow.base.metric s) y (Rad / Real.sqrt R), w ∈ U) :
-    ∀ w ∈ riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x Rtp,
-      w.val ∈ U := by
-  intro w hw
-  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
-  rw [show Rtp = Real.sqrt Q * (Rtp / Real.sqrt Q) from (mul_div_cancel₀ _ hsQ.ne').symm,
-    DifferentialGeometry.riemannianBallOf_scaleMetric] at hw
-  have hw' : riemannianEDistOf (A.flow.base.metric s) x.val w.val <
-      ENNReal.ofReal (Rtp / Real.sqrt Q) := by
-    have h := hw
-    change riemannianEDistOf (A.endpointTerminalLimitMetric P).metric x w < _ at h
-    rwa [A.riemannianEDistOf_endpointTerminalLimitMetric] at h
-  have hle : Rtp / Real.sqrt Q ≤ Rtp / Real.sqrt R :=
-    div_le_div_of_nonneg_left hRtp hsR (Real.sqrt_le_sqrt hRQ)
-  refine mem_of_edist_le_of_lt_P6L _ U y x.val w.val (a := Ar / Real.sqrt R)
-    (b := Rtp / Real.sqrt Q) (by positivity) (by positivity) ?_ hUy hxy.le hw'
-  have hsum : Ar / Real.sqrt R + Rtp / Real.sqrt R ≤ Rad / Real.sqrt R := by
-    rw [← add_div]
-    exact div_le_div_of_nonneg_right hRad hsR.le
-  linarith
 
 private theorem rebase_lam_bound_P6L {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K) (hR : 0 < R)
     (hRQ : R ≤ Q) (hQK : Q ≤ K * R) (hL : 0 < L) (hr₀ : r₀ = L / (2 * Real.sqrt (2 * Q)))
@@ -278,7 +156,7 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
   have hRadA : A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
     linarith only [hRad, hA, this]
-  have hUreb (n : ℕ) := rebase_ball_subset_P6L ((G n).flow.base.metric (t n)) (U n) (y n) hA
+  have hUreb (n : ℕ) := rebase_ball_subset ((G n).flow.base.metric (t n)) (U n) (y n) hA
     (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
     (Asl n).exists_rebase_chain_P6L Cgrad (hq n) (U n)
@@ -315,7 +193,7 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
   have hRad2 : 2 * A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
     linarith only [hRad, hA, this]
-  have hchainUc (n : ℕ) := chain_ball_subset_P6L ((G n).flow.base.metric (t n)) (U n) (y n)
+  have hchainUc (n : ℕ) := chain_ball_subset ((G n).flow.base.metric (t n)) (U n) (y n)
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
   have htr (n : ℕ) := RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_P6L
@@ -326,7 +204,7 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
     (fun _ _ => hr₀ n) (hchainc n) (hchainUc n) (hMc n) (hlamc n)
   have hRad3 : A + (2 * A * Real.sqrt K + 3) ≤ Rad := by
     linarith only [hRad, hA]
-  have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball_P6L (Asl n)
+  have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball (Asl n)
     (zero_lt_one.trans_le (hQ1 n)) (hRpos n)
     (by rw [hxQ n]; exact le_max_right _ _) (x n) (y n) (U n) (hxy n) hA.le
     (by positivity : (0 : ℝ) ≤ 2 * A * Real.sqrt K + 3) hRad3 (hUy n)

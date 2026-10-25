@@ -274,30 +274,6 @@ theorem contractionBoundedBy_curvatureReactionPair [Fintype Idx] :
   · linarith only [hb1.1, hb2.2, hb3.1, hb4.2]
   · linarith only [hb1.2, hb2.1, hb3.2, hb4.1]
 
-theorem abs_sum_recursiveCurvatureContraction_le [Fintype Idx]
-    (Q : ContractionMap Idx) (κ : Real)
-    (hQ : contractionBoundedBy Q (8 * κ))
-    (hC : ∀ q : ℕ,
-      contractionBoundedBy (Idx := Idx) (curvatureSlotContraction q) (2 * (q : Real) * κ))
-    (A : ℕ → SlotArray Idx) (b : ℕ → Real)
-    (hA : ∀ (i : ℕ) (s : ℕ → Idx), |A i s| ≤ b i) (k : ℕ) (s : ℕ → Idx) :
-    |∑ i ∈ Finset.range (k + 1),
-        recursiveCurvatureContraction Q i (k - i) (A i) (A (k - i)) s| ≤
-      ∑ i ∈ Finset.range (k + 1),
-        contractionBoundConstant κ i (k - i) * (b i * b (k - i)) :=
-  DifferentialGeometry.Analysis.Parabolic.abs_sum_recursiveContraction_le Q κ hQ hC A b hA k s
-
-theorem sum_contractionBoundConstant_succ (κ : Real) (k : ℕ) :
-    (∑ i ∈ Finset.range (k + 1 + 1), contractionBoundConstant κ i (k + 1 - i)) =
-      2 * (∑ i ∈ Finset.range (k + 1), contractionBoundConstant κ i (k - i)) +
-        2 * ((4 + k : ℕ) : Real) * κ :=
-  DifferentialGeometry.Analysis.Parabolic.sum_recursiveContractionBound_succ κ k
-
-theorem sum_contractionBoundConstant_eq (κ : Real) (k : ℕ) :
-    (∑ i ∈ Finset.range (k + 1), contractionBoundConstant κ i (k - i)) =
-      (18 * 2 ^ k - 2 * (k : Real) - 10) * κ :=
-  DifferentialGeometry.Analysis.Parabolic.sum_recursiveContractionBound_eq κ k
-
 theorem compPairMulti_sum [Fintype Idx] {r n : ℕ}
     (F : ℕ → (Fin r → Idx) → Real) (B : (Fin r → Idx) → Real) :
     compPairMulti (fun m => ∑ i ∈ Finset.range n, F i m) B =
@@ -373,7 +349,7 @@ theorem abs_multiReactionDown_le_contractionBoundConstant
           recursiveCurvatureContraction Q i (k - i) (A i) (A (k - i)) (componentSlotSeq m)| ≤
         ∑ i ∈ Finset.range (k + 1),
           contractionBoundConstant κ i (k - i) * (b i * b (k - i)) := fun m =>
-    abs_sum_recursiveCurvatureContraction_le Q κ hQ hC A b hA k (componentSlotSeq m)
+    Analysis.Parabolic.abs_sum_recursiveContraction_le Q κ hQ hC A b hA k (componentSlotSeq m)
   rw [abs_mul]
   have habs2 : |(2 : Real)| = 2 := by norm_num
   rw [habs2]

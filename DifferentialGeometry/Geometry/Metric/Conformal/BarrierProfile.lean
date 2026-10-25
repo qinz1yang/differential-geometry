@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import DifferentialGeometry.Geometry.Metric.Conformal.ConnectionOfContDiff
 import DifferentialGeometry.Geometry.Operator.HessianComposition
+import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
 
 set_option autoImplicit false
 noncomputable section
@@ -170,27 +171,6 @@ theorem hessFun_comp_of_contDiffOn
   rw [← hessFun_congr g hc, hessFun_comp g hF' hu,
     heq.deriv_eq, heq.deriv.deriv_eq]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-private theorem contMDiff_comp_of_contDiffOn
-    {f : ℝ → ℝ} {s : Set ℝ} (hs : IsOpen s) (hf : ContDiffOn ℝ ∞ f s)
-    {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hmem : ∀ x, u x ∈ s) :
-    ContMDiff I 𝓘(ℝ) ∞ (fun x => f (u x)) := by
-  intro x
-  exact ((hf (u x) (hmem x)).contDiffAt (hs.mem_nhds (hmem x))).comp_contMDiffAt
-    hu.contMDiffAt
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-private theorem differential_scalar_comp {f : ℝ → ℝ} {u : M → ℝ}
-    (x : M) (hf : DifferentiableAt ℝ f (u x))
-    (hu : MDifferentiableAt I 𝓘(ℝ) u x) (v : TangentSpace I x) :
-    mvfderiv I (fun y => f (u y)) x v = deriv f (u x) * mvfderiv I u x v := by
-  have hh := mvfderiv_comp_apply (I := 𝓘(ℝ)) (I' := I)
-    (f := u) (g := f) x hf.mdifferentiableAt hu v
-  rw [mvfderiv_real_model_eq_fderiv, hf.hasDerivAt.hasFDerivAt.fderiv,
-    ← mvfderiv_real_eq_mfderiv I u x v] at hh
-  simpa only [Function.comp_def, ContinuousLinearMap.toSpanSingleton_apply,
-    smul_eq_mul, mul_comm] using hh
-
 private theorem conformal_hessian_diagonal
     (g : SmoothRiemannianMetric I M) {F f : M → ℝ}
     (hF : ContMDiff I 𝓘(ℝ) ∞ F) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -213,7 +193,7 @@ def profileMetric (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a) :
     SmoothRiemannianMetric I M :=
   conformalMetricOfContDiff g (fun x => logWeight a (ρ x))
-    (contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa)
+    (RicciFlow.LongTime.contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 theorem profileMetric_inner
@@ -231,7 +211,7 @@ theorem barrier_comp_smooth
     (a : ℝ) (ha : 0 < a) (ρ : M → ℝ)
     (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a) :
     ContMDiff I 𝓘(ℝ) ∞ (fun x => barrier a (ρ x)) :=
-  contMDiff_comp_of_contDiffOn isOpen_Iio (barrier_smoothOn ha) hρ hρa
+  RicciFlow.LongTime.contMDiff_comp_of_contDiffOn isOpen_Iio (barrier_smoothOn ha) hρ hρa
 
 theorem hess_profileMetric_barrier
     (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
@@ -242,7 +222,7 @@ theorem hess_profileMetric_barrier
         (hessFun g ρ x v v + deriv (logWeight a) (ρ x) *
           g.inner x (gradFun g ρ x) (gradFun g ρ x) * g.inner x v v) := by
   have hF : ContMDiff I 𝓘(ℝ) ∞ (fun y => logWeight a (ρ y)) :=
-    contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa
+    RicciFlow.LongTime.contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa
   have hb := barrier_comp_smooth a ha ρ hρ hρa
   have hFd : DifferentiableAt ℝ (logWeight a) (ρ x) :=
     (logWeight_hasDerivAt ha (hρa x)).differentiableAt

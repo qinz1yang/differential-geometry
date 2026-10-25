@@ -24,7 +24,7 @@ private local instance standardWindowSpatialSigmaCompact (D : ℝ) :
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-private theorem nonempty_window_tangentOrientation (D : ℝ) :
+theorem nonempty_window_tangentOrientation (D : ℝ) :
     Nonempty (TangentOrientationSection (standardCapWindow D)) := by
   let e := (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)).symm
   let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation

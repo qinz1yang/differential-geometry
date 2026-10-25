@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCells
 import DifferentialGeometry.Topology.PiecewiseLinear.StarSubdivision
+import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 
 open Set
 
@@ -69,7 +70,7 @@ theorem exists_isSubdivision_derivedCells_subset_cover
       hsR.2 (s.centroid_mem_convexHull (R.nonempty_of_mem_faces hsR.1))
     have hcentroidCell : s.centroid ℝ id ∈ (derivedNeighborhoodCell R s).space := by
       rw [derivedNeighborhoodCell_space_eq_closedStar R hsR.1]
-      exact mem_closedStar_self _ hc
+      exact mem_closedStar_of_singleton_mem _ hc
     exact (hj (hcell hcentroidCell) hcentroid).elim
   | some i => exact ⟨i, hj, hcell.trans hj⟩
 

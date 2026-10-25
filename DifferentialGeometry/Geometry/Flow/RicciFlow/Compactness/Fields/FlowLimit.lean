@@ -1122,7 +1122,7 @@ theorem flowLimit_of_regularity
       co x v w htIcc).hasDerivAt hIcc
   have hsol : IsSolutionOn (I := I)
       ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := mc.limit.M) X.D) :=
-    DifferentialGeometry.RicciFlow.isSolutionOn_of_regularity
+    DifferentialGeometry.RicciFlow.isSolutionOn_of_reg
       (I := I) co.gInf hsmooth hpde hscalarCont hscalarTime hricciCont hrm04Cont
   have hzero : co.gInf 0 = mc.limit.metric :=
     endgameCo_zero Φ₀ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax

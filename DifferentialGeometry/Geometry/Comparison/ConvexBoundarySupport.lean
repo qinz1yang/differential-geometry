@@ -195,7 +195,7 @@ theorem eventually_not_mem_maxSliceLocus_of_inner_neg
     ∀ᶠ s in 𝓝[>] (0 : ℝ),
       intrinsicGeodesic (I := I) g hEnorm p v s ∉ maxSliceLocus I C := by
   have hnegv : g.inner p (-v) (-v) = 1 := by
-    rw [← neg_one_smul ℝ v, gInner_smul_self (I := I) g p (-1) v, hv]
+    rw [← neg_one_smul ℝ v, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p (-1) v, hv]
     norm_num
   have hnegu : 0 < g.inner p u (-v) := by
     have hmapneg : g.inner p u (-v) = -g.inner p u v := by

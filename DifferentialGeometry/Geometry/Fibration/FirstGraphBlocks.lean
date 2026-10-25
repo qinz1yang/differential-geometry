@@ -88,7 +88,7 @@ theorem tg_scaled_block_pointwise {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A
     fun w => mvfderiv_comp_hasFDerivAt hV (hGd (Vf x)).hasFDerivAt w
   have hdRσ : ∀ w, mvfderiv I (fun y => R * σ y) x w = R * mvfderiv I σ x w := by
     intro w
-    rw [mvfderiv_mul_apply mdifferentiableAt_const hσ, mvfderiv_const]
+    rw [Connection.mvfderiv_mul_apply mdifferentiableAt_const hσ, mvfderiv_const]
     simp
   have hdf : ∀ w, mvfderiv I f x w =
       (R * σ x) • fderiv ℝ G (Vf x) (mvfderiv I Vf x w) +

@@ -6,7 +6,7 @@ open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
 
-private lemma p2_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+lemma p2_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga1 : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
     (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3,
@@ -45,20 +45,6 @@ private lemma p2_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
   rw [hfs b a]
   ring
 
-private lemma p2_h4 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
-    (ga0 : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
-    (i j : Fin n) :
-    (∑ b0, ∑ b1, ∑ b2, ∑ b3,
-      (2 : ℝ) * (ig b2 b3 * ga0 b2 b3 b0 * (ga0 i j b1 * f b0 b1))) =
-      (2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d,
-        f a b * ga0 i j a * ga0 c d b * ig c d) := by
-  simp only [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
-    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hfs b a]
-  ring
-
 theorem connection_square_block_normal_form {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
@@ -80,7 +66,7 @@ theorem connection_square_block_normal_form {n : ℕ} (ig f : Fin n → Fin n �
     simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, Finset.sum_mul,
       mul_sub, sub_mul, Finset.sum_sub_distrib]
   rw [h1, p2_h1 ig f ga1 hfs i j, p2_h2 ig f ga0 ga1 i j,
-    p2_h3 ig f ga0 ga1 hfs i j, p2_h4 ig f ga0 hfs i j]
+    p2_h3 ig f ga0 ga1 hfs i j, p2_h1 ig f ga0 hfs i j]
   ring
 
 end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm

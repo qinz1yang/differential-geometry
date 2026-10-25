@@ -57,7 +57,7 @@ lemma hasDerivAt_chartCoord {P : ℝ → E} {P' : E} {s : ℝ} (hP : HasDerivAt 
 variable [InnerProductSpace ℝ E]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma partial_snd_apply_one (G : ℝ × ℝ → E) (u t : ℝ)
+lemma partial_snd_apply_one (G : ℝ × ℝ → E) (u t : ℝ)
     (h : DifferentiableAt ℝ G (u, t)) :
     fderiv ℝ (fun v : ℝ => G (u, v)) t (1 : ℝ) = fderiv ℝ G (u, t) (0, 1) := by
   have hcomp : (fun v : ℝ => G (u, v)) = G ∘ (fun v : ℝ => (u, v)) := rfl
@@ -69,7 +69,7 @@ private lemma partial_snd_apply_one (G : ℝ × ℝ → E) (u t : ℝ)
   simp [ContinuousLinearMap.inr]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma partial_fst_apply_one (G : ℝ × ℝ → E) (s v : ℝ)
+lemma partial_fst_apply_one (G : ℝ × ℝ → E) (s v : ℝ)
     (h : DifferentiableAt ℝ G (s, v)) :
     fderiv ℝ (fun u : ℝ => G (u, v)) s (1 : ℝ) = fderiv ℝ G (s, v) (1, 0) := by
   have hcomp : (fun u : ℝ => G (u, v)) = G ∘ (fun u : ℝ => (u, v)) := rfl
@@ -340,26 +340,6 @@ end FixedChartCurvatureHelpers
 namespace TwoParameterDerivative
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-lemma partial_snd_apply_one (G : ℝ × ℝ → E) (u t : ℝ)
-    (h : DifferentiableAt ℝ G (u, t)) :
-    fderiv ℝ (fun v : ℝ => G (u, v)) t (1 : ℝ) = fderiv ℝ G (u, t) (0, 1) := by
-  have hcomp : (fun v : ℝ => G (u, v)) = G ∘ (fun v : ℝ => (u, v)) := rfl
-  have hincl : HasFDerivAt (fun v : ℝ => (u, v)) (ContinuousLinearMap.inr ℝ ℝ ℝ) t :=
-    hasFDerivAt_prodMk_right u t
-  have hG : HasFDerivAt G (fderiv ℝ G (u, t)) (u, t) := h.hasFDerivAt
-  have hch := hG.comp t hincl
-  rw [hcomp, hch.fderiv]; simp [ContinuousLinearMap.inr]
-
-lemma partial_fst_apply_one (G : ℝ × ℝ → E) (s v : ℝ)
-    (h : DifferentiableAt ℝ G (s, v)) :
-    fderiv ℝ (fun u : ℝ => G (u, v)) s (1 : ℝ) = fderiv ℝ G (s, v) (1, 0) := by
-  have hcomp : (fun u : ℝ => G (u, v)) = G ∘ (fun u : ℝ => (u, v)) := rfl
-  have hincl : HasFDerivAt (fun u : ℝ => (u, v)) (ContinuousLinearMap.inl ℝ ℝ ℝ) s :=
-    hasFDerivAt_prodMk_left s v
-  have hG : HasFDerivAt G (fderiv ℝ G (s, v)) (s, v) := h.hasFDerivAt
-  have hch := hG.comp s hincl
-  rw [hcomp, hch.fderiv]; simp [ContinuousLinearMap.inl]
-
 private lemma hasDerivAt_fderiv_slice_fst {G : ℝ × ℝ → E} {s t : ℝ}
     (hG : ContDiffAt ℝ 2 G (s, t)) (w : ℝ × ℝ) :
     HasDerivAt (fun u : ℝ => fderiv ℝ G (u, t) w)
@@ -414,7 +394,6 @@ lemma hasDerivAt_partial_snd (F : ℝ → ℝ → E) (s t : ℝ)
     rw [hFv]
     exact partial_snd_apply_one G u t hu
   exact hbase.congr_of_eventuallyEq hev
-
 
 lemma hasDerivAt_slice_fst (F : ℝ → ℝ → E) (s t : ℝ)
     (hF : DifferentiableAt ℝ (fun p : ℝ × ℝ => F p.1 p.2) (s, t)) :
@@ -474,7 +453,6 @@ lemma hasDerivAt_partial_fst (F : ℝ → ℝ → E) (s t : ℝ)
     rw [hFu]
     exact partial_fst_apply_one G s v hv
   exact hbase.congr_of_eventuallyEq hev
-
 
 end TwoParameterDerivative
 
@@ -1046,9 +1024,9 @@ lemma commutator_eq_chartRiemannCLM
   set Yv : E := Y s t with hYv
   have hGdiff : DifferentiableAt ℝ G (s, t) := hF.differentiableAt two_ne_zero
   have hpf₁ : fderiv ℝ (fun u : ℝ => extChartAt I α (f u t)) s (1 : ℝ) = D₁ :=
-    TwoParameterDerivative.partial_fst_apply_one (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)) s t hGdiff
+    Variation.partial_fst_apply_one (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)) s t hGdiff
   have hpf₂ : fderiv ℝ (fun v : ℝ => extChartAt I α (f s v)) t (1 : ℝ) = D₂ :=
-    TwoParameterDerivative.partial_snd_apply_one (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)) s t hGdiff
+    Variation.partial_snd_apply_one (fun p : ℝ × ℝ => extChartAt I α (f p.1 p.2)) s t hGdiff
   have hSchwarzF : fderiv ℝ (fderiv ℝ G) (s, t) (1, 0) (0, 1)
       = fderiv ℝ (fderiv ℝ G) (s, t) (0, 1) (1, 0) := by
     have hsymm : IsSymmSndFDerivAt ℝ G (s, t) := by
@@ -1073,10 +1051,10 @@ lemma commutator_eq_chartRiemannCLM
         (chartChristoffelContraction (I := I) g α D₁ Yv y₀)]
   have hYpf₁ : fderiv ℝ (fun u : ℝ => Y u t) s (1 : ℝ)
       = fderiv ℝ (fun p : ℝ × ℝ => Y p.1 p.2) (s, t) (1, 0) :=
-    TwoParameterDerivative.partial_fst_apply_one (fun p : ℝ × ℝ => Y p.1 p.2) s t (hY.differentiableAt two_ne_zero)
+    Variation.partial_fst_apply_one (fun p : ℝ × ℝ => Y p.1 p.2) s t (hY.differentiableAt two_ne_zero)
   have hYpf₂ : fderiv ℝ (fun v : ℝ => Y s v) t (1 : ℝ)
       = fderiv ℝ (fun p : ℝ × ℝ => Y p.1 p.2) (s, t) (0, 1) :=
-    TwoParameterDerivative.partial_snd_apply_one (fun p : ℝ × ℝ => Y p.1 p.2) s t (hY.differentiableAt two_ne_zero)
+    Variation.partial_snd_apply_one (fun p : ℝ × ℝ => Y p.1 p.2) s t (hY.differentiableAt two_ne_zero)
   rw [hYpf₁, hYpf₂, hSchwarzY]
   set mY : E := fderiv ℝ (fderiv ℝ (fun p : ℝ × ℝ => Y p.1 p.2)) (s, t) (0, 1) (1, 0) with hmY
   set mF : E := fderiv ℝ (fderiv ℝ G) (s, t) (0, 1) (1, 0) with hmF

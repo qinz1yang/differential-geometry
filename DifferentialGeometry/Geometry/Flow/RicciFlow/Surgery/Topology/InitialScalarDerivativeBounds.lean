@@ -17,17 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 
-theorem exists_uniform_initial_scalar_derivative_bounds
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ τ : ℝ, 0 < τ ∧ ∀ C : ℝ, 0 < C → ∃ q : ℝ, 0 < q ∧
-      ∀ {finish : ℝ} (G : P.IncomingSlab 0 finish), G.flow.base.metric 0 = g →
-      ∀ t ∈ Ioc 0 τ, t < finish → ∀ x : P.Carrier,
-        (G.flow.base.metric t).inner x (gradientFun (G.flow.base.metric t) (G.flow.scalar t) x)
-          (gradientFun (G.flow.base.metric t) (G.flow.scalar t) x) <
-            C ^ 2 * (max q (G.flow.scalar t x)) ^ 3 ∧
-        |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| <
-          C * (max q (G.flow.scalar t x)) ^ 2 := DifferentialGeometry.PDE.RicciFlow.exists_uniform_initial_scalar_derivative_bounds P g
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
@@ -129,7 +118,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem incoming_metric_cast_initial_time
+theorem incoming_metric_cast_initial_time
     {P : OrientedThreeStage.{u}} {a b finish : ℝ} (h : a = b)
     (G : P.IncomingSlab a finish) :
     (h ▸ G : P.IncomingSlab b finish).flow.base.metric = G.flow.base.metric := by

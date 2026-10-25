@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Estimates.WeightedSums
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
 
 noncomputable section
 
@@ -57,24 +58,6 @@ theorem eLpNorm_le_wkpNorm
   rwa [wkpNorm_zero (d := d) p u Ω] at h0
 
 omit [NeZero d] in
-theorem MemWkp.finset_sum
-    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
-    {ι : Type*} (s : Finset ι) (f : ι → E → ℝ)
-    (hf : ∀ i ∈ s, MemWkp (d := d) k p (f i) Ω) :
-    MemWkp (d := d) k p (fun x => ∑ i ∈ s, f i x) Ω := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-      simpa using MemWkp_zero_fun (d := d) hp hΩ
-  | insert a t ha iht =>
-      have h_split : (fun x => ∑ i ∈ insert a t, f i x) =
-          (fun x => f a x + ∑ i ∈ t, f i x) := by
-        funext x; rw [Finset.sum_insert ha]
-      rw [h_split]
-      refine MemWkp.add (d := d) hp hΩ (hf a (Finset.mem_insert_self a t)) ?_
-      exact iht (fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
-omit [NeZero d] in
 theorem wkpNorm_sum_le
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     {ι : Type*} (s : Finset ι) (f : ι → E → ℝ)
@@ -98,7 +81,7 @@ theorem wkpNorm_sum_le
       have hs_mem : ∀ i ∈ s, MemWkp (d := d) k p (f i) Ω :=
         fun i hi => hf i (Finset.mem_insert_of_mem hi)
       have h_sum_mem : MemWkp (d := d) k p (fun x => ∑ i ∈ s, f i x) Ω :=
-        MemWkp.finset_sum (d := d) hp hΩ s f hs_mem
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_finset_sum (d := d) hp hΩ s f hs_mem
       have h_triangle :=
         wkpNorm_add_le (d := d) hp hΩ ha_mem h_sum_mem
       exact h_triangle.trans (add_le_add (le_refl _) (ih hs_mem))

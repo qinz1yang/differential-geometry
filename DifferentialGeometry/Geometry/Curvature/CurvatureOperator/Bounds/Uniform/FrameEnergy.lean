@@ -38,26 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma finrank_tensor0SModel_eq_cfec (t : ℕ) :
-    Module.finrank ℝ (Tensor0SModel t ℝ E) = (Module.finrank ℝ E) ^ t := by
-  induction t with
-  | zero =>
-      rw [pow_zero, (continuousMultilinearCurryFin0 ℝ E ℝ).toLinearEquiv.finrank_eq]
-      exact Module.finrank_self ℝ
-  | succ t ih =>
-      rw [(continuousMultilinearCurryLeftEquiv ℝ
-        (fun _ : Fin (t + 1) => E) ℝ).toLinearEquiv.finrank_eq]
-      let φ : (E →L[ℝ] Tensor0SModel t ℝ E) ≃ₗ[ℝ] (E →ₗ[ℝ] Tensor0SModel t ℝ E) :=
-        { toFun := fun f => f.toLinearMap
-          invFun := fun f => LinearMap.toContinuousLinearMap f
-          left_inv := fun _ => rfl
-          right_inv := fun _ => rfl
-          map_add' := fun _ _ => rfl
-          map_smul' := fun _ _ => rfl }
-      rw [φ.finrank_eq, Module.finrank_linearMap, ih]
-      ring
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma finrank_tensorRSSpace_zero_eq (t : ℕ) (x : M) :
@@ -73,8 +53,8 @@ private lemma finrank_tensorRSSpace_zero_eq (t : ℕ) (x : M) :
       right_inv := fun _ => rfl
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  rw [φ.finrank_eq, Module.finrank_linearMap, finrank_tensor0SModel_eq_cfec,
-    finrank_tensor0SModel_eq_cfec, pow_zero, one_mul]
+  rw [φ.finrank_eq, Module.finrank_linearMap, Geometry.Connection.finrank_tensor0SModel_eq,
+    Geometry.Connection.finrank_tensor0SModel_eq, pow_zero, one_mul]
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -170,19 +150,6 @@ private lemma orthonormal_riemannianFiberNormSq_exists_basis
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
 
 omit [SigmaCompactSpace M] in
-theorem exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_single_term_bound
-    (g : SmoothRiemannianMetric I M) (t : ℕ) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ (x : M) {n : ℕ} (e : Fin n → TangentSpace I x),
-        (∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) →
-        ∀ (i j : Fin n) (J : Fin t → Fin n),
-          riemannianFiberNormSq (I := I) (M := M) g 0 t x
-            (riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j)
-              (dualTensorFrameS (I := I) (M := M) g x t e J)) ≤ K :=
-  exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_single_term_bound_of_leviCivitaGNormBound
-    (I := I) (M := M) g t
-
-omit [SigmaCompactSpace M] in
 theorem exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_const
     (g : SmoothRiemannianMetric I M) (t : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -194,7 +161,7 @@ theorem exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_const
                 (dualTensorFrameS (I := I) (M := M) g x t e J))) ≤ C := by
   classical
   obtain ⟨K, hK_nonneg, hK_term⟩ :=
-    exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_single_term_bound (I := I) (M := M) g t
+    exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_single_term_bound_of_leviCivitaGNormBound (I := I) (M := M) g t
   set d : ℕ := Module.finrank ℝ E with hd_def
   refine ⟨(d : ℝ) ^ (t + 2) * K, ?_, ?_⟩
   · exact mul_nonneg (pow_nonneg (Nat.cast_nonneg d) _) hK_nonneg

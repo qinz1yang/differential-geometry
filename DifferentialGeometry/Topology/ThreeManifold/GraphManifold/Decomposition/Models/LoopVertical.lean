@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopOrbit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 
 set_option autoImplicit false
 
@@ -27,9 +28,6 @@ private theorem verticalRadius_le (t : Icc (0 : ℝ) 1) : verticalRadius t ≤ 1
     (by linarith [hu.1]) (by linarith [hu.2])
   simpa only [verticalRadius, zoneRadius, one_mul] using hr
 
-private theorem verticalPlane_norm (θ : Circle) : ‖planeOfCircle θ‖ = 1 := by
-  rw [planeOfCircle, LinearIsometryEquiv.norm_map, Circle.norm_coe]
-
 private theorem verticalHandle_eq (t : Icc (0 : ℝ) 1) (θ : Circle) :
     (standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map
       (circleRimPoint θ, t) =
@@ -43,7 +41,7 @@ private theorem verticalHandle_eq (t : Icc (0 : ℝ) 1) (θ : Circle) :
   change modelSphere.{0} 1
     (zoneRatio (1 / 16) ‖planeOfCircle θ‖ (zoneHeight ‖planeOfCircle θ‖ t) •
       planeOfCircle θ, 0 + zoneHeight ‖planeOfCircle θ‖ t) = _
-  rw [verticalPlane_norm, zero_add]
+  rw [norm_planeOfCircle_eq_one, zero_add]
   rfl
 
 def loopHandleOrbitBase (t : Icc (0 : ℝ) 1) : EuclideanSpace ℝ (Fin 2) :=
@@ -53,16 +51,16 @@ def loopHandleOrbitBase (t : Icc (0 : ℝ) 1) : EuclideanSpace ℝ (Fin 2) :=
 private theorem verticalBase_eq (t : Icc (0 : ℝ) 1) (θ : Circle) :
     loopHandleOrbitBase t = modelPlaneComplex.symm
       (modelSecond 1 (verticalRadius t • planeOfCircle θ, zoneHeight 1 t)) := by
-  rw [loopHandleOrbitBase, zoneChartMap_apply, verticalPlane_norm, zero_add]
+  rw [loopHandleOrbitBase, zoneChartMap_apply, norm_planeOfCircle_eq_one, zero_add]
   change modelPlaneComplex.symm
     (modelSecond 1 (verticalRadius t • planeOfCircle 1, zoneHeight 1 t)) = _
   congr 1
-  simp only [modelSecond, norm_smul, verticalPlane_norm]
+  simp only [modelSecond, norm_smul, norm_planeOfCircle_eq_one]
 
 private theorem verticalPoint_source (t : Icc (0 : ℝ) 1) (θ : Circle) :
     ‖verticalRadius t • planeOfCircle θ‖ ^ 2 ≤ 2 := by
   rw [norm_smul, Real.norm_of_nonneg (verticalRadius_pos t).le,
-    verticalPlane_norm, mul_one]
+    norm_planeOfCircle_eq_one, mul_one]
   nlinarith [verticalRadius_pos t, verticalRadius_le t]
 
 private theorem verticalInverse (t : Icc (0 : ℝ) 1) (θ : Circle) :
@@ -96,7 +94,7 @@ private theorem verticalTarget (t : Icc (0 : ℝ) 1) (θ : Circle) :
   rw [← modelPlaneComplex.map_zero]
   apply modelPlaneComplex.injective.ne
   apply smul_ne_zero (verticalRadius_pos t).ne'
-  exact norm_ne_zero_iff.mp (by rw [verticalPlane_norm]; norm_num)
+  exact norm_ne_zero_iff.mp (by rw [norm_planeOfCircle_eq_one]; norm_num)
 
 theorem loopHandle_vertical_orbit (t : Icc (0 : ℝ) 1) :
     (fun x : ClosedCell 2 =>

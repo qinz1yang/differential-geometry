@@ -30,20 +30,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem inner_smoothToLp_eq_integral_mul'
-    (g : SmoothRiemannianMetric I M) (f h : SmoothScalar g) :
-    ⟪smoothToLp (I := I) (M := M) g f, smoothToLp (I := I) (M := M) g h⟫_ℝ =
-      ∫ x, f.toFun x * h.toFun x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [MeasureTheory.L2.inner_def]
-  apply integral_congr_ae
-  filter_upwards [MemLp.coeFn_toLp (p := (2 : ℝ≥0∞))
-      (μ := riemannianVolumeMeasure (I := I) (M := M) g) f.memLp_two,
-    MemLp.coeFn_toLp (p := (2 : ℝ≥0∞))
-      (μ := riemannianVolumeMeasure (I := I) (M := M) g) h.memLp_two] with x hx₁ hx₂
-  rw [smoothToLp_apply, smoothToLp_apply, hx₁, hx₂, Real.inner_apply]
-
 private theorem inner_eigenbasis_eq_zero_of_eigenvalue_zero [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (q : SmoothScalar g)
     (hq : (∫ x, q.toFun x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0)
@@ -98,7 +84,7 @@ private theorem inner_eigenbasis_eq_zero_of_eigenvalue_zero [ConnectedSpace M]
       smoothToLp (I := I) (M := M) g
         (⟨(fun _ : M => c), contMDiff_const⟩ : SmoothScalar g) := by
     rw [← hbridge, ← hcls, hfconst]
-  rw [hb, inner_smoothToLp_eq_integral_mul']
+  rw [hb, inner_smoothToLp_eq_integral_mul]
   have hint : (∫ x, (fun _ : M => c) x * q.toFun x
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = c * ∫ x, q.toFun x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
@@ -106,7 +92,7 @@ private theorem inner_eigenbasis_eq_zero_of_eigenvalue_zero [ConnectedSpace M]
         (fun x : M => c * q.toFun x) := rfl
     rw [hfun, integral_const_mul]
   rw [hint, hq, mul_zero]
-private theorem exists_poincare_const_aux [ConnectedSpace M] (g : SmoothRiemannianMetric I M) :
+theorem exists_poincare_const_aux [ConnectedSpace M] (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 < C ∧ ∀ u : C^∞⟮I, M; ℝ⟯,
       (∫ x, u x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 →
         (∫ x, u x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
@@ -145,7 +131,7 @@ private theorem exists_poincare_const_aux [ConnectedSpace M] (g : SmoothRiemanni
       nlinarith
   have hle := hasSum_le hterm (hP1.mul_left c₀) hP2.neg
   have hUU : ⟪U, U⟫_ℝ = ∫ x, u x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hU, inner_smoothToLp_eq_integral_mul']
+    rw [hU, inner_smoothToLp_eq_integral_mul]
     congr 1
     funext x
     simp [hū, sq]
@@ -154,7 +140,7 @@ private theorem exists_poincare_const_aux [ConnectedSpace M] (g : SmoothRiemanni
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
         ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hLU, hU, inner_smoothToLp_eq_integral_mul']
+    rw [hLU, hU, inner_smoothToLp_eq_integral_mul]
     have hgreen := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
       (I := I) g u.contMDiff u.contMDiff (HasCompactSupport.of_compactSpace _)
     rw [show (⟨_, u.contMDiff⟩ : C^∞⟮I, M; ℝ⟯) = u from rfl] at hgreen
@@ -172,7 +158,7 @@ private theorem gradFun_sub_const (g : SmoothRiemannianMetric I M) {f : M → �
     h2.trans (sub_zero _)
   simp only [gradFun_def, h3]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-private theorem inner_gradFun_le_of_le (g g₀ : SmoothRiemannianMetric I M) {Q : ℝ} (hQ : 0 ≤ Q)
+theorem inner_gradFun_le_of_le (g g₀ : SmoothRiemannianMetric I M) {Q : ℝ} (hQ : 0 ≤ Q)
     (f : M → ℝ) (x : M) (hcomp : ∀ v : TangentSpace I x, g.inner x v v ≤ Q * g₀.inner x v v) :
     g₀.inner x (gradFun (I := I) g₀ f x) (gradFun (I := I) g₀ f x) ≤
       Q * g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) := by

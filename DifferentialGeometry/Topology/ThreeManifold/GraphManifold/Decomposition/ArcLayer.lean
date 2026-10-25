@@ -558,15 +558,6 @@ theorem exists_arcLayer (Pr : PreparedGraphManifoldRows W E)
       change A.circ.proj ⟨ann j q, hq⟩ = A.gArc sf j (iccEnd e)
       rw [hpq, show q.2 = iccEnd e from hq2]
 
-theorem stub_exists_arcLayer (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
-    (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
-    (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
-    (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
-    (HE : HandleEndLayer W V A.edges F) :
-    Nonempty (ArcLayer W A.edges A.circ F HE A.rims) :=
-  exists_arcLayer Pr safe A V vlink O S F sf HE
-
 theorem arcFaceCount_eq_handleCount (A : AdaptedEdgeRimDataV2 Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F) :
     Fintype.card (A.ArcIdx sf) = A.edges.handleCount := by

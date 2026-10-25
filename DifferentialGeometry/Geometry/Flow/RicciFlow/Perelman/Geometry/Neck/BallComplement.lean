@@ -47,7 +47,7 @@ theorem exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
     tensor0SBundle_enorm_eq_riemannianBundle_enorm P.metric x v
   obtain ⟨eta, heta, hinj⟩ := exists_uniform_injectivity_of_metricNoncollapsed_curvature_bound.{u}
     hkappa hK
-  obtain ⟨rc, hrc, hrc1, herr⟩ := exists_uniform_local_jacobi_scale
+  obtain ⟨rc, hrc, hrc1, herr⟩ := Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale
     (Module.finrank ℝ ThreeSpace) (R := 1) (K := Real.sqrt K) one_pos (Real.sqrt_nonneg _)
   let R := min rc eta / 2
   have hR : 0 < R := half_pos (lt_min hrc heta)
@@ -57,7 +57,7 @@ theorem exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
   intro p
   have hlocal : IsLocalDiffeomorphOn (𝓘(ℝ, ThreeSpace)) I3 ∞
       (intrinsicFramedExp P.metric hEnorm p) (Metric.ball (0 : ThreeSpace) R) :=
-    intrinsicFrame_localOn_of_local_curvature P.metric hEnorm p (Real.sqrt_nonneg _)
+    Geometry.Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall P.metric hEnorm p (Real.sqrt_nonneg _)
       (hRrc.trans hrc1) (fun y _ => Real.sqrt_le_sqrt (hcurv y))
       (fun s hs hsr => herr s hs (hsr.trans hRrc))
   have hinjective : InjOn (intrinsicFramedExp P.metric hEnorm p)

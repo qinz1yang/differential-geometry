@@ -29,16 +29,6 @@ private theorem nonempty_positiveAge_tangentOrientation :
       DifferentialGeometry.ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) hdim) O
   exact ⟨{ orientation := O₃.orientation, locally_constant := O₃.locally_constant }⟩
 
-private theorem positiveAge_regular_window (S : PartialStandardSolution) {a b : ℝ}
-    (h : Icc a b ⊆ S.domain) :
-    Ioo a b ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular := by
-  intro t ht
-  have hpoint := h ⟨ht.1.le, ht.2.le⟩
-  have hleft := h ⟨le_rfl, (ht.1.trans ht.2).le⟩
-  exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos t).mpr
-    ⟨((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos a).mp hleft).1.trans_lt ht.1,
-      ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp hpoint).2⟩
-
 theorem PartialStandardSolution.exists_canonicalWitness_with_cap_neck_charts_of_high_scalar
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) {τ : ℝ} (hτ : 0 < τ) :
     ∃ C Q₀ : ℝ, 1 ≤ C ∧ 0 < Q₀ ∧ ∀ (S : PartialStandardSolution)
@@ -55,7 +45,7 @@ theorem PartialStandardSolution.exists_canonicalWitness_with_cap_neck_charts_of_
   have hreg : Ioo (t - (delta * S.toSolutionOn.scalar t x)⁻¹) t ⊆
       (lifetimeInterval S.lifetime S.lifetime_pos).regular := by
     obtain ⟨W, _⟩ := hw
-    exact positiveAge_regular_window S W.window_mem
+    exact standard_regular_window_of_model S W.window_mem
   obtain ⟨B, hB⟩ := htransfer _ (EuclideanSpace ℝ (Fin 3)) _ S.toSolutionOn S.isSolutionOn
     delta o x t le_rfl hreg hw
   exact ⟨B.canonicalWitnessMono B.tolerance_lt.le hsmall,

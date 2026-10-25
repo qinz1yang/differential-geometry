@@ -41,7 +41,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartPulledWeightedMeasure_restrict_le_volume_on_chartPouKernel
+lemma chartPulledWeightedMeasure_restrict_le_volume_on_chartPouKernel
     (g : SmoothRiemannianMetric I M) (α : M) :
     ∃ c : ℝ, 0 ≤ c ∧
       (chartPulledWeightedMeasure (I := I) g α).restrict

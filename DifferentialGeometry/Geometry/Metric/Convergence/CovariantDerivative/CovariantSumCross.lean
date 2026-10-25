@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricCompar
 import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -24,39 +25,6 @@ namespace RicciFlow
 section MatrixDet
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-private lemma eigenvalues_le_of_rayleigh
-    {A : Matrix ι ι ℝ} {a : ℝ} (hA : A.IsHermitian)
-    (hray : ∀ v : EuclideanSpace ℝ ι, ‖v‖ = 1 →
-      RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ a) :
-    ∀ i, hA.eigenvalues i ≤ a := by
-  intro i
-  rw [hA.eigenvalues_eq i]
-  exact hray (hA.eigenvectorBasis i) (hA.eigenvectorBasis.norm_eq_one i)
-
-private lemma det_le_one_of_rayleigh
-    {A : Matrix ι ι ℝ} (hA : A.PosSemidef)
-    (hray : ∀ v : EuclideanSpace ℝ ι, ‖v‖ = 1 →
-      RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ 1) :
-    A.det ≤ 1 := by
-  rw [hA.isHermitian.det_eq_prod_eigenvalues]
-  refine Finset.prod_le_one₀ (fun i _ => ?_) (fun i _ => ?_)
-  · exact_mod_cast hA.eigenvalues_nonneg i
-  · exact_mod_cast eigenvalues_le_of_rayleigh hA.isHermitian hray i
-
-private lemma det_le_one_of_dotProduct
-    {A : Matrix ι ι ℝ} (hA : A.PosSemidef)
-    (hray : ∀ x : ι → ℝ, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ x) :
-    A.det ≤ 1 := by
-  refine det_le_one_of_rayleigh hA (fun v hv => ?_)
-  have hnorm : (⇑v : ι → ℝ) ⬝ᵥ ⇑v = 1 := by
-    have h1 := EuclideanSpace.inner_eq_star_dotProduct (𝕜 := ℝ) v v
-    rw [star_trivial] at h1
-    have h2 : (⇑v : ι → ℝ) ⬝ᵥ ⇑v = ‖v‖ ^ 2 := by
-      rw [← h1]; exact real_inner_self_eq_norm_sq v
-    rw [h2, hv, one_pow]
-  simp only [star_trivial, RCLike.re_to_real]
-  exact (hray ⇑v).trans hnorm.le
 
 private lemma det_le_of_posSemidef_le
     {A B : Matrix ι ι ℝ} (hA : A.PosSemidef) (hB : B.PosDef)
@@ -100,7 +68,7 @@ private lemma det_le_of_posSemidef_le
         = (M⁻¹ *ᵥ x) ⬝ᵥ (A *ᵥ (M⁻¹ *ᵥ x)) := e1
       _ ≤ (M⁻¹ *ᵥ x) ⬝ᵥ (B *ᵥ (M⁻¹ *ᵥ x)) := hAB (M⁻¹ *ᵥ x)
       _ = x ⬝ᵥ x := e3
-  have hdetC : (M⁻¹ * A * M⁻¹).det ≤ 1 := det_le_one_of_dotProduct hC_psd hC_ray
+  have hdetC : (M⁻¹ * A * M⁻¹).det ≤ 1 := Matrix.det_le_one_of_posSemidef_of_dotProduct_le_self hC_psd hC_ray
   have hACM : M * (M⁻¹ * A * M⁻¹) * M = A := by
     rw [show M * (M⁻¹ * A * M⁻¹) * M = (M * M⁻¹) * A * (M⁻¹ * M) by simp only [mul_assoc]]
     rw [hMinv_r, hMinv_l, one_mul, mul_one]
@@ -866,7 +834,7 @@ noncomputable def Dtower (n : ℕ) (q : ℝ) (r : ℕ) (Racc : ℕ → ℝ) : �
   | (N + 1) => 1 + Racc N +
       (((r + N : ℕ) : ℝ) * Real.sqrt ((n : ℝ) ^ (r + N + 1)) * q) * Dtower n q r Racc N
 
-private theorem Dtower_nonneg (n : ℕ) {q : ℝ} (hq : 0 ≤ q) (r : ℕ) {Racc : ℕ → ℝ}
+theorem Dtower_nonneg (n : ℕ) {q : ℝ} (hq : 0 ≤ q) (r : ℕ) {Racc : ℕ → ℝ}
     (hR : ∀ m, 0 ≤ Racc m) (N : ℕ) : 0 ≤ Dtower n q r Racc N := by
   induction N with
   | zero => simp [Dtower]

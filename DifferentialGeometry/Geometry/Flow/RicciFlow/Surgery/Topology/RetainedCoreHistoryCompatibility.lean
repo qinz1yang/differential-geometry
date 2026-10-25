@@ -8,18 +8,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 namespace RetainedCoreHistory
 
-private theorem prefix_restrict_adapter {J K : ObservedHistory.{u}}
-    (h : J.IsPrefixOf K) {t : Icc (0 : ℝ) K.horizon} (ht : J.horizon ≤ t.1) :
-    J.IsPrefixOf (K.restrict t) := by
-  refine ⟨ht, ?_⟩
-  have h1 := ObservedHistory.restrict_restrict K t
-    ⟨J.horizon, J.horizon_nonneg, ht⟩
-  have h2 := h.presentation
-  have hs : (⟨J.horizon, J.horizon_nonneg, ht.trans t.2.2⟩ : Icc (0 : ℝ) K.horizon) =
-      ⟨J.horizon, J.horizon_nonneg, h.horizon_le⟩ := Subtype.ext rfl
-  rw [← hs] at h2
-  exact h1.trans h2
-
 private theorem emptyExtension_restrict_adapter
     (H : ObservedHistory.{u}) [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
     (B : ℝ) (hB : H.horizon ≤ B)
@@ -49,7 +37,7 @@ theorem successor_empty_empty
         change (n : ℝ) ≤ E₁.horizon
         simp only [E₁, ObservedHistory.emptyExtension_horizon]
         exact_mod_cast Nat.le_succ n⟩) :=
-    prefix_restrict_adapter
+    ObservedHistory.IsPrefixOf.restrict_prefix
       (ObservedHistory.isPrefixOf_emptyExtension _ _ hnext) (by simpa using hn)
   have hu := ObservedHistory.emptyExtension_unique H.toHistory (n : ℝ) hn
     (E₁.restrict ⟨(n : ℝ), Nat.cast_nonneg n, by

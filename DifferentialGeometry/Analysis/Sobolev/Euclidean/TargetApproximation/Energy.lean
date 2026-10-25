@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
 import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convolution
 import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
 
 noncomputable section
 
@@ -161,39 +162,6 @@ private theorem tendsto_integral_norm_sq_of_tendsto_eLpNorm
   have heq (y : F) : (innerSL ℝ (E := F)) y y = ‖y‖ ^ 2 :=
     real_inner_self_eq_norm_sq y
   simpa only [heq] using hq
-
-private theorem norm_plane_map_sq_le_columns
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] F) :
-    ‖A‖ ^ 2 ≤ 2 * (‖A (EuclideanSpace.single 0 1)‖ ^ 2 +
-      ‖A (EuclideanSpace.single 1 1)‖ ^ 2) := by
-  have hA : ‖A‖ ≤ ‖A (EuclideanSpace.single 0 1)‖ +
-      ‖A (EuclideanSpace.single 1 1)‖ := by
-    apply A.opNorm_le_bound (add_nonneg (norm_nonneg _) (norm_nonneg _))
-    intro x
-    have hx : x = x 0 • EuclideanSpace.single 0 (1 : ℝ) +
-        x 1 • EuclideanSpace.single 1 (1 : ℝ) := by
-      ext i
-      fin_cases i <;> simp
-    have h0 : |x 0| ≤ ‖x‖ := by simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le x 0
-    have h1 : |x 1| ≤ ‖x‖ := by simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le x 1
-    calc
-      ‖A x‖ = ‖x 0 • A (EuclideanSpace.single 0 1) +
-          x 1 • A (EuclideanSpace.single 1 1)‖ := by
-        apply congrArg norm
-        simpa only [map_add, map_smul] using congrArg A hx
-      _ ≤ |x 0| * ‖A (EuclideanSpace.single 0 1)‖ +
-          |x 1| * ‖A (EuclideanSpace.single 1 1)‖ := by
-        simpa only [norm_smul, Real.norm_eq_abs] using norm_add_le
-          (x 0 • A (EuclideanSpace.single 0 1)) (x 1 • A (EuclideanSpace.single 1 1))
-      _ ≤ (‖A (EuclideanSpace.single 0 1)‖ +
-          ‖A (EuclideanSpace.single 1 1)‖) * ‖x‖ := by
-        nlinarith [mul_le_mul_of_nonneg_right h0 (norm_nonneg (A (EuclideanSpace.single 0 1))),
-          mul_le_mul_of_nonneg_right h1 (norm_nonneg (A (EuclideanSpace.single 1 1)))]
-  have hAsq := (sq_le_sq₀ (norm_nonneg A)
-    (add_nonneg (norm_nonneg _) (norm_nonneg _))).mpr hA
-  nlinarith [hAsq,
-    sq_nonneg (‖A (EuclideanSpace.single 0 1)‖ - ‖A (EuclideanSpace.single 1 1)‖)]
 
 variable {ι : Type*} [Fintype ι]
 local notation "E" => EuclideanSpace ℝ (Fin 2)

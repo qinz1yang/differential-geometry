@@ -383,102 +383,6 @@ private theorem raisedKoszul_riemannianFiberNormSq_lowOrder_le (g₀ : SmoothRie
   rw [heqr]
   exact hkos
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma metricComparisonEndomorphism_self' (g₀ : SmoothRiemannianMetric I M) (x : M) :
-    metricComparisonEndomorphism (I := I) g₀ g₀ x =
-      ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM, ContinuousLinearMap.id_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma metricComparisonEndomorphismField_decomp' (g₀ g₁ : SmoothRiemannianMetric I M) :
-    metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ := by
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) x) =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ x from by
-    rw [ContMDiffSection.coe_add]; rfl]
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphismField_apply, add_apply]
-  rw [show (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x) =
-      metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x from rfl]
-  rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_self', ContinuousLinearMap.id_apply]
-  rw [metricComparisonEndomorphism_eq_diff_add_id]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma slotInsertEndoCc_add' (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ s (A + B) =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ s A +
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((endoSlotZeroCcTensor (I := I) (M := M) g₀ s A +
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x) =
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ s A).toSection x +
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x from by
-    rw [SmoothCcTensor.toSection_add]; rfl]
-  rw [add_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A + B) x) = A x + B x from by rw [ContMDiffSection.coe_add]; rfl]
-  rw [slotInsertEndoFib_add_left, add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma sharpFlatEndoCc_eq_insert_fullRaised (g₀ g₁ : SmoothRiemannianMetric I M) :
-    sharpFlatEndoCc (I := I) g₀ g₁ =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-        (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply tensorRSSpace_ext 1 1 x
-  intro om
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-          (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) om =
-      slotInsertEndoFib (I := I) (M := M) 1 0 x
-        (metricComparisonEndomorphism (I := I) g₀ g₁ x) om from rfl]
-  rw [cotangent_slot_apply (I := I) (M := M) x
-    (metricComparisonEndomorphism (I := I) g₀ g₁ x) om w]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (sharpFlatEndoCc (I := I) g₀ g₁).toSection x) om =
-      g0FlatCLM (I := I) g₀ x (inverseMetricSharpFib (I := I) g₁ x om) from rfl]
-  rw [cotangentToDual_g0FlatCLM]
-  rw [show cotangentToDual (I := I) om (metricComparisonEndomorphism (I := I) g₀ g₁ x w) =
-      g₁.inner x (inverseMetricSharpFib (I := I) g₁ x om)
-        (metricComparisonEndomorphism (I := I) g₀ g₁ x w) from by
-    rw [← cotangentToDualLinear_apply]
-    exact (inverseMetricSharpFib_inner (I := I) g₁ x om
-      (metricComparisonEndomorphism (I := I) g₀ g₁ x w)).symm]
-  rw [show metricComparisonEndomorphism (I := I) g₀ g₁ x w =
-      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x w) from by
-    rw [metricComparisonEndomorphism_apply]]
-  rw [g₁.symm x (inverseMetricSharpFib (I := I) g₁ x om)
-    (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x w))]
-  rw [inverseMetricSharpFib_inner (I := I) g₁ x (g0FlatCLM (I := I) g₀ x w)
-    (inverseMetricSharpFib (I := I) g₁ x om)]
-  rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
-  rw [g₀.symm x w (inverseMetricSharpFib (I := I) g₁ x om)]
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
@@ -602,9 +506,9 @@ private theorem sharpFlatEndoCc_lowOrder_jetL2_succ
     endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) with hDiffIns_def
   have hdecomp : sharpFlatEndoCc (I := I) g₀ g₁ = DiffIns + IdIns := by
-    rw [sharpFlatEndoCc_eq_insert_fullRaised (I := I) (M := M) g₀ g₁,
-      metricComparisonEndomorphismField_decomp' (I := I) (M := M) g₀ g₁,
-      slotInsertEndoCc_add' (I := I) (M := M) g₀ 0]
+    rw [sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁,
+      CurvatureCoefficientDifferenceJetTower.metricComparisonEndomorphismField_diff_split (I := I) (M := M) g₀ g₁,
+      slotInsertEndoCc_add_local (I := I) (M := M) g₀ 0]
   have hDiff_pt : ∀ n : ℕ, ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + n) x
         ((iteratedCovGrad (I := I) g₀ 1 1 n DiffIns).toSection x) ≤
@@ -847,109 +751,6 @@ private theorem connectionDifferenceSection_lowOrder_jetL2_succ
     exact Finset.sum_le_sum hterm
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field' (g₀ g₁ : SmoothRiemannianMetric I M) :
-    connectionDifferenceSection (I := I) g₁ g₀ =
-      cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-        (domDomCongrSection (I := I) g₀ (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) := by
-  apply Integral.L2.SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [connectionDifferenceSection_toSection, cometricRaiseSlot0Field_toSection]
-  apply tensorRSSpace_ext 1 2 x
-  intro om
-  apply ContinuousMultilinearMap.ext
-  intro YZ
-  set u : TangentSpace I x := inverseMetricSharpFib (I := I) g₀ x om with hu
-  set D : Tensor0SSpace 3 I x :=
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-      (domDomCongrSection (I := I) g₀ (finRotate 3)
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x)
-      (unitTensor (I := I) (M := M) x) with hDdef
-  have hLHS : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-        connectionDifferenceFib (I := I) g₁ g₀ x) om YZ =
-      g₀.inner x u (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) := by
-    rw [connectionDifferenceFib_apply_eval]
-    rw [show om (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
-        cotangentToDual (I := I) (x := x) om
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from
-      (cotangentToDual_apply (I := I) om _).symm]
-    rw [show cotangentToDual (I := I) (x := x) om
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) =
-        cotangentToDualLinear (I := I) (x := x) om
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)) from rfl]
-    rw [← inverseMetricSharpFib_inner (I := I) g₀ x om
-      (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1)), ← hu]
-  have hRHS : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-        cometricRaiseSlot0Fib (I := I) g₀ 1 x D) om YZ =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) := by
-    rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 1 x D om]
-    rw [show (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) (1 + 1) x
-            (inverseMetricSharpFib (I := I) g₀ x om) D YZ : ℝ) =
-        Tensor0SSpace.toModel
-          (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) (1 + 1) x
-            (inverseMetricSharpFib (I := I) g₀ x om) D)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k)) from by
-      rw [Tensor0SSpace.toModel_apply_model_vector]
-      congr 1]
-    rw [interior_product_toModel_eval (I := I) (M := M) (1 + 1) x
-      (inverseMetricSharpFib (I := I) g₀ x om) D YZ, ← hu]
-  refine hLHS.trans (Eq.trans ?_ hRHS.symm)
-  have hum : unitModel (I := I) (M := M) g₀ 3
-      (domDomCongrSection (I := I) g₀ (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) x =
-      Tensor0SSpace.toModel D := rfl
-  rw [show Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) =
-        unitModel (I := I) (M := M) g₀ 3
-          (domDomCongrSection (I := I) g₀ (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) x
-          (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((![u, YZ 0, YZ 1] : Fin 3 → TangentSpace I x) i)) from by
-    rw [hum]; congr 1; funext k; fin_cases k <;> rfl]
-  rw [domDomCongrSection_unitModel, ContinuousMultilinearMap.domDomCongr_apply]
-  rw [show (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-        ((![u, YZ 0, YZ 1] : Fin 3 → TangentSpace I x) ((finRotate 3) i))) =
-      (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-        ((![YZ 0, YZ 1, u] : Fin 3 → TangentSpace I x) i)) from by
-    funext i
-    fin_cases i <;> rfl]
-  rw [connectionDifferenceLoweredCc_unitModel_apply]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.cons_val_two, Matrix.tail_cons]
-  rw [g₀.symm x u (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1))]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDifferenceSection
-    (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-        ((iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-  calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x)
-      = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-          ((iteratedCovGrad (I := I) g₀ 0 3 n
-            (domDomCongrSection (I := I) g₀ (finRotate 3)
-              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))).toSection x) :=
-        (riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
-          (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) n x).symm
-    _ = riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 n
-            (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-              (domDomCongrSection (I := I) g₀ (finRotate 3)
-                (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)))).toSection x) :=
-        (riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ (finRotate 3)
-            (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) n x).symm
-    _ = riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-        rw [connectionDifferenceSection_eq_cometricRaiseSlot0Field']
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma norm_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDifferenceSection
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ =
@@ -959,21 +760,7 @@ private lemma norm_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDi
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  exact riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDifferenceSection (I := I) (M := M) g₀ g₁ n x
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_neg_local'
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (-v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_neg]
-  rw [← neg_one_smul ℝ (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-        (r := r) (s := s) (x := x) v),
-    tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
+  exact metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ n x
 
 private theorem connectionDifferenceLoweredVariation_lowOrder_jetL2_succ
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1036,11 +823,11 @@ private theorem connectionDifferenceLoweredVariation_lowOrder_jetL2_succ
         rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
           sub_eq_add_neg]]
       refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (3 + n) x _ _) ?_
-      rw [riemannianFiberNormSq_neg_local']
+      rw [riemannianFiberNormSq_neg_fib]
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
         ((iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x) ≤
         ΛC n := by
-      rw [riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDifferenceSection (I := I) (M := M) g₀ g₁ n x]
+      rw [metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ n x]
       exact hClow n hn x
     linarith [hsplit, h1, hSBackground n x]
   · intro i hi
@@ -1402,7 +1189,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceRaisedSl
           (Equiv.swap (1 : Fin 3) 2) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) n x
     _ = riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
           ((iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) :=
-        riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDifferenceSection (I := I) (M := M) g₀ g₁ n x
+        metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ n x
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma norm_iteratedCovGrad_connectionDifferenceRaisedEndomorphism_eq_connectionDifferenceSection (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
@@ -1441,7 +1228,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceVariatio
     _ = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (1 + (i + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 1 (i + 1)
             (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg)).toSection x) :=
-        riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 0 1 i
+        riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 0 1 i
           (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg) x
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1980,7 +1767,7 @@ private lemma jetL2_sum_lowShift
     linarith
   linarith [hA, hB]
 
-private lemma engineRem_le_grid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
+lemma engineRem_le_grid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
     ∑ k ∈ Finset.range j,
         b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤
       (∑ k ∈ Finset.range j,
@@ -2265,7 +2052,7 @@ private theorem wXi_L2_topsep
     sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ -
       ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g_bg)‖)]
 
-private lemma sum_antidiagonal_mul_le_triangular_grid
+lemma sum_antidiagonal_mul_le_triangular_grid
     (A B : ℕ → ℝ) (hA : ∀ i, 0 ≤ A i) (hB : ∀ l, 0 ≤ B l) (n : ℕ) :
     ∑ k ∈ Finset.range n, A (n - k) * B k ≤
       ∑ i ∈ Finset.range (n + 1), A i * ∑ l ∈ Finset.range (n + 1 - i), B l := by

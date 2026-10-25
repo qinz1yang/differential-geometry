@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusOrientation
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 
 open Set
 
@@ -135,7 +136,7 @@ theorem exists_isPLHomeomorphOn_reflection_arc {S : Set E} (hS : IsPLSphere 1 S)
       IsPLHomeomorphOn r S S ∧ ¬ IsPLCirclePositive S r ∧
         (∀ x ∈ S, r (r x) = x) ∧ IsPLHomeomorphOn γ (Icc 0 1) A ∧ A ⊆ S ∧
         ∀ s ∈ Icc (0 : ℝ) 1, r (γ s) = γ (1 - s) := by
-  obtain ⟨p, hp, q, hq, hpq⟩ := exists_pair_ne_of_isPLSphere_one hS
+  obtain ⟨p, hp, q, hq, hpq⟩ := exists_ne_mem_of_isPLSphere_one hS
   obtain ⟨A, B, γ, δ, hγ, hδ, hγ0, hγ1, hδ0, hδ1, hunion, hinter⟩ :=
     exists_arc_decomposition_of_isPLSphere_one hS hp hq hpq
   have hδγ0 : δ 0 = γ 0 := hδ0.trans hγ0.symm

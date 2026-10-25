@@ -91,7 +91,7 @@ theorem ClosedZeroPiece.boundary_eq_empty_and_exists_nonneg {W : CompactCarrier.
   let Φ : W.Carrier ≃ₘ⟮W.model, 𝓡 3⟯ C.Q.Carrier :=
     (C.piece.diffeomorphOfRangeEqUniv hr).symm.trans C.ident
   exact ⟨DifferentialGeometry.Diffeomorph.pullbackMetricCross C.metric Φ,
-    DifferentialGeometry.Geometry.Collapse.sectionalBoundedBelow_pullbackMetricCross C.metric Φ
+    DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_pullbackMetricCross C.metric Φ
       C.nonneg⟩
 
 theorem exists_rawGraphPresentation_of_slimCircle {W : CompactCarrier.{u}}

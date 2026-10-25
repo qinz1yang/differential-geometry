@@ -469,7 +469,7 @@ theorem operatorFieldApplication_neg_left (g : SmoothRiemannianMetric I M) (r s 
     operatorFieldApply (I := I) (M := M) (g := g) r s (-Φ) W =
       -operatorFieldApply (I := I) (M := M) (g := g) r s Φ W := by
   have h := operatorFieldApplication_add_left (I := I) (M := M) g r s Φ (-Φ) W
-  rw [add_neg_cancel, operatorFieldApplication_zero_left] at h
+  rw [add_neg_cancel, DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_zero_left] at h
   exact (neg_eq_of_add_eq_zero_right h.symm).symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
@@ -578,7 +578,7 @@ theorem tensorCovDerivAt_operatorFieldApplication_eq (g : SmoothRiemannianMetric
 
 omit [BoundarylessManifold I M] [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem curry_covGrad_apply_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
+theorem curry_covGrad_apply_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W : SmoothCcTensor g r s) (x : M) (d : Tensor0SSpace r I x) (v0 : E) :
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x)
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from

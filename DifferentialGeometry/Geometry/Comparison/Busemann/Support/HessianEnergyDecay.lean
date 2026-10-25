@@ -29,25 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem laplacian_eq_sum_hessian (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} {U : Set M} (hU : IsOpen U)
-    (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) {x : M} (hx : x ∈ U)
-    (b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x))
-    (hON : ∀ i j, g.inner x (b i) (b j) = if i = j then 1 else 0) :
-    laplacian (I := I) (LeviCivita (I := I) g) g f x =
-      ∑ i, hessFun (I := I) g f x (b i) (b i) := by
-  classical
-  rw [lap_eq_hess_on (I := I) g hU hf hx,
-    metricTracePair0SAt_eq_sum_basis (I := I) g b
-      (fun i j => if i = j then 1 else 0)
-      (metricInverseInBasis_of_orthonormal (I := I) g b hON)]
-  simp only [hessTensorAt_apply, ite_mul, one_mul, zero_mul]
-  simp
-
 theorem lineDistanceSupport_laplacian_nonpos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hRic : ∀ y : M, ∀ w : TangentSpace I y, 0 ≤ ricciTensor (I := I) g y w w)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportEdge74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleBinderECM
 
 set_option autoImplicit false
 
@@ -26,7 +27,7 @@ def EdgeHandle.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
     have hd := (H.smooth p).mdifferentiableAt (by simp)
     have he : MDifferentiableAt W₀.model W₁.model e (H.map p) := e.mdifferentiable (by simp) _
     rw [mfderiv_comp p he hd]
-    exact (mfderiv_diffeo_bijective e (H.map p)).comp (H.mfderiv_bijective p)
+    exact (Decomposition.mfderiv_diffeo_bijective e (H.map p)).comp (H.mfderiv_bijective p)
   injective := e.injective.comp H.injective
   interior := by
     rw [range_comp, ← image_interior_carrier e]

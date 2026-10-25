@@ -64,7 +64,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-private theorem orientation_map_reindex_comm
+theorem orientation_map_reindex_comm
     {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
     {ι κ : Type*} (e : V ≃ₗ[ℝ] W) (i : ι ≃ κ) (o : Orientation ℝ V ι) :
     Orientation.map κ e (Orientation.reindex ℝ V i o) =

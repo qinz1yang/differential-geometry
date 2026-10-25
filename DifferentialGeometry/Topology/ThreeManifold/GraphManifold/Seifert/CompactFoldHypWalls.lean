@@ -17,11 +17,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
-theorem hypExp_two_pow_eq_one {θ : ℝ} {p : ℕ} (hθ : θ * p = Real.pi) :
-    exp (2 * (θ : ℂ) * I) ^ p = 1 := by
-  rw [← Complex.exp_nat_mul, show (p : ℂ) * (2 * (θ : ℂ) * I) = 2 * ((θ * p : ℝ) : ℂ) * I by
-    push_cast; ring, hθ, Complex.exp_two_pi_mul_I]
-
 theorem discAngle_eq_of_ray {θ : ℝ} (hθ0 : -Real.pi < θ) (hθ1 : θ < Real.pi) {w : ℂ}
     (hw : w ≠ 0) (him : (exp (-((θ : ℂ) * I)) * w).im = 0)
     (hre : 0 ≤ (exp (-((θ : ℂ) * I)) * w).re) : discAngle w = θ := by
@@ -72,7 +67,7 @@ theorem hypApexOne_refl_one (z : ℂ) :
 
 theorem hypApexOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     3 / 2 + σ.rotOne (σ.refl 2 z) ^ σ.p₁ / 2 = conj (3 / 2 + σ.rotOne z ^ σ.p₁ / 2) := by
-  simp only [rotOne_refl_two h hz, mul_pow, hypExp_two_pow_eq_one (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ), one_mul, map_add,
+  simp only [rotOne_refl_two h hz, mul_pow, EuclidShape.exp_pow_eq_one (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ), one_mul, map_add,
     map_div₀, map_pow, map_ofNat]
 
 theorem hypApexTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
@@ -81,7 +76,7 @@ theorem hypApexTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
 
 theorem hypApexTwo_refl_zero (z : ℂ) :
     -(3 / 2) + σ.rotTwo (σ.refl 0 z) ^ σ.p₂ / 2 = conj (-(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2) := by
-  simp only [rotTwo_refl_zero h, mul_pow, hypExp_two_pow_eq_one (CompactShape.θ₂_mul_sph σ), one_mul, map_add,
+  simp only [rotTwo_refl_zero h, mul_pow, EuclidShape.exp_pow_eq_one (CompactShape.θ₂_mul_sph σ), one_mul, map_add,
     map_div₀, map_pow, map_ofNat, map_neg]
 
 theorem lensCoord_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
@@ -272,9 +267,9 @@ theorem lensCoord_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
       (normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz1)).ne'
   have hre : 0 ≤ u.re := re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
-    rw [hu, ← mul_assoc, exp_mul_exp_neg, one_mul]
+    rw [hu, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hn : ‖σ.rotTwo z‖ = u.re := by
-    rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, eq_ofReal_of_im him,
+    rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, eq_ofReal_re_of_im_sph him,
       Complex.norm_real, Real.norm_eq_abs, ofReal_re, abs_of_nonneg hre]
   have hd1 : hd σ 1 z = u.re := by
     change ‖mob σ.vertexTwo z‖ = u.re
@@ -296,7 +291,7 @@ theorem lensCoord_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
       (normSq_pos_of_ne (one_sub_conj_vertexOne_mul_ne_zero h hz1)).ne'
   have hre : 0 ≤ (σ.rotOne z).re := re_nonneg_of_sector (CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
   have hn : ‖σ.rotOne z‖ = (σ.rotOne z).re := by
-    rw [eq_ofReal_of_im him, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre, ofReal_re]
+    rw [eq_ofReal_re_of_im_sph him, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre, ofReal_re]
   have hd0 : hd σ 0 z = (σ.rotOne z).re := by
     change ‖mob σ.vertexOne z‖ = _
     rw [← norm_rotOne h, hn]
@@ -361,7 +356,7 @@ theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ContinuousA
         conj (mob σ.vertexTwo z)) ≠ 0 := by
       rw [map_neg, neg_mul, sub_neg_eq_add]
       apply one_add_conj_mul_ne_zero hv
-      rw [norm_mul, norm_exp_neg_two, one_mul, Complex.norm_conj]
+      rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
       exact norm_mob_lt_one hv hz
     have hm : ContinuousAt (mob σ.vertexTwo) z :=
       (contDiffAt_mob (one_sub_conj_mul_ne_zero hv hz)).continuousAt

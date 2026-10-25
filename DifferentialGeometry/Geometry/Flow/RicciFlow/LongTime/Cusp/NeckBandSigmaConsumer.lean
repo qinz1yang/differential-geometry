@@ -54,7 +54,7 @@ theorem not_mem_cut_sphere_of_slice_post {P : OrientedThreeStage.{u}} {g : P.Met
     not_mem_level_sphere_of_slice_post F n (R.backward b.1.1)
       (R.two_le_order b.1.1) (hδ b)
   choose d hd hlevel using hex
-  obtain ⟨d₀, hd₀, hle⟩ := exists_pos_le_of_finite d hd
+  obtain ⟨d₀, hd₀, hle⟩ := DifferentialGeometry.Topology.PiecewiseLinear.exists_pos_forall_le_of_finite d hd
   refine ⟨d₀, hd₀, fun s hs0 hsh hact h0 hs1 h1 b q hq htrace hIMS05 ζ => ?_⟩
   have hδb : (40000 : ℝ) ≤ (R.delta b.1.1)⁻¹ := by
     have hpos := R.delta_pos b.1.1

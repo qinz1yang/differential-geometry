@@ -91,7 +91,7 @@ private theorem exists_curvature_rank_spreading_metric
   rcases hex with ⟨ι, hi, -, -, -, hm, hh⟩
   refine ⟨ι, hi, hm, hh.1, hh.2.1, hh.2.2.2.2.1⟩
 
-private theorem intrinsic_curvature_rank_spreading
+theorem intrinsic_curvature_rank_spreading
     [ConnectedSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 3)
@@ -307,28 +307,6 @@ theorem curvatureOperatorImageAt_finrank_trichotomy_at_later_time
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
       q = 0 ∨ q = 1 ∨ q = 3 := by
   exact (curvature_rank_constancy_and_trichotomy_on_interval S hS hdim hst hreg hR).2
-
-theorem curvatureOperatorImageAt_finrank_le_on_nonnegative_interval
-    [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (hdim : Module.finrank ℝ E = 3)
-    {T : ℝ} (hreg : Set.Icc 0 T ⊆ D.regular)
-    (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
-          algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
-            algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    ∀ s t, 0 ≤ s → s < t → t ≤ T → ∀ x y,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric s) x
-        ⟨metricRm04At (S.family.metric s) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x⟩) ≤
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) y
-        ⟨metricRm04At (S.family.metric t) y,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y⟩) := by
-  intro s t hs hst ht x y
-  apply curvatureOperatorImageAt_finrank_le_at_later_time S hS hdim hst
-    (fun _ hr => hreg ⟨hs.trans hr.1, hr.2.trans ht⟩)
-    (fun r hr => hR r ⟨hs.trans hr.1, hr.2.trans ht⟩)
 
 theorem curvatureOperatorImageAt_finrank_eq_at_positive_time
     [ConnectedSpace M]

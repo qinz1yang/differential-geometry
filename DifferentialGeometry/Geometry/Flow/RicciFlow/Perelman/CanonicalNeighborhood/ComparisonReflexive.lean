@@ -32,7 +32,7 @@ def metricComparisonOnSelf (g : ℝ → SmoothRiemannianMetric I3 M)
     simp
   equivalence := by
     intro s hs y hy v
-    have hnn := inner_self_nonneg (g s) y v
+    have hnn := HasCurvDerivBound.inner_self_nonneg (g s) y v
     simp only [metricTensorField_apply]
     constructor <;> nlinarith
   close := by

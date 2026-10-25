@@ -90,21 +90,6 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem edistOf_triangle (g : SmoothRiemannianMetric I M) (x y z : M) :
-    riemannianEDistOf (I := I) g x z ≤
-      riemannianEDistOf (I := I) g x y + riemannianEDistOf (I := I) g y z := by
-  let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem edistOf_comm (g : SmoothRiemannianMetric I M) (x y : M) :
-    riemannianEDistOf (I := I) g x y = riemannianEDistOf (I := I) g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem metricPathELength_congr_curve (g : SmoothRiemannianMetric I M)
     {gamma gamma' : ℝ → M} {a b : ℝ} (heq : EqOn gamma gamma' (Icc a b)) :
     metricPathELength (I := I) g gamma a b = metricPathELength (I := I) g gamma' a b := by
@@ -119,9 +104,9 @@ private theorem edistOf_le_of_mem_closedBall (h : SmoothRiemannianMetric J N) (p
   have hb' : riemannianEDistOf (I := J) h p b ≤ ENNReal.ofReal rho := hb
   calc riemannianEDistOf (I := J) h a b
       ≤ riemannianEDistOf (I := J) h a p + riemannianEDistOf (I := J) h p b :=
-        edistOf_triangle h a p b
+        riemannianEDistOf_triangle h a p b
     _ = riemannianEDistOf (I := J) h p a + riemannianEDistOf (I := J) h p b := by
-        rw [edistOf_comm h a p]
+        rw [riemannianEDistOf_comm h a p]
     _ ≤ ENNReal.ofReal rho + ENNReal.ofReal rho := add_le_add ha' hb'
     _ = ENNReal.ofReal (rho + rho) := (ENNReal.ofReal_add hrho hrho).symm
 
@@ -156,7 +141,7 @@ theorem crossModel_edist_le_of_metric_upper
       change riemannianEDistOf (I := J) h p (gamma s) ≤ ENNReal.ofReal R
       calc riemannianEDistOf (I := J) h p (gamma s)
           ≤ riemannianEDistOf (I := J) h p a + riemannianEDistOf (I := J) h a (gamma s) :=
-            edistOf_triangle h p a (gamma s)
+            riemannianEDistOf_triangle h p a (gamma s)
         _ ≤ ENNReal.ofReal rho + ENNReal.ofReal r := add_le_add ha' h1
         _ = ENNReal.ofReal (rho + r) := (ENNReal.ofReal_add hrho hr0.le).symm
         _ ≤ ENNReal.ofReal R := ENNReal.ofReal_le_ofReal hrR
@@ -304,7 +289,7 @@ theorem crossModel_edist_ge_of_metric_equiv [FiniteDimensional ℝ E'] [T2Space 
       calc riemannianEDistOf (I := I) g (F p) (gamma s)
           ≤ riemannianEDistOf (I := I) g (F p) (F a) +
               riemannianEDistOf (I := I) g (F a) (gamma s) :=
-            edistOf_triangle g (F p) (F a) (gamma s)
+            riemannianEDistOf_triangle g (F p) (F a) (gamma s)
         _ ≤ ENNReal.ofReal (Real.sqrt (1 + eps) * rho) + ENNReal.ofReal r :=
             add_le_add hpa h1
         _ = ENNReal.ofReal (Real.sqrt (1 + eps) * rho + r) :=

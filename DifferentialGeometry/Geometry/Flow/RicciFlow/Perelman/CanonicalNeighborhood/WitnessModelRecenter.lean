@@ -24,16 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-theorem eventually_scaled_closedBall_subset
-    (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
-    (p : M) {R : ℝ} (hR : 0 ≤ R) {U : Set M} (hU : IsOpen U)
-    (hsub : riemannianClosedBallOf g p R ⊆ U)
-    (c : M → ℝ) (hc : ContinuousAt c p) (hcone : c p = 1) :
-    ∀ᶠ z in 𝓝 p, ∃ hcz : 0 < c z,
-      riemannianClosedBallOf (scaleMetric (c z) hcz g) z R ⊆ U :=
-  DifferentialGeometry.Geometry.Metric.eventually_scaled_closedBall_subset
-    g hcomplete p hR hU hsub c hc hcone
-
 end Metric
 
 universe u
@@ -66,7 +56,7 @@ theorem WindowedModelWitness.eventually_recentered_model
   have hscalar : ContinuousAt (fun z => W.model.S.scalar 0 z) W.model.basepoint := by
     exact (metricScalar_smooth (W.model.S.base.metric 0)).continuous.continuousAt
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
-  filter_upwards [eventually_scaled_closedBall_subset (W.model.S.base.metric 0)
+  filter_upwards [Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0)
     hcomplete W.model.basepoint (by unfold modelRadius; positivity)
     W.embedding.open_source W.buffered_ball (fun z => W.model.S.scalar 0 z)
     hscalar hbase] with z hz

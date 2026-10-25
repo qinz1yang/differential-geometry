@@ -74,13 +74,4 @@ theorem hasFDerivAt_flowBox {Φ : (ℝ × E) × ℝ → ℝ × E}
   rw [show p = (p.1, 0) + (0, p.2) by ext <;> simp, map_add, ht', hs']
   ext <;> simp [smul_eq_mul]
 
-theorem exists_flowBox_of_flow [CompleteSpace E]
-    {Φ : (ℝ × E) × ℝ → ℝ × E} (hΦ : ContDiff ℝ ∞ Φ)
-    (hzero : ∀ y, Φ (y, 0) = y) {g : ℝ × E → ℝ × E} {z : E}
-    (hder : HasDerivAt (fun t => Φ ((0, z), t)) (g (0, z)) 0)
-    (hg : (g (0, z)).1 ≠ 0) :
-    ∃ e : PartialDiffeomorph 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ × E) (ℝ × E) (ℝ × E) 1,
-      (0, z) ∈ e.source ∧ (e : ℝ × E → ℝ × E) = fun p => Φ ((0, p.2), p.1) :=
-  DifferentialGeometry.Analysis.ODE.exists_flow_box_of_flow hΦ hzero hder hg
-
 end DifferentialGeometry.Manifold.BoundaryCollar

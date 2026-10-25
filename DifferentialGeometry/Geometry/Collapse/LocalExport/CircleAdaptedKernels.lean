@@ -26,6 +26,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -64,7 +65,7 @@ theorem rescaled_rankTwo_tests (g : SmoothRiemannianMetric I M)
     {ε R : ℝ}
     (htests :
       let Ff := F.toFun
-      have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+      have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
       letI := m.rescale (201 : ℝ)⁻¹ (by norm_num)
       letI := radialScaledBundle g (201 : ℝ)⁻¹ (by norm_num)
       letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

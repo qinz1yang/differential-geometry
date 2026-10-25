@@ -115,6 +115,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
 
 set_option autoImplicit false
 noncomputable section
@@ -178,19 +179,13 @@ private theorem primitiveFillingUnit_trans
   apply Units.ext
   exact torusMatrix_trans φ ψ
 
-private theorem primitiveFillingUnit_symm
-    (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    torusUnit φ.symm = (torusUnit φ)⁻¹ := by
-  apply Units.ext
-  rfl
-
 theorem primitiveFillingCorrection_preserves_meridian
     (φ φ' ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (α α' : PrimitiveSlope) (hφ : torusUnit φ • meridianSlope = α)
     (hφ' : torusUnit φ' • meridianSlope = α') (hψ : torusUnit ψ • α = α') :
     torusUnit (primitiveFillingCorrection φ φ' ψ) • meridianSlope = meridianSlope := by
   rw [primitiveFillingCorrection, primitiveFillingUnit_trans, primitiveFillingUnit_trans,
-    primitiveFillingUnit_symm, mul_smul, mul_smul, hφ, hψ, ← hφ']
+    ElementaryPresentation.torusUnit_symm, mul_smul, mul_smul, hφ, hψ, ← hφ']
   exact inv_smul_smul (torusUnit φ') meridianSlope
 
 namespace PrimitiveFillingPresentation

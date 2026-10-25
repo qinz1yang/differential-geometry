@@ -39,7 +39,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartBasePoint_mem_goodSet
+lemma chartBasePoint_mem_goodSet
     (α : M) {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
@@ -51,32 +51,10 @@ private lemma chartBasePoint_mem_goodSet
     extChartAt_source]
   exact hsrc
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma tensorRS_baseSet_eq_chart_source (α : M) (r s : ℕ) :
-    (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).baseSet =
-      (chartAt H α).source := by
-  change ((trivializationAt (Tensor0SModel r ℝ E)
-        (fun y : M => Tensor0SSpace r I y) α).baseSet) ∩
-      ((trivializationAt (Tensor0SModel s ℝ E)
-        (fun y : M => Tensor0SSpace s I y) α).baseSet) =
-        (chartAt H α).source
-  change (trivializationAt E (TangentSpace I) α).baseSet ∩
-      (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-  rw [Set.inter_self]
-  rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma tangent_baseSet_eq_chart_source (α : M) :
-    (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
-  rfl
-
 omit [CompleteSpace E] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma chartRSTwistInv_tensorCovDeriv_contMDiffOn
+lemma chartRSTwistInv_tensorCovDeriv_contMDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (i : Fin (Module.finrank ℝ E)) :
@@ -91,7 +69,7 @@ private lemma chartRSTwistInv_tensorCovDeriv_contMDiffOn
   classical
   have htriv := tensorCovDeriv_chartBasis_trivImage_contMDiffOn
     (I := I) (M := M) g r s S α i
-  rw [tangent_baseSet_eq_chart_source (I := I) (M := M) α] at htriv
+  rw [Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M) α] at htriv
   refine htriv.congr (fun b hb => ?_)
   rw [← triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
     r s α hb
@@ -100,7 +78,7 @@ private lemma chartRSTwistInv_tensorCovDeriv_contMDiffOn
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))]
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s]
+    rw [rs_baseSet_eq_chart_source' (I := I) (M := M) α r s]
     exact hb
   change (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).linearMapAt ℝ b
@@ -125,7 +103,7 @@ private noncomputable def covNormSumFun
 omit [CompleteSpace E] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma covNormSqSum_continuousOn_chart_source
+lemma covNormSqSum_continuousOn_chart_source
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M) :
     ContinuousOn

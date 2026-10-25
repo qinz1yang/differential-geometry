@@ -52,25 +52,6 @@ section
 
 variable {Y : Type*} [PseudoMetricSpace Y]
 
-theorem eVariationOn_extend_trans_le {a b c : Y} (γ₁ : Path a b) (γ₂ : Path b c) :
-    eVariationOn (γ₁.trans γ₂).extend (Set.Icc (0 : ℝ) 1) ≤
-      eVariationOn γ₁.extend (Set.Icc (0 : ℝ) 1) +
-        eVariationOn γ₂.extend (Set.Icc (0 : ℝ) 1) :=
-  DifferentialGeometry.Topology.eVariationOn_extend_trans_le γ₁ γ₂
-
-theorem dist_start_lt_of_eVariationOn_lt {a b : Y} (γ : Path a b) {r : ℝ}
-    (hr : eVariationOn γ.extend (Set.Icc (0 : ℝ) 1) < ENNReal.ofReal r) (s : unitInterval) :
-    dist a (γ s) < r :=
-  DifferentialGeometry.Topology.dist_start_lt_of_eVariationOn_lt γ hr s
-
-theorem exists_path_of_chain {S : Set Y} (w : ℕ → Y) (hw : w 0 ∈ S) :
-    ∀ n : ℕ,
-      (∀ k, k < n → ∃ γ : Path (w k) (w (k + 1)),
-          BoundedVariationOn γ.extend (Set.Icc (0 : ℝ) 1) ∧ ∀ s, γ s ∈ S) →
-        ∃ γ : Path (w 0) (w n),
-          BoundedVariationOn γ.extend (Set.Icc (0 : ℝ) 1) ∧ ∀ s, γ s ∈ S :=
-  DifferentialGeometry.Topology.exists_path_of_chain w hw
-
 end
 
 def IsApproxLengthSpace (Y : Type*) [PseudoMetricSpace Y] : Prop :=
@@ -101,7 +82,6 @@ theorem exists_partition_eventually_rectifiable_path_avoiding_ball
     p pj (fun j v w η hη => by
       simpa only [IsApproxLengthSpace] using hlen j v w η hη)
     zeta hzeta hdelta hclear hdata
-
 
 end
 

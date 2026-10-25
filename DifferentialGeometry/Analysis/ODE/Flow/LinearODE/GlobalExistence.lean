@@ -14,18 +14,6 @@ section GlobalExistence
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-theorem exists_linearODE_solution_of_short_at
-    {A : ℝ → (G →L[ℝ] G)} {c T M : ℝ}
-    (hT : 0 < T) (hM : 0 ≤ M) (hMT : M * T < 1)
-    (hA_cont : ContinuousOn A (Icc (c - T) (c + T)))
-    (hA_bd : ∀ t ∈ Icc (c - T) (c + T), ‖A t‖ ≤ M)
-    (Y_c : G) :
-    ∃ Z : ℝ → G, Z c = Y_c ∧
-      ∀ t ∈ Icc (c - T) (c + T), HasDerivWithinAt Z (A t (Z t))
-        (Icc (c - T) (c + T)) t :=
-  exists_linearODE_solution_of_short (A := A) (h₀ := c) (T := T) (M := M)
-    hT hM hMT hA_cont hA_bd Y_c
-
 omit [CompleteSpace G] in
 private theorem hasDerivWithinAt_glue_Icc_at_pt
     {f g : ℝ → G} {A : ℝ → (G →L[ℝ] G)} {α t₁ β : ℝ}
@@ -195,7 +183,7 @@ private theorem exists_linearODE_solution_right_iterated
     have hA_bd_picard' : ∀ t ∈ Icc (t₁ - T) (t₁ + T), ‖A t‖ ≤ M :=
       fun t ht => hA_bd t (h_picard_sub ht)
     obtain ⟨Z_pic, hZ_pic_initial, hZ_pic_deriv⟩ :=
-      exists_linearODE_solution_of_short_at hT_pos hM_nn hMT hA_cont_picard' hA_bd_picard' Y_c
+      exists_linearODE_solution_of_short hT_pos hM_nn hMT hA_cont_picard' hA_bd_picard' Y_c
     have h_pic_right : ∀ t ∈ Icc t₁ (t₁ + T),
         HasDerivWithinAt Z_pic (A t (Z_pic t)) (Icc t₁ (t₁ + T)) t := by
       intro t ht
@@ -289,7 +277,7 @@ private theorem exists_linearODE_solution_left_iterated
       fun t ht => hA_bd t (h_picard_sub ht)
     set Y_c : G := Z_k t₁ with hY_c_def
     obtain ⟨Z_pic, hZ_pic_initial, hZ_pic_deriv⟩ :=
-      exists_linearODE_solution_of_short_at hT_pos hM_nn hMT hA_cont_picard' hA_bd_picard' Y_c
+      exists_linearODE_solution_of_short hT_pos hM_nn hMT hA_cont_picard' hA_bd_picard' Y_c
     have h_pic_left : ∀ t ∈ Icc (t₁ - T) t₁,
         HasDerivWithinAt Z_pic (A t (Z_pic t)) (Icc (t₁ - T) t₁) t := by
       intro t ht

@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.FlatSurface
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem affineTranslationModule_linear_map_eq
+theorem affineTranslationModule_linear_map_eq
     (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G) (γ : G) :
     Submodule.map (γ.val.linearIsometryEquiv.toLinearMap.restrictScalars ℤ)
@@ -37,11 +37,6 @@ private theorem affineTranslationModule_linear_map_eq
         inv_eq_of_mul_eq_one_left hleft
       rwa [← he] at hi
     · exact γ.val.linearIsometryEquiv.apply_symm_apply v
-
-theorem fixedVector_trace_bounds (L : E3 ≃ₗᵢ[ℝ] E3) (q : E3) (hq : q ≠ 0)
-    (hfix : L q = q) :
-    -1 ≤ LinearMap.trace ℝ E3 L.toLinearMap ∧ LinearMap.trace ℝ E3 L.toLinearMap ≤ 3 :=
-  DifferentialGeometry.Geometry.EuclideanAffine.trace_bounds_of_fixed_vector L q hq hfix
 
 theorem affineFree_trace_cases (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)

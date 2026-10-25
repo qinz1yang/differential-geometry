@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTraceOWF
 import DifferentialGeometry.Geometry.Fibration.EdgeLevelDiskEFE
 import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
 
 set_option autoImplicit false
 
@@ -27,13 +28,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
-
-theorem mvfderiv_congr_OWF {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    {f₁ f : M → ℝ} {x : M} (h : f₁ =ᶠ[𝓝 x] f) : mvfderiv I f₁ x = mvfderiv I f x := by
-  unfold mvfderiv
-  rw [h.mfderiv_eq, h.eq_of_nhds]
-  rfl
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -363,7 +357,7 @@ theorem homotopy_face (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc 
       C.toChain.heightRatio z.val - δ) q := hT0.sub contMDiffAt_const
   obtain ⟨hη41, -, hrimt⟩ := C.edge_trace hc hC j ha hθ hδ0 hδ hq hfib hrim.le
   obtain ⟨h39, h41⟩ := hrimt hrim
-  have hdH := mvfderiv_congr_OWF (I := 𝓡 3) (edgeH0_eventuallyEq S hΔ0 (by linarith only [h39, hΔ0]))
+  have hdH := mvfderiv_congr_nhds (I := 𝓡 3) (edgeH0_eventuallyEq S hΔ0 (by linarith only [h39, hΔ0]))
   refine surjective_mfderiv_pair ((contMDiffAt_const.mul hηc).add (contMDiffAt_const.mul hgc))
     ((contMDiffAt_const.mul hHc).add (contMDiffAt_const.mul hTc)) fun y => ?_
   obtain ⟨v, hv1, hv2⟩ := C.homotopy_face_pair hc hC hε0 hε hγc hγc1 hβc1 j hθ hq.1 hη41 h39

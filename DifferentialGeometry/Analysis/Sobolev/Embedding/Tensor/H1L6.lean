@@ -135,7 +135,7 @@ theorem h1Lp6RS_uniform
       Nat.add_zero] using
       (jetCross_l2_one (I := I) gBase g hEq hjet hΛ0 (r + s) L
         (j := 1) (by norm_num))
-  have hSBsq := smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) gBase 0 (r + s) LB
+  have hSBsq := h1_norm_sq_jet (I := I) (M := M) gBase 0 (r + s) LB
   have hSBsum : ‖SB‖ ≤ ‖LB‖ +
       ‖covGrad (I := I) (M := M) gBase 0 (r + s) LB‖ := by
     have hsq : ‖SB‖ ^ 2 ≤
@@ -168,7 +168,7 @@ theorem h1Lp6RS_uniform
     rw [hL0', hL1']
   have hS0 : ‖S.toCcTensor‖ ≤ ‖S‖ :=
     SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
-  have hSsq := smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g r s S.toCcTensor
+  have hSsq := h1_norm_sq_jet (I := I) (M := M) g r s S.toCcTensor
   have hS1 : ‖covGrad (I := I) (M := M) g r s S.toCcTensor‖ ≤ ‖S‖ := by
     have hsq : ‖covGrad (I := I) (M := M) g r s S.toCcTensor‖ ^ 2 ≤ ‖S‖ ^ 2 := by
       rw [hSsq]

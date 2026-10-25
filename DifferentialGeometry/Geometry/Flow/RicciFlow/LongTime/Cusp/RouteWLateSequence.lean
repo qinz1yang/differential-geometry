@@ -45,7 +45,7 @@ theorem exists_admissible_surgery_with_late_sequence_tests_routeW
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ ∧ hasLateSequenceTests F K := by
-  obtain ⟨δ, F, ha, hd, hprofile⟩ := exists_surgery_with_decaying_accuracy_enhanced P g
+  obtain ⟨δ, F, ha, hd, hprofile⟩ := ObservedHistory.a12EnhancedFull_v11fin0 P g
   exact ⟨δ, F, ha, hd, LongTime.hasAnalyticAdmissibility_of_full hprofile,
     hasLateSequenceTests_of_thick_thin_and_obstruction_routeW F K hK δ hprofile hd⟩
 

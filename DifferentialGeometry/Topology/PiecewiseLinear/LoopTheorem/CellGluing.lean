@@ -7,6 +7,7 @@ import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
 import DifferentialGeometry.External.Schoenflies.MatchedArc
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
+import DifferentialGeometry.Topology.PlanarJordan.CutPair
 
 open Set Topology
 
@@ -305,7 +306,7 @@ theorem exists_complementary_frontier_arcs_of_isPLBall_union_between
   have hCDball : IsPLBall 2 (C ∪ D) :=
     (isPLBall_union_and_finite_frontier_inter hC hD hI hIC hID).1
   have hfrontierEq : A ∪ B = frontier (C ∪ D) :=
-    DifferentialGeometry.Topology.PlanarJordan.eq_of_isJordanCurve_of_subset
+    _root_.Schoenflies.IsJordanCurve.eq_of_subset
       (isJordanCurve_of_isPLSphere_one hABsphere)
       (isJordanCurve_of_isPLSphere_one hCDball.isPLSphere_frontier)
       (union_subset hAfront hBfront)

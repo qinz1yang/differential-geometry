@@ -13,15 +13,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis.Viscosity
 
-theorem exists_smooth_upper_test_near_differentiable_point
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {u : E → ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hu : UpperSemicontinuousOn u Ω)
-    {x : E} (hx : x ∈ Ω) (hd : DifferentiableAt ℝ u x)
-    {r : ℝ} (hr : 0 < r) :
-    ∃ y ∈ Metric.ball x r ∩ Ω, ∃ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ ∧
-      IsLocalMax (fun z => u z - φ z) y ∧ ‖fderiv ℝ φ y - fderiv ℝ u x‖ < r :=
-  DifferentialGeometry.Analysis.Calculus.exists_contDiff_isLocalMax_fderiv_near hΩ hu hx hd hr
-
 theorem exists_smooth_lower_test_near_differentiable_point
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {u : E → ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hu : LowerSemicontinuousOn u Ω)

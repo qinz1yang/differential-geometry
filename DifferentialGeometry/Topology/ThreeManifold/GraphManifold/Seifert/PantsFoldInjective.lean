@@ -94,6 +94,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCo
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerMaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerZero
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve2FIX2
 
 set_option autoImplicit false
 
@@ -321,24 +322,6 @@ theorem angleTwoHole_mem (x y : ℝ) :
   have h2 := Real.arctan_lt_pi_div_two (bridgeIm2 x y / (3 / 2 - bridgeRe2 x y))
   constructor <;> linarith
 
-theorem eq_of_exp_mul_I_eq {a b : ℝ} (h : Complex.exp (Complex.I * a) = Complex.exp (Complex.I * b))
-    (hab : |a - b| < 2 * Real.pi) : a = b := by
-  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1 h
-  have hre : a = b + n * (2 * Real.pi) := by
-    have := congrArg Complex.im hn
-    simp at this
-    linarith
-  have hn0 : n = 0 := by
-    by_contra hne
-    have h1 : (1 : ℝ) ≤ |(n : ℝ)| := by
-      have : (1 : ℤ) ≤ |n| := Int.one_le_abs hne
-      exact_mod_cast this
-    have : |a - b| = |(n : ℝ)| * (2 * Real.pi) := by
-      rw [hre, add_sub_cancel_left, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * Real.pi)]
-    nlinarith [Real.pi_pos]
-  rw [hre, hn0]
-  simp
-
 theorem bridgeTwo_injOn : Set.InjOn bridgeTwo {z : ℂ | 0 < z.im} := by
   intro z hz z' hz' heq
   have hz0 : 0 < z.im := hz
@@ -360,7 +343,7 @@ theorem bridgeTwo_injOn : Set.InjOn bridgeTwo {z : ℂ | 0 < z.im} := by
     exact_mod_cast (by linarith : bridgeSigma Y ≠ 0)
   have hexp := (mul_left_cancel₀ hσ hp).symm
   have hang : angleTwoHole z.re z.im = angleTwoHole z'.re z'.im := by
-    refine eq_of_exp_mul_I_eq hexp ?_
+    refine DifferentialGeometry.Geometry.exp_I_inj hexp ?_
     obtain ⟨a1, a2⟩ := angleTwoHole_mem z.re z.im
     obtain ⟨b1, b2⟩ := angleTwoHole_mem z'.re z'.im
     rw [abs_lt]

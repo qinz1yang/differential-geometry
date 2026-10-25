@@ -11,23 +11,13 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-private theorem slit_square_mem_iff {r : ℝ} (hr : 0 < r) (z : ℂ) :
-    z ∈ scaledSquare r ↔ |z.re| ≤ r ∧ |z.im| ≤ r := by
-  simp only [scaledSquare, square, mem_ofPred_eq, Complex.div_ofReal_re,
-    Complex.div_ofReal_im, abs_div, abs_of_pos hr, div_le_iff₀ hr, one_mul]
-
-private theorem slit_square_norm_le {r : ℝ} (hr : 0 < r) {z : ℂ}
-    (hz : z ∈ scaledSquare r) : ‖z‖ ≤ 2 * r := by
-  have h := (slit_square_mem_iff hr z).mp hz
-  exact (Complex.norm_le_abs_re_add_abs_im z).trans (by linarith [h.1, h.2])
-
 private theorem slit_map_closedBall {R : ℝ} (hR : 0 < R) :
     MapsTo (scaledSlitMap (R / 4)) (Metric.closedBall (0 : ℂ) R)
       (Metric.closedBall (0 : ℂ) R) := by
   have hr : 0 < R / 4 := by linarith
   intro z hz
   by_cases hs : z ∈ scaledSquare (R / 4)
-  · have hn := slit_square_norm_le hr (scaledSlitMap_mem_scaledSquare hr.ne' hs)
+  · have hn := scaledSquare_norm_le hr (scaledSlitMap_mem_scaledSquare hr.ne' hs)
     simp only [Metric.mem_closedBall, dist_zero_right]
     linarith
   · rw [scaledSlitMap_eq_self_of_notMem hr.ne' hs]
@@ -161,7 +151,7 @@ theorem exists_branch_slit_filling
       rw [(hSnorm _ (hscale hzBall)).2.1, norm_mul, hnormR, hzNorm, mul_one]
     have hout : S.symm ((R : ℂ) * z) ∉ scaledSquare (R / 4) := by
       intro hin
-      have hb := slit_square_norm_le (by linarith : 0 < R / 4) hin
+      have hb := scaledSquare_norm_le (by linarith : 0 < R / 4) hin
       rw [hn] at hb
       linarith
     rw [diskExtension_coe d ⟨z, hzBall⟩]

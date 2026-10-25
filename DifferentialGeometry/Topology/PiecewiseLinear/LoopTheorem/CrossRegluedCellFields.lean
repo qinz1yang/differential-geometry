@@ -86,13 +86,6 @@ theorem apply_crossReglued_left (hH₁ : EqOn H (D ∘ f₁) P) (hGH : EqOn G (H
   have h₂ : ⇑H (h x) = ⇑D (f₁ (h x)) := hH₁ hhx
   rw [h₁, h₂]
 
-theorem apply_crossReglued_middle (hH₂ : EqOn H (D ∘ f₂) Q) (hGH : EqOn G (H ∘ h) P')
-    {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ P') (hhx : h x ∈ Q) :
-    ⇑G x = ⇑D (f₂ (h x)) := by
-  have h₁ : ⇑G x = ⇑H (h x) := hGH hx
-  have h₂ : ⇑H (h x) = ⇑D (f₂ (h x)) := hH₂ hhx
-  rw [h₁, h₂]
-
 theorem apply_crossReglued_right (hG₃ : EqOn G (D ∘ f₃) Q')
     {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ Q') : ⇑G x = ⇑D (f₃ x) := hG₃ hx
 
@@ -130,7 +123,7 @@ theorem map_crossRegluedPullback (hHdomain : H.domain = P ∪ Q) (hH₁ : EqOn H
     · rw [crossRegluedPullback_eq_left hxP' hhxP]
       exact (apply_crossReglued_left hH₁ hGH hxP' hhxP).symm
     · rw [crossRegluedPullback_eq_middle hxP' hhxP]
-      exact (apply_crossReglued_middle hH₂ hGH hxP' (hhx.resolve_left hhxP)).symm
+      exact (apply_crossReglued_left hH₂ hGH hxP' (hhx.resolve_left hhxP)).symm
   · rw [crossRegluedPullback_eq_right hxP']
     exact (apply_crossReglued_right hG₃ (hx.resolve_left hxP')).symm
 
@@ -603,7 +596,7 @@ theorem NormalSingularCellData.locallyInjective_crossReglued [T2Space M]
   have hGleft : ∀ {w : EuclideanSpace ℝ (Fin 2)}, w ∈ P' → h w ∈ P → ⇑G w = ⇑D (f₁ (h w)) :=
     fun hw hhw => apply_crossReglued_left hH₁ hGH hw hhw
   have hGmid : ∀ {w : EuclideanSpace ℝ (Fin 2)}, w ∈ P' → h w ∈ Q → ⇑G w = ⇑D (f₂ (h w)) :=
-    fun hw hhw => apply_crossReglued_middle hH₂ hGH hw hhw
+    fun hw hhw => apply_crossReglued_left hH₂ hGH hw hhw
   have hGright : ∀ {w : EuclideanSpace ℝ (Fin 2)}, w ∈ Q' → ⇑G w = ⇑D (f₃ w) :=
     fun hw => apply_crossReglued_right hG₃ hw
   have hbranchOf : ∀ {w : EuclideanSpace ℝ (Fin 2)}, w ∈ A →

@@ -12,24 +12,6 @@ private noncomputable local instance euclideanDecidableEqOrientable (N : ℕ) :
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open Classical in
-private theorem not_conjugacyClassMeets_comap_of_comp
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (f : C(X, Y)) {x : X} {y : Y} (h : f x = y)
-    (γ : freeLoop X) (q : Path x (γ 0))
-    (N : Subgroup (FundamentalGroup Y y)) [N.Normal]
-    (havoid : ¬conjugacyClassMeets
-      (normalSystemLoopConjugacyClass y (f.comp γ) ((q.map f.continuous).cast h.symm rfl)) N) :
-    ¬conjugacyClassMeets (normalSystemLoopConjugacyClass x γ q)
-      (N.comap (FundamentalGroup.mapOfEq f h)) := by
-  intro hmeet
-  have hmem := (conjugacyClassMeets_iff_carrier_subset _
-    (N.comap (FundamentalGroup.mapOfEq f h))).mp hmeet
-      (ConjClasses.mem_carrier_iff_mk_eq.mpr rfl)
-  change FundamentalGroup.mapOfEq f h (loopRepresentativeAlong q ⟨γ, rfl⟩) ∈ N at hmem
-  rw [mapOfEq_loopRepresentativeAlong] at hmem
-  exact havoid ⟨_, ConjClasses.mem_carrier_iff_mk_eq.mpr rfl, hmem⟩
-
 namespace NormalSystem
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -147,7 +129,7 @@ theorem exists_doubleCoverReduction_isOrientableManifold_of_isCoveringMap
     exact S.loopClass_avoids_normal
   have havoid : ¬conjugacyClassMeets
       (normalSystemLoopConjugacyClass (γ 0) γ (Path.refl (γ 0))) H :=
-    not_conjugacyClassMeets_comap_of_comp β hb₀ γ (Path.refl (γ 0)) S.normalSubgroup
+    normalSystemLoopConjugacyClass_comap_avoids β hb₀ γ (Path.refl (γ 0)) S.normalSubgroup
       (havoidMapped _ hβγ _)
   let T : NormalSystem (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
     { ambientComplex := L

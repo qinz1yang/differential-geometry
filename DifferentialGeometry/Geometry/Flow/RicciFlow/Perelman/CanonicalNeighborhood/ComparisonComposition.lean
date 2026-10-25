@@ -79,7 +79,7 @@ def MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
   jet_succ b s hs y hy := C.jet_succ b s hs y (hU hy)
   equivalence := by
     intro s hs y hy v
-    have hnn : 0 ≤ (h s).inner y v v := inner_self_nonneg (h s) y v
+    have hnn : 0 ≤ (h s).inner y v v := HasCurvDerivBound.inner_self_nonneg (h s) y v
     obtain ⟨hlo, hhi⟩ := C.equivalence s hs y (hU hy) v
     refine ⟨le_trans ?_ hlo, le_trans hhi ?_⟩
     · exact mul_le_mul_of_nonneg_right (by linarith) hnn

@@ -45,7 +45,7 @@ theorem connectionDifferenceQuad_telescope (g₀ g₁ g₁' : SmoothRiemannianMe
           (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x p q) r
         + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x p q) r := by
-  rw [connectionDifference_bilinear_diff_split (I := I) g₀ g₁ g₁' x
+  rw [quadTerm_split (I := I) g₀ g₁ g₁' x
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p q)
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x p q) r]
   rw [connectionDifference_endpoint_cocycle (I := I) g₀ g₁ g₁' x p q]

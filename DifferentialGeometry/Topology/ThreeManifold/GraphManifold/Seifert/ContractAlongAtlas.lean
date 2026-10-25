@@ -1,4 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlong
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+import DifferentialGeometry.Topology.Manifold.CollarStretch
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -167,20 +170,6 @@ theorem alongPullback_back_of_forward
   exact ((congrArg (a i).symm he).trans
     ((a i).left_inv (hsource i ((c i).symm y) hx))).symm
 
-private theorem alongFinrank_signedCollar :
-    Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) = 2 + 1 := by
-  rw [Module.finrank_prod, Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self]
-
-private theorem alongMfderiv_snd_ne_zero (p : Torus × ℝ) :
-    mfderiv signedCollarModel 𝓘(ℝ, ℝ) (Prod.snd : Torus × ℝ → ℝ)
-      p ≠ 0 := by
-  rw [mfderiv_snd]
-  intro h
-  have he := congrArg (fun L => L ((0 : EuclideanSpace ℝ (Fin 1) ×
-    EuclideanSpace ℝ (Fin 1)), (1 : ℝ))) h
-  change (1 : ℝ) = 0 at he
-  exact one_ne_zero he
-
 universe u
 
 theorem exists_along_seam_chart {W : CompactCarrier.{u}}
@@ -199,18 +188,18 @@ theorem exists_along_seam_chart {W : CompactCarrier.{u}}
         x ∈ φ.source ∧ φ.source ⊆ (T.seam k).target ∧
           ∀ y ∈ φ.source, φ y 0 = -f ((T.seam k).symm y) := by
     obtain ⟨ψ, hψ, hψf⟩ := SmoothBoundaryAtlas.exists_partialDiffeomorph_coord_eq_sub
-      signedCollarModel alongFinrank_signedCollar hf
+      signedCollarModel finrank_signedCollar hf
       (hreg ((T.seam k).symm x)) 0
     refine ⟨(T.seam k).symm.trans ψ, ⟨hx, hψ⟩, fun y hy => hy.1, fun y hy => ?_⟩
     have hh := hψf ((T.seam k).symm y) hy.2
     rw [zero_sub] at hh
     exact hh
   cases positive
-  · simpa using hchart Prod.snd contMDiff_snd alongMfderiv_snd_ne_zero
+  · simpa using hchart Prod.snd contMDiff_snd mfderiv_snd_ne_zero
   · have hreg (p : Torus × ℝ) :
         mfderiv signedCollarModel 𝓘(ℝ, ℝ) (-Prod.snd) p ≠ 0 := by
       rw [mfderiv_neg]
-      exact neg_ne_zero.mpr (alongMfderiv_snd_ne_zero p)
+      exact neg_ne_zero.mpr (mfderiv_snd_ne_zero p)
     simpa using hchart (-Prod.snd) contMDiff_snd.neg hreg
 
 def alongSeamHalfRange {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W)
@@ -240,37 +229,11 @@ theorem alongSeamHalfAtlas_isBoundaryPoint_iff {W : CompactCarrier.{u}}
   rw [hchart.2.2 x.val hchart.1]
   cases positive <;> simp
 
-private theorem alongContinuous_halfSpaceOneLift : Continuous Manifold.halfSpaceOneLift := by
-  have hs : Continuous (fun t : ℝ =>
-      (⟨max 0 t, le_max_left 0 t⟩ : Set.Ici (0 : ℝ))) :=
-    (continuous_const.max continuous_id).subtype_mk (fun t => le_max_left 0 t)
-  exact (Manifold.halfSpaceOneHomeomorph.symm.continuous.comp hs).congr
-    (fun t => (Manifold.halfSpaceOneLift_eq t).symm)
-
-private theorem alongNeg_mem_signedCollarSource {p : Torus × EuclideanHalfSpace 1}
-    (hp : p ∈ halfCollarSource) : (p.1, -(p.2.val 0)) ∈ signedCollarSource := by
-  have h1 : p.2.val 0 < 1 := hp
-  have h0 : 0 ≤ p.2.val 0 := p.2.2
-  exact ⟨by simp only; linarith, by simp only; linarith⟩
-
-private theorem alongContMDiff_halfCollar_neg :
-    ContMDiff halfCollarModel signedCollarModel ∞
-      (fun q : Torus × EuclideanHalfSpace 1 => (q.1, -q.2.val 0)) :=
-  contMDiff_fst.prodMk (Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).neg
-
-private theorem alongHalfSpaceOneLift_coord (h : EuclideanHalfSpace 1) :
-    Manifold.halfSpaceOneLift (h.val 0) = h := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  change max (h.val 0) 0 = h.val 0
-  exact max_eq_left h.2
-
 def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
     (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) :
     halfCollarSource ≃ₜ T.alongSeamHalfRange k false where
   toFun p := ⟨T.seam k (p.val.1, -(p.val.2.val 0)), by
-    have hs := T.mem_seam_source k (alongNeg_mem_signedCollarSource p.property)
+    have hs := T.mem_seam_source k (TwistedCover.neg_halfCoord_mem p.property)
     refine ⟨(T.seam k).map_source hs, ?_⟩
     change 0 ≤ -((T.seam k).symm (T.seam k (p.val.1, -(p.val.2.val 0)))).2
     have he := congrArg (fun z : Torus × ℝ => 0 ≤ -z.2) ((T.seam k).left_inv hs)
@@ -278,11 +241,11 @@ def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
   invFun y := ⟨T.leftCrossInv k y.val, T.leftCrossInv_mem k y.property.1⟩
   left_inv p := by
     apply Subtype.ext
-    have hs := T.mem_seam_source k (alongNeg_mem_signedCollarSource p.property)
+    have hs := T.mem_seam_source k (TwistedCover.neg_halfCoord_mem p.property)
     change T.leftCrossInv k (T.seam k (p.val.1, -(p.val.2.val 0))) = p.val
     have he := congrArg (fun z : Torus × ℝ => (z.1, Manifold.halfSpaceOneLift (-z.2)))
       ((T.seam k).left_inv hs)
-    exact he.trans (by simp only [neg_neg, alongHalfSpaceOneLift_coord])
+    exact he.trans (by simp only [neg_neg, Geometry.Collapse.halfSpaceOneLift_val_zero_self])
   right_inv y := by
     apply Subtype.ext
     change T.seam k ((T.leftCrossInv k y.val).1,
@@ -296,8 +259,8 @@ def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
   continuous_toFun := by
     apply Continuous.subtype_mk
     have hc := (T.seam k).contMDiffOn.continuousOn.comp
-      alongContMDiff_halfCollar_neg.continuous.continuousOn
-      (fun p hp => T.mem_seam_source k (alongNeg_mem_signedCollarSource hp))
+      contMDiff_halfCollar_neg.continuous.continuousOn
+      (fun p hp => T.mem_seam_source k (TwistedCover.neg_halfCoord_mem hp))
     exact hc.domRestrict
   continuous_invFun := by
     apply Continuous.subtype_mk
@@ -306,7 +269,7 @@ def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
       (T.seam k).contMDiffOn_invFun.continuousOn.comp_continuous
         continuous_subtype_val (fun y => y.property.1)
     exact (continuous_fst.comp hs).prodMk
-      (alongContinuous_halfSpaceOneLift.comp (continuous_snd.comp hs).neg)
+      (Manifold.continuous_lift.comp (continuous_snd.comp hs).neg)
 
 private theorem alongPos_mem_signedCollarSource (t : Torus) {a : ℝ}
     (h0 : 0 ≤ a) (h1 : a < 1) : (t, a) ∈ signedCollarSource :=
@@ -334,7 +297,7 @@ def alongRightAmbientHomeomorph {W : CompactCarrier.{u}}
       (T.seam k ((T.pairing.matching k).symm p.val.1, p.val.2.val 0)) = p.val
     have he := congrArg (fun z : Torus × ℝ =>
       (T.pairing.matching k z.1, Manifold.halfSpaceOneLift z.2)) ((T.seam k).left_inv hs)
-    exact he.trans (by simp only [Diffeomorph.apply_symm_apply, alongHalfSpaceOneLift_coord])
+    exact he.trans (by simp only [Diffeomorph.apply_symm_apply, Geometry.Collapse.halfSpaceOneLift_val_zero_self])
   right_inv y := by
     apply Subtype.ext
     change T.seam k ((T.pairing.matching k).symm ((T.rightCrossInv k y.val).1),
@@ -362,43 +325,20 @@ def alongRightAmbientHomeomorph {W : CompactCarrier.{u}}
       (T.seam k).contMDiffOn_invFun.continuousOn.comp_continuous
         continuous_subtype_val (fun y => y.property.1)
     exact ((T.pairing.matching k).contMDiff.continuous.comp (continuous_fst.comp hs)).prodMk
-      (alongContinuous_halfSpaceOneLift.comp (continuous_snd.comp hs))
-
-theorem exists_along_positive_chart {W : CompactCarrier.{u}} {x : W.Carrier}
-    (hx : W.model.IsInteriorPoint x) {U : Set W.Carrier} (hU : IsOpen U) (hxU : x ∈ U) :
-    ∃ φ : PartialDiffeomorph W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
-      W.Carrier (EuclideanSpace ℝ (Fin 3)) ∞,
-      x ∈ φ.source ∧ φ.source ⊆ U ∧ ∀ y ∈ φ.source, 0 < φ y 0 := by
-  let d := DifferentialGeometry.Manifold.interiorChart W.model ∞ x
-  let A := SmoothBoundaryAtlas.affineDiffeomorph
-    (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3)))
-    ((1 - d x 0) • EuclideanSpace.single 0 1)
-  let ψ := d.trans A.toPartialDiffeomorph
-  have hψx : ψ x 0 = 1 := by
-    change (d x + (1 - d x 0) • EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin 3)) 0 = 1
-    simp
-  have hxd : x ∈ d.source := ⟨mem_chart_source _ x, (W.model.isInteriorPoint_iff).mp hx⟩
-  have hxψ : x ∈ ψ.source := ⟨hxd, Set.mem_univ x⟩
-  let V := (ψ.source ∩ ψ ⁻¹' {v : EuclideanSpace ℝ (Fin 3) | 0 < v 0}) ∩ U
-  have hV : IsOpen V :=
-    (ψ.contMDiffOn.continuousOn.isOpen_inter_preimage ψ.open_source
-      (isOpen_lt continuous_const ((EuclideanSpace.proj 0).continuous))).inter hU
-  let φ := DifferentialGeometry.Topology.PartialDiffeomorph.restrict ψ V hV
-  exact ⟨φ, ⟨hxψ, ⟨hxψ, by simp [hψx]⟩, hxU⟩,
-    fun y hy => hy.2.2, fun y hy => hy.2.1.2⟩
+      (Manifold.continuous_lift.comp (continuous_snd.comp hs))
 
 def alongInteriorAtlas {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W)
     (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
     (hext : ∀ i, T.externalPiece i ∉ S) :
     SmoothBoundaryAtlas W.model 3 (T.alongInteriorRange S K) where
-  ambientChart x := (exists_along_positive_chart
+  ambientChart x := (exists_positive_chart
     (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
     (T.isOpen_alongInteriorRange S K) x.property).choose
-  mem_source x := (exists_along_positive_chart
+  mem_source x := (exists_positive_chart
     (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
     (T.isOpen_alongInteriorRange S K) x.property).choose_spec.1
   mem_iff x y hy := by
-    have hc := (exists_along_positive_chart
+    have hc := (exists_positive_chart
       (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
       (T.isOpen_alongInteriorRange S K) x.property).choose_spec
     exact iff_of_true (hc.2.1 hy) (hc.2.2 y hy).le
@@ -412,7 +352,7 @@ theorem alongInteriorAtlas_isInteriorPoint {W : CompactCarrier.{u}}
   let := (T.alongInteriorAtlas S K hext).toChartedSpace
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint,
     (T.alongInteriorAtlas S K hext).isBoundaryPoint_iff]
-  have hc := (exists_along_positive_chart
+  have hc := (exists_positive_chart
     (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
     (T.isOpen_alongInteriorRange S K) x.property).choose_spec
   exact (hc.2.2 x.val hc.1).ne'

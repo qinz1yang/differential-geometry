@@ -496,7 +496,7 @@ private theorem exists_reference_cap_side
     exact saddleBandLevelCurve_height hs ht hσ
       ⟨by linarith [hu.1], hu.2.trans_lt hh⟩ 0
   obtain ⟨V, hV, hcurve, hVsub, _, hVside⟩ :=
-    exists_open_side_neighborhood_of_saddleBandLevelCurve hC B hs ht hσ hh
+    exists_open_side_neighborhood_of_saddleBandLevelCurve_local hC B hs ht hσ hh
       hbound hselected hout hlevel
   refine ⟨V, hV, hcurve, hVsub, ?_⟩
   intro z hz
@@ -1447,7 +1447,7 @@ private theorem exists_isOpen_graph_reference_neck
       exact hyA ⟨_, ⟨u, ⟨hu.1.le, hu.2.le⟩, rfl⟩, heq⟩
     · linarith only [ht.2, hτd]
   obtain ⟨W, hW, hneckW, hneckEq⟩ :=
-    exists_isOpen_inter_range_eq_paraboloid_of_cylinder he (by simp) Q G.toEquiv ψ
+    IsSmoothEmbedding.exists_isOpen_inter_range_eq_paraboloid he (by simp) Q G.toEquiv ψ
       (a := ℓ - ε) (d := ℓ + τ) (b := b) (m := m)
       hbaseb hbm hr hrsq hψ hψb hQfull hAinner hneckRange
   refine ⟨W, hW, ?_, by simpa only [range_comp] using hneckEq⟩

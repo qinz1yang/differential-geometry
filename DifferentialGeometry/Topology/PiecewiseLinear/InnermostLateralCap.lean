@@ -55,7 +55,7 @@ theorem exists_innermost_disk_of_lateral_returning_arcs
   rw [hKP, hJ] at hD
   obtain ⟨d, hd⟩ := hD
   have hrim : d '' stdSimplexBoundary 2 = (r '' stdSimplexBoundary 2) ×ˢ ({b} : Set ℝ) := by
-    apply IsPLHomeomorphOn.capped_prism_boundary K hK hrK hab
+    apply IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_side_of_complex K hK hrK hab
     rwa [hKP]
   have hTD (i : ι) : T i ⊆ P ×ˢ ({a} : Set ℝ) ∪
       (r '' stdSimplexBoundary 2) ×ˢ Icc a b :=

@@ -22,7 +22,7 @@ theorem polygonVertex_edist_le_of_lipschitz (g : SmoothRiemannianMetric I Q)
       ENNReal.ofReal ((L : ℝ) / N) := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   apply (hL _ _).trans
-  apply le_trans (mul_le_mul' le_rfl (edist_proj_le ((i : ℝ) / N) (((i + 1 : ℤ) : ℝ) / N)))
+  apply le_trans (mul_le_mul' le_rfl (edist_proj_le' ((i : ℝ) / N) (((i + 1 : ℤ) : ℝ) / N)))
   rw [edist_dist, Real.dist_eq]
   have hd : |(i : ℝ) / N - ((i + 1 : ℤ) : ℝ) / N| = 1 / (N : ℝ) := by
     push_cast
@@ -103,7 +103,7 @@ private theorem flatPolygon_edist_le_of_mem_Ico (g : SmoothRiemannianMetric I Q)
   have hpx : riemannianEDistOf g p (γ (x : Surgery.Topology.Circle)) ≤
       ENNReal.ofReal ((L : ℝ) / N) := by
     apply (hL _ _).trans
-    apply (mul_le_mul' le_rfl (edist_proj_le ((i : ℝ) / N) x)).trans
+    apply (mul_le_mul' le_rfl (edist_proj_le' ((i : ℝ) / N) x)).trans
     rw [edist_dist, Real.dist_eq]
     have hdist : |(i : ℝ) / N - x| ≤ 1 / (N : ℝ) := by
       rw [abs_of_nonpos (sub_nonpos.mpr hx.1)]

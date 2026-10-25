@@ -39,18 +39,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma wrappedComponentProj_section_eq_tensorChartComponentRaw
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M) (b : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    wrappedComponentProj (I := I) (M := M) r s α b Idx Jdx (S.toSection b) =
-      tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
-  rw [wrappedComponentProj_apply, tensorChartComponentRaw_def]
-  rfl
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -80,9 +68,9 @@ private lemma tensorInnerPointwise_chart_eq_component_sum
         (tensorChartBasisElement (E := E) r s Q.1 Q.2) =
       covChartMetricGram (I := I) (M := M) g r s α P Q y from by
     rw [covChartMetricGram_def, ← hb_def]]
-  rw [wrappedComponentProj_section_eq_tensorChartComponentRaw
+  rw [wrappedComponentProj_F_section_eq_tensorChartComponentRaw
     (I := I) (M := M) g r s Sg α b P.1 P.2,
-    wrappedComponentProj_section_eq_tensorChartComponentRaw
+    wrappedComponentProj_F_section_eq_tensorChartComponentRaw
       (I := I) (M := M) g r s T α b Q.1 Q.2]
   rw [show tensorChartComponentRaw (I := I) (M := M) g r s Sg α P.1 P.2 b =
       tensorComponentEuclid (I := I) (M := M) g r s Sg α P y from by

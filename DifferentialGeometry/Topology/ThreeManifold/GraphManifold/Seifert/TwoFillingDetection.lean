@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
 import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting
 import DifferentialGeometry.Topology.VanKampen.SeamGluing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 
 set_option autoImplicit false
 
@@ -542,14 +543,10 @@ def pantsStripBot : ↥(pantsLeft ∩ pantsRight) :=
   ⟨pantsBot, show (-(3 * Complex.I)).re < 1 / 2 by simp,
     show -(1 / 2) < (-(3 * Complex.I)).re by simp⟩
 
-theorem norm_mul_exp_mul_I (c : ℂ) (θ : ℝ) : ‖c * Complex.exp (θ * Complex.I)‖ = ‖c‖ := by
-  rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
-
 theorem re_mul_exp_mul_I (c : ℂ) (θ : ℝ) :
     (c * Complex.exp (θ * Complex.I)).re = c.re * Real.cos θ - c.im * Real.sin θ := by
   rw [Complex.exp_mul_I]
   simp [Complex.mul_re, Complex.cos_ofReal_re, Complex.sin_ofReal_re]
-
 
 def pantsArcValue (c : ℂ) (s : I) : ℂ := c * Complex.exp ((Real.pi * s : ℝ) * Complex.I)
 
@@ -558,7 +555,7 @@ theorem continuous_pantsArcValue (c : ℂ) : Continuous (pantsArcValue c) := by
   fun_prop
 
 theorem norm_pantsArcValue (c : ℂ) (s : I) : ‖pantsArcValue c s‖ = ‖c‖ :=
-  norm_mul_exp_mul_I _ _
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph _ _
 
 theorem re_pantsArcValue_top (s : I) : (pantsArcValue (3 * Complex.I) s).re < 1 / 2 := by
   rw [pantsArcValue, re_mul_exp_mul_I]

@@ -152,7 +152,7 @@ theorem WindowedModelWitness.eventually_admissible_recentering
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
-  have hBuff := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
+  have hBuff := Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint (show 0 ≤ modelRadius eps + 1 by linarith) W.embedding.open_source
     W.buffered_ball (fun z => W.model.S.scalar 0 z) hscalar hcone
   have hOldSmall : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) ⊆
@@ -162,7 +162,7 @@ theorem WindowedModelWitness.eventually_admissible_recentering
         ENNReal.ofReal (modelRadius eps) := hy
     exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith : 0 < modelRadius eps + 1)).mpr
       (by linarith : modelRadius eps < modelRadius eps + 1))
-  have hCmp := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
+  have hCmp := Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint hR.le (isOpen_lt (continuous_riemannianEDist (W.model.S.base.metric 0)
       W.model.basepoint) continuous_const) hOldSmall (fun z => W.model.S.scalar 0 z) hscalar hcone
   filter_upwards [(continuous_fst.tendsto (x, t)).eventually (W.embedding.open_target.mem_nhds hx),

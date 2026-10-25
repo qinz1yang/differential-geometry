@@ -10,7 +10,7 @@ namespace DifferentialGeometry.GroupTheory
 
 open Monoid.CoprodI
 
-private theorem neWord_fstIdx_toWord {ι : Type u} {M : ι → Type v} [∀ i, Monoid (M i)]
+theorem neWord_fstIdx_toWord {ι : Type u} {M : ι → Type v} [∀ i, Monoid (M i)]
     {i j : ι} (w : NeWord M i j) : w.toWord.fstIdx = some i := by
   change w.toList.head?.map Sigma.fst = some i
   simp

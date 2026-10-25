@@ -23,14 +23,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M]
-  [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem cons_vec4_eq_vec5 {x : M}
-    (A B C D F : TangentSpace I x) :
-    Fin.cons A (vec4 (I := I) B C D F) = vec5 (I := I) A B C D F := by
-  funext q
-  fin_cases q <;> rfl
-
 private def rmActionTerm
     {V : Type*} (R : V -> V -> V -> V -> Real)
     (P U W A B C D : V) : Real :=
@@ -632,8 +624,8 @@ theorem canRmHessComm
         curvatureAction0SAt (I := I) Rm13 (Rm04 x) U W
           (vec4 (I := I) X Y Z Q) := by
     have h := hRicci U W (vec4 (I := I) X Y Z Q)
-    rw [metricTraceInput_eq_finCons, cons_vec4_eq_vec5,
-      metricTraceInput_eq_finCons, cons_vec4_eq_vec5] at h
+    rw [metricTraceInput_eq_finCons, finCons_vec4_eq_vec5,
+      metricTraceInput_eq_finCons, finCons_vec4_eq_vec5] at h
     simpa [cov, hcov, Rm13, Rm04, nablaRm04, nabla2Rm04, N] using h
   rw [comm_eq A B C V D V, comm_eq A V B C D V,
     comm_eq A V B D C V, comm_eq B V A C D V,

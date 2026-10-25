@@ -223,7 +223,7 @@ private theorem cast_continuousLinearEquiv_apply
   rfl
 
 omit [IsManifold J ∞ N] in
-private theorem cast_tangent_eq_of_heq
+theorem cast_tangent_eq_of_heq
     {y z : N} (hyz : y = z)
     (v : TangentSpace J y) (w : TangentSpace J z) (hvw : HEq v w) : hyz ▸ v = w := by
   cases hyz

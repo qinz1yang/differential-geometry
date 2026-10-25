@@ -1357,7 +1357,7 @@ private theorem openHalfDisk_subset_interior (p r : ℝ) :
   exact mem_of_superset ((openHalfDisk p r).isOpen.mem_nhds hz)
     (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
 
-private theorem uniqueMDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
+theorem uniqueMDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
     UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk p r) := by
   apply UniqueDiffOn.uniqueMDiffOn
   apply uniqueDiffOn_convex ((convex_halfSpace_im_ge 0).inter (convex_closedBall (p : ℂ) r))

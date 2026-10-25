@@ -101,7 +101,7 @@ theorem abstractHessian_eq_inner_cov_gradFun_extend [I.Boundaryless]
   have h_grad_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y
         (gradFun (I := I) g f y)) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    gradFun_contMDiff_total (I := I) g hf
   have h_grad_at : MDiffAt (T% (fun b => gradFun (I := I) g f b)) x :=
     (h_grad_smooth x).mdifferentiableAt (by simp)
   have hθ_at : MDiffAtCotangent θ x := by
@@ -909,7 +909,7 @@ theorem hessFun_eq_cov_local [I.Boundaryless]
     rw [hy]
   have hgradF_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% fun b => gradFun (I := I) g F b) := by
-    exact gradFun_contMDiff_total_section (I := I) g hF
+    exact gradFun_contMDiff_total (I := I) g hF
   have hgradF_at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
       (T% fun b => gradFun (I := I) g F b) x := hgradF_smooth x
   have hgradf_at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞

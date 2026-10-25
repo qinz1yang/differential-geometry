@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.Integr
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.PointwiseCurvatureBound
 import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
 import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
+import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
@@ -217,11 +218,6 @@ private lemma garding_half_range_le (j k : ℕ) (hj : j < 2 * k + 1) :
     (j + 1) / 2 + 1 ≤ k + 1 := by
   omega
 
-private lemma garding_sum_shift_le {f : ℕ → ℝ} (hf : ∀ i, 0 ≤ f i) (n : ℕ) :
-    (∑ i ∈ Finset.range n, f (i + 1)) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
-  rw [Finset.sum_range_succ']
-  exact le_add_of_nonneg_right (hf 0)
-
 private lemma garding_sqrt_bound {a x y z : ℝ} (ha : 0 ≤ a)
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
     (h : x ^ 2 ≤ a * (y ^ 2 + z ^ 2)) :
@@ -337,8 +333,8 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
                 ‖rawTensorConnLapIter (I := I) g 0 2 (i + 1) U‖)
                 ≤ ∑ i ∈ Finset.range ((m + 1) / 2 + 1 + 1),
                     ‖rawTensorConnLapIter (I := I) g 0 2 i U‖ :=
-              garding_sum_shift_le
-                (f := fun i => ‖rawTensorConnLapIter (I := I) g 0 2 i U‖)
+              CheegerGromovCompactness.sum_range_comp_succ_le_sum_range_succ
+                (N := fun i => ‖rawTensorConnLapIter (I := I) g 0 2 i U‖)
                 (fun i => norm_nonneg _) _
             _ = ∑ i ∈ Finset.range Rfull,
                 ‖rawTensorConnLapIter (I := I) g 0 2 i U‖ := by

@@ -43,11 +43,4 @@ theorem isHamiltonNormalizedPotential_transContinuousLinearEquiv_iff
 
 variable [SigmaCompactSpace M]
 
-theorem normalizedShrinkerMass_transContinuousLinearEquiv
-    (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) (f : M → ℝ) :
-    normalizedShrinkerMass (g.transContinuousLinearEquiv e) f =
-      normalizedShrinkerMass g f := by
-  unfold normalizedShrinkerMass
-  rw [riemannianVolumeMeasure_transContinuousLinearEquiv, e.toLinearEquiv.finrank_eq]
-
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -121,12 +121,6 @@ theorem EdgeHandle.isLocalDiffeomorphAt_handleRead_master {W : CompactCarrier.{u
     exact (H.mfderiv_bijective _).comp (bijective_mfderiv_handleRead_master hp1 hp2)
   · exact H.interior ⟨_, rfl⟩
 
-theorem contDiff_endCoord_comp_master {σ : ℝ → ℝ} (hσ : ContDiff ℝ ∞ σ) (b : Bool) :
-    ContDiff ℝ ∞ (fun s => endCoord b (σ s)) := by
-  cases b
-  · exact hσ
-  · exact contDiff_const.sub hσ
-
 theorem exists_hasDerivAt_endCoord_comp_master {σ : ℝ → ℝ} (hσ : ContDiff ℝ ∞ σ) (b : Bool)
     {s : ℝ} (hs : deriv σ s ≠ 0) :
     ∃ c : ℝ, c ≠ 0 ∧ HasDerivAt (fun s => endCoord b (σ s)) c s := by
@@ -144,7 +138,7 @@ theorem isLocalDiffeomorphAt_handleProfile_master
     IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞
       (Prod.map (handleDiskMap A P) (fun s => endCoord b (σ s))) q := by
   have hc : ContDiff ℝ ∞ (Prod.map (handleDiskMap A P) (fun s => endCoord b (σ s))) :=
-    (contDiff_handleDiskMap A hP).prodMap (contDiff_endCoord_comp_master hσ b)
+    (contDiff_handleDiskMap A hP).prodMap (Decomposition.contDiff_endCoord_comp hσ b)
   apply isLocalDiffeomorphAt_of_contDiffOn_of_bijective isOpen_univ (mem_univ q) hc.contDiffOn
   obtain ⟨c, hc0, hcd⟩ := exists_hasDerivAt_endCoord_comp_master hσ b hσq
   have h1 : HasFDerivAt (handleDiskMap A P) (fderiv ℝ (handleDiskMap A P) q.1) q.1 :=

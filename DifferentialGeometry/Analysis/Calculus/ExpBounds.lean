@@ -16,7 +16,7 @@ private theorem hasDerivAt_exp_neg_mul (a t : ℝ) :
   rw [mul_comm] at h2
   exact h2
 
-private theorem abs_mul_exp_neg_mul_le {a τ s : ℝ} (ha : 0 ≤ a) (hτ : 0 < τ)
+theorem abs_mul_exp_neg_mul_le {a τ s : ℝ} (ha : 0 ≤ a) (hτ : 0 < τ)
     (hs : τ ≤ s) : |a * Real.exp (-a * s)| ≤ 1 / (Real.exp 1 * τ) := by
   have hs_pos : 0 < s := lt_of_lt_of_le hτ hs
   have hbound : Real.exp 1 * (a * s) ≤ Real.exp (a * s) := Real.exp_one_mul_le_exp

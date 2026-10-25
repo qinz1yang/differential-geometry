@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphReduce
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 
 set_option autoImplicit false
 
@@ -506,7 +507,7 @@ private theorem foldRel_TC_wallTwo {x : ModelCoordinates}
     have hp1 : planeOf (screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁)
         (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁) x) = (𝒦).σ.refl 1 z := by
       apply rotOne_injOn C hc h3 hχ D hd1.1 (L.refl_one_mem_discOne hd).1
-      rw [rotOne_screwChart_one C hc h3 hχ D L hd, rotOne_refl_one_sph (𝒦).hσ,
+      rw [rotOne_screwChart_one C hc h3 hχ D L hd, CompactShape.rotOne_refl_one_sph (𝒦).hσ,
         conj_rotOne_of_wallTwo C hc h3 hχ D hT hwi]
     rw [hp1, refl_one_refl_one C hc h3 hχ D]
   · have hx1 : planeOf (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)

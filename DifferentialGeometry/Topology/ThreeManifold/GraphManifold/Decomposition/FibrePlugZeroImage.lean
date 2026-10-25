@@ -81,7 +81,6 @@ theorem fibrePlug_circle_zero_phase {e : ℤ} (he : e = 1 ∨ e = -1) (ν : Circ
     apply Circle.ext
     apply Complex.ext <;> simp [tubeFibre, hostTheta, Circle.coe_exp, hr, hi]
 
-
 theorem fibrePlug_band_zero_covers (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e₁ = -1)
     (l : Fin 3) (z : ℂ) (hz : z ∈ planarModel 3) (ν : Circle)
     (hzero : stripLevel l (hostInv l z) = 0) :
@@ -107,7 +106,7 @@ theorem fibrePlug_band_zero_covers (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e�
     rw [hp, seamHeight]
     nlinarith
   · unfold bandModel bandBase
-    rw [hp, hu, zpow_zpow_unit he₁, inv_mul_cancel_right]
+    rw [hp, hu, AnnulusStraightening.zpow_sign_zpow_sign he₁, inv_mul_cancel_right]
     apply Prod.ext
     swap
     · rfl
@@ -281,7 +280,7 @@ theorem fibrePlug_band_cross_junction (p : SphereTwo)
             SplitTube.tubeFibre (E.boundedSplitCharts h hlin).e₀
               (SplitTube.SplitCharts.side (p, 0)) 0)).2) := by
   have h0 := h.2.2
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
   rw [SplitTube.fibrePlug_band_junction _ _ _ (E.boundedSplitCharts h hlin).he₀ _ _ hp,
     hlin.crossMap_apply]
   simp only [linearTorusMap, h0, zpow_zero, one_mul]

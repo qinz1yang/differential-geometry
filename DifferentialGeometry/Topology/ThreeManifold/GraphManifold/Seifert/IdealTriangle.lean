@@ -130,9 +130,6 @@ def triangleGroup : Subgroup (GL (Fin 2) ℝ) :=
 theorem wallReflection_apply (i : Fin 3) (a b : Fin 2) :
     wallReflection i a b = wallMatrix i a b := rfl
 
-theorem val_wallReflection_apply (i : Fin 3) (a b : Fin 2) :
-    (wallReflection i : Matrix (Fin 2) (Fin 2) ℝ) a b = wallMatrix i a b := rfl
-
 theorem wallReflection_mul_self (i : Fin 3) : wallReflection i * wallReflection i = 1 := by
   rw [wallReflection, ← map_mul]
   convert map_one (GeneralLinearGroup.map (n := Fin 2) (Int.castRingHom ℝ))
@@ -150,7 +147,7 @@ theorem wallReflection_mem_triangleGroup (i : Fin 3) : wallReflection i ∈ tria
 
 theorem val_det_wallReflection (i : Fin 3) : (wallReflection i).det.val = -1 := by
   rw [GeneralLinearGroup.val_det_apply, det_fin_two]
-  simp only [val_wallReflection_apply]
+  simp only [wallReflection_apply]
   fin_cases i <;> simp [wallMatrix]
 
 theorem coe_smul_of_det_neg {g : GL (Fin 2) ℝ} (hg : g.det.val < 0) (z : ℍ) :

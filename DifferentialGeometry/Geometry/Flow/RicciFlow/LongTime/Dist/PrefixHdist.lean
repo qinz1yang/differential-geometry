@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Pointwise
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -43,13 +44,6 @@ theorem mem_ball_eventPrefix (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.ca
   change riemannianEDistOf ((K.eventPrefix j T hjT hTj).toHistory.stageMetric mE v) y x <
     ENNReal.ofReal b
   rwa [K.edist_eventPrefix j hjT hTj hm v hy hx]
-
-private theorem point_heq_idx_C11G2 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
-    {hle : first ≤ last} {x : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle x)
-    {m m' : Fin (H.eventCount + 1)} (hm : m = m') (h1 : first ≤ m) (h2 : m ≤ last)
-    (h1' : first ≤ m') (h2' : m' ≤ last) : HEq (A.point m h1 h2) (A.point m' h1' h2') := by
-  subst hm
-  exact HEq.rfl
 
 theorem hdist_of_eventPrefix (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (hTj : T < K.time j.succ) :
@@ -139,10 +133,10 @@ theorem hdist_of_eventPrefix (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.ca
       (E.activeStage_mono (hvsE.trans hsTe)))
       (seedTrace.point (K.toHistory.activeStage v) (K.toHistory.activeStage_mono hav)
         (K.toHistory.activeStage_mono (hvs.trans hsT))) :=
-    (heq_of_eq hseed1).trans (point_heq_idx_C11G2 seedTrace hvK.symm _ _ _ _)
+    (heq_of_eq hseed1).trans (trace_point_heq_of_index_eq seedTrace hvK.symm _ _ _ _)
   have htrP : HEq (trE.point (E.activeStage vE) le_rfl (E.activeStage_mono hvsE))
       (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvs)) :=
-    (heq_of_eq htr1).trans (point_heq_idx_C11G2 tr hvK.symm _ _ _ _)
+    (heq_of_eq htr1).trans (trace_point_heq_of_index_eq tr hvK.symm _ _ _ _)
   have hL1 := K.edist_eventPrefix j hjT hTj hvK (v : ℝ) hseedP htrP
   have hN1 : K.toHistory.activeStage aSeed ≤ K.eIdx j hjT hTj (E.activeStage sE) :=
     (K.toHistory.activeStage_mono has).trans hsK.le
@@ -154,7 +148,7 @@ theorem hdist_of_eventPrefix (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.ca
       (E.activeStage_mono hsTe))
       (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
         (K.toHistory.activeStage_mono hsT)) :=
-    (heq_of_eq hseed2).trans (point_heq_idx_C11G2 seedTrace hsK.symm _ _ _ _)
+    (heq_of_eq hseed2).trans (trace_point_heq_of_index_eq seedTrace hsK.symm _ _ _ _)
   have hR1 := K.edist_eventPrefix j hjT hTj hsK (sE : ℝ) hseedS hy
   rw [hs] at hR1 hEin
   calc _ = _ := hL1.symm

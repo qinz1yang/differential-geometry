@@ -57,7 +57,7 @@ private theorem grad_shift_norm
         (iteratedCovGrad (I := I) g 0 s (j + 1) T)]
     refine MeasureTheory.integral_congr_ae
       (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs
+    exact riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db
       (I := I) (M := M) g 0 s j T x
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
@@ -389,7 +389,7 @@ private theorem h3_bfg_four_int
         b x (m + 1) := by
     intro m x
     dsimp [V, b]
-    have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs
+    have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db
       (I := I) (M := M) g 0 2 m P x
     rw [iteratedCovGrad_succ] at hcomm
     simpa only [Nat.add_assoc, Nat.reduceAdd] using hcomm

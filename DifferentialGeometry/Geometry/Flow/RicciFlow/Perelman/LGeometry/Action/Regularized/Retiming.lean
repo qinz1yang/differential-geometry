@@ -18,7 +18,7 @@ variable {E H M : Type*}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private theorem lVelocity_mul_of_mdifferentiableAt
+theorem lVelocity_mul_of_mdifferentiableAt
     (alpha : ℝ → M) (c s : ℝ)
     (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha (c * s)) :
     lVelocity (I := I) (fun r => alpha (c * r)) s =

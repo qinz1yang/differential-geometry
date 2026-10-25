@@ -59,7 +59,7 @@ theorem exists_surgery_with_decaying_accuracy_of_P6_data
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ :=
   exists_surgery_with_decaying_accuracy_of_P6_data_flex F q κ records ε C1 C2 hconst
-    hκ hκanti hδanti hρanti hcan hwin hnc hδlim hrecent _ (supply7_of_astra q hδanti) hP6
+    hκ hκanti hδanti hρanti hcan hwin hnc hδlim hrecent _ (largerBallAccuracySupply_diagonal q hδanti) hP6
 
 theorem exists_surgery_with_decaying_accuracy_of_largerBallSupply
     (P : OrientedThreeStage.{u}) (g : P.Metric)

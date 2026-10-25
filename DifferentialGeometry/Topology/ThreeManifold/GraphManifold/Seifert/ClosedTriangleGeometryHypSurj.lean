@@ -1,6 +1,9 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypCover
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypFold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryFold
 
 set_option autoImplicit false
 
@@ -24,33 +27,12 @@ section Sectors
 variable {σ : CompactShape} (hσ : σ.curv = .hyperbolic)
 include hσ
 
-theorem rotOne_ne_zero {z : ℂ} (hz : ‖z‖ < 1) (h1 : z ≠ σ.vertexOne) : σ.rotOne z ≠ 0 := by
-  intro h
-  apply h1
-  rw [HypFold.rotOne_eq_mul_mob hσ, mul_eq_zero] at h
-  rcases h with h | h
-  · exact absurd h (neg_ne_zero.2 (Complex.exp_ne_zero _))
-  · exact eq_of_mob_eq_zero (HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz) h
-
-theorem rotTwo_ne_zero {z : ℂ} (hz : ‖z‖ < 1) (h2 : z ≠ σ.vertexTwo) : σ.rotTwo z ≠ 0 := by
-  intro h
-  apply h2
-  rw [HypFold.rotTwo_eq_mul_mob hσ, mul_eq_zero] at h
-  rcases h with h | h
-  · exact absurd h (neg_ne_zero.2 (Complex.exp_ne_zero _))
-  · refine eq_of_mob_eq_zero ?_ h
-    rw [HypFold.conj_vertexTwo (σ := σ)]
-    exact HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz
-
 theorem rotOne_vertexOne : σ.rotOne σ.vertexOne = 0 := by
   rw [HypFold.rotOne_eq_mul_mob hσ, HypFold.mob_self, mul_zero]
 
-theorem rotTwo_vertexTwo : σ.rotTwo σ.vertexTwo = 0 := by
-  rw [HypFold.rotTwo_eq_mul_mob hσ, HypFold.mob_self, mul_zero]
-
 theorem triangle_sector_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne) :
     σ.rotOne z ≠ 0 ∧ -(σ.θ₁ / 2) < arg (σ.rotOne z) ∧ arg (σ.rotOne z) < 3 * σ.θ₁ / 2 := by
-  have hne := rotOne_ne_zero hσ (HypFold.norm_lt_one_of_mem hσ hz) h1
+  have hne := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotOne_ne_zero hσ (HypFold.norm_lt_one_of_mem hσ hz) h1
   obtain ⟨a, b⟩ := HypFold.sector_one hσ hz
   obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₁_pos σ.θ₁_le hne a b
   have hθ := σ.θ₁_pos
@@ -58,7 +40,7 @@ theorem triangle_sector_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.ve
 
 theorem triangle_sector_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
     σ.rotTwo z ≠ 0 ∧ -(σ.θ₂ / 2) < arg (σ.rotTwo z) ∧ arg (σ.rotTwo z) < 3 * σ.θ₂ / 2 := by
-  have hne := rotTwo_ne_zero hσ (HypFold.norm_lt_one_of_mem hσ hz) h2
+  have hne := HypFold.rotTwo_ne_zero_of_ne hσ (HypFold.norm_lt_one_of_mem hσ hz) h2
   obtain ⟨a, b⟩ := HypFold.sector_two hσ hz
   obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₂_pos σ.θ₂_le hne a b
   have hθ := σ.θ₂_pos
@@ -164,7 +146,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
       have hz2 : z ≠ (𝒦).σ.vertexTwo := by
         rintro rfl; exact hy2 (hfz.symm.trans (𝒦).D.f_vertexTwo)
       have hzn : ‖z‖ < 1 := HypFold.norm_lt_one_of_mem hσ hzT
-      obtain ⟨s, hs⟩ := exists_eC_eq (y.2 * ((𝒦).psiC z)⁻¹)
+      obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq (y.2 * ((𝒦).psiC z)⁻¹)
       set x := ofPlane (hypDiscInv z) ((𝒦).ℓ * s) with hx
       have hpx : hb x = z := hb_ofPlane_hypDiscInv hzn _
       obtain ⟨hF, hdom⟩ := hypMap_of_triangle C hc h3 hχ D (x := x) (hpx ▸ hzT) (hpx ▸ hz0)
@@ -189,7 +171,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
         have := congrArg conj (hfz.symm.trans (𝒦).D.f_vertexTwo)
         rwa [Complex.conj_conj, map_neg, map_div₀, map_ofNat, map_ofNat] at this
       have hzn : ‖conj z‖ < 1 := by rw [Complex.norm_conj]; exact HypFold.norm_lt_one_of_mem hσ hzT
-      obtain ⟨s, hs⟩ := exists_eC_eq (y.2⁻¹ * ((𝒦).psiC z)⁻¹)
+      obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq (y.2⁻¹ * ((𝒦).psiC z)⁻¹)
       set x := ofPlane (hypDiscInv (conj z)) ((𝒦).c₀ - (𝒦).ℓ * s) with hx
       have hpx : conj (hb x) = z := by rw [hx, hb_ofPlane_hypDiscInv hzn, Complex.conj_conj]
       obtain ⟨hF, hdom⟩ := hypMap_of_conjTriangle C hc h3 hχ D (x := x) (hpx ▸ hzT)
@@ -203,7 +185,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
         inv_inv]
   · obtain ⟨j, rfl⟩ := (C.closedHoleEquiv hc h3).surjective m
     fin_cases j
-    · obtain ⟨s, hs⟩ := exists_eC_eq w
+    · obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq w
       set x := ofPlane (hypDiscInv 0) ((𝒦).ℓ * (s / (𝒦).σ.p₃ - (𝒦).betaThree)) with hx
       have hpx : hb x = 0 := hb_ofPlane_hypDiscInv (by simp) _
       have hd : hb x ∈ discThree (𝒦).D := by
@@ -217,7 +199,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
         unfold HypDatum.tubeThree HypDatum.sThree
         rw [hpx, mul_zero, zero_mul, hx, ofPlane_apply_two, mul_div_cancel_left₀ _ hℓ,
           sub_add_cancel, mul_div_cancel₀ _ (by exact_mod_cast (𝒦).p₃_pos.ne'), hs]
-    · obtain ⟨s, hs⟩ := exists_eC_eq w
+    · obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq w
       set x := ofPlane (hypDiscInv (𝒦).σ.vertexOne)
         ((𝒦).ℓ * (s / (𝒦).σ.p₁ - (𝒦).betaOne (𝒦).σ.vertexOne)) with hx
       have hpx : hb x = (𝒦).σ.vertexOne :=
@@ -233,7 +215,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
         rw [hpx, rotOne_vertexOne hσ, zero_mul, hx, ofPlane_apply_two,
           mul_div_cancel_left₀ _ hℓ, sub_add_cancel,
           mul_div_cancel₀ _ (by exact_mod_cast (𝒦).p₁_pos.ne'), hs]
-    · obtain ⟨s, hs⟩ := exists_eC_eq w
+    · obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq w
       set x := ofPlane (hypDiscInv (𝒦).σ.vertexTwo)
         ((𝒦).ℓ * (s / (𝒦).σ.p₂ - (𝒦).betaTwo (𝒦).σ.vertexTwo)) with hx
       have hpx : hb x = (𝒦).σ.vertexTwo :=
@@ -246,7 +228,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
       · rw [hypMap_of_discTwo C hc h3 _ hd]
         congr 1
         unfold HypDatum.tubeTwo HypDatum.sTwo
-        rw [hpx, rotTwo_vertexTwo hσ, zero_mul, hx, ofPlane_apply_two,
+        rw [hpx, HypFold.rotTwo_vertexTwo hσ, zero_mul, hx, ofPlane_apply_two,
           mul_div_cancel_left₀ _ hℓ, sub_add_cancel,
           mul_div_cancel₀ _ (by exact_mod_cast (𝒦).p₂_pos.ne'), hs]
 

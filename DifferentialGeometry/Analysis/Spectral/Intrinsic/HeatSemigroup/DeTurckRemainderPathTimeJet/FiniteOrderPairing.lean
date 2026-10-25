@@ -51,7 +51,7 @@ open DifferentialGeometry.RicciFlow
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private theorem contMDiffWithinAt_curriedSection_prod_ofOrder {N : WithTop ℕ∞} {n : ℕ}
+theorem contMDiffWithinAt_curriedSection_prod_ofOrder {N : WithTop ℕ∞} {n : ℕ}
     {s : Set (M × ℝ)} {p₀ : M × ℝ}
     (T : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace (n + 1) I p.1)
     (hT : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
@@ -211,7 +211,7 @@ private theorem contMDiffWithinAt_section_apply_prod_ofOrder {N : WithTop ℕ∞
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private theorem chartTensorInnerPointwise_0s_jointContMDiffOn_args_ofOrder
+theorem chartTensorInnerPointwise_0s_jointContMDiffOn_args_ofOrder
     {N : WithTop ℕ∞} (hN : N ≤ (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M) (α : M) {T : ℝ} :
     ∀ (n : ℕ)
@@ -327,7 +327,7 @@ private theorem chartTensorInnerPointwise_0s_jointContMDiffOn_args_ofOrder
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private theorem loweredCompose_zero_basis_eval_jointContMDiffOn_ofOrder
+theorem loweredCompose_zero_basis_eval_jointContMDiffOn_ofOrder
     {N : WithTop ℕ∞} (hN : N ≤ (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M) (α : M) {T : ℝ}
     (Tval : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace 2 I p.1)

@@ -16,6 +16,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Pr
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.CanonicalCurvatureEvolution
 
 set_option autoImplicit false
 noncomputable section
@@ -40,24 +41,6 @@ theorem curvatureTimeBound_nonneg (d k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private theorem tensor_deriv_of_basis {ι : Type*} [Finite ι] {s : ℕ} {x : M}
-    (basis : Module.Basis ι ℝ (TangentSpace I x))
-    (T : ℝ → Tensor0SSpace s I x) (Tdot : Tensor0SSpace s I x) (J : Set ℝ) (t : ℝ)
-    (h : ∀ m : Fin s → ι, HasDerivWithinAt (fun r => component0S basis (T r) m)
-      (component0S basis Tdot m) J t) : HasDerivWithinAt T Tdot J t := by
-  classical
-  let _ := Fintype.ofFinite ι
-  let b := tensor0SBasis (I := I) basis s
-  have hh := HasDerivWithinAt.sum (u := Finset.univ) (fun m _ => (h m).smul_const (b m))
-  have he : (∑ m, fun r => component0S basis (T r) m • b m) = T := by
-    funext r
-    rw [Finset.sum_apply]
-    simpa only [b, ← tensor0SBasis_repr] using (tensor0SBasis (I := I) basis s).sum_repr (T r)
-  have he' : (∑ m, component0S basis Tdot m • b m) = Tdot := by
-    simpa only [b, ← tensor0SBasis_repr] using (tensor0SBasis (I := I) basis s).sum_repr Tdot
-  rw [he, he'] at hh
-  exact hh
 
 omit [FiniteDimensional ℝ E] in
 private theorem trace_component_bound {ι : Type*} [Fintype ι] [DecidableEq ι]

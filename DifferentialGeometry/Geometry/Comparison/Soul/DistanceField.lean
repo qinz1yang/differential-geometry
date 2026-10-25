@@ -8,6 +8,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
 
 set_option autoImplicit false
 
@@ -38,29 +39,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [CompleteSpace M] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private theorem continuous_scaled_vector
-    {P : Type*} [TopologicalSpace P] {b : P → M}
-    {v : (x : P) → TangentSpace I (b x)} {f : P → ℝ}
-    (hv : Continuous (fun x => (⟨b x, v x⟩ : TangentBundle I M)))
-    (hf : Continuous f) :
-    Continuous (fun x => (⟨b x, f x • v x⟩ : TangentBundle I M)) := by
-  rw [continuous_iff_continuousAt]
-  intro x
-  have hvc := (FiberBundle.continuousAt_totalSpace E _).mp (hv.continuousAt (x := x))
-  rw [FiberBundle.continuousAt_totalSpace]
-  refine ⟨hvc.1, ?_⟩
-  let e := trivializationAt E (TangentSpace I) (b x)
-  have he : ∀ᶠ y in 𝓝 x, b y ∈ e.baseSet :=
-    hvc.1.preimage_mem_nhds (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E _ _))
-  apply (hf.continuousAt.smul hvc.2).congr_of_eventuallyEq
-  filter_upwards [he] with y hy
-  exact (e.linear ℝ hy).map_smul (f y) (v y)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [CompleteSpace M] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private theorem continuous_metric_inner
+theorem continuous_metric_inner
     (g : SmoothRiemannianMetric I M)
     {P : Type*} [TopologicalSpace P] {b : P → M}
     {v w : (x : P) → TangentSpace I (b x)}
@@ -88,7 +67,7 @@ theorem eventually_infDist_minimizing_inner_lt
   have hb : Continuous b :=
     (FiberBundle.continuous_proj E (TangentSpace I)).comp continuous_subtype_val
   have hv : Continuous (fun z => (⟨b z, v z⟩ : TangentBundle I M)) := continuous_subtype_val
-  have hscale := continuous_scaled_vector (I := I)
+  have hscale := Collapse.continuous_tangent_smul (I := I)
     (f := fun z => Metric.infDist (b z) S) hv ((Metric.continuous_infDist_pt S).comp hb)
   have hend : Continuous (fun z => expMapIntrinsic g hEnorm (b z)
       (Metric.infDist (b z) S • v z)) :=

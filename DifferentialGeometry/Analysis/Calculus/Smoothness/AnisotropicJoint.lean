@@ -16,7 +16,7 @@ section PdIter
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-private lemma inftyW_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 :=
+lemma inftyW_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 :=
   WithTop.coe_ne_zero.mpr ENat.top_ne_zero
 
 noncomputable def dirDeriv (v : X) (u : X → ℝ) : X → ℝ := fun y => fderiv ℝ u y v

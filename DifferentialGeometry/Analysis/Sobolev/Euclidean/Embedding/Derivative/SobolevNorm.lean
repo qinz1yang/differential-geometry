@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothHolderBound
 
 noncomputable section
 
@@ -15,62 +16,19 @@ variable {d : ℕ} [NeZero d]
 local notation "EuclN" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private lemma euclN_norm_le_sum_components_norms (w : EuclN) :
-    ‖w‖ ≤ ∑ i : Fin d, ‖w i‖ := by
-  classical
-  have h_w_sum :
-      w = ∑ i : Fin d, EuclideanSpace.single i (w i) := by
-    ext j
-    simp [Finset.sum_apply]
-  conv_lhs => rw [h_w_sum]
-  refine (norm_sum_le _ _).trans ?_
-  apply Finset.sum_le_sum
-  intro i _
-  simp
-
-omit [NeZero d] in
-private lemma norm_fderiv_eq_norm_partials
-    {ψ : EuclN → ℝ} (y : EuclN) :
-    ‖fderiv ℝ ψ y‖ =
-      ‖(WithLp.toLp 2
-        (fun i : Fin d =>
-          (fderiv ℝ ψ y) (EuclideanSpace.single i 1)) : EuclN)‖ := by
-  classical
-  set v : EuclN :=
-    (InnerProductSpace.toDual ℝ EuclN).symm (fderiv ℝ ψ y) with hv_def
-  have hv_map : (InnerProductSpace.toDual ℝ EuclN) v = fderiv ℝ ψ y := by simp [v]
-  have h_fderiv_norm_eq_v : ‖fderiv ℝ ψ y‖ = ‖v‖ := by simp [v]
-  have h_v_eq_components : v =
-      WithLp.toLp 2
-        (fun i : Fin d =>
-          (fderiv ℝ ψ y) (EuclideanSpace.single i 1)) := by
-    ext i
-    calc
-      v i = inner ℝ v (EuclideanSpace.single i (1 : ℝ)) := by
-        simpa using
-          (EuclideanSpace.inner_single_right (i := i) (a := (1 : ℝ)) v).symm
-      _ = ((InnerProductSpace.toDual ℝ EuclN) v) (EuclideanSpace.single i (1 : ℝ)) := by
-        rw [InnerProductSpace.toDual_apply_apply]
-      _ = (fderiv ℝ ψ y) (EuclideanSpace.single i (1 : ℝ)) := by rw [hv_map]
-      _ = (WithLp.toLp 2
-            (fun j : Fin d =>
-              (fderiv ℝ ψ y) (EuclideanSpace.single j 1))) i := by simp
-  rw [h_fderiv_norm_eq_v, h_v_eq_components]
-
-omit [NeZero d] in
-private lemma norm_fderiv_le_sum_partials
+lemma norm_fderiv_le_sum_partials
     (ψ : EuclN → ℝ) (y : EuclN) :
     ‖fderiv ℝ ψ y‖ ≤
       ∑ i : Fin d, ‖(fderiv ℝ ψ y) (EuclideanSpace.single i 1)‖ := by
-  rw [norm_fderiv_eq_norm_partials (d := d) y]
-  refine (euclN_norm_le_sum_components_norms _).trans ?_
+  rw [EuclideanMorrey.norm_fderiv_eq_norm_partials_local (d := d) y]
+  refine (EuclideanMorrey.euclidean_norm_le_sum_norms _).trans ?_
   apply le_of_eq
   refine Finset.sum_congr rfl ?_
   intro i _
   simp
 
 omit [NeZero d] in
-private lemma eLpNorm_norm_fderiv_le_sum_eLpNorm_partials
+lemma eLpNorm_norm_fderiv_le_sum_eLpNorm_partials
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) {μ : Measure EuclN}
     {ψ : EuclN → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ) :
     eLpNorm (fun y : EuclN => ‖fderiv ℝ ψ y‖) q μ ≤
@@ -126,7 +84,7 @@ private lemma eLpNorm_norm_fderiv_le_sum_eLpNorm_partials
   rw [eLpNorm_norm _ (h_aesm_comp i)]
 
 omit [NeZero d] in
-private lemma classical_partial_ae_eq_chosenWeakPartial
+lemma classical_partial_ae_eq_chosenWeakPartial
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     {ψ : EuclN → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_compact : HasCompactSupport ψ) (hψ_support : tsupport ψ ⊆ Ω)

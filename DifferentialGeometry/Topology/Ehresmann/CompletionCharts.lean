@@ -6,15 +6,6 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-private theorem exists_openPartialHomeomorph_of_subtype
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    {S : Set X} {T : Set Y} (hS : IsOpen S) (hT : IsOpen T) (hSne : S.Nonempty)
-    (h : S ≃ₜ T) :
-    ∃ d : OpenPartialHomeomorph X Y, d.source = S ∧ d.target = T ∧
-      (∀ x (hx : x ∈ S), d x = (h ⟨x, hx⟩).1) ∧
-      ∀ y (hy : y ∈ T), d.symm y = (h.symm ⟨y, hy⟩).1 :=
-  _root_.exists_openPartialHomeomorph_of_homeomorph_open hS hT hSne h
-
 variable {B M : Type*} [TopologicalSpace B] [TopologicalSpace M]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -36,7 +27,7 @@ theorem exists_lower_completionChart
     c.open_target.preimage (continuous_fst.comp continuous_subtype_val)
   have hSne : (K ×ˢ Iio ε).Nonempty :=
     ⟨(hKne.choose, 0), hKne.choose_spec, hε⟩
-  obtain ⟨d, hdS, hdT, hdf, hdi⟩ := exists_openPartialHomeomorph_of_subtype
+  obtain ⟨d, hdS, hdT, hdf, hdi⟩ := exists_openPartialHomeomorph_of_homeomorph_open
     (hK.prod isOpen_Iio) htarget hSne H
   refine ⟨d, hdS, hdT, ?_, ?_⟩
   · intro z hz
@@ -66,7 +57,7 @@ theorem exists_upper_completionChart
   have htarget : IsOpen {q : IntervalCompletionSpace u a b | q.1.1 ∈ c.target} :=
     c.open_target.preimage (continuous_fst.comp continuous_subtype_val)
   have hzeroTime : (0 : ℝ) ∈ Ioi (-ε) := neg_neg_of_pos hε
-  obtain ⟨d, hdS, hdT, hdf, hdi⟩ := exists_openPartialHomeomorph_of_subtype
+  obtain ⟨d, hdS, hdT, hdf, hdi⟩ := exists_openPartialHomeomorph_of_homeomorph_open
     (hK.prod isOpen_Ioi) htarget ⟨(hKne.choose, 0), hKne.choose_spec, hzeroTime⟩ H
   refine ⟨d, hdS, hdT, ?_, ?_⟩
   · intro z hz

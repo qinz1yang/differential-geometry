@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
+import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -150,24 +151,6 @@ theorem mildSolution_inner_basis
     rw [Set.uIcc_of_le ht] at hs
     exact h_pointwise s hs
 
-private lemma exp_factor (lam : ℝ) (t s : ℝ) :
-    Real.exp (-lam * (t - s)) = Real.exp (-lam * t) * Real.exp (lam * s) := by
-  rw [← Real.exp_add]
-  congr 1; ring
-
-private lemma duhamel_inner_factor
-    (lam : ℝ) {t : ℝ} (h : ℝ → ℝ)
-    (_h_int : IntervalIntegrable (fun s => Real.exp (lam * s) * h s)
-      MeasureTheory.volume 0 t) :
-    ∫ s in (0 : ℝ)..t, Real.exp (-lam * (t - s)) * h s =
-      Real.exp (-lam * t) * ∫ s in (0 : ℝ)..t, Real.exp (lam * s) * h s := by
-  have h_eq : (fun s : ℝ => Real.exp (-lam * (t - s)) * h s) =
-      (fun s : ℝ => Real.exp (-lam * t) * (Real.exp (lam * s) * h s)) := by
-    funext s
-    rw [exp_factor lam t s]; ring
-  rw [h_eq]
-  rw [intervalIntegral.integral_const_mul]
-
 theorem hasDerivAt_mildSolution_inner_basis
     (g : SmoothRiemannianMetric I M)
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
@@ -205,7 +188,7 @@ theorem hasDerivAt_mildSolution_inner_basis
         ((Real.continuous_exp.comp
           (continuous_const.mul continuous_id)).mul hf_scalar_cont)
       exact h_cont_factor.intervalIntegrable _ _
-    have h_factored := duhamel_inner_factor (t := s) lam_i hf_scalar h_int_factor
+    have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := s) lam_i hf_scalar h_int_factor
     change Real.exp (-lam_i * s) * c_u +
       ∫ r in (0 : ℝ)..s, Real.exp (-lam_i * (s - r)) * hf_scalar r =
       c1 s + c2 s

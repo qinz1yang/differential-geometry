@@ -24,7 +24,7 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
-private theorem rm_bound_of_original_min
+theorem rm_bound_of_original_min
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,

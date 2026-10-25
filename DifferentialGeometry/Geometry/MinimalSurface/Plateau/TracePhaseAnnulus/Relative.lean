@@ -9,27 +9,6 @@ open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-private theorem periodic_smooth_displacement_lipschitz {f : ℝ → ℝ}
-    (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f 1) :
-    ∃ L : ℝ≥0, LipschitzWith L hp.lift := by
-  have hderiv := hf.continuous_deriv (by simp)
-  obtain ⟨C, hC⟩ := (isCompact_Icc : IsCompact (Icc (-1 : ℝ) 2)).exists_bound_of_continuousOn
-    hderiv.continuousOn
-  refine ⟨NNReal.mk (max 0 C) (le_max_left _ _), ?_⟩
-  apply LipschitzWith.of_dist_le_mul
-  intro x y
-  obtain ⟨a, d, ha0, ha1, hd0, hd1, hay, hadx, hdist⟩ := exists_short_circle_lifts x y
-  have ha : a ∈ Icc (-1 : ℝ) 2 := by constructor <;> linarith
-  have had : a + d ∈ Icc (-1 : ℝ) 2 := by constructor <;> linarith
-  have hconv : Convex ℝ (Icc (-1 : ℝ) 2) := convex_Icc _ _
-  have hb := Convex.norm_image_sub_le_of_norm_deriv_le
-    (fun x _ => hf.differentiable (by simp) x)
-    (fun x hx => (hC x hx).trans (le_max_right 0 C)) hconv ha had
-  have hx : hp.lift x = f (a + d) := by rw [← hadx]; rfl
-  have hy : hp.lift y = f a := by rw [← hay]; rfl
-  rw [hx, hy, hdist, dist_eq_norm]
-  simpa only [NNReal.coe_mk, add_sub_cancel_left, Real.norm_eq_abs] using hb
-
 private theorem relative_phase_glue {Q : Type*} {u : ℂ → Q} {γ : loopCircle → Q}
     {ρ : ℝ → ℝ} {δ R : loopCircle → ℝ}
     (hδ : ∀ t : ℝ, δ (t : loopCircle) = ρ t - t)
@@ -222,7 +201,7 @@ theorem exists_relative_phase_filling_data
     ring
   let δ : loopCircle → ℝ := hper.lift
   have hδ (t : ℝ) : δ (t : loopCircle) = ρ t - t := hper.lift_coe t
-  obtain ⟨Lδ, hδL⟩ := periodic_smooth_displacement_lipschitz (hρ.sub contDiff_id) hper
+  obtain ⟨Lδ, hδL⟩ := periodic_smooth_lift_lipschitz (hρ.sub contDiff_id) hper
   obtain ⟨R, ⟨Kr, hR⟩, hbounds, hcompat, hsector⟩ := exists_relative_phase_radius hδ hε hlocal
   have hlo (θ : loopCircle) := (hbounds θ).1
   have hhi (θ : loopCircle) := (hbounds θ).2

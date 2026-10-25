@@ -158,22 +158,6 @@ theorem lowRegularityFirstOrderActionTime_memLp
       hmeas hΦ hΦ haffine
   exact ⟨hmeas, hbound, hmem⟩
 
-private theorem coreLip
-    {X Y : Type*} [SeminormedAddCommGroup X] [SeminormedAddCommGroup Y]
-    {D : Set X} {C : ℝ} (hC : 0 ≤ C) (F : D → Y)
-    (hF : ∀ x y : D, ‖F x - F y‖ ≤ C * ‖(x : X) - (y : X)‖) :
-    LipschitzWith ⟨C, hC⟩ F := by
-  apply LipschitzWith.of_dist_le_mul
-  intro x y
-  have hcoe : ((⟨C, hC⟩ : NNReal) : ℝ) = C := rfl
-  calc
-    dist (F x) (F y) = ‖F x - F y‖ := dist_eq_norm _ _
-    _ ≤ C * ‖(x : X) - (y : X)‖ := hF x y
-    _ = ((⟨C, hC⟩ : NNReal) : ℝ) * ‖(x : X) - (y : X)‖ :=
-      congrArg (fun a : ℝ => a * ‖(x : X) - (y : X)‖) hcoe.symm
-    _ = ((⟨C, hC⟩ : NNReal) : ℝ) * dist x y := by
-      rw [Subtype.dist_eq, dist_eq_norm]
-
 private theorem highCorePair {Y : Type*} [SeminormedAddCommGroup Y]
     (g : SmoothRiemannianMetric I M) {C : ℝ}
     (F : LowerScaleTime.ThirdOrderDenseCore (I := I) (M := M) g → Y)
@@ -247,12 +231,12 @@ theorem lowerScaleFirstOrderAction_lipschitz
       a1LoOp (I := I) (M := M) g :=
     LowerScaleTime.firstOrderActionSecondToFirstOrderOnDenseCore (I := I) (M := M) g hρ.le hδ0 hδ_le hreal
   have hFHi : LipschitzWith ⟨C, hC⟩ FHi :=
-    coreLip hC FHi
+    subtype_norm_lip hC FHi
       (highCorePair (I := I) (M := M) g FHi _
         (LowerScaleTime.firstOrderActionThirdToSecondOrderOnDenseCore_apply (I := I) (M := M)
           g hρ.le hδ0 hδ_le hreal) hHiPair)
   have hFLo : LipschitzWith ⟨C, hC⟩ FLo :=
-    coreLip hC FLo
+    subtype_norm_lip hC FLo
       (highCorePair (I := I) (M := M) g FLo _
         (LowerScaleTime.firstOrderActionSecondToFirstOrderOnDenseCore_apply (I := I) (M := M)
           g hρ.le hδ0 hδ_le hreal) hLoPair)

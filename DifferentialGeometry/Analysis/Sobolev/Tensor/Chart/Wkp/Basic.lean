@@ -199,40 +199,6 @@ private lemma chartRaw_zero (α : M) :
   · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
     rfl
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma chartRaw_add (α : M) (u v : M → ℝ) :
-    chartPushedRaw (I := I) (M := M) α (u + v) =
-      chartPushedRaw (I := I) (M := M) α u +
-        chartPushedRaw (I := I) (M := M) α v := by
-  funext y
-  rw [Pi.add_apply]
-  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
-    rfl
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
-    ring
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma chartRaw_smul (α : M) (c : ℝ) (u : M → ℝ) :
-    chartPushedRaw (I := I) (M := M) α (c • u) =
-      c • chartPushedRaw (I := I) (M := M) α u := by
-  funext y
-  rw [Pi.smul_apply]
-  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
-    rfl
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
-    change (0 : ℝ) = c * 0
-    ring
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secChartComp_zero (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -251,7 +217,7 @@ theorem secChartComp_add (r s : ℕ) (S T : RSTensorSection I M r s)
       secChartComp (I := I) (M := M) r s S α Idx Jdx +
         secChartComp (I := I) (M := M) r s T α Idx Jdx := by
   unfold secChartComp
-  rw [secCompPou_add (I := I) (M := M), chartRaw_add (I := I) (M := M)]
+  rw [secCompPou_add (I := I) (M := M), chartPushedRaw_add_fn (I := I) (M := M)]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secChartComp_smul (r s : ℕ) (c : ℝ)
@@ -261,7 +227,7 @@ theorem secChartComp_smul (r s : ℕ) (c : ℝ)
     secChartComp (I := I) (M := M) r s (c • S) α Idx Jdx =
       c • secChartComp (I := I) (M := M) r s S α Idx Jdx := by
   unfold secChartComp
-  rw [secCompPou_smul (I := I) (M := M), chartRaw_smul (I := I) (M := M)]
+  rw [secCompPou_smul (I := I) (M := M), chartPushedRaw_smul_fn (I := I) (M := M)]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secChartComp_neg (r s : ℕ) (S : RSTensorSection I M r s)

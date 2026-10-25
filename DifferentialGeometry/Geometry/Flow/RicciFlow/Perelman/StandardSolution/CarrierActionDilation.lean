@@ -24,6 +24,7 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.Bounds
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Retiming
 
 set_option autoImplicit false
 
@@ -42,39 +43,6 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [IsManifold I ∞ M] in
-private theorem lVelocity_comp_mul_of_mdifferentiableAt
-    (alpha : ℝ → M) (c s : ℝ)
-    (halpha : MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I alpha (c * s)) :
-    lVelocity (I := I) (fun r : ℝ ↦ alpha (c * r)) s =
-      c • lVelocity (I := I) alpha (c * s) := by
-  let A : TangentSpace (modelWithCornersSelf ℝ ℝ) s →L[ℝ]
-      TangentSpace (modelWithCornersSelf ℝ ℝ) (c * s) :=
-    modelLinearMapToTangent
-      (x := s) (y := c * s) (A := c • ContinuousLinearMap.id ℝ ℝ)
-  have hscaleM : HasMFDerivAt (modelWithCornersSelf ℝ ℝ)
-      (modelWithCornersSelf ℝ ℝ) (fun r : ℝ ↦ c * r) s A := by
-    exact HasFDerivAt.hasMFDerivAt_model
-      ((hasFDerivAt_id s).const_mul c)
-  have hcomp := halpha.hasMFDerivAt.comp s hscaleM
-  have hmodel := congrArg tangentLinearMapToModel hcomp.mfderiv
-  rw [tangentLinearMapToModel_comp] at hmodel
-  have hA : tangentLinearMapToModel A =
-      c • ContinuousLinearMap.id ℝ ℝ :=
-    tangentLinearMapToModel_modelLinearMapToTangent
-  rw [hA] at hmodel
-  have happ := congrArg (fun L : ℝ →L[ℝ] E ↦ L 1) hmodel
-  have hfun : (alpha ∘ fun r : ℝ ↦ c * r) =
-      (fun r : ℝ ↦ alpha (c * r)) := rfl
-  rw [hfun] at happ
-  apply (tangentSpaceModelContinuousLinearEquiv
-    (I := I) (alpha (c * s))).injective
-  simpa only [lVelocity, tangentLinearMapToModel_apply,
-    tangentSpaceModelContinuousLinearEquiv_apply,
-    tangentSpaceModelContinuousLinearEquiv_symm_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-    Function.comp_apply, smul_apply, id_eq, map_smul] using happ
 
 variable [FiniteDimensional ℝ E] {D : RealTimeInterval}
 
@@ -115,7 +83,7 @@ private theorem lRegAction_dilate_eq_unit
       intro u _hu
       have hscale : (B / b) * (b * u) = B * u := by
         field_simp [hb]
-      have hvel := lVelocity_comp_mul_of_mdifferentiableAt
+      have hvel := lVelocity_mul_of_mdifferentiableAt
         (I := I) alpha (B / b) (b * u)
         (halpha.contMDiffAt.mdifferentiableAt (by simp))
       let g := S.base.metric (T - (b * u) ^ 2)

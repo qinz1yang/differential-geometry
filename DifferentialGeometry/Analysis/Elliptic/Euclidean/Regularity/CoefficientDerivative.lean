@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferen
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.FiniteSum
 import DifferentialGeometry.External.DeGiorgi.WeakFormulation.WeakDivergence
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
 
 noncomputable section
 
@@ -126,9 +127,9 @@ theorem memWkp_coefficientDerivativeSource
     (ha : ∀ i j, ContDiff ℝ (⊤ : ℕ∞) (fun x => a x i j))
     {u : E → ℝ} (hu : MemWkp (m + 2) p u Omega) (l : Fin d) :
     MemWkp m p (coefficientDerivativeSource p a u Omega l) Omega := by
-  apply MemWkp.finset_sum hp hOmega Finset.univ
+  apply DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_finset_sum hp hOmega Finset.univ
   intro i _
-  apply MemWkp.finset_sum hp hOmega Finset.univ
+  apply DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_finset_sum hp hOmega Finset.univ
   intro j _
   exact MemWkp.add hp hOmega
     (memWkp_smooth_mul m hp hOmega hcompact

@@ -19,7 +19,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology Interval
 
 universe u uE uH
 
-private theorem local_curve_compensated_monotone {a b : ℝ}
+theorem local_curve_compensated_monotone {a b : ℝ}
     {scalar energy derivative : ℝ → ℝ} (hab : a ≤ b)
     (hs : ContinuousOn scalar (Icc a b)) (he : ContinuousOn energy (Icc a b))
     (hd : ∀ t ∈ Ioo a b, HasDerivAt scalar (derivative t) t)

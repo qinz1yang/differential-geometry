@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUSC
 import DifferentialGeometry.Analysis.Order.P6J10FirstExitCoreCXJD
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGood
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 
 set_option autoImplicit false
 
@@ -13,26 +15,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-
-private theorem lt_time_succ_of_le_castSucc_CXJF2 (H : ObservedHistory.{u})
-    (v : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (h : H.activeStage v ≤ e.castSucc) :
-    (v : ℝ) < H.time e.succ := by
-  have hlt : (H.activeStage v : ℕ) < H.eventCount :=
-    lt_of_le_of_lt (Fin.le_iff_val_le_val.mp h) e.isLt
-  have h1 := H.activeStage_before_next v hlt
-  refine h1.trans_le (H.time_strictMono.monotone ?_)
-  rw [Fin.le_iff_val_le_val]
-  simp only [Fin.val_succ]
-  have := Fin.le_iff_val_le_val.mp h
-  simp only [Fin.val_castSucc] at this
-  omega
-
-private theorem activeStage_eq_of_mem_CXJF2 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
-    H.activeStage v = e.castSucc :=
-  (H.mem_stageDomain_iff v e.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
 
 theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
@@ -133,7 +115,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
     exact hs v ⟨hst.trans_le htv, hvσ⟩
   have hσnext : ∀ e : Fin H.eventCount, H.activeStage σ = e.castSucc →
       (σ : ℝ) < H.time e.succ := fun e he =>
-    lt_time_succ_of_le_castSucc_CXJF2 H σ e he.le
+    LongTime.lt_time_succ_of_activeStage_le H σ e he.le
   have hmain := firstExit_window (f := f) (Λ := 8 / ℓ) (X := X)
     (show (a : ℝ) ≤ σ from haσ) (div_pos (by norm_num) hℓ).le
     (by rw [hfv σ haσ le_rfl, hFσ]; exact hmargin) ?chain ?usc
@@ -234,7 +216,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
           (hlo1.le.trans (hlo₁.trans hs'.1)) hs'.2]
         exact hnear s' hs'
       · obtain ⟨e, he⟩ := Fin.exists_castSucc_eq.mpr hkl
-        have hvs : s < H.time e.succ := lt_time_succ_of_le_castSucc_CXJF2 H v e he.symm.le
+        have hvs : s < H.time e.succ := LongTime.lt_time_succ_of_activeStage_le H v e he.symm.le
         have g1 : H.activeStage aSeed ≤ e.castSucc := he ▸ h1
         have g2 : e.castSucc ≤ H.activeStage Tn := he ▸ h2
         have g3 : H.activeStage a ≤ e.castSucc := he ▸ h3
@@ -246,7 +228,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
           intro r har her hrs
           have hrσ : r ≤ σ := hrs.trans hs.2
           rw [hfv (mk r har hrσ) har hrσ, hFk (mk r har hrσ) har hrσ e.castSucc
-            (activeStage_eq_of_mem_CXJF2 H e _ her (hrs.trans_lt hvs)) g1 g2 g3 g4,
+            (activeStage_eq_of_slab H e _ her (hrs.trans_lt hvs)) g1 g2 g3 g4,
             stageMetric_castSucc_apply]
         let lo := max (a : ℝ) ((H.time e.castSucc + s) / 2)
         have hlo : lo < s := max_lt hs.1 (by linarith)
@@ -317,7 +299,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
             ((le_max_right _ _).trans ((le_max_right _ _).trans hs'.1))
         have hs'2 : s' < H.time e'.succ := hτ ▸ hs'lt
         have hk : H.activeStage (mk s' hs'a hs'σ) = e'.castSucc :=
-          activeStage_eq_of_mem_CXJF2 H e' _ hs'1 hs'2
+          activeStage_eq_of_slab H e' _ hs'1 hs'2
         rw [hfv (mk s' hs'a hs'σ) hs'a hs'σ, hFk _ hs'a hs'σ e'.castSucc hk h1'
           (e'.castSucc_lt_succ.le.trans h2') h3' (e'.castSucc_lt_succ.le.trans h4')]
         have hmem : s' ∈ Ioo l (H.time e'.succ) :=

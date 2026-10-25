@@ -304,7 +304,7 @@ theorem coordDeriv0SAt_applyInput_eq_sum {r s : ℕ}
           coordComponent0SAt (I := I) (θ x₀) upper *
             coordDerivRSAt (I := I) (fun x => X x) x₀ (fun x => T x) upper lower) := by
           refine Finset.sum_congr rfl fun upper _ => ?_
-          rw [mvfderiv_mul (I := I) (f := θfun upper) (g := βfun upper)
+          rw [oneForm_mvfderiv_mul (I := I) (f := θfun upper) (g := βfun upper)
         (x := x₀) (v := X x₀)]
           · have hθ0 :
             θfun upper x₀ =

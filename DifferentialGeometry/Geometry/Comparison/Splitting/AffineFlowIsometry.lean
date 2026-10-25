@@ -27,27 +27,6 @@ section Local
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem chartRepAt_diff_of_smooth_total
-    (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t))
-    (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun t => (TotalSpace.mk' E (γ t) (V t) : TangentBundle I M))) (t : ℝ) :
-    DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t := by
-  have hsplit := Bundle.contMDiffAt_totalSpace.mp (hV t)
-  have hnbd : ∀ᶠ s in 𝓝 t,
-      γ s ∈ (trivializationAt E (TangentSpace I) (γ t)).baseSet :=
-    hsplit.1.continuousAt.preimage_mem_nhds
-      ((Trivialization.open_baseSet _).mem_nhds
-        (mem_baseSet_trivializationAt E (TangentSpace I) (γ t)))
-  have heq : chartRepAt (I := I) γ V t =ᶠ[𝓝 t]
-      (fun s => (trivializationAt E (TangentSpace I) (γ t)
-        (TotalSpace.mk' E (γ s) (V s))).2) := by
-    filter_upwards [hnbd] with s hs
-    change (trivializationAt E (TangentSpace I) (γ t)).linearMapAt ℝ (γ s) (V s) = _
-    rw [Trivialization.coe_linearMapAt_of_mem _ hs]
-  exact (contMDiffAt_iff_contDiffAt.mp hsplit.2).differentiableAt
-    (by simp) |>.congr_of_eventuallyEq heq
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 private theorem edistOf_le_of_metric_preserving
     (g : SmoothRiemannianMetric I M) (f : M → M) (hf : ContMDiff I I ∞ f)
     (hmetric : ∀ x v w, g.inner (f x) (mfderiv I I f x v) (mfderiv I I f x w) =
@@ -180,8 +159,8 @@ theorem affineGradientFlow_preserves_metric
   have hd (s : ℝ) : HasDerivAt (fun r => g.inner (γ r) (V r) (W r)) 0 s := by
     have hh := metric_compat_hasDerivAt_inner (I := I) (by simp : (1 : ℕ∞ω) ≤ ∞)
       g γ V W s hγ
-      (chartRepAt_diff_of_smooth_total (I := I) γ V hVsm s)
-      (chartRepAt_diff_of_smooth_total (I := I) γ W hWsm s)
+      (chartRep_diff (I := I) γ V hVsm s)
+      (chartRep_diff (I := I) γ W hWsm s)
     simpa only [V, W, γ, hVpar, hWpar, map_zero, zero_apply,
       zero_add] using hh
   have hconst := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt)

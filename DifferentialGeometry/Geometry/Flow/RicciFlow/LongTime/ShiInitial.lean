@@ -108,7 +108,7 @@ theorem isCompact_closedBall_scaled {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
   intro y hy
   change riemannianEDistOf g x y ≤ ENNReal.ofReal (ρ / 4) at hy
   change riemannianEDistOf H.metric H.basepoint (y : H.Carrier) ≤ ENNReal.ofReal (2 * R - ρ / 2)
-  have h1 := riemannianEDistOf_le_of_inner_le g (H.metric.restrictOpen (ballU H R))
+  have h1 := edistOf_le_of_quad g (H.metric.restrictOpen (ballU H R))
     (c := 2) (by norm_num) hcomp x y
   have h2 := riemannianEDistOf_le_restrictOpen H.metric (ballU H R) x y
   have h3 : riemannianEDistOf H.metric (x : H.Carrier) (y : H.Carrier) ≤ ENNReal.ofReal (ρ / 2) := by

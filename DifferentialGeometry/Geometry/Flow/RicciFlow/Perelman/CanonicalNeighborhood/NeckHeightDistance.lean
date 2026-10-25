@@ -32,7 +32,7 @@ theorem collar_ball_subset_image_of_eps_lt_one (C : CylinderReference)
   have hball : riemannianClosedBallOf (C.metric 0) (p, 0) R ⊆
       univ ×ˢ Icc (-R) R := by
     simpa only [zero_sub, zero_add] using C.closedBall_subset_slab (p, 0) hR.le
-  have hcapture := ball_subset_image_of_metric_lower_crossModel (C.metric 0) (g 0) F (p, 0)
+  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (C.metric 0) (g 0) F (p, 0)
     (L := (Real.sqrt (1 - eps))⁻¹) hR (inv_pos.mpr hsqrt)
     (C.isCompact_closedBall (p, 0) hR.le) (hball.trans (hslab.trans hsource))
     (by

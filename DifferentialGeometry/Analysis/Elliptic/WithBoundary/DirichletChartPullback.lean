@@ -245,7 +245,7 @@ def smoothScalarDirichletChartPullback
     tsupport_chartPullback_subset_interior α hψc hψs⟩
 
 omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-private theorem scalarOnE_chartPullback_eq
+theorem scalarOnE_chartPullback_eq
     (α : M) (ψ : EuStd → ℝ) {y : EuN} (hy : y ∈ (extChartAt I_hs α).target) :
     scalarOnE (I := I_hs) α (chartPullback I_hs α ψ) y = ψ (toEuclidean (E := EuN) y) := by
   have hsrc := (extChartAt I_hs α).map_target hy
@@ -253,7 +253,7 @@ private theorem scalarOnE_chartPullback_eq
   rw [scalarOnE, chartPullback_apply_of_mem α ψ hsrc, (extChartAt I_hs α).right_inv hy]
 
 omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-private theorem partialDeriv_scalarOnE_chartPullback
+theorem partialDeriv_scalarOnE_chartPullback
     (α : M) (ψ : EuStd → ℝ) {y : EuN} (hy : y ∈ interior (extChartAt I_hs α).target)
     (i : Fin (Module.finrank ℝ EuN)) :
     partialDeriv (E := EuN) i (scalarOnE (I := I_hs) α (chartPullback I_hs α ψ)) y =

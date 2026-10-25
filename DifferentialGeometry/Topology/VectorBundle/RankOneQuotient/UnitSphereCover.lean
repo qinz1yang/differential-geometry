@@ -76,7 +76,7 @@ theorem unitSphere_connectedSpace [Nonempty B] (h1 : finrank ℝ F = 1)
     isPreconnected_iff_preconnectedSpace.mp hS
   let x : B := Classical.choice inferInstance
   obtain ⟨u, hu⟩ := exists_norm_eq_one_of_finrank_eq_one
-    ((finrank_fiber (F := F) (V := V) x).trans h1)
+    ((finrank_fiber_eq (F := F) (V := V) x).trans h1)
   exact { toPreconnectedSpace := unitPreconnected, toNonempty := ⟨⟨⟨x, u⟩, hu⟩⟩ }
 
 theorem continuous_unitSphereNeg : Continuous (unitSphereNeg (F := F) (V := V)) := by
@@ -260,7 +260,7 @@ theorem contMDiff_unitSphere_val (h1 : finrank ℝ F = 1) :
   filter_upwards [hπ.continuousAt (hU.mem_nhds hb), hinner.eventually (lt_mem_nhds hpos)]
     with w hwU hwp
   have hex : ‖e 0 w.val.proj‖ = 1 := (hon w.val.proj hwU).norm_eq_one 0
-  have hrank : finrank ℝ (V w.val.proj) = 1 := (finrank_fiber (F := F) (V := V) _).trans h1
+  have hrank : finrank ℝ (V w.val.proj) = 1 := (finrank_fiber_eq (F := F) (V := V) _).trans h1
   rcases eq_or_eq_neg_of_finrank_eq_one hrank hex w.property with hh | hh
   · exact congrArg (fun v => (⟨w.val.proj, v⟩ : TotalSpace F V)) hh
   · have hn : ⟪w.val.2, e 0 w.val.proj⟫_ℝ = -1 := by

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageStaticST
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 
 set_option autoImplicit false
 noncomputable section
@@ -54,13 +55,6 @@ theorem postStage_eq_activeStage (O : ObservationTower P g) (n : ℕ)
   have htn : t.1 ≤ n := t.2.2.trans (O.horizon_eq n).le
   exact postStage_eq_history O n t.2.1 htn
 
-theorem postMetric_heq_stageMetric_ST (O : ObservationTower P g) (n : ℕ)
-    (t : Icc (0 : ℝ) (O.history n).horizon) :
-    HEq (postMetric O t.1)
-      ((O.history n).stageMetric ((O.history n).activeStage t) t.1) := by
-  have htn : t.1 ≤ n := t.2.2.trans (O.horizon_eq n).le
-  exact postMetric_heq_history_gen O n t.2.1 htn
-
 theorem postStage_eq_stageAt_tower (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
     (t : Icc (0 : ℝ) (F.tower.history n).horizon) :
     postStage F.observation t.1 = (F.tower.history n).toHistory.stageAt t :=
@@ -71,7 +65,7 @@ theorem postMetric_heq_stageMetric_tower (F : DifferentialGeometry.RicciFlow.Sur
     HEq (postMetric F.observation t.1)
       ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t.1) :=
-  postMetric_heq_stageMetric_ST F.observation n t
+  DifferentialGeometry.RicciFlow.LongTime.postMetric_heq_stageMetric F.observation n t
 
 theorem inner_eq_of_heq {S S' : OrientedThreeStage.{u}} (h : S = S') {m : S.Metric}
     {m' : S'.Metric} (hm : HEq m m') (x : S.Carrier) (v w : TangentSpace ThreeModel x) :
@@ -86,7 +80,7 @@ theorem postMetric_inner_eq_stageMetric (O : ObservationTower P g) (n : ℕ)
     (postMetric O t.1).inner x v w =
       ((O.history n).stageMetric ((O.history n).activeStage t) t.1).inner
         (cast (congrArg OrientedThreeStage.Carrier (postStage_eq_activeStage O n t)) x) v w :=
-  inner_eq_of_heq (postStage_eq_activeStage O n t) (postMetric_heq_stageMetric_ST O n t)
+  inner_eq_of_heq (postStage_eq_activeStage O n t) (DifferentialGeometry.RicciFlow.LongTime.postMetric_heq_stageMetric O n t)
     x v w
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -418,7 +418,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_inverseMetricDifferenceSlotCoeffic
             ((iteratedCovGrad (I := I) g₀ 2 3 m (connTermCc (I := I) g₀ g₁)).toSection x) +
         2 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 ((2 + 1) + m) x
             ((iteratedCovGrad (I := I) g₀ 2 3 m (sharpTermCc (I := I) g₀ g₁)).toSection x) := by
-  rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 2 2 m
+  rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 2 2 m
     (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) x]
   rw [covGrad_inverseMetricDifferenceSlotCoefficient_eq_slotInsert_section (I := I) g₀ g₁]
   rw [iteratedCovGrad_add]

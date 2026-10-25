@@ -6,6 +6,8 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Topology.Diffeomorph.Flow
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Topology.Manifold.CollarStraighteningProducer
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
 set_option autoImplicit false
 
@@ -192,14 +194,6 @@ private theorem exists_prescribedFlow_ne_refl (ε : ℝ) (hε : 0 < ε) :
 
 private theorem halfSpaceOneLift_coordinate (t : ℝ) : (halfSpaceOneLift t).1 0 = max t 0 := rfl
 
-private theorem halfSpaceOneLift_eq_self_apply (t : EuclideanHalfSpace 1) :
-    halfSpaceOneLift (t.1 0) = t := by
-  rw [halfSpaceOneLift_eq]
-  have heq : (⟨max 0 (t.1 0), le_max_left 0 (t.1 0)⟩ : Set.Ici (0 : ℝ)) =
-      halfSpaceOneHomeomorph t := Subtype.ext (max_eq_right t.2)
-  rw [heq]
-  exact halfSpaceOneHomeomorph.symm_apply_apply t
-
 private theorem transportContMDiff (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞
       (fun t : EuclideanHalfSpace 1 => halfSpaceOneLift (prescribedFlow ε hε s (t.1 0))) := by
@@ -228,7 +222,7 @@ private noncomputable def halfLineTransport (ε : ℝ) (hε : 0 < ε) (s : ℝ) 
         change halfSpaceOneLift (prescribedFlow ε hε (-s)
           ((halfSpaceOneLift (prescribedFlow ε hε s (t.1 0))).1 0)) = t
         rw [hcoord, hsymm]
-        exact halfSpaceOneLift_eq_self_apply t
+        exact Geometry.Collapse.halfSpaceOneLift_val_zero_self t
       right_inv := by
         intro t
         have hsymm : prescribedFlow ε hε s (prescribedFlow ε hε (-s) (t.1 0)) = t.1 0 := by
@@ -240,7 +234,7 @@ private noncomputable def halfLineTransport (ε : ℝ) (hε : 0 < ε) (s : ℝ) 
         change halfSpaceOneLift (prescribedFlow ε hε s
           ((halfSpaceOneLift (prescribedFlow ε hε (-s) (t.1 0))).1 0)) = t
         rw [hcoord, hsymm]
-        exact halfSpaceOneLift_eq_self_apply t }
+        exact Geometry.Collapse.halfSpaceOneLift_val_zero_self t }
   contMDiff_toFun := transportContMDiff ε hε s
   contMDiff_invFun := transportContMDiff ε hε (-s)
 
@@ -297,12 +291,12 @@ private theorem halfLineTransport_eqOn_ge (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
   · intro t ht
     rw [halfLineTransport_apply]
     rw [(prescribedFlow_eqOn_compl ε hε s).1 (hmem_of ht), id_eq,
-      halfSpaceOneLift_eq_self_apply t]
+      Geometry.Collapse.halfSpaceOneLift_val_zero_self t]
     rfl
   · intro t ht
     rw [halfLineTransport_symm_apply]
     rw [(prescribedFlow_eqOn_compl ε hε (-s)).1 (hmem_of ht), id_eq,
-      halfSpaceOneLift_eq_self_apply t]
+      Geometry.Collapse.halfSpaceOneLift_val_zero_self t]
     rfl
 
 theorem exists_supported_halfLine_diffeomorphism (ε : ℝ) (hε : 0 < ε) :
@@ -316,7 +310,7 @@ theorem exists_supported_halfLine_diffeomorphism (ε : ℝ) (hε : 0 < ε) :
     (halfLineTransport_eqOn_ge ε hε s).1, (halfLineTransport_eqOn_ge ε hε s).2⟩
   intro t ht
   rw [halfLineTransport_apply]
-  rw [prescribedFlow_eq_self_of_le hε s ht, halfSpaceOneLift_eq_self_apply t]
+  rw [prescribedFlow_eq_self_of_le hε s ht, Geometry.Collapse.halfSpaceOneLift_val_zero_self t]
   rfl
 
 noncomputable def listTransDiffeomorph {M : Type*} [TopologicalSpace M]
@@ -476,20 +470,8 @@ private theorem prescribedSupportCollar_apply (ε : ℝ) (hε : 0 < ε) (s : ℝ
 private theorem refl_apply_modelSpace (q : ModelSpace) :
     (Diffeomorph.refl (𝓡∂ 3) ModelSpace ∞) q = q := rfl
 
-private theorem sphereTwoBasePoint_mem :
-    EuclideanSpace.single (0 : Fin 3) (1 : ℝ) ∈
-      Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
-  rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
-  simp
-
 private def sphereTwoBasePoint : SphereTwo :=
   ⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), sphereTwoBasePoint_mem⟩
-
-private theorem zero_mem_boundary_halfSpaceOne :
-    (0 : EuclideanHalfSpace 1) ∈ (𝓡∂ 1).boundary (EuclideanHalfSpace 1) := by
-  change (Subtype.val (0 : EuclideanHalfSpace 1)) ∈ frontier (range Subtype.val)
-  rw [range_euclideanHalfSpace, frontier_halfSpace]
-  rfl
 
 private theorem modelSpace_zero_mem_boundary (p : SphereTwo) :
     ((p, (0 : EuclideanHalfSpace 1)) : ModelSpace) ∈ (𝓡∂ 3).boundary ModelSpace := by
@@ -501,7 +483,7 @@ private theorem halfLineTransport_zero {ε : ℝ} (hε : 0 < ε) (s : ℝ) :
     halfLineTransport ε hε s (0 : EuclideanHalfSpace 1) = 0 := by
   rw [halfLineTransport_apply, show ((0 : EuclideanHalfSpace 1).1 0) = 0 from rfl,
     prescribedFlow_eq_self_of_le hε s (le_of_lt (div_pos hε (by norm_num1 : (0 : ℝ) < 4)))]
-  exact halfSpaceOneLift_eq_self_apply 0
+  exact Geometry.Collapse.halfSpaceOneLift_val_zero_self 0
 
 private theorem modelStraighteningDiffeomorph_eqOn (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     Set.EqOn (modelStraighteningDiffeomorph ε hε s) id

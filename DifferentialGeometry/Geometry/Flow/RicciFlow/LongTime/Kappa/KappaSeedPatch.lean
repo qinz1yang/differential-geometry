@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPort
 
 set_option autoImplicit false
 noncomputable section
@@ -13,63 +14,6 @@ open scoped Manifold ContDiff Topology BigOperators ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-
-private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_C11Q
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
-    |ricciTensor g x w w| ≤
-      (Module.finrank ℝ E : ℝ) *
-        Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x w w := by
-  classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  have hinv := metricInverseInBasis_of_orthonormal g b hb
-  let A := ricciEndo g x w w
-  have htrace : ricciTensor g x w w = ∑ i, b.repr (A (b i)) i := by
-    rw [ricciTensor_apply, LinearMap.trace_eq_matrix_trace ℝ b]
-    simp only [Matrix.trace, Matrix.diag, LinearMap.toMatrix_apply]
-    rfl
-  rw [htrace]
-  calc
-    _ ≤ ∑ i, |b.repr (A (b i)) i| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _i : Fin (Module.finrank ℝ (TangentSpace I x)),
-        Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x w w := by
-      apply Finset.sum_le_sum
-      intro i _
-      have hu : g.inner x (b i) (b i) = 1 := by simpa only [ite_true] using hb i i
-      have hrepr : b.repr (A (b i)) i = g.inner x (A (b i)) (b i) := by
-        rw [basis_repr_eq_sum_inv_inner g x b _ hinv]
-        simp [identityInvMetric, diagonalInvMetric]
-      have heval : b.repr (A (b i)) i =
-          metricRm04At g x (vec4 (b i) w w (b i)) := by
-        rw [hrepr]
-        change g.inner x (riemannOp (LeviCivita g) x (b i) w w) (b i) = _
-        rw [g.symm, ← eq_inner, metricRm04StandardAt_apply]
-      rw [heval]
-      have h := abs_apply_le_norm0S g x 4 (metricRm04At g x) (vec4 (b i) w w (b i))
-      have hprod : (∏ a : Fin 4,
-          Real.sqrt (g.inner x ((vec4 (b i) w w (b i)) a)
-            ((vec4 (b i) w w (b i)) a))) = g.inner x w w := by
-        simp [vec4, Fin.prod_univ_succ, hu, ← pow_two,
-          Real.sq_sqrt (metric_inner_self_nonneg g x w)]
-      simpa only [hprod] using h
-    _ = _ := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
-      ring
-
-private theorem sqrt_le_inv_sq_of_scale_bound_C11Q {r X : ℝ}
-    (hr : 0 < r) (hX : 0 ≤ X) (h : r ^ 4 * X ≤ 1) :
-    Real.sqrt X ≤ 1 / r ^ 2 := by
-  have hs : (r ^ 2 * Real.sqrt X) ^ 2 ≤ 1 := by
-    rw [mul_pow, ← pow_mul, Real.sq_sqrt hX]
-    exact h
-  have hp : r ^ 2 * Real.sqrt X ≤ 1 := by
-    nlinarith [Real.sqrt_nonneg X]
-  apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
-  simpa only [mul_comm] using hp
 
 theorem exists_terminal_preimage_of_past_seed_ball
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
@@ -139,10 +83,10 @@ theorem exists_terminal_preimage_of_past_seed_ball
       (z : TangentSpace ThreeModel x) :
       |ricciTensor (S.base.metric s) x z z| ≤
         (3 / r ^ 2) * (S.base.metric s).inner x z z := by
-    have hnorm := sqrt_le_inv_sq_of_scale_bound_C11Q hr
+    have hnorm := sqrt_le_inv_sq_of_scale_bound hr
       (normSq0S_nonneg (S.base.metric s) x 4 (metricRm04At (S.base.metric s) x))
       (hRm s hs x)
-    have hraw := ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_C11Q (S.base.metric s) x z
+    have hraw := ricciTensor_abs_le_dim_mul_sqrt_rmNormSq (S.base.metric s) x z
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     calc

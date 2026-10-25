@@ -16,11 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-private theorem activeStage_eq_of_mem_CXJD3 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
-    H.activeStage v = e.castSucc :=
-  H.activeStage_eq_of_mem_slab e v h1 h2
-
 theorem hRicC_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ : ℝ} (hC2 : 0 ≤ C2') (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
@@ -98,7 +93,7 @@ theorem hRicC_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   let tI : Icc (0 : ℝ) H.horizon := ⟨t, ht0, htσ.le.trans σ.2.2⟩
   have hatI : a ≤ tI := hat.le
   have htIσ : tI ≤ σ := htσ.le
-  have hact : H.activeStage tI = e.castSucc := activeStage_eq_of_mem_CXJD3 H e tI hkt.le hte
+  have hact : H.activeStage tI = e.castSucc := activeStage_eq_of_slab H e tI hkt.le hte
   have h1 : H.activeStage aSeed ≤ e.castSucc := (H.activeStage_mono haS).trans hka
   have h2 : e.castSucc ≤ H.activeStage Tn := hkσ.trans (H.activeStage_mono hσT)
   set dσ := riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)

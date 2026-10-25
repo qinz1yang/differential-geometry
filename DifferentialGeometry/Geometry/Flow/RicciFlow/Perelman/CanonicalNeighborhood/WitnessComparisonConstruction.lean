@@ -96,7 +96,7 @@ theorem MetricComparisonOn.exists_source_capture_reserve
       _ = L ^ 2 * ((1 - eps) * (h 0).inner y v v) := by
         rw [← mul_assoc, hfactor, one_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_left hh (sq_nonneg L)
-  exact ⟨eta, heta, closedBall_subset_image_of_metric_lower_crossModel
+  exact ⟨eta, heta, PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
     (h 0) (g 0) F p hR hL hr hcompact hsource hlower⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

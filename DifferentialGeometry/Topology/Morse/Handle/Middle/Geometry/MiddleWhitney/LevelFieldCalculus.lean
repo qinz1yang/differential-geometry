@@ -41,7 +41,7 @@ theorem exists_levelField_chartDir (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : 
       ∀ w ∈ U, φ w ∈ O → Y (φ w) = mfderiv 𝓘(ℝ, Fin m → ℝ) I φ w e := by
     intro z₀ hz₀
     obtain ⟨ψ, i₀, r, hr, hball, hψ0, hψs, hψis, hψf⟩ :=
-      IndexOnePartner.exists_levelChart hf (x₀ := φ z₀) (hreg z₀ hz₀)
+      Morse.exists_levelChart hf (x₀ := φ z₀) (hreg z₀ hz₀)
     have hfx₀ : f (φ z₀) = c := hlev z₀ hz₀
     set D : Set (Fin m → ℝ) := U ∩ φ ⁻¹' ψ.target with hDdef
     have hDo : IsOpen D := hφ.continuousOn.isOpen_inter_preimage hU ψ.open_target

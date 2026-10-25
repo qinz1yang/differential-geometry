@@ -192,7 +192,7 @@ theorem exists_intrinsicGeodesic_eq_centered_metric_segment
     exact h.symm.trans (intrinsicGeodesic_zero g hEnorm (f left) w)
   have hnegunit : g.inner (f z) (-u) (-u) = 1 := by
     simpa only [neg_one_smul, neg_one_sq, one_mul] using
-      (gInner_smul_self g (f z) (-1) u).trans (by rw [hu]; norm_num)
+      (SmoothRiemannianMetric.metric_inner_smul_self g (f z) (-1) u).trans (by rw [hu]; norm_num)
   have hveq : v = -u := unit_intrinsic_vector_eq_of_short_endpoint g hEnorm (f z)
     hv hnegunit hL hsmall (hvend.trans hnegend.symm)
   refine ⟨u, hu, ?_⟩

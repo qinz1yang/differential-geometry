@@ -152,7 +152,7 @@ private lemma eLpNorm_gNormGrad_sq_toReal_eq_integral_inner_grad
     intro x
     rw [hψ_def]
     rw [sq]
-    rw [Real.mul_self_sqrt (SmoothRiemannianMetric_inner_self_nonneg g x _)]
+    rw [Real.mul_self_sqrt (metric_inner_self_nonneg g x _)]
     rw [grad_g_apply]
     congr 1
   have hψ_cont : Continuous ψ := by

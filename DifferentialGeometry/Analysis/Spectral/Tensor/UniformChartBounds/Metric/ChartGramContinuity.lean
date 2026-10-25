@@ -40,7 +40,7 @@ lemma chartInvGramMatrix_l1Sum_nonneg
   exact Finset.sum_nonneg (fun _ _ => abs_nonneg _)
 
 omit [T2Space M] in
-private lemma chartGramMatrix_entry_continuousOn_chartSource
+lemma chartGramMatrix_entry_continuousOn_chartSource
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j)

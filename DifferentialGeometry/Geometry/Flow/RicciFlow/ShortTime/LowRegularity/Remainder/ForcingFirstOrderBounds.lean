@@ -46,7 +46,7 @@ theorem rem_h0_lip {ι : Type*}
         C * ‖ccTensorToHs (I := I) (M := M) gBase 2 (2 : ℝ)
           (metricCcTensor (I := I) (M := M) gBase (gSeq k₁) -
             metricCcTensor (I := I) (M := M) gBase (gSeq k₂))‖ := by
-  obtain ⟨Crhs, hCrhs, hrhs⟩ := rhs_h0_lip (I := I) (M := M) gBase gSeq D hD
+  obtain ⟨Crhs, hCrhs, hrhs⟩ := Analysis.Parabolic.deTurckRHS_lipschitz_H0 (I := I) (M := M) gBase gSeq D hD
   refine ⟨Crhs + 1, add_nonneg hCrhs zero_le_one, ?_⟩
   intro k₁ k₂
   let U : SmoothCcTensor gBase 0 2 :=

@@ -190,7 +190,7 @@ private theorem lWeakScalLine_cont
     with_unfolding_all exact h
   exact (hweight.domRestrict.mul hscalar').congr fun _ ↦ rfl
 
-private theorem compactLine_deriv
+theorem compactLine_deriv
     {L : Real} (hL : 0 ≤ L) (lag dLag : Real → Real → Real)
     (hlagJoint : ContinuousOn (fun q : Real × Real ↦ lag q.1 q.2)
       (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L))
@@ -247,7 +247,7 @@ private theorem compactLine_deriv
         hslice c r hc (by
           simpa only [uIcc_of_le hL] using uIoc_subset_uIcc hr))
 
-private theorem cont_zero_slice
+theorem cont_zero_slice
     {Y : Type*} [TopologicalSpace Y] {L : Real}
     {f : Real × Real → Y}
     (hf : ContinuousOn f
@@ -393,7 +393,7 @@ private theorem bilin_cont_bound
     _ = C * ‖x‖ * ‖y‖ := by ring
 
 omit [NeZero (Module.finrank Real E)] in
-private theorem coeff_lag_int
+theorem coeff_lag_int
     {L : Real} (hL : 0 ≤ L) (B : Real → E → E →L[Real] E)
     (u v : timeH1 E L) (C : NNReal)
     (hcont : ContinuousOn
@@ -430,7 +430,7 @@ private theorem coeff_lag_int
     hAcMeas C hAcb hL wc.deriv
 
 omit [NeZero (Module.finrank Real E)] in
-private theorem coeff_lag_meas
+theorem coeff_lag_meas
     {L : Real} (hL : 0 ≤ L) (B : Real → E → E →L[Real] E)
     (u v : timeH1 E L)
     (hcont : ContinuousOn

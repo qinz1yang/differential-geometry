@@ -101,7 +101,7 @@ theorem WindowedModelWitness.normalized_interior_scalar_derivative_bound
   have hd := (scalar_curvature_evolution P hP ⟨r, hreg⟩ x).hasDerivAt
     ((parabolicInterval D t (S.scalar t x) W.time_mem).regular_mem_nhds hreg)
   have h2 := W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel 2 hr
-  have h0 := le_sq_of_sqrt_le (normSq0S_nonneg (I := I3) _ _ _ _)
+  have h0 := Analysis.le_sq_of_sqrt_le (normSq0S_nonneg (I := I3) _ _ _ _)
     (W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel 0 hr)
   have hlap := abs_laplacian_scalar_le_second_curvature P r x
   have hric := ricciSq_le_rm04 (I := I3) (P.base.metric r) (P.base.metric r) x

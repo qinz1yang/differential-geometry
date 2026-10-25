@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Continuity
 import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -36,23 +37,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)] in
-lemma gInner_smul_self (g : SmoothRiemannianMetric I M) (p : M)
-    (b : ℝ) (v : TangentSpace I p) :
-    g.inner p (b • v) (b • v) = b ^ 2 * g.inner p v v := by
-  rw [(g.inner p).map_smul b v, smul_apply,
-    (g.inner p v).map_smul b v]
-  simp only [smul_eq_mul]
-  ring
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [RiemannianBundle (fun x : M => TangentSpace I x)] in
 lemma sqrt_gInner_smul_self (g : SmoothRiemannianMetric I M) (p : M)
     {b : ℝ} (hb : 0 ≤ b) (v : TangentSpace I p) :
     Real.sqrt (g.inner p (b • v) (b • v)) = b * Real.sqrt (g.inner p v v) := by
-  rw [gInner_smul_self (I := I) g p b v, Real.sqrt_mul (sq_nonneg b),
+  rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p b v, Real.sqrt_mul (sq_nonneg b),
     Real.sqrt_sq hb]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -104,7 +92,7 @@ lemma gUnitSphere_isBounded (g : SmoothRiemannianMetric I M) (p : M) :
   set w : TangentSpace I p := (2 : ℝ)⁻¹ • v with hw
   have hgw : g.inner p w w < 1 := by
     have hscale : g.inner p w w = (2 : ℝ)⁻¹ ^ 2 * g.inner p v v :=
-      gInner_smul_self (I := I) g p _ v
+      SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p _ v
     rw [hscale, hgvv]; norm_num
   have hwnorm : ‖w‖ ≤ r := hr w hgw
   have hv_eq : v = (2 : ℝ) • w := by rw [hw, smul_smul]; norm_num
@@ -227,7 +215,7 @@ theorem exists_min_riemannianEDist_on_intrinsicSphere
       exact Real.mul_self_sqrt (inv_nonneg.mpr hc_pos.le)
     refine ⟨s • x, ?_⟩
     change g.inner p (s • x) (s • x) = 1
-    rw [gInner_smul_self (I := I) g p s x]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p s x]
     rw [show s ^ 2 = s * s by ring, hs_sq, inv_mul_cancel₀ hc_ne]
   have hcont : Continuous (fun x : M => riemannianEDist I x q) :=
     continuous_riemannianEDist_to (I := I) q
@@ -784,7 +772,7 @@ theorem riemannianEDist_expMapIntrinsic_eq_norm_of_small
       ENNReal.ofReal_zero]
   · set u : TangentSpace I p := s⁻¹ • w with hu_def
     have hu_unit : g.inner p u u = 1 := by
-      rw [hu_def, gInner_smul_self (I := I) g p s⁻¹ w]
+      rw [hu_def, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p s⁻¹ w]
       rw [show (s⁻¹) ^ 2 = (s ^ 2)⁻¹ by rw [inv_pow]]
       rw [show g.inner p (w : E) (w : E) = s ^ 2 from
         (Real.sq_sqrt (gInner_self_nonneg (I := I) g p w)).symm]
@@ -879,7 +867,7 @@ theorem chartCurve_contDiffAt_top_of_isGeodesicOn
     intro r hr
     have hu_d : HasDerivAt u (deriv u r) r := by
       have hev :=
-        DifferentialGeometry.Geometry.Riemannian.Geodesic.hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt
+        DifferentialGeometry.Geometry.Riemannian.Geodesic.hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq
           (I := I) g α (γ := γ) (t := r) (hW'_contAt r hr) (hW'_source r hr)
           (hW'_geo r hr)
       simpa [hu_def] using hev.self_of_nhds
@@ -887,7 +875,7 @@ theorem chartCurve_contDiffAt_top_of_isGeodesicOn
         (- DifferentialGeometry.Geometry.Riemannian.Geodesic.chartChristoffelContraction
             (I := I) g α (deriv u r) (deriv u r) (u r)) r := by
       simpa [hu_def] using
-        DifferentialGeometry.Geometry.Riemannian.Geodesic.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity
+        DifferentialGeometry.Geometry.Riemannian.Geodesic.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq
           (I := I) g α (γ := γ) (t := r) (hW'_contAt r hr) (hW'_source r hr)
           (hW'_geo r hr)
     have hprod : HasDerivAt Z
@@ -1073,7 +1061,7 @@ theorem exists_radial_intermediate_point
       Real.mul_self_sqrt (inv_nonneg.mpr hc_pos.le)
     refine ⟨s • a, ?_⟩
     change g.inner x (s • a) (s • a) = 1
-    rw [gInner_smul_self (I := I) g x s a, show s ^ 2 = s * s by ring, hs_sq,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x s a, show s ^ 2 = s * s by ring, hs_sq,
       inv_mul_cancel₀ (ne_of_gt hc_pos)]
   have hsph_compact : IsCompact sph := gUnitSphere_isCompact (I := I) g x
   set F : E → M := fun u : E => (expMap (I := I) g x (show TangentSpace I x from u) : M) with hF_def
@@ -1171,7 +1159,7 @@ theorem exists_radial_intermediate_point
     have hz_lt_R : (riemannianEDist I x z).toReal < metricCoerciveExpRadius (I := I) g x := by
       rw [hdxz_real]; exact hδ_lt_R
     obtain ⟨vz, hvz_target, hvz_dom, hvz_norm, hz_eq⟩ :=
-      metricBall_subset_normalBall (I := I) g x hEnorm hz_fin hz_lt_R
+      metricBall_subset_normalBall_of_exp (I := I) g x hEnorm hz_fin hz_lt_R
     rw [hdxz_real] at hvz_norm
     set wz : TangentSpace I x := (δ⁻¹ : ℝ) • (show TangentSpace I x from vz) with hwz_def
     have hgvz : g.inner x (show TangentSpace I x from vz)
@@ -1179,7 +1167,7 @@ theorem exists_radial_intermediate_point
       have := Real.sq_sqrt (gInner_self_nonneg (I := I) g x (show TangentSpace I x from vz))
       rw [hvz_norm] at this; linarith [this]
     have hwz_unit : g.inner x wz wz = 1 := by
-      rw [hwz_def, gInner_smul_self (I := I) g x δ⁻¹ (show TangentSpace I x from vz), hgvz,
+      rw [hwz_def, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x δ⁻¹ (show TangentSpace I x from vz), hgvz,
         show (δ⁻¹) ^ 2 = (δ ^ 2)⁻¹ by rw [inv_pow]]
       exact inv_mul_cancel₀ (by positivity)
     have hδwz : (δ : ℝ) • wz = (show TangentSpace I x from vz) := by
@@ -1227,22 +1215,6 @@ theorem exists_radial_intermediate_point
     gcongr
     rw [ENNReal.ofReal_coe_nnreal]
   exact le_antisymm hle hge
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_geodesicSphere_point_edist_eq_sub_delta
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (x q : M) {ρ : ℝ} (hρ_pos : 0 < ρ)
-    (hxq : riemannianEDist I x q = ENNReal.ofReal ρ) :
-    ∃ R : ℝ, 0 < R ∧ ∀ {δ : ℝ}, 0 < δ → δ < R → δ < ρ →
-      ∃ (y : M) (w : TangentSpace I x), g.inner x w w = 1 ∧
-        y = expMapIntrinsic (I := I) g hEnorm x (δ • w) ∧
-        riemannianEDist I x y = ENNReal.ofReal δ ∧
-        riemannianEDist I y q = ENNReal.ofReal (ρ - δ) :=
-  exists_radial_intermediate_point (I := I) g hEnorm x q hρ_pos hxq
 
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
@@ -2151,18 +2123,6 @@ theorem minExp_of_ne_top
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p q : M) (hfin : riemannianEDist I p q ≠ ⊤) :
-    ∃ v : TangentSpace I p, expMapIntrinsic (I := I) g hEnorm p v = q ∧
-      Real.sqrt (g.inner p v v) = (riemannianEDist I p q).toReal :=
-  minExp_of_ne_top (I := I) g hEnorm p q hfin
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 theorem hopf_rinow_expMapIntrinsic_surjective_minimizing
     [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -2306,7 +2266,7 @@ theorem exists_unit_speed_minimizing_geodesic_between_points
       rw [hv_speed]
     have hinner_w : g.inner p w w = 1 := by
       dsimp [w]
-      rw [gInner_smul_self (I := I) g p d⁻¹ v, hinner_v]
+      rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hinner_v]
       have hpow : (d⁻¹) ^ 2 * d ^ 2 = 1 := by
         rw [← mul_pow, inv_mul_cancel₀ hd0, one_pow]
       exact hpow
@@ -2385,7 +2345,7 @@ theorem exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne
     rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hv_speed]
   have hw_inner : g.inner p w w = 1 := by
     dsimp only [w]
-    rw [gInner_smul_self (I := I) g p L⁻¹ v, hv_inner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ v, hv_inner]
     rw [← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
   have hLw : L • w = v := by
     dsimp only [w]

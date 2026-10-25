@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.StabilityGaussWS
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 
 set_option autoImplicit false
 noncomputable section
@@ -16,51 +17,6 @@ private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl
 private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
   N.isOpen.locallyCompactSpace
 private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
-
-theorem norm_sq_complex_clm (L : ℂ →L[ℝ] ℝ) : ‖L‖ ^ 2 = L 1 ^ 2 + L Complex.I ^ 2 := by
-  have hL : ∀ z : ℂ, L z = z.re * L 1 + z.im * L Complex.I := by
-    intro z
-    have hz : z = (z.re : ℝ) • (1 : ℂ) + (z.im : ℝ) • Complex.I := by
-      apply Complex.ext <;> simp [Complex.real_smul]
-    conv_lhs => rw [hz]
-    rw [map_add, map_smul, map_smul]
-    simp [smul_eq_mul]
-  have hsq : ∀ z : ℂ, ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
-    intro z
-    rw [Complex.sq_norm, Complex.normSq_apply]
-    ring
-  set a := L 1 with ha
-  set b := L Complex.I with hb
-  set A := a ^ 2 + b ^ 2 with hA
-  have hA0 : 0 ≤ A := by positivity
-  have h1 : ‖L‖ ^ 2 ≤ A := by
-    have hup : ‖L‖ ≤ Real.sqrt A := by
-      refine L.opNorm_le_bound (Real.sqrt_nonneg _) (fun z => ?_)
-      rw [Real.norm_eq_abs, hL z]
-      have hle : (z.re * a + z.im * b) ^ 2 ≤ (Real.sqrt A * ‖z‖) ^ 2 := by
-        rw [mul_pow, Real.sq_sqrt hA0, hsq z]
-        nlinarith [sq_nonneg (z.re * b - z.im * a)]
-      exact abs_le_of_sq_le_sq hle (by positivity)
-    calc ‖L‖ ^ 2 ≤ Real.sqrt A ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hup 2
-      _ = A := Real.sq_sqrt hA0
-  have h2 : A ^ 2 ≤ ‖L‖ ^ 2 * A := by
-    set c : ℂ := ⟨a, b⟩ with hc
-    have hLc : L c = A := by
-      rw [hL c]
-      simp only [hc, hA]
-      ring
-    have hcn : ‖c‖ ^ 2 = A := by
-      rw [hsq c]
-    have hle : (L c) ^ 2 ≤ (‖L‖ * ‖c‖) ^ 2 := by
-      have habs := L.le_opNorm c
-      rw [Real.norm_eq_abs] at habs
-      exact sq_le_sq' (abs_le.mp habs).1 (abs_le.mp habs).2
-    rw [hLc, mul_pow, hcn] at hle
-    exact hle
-  rcases eq_or_lt_of_le hA0 with h0 | hpos
-  · exact le_antisymm h1 (h0 ▸ sq_nonneg _)
-  · refine le_antisymm h1 ?_
-    exact le_of_mul_le_mul_right (by nlinarith [h2]) hpos
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -169,7 +125,7 @@ theorem lam_mul_gradSq (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → 
     rw [hi] at h
     rw [h]
     ring
-  rw [norm_sq_complex_clm, hGG, ← ha, ← hb]
+  rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.norm_sq_clm_complex, hGG, ← ha, ← hb]
   ring
 
 omit [FiniteDimensional ℝ E] [T2Space M] in

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
 
 noncomputable section
 open Set Filter
@@ -10,32 +11,6 @@ namespace DifferentialGeometry.Analysis.Elliptic
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-private theorem iteratedFDeriv_two_iteratedFDeriv_apply
-    {f : E → F} {x : E} (n : ℕ) (a b : E) (v : Fin n → E) :
-    iteratedFDeriv ℝ 2 (iteratedFDeriv ℝ n f) x ![a, b] v =
-      iteratedFDeriv ℝ (n + 2) f x (Fin.cons a (Fin.cons b v)) := by
-  let e := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) => E) F).symm
-  have heq : fderiv ℝ (iteratedFDeriv ℝ (n + 1) f) x =
-      e.toContinuousLinearEquiv.toContinuousLinearMap.comp
-        (fderiv ℝ (fderiv ℝ (iteratedFDeriv ℝ n f)) x) := by
-    change fderiv ℝ (e ∘ fderiv ℝ (iteratedFDeriv ℝ n f)) x = _
-    exact LinearIsometryEquiv.comp_fderiv
-      (𝕜 := ℝ) (E := E →L[ℝ] E [×n]→L[ℝ] F) (F := E [×(n + 1)]→L[ℝ] F)
-      (G := E) e (f := fderiv ℝ (iteratedFDeriv ℝ n f)) (x := x)
-  rw [iteratedFDeriv_two_apply, iteratedFDeriv_succ_apply_left, heq]
-  rfl
-
-private theorem iteratedFDeriv_two_apply_const
-    {f : E → F} {x : E} {n : ℕ} (hf : ContDiffAt ℝ (n + 2) f x)
-    (a b : E) (v : Fin n → E) :
-    iteratedFDeriv ℝ 2 (fun y => iteratedFDeriv ℝ n f y v) x ![a, b] =
-      iteratedFDeriv ℝ (n + 2) f x (Fin.cons a (Fin.cons b v)) := by
-  let L := ContinuousMultilinearMap.apply ℝ (fun _ : Fin n => E) F v
-  have hT : ContDiffAt ℝ 2 (iteratedFDeriv ℝ n f) x :=
-    hf.iteratedFDeriv_right (by norm_cast; omega)
-  have h := congrArg (fun A => A ![a, b]) (L.iteratedFDeriv_comp_left hT le_rfl)
-  exact h.trans (iteratedFDeriv_two_iteratedFDeriv_apply n a b v)
 
 private theorem laplacian_jet_recurrence
     {s : Set ℂ} (hs : IsOpen s) {f h : ℂ → F} {n : ℕ}

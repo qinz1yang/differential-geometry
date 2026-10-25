@@ -217,7 +217,7 @@ private lemma covApply_frameVec_eq_coord_sum_on_goodSet
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma chartBasisVecFiber_mdiffAt
+lemma chartBasisVecFiber_mdiffAt
     (α : M) (k : Fin (Module.finrank ℝ E))
     {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
@@ -235,7 +235,7 @@ private lemma chartBasisVecFiber_mdiffAt
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma covApply_chartBasisVecFiber_T₀_mdiffAt
+lemma covApply_chartBasisVecFiber_T₀_mdiffAt
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
     (k : Fin (Module.finrank ℝ E))
@@ -281,7 +281,7 @@ private lemma covApply_chartBasisVecFiber_T₀_mdiffAt
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma finsum_smul_section_mdiffAt
+lemma finsum_smul_section_mdiffAt
     {ι : Type*} (s_finset : Finset ι)
     (r s : ℕ) (f : ι → M → ℝ)
     (σ : ι → Π z : M, TensorRSSpace r s I z)
@@ -316,7 +316,7 @@ private lemma finsum_smul_section_mdiffAt
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma cov_RS_finsum_smul_section_leibniz_apply
+lemma cov_RS_finsum_smul_section_leibniz_apply
     {ι : Type*} (s_finset : Finset ι)
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (f : ι → M → ℝ) (σ : ι → Π z : M, TensorRSSpace r s I z)

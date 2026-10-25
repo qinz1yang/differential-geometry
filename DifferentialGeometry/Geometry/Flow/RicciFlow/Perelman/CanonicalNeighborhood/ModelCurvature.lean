@@ -12,12 +12,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem modelCurvatureBoundNearBase
-    (hdim : Module.finrank ℝ E = 3) {kappa : ℝ} (hkappa : 0 < kappa) :
-    ModelCurvatureBoundNearBase.{u, uE, uH} I kappa := by
-  exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-    hdim hkappa
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

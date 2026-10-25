@@ -28,6 +28,7 @@ import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 import DifferentialGeometry.Geometry.TensorField.Field
 import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
 
 noncomputable section
 
@@ -235,26 +236,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     chartPushedRawPartialCLM (I := I) (M := M) g α j hLip v =
       chartPushedRawPartialLp (I := I) (M := M) g α j hLip v := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_smoothToH1Compl_local
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (smoothToH1Compl (I := I) (M := M) g) := by
-  unfold smoothToH1Compl
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_smoothToH1Compl_local
-    (g : SmoothRiemannianMetric I M) :
-    IsUniformInducing (smoothToH1Compl (I := I) (M := M) g) := by
-  unfold smoothToH1Compl
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalar g)
-
 noncomputable def H1ComplRawPartialCLM
     (g : SmoothRiemannianMetric I M) (α : M) (j : Fin (Module.finrank ℝ E))
     (hLip : ChartPushedRawPartialLipschitz (I := I) (M := M) g α j) :
@@ -277,8 +258,8 @@ lemma H1ComplRawPartialCLM_smoothToH1Compl
   exact ContinuousLinearMap.extend_eq
     (chartPushedRawPartialCLM (I := I) (M := M) g α j hLip)
     (e := smoothToH1Compl (I := I) (M := M) g)
-    (denseRange_smoothToH1Compl_local (I := I) (M := M) g)
-    (isUniformInducing_smoothToH1Compl_local (I := I) (M := M) g) v
+    (Sobolev.H1.denseRange_smoothToH1Compl (I := I) (M := M) g)
+    (Sobolev.H1.isUniformInducing_smoothToH1Compl (I := I) (M := M) g) v
 
 noncomputable def chartPushedRawWeakPartialLp
     (g : SmoothRiemannianMetric I M) (α : M) (j : Fin (Module.finrank ℝ E))

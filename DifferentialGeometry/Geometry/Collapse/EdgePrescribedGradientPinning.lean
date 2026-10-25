@@ -187,8 +187,8 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     have hx200 : x ∈ ball p (200 * Δ) := _root_.Metric.ball_subset_ball (by linarith only [hΔpos]) hx15
     have hd := (abs_le.mp (hdist x hx200 p hp200)).2
     rw [hQp] at hd
-    have h1 := abs_fst_sub_le_dist (Q x) 0
-    have h2 := abs_snd_sub_le_dist (Q x) 0
+    have h1 := Metric.abs_fst_sub_le_dist (Q x) 0
+    have h2 := Metric.abs_snd_sub_le_dist (Q x) 0
     have h0f : (0 : WithLp 2 (ℝ × ℝ)).fst = 0 := rfl
     have h0s : (0 : WithLp 2 (ℝ × ℝ)).snd = 0 := rfl
     rw [h0f, sub_zero] at h1

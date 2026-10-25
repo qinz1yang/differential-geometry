@@ -285,49 +285,13 @@ open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem abs_metric_inner_le (g : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    |g.inner x u v| ≤ Real.sqrt (g.inner x u u) * Real.sqrt (g.inner x v v) := by
-  have h2 := metric_inner_cauchy_schwarz_sq (I := I) (M := M) g x u v
-  have habs : |g.inner x u v| = Real.sqrt ((g.inner x u v) ^ 2) :=
-    (Real.sqrt_sq_eq_abs _).symm
-  rw [habs]
-  refine le_trans (Real.sqrt_le_sqrt h2) ?_
-  rw [Real.sqrt_mul (metric_inner_self_nonneg (I := I) (M := M) g x u)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem sqrt_metric_inner_add_le (g : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    Real.sqrt (g.inner x (u + v) (u + v)) ≤
-      Real.sqrt (g.inner x u u) + Real.sqrt (g.inner x v v) := by
-  have huu := metric_inner_self_nonneg (I := I) (M := M) g x u
-  have hvv := metric_inner_self_nonneg (I := I) (M := M) g x v
-  have hexp : g.inner x (u + v) (u + v) =
-      g.inner x u u + g.inner x u v + (g.inner x v u + g.inner x v v) := by
-    simp only [map_add, add_apply]
-    ring
-  have hsymm : g.inner x v u = g.inner x u v := g.symm x v u
-  have hcs := abs_metric_inner_le (I := I) (M := M) g x u v
-  have hsq : g.inner x (u + v) (u + v) ≤
-      (Real.sqrt (g.inner x u u) + Real.sqrt (g.inner x v v)) ^ 2 := by
-    rw [hexp, hsymm]
-    have h1 := Real.sq_sqrt huu
-    have h2 := Real.sq_sqrt hvv
-    have h3 := abs_le.mp hcs
-    nlinarith [h3.2, Real.sqrt_nonneg (g.inner x u u), Real.sqrt_nonneg (g.inner x v v)]
-  refine le_trans (Real.sqrt_le_sqrt hsq) ?_
-  rw [Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem sqrt_metric_inner_sub_le (g : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) :
     Real.sqrt (g.inner x (u - v) (u - v)) ≤
       Real.sqrt (g.inner x u u) + Real.sqrt (g.inner x v v) := by
   have hneg : g.inner x (-v) (-v) = g.inner x v v := by
     simp only [map_neg, neg_apply, neg_neg]
-  have h := sqrt_metric_inner_add_le (I := I) (M := M) g x u (-v)
+  have h := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g x u (-v)
   rw [← sub_eq_add_neg] at h
   rw [hneg] at h
   exact h

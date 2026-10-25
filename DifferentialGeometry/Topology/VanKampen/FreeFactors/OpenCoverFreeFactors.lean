@@ -45,7 +45,7 @@ theorem isFreeFactor_separated_bridge {X : Type u} [TopologicalSpace X]
     rw [← hcover]; ext y; simp only [mem_union]; tauto
   let y : ↥(A ∪ V) := ⟨x.val, Or.inl x.property⟩
   have hf := isFreeFactor_connected_overlap (A ∪ V) (B ∪ V) (hA.union hV) (hB.union hV) hc y
-  obtain ⟨e⟩ := union_fundamentalGroup_equiv A V hA hV x y
+  obtain ⟨e⟩ := union_fundamentalGroup_equiv_aux A V hA hV x y
   exact hf.congr e (MulEquiv.refl _)
 
 end DifferentialGeometry.Topology

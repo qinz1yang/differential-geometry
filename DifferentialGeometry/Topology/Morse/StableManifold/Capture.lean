@@ -18,7 +18,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
   {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
-private theorem exists_shrinkAll_factor (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+theorem exists_shrinkAll_factor (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit) {ρ : ℝ} (hρ : 0 < ρ)
     (hle : ∀ p hp, ρ ≤ (D.chart p hp).r₀) :
     ∃ E : GradientLikeStrip I f a b crit,
@@ -144,7 +144,6 @@ private theorem exists_shrinkAll_factor (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       congr 1
       rw [map_smul, hEm, hDm]
       exact key
-
 
 theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {c : ℝ} (hcb : c < b) {x : M}
@@ -331,7 +330,6 @@ theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : 
       rw [D.flow_flow]; exact hbd _ (by linarith only [hu, ht0'])
     exact hPshift x t ht0'.le (key _ _ (lt_of_eq_of_lt heq hft) hbd' rfl)
 
-
 theorem exists_mem_unstable_cell_of_forall_flow_ge (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {c : ℝ} (hac : a < c) {x : M}
     (hx : f x ≤ b) (hbd : ∀ t, 0 ≤ t → c ≤ f (D.flow t x)) :
@@ -403,6 +401,5 @@ theorem exists_mem_unstable_cell_of_forall_flow_ge (hf : MorseStrip I f a b) (D 
       linarith
     · obtain ⟨T₀, hT₀⟩ := GradientLikeStrip.mem_captured_iff_eventually.1 hDcap
       exact ⟨max T₀ 0, le_max_right _ _, hT₀ _ (le_max_left _ _)⟩
-
 
 end DifferentialGeometry.Topology.Morse

@@ -372,21 +372,6 @@ private theorem norm_inverse_gauge_weak_residual_le
             (mul_le_mul hinv hval (norm_nonneg _) hL)) (norm_nonneg _))
     _ = _ := by ring
 
-private theorem continuousOn_inverse_apply_of_isUnit
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
-    {Ω : Set ℂ} {P : ℂ → V →L[ℂ] V} {ξ : ℂ → V}
-    (hP : ContinuousOn P Ω) (hξ : ContinuousOn ξ Ω)
-    (hunit : ∀ z ∈ Ω, IsUnit (P z)) :
-    ContinuousOn (fun z => Ring.inverse (P z) (ξ z)) Ω := by
-  have hi : ContinuousOn (fun z => Ring.inverse (P z)) Ω := by
-    intro z hz
-    obtain ⟨u, hu⟩ := hunit z hz
-    have hinv : ContinuousAt Ring.inverse (P z) := by
-      rw [← hu]
-      exact NormedRing.inverse_continuousAt u
-    exact hinv.comp_continuousWithinAt (hP z hz)
-  exact hi.clm_apply hξ
-
 private theorem contDiffOn_inverse_of_isUnit
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {Q : ℂ → V →L[ℂ] V}

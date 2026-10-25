@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.ApplicationJetWindow
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_nonneg)
@@ -494,7 +496,7 @@ theorem operatorFieldApplication_c1_h2_h1
   have hcross :
       ‖operatorFieldApply (I := I) (M := M) g r (c + 1)
           (covGrad (I := I) (M := M) g r c Φ) U‖ ≤ Cpt * B * N := by
-    have hc := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right
+    have hc := operatorFieldApplication_l2_right
       (I := I) (M := M) g r (c + 1)
       (covGrad (I := I) (M := M) g r c Φ) U
       (Cpt * N) (mul_nonneg hCpt hN) hUsup
@@ -847,10 +849,10 @@ theorem operatorFieldApplication_h3_h1
     interval_cases i
     · simpa [K] using (hΦ0 x).trans hB0sq
     · simpa [K, iteratedCovGrad_succ] using (hΦ1 x).trans hB1sq
-  have hsq0raw := operatorFieldApplication_jet_l2Sq_le (I := I) (M := M) g (s + 2) c 0
+  have hsq0raw := app_jet_sq_le (I := I) (M := M) g (s + 2) c 0
     Φ W K (fun i hi => hK i (by omega))
     (fun i hi => hΦK i (by omega))
-  have hsq1raw := operatorFieldApplication_jet_l2Sq_le (I := I) (M := M) g (s + 2) c 1
+  have hsq1raw := app_jet_sq_le (I := I) (M := M) g (s + 2) c 1
     Φ W K hK hΦK
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceAdd,
     Nat.add_zero, Nat.zero_add, Nat.reduceSub, iteratedCovGrad_zero,

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Analysis.Calculus.Descent
 
 set_option autoImplicit false
 noncomputable section
@@ -14,30 +15,6 @@ open scoped Manifold ContDiff NNReal ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-private theorem floor_div_lt_floor_div_of_two_mul_le {K R R' : Real}
-    (hR : 0 < R) (hRR : 2 * R ≤ R') (hRK : R' ≤ K) :
-    ⌊K / R'⌋₊ < ⌊K / R⌋₊ := by
-  have hR2 : (0 : Real) < 2 * R := by linarith
-  have hR' : (0 : Real) < R' := lt_of_lt_of_le hR2 hRR
-  have hK : (0 : Real) ≤ K := le_trans hR'.le hRK
-  have hKR : (2 : Real) ≤ K / R := by
-    rw [le_div_iff₀ hR]
-    linarith
-  have hstep : K / R' ≤ K / R / 2 := by
-    have h1 : K / R' ≤ K / (2 * R) := div_le_div_of_nonneg_left hK hR2 hRR
-    have h2 : K / R / 2 = K / (2 * R) := by
-      rw [div_div, mul_comm]
-    rw [h2]
-    exact h1
-  have hhalf : (0 : Real) ≤ K / R / 2 := by linarith
-  have hfloor1 : ⌊K / R'⌋₊ ≤ ⌊K / R / 2⌋₊ := Nat.floor_le_floor hstep
-  have hfloor2 : ⌊K / R / 2⌋₊ + 1 ≤ ⌊K / R⌋₊ := by
-    refine Nat.le_floor ?_
-    have hle : ((⌊K / R / 2⌋₊ : ℕ) : Real) ≤ K / R / 2 := Nat.floor_le hhalf
-    push_cast
-    linarith
-  omega
-
 def HasSpatialCanonicalTimeControl
     (H : ObservedHistory.{u}) (eps C1 C2 : ℝ) (Ctime : ℝ≥0)
     (v : Icc (0 : ℝ) H.horizon) (z : (H.stageAt v).Carrier) : Prop :=
@@ -47,87 +24,6 @@ def HasSpatialCanonicalTimeControl
     |derivWithin (fun t => metricScalarAt (H.stageMetric (H.activeStage v) t) z)
       (Iic (v : ℝ)) v| ≤
       Ctime * metricScalarAt (H.stageMetric (H.activeStage v) v) z ^ 2)
-
-private theorem select_localized_time_control
-    {S : Type*} [Preorder S] (time : S → ℝ) (P : S → Type*)
-    (aSeed T : S) (R : (s : S) → P s → ℝ)
-    (Good : (s : S) → P s → Prop)
-    (d : (s : S) → aSeed ≤ s → s ≤ T → P s → ℝ≥0∞)
-    (L K : ℝ) (hL : 0 < L)
-    (hceiling : ∀ (s : S), s ≤ T → ∀ (y : P s), ¬ Good s y → R s y ≤ K) :
-    ∀ n : ℕ,
-      ∀ (s : S) (has : aSeed ≤ s) (hsT : s ≤ T)
-      (y : P s),
-    ⌊K / R s y⌋₊ = n → ¬ Good s y → 0 < R s y →
-    ∃ (s' : S) (has' : aSeed ≤ s') (hs'T : s' ≤ T)
-      (y' : P s'),
-      (¬ Good s' y') ∧ 0 < R s' y' ∧ R s y ≤ R s' y' ∧ s' ≤ s ∧
-      time s - 2 * L ^ 2 / R s y ≤ time s' - 2 * L ^ 2 / R s' y' ∧
-      d s' has' hs'T y' + ENNReal.ofReal (2 * L / Real.sqrt (R s' y')) ≤
-        d s has hsT y + ENNReal.ofReal (2 * L / Real.sqrt (R s y)) ∧
-      ∀ (v : S) (hav : aSeed ≤ v) (hvs' : v ≤ s'),
-        time s' - L ^ 2 / R s' y' ≤ time v →
-      ∀ z : P v,
-        d v hav (hvs'.trans hs'T) z ≤
-          d s' has' hs'T y' + ENNReal.ofReal (L / Real.sqrt (R s' y')) →
-        4 * R s' y' ≤ R v z → Good v z := by
-  classical
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    intro s has hsT y hn hb hQ
-    by_cases hex : ∃ (v : S) (hav : aSeed ≤ v)
-        (hvs : v ≤ s) (z : P v),
-        time s - L ^ 2 / R s y ≤ time v ∧
-        d v hav (hvs.trans hsT) z ≤
-          d s has hsT y + ENNReal.ofReal (L / Real.sqrt (R s y)) ∧
-        4 * R s y ≤ R v z ∧ ¬ Good v z
-    · obtain ⟨v, hav, hvs, z, htimeStep, hdistStep, hfour, hbadStep⟩ := hex
-      have hQ' : 0 < R v z := by linarith only [hQ, hfour]
-      have htwo : 2 * R s y ≤ R v z := by linarith only [hQ, hfour]
-      have htimeHalf : 2 * L ^ 2 / R v z ≤ L ^ 2 / R s y := by
-        calc
-          2 * L ^ 2 / R v z ≤ 2 * L ^ 2 / (2 * R s y) :=
-            div_le_div_of_nonneg_left (by positivity) (by positivity) htwo
-          _ = L ^ 2 / R s y :=
-            mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)
-      have htimeDebt : time s - 2 * L ^ 2 / R s y ≤
-          time v - 2 * L ^ 2 / R v z := by
-        have hdouble : 2 * L ^ 2 / R s y = 2 * (L ^ 2 / R s y) := by ring
-        linarith only [htimeStep, htimeHalf, hdouble]
-      have hroot : 2 * Real.sqrt (R s y) ≤ Real.sqrt (R v z) := by
-        apply Real.le_sqrt_of_sq_le
-        nlinarith only [hfour, Real.sq_sqrt hQ.le]
-      have hspaceHalf : 2 * L / Real.sqrt (R v z) ≤ L / Real.sqrt (R s y) := by
-        calc
-          2 * L / Real.sqrt (R v z) ≤ 2 * L / (2 * Real.sqrt (R s y)) :=
-            div_le_div_of_nonneg_left (by positivity) (by positivity) hroot
-          _ = L / Real.sqrt (R s y) :=
-            mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)
-      have hdistDebt : d v hav (hvs.trans hsT) z +
-          ENNReal.ofReal (2 * L / Real.sqrt (R v z)) ≤
-          d s has hsT y + ENNReal.ofReal (2 * L / Real.sqrt (R s y)) := by
-        calc
-          _ ≤ (d s has hsT y + ENNReal.ofReal (L / Real.sqrt (R s y))) +
-              ENNReal.ofReal (L / Real.sqrt (R s y)) :=
-            add_le_add hdistStep (ENNReal.ofReal_le_ofReal hspaceHalf)
-          _ = _ := by
-            rw [add_assoc, ← ENNReal.ofReal_add (by positivity : 0 ≤ L / Real.sqrt (R s y))
-              (by positivity : 0 ≤ L / Real.sqrt (R s y)),
-              show L / Real.sqrt (R s y) + L / Real.sqrt (R s y) =
-                2 * L / Real.sqrt (R s y) by ring]
-      have hlt : ⌊K / R v z⌋₊ < ⌊K / R s y⌋₊ :=
-        floor_div_lt_floor_div_of_two_mul_le hQ htwo
-          (hceiling v (hvs.trans hsT) z hbadStep)
-      rw [hn] at hlt
-      obtain ⟨s', has', hs'T, y', hb', hQ'', hRle, hs'v, htime', hdist', hgood⟩ :=
-        ih _ hlt v hav (hvs.trans hsT) z rfl hbadStep hQ'
-      exact ⟨s', has', hs'T, y', hb', hQ'', by linarith only [hQ, hfour, hRle],
-        hs'v.trans hvs, htimeDebt.trans htime', hdist'.trans hdistDebt, hgood⟩
-    · refine ⟨s, has, hsT, y, hb, hQ, le_rfl, le_rfl, le_rfl, le_rfl, ?_⟩
-      intro v hav hvs htime' z hdist' hfour
-      by_contra hnot
-      exact hex ⟨v, hav, hvs, z, htime', hdist', hfour, hnot⟩
 
 theorem exists_localized_canonical_time_control_point_selection
     (H : ObservedHistory.{u}) (q : CutoffParameters)
@@ -212,7 +108,7 @@ theorem exists_localized_canonical_time_control_point_selection
     have hsq : q.neckRadius T ^ 2 ≤ q.neckRadius v ^ 2 := by
       nlinarith only [hrad, hrv, hrT]
     exact hlocal.trans ((inv_le_inv₀ (sq_pos_of_pos hrv) (sq_pos_of_pos hrT)).mpr hsq)
-  have hselect := select_localized_time_control
+  have hselect := Analysis.Calculus.exists_bad_descent
     (fun v : Icc (0 : ℝ) H.horizon => (v : ℝ))
     (fun v : Icc (0 : ℝ) H.horizon => (H.stageAt v).Carrier)
     aSeed T R Good d L K hL hceiling

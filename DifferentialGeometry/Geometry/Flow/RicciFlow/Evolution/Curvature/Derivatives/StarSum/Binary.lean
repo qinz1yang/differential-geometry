@@ -28,16 +28,6 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-omit [I.Boundaryless] [IsManifold I 2 M] in
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem stMetricCompat
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
-      (S.family.connection t) (S.family.metric t) := by
-  simpa [SolutionFamily.connection, SolutionOn.family_metric] using
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
-      (I := I) (S.base.metric t)
-
 def starProd (S : SolutionOn (I := I) (M := M) D) (t : Real) (a b : ℕ) :
     (r : ℕ) → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (((4 + a) + (4 + b)) + 2 * r)
@@ -297,7 +287,7 @@ theorem starProdNabla
   | succ r ih =>
       obtain ⟨e₁, e₂, hr⟩ := ih
       have h0 := zero_realizes_metric (I := I) (S.family.connection t)
-        (S.family.metric t) (stMetricCompat (I := I) S t)
+        (S.family.metric t) (isMetricCompatibleSolution (I := I) S t)
       have hp := nabla0S_product_realizes (I := I) (M := M) (S.family.connection t)
         (starProd (I := I) S t a b r)
         (metricTensorField (I := I) (S.family.metric t)) _ 0 hr h0
@@ -363,7 +353,7 @@ theorem stNabla_starBase
   obtain ⟨e₁, e₂, hP⟩ := starProdNabla (I := I) S t a b r
   have h2 := totalNabla0SRealizes_domDomCongr (I := I) (S.family.connection t) σ _ _ hP
   obtain ⟨ρ, h3⟩ := stNablaMtIter (I := I) (S.family.metric t) (S.family.connection t)
-    (stMetricCompat (I := I) S t) (s := 4 + k) (2 + r) _ _ h2
+    (isMetricCompatibleSolution (I := I) S t) (s := 4 + k) (2 + r) _ _ h2
   have heq := totalNabla0SRealizes_unique (I := I)
     (stNabla_realizes (I := I) S t (starBaseField (I := I) S t k a b r σ)) h3
   refine ⟨e₁.trans ((frontExtendEquiv σ).trans ρ),

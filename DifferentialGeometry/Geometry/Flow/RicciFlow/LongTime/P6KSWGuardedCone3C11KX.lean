@@ -18,37 +18,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem centered_ball_in_scaled_buffer_C11KX (g : SmoothRiemannianMetric I M)
-    {Q R r : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hr : 0 < r) {x z : M}
-    (hK : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)))
-    (hz : riemannianEDistOf (scaleMetric Q hQ g) x z < ENNReal.ofReal R) :
-    IsCompact (riemannianClosedBallOf g z (r / Real.sqrt Q)) ∧
-      riemannianBallOf g z (r / Real.sqrt Q) ⊆
-        interior (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)) := by
-  have h := isCompact_closedBall_of_mem_ball
-    (edist := fun y z => riemannianEDistOf (scaleMetric Q hQ g) z y)
-    (fun x y z =>
-      (riemannianEDistOf_triangle (scaleMetric Q hQ g) z y x).trans_eq (add_comm _ _))
-    (fun x r => isClosed_riemannianClosedBallOf (scaleMetric Q hQ g) x r)
-    (fun x r => isOpen_lt (Riemannian.continuous_riemannianEDist (scaleMetric Q hQ g) x)
-      continuous_const)
-    hR.le hr.le hK hz
-  have heq : riemannianClosedBallOf (scaleMetric Q hQ g) z r =
-      riemannianClosedBallOf g z (r / Real.sqrt Q) := by
-    conv_lhs => rw [show r = Real.sqrt Q * (r / Real.sqrt Q) by field_simp]
-    exact riemannianClosedBallOf_scaleMetric Q hQ g z _
-  have heqball : riemannianBallOf (scaleMetric Q hQ g) z r =
-      riemannianBallOf g z (r / Real.sqrt Q) := by
-    conv_lhs => rw [show r = Real.sqrt Q * (r / Real.sqrt Q) by field_simp]
-    exact riemannianBallOf_scaleMetric Q hQ g z _
-  have hcomp : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ g) z r) := h.2.1
-  rw [heq] at hcomp
-  refine ⟨hcomp, ?_⟩
-  have hball : riemannianBallOf (scaleMetric Q hQ g) z r ⊆
-      interior (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)) := h.2.2
-  rw [heqball] at hball
-  exact hball
-
 end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
@@ -240,7 +209,7 @@ theorem
     (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
     (x (phi i)) (R + r)
   have hKU : ∀ y ∈ K, y.val ∈ U (phi i) := fun y hy =>
-    hU (phi i) y (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr hrho hy)
+    hU (phi i) y (DifferentialGeometry.riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr hrho hy)
   let Fv : V → (G (phi i)).terminalRegularOpen := fun z => F.map i z.val
   have hFv : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Fv := by
     apply DifferentialGeometry.isLocalDiffeomorph_restrict_open V
@@ -271,7 +240,7 @@ theorem
     hmetric, hslabs, hlast, hterminal, ?_⟩
   intro m t ht z
   obtain ⟨hcompactZ, hballZ⟩ :=
-    Geometry.Metric.centered_ball_in_scaled_buffer_C11KX (L (phi i)).metric
+    Geometry.Metric.centered_ball_in_scaled_buffer (L (phi i)).metric
     (zero_lt_one.trans_le (hQ (phi i))) hR hr hK (hnear z)
   have hpoint : (H (phi i)).backwardSurvivorIncomingFootprintMap first (last (phi i)) hle
       (G (phi i)) K (Ψ z) = Fv z := congrFun hmap z
@@ -499,21 +468,6 @@ theorem
       exact ne_of_gt (zero_lt_one.trans_le (hQ (f n))))
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hbase, hM, hradial, hcompactP, hcapture, hbounds⟩
 
-private theorem localPullMetric_restrict_inner_C11KX {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
-    (g : SmoothRiemannianMetric ThreeModel N) (Φ : PartialDiffeomorph ThreeModel ThreeModel M N ∞)
-    (V : TopologicalSpace.Opens M)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : V => Φ z.val))
-    (z : V) (v w : TangentSpace ThreeModel z) :
-    (localPullMetric g (fun z : V => Φ z.val) hf).inner z v w =
-      g.inner (Φ z) (mfderiv ThreeModel ThreeModel Φ z v)
-        (mfderiv ThreeModel ThreeModel Φ z w) := by
-  rw [localPullMetric_inner]
-  have hd := DifferentialGeometry.mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel) Φ V z
-  rw [hd]
-  rfl
-
 open ObservedHistory in
 theorem guardedCone3Leaf : GuardedCone3Leaf.{u, v} := by
   intro H s A hinit Ctime q hq U c hderiv hfinal x Q hQ hqQ hQlim hQc hU Phi hPhi hpinch hpinchFinal
@@ -622,7 +576,7 @@ theorem guardedCone3Leaf : GuardedCone3Leaf.{u, v} := by
     intro j z v w
     refine (congrArg (fun g : SmoothRiemannianMetric ThreeModel V => g.inner z v w)
       (hzero j)).trans ?_
-    exact localPullMetric_restrict_inner_C11KX _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w
+    exact localPullMetric_restrict_inner _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w
   have hcurv' : ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∃ B' : ℝ, 0 ≤ B' ∧ ∀ᶠ j in atTop,
       ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
     fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩

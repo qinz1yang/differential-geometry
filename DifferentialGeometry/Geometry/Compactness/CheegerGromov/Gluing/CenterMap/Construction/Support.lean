@@ -585,10 +585,10 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
       choose radSeq hpos hactive hsmall hcap using hlocal
       refine ⟨radSeq, hcover, hhat, hweight, hpos, hactive, ?_, ?_⟩
       · intro epsilon hepsilon
-        exact @finite_cover_two_tail (LiveSlot Lphi inp.pack r) Y.M liveFinite sourcePatch
+        exact @exists_forall_two_tail_of_finite (LiveSlot Lphi inp.pack r) Y.M liveFinite sourcePatch
           (fun alpha a b x => radSeq alpha a b x < epsilon)
           (fun alpha => hsmall alpha epsilon hepsilon)
-      · exact @finite_cover_two_tail (LiveSlot Lphi inp.pack r) Y.M liveFinite sourcePatch _ hcap
+      · exact @exists_forall_two_tail_of_finite (LiveSlot Lphi inp.pack r) Y.M liveFinite sourcePatch _ hcap
 
 theorem MetricCompactBase.exists_support_diag_fin
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

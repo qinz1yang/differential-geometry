@@ -5,6 +5,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
 import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 import DifferentialGeometry.Topology.PlanarJordan.CutBoundaryExtension
 import DifferentialGeometry.Topology.PlanarJordan.PlanarTubeSmoothing
+import DifferentialGeometry.Analysis.Complex.PrimitiveCurveJordanPlane
 
 set_option autoImplicit false
 
@@ -476,38 +477,6 @@ private theorem inside_halfDiscCurve {R b : ℝ} (hR : 0 < R) (hb : b ^ 2 = 1) :
     (by rw [frontier_halfDisc hR hb]; exact isJordanCurve_halfDiscCurve hR hb)
     (interior_halfDisc_nonempty hR hb)
   rw [frontier_halfDisc hR hb, interior_halfDisc hR hb] at h
-  exact h.symm
-
-private theorem isJordanCurve_sphere' {R : ℝ} (hR : 0 < R) :
-    IsJordanCurve (sphere (0 : Plane) R) := by
-  have h : semicircle R 1 ∪ semicircle R (-1) = sphere (0 : Plane) R := by
-    ext x
-    simp only [semicircle, mem_union, mem_ofPred_eq, mem_sphere_zero_iff_norm, one_mul,
-      neg_one_mul, neg_nonneg]
-    constructor
-    · rintro (⟨h, -⟩ | ⟨h, -⟩) <;> exact h
-    · intro h
-      rcases le_total 0 (x 1) with h' | h'
-      · exact Or.inl ⟨h, h'⟩
-      · exact Or.inr ⟨h, h'⟩
-  rw [← h]
-  refine Schoenflies.isJordanCurve_union (isArcBetween_semicircle hR (by norm_num))
-    (isArcBetween_semicircle hR (by norm_num)) ?_
-  rintro z ⟨h1, h2⟩ ⟨-, h3⟩
-  have hz1 : z 1 = 0 := by linarith
-  exact semicircle_inter_axisSegment z ⟨h1, h2⟩
-    ⟨hz1, by
-      have hn := planeNormSq z
-      rw [h1, hz1] at hn
-      have : z 0 ^ 2 ≤ R ^ 2 := by linarith
-      exact (sq_le_sq₀ (abs_nonneg _) hR.le).mp (by rw [sq_abs]; exact this)⟩
-
-private theorem inside_sphere {R : ℝ} (hR : 0 < R) : inside (sphere (0 : Plane) R) = ball 0 R := by
-  have h := DifferentialGeometry.Topology.PlanarJordan.interior_eq_inside_frontier_of_isCompact
-    (isCompact_closedBall (0 : Plane) R)
-    (by rw [frontier_closedBall _ hR.ne']; exact isJordanCurve_sphere' hR)
-    (by rw [interior_closedBall _ hR.ne']; exact nonempty_ball.mpr hR)
-  rw [frontier_closedBall _ hR.ne', interior_closedBall _ hR.ne'] at h
   exact h.symm
 
 private theorem isCutPair_semicircles {R : ℝ} (hR : 0 < R) :
@@ -1194,10 +1163,10 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
   have hP₁arc : Schoenflies.IsArcBetween P₁ p q := by
     rw [← hΓp, ← hΓq]
     exact isArcBetween_image_Icc hΓ.continuous hinj hR0
-  have hC := isJordanCurve_sphere' hR0
+  have hC := RicciFlow.LongTime.isJordanCurve_sphere hR0
   have hcut := isCutPair_semicircles hR0
   have hP₁C : P₁ \ {p, q} ⊆ inside (sphere (0 : Plane) R) := by
-    rw [inside_sphere hR0]
+    rw [RicciFlow.LongTime.inside_sphere hR0]
     rintro _ ⟨⟨s, hs, rfl⟩, hne⟩
     have hs' : |s| < R := by
       rcases lt_or_eq_of_le (abs_le.mpr hs) with h | h
@@ -1212,7 +1181,7 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
     DifferentialGeometry.Topology.PlanarJordan.closed_crosscut_regions hC hP₁arc hcut hP₁C
   obtain ⟨-, -, hD₁trace₁, hD₁trace₂⟩ :=
     DifferentialGeometry.Topology.PlanarJordan.crosscut_regions hC hP₁arc hcut hP₁C
-  rw [inside_sphere hR0, sphere_union_ball] at hD₁cover
+  rw [RicciFlow.LongTime.inside_sphere hR0, sphere_union_ball] at hD₁cover
   set D₀₁ := halfDisc R 1 with hD₀₁def
   set D₀₂ := halfDisc R (-1) with hD₀₂def
   set J₁₁ := semicircle R 1 ∪ P₁ with hJ₁₁def
@@ -1594,7 +1563,7 @@ def sqCoord (X : ℝ) : ℝ := Real.tan (Real.pi * (X - 1 / 2))
 
 def sqCoordInv (y : ℝ) : ℝ := 1 / 2 + Real.arctan y / Real.pi
 
-private theorem sqCoordInv_mem (y : ℝ) : sqCoordInv y ∈ Ioo (0 : ℝ) 1 := by
+theorem sqCoordInv_mem (y : ℝ) : sqCoordInv y ∈ Ioo (0 : ℝ) 1 := by
   have h1 := Real.arctan_lt_pi_div_two y
   have h2 := Real.neg_pi_div_two_lt_arctan y
   have hpi := Real.pi_pos
@@ -1636,14 +1605,14 @@ private theorem hasDerivAt_sqCoord {X : ℝ} (hX : X ∈ Ioo (0 : ℝ) 1) :
     simpa using ((hasDerivAt_id X).sub_const (1 / 2 : ℝ)).const_mul Real.pi
   exact (Real.hasDerivAt_tan (cos_sqCoord_pos hX).ne').comp X h1
 
-private theorem contDiffOn_sqCoord : ContDiffOn ℝ ∞ sqCoord (Ioo 0 1) := by
+theorem contDiffOn_sqCoord : ContDiffOn ℝ ∞ sqCoord (Ioo 0 1) := by
   intro X hX
   apply ContDiffAt.contDiffWithinAt
   have h1 : ContDiff ℝ ∞ (fun X : ℝ => Real.pi * (X - 1 / 2)) :=
     contDiff_const.mul (contDiff_id.sub contDiff_const)
   exact (Real.contDiffAt_tan.mpr (cos_sqCoord_pos hX).ne').comp X h1.contDiffAt
 
-private theorem contDiff_sqCoordInv : ContDiff ℝ ∞ sqCoordInv :=
+theorem contDiff_sqCoordInv : ContDiff ℝ ∞ sqCoordInv :=
   contDiff_const.add (Real.contDiff_arctan.div_const _)
 
 private theorem hasDerivAt_sqCoordInv (y : ℝ) :
@@ -1651,7 +1620,7 @@ private theorem hasDerivAt_sqCoordInv (y : ℝ) :
   have := ((Real.hasDerivAt_arctan y).div_const Real.pi).const_add (1 / 2 : ℝ)
   exact this
 
-private theorem sqCoord_half : sqCoord (1 / 2) = 0 := by
+theorem sqCoord_half : sqCoord (1 / 2) = 0 := by
   simp [sqCoord]
 
 private theorem strictMono_sqCoordInv : StrictMono sqCoordInv := by

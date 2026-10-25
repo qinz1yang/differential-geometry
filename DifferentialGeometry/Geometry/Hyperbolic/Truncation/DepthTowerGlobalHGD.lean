@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTowerHGD
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Orientation
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLattice
+import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterBasicHGA
 
 set_option autoImplicit false
 
@@ -68,15 +69,6 @@ theorem exists_depth_tower_of_hypotheses (H : FiniteVolumeHyperbolicModel.{u})
     hper ξ.val (CuspCorrespondence.isCuspCenter_of_thinRegion (Nat.le_add_left 1 2)
       (by norm_num) Γ hΓ hcov hr hrε (hgeom Γ hΓ) (D.region_nonempty ξ))
 
-private theorem curvature_identity_HGD (H : FiniteVolumeHyperbolicModel.{u})
-    (x : H.Carrier) (v w : TangentSpace (𝓡 3) x) :
-    Curvature.metricRm04StandardAt H.metric x v w w v =
-      (-1 / 4 : ℝ) * (H.metric.inner x v v * H.metric.inner x w w -
-        H.metric.inner x v w * H.metric.inner x v w) := by
-  simpa only [neg_div] using
-    Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
-      H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_depth_tower_of_peripheral (H : FiniteVolumeHyperbolicModel.{u})
@@ -133,7 +125,7 @@ theorem exists_depth_tower_of_peripheral (H : FiniteVolumeHyperbolicModel.{u})
         (TangentSpace (𝓡 3) (UniversalCover.basePoint (X := M))) = 3 from
           finrank_euclideanSpace_fin))
   let i := b.repr.symm
-  have hsec := curvature_identity_HGD H
+  have hsec := curvature_identity H
   let ρ := normalizedUniversalCoverDeckRepresentation g H.complete (-1 / 4) hκ o hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
     (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ

@@ -35,18 +35,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem initialMinAngle_pos (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
-    (lambda a : ℝ) (hcont : Continuous fun x : ℝ => c.angle g lambda x a)
-    (hramp : c.IsRampOn g lambda {a}) :
-    0 < c.initialMinAngle g lambda a := by
-  obtain ⟨x₀, hx₀, hmin⟩ := isCompact_Icc.exists_isMinOn
-    (⟨(0 : ℝ), by norm_num⟩ : (Icc (0 : ℝ) 1).Nonempty) hcont.continuousOn
-  have hle : c.angle g lambda x₀ a ≤
-      sInf ((fun x => c.angle g lambda x a) '' Icc (0 : ℝ) 1) :=
-    le_csInf ⟨_, x₀, hx₀, rfl⟩ (by rintro y ⟨x, hx, rfl⟩; exact hmin hx)
-  exact lt_of_lt_of_le (hramp.2 x₀ a (mem_singleton a)) hle
-
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
@@ -202,7 +190,7 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
   have hle_t : a ≤ t := le_of_mem_Ico_or_Icc hJ ht
   have hsub : Icc a t ⊆ J := Icc_subset_of_mem_Ico_or_Icc hJ ht
   have hu₀pos : 0 < c.initialMinAngle B.family.metric lambda a :=
-    initialMinAngle_pos c B.family.metric lambda a (E.continuous_angle_at_start c hc hramp) hramp
+    ramp_initialMinAngle_pos c B.family.metric lambda a (E.continuous_angle_at_start c hc hramp) hramp
   have hk₀ : ∀ y, c.curvature B.family.metric lambda y a ≤
       c.initialMaxCurvature B.family.metric lambda a := fun y =>
     le_csSup_Icc_of_periodic (F := fun y => c.curvature B.family.metric lambda y a)

@@ -71,14 +71,14 @@ private theorem exists_first_order_distance_upper_support
     rw [htime, hsigma0]
   have hWnorm : g.inner (sigma a) W W = a ^ 2 := by
     dsimp only [W]
-    rw [gInner_smul_self (I := I) g (sigma a), hspeed, mul_one, neg_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (sigma a), hspeed, mul_one, neg_sq]
   have hWpos : 0 < g.inner (sigma a) W W := hWnorm.symm ▸ sq_pos_of_pos ha
   have hrevMin : Real.sqrt (g.inner (sigma a) W W) =
       (riemannianEDist I (sigma a) (rev 1)).toReal := by
     rw [hWnorm, Real.sqrt_sq_eq_abs, abs_of_pos ha, hrev1, riemannianEDist_comm]
     exact hmin.symm
   have hrevVel : (curveVelocity (I := I) rev 1 : E) = (-a) • (u : E) := by
-    have h := curveVelocity_affine (I := I) sigma (-a) a 1
+    have h := curveVelocity_comp_affine (I := I) sigma (-a) a 1
       (hsigma.contMDiffAt.mdifferentiableAt (by simp))
     rw [htime] at h
     change (curveVelocity (I := I) (fun t => sigma ((-a) * t + a)) 1 : E) =

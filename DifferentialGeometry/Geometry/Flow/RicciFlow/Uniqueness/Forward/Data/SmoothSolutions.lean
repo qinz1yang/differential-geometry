@@ -289,7 +289,7 @@ theorem forwardUniquenessSpeed_low (g : Real → SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [CompactSpace M] in
-private theorem forwardUniquenessB_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
+theorem forwardUniquenessB_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (t : Real) (x : M) :
     lowOfComp (I := I) (g₁ t) (coordBasisAt (I := I) x)
         (fun i j k l =>
@@ -313,7 +313,7 @@ private theorem forwardUniquenessB_diff_low (g₁ g₂ : Real → SmoothRiemanni
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem forwardUniquenessDrift_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
+theorem forwardUniquenessDrift_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (t : Real) (x : M) :
     lowOfComp (I := I) (g₁ t) (coordBasisAt (I := I) x)
         (fun i j k l =>
@@ -336,7 +336,7 @@ private theorem forwardUniquenessDrift_diff_low (g₁ g₂ : Real → SmoothRiem
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
-private theorem lowerRm_cross
+theorem lowerRm_cross
     (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     lowerTri (I := I) (metricTensorField (I := I) g₁ x)
         (riemannOp (metricCov (I := I) g₂) x) =
@@ -395,18 +395,6 @@ theorem forwardUniquenessEvolutionTail (g : Real → SmoothRiemannianMetric I M)
     ← forwardUniquenessBRm_eq (I := I) (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ b hb) g,
     ← forwardUniquenessRicUp_eq (I := I) (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ b hb) g]
   exact rm04EvolutionFamTail (I := I) hS ha rfl
-
-private theorem cwaSum {ι : Type*} {N : Type*} [AddCommMonoid N] [TopologicalSpace N]
-    [ContinuousAdd N] {f : ι → Real → N} (s : Finset ι) {u : Set Real} {t : Real}
-    (h : ∀ i ∈ s, ContinuousWithinAt (f i) u t) :
-    ContinuousWithinAt (fun r : Real => ∑ i ∈ s, f i r) u t := by
-  classical
-  induction s using Finset.induction with
-  | empty => simpa using continuousWithinAt_const
-  | insert i s hi ih =>
-      simp only [Finset.sum_insert hi]
-      exact (h i (Finset.mem_insert_self i s)).add
-        (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
@@ -497,8 +485,8 @@ theorem forwardUniquenessRmContAt (g : Real → SmoothRiemannianMetric I M) {a b
     rw [hlow] at hraise
     rw [← hraise, raiseAt_eq]
   rw [funext hV]
-  exact cwaSum _ fun p _ =>
-    (cwaSum _ fun l _ => (hBcont p l).mul (hc l)).smul continuousWithinAt_const
+  exact MovingPushforwardContinuity.cwa_finset_sum _ fun p _ =>
+    (MovingPushforwardContinuity.cwa_finset_sum _ fun l _ => (hBcont p l).mul (hc l)).smul continuousWithinAt_const
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem forwardUniquenessGamma (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
@@ -1273,7 +1261,7 @@ private lemma sq_le_sq_of_nonneg {x y : Real} (hx : 0 ≤ x) (hxy : x ≤ y) :
     x ^ 2 ≤ y ^ 2 :=
   pow_le_pow_left₀ hx hxy 2
 
-private lemma forwardUniqueness_rem_kq_factor
+lemma forwardUniqueness_rem_kq_factor
     (n BP BR1 BR2 Λ BH d : Real) :
     16 * (4 * n ^ 14 * ((2 + 2 * n ^ 6 * BP) * d) * (BR1 + BR2) +
         2 * (6 * n ^ 18 * Λ ^ 2 + 4 * n ^ 22 * Λ ^ 4 * BH) *
@@ -1283,38 +1271,38 @@ private lemma forwardUniqueness_rem_kq_factor
           BR2 ^ 2)) * d := by
   ring
 
-private lemma forwardUniqueness_rem_kd_factor (n BR1 BRic d : Real) :
+lemma forwardUniqueness_rem_kd_factor (n BR1 BRic d : Real) :
     32 * n ^ 6 * ((n ^ 4 * d) * BR1 + BRic * d) =
       (32 * n ^ 6 * (n ^ 4 * BR1 + BRic)) * d := by
   ring
 
-private lemma forwardUniqueness_rem_kr0_factor (n B5 Λ B6 KQ KD d : Real) :
+lemma forwardUniqueness_rem_kr0_factor (n B5 Λ B6 KQ KD d : Real) :
     4 * (50 * n ^ 12 * d * B5 + 2 * n ^ 10 * Λ ^ 2 * d * B6) +
         16 * (KQ * d) + 2 * (KD * d) =
       (200 * n ^ 12 * B5 + 8 * n ^ 10 * Λ ^ 2 * B6 +
         16 * KQ + 2 * KD) * d := by
   ring
 
-private lemma forwardUniqueness_rem_rg_factor (n BP d : Real) :
+lemma forwardUniqueness_rem_rg_factor (n BP d : Real) :
     n ^ 6 * ((n ^ 4 * d) * BP) = n ^ 10 * BP * d := by
   ring
 
-private lemma forwardUniqueness_rem_kg_factor (n BP Ce BSpeed d : Real) :
+lemma forwardUniqueness_rem_kg_factor (n BP Ce BSpeed d : Real) :
     2 * (4 * (n ^ 10 * BP * d)) +
         2 * (Ce ^ 6 * n ^ 6 * BSpeed * d) =
       (8 * n ^ 10 * BP + 2 * Ce ^ 6 * n ^ 6 * BSpeed) * d := by
   ring
 
-private lemma forwardUniqueness_rem_kl_factor (n BP d : Real) :
+lemma forwardUniqueness_rem_kl_factor (n BP d : Real) :
     n ^ 6 * ((n ^ 6 * BP) * d) = n ^ 12 * BP * d := by
   ring
 
-private lemma forwardUniqueness_rem_pair_factor (n BP Background d : Real) :
+lemma forwardUniqueness_rem_pair_factor (n BP Background d : Real) :
     n ^ 8 * (BP * (4 * n ^ 3 * Background * d)) =
       4 * n ^ 11 * BP * Background * d := by
   ring
 
-private lemma forwardUniqueness_rem_trace_factor (n BP Background d : Real) :
+lemma forwardUniqueness_rem_trace_factor (n BP Background d : Real) :
     n ^ 6 * (4 * n ^ 11 * BP * Background * d) =
       4 * n ^ 17 * BP * Background * d := by
   ring

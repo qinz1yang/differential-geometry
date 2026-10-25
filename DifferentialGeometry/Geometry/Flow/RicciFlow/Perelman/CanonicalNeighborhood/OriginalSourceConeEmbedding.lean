@@ -122,12 +122,12 @@ theorem RealizedFiniteHorn.exists_original_source_forward_inverse_capture
     have hzbig := hsmallsub hz
     have hcmp := (cmp.equivalence 0 (by simp) z hzbig v).1
     rw [cmp.pullback_eq 0 z hzbig (fun _ => v)] at hcmp
-    have hv := inner_self_nonneg hornMetric z v
-    have htarget := inner_self_nonneg (target k) (Hmap z) (mfderiv I3 I3 Hmap z v)
+    have hv := HasCurvDerivBound.inner_self_nonneg hornMetric z v
+    have htarget := HasCurvDerivBound.inner_self_nonneg (target k) (Hmap z) (mfderiv I3 I3 Hmap z v)
     change (1 - 1 / ((psi (nseq k) : ℝ) + 2)) * hornMetric.inner z v v ≤
       (target k).inner (Hmap z) (mfderiv I3 I3 Hmap z v) (mfderiv I3 I3 Hmap z v) at hcmp
     nlinarith
-  have hcapture := closedBall_subset_image_of_metric_lower_crossModel hornMetric (target k)
+  have hcapture := PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower hornMetric (target k)
     Hmap center (R := R / 32) (L := 2) (r := R / 128) (by positivity) (by norm_num)
       (by linarith) hcpt hHsource' hlower
   have hsourceDist' : f k p ∈ riemannianClosedBallOf (target k) (Hmap center) (R / 128) := by

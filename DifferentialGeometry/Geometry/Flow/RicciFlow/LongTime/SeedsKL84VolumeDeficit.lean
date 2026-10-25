@@ -23,16 +23,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem cylinder_metric_zero_eq_round_O10 (C : CylinderReference) :
-    C.metric 0 = Geometry.Metric.roundCylinderMetric := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  have hC := C.inner_eq 0 le_rfl z v w
-  apply hC.trans
-  rw [Geometry.Metric.roundCylinderMetric_inner]
-  simp only [sub_zero, mul_one]
-  rfl
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
 
@@ -70,7 +60,7 @@ theorem spatialNeck_ball_volume_lt {g : SmoothRiemannianMetric I3 M} {eps : ℝ}
   rw [hdim] at hle
   have hcyl : riemannianVolumeMeasure IC Cylinder (nk.cylinder.metric 0) K =
       ENNReal.ofReal (8 * Real.pi) * ENNReal.ofReal (60 - (-60)) := by
-    rw [cylinder_metric_zero_eq_round_O10 nk.cylinder]
+    rw [cylinder_metric_zero_eq_round nk.cylinder]
     exact Geometry.Measure.riemannianVolumeMeasure_roundCylinder_interval (-60) 60
   rw [hcyl] at hle
   have hfac : Real.sqrt ((1 + eps) ^ 3) ≤ 2 := by

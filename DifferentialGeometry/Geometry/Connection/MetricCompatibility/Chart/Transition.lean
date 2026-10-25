@@ -4,6 +4,7 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionJacobian
 import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import DifferentialGeometry.Analysis.Matrix.InverseCongruence
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
 noncomputable section
 
@@ -1187,39 +1188,6 @@ theorem chartChristoffel_transform [I.Boundaryless]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl ?_; intro c _; ring]
 
-lemma chartCoord_chartChristoffelContraction
-    (g : SmoothRiemannianMetric I M) (α : M) (v w y : E)
-    (l : Fin (Module.finrank ℝ E)) :
-    chartCoord (E := E) l
-        (chartChristoffelContraction (I := I) g α v w y) =
-      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j l y *
-          chartCoord (E := E) i v * chartCoord (E := E) j w := by
-  classical
-  rw [chartChristoffelContraction_def, chartCoord, map_sum, Finsupp.finsetSum_apply]
-  have hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) l = if k = l then 1 else 0 :=
-    fun k => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr_self_apply k l
-  calc
-    ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          ((∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) l
-      = ∑ k : Fin (Module.finrank ℝ E),
-          (∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w) *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) l) := by
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
-    _ = ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j l y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w := by
-        rw [Finset.sum_eq_single l]
-        · rw [hbasis l]; simp
-        · intro k _ hkl; rw [hbasis k, ite_eq_right hkl]; ring
-        · intro hl; exact absurd (Finset.mem_univ l) hl
-
 private lemma sum5_reorder {n : ℕ}
     (F : Fin n → Fin n → Fin n → Fin n → Fin n → ℝ) :
     (∑ c, ∑ a, ∑ b, ∑ i, ∑ j, F c a b i j) =
@@ -1355,7 +1323,7 @@ theorem chartChristoffelContraction_transform [I.Boundaryless]
       (chartTransitionAt (I := I) β α Tx
           (chartChristoffelContraction (I := I) g β Jv Jw Tx)
         + chartTransitionSecondDerivCorrection (I := I) α β v w x)
-  rw [chartCoord_chartChristoffelContraction (I := I) g α v w x l]
+  rw [AlongCurve.chartCoord_chartChristoffelContraction (I := I) g α v w x l]
   have hcoord_add : ∀ a b : E,
       chartCoord (E := E) l (a + b) =
         chartCoord (E := E) l a + chartCoord (E := E) l b := by
@@ -1391,7 +1359,7 @@ theorem chartChristoffelContraction_transform [I.Boundaryless]
             (∑ j, chartTransitionJacobianEntry (I := I) α β x b j *
               chartCoord (E := E) j w) := by
     intro c
-    rw [chartCoord_chartChristoffelContraction (I := I) g β Jv Jw Tx c]
+    rw [AlongCurve.chartCoord_chartChristoffelContraction (I := I) g β Jv Jw Tx c]
     refine Finset.sum_congr rfl (fun a _ => ?_)
     refine Finset.sum_congr rfl (fun b _ => ?_)
     rw [hJv, hJw,

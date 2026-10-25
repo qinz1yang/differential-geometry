@@ -84,10 +84,6 @@ private theorem tendsto_natCast_add_one_atTop :
   have hNn : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
   linarith
 
-private theorem tendsto_inv_natCast_add_one_atTop_nhds_zero :
-    Filter.Tendsto (fun i : ℕ => (1 : ℝ) / ((i : ℝ) + 1)) Filter.atTop (nhds 0) :=
-  tendsto_one_div_add_atTop_nhds_zero_nat
-
 theorem exists_scaleSequence_mem_Ioc_tendsto_zero (L : ℝ) (hL : 0 < L) :
     ∃ d : ℕ → ℝ,
       (∀ i, d i ∈ Set.Ioc 0 L) ∧ Filter.Tendsto d Filter.atTop (nhds 0) := by
@@ -97,7 +93,7 @@ theorem exists_scaleSequence_mem_Ioc_tendsto_zero (L : ℝ) (hL : 0 < L) :
     rw [div_le_iff₀ (by positivity : (0 : ℝ) < (i : ℝ) + 1)]
     nlinarith [hL, (show (0 : ℝ) ≤ (i : ℝ) from Nat.cast_nonneg i),
       (show (0 : ℝ) ≤ 1 from by norm_num)]
-  · have h := tendsto_inv_natCast_add_one_atTop_nhds_zero.const_mul L
+  · have h := Analysis.Sobolev.Chart.tendsto_one_div_natCast_add_one.const_mul L
     simpa [div_eq_mul_inv, mul_comm, mul_left_comm] using h
 
 theorem exists_scaleSequence_scalar_mul_sq_tendsto_atTop (L : ℝ) (hL : 0 < L) :
@@ -110,7 +106,7 @@ theorem exists_scaleSequence_scalar_mul_sq_tendsto_atTop (L : ℝ) (hL : 0 < L) 
     rw [div_le_iff₀ (by positivity : (0 : ℝ) < (i : ℝ) + 1)]
     nlinarith [hL, (show (0 : ℝ) ≤ (i : ℝ) from Nat.cast_nonneg i),
       (show (0 : ℝ) ≤ 1 from by norm_num)]
-  · have h := tendsto_inv_natCast_add_one_atTop_nhds_zero.const_mul L
+  · have h := Analysis.Sobolev.Chart.tendsto_one_div_natCast_add_one.const_mul L
     simpa [div_eq_mul_inv, mul_comm, mul_left_comm] using h
   · have hfun : (fun i : ℕ => (((i : ℝ) + 1) ^ 3 / L ^ 2) * (L / ((i : ℝ) + 1)) ^ 2)
         = fun i : ℕ => (i : ℝ) + 1 := by
@@ -130,11 +126,11 @@ theorem exists_scaleSequence_not_scalar_mul_sq_tendsto_atTop (L : ℝ) (hL : 0 <
     rw [div_le_iff₀ (by positivity : (0 : ℝ) < (i : ℝ) + 1)]
     nlinarith [hL, (show (0 : ℝ) ≤ (i : ℝ) from Nat.cast_nonneg i),
       (show (0 : ℝ) ≤ 1 from by norm_num)]
-  · have h := tendsto_inv_natCast_add_one_atTop_nhds_zero.const_mul L
+  · have h := Analysis.Sobolev.Chart.tendsto_one_div_natCast_add_one.const_mul L
     simpa [div_eq_mul_inv, mul_comm, mul_left_comm] using h
   · intro hcontra
     have hzero : Filter.Tendsto (fun i : ℕ => L / ((i : ℝ) + 1)) Filter.atTop (nhds 0) := by
-      have h := tendsto_inv_natCast_add_one_atTop_nhds_zero.const_mul L
+      have h := Analysis.Sobolev.Chart.tendsto_one_div_natCast_add_one.const_mul L
       simpa [div_eq_mul_inv, mul_comm, mul_left_comm] using h
     have hsquare : Filter.Tendsto
         (fun i : ℕ => (L / ((i : ℝ) + 1)) ^ 2) Filter.atTop (nhds 0) := by

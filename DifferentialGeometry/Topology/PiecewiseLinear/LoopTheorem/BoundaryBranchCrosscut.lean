@@ -12,7 +12,7 @@ open Set Topology
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Classical in
-private theorem boundaryComplex_space_eq_pair_of_space_eq_Icc
+theorem boundaryComplex_space_eq_pair_of_space_eq_Icc
     (R : Geometry.SimplicialComplex ℝ ℝ) [Finite R.faces]
     (hRspace : R.space = Icc 0 1) (hRball : IsPLBall 1 R.space) :
     (@boundaryComplex _ _ _ (Classical.decEq _) 1 R).space = {(0 : ℝ), 1} := by

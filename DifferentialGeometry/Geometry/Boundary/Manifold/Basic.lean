@@ -4,6 +4,7 @@ import Mathlib.Geometry.Manifold.ChartedSpace
 import Mathlib.Topology.Compactness.SigmaCompact
 import Mathlib.Topology.Algebra.Support
 import DifferentialGeometry.Geometry.Boundary.Model.Basic
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 noncomputable section
 
@@ -19,11 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-private lemma infty_ne_zero_withTopENat : (∞ : WithTop ℕ∞) ≠ 0 := by
-  intro h
-  have h' : ((⊤ : ℕ∞) : WithTop ℕ∞) = ((0 : ℕ∞) : WithTop ℕ∞) := h
-  exact ENat.top_ne_zero (WithTop.coe_eq_coe.mp h')
 
 variable (I) (M) in
 def BoundaryManifold : Type _ := {x : M // x ∈ I.boundary M}
@@ -111,7 +107,7 @@ theorem extChart_mem_frontier_of_mem_source
     (hy : (y : M) ∈ (chartAt H (x : M)).source) :
     I (chartAt H (x : M) (y : M)) ∈ frontier (Set.range I) := by
   have hyx : I.IsBoundaryPoint (y : M) := y.2
-  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := infty_ne_zero_withTopENat
+  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := Analysis.inftyW_ne_zero
   have hAtlas : chartAt H (x : M) ∈ atlas H M := chart_mem_atlas H _
   have h_iff := ModelWithCorners.isBoundaryPoint_iff_of_mem_atlas
     (I := I) (n := ∞) hOne hAtlas hy
@@ -167,7 +163,7 @@ theorem boundaryChartInvFun_val_of_mem_target
         frontier (Set.range I) := by
     rw [h_chart_eq]
     exact (HasSmoothBoundary.mem_range_inclH_iff (I := I) _).mp ⟨z, rfl⟩
-  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := infty_ne_zero_withTopENat
+  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := Analysis.inftyW_ne_zero
   have hAtlas : chartAt H (x : M) ∈ atlas H M := chart_mem_atlas H _
   have h_iff := ModelWithCorners.isBoundaryPoint_iff_of_mem_atlas
     (I := I) (n := ∞) hOne hAtlas h_pre_in_source
@@ -417,7 +413,7 @@ theorem range_coe_eq_boundary :
 
 instance instSigmaCompactSpace [SigmaCompactSpace M] :
     SigmaCompactSpace (BoundaryManifold I M) := by
-  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := infty_ne_zero_withTopENat
+  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := Analysis.inftyW_ne_zero
   have h_closed : IsClosed (I.boundary M) :=
     ModelWithCorners.isClosed_boundary (I := I) (n := ∞) hOne
   exact h_closed.sigmaCompactSpace

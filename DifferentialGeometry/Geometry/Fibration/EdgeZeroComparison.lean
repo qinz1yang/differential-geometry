@@ -76,7 +76,7 @@ theorem EdgeFamily.test_phys (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s
   have hct : ρ j / d * r = 1 := by rw [hrdef]; field_simp
   have hcr : ρ j / d = r⁻¹ := by rw [hrdef]; field_simp
   have hw1 : (ρ j)⁻¹ ^ 2 * g.inner x ((ρ j / d) • v) ((ρ j / d) • v) = 1 := by
-    rw [gInner_smul_self, hvv]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]
     field_simp
   have hsm : mvfderiv 𝓘(ℝ, E3) (F.coord j) x ((ρ j / d) • v) =
       r⁻¹ * mvfderiv 𝓘(ℝ, E3) (F.coord j) x v := by
@@ -260,7 +260,7 @@ theorem zero_saturation
   have hli := lower_i ha₀ hD hD1 hD2 hE0 Ti hV
   have hd0 : 0 < d := by linarith only [hd399, hΔρi]
   refine ⟨hb0, hE0, hσc0, (ρ i / d) • v, ?_, ?_, ?_⟩
-  · rw [gInner_smul_self, hvv, ← hd]
+  · rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, ← hd]
     field_simp [hri.ne', hd0.ne']
   · rw [map_smul (mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x) (ρ i / d) v,
       smul_eq_mul]

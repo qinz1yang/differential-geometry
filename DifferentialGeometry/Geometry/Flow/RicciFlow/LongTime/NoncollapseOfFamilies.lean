@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseProfile
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularObservationNoncollapse
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.RegularObservationNoncollapse
 
 set_option autoImplicit false
 
@@ -25,7 +26,7 @@ theorem exists_level_noncollapse_of_families (P : OrientedThreeStage.{u}) (g : P
           δb ≤ δmax n ∧ ρb ≤ ρmax n ∧ p₀.recenterConstant ≤ Λ ∧
           (F.tower.history n).IsCanonicalCutoffRecordFamily p₀ δb ρb records) →
         ∀ n : ℕ, (F.tower.history n).NoncollapsedBefore (κ n) ε n := by
-  obtain ⟨εbar, hεbar, hreg⟩ := DifferentialGeometry.RicciFlow.Surgery.exists_regular_observation_noncollapsed_C11RO P g
+  obtain ⟨εbar, hεbar, hreg⟩ := DifferentialGeometry.RicciFlow.Surgery.exists_regular_observation_noncollapsed P g
   refine ⟨εbar, hεbar, fun ε Λ hε hε' hεb hΛ => ?_⟩
   have hlev := fun n : ℕ =>
     hreg ((n : ℝ) + 1) ε Λ (by positivity) hε hε' hεb hΛ

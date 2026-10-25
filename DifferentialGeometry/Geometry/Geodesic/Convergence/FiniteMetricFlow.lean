@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
 import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
 import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 
 set_option autoImplicit false
 
@@ -56,7 +57,7 @@ theorem tendstoUniformlyOn_metricSpray_of_mapCPConvergenceOn
   let Psi : (E →L[ℝ] E →L[ℝ] E) × E → E × E := fun y => (y.2, -(y.1 y.2 y.2))
   have hPsi : Continuous Psi :=
     continuous_snd.prodMk ((continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd).neg
-  exact (tendstoUniformlyOn_prodMk hGammaC hsnd).comp_continuousAt_of_isCompact hK
+  exact (Analysis.ODE.tendstoUniformlyOn_prodMk_aux hGammaC hsnd).comp_continuousAt_of_isCompact hK
     (fun y hy => ⟨mem_image_of_mem (Gamma bInf) (mem_image_of_mem Prod.fst hy),
       mem_image_of_mem Prod.snd hy⟩) (fun y _ => hPsi.continuousAt)
 
@@ -70,12 +71,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance finiteFlowDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
-
-omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem two_le_succ {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
-  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast hr
-  calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
-    _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
 
 theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
     (h : ℕ → ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -92,7 +87,7 @@ theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
       ((h i).geodesicFlow (p i) t).proj ∈ (chartAt H q.proj).source) ∧
     TendstoUniformlyOn (fun i t => extChartAt I.tangent q ((h i).geodesicFlow (p i) t))
       (fun t => extChartAt I.tangent q (g.geodesicFlow pInf t)) atTop (Icc a b) := by
-  have hn := two_le_succ hr
+  have hn := FiniteSoul.two_le_coe_add_one hr
   let U := (extChartAt I q.proj).target
   have hU : IsOpen U := isOpen_extChartAt_target q.proj
   let e :=
@@ -101,7 +96,7 @@ theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
       ContDiffOn ℝ 2 (chartCoeff G q.proj) U :=
     contDiffOn_chartCoeff G hn q.proj
   have hco : ∀ x ∈ U, IsCoercive (chartCoeff g q.proj x) := fun x hx =>
-    DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun _ hv =>
+    ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
       chartCoeff_pos g q.proj hx hv
   have heTarget : e.target ⊆ U ×ˢ univ := by
     change (extChartAt I.tangent q).target ⊆ U ×ˢ univ

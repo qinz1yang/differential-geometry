@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesPatch
+import DifferentialGeometry.Topology.Connected.ComponentIn
 
 set_option autoImplicit false
 noncomputable section
@@ -22,18 +24,6 @@ theorem exists_neg_bound_of_isCompact {X : Type*} [TopologicalSpace X] {f : X �
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem isClosed_connectedComponentIn {F : Set X} (hF : IsClosed F) (x₀ : X) :
-    IsClosed (connectedComponentIn F x₀) := by
-  by_cases hx : x₀ ∈ F
-  · refine closure_subset_iff_isClosed.mp ?_
-    have hpre : IsPreconnected (closure (connectedComponentIn F x₀)) :=
-      (isPreconnected_connectedComponentIn (x := x₀) (F := F)).closure
-    have hsub : closure (connectedComponentIn F x₀) ⊆ F :=
-      closure_minimal (connectedComponentIn_subset F x₀) hF
-    exact hpre.subset_connectedComponentIn (subset_closure (mem_connectedComponentIn hx)) hsub
-  · rw [connectedComponentIn_eq_empty hx]
-    exact isClosed_empty
-
 theorem inter_subset_interior_connectedComponentIn [LocallyConnectedSpace X] {F W : Set X}
     (hW : IsOpen W) (hWF : W ⊆ F) (x₀ : X) :
     connectedComponentIn F x₀ ∩ W ⊆ interior (connectedComponentIn F x₀) := by
@@ -43,23 +33,6 @@ theorem inter_subset_interior_connectedComponentIn [LocallyConnectedSpace X] {F 
     rw [connectedComponentIn_eq hyD]
     exact connectedComponentIn_mono y hWF
   exact interior_maximal hsub hopen (mem_connectedComponentIn hyW)
-
-theorem surjective_iff_ne_zero_clm {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {L : V →L[ℝ] ℝ} : Function.Surjective L ↔ L ≠ 0 := by
-  constructor
-  · intro hs h0
-    obtain ⟨v, hv⟩ := hs 1
-    rw [h0] at hv
-    exact zero_ne_one hv
-  · intro hL y
-    have hex : ∃ v, L v ≠ 0 := by
-      by_contra h
-      push Not at h
-      exact hL (ContinuousLinearMap.ext h)
-    obtain ⟨v, hv⟩ := hex
-    refine ⟨(y / L v) • v, ?_⟩
-    rw [map_smul]
-    exact (smul_eq_mul _ _).trans (div_mul_cancel₀ y hv)
 
 end Topological
 
@@ -79,7 +52,7 @@ theorem isOpen_convexGood (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M �
   have hsurj : ∀ x : M, Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x) ↔
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 := by
     intro x
-    exact surjective_iff_ne_zero_clm
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.surjective_iff_ne_zero
   convert h1.inter h2 using 1
   ext x
   simp only [Set.mem_ofPred_eq, mem_inter_iff, zero_mul, hsurj x]
@@ -169,7 +142,7 @@ theorem strictly_convex_container (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {�
   have hF : IsClosed {x | ρ x ≤ -b} := isClosed_le hρ.continuous continuous_const
   have hW : IsOpen {x | ρ x < -b} := isOpen_lt hρ.continuous continuous_const
   have hWF : {x | ρ x < -b} ⊆ {x | ρ x ≤ -b} := fun x (hx : ρ x < -b) => hx.le
-  have hDclosed := isClosed_connectedComponentIn hF x₀
+  have hDclosed := IsClosed.connectedComponentIn hF x₀
   have hDsub := connectedComponentIn_subset {x | ρ x ≤ -b} x₀
   have hSlt : ∀ x ∈ S, ρ x < -b := fun x hx => by have := hSb x hx; linarith
   have hSF : S ⊆ {x | ρ x ≤ -b} := fun x hx => (hSlt x hx).le

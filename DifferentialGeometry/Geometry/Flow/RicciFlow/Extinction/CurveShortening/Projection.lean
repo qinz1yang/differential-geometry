@@ -43,6 +43,7 @@ import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Analysis.ODE.DiniComparison
 
 noncomputable section
 
@@ -952,7 +953,7 @@ theorem rfs_csf_swept_annulus (B : RicciBackground (I := I) (M := M) D a b)
       ⟨le_trans hs.1 hv.1, lt_of_lt_of_le hv.2 ht.2⟩ ε hε
     exact ⟨δ, hδpos, fun h hh hb => by
       simpa only [neg_mul, neg_neg] using hδ h hh (le_trans hb ht.2)⟩
-  have hmain := rfs_csf_area_comparison_ode
+  have hmain := Analysis.ODE.area_comparison_ode
     (fun x => loopFamilyLeastArea B.family.metric γ x)
     (fun _ : ℝ => -(2 * B.B₀))
     (fun v => (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v)

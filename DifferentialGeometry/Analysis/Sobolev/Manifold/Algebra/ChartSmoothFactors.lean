@@ -220,7 +220,7 @@ private lemma chartCarrierLocal_subset_chartTarget
     chartCarrierLocal (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α := by
   classical
   unfold chartCarrierLocal
-  exact image_tsupport_subset_chartTarget (I := I) (M := M)
+  exact image_extChartAt_tsupport_subset_chartTarget (I := I) (M := M)
     (f := ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ)) (α := α)
     (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)

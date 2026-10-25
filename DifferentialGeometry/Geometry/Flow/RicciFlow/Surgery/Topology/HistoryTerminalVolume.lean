@@ -190,8 +190,7 @@ theorem RetainedCoreHistory.isParabolicallyRmControlledBall_extendHorizon_of_inc
       (metricRm04At (H.coreEvent jH).toMetricCutCapEvent.terminal.metric y) ≤ 1
     exact hy ▸ hb
 
-open private OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab.TerminalLimitMetric (eventually_ball_subset_compact_terminal_ball)
 
 private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and_curvature_bound
     (H : RetainedCoreHistory.{u}) {s : ℝ}
@@ -251,7 +250,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private theorem volume_ball_eq_of_activeStage_eq
+theorem volume_ball_eq_of_activeStage_eq
     (A : ObservedHistory.{u}) (t : Icc (0 : ℝ) A.horizon)
     (last : Fin (A.eventCount + 1)) (hlast : A.activeStage t = last)
     (p : (A.stageAt t).Carrier) (q : (A.stage last).Carrier) (hpq : HEq p q) (r : ℝ) :

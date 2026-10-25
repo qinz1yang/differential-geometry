@@ -167,7 +167,7 @@ theorem exists_subsequence_of_triples {g : ℕ → PO n 1} {t : ℕ → Triple n
     have hb := dist_triangle (g j • o) (g j • center (t j)) o
     rw [hi, ← hc] at hb
     exact hb.trans hj.le
-  obtain ⟨a, _, r, hr, hlim⟩ := (DirichletDomain.isCompact_orbit_preimage hn (B + 1)).tendsto_subseq'
+  obtain ⟨a, _, r, hr, hlim⟩ := (DirichletDomain.isCompact_orbit_preimage_aux hn (B + 1)).tendsto_subseq'
     hbound.frequently
   exact ⟨a, r, hr, hlim⟩
 

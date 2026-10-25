@@ -86,47 +86,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
   [Inhabited M] [PseudoEMetricSpace M] [SecondCountableTopology M]
 
-omit [PseudoEMetricSpace M] [SecondCountableTopology M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem hasMFDerivAt_proj
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
-    HasMFDerivAt I I
-      (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-      x' (ContinuousLinearMap.id ℝ E) := by
-  refine ⟨(proj_contMDiff (I := I) (M := M)).continuous.continuousAt, ?_⟩
-  have hEq :
-      writtenInExtChartAt I I x'
-          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-        =ᶠ[𝓝[range I] (extChartAt I x' x')] (id : E → E) := by
-    have hmem : (extChartAt I x').target ∈ 𝓝[range I] (extChartAt I x' x') :=
-      extChartAt_target_mem_nhdsWithin x'
-    refine Filter.eventuallyEq_of_mem hmem ?_
-    intro y hy
-    change extChartAt I (proj (X := M) x')
-        (proj (X := M) ((extChartAt I x').symm y)) = y
-    have hproj :=
-      (extChartAt_proj_eq (I := I) (M := M) x' ((extChartAt I x').symm y)).symm
-    rw [hproj]
-    exact (extChartAt I x').right_inv hy
-  have hId : HasFDerivWithinAt (id : E → E) (ContinuousLinearMap.id ℝ E)
-      (range I) (extChartAt I x' x') :=
-    (hasFDerivAt_id _).hasFDerivWithinAt
-  have hx0 :
-      writtenInExtChartAt I I x'
-          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-          (extChartAt I x' x') = (id : E → E) (extChartAt I x' x') := by
-    change extChartAt I (proj (X := M) x')
-        (proj (X := M) ((extChartAt I x').symm (extChartAt I x' x'))) =
-        extChartAt I x' x'
-    have hproj :=
-      (extChartAt_proj_eq (I := I) (M := M) x'
-        ((extChartAt I x').symm (extChartAt I x' x'))).symm
-    rw [hproj]
-    rw [extChartAt_to_inv]
-  exact hId.congr_of_eventuallyEq hEq hx0
-
 section ProjLipschitz
 
 open Manifold MeasureTheory
@@ -155,9 +114,9 @@ theorem proj_pathELength_eq
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Icc (0 : ℝ) 1)) :
     pathELength I (proj ∘ γ) 0 1 = pathELength I γ 0 1 := by
   exact pathELength_eq_of_isRiemannianCovering (p := proj)
-    proj_isCoveringMap (fun x => (hasMFDerivAt_proj (I := I) (M := M) x).mdifferentiableAt)
+    proj_isCoveringMap (fun x => (proj_deriv_id (I := I) (M := M) x).mdifferentiableAt)
     (fun x v => by
-      rw [(hasMFDerivAt_proj (I := I) (M := M) x).mfderiv, hEnormCover x v]
+      rw [(proj_deriv_id (I := I) (M := M) x).mfderiv, hEnormCover x v]
       exact hEnormBase (proj x) ((ContinuousLinearMap.id ℝ E) v))
     hγ
 

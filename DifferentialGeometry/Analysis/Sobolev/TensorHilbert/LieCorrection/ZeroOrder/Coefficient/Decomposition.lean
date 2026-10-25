@@ -177,7 +177,7 @@ private theorem lieCorrectionZeroRiemannLiftFib_contMDiff (g₀ : SmoothRiemanni
   have htr1 := lieCorrectionZeroTraceStep_section_contMDiff (I := I) g₀ 4 lieCorrectionZeroRiemPerm1
     (fun x => DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x) (Y x))
     hprod
-  have hddc := lieCorrectionZero_ddc_section_contMDiff (I := I) (d := 4) lieCorrectionZeroRiemPerm2
+  have hddc := Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local (I := I) (d := 4) lieCorrectionZeroRiemPerm2
     (fun x => lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x
       (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x) (Y x))) htr1
   refine hddc.congr (fun x => ?_)
@@ -318,7 +318,7 @@ theorem lieCorrectionZeroRiemannLift_toModel
   have hrep :
       Rv = ∑ e, g.inner x (B e) Rv • B e := by
     simpa only [B] using
-      CurvatureCoefficientDifferenceJetTower.orthoFrame_center_repr
+      Geometry.Curvature.smoothOrthoFrame_parseval_expand
         (I := I) (M := M) g x Rv
   have hrepModel :
       tangentSpaceModelContinuousLinearEquiv (I := I) x Rv =
@@ -343,7 +343,7 @@ theorem lieCorrectionZeroRiemannLift_toModel
             (∑ e, g.inner x (B e) Rv •
               tangentSpaceModelContinuousLinearEquiv (I := I) x (B e))
             (fun _ : Fin 1 ↦ v 1)) :=
-      (CurvatureCoefficientDifferenceJetTower.toModel_cons_sum_smul
+      (Analysis.Sobolev.toModel_cons_sum_smul_deTurckLieConnectionDifferenceDerivative
         (E := E)
         (Tensor0SSpace.toModel D)
         (Module.finrank ℝ E)
@@ -782,11 +782,6 @@ private theorem lieCorrectionZeroRiem_metricPerturbationPath_perOrder_topOrderSe
           (mul_nonneg (mul_nonneg hfr_nn (sq_nonneg Λ)) (hNPass_nn i))))
   nlinarith only [le_trans hnorm hmid, hsum_nn, hKc_nn]
 
-private theorem sq_le_two_add (t u v c1 c2 : ℝ) (ht : 0 ≤ t) (hu : 0 ≤ u) (hv : 0 ≤ v)
-    (htri : t ≤ u + v) (h1 : u ^ 2 ≤ c1) (h2 : v ^ 2 ≤ c2) : t ^ 2 ≤ 2 * (c1 + c2) := by
-  have huv : 0 ≤ u + v := by linarith
-  nlinarith only [mul_le_mul htri htri ht huv, sq_nonneg (u - v), h1, h2, hu, hv]
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem normSq_iteratedCovGrad_le_scaled (g₀ : SmoothRiemannianMetric I M)
@@ -1040,7 +1035,7 @@ theorem normSq_iteratedCovGrad_lieCorrectionZeroInsertionDiff_le (g₀ g₁ g_bg
               (Equiv.swap (0 : Fin 2) 1)) := by
     rw [lieCorrectionZeroInsDiff_eq (I := I) (M := M) g₀ g₁ g_bg, iteratedCovGrad_add]
   rw [hgrad]
-  refine le_trans (sq_le_two_add _ _ _ _ _ (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
+  refine le_trans (CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add _ _ _ _ _ (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
     (norm_add_le _ _) hL2A hL2B) (le_of_eq (by ring))
 
 private theorem lieCorrectionZeroInsertionDiff_ballUniform
@@ -1138,7 +1133,7 @@ private theorem lieCorrectionZeroVectorBundleLiftFib_contMDiff (g₀ g₁ : Smoo
       ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))
     (fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
     hip (metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ g₀)
-  have hddc := lieCorrectionZero_ddc_section_contMDiff (I := I) (d := 4) lieCorrectionZeroVectorBundleTracePermutation
+  have hddc := Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local (I := I) (d := 4) lieCorrectionZeroVectorBundleTracePermutation
     (fun x => DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
         ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x)))
@@ -1202,7 +1197,7 @@ private theorem lieCorrectionZeroVectorBundleMetricConnectionDifferenceTermFiber
   have hprod := lieCorrectionZero_prod_section_contMDiff (I := I) (p := 1) (q := 3)
     (fun x => Y x) (fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
     Y.contMDiff (metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ g₀)
-  have hddc := lieCorrectionZero_ddc_section_contMDiff (I := I) (d := 4) lieCorrectionZeroVectorBundleTracePermutation
+  have hddc := Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local (I := I) (d := 4) lieCorrectionZeroVectorBundleTracePermutation
     (fun x => DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
       (Y x)) hprod
   refine hddc.congr (fun x => ?_)
@@ -1240,23 +1235,8 @@ private lemma lieCorrectionZeroVectorBundleMetricConnectionDifference_unitModel 
     ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
   exact metricConnectionDifferenceLoweredFib_toModel (I := I) g₁ g₁ g₀ x m
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma vb_rank0_smul_unit (x : M) (c : Tensor0SSpace 0 I x) :
-    c = Tensor0SSpace.toModel c (fun i : Fin 0 => i.elim0) •
-      unitTensor (I := I) (M := M) x := by
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro v
-  beta_reduce
-  rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul]
-  have h1 : Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x) v = (1 : ℝ) := rfl
-  rw [h1, mul_one]
-  congr 1
-  funext i
-  exact i.elim0
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private lemma vbPK_eq_slotExt (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma vbPK_eq_slotExt (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (B : Tensor0SSpace 1 I x) :
     Tensor0SSpace.toModel
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
@@ -1277,7 +1257,7 @@ private lemma vbPK_eq_slotExt (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
   have hc : tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x B
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 0)) =
       Tensor0SSpace.toModel B (fun _ : Fin 1 => u 0) • unitTensor (I := I) (M := M) x := by
-    have h2 := vb_rank0_smul_unit (I := I) (M := M) x
+    have h2 := ipjb_rank0_smul_unit (I := I) (M := M) x
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x B
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 0)))
     rw [h2]
@@ -1313,7 +1293,7 @@ private lemma vbPK_eq_slotExt (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
   rw [metricConnectionDifferenceLoweredFib_toModel (I := I) g₁ g₁ g₀ x (fun j => Fin.tail u j)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private lemma lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_toModel (g₀ g₁ : SmoothRiemannianMetric I M) :
+lemma lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_toModel (g₀ g₁ : SmoothRiemannianMetric I M) :
     ∀ (y : M) (d : Tensor0SSpace 1 I y),
       Tensor0SSpace.toModel
           ((show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace 4 I y from

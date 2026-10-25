@@ -24,18 +24,6 @@ def movingTrivCorrection (α : M) (X : Π y : M, TangentSpace I y) (w : E) : E :
   (fderiv ℝ (fun z => chartMovingTriv (I := I) α z) (extChartAt I α α) w)
     (chartRawRepr (I := I) α X (extChartAt I α α))
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
-    [T2Space M] [BoundarylessManifold I M] in
-private lemma trivToE_basepoint_apply (α : M) (v : TangentSpace I α) :
-    trivToE (I := I) α α v = v := by
-  have hcore : trivToE (I := I) α α =
-      (tangentBundleCore I M).coordChange (achart H α) (achart H α) α :=
-    TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (I := I) (M := M)
-      (b₀ := α) (b := α) (mem_chart_source H α)
-  rw [hcore]
-  exact (tangentBundleCore I M).coordChange_self (achart H α) α
-    (by rw [tangentBundleCore_baseSet]; exact mem_chart_source H α) v
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
 theorem chartLeviCivitaInnerCLM_basepoint_eq_rawFderiv_add_corrections
@@ -112,7 +100,7 @@ theorem hQinner_of_flat_value_and_corrections
               (chartESectionRepr (I := I) α (X : ∀ y : M, TangentSpace I y) α) w :=
     chartLeviCivitaInnerCLM_basepoint_eq_rawFderiv_add_corrections (I := I) g α
       (X : ∀ y : M, TangentSpace I y) w hRdiff hCdiff
-  rw [trivToE_basepoint_apply (I := I) α w] at hdecomp
+  rw [RicciFlow.Pullback.cartan_trivToE_self_apply (I := I) α w] at hdecomp
   rw [hcov, hdecomp, map_add, map_add, neg_add, neg_add]
   abel
 

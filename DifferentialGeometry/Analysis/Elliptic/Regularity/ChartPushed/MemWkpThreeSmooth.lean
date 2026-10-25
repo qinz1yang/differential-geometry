@@ -40,7 +40,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private theorem MemWkp_two_extend_via_cutoff
+theorem MemWkp_two_extend_via_cutoff
     (k : ℕ)
     {Ω Ω' K : Set EuclN}
     (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')

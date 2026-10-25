@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
+import DifferentialGeometry.Geometry.Metric.GradientPropagation
 
 set_option autoImplicit false
 noncomputable section
@@ -91,7 +92,7 @@ theorem scalar_le_of_left_derivative_bounds
       (((scalarSmoothOfSolution (I := I) S s).continuous).comp hgam.continuous).continuousOn
     have hkey : ∀ t ∈ Set.Icc (0 : Real) 1,
         (fun sig : Real => S.scalar s (gam sig)) t ≤ 3 * (Q * L) := by
-      refine forall_le_of_no_crossing (B := 2 * Q) (by linarith only [hQ, hQL]) hcont ?_
+      refine Analysis.le_of_no_crossing (B := 2 * Q) (by linarith only [hQ, hQL]) hcont ?_
       intro uu vv h0u huv hv1 hge hstart hend
       have hsub : Set.Icc uu vv ⊆ Set.Icc (0 : Real) 1 := Set.Icc_subset_Icc h0u hv1
       have hpos : ∀ w ∈ Set.Icc uu vv, 0 < S.scalar s (gam w) := by
@@ -131,7 +132,7 @@ theorem scalar_le_of_left_derivative_bounds
       have hbud : |(Real.sqrt (S.scalar s (gam vv)))⁻¹ -
           (Real.sqrt (S.scalar s (gam uu)))⁻¹| ≤
             CStar * (2 * (localPropagationRadius CStar / Real.sqrt (Q * L))) :=
-        abs_sub_le_of_hasDerivAt_of_lintegral_le
+        Analysis.abs_sub_le_of_abs_deriv_le_mul_of_lintegral_le
           (f := fun sig : Real => (Real.sqrt (S.scalar s (gam sig)))⁻¹)
           (a := uu) (b := vv)
           (v := fun w : Real => Real.sqrt ((S.base.metric s).inner (gam w)
@@ -165,7 +166,7 @@ theorem scalar_le_of_left_derivative_bounds
         ring
       have hnum : 2 * (CStar * localPropagationRadius CStar) <
           (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by
-        linarith only [hcsmall, one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three]
+        linarith only [hcsmall, DifferentialGeometry.Geometry.Metric.one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three]
       have hfin : CStar * (2 * (localPropagationRadius CStar / Real.sqrt (Q * L))) <
           (Real.sqrt (2 * (Q * L)))⁻¹ - (Real.sqrt (3 * (Q * L)))⁻¹ := by
         rw [hgapEq, hbudEq]
@@ -210,7 +211,7 @@ theorem scalar_le_of_left_derivative_bounds
       (Set.Icc 0 1) := fun sg hsg => (hftd sg hsg).continuousWithinAt
   have hkeyT : ∀ t ∈ Set.Icc (0 : Real) 1,
       (fun sig : Real => S.scalar (s - sig * (s - v)) y) t ≤ 4 * (Q * L) := by
-    refine forall_le_of_no_crossing (B := 2 * Q) (by linarith only [hQ, hQL]) hcontT ?_
+    refine Analysis.le_of_no_crossing (B := 2 * Q) (by linarith only [hQ, hQL]) hcontT ?_
     intro uu vv h0u huv hv1 hge hstart hend
     have hsub : Set.Icc uu vv ⊆ Set.Icc (0 : Real) 1 := Set.Icc_subset_Icc h0u hv1
     have hpos : ∀ w ∈ Set.Icc uu vv, 0 < S.scalar (s - w * (s - v)) y := by

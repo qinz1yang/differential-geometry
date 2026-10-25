@@ -27,7 +27,7 @@ theorem exists_circle_embedding_connectedComponent
   let U : TopologicalSpace.Opens M := ⟨connectedComponent x, isOpen_connectedComponent⟩
   let : CompactSpace U := isCompact_iff_compactSpace.mp isClosed_connectedComponent.isCompact
   let : ConnectedSpace U := isConnected_iff_connectedSpace.mp isConnected_connectedComponent
-  have hW := DifferentialGeometry.VectorField.contMDiff_tangentSection_restrict_opens
+  have hW := DifferentialGeometry.VectorField.contMDiff_restrict
     U hV.contMDiffOn
   obtain ⟨D⟩ := DifferentialGeometry.Topology.Flow.exists_addCircle_diffeomorph_of_nonvanishing_vectorField
     hdim (fun y : U => V y.val) hW (fun y => hne y.val)

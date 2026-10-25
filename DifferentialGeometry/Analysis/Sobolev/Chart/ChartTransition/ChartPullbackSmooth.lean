@@ -402,25 +402,6 @@ lemma kEuclid_subset_overlap
   refine ⟨extChartAt I γ x, ?_, hxy⟩
   exact ⟨x, ⟨hK_γ hx_in, hK_α hx_in⟩, rfl⟩
 
-omit [IsManifold I ∞ M] in
-lemma kEuclid_compact
-    (γ : M) {K : Set M} (hK_compact : IsCompact K)
-    (hK_γ : K ⊆ (chartAt H γ).source) :
-    IsCompact ((fun x : M => (toEuclidean (E := E)) (extChartAt I γ x)) '' K) := by
-  refine hK_compact.image_of_continuousOn ?_
-  have hcont_extChart : ContinuousOn (extChartAt I γ) (chartAt H γ).source := by
-    have hco := continuousOn_extChartAt (I := I) γ
-    rw [extChartAt_source (I := I)] at hco
-    exact hco
-  have hcont_toE : Continuous ((toEuclidean : E ≃L[ℝ] EuclN) : E → EuclN) :=
-    (toEuclidean : E ≃L[ℝ] EuclN).continuous
-  have hcomp : ContinuousOn (fun x : M => (toEuclidean (E := E)) (extChartAt I γ x))
-      (chartAt H γ).source := by
-    intro x hx
-    exact hcont_toE.continuousAt.continuousWithinAt.comp
-      (hcont_extChart x hx) (Set.mapsTo_univ _ _)
-  exact hcomp.mono hK_γ
-
 lemma chartTransitionEuclid_contDiffOn_overlap
     (γ α : M) :
     ContDiffOn ℝ (⊤ : ℕ∞) (chartTransitionEuclid (I := I) (M := M) γ α)

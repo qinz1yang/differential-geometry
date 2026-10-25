@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedS
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
 
 set_option autoImplicit false
 
@@ -371,11 +372,6 @@ theorem cappedSeam_pos (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a
   rw [E.seam_eq_sideCollar_false c.1 _ (by nlinarith) (by nlinarith)]
   congr 4
   simp [cappedMatching]
-
-theorem halfPoint_congr {s s' : ℝ} (hs : 0 ≤ s) (hs' : 0 ≤ s') (e : s = s') :
-    halfSpacePoint s hs = halfSpacePoint s' hs' := by
-  subst e
-  rfl
 
 theorem seamPiece_eq_or (β : Bool) :
     E.seamPiece j β = E.seamPiece j b ∨ E.seamPiece j β = E.hostPiece j b := by

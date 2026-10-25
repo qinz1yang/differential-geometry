@@ -13,7 +13,7 @@ open _root_.Metric
 
 theorem ratio_example :
     (fun _ : ℝ => (1 : ℝ)) 0 / (fun _ : ℝ => (1 : ℝ)) 5 ∈ Icc (1 / 2 : ℝ) 2 := by
-  refine ratio_mem_Icc (X := ℝ) (ρ := fun _ : ℝ => (1 : ℝ)) (Λ := 0) (R := 10) (C := 10)
+  refine Metric.scale_ratio_mem_Icc_of_lipschitz (X := ℝ) (ρ := fun _ : ℝ => (1 : ℝ)) (Λ := 0) (R := 10) (C := 10)
     (S := {0}) (c := 0) (p := 5)
     (LipschitzWith.const _) (fun _ => one_pos) (by simp) ?_ ?_
   · intro x hx

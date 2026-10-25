@@ -38,19 +38,19 @@ theorem union {A B : Set X} (hA : IsClosed A) (hB : IsClosed B) (gA : localGood 
       (gA.isZero hi) (gB.isZero hi)
   refine ⟨fun i hi => (hvan i hi).of_iso (relativeHomologyIsoOfEq R X (Set.compl_union A B) i),
     fun α hα => ?_⟩
-  have hmt : Set.MapsTo (𝟙 X) (A ∪ B)ᶜ (Aᶜ ∩ Bᶜ) := mapsTo_id_of_subset (Set.compl_union A B).le
+  have hmt : Set.MapsTo (𝟙 X) (A ∪ B)ᶜ (Aᶜ ∩ Bᶜ) := id_mapsTo (Set.compl_union A B).le
   apply relativeHomologyMap_id_injective_of_eq (Set.compl_union A B) hmt n
   rw [map_zero]
   refine relMV_injective R hP hQ n
     ((gAB.isZero (Nat.lt_succ_self n)).of_iso
       (relativeHomologyIsoOfEq R X (Set.compl_inter A B) (n + 1)).symm)
     _ ?_ ?_
-  · rw [relativeHomologyMap_id_apply_relativeHomologyMap_id_apply hmt _ (mapsTo_id_of_subset (Set.compl_subset_compl.2
+  · rw [relativeHomologyMap_id_apply_relativeHomologyMap_id_apply hmt _ (id_mapsTo (Set.compl_subset_compl.2
       Set.subset_union_left))]
     refine gA.eq_zero fun x hx => ?_
     rw [relativeHomologyMap_id_apply_relativeHomologyMap_id_apply _ _ (compl_mapsTo (Or.inl hx : x ∈ A ∪ B))]
     exact hα x (Or.inl hx)
-  · rw [relativeHomologyMap_id_apply_relativeHomologyMap_id_apply hmt _ (mapsTo_id_of_subset (Set.compl_subset_compl.2
+  · rw [relativeHomologyMap_id_apply_relativeHomologyMap_id_apply hmt _ (id_mapsTo (Set.compl_subset_compl.2
       Set.subset_union_right))]
     refine gB.eq_zero fun x hx => ?_
     rw [relativeHomologyMap_id_apply_relativeHomologyMap_id_apply _ _ (compl_mapsTo (Or.inr hx : x ∈ A ∪ B))]

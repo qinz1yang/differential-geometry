@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Bundle.Hom
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+import DifferentialGeometry.Geometry.Curvature.Surface.GeodesicParallelCoordinates
 
 set_option autoImplicit false
 
@@ -143,17 +144,6 @@ private theorem chartDerivative_transition
   rw [mfderiv_eq_fderiv] at hc
   ext v
   exact congrArg (fun L => L v) hc
-
-private theorem coefficientSectional_congr [FiniteDimensional ℝ E]
-    {b c : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (h : b =ᶠ[𝓝 x] c) (v w : E) :
-    DifferentialGeometry.Analysis.coefficientSectional b x v w =
-      DifferentialGeometry.Analysis.coefficientSectional c x v w := by
-  have hG : DifferentialGeometry.Analysis.coefficientGram b =ᶠ[𝓝 x]
-      DifferentialGeometry.Analysis.coefficientGram c :=
-    h.mono fun y hy => congrArg (DifferentialGeometry.Analysis.coefficientGramCLM E) hy
-  unfold DifferentialGeometry.Analysis.coefficientSectional
-    DifferentialGeometry.Analysis.coefficientRm04
-  rw [DifferentialGeometry.Analysis.jet2_congr_of_eventuallyEq hG, h.eq_of_nhds]
 
 private theorem pullbackCoefficients_comp
     {H' N : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'}
@@ -405,7 +395,7 @@ theorem sectionalCurvature_eq_of_partialDiffeomorph_pullback
       (mfderiv J 𝓘(ℝ, E) ψ (f p) (mfderiv I J f p v))
       (mfderiv J 𝓘(ℝ, E) ψ (f p) (mfderiv I J f p w))
   rw [hd]
-  exact coefficientSectional_congr hcoeff _ _
+  exact DifferentialGeometry.Analysis.coefficientSectional_congr_of_eventuallyEq' hcoeff _ _
 
 theorem sectionalCurvature_eq_of_pullback [FiniteDimensional ℝ E] [I.Boundaryless]
     {H' N : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'}

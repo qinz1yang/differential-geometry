@@ -36,7 +36,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
-private lemma eigenvectorChartComponentFun_memWkp_of_pou
+lemma eigenvectorChartComponentFun_memWkp_of_pou
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) (N : ℕ)
     (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),

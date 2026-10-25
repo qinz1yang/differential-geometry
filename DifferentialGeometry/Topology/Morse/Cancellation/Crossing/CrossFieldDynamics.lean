@@ -1069,7 +1069,7 @@ theorem flow_ray_stable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff I 
   set x := (D.chart r hr).χ y with hxdef
   have hnorm_ray : ∀ c : ℝ, 0 ≤ c → morseNorm n (recombine (D.chart r hr).hk 0 (c • e)) = c := by
     intro c hc
-    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq (D.chart r hr).hk
+    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine (D.chart r hr).hk
       (0 : EuclideanSpace ℝ (Fin (D.chart r hr).k)) (c • e)
     rw [norm_zero, norm_smul, he, mul_one, Real.norm_eq_abs, abs_of_nonneg hc] at h1
     have h2 : morseNorm n (recombine (D.chart r hr).hk 0 (c • e)) ^ 2 = c ^ 2 := by rw [h1]; ring
@@ -1157,9 +1157,9 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
   set x := (D.chart r hr).χ y with hx
   have hr₀ := (D.chart r hr).hr₀
   have hneg_y : negPart (D.chart r hr).hk y = t • e :=
-    ModelField.negPart_recombine (D.chart r hr).hk _ _
+    Morse.CellAttachment.negPart_recombine (D.chart r hr).hk _ _
   have hpos_y : posPart (D.chart r hr).hk y = 0 :=
-    ModelField.posPart_recombine (D.chart r hr).hk _ _
+    Morse.CellAttachment.posPart_recombine (D.chart r hr).hk _ _
   have hnorm_te : ‖t • e‖ = t := by
     rw [norm_smul, he, mul_one, Real.norm_eq_abs, abs_of_pos ht]
   have hny : morseNorm n y = t := by
@@ -1261,14 +1261,14 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
     refine (D.chart r hr).χ.left_inv ((D.chart r hr).hsrc _ ?_)
     have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
       (D.chart r hr).hk (recombine (D.chart r hr).hk (τ • e) 0)
-    rw [ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul, he,
+    rw [Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero, norm_smul, he,
       mul_one, Real.norm_eq_abs, abs_of_pos hτ.1] at h1
     have h2 : morseNorm n (recombine (D.chart r hr).hk (τ • e) 0) ≤ t :=
       MorseNormalChart.morseNorm_le_of_sq_le ht.le (by nlinarith only [h1, hτ.1, hτ.2])
     exact (h2.trans htr.le).trans (D.hrm r hr).2
   have hττ : τ = t' := by
     simp only at hσeq
-    rw [hγσ, ModelField.negPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
+    rw [hγσ, Morse.CellAttachment.negPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
       abs_of_pos hτ.1] at hσeq
     exact hσeq
   rw [neg_neg, hτeq, hττ]

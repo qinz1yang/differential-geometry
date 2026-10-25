@@ -181,17 +181,6 @@ theorem lipschitzOn_ae_fderiv_smooth_comp
   exact fderiv_comp x (hG.differentiable_one (f x))
     (hx.differentiableAt (hΩ.mem_nhds hxs))
 
-theorem convolution_weakPartial
-    {u g : E → ℝ} {i : Fin d}
-    (hweak : DeGiorgi.HasWeakPartialDeriv i g u univ)
-    {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
-    (hsupp : HasCompactSupport φ) (x : E) :
-    ((fun y => (fderiv ℝ φ y) (EuclideanSpace.single i 1))
-      ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] u) x =
-      (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) x :=
-  DifferentialGeometry.Analysis.Sobolev.convolution_fderiv_eq_convolution_weakPartial_univ
-    hweak hφ hsupp x
-
 theorem convolution_tendstoUniformlyOn_compact_family
     {K : Type*} [TopologicalSpace K] [CompactSpace K]
     {ι : Type*} {l : Filter ι} (φ : ι → ContDiffBump (0 : E))
@@ -232,10 +221,6 @@ theorem convolution_fderiv_tendstoUniformlyOn_compact_family
     ContinuousLinearMap.instCompleteSpace (σ := RingHom.id ℝ)
   exact ContDiffBump.tendstoUniformlyOn_convolution_compact_family φ hφ
     (fun k x => fderiv ℝ (f k) x) hdf hs
-
-theorem ae_uniqueDiffWithinAt_of_measurableSet {s : Set E} (hs : MeasurableSet s) :
-    ∀ᵐ x ∂volume.restrict s, UniqueDiffWithinAt ℝ s x := by
-  exact MeasureTheory.ae_uniqueDiffWithinAt_of_measurableSet hs
 
 private theorem fderivWithin_eq_fderiv_of_lipschitzWith_eqOn
     {s : Set E} (hs : MeasurableSet s) {f g : E → E} {L : ℝ≥0}

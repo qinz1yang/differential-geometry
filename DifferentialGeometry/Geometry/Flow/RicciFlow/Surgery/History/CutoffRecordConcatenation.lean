@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Concatenatio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPort
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEventMetricAlignment
 
 set_option autoImplicit false
 noncomputable section
@@ -362,17 +363,6 @@ theorem translate_presented_static_cap_geometry
     (translated_terminal_open E.incoming c).symm
   exact h
 
-private theorem retained_event_transport_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    (E : RetainedCoreEvent P Q a s) :
-    HEq (RetainedCoreEvent.transport hP hQ ha hs E) E := by
-  cases hP
-  cases hQ
-  cases ha
-  cases hs
-  exact HEq.rfl
-
 private theorem append_core_event_old_heq
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
@@ -383,7 +373,7 @@ private theorem append_core_event_old_heq
     HEq ((H.appendEvent hs E hi).coreEvent i.castSucc) (H.coreEvent i) := by
   change HEq (H.extendCoreEventFamily E i.castSucc) (H.coreEvent i)
   rw [H.extendCoreEventFamily_castSucc]
-  exact retained_event_transport_heq _ _ _ _ _
+  exact retainedCoreEvent_heq_transport _ _ _ _ _
 
 private theorem append_core_event_last_heq
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
@@ -395,7 +385,7 @@ private theorem append_core_event_last_heq
     HEq ((H.appendEvent hs E hi).coreEvent (Fin.last H.eventCount)) E := by
   change HEq (H.extendCoreEventFamily E (Fin.last H.eventCount)) E
   rw [H.extendCoreEventFamily_last]
-  exact retained_event_transport_heq _ _ _ _ _
+  exact retainedCoreEvent_heq_transport _ _ _ _ _
 
 structure AffineEventPrefix
     (K J : RetainedCoreHistory.{u}) (c : ℝ) (offset : ℕ)
@@ -413,28 +403,15 @@ structure AffineEventPrefix
     HEq (J.coreEvent ⟨offset + j.val, by omega⟩)
       (translate_retained_event (K.coreEvent (j.castLE (by omega))) c)
 
-private theorem retained_event_incoming_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}
-    (hE : HEq E E') (t : ℝ) :
-    HEq (E.incoming.flow.base.metric t) (E'.incoming.flow.base.metric t) := by
-  cases hP
-  cases hQ
-  cases ha
-  cases hs
-  cases eq_of_heq hE
-  exact HEq.rfl
-
 theorem AffineEventPrefix.incoming_metric_heq
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     {n : Fin (K.eventCount + 1)} (A : AffineEventPrefix K J c offset n)
     (j : Fin n.val) (t : ℝ) :
     HEq ((J.coreEvent ⟨offset + j.val, by have := A.count_eq; omega⟩).incoming.flow.base.metric t)
       ((K.coreEvent (j.castLE (by omega))).incoming.flow.base.metric (t - c)) := by
-  exact retained_event_incoming_heq
+  exact heq_retainedCoreEvent_incoming_metric
     (E := J.coreEvent ⟨offset + j.val, by have := A.count_eq; omega⟩)
-    (E' := translate_retained_event (K.coreEvent (j.castLE (by omega))) c)
+    (F := translate_retained_event (K.coreEvent (j.castLE (by omega))) c)
     (A.stage_eq j.castSucc) (A.stage_eq j.succ)
     (A.time_eq j.castSucc) (A.time_eq j.succ) (A.event_heq j) t
 
@@ -809,7 +786,7 @@ private theorem affine_prefix_step
         exact (append_core_event_last_heq L.history
           (concatStepEvent i L).incoming.lt (concatStepEvent i L)
           (concatStepEvent_init i L)).trans
-          (retained_event_transport_heq _ _ _ _ _)
+          (retainedCoreEvent_heq_transport _ _ _ _ _)
     | cast j =>
         let k : Fin L.history.eventCount := ⟨H.eventCount + j.val, by
           have := A.count_eq
@@ -1189,7 +1166,7 @@ private def translate_cutoff_fields
     obtain ⟨x, hx, h1, h2⟩ := R'.retained_meets_protected c₁ hc₁
     exact ⟨x, hx, h1, by rw [hp]; exact h2⟩
 
-private theorem metric_event_heq_of_retained_event_heq
+theorem metric_event_heq_of_retained_event_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}

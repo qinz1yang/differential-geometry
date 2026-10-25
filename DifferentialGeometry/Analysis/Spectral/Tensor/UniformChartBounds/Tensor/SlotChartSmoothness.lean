@@ -74,7 +74,7 @@ private lemma chartE_section_repr_basis_component_contMDiffOn_chartSource
   exact (hcoord_clm.contMDiffAt).comp_contMDiffWithinAt b (hbase b hb)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
-private lemma chartChristoffel_contMDiffOn_chartSource
+lemma chartChristoffel_contMDiffOn_chartSource
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
@@ -270,36 +270,6 @@ private lemma chartE_section_repr_chartBasisVec_basis_component_contMDiffOn_char
   exact h_const_on b hb
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
-private lemma chartChristoffel_contMDiffOn_chartSource'
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j' k : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => chartChristoffel (I := I) g α i j' k (extChartAt I α b))
-      ((chartAt H α).source) := by
-  classical
-  intro b hb_source
-  have hφ_at : ContMDiffAt I 𝓘(ℝ, E) ∞ (extChartAt I α) b :=
-    contMDiffAt_extChartAt' (I := I) (n := ∞) hb_source
-  have h_target_open : IsOpen ((extChartAt I α).target : Set E) :=
-    isOpen_extChartAt_target α
-  have h_int_eq : interior ((extChartAt I α).target : Set E) =
-      (extChartAt I α).target := h_target_open.interior_eq
-  have hb_ext_source : b ∈ (extChartAt I α).source := by
-    rw [extChartAt_source]; exact hb_source
-  have hxφ_target : extChartAt I α b ∈ (extChartAt I α).target :=
-    (extChartAt I α).map_source hb_ext_source
-  have hxφ_int : extChartAt I α b ∈
-      interior ((extChartAt I α).target : Set E) := by
-    rw [h_int_eq]; exact hxφ_target
-  have hΓ_on : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j' k)
-      (interior (extChartAt I α).target) :=
-    chartChristoffel_contDiffOn_interior (I := I) g α i j' k
-  have hΓ_chart : ContDiffAt ℝ ∞ (chartChristoffel (I := I) g α i j' k)
-      (extChartAt I α b) :=
-    hΓ_on.contDiffAt (isOpen_interior.mem_nhds hxφ_int)
-  exact (hΓ_chart.comp_contMDiffAt hφ_at).contMDiffWithinAt
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 private lemma christoffelCorrectionCLM_chartBasisVec_contMDiffOn_chartSource
     (g : SmoothRiemannianMetric I M) (α : M)
     (j : Fin (Module.finrank ℝ E)) :
@@ -316,7 +286,7 @@ private lemma christoffelCorrectionCLM_chartBasisVec_contMDiffOn_chartSource
     chartE_section_repr_chartBasisVec_basis_component_contMDiffOn_chartSource
       (I := I) (M := M) α j j'
   have hΓ_smooth :=
-    chartChristoffel_contMDiffOn_chartSource' (I := I) (M := M) g α i j' k
+    chartChristoffel_contMDiffOn_chartSource (I := I) (M := M) g α i j' k
   have hscalar : ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
         ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr

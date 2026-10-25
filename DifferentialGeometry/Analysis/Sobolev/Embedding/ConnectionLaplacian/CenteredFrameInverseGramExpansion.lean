@@ -75,40 +75,6 @@ open DifferentialGeometry.Tensor0SBundle
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-theorem rawTensorConnLap_chartα_proj_eq_invGramPrincipalSum_on_goodSet
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ∃ (B_1 : (Fin r → Fin (Module.finrank ℝ E)) →
-              (Fin s → Fin (Module.finrank ℝ E)) →
-              Fin (Module.finrank ℝ E) → EuclN → ℝ),
-    ∃ (B_0 : (Fin r → Fin (Module.finrank ℝ E)) →
-              (Fin s → Fin (Module.finrank ℝ E)) → EuclN → ℝ),
-      (∀ I' J' m, ContDiffOn ℝ ∞ (B_1 I' J' m) (chartTargetEuclid (I := I) (M := M) α)) ∧
-      (∀ I' J', ContDiffOn ℝ ∞ (B_0 I' J') (chartTargetEuclid (I := I) (M := M) α)) ∧
-      ∀ (T₀ : Integral.L2.SmoothCcTensor g r s),
-        ∀ {b : M}, b ∈ chartLeviCivitaGoodSet (I := I) α →
-          tensorChartComponentRaw (I := I) (M := M) g r s
-            (rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b =
-            chartInvGramPrincipalSum (I := I) (M := M) g r s α T₀ Idx Jdx b +
-            (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-              ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              ∑ m,
-              B_1 I' J' m ((toEuclidean (E := E)) ((extChartAt I α) b)) *
-                euclidPartial (E := E) m
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J'))
-                  ((toEuclidean (E := E)) ((extChartAt I α) b))) +
-            (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-              ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              B_0 I' J' ((toEuclidean (E := E)) ((extChartAt I α) b)) *
-                chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')
-                  ((toEuclidean (E := E)) ((extChartAt I α) b))) := exists_connLaplacian_chartComponent_sub_invGramPrincipal_eq_smoothCoeff
-    g r s α Idx Jdx
-
-
 end RawConnLapOrderDrop
 
 end DifferentialGeometry.Analysis.Sobolev

@@ -87,7 +87,7 @@ theorem properBall_to_exp
     rw [hed, ENNReal.toReal_ofReal (dist_nonneg : 0 ≤ dist c q)]
     exact hdistLe.trans_lt hR
   obtain ⟨v, _hvTarget, _hvDomain, hvLen, hqEq⟩ :=
-    metricBall_subset_normalBall (I := I) Y.metric c hEnorm hfin hsmall
+    metricBall_subset_normalBall_of_exp (I := I) Y.metric c hEnorm hfin hsmall
   refine ⟨v, ?_, hqEq.symm⟩
   rw [Metric.mem_ball, dist_zero_right]
   have hcoerc : 0 < metricCoerciveConst (I := I) Y.metric c :=

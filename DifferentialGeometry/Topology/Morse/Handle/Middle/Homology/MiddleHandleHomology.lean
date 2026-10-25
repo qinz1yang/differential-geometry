@@ -1341,7 +1341,7 @@ private theorem tubeCoord_morseNorm_recombine_zero {n k : ℕ} (hk : k ≤ n)
     (u : EuclideanSpace ℝ (Fin k)) : morseNorm n (recombine hk u 0) = ‖u‖ := by
   apply (sq_eq_sq₀ (ModelField.morseNorm_nonneg _) (norm_nonneg u)).1
   simpa only [norm_zero, zero_pow two_ne_zero, add_zero] using
-    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq hk u 0
+    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine hk u 0
 
 private theorem tubeCoord_forward_in_modelBall
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
@@ -1854,7 +1854,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
   have hrec : ∀ (u : EuclideanSpace ℝ (Fin k))
       (v : EuclideanSpace ℝ (Fin (n - k))),
       N (recomb u v) ^ 2 = ‖u‖ ^ 2 + ‖v‖ ^ 2 :=
-    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq hk
+    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine hk
   have hnegrec : ∀ (u : EuclideanSpace ℝ (Fin k))
       (v : EuclideanSpace ℝ (Fin (n - k))),
       neg (recomb u v) = u :=
@@ -2322,7 +2322,7 @@ theorem tubeCoord_smallDisc (D : GradientLikeStrip I f a b crit) {x : M} (hx : x
       | nlinarith only [hyn, hρ₁]
       | nlinarith
   have hwR : morseNorm n w ≤ (D.chart x hx).R := by
-    have h2 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq
+    have h2 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine
       (D.chart x hx).hk u 0
     rw [norm_zero] at h2
     have h0 : 0 ≤ morseNorm n w := norm_nonneg _
@@ -2405,7 +2405,7 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
   have hLnorm : ∀ u : EuclideanSpace ℝ (Fin (D.chart x hx).k),
       morseNorm n (recombine (D.chart x hx).hk u 0) = ‖u‖ := by
     intro u
-    have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq
+    have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine
       (D.chart x hx).hk u 0
     rw [norm_zero] at h
     exact (pow_left_inj₀ (ModelField.morseNorm_nonneg _) (norm_nonneg u) two_ne_zero).1
@@ -2415,7 +2415,7 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     intro u hu
     rw [(D.chart x hx).hnorm _ (by rw [hLnorm]; exact hu),
       DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, hxτ]
+      Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero, hxτ]
     ring
   have hsrcL : ∀ u : EuclideanSpace ℝ (Fin (D.chart x hx).k), ‖u‖ ≤ (D.chart x hx).R →
       recombine (D.chart x hx).hk u 0 ∈ (D.chart x hx).χ.source := by
@@ -2518,7 +2518,7 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
   have hnormz : ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (D.chart x hx).k)) 1,
       morseNorm n (recombine (D.chart x hx).hk ((δ / 2) • y) 0) ≤ δ / 2 := by
     intro y hy
-    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq
+    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine
       (D.chart x hx).hk ((δ / 2) • y) 0
     have h2 := ModelField.morseNorm_nonneg (recombine (D.chart x hx).hk ((δ / 2) • y) 0)
     have hy1 : ‖y‖ ≤ 1 := by simpa using hy
@@ -2548,14 +2548,14 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     have hnz := hnormz y hy
     have hneg : ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖ ≤
         δ / 2 := by
-      rw [ModelField.negPart_recombine, norm_smul, Real.norm_of_nonneg hρ.le]
+      rw [Morse.CellAttachment.negPart_recombine, norm_smul, Real.norm_of_nonneg hρ.le]
       have : ‖y‖ ≤ 1 := by simpa using hy
       exact mul_le_of_le_one_right hρ.le this
     refine ⟨⟨?_, ?_⟩, 0, le_rfl, ?_⟩
     · exact (D.inStrip x hx ⟨_, (D.chart x hx).mem_ball_of_le (hnz.trans hRle), rfl⟩).1.le
     · rw [(D.chart x hx).hnorm _ (hnz.trans hRle),
         DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-        ModelField.posPart_recombine, hxτ, norm_zero]
+        Morse.CellAttachment.posPart_recombine, hxτ, norm_zero]
       first
         | linarith only [sq_nonneg ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖, hτt', hε]
         | nlinarith [sq_nonneg ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖]
@@ -2825,7 +2825,7 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hLnorm : ∀ u : EuclideanSpace ℝ (Fin (D.chart x hx).k),
       morseNorm n (recombine (D.chart x hx).hk u 0) = ‖u‖ := by
     intro u
-    have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq
+    have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine
       (D.chart x hx).hk u 0
     rw [norm_zero] at h
     exact (pow_left_inj₀ (ModelField.morseNorm_nonneg _) (norm_nonneg u) two_ne_zero).1
@@ -2835,7 +2835,7 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     intro u hu
     rw [(D.chart x hx).hnorm _ (by rw [hLnorm]; exact hu),
       DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, hxτ]
+      Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero, hxτ]
     ring
   have hsrcL : ∀ u : EuclideanSpace ℝ (Fin (D.chart x hx).k), ‖u‖ ≤ (D.chart x hx).R →
       recombine (D.chart x hx).hk u 0 ∈ (D.chart x hx).χ.source := by
@@ -3137,7 +3137,7 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
     have hnormz : ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (D.chart x hx).k)) 1,
         morseNorm n (recombine (D.chart x hx).hk ((δ / 2) • y) 0) ≤ δ / 2 := by
       intro y hy
-      have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq
+      have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine
         (D.chart x hx).hk ((δ / 2) • y) 0
       have h2 := ModelField.morseNorm_nonneg (recombine (D.chart x hx).hk ((δ / 2) • y) 0)
       have hy1 : ‖y‖ ≤ 1 := by simpa using hy
@@ -3166,14 +3166,14 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
       have hnz := hnormz y hy
       have hneg : ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖ ≤
           δ / 2 := by
-        rw [ModelField.negPart_recombine, norm_smul, Real.norm_of_nonneg hρ.le]
+        rw [Morse.CellAttachment.negPart_recombine, norm_smul, Real.norm_of_nonneg hρ.le]
         have : ‖y‖ ≤ 1 := by simpa using hy
         exact mul_le_of_le_one_right hρ.le this
       refine ⟨⟨?_, ?_⟩, 0, le_rfl, ?_⟩
       · exact (D.inStrip x hx ⟨_, (D.chart x hx).mem_ball_of_le (hnz.trans hRle), rfl⟩).1.le
       · rw [(D.chart x hx).hnorm _ (hnz.trans hRle),
           DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-          ModelField.posPart_recombine, hxτ, norm_zero]
+          Morse.CellAttachment.posPart_recombine, hxτ, norm_zero]
         first
           | linarith only [sq_nonneg ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖, hτt', hε]
           | nlinarith [sq_nonneg ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖]
@@ -3815,16 +3815,16 @@ theorem tripleBoundary_leftDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gra
       morseNorm n (recombine d.hk v 0) ≤ d.R := by
     intro v hv
     refine MorseNormalChart.morseNorm_le_of_sq_le hRpos.le ?_
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart d.hk, ModelField.negPart_recombine,
-      ModelField.posPart_recombine, norm_zero]
+    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart d.hk, Morse.CellAttachment.negPart_recombine,
+      Morse.CellAttachment.posPart_recombine, norm_zero]
     first
       | nlinarith only [hv, hR2, hsqsq, norm_nonneg v]
       | nlinarith [norm_nonneg v]
   have hdisc_f : ∀ v : EuclideanSpace ℝ (Fin d.k), ‖v‖ ≤ Real.sqrt (2 * ε) →
       f (d.χ (recombine d.hk v 0)) = f x - ‖v‖ ^ 2 / 2 := by
     intro v hv
-    rw [d.hnorm _ (hdisc_nm v hv), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, ModelField.negPart_recombine,
-      ModelField.posPart_recombine, norm_zero]
+    rw [d.hnorm _ (hdisc_nm v hv), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, Morse.CellAttachment.negPart_recombine,
+      Morse.CellAttachment.posPart_recombine, norm_zero]
     ring
   have hsp : ∀ y : EuclideanSpace ℝ (Fin (μ + 1)), 1 / 2 ≤ ‖y‖ →
       d.sphereParam ε (Handle.reidx y) ∈ d.χ.source ∧
@@ -4725,7 +4725,7 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
           rw [hve, hzrec, hzT] at hsW
           set W := d.χ (recombine d.hk 0 (t0 • e)) with hW
           have hWrec_sq : morseNorm n (recombine d.hk 0 (t0 • e)) ^ 2 = 2 * B.ε := by
-            rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq,
+            rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine,
               norm_zero, norm_smul, hne, Real.norm_eq_abs, abs_of_pos ht0pos]
             rw [← ht0sq]; ring
           have hWn : morseNorm n (recombine d.hk 0 (t0 • e)) = t0 := by

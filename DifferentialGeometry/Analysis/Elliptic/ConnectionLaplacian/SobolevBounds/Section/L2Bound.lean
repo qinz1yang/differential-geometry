@@ -191,51 +191,6 @@ private lemma section_normSq_apply_eq_pushedNormSq
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma density_pou_sq_le_section
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (h_support_ne :
-      (tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).Nonempty)
-    {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartDensity g α
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-      (((chartAtlasPOU I M α : M → ℝ)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) ≤
-      (chartDensitySupPou (I := I) (M := M) g α + 1) *
-      (((chartAtlasPOU I M α : M → ℝ)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) := by
-  classical
-  set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
-  set ρ : ℝ := (chartAtlasPOU I M α : M → ℝ) x with hρ_def
-  set dens : ℝ := chartDensity g α x with hdens_def
-  by_cases hρ_zero : ρ = 0
-  · rw [show ρ ^ 2 = 0 from by rw [hρ_zero]; ring]
-    simp
-  · have hy_image : (toEuclidean (E := E)).symm y ∈
-        (extChartAt I α) '' (tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-      ⟨x, subset_tsupport _ (Function.mem_support.mpr hρ_zero), by
-        rw [hx_def]
-        exact (extChartAt I α).right_inv (by
-          rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-          exact hy)⟩
-    have hdens_le : dens ≤ chartDensitySupPou (I := I) (M := M) g α := by
-      rw [hdens_def, hx_def]
-      exact chartDensitySupPou_le (I := I) (M := M) g α h_support_ne hy_image
-    exact mul_le_mul_of_nonneg_right
-      (le_trans hdens_le (le_add_of_nonneg_right zero_le_one)) (sq_nonneg ρ)
-
-private lemma section_ofReal_weighted_mul_le
-    {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
-    (h : a * b ≤ c * b) :
-    ENNReal.ofReal a * ENNReal.ofReal (b * d) ≤
-      ENNReal.ofReal c * (ENNReal.ofReal b * ENNReal.ofReal d) := by
-  rw [ENNReal.ofReal_mul hb, ← mul_assoc, ← mul_assoc,
-    ← ENNReal.ofReal_mul ha, ← ENNReal.ofReal_mul hc]
-  exact mul_le_mul_left (ENNReal.ofReal_le_ofReal h) _
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -334,9 +289,9 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
           ENNReal.ofReal z) hnorm
       change ENNReal.ofReal (chartDensity g α (X α y)) *
           ENNReal.ofReal ((ρ α (X α y)) ^ 2 * f (X α y)) ≤ _
-      exact (section_ofReal_weighted_mul_le
+      exact (ofReal_weighted_mul_le
         (Real.sqrt_nonneg _) (sq_nonneg _) (hD_nn α)
-        (density_pou_sq_le_section (I := I) (M := M) g α h_support_ne hy)).trans_eq
+        (density_pou_sq_le (I := I) (M := M) g α h_support_ne hy)).trans_eq
           (congrArg (fun z : ℝ≥0∞ => ENNReal.ofReal (D α) * z) hQ.symm)
     have hint :
         ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, F y

@@ -50,7 +50,7 @@ theorem IsCylindricalDiagram.exists_one_seam_volume_correction
         ∀ p ∈ θ '' ({r} ×ˢ Icc (s / 2) ((s + 1) / 2)),
           H (κ (z, p)) = κ (ν z, p) := by
   obtain ⟨θ, r, s, hθ, hθcore, hθbot, hθneg, hθpos, hθtop, -, -, hr, hs,
-    hθother, hotherN⟩ := exists_seam_correction_rectangle K hK hδ hε hεzero hεone
+    hθother, hotherN⟩ := exists_square_chart_of_two_boundary_arcs K hK hδ hε hεzero hεone
       hcover hAB
   let Q := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
   have hθbd : θ '' frontier Q = (boundaryComplex 2 K).space := by

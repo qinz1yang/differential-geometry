@@ -45,7 +45,7 @@ private theorem dualRepresentative_aestronglyMeasurable_of_hilbertBasis
     (Eventually.of_forall hp_tendsto)
 
 omit [CompleteSpace Y] in
-private theorem hilbertBasisIndex_countable
+theorem hilbertBasisIndex_countable
     {ι : Type*} (b : HilbertBasis ι ℝ Y) [TopologicalSpace.SeparableSpace Y] :
     Countable ι := by
   let B : ι → Set Y := fun i => Metric.ball (b i) (1 / 2 : ℝ)

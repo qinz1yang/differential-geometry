@@ -151,7 +151,7 @@ theorem eigenvectorChartIteratedPartial_memLp_volume
         (l (Fin.last m)) _
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartIteratedPartial_memLp_volume_compact
+lemma eigenvectorChartIteratedPartial_memLp_volume_compact
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s)

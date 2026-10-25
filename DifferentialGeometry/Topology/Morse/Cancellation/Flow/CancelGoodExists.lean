@@ -49,13 +49,13 @@ theorem posPart_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     posPart c.d.hk (c.sheetNeg v) = v := by
   unfold sheetNeg
   rw [ModelField.posPart_add, ModelField.posPart_smul, c.posPart_e₀', smul_zero, zero_add,
-    ModelField.posPart_recombine]
+    Morse.CellAttachment.posPart_recombine]
 
 theorem negPart_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     negPart c.d.hk (c.sheetNeg v) =
       (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • negPart c.d.hk c.e₀' := by
   unfold sheetNeg
-  rw [ModelField.negPart_add, ModelField.negPart_smul, ModelField.negPart_recombine, add_zero]
+  rw [ModelField.negPart_add, ModelField.negPart_smul, Morse.CellAttachment.negPart_recombine, add_zero]
 
 theorem uq_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     uq c.d.hk c.hkq (c.sheetNeg v) = -(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2)) := by

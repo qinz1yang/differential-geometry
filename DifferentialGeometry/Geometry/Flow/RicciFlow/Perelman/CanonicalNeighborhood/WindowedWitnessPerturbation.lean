@@ -7,6 +7,9 @@ import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
+import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
+import DifferentialGeometry.Geometry.Metric.Convergence.StrictJetBounds
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Pointwise
 
 set_option autoImplicit false
 noncomputable section
@@ -32,16 +35,6 @@ private theorem mapCInf_add_on_open {V : Set E} (hV : IsOpen V)
     (hgc : ∀ n, ContDiffOn ℝ ∞ (g n) V) (hg₀c : ContDiffOn ℝ ∞ g₀ V) :
     MapCInfConvergenceOnCompacts V (fun n y => f n y + g n y) (fun y => f₀ y + g₀ y) :=
   DifferentialGeometry.Analysis.MapCInfConvergenceOnCompacts.add_on_open hV hf hg hfc hf₀c hgc hg₀c
-
-private theorem mapCInf_zero_of_uniform_sampled_jets
-    {U : Set E} (hU : IsOpen U) {J : Set ℝ}
-    (f : ℕ → ℝ → E → F) (hf : ∀ n t, t ∈ J → ContDiffOn ℝ ∞ (f n t) U)
-    (hunif : ∀ K : Set E, IsCompact K → K ⊆ U → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
-      ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K, ‖iteratedFDeriv ℝ r (f n t) y‖ ≤ ε)
-    (θ : ℕ → ℕ) (hθ : Tendsto θ atTop atTop) (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ J) :
-    MapCInfConvergenceOnCompacts U (fun n => f (θ n) (τ n)) (fun _ => 0) :=
-  DifferentialGeometry.Analysis.mapCInfConvergence_zero_of_uniform_sampled_jets
-    hU f hf hunif θ hθ τ hτ
 
 end Calculus
 
@@ -146,7 +139,7 @@ theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
         Pi.smul_apply, Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using hh
     have hdiff : MapCInfConvergenceOnCompacts V
         (fun n => comp (A' (m n) (tau n) - A (tau n))) (fun _ => 0) :=
-      mapCInf_zero_of_uniform_sampled_jets hV (fun n s => comp (A' n s - A s))
+      Analysis.mapCInfConvergence_zero_of_uniform_sampled_jets hV (fun n s => comp (A' n s - A s))
         (fun n s _ => hcomp _) (fun Q hQ hQV r ε hε => hunif slots Q hQ hQV r ε hε)
         m hm tau htau
     have hweight : MapCInfConvergenceOnCompacts V (fun n (_ : E) => alpha n • (1 : ℝ))
@@ -165,38 +158,6 @@ theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
       ring
     · funext y
       simp only [comp, mul_zero, add_zero]
-
-omit [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-private theorem exists_compact_chart_sequence_of_tendsto (p : M)
-    {V : Set E} (hV : IsOpen V) (hpV : extChartAt I p p ∈ V)
-    (y : ℕ → M) (hy : Tendsto y atTop (𝓝 p)) :
-    ∃ (K : Set E) (z : ℕ → E), IsCompact K ∧ K ⊆ V ∧ extChartAt I p p ∈ K ∧
-      (∀ n, z n ∈ K) ∧ Tendsto z atTop (𝓝 (extChartAt I p p)) ∧
-      ∀ᶠ n in atTop, (extChartAt I p).symm (z n) = y n := by
-  classical
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (hV.mem_nhds hpV)
-  let K := Metric.closedBall (extChartAt I p p) (r / 2)
-  have hK : IsCompact K := isCompact_closedBall _ _
-  have hKV : K ⊆ V := (Metric.closedBall_subset_ball (by linarith)).trans hball
-  have hpK : extChartAt I p p ∈ K := Metric.mem_closedBall_self (by linarith)
-  have hchart : Tendsto (fun n => extChartAt I p (y n)) atTop (𝓝 (extChartAt I p p)) :=
-    (continuousAt_extChartAt (I := I) p).tendsto.comp hy
-  have hnear : ∀ᶠ n in atTop, extChartAt I p (y n) ∈ K :=
-    hchart (Metric.closedBall_mem_nhds _ (by linarith))
-  let z (n : ℕ) := if extChartAt I p (y n) ∈ K then extChartAt I p (y n)
-    else extChartAt I p p
-  have hzK (n : ℕ) : z n ∈ K := by
-    dsimp only [z]
-    split_ifs with hn
-    · exact hn
-    · exact hpK
-  have heq : z =ᶠ[atTop] (fun n => extChartAt I p (y n)) := by
-    filter_upwards [hnear] with n hn
-    exact ite_eq_left hn
-  have hz := (tendsto_congr' heq).2 hchart
-  refine ⟨K, z, hK, hKV, hpK, hzK, hz, ?_⟩
-  filter_upwards [heq, hy (extChartAt_source_mem_nhds (I := I) p)] with n hn hsrc
-  rw [hn, (extChartAt I p).left_inv hsrc]
 
 theorem weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -235,7 +196,7 @@ theorem weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
         (alpha₀ • A t - beta₀ • B u)
         (scaleMetric c₀ hc₀ (g u)) (scaleMetric c₀ hc₀ (g u)) p)) := by
   obtain ⟨K, z, hK, hKV, hpK, hzK, hz, heq⟩ :=
-    exists_compact_chart_sequence_of_tendsto p hV hpV y hy
+    exists_compact_chart_sequence p hV hpV y hy
   have hn := weighted_error_covariant_norm_tendsto_of_uniform_perturbation g A B A' p hV hVt
     hgram hA hB hunif m hm tau upsilon htau hupsilon ht hu htlim hulim c alpha beta hc hc₀
     hclim halim hblim hK hKV z hzK hpK hz a
@@ -243,49 +204,6 @@ theorem weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
   apply hn.congr'
   filter_upwards [heq] with n hn
   rw [hn]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-private theorem closedBall_scaleMetric_eq_div_sqrt (g : SmoothRiemannianMetric I M)
-    {c : ℝ} (hc : 0 < c) (p : M) (R : ℝ) :
-    riemannianClosedBallOf (scaleMetric c hc g) p R =
-      riemannianClosedBallOf g p (R / Real.sqrt c) := by
-  have hh := riemannianClosedBallOf_scaleMetric c hc g p (R / Real.sqrt c)
-  have hcancel : Real.sqrt c * (R / Real.sqrt c) = R := by
-    field_simp [ne_of_gt (Real.sqrt_pos.mpr hc)]
-  rwa [hcancel] at hh
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [CompleteSpace E] [I.Boundaryless] in
-private theorem mem_closedBall_scaleMetric_of_tendsto (g : SmoothRiemannianMetric I M)
-    (center y : ℕ → M) {p y₀ : M}
-    (hcenter : Tendsto center atTop (𝓝 p)) (hy : Tendsto y atTop (𝓝 y₀))
-    (c : ℕ → ℝ) (hc : ∀ n, 0 < c n) {c₀ : ℝ} (hc₀ : 0 < c₀)
-    (hclim : Tendsto c atTop (𝓝 c₀)) (R : ℝ)
-    (hball : ∀ n, y n ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) g) (center n) R) :
-    y₀ ∈ riemannianClosedBallOf (scaleMetric c₀ hc₀ g) p R := by
-  have hbound (n : ℕ) : riemannianEDistOf g p (y n) ≤
-      riemannianEDistOf g p (center n) + ENNReal.ofReal (R / Real.sqrt (c n)) := by
-    have hh := hball n
-    rw [closedBall_scaleMetric_eq_div_sqrt] at hh
-    change riemannianEDistOf g (center n) (y n) ≤ ENNReal.ofReal (R / Real.sqrt (c n)) at hh
-    let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    exact (Manifold.riemannianEDist_triangle (I := I) (x := p) (y := center n) (z := y n)).trans
-      (add_le_add le_rfl hh)
-  have hleft : Tendsto (fun n => riemannianEDistOf g p (y n)) atTop
-      (𝓝 (riemannianEDistOf g p y₀)) := (continuous_riemannianEDist g p).tendsto y₀ |>.comp hy
-  have hcenter' : Tendsto (fun n => riemannianEDistOf g p (center n)) atTop
-      (𝓝 (riemannianEDistOf g p p)) :=
-    (continuous_riemannianEDist g p).tendsto p |>.comp hcenter
-  have hradius : Tendsto (fun n => ENNReal.ofReal (R / Real.sqrt (c n))) atTop
-      (𝓝 (ENNReal.ofReal (R / Real.sqrt c₀))) :=
-    ENNReal.continuous_ofReal.continuousAt.tendsto.comp
-      (tendsto_const_nhds.div hclim.sqrt (ne_of_gt (Real.sqrt_pos.mpr hc₀)))
-  have hle := le_of_tendsto_of_tendsto hleft (hcenter'.add hradius)
-    (Filter.Eventually.of_forall hbound)
-  rw [riemannianEDistOf_self, zero_add] at hle
-  rw [closedBall_scaleMetric_eq_div_sqrt]
-  exact hle
 
 variable [SigmaCompactSpace M] in
 theorem eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
@@ -363,7 +281,7 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturba
     (continuous_fst.tendsto w).comp hwlim
   have hylim : Tendsto (fun n => y (phi n)) atTop (𝓝 w.2) :=
     (continuous_snd.tendsto w).comp hwlim
-  have hwball := mem_closedBall_scaleMetric_of_tendsto (g 0) (fun n => center (pick n))
+  have hwball := Geometry.Metric.scaled_closedBall_mem_of_limit (g 0) (fun n => center (pick n))
     (fun n => y (phi n)) (hcenter.comp hpick) hylim (fun n => c (pick n))
     (fun n => hc (pick n)) hc₀ (hclim.comp hpick) R (fun n => hy (phi n))
   obtain ⟨V, hV, hwV, hVt, hgram, hA, hB⟩ := hregular w.2 hw.2
@@ -451,12 +369,12 @@ private theorem pullback_tower_chart_eq {D : RealTimeInterval}
       OpenPartialHomeomorph.subtypeRestr_source] at hxlocal
     exact hxlocal
   have hxcoe : (x : N) = (extChartAt I3 (p : N)).symm z :=
-    extChartAt_opens_symm_coe U p hz
+    openRestrictionVolume_inverse_chart U p hz
   let vU : Fin 2 → TangentSpace I3 x := fun j => chartBasisVecFiber (I := I3) p (slots j) x
   let v : Fin 2 → TangentSpace I3 (x : N) :=
     fun j => chartBasisVecFiber (I := I3) (p : N) (slots j) (x : N)
   have hvv : ∀ j, vU j = v j := fun j =>
-    chartBasisVecFiber_restrictOpen U p x hxchart (slots j)
+    chartBasisVec_open U p x hxchart (slots j)
   rw [← (hC q τ hτ x).1]
   rw [← hxcoe]
   have heq := scalar_time_towers_eq (uniqueDiffOn_Icc hcb)
@@ -891,7 +809,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
       (𝓝 (t - (eps * S₀.scalar t x)⁻¹)) :=
     tendsto_const_nhds.sub ((tendsto_const_nhds.mul hscalar).inv₀
       (mul_ne_zero W.eps_pos.ne' W.scalar_pos.ne'))
-  have hBuff := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
+  have hBuff := DifferentialGeometry.Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint (show 0 ≤ modelRadius eps + 1 by linarith) W.embedding.open_source
     W.buffered_ball (fun z => W.model.S.scalar 0 z) hscalarModel hcone
   have hOldSmall : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
@@ -901,7 +819,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
     have hyR : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
         ENNReal.ofReal (modelRadius eps) := hy
     exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith))
-  have hCmp := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
+  have hCmp := DifferentialGeometry.Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint hR.le (isOpen_lt (continuous_riemannianEDist (W.model.S.base.metric 0)
       W.model.basepoint) continuous_const) hOldSmall (fun z => W.model.S.scalar 0 z)
       hscalarModel hcone

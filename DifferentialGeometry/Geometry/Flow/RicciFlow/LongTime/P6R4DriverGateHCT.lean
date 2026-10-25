@@ -473,8 +473,8 @@ theorem hK_R4center_of_env {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hnrS := fun n w h1 h2 => hnrS n w h1 h2) (hwinF := hwinFK) (hgate := hgateK)
       (ρs := fun n _ => (q.rescale (c n) (hc n)).neckRadius (Tn n) / Real.sqrt 2)
       (hceil := hceilK) (hsepρ := hsepρK)
-      (hpre1 := fun n e he => derivativeBoundBefore_mono_qcan _ (hqle n) (hp1 n e he))
-      (hpre2 := fun n => derivativeBoundBefore_mono_qcan _ (hqle n) (hp2 n))
+      (hpre1 := fun n e he => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hqle n) (hp1 n e he))
+      (hpre2 := fun n => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hqle n) (hp2 n))
 
 theorem hTR_of_driver_gate :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧

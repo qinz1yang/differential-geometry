@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.Smo
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
 import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
+import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
 
 set_option autoImplicit false
 
@@ -30,30 +31,6 @@ variable {E : Type uE} [eAdd : NormedAddCommGroup E] [nE : NormedSpace Real E]
   [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [boundarylessI : I.Boundaryless]
-
-private theorem update_snoc_last
-    {V : Type*} {n : Nat} (v : Fin n -> V) (w z : V) :
-    Function.update (Fin.snoc v w : Fin (n + 1) -> V) (Fin.last n) z =
-      (Fin.snoc v z : Fin (n + 1) -> V) := by
-  funext i
-  rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
-  · rw [Function.update_of_ne (Fin.castSucc_lt_last j).ne,
-      Fin.snoc_castSucc, Fin.snoc_castSucc]
-  · rw [Function.update_self, Fin.snoc_last]
-
-private theorem update_snoc_castSucc
-    {V : Type*} {n : Nat} (v : Fin n -> V) (w z : V) (i : Fin n) :
-    Function.update (Fin.snoc v w : Fin (n + 1) -> V) i.castSucc z =
-      (Fin.snoc (Function.update v i z) w : Fin (n + 1) -> V) := by
-  funext j
-  rcases Fin.eq_castSucc_or_eq_last j with ⟨a, rfl⟩ | rfl
-  · rw [Fin.snoc_castSucc]
-    rcases eq_or_ne a i with rfl | hai
-    · rw [Function.update_self, Function.update_self]
-    · rw [Function.update_of_ne (fun h => hai (Fin.castSucc_injective _ h)),
-        Function.update_of_ne hai, Fin.snoc_castSucc]
-  · rw [Function.update_of_ne (Fin.castSucc_lt_last i).ne',
-      Fin.snoc_last, Fin.snoc_last]
 
 private theorem sum_erase_last
     {V : Type*} [AddCommGroup V] {n : Nat} (f : Fin (n + 1) -> V) :
@@ -133,7 +110,7 @@ private noncomputable def curvLastCov
     have hmap :=
       (curvCovDeriv (I := I) (M := M) g k x).map_update_add
         m (Fin.last (k + 3)) w z
-    simpa only [m, update_snoc_last] using hmap
+    simpa only [m, RicciFlow.update_snoc_last] using hmap
   map_smul' := by
     intro c w
     let m : Fin (k + 4) -> TangentSpace I x := Fin.snoc v w
@@ -142,7 +119,7 @@ private noncomputable def curvLastCov
         m (Fin.last (k + 3)) c w
     change curvCovDeriv (I := I) (M := M) g k x (Fin.snoc v (c • w)) =
       c • curvCovDeriv (I := I) (M := M) g k x (Fin.snoc v w)
-    simpa only [m, update_snoc_last] using hmap
+    simpa only [m, RicciFlow.update_snoc_last] using hmap
 
 noncomputable def curvOpN
     (g : SmoothRiemannianMetric I M) (k : Nat) (x : M)
@@ -309,7 +286,7 @@ theorem curvOpN_eq_sharp
   rw [Tensor0SBundle.cotangentToDual_apply,
     DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S_apply]
   exact congrArg (curvCovDeriv (I := I) (M := M) g k x)
-    (update_snoc_last v 0 w).symm
+    (RicciFlow.update_snoc_last v 0 w).symm
 
 noncomputable def curvOpNForm
     (g : SmoothRiemannianMetric I M) (k : Nat)
@@ -681,12 +658,12 @@ private theorem curvOpNabla_eval_sum
                 (curvSlotCov (I := I) g k X Y x i))
               U) := by
   rw [curvOpNablaForm_apply (I := I) g k X Y x U]
-  rw [update_snoc_last]
+  rw [RicciFlow.update_snoc_last]
   congr 1
   rw [sum_erase_last]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [update_snoc_castSucc]
+  rw [RicciFlow.update_snoc_castSucc]
   have hsec :
       (fun p : M =>
         (Fin.snoc
@@ -757,12 +734,12 @@ private theorem curvOpNabla_curry
       congr 1
       · rw [curvNextForm, hslots_one]
         rw [DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S_apply]
-        rw [update_snoc_last, Fin.cons_snoc_eq_snoc_cons]
+        rw [RicciFlow.update_snoc_last, Fin.cons_snoc_eq_snoc_cons]
       · apply Finset.sum_congr rfl
         intro i hi
         rw [curvCorrectionForm, hslots_one]
         rw [DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S_apply]
-        rw [update_snoc_last]
+        rw [RicciFlow.update_snoc_last]
     _ = (curvNextForm (I := I) g k X Y x +
         ∑ i : Fin (k + 3), curvCorrectionForm (I := I) g k X Y x i) slots := by
       simp
@@ -1861,14 +1838,14 @@ theorem curvOpN_cov
     _ = curvCovDeriv (I := I) (M := M) g (k + 1) x
         (Fin.snoc (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x))
           (slots 0)) := by
-      rw [update_snoc_last, Fin.cons_snoc_eq_snoc_cons]
+      rw [RicciFlow.update_snoc_last, Fin.cons_snoc_eq_snoc_cons]
     _ = DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S
         (I := I) (curvCovDeriv (I := I) (M := M) g (k + 1) x)
         (Fin.snoc (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x)) 0)
         (Fin.last ((k + 1) + 3)) slots := by
       rw [hslots_one]
       rw [DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S_apply]
-      rw [update_snoc_last]
+      rw [RicciFlow.update_snoc_last]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in

@@ -135,7 +135,7 @@ theorem sharpTermEndo_inner_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
             (fun y : M => (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ y) (W y)) x (V0 x))) :=
       ContMDiff.clm_bundle_apply (b := id)
         (leviCivitaSection_contMDiff (I := I) g₀
-          (endoApplySection_contMDiff (I := I) (M := M) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) W))
+          (endoApplySection_contMDiff_aux (I := I) (M := M) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) W))
         V0.contMDiff
     have hcovWsec : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
@@ -146,7 +146,7 @@ theorem sharpTermEndo_inner_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
         (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
           ((metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x)
             ((LeviCivita (I := I) g₀).toFun (fun y : M => W y) x (V0 x)))) :=
-      endoApplySection_contMDiff (I := I) (M := M) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
+      endoApplySection_contMDiff_aux (I := I) (M := M) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
         ⟨_, hcovWsec⟩
     refine (hΛcovW.sub_section hcovW).congr (fun x => ?_)
     rw [endoCovariantDerivative_apply (I := I) (M := M) g₀

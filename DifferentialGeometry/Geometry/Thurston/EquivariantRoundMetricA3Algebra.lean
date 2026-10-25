@@ -16,28 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-omit [I.Boundaryless] [T2Space M] in
-theorem exists_orthonormalBasis_of_finrank_two (g : SmoothRiemannianMetric I M) (x : M)
-    (hdim : Module.finrank ℝ E = 2) :
-    ∃ basis : Module.Basis (Fin 2) ℝ (TangentSpace I x),
-      ∀ i j : Fin 2, g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
-  have hdimT : Module.finrank ℝ (TangentSpace I x) = 2 :=
-    (show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl).trans hdim
-  let D := (tangentMetricData (I := I) g x).metric
-  let _ : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
-  let _ : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
-  let _ : InnerProductSpace ℝ (TangentSpace I x) :=
-    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
-  let ob : OrthonormalBasis (Fin 2) ℝ (TangentSpace I x) :=
-    (stdOrthonormalBasis ℝ (TangentSpace I x)).reindex (finCongr hdimT)
-  refine ⟨ob.toBasis, fun i j => ?_⟩
-  have hinner : Inner.inner ℝ (ob i) (ob j) = D.inner (ob i) (ob j) :=
-    MetricFiberData.toCore_inner D (ob i) (ob j)
-  change D.inner (ob i) (ob j) = if i = j then 1 else 0
-  rw [← hinner]
-  exact ob.inner_eq_ite i j
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 theorem inner_eq_sum_repr_of_orthonormal (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis (Fin 2) ℝ (TangentSpace I x))
@@ -58,7 +36,7 @@ theorem inner_eq_sum_repr_of_orthonormal (g : SmoothRiemannianMetric I M) {x : M
 theorem mem_curvatureOperatorNonnegativeCone_of_finrank_two (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (x : M) (hR : 0 ≤ metricScalarAt g x) :
     metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) := by
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasis_of_finrank_two g x hdim
+  obtain ⟨basis, horth⟩ := exists_metric_orthonormal_basis_two g x hdim
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
   intro n c v w
   let d : Fin n → ℝ := fun i => basis.repr (v i) 0 * basis.repr (w i) 1 -
@@ -119,7 +97,7 @@ theorem normSq0S_metricRm04At_eq_sq_of_finrank_two (hdim : Module.finrank ℝ E 
     (g : SmoothRiemannianMetric I M) (x : M) :
     normSq0S g x 4 (metricRm04At g x) = metricScalarAt g x ^ 2 := by
   classical
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasis_of_finrank_two g x hdim
+  obtain ⟨basis, horth⟩ := exists_metric_orthonormal_basis_two g x hdim
   let δ : Fin 2 → Fin 2 → ℝ := fun i j => if i = j then 1 else 0
   have hinv : MetricInverseInBasis (I := I) g x basis δ := by
     intro i j

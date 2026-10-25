@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 
@@ -125,7 +126,7 @@ theorem metricSourceCapture_of_metricComparisonOn
           (mfderiv I3 I3 (F.partialDiffeomorph i) y v) := hh
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
     linarith
-  have hcap := ball_subset_image_of_metric_lower_crossModel (h 0) (g i 0)
+  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (h 0) (g i 0)
     (F.partialDiffeomorph i) Lp.basepoint hR hsqrt hK hsrc hlower
   have hr' : r ≤ R / Real.sqrt 2 := by
     rw [le_div_iff₀ hsqrt, hRdef]
@@ -137,7 +138,7 @@ theorem metricSourceCapture_of_metricComparisonOn
   have hy' : y ∈ riemannianBallOf (I := I3) (g i 0)
       (F.partialDiffeomorph i Lp.basepoint) (R / Real.sqrt 2) := by
     rw [gzero i, F.basepoint_map i]
-    exact riemannianBallOf_mono _ _ hr' hy
+    exact DifferentialGeometry.riemannianBallOf_mono _ _ hr' hy
   obtain ⟨z, hz, hzy⟩ := hcap hy'
   exact ⟨z, hsrc hz, hzy⟩
 

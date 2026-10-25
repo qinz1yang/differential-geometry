@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 
 set_option autoImplicit false
 
@@ -10,9 +11,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem planeOfCircle_norm (t : Circle) : ‖planeOfCircle t‖ = 1 := by
-  rw [planeOfCircle, LinearIsometryEquiv.norm_map, Circle.norm_coe]
-
 private theorem rimRadius_pos {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
     0 < 1 + (1 / 16 : ℝ) * p.2.1 := by
   have h := (abs_lt.mp hp.1).1
@@ -21,7 +19,7 @@ private theorem rimRadius_pos {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 
 private theorem rimMap_norm {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
     ‖(neckRim (1 / 16) p).1‖ = 1 + (1 / 16 : ℝ) * p.2.1 := by
   rw [neckRim, norm_smul, Real.norm_of_nonneg (rimRadius_pos hp).le,
-    planeOfCircle_norm, mul_one]
+    norm_planeOfCircle_eq_one, mul_one]
 
 private def rimInverse (q : EuclideanSpace ℝ (Fin 2) × ℝ) : Circle × (ℝ × ℝ) :=
   (unitOf (Complex.orthonormalBasisOneI.repr.symm q.1),
@@ -149,7 +147,7 @@ theorem standardCycleRim_quadrant {p : Circle × (ℝ × ℝ)}
       (0 ≤ (standardCycleRim p).2 ∧ ‖(standardCycleRim p).1‖ ≤ 1)) := by
   change ¬ ((1 / 16 : ℝ) * p.2.2 ≤ 0 ∨
     (0 ≤ (1 / 16 : ℝ) * p.2.2 ∧ ‖(1 + (1 / 16 : ℝ) * p.2.1) • planeOfCircle p.1‖ ≤ 1))
-  rw [norm_smul, Real.norm_of_nonneg (by linarith), planeOfCircle_norm, mul_one]
+  rw [norm_smul, Real.norm_of_nonneg (by linarith), norm_planeOfCircle_eq_one, mul_one]
   rintro (h | ⟨h0, h1⟩) <;> linarith
 
 theorem standardCycleRim_rounding {p : Circle × (ℝ × ℝ)}

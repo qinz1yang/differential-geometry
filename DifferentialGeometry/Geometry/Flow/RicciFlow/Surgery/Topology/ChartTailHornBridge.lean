@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTubeIndexBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+import DifferentialGeometry.Geometry.Neck.ScaleComparison
 
 set_option autoImplicit false
 
@@ -13,23 +14,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem abs_ratio_sub_one_le_of_common_scale
-    (R Q₀ Q₁ η : ℝ) (hQ₀ : 0 < Q₀) (hQ₁ : 0 < Q₁) (hη : η ≤ 1 / 2)
-    (h₀ : |R / Q₀ - 1| ≤ η) (h₁ : |R / Q₁ - 1| ≤ η) :
-    |Q₀ / Q₁ - 1| ≤ 4 * η := by
-  have hlow : 1 / 2 ≤ R / Q₀ := by
-    have h := (abs_le.mp h₀).1
-    linarith only [h, hη]
-  have hid : (R / Q₀) * (Q₀ / Q₁ - 1) = (R / Q₁ - 1) - (R / Q₀ - 1) := by
-    field_simp
-    ring
-  have hdiff : |(R / Q₀) * (Q₀ / Q₁ - 1)| ≤ 2 * η := by
-    rw [hid]
-    exact (abs_sub _ _).trans (by linarith only [h₀, h₁])
-  rw [abs_mul, abs_of_pos (lt_of_lt_of_le (by norm_num) hlow)] at hdiff
-  have hprod := mul_le_mul_of_nonneg_right hlow (abs_nonneg (Q₀ / Q₁ - 1))
-  linarith only [hdiff, hprod]
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -56,7 +40,7 @@ theorem NormalizedNeck.scale_ratio_of_common_point {g : SmoothRiemannianMetric T
     e₁.trans (mul_le_mul_of_nonneg_left (le_max_left δ₁ δ₂) (by norm_num))
   have h₂ : |metricScalarAt g (N₂.chart x₂) / N₂.scale - 1| ≤ 4323 * max δ₁ δ₂ :=
     e₂.trans (mul_le_mul_of_nonneg_left (le_max_right δ₁ δ₂) (by norm_num))
-  have h := abs_ratio_sub_one_le_of_common_scale (metricScalarAt g (N₂.chart x₂))
+  have h := Geometry.Neck.abs_ratio_sub_one_le_of_common_normalization (metricScalarAt g (N₂.chart x₂))
     N₁.scale N₂.scale (4323 * max δ₁ δ₂) N₁.scale_pos N₂.scale_pos hsmall h₁ h₂
   have h4 : 4 * (4323 * max δ₁ δ₂) = 17292 * max δ₁ δ₂ := by ring
   linarith only [h, h4]

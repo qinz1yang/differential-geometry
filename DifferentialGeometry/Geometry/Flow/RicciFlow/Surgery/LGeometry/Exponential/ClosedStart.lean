@@ -17,14 +17,11 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Connection (trivToE)
 
-open private mem_regularizedStage_Ioo mem_regularizedStage_Icc LWindow.mem_range_of_mem_Icc
-  eq_of_mem_Ioo_of_mem_Icc contDiffAt_familySeed exists_mem_Ioo_not_mem_range exists_stage_nhds
-  hasPrefixFamily_end IsHistoryLGeodesicPrefix HasPrefixFamily from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open private mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc contDiffAt_familySeed exists_mem_Ioo_not_mem_range exists_stage_nhds hasPrefixFamily_end IsHistoryLGeodesicPrefix HasPrefixFamily from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private lt_stageEndTime_of_mem_stageDomain from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
-open private exists_mem_stageDomain le_of_mem_stageDomain from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+open private exists_mem_stageDomain from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (le_of_mem_stageDomain)
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -62,7 +59,7 @@ private theorem regularizedStageEnd_le_self {T v : ℝ} (hv : 0 ≤ v) (j : Fin 
         Real.sqrt_le_sqrt (by linarith [le_max_left (T - v ^ 2) (H.time j)])
     _ = v := Real.sqrt_sq hv
 
-private theorem stageRegularizedLagrangian_congr_nhds (j : Fin (H.eventCount + 1)) (T : ℝ)
+theorem stageRegularizedLagrangian_congr_nhds (j : Fin (H.eventCount + 1)) (T : ℝ)
     {α β : ℝ → (H.stage j).Carrier} {r : ℝ} (h : α =ᶠ[𝓝 r] β) :
     H.stageRegularizedLagrangian j T α r = H.stageRegularizedLagrangian j T β r := by
   have hvel : lVelocity (I := ThreeModel) α r = lVelocity (I := ThreeModel) β r := by

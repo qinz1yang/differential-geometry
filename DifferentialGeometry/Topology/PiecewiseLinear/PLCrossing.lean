@@ -41,7 +41,7 @@ theorem IsPLHomeomorphOn.postcomp_continuousLinearEquiv [FiniteDimensional ℝ G
   dsimp only [Function.comp_apply]
   rw [hf.bijOn.invOn_invFunOn.2 hyQ, e.apply_symm_apply]
 
-private theorem mem_map_continuousLinearEquiv (e : E ≃L[ℝ] F) {P : Submodule ℝ E} {v : E} :
+theorem mem_map_continuousLinearEquiv (e : E ≃L[ℝ] F) {P : Submodule ℝ E} {v : E} :
     e v ∈ P.map e.toLinearMap ↔ v ∈ P := by
   constructor
   · rintro ⟨w, hw, heq⟩

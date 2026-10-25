@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
 import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
+import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
 
 set_option autoImplicit false
 
@@ -177,15 +178,6 @@ theorem mvfderiv_component_apply (χ : M → EuclideanSpace ℝ (Fin 2)) {y : M}
   have h := _root_.mvfderiv_comp_apply y P.differentiableAt.mdifferentiableAt hχ w
   rw [mvfderiv_eq_fderiv, P.fderiv] at h
   exact h
-
-theorem norm_le_two_mul_of_components {v : EuclideanSpace ℝ (Fin 2)} {a : ℝ}
-    (ha : 0 ≤ a) (hv : ∀ j, |v j| ≤ a) : ‖v‖ ≤ 2 * a := by
-  have hsq : ‖v‖ ^ 2 = v 0 ^ 2 + v 1 ^ 2 := by
-    simp [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two, Real.norm_eq_abs]
-  have h0 := (sq_le_sq₀ (abs_nonneg (v 0)) ha).mpr (hv 0)
-  have h1 := (sq_le_sq₀ (abs_nonneg (v 1)) ha).mpr (hv 1)
-  rw [sq_abs] at h0 h1
-  nlinarith [norm_nonneg v]
 
 theorem rankTwo_adapted_of_scaled_perturbation (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {x : M} {χ J P : M → EuclideanSpace ℝ (Fin 2)} {γ q : ℝ}
@@ -414,7 +406,7 @@ theorem edgeCollar_scaled_operator_bound (g : SmoothRiemannianMetric I M)
           2 * (ι * Real.sqrt (g.inner y w w)) := by ring
     rw [h4]
     linarith
-  have hpair := norm_le_two_mul_of_components (v := q • mvfderiv I
+  have hpair := rankTwo_norm_le (v := q • mvfderiv I
     (edgeReferenceCoordinates ![f, η]) y w - q • mvfderiv I χ y w)
     (a := 4 * ι * Real.sqrt (g.inner y w w)) (by positivity) (by
       intro j

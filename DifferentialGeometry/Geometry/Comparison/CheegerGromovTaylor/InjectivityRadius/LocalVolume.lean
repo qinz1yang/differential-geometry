@@ -83,7 +83,7 @@ theorem intrInj_ge_cgt_of_ball
     apply intrinsicFrame_curvatureNorm_le_of_ball (I := I) g hEnorm p hRm
     linarith
   exact intrinsicInjRadius_ge_cheeger_gromov_taylor_on (I := I) g hEnorm p hK hR hRpi hrad
-    (intrinsicFrame_localOn_of_local_curvature (I := I) g hEnorm p hK.le hRρ hRm herror)
+    (Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall (I := I) g hEnorm p hK.le hRρ hRm herror)
     hr₀ hfit hquarter
 
 theorem exists_uniform_local_cgt_radius
@@ -101,7 +101,7 @@ theorem exists_uniform_local_cgt_radius
           intrinsicPullVol (I := I) g hEnorm p (R / 4)) ≤
         intrinsicInjRadius (I := I) g hEnorm p := by
   obtain ⟨r, hr, hrρ, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E) hρ hK.le
+    Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E) hρ hK.le
   let R : ℝ := min r (Real.pi / Real.sqrt K)
   have hR : 0 < R := lt_min hr (div_pos Real.pi_pos (Real.sqrt_pos.mpr hK))
   have hRr : R ≤ r := min_le_left _ _
@@ -258,7 +258,7 @@ theorem intrInj_ge_vol_of_ball
     rw [edist_comm, IsRiemannianManifold.out (I := I) p y] at hy'
     exact hy'.trans_le (ENNReal.ofReal_le_ofReal (by linarith))
   exact intrinsicInj_ge_vol (I := I) g hEnorm p hK hR hRpi hball
-    (intrinsicFrame_localOn_of_local_curvature (I := I) g hEnorm p hK.le hRρ hRm herror)
+    (Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall (I := I) g hEnorm p hK.le hRρ hRm herror)
     hr₀ hs hfit hquarter hq hRic hvol
 
 theorem exists_uniform_local_volume_inj_radius
@@ -280,7 +280,7 @@ theorem exists_uniform_local_volume_inj_radius
             ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4))) ≤
         intrinsicInjRadius (I := I) g hEnorm p := by
   obtain ⟨r, hr, hrρ, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E) hρ hK.le
+    Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E) hρ hK.le
   let R : ℝ := min r (Real.pi / Real.sqrt K)
   have hR : 0 < R := lt_min hr (div_pos Real.pi_pos (Real.sqrt_pos.mpr hK))
   have hRr : R ≤ r := min_le_left _ _

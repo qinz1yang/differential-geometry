@@ -10,7 +10,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.Compactness
 
-private theorem exists_pos_uniform_finite {ι : Type*} [Finite ι]
+theorem exists_pos_uniform_finite {ι : Type*} [Finite ι]
     (P : ι → ℝ → Prop)
     (hP : ∀ i, ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε → P i δ) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ i δ, 0 < δ → δ < ε → P i δ := by

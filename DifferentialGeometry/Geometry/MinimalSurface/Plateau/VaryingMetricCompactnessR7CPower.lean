@@ -62,14 +62,6 @@ theorem interior_decay_of_hole_filling_generic {ε K Λ : ℝ} (hε : 0 < ε) (h
     exact h
   exact hN e heanti he0 heΛ hdrop k
 
-private theorem dist_normalize_of_norm_le_one_R7C {x : ℂ} (hx : x ≠ 0) (hx1 : ‖x‖ ≤ 1) :
-    dist x (NormedSpace.normalize x) = 1 - ‖x‖ := by
-  have he : x - NormedSpace.normalize x = (‖x‖ - 1) • NormedSpace.normalize x := by
-    rw [sub_smul, one_smul, NormedSpace.norm_smul_normalize]
-  rw [dist_eq_norm, he, norm_smul, Real.norm_eq_abs, NormedSpace.norm_normalize hx,
-    mul_one, abs_of_nonpos (by linarith)]
-  ring
-
 private theorem exists_uniform_energy_power_bound_R7C
     (f : ℕ → ℂ → ℝ) (N₀ Ni : ℕ) {Λ εh Kh δb α Cb : ℝ}
     (hf0 : ∀ n z, 0 ≤ f n z)
@@ -142,7 +134,7 @@ private theorem exists_uniform_energy_power_bound_R7C
       have hcs : c ∈ sphere (0 : ℂ) 1 := by
         rw [mem_sphere, dist_zero_right]
         exact NormedSpace.norm_normalize hx0
-      have hxc : dist x c = 1 - ‖x‖ := dist_normalize_of_norm_le_one_R7C hx0 hx1
+      have hxc : dist x c = 1 - ‖x‖ := dist_normalize_of_norm_le_one hx0 hx1
       have hsub : closedBall x s ⊆ closedBall c (A2 * s) ∩ D := by
         intro z hz
         refine ⟨?_, ?_⟩
@@ -269,7 +261,7 @@ theorem eventually_truncated_ball_power_bound [T3Space M] [SecondCountableTopolo
   set D : Set ℂ := closedBall (0 : ℂ) 1 with hDdef
   set f : ℕ → ℂ → ℝ := fun n => diskMapEnergyDensity G (diskExtension (u n)) with hfdef
   have hf0 : ∀ n z, 0 ≤ f n z := fun n z =>
-    div_nonneg (add_nonneg (metric_inner_self_nonneg G _ _) (metric_inner_self_nonneg G _ _))
+    div_nonneg (add_nonneg (DifferentialGeometry.metric_inner_self_nonneg G _ _) (DifferentialGeometry.metric_inner_self_nonneg G _ _))
       (by norm_num)
   obtain ⟨Kb, θb, εb, sb, hθb0, hθb1, hεb, hsb, hsb8, hbev⟩ :=
     eventually_boundary_dyadic_decay hdim hC hCB hrel hΓ θ hθ hu huC huθ hΛ0 hA
@@ -307,7 +299,7 @@ theorem eventually_truncated_ball_power_bound [T3Space M] [SecondCountableTopolo
     · have h1 := (abs_le.mp (hrn x (hWB' x.property) v)).2
       have h2 := hGle x v
       rw [SmoothRiemannianMetric.restrictOpen_inner] at h2
-      have h3 := metric_inner_self_nonneg G (x : M) v
+      have h3 := DifferentialGeometry.metric_inner_self_nonneg G (x : M) v
       linarith only [h1, h2, h3]
     · have h1 := (abs_le.mp (hrn x (hWB' (hOW hx)) v)).1
       linarith only [h1]

@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Analysis.Complex.Trigonometric
 import DifferentialGeometry.Analysis.Real.Reciprocal
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -93,7 +94,7 @@ theorem cos_nonneg_aux {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ Real.pi / 2) : 0 �
   Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith) h1
 
 theorem cos_lt_one_aux {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ Real.pi / 2) : Real.cos θ < 1 := by
-  have hs := sin_pos_aux h0 h1
+  have hs := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.sin_pos_aux h0 h1
   have hc := Real.sin_sq_add_cos_sq θ
   have hc1 := Real.cos_le_one θ
   rcases hc1.lt_or_eq with h | h
@@ -101,11 +102,11 @@ theorem cos_lt_one_aux {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ Real.pi / 2) : Real
   · rw [h] at hc
     nlinarith
 
-theorem sin_θ₁_pos : 0 < Real.sin σ.θ₁ := sin_pos_aux σ.θ₁_pos σ.θ₁_le
+theorem sin_θ₁_pos : 0 < Real.sin σ.θ₁ := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.sin_pos_aux σ.θ₁_pos σ.θ₁_le
 
-theorem sin_θ₂_pos : 0 < Real.sin σ.θ₂ := sin_pos_aux σ.θ₂_pos σ.θ₂_le
+theorem sin_θ₂_pos : 0 < Real.sin σ.θ₂ := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.sin_pos_aux σ.θ₂_pos σ.θ₂_le
 
-theorem sin_θ₃_pos : 0 < Real.sin σ.θ₃ := sin_pos_aux σ.θ₃_pos σ.θ₃_le
+theorem sin_θ₃_pos : 0 < Real.sin σ.θ₃ := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.sin_pos_aux σ.θ₃_pos σ.θ₃_le
 
 theorem cos_θ₁_nonneg : 0 ≤ Real.cos σ.θ₁ := cos_nonneg_aux σ.θ₁_pos σ.θ₁_le
 
@@ -490,14 +491,14 @@ theorem apexOne_refl_one (z : ℂ) : σ.apexOne (σ.refl 1 z) = conj (σ.apexOne
   simp only [apexOne, rotOne_refl_one, map_add, map_div₀, map_pow, map_ofNat]
 
 theorem apexOne_refl_two (z : ℂ) : σ.apexOne (σ.refl 2 z) = conj (σ.apexOne z) := by
-  simp only [apexOne, rotOne_refl_two, mul_pow, exp_pow_eq_one σ.θ₁_mul, one_mul, map_add,
+  simp only [apexOne, rotOne_refl_two, mul_pow, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_pow_eq_one σ.θ₁_mul, one_mul, map_add,
     map_div₀, map_pow, map_ofNat]
 
 theorem apexTwo_refl_two (z : ℂ) : σ.apexTwo (σ.refl 2 z) = conj (σ.apexTwo z) := by
   simp only [apexTwo, rotTwo_refl_two, map_add, map_div₀, map_pow, map_ofNat, map_neg]
 
 theorem apexTwo_refl_zero (z : ℂ) : σ.apexTwo (σ.refl 0 z) = conj (σ.apexTwo z) := by
-  simp only [apexTwo, rotTwo_refl_zero, mul_pow, exp_pow_eq_one σ.θ₂_mul, one_mul, map_add,
+  simp only [apexTwo, rotTwo_refl_zero, mul_pow, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_pow_eq_one σ.θ₂_mul, one_mul, map_add,
     map_div₀, map_pow, map_ofNat, map_neg]
 
 theorem outerGerm_refl_zero (z : ℂ) :
@@ -537,10 +538,6 @@ theorem segment_identity {r μ ℓ X Y : ℝ} (hr : r ^ 2 = X ^ 2 + Y ^ 2)
   rw [this, e1, e2]
   ring
 
-theorem normSq_eq_sq_norm (w : ℂ) : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
-  rw [Complex.sq_norm, Complex.normSq_apply]
-  ring
-
 def cofZeroThree (z : ℂ) : ℝ :=
   1 / (‖z‖ + z.re) + 1 / (‖z - σ.vertexTwo‖ + (Real.sin σ.θ₁ - z.re))
 
@@ -560,8 +557,8 @@ theorem canon_add_canon_zero_three {z : ℂ} (h1 : 0 < ‖z‖ + z.re)
     change ‖z - σ.vertexTwo‖ - σ.radTwo + (‖z‖ - σ.radThree) = _
     linarith
   rw [e, cofZeroThree]
-  refine segment_identity (normSq_eq_sq_norm z) ?_ h1 h2
-  rw [normSq_eq_sq_norm, sub_re, sub_im, vertexTwo, ofReal_re, ofReal_im, sub_zero]
+  refine segment_identity (DifferentialGeometry.Geometry.sq_norm_complex z) ?_ h1 h2
+  rw [DifferentialGeometry.Geometry.sq_norm_complex, sub_re, sub_im, vertexTwo, ofReal_re, ofReal_im, sub_zero]
   rfl
 
 theorem canon_add_canon_one_three {z : ℂ} (h1 : 0 < ‖z‖ + (exp (-((σ.θ₃ : ℂ) * I)) * z).re)
@@ -583,8 +580,8 @@ theorem canon_add_canon_one_three {z : ℂ} (h1 : 0 < ‖z‖ + (exp (-((σ.θ�
     rw [wallSide_one_eq_rotThree, neg_sq]
   rw [e, cofOneThree, hw]
   refine segment_identity ?_ ?_ h1 h2
-  · rw [← hnz, normSq_eq_sq_norm]
-  · rw [← hnv, normSq_eq_sq_norm, sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
+  · rw [← hnz, DifferentialGeometry.Geometry.sq_norm_complex]
+  · rw [← hnv, DifferentialGeometry.Geometry.sq_norm_complex, sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
 
 theorem canon_add_canon_one_two {z : ℂ} (h1 : 0 < ‖z - σ.vertexTwo‖ + (σ.rotTwo z).re)
     (h2 : 0 < ‖z - σ.vertexOne‖ + (Real.sin σ.θ₃ - (σ.rotTwo z).re)) :
@@ -605,9 +602,9 @@ theorem canon_add_canon_one_two {z : ℂ} (h1 : 0 < ‖z - σ.vertexTwo‖ + (σ
     linarith
   rw [e, cofOneTwo]
   refine segment_identity ?_ ?_ h1 h2
-  · rw [← hn2, normSq_eq_sq_norm]
+  · rw [← hn2, DifferentialGeometry.Geometry.sq_norm_complex]
     rfl
-  · rw [← hn1, normSq_eq_sq_norm, sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
+  · rw [← hn1, DifferentialGeometry.Geometry.sq_norm_complex, sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
     rfl
 
 theorem wallSide_zero_apply (z : ℂ) : σ.wallSide 0 z = z.im := rfl

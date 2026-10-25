@@ -64,7 +64,7 @@ private theorem gramCLM_norm_le : ‖(IsCoercive.gramCLM :
   rw [LinearIsometryEquiv.norm_map]
   exact B.le_opNorm v
 
-private theorem inverse_gram_norm_le {B : E →L[ℝ] E →L[ℝ] ℝ}
+theorem inverse_gram_norm_le {B : E →L[ℝ] E →L[ℝ] ℝ}
     (hB : ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B v v) :
     IsUnit (IsCoercive.gramCLM B) ∧ ‖Ring.inverse (IsCoercive.gramCLM B)‖ ≤ 2 := by
   have hco : IsCoercive B := ⟨1 / 2, by norm_num, fun v => by
@@ -147,7 +147,7 @@ private theorem pullbackMetricCoefficients_rotate
     Function.comp_apply]
   rfl
 
-private theorem pullbackMetricCoefficients_eqOn
+theorem pullbackMetricCoefficients_eqOn
     (g : SmoothRiemannianMetric I M) {F G : E → M} {U : Set E}
     (hU : IsOpen U) (hFG : EqOn F G U) :
     EqOn (pullbackMetricCoefficients g F) (pullbackMetricCoefficients g G) U := by
@@ -159,7 +159,7 @@ private theorem pullbackMetricCoefficients_eqOn
   rfl
 
 omit [IsManifold I ∞ M] in
-private theorem exists_rotated_chart
+theorem exists_rotated_chart
     (c : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) {r : ℝ}
     (hc : c.source = Metric.ball (0 : E) r) (Q : E ≃ₗᵢ[ℝ] E) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞,
@@ -179,7 +179,7 @@ private theorem exists_rotated_chart
   rw [hsource] at h
   exact h.symm
 
-private theorem normal_chart_bounds_of_eqOn [CompleteSpace E]
+theorem normal_chart_bounds_of_eqOn [CompleteSpace E]
     (g : SmoothRiemannianMetric I M) (Φ : E → M)
     (B : E → E →L[ℝ] E →L[ℝ] ℝ) (a D : ℝ) (K : ℕ)
     (ha : 0 < a) (hB : ContDiff ℝ ∞ B)
@@ -226,7 +226,7 @@ private theorem normal_chart_bounds_of_eqOn [CompleteSpace E]
     exact (add_le_add (hderiv q hq z hzopen) (hInvBound q hq z hzopen)).trans
       (by linarith only)
 
-private theorem exists_rotated_chart_with_bounds [CompleteSpace E]
+theorem exists_rotated_chart_with_bounds [CompleteSpace E]
     (g : SmoothRiemannianMetric I M) (F : E → M)
     (B : E → E →L[ℝ] E →L[ℝ] ℝ)
     (hF : ContMDiff 𝓘(ℝ, E) I ∞ F) (hB : ContDiff ℝ ∞ B)
@@ -355,7 +355,7 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
   obtain ⟨r, hr, hrhalf, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E)
+    Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E)
       (show (0 : ℝ) < 1 / 2 by norm_num) hA.le
   let a : ℝ := min (r / 4) (min (1 / 8) (ι / 4))
   have ha : 0 < a := lt_min (div_pos hr (by norm_num))
@@ -424,11 +424,11 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
       (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ 2 * ‖v‖ ^ 2 := by
     intro z hz v
     have hzr : ‖z‖ < 2 * a := by simpa only [Metric.mem_ball, dist_zero_right] using hz
-    exact intrinsicFrameMetric_bounds_of_local_curvature P.metric hEnorm p hA.le hRm
+    exact Comparison.Jacobi.intrinsicFrameMetric_bounds_of_gronwall P.metric hEnorm p hA.le hRm
       (by linarith only [hzr, h2ahalf]) (herror ‖z‖ (norm_nonneg _) (hzr.le.trans h2ar.le)) v
   have hlocal : IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ F
       (Metric.ball (0 : E) (2 * a)) :=
-    intrinsicFrame_localOn_of_local_curvature P.metric hEnorm p hA.le
+    Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall P.metric hEnorm p hA.le
       (by linarith only [h2ahalf] : 2 * a ≤ 1) hRm
       (fun s hs hsr => herror s hs (hsr.trans h2ar.le))
   obtain ⟨c⟩ := exists_intrinsic_ball_chart P.metric hEnorm p hlocal

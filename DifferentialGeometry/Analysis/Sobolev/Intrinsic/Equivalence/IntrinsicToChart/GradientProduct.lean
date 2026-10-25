@@ -111,38 +111,6 @@ lemma gradFun_mul_pointwise
     rw [hd_ρ_def]
     exact DifferentialGeometry.Geometry.Operator.inner_gradFun (I := I) g ρ x v]
 
-lemma continuous_sqrt_g_inner_gradFun_self
-    [I.Boundaryless]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    Continuous (fun x : M => Real.sqrt
-      (g.inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x))) := by
-  have hcont := TangentBundle.continuous_g_inner_of_smooth_sections
-    (I := I) (M := M) g
-    (DifferentialGeometry.Geometry.Operator.gradG (I := I) g ⟨_, hf⟩)
-    (DifferentialGeometry.Geometry.Operator.gradG (I := I) g ⟨_, hf⟩)
-  have hcoe : (fun x : M => g.inner x
-        ((DifferentialGeometry.Geometry.Operator.gradG (I := I) g ⟨_, hf⟩ :
-          Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-          ((DifferentialGeometry.Geometry.Operator.gradG (I := I) g ⟨_, hf⟩ :
-            Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)) =
-      (fun x : M => g.inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x)) := by
-    funext x
-    rw [DifferentialGeometry.Geometry.Operator.grad_g_apply (I := I) g ⟨_, hf⟩ x]
-    change g.inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x) =
-      g.inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x)
-    rfl
-  rw [hcoe] at hcont
-  exact Real.continuous_sqrt.comp hcont
-
 lemma exists_continuous_sup_of_compactSpace
     [CompactSpace M]
     {f : M → ℝ} (hf : Continuous f) (hf_nn : ∀ x, 0 ≤ f x) :
@@ -203,7 +171,7 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
             ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
             ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)))
-      (continuous_sqrt_g_inner_gradFun_self (I := I) (M := M) g ρ.contMDiff)
+      (Equivalence.continuous_g_norm_gradFun (I := I) (M := M) g ρ.contMDiff)
       (fun _ => Real.sqrt_nonneg _)
   refine ⟨max 1 K_grad_ρ, le_trans zero_le_one (le_max_left _ _), ?_⟩
   intro x

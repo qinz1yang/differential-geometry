@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusLocalCasesSTR
+import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ local instance carrierSmooth_RimsFinalSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrie
 
 theorem norm_sq_coords (c : rows.circle.Base) :
     ‖vOf c‖ ^ 2 = vOf c 0 * vOf c 0 + vOf c 1 * vOf c 1 := by
-  rw [← real_inner_self_eq_norm_sq, inner_two]
+  rw [← real_inner_self_eq_norm_sq, DifferentialGeometry.MetricGeometry.inner_fin_two]
 
 theorem cusp_ball (c : rows.circle.Base) (hA : phiCusp c = 0)
     (hB : phiBall c ≤ 0) : phiBall c < 0 := by

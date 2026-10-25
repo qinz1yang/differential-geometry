@@ -64,7 +64,7 @@ private theorem exists_unit_minimizing_initial_vector
     rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hlen]
   have hunit : g.inner p u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
       inv_mul_cancel₀ hd.ne', one_pow]
   have hsmul : d • u = v := by
     dsimp only [u]

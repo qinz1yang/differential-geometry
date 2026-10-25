@@ -53,7 +53,7 @@ theorem gradient_riemannianEDist_normSq_eq_one_of_complete
     g.inner x (gradientFun (I := I) g (fun y => (riemannianEDist I q y).toReal) x)
       (gradientFun (I := I) g (fun y => (riemannianEDist I q y).toReal) x) = 1 := by
   obtain ⟨v, hexp, hlen⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top (I := I) g hEnorm q x hfin
+    minExp_of_ne_top (I := I) g hEnorm q x hfin
   have hpos : 0 < (riemannianEDist I q x).toReal := ENNReal.toReal_pos (by
     rw [← IsRiemannianManifold.out (I := I)]
     exact fun hz => hqx (edist_eq_zero.mp hz)) hfin
@@ -65,7 +65,7 @@ theorem gradient_riemannianEDist_normSq_eq_one_of_complete
     exact hlen
   rw [← hend] at hd ⊢
   rw [gradient_dist_of_minimizing_exp (I := I) g hEnorm q v hv hmin hd,
-    gInner_smul_self (I := I) g]
+    SmoothRiemannianMetric.metric_inner_smul_self (I := I) g]
   have hspeed : g.inner (intrinsicGeodesic (I := I) g hEnorm q v 1)
       (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm q v) 1)
       (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm q v) 1) =
@@ -119,7 +119,7 @@ private theorem exists_open_gradient_riemannianEDistOf_normSq_eq_one_of_nonzero_
   have hgrad : gradientFun g' (fun y => (riemannianEDist I q y).toReal) x =
       gradientFun g (fun y => (riemannianEDistOf g q y).toReal) x := by
     rw [gradientFun_congr_metric g g' _ (heq x hx)]
-    apply SmoothRiemannianMetric.eq_of_inner_eq_gen g
+    apply Connection.SmoothRiemannianMetric.eq_of_inner_eq g
     intro w
     rw [inner_gradientFun, inner_gradientFun, mvfderiv_real_eq_mfderiv,
       mvfderiv_real_eq_mfderiv, hfun.mfderiv_eq]

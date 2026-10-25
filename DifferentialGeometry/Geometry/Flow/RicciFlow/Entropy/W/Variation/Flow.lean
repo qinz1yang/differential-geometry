@@ -334,7 +334,7 @@ theorem revGradSq_time
         (mvfderiv (I := I) ft x X) s := by
     simpa only [G, f, ft] using
       potential_df_time (I := I) Dr G V u n hu hpos hs hspos x X
-  have hmain := normGradSq_time (I := I) G.metric f ft Q hg hdf
+  have hmain := Geometry.hasDerivAt_normGradSq (I := I) G.metric f ft Q hg hdf
   have hderiv :
       2 * Q (fun a : Fin 2 =>
           if a = 0 then gradientFun (I := I) (G.metric s) (f s) x

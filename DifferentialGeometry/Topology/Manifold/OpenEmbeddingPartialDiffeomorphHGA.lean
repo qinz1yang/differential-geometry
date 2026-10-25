@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.SmoothEmbedding
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
 
 set_option autoImplicit false
 
@@ -16,12 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-
-private theorem isInvertible_of_injective_HGA {T : E →L[ℝ] E}
-    (hT : Function.Injective T) : T.IsInvertible := by
-  have hs : Function.Surjective T := LinearMap.injective_iff_surjective.mp hT
-  exact ⟨ContinuousLinearEquiv.ofBijective T (LinearMap.ker_eq_bot.mpr hT)
-    (LinearMap.range_eq_top.mpr hs), rfl⟩
 
 theorem partialDiffeomorph_of_open_smooth_embedding [Nonempty M]
     (U : Opens M) (f : M → N) (hf : ContMDiffOn I I ∞ f U)
@@ -41,7 +36,7 @@ theorem partialDiffeomorph_of_open_smooth_embedding [Nonempty M]
     have hder : fderiv ℝ (writtenInExtChartAt I I y f) (extChartAt I y y) = mfderiv I I f y := by
       rw [hmd.mfderiv_abuse, I.range_eq_univ, fderivWithin_univ]
     rw [hder]
-    exact isInvertible_of_injective_HGA hinjm
+    exact Geometry.Collapse.FiniteCategory.isInvertible_of_injective_endo hinjm
   exact exists_partialDiffeomorph_of_injOn U.isOpen
     (DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty U.isOpen hf hinv)
     hinj

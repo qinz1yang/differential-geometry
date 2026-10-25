@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
 import DifferentialGeometry.Topology.PlanarJordan.Crosscut
+import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
 open Set
 
@@ -12,7 +13,7 @@ namespace DifferentialGeometry.Topology.PlanarJordan
 
 open Schoenflies
 
-private theorem exists_homeomorph_closed_disk_extending_crosscut_aux
+theorem exists_homeomorph_closed_disk_extending_crosscut_aux
     {C P Q : Set Plane} {p q : Plane}
     (hC : IsJordanCurve C) (hP : IsArcBetween P p q) (hQ : IsArcBetween Q p q)
     (hp : p ∈ C) (hq : q ∈ C)
@@ -62,10 +63,10 @@ private theorem exists_homeomorph_closed_disk_extending_crosscut_aux
   let T₂ := closure (inside (A₂ ∪ Q))
   have he₁image : e₁ '' D₁ = T₁ := by
     dsimp [D₁, T₁]
-    rw [e₁.image_closure, image_inside, he₁curve]
+    rw [e₁.image_closure, image_inside_homeomorph, he₁curve]
   have he₂image : e₂ '' D₂ = T₂ := by
     dsimp [D₂, T₂]
-    rw [e₂.image_closure, image_inside, he₂curve]
+    rw [e₂.image_closure, image_inside_homeomorph, he₂curve]
   have hsep₁ := jordan_curve_theorem (isJordanCurve_cut_arc_union hP hcut hPC)
   have hsep₂ := jordan_curve_theorem (isJordanCurve_cut_arc_union hP hcut.symm hPC)
   have hA₁sub : A₁ ⊆ D₁ := fun _ hx =>
@@ -137,44 +138,6 @@ theorem exists_homeomorph_extending_crosscut
     · rw [d.extendById_apply_of_mem hclosed hdfront hxD]
       exact congrArg Subtype.val (hdC ⟨x, hxD⟩ (hxD.elim id (fun h => (hx h).elim)))
     · exact d.extendById_apply_of_notMem hclosed hdfront hxD
-
-theorem exists_homeomorph_closed_disk_extending_crosscut
-    {C P Q : Set Plane} {p q : Plane}
-    (hC : IsJordanCurve C) (hP : IsArcBetween P p q) (hQ : IsArcBetween Q p q)
-    (hp : p ∈ C) (hq : q ∈ C)
-    (hPC : P \ {p, q} ⊆ inside C) (hQC : Q \ {p, q} ⊆ inside C)
-    (f : ArcHomeo P Q p q p q) :
-    ∃ d : ↥(C ∪ inside C) ≃ₜ ↥(C ∪ inside C),
-      (∀ x : ↥(C ∪ inside C), (x : Plane) ∈ P → (d x : Plane) = f.toFun x) ∧
-      ∀ x : ↥(C ∪ inside C), (x : Plane) ∈ C → d x = x := by
-  obtain ⟨e, heP, heC, _⟩ :=
-    exists_homeomorph_extending_crosscut hC hP hQ hp hq hPC hQC f
-  let S : Set Plane := C ∪ inside C
-  have hmaps : MapsTo e S S := by
-    intro x hx
-    by_contra hxnot
-    have hxout : e x ∉ inside C := fun hin => hxnot (Or.inr hin)
-    have hee : e (e x) = e x := heC hxout
-    have hxe : e x = x := e.injective hee
-    exact hxnot (by simpa [hxe] using hx)
-  have hiff (x : Plane) : x ∈ S ↔ e x ∈ S := by
-    constructor
-    · intro hx
-      exact hmaps hx
-    · intro hx
-      by_contra hxnot
-      have hxout : x ∉ inside C := fun hin => hxnot (Or.inr hin)
-      rw [heC hxout] at hx
-      exact hxnot hx
-  let d : S ≃ₜ S := e.subtype (fun x => hiff x)
-  refine ⟨d, ?_, ?_⟩
-  · intro x hxP
-    change e (x : Plane) = f.toFun (x : Plane)
-    exact heP hxP
-  · intro x hxC
-    apply Subtype.ext
-    change e (x : Plane) = (x : Plane)
-    exact heC (fun hin => inside_subset_compl hin hxC)
 
 theorem exists_homeomorph_image_crosscut_dist_lt
     {C P Q : Set Plane} {p q : Plane}

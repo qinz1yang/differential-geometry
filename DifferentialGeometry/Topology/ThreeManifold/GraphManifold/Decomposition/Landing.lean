@@ -24,7 +24,7 @@ theorem strongCertificate_of_adapted (Rw : Rows W E)
     Nonempty (StrongCertificate W E) :=
   strongCertificate_of_remaining_layers Rw
     (fun Rw V vlink circ _ O olink N hN => exists_seams_faces Rw V vlink circ O olink N hN)
-    exists_globalFaceFunctions hA stub_exists_arcLayer
+    exists_globalFaceFunctions hA exists_arcLayer
 
 theorem strongCertificate_of_prepared_adapted (Pr : PreparedGraphManifoldRows W E)
     (hA : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows),
@@ -32,7 +32,7 @@ theorem strongCertificate_of_prepared_adapted (Pr : PreparedGraphManifoldRows W 
     Nonempty (StrongCertificate W E) :=
   strongCertificate_of_prepared_remaining_layers Pr
     (fun Rw V vlink circ _ O olink N hN => exists_seams_faces Rw V vlink circ O olink N hN)
-    hA stub_exists_arcLayer
+    hA exists_arcLayer
 
 theorem strongCertificate_of_adapted_V1_GFIN (Pr : Prepared W E)
     (hA : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows),
@@ -40,7 +40,7 @@ theorem strongCertificate_of_adapted_V1_GFIN (Pr : Prepared W E)
     Nonempty (StrongCertificate W E) :=
   strongCertificate_of_remaining_layers_V1_GFIN Pr
     (fun Rw V vlink circ _ O olink N hN => exists_seams_faces Rw V vlink circ O olink N hN)
-    hA stub_exists_arcLayer
+    hA exists_arcLayer
 
 def strongCertificateOfAdapted (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe) :
@@ -55,7 +55,7 @@ def strongCertificateOfAdapted (Pr : PreparedGraphManifoldRows W E)
   let F := hSF.choose_spec.choose
   let sf := hSF.choose_spec.choose_spec.some
   strongCertificateOfRemainingLabelled Pr.rows Pr.globalFaces safe V vlink O A S F sf
-    (stub_exists_arcLayer Pr safe A V vlink O S F sf (A.handleEndLayer vlink sf)).some
+    (exists_arcLayer Pr safe A V vlink O S F sf (A.handleEndLayer vlink sf)).some
 
 theorem strongCertificateOfAdapted_GFIN_circ (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe) :

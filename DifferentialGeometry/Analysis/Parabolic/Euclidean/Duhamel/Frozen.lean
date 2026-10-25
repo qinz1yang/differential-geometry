@@ -314,19 +314,6 @@ theorem heatSup_zero {K : ℝ≥0} (u : BoundedContinuousFunction V F)
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact heatSup_id_norm ht hu x
 
-private theorem baseFirst_int :
-    Integrable (fun z : V => ‖z‖ * baseHeat z) := by
-  have h := (gaussMoment_int (V := V) 1
-    (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul (baseHeatMass V)⁻¹
-  have heq : (fun z : V => ‖z‖ * baseHeat z) = fun z : V =>
-      (baseHeatMass V)⁻¹ *
-        (‖z‖ ^ 1 * Real.exp (-(4 : ℝ)⁻¹ * ‖z‖ ^ 2)) := by
-    funext z
-    unfold baseHeat
-    ring
-  rw [heq]
-  exact h
-
 private def scaledDt (t : ℝ)
     (du : BoundedContinuousFunction V (V →L[ℝ] F)) (x z : V) : F :=
   baseHeat z •
@@ -371,7 +358,7 @@ theorem heatScaled_time {t : ℝ} (ht : 0 < t)
     fun_prop
   have hbound_int : Integrable bound := by
     dsimp only [bound]
-    exact (baseFirst_int (V := V)).const_mul _
+    exact (baseHeatFirst_int (V := V)).const_mul _
   have hcoef : ∀ s ∈ Set.Ioi s₀,
       ‖(-(2 * heatScale s)⁻¹ : ℝ)‖ ≤ (2 * r₀)⁻¹ := by
     intro s hs_mem

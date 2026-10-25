@@ -44,11 +44,6 @@ theorem bufferedOpen_restricted_edist_eq
     simpa only [dist_comm] using (Metric.mem_ball.mp hq)
   linarith
 
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
 theorem realOpen_restricted_edist_eq :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
     let n : U := ⟨0, by constructor <;> norm_num⟩

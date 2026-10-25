@@ -4,7 +4,7 @@ import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
-import DifferentialGeometry.Bundle.SectionMFDeriv
+import DifferentialGeometry.Geometry.Bundle.SectionMFDeriv
 
 open DifferentialGeometry.Geometry.Curvature
 

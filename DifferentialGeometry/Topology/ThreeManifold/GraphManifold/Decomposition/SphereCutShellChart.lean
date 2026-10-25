@@ -242,7 +242,7 @@ theorem capCollar_image_eq (s₀ : ℝ) :
   · rintro ⟨p, hp, rfl⟩
     refine ⟨B.sphere i (ULift.up p.1, halfSpaceOneLift p.2), ⟨_, ?_, rfl⟩, rfl⟩
     change (halfSpaceOneLift p.2).val 0 < s₀
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left hp.1]
+    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left hp.1]
     exact hp.2
   · rintro ⟨c, ⟨q, hq, rfl⟩, rfl⟩
     refine ⟨(q.1.down, q.2.val 0), ⟨q.2.property, hq⟩, ?_⟩

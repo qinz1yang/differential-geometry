@@ -29,7 +29,7 @@ variable {D : RealTimeInterval}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-private theorem continuousAt_lPhaseState_of_contMDiffAt_one
+theorem continuousAt_lPhaseState_of_contMDiffAt_one
     {alpha : ℝ → M} {b : ℝ}
     (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha b) :
     ContinuousAt (fun r : ℝ =>
@@ -155,7 +155,7 @@ theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
       ∃ beta : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U ∧
         IsLRegularizedGeodesicOn S T beta U ∧ EqOn beta alpha (Icc c b) ∧
         lVelocity (I := I) beta b = lVelocity (I := I) alpha b := by
-  exact exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
+  exact DifferentialGeometry.RicciFlow.Perelman.exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
     S hS T hb hC1 hregb halpha
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -175,7 +175,7 @@ theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffOn_one
     halpha.congr_of_eventuallyEq (fun r hr =>
       heq.eventuallyEq_of_mem (Icc_mem_nhds hr.1 hr.2))
   obtain ⟨c, hc, U, hU, hsub, beta, hbeta, hgeo, hbetaEq, _⟩ :=
-    exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
+    DifferentialGeometry.RicciFlow.Perelman.exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
       S hS T hab hsigma.contMDiffAt hregb hsigmaGeo
   refine ⟨c, hc, U, hU, hsub, beta, hbeta, hgeo, ?_⟩
   intro r hr

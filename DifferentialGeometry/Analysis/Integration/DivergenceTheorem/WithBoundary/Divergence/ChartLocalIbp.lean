@@ -444,12 +444,6 @@ private theorem ibp_per_index
   exact integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable hf'g_int hfg'_int hfg_int
     hvw_diff_tsupp_phi hphi_diff_tsupp_vw
 
-private lemma localDivergenceWithin_continuousOn_baseSet
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ContinuousOn (localDivergenceWithin (I := I) g α X) (chartAt H α).source :=
-  localDivergenceWithin_continuousOn (I := I) g α X
-
 private lemma localDivergenceWithin_mul_phi_measurable
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -460,7 +454,7 @@ private lemma localDivergenceWithin_mul_phi_measurable
   have hs_open : IsOpen s := (chartAt H α).open_source
   have hs_meas : MeasurableSet s := hs_open.measurableSet
   have hldiv_cont_s : ContinuousOn (localDivergenceWithin (I := I) g α X) s :=
-    localDivergenceWithin_continuousOn_baseSet (I := I) g α X
+    localDivergenceWithin_continuousOn (I := I) g α X
   have hφ_cont_s : ContinuousOn φ s := hφ_cont.continuousOn
   have hprod_cont_s : ContinuousOn
       (fun x => localDivergenceWithin (I := I) g α X x * φ x) s :=

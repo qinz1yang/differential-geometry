@@ -211,7 +211,7 @@ variable {F : Type*}
 omit [InnerProductSpace Real V] [FiniteDimensional Real V]
   [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
   [NormedSpace Real F] [CompleteSpace F] in
-private theorem holder_bound {alpha K : NNReal} {f : V → F}
+theorem holder_bound {alpha K : NNReal} {f : V → F}
     (hf : HolderWith K alpha f) (x y : V) :
     ‖f (x - y) - f x‖ ≤ (K : Real) * ‖y‖ ^ (alpha : Real) := by
   have hxy : dist (x - y) x = ‖y‖ := by

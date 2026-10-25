@@ -140,7 +140,7 @@ private lemma eLpNorm_const_mul
   simp [Real.enorm_eq_ofReal_abs]
 
 omit [NeZero d] in
-private lemma eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :
+lemma eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :
     eLpNorm (translate k h F) 2 (volume : Measure EuclN) =
       eLpNorm F 2 (volume : Measure EuclN) := by
   set τ : EuclN ≃ₜ EuclN :=

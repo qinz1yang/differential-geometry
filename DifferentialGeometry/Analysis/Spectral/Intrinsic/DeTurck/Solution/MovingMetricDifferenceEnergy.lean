@@ -398,49 +398,6 @@ theorem movingMetricReaction_eq_in_basis
   exact ricciReactionContractInBasis_eq (I := I) (M := M) g Q W
     (Module.finBasis Real (TangentSpace I x)) basis hg
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem metricInv_unique
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (A B : Idx → Idx → Real)
-    (hA : MetricInverseInBasis (I := I) g x basis A)
-    (hB : MetricInverseInBasis (I := I) g x basis B) :
-    A = B := by
-  classical
-  funext i j
-  calc
-    A i j = ∑ k : Idx, A i k * (if k = j then (1 : Real) else 0) := by
-      rw [Finset.sum_eq_single j]
-      · simp
-      · intro k _ hkj
-        simp [hkj]
-      · intro hj
-        exact absurd (Finset.mem_univ j) hj
-    _ = ∑ k : Idx, A i k *
-          (∑ l : Idx, g.inner x (basis k) (basis l) * B l j) := by
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [(hB k j).2]
-    _ = ∑ l : Idx,
-          (∑ k : Idx, A i k * g.inner x (basis k) (basis l)) * B l j := by
-      simp_rw [Finset.mul_sum]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun l _ => ?_
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      ring
-    _ = ∑ l : Idx, (if i = l then (1 : Real) else 0) * B l j := by
-      refine Finset.sum_congr rfl fun l _ => ?_
-      rw [(hA i l).1]
-    _ = B i j := by
-      rw [Finset.sum_eq_single i]
-      · simp
-      · intro l _ hli
-        simp [Ne.symm hli]
-      · intro hi
-        exact absurd (Finset.mem_univ i) hi
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 theorem movingMetricReaction_eq_in_orthonormal_basis
@@ -471,7 +428,7 @@ theorem movingMetricReaction_eq_in_orthonormal_basis
     (I := I) (g t) basis horth
   have heq : basisInvMetric (I := I) (g t) x basis =
       identityInvMetric (Idx := Idx) :=
-    metricInv_unique (I := I) (M := M) (g t) x basis _ _ hcanon hid
+    MetricInverseInBasis.unique (I := I) (M := M) (g t) x basis _ _ hcanon hid
   rw [heq]
   exact metricVariationContract_identityInvMetric
     (Idx := Idx)

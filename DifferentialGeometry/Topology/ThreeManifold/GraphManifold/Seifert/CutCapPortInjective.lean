@@ -131,13 +131,6 @@ def cutCapCoreComponentHomeomorph (T : SphericalTubeSystem M) (x : T.core) :
     continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk hmem
     continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk hinv }
 
-private theorem cutCapPortMap_comp {A B C : Type*} [TopologicalSpace A]
-    [TopologicalSpace B] [TopologicalSpace C] (f : C(A, B)) (g : C(B, C)) (a : A) :
-    FundamentalGroup.map (g.comp f) a =
-      (FundamentalGroup.map g (f a)).comp (FundamentalGroup.map f a) := by
-  ext p
-  exact Path.Homotopic.Quotient.map_comp
-
 def cutCapCoreComponentAmbient (T : SphericalTubeSystem M) (x : T.core) :
     C(connectedComponent x, M.Carrier) :=
   ⟨fun y => y.val.val, continuous_subtype_val.comp continuous_subtype_val⟩
@@ -162,7 +155,7 @@ theorem cutCapCoreComponentAmbient_injective (T : SphericalTubeSystem M)
         {ConnectedComponents.mk (cutCapCoreHomeomorph T x)}).comp f := by
     ext z
     exact (cutCapCoreHomeomorph_val T z.val).symm
-  rw [hcomp, cutCapPortMap_comp]
+  rw [hcomp, fundamentalGroup_map_comp]
   exact hi.comp he
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
@@ -236,7 +229,7 @@ theorem cutCapPortInjective_iff
   rw [← cutCapPortComponentLift_ambient X G j havoid t₀]
   change Injective (FundamentalGroup.map ((cutCapCoreComponentAmbient X.tubes x).comp i) t₀) ↔
     Injective (FundamentalGroup.map (κ.comp i) t₀)
-  rw [cutCapPortMap_comp, cutCapPortMap_comp]
+  rw [fundamentalGroup_map_comp, fundamentalGroup_map_comp]
   constructor
   · intro h
     have hi : Injective (FundamentalGroup.map i t₀) := by

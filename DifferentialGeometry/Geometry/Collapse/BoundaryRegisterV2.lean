@@ -86,13 +86,6 @@ structure BoundaryRegisterV2 (D : BoundaryEarlyData) (T : BoundaryThresholdsV2 D
   tail_edgeCollar : ∀ n : ℕ, tail ≤ n → 16 * (100 * later.excl.Δ) / 5 < n
   tail_Δ : ∀ n : ℕ, tail ≤ n → 48 * later.excl.Δ < n
 
-private theorem natCast_gt_of_ceil_add_one_le_VAL2 {M : ℝ} {n : ℕ} (h : ⌈M⌉₊ + 1 ≤ n) :
-    M < n := by
-  have h1 : M ≤ (⌈M⌉₊ : ℝ) := Nat.le_ceil M
-  have h2 : ((⌈M⌉₊ + 1 : ℕ) : ℝ) ≤ n := by exact_mod_cast h
-  push_cast at h2
-  linarith
-
 theorem exists_boundaryRegisterV2 (D : BoundaryEarlyData) (T : BoundaryThresholdsV2 D) :
     Nonempty (BoundaryRegisterV2 D T) := by
   obtain ⟨st⟩ := exists_closedStage D.toClosedEarlyData
@@ -149,7 +142,7 @@ theorem exists_boundaryRegisterV2 (D : BoundaryEarlyData) (T : BoundaryThreshold
     rw [lt_div_iff₀ (by positivity)] at h
     linarith
   all_goals intro n hn
-  all_goals have hMn : M < n := natCast_gt_of_ceil_add_one_le_VAL2 ((le_max_right _ _).trans hn)
+  all_goals have hMn : M < n := natCast_gt_of_ceil_add_one_le ((le_max_right _ _).trans hn)
   · have h1 : (closedWPrime la.scale)⁻¹ < n := (le_max_left _ _).trans_lt hMn
     have hn0 : (0 : ℝ) < n := (inv_pos.mpr hw').trans h1
     exact (inv_le_comm₀ hn0 hw').mpr h1.le

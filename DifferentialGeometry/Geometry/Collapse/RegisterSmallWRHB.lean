@@ -9,32 +9,29 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-private theorem exists_pos_lt_RHB {b : ℝ} (hb : 0 < b) : ∃ x, 0 < x ∧ x < b :=
-  ⟨b / 2, half_pos hb, half_lt_self hb⟩
-
 theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresholds D)
     (st : ClosedStage D) :
     ∃ la : ClosedStaticChoices D T st, la.scale.w ≤ 3 / 10 * la.excl.β₂ := by
   have hC := D.C_pos
   have he := st.e_pos
-  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt_RHB T.lc18_pos
-  obtain ⟨θs, hθs, hθsl⟩ := exists_pos_lt_RHB (show 0 < st.e 2 / (10 * D.C 2) by
+  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt T.lc18_pos
+  obtain ⟨θs, hθs, hθsl⟩ := exists_pos_lt (show 0 < st.e 2 / (10 * D.C 2) by
     have := hC 2; have := he 2; positivity)
-  obtain ⟨θe, hθe, hθel⟩ := exists_pos_lt_RHB
+  obtain ⟨θe, hθe, hθel⟩ := exists_pos_lt
     (show 0 < min (st.e 1 / (10 * D.C 1)) (1 / 100) by
       have := hC 1; have := he 1; exact lt_min (by positivity) (by norm_num))
-  obtain ⟨θ₂, hθ₂, hθ₂l⟩ := exists_pos_lt_RHB (show 0 < st.e 0 / (100 * D.C 0 ^ 2) by
+  obtain ⟨θ₂, hθ₂, hθ₂l⟩ := exists_pos_lt (show 0 < st.e 0 / (100 * D.C 0 ^ 2) by
     have := hC 0; have := he 0; positivity)
   have hcu := T.circleUp_pos st β₃ θs θe θ₂
-  obtain ⟨γ, hγ, hγl⟩ := exists_pos_lt_RHB
+  obtain ⟨γ, hγ, hγl⟩ := exists_pos_lt
     (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 12 by positivity) hcu)
-  obtain ⟨E, hE, hEl⟩ := exists_pos_lt_RHB (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
-  obtain ⟨δ, hδ, hδl⟩ := exists_pos_lt_RHB (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
-  obtain ⟨γc, hγc, hγcl⟩ := exists_pos_lt_RHB hcu
+  obtain ⟨E, hE, hEl⟩ := exists_pos_lt (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
+  obtain ⟨δ, hδ, hδl⟩ := exists_pos_lt (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
+  obtain ⟨γc, hγc, hγcl⟩ := exists_pos_lt hcu
   let cp : ClosedCirclePrefix := ⟨θs, θe, θ₂, γ, E, δ, γc⟩
-  obtain ⟨β₂, hβ₂, hβ₂l⟩ := exists_pos_lt_RHB
+  obtain ⟨β₂, hβ₂, hβ₂l⟩ := exists_pos_lt
     (lt_min (T.β₂Up_pos st cp β₃) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
-  obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt_RHB
+  obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt
     (lt_min (lt_min (show 0 < γc / 1000 by positivity) hcu) (show 0 < β₂ / 3 by positivity))
   let ci : ClosedCircleRequestsV2 := ⟨θs, θe, θ₂, γ, E, δ, γc, βc⟩
   obtain ⟨Δ, hΔ⟩ : ∃ x, max (10 ^ 6) (max (100 / β₂) (T.ΔLow st ci β₃ β₂)) < x :=
@@ -46,32 +43,32 @@ theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresho
   have hqb : 0 < min (min (θe ^ 2 / 10 ^ 8) (1 / (1000 * closedLongLength ex)))
       (T.errorsUp st ci ex) :=
     lt_min (lt_min (by positivity) (by positivity)) heu
-  obtain ⟨qe, hqe, hqel⟩ := exists_pos_lt_RHB hqb
-  obtain ⟨qs, hqs, hqsl⟩ := exists_pos_lt_RHB hqb
-  obtain ⟨ve, hve, hvel⟩ := exists_pos_lt_RHB (lt_min (show 0 < θe / 100 by positivity) heu)
-  obtain ⟨ε, hε, hεl⟩ := exists_pos_lt_RHB heu
-  obtain ⟨ζ, hζ, hζl⟩ := exists_pos_lt_RHB heu
-  obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt_RHB
+  obtain ⟨qe, hqe, hqel⟩ := exists_pos_lt hqb
+  obtain ⟨qs, hqs, hqsl⟩ := exists_pos_lt hqb
+  obtain ⟨ve, hve, hvel⟩ := exists_pos_lt (lt_min (show 0 < θe / 100 by positivity) heu)
+  obtain ⟨ε, hε, hεl⟩ := exists_pos_lt heu
+  obtain ⟨ζ, hζ, hζl⟩ := exists_pos_lt heu
+  obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt
     (lt_min (show (0 : ℝ) < 1 / 1000 by norm_num) heu)
-  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt_RHB (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
+  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
   let co : ClosedCoordErrors := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
   have hsu := T.sectionUp_pos st ci ex co
-  obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt_RHB
+  obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
       (show 0 < β₂ / (4 * Δ) by positivity))
-  obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt_RHB
+  obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
   let bd : ClosedBorder := ⟨τ, μ⟩
   have hW := T.lfr29W_pos st ci ex co bd
-  obtain ⟨b', hb', hb'l⟩ := exists_pos_lt_RHB
+  obtain ⟨b', hb', hb'l⟩ := exists_pos_lt
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
-  obtain ⟨s', hs', hs'l⟩ := exists_pos_lt_RHB
+  obtain ⟨s', hs', hs'l⟩ := exists_pos_lt
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   let wk : ClosedWeak := ⟨b', s'⟩
-  obtain ⟨s, hs, hsl⟩ := exists_pos_lt_RHB
+  obtain ⟨s, hs, hsl⟩ := exists_pos_lt
     (lt_min (show 0 < 1 / 10 ^ 5 * min b' s' by have := lt_min hb' hs'; positivity)
       (T.endpointUp_pos st ci ex co bd wk))
-  obtain ⟨σ, hσ, hσl⟩ := exists_pos_lt_RHB
+  obtain ⟨σ, hσ, hσl⟩ := exists_pos_lt
     (lt_min (T.σcolUp_pos st ci ex co bd wk s) one_pos)
   let er : ClosedErrorsV2 := ⟨co, bd, wk, s, σ⟩
   set Cρ := closedScaleConstantV4 D T st with hCρ
@@ -84,7 +81,7 @@ theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresho
     rw [hCρ]
     unfold closedScaleConstantV4
     positivity
-  obtain ⟨Λ, hΛ, hΛl⟩ := exists_pos_lt_RHB (show 0 < min (T.scaleUp st ci ex er)
+  obtain ⟨Λ, hΛ, hΛl⟩ := exists_pos_lt (show 0 < min (T.scaleUp st ci ex er)
       (min (1 / 10 ^ 5 / closedLongLength ex) (min (1 / 10 ^ 8 / (100 * Δ))
         (min (1 / 10 ^ 6 / (Cρ * Δ)) (min (st.e 0 / (1000 * D.C 0) / Δ)
           (min (1 / (100 * (2 * 10 ^ 6) * Δ)) (s' / (10 ^ 8 * Δ ^ 2))))))) by
@@ -93,16 +90,16 @@ theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresho
       (lt_min (by positivity) (lt_min (by positivity) (lt_min (by positivity) (by positivity)))))))
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
-  obtain ⟨w, hw, hwl'⟩ := exists_pos_lt_RHB (lt_min (lt_min (T.wUp_pos st ci ex er Λ)
+  obtain ⟨w, hw, hwl'⟩ := exists_pos_lt (lt_min (lt_min (T.wUp_pos st ci ex er Λ)
     (show 0 < euclideanThreeUnitBallVolume by unfold euclideanThreeUnitBallVolume; positivity))
     (show 0 < 3 / 10 * β₂ by positivity))
   have hwl : w < min (T.wUp st ci ex er Λ) euclideanThreeUnitBallVolume :=
     lt_of_lt_of_le hwl' (min_le_left _ _)
   have hwβ : w ≤ 3 / 10 * β₂ := (lt_of_lt_of_le hwl' (min_le_right _ _)).le
   let sc : ClosedScales := ⟨Λ, w⟩
-  obtain ⟨b, hb, hbl⟩ := exists_pos_lt_RHB
+  obtain ⟨b, hb, hbl⟩ := exists_pos_lt
     (lt_min (T.splitUp_pos st ci ex er sc) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
-  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt_RHB
+  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt
     (lt_min (T.β₁Up_pos st ci ex er sc b) (lt_min hβ₂ hζ))
   let T₀ := max (1600 * closedLongLength ex) (T.T₀Low st ci ex er sc b β₁)
   let sp : ClosedSplittings := ⟨b, β₁, T₀, T.lpa02V st ci ex er sc b β₁ T₀⟩

@@ -46,7 +46,7 @@ private theorem iteratedCovGrad_smul_real
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem pure_eq
+theorem pure_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁ =
       pureTrace (I := I) (M := M) g₀ g₁ 2 := by
@@ -217,7 +217,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
         (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
         (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁)⟩ :
           SmoothCcTensorH1 g₀ 2 2)) hout 2
-  rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 2 2
+  rw [h1_norm_sq_jet (I := I) (M := M) g₀ 2 2
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
       (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
       (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁))] at hsquare

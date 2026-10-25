@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.FirstOrderCoefficient
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.ZeroOrderCoefficient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.TopOrderH3Bounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH4Bounds
 
 set_option autoImplicit false
 
@@ -215,53 +216,6 @@ theorem bcD2_pair_abs_uniform
       mul_le_mul_of_nonneg_right hCr (sq_nonneg _)
     _ ≤ η * ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U‖ ^ 2 :=
       mul_le_mul_of_nonneg_right hcoef (sq_nonneg _)
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iterated_covgrad_comp_l2_sq
-    (g : SmoothRiemannianMetric I M) (r s l m : ℕ)
-    (S : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g r (s + l) m
-        (iteratedCovGrad (I := I) g r s l S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s (l + m) S‖ ^ 2 := by
-  simp only [SmoothCcTensor.norm_def]
-  rw [tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g r ((s + l) + m),
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g r (s + (l + m))]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  simpa only [Nat.add_assoc] using
-    riemannianFiberNormSq_iteratedCovGrad_comp
-      (I := I) (M := M) g r s l m S x
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem covgrad_jet_three_le_four
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g r (s + 1) j
-        (covGrad (I := I) (M := M) g r s S)‖ ^ 2) ≤
-      ∑ j ∈ Finset.range 4,
-        ‖iteratedCovGrad (I := I) g r s j S‖ ^ 2 := by
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-    iteratedCovGrad_zero]
-  change ‖iteratedCovGrad (I := I) g r s 1 S‖ ^ 2 +
-      ‖iteratedCovGrad (I := I) g r (s + 1) 1
-        (covGrad (I := I) (M := M) g r s S)‖ ^ 2 +
-      ‖iteratedCovGrad (I := I) g r (s + 1) 2
-        (covGrad (I := I) (M := M) g r s S)‖ ^ 2 ≤ _
-  rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 1
-      (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s 2 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
-          (I := I) (M := M) g r s 1 1 S,
-    show ‖iteratedCovGrad (I := I) g r (s + 1) 2
-      (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
-          (I := I) (M := M) g r s 1 2 S]
-  norm_num
 
 theorem top_ker_grad_h3_uniform
     (hDim : Module.finrank ℝ E = 3)

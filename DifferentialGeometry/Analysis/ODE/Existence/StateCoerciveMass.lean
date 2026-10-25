@@ -299,7 +299,7 @@ theorem exists_state_mass_solution
     have hpair : ContinuousOn (fun r : ℝ ↦ (r, γ r)) (Icc (0 : ℝ) τ) :=
       continuous_id.continuousOn.prodMk hγcont
     exact hfjoint.comp hpair (fun r hr => ⟨hr, mem_univ _⟩)
-  have hftc := forward_field_ftc_from_zero (f := f) (γ := γ) (δ := τ)
+  have hftc := ode_field_ftc_integral (f := f) (γ := γ) (T := τ)
     hγcont hγderivIci hfγcont
   have hγderivIcc : ∀ t ∈ Icc (0 : ℝ) τ,
       HasDerivWithinAt γ (f t (γ t)) (Icc (0 : ℝ) τ) t := by

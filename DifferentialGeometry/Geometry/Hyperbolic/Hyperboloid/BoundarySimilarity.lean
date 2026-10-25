@@ -181,17 +181,6 @@ theorem boundarySimilarity_coordinates (a : ℂ) (ha : a ≠ 0) (x : Hyperboloid
   field_simp
   ring
 
-private theorem northPole_denominator_ne_zero
-    (ξ : {ξ : Metric.sphere (0 : E3) 1 // ξ ≠ sphereNorthPole}) :
-    1 - (ξ.val : E3) 0 ≠ 0 := by
-  intro hz
-  have hcoord : (ξ.val : E3) 0 = 1 := by linarith
-  have hi : inner ℝ (sphereNorthPole : E3) (ξ.val : E3) = 1 := by
-    simp only [sphereNorthPole_coe, EuclideanSpace.inner_single_left, map_one, one_mul, hcoord]
-  have heq := (inner_eq_one_iff_of_norm_eq_one
-    (norm_eq_of_mem_sphere sphereNorthPole) (norm_eq_of_mem_sphere ξ.val)).mp hi
-  exact ξ.property (Subtype.ext heq.symm)
-
 theorem stereographicComplex_boundarySimilarity (a : ℂ) (ha : a ≠ 0)
     (ξ : {ξ : Metric.sphere (0 : E3) 1 // ξ ≠ sphereNorthPole}) :
     stereographicComplex

@@ -34,7 +34,7 @@ theorem exists_minimizing_unitInterval_curve
   have hEnorm : IsMetricNorm (I := I) g := isMetricNorm_of_riemannianBundle g
   have hdist (a b : M) : riemannianEDist I a b = ENNReal.ofReal (dist a b) := by
     rw [← IsRiemannianManifold.out, edist_dist]
-  obtain ⟨v, hv, hlen⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top
     g hEnorm x y (by rw [hdist]; exact ENNReal.ofReal_ne_top)
   rw [hdist, ENNReal.toReal_ofReal dist_nonneg] at hlen
   let γ := intrinsicGeodesic g hEnorm x v

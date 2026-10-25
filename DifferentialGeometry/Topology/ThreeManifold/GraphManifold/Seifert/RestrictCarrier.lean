@@ -171,7 +171,7 @@ theorem isInteriorPoint_of_mem_range (hext : ∀ i, T.externalPiece i ∉ S) {x 
       zero_mem_halfCollarSource t)
   exact (T.external_seam_disjoint i k).le_bot ⟨hxt, T.seamSurface_subset_seamCollar k hk⟩
 
-private theorem exists_positive_chart {x : W.Carrier} (hx : W.model.IsInteriorPoint x)
+theorem exists_positive_chart {x : W.Carrier} (hx : W.model.IsInteriorPoint x)
     {U : Set W.Carrier} (hU : IsOpen U) (hxU : x ∈ U) :
     ∃ φ : PartialDiffeomorph W.model (𝓡 3) W.Carrier (EuclideanSpace ℝ (Fin 3)) ∞,
       x ∈ φ.source ∧ φ.source ⊆ U ∧ ∀ y ∈ φ.source, 0 < φ y 0 := by
@@ -192,11 +192,11 @@ private theorem exists_positive_chart {x : W.Carrier} (hx : W.model.IsInteriorPo
   let φ := DifferentialGeometry.Topology.PartialDiffeomorph.restrict ψ V hV
   exact ⟨φ, ⟨hxψ, ⟨hxψ, by simp [hψx]⟩, hxU⟩, fun y hy => hy.2.2, fun y hy => hy.2.1.2⟩
 
-private theorem finrank_signedCollar :
+theorem finrank_signedCollar :
     Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) = 2 + 1 := by
   rw [Module.finrank_prod, Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self]
 
-private theorem mfderiv_snd_ne_zero (p : Torus × ℝ) :
+theorem mfderiv_snd_ne_zero (p : Torus × ℝ) :
     mfderiv signedCollarModel 𝓘(ℝ, ℝ) (Prod.snd : Torus × ℝ → ℝ) p ≠ 0 := by
   rw [mfderiv_snd]
   intro h
@@ -334,7 +334,7 @@ private theorem neg_mem_signedCollarSource' {p : Torus × EuclideanHalfSpace 1}
   have h0 : 0 ≤ p.2.val 0 := p.2.2
   exact ⟨by simp only; linarith, by simp only; linarith⟩
 
-private theorem contMDiff_halfCollar_neg :
+theorem contMDiff_halfCollar_neg :
     ContMDiff halfCollarModel signedCollarModel ∞
       (fun q : Torus × EuclideanHalfSpace 1 => (q.1, -q.2.val 0)) :=
   contMDiff_fst.prodMk (Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).neg
@@ -939,10 +939,6 @@ theorem restrict_external_collar_val (j : Fin (Fintype.card (T.RestrictSide S)))
     ((T.restrict S hS hext).external.collar j p).val =
       T.cutMap (T.sideCollar (T.restrictSide S j).val p) :=
   T.crossCollar_val S hext _ hp
-
-theorem restrict_boundary_iff (y : (T.restrictCarrier S hext).Carrier) :
-    (T.restrictCarrier S hext).model.IsBoundaryPoint y ↔ y.val ∈ T.crossingSurface S :=
-  T.restrictCarrier_isBoundaryPoint_iff S hext y
 
 end Restrict
 

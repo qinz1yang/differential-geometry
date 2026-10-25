@@ -338,37 +338,16 @@ theorem splittingProductMap_metric
   erw [inducedMetric_inner g hr hnorm e]
   exact H.trans (add_comm _ _)
 
-theorem splittingProductMap_pullback_inner
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (v : TangentSpace I x),
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
-    (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
-    ∀ (p : F × {x : M // (e x).fst = 0}) (v w : TangentSpace IP p),
-      g.inner (splittingProductMap e p)
-        (mfderiv IP I (splittingProductMap e) p v)
-        (mfderiv IP I (splittingProductMap e) p w) =
-      inner ℝ v.1 w.1 + (inducedMetric g hr hnorm e).inner p.2 v.2 w.2 :=
-  splittingProductMap_metric g hr hnorm e
-
 end Actual
-
-private theorem realProductMetric_enorm : ∀ (x : ℝ) (v : TangentSpace 𝓘(ℝ, ℝ) x),
-    ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (realFrameMetric.inner x v v)) := by
-  intro x v
-  change ‖(v : ℝ)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (v : ℝ) v))
-  rw [← norm_eq_sqrt_real_inner, ← ofReal_norm]
 
 local instance realProductMetricDimension : NeZero (Module.finrank ℝ ℝ) :=
   ⟨by rw [Module.finrank_self]; decide⟩
 
 theorem real_splittingProductMap_metric :
     letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
-      realProductMetric_enorm realFrameSplitting.{0}
+      realFrame_enorm realFrameSplitting.{0}
     letI := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-      realProductMetric_enorm realFrameSplitting.{0}
+      realFrame_enorm realFrameSplitting.{0}
     ∀ (p : ℝ × {x : ℝ // (realFrameSplitting.{0} x).fst = 0})
       (v w : TangentSpace ((𝓘(ℝ, ℝ)).prod
         𝓘(ℝ, Fin (Module.finrank ℝ ℝ - Module.finrank ℝ ℝ) → ℝ)) p),
@@ -380,15 +359,15 @@ theorem real_splittingProductMap_metric :
           𝓘(ℝ, Fin (Module.finrank ℝ ℝ - Module.finrank ℝ ℝ) → ℝ)) 𝓘(ℝ, ℝ)
             (splittingProductMap realFrameSplitting.{0}) p w) =
       (splittingProductMetric (r := 2) realFrameMetric le_rfl
-        realProductMetric_enorm realFrameSplitting.{0}).inner p v w := by
+        realFrame_enorm realFrameSplitting.{0}).inner p v w := by
   let _ := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
-    realProductMetric_enorm realFrameSplitting.{0}
+    realFrame_enorm realFrameSplitting.{0}
   let _ := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-    realProductMetric_enorm realFrameSplitting.{0}
+    realFrame_enorm realFrameSplitting.{0}
   intro p v w
   exact (splittingProductMap_metric (r := 2) realFrameMetric le_rfl
-    realProductMetric_enorm realFrameSplitting.{0} p v w).trans
+    realFrame_enorm realFrameSplitting.{0} p v w).trans
       (splittingProductMetric_inner (r := 2) realFrameMetric le_rfl
-        realProductMetric_enorm realFrameSplitting.{0} p v w).symm
+        realFrame_enorm realFrameSplitting.{0} p v w).symm
 
 end DifferentialGeometry.Geometry.ExactSplitting

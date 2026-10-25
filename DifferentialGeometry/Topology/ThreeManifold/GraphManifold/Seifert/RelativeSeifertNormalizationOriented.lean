@@ -27,13 +27,6 @@ theorem capComponentBallChart_ne_core {M Q : ClosedOrientedManifold.{u} 3}
   exact Set.disjoint_left.mp (E.capping.disjoint_capBallChart_closedBall_core b)
     ⟨z, hz, rfl⟩ ⟨y, h1.symm⟩
 
-theorem orientation_map_trans' {A B C : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C]
-    (e : A ≃ₗ[ℝ] B) (f : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin 3)) :
-    Orientation.map (Fin 3) (e.trans f) o =
-      Orientation.map (Fin 3) f (Orientation.map (Fin 3) e o) := by
-  induction o using Module.Ray.ind with | h v hv => rfl
-
 theorem mdifferentiableAt_of_bijective {X Y : Type*} [TopologicalSpace X]
     [ChartedSpace (EuclideanHalfSpace 3) X] [TopologicalSpace Y] [ChartedSpace E3 Y]
     {f : X → Y} {x : X} (h : Function.Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f x)) :
@@ -177,7 +170,7 @@ theorem mergeDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifo
   have hO : (s.orientation.orientation (K y.val) : Orientation ℝ E3 (Fin 3)) =
       s.orientation.orientation (L (g y)) := congrArg O hKy
   rw [hO, heK]
-  have step1 := orientation_map_trans' (eV.symm.trans eJ) eL
+  have step1 := orientation_map_trans (eV.symm.trans eJ) eL
     (M.orientation.orientation y.val : Orientation ℝ E3 (Fin 3))
   have step2 : Orientation.map (Fin 3) (eV.symm.trans eJ)
       (M.orientation.orientation y.val : Orientation ℝ E3 (Fin 3)) =

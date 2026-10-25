@@ -179,7 +179,7 @@ private theorem isOpenEmbedding_snd_icoReflect {α : Type*} [TopologicalSpace α
   rw [hfun] at hcomp
   exact hcomp.comp hg
 
-private theorem val_eq_bot (z : ↥(unitIntervalCollaredGluing.left 0).carrier) :
+theorem val_eq_bot (z : ↥(unitIntervalCollaredGluing.left 0).carrier) :
     (z : Icc (0:ℝ) 1) = ⊥ := by
   have hb : (z : Icc (0:ℝ) 1) ∈ (𝓡∂ 1).boundary (Icc (0:ℝ) 1) :=
     BoundaryComponent.carrier_subset_boundary _ z.2
@@ -199,7 +199,7 @@ private theorem val_eq_bot (z : ↥(unitIntervalCollaredGluing.left 0).carrier) 
     rw [hzval] at hv
     norm_num at hv
 
-private theorem val_eq_top (z : ↥(unitIntervalCollaredGluing.right 0).carrier) :
+theorem val_eq_top (z : ↥(unitIntervalCollaredGluing.right 0).carrier) :
     (z : Icc (0:ℝ) 1) = ⊤ := by
   have hb : (z : Icc (0:ℝ) 1) ∈ (𝓡∂ 1).boundary (Icc (0:ℝ) 1) :=
     BoundaryComponent.carrier_subset_boundary _ z.2
@@ -219,7 +219,7 @@ private theorem val_eq_top (z : ↥(unitIntervalCollaredGluing.right 0).carrier)
     norm_num at hv
   · simpa only [Set.mem_singleton_iff] using h
 
-private theorem eps_le_one : unitIntervalCollaredGluing.ε 0 ≤ (1:ℝ) := by
+theorem eps_le_one : unitIntervalCollaredGluing.ε 0 ≤ (1:ℝ) := by
   have heps : unitIntervalCollaredGluing.ε 0 = (1:ℝ)/4 := rfl
   rw [heps]
   norm_num

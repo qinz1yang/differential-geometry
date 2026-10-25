@@ -79,7 +79,7 @@ private theorem seam_chart_image_ball_eq_interior
     interior_closedBall (0 : ℂ) one_ne_zero] at h
   exact h
 
-private theorem seam_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
+theorem seam_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
   apply UniqueDiffOn.uniqueMDiffOn
   apply uniqueDiffOn_convex
     ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) (1 / 4)))
@@ -131,7 +131,7 @@ private theorem exists_open_original_rank_neighborhood
     exact hd
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-private theorem seam_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
+theorem seam_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
     (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
     (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z) := by

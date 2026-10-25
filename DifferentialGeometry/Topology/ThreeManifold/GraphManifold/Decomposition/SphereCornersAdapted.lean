@@ -80,9 +80,6 @@ theorem rimBox_subset_closedSquare (ρ : ℝ) : rimBox ρ ⊆ circClosedSquare �
   fun v hv => ⟨⟨by linarith [(abs_lt.1 hv.1).1], by linarith [(abs_lt.1 hv.1).2]⟩,
     ⟨by linarith [(abs_lt.1 hv.2).1], by linarith [(abs_lt.1 hv.2).2]⟩⟩
 
-theorem rimBox_mono {ρ ρ' : ℝ} (h : ρ ≤ ρ') : rimBox ρ ⊆ rimBox ρ' :=
-  fun _ hv => ⟨lt_of_lt_of_le hv.1 h, lt_of_lt_of_le hv.2 h⟩
-
 theorem continuousOn_circWideMap (b e : Bool) :
     ContinuousOn (circWideMap b e) (univ ×ˢ rimBox (5 / 2)) := by
   have h1 : ContinuousOn (fun p : Circle × (ℝ × ℝ) =>

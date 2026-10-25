@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
 import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionLift
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionSmoothInterior
 
 set_option autoImplicit false
 
@@ -14,19 +15,6 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
-
-private theorem diskMapPartial_comp_of_mdifferentiableAt
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]
-    [TopologicalSpace N] [ChartedSpace F N]
-    (p : M → N) (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)
-    {U : ℂ → M} {z : ℂ} (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
-    (v : ℂ) :
-    diskMapPartial (p ∘ U) z v =
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) p (U z) (diskMapPartial U z v) := by
-  exact congrArg (fun L : ℂ →L[ℝ] F => L v)
-    (mfderiv_comp z (hp.mdifferentiableAt (by simp)) hU)
 
 private theorem diskSmoothInterior_of_localDiffeomorph_lift
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

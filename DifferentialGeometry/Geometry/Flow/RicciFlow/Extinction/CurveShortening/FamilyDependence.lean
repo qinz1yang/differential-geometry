@@ -637,21 +637,6 @@ open scoped _root_.Topology
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-private theorem exists_uniform_initial_time_neighborhood
-    {C : Type*} [TopologicalSpace C] {a b : ℝ}
-    (t₀ : {t : ℝ // t ∈ Ico a b}) (c₀ : C)
-    {ρ T₀ : ℝ} (hρ : 0 < ρ) (hT₀ : 0 < T₀)
-    {V : Set C} (hV : IsOpen V) (hc₀ : c₀ ∈ V) :
-    ∃ T : ℝ, 0 < T ∧ T ≤ T₀ ∧ T ≤ ρ / 4 ∧
-      ∃ U : Set ({t : ℝ // t ∈ Ico a b} × C),
-        IsOpen U ∧ (t₀, c₀) ∈ U ∧
-        ∃ pull : U → Ioo (-ρ / 4) (ρ / 4) × V,
-          Continuous pull ∧
-          (∀ p : U, (pull p).1.val = p.val.1.val - t₀.val) ∧
-          (∀ p : U, (pull p).2.val = p.val.2) ∧
-          (∀ p : U, p.val.1.val + T ≤ b) ∧
-          ∀ p : U, -ρ ≤ (pull p).1.val ∧ (pull p).1.val + T ≤ ρ := DifferentialGeometry.Analysis.ODE.exists_uniform_time_neighborhood t₀ c₀ hρ hT₀ hV hc₀
-
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
@@ -786,7 +771,7 @@ private theorem ambient_reference_solutions_on_initial_time_neighborhood
   obtain ⟨hadd, δ, ρ, hδ, hρ, alpha, reaction, hcoeff, hprincipal,
       V, hVopen, hc₀, hV, T₀, hT₀, _, hfamily⟩ := hproducer
   obtain ⟨T, hT, hTT₀, hTρ, U, hU, hmem, pull, hpull, htime, hinit, hend, hbounds⟩ :=
-    exists_uniform_initial_time_neighborhood t₀ c₀ hρ hT₀ hVopen hc₀
+    Analysis.ODE.exists_uniform_time_neighborhood t₀ c₀ hρ hT₀ hVopen hc₀
   obtain ⟨u₀, force₀, hu₀, hforce₀, hfacts₀⟩ := hfamily hT hTT₀
   let f : U → Metric.closedBall f₀ δ := fun p =>
     ⟨fixedAmbientSobolev e (c₀.pullbackMetric (gshift 0)) (pull p).2.val,
@@ -1398,15 +1383,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis
 
-private theorem continuousOn_of_tendstoUniformlyOn_compact_fst
-    {P X Y Z : Type*} [TopologicalSpace P] [TopologicalSpace X] [TopologicalSpace Y]
-    [UniformSpace Z] [WeaklyLocallyCompactSpace X] {S : Set P} {J : Set Y}
-    {f : P → X × Y → Z}
-    (hcont : ∀ p ∈ S, ContinuousOn (f p) (univ ×ˢ J))
-    (hlim : ∀ p ∈ S, ∀ K : Set X, IsCompact K →
-      TendstoUniformlyOn f (f p) (𝓝[S] p) (K ×ˢ J)) :
-    ContinuousOn (fun q : P × X × Y => f q.1 q.2) (S ×ˢ univ ×ˢ J) := DifferentialGeometry.Topology.continuousOn_of_tendstoUniformlyOn_compact hcont hlim
-
 private theorem continuousOn_iteratedDeriv_fst_of_tendstoUniformlyOn
     {P F : Type*} [TopologicalSpace P] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {S : Set P} {a b : ℝ} (hab : a < b) {γ : P → ℝ → ℝ → F}
@@ -1419,7 +1395,7 @@ private theorem continuousOn_iteratedDeriv_fst_of_tendstoUniformlyOn
     ContinuousOn
       (fun q : P × ℝ × ℝ => iteratedDeriv j (fun x => γ q.1 x q.2.2) q.2.1)
       (S ×ˢ univ ×ˢ Icc a b) := by
-  apply continuousOn_of_tendstoUniformlyOn_compact_fst
+  apply Topology.continuousOn_of_tendstoUniformlyOn_compact
     (f := fun p (v : ℝ × ℝ) => iteratedDeriv j (fun x => γ p x v.2) v.1)
   · intro p hp
     exact (contDiffOn_iteratedDeriv_fst_of_uniqueDiffOn
@@ -1537,12 +1513,6 @@ end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace DifferentialGeometry.Analysis
 
-private theorem tendstoUniformlyOn_of_continuousOn_prod
-    {P X Y : Type*} [TopologicalSpace P] [TopologicalSpace X] [UniformSpace Y]
-    {K : Set X} (hK : IsCompact K) {f : P → X → Y}
-    (hf : ContinuousOn (Function.uncurry f) (univ ×ˢ K)) (p : P) :
-    TendstoUniformlyOn f (f p) (𝓝 p) K := DifferentialGeometry.Topology.tendstoUniformlyOn_of_continuousOn_prod hK hf p
-
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
@@ -1606,7 +1576,7 @@ private theorem exists_fixed_normalizing_flows_continuousOn_iteratedFDerivWithin
       (fun v : ℝ × ℝ => iteratedDeriv (k + 1)
         (fun x => (c p).speed (g p) x v.2 ^ (-2 : ℤ)) v.1)
       (𝓝 p) (Icc (0 : ℝ) 1 ×ˢ Icc a b) :=
-    DifferentialGeometry.Analysis.tendstoUniformlyOn_of_continuousOn_prod
+    DifferentialGeometry.Topology.tendstoUniformlyOn_of_continuousOn_prod
       (isCompact_Icc.prod isCompact_Icc) (hspeed k) p
   have hγjets (j : ℕ) : ContinuousOn
       (fun q : P × ℝ × ℝ => iteratedDeriv j (fun x => γ q.1 x q.2.2) q.2.1)

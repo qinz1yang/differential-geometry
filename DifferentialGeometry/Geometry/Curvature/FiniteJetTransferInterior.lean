@@ -16,30 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [CompleteSpace E] in
-private theorem finiteJetI_model_eq {s : ℕ} (U : Opens M) (A : (x : M) → Tensor0SSpace s I x)
-    (x : U) {y : E} (hy : y ∈ (extChartAt I x).target) :
-    tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) s x
-        (fun z : U => Tensor0SSpace.ofModel (I := I) (x := z)
-          (Tensor0SSpace.toModel (A (z : M)))) y =
-      tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (x : M) A y := by
-  have hsrc := (extChartAt I x).map_target hy
-  rw [extChartAt_source, TopologicalSpace.Opens.chartAt_eq,
-    OpenPartialHomeomorph.subtypeRestr_source] at hsrc
-  have hval : (((extChartAt I x).symm y : U) : M) = (extChartAt I (x : M)).symm y := by
-    have hyt : I.symm y ∈ (chartAt H x).target := by
-      rw [extChartAt_target] at hy
-      exact hy.1
-    rw [TopologicalSpace.Opens.chartAt_eq] at hyt
-    have h := (chartAt H (x : M)).subtypeRestr_symm_apply ⟨x⟩ hyt
-    simp only [extChartAt, OpenPartialHomeomorph.extend, PartialEquiv.coe_trans_symm,
-      ModelWithCorners.toPartialEquiv_coe_symm, OpenPartialHomeomorph.coe_toPartialEquiv_symm,
-      Function.comp_apply, TopologicalSpace.Opens.chartAt_eq] at h ⊢
-    exact h
-  unfold tensor0SModelInChart
-  rw [tensor0SModelAt_opens s x ((extChartAt I x).symm y) hsrc]
-  rw [hval]
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem finiteJetI_center (U : Opens M) (x : U) :
     extChartAt I x x = extChartAt I (x : M) x := by
@@ -64,7 +40,7 @@ private theorem finiteJetI_eventuallyEq {s : ℕ} (U : Opens M) (A : (x : M) →
           (Tensor0SSpace.toModel (A (z : M)))) =ᶠ[𝓝 (extChartAt I (x : M) x)]
       tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (x : M) A := by
   filter_upwards [finiteJetI_target_mem_nhds U x hx] with y hy
-  exact finiteJetI_model_eq U A x hy
+  exact finiteJetR_model_eq U A x hy
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem finiteJetI_fderivWithin {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

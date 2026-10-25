@@ -333,61 +333,6 @@ theorem continuous_regularLeastArea_stdModel
     _root_.exists_embedding_euclidean_of_compact (I := 𝓘(ℝ, E)) (M := Q)
   exact continuous_regularLeastArea_of_topology g e he hs.isEmbedding hd
     (regularContractibleLoopTopologicalSpace_eq_induced ⟨e, he, hs, hd⟩)
-private theorem areaDensity_pullbackDiffeo
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-    {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
-    (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (U : ℂ → A) (z : ℂ) :
-    Geometry.riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ) U z =
-      Geometry.riemannianAreaDensity g (fun w => Ψ (U w)) z := by
-  by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
-  · have hd : mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z =
-        (mfderiv 𝓘(ℝ, E) I (Ψ : A → Q) (U z)).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) :=
-      mfderiv_comp z (Ψ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) hU
-    have hv (c : ℂ) : (mfderiv 𝓘(ℝ, E) I (Ψ : A → Q) (U z))
-        ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) c) =
-        (mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z) c := by
-      rw [hd]
-      rfl
-    simp only [Geometry.riemannianAreaDensity, Geometry.tangentTwoJacobian,
-      Diffeomorph.pullbackMetricCross_inner, hv]
-  · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z := by
-      intro h
-      refine hU ?_
-      have hcomp : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun w => Ψ.symm (Ψ (U w))) z :=
-        (Ψ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)).comp z h
-      have heq : (fun w => Ψ.symm (Ψ (U w))) = U :=
-        funext fun w => Ψ.symm_apply_apply (U w)
-      rwa [heq] at hcomp
-    rw [Geometry.riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU,
-      Geometry.riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU']
-
-private theorem riemannianDiskArea_pullbackDiffeo
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-    {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
-    (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (u : Disk → A) :
-    Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) u =
-      Geometry.riemannianDiskArea g (fun z => Ψ (u z)) := by
-  rw [Geometry.riemannianDiskArea, Geometry.riemannianDiskArea]
-  refine integral_congr_ae ?_
-  filter_upwards [Geometry.ae_disk_interior] with z hz
-  rw [areaDensity_pullbackDiffeo]
-  refine Geometry.riemannianAreaDensity_congr g ?_
-  filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
-  simp only [Geometry.diskExtension, Function.comp_apply]
-
-private theorem diskArea_pullbackDiffeoModel
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-    {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
-    (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (u : Disk → A) :
-    diskArea (Diffeomorph.pullbackMetricCross g Ψ) u = diskArea g (fun z => Ψ (u z)) := by
-  rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea,
-    riemannianDiskArea_pullbackDiffeo]
 
 theorem competitorAreas_pullbackDiffeo
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -412,7 +357,7 @@ theorem competitorAreas_pullbackDiffeo
       have h := u.2 θ
       simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk] at h ⊢
       rw [h]
-    · exact (diskArea_pullbackDiffeoModel g Ψ u.1.map).symm
+    · exact (diskArea_pullbackDiffeo g Ψ u.1.map).symm
   · rintro ⟨v, rfl⟩
     refine ⟨⟨⟨⟨fun z => Ψ.symm (v.1.map z), Ψ.symm.continuous.comp v.1.map.continuous⟩,
       v.1.isLipschitz.choose, ?_⟩, ?_⟩, ?_⟩
@@ -426,7 +371,7 @@ theorem competitorAreas_pullbackDiffeo
       simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk] at h ⊢
       rw [h, Ψ.symm_apply_apply]
     · simp only [ContinuousMap.coe_mk]
-      rw [diskArea_pullbackDiffeoModel]
+      rw [diskArea_pullbackDiffeo]
       exact congrArg (diskArea g) (funext fun z => Ψ.apply_symm_apply (v.1.map z))
 
 theorem continuous_regularLeastArea

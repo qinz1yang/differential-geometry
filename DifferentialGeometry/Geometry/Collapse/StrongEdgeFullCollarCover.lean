@@ -20,6 +20,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -182,7 +183,7 @@ theorem exists_strong_edge_full_collar_cover {β γ : ℝ} (hβ : 0 < β) (hβγ
             (Qn : M → WithLp 2 (ℝ × ℝ)),
           (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             ∀ z, (Qn z).fst = (Fp.toFun z).fst) ∧
-          (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+          (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

@@ -103,7 +103,7 @@ theorem exists_global_interval_transport (Ω : TopologicalSpace.Opens M) (g : M 
     rw [h]
     exact hsub x x.2
   obtain ⟨X, hrel, hsupp⟩ :=
-    exists_smoothDerivativeLift_of_surjective gΩ hgΩs hsurjΩ Z Z.contMDiff
+    Geometry.Submersion.exists_vector_field_lift_of_surjective gΩ hgΩs hsurjΩ Z Z.contMDiff
   have hKc : IsCompact {x | x ∈ Ω ∧ g x ∈ tsupport Z} := hprop _ hZc hZsub
   have hXc : IsCompact (tsupport X) := by
     have hK' : IsCompact (gΩ ⁻¹' tsupport Z) := by

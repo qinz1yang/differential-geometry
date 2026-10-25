@@ -24,19 +24,6 @@ private theorem monotoneOn_Icc_of_hasDerivAt_nonneg' {g g' : ℝ → ℝ} {a b :
     rw [(hd t (Ioo_subset_Icc_self ht)).deriv]
     exact hle t ht
 
-private theorem antitoneOn_Icc_of_hasDerivAt_nonpos' {g g' : ℝ → ℝ} {a b : ℝ}
-    (hd : ∀ t ∈ Icc a b, HasDerivAt g (g' t) t) (hle : ∀ t ∈ Ioo a b, g' t ≤ 0) :
-    AntitoneOn g (Icc a b) := by
-  refine antitoneOn_of_deriv_nonpos (convex_Icc a b) ?_ ?_ ?_
-  · intro t ht
-    exact (hd t ht).continuousAt.continuousWithinAt
-  · intro t ht
-    exact (hd t (interior_subset ht)).differentiableAt.differentiableWithinAt
-  · intro t ht
-    rw [interior_Icc] at ht
-    rw [(hd t (Ioo_subset_Icc_self ht)).deriv]
-    exact hle t ht
-
 private theorem pos_of_deriv_ge_neg_mul {h h' : ℝ → ℝ} {K a b : ℝ}
     (hd : ∀ t ∈ Icc a b, HasDerivAt h (h' t) t) (h0 : 0 < h a)
     (hK : ∀ t ∈ Icc a b, 0 ≤ h t → -K * h t ≤ h' t) : ∀ t ∈ Icc a b, 0 < h t := by

@@ -90,12 +90,6 @@ private lemma riemannianFiberNormSq_succ_eq_sum_slot0Curry_smoothOrthoFrame
   exact riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame (I := I) (M := M) g s x e
     (fun k : Fin 0 => k.elim0) hreprS hreprSucc T
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0S_eq_of_toModel_eq' {t : ℕ} {x : M} {T T' : Tensor0SSpace t I x}
-    (h : ∀ v : Fin t → E, Tensor0SSpace.toModel T v = Tensor0SSpace.toModel T' v) : T = T' :=
-  Tensor0SSpace.toModel_injective (ContinuousMultilinearMap.ext h)
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
 lemma tensor00Scalar_unitZeroSec (x : M) :
@@ -110,7 +104,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
 lemma tensor0S_zero_span (x : M) (τ : Tensor0SSpace 0 I x) :
     τ = tensor00Scalar (I := I) (M := M) x τ • unitZeroSec (I := I) (M := M) x := by
-  apply tensor0S_eq_of_toModel_eq' (I := I) (M := M)
+  apply tensor0S_eq_of_toModel_eq (I := I) (M := M)
   intro v
   rw [show v = (fun k : Fin 0 => k.elim0) from funext (fun k => k.elim0)]
   rw [Tensor0SSpace.toModel_smul, smul_apply]
@@ -122,25 +116,6 @@ lemma tensor0S_zero_span (x : M) (τ : Tensor0SSpace 0 I x) :
       tensor00Scalar (I := I) (M := M) x τ from
     (tensor00Scalar_apply (I := I) (M := M) x τ (fun k : Fin 0 => k.elim0)).symm]
   rw [smul_eq_mul, mul_one]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] in
-lemma tensor0SAsRS_unit_recover (t : ℕ) (x : M) (W : TensorRSSpace 0 t I x) :
-    tensor0SToTensorRS (I := I) (M := M) x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from W)
-          (unitZeroSec (I := I) (M := M) x)) = W := by
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
-  intro τ
-  rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
-        tensor0SToTensorRS (I := I) (M := M) x
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from W)
-            (unitZeroSec (I := I) (M := M) x))) τ =
-      tensor00Scalar (I := I) (M := M) x τ •
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from W)
-          (unitZeroSec (I := I) (M := M) x)) from
-    tensor0SAsRS_apply (I := I) (M := M) x _ τ]
-  conv_rhs => rw [tensor0S_zero_span (I := I) (M := M) x τ]
-  rw [ContinuousLinearMap.map_smul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
@@ -157,7 +132,7 @@ lemma tensor0SAsRS_sub (t : ℕ) (x : M) (C D : Tensor0SSpace t I x) :
     intro τ
     change tensor00Scalar (I := I) (M := M) x τ • (C - D) =
       tensor00Scalar (I := I) (M := M) x τ • C - tensor00Scalar (I := I) (M := M) x τ • D
-    apply tensor0S_eq_of_toModel_eq' (I := I) (M := M)
+    apply tensor0S_eq_of_toModel_eq (I := I) (M := M)
     intro v
     rw [Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_sub, Tensor0SSpace.toModel_sub,
       Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_smul]
@@ -421,7 +396,7 @@ private lemma slot0Curry_secondCovDeriv_sub_eq_commutatorSum
             (unitZeroSec (I := I) (M := M) x)) (X x) =
       secondCovDerivCommutatorSum (I := I) (M := M) g s S V X x := by
   classical
-  apply tensor0S_eq_of_toModel_eq' (I := I) (M := M)
+  apply tensor0S_eq_of_toModel_eq (I := I) (M := M)
   intro m
   rw [Tensor0SSpace.toModel_sub]
   rw [secondCovDerivCommutatorSum]
@@ -453,9 +428,9 @@ private lemma wrap_carrierSevenInner_eq
   rw [secondCovDerivCommutatorSum]
   rw [tensor0SAsRS_sub, tensor0SAsRS_sub, tensor0SAsRS_sub,
     tensor0SAsRS_add', tensor0SAsRS_add', tensor0SAsRS_add']
-  rw [tensor0SAsRS_unit_recover, tensor0SAsRS_unit_recover, tensor0SAsRS_unit_recover,
-    tensor0SAsRS_unit_recover, tensor0SAsRS_unit_recover, tensor0SAsRS_unit_recover,
-    tensor0SAsRS_unit_recover]
+  rw [tensor0SAsRS_rs_unit, tensor0SAsRS_rs_unit, tensor0SAsRS_rs_unit,
+    tensor0SAsRS_rs_unit, tensor0SAsRS_rs_unit, tensor0SAsRS_rs_unit,
+    tensor0SAsRS_rs_unit]
 
 private lemma slot0_read_curv_eq_sum_carrier
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
@@ -997,14 +972,6 @@ private theorem exists_frameSummed_nablaTensorCurvSec_fiberNormSq_le
   exact riemannianFiberNormSq_slotSub_le (I := I) (M := M) g x s (A x) W Kw hKw_nn
     (fun u => hKw x a u)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] in
-private lemma metric_inner_self_nonneg' (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma riemannianFiberNormSq_tensorCovDerivAt_frame_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
@@ -1036,7 +1003,7 @@ private lemma riemannianFiberNormSq_tensorCovDerivAt_frame_le
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x (e j))
           (unitZeroSec (I := I) (M := M) x) from rfl]
-    exact tensor0SAsRS_unit_recover (I := I) (M := M) s x
+    exact tensor0SAsRS_rs_unit (I := I) (M := M) s x
       ((tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x (e j))
   rw [← hslice]
   exact riemannianFiberNormSq_slot0Curry_le_of_frame (I := I) (M := M) g s x e K₀
@@ -1117,7 +1084,7 @@ private lemma riemannianFiberNormSq_tensorCovDerivAt_direction_le
         rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS (Tj j) K₀]
     _ ≤ g.inner x w w * ∑ _j : Fin n, grad := by
         refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun j _ => ?_))
-          (metric_inner_self_nonneg' (I := I) (M := M) g x w)
+          (metric_inner_self_nonneg (I := I) (M := M) g x w)
         rw [hTj]
         exact riemannianFiberNormSq_tensorCovDerivAt_frame_le (I := I) (M := M) g s S x e K₀ hreprS
           hreprSucc j
@@ -1173,7 +1140,7 @@ private theorem exists_frameSummed_curvDirCovDeriv_fiberNormSq_le
     refine le_trans (riemannianFiberNormSq_tensorCovDerivAt_direction_le (I := I) (M := M) g s S x
       (w i)) ?_
     rw [← hn]
-    have hwi_nn : 0 ≤ g.inner x (w i) (w i) := metric_inner_self_nonneg' (I := I) (M := M) g x (w i)
+    have hwi_nn : 0 ≤ g.inner x (w i) (w i) := metric_inner_self_nonneg (I := I) (M := M) g x (w i)
     have hstep : (n : ℝ) * g.inner x (w i) (w i) * grad ≤ (n : ℝ) * Kbase * grad := by
       have hle : (n : ℝ) * g.inner x (w i) (w i) ≤ (n : ℝ) * Kbase :=
         mul_le_mul_of_nonneg_left (hw_bd i) (Nat.cast_nonneg n)
@@ -1542,8 +1509,8 @@ private theorem tensorCurv_le_of
   have hKw_nn : 0 ≤ Kw := by
     rw [hKw]
     exact mul_nonneg
-      (mul_nonneg (sq_nonneg C0) (metric_inner_self_nonneg' (I := I) (M := M) g x v))
-      (metric_inner_self_nonneg' (I := I) (M := M) g x w)
+      (mul_nonneg (sq_nonneg C0) (metric_inner_self_nonneg (I := I) (M := M) g x v))
+      (metric_inner_self_nonneg (I := I) (M := M) g x w)
   have hW_bound : ∀ u : TangentSpace I x,
       g.inner x (W u) (W u) ≤ Kw * g.inner x u u := by
     intro u

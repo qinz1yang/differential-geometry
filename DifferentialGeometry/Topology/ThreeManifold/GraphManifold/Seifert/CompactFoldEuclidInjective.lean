@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeImage
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
 
 set_option autoImplicit false
 
@@ -8,24 +10,6 @@ open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem angle_eq_of_exp_eq_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : ℂ) * I))
-    (ha : 0 ≤ a ∧ a ≤ Real.pi) (hb : 0 ≤ b ∧ b ≤ Real.pi) : a = b := by
-  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1 h
-  have hre : a = b + n * (2 * Real.pi) := by
-    have := congrArg Complex.im hn
-    simp at this
-    linarith
-  have hpi := Real.pi_pos
-  have hn0 : n = 0 := by
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with hlt | hgt
-    · have : (n : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt hlt
-      nlinarith only [hre, ha, hb, hpi, this]
-    · have : (1 : ℝ) ≤ n := by exact_mod_cast hgt
-      nlinarith only [hre, ha, hb, hpi, this]
-  rw [hn0] at hre
-  simpa using hre
 
 theorem hasDerivAt_of_shift' {g : ℝ → ℝ} {x D : ℝ} (h : HasDerivAt (fun t => g (x + t)) D 0) :
     HasDerivAt g D x := by
@@ -107,14 +91,6 @@ theorem norm_real_add_polar (c S Θ : ℝ) (hS : 0 ≤ S) :
     ‖((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I) - (c : ℂ)‖ = S := by
   rw [add_sub_cancel_left, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg hS]
-
-theorem normSq_polar_sub_real (M c Θ : ℝ) :
-    ‖(M : ℂ) * exp ((Θ : ℂ) * I) - (c : ℂ)‖ ^ 2 = M ^ 2 - 2 * c * M * Real.cos Θ + c ^ 2 := by
-  rw [EuclidShape.normSq_eq_sq_norm]
-  simp only [sub_re, sub_im, mul_re, mul_im, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero, add_zero]
-  have := Real.sin_sq_add_cos_sq Θ
-  linear_combination M ^ 2 * this
 
 theorem norm_add_re_pos_of_im_ne {w : ℂ} (h : w.im ≠ 0) : 0 < ‖w‖ + w.re := by
   have := Complex.abs_re_lt_norm.2 h
@@ -484,10 +460,10 @@ theorem image_regionThree {z : ℂ} (hz : z ∈ σ.regionThree) :
     have hB1 := σ.bridgeOne_eq_polar_three d1 hpos1
     have hB0 := σ.bridgeZero_eq_polar_three d0 hpos0
     rw [ofReal_zero, zero_add] at hB1 hB0
-    have q1 := normSq_polar_sub_real (σ.modThree z) (3 / 2) Θ
-    have q0 := normSq_polar_sub_real (σ.modThree z) (-(3 / 2)) Θ
-    have r1 := normSq_polar_sub_real (σ.modThree z) (3 / 2) (σ.angleOneAtThree z)
-    have r0 := normSq_polar_sub_real (σ.modThree z) (-(3 / 2)) (σ.angleZeroAtThree z)
+    have q1 := normSq_polar_sub (σ.modThree z) (3 / 2) Θ
+    have q0 := normSq_polar_sub (σ.modThree z) (-(3 / 2)) Θ
+    have r1 := normSq_polar_sub (σ.modThree z) (3 / 2) (σ.angleOneAtThree z)
+    have r0 := normSq_polar_sub (σ.modThree z) (-(3 / 2)) (σ.angleZeroAtThree z)
     rw [← hB1, ← three_halves_cast, (σ.norm_bridgeOne d1).2] at r1
     rw [← hB0, show ((-(3 / 2) : ℝ) : ℂ) = -(3 / 2) by push_cast; ring, sub_neg_eq_add,
       (σ.norm_bridgeZero d0).2] at r0
@@ -609,8 +585,8 @@ theorem angleCornerOne_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1
   have a1 := halfArg_mem_Ico hp1 (σ.im_bridgeOne_nonneg hz)
   have a2 := negHalfArg_mem_Ioc hp2 (σ.im_bridgeTwo_nonneg hz)
   have hψ := σ.psiOne_mem hz h0 h1
-  exact convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    (σ.p₁_mul_le hψ.1 hψ.2) (convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    (σ.p₁_mul_le hψ.1 hψ.2) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
       ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
 
 theorem angleCornerTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne)
@@ -623,8 +599,8 @@ theorem angleCornerTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1
   have hψ := σ.psiTwo_mem hz h1 h2
   have a2' : 0 ≤ σ.angleTwoAtTwo z ∧ σ.angleTwoAtTwo z < Real.pi := a2
   have a0' : 0 < σ.angleZeroAtTwo z ∧ σ.angleZeroAtTwo z ≤ Real.pi := a0
-  exact convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    (σ.p₂_mul_le hψ.1 hψ.2) (convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    (σ.p₂_mul_le hψ.1 hψ.2) (DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
       ⟨a2'.1, a2'.2.le⟩ ⟨a0'.1.le, a0'.2⟩)
 
 def arcOne (d φ : ℝ) : ℂ :=
@@ -653,7 +629,7 @@ theorem norm_arcTwo {d φ : ℝ} (hd : 0 ≤ d) : ‖σ.arcTwo d φ - σ.vertexT
 
 theorem eq_arcOne {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     z = σ.arcOne ‖z - σ.vertexOne‖ (σ.psiOne z) := by
-  have hp := halfArg_polar_self (ne_zero_of_norm_add_re_pos h) h
+  have hp := halfArg_polar_self (ne_zero_of_pos_norm_add_re_sph h) h
   rw [norm_rotOne] at hp
   have e := exp_mul_I_mul_exp_neg σ.θ₃
   rw [arcOne, psiOne]
@@ -666,7 +642,7 @@ theorem eq_arcOne {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
 
 theorem eq_arcTwo {z : ℂ} (h : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     z = σ.arcTwo ‖z - σ.vertexTwo‖ (σ.psiTwo z) := by
-  have hp := halfArg_polar_self (ne_zero_of_norm_add_re_pos h) h
+  have hp := halfArg_polar_self (ne_zero_of_pos_norm_add_re_sph h) h
   rw [norm_rotTwo] at hp
   have e := exp_mul_I_mul_exp_neg σ.θ₂
   rw [arcTwo, psiTwo]
@@ -829,7 +805,7 @@ theorem injOn_regionOne : InjOn σ.preFold σ.regionOne := by
       cornerOne, cornerOne, hd] at h
     have hS : (innerRadial σ.p₁ σ.blendStart σ.blendEnd σ.radOne ‖z - σ.vertexOne‖ : ℂ) ≠ 0 :=
       ofReal_ne_zero.2 (innerRadial_pos σ.radOne_lt_one hpos).ne'
-    have hΘ := angle_eq_of_exp_eq_mem (mul_left_cancel₀ hS (add_left_cancel h))
+    have hΘ := eq_of_exp_eq_of_mem (mul_left_cancel₀ hS (add_left_cancel h))
       (σ.angleCornerOne_mem hz.1 hz0 hz1 hz2 hdr) (σ.angleCornerOne_mem hw.1 hw0 hw1 hw2 hdr')
     have hψz := σ.psiOne_mem hz.1 hz0 hz1
     have hψw := σ.psiOne_mem hw.1 hw0 hw1
@@ -871,7 +847,7 @@ theorem injOn_regionTwo : InjOn σ.preFold σ.regionTwo := by
       cornerTwo, cornerTwo, hd] at h
     have hS : (innerRadial σ.p₂ σ.blendStart σ.blendEnd σ.radTwo ‖z - σ.vertexTwo‖ : ℂ) ≠ 0 :=
       ofReal_ne_zero.2 (innerRadial_pos σ.radTwo_lt_one hpos).ne'
-    have hΘ := angle_eq_of_exp_eq_mem (mul_left_cancel₀ hS (add_left_cancel h))
+    have hΘ := eq_of_exp_eq_of_mem (mul_left_cancel₀ hS (add_left_cancel h))
       (σ.angleCornerTwo_mem hz.1 hz0 hz1 hz2 hdr) (σ.angleCornerTwo_mem hw.1 hw0 hw1 hw2 hdr')
     have hψz := σ.psiTwo_mem hz.1 hz1 hz2
     have hψw := σ.psiTwo_mem hw.1 hw1 hw2
@@ -890,7 +866,7 @@ def arcThree (r φ : ℝ) : ℂ := 0 + (r : ℂ) * exp ((φ : ℂ) * I)
 
 theorem eq_arcThree {z : ℂ} (h : 0 < ‖z‖ + z.re) : z = arcThree ‖z‖ (discAngle z) := by
   rw [arcThree, zero_add]
-  exact halfArg_polar_self (ne_zero_of_norm_add_re_pos h) h
+  exact halfArg_polar_self (ne_zero_of_pos_norm_add_re_sph h) h
 
 theorem re_rotOne (z : ℂ) :
     (σ.rotOne z).re = Real.sin σ.θ₂ - (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
@@ -1041,8 +1017,8 @@ theorem angleCornerThree_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   obtain ⟨a0, a10, a1π⟩ := σ.angles_three hz h0 h1 h2
   have hψ := σ.discAngle_mem hz h0
   have hp := σ.p₃_mul_le hψ.1 hψ.2.1
-  exact convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨by linarith, by linarith⟩ (convex_mem_angle (coneStep_nonneg _ _ _)
+  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    ⟨by linarith, by linarith⟩ (DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _)
       (coneStep_le_one _ _ _) ⟨by linarith, a1π⟩ ⟨a0, by linarith⟩)
 
 theorem angleThree_lt {r ψ ψ' : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (h0 : 0 ≤ ψ) (hψ : ψ < ψ')
@@ -1090,7 +1066,7 @@ theorem injOn_regionThree : InjOn σ.preFold σ.regionThree := by
     ofReal_ne_zero.2 (by linarith [σ.outerRadial_gt hT])
   rw [σ.preFold_regionThree hz, σ.preFold_regionThree hw, foldCornerThree, cornerThree,
     cornerThree, hr] at h
-  have hΘ := angle_eq_of_exp_eq_mem (mul_left_cancel₀ hS (add_left_cancel h))
+  have hΘ := eq_of_exp_eq_of_mem (mul_left_cancel₀ hS (add_left_cancel h))
     (σ.angleCornerThree_mem hT h0 h1 h2) (σ.angleCornerThree_mem hT' h0' h1' h2')
   have pz := eq_arcThree (σ.norm_pos_add_re hT h0)
   have pw := eq_arcThree (σ.norm_pos_add_re hT' h0')

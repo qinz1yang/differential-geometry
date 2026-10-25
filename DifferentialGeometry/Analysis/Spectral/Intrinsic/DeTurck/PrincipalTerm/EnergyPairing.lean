@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometri
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.ConnectionLaplacian
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.HomFieldJetDecomposition
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.InverseMetricQuadraticResidual
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_nonneg tensorInnerPointwise
@@ -112,41 +113,6 @@ private theorem toModel_negGInvDiffSlotApplied_eq
           (gInvDiffSlotApplied (I := I) g₀ g₁ s x W) := by
   rw [negGInvDiffSlotApplied_eq_neg (I := I) g₀ g₁ s x W, TensorRSSpace.toModel_neg]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem negGInvDiffRaisedEndo_g0_self_adjoint
-    (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
-    (a b : TangentSpace I x) :
-    g₀.inner x ((-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x) a) b
-      = g₀.inner x a ((-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x) b) := by
-  simp only [neg_apply, map_neg]
-  rw [metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ x a b]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem negGInvDiffRaisedEndo_inner_self_le
-    (g₀ g₁ : SmoothRiemannianMetric I M)
-    (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + h y v w)
-    {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ) (hδ : metricCauchySchwarzBound (I := I) g₀ h δ)
-    (x : M) (v : TangentSpace I x) :
-    g₀.inner x ((-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x) v) v
-      ≤ (δ / (1 - δ)) * g₀.inner x v v := by
-  change g₀.inner x
-      (-(metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v)) v ≤ _
-  rw [map_neg]
-  have hbnd := abs_inner_metricComparisonDifferenceEndomorphism_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v v
-  have hv_nn : 0 ≤ g₀.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g₀ x v
-  have hsq : Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x v v) = g₀.inner x v v := by
-    rw [← Real.sqrt_mul hv_nn, Real.sqrt_mul_self hv_nn]
-  have hle : -g₀.inner x (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v) v
-      ≤ |g₀.inner x (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v) v| := neg_le_abs _
-  calc -g₀.inner x (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v) v
-      ≤ |g₀.inner x (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v) v| := hle
-    _ ≤ (δ / (1 - δ)) * (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x v v)) := hbnd
-    _ = (δ / (1 - δ)) * g₀.inner x v v := by rw [hsq]
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
@@ -167,8 +133,8 @@ private theorem tensorInnerPointwise_negGInvDiffSlot_le
       (I := I) (M := M) g₀ x
   exact DifferentialGeometry.Analysis.Sobolev.TensorHilbert.tensorInnerPointwise_slotΛ_le
     (I := I) (M := M) g₀ s x (-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x)
-    (negGInvDiffRaisedEndo_g0_self_adjoint (I := I) g₀ g₁ x)
-    (fun v => negGInvDiffRaisedEndo_inner_self_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
+    (negDiffEndo_adjoint (I := I) g₀ g₁ x)
+    (fun v => negDiffEndo_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
     W e bse hbse horth
 
 private noncomputable def termPrincipalSlotPairing
@@ -230,11 +196,6 @@ private theorem termPrincipalSlotPairing_eq_neg_inner
   rw [hsmul, tensorL2Inner_smul_right]
   rw [neg_one_mul, neg_neg]
 
-private lemma termResidual_vecTail_cons {α : Type*} {n : ℕ} (a : α) (w : Fin n → α) :
-    Matrix.vecTail (Fin.cons a w) = w := by
-  funext j
-  simp [Matrix.vecTail, Fin.cons_succ]
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] in
@@ -273,72 +234,6 @@ private lemma termResidual_model_slot1_linear {s : ℕ} {ι : Type*} (fs : Finse
       c f rest]
   exact Finset.sum_congr rfl fun j _ => by rw [hcur]
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private lemma termResidual_orthoFrame_expansion (g₀ : SmoothRiemannianMetric I M) (b : M)
-    (u : TangentSpace I b) :
-    u = ∑ i : Fin (Module.finrank ℝ E),
-      g₀.inner b u (smoothOrthoFrame (I := I) g₀ b i b) •
-        smoothOrthoFrame (I := I) g₀ b i b := by
-  classical
-  have horth : ∀ a c : Fin (Module.finrank ℝ E),
-      g₀.inner b (smoothOrthoFrame (I := I) g₀ b a b)
-        (smoothOrthoFrame (I := I) g₀ b c b) = if a = c then 1 else 0 :=
-    fun a c => smoothOrthoFrame_orthonormal_at_center (I := I) g₀ b a c
-  have he_li : LinearIndependent ℝ (fun i => smoothOrthoFrame (I := I) g₀ b i b) := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g₀.inner b (smoothOrthoFrame (I := I) g₀ b k b)
-        (∑ j ∈ fs, c j • smoothOrthoFrame (I := I) g₀ b j b) = 0 := by
-      rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g₀.inner b (smoothOrthoFrame (I := I) g₀ b k b)
-        (c j • smoothOrthoFrame (I := I) g₀ b j b) =
-        c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [(g₀.inner b (smoothOrthoFrame (I := I) g₀ b k b)).map_smul (c j),
-        smul_eq_mul, horth k j]
-    rw [Finset.sum_congr rfl h_pull, Finset.sum_eq_single_of_mem k hk_mem] at h_zero
-    · rwa [ite_eq_left rfl, mul_one] at h_zero
-    · intro j _ hjk
-      rw [ite_eq_right (fun h => hjk h.symm), mul_zero]
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) = Module.finrank ℝ E :=
-    Fintype.card_fin _
-  set bse := basisOfLinearIndependentOfCardEqFinrank he_li hcard with hbse_def
-  have hbse : ∀ i, bse i = smoothOrthoFrame (I := I) g₀ b i b :=
-    fun i => congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i
-  have hcoeff : ∀ j : Fin (Module.finrank ℝ E),
-      g₀.inner b u (smoothOrthoFrame (I := I) g₀ b j b) = bse.repr u j := by
-    intro j
-    rw [g₀.symm b u (smoothOrthoFrame (I := I) g₀ b j b)]
-    conv_lhs => rw [← bse.sum_repr u]
-    rw [map_sum]
-    rw [Finset.sum_congr rfl (fun i (_ : i ∈ Finset.univ) => by
-      rw [(g₀.inner b (smoothOrthoFrame (I := I) g₀ b j b)).map_smul (bse.repr u i),
-        smul_eq_mul, hbse i, horth j i])]
-    rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
-    · rw [ite_eq_left rfl, mul_one]
-    · intro i _ hij
-      rw [ite_eq_right (fun h => hij h.symm), mul_zero]
-  calc u = ∑ i : Fin (Module.finrank ℝ E), bse.repr u i • bse i := (bse.sum_repr u).symm
-    _ = ∑ i : Fin (Module.finrank ℝ E),
-        g₀.inner b u (smoothOrthoFrame (I := I) g₀ b i b) •
-          smoothOrthoFrame (I := I) g₀ b i b := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [hcoeff i, hbse i]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma termResidual_toModel_contract_covariant (s : ℕ) (b : M) (v : TangentSpace I b)
-    (A : TensorRSSpace 0 (s + 1) I b) (D : Tensor0SSpace 0 I b) (m : Fin s → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from
-          Tensor0SBundle.contractCovariant 0 s b v A) D) m =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (s + 1) I b from A) D)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b v) m) :=
-  rfl
-
 omit [CompactSpace M] [SigmaCompactSpace M] in
 private lemma termResidual_covDivergence_toSection (g₀ : SmoothRiemannianMetric I M)
     (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) (b : M) :
@@ -364,7 +259,7 @@ private lemma termResidual_covDivergence_toSection (g₀ : SmoothRiemannianMetri
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma termResidual_toModel_doubleTraceFib (g₀ : SmoothRiemannianMetric I M) (b : M)
+lemma termResidual_toModel_doubleTraceFib (g₀ : SmoothRiemannianMetric I M) (b : M)
     (W : Tensor0SSpace (2 + 2) I b) (m : Fin 2 → E) :
     Tensor0SSpace.toModel (DeTurck.cometricDoubleTraceFib (I := I) g₀ 2 b W) m =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -417,7 +312,7 @@ private lemma termResidual_slot01_transpose (g₀ g₁ : SmoothRiemannianMetric 
     fun a c => metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ b a c
   have hexp : ∀ v : TangentSpace I b,
       v = ∑ j : Fin (Module.finrank ℝ E), g₀.inner b v (e j) • e j :=
-    fun v => termResidual_orthoFrame_expansion (I := I) (M := M) g₀ b v
+    fun v => orthoFrame_expansion_at_center (I := I) (M := M) g₀ b v
   have hexpM : ∀ v : TangentSpace I b,
       tangentSpaceModelContinuousLinearEquiv (I := I) b v =
         ∑ j : Fin (Module.finrank ℝ E), g₀.inner b v (e j) •
@@ -473,7 +368,7 @@ private lemma termResidual_slot01_transpose (g₀ g₁ : SmoothRiemannianMetric 
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-private lemma termResidual_covGrad_eval (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
+lemma termResidual_covGrad_eval (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g₀ 0 s) (b : M) (D : Tensor0SSpace 0 I b)
     (v0 : E) (vs : Fin s → E) :
     Tensor0SSpace.toModel
@@ -527,7 +422,7 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
   set ei : TangentSpace I b := smoothOrthoFrame (I := I) g₀ b i b with hei
   set Du : SmoothCcTensor g₀ 0 (2 + 1) := covGrad (I := I) (M := M) g₀ 0 2 u₀ with hDu
   set Λf := metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ with hΛf
-  rw [termResidual_toModel_contract_covariant (I := I) (M := M) 2 b ei _ D m]
+  rw [contract_toModel_apply (I := I) (M := M) 2 b ei _ D m]
   have hderiv := tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g₀ (2 + 1) (2 + 1)
     (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λf) Du b
       (tangentSpaceModelContinuousLinearEquiv (I := I) b ei)
@@ -825,7 +720,7 @@ def edgeTermCoeff (g₀ g₁ : SmoothRiemannianMetric I M) :
       (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
 
-private theorem deTurckTerm_residual_ibp_zero
+theorem deTurckTerm_residual_ibp_zero
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     ∀ (u₀ : SmoothCcTensor g₀ 0 2),
       tensorL2Inner (I := I) (M := M) g₀ 0 2
@@ -911,107 +806,6 @@ private theorem deTurckTerm_residual_ibp_zero
       (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := rfl
   linarith only [hgreen, hY]
 
-theorem edgeTerm_ibp (g₀ g₁ : SmoothRiemannianMetric I M)
-    (u₀ : SmoothCcTensor g₀ 0 2) :
-    tensorL2Inner (I := I) (M := M) g₀ 0 2
-        (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 0 u₀).toFun
-        (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
-      termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ 0 u₀ =
-    (⟪iteratedCovGrad (I := I) g₀ 0 2 0 u₀,
-        operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) (edgeTermCoeff (I := I) g₀ g₁)
-          (iteratedCovGrad (I := I) g₀ 0 2 1 u₀)⟫_ℝ : ℝ) :=
-  deTurckTerm_residual_ibp_zero (I := I) (M := M) g₀ g₁ u₀
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem termJet_norm_comp (g₀ : SmoothRiemannianMetric I M) (s j i : ℕ)
-    (S : SmoothCcTensor g₀ 0 s) :
-    ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ := by
-  have h1 : ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)‖ =
-      tensorL2Norm (I := I) (M := M) g₀ 0 ((s + j) + i)
-        (iteratedCovGrad (I := I) g₀ 0 (s + j) i
-          (iteratedCovGrad (I := I) g₀ 0 s j S)).toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) _
-  have h2 : ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ =
-      tensorL2Norm (I := I) (M := M) g₀ 0 (s + (j + i))
-        (iteratedCovGrad (I := I) g₀ 0 s (j + i) S).toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) _
-  have hsq :
-      ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)‖ ^ 2 =
-        ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ ^ 2 := by
-    rw [h1, h2,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-        ((s + j) + i)
-        (iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-        (s + (j + i)) (iteratedCovGrad (I := I) g₀ 0 s (j + i) S)]
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 s j i S x
-  have ha : (0 : ℝ) ≤
-      ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)‖ :=
-    norm_nonneg _
-  have hb : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ := norm_nonneg _
-  rw [← Real.sqrt_sq ha, ← Real.sqrt_sq hb, hsq]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-private theorem termJet_norm_order_congr (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    {n n' : ℕ} (h : n = n') (S : SmoothCcTensor g₀ 0 s) :
-    ‖iteratedCovGrad (I := I) g₀ 0 s n S‖ = ‖iteratedCovGrad (I := I) g₀ 0 s n' S‖ := by
-  subst h
-  rfl
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem termJet_operatorFieldComposition_norm_le (g₀ : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : SmoothCcTensor g₀ b c) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ V : SmoothCcTensor g₀ 0 b,
-      ‖ccOperatorFieldComp (I := I) (M := M) g₀ 0 b c Φ V‖ ≤ C * ‖V‖ := by
-  classical
-  obtain ⟨Cop, hCop_nn, hCop⟩ :=
-    exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le (I := I) (M := M) g₀ 0 b c Φ
-  refine ⟨Real.sqrt Cop, Real.sqrt_nonneg _, fun V => ?_⟩
-  set Z : SmoothCcTensor g₀ 0 c := ccOperatorFieldComp (I := I) (M := M) g₀ 0 b c Φ V with hZ_def
-  have hZn : ‖Z‖ = tensorL2Norm (I := I) (M := M) g₀ 0 c Z.toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) Z
-  have hVn : ‖V‖ = tensorL2Norm (I := I) (M := M) g₀ 0 b V.toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) V
-  have hZL2 : ‖Z‖ ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 c x (Z.toSection x)
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-    rw [hZn, tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ c Z]
-  have hVL2 : ‖V‖ ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 b x (V.toSection x)
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-    rw [hVn, tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ b V]
-  have hpt : ∀ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 c x (Z.toSection x) ≤
-      Cop * riemannianFiberNormSq (I := I) (M := M) g₀ 0 b x (V.toSection x) :=
-    fun x => hCop V x
-  have hVint : MeasureTheory.Integrable
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 b x (V.toSection x))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    DifferentialGeometry.Analysis.Elliptic.integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g₀ 0 b V
-  have hZsq_le : ‖Z‖ ^ 2 ≤ Cop * ‖V‖ ^ 2 := by
-    rw [hZL2, hVL2]
-    have hg_int : MeasureTheory.Integrable
-        (fun x => Cop * riemannianFiberNormSq (I := I) (M := M) g₀ 0 b x (V.toSection x))
-        (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-      hVint.const_mul Cop
-    have hmono :=
-      MeasureTheory.integral_mono_of_nonneg
-        (Filter.Eventually.of_forall (fun x => riemannianFiberNormSq_nonneg (I := I) (M := M)
-          g₀ 0 c x _)) hg_int
-        (Filter.Eventually.of_forall hpt)
-    rw [integral_const_mul] at hmono
-    linarith
-  have hVnn : 0 ≤ ‖V‖ := norm_nonneg _
-  have hZnn : 0 ≤ ‖Z‖ := norm_nonneg _
-  rw [← Real.sqrt_sq hZnn]
-  calc Real.sqrt (‖Z‖ ^ 2) ≤ Real.sqrt (Cop * ‖V‖ ^ 2) := Real.sqrt_le_sqrt hZsq_le
-    _ = Real.sqrt Cop * ‖V‖ := by
-        rw [Real.sqrt_mul hCop_nn, Real.sqrt_sq hVnn]
-
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem termJet_iteratedCovGrad_operatorFieldApplication_le (g₀ : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : SmoothCcTensor g₀ b c) :
@@ -1020,7 +814,7 @@ private theorem termJet_iteratedCovGrad_operatorFieldApplication_le (g₀ : Smoo
         Cf q * ∑ k ∈ Finset.range (q + 1), ‖iteratedCovGrad (I := I) g₀ 0 b k W‖ := by
   classical
   choose CC hCC_nn hCC using fun (q k : ℕ) =>
-    termJet_operatorFieldComposition_norm_le (I := I) (M := M) g₀ (b + k) (c + q)
+    exists_operatorFieldComposition_l2_norm_le (I := I) (M := M) g₀ (b + k) (c + q)
       (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ b c Φ q k)
   refine ⟨fun q => ∑ k ∈ Finset.range (q + 1), CC q k,
     fun q => Finset.sum_nonneg (fun k _ => hCC_nn q k), fun q W => ?_⟩
@@ -1040,240 +834,6 @@ private theorem termJet_iteratedCovGrad_operatorFieldApplication_le (g₀ : Smoo
   refine le_trans (Finset.sum_le_sum hterm) ?_
   rw [← Finset.sum_mul]
 
-private theorem termJet_lapGrad_commutator_le
-    (g₀ : SmoothRiemannianMetric I M) (m : ℕ) :
-    ∀ s : ℕ, ∃ Cfun : ℕ → ℝ, (∀ p, 0 ≤ Cfun p) ∧
-      ∀ (p : ℕ) (S : SmoothCcTensor g₀ 0 s),
-        ‖iteratedCovGrad (I := I) g₀ 0 (s + m) p
-            (rawTensorConnLapSmooth (I := I) g₀ 0 (s + m)
-                (iteratedCovGrad (I := I) g₀ 0 s m S) -
-              iteratedCovGrad (I := I) g₀ 0 s m
-                (rawTensorConnLapSmooth (I := I) g₀ 0 s S))‖ ≤
-          Cfun p * ∑ a ∈ Finset.range (m + p + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ := by
-  classical
-  induction m with
-  | zero =>
-    intro s
-    refine ⟨fun _ => 0, fun _ => le_refl _, fun p S => ?_⟩
-    have hcomm0 :
-        rawTensorConnLapSmooth (I := I) g₀ 0 (s + 0)
-            (iteratedCovGrad (I := I) g₀ 0 s 0 S) -
-            iteratedCovGrad (I := I) g₀ 0 s 0
-              (rawTensorConnLapSmooth (I := I) g₀ 0 s S) =
-          (0 : SmoothCcTensor g₀ 0 (s + 0)) := by
-      simp only [iteratedCovGrad_zero, Nat.add_zero, sub_self]
-    rw [hcomm0]
-    have hz : iteratedCovGrad (I := I) g₀ 0 (s + 0) p (0 : SmoothCcTensor g₀ 0 (s + 0)) =
-        (0 : SmoothCcTensor g₀ 0 (s + 0 + p)) := by
-      have := iteratedCovGrad_sub (I := I) (M := M) g₀ 0 (s + 0) p
-        (0 : SmoothCcTensor g₀ 0 (s + 0)) (0 : SmoothCcTensor g₀ 0 (s + 0))
-      simpa using this
-    rw [hz, norm_zero]
-    exact mul_nonneg (le_refl 0) (Finset.sum_nonneg (fun a _ => norm_nonneg _))
-  | succ m ih =>
-    intro s
-    obtain ⟨Cm, hCm_nn, hCm⟩ := ih s
-    obtain ⟨K, hK_nn, hK⟩ :=
-      exists_iteratedCovGrad_pointwiseTensorCurv_l2Norm_le (I := I) (M := M) g₀ (s + m)
-    refine ⟨fun p => K p + Cm (p + 1), fun p => add_nonneg (hK_nn p) (hCm_nn (p + 1)),
-      fun p S => ?_⟩
-    have hsplit :
-        rawTensorConnLapSmooth (I := I) g₀ 0 (s + (m + 1))
-            (iteratedCovGrad (I := I) g₀ 0 s (m + 1) S) -
-            iteratedCovGrad (I := I) g₀ 0 s (m + 1)
-              (rawTensorConnLapSmooth (I := I) g₀ 0 s S) =
-          pointwiseTensorCurv (I := I) (M := M) g₀ (s + m)
-              (iteratedCovGrad (I := I) g₀ 0 s m S) +
-            covGrad (I := I) (M := M) g₀ 0 (s + m)
-              (rawTensorConnLapSmooth (I := I) g₀ 0 (s + m)
-                  (iteratedCovGrad (I := I) g₀ 0 s m S) -
-                iteratedCovGrad (I := I) g₀ 0 s m
-                  (rawTensorConnLapSmooth (I := I) g₀ 0 s S)) := by
-      rw [iteratedCovGrad_succ (I := I) (M := M) g₀ 0 s m S,
-        iteratedCovGrad_succ (I := I) (M := M) g₀ 0 s m
-          (rawTensorConnLapSmooth (I := I) g₀ 0 s S)]
-      change rawTensorConnLapSmooth (I := I) g₀ 0 (s + m + 1)
-            (covGrad (I := I) (M := M) g₀ 0 (s + m)
-              (iteratedCovGrad (I := I) g₀ 0 s m S)) -
-          covGrad (I := I) (M := M) g₀ 0 (s + m)
-            (iteratedCovGrad (I := I) g₀ 0 s m
-              (rawTensorConnLapSmooth (I := I) g₀ 0 s S)) =
-        pointwiseTensorCurv (I := I) (M := M) g₀ (s + m)
-            (iteratedCovGrad (I := I) g₀ 0 s m S) +
-          covGrad (I := I) (M := M) g₀ 0 (s + m)
-            (rawTensorConnLapSmooth (I := I) g₀ 0 (s + m)
-                (iteratedCovGrad (I := I) g₀ 0 s m S) -
-              iteratedCovGrad (I := I) g₀ 0 s m
-                (rawTensorConnLapSmooth (I := I) g₀ 0 s S))
-      rw [pointwiseTensorCurv_commutator_eq (I := I) (M := M) g₀ (s + m)
-          (iteratedCovGrad (I := I) g₀ 0 s m S),
-        covGrad_sub (I := I) (M := M) g₀ 0 (s + m)]
-      abel
-    set comm_m : SmoothCcTensor g₀ 0 (s + m) :=
-      rawTensorConnLapSmooth (I := I) g₀ 0 (s + m)
-          (iteratedCovGrad (I := I) g₀ 0 s m S) -
-        iteratedCovGrad (I := I) g₀ 0 s m
-          (rawTensorConnLapSmooth (I := I) g₀ 0 s S) with hcomm_m
-    set gradm : SmoothCcTensor g₀ 0 (s + m) := iteratedCovGrad (I := I) g₀ 0 s m S
-      with hgradm
-    set fullSum : ℝ := ∑ a ∈ Finset.range (m + 1 + p + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ with hfullSum
-    have hfullSum_nn : 0 ≤ fullSum :=
-      Finset.sum_nonneg (fun a _ => norm_nonneg _)
-    rw [hsplit, iteratedCovGrad_add (I := I) (M := M) g₀ 0 (s + (m + 1)) p]
-    refine le_trans (norm_add_le _ _) ?_
-    have harm1 :
-        ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
-            (pointwiseTensorCurv (I := I) (M := M) g₀ (s + m) gradm)‖ ≤
-          K p * fullSum := by
-      have hKb := hK p gradm
-      have hreindex : ∀ a, ‖iteratedCovGrad (I := I) g₀ 0 (s + m) a gradm‖ =
-          ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ := by
-        intro a
-        rw [hgradm, termJet_norm_comp (I := I) (M := M) g₀ s m a S]
-      rw [Finset.sum_congr rfl (fun a _ => hreindex a)] at hKb
-      have hsub : ∑ a ∈ Finset.range (p + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ ≤ fullSum := by
-        rw [hfullSum]
-        have hIco : ∑ a ∈ Finset.range (p + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ =
-            ∑ b ∈ Finset.Ico m (m + (p + 2)),
-              ‖iteratedCovGrad (I := I) g₀ 0 s b S‖ := by
-          rw [Finset.sum_Ico_eq_sum_range]
-          refine Finset.sum_congr ?_ (fun a _ => rfl)
-          congr 1
-          omega
-        rw [hIco]
-        refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun b _ _ => norm_nonneg _)
-        intro b hb
-        rw [Finset.mem_Ico] at hb
-        rw [Finset.mem_range]
-        omega
-      calc ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
-              (pointwiseTensorCurv (I := I) (M := M) g₀ (s + m) gradm)‖
-          ≤ K p * ∑ a ∈ Finset.range (p + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ := hKb
-        _ ≤ K p * fullSum := mul_le_mul_of_nonneg_left hsub (hK_nn p)
-    have harm2 :
-        ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
-            (covGrad (I := I) (M := M) g₀ 0 (s + m) comm_m)‖ ≤
-          Cm (p + 1) * fullSum := by
-      have hcomp :
-          ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
-              (covGrad (I := I) (M := M) g₀ 0 (s + m) comm_m)‖ =
-            ‖iteratedCovGrad (I := I) g₀ 0 (s + m) (p + 1) comm_m‖ := by
-        have h := termJet_norm_comp (I := I) (M := M) g₀ (s + m) 1 p comm_m
-        rw [Nat.add_comm 1 p] at h
-        exact h
-      rw [hcomp]
-      have hCmb := hCm (p + 1) S
-      rw [← hcomm_m] at hCmb
-      have hsum_eq : ∑ a ∈ Finset.range (m + (p + 1) + 1),
-          ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ = fullSum := by
-        rw [hfullSum, show m + (p + 1) + 1 = m + 1 + p + 1 from by omega]
-      rw [hsum_eq] at hCmb
-      exact hCmb
-    have hfinal : K p * fullSum + Cm (p + 1) * fullSum =
-        (K p + Cm (p + 1)) * fullSum := by ring
-    calc ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
-            (pointwiseTensorCurv (I := I) (M := M) g₀ (s + m) gradm)‖ +
-          ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
-            (covGrad (I := I) (M := M) g₀ 0 (s + m) comm_m)‖
-        ≤ K p * fullSum + Cm (p + 1) * fullSum := add_le_add harm1 harm2
-      _ = (K p + Cm (p + 1)) * fullSum := hfinal
-
-private theorem termJet_iterGrad_rawConnLap_le
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ) :
-    ∀ s : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ S : SmoothCcTensor g₀ 0 s,
-        ‖iteratedCovGrad (I := I) g₀ 0 s a (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖ ≤
-          C * ∑ b ∈ Finset.range (a + 3), ‖iteratedCovGrad (I := I) g₀ 0 s b S‖ := by
-  intro s
-  obtain ⟨K, hK_one, hK⟩ :=
-    exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor (I := I) (M := M) g₀
-  obtain ⟨Cfun, hCfun_nn, hCfun⟩ :=
-    termJet_lapGrad_commutator_le (I := I) (M := M) g₀ a s
-  have hK_nn : 0 ≤ K := le_trans (by norm_num) hK_one
-  refine ⟨K + Cfun 0, add_nonneg hK_nn (hCfun_nn 0), fun S => ?_⟩
-  set FULL : ℝ := ∑ b ∈ Finset.range (a + 3), ‖iteratedCovGrad (I := I) g₀ 0 s b S‖ with hFULL
-  have hFULL_nn : 0 ≤ FULL := Finset.sum_nonneg (fun b _ => norm_nonneg _)
-  have hlap_second :
-      ‖rawTensorConnLapSmooth (I := I) g₀ 0 (s + a)
-          (iteratedCovGrad (I := I) g₀ 0 s a S)‖ ≤
-        K * ‖iteratedCovGrad (I := I) g₀ 0 s (a + 2) S‖ := by
-    have hgen := hK (s + a) (iteratedCovGrad (I := I) g₀ 0 s a S)
-    rw [DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm (I := I) (M := M) g₀
-        (rawTensorConnLapSmooth (I := I) g₀ 0 (s + a) (iteratedCovGrad (I := I) g₀ 0 s a S)),
-      DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm (I := I) (M := M) g₀
-        (covGrad (I := I) (M := M) g₀ 0 (s + a + 1)
-          (covGrad (I := I) (M := M) g₀ 0 (s + a)
-            (iteratedCovGrad (I := I) g₀ 0 s a S)))] at hgen
-    have hcomp :
-        ‖covGrad (I := I) (M := M) g₀ 0 (s + a + 1)
-            (covGrad (I := I) (M := M) g₀ 0 (s + a)
-              (iteratedCovGrad (I := I) g₀ 0 s a S))‖ =
-          ‖iteratedCovGrad (I := I) g₀ 0 s (a + 2) S‖ := by
-      have h := termJet_norm_comp (I := I) (M := M) g₀ s a 2 S
-      have heq :
-          iteratedCovGrad (I := I) g₀ 0 (s + a) 2 (iteratedCovGrad (I := I) g₀ 0 s a S) =
-            covGrad (I := I) (M := M) g₀ 0 (s + a + 1)
-              (covGrad (I := I) (M := M) g₀ 0 (s + a)
-                (iteratedCovGrad (I := I) g₀ 0 s a S)) :=
-        rfl
-      rw [heq] at h
-      rw [h]
-    rw [hcomp] at hgen
-    exact hgen
-  have hcomm :
-      ‖rawTensorConnLapSmooth (I := I) g₀ 0 (s + a)
-          (iteratedCovGrad (I := I) g₀ 0 s a S) -
-          iteratedCovGrad (I := I) g₀ 0 s a
-            (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖ ≤
-        Cfun 0 * ∑ b ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 0 s b S‖ := by
-    have h := hCfun 0 S
-    simpa only [iteratedCovGrad_zero, Nat.add_zero] using h
-  have htri :
-      ‖iteratedCovGrad (I := I) g₀ 0 s a (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖ ≤
-        ‖rawTensorConnLapSmooth (I := I) g₀ 0 (s + a)
-            (iteratedCovGrad (I := I) g₀ 0 s a S)‖ +
-          ‖rawTensorConnLapSmooth (I := I) g₀ 0 (s + a)
-              (iteratedCovGrad (I := I) g₀ 0 s a S) -
-            iteratedCovGrad (I := I) g₀ 0 s a
-              (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖ := by
-    have := norm_sub_le
-      (rawTensorConnLapSmooth (I := I) g₀ 0 (s + a) (iteratedCovGrad (I := I) g₀ 0 s a S))
-      (rawTensorConnLapSmooth (I := I) g₀ 0 (s + a) (iteratedCovGrad (I := I) g₀ 0 s a S) -
-        iteratedCovGrad (I := I) g₀ 0 s a (rawTensorConnLapSmooth (I := I) g₀ 0 s S))
-    simpa using this
-  have hsecond_le : ‖iteratedCovGrad (I := I) g₀ 0 s (a + 2) S‖ ≤ FULL := by
-    rw [hFULL]
-    refine Finset.single_le_sum
-      (f := fun b => ‖iteratedCovGrad (I := I) g₀ 0 s b S‖)
-      (fun b _ => norm_nonneg _) ?_
-    rw [Finset.mem_range]
-    omega
-  have hsub_le : ∑ b ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 0 s b S‖ ≤ FULL := by
-    rw [hFULL]
-    refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun b _ _ => norm_nonneg _)
-    intro b hb
-    rw [Finset.mem_range] at hb ⊢
-    omega
-  calc ‖iteratedCovGrad (I := I) g₀ 0 s a (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖
-      ≤ ‖rawTensorConnLapSmooth (I := I) g₀ 0 (s + a)
-            (iteratedCovGrad (I := I) g₀ 0 s a S)‖ +
-          ‖rawTensorConnLapSmooth (I := I) g₀ 0 (s + a)
-              (iteratedCovGrad (I := I) g₀ 0 s a S) -
-            iteratedCovGrad (I := I) g₀ 0 s a
-              (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖ := htri
-    _ ≤ K * ‖iteratedCovGrad (I := I) g₀ 0 s (a + 2) S‖ +
-          Cfun 0 * ∑ b ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 0 s b S‖ :=
-        add_le_add hlap_second hcomm
-    _ ≤ K * FULL + Cfun 0 * FULL :=
-        add_le_add (mul_le_mul_of_nonneg_left hsecond_le hK_nn)
-          (mul_le_mul_of_nonneg_left hsub_le (hCfun_nn 0))
-    _ = (K + Cfun 0) * FULL := by ring
-
 private theorem termJet_iteratedCovGrad_iterL_le (g₀ : SmoothRiemannianMetric I M) (s a : ℕ) :
     ∃ Cf : ℕ → ℝ, (∀ p, 0 ≤ Cf p) ∧ ∀ (p : ℕ) (v : SmoothCcTensor g₀ 0 s),
       ‖iteratedCovGrad (I := I) g₀ 0 s p (oneMinusConnLapSmoothIter (I := I) g₀ 0 s a v)‖ ≤
@@ -1290,7 +850,7 @@ private theorem termJet_iteratedCovGrad_iterL_le (g₀ : SmoothRiemannianMetric 
     omega
   | succ a ih =>
     obtain ⟨Cf, hCf_nn, hCf⟩ := ih
-    choose C5 hC5_nn hC5 using fun p => termJet_iterGrad_rawConnLap_le (I := I) (M := M) g₀ p s
+    choose C5 hC5_nn hC5 using fun p => exists_iteratedCovGrad_rawConnLap_l2Norm_le_local (I := I) (M := M) g₀ p s
     refine ⟨fun p => Cf p + C5 p * ∑ b ∈ Finset.range (p + 3), Cf b, fun p => ?_, fun p v => ?_⟩
     · exact add_nonneg (hCf_nn p)
         (mul_nonneg (hC5_nn p) (Finset.sum_nonneg (fun b _ => hCf_nn b)))
@@ -1360,8 +920,8 @@ private theorem termJet_jetSum_covGrad_le (g₀ : SmoothRiemannianMetric I M) (s
         ‖iteratedCovGrad (I := I) g₀ 0 s (q + 1) v‖ := by
     intro q
     have h0 : covGrad (I := I) (M := M) g₀ 0 s v = iteratedCovGrad (I := I) g₀ 0 s 1 v := rfl
-    rw [h0, termJet_norm_comp (I := I) (M := M) g₀ s 1 q v]
-    exact termJet_norm_order_congr (I := I) (M := M) g₀ s (by omega) v
+    rw [h0, iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s 1 q v]
+    exact norm_iteratedCovGrad_order_eq (I := I) (M := M) g₀ s (by omega) v
   rw [Finset.sum_congr rfl (fun q _ => hterm q)]
   have h := Finset.sum_range_succ' (fun q => ‖iteratedCovGrad (I := I) g₀ 0 s q v‖) m
   have h0 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 s 0 v‖ := norm_nonneg _
@@ -1607,7 +1167,7 @@ private theorem termAsm_shifted_jetSum_le (g₀ : SmoothRiemannianMetric I M) (b
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + base) a
           (iteratedCovGrad (I := I) g₀ 0 2 base u₀)‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (base + a) u₀‖ :=
-    fun a _ => termJet_norm_comp (I := I) (M := M) g₀ 2 base a u₀
+    fun a _ => iteratedCovGrad_comp_norm (I := I) (M := M) g₀ 2 base a u₀
   rw [Finset.sum_congr rfl hterm]
   have hIco : ∑ a ∈ Finset.range c, ‖iteratedCovGrad (I := I) g₀ 0 2 (base + a) u₀‖ =
       ∑ b ∈ Finset.Ico base (base + c), ‖iteratedCovGrad (I := I) g₀ 0 2 b u₀‖ := by
@@ -1703,7 +1263,7 @@ private theorem termAsm_covGrad_operatorFieldApplication_jet_window (g₀ : Smoo
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + base) (1 + p)
         (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
           (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖ :=
-    termJet_norm_comp (I := I) (M := M) g₀ (2 + base) 1 p
+    iteratedCovGrad_comp_norm (I := I) (M := M) g₀ (2 + base) 1 p
       (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
         (iteratedCovGrad (I := I) g₀ 0 2 base u₀))
   rw [hnc]
@@ -1798,7 +1358,7 @@ private theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric 
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem termSwap_homTensorRSFieldApply_sub_right (g : SmoothRiemannianMetric I M) (t : ℕ)
+theorem termSwap_homTensorRSFieldApply_sub_right (g : SmoothRiemannianMetric I M) (t : ℕ)
     (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (A B : SmoothCcTensor g 0 (t + 2)) :
     homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F (A - B) =
@@ -2260,7 +1820,7 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
           ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
     intro u₀ p
     rw [one_mul]
-    have h := termJet_norm_comp (I := I) (M := M) g₀ 2 (m + 1) p u₀
+    have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ 2 (m + 1) p u₀
     calc ‖iteratedCovGrad (I := I) g₀ 0 (2 + m + 1) p
           (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀)‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + p) u₀‖ := h
@@ -2276,7 +1836,7 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
           ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
     intro u₀ p
     rw [one_mul]
-    have h := termJet_norm_comp (I := I) (M := M) g₀ 2 (m + 1 + 1) p u₀
+    have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ 2 (m + 1 + 1) p u₀
     calc ‖iteratedCovGrad (I := I) g₀ 0 (2 + m + 1 + 1) p
           (covGrad (I := I) (M := M) g₀ 0 (2 + m + 1)
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))‖ =
@@ -2478,7 +2038,7 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
             (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀))).toFun := by
-    rw [covGrad_iterL (I := I) (M := M) g₀ (2 + m + 1) k
+    rw [DifferentialGeometry.Analysis.Spectral.covGrad_iterL (I := I) (M := M) g₀ (2 + m + 1) k
       (iteratedCovGrad (I := I) g₀ 0 2 (m + 1) u₀),
       termAsm_l2Inner_add_left (I := I) (M := M) g₀ (2 + m + 1 + 1),
       termAsm_l2Inner_sum_left (I := I) (M := M) g₀ (2 + m + 1 + 1) k]
@@ -2563,7 +2123,7 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
       (homTensorRSFieldApply (I := I) (M := M) g₀ 0 (2 + m) ((2 + m) + 2) R
         (iteratedCovGrad (I := I) g₀ 0 2 m u₀)) := by
     conv_lhs => rw [hE2v]
-    exact operatorFieldComposition_add_right (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
+    exact DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_add_right (I := I) (M := M) g₀ 0 (2 + m + 1 + 1) (2 + m + 1 + 1)
       (slotExtend (I := I) (M := M) g₀ (2 + m + 1) (2 + m + 1)
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + m)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
@@ -3056,7 +2616,7 @@ private theorem oneMinusConnLapIter_dirichletSlotForm_add_termPrincipalSlotPairi
           (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun := by
-    rw [covGrad_iterL (I := I) (M := M) g₀ 2 n u₀,
+    rw [DifferentialGeometry.Analysis.Spectral.covGrad_iterL (I := I) (M := M) g₀ 2 n u₀,
       termAsm_l2Inner_add_left (I := I) (M := M) g₀ (2 + 1),
       termAsm_l2Inner_sum_left (I := I) (M := M) g₀ (2 + 1) n]
   have hgoal_eq : tensorL2Inner (I := I) (M := M) g₀ 0 (2 + 1)
@@ -3174,7 +2734,7 @@ private theorem oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le_jetProd
         (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun| := neg_le_abs _
   linarith only [h₁u, h₂u, habs1, habs2, hgreen]
 
-private theorem exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jetBound_core
+theorem exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jetBound_core
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
     (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
     (_htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -3237,23 +2797,6 @@ private theorem exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jet
     exact mul_le_mul_of_nonneg_left hX_sq_le (by norm_num)
   linarith only [hres_u, hyoung, hA, hB]
 
-private theorem oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le
-    (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
-    (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + h y v w)
-    {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ) (hδ : metricCauchySchwarzBound (I := I) g₀ h δ) :
-    ∃ Clower : ℝ, 0 ≤ Clower ∧
-      ∀ (u₀ : SmoothCcTensor g₀ 0 2),
-        tensorL2Inner (I := I) (M := M) g₀ 0 2
-            (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-            (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀).toFun -
-          termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀ ≤
-        (1 / 4 : ℝ) * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u₀‖ ^ 2 +
-          Clower * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 :=
-  exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jetBound_core
-    (I := I) (M := M) g₀ g₁ n h htie hδ_lt hδ_nn hδ
-
 private theorem exists_oneMinusConnLapIter_pairing_remainder
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
     (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
@@ -3279,13 +2822,13 @@ private theorem exists_oneMinusConnLapIter_pairing_remainder
         termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀,
     fun u₀ => by ring, ?_⟩
   obtain ⟨Clower, hClower_nn, hbound⟩ :=
-    oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le
+    exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jetBound_core
       (I := I) (M := M) g₀ g₁ n h htie hδ_lt hδ_nn hδ
   exact ⟨Clower, hClower_nn, hbound⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
-private theorem termPrincipalSlotPairing_le_dirichlet_top
+theorem termPrincipalSlotPairing_le_dirichlet_top
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
     (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -3369,32 +2912,6 @@ private theorem termPrincipalSlotPairing_le_dirichlet_top
   rw [hnorm] at hslot
   exact hslot
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
-theorem edgeTerm_slot_le
-    (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
-    (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + h y v w)
-    {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ)
-    (hδ : metricCauchySchwarzBound (I := I) g₀ h δ)
-    (u₀ : SmoothCcTensor g₀ 0 2) :
-    termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀ ≤
-      (δ / (1 - δ)) *
-        ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀)‖ ^ 2 :=
-  termPrincipalSlotPairing_le_dirichlet_top
-    (I := I) (M := M) g₀ g₁ n h htie hδ_lt hδ_nn hδ u₀
-
-private theorem dirichlet_top_le_spectral_add_lower
-    (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :
-    ∃ Cgap : ℝ, 0 ≤ Cgap ∧
-      ∀ (u₀ : SmoothCcTensor g₀ 0 2),
-        ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀)‖ ^ 2 ≤
-          ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u₀‖ ^ 2 +
-            Cgap * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 :=
-  exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower
-    (I := I) (M := M) g₀ n
-
 private theorem oneMinusConnLapIter_l2Inner_deTurckPrincipalCometricTerm_le
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∀ (g₁ : SmoothRiemannianMetric I M)
@@ -3414,7 +2931,7 @@ private theorem oneMinusConnLapIter_l2Inner_deTurckPrincipalCometricTerm_le
   obtain ⟨rem, hsplit, Clower₁, hClower₁_nn, hrem⟩ :=
     exists_oneMinusConnLapIter_pairing_remainder (I := I) (M := M) g₀ g₁ n h htie hδ_lt hδ_nn hδ
   obtain ⟨Cgap, hCgap_nn, hgap⟩ :=
-    dirichlet_top_le_spectral_add_lower (I := I) (M := M) g₀ n
+    exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower (I := I) (M := M) g₀ n
   have hκ_nn : 0 ≤ δ / (1 - δ) := div_nonneg hδ_nn (by linarith)
   refine ⟨(δ / (1 - δ)) * Cgap + Clower₁, by positivity, fun u₀ => ?_⟩
   rw [hsplit u₀]

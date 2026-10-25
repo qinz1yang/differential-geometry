@@ -5,6 +5,8 @@ import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Lp
 import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.SmoothMembership
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -35,30 +37,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 open DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp
 
-private lemma exists_bound_continuous_compactSpace
-    [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : M, |f x| ≤ C := by
-  by_cases hM : Nonempty M
-  · have hrange : IsCompact (Set.range f) := isCompact_range hf
-    obtain ⟨C₁, hC₁⟩ := hrange.bddAbove
-    have hrange_neg : IsCompact (Set.range (-f)) := isCompact_range hf.neg
-    obtain ⟨C₂, hC₂⟩ := hrange_neg.bddAbove
-    refine ⟨max (max C₁ C₂) 0, le_max_right _ _, ?_⟩
-    intro x
-    rw [abs_le]
-    refine ⟨?_, ?_⟩
-    · have h_neg : -f x ≤ C₂ := hC₂ ⟨x, rfl⟩
-      have hC₂_le : C₂ ≤ max (max C₁ C₂) 0 :=
-        le_trans (le_max_right C₁ C₂) (le_max_left _ _)
-      linarith
-    · have h_pos : f x ≤ C₁ := hC₁ ⟨x, rfl⟩
-      have hC₁_le : C₁ ≤ max (max C₁ C₂) 0 :=
-        le_trans (le_max_left C₁ C₂) (le_max_left _ _)
-      linarith
-  · refine ⟨0, le_refl _, ?_⟩
-    intro x
-    exact (hM ⟨x⟩).elim
-
 private lemma continuous_memLp_of_compactSpace
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -70,13 +48,8 @@ private lemma continuous_memLp_of_compactSpace
       (I := I) (M := M) g
   have hmeas : AEStronglyMeasurable f (riemannianVolumeMeasure I M g) :=
     hf.aestronglyMeasurable
-  obtain ⟨C, _hC_nn, hC⟩ := exists_bound_continuous_compactSpace hf
+  obtain ⟨C, _hC_nn, hC⟩ := Equivalence.exists_bound_continuous_compactSpace hf
   exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
-
-omit [Module.Finite ℝ E] in
-private lemma isOpen_interior_M : IsOpen (I.interior M) :=
-  I.isOpen_interior (M := M) (n := ∞)
-    (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
 
 private lemma tangentSectionAction_continuous_of_X_interior_support
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u)
@@ -158,7 +131,7 @@ private theorem integral_tangentSectionAction_eq_neg_no_u_interior_support
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (isOpen_interior_M.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (isOpen_interior_M'.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]
@@ -305,21 +278,7 @@ theorem MemW1pIntrinsicLp_withBoundary_of_contMDiff_interior
       memLp_g_norm_gradFun_interior_smooth
         (I := I) (M := M) g p hu hu_int⟩
 
-theorem MemW1pIntrinsicLp_withBoundary_of_MemWkpChart_smooth_interior
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (p : ℝ≥0∞)
-    {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    (hu_int : tsupport u ⊆ I.interior M) :
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.MemW1pIntrinsicLpWithBoundary
-      (I := I) (M := M) g p u :=
-  MemW1pIntrinsicLp_withBoundary_of_contMDiff_interior
-    (I := I) (M := M) g p hu_smooth hu_int
-
-private lemma partialDerivWithin_scalarOnE_continuousOn_target
+lemma partialDerivWithin_scalarOnE_continuousOn_target
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
@@ -338,7 +297,7 @@ private lemma partialDerivWithin_scalarOnE_continuousOn_target
     partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := j) hbase hUD
   exact hpartial_target.continuousOn
 
-private lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
@@ -365,7 +324,7 @@ private lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
     exact (extChartAt I α).map_source hxsrc
   exact hpartial.comp hchart hmaps
 
-private lemma gradChartCoeffWithin_continuousOn_source
+lemma gradChartCoeffWithin_continuousOn_source
     (g : SmoothRiemannianMetric I M) (α : M)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (i : Fin (Module.finrank ℝ E)) :
@@ -394,19 +353,6 @@ private lemma gradChartCoeffWithin_continuousOn_source
     exact hy
   · exact partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
       (I := I) α hu j
-
-private lemma chartGramMatrix_entry_continuousOn_source
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j)
-      (chartAt H α).source := by
-  have h := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
-  have hcont : ContinuousOn (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j)
-      (trivializationAt E (TangentSpace I) α).baseSet := h.continuousOn
-  refine hcont.mono ?_
-  intro y hy
-  rw [trivializationAt_baseSet_eq_chartAt_source]
-  exact hy
 
 private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -480,7 +426,7 @@ private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
   refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
   · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hu i
   · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hu j
-  · exact chartGramMatrix_entry_continuousOn_source (I := I) g α i j
+  · exact Parabolic.TensorSpectral.chartGramMatrix_entry_continuousOn_chartSource (I := I) g α i j
 
 private lemma g_inner_gradFun_gradFun_continuous
     (g : SmoothRiemannianMetric I M)
@@ -504,36 +450,6 @@ private lemma memLp_g_norm_gradFun_smooth
       (riemannianVolumeMeasure I M g) := by
   have hcont := g_inner_gradFun_gradFun_continuous (I := I) (M := M) g hu
   exact continuous_memLp_of_compactSpace g p (Real.continuous_sqrt.comp hcont)
-
-private lemma tangentSectionAction_chartLocal_within
-    (α : M)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    {x : M} (hx : x ∈ (chartAt H α).source) :
-    tangentSectionAction (I := I) Y u x =
-      ∑ i : Fin (Module.finrank ℝ E),
-        chartCoeff (I := I) α Y i x *
-          partialDerivWithin (E := E) (extChartAt I α).target i
-            (scalarOnE (I := I) α u) (extChartAt I α x) := by
-  classical
-  have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]; exact hx
-  have hY_decomp : (Y : ∀ z, TangentSpace I z) x =
-      ∑ i : Fin (Module.finrank ℝ E),
-        chartCoeff (I := I) α Y i x •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x :=
-    chartCoeff_recompose (I := I) α Y hbase
-  change mfderiv I 𝓘(ℝ) u x ((Y : ∀ z, TangentSpace I z) x) = _
-  rw [hY_decomp, map_sum]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [show mfderiv I 𝓘(ℝ) u x (chartCoeff (I := I) α Y i x •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
-      chartCoeff (I := I) α Y i x •
-        mfderiv I 𝓘(ℝ) u x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) from
-    ContinuousLinearMap.map_smul (mfderiv I 𝓘(ℝ) u x)
-      (chartCoeff (I := I) α Y i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)]
-  rw [mfderiv_chartBasisVecFiber_within_of_smooth (I := I) α hu hx i]
-  rfl
 
 private lemma chartCoeff_continuousOn_source
     (α : M) (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -634,19 +550,6 @@ theorem MemW1pIntrinsicLp_withBoundary_of_contMDiff
       hasWeakRiemannianGradLp_withBoundary_gradFun_smooth
         (I := I) (M := M) g hu,
       memLp_g_norm_gradFun_smooth (I := I) (M := M) g p hu⟩
-
-theorem MemW1pIntrinsicLp_withBoundary_of_MemWkpChart_smooth
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (p : ℝ≥0∞)
-    {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp.MemW1pIntrinsicLpWithBoundary
-      (I := I) (M := M) g p u :=
-  MemW1pIntrinsicLp_withBoundary_of_contMDiff
-    (I := I) (M := M) g p hu_smooth
 
 theorem w1pNormIntrinsicLp_withBoundary_lt_top_of_contMDiff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]

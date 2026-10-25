@@ -85,18 +85,6 @@ private theorem scaleMetric_prod {E₂ : Type*} [NormedAddCommGroup E₂] [Norme
   ring
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem scaleMetric_scaleMetric {E' : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H']
-    {I' : ModelWithCorners ℝ E' H'}
-    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
-    (c d : ℝ) (hc : 0 < c) (hd : 0 < d) (g : SmoothRiemannianMetric I' M') :
-    scaleMetric c hc (scaleMetric d hd g) = scaleMetric (c * d) (mul_pos hc hd) g := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rw [scaleMetric_inner, scaleMetric_inner, scaleMetric_inner]
-  ring
-
-set_option backward.isDefEq.respectTransparency false in
 private theorem scaleMetric_one {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'}
@@ -155,7 +143,7 @@ private theorem localPullMetric_comp_diffeomorph
       (e.contMDiff.mdifferentiableAt infty_ne_zero)]
   rfl
 
-private theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b : X) :
+theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b : X) :
     a ∈ MulAction.orbit (⊥ : Subgroup (Equiv.Perm X)) b ↔ a = b := by
   constructor
   · rintro ⟨g, rfl⟩
@@ -165,7 +153,7 @@ private theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b 
     rw [h]
     exact MulAction.mem_orbit_self b
 
-private theorem mem_orbit_cylinderAntipodalGroup_iff {a b : Cylinder} :
+theorem mem_orbit_cylinderAntipodalGroup_iff {a b : Cylinder} :
     a ∈ MulAction.orbit cylinderAntipodalGroup b ↔
       a = b ∨ a = DifferentialGeometry.Geometry.cylinderAntipodalDiffeomorph b := by
   constructor
@@ -185,7 +173,7 @@ private theorem mem_orbit_cylinderAntipodalGroup_iff {a b : Cylinder} :
     · rw [h]
       exact ⟨cylinderAntipodalGroupGenerator, cylinderAntipodalGroupGenerator_smul b⟩
 
-private theorem mem_orbit_cylinderDiagonalGroup_iff {a b : Cylinder} :
+theorem mem_orbit_cylinderDiagonalGroup_iff {a b : Cylinder} :
     a ∈ MulAction.orbit cylinderDiagonalGroup b ↔
       a = b ∨ a = DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph b := by
   constructor
@@ -274,7 +262,7 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [localPullMetric_inner, scaleMetric_inner, scaleMetric_inner,
-      (UniversalCover.hasMFDerivAt_proj (I := I) x).mfderiv]
+      (UniversalCover.proj_deriv_id (I := I) x).mfderiv]
     exact congrArg (fun t => sigma * t)
       (UniversalCover.liftedMetric_inner_eq (I := I) g x v w)
   have hPsiM_pull : localPullMetric (scaleMetric sigma hsigma g) PsiM hPsiM =

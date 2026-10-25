@@ -19,7 +19,7 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-private lemma chartGram_partial_bound
+lemma chartGram_partial_bound
     (gRef : SmoothRiemannianMetric I M) (α : M)
     {K : Set M} (hK : IsCompact K)
     (hKchart : K ⊆ (chartAt H α).source)

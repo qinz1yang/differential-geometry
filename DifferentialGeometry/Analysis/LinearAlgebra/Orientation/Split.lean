@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Orientation
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.Matrix.Block
+import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
 
 set_option autoImplicit false
 noncomputable section
@@ -12,24 +13,6 @@ namespace DifferentialGeometry.Tensor.LinearAlgebra
 
 variable {F V E : Type*} [AddCommGroup F] [Module ℝ F] [AddCommGroup V] [Module ℝ V]
   [AddCommGroup E] [Module ℝ E] {ιF ιV ιE : Type*}
-
-private theorem prod_toMatrix_eq_fromBlocks [DecidableEq ιF]
-    (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V) :
-    (bF.prod bV).toMatrix (bF.prod bV') = Matrix.fromBlocks 1 0 0 (bV.toMatrix bV') := by
-  ext i j
-  rcases i with i | i <;> rcases j with j | j <;>
-    simp [Basis.toMatrix_apply, Basis.prod_repr_inl, Basis.prod_repr_inr, Basis.prod_apply,
-      Matrix.one_apply, Finsupp.single_apply, eq_comm]
-
-private theorem orientation_cases_of_neg {X : Type*} [AddCommGroup X] [Module ℝ X]
-    {o p q : Orientation ℝ X ιE} (hq : q = -p) (hop : o = p ∨ o = -p) :
-    (p = o ↔ ¬ q = o) := by
-  rw [hq]
-  rcases hop with h | h
-  · subst h
-    exact ⟨fun _ h' => Module.Ray.ne_neg_self o h'.symm, fun _ => rfl⟩
-  · subst h
-    refine ⟨fun h' => absurd h' (Module.Ray.ne_neg_self p), fun h' => absurd rfl h'⟩
 
 private def splitFrame (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V) (σ : ιF ⊕ ιV ≃ ιE)
     (L : (F × V) ≃ₗ[ℝ] E) : Basis ιE ℝ E :=
@@ -52,7 +35,7 @@ private theorem splitFrame_det (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V)
   have h2 : (⇑((bF.prod bV').reindex σ) ∘ ⇑σ) = ⇑(bF.prod bV') := by
     funext i
     simp
-  rw [h2, Basis.det_apply, Basis.det_apply, prod_toMatrix_eq_fromBlocks,
+  rw [h2, Basis.det_apply, Basis.det_apply, Topology.Manifold.prod_toMatrix_eq_fromBlocks,
     Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, one_mul]
 
 open Classical in
@@ -81,7 +64,7 @@ private theorem splitOrientationAux_basis_independent (bF : Basis ιF ℝ F)
       intro h
       rw [eq_comm, Basis.orientation_eq_iff_det_pos, hdet] at h
       exact lt_asymm hneg h
-    have hiff := orientation_cases_of_neg hE
+    have hiff := Topology.Manifold.orientation_cases_of_neg hE
       ((splitFrame bF bV σ L).orientation_eq_or_eq_neg oE)
     by_cases h : (splitFrame bF bV σ L).orientation = oE
     · rw [ite_eq_left h, ite_eq_right (hiff.mp h), hV]

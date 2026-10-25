@@ -36,7 +36,7 @@ universe u
 theorem exists_pointedBallApprox_id {N : Type*} [MetricSpace N] (q : N) {R ε : ℝ}
     (hε : 0 < ε) (hεR : ε < R) :
     ∃ h : PointedBallApprox q q R ε, ∀ x : BallCarrier q R, h.toFun x = x.val := by
-  obtain ⟨h, hh⟩ := exists_pointedBallApprox_of_injOn_of_distortion (f := id) (q := q) rfl hε
+  obtain ⟨h, hh⟩ := PointedBallApprox.exists_of_injOn_of_distortion (f := id) (q := q) rfl hε
     hεR le_rfl (injOn_id _) (fun x _ y _ => by simpa only [id_eq, sub_self, abs_zero] using hε)
     (fun y hy => ⟨y, mem_ball.mpr (by have h := mem_closedBall.mp hy; rw [id_eq] at h; linarith),
       rfl⟩)

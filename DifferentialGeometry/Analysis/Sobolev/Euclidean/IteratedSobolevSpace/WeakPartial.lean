@@ -34,22 +34,6 @@ theorem MemWkp.mem_of_hasWeakPartialDeriv
     (hchosenLp.locallyIntegrable hp) hg
   exact (MemWkp_congr_ae hp hΩ hae).mp (hu.chosenWeakPartial_mem i)
 
-theorem chosenWeakPartialOrZero_comm_ae
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
-    {u : E → ℝ} (hu : MemWkp 2 p u Ω) (i j : Fin d) :
-    chosenWeakPartialOrZero p j (chosenWeakPartialOrZero p i u Ω) Ω =ᵐ[volume.restrict Ω]
-      chosenWeakPartialOrZero p i (chosenWeakPartialOrZero p j u Ω) Ω := by
-  have hi := (hu.chosenWeakPartial_mem i).memW1p
-  have hj := (hu.chosenWeakPartial_mem j).memW1p
-  exact Sobolev.ae_eq_of_weak_second_deriv_comm hΩ
-    (ae_restrict_mem hΩ.measurableSet) (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
-    (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p i)
-    (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j)
-    (chosenWeakPartialOrZero_isWeakPartial_of_mem hi j)
-    (chosenWeakPartialOrZero_isWeakPartial_of_mem hj i)
-    ((chosenWeakPartialOrZero_memLp_of_mem hi j).locallyIntegrable hp)
-    ((chosenWeakPartialOrZero_memLp_of_mem hj i).locallyIntegrable hp)
-
 theorem memWkp_succ_of_hasWeakPartialDeriv
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     {u : E → ℝ} (hu : MemLp u p (volume.restrict Ω))

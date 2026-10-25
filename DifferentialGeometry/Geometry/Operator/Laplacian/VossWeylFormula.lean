@@ -225,25 +225,6 @@ theorem voss_weyl_laplacian_formula_of_closed
   rw [voss_weyl_divergence_formula (I := I) g α (gradG (I := I) g fSmooth) hx]
   exact localDivergence_grad_g_eq_chartVossWeylLaplacian (I := I) g α hf hx
 
-theorem laplacian_eq_chartVossWeyl_of_sigmaCompact
-    [I.Boundaryless] [T2Space M]
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    {x : M} (hx : x ∈ (chartAt H α).source) :
-    ΔG (I := I) g ⟨_, hf⟩ x = chartVossWeylLaplacian (I := I) g α f x := by
-  let fSmooth : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯ := ⟨f, hf⟩
-  change ΔG (I := I) g fSmooth x = chartVossWeylLaplacian (I := I) g α f x
-  rw [Δ_g_def]
-  rw [voss_weyl_divergence_formula (I := I) g α (gradG (I := I) g fSmooth) hx]
-  exact localDivergence_grad_g_eq_chartVossWeylLaplacian (I := I) g α hf hx
-
-theorem voss_weyl_laplacian_formula_pointwise
-    [I.Boundaryless] [T2Space M] (g : SmoothRiemannianMetric I M) (α : M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    {x : M} (hx : x ∈ (chartAt H α).source) :
-    ΔG (I := I) g ⟨_, hf⟩ x = chartVossWeylLaplacian (I := I) g α f x :=
-  laplacian_eq_chartVossWeyl_of_sigmaCompact (I := I) g α hf hx
-
 end Operator
 end Geometry
 end DifferentialGeometry

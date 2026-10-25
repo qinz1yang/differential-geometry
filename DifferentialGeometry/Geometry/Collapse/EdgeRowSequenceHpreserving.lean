@@ -792,7 +792,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_Hpreserving
     simp only [← hQU] at h
     exact h
   obtain ⟨eW, heW0, -, -, -, heWnn, heWdist, heWdense⟩ :=
-    exists_edgeEndpointModel (fun i => (j i : N → M i)) q hdist hcov e heq hΔ hτ
+    Metric.exists_endpoint_model_of_metric_approximation (fun i => (j i : N → M i)) q hdist hcov e heq hΔ hτ
       (by linarith) Q hQp hQdist hheight hQcover hcoord
   have hδε : 20 * τ ≤ (1 / 1000 : ℝ) ^ 2 / 24000000 := by
     have h1 : (1 / 1000 : ℝ) ^ 2 / 24000000 = 1 / 24000000000000 := by norm_num

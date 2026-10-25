@@ -46,7 +46,7 @@ variable {D : RealTimeInterval}
 
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
-private theorem exists_basis_eq_gON
+theorem exists_basis_eq_gON
     (g : SmoothRiemannianMetric I M) (x : M)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :

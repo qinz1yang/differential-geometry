@@ -10,7 +10,7 @@ import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Tensor.Alternating.TwoForm
+import DifferentialGeometry.Analysis.Multilinear.Alternating.TwoForm
 import DifferentialGeometry.Analysis.Spectral.SelfAdjointBilinear
 
 set_option autoImplicit false
@@ -580,7 +580,7 @@ private theorem curvatureBlockBilin_apply {x : M}
     curvatureBlockBilin g A U V = (2 : ℝ)⁻¹ * curvatureBlock g A U V :=
   rfl
 
-private theorem curvatureOperator_inner_comm_metricData {x : M}
+theorem curvatureOperator_inner_comm_metricData {x : M}
     (g : SmoothRiemannianMetric I M)
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     ∀ U V : HamiltonHarnackTwoForm (TangentSpace I x),
@@ -615,14 +615,6 @@ private theorem curvatureOperator_inner_comm_metricData {x : M}
         HamiltonHarnackTwoForm (TangentSpace I x)) V) at h
   rw [hU, hV] at h
   simpa only [D, HamiltonHarnackTwoForm.metricData_inner] using h
-
-theorem curvatureOperator_inner_comm {x : M}
-    (g : SmoothRiemannianMetric I M)
-    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
-    (U V : HamiltonHarnackTwoForm (TangentSpace I x)) :
-    HamiltonHarnackTwoForm.inner g (curvatureOperator g A U) V =
-      HamiltonHarnackTwoForm.inner g U (curvatureOperator g A V) :=
-  curvatureOperator_inner_comm_metricData g A U V
 
 theorem curvatureBlock_eq_two_inner_curvatureOperator {x : M}
     (g : SmoothRiemannianMetric I M)

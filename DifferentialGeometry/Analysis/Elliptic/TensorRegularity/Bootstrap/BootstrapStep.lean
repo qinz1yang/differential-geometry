@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.Weak
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Iteration
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.UniformDifferenceQuotient
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -252,15 +253,6 @@ lemma hasCompactSupport_sq {h : EE → ℝ} (hh : HasCompactSupport h) :
   have h_eq : (fun x => h x ^ 2) = h * h := by funext x; rw [Pi.mul_apply, sq]
   rw [h_eq]
   exact hh.mul_right
-
-private lemma le_rpow_half_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
-
 
 omit [NeZero d] in
 private lemma eLpNorm_two_sq_eq_ofReal_integral_sq
@@ -631,7 +623,7 @@ theorem smooth_cc_h2_local_memWkp_two
         (volume.restrict Ω'')) ^ 2 ≤ ENNReal.ofReal (C₀ * D) := by
       rw [h_sq_eq]
       exact ENNReal.ofReal_le_ofReal h_int_le
-    have h_le_rpow := le_rpow_half_of_sq_le h_sq_le
+    have h_le_rpow := Sobolev.NirenbergEuclidean.le_sqrt_of_sq_le h_sq_le
     rwa [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sqrt_ofReal_eq_ofReal_sqrt (by positivity)] at h_le_rpow
   have h_wkp_le :
       iteratedWeakSobolevNorm (d := d) 2 2 u Ω'' ≤

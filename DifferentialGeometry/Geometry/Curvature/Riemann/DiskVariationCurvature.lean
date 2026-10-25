@@ -141,7 +141,7 @@ private theorem exists_orthonormalBasis_fin_three_of_orthonormal_pair
     have h2 : b.toBasis j = b j := rfl
     rw [h1, h2, hg (b i) (b j), b.inner_eq_ite i j]
 
-private theorem real_eq_zero_of_eq_neg_self (a : ℝ) (h : a = -a) : a = 0 := by
+theorem real_eq_zero_of_eq_neg_self (a : ℝ) (h : a = -a) : a = 0 := by
   linarith only [h]
 
 private theorem symmetric_fin_three_trace_identity

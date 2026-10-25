@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBRowsA6K
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 set_option autoImplicit false
 
@@ -178,7 +179,7 @@ theorem sepWK_of_smallAtTn_eventually {K : ℕ → RetainedCoreHistory.{u}}
     (htime.and (hRpos.and hsel4)))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
   intro T hT C hC
-  refine DifferentialGeometry.RicciFlow.Surgery.Topology.eventually_of_add_P6R2 N ?_
+  refine DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat N ?_
   exact sepWK_of_smallAtTn (K := fun n => K (n + N)) (j := fun n => j (n + N))
     (T₀ := fun n => T₀ (n + N)) (p := fun n => p (n + N)) (fun n => recordsK (n + N))
     (s := fun n => s (n + N)) (t := fun n => t (n + N)) (Tn := fun n => Tn (n + N))

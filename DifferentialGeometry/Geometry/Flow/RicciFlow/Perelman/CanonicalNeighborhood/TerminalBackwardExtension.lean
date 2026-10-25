@@ -398,7 +398,7 @@ theorem metricSourceCapture_of_metric_lower_crossModel
     RiemannianMetricComplete.closedEBall_isCompact hrs P.basepoint (L * r + 1)
   filter_upwards [hlower (L * r + 1) hR] with i hi
   obtain ⟨hsrc, hbd⟩ := hi
-  have hcap := ball_subset_image_of_metric_lower_crossModel (J := I3) (I := I3)
+  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (J := I3) (I := I3)
     P.metric ((X.obj (f i)).metric) (F.partialDiffeomorph i) P.basepoint hR hL hK hsrc hbd
   have hbase : (F.partialDiffeomorph i) P.basepoint = (X.obj (f i)).basepoint :=
     F.basepoint_map i
@@ -406,7 +406,7 @@ theorem metricSourceCapture_of_metric_lower_crossModel
   have hz' : z ∈ riemannianBallOf (I := I3) ((X.obj (f i)).metric)
       ((F.partialDiffeomorph i) P.basepoint) ((L * r + 1) / L) := by
     rw [hbase]
-    exact riemannianBallOf_mono _ _ hrr hz
+    exact DifferentialGeometry.riemannianBallOf_mono _ _ hrr hz
   obtain ⟨w, hw, hwz⟩ := hcap hz'
   exact ⟨w, hsrc hw, hwz⟩
 

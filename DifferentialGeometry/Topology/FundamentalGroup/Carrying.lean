@@ -19,7 +19,7 @@ end PiecewiseLinear
 
 open PiecewiseLinear
 
-private theorem carriesFundamentalGroupOnto_of_homeomorph_aux {Y Z : Type*}
+theorem carriesFundamentalGroupOnto_of_homeomorph_aux {Y Z : Type*}
     [TopologicalSpace Y] [TopologicalSpace Z] {J T : Set Y} {J' T' : Set Z}
     (hJT : J ⊆ T) (hJT' : J' ⊆ T') (Φ : T ≃ₜ T')
     (hΦ : ∀ y : T, (y : Y) ∈ J ↔ (Φ y : Z) ∈ J')

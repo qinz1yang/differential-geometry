@@ -20,10 +20,10 @@ theorem sphere_raw_or_closedGeometric :
         ∃ G : DifferentialGeometry.Geometry.GeometricStructure sphereW.model sphereW.Carrier,
           G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
   DifferentialGeometry.Geometry.Collapse.raw_or_closedGeometric_of_raw_or_aux_nonneg sphereW
-    sphereStrongCertificate_raw_or_aux_nonneg
+    sphere_fc42
 
 theorem sphere_geometrizes : Geometrizes standardThreeSphereLift.{0} := by
-  obtain ⟨G⟩ := sphereStrongCertificate_raw
+  obtain ⟨G⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.sphereStrongCertificate_raw
   exact geometrizes_of_rawGraphPresentation standardThreeSphereLift.{0} G
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

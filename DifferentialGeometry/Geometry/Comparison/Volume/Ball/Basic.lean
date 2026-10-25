@@ -573,28 +573,9 @@ theorem exists_metricBall_vol_ge_sc_local
     (hsmall domainRadius_pos hR tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt hdens)
     (MeasureTheory.measure_mono (smallNormalBall_subset_metricBall (I := I) (M := M)))
 
-omit [T2Space M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in
-private lemma norm_le_sqrt_div_sqrt_coercive
-    (g : SmoothRiemannianMetric I M) (p : M) (x : E) :
-    ‖x‖ ≤ Real.sqrt (g.inner p x x) / Real.sqrt (metricCoerciveConst (I := I) g p) := by
-  have hc_pos : 0 < metricCoerciveConst (I := I) g p := metricCoerciveConst_pos (I := I) g p
-  have hsc_pos : 0 < Real.sqrt (metricCoerciveConst (I := I) g p) := Real.sqrt_pos.mpr hc_pos
-  have hcoerc : metricCoerciveConst (I := I) g p * ‖x‖ ^ 2 ≤ g.inner p x x :=
-    metricCoerciveConst_le (I := I) g p x
-  have hkey : Real.sqrt (metricCoerciveConst (I := I) g p) * ‖x‖ ≤
-      Real.sqrt (g.inner p x x) := by
-    have hlhs_eq : Real.sqrt (metricCoerciveConst (I := I) g p) * ‖x‖ =
-        Real.sqrt (metricCoerciveConst (I := I) g p * ‖x‖ ^ 2) := by
-      rw [Real.sqrt_mul hc_pos.le, Real.sqrt_sq (norm_nonneg x)]
-    rw [hlhs_eq]
-    exact Real.sqrt_le_sqrt hcoerc
-  rw [le_div_iff₀ hsc_pos, mul_comm]
-  exact hkey
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma sqrt_inner_le_opNorm_const
+lemma sqrt_inner_le_opNorm_const
     (g : SmoothRiemannianMetric I M) (p : M) (x : E) :
     Real.sqrt (g.inner p x x) ≤
       (Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ + 1) * ‖x‖ := by
@@ -790,7 +771,7 @@ theorem metricBall_chartCtrl
           Real.sqrt (g.inner p w w) / Real.sqrt (metricCoerciveConst (I := I) g p) < R := by
         rw [hw_def]
         exact (div_lt_div_of_pos_right hv_sqrt_lt_s hsc_pos).trans hs_div_R
-      exact lt_of_le_of_lt (norm_le_sqrt_div_sqrt_coercive (I := I) g p w) hw_sqrt_div_lt
+      exact lt_of_le_of_lt (norm_le_sqrt_inner_div_sqrt_coercive (I := I) g p w) hw_sqrt_div_lt
     have hv_sqrt_lt_ρ₀ :
         Real.sqrt (g.inner p (v : E) (v : E)) < ρ₀ := by
       exact lt_trans hv_sqrt_lt_s (lt_of_lt_of_le geodesicRadius_lt_chartRadius (min_le_left _ _))
@@ -1179,7 +1160,7 @@ lemma exists_extendedRadialFrame_with_properties
         DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
           (I := I) g (D.gamma w 0)
       obtain ⟨F, _hF0, frameRepresentation_differentiable, hFpar, hFON⟩ :=
-        DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame
+        DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame_of_contMDiff
           (I := I) g (D.gamma w) (N := 2) (by norm_num) (D.smooth w hw) hb basis hON0
       refine ⟨F, fun _ => ?_⟩
       exact ⟨fun t => by

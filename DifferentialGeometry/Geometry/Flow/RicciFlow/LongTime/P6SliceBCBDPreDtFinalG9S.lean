@@ -89,12 +89,12 @@ theorem hpre_Tn_final_G9S {P : OrientedThreeStage.{u}} {g : P.Metric}
       (mul_nonneg (hc n).le ht0) (mul_le_mul_of_nonneg_left (htT n) (hc n).le)) (hc n).le
   refine ⟨fun n e he => ?_, fun n => ?_⟩
   · obtain ⟨h1, -⟩ := prefixDt hTD hanti (ind n) (h0 n) (hctl n) (hctK n)
-    exact derivativeBoundBefore_mono_qcan _ (hle n)
+    exact OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n)
       (((F.tower.history (ind n)).eventSlabsDerivative_rescale (hc n) h1) e he)
   · obtain ⟨-, h2⟩ := prefixDt hTD hanti (ind n) (h0 n) (hctl n) (hctK n)
     have h := (((F.tower.history (ind n)).finalSlab (h0 n)).restrictIncoming le_rfl (h0 n)
       le_rfl).derivativeBoundBefore_rescale (hc n) h2
     rw [mul_div_cancel_left₀ _ (hc n).ne'] at h
-    exact derivativeBoundBefore_mono_qcan _ (hle n) h
+    exact OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

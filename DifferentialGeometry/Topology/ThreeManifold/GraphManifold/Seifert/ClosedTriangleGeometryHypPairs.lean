@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPairs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypReduce
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 
 set_option autoImplicit false
 
@@ -37,7 +39,7 @@ theorem screwOne_vertex {y : ModelCoordinates} (hy : hb y = K.σ.vertexOne) :
     hb (K.screwOne y) = K.σ.vertexOne ∧ K.screwOne y 2 = y 2 - K.ℓ * K.q₁ / K.σ.p₁ := by
   have h1 : hb (K.screwOne y) = K.σ.vertexOne := by
     by_contra hne
-    apply rotOne_ne_zero K.hσ (norm_hypDisc_lt_one _) hne
+    apply DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotOne_ne_zero K.hσ (norm_hypDisc_lt_one _) hne
     change K.σ.rotOne (hb (K.screwOne y)) = 0
     rw [K.rotOne_screwOne, hy, rotOne_vertexOne K.hσ, mul_zero]
   refine ⟨h1, ?_⟩
@@ -48,9 +50,9 @@ theorem screwTwo_vertex {y : ModelCoordinates} (hy : hb y = K.σ.vertexTwo) :
     hb (K.screwTwo y) = K.σ.vertexTwo ∧ K.screwTwo y 2 = y 2 - K.ℓ * K.q₂ / K.σ.p₂ := by
   have h1 : hb (K.screwTwo y) = K.σ.vertexTwo := by
     by_contra hne
-    apply rotTwo_ne_zero K.hσ (norm_hypDisc_lt_one _) hne
+    apply HypFold.rotTwo_ne_zero_of_ne K.hσ (norm_hypDisc_lt_one _) hne
     change K.σ.rotTwo (hb (K.screwTwo y)) = 0
-    rw [K.rotTwo_screwTwo, hy, rotTwo_vertexTwo K.hσ, mul_zero]
+    rw [K.rotTwo_screwTwo, hy, HypFold.rotTwo_vertexTwo K.hσ, mul_zero]
   refine ⟨h1, ?_⟩
   rw [K.two_screwTwo', h1, hy, HypDatum.k₂]
   ring
@@ -213,7 +215,7 @@ theorem hypMap_vertex_core {x : ModelCoordinates}
     congr 1
     refine Prod.ext ?_ rfl
     change K.σ.rotTwo (hb x) * _ = 0
-    rw [hx, rotTwo_vertexTwo K.hσ, zero_mul]
+    rw [hx, HypFold.rotTwo_vertexTwo K.hσ, zero_mul]
   · refine ⟨0, (K.tubeThree x).2, ?_, by simp [hx]⟩
     rw [hypMap_of_discThree C hc h3 K (hx ▸ zero_mem_discThree' K)]
     congr 1

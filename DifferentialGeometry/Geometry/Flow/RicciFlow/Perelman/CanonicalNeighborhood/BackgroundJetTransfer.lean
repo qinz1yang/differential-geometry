@@ -103,7 +103,7 @@ theorem tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov (g : SmoothRiemannianM
       = Real.sqrt (normSq0S (I := J) g y (2 + a) (iterCov (I := J) g 2 A a y)) := by
   classical
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := J) g y
-  exact t02Norm_eq_iterCov (I := J) A g a (x := y) basis
+  exact tensor02CovDerivNormWith_eq_iterCov (I := J) A g a (x := y) basis
     (metricInverseInBasis_of_orthonormal (I := J) g basis hON)
 
 omit [SigmaCompactSpace N] in
@@ -176,7 +176,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         g₁.inner x v v ≤ (1 + 2 * α) * h.inner x v v := by
     intro x hx v
     obtain ⟨hlo, hhi⟩ := hequiv x hx v
-    have hnn : 0 ≤ h.inner x v v := inner_self_nonneg h x v
+    have hnn : 0 ≤ h.inner x v v := HasCurvDerivBound.inner_self_nonneg h x v
     have hpos : (0 : ℝ) < 1 + 2 * α := by linarith only [hα]
     constructor
     · have hkey : (1 : ℝ) ≤ (1 - α) * (1 + 2 * α) := by nlinarith only [hαprod]
@@ -280,7 +280,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         h.inner x v v ≤ (1 + ε₂) * g₁.inner x v v := by
     intro x hx v
     obtain ⟨hlo, hhi⟩ := hequiv x hx v
-    have hnn : 0 ≤ h.inner x v v := inner_self_nonneg h x v
+    have hnn : 0 ≤ h.inner x v v := HasCurvDerivBound.inner_self_nonneg h x v
     have hpos : (0 : ℝ) < 1 + ε₂ := by linarith only [hε₂0]
     constructor
     · have hup : g₁.inner x v v ≤ (1 + ε₂) * h.inner x v v :=

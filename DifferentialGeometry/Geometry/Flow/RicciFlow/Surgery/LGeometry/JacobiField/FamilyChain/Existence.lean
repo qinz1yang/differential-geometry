@@ -12,10 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open private exists_stage_of_le LWindowChain.exists_contMDiff_eqOn
-  LWindowChain.exists_partition_of_cover LWindowChain.le_of_mem_stageDomain'
-  LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+open private exists_stage_of_le LWindowChain.exists_contMDiff_eqOn LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
 universe u
 
@@ -61,7 +58,7 @@ theorem exists_lFamilyChain (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
     rw [← hi, Real.sq_sqrt hpos]
     ring
   obtain ⟨n, c, hc0, hcn, hlt, hcF, ⟨m, hm0, hmn, hcm⟩, hcI, hcO⟩ :=
-    LWindowChain.exists_partition_of_cover hw' hw'v (Set.finite_range _) hwF' O hO
+    Topology.exists_partition_subordinate_of_isCompact_Icc hw' hw'v (Set.finite_range _) hwF' O hO
   have hpd : ∀ k, FamilyPiece hle hfst T w v p Z₀ (c (min k (n - 1))) (c (min k (n - 1) + 1)) := by
     intro k
     have hk : min k (n - 1) < n := (min_le_right _ _).trans_lt (by omega)

@@ -15,7 +15,7 @@ open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 
-private theorem intervalIntegrable_lRegularizedLagrangian
+theorem intervalIntegrable_lRegularizedLagrangian
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)

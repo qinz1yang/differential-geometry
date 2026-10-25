@@ -78,16 +78,6 @@ theorem smoothCcToTensorHs_inner_order_congr (g₀ : SmoothRiemannianMetric I M)
         (smoothCcToTensorHs (I := I) (M := M) g₀ σ' T) : ℝ) := by
   subst h; rfl
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma weight_natCast (g₀ : SmoothRiemannianMetric I M)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g₀ 0 2) (n : ℕ) :
-    tensorSobolevWeight (I := I) (M := M) i ((n : ℕ) : ℝ) =
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ n := by
-  unfold tensorSobolevWeight
-  rw [Real.rpow_natCast]
-
 private lemma smoothCcToTensorHs_rawConnLap_coeff (g₀ : SmoothRiemannianMetric I M)
     (σ : ℝ) (T₀ : SmoothCcTensor g₀ 0 2)
     (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
@@ -151,7 +141,7 @@ private lemma smoothCcToTensorHs_two_le_connLap_add (g₀ : SmoothRiemannianMetr
       have hcoeff2 : (smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) T₀).coeff i =
           (smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T₀).coeff i := rfl
       rw [smoothCcToTensorHs_rawConnLap_coeff (I := I) (M := M) g₀ (0 : ℝ) T₀ i,
-        weight_natCast, weight_natCast, tensorSobolevWeight_zero, hcoeff2]
+        ladder_weight_natCast, ladder_weight_natCast, tensorSobolevWeight_zero, hcoeff2]
       have hcoeff0 : (smoothCcToTensorHs (I := I) (M := M) g₀ (0 : ℝ) T₀).coeff i =
           (smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T₀).coeff i := rfl
       rw [hcoeff0]
@@ -362,7 +352,7 @@ theorem term_realize_Hs_norm_zero_le [Nonempty M]
             (Real.sqrt 2 + Real.sqrt Cgap) *
           ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 : ℝ) + 1) T₀‖ := by ring
 
-private lemma smoothCcToTensorHs_connLap_shift_le (g₀ : SmoothRiemannianMetric I M)
+lemma smoothCcToTensorHs_connLap_shift_le (g₀ : SmoothRiemannianMetric I M)
     (k : ℕ) (u : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u‖ ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ)
@@ -396,9 +386,9 @@ private lemma smoothCcToTensorHs_connLap_shift_le (g₀ : SmoothRiemannianMetric
       have hlam_nn : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
         tensor_lambda_nonneg (I := I) (M := M) i
       rw [smoothCcToTensorHs_rawConnLap_coeff (I := I) (M := M) g₀ ((k : ℕ) : ℝ) u i,
-        weight_natCast (I := I) (M := M) g₀ i (k + 2),
-        weight_natCast (I := I) (M := M) g₀ i k,
-        weight_natCast (I := I) (M := M) g₀ i (k + 1)]
+        ladder_weight_natCast (I := I) (M := M) g₀ i (k + 2),
+        ladder_weight_natCast (I := I) (M := M) g₀ i k,
+        ladder_weight_natCast (I := I) (M := M) g₀ i (k + 1)]
       set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
       set ci := (smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) u).coeff i with hci_def
       have hc2 : (smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u).coeff i = ci := rfl
@@ -451,7 +441,7 @@ lemma smoothCcToTensorHs_rawConnLap_order_le (g₀ : SmoothRiemannianMetric I M)
     have hlam_nn : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
       tensor_lambda_nonneg (I := I) (M := M) i
     rw [smoothCcToTensorHs_rawConnLap_coeff (I := I) (M := M) g₀ ((k : ℕ) : ℝ) u i,
-      weight_natCast (I := I) (M := M) g₀ i k, weight_natCast (I := I) (M := M) g₀ i (k + 2)]
+      ladder_weight_natCast (I := I) (M := M) g₀ i k, ladder_weight_natCast (I := I) (M := M) g₀ i (k + 2)]
     set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
     set ci := (smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) u).coeff i with hci_def
     have hc : (smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) u).coeff i = ci := rfl

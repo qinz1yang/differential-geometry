@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Local
 import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 
@@ -393,29 +394,5 @@ theorem exists_flatBall_localStability_hypotheses :
   · exact isSolutionOn_flatBallSolution
   · exact curvatureNormSq_flatBallSolution_le
   · exact flatBall_metricDerivNormSupOn_tendsto_zero
-
-theorem exists_flatBallScaled_localStability_hypotheses :
-    ∃ (θ K : ℝ), 0 < θ ∧ θ < 1 ∧ 0 < K ∧
-      ∃ (L : ℕ → ℝ), (∀ i, 0 < L i) ∧ Tendsto L atTop atTop ∧
-        ∃ (v : ℕ → ℝ) (hv : ∀ i, 0 < v i), (∀ i, v i ≤ θ) ∧
-          ∃ γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)),
-            ∃ ℓ : (i : ℕ) → SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
-              (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i))),
-              (∀ i, IsSolutionOn (ℓ i)) ∧
-              (∀ i, ∀ x : ↥(ModelBall (L i)),
-                curvatureNormSq ((ℓ i).base.metric (v i)) x
-                  (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
-                    ((ℓ i).base.metric (v i)) x) ≤ K ^ 2) ∧
-              (∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ p : ℕ,
-                Tendsto (fun i : ℕ => metricDerivNormSupOn (Subtype.val ⁻¹' A) p
-                    ((ℓ i).base.metric 0) (γ.restrictOpen (ModelBall (L i)))
-                    (γ.restrictOpen (ModelBall (L i)))) atTop (𝓝 0)) := by
-  refine ⟨1 / 2, 1, by norm_num, by norm_num, by norm_num,
-    flatBallRadius, flatBallRadius_pos, tendsto_flatBallRadius_atTop,
-    flatBallTime, flatBallTime_pos, flatBallTime_le_half,
-    euclideanMetric (E := (EuclideanSpace ℝ (Fin 3))), flatBallScaledSolution, ?_, ?_, ?_⟩
-  · exact isSolutionOn_flatBallScaledSolution
-  · exact curvatureNormSq_flatBallScaledSolution_le
-  · exact flatBallScaled_metricDerivNormSupOn_tendsto_zero
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

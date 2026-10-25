@@ -22,6 +22,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -150,7 +151,7 @@ theorem exists_centered_affine_c1_parameter_riemannian (g : SmoothRiemannianMetr
   exact ⟨σ, hσ, hσone, fun p hsec hno A B _ _ a₀ b₀ φ ψ F G L T s H₀ α hHτ hHσ hHa hL hT hα
     hs hH hF hG hDF hDG htestF htestG =>
     centered_affine_c1_of_splittingCompatible g hmetric F G φ ψ
-      (hprop M g (DifferentialGeometry.Geometry.Collapse.riemannianEDistOf_eq_ofReal_dist g hmetric)
+      (hprop M g (DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hmetric)
         p hsec hno A B a₀ b₀ φ ψ)
       ha0 ha ha2 hHτ hHσ hHa hL hT hα hs hH hF hG hDF hDG htestF htestG⟩
 

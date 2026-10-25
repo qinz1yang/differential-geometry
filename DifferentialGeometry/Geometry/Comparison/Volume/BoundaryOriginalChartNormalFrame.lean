@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelAlign
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -22,15 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
   {ι : Type*} [DecidableEq ι]
 
-private theorem x124_normal_frame_tangent_cast
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {K : Type*} [TopologicalSpace K] {L : ModelWithCorners ℝ F K}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace K N]
-    {x y : N} (hxy : x = y) (w : TangentSpace L y) :
-    (hxy.symm ▸ w : TangentSpace L x) = w := by
-  cases hxy
-  rfl
-
 private theorem x124_normal_frame_inner_cast
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {K : Type*} [TopologicalSpace K] {L : ModelWithCorners ℝ F K}
@@ -41,8 +33,6 @@ private theorem x124_normal_frame_inner_cast
   cases hxy
   rfl
 
-private theorem x124_normal_frame_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem originalCorner_extension_normal_frame
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
@@ -50,7 +40,7 @@ theorem originalCorner_extension_normal_frame
       G.inner y v w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y v w)
     (ρ : ℝ → DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      x124_normal_frame_infty_ne_zero (M := M))
+      Analysis.inftyW_ne_zero (M := M))
     (δ : ℝ → E) (J : Set ℝ)
     (hρchart : ∀ s ∈ J, (ρ s : M) ∈
       (DifferentialGeometry.Manifold.interiorChart I ∞ p).source)
@@ -69,13 +59,13 @@ theorem originalCorner_extension_normal_frame
       G.inner (δ s) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1) = 1)
     (x₀ : DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      x124_normal_frame_infty_ne_zero (M := M))
+      Analysis.inftyW_ne_zero (M := M))
     (hx₀chart : (x₀ : M) ∈
       (DifferentialGeometry.Manifold.interiorChart I ∞ p).source)
     (hx₀coord : extChartAt I p (x₀ : M) = δ 0)
     (hx₀O : δ 0 ∈ O) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      x124_normal_frame_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -107,7 +97,7 @@ theorem originalCorner_extension_normal_frame
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s)
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s) = 1) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    x124_normal_frame_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
@@ -181,7 +171,7 @@ theorem originalCorner_extension_normal_frame
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (Φ.symm (δ s))
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U) (δ s) (W i s)) =
           (hpointInv s hs).symm ▸ W i s := by
-    have hcast := x124_normal_frame_tangent_cast (L := 𝓘(ℝ, E))
+    have hcast := x124_chartTangent_cast (I := 𝓘(ℝ, E))
       (hpointInv s hs) (W i s)
     exact (hforward i s hs).trans hcast.symm
   have hcurve (s : ℝ) (hs : s ∈ J) :
@@ -210,7 +200,7 @@ theorem originalCorner_extension_normal_frame
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (Φ.symm (δ s))
         (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s) =
           (hpointInv s hs).symm ▸ mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1 := by
-    have hcast := x124_normal_frame_tangent_cast (L := 𝓘(ℝ, E))
+    have hcast := x124_chartTangent_cast (I := 𝓘(ℝ, E))
       (hpointInv s hs) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1)
     exact (hvel s hs).symm.trans hcast.symm
   have hinnerCast (s : ℝ) (hs : s ∈ J)

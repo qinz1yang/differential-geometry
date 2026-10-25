@@ -105,86 +105,6 @@ private theorem exists_intrinsicJacobi_one_eq
   rw [hcurve] at hj
   with_unfolding_all exact hj
 
-private theorem branchHess_perp_radial_eq_zero
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (v : TangentSpace I p)
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
-    (hv : 0 < g.inner p v v)
-    (hsrc : tangentSpaceModelContinuousLinearEquiv (I := I) p v ∈
-      B.hom.source)
-    (Y : TangentSpace I
-      (intrinsicGeodesic (I := I) g hEnorm p v 1))
-    (hYperp : g.inner
-      (intrinsicGeodesic (I := I) g hEnorm p v 1)
-      (curveVelocity (I := I)
-        (intrinsicGeodesic (I := I) g hEnorm p v) 1) Y = 0) :
-    hessFun (I := I) g (branchRadius (I := I) g B)
-        (intrinsicGeodesic (I := I) g hEnorm p v 1) Y
-        (curveVelocity (I := I)
-          (intrinsicGeodesic (I := I) g hEnorm p v) 1) = 0 := by
-  let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p v
-  let J : TangentSpace I p → ∀ t, TangentSpace I (γ t) := fun w =>
-    intrinsicJacobi (I := I) g hEnorm p v w
-  obtain ⟨w, hw⟩ :=
-    exists_intrinsicJacobi_one_eq (I := I) g hEnorm p B hsrc Y
-  have hGauss := intrinsicJacobi_perp (I := I) g hEnorm p v w
-  have hGauss' :
-      g.inner (intrinsicGeodesic (I := I) g hEnorm p v 1)
-          (curveVelocity (I := I)
-            (intrinsicGeodesic (I := I) g hEnorm p v) 1)
-          (intrinsicJacobi (I := I) g hEnorm p v w 1) =
-        g.inner p v w := by
-    with_unfolding_all exact hGauss
-  have hvw : g.inner p v w = 0 := by
-    rw [hw, hYperp] at hGauss'
-    exact hGauss'.symm
-  have hDperp :
-      g.inner (γ 1) (covDerivAlong (I := I) g γ (J w) 1)
-        (curveVelocity (I := I) γ 1) = 0 := by
-    rw [g.symm (γ 1)]
-    simpa only [γ, J] using
-      intrinsicJacobi_dperp (I := I) g hEnorm p v w one_ne_zero hvw
-  have hshape := branchHess_jacobi (I := I) B hsrc hv
-    (w₁ := w) (w₂ := v)
-  dsimp only at hshape
-  change hessFun (I := I) g (branchRadius (I := I) g B) (γ 1)
-    (J w 1) (intrinsicJacobi (I := I) g hEnorm p v v 1) = _ at hshape
-  rw [intrinsicJacobi_self (I := I) g hEnorm p v, hDperp, hvw,
-    zero_div, zero_mul, zero_div, sub_zero] at hshape
-  rw [← hw]
-  simpa only [γ, J] using hshape
-
-private theorem branchHess_symm
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (v : TangentSpace I p)
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
-    (hv : 0 < g.inner p v v)
-    (hsrc : tangentSpaceModelContinuousLinearEquiv (I := I) p v ∈
-      B.hom.source)
-    (Y Z : TangentSpace I
-      (intrinsicGeodesic (I := I) g hEnorm p v 1)) :
-    hessFun (I := I) g (branchRadius (I := I) g B)
-        (intrinsicGeodesic (I := I) g hEnorm p v 1) Y Z =
-      hessFun (I := I) g (branchRadius (I := I) g B)
-        (intrinsicGeodesic (I := I) g hEnorm p v 1) Z Y := by
-  let q : M := expMapIntrinsic (I := I) g hEnorm p v
-  obtain ⟨U, hUopen, hqU, hrU⟩ :=
-    branchRadius_open (I := I) B hsrc hv
-  obtain ⟨rSmooth, hrSmooth, hr_eq⟩ :=
-    DifferentialGeometry.exists_smooth_germ (I := I) hUopen hqU hrU
-  have hcongr := hessFun_congr (I := I) g hr_eq
-  have hsymm := hessFun_symm_of_boundaryless (I := I) g hrSmooth q Y Z
-  change hessFun (I := I) g (branchRadius (I := I) g B) q Y Z =
-    hessFun (I := I) g (branchRadius (I := I) g B) q Z Y
-  calc
-    _ = hessFun (I := I) g rSmooth q Y Z := by
-      exact congrArg (fun T => T Y Z) hcongr.symm
-    _ = hessFun (I := I) g rSmooth q Z Y := hsymm
-    _ = _ := by
-      exact congrArg (fun T => T Z Y) hcongr
-
 theorem branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -221,7 +141,7 @@ theorem branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
   let Hess := hessFun (I := I) g (branchRadius (I := I) g B) q
   have hv : 0 < g.inner p v v := by
     dsimp only [v]
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have hVsq : g.inner q V V = L ^ 2 := by
     calc
@@ -230,7 +150,7 @@ theorem branchHess_sharp_le_of_minimizing_of_sectional_curvature_nonnegative
           intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
       _ = L ^ 2 := by
         dsimp only [v]
-        rw [gInner_smul_self (I := I) g p L u, hu, mul_one]
+        rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu, mul_one]
   let a : Real := g.inner q V Y / L ^ 2
   let Z : TangentSpace I q := Y - a • V
   have hZperp : g.inner q V Z = 0 := by
@@ -365,7 +285,7 @@ theorem branchHess_gradient_le_of_minimizing_of_sectional_curvature_nonnegative
     curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p v) 1
   have hvsq : g.inner p v v = L ^ 2 := by
     dsimp only [v]
-    rw [gInner_smul_self (I := I) g p L u, hu, mul_one]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu, mul_one]
   have hv : 0 < g.inner p v v := hvsq.symm ▸ sq_pos_of_pos hL
   have hgrad : gradientFun (I := I) g (branchRadius (I := I) g B) q =
       L⁻¹ • V := by

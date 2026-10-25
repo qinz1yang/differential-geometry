@@ -56,14 +56,6 @@ theorem inner_add_left (g : SmoothRiemannianMetric I M) (x : M)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem inner_smul_left (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ)
-    (a w : TangentSpace I x) :
-    g.inner x (c • a) w = c * g.inner x a w := by
-  rw [ContinuousLinearMap.map_smul (g.inner x) c a]
-  rfl
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem inner_add_right (g : SmoothRiemannianMetric I M) (x : M)
     (v a b : TangentSpace I x) :
     g.inner x v (a + b) = g.inner x v a + g.inner x v b :=
@@ -100,7 +92,7 @@ theorem inner_add_smul_expand (g : SmoothRiemannianMetric I M) (x : M)
       = g.inner x a p + s * (g.inner x a q + g.inner x b p)
         + s ^ 2 * g.inner x b q := by
   rw [inner_add_left (I := I) g x a (s • b) (p + s • q),
-    inner_smul_left (I := I) g x s b (p + s • q),
+    gInner_smul_left (I := I) g x s b (p + s • q),
     inner_add_right (I := I) g x a p (s • q),
     inner_add_right (I := I) g x b p (s • q),
     inner_smul_right (I := I) g x s a q,

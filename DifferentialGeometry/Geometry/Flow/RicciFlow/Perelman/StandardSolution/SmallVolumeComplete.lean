@@ -31,34 +31,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)]
     [SigmaCompactSpace M] in
-private theorem original_min_rm_bound
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
-        normSq0S (I := I) (S.base.metric t) y 4
-          (S.base.rm04 t y) ≤ K)
-    {Z : TangentSpace I x} {sigma : ℝ}
-    (hmin : (Z, sigma) ∈ lMinDomain S T x) :
-    ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4
-        (S.base.rm04 t y) ≤ K := by
-  have hsigma : 0 < sigma := lMinDomain_pos S T x Z sigma hmin
-  have hdom : (Z, sigma) ∈ lExpPosDom S T x :=
-    ((mem_lMinDomain S T x Z sigma).mp hmin).1
-  apply hRm sigma hsigma
-  intro t ht
-  have hnonneg : 0 ≤ T - t := sub_nonneg.mpr ht.2
-  have hback : T - t ≤ sigma := by linarith only [ht.1]
-  have hsqrt : Real.sqrt (T - t) ∈ Icc (0 : ℝ) (Real.sqrt sigma) :=
-    ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt hback⟩
-  have hclock := lExpPosDom_regularity S T x Z hdom hsqrt
-  have heq : T - (Real.sqrt (T - t)) ^ 2 = t := by
-    rw [Real.sq_sqrt hnonneg]
-    ring
-  simpa only [heq] using hclock
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)]
-    [SigmaCompactSpace M] in
 private theorem original_inj_min_nonconj
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : ℝ) (x : M)
@@ -70,7 +42,7 @@ private theorem original_inj_min_nonconj
     (hZ : Z ∈ lInjDomain S T x tau) :
     (Z, tau) ∈ lMinDomain S T x ∧ ¬ IsLConjugate S T x Z tau := by
   obtain ⟨sigma, hlt, hmin⟩ := hZ
-  obtain ⟨K, hK⟩ := original_min_rm_bound S T x hRm hmin
+  obtain ⟨K, hK⟩ := rm_bound_of_original_min S T x hRm hmin
   exact ⟨lMinDomain_down_of_rm S hS K T x Z hmin htau hlt.le hK,
     lMinVec_nconj_lt_of_rm S hS K T x hmin hlt hK⟩
 
@@ -218,7 +190,7 @@ theorem redVolume_zero_lim_of_rm
     have hZev := lInj_eventually_of_rm S hS T hg x hRm Z hT
     obtain ⟨rho, hZrho⟩ := hZev.exists
     obtain ⟨sigma, _hrhosigma, hminSigma⟩ := hZrho
-    obtain ⟨K, hK⟩ := original_min_rm_bound S T x hRm hminSigma
+    obtain ⟨K, hK⟩ := rm_bound_of_original_min S T x hRm hminSigma
     have hraw := (lRedJac_tau_lim_of_rm S hS K T x Z hminSigma hK).mul_const
       (lSourceDensity S T x)
     have hof := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hraw

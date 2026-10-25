@@ -42,19 +42,12 @@ private local instance rank4EndSpace
     NormedSpace ℝ (rank4End (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedSpace
 
-private lemma inv_add_sub_one_le
-    {R : Type*} [NormedRing R] [CompleteSpace R]
-    (B : R) (hnorm1 : ‖(1 : R)‖ ≤ 1)
-    (hhalf : ‖B‖ ≤ (1 : ℝ) / 2) :
-    ‖Ring.inverse (1 + B) - 1‖ ≤ 2 * ‖B‖ :=
-  DifferentialGeometry.Analysis.Calculus.norm_inverse_one_add_sub_one_le B hnorm1 hhalf
-
 private lemma inv_add_le_two
     {R : Type*} [NormedRing R] [CompleteSpace R]
     (B : R) (hnorm1 : ‖(1 : R)‖ ≤ 1)
     (hhalf : ‖B‖ ≤ (1 : ℝ) / 2) :
     ‖Ring.inverse (1 + B)‖ ≤ 2 := by
-  have hcorr := inv_add_sub_one_le B hnorm1 hhalf
+  have hcorr := Analysis.Calculus.norm_inverse_one_add_sub_one_le B hnorm1 hhalf
   calc
     ‖Ring.inverse (1 + B)‖ =
         ‖(Ring.inverse (1 + B) - 1) + 1‖ := by
@@ -131,7 +124,7 @@ theorem exists_inverseMetricPerturbationCorrectionH2_norm_bound
         change ‖ContinuousLinearMap.id ℝ
           (rank4H2 (I := I) (M := M) g)‖ ≤ 1
         exact ContinuousLinearMap.norm_id_le
-      exact inv_add_sub_one_le
+      exact Analysis.Calculus.norm_inverse_one_add_sub_one_le
         (metricPerturbationOperatorH2 (I := I) (M := M) g T) hnorm1 hsmall
     _ ≤ 2 * (C₀ * ‖T‖) :=
       mul_le_mul_of_nonneg_left (hpert T) (by norm_num)

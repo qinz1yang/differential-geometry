@@ -31,7 +31,7 @@ section Window
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-private theorem s16j_window_ne_cap (S : E.PresentedStaticCap fixed D m ε b)
+theorem s16j_window_ne_cap (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) {x : standardCapWindow D}
     (hx : StandardCap.transitionEnd < ‖x.val‖) (z : ThreeBall) :
     S.witness.window x ≠ S.witness.cap z := by

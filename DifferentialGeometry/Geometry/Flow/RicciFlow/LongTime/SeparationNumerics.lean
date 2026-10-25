@@ -18,13 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sepT_sep4_of_sepRho_ceiling {N Q R S θ₀ Cg Ct : ℝ} (hR : 0 < R) (hRQ : R ≤ Q)
-    (hS : N * max N Q ≤ S) (hN4 : 4 * max (max 1 Cg) 1 < N)
-    (hNθ : θ₀ * (max (max 1 Cg) 1 * (2 * max Ct 1)) ≤ N) :
-    θ₀ * R ≤ 1 / (2 * max Ct 1) / max (max 1 Cg) 1 * S ∧
-      2 * (2 * (max (max 1 Cg) 1 * R)) < S := by
-  exact DifferentialGeometry.theta_mul_le_and_four_mul_lt_of_neck_scale_bound hR hRQ hS hN4 hNθ
-
 theorem hsepT_hsep4_ev_of_sepRho {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
@@ -53,7 +46,7 @@ theorem hsepT_hsep4_ev_of_sepRho {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
   intro i hi b hij hy
   have hX1 : 4 * max (max 1 Cg) 1 ≤ X := le_max_left _ _
   have hX2 : θ₀ * (max (max 1 Cg) 1 * (2 * max (Ctime' : ℝ) 1)) ≤ X := le_max_right _ _
-  exact sepT_sep4_of_sepRho_ceiling (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
+  exact theta_mul_le_and_four_mul_lt_of_neck_scale_bound (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
     (by linarith) (by linarith)
 
 theorem hRa_of_hPN (R a : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)

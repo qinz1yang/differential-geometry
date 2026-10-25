@@ -97,7 +97,7 @@ lemma denseRange_smoothToTensorH1Compl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_smooth_close_to_TensorH1
+lemma exists_smooth_close_to_TensorH1
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (v : TensorH1Compl g r s) {δ : ℝ} (hδ : 0 < δ) :
     ∃ S : SmoothCcTensorH1 g r s,

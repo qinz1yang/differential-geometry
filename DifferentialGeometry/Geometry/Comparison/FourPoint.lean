@@ -47,7 +47,7 @@ theorem fourPointComparison_of_distinct {X : Type*} [MetricSpace X] {κ : ℝ}
     linarith [hbound a b, hbound b a]
   exact h x hx a ha b hb c hc hax hbx hcx hab hbc hca
 
-private theorem cos_add_cos_nonneg_of_sum_le_pi {θ φ : ℝ}
+theorem cos_add_cos_nonneg_of_sum_le_pi {θ φ : ℝ}
     (hθ : θ ∈ Icc 0 Real.pi) (hφ : φ ∈ Icc 0 Real.pi)
     (hsum : θ + φ ≤ Real.pi) : 0 ≤ Real.cos θ + Real.cos φ := by
   have hcos := Real.cos_le_cos_of_nonneg_of_le_pi hφ.1

@@ -308,7 +308,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E]
     [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
-private theorem riemannianEDistOf_ne_top_of_distance_pos
+theorem riemannianEDistOf_ne_top_of_distance_pos
     (g : SmoothRiemannianMetric I M) {x y : M}
     (h : 0 < riemannianDistance (I := I) g x y) :
     riemannianEDistOf (I := I) g x y ≠ ⊤ := by

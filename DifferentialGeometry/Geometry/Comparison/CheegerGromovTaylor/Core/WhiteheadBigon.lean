@@ -419,7 +419,7 @@ theorem intrinsicOrigin_hess_pos
       hessFun (I := 𝓘(Real, E))
         (intrinsicExtMetric (I := I) g hEnorm p hR hloc)
         (fun y : E => (1 / 2 : Real) * ‖y‖ ^ 2) z Y Y := by
-  apply hess_half_norm_sq_pos_of_pullback_extension g p (intrinsicExtMetric g hEnorm p hR hloc)
+  apply Comparison.Hessian.hess_half_norm_sq_pos_of_curvature_le g p (intrinsicExtMetric g hEnorm p hR hloc)
     (intrinsicExt_complete g hEnorm p hR hloc) (B := 3 * R / 4)
     (fun z _ => by
       rw [expDomain_eq_univ_of_completeSpace g hEnorm p]
@@ -493,7 +493,7 @@ theorem intrinsicOrigin_strict
       (mfderiv 𝓘(Real, Real) 𝓘(Real, E) γ t (1 : Real) : E) ≠ 0) :
     StrictConvexOn Real D
       ((fun y : E => (1 / 2 : Real) * ‖y‖ ^ 2) ∘ γ) := by
-  apply strictConvexOn_half_norm_sq_of_pullback_extension g p (intrinsicExtMetric g hEnorm p hR hloc)
+  apply Comparison.Hessian.strictConvexOn_half_norm_sq_of_curvature_le g p (intrinsicExtMetric g hEnorm p hR hloc)
     (intrinsicExt_complete g hEnorm p hR hloc) (B := 3 * R / 4)
     (fun z _ => by
       rw [expDomain_eq_univ_of_completeSpace g hEnorm p]

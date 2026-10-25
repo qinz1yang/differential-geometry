@@ -49,11 +49,6 @@ theorem surjective_const_of_ne_zero {ι V : Type*} [AddCommGroup V] [Module ℝ 
     rw [Subsingleton.elim i i₀, map_smul, smul_eq_mul, div_mul_cancel₀ _ hv₀]
   · exact ⟨0, funext fun i => absurd ⟨i⟩ hι⟩
 
-theorem relInterior_BIF_subset {X : Type*} [TopologicalSpace X] (Y Z : Set X) :
-    relInterior Y Z ⊆ Z := by
-  rintro _ ⟨q, hq, rfl⟩
-  exact (interior_subset hq : q ∈ Subtype.val ⁻¹' Z)
-
 section ZeroRatio
 
 variable (S) in
@@ -194,8 +189,8 @@ theorem zeroOnly_localData {Bs : Bases C.toChain}
       exact hval.mpr (hUkM.subset ⟨hpR.1.1, hpUk⟩).1
     · intro h
       have hpM1 : p ∈ C.toChain.M₁_BIFc := (hUkM.symm.subset ⟨hval.mp (h _ hkL), hpUk⟩).1
-      have hpM2 : p ∈ Kc.M₂ := ⟨hpM1, fun hrel => hpS (relInterior_BIF_subset _ _ hrel)⟩
-      exact ⟨hpM2, fun hrel => hpP (relInterior_BIF_subset _ _ hrel)⟩
+      have hpM2 : p ∈ Kc.M₂ := ⟨hpM1, fun hrel => hpS (relInterior_subset_BIF _ _ hrel)⟩
+      exact ⟨hpM2, fun hrel => hpP (relInterior_subset_BIF _ _ hrel)⟩
   · rintro f hf p ⟨-, ⟨⟨⟨hpOW, -⟩, -⟩, -⟩⟩
     rw [hL f hf]
     change p ∈ C.toChain.actualZeroFace k ↔ -zeroRatio_G6C S k (C.toChain.stageMap 0 p) = 0

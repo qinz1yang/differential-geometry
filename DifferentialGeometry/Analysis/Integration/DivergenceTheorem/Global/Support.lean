@@ -240,7 +240,7 @@ private lemma withDensity_pou_restrict_eq_zero_of_disjoint
   rw [hρα_zero]
   simp
 
-private lemma riemannianVolumeMeasure_restrict_eq_finset_sum
+lemma riemannianVolumeMeasure_restrict_eq_finset_sum
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     {K : Set M} (hK_compact : IsCompact K) :
@@ -329,7 +329,7 @@ theorem _root_.DifferentialGeometry.Integral.Measure.integrable_riemannianVolume
     _ = ∫ x, f x ∂(chartLocalMeasure (I := I) g α) :=
       setIntegral_eq_integral_of_forall_compl_eq_zero hzero
 
-private lemma integral_riemannianVolumeMeasure_of_compactSupport_eq_finset_sum
+lemma integral_riemannianVolumeMeasure_of_compactSupport_eq_finset_sum
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     {h : M → ℝ} (hh_cont : Continuous h) (hh_cs : HasCompactSupport h) :
@@ -397,7 +397,7 @@ private lemma integral_riemannianVolumeMeasure_of_compactSupport_eq_finset_sum
   change (ENNReal.ofReal ((ρ α : M → ℝ) x)).toReal • h x = h x * ((ρ α : M → ℝ) x)
   rw [ENNReal.toReal_ofReal (ρ.nonneg α x), smul_eq_mul, mul_comm]
 
-private lemma integral_riemannianVolumeMeasure_eq_chartLocal_of_compactSupport_in_chart
+lemma integral_riemannianVolumeMeasure_eq_chartLocal_of_compactSupport_in_chart
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α₀ : M)
     {h : M → ℝ} (hh_cont : Continuous h) (hh_cs : HasCompactSupport h)

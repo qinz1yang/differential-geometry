@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
-import DifferentialGeometry.Tensor.Alternating.Trilinear
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Trilinear
 
 open DifferentialGeometry.Geometry.Curvature
 

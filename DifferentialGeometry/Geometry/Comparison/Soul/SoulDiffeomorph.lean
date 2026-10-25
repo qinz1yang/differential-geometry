@@ -113,7 +113,7 @@ theorem exists_soul_normal_diffeomorph
         Real.sq_sqrt (gInner_self_nonneg g z.proj.1 z.snd.1)
       have hv : g.inner z.proj.1 v.1 v.1 = 1 := by
         change g.inner z.proj.1 (R⁻¹ • z.snd.1) (R⁻¹ • z.snd.1) = 1
-        rw [gInner_smul_self, ← hR2]
+        rw [SmoothRiemannianMetric.metric_inner_smul_self, ← hR2]
         field_simp [hR.ne']
       have hcal : ∀ t ∈ Ioo (r / 4) (r / 2),
           Metric.infDist (intrinsicGeodesic g hEnorm z.proj.1 v.1 t) S = t := by

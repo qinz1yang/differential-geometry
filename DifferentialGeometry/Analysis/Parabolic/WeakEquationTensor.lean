@@ -28,7 +28,7 @@ private theorem hasCompactSupport_tensor_mul {E : Type*} [TopologicalSpace E]
   (hτ.isCompact.prod hψ.isCompact).of_isClosed_subset (isClosed_tsupport _)
     tsupport_tensor_mul_subset
 
-private theorem fderiv_tensor_mul_time {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem fderiv_tensor_mul_time {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {τ : ℝ → ℝ} {ψ : E → ℝ}
     (hτ : Differentiable ℝ τ) (hψ : Differentiable ℝ ψ) (p : ℝ × E) :
     fderiv ℝ (fun p : ℝ × E => τ p.1 * ψ p.2) p (1, 0) =

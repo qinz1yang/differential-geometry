@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGood
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -135,7 +136,7 @@ theorem regionalKappa_of_closure (H : ObservedHistory.{u})
     exact (hcl τ haτ hτt hτ1 hτ2 z hz).trans_lt hlt
   · intro τ haτ hτt hτ1 hτ2 hav hvt cc hcc
     have hact : H.activeStage τ = j.castSucc := H.activeStage_eq_of_slab j τ hτ1.le hτ2
-    have hO := eq_of_heq ((point_heq_of_eq seedTrace hact (H.activeStage_mono hav)
+    have hO := eq_of_heq ((DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
       (H.activeStage_mono hvt) h1 h2).trans hcc.symm)
     rw [hO, riemannianEDistOf_self, zero_add, hρU]
     exact hdσ

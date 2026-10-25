@@ -181,7 +181,7 @@ theorem heat_pot_comparison_with_drift
       (fun s y => Real.exp (-C * s) * w s y) t x
     rw [hrescale]
     exact mul_nonneg (Real.exp_pos (-C * t)).le (sub_nonneg.mpr hPw')
-  have hz_nonneg := strict_barrier_positive_region (I := I) G T X z
+  have hz_nonneg := strict_barrier_nonnegative_of_positive_time (I := I) G T X z
     hz_cont hz0 hz_time hz_mdiff hz_grad hz_neg
   intro t ht x
   have h := hz_nonneg t ht x

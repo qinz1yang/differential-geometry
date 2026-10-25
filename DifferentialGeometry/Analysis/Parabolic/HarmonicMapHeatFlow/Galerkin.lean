@@ -103,7 +103,7 @@ theorem exists_solution_of_coercive_mass_ode
         rw [show (cinv : ℝ) = c⁻¹ from rfl, mul_add, mul_assoc]
   have hA' : 0 ≤ c⁻¹ * A := mul_nonneg (inv_nonneg.mpr hc.le) hA
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound
+    forward_solution_of_lipschitzWith_affine_bound
       (E := V) (f := f) hT hA' hlip_f hcont_f haff_f v₀
   refine ⟨γ, hγ0, hγcont, ?_⟩
   intro t ht

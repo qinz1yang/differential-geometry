@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CanonicalMetri
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterImportedMorreyHC2
 import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.SpanningDiskRegularity
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaHCAT
 
 set_option autoImplicit false
 noncomputable section
@@ -86,7 +87,7 @@ theorem exists_attained_leastExteriorDiskArea_of_hMY_MY
       change ρ x < a
       change ρ x ≤ 0 at hx
       linarith
-    have hmetric := canonicalPositiveDomainMetric_inner_eq_of_nonpos_MY
+    have hmetric := canonicalPositiveDomainMetric_inner_eq_of_nonpos
       (postMetric F.observation t) ha hρ
     exact exists_attaining_exteriorDisk_of_open_target (postMetric F.observation t) _ _ hWU
       (fun x hx => hmetric x (by rw [hreg'] at hx; exact hx)) hγ hsm

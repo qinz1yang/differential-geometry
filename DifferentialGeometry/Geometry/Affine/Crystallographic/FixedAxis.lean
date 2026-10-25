@@ -5,6 +5,8 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
 import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalOrderThree
 import DifferentialGeometry.Geometry.Affine.Crystallographic.Involution
+import DifferentialGeometry.Geometry.Affine.Crystallographic.CrystallographicRestriction
+import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 
 set_option autoImplicit false
 
@@ -16,42 +18,6 @@ open scoped BigOperators
 namespace DifferentialGeometry.Geometry.Affine
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-private theorem det_eq_one_of_pos (L : E3 ≃ₗᵢ[ℝ] E3)
-    (hpos : 0 < LinearMap.det L.toLinearMap) : LinearMap.det L.toLinearMap = 1 := by
-  classical
-  let e := EuclideanSpace.basisFun (Fin 3) ℝ
-  let A := LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap
-  have hu := L.toMatrix_mem_unitaryGroup e e
-  have hdetu : A.det ∈ unitary ℝ := Matrix.det_of_mem_unitary hu
-  have hsq : A.det ^ 2 = 1 := by
-    simpa only [pow_two, star_trivial] using hdetu.1
-  have hposA : 0 < A.det := by
-    change 0 < (LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap).det
-    rw [LinearMap.det_toMatrix]
-    exact hpos
-  rcases (sq_eq_one_iff.mp hsq) with h | h
-  · rw [← LinearMap.det_toMatrix e.toBasis]
-    exact h
-  · exfalso
-    rw [h] at hposA
-    norm_num at hposA
-
-private theorem fixedVector_uniqueLine_of_involution (L : E3 ≃ₗᵢ[ℝ] E3)
-    (hp : L ^ 2 = 1) (hne : L ≠ 1) (hpos : 0 < LinearMap.det L.toLinearMap)
-    (q v : E3) (hq : q ≠ 0) (hfixq : L q = q) (hfixv : L v = v) :
-    ∃ a : ℝ, v = a • q := by
-  obtain ⟨q₀, hq₀, huniq⟩ :=
-    DifferentialGeometry.Geometry.OrthogonalThree.fixedSpace_finrank_one_of_involution
-      L hp hne hpos
-  obtain ⟨a, ha⟩ := huniq q hfixq
-  obtain ⟨b, hb⟩ := huniq v hfixv
-  have ha0 : a ≠ 0 := by
-    intro hz
-    apply hq
-    rw [ha, hz, zero_smul]
-  refine ⟨b / a, ?_⟩
-  rw [hb, ha, smul_smul, div_mul_cancel₀ b ha0]
 
 private theorem cube_trace_pair (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
     (hne : L ≠ 1) (hpos : 0 < LinearMap.det L.toLinearMap) :
@@ -101,7 +67,7 @@ private theorem cube_trace_pair (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
       A horth hA3).trans htrA
   exact ⟨htrace, htrace2⟩
 
-private theorem fixedVector_uniqueLine_of_cube (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
+theorem fixedVector_uniqueLine_of_cube (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
     (hne : L ≠ 1) (hpos : 0 < LinearMap.det L.toLinearMap) (q v : E3)
     (hq : q ≠ 0) (hfixq : L q = q) (hfixv : L v = v) : ∃ a : ℝ, v = a • q := by
   classical
@@ -159,7 +125,7 @@ theorem finrank_fixedSpace_eq_one_of_order_mem
   have hne : L ≠ 1 := by
     intro he
     rcases ho with h | h | h | h <;> simp [he] at h
-  have hdet : LinearMap.det L.toLinearMap = 1 := det_eq_one_of_pos L hpos
+  have hdet : LinearMap.det L.toLinearMap = 1 := EuclideanAffine.det_eq_one_of_pos L hpos
   have hfin : Module.finrank ℝ E3 = 3 := by simp
   have hdet_ne : LinearMap.det L.toLinearMap ≠ (-1 : ℝ) ^ Module.finrank ℝ E3 := by
     rw [hdet, hfin]
@@ -173,7 +139,7 @@ theorem finrank_fixedSpace_eq_one_of_order_mem
     intro v hfixv
     rcases ho with h2 | h3 | h4 | h6
     · have hp : L ^ 2 = 1 := by simpa only [h2] using pow_orderOf_eq_one L
-      exact fixedVector_uniqueLine_of_involution L hp hne hpos q v hq hfixq hfixv
+      exact FlatSurface.involution_fixedVector_uniqueLine L hp hne hpos q v hq hfixq hfixv
     · have hp : L ^ 3 = 1 := by simpa only [h3] using pow_orderOf_eq_one L
       exact fixedVector_uniqueLine_of_cube L hp hne hpos q v hq hfixq hfixv
     · have hp : (L ^ 2) ^ 2 = 1 := by
@@ -194,7 +160,7 @@ theorem finrank_fixedSpace_eq_one_of_order_mem
       have hv2 : (L ^ 2) v = v := by
         change L (L v) = v
         rw [hfixv, hfixv]
-      exact fixedVector_uniqueLine_of_involution (L ^ 2) hp hne2 hpos2
+      exact FlatSurface.involution_fixedVector_uniqueLine (L ^ 2) hp hne2 hpos2
         q v hq hq2 hv2
     · have hp : (L ^ 2) ^ 3 = 1 := by
         rw [← pow_mul]

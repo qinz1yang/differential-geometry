@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFol
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTube
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
 
 set_option autoImplicit false
 noncomputable section
@@ -17,16 +18,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
-private theorem isInvertible_of_injective_of_finrank_eq {E F : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ F] (h : Module.finrank ℝ E = Module.finrank ℝ F) {A : E →L[ℝ] F}
-    (hA : Function.Injective A) : A.IsInvertible := by
-  have hs : Function.Surjective A :=
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank h (f := (A : E →ₗ[ℝ] F))).1 hA
-  exact ⟨(LinearEquiv.ofBijective (A : E →ₗ[ℝ] F) ⟨hA, hs⟩).toContinuousLinearEquiv, by
-    ext v
-    rfl⟩
 
 private theorem injective_of_det_ne_zero {A : ℂ →L[ℝ] ℂ} (h : A.det ≠ 0) :
     Function.Injective A := by
@@ -170,7 +161,7 @@ theorem contDiffAt_foldLift (q : ℤ) {z : ℂ} (hz : 0 < z.im)
   rw [heq] at him
   have hchi : ContDiffAt ℝ ∞ σ.foldChi z :=
     contDiffAt_const.sub ((contDiff_coneStep _ _).contDiffAt.comp z
-      (contDiffAt_foldSplit (ne_zero_of_im_pos hz)))
+      (contDiffAt_foldSplit (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.ne_zero_of_im_pos hz)))
   exact (contDiffAt_const.mul ((contDiffAt_const.sub hchi).mul him)).div_const _
 
 end ConeShape
@@ -218,7 +209,7 @@ theorem isLocalDiffeomorphAt_baseMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
     (σ.contDiffAt_foldLift c.q hz.2.1 hz.2.2).contDiffWithinAt
   have hz2 : (logPoint p : ℂ) ≠ σ.vertexTwo := by
     rw [σ.cusp_vertexTwo hσ]
-    exact ConeShape.ne_zero_of_im_pos (logPoint_im_pos p)
+    exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.ne_zero_of_im_pos (logPoint_im_pos p)
   have hdet := (D.det_fderiv_pos _ hU hv hz2).ne'
   have hK := isLocalDiffeomorphAt_logLift hO hf hθl ⟨hU, logPoint_im_pos p, hs⟩ hdet
   have hE := isLocalDiffeomorph_planeCircleUp.{u}

@@ -102,20 +102,6 @@ private theorem jet_add
     _ ≤ 2 * (a ^ 2 + b ^ 2) := by gcongr
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem jet_two
-    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
-    (X : SmoothCcTensor g r s) :
-    (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j ((2 : ℝ) • X)‖ ^ 2) =
-      4 * ∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g r s j X‖ ^ 2 := by
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs]
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem jet_neg_two
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (X : SmoothCcTensor g r s) :
@@ -128,74 +114,6 @@ private theorem jet_neg_two
   intro j _
   rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs]
   ring
-
-private theorem app_h1h2
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
-        0 ≤ A → 0 ≤ B →
-        (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
-        (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
-        (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g p c j
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
-          (C * A * B) ^ 2 := by
-  obtain ⟨C, hC, happ⟩ := operator_field_composition_h1_h2_to_h1_bound (I := I) (M := M) hDim g p r c
-  refine ⟨C, hC, ?_⟩
-  intro Φ W A B hA hB hΦ hW
-  have hnorm := happ Φ W A B hA hB hΦ hW
-  have hsquare := pow_le_pow_left₀
-    (norm_nonneg (⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
-      SmoothCcTensorH1 g p c)) hnorm 2
-  rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p c
-    (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsquare
-  have hsum : (∑ j ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g p c j
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) =
-      ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ^ 2 +
-        ‖covGrad (I := I) g p c
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 := by
-    norm_num [Finset.sum_range_succ, iteratedCovGrad_zero, iteratedCovGrad_succ]
-    simp only [Nat.add_zero]
-  rw [hsum]
-  exact hsquare
-
-private theorem app_h2h1
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
-        0 ≤ A → 0 ≤ B →
-        (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
-        (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
-        (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g p c j
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
-          (C * A * B) ^ 2 := by
-  obtain ⟨C, hC, happ⟩ := operator_field_composition_h2_h1_to_h1_bound (I := I) (M := M) hDim g p r c
-  refine ⟨C, hC, ?_⟩
-  intro Φ W A B hA hB hΦ hW
-  have hnorm := happ Φ W A B hA hB hΦ hW
-  have hsquare := pow_le_pow_left₀
-    (norm_nonneg (⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
-      SmoothCcTensorH1 g p c)) hnorm 2
-  rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p c
-    (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsquare
-  have hsum : (∑ j ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g p c j
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) =
-      ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ^ 2 +
-        ‖covGrad (I := I) g p c
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 := by
-    norm_num [Finset.sum_range_succ, iteratedCovGrad_zero, iteratedCovGrad_succ]
-    simp only [Nat.add_zero]
-  rw [hsum]
-  exact hsquare
 
 theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_tame_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -426,9 +344,9 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
     (I := I) (M := M) hDim g₀ 0 3 1
   obtain ⟨Ci, hCi, hiprod⟩ := operator_field_composition_h2_h2_to_h2_bound
     (I := I) (M := M) hDim g₀ 2 3 1
-  obtain ⟨Cn, hCn, hnprod⟩ := app_h1h2
+  obtain ⟨Cn, hCn, hnprod⟩ := app_h1h2_j1
     (I := I) (M := M) hDim g₀ 2 1 4
-  obtain ⟨Co, hCo, hoprod⟩ := app_h2h1
+  obtain ⟨Co, hCo, hoprod⟩ := app_h2h1_j1
     (I := I) (M := M) hDim g₀ 2 4 2
   let sf : ℕ → ℝ := fun w ↦ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let Vb : ℝ → ℝ → ℝ := fun R J ↦ Cv * Bt1 R * (4 * J)
@@ -603,11 +521,11 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
   obtain ⟨BK, hBK, hkbg⟩ := kappaBackground_h1 (I := I) (M := M) hDim g₀ gB
   obtain ⟨Cq, hCq, hqprod⟩ := operator_field_composition_h2_h2_to_h2_bound
     (I := I) (M := M) hDim g₀ 2 5 3
-  obtain ⟨Cn, hCn, hnprod⟩ := app_h1h2
+  obtain ⟨Cn, hCn, hnprod⟩ := app_h1h2_j1
     (I := I) (M := M) hDim g₀ 2 3 6
-  obtain ⟨Cm, hCm, hmprod⟩ := app_h2h1
+  obtain ⟨Cm, hCm, hmprod⟩ := app_h2h1_j1
     (I := I) (M := M) hDim g₀ 2 6 4
-  obtain ⟨Co, hCo, hoprod⟩ := app_h2h1
+  obtain ⟨Co, hCo, hoprod⟩ := app_h2h1_j1
     (I := I) (M := M) hDim g₀ 2 4 2
   let sf : ℕ → ℝ := fun w ↦ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let Qb : ℝ → ℝ → ℝ := fun R J ↦ Cq * Bt3 R * (sf 2 * (4 * J))

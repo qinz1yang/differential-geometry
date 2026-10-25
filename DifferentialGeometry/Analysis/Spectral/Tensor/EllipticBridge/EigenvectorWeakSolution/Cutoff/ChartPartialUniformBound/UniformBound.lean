@@ -571,7 +571,7 @@ private lemma exists_const_eLpNorm_rawComponentCutoffM_le
   have hStotal_nn : 0 ≤ Stotal := mul_nonneg hC_nn h_inner_nn
   have h_eLp_le : eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt Stotal) := by
     have h_pow := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.le_sqrt_of_sq_le h_sq
-    rw [ofReal_rpow_half_eq_ofReal_sqrt hStotal_nn] at h_pow
+    rw [Sobolev.NirenbergEuclidean.sqrt_ofReal_eq_ofReal_sqrt hStotal_nn] at h_pow
     exact h_pow
   have h_sqrt_factor : Real.sqrt Stotal = Real.sqrt C * ‖S‖ := by
     rw [hStotal_def, h_norm_sq, Real.sqrt_mul hC_nn,

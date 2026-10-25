@@ -463,17 +463,6 @@ theorem chartPushed_memLp_p
       (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) :=
   (hu α).memLp
 
-theorem chartPushed_memLq_le_p
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    {p q : ℝ≥0∞} (hqp : q ≤ p) {u : M → ℝ}
-    (hu : MemWkpChart (I := I) (M := M) 1 p u) (α : M) :
-    MeasureTheory.MemLp
-      (chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
-      q
-      (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) :=
-  chartPushed_memLp_of_memWkpChart_subexp (I := I) (M := M) hqp hu α
-
 end Chart
 end Sobolev
 end Analysis

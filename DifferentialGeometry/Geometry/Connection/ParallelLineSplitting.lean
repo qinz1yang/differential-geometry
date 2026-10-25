@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Connection.ParallelLine
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
 import DifferentialGeometry.Geometry.Metric.LocalProduct
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Bundle.Section.CompactSupport
+import DifferentialGeometry.Geometry.Bundle.Section.CompactSupport
 
 set_option autoImplicit false
 

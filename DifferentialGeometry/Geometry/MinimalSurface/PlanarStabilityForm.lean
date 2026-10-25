@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Ims05Stability
 import DifferentialGeometry.Geometry.Curvature.StabilityConformal
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 
 set_option autoImplicit false
 noncomputable section
@@ -40,7 +41,7 @@ theorem stab_components_of_norm {Ω : Set ℂ} (hΩ : IsOpen Ω) {W : ℂ → �
       ∫ x in Ω, (((fderiv ℝ ψ x 1) ^ 2 + (fderiv ℝ ψ x Complex.I) ^ 2) + W x * ψ x ^ 2) := by
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
     simp only
-    rw [DifferentialGeometry.Geometry.norm_sq_complex_clm]
+    rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.norm_sq_clm_complex]
   rw [heq, integral_add hf1 hf2] at h
   exact h
 

@@ -15,7 +15,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem abs_sub_le_mul_of_abs_deriv_le_of_finite {u : ℝ → ℝ} {L : ℝ} {S : Set ℝ}
+theorem abs_sub_le_mul_of_abs_deriv_le_of_finite {u : ℝ → ℝ} {L : ℝ} {S : Set ℝ}
     (hS : S.Finite) : ∀ {a b : ℝ}, a ≤ b → (∀ s ∈ Icc a b, DifferentiableAt ℝ u s) →
       (∀ s ∈ Ioo a b, s ∉ S → |deriv u s| ≤ L) → |u b - u a| ≤ L * (b - a) := by
   induction S, hS using Set.Finite.induction_on with
@@ -51,7 +51,7 @@ private theorem abs_sub_le_mul_of_abs_deriv_le_of_finite {u : ℝ → ℝ} {L : 
         · exact hpab hs
         · exact hsS h))
 
-private theorem le_two_mul_of_abs_deriv_le_mul_sq_of_right_le_of_finite {u : ℝ → ℝ} {B K a b : ℝ}
+theorem le_two_mul_of_abs_deriv_le_mul_sq_of_right_le_of_finite {u : ℝ → ℝ} {B K a b : ℝ}
     {S : Set ℝ} (hS : S.Finite) (hB : 0 < B) (hK : 0 ≤ K)
     (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
     (hder : ∀ s ∈ Icc a b, s ∉ S → B < u s → |deriv u s| ≤ K * u s ^ 2) (hb : u b ≤ B)
@@ -109,7 +109,7 @@ private theorem le_two_mul_of_abs_deriv_le_mul_sq_of_right_le_of_finite {u : ℝ
   rw [one_div, inv_le_inv₀ (by positivity) hu1] at hfinal
   linarith
 
-private theorem half_lt_of_abs_deriv_le_mul_sq_of_le_right_of_finite {u : ℝ → ℝ} {A K a b : ℝ}
+theorem half_lt_of_abs_deriv_le_mul_sq_of_le_right_of_finite {u : ℝ → ℝ} {A K a b : ℝ}
     {S : Set ℝ} (hS : S.Finite) (hA : 0 < A) (hK : 0 ≤ K)
     (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
     (hder : ∀ s ∈ Icc a b, s ∉ S → A / 2 < u s → |deriv u s| ≤ K * u s ^ 2) (hb : A ≤ u b)
@@ -173,7 +173,7 @@ private theorem half_lt_of_abs_deriv_le_mul_sq_of_le_right_of_finite {u : ℝ �
     nlinarith
   linarith
 
-private theorem reflect_hypotheses_of_finite {u : ℝ → ℝ} {S : Set ℝ} (hS : S.Finite) {a b : ℝ}
+theorem reflect_hypotheses_of_finite {u : ℝ → ℝ} {S : Set ℝ} (hS : S.Finite) {a b : ℝ}
     (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s) :
     (Neg.neg ⁻¹' S).Finite ∧
       ∀ s ∈ Icc (-b) (-a), DifferentiableAt ℝ (fun v => u (-v)) s := by
@@ -181,7 +181,7 @@ private theorem reflect_hypotheses_of_finite {u : ℝ → ℝ} {S : Set ℝ} (hS
   exact (hdiff (-s) ⟨by linarith [hs.2], by linarith [hs.1]⟩).comp s
     (differentiableAt_neg_iff.mpr differentiableAt_id)
 
-private theorem le_two_mul_of_abs_deriv_le_mul_sq_of_left_le_of_finite {u : ℝ → ℝ} {B K a b : ℝ}
+theorem le_two_mul_of_abs_deriv_le_mul_sq_of_left_le_of_finite {u : ℝ → ℝ} {B K a b : ℝ}
     {S : Set ℝ} (hS : S.Finite) (hB : 0 < B) (hK : 0 ≤ K)
     (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
     (hder : ∀ s ∈ Icc a b, s ∉ S → B < u s → |deriv u s| ≤ K * u s ^ 2) (ha : u a ≤ B)
@@ -198,7 +198,7 @@ private theorem le_two_mul_of_abs_deriv_le_mul_sq_of_left_le_of_finite {u : ℝ 
   intro s hs
   simpa only [neg_neg] using hv (-s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
 
-private theorem half_lt_of_abs_deriv_le_mul_sq_of_le_left_of_finite {u : ℝ → ℝ} {A K a b : ℝ}
+theorem half_lt_of_abs_deriv_le_mul_sq_of_le_left_of_finite {u : ℝ → ℝ} {A K a b : ℝ}
     {S : Set ℝ} (hS : S.Finite) (hA : 0 < A) (hK : 0 ≤ K)
     (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
     (hder : ∀ s ∈ Icc a b, s ∉ S → A / 2 < u s → |deriv u s| ≤ K * u s ^ 2) (ha : A ≤ u a)
@@ -215,7 +215,7 @@ private theorem half_lt_of_abs_deriv_le_mul_sq_of_le_left_of_finite {u : ℝ →
   intro s hs
   simpa only [neg_neg] using hv (-s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
 
-private theorem abs_sub_le_of_abs_deriv_le_mul_sq_of_finite {u : ℝ → ℝ} {A B K a b t₀ : ℝ}
+theorem abs_sub_le_of_abs_deriv_le_mul_sq_of_finite {u : ℝ → ℝ} {A B K a b t₀ : ℝ}
     {S : Set ℝ} (hS : S.Finite) (hA : 0 < A) (hAB : A ≤ B) (hK : 0 ≤ K)
     (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
     (hder : ∀ s ∈ Icc a b, s ∉ S → A / 2 < u s → |deriv u s| ≤ K * u s ^ 2)

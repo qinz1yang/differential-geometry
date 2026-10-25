@@ -42,15 +42,15 @@ theorem exists_left_interior_pt (i : Fin F.count) (t : Torus)
     (hx : sideTorus F i hL_C2a t ∈ U) :
     ∃ y : ℝ, 0 < y ∧ y < 1 ∧ ∃ z ∈ U, z ∈ (cutCarrier F).interior ∧
       rmapK F z = F.collar i (t, -y) := by
-  have hcoord : ∀ y : ℝ, 0 ≤ y → (halfSpaceOneLift y).val 0 = y := fun y hy => DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg hy
+  have hcoord : ∀ y : ℝ, 0 ≤ y → (halfSpaceOneLift y).val 0 = y := fun y hy => DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg hy
   have hcont : ContinuousOn
       (fun y : ℝ => sideCollar_S12 F i hL_C2a (t, halfSpaceOneLift y)) (Iio 1) := by
     refine (sideCollar_S12 F i hL_C2a).contMDiffOn.continuousOn.comp
-      (Continuous.continuousOn (continuous_const.prodMk DifferentialGeometry.Topology.ThreeManifold.GraphManifold.continuous_shellLift)) ?_
+      (Continuous.continuousOn (continuous_const.prodMk DifferentialGeometry.Topology.Manifold.continuous_lift)) ?_
     intro y hy
     change max y 0 < 1
     exact max_lt hy one_pos
-  have hzero : halfSpaceOneLift 0 = halfZero := halfSpaceOneLift_coord_S34 halfZero
+  have hzero : halfSpaceOneLift 0 = halfZero := Geometry.Collapse.halfSpaceOneLift_val_zero_self halfZero
   have hg0 : sideCollar_S12 F i hL_C2a (t, halfSpaceOneLift 0) ∈ U := by
     rw [hzero, sideCollar_zero_S12]; exact hx
   have hca : ContinuousAt (fun y : ℝ => sideCollar_S12 F i hL_C2a (t, halfSpaceOneLift y)) 0 :=

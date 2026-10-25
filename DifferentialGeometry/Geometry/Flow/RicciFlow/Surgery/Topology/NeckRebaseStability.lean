@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTimeJetConvergence
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Metric.TimeJets
 
 section
 noncomputable section
@@ -154,7 +155,7 @@ private theorem metric_time_tower_chart_contDiffOn_closed
     solution_chartGram_contDiffOn_closed S hS hac hcb hslab hreg p
   refine ⟨V, hV, hpV, hVt, ?_⟩
   intro q slots
-  have hjet := contDiffOn_iteratedDerivWithin_time (uniqueDiffOn_Icc hcb) hV
+  have hjet := Geometry.Metric.TimeJets.contDiffOn_iteratedDerivWithin_time (uniqueDiffOn_Icc hcb) hV
     (hgram (slots 0) (slots 1)) q
   apply hjet.congr
   rintro ⟨t, z⟩ ⟨ht, hz⟩

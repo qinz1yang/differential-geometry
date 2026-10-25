@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureCT.KleinCarrierExamples
+import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFaceBIF
 
 set_option autoImplicit false
 
@@ -136,14 +137,10 @@ theorem kSign_cases (k : ℤ) : (kSign k : ℝ) = 1 ∨ (kSign k : ℝ) = -1 := 
     rw [kSign, h]
     norm_num
 
-theorem norm_sq_three (w : E3) : ‖w‖ ^ 2 = w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 := by
-  rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
-  simp only [Real.norm_eq_abs, sq_abs]
-
 theorem collapsed_le_norm_sub_smul (P : KleinPeriods) (u v : E3) (g : KleinGroup P) :
     Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
       (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2) ≤ ‖u - g • v‖ := by
-  rw [← Real.sqrt_sq (norm_nonneg (u - g • v)), norm_sq_three]
+  rw [← Real.sqrt_sq (norm_nonneg (u - g • v)), Topology.Surface.norm_sq_three]
   apply Real.sqrt_le_sqrt
   simp only [PiLp.sub_apply, kleinSmul_zero, kleinSmul_one, kleinSmul_two]
   have h0 : perDist P.a (u 0 - v 0) ≤ |u 0 - (v 0 + (g.m : ℝ) * P.a)| := by
@@ -219,7 +216,7 @@ theorem exists_smul_norm_le_collapsed (P : KleinPeriods) (u v : E3) :
     linarith only [hmul]
   set m : ℤ := round ((u 0 - v 0) / P.a)
   refine ⟨⟨m, n, k₀ + 2 * j⟩, ?_⟩
-  rw [← Real.sqrt_sq (norm_nonneg _), norm_sq_three]
+  rw [← Real.sqrt_sq (norm_nonneg _), Topology.Surface.norm_sq_three]
   apply Real.sqrt_le_sqrt
   simp only [PiLp.sub_apply, kleinSmul_zero, kleinSmul_one, kleinSmul_two]
   have hks : kSign (k₀ + 2 * j) = kSign k₀ := by

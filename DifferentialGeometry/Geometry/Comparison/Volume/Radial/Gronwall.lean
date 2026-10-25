@@ -98,7 +98,7 @@ lemma exists_radialFrame
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (I := I) g (radialCurve (I := I) g p x 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame
+    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame_of_contMDiff
       (I := I) g (radialCurve (I := I) g p x)
       (N := 2) (by norm_num) hγ hb basis hON0
   refine ⟨F, ?_, hFdiff, hFpar, hFON⟩
@@ -850,7 +850,7 @@ theorem radialCurvTermFlat_normSq_le_card
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private theorem radialSlotProd_basis_le
+theorem radialSlotProd_basis_le
     {Idx : Type*} [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {q : M}
     (basis : Module.Basis Idx Real (TangentSpace I q))

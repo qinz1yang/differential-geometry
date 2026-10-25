@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayDomain
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -67,7 +68,7 @@ theorem boundary_ambient_ray_no_conjugate [ambientRiemannian : IsRiemannianManif
     exact (hprefix T ⟨hT, le_rfl⟩).2
   have hsegment : (T • u : TangentSpace J p) ∈ SegmentDom g hEnorm p := by
     rw [mem_segmentDom, expMapIntrinsic_def, intrinsicGeodesic_smul, hlength,
-      ENNReal.toReal_ofReal hT.le, gInner_smul_self, hunit, mul_one, Real.sqrt_sq_eq_abs,
+      ENNReal.toReal_ofReal hT.le, SmoothRiemannianMetric.metric_inner_smul_self, hunit, mul_one, Real.sqrt_sq_eq_abs,
       abs_of_pos hT]
   have hu : u ≠ 0 := by
     intro hz

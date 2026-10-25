@@ -151,7 +151,7 @@ private lemma lowerCc_grad_rel (g : SmoothRiemannianMetric I M) (r s : ℕ)
   rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 (r + s)
     (lowerCc (I := I) (M := M) g r s T) y]
   rw [tensorCovDerivAt_def]
-  rw [tensorRSCovariantDerivative_zeroS_unit_eval
+  rw [Geometry.Curvature.covDeriv_unit_eval_eq
     (I := I) (M := M) g (r + s)
     (lowerCc (I := I) (M := M) g r s T).toSection y]
   have hsec :

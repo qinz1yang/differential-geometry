@@ -99,7 +99,7 @@ theorem normalChart_image_closedBall_subset_expMapC2_ball
     rw [hed, ENNReal.toReal_ofReal (dist_nonneg : 0 ≤ dist c q)]
     exact lt_of_le_of_lt hdist_le hR
   obtain ⟨v, hv_target, _hv_dom, hv_len, hy_eq⟩ :=
-    metricBall_subset_normalBall (I := I) Y.metric c hEnorm hfin hsmall
+    metricBall_subset_normalBall_of_exp (I := I) Y.metric c hEnorm hfin hsmall
   have hchart : NormalCoordinates.normalChartAt (I := I) Y.metric c q = v := by
     have hsymm : (NormalCoordinates.normalChartAt (I := I) Y.metric c).symm v = q := by
       rw [NormalCoordinates.normalChartAt_symm_apply (I := I) Y.metric c hv_target]
@@ -164,7 +164,7 @@ theorem normalChart_image_closedBall_subset_ball_of_coercive_bound
     rw [hed, ENNReal.toReal_ofReal (dist_nonneg : 0 ≤ dist c q)]
     exact lt_of_le_of_lt hdist_le hR
   obtain ⟨v, hv_target, _hv_dom, hv_len, hy_eq⟩ :=
-    metricBall_subset_normalBall (I := I) Y.metric c hEnorm hfin hsmall
+    metricBall_subset_normalBall_of_exp (I := I) Y.metric c hEnorm hfin hsmall
   have hchart : NormalCoordinates.normalChartAt (I := I) Y.metric c q = v := by
     have hsymm : (NormalCoordinates.normalChartAt (I := I) Y.metric c).symm v = q := by
       rw [NormalCoordinates.normalChartAt_symm_apply (I := I) Y.metric c hv_target]

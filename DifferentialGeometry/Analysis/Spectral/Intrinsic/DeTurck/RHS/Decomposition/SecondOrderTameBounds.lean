@@ -383,7 +383,7 @@ theorem exists_decompositionKernelContractionMonomialField_secondOrder_tame_boun
   intro g1 P delta sigma A htie hPsymm hdelta_le hdelta_nonneg hbound hA hPjet
   have hsymm :
       ccTensor02Symm (I := I) (M := M) g P = P :=
-    ccTensor02Symm_eq_self
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self
       (I := I) (M := M) g P hPsymm
   exact hint P
     (decompositionKernelContractionMonomialField
@@ -681,7 +681,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderZeroCoefficient_secondOrd
                   norm (iteratedCovGrad (I := I) g 0 2 (i + 2) P) ^ 2) +
                 (B A) ^ 2 := by
   obtain ⟨C, hC, hpoint⟩ :=
-    linearizedRicciConnectionDifferenceOrder0CoeffField_pointwise_tame_bound
+    linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSeparated_bound
       (I := I) (M := M) g hdelta0_lt hdelta0_half
   let Ctop : Nat -> Real := fun _ =>
     ((21 / 4 : Real) * (Module.finrank Real E : Real) *
@@ -732,7 +732,7 @@ theorem exists_decompositionKernelContractionField_secondOrder_tame_bound
                   norm (iteratedCovGrad (I := I) g 0 2 (i + 2) P) ^ 2) +
                 (B A) ^ 2 := by
   obtain ⟨C, hC, hpoint⟩ :=
-    riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContr_symmSecondCovGrad_topAmplitude_le
+    decompositionKernelContractionField_topOrderSeparated_bound
       (I := I) (M := M) g hdelta0_lt hdelta0_half
   let Ctop : Nat -> Real := fun _ =>
     ((23 / 20 : Real) * (Module.finrank Real E : Real) *
@@ -745,7 +745,7 @@ theorem exists_decompositionKernelContractionField_secondOrder_tame_bound
   intro g1 P delta A htie hPsymm hdelta_le hdelta_nonneg hbound hA hPjet
   have hsymm :
       ccTensor02Symm (I := I) (M := M) g P = P :=
-    ccTensor02Symm_eq_self
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self
       (I := I) (M := M) g P hPsymm
   exact hint P
     (decompositionKernelContractionField (I := I) (M := M) g g1
@@ -796,7 +796,7 @@ theorem exists_ricciOrderZeroBaseCoefficient_secondOrder_tame_bound
         norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 := by
     intro j
     have hnorm :=
-      tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
+      norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
     nlinarith only [hnorm, norm_nonneg (iteratedCovGrad (I := I) g 0 2 j
       (ccTensor02Symm (I := I) (M := M) g P)),
       norm_nonneg (iteratedCovGrad (I := I) g 0 2 j P)]
@@ -889,7 +889,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
       g1.inner y v w =
         g.inner y v w + ccTensorBilinSymm (I := I) g Ps y v w := by
     intro y v w
-    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm_apply] using htie y v w
+    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm_app] using htie y v w
   have hboundS :
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g Ps) delta := by
@@ -914,7 +914,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
         norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 := by
     intro j
     have hnorm :=
-      tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
+      norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
     dsimp only [Ps]
     nlinarith only [hnorm, norm_nonneg
       (iteratedCovGrad (I := I) g 0 2 j
@@ -1057,7 +1057,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_covariantJetNormSq_two_tam
       g1.inner y v w =
         g.inner y v w + ccTensorBilinSymm (I := I) g Ps y v w := by
     intro y v w
-    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm_apply] using htie y v w
+    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm_app] using htie y v w
   have hboundS :
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g Ps) delta := by
@@ -1084,7 +1084,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_covariantJetNormSq_two_tam
         norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 := by
     intro j
     have hnorm :=
-      tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
+      norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
     dsimp only [Ps]
     nlinarith only [hnorm, norm_nonneg
       (iteratedCovGrad (I := I) g 0 2 j
@@ -1244,7 +1244,7 @@ theorem exists_lieCorrectionZeroCoefficient_secondOrder_tame_bound
         norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 := by
     intro j
     have hnorm :=
-      tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
+      norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
     dsimp only [Ps]
     nlinarith only [hnorm, norm_nonneg
       (iteratedCovGrad (I := I) g 0 2 j

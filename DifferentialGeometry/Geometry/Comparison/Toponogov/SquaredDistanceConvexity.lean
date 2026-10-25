@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-private theorem convexOn_of_approx_lower_support {D : Set ℝ} {f : ℝ → ℝ}
+theorem convexOn_of_approx_lower_support {D : Set ℝ} {f : ℝ → ℝ}
     (hD : Convex ℝ D) (hf : ContinuousOn f D)
     (hsupport : ∀ x ∈ interior D, ∀ epsilon : ℝ, 0 < epsilon → ∃ psi : ℝ → ℝ,
       ContDiffAt ℝ 2 psi x ∧ psi x = f x ∧
@@ -112,7 +112,7 @@ private theorem convexOn_of_approx_lower_support {D : Set ℝ} {f : ℝ → ℝ}
   rw [hphi_second] at hnonpos
   linarith
 
-private theorem second_deriv_sq_sub_sq {f : ℝ → ℝ} {x : ℝ}
+theorem second_deriv_sq_sub_sq {f : ℝ → ℝ} {x : ℝ}
     (hf : ContDiffAt ℝ 2 f x) :
     deriv (deriv (fun t => t ^ 2 - f t ^ 2)) x =
       2 - 2 * (deriv f x) ^ 2 - 2 * f x * deriv (deriv f) x := by

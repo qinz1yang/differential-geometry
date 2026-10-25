@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Trace
 import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -18,66 +19,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-private lemma infty_ne_zero_ricci : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma pushforward_eval_at_image
-    (Φ : M ≃ₘ⟮I, I⟯ M) (Y : ∀ x : M, TangentSpace I x) (x : M) :
-    Diffeomorph.pushforward Φ Y (Φ x) = mfderiv I I (⇑Φ) x (Y x) := by
-  change (Φ.apply_symm_apply (Φ x)) ▸
-    (mfderiv I I (⇑Φ) (Φ.symm (Φ x))) (Y (Φ.symm (Φ x))) = mfderiv I I (⇑Φ) x (Y x)
-  have hbase : Φ.symm (Φ x) = x := Φ.symm_apply_apply x
-  refine eq_of_heq ?_
-  refine (eqRec_heq (φ := fun z => TangentSpace I z)
-    (Φ.apply_symm_apply (Φ x))
-    ((mfderiv I I (⇑Φ) (Φ.symm (Φ x))) (Y (Φ.symm (Φ x))))).trans ?_
-  rw [hbase]
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma pushforward_eval
     (Φ : M ≃ₘ⟮I, I⟯ M) (Y : ∀ x : M, TangentSpace I x) (b : M) :
     Diffeomorph.pushforward Φ Y b = mfderiv I I (⇑Φ) (Φ.symm b) (Y (Φ.symm b)) := by
   conv_lhs => rw [show b = Φ (Φ.symm b) from (Φ.apply_symm_apply b).symm]
-  exact pushforward_eval_at_image (I := I) Φ Y (Φ.symm b)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] [BoundarylessManifold I M] in
-private lemma mfderiv_symm_compose
-    (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) (v : TangentSpace I x) :
-    mfderiv I I (⇑Φ.symm) (Φ x) (mfderiv I I (⇑Φ) x v) = v := by
-  have hΦ : MDifferentiableAt I I (⇑Φ) x := Φ.mdifferentiable infty_ne_zero_ricci x
-  have hΦsymm : MDifferentiableAt I I (⇑Φ.symm) (Φ x) :=
-    Φ.symm.mdifferentiable infty_ne_zero_ricci (Φ x)
-  have hcomp : (⇑Φ.symm) ∘ (⇑Φ) = (id : M → M) := by
-    funext z; exact Φ.symm_apply_apply z
-  have hchain := mfderiv_comp x hΦsymm hΦ
-  rw [hcomp, mfderiv_id] at hchain
-  have := congrArg (fun f : TangentSpace I x →L[ℝ] TangentSpace I x => f v) hchain.symm
-  change ((mfderiv I I (⇑Φ.symm) (Φ x)).comp (mfderiv I I (⇑Φ) x)) v = v
-  exact this
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] [BoundarylessManifold I M] in
-private lemma mfderiv_compose_symm
-    (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) (w : TangentSpace I (Φ x)) :
-    mfderiv I I (⇑Φ) x (mfderiv I I (⇑Φ.symm) (Φ x) w) = w := by
-  have hΦsymm : MDifferentiableAt I I (⇑Φ.symm) (Φ x) :=
-    Φ.symm.mdifferentiable infty_ne_zero_ricci (Φ x)
-  have hΦ : MDifferentiableAt I I (⇑Φ) (Φ.symm (Φ x)) := by
-    have : Φ.symm (Φ x) = x := Φ.symm_apply_apply x
-    rw [this]; exact Φ.mdifferentiable infty_ne_zero_ricci x
-  have hcomp : (⇑Φ) ∘ (⇑Φ.symm) = (id : M → M) := by
-    funext z; exact Φ.apply_symm_apply z
-  have hchain := mfderiv_comp (Φ x) hΦ hΦsymm
-  rw [hcomp, mfderiv_id] at hchain
-  have hsym : Φ.symm (Φ x) = x := Φ.symm_apply_apply x
-  have hΦatx : mfderiv I I (⇑Φ) (Φ.symm (Φ x)) = mfderiv I I (⇑Φ) x := by congr 1
-  rw [hΦatx] at hchain
-  have := congrArg (fun f : TangentSpace I (Φ x) →L[ℝ] TangentSpace I (Φ x) => f w) hchain.symm
-  change ((mfderiv I I (⇑Φ) x).comp (mfderiv I I (⇑Φ.symm) (Φ x))) w = w
-  exact this
+  exact Diffeomorph.pushforward_image (I := I) Φ Y (Φ.symm b)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -164,9 +112,9 @@ private lemma riemannSec_pullback_pointwise
   have hcovYZ_eq := pushforward_covApply_eq (I := I) g Φ hY hZ
   have hcovXZ_eq := pushforward_covApply_eq (I := I) g Φ hX hZ
   have hX_eval : mfderiv I I (⇑Φ) x (X x) = X' (Φ x) := by
-    rw [hX'_def]; exact (pushforward_eval_at_image (I := I) Φ X x).symm
+    rw [hX'_def]; exact (Diffeomorph.pushforward_image (I := I) Φ X x).symm
   have hY_eval : mfderiv I I (⇑Φ) x (Y x) = Y' (Φ x) := by
-    rw [hY'_def]; exact (pushforward_eval_at_image (I := I) Φ Y x).symm
+    rw [hY'_def]; exact (Diffeomorph.pushforward_image (I := I) Φ Y x).symm
   have hX_at : MDifferentiableAt I I.tangent (T% X) (Φ.symm (Φ x)) := by
     rw [Φ.symm_apply_apply]
     exact (hX x).mdifferentiableAt (by simp)
@@ -175,7 +123,7 @@ private lemma riemannSec_pullback_pointwise
     exact (hY x).mdifferentiableAt (by simp)
   have hbracket_pf : Diffeomorph.pushforward Φ (mlieBracket I X Y) (Φ x)
       = mfderiv I I (⇑Φ) x (mlieBracket I X Y x) :=
-    pushforward_eval_at_image (I := I) Φ (mlieBracket I X Y) x
+    Diffeomorph.pushforward_image (I := I) Φ (mlieBracket I X Y) x
   have hbracket_nat :
       mlieBracket I X' Y' (Φ x) = Diffeomorph.pushforward Φ (mlieBracket I X Y) (Φ x) := by
     rw [hX'_def, hY'_def]
@@ -216,9 +164,9 @@ private lemma riemannOp_pullback_pointwise
   have hPushW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (Diffeomorph.pushforward Φ W)) :=
     Diffeomorph.pushforward_contMDiff (I := I) Φ hW
   rw [← riemannOp_apply_smooth (cov := LeviCivita (I := I) g) hPushU hPushV hPushW]
-  rw [pushforward_eval_at_image (I := I) Φ U x,
-      pushforward_eval_at_image (I := I) Φ V x,
-      pushforward_eval_at_image (I := I) Φ W x]
+  rw [Diffeomorph.pushforward_image (I := I) Φ U x,
+      Diffeomorph.pushforward_image (I := I) Φ V x,
+      Diffeomorph.pushforward_image (I := I) Φ W x]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -238,7 +186,7 @@ private lemma ricciEndo_conjugation
           (mfderiv I I (⇑Φ) x Z)
           (mfderiv I I (⇑Φ) x v) (mfderiv I I (⇑Φ) x w))
   rw [← riemannOp_pullback_pointwise (I := I) g Φ x v w Z]
-  rw [mfderiv_symm_compose (I := I) Φ x]
+  rw [Diffeomorph.mfderiv_symm_self (I := I) Φ x]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -252,15 +200,15 @@ theorem ricciTensor_pullback
       ricciTensor_apply (I := I) g (Φ x) (mfderiv I I (⇑Φ) x v) (mfderiv I I (⇑Φ) x w)]
   rw [ricciEndo_conjugation (I := I) g Φ x v w]
   set e : TangentSpace I x ≃L[ℝ] TangentSpace I (Φ x) :=
-    Diffeomorph.mfderivToContinuousLinearEquiv (I := I) Φ infty_ne_zero_ricci x with he_def
+    Diffeomorph.mfderivToContinuousLinearEquiv (I := I) Φ Analysis.inftyW_ne_zero x with he_def
   have he_coe : (e : TangentSpace I x →L[ℝ] TangentSpace I (Φ x)) = mfderiv I I (⇑Φ) x :=
-    Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) infty_ne_zero_ricci
+    Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) Analysis.inftyW_ne_zero
   have hsymm_coe : (e.symm : TangentSpace I (Φ x) →L[ℝ] TangentSpace I x)
       = mfderiv I I (⇑Φ.symm) (Φ x) := by
     apply ContinuousLinearMap.ext
     intro y
     have h2 : mfderiv I I (⇑Φ) x (mfderiv I I (⇑Φ.symm) (Φ x) y) = y :=
-      mfderiv_compose_symm (I := I) Φ x y
+      Diffeomorph.mfderiv_self_symm (I := I) Φ x y
     have hee : (e : TangentSpace I x →L[ℝ] TangentSpace I (Φ x)) (e.symm y) = y := e.right_inv y
     have h1' : mfderiv I I (⇑Φ) x (e.symm y) = y := by
       rw [← he_coe]; exact hee

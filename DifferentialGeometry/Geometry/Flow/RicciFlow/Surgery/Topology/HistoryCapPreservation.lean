@@ -86,7 +86,7 @@ private theorem old_eq_retainedCore_transport
   cases hs
   exact hOld
 
-private theorem retainedCoreEvent_heq_transport
+theorem retainedCoreEvent_heq_transport
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     (E : RetainedCoreEvent P Q a s) :

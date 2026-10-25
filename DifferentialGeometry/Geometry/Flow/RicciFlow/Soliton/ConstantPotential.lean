@@ -36,7 +36,7 @@ theorem canonicalFlowMap_const
     unfold canonicalFlowMap
     exact curveAt_integralCurve _ _ x
   have hregular :=
-    (DifferentialGeometry.Geometry.Connection.gradFun_contMDiff_total_section
+    (DifferentialGeometry.Geometry.Operator.gradFun_contMDiff_total
       g (ContMDiffMap.const (I := I) (I' := 𝓘(Real, Real)) c).contMDiff).of_le
       (by simp : (1 : WithTop ℕ∞) ≤ ∞)
   have hinitial : canonicalFlowMap g (ContMDiffMap.const c) sigma hcomplete hsol 0 x = x :=

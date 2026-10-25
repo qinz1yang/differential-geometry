@@ -1,24 +1,10 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFundamentalGroup
+import DifferentialGeometry.Topology.Homology.Hurewicz
 
 open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-private theorem int_endomorphism_injective_of_surjective (f : ℤ →+ ℤ)
-    (hf : Function.Surjective f) : Function.Injective f := by
-  have heq (z : ℤ) : f z = z * f 1 := by
-    conv_lhs => rw [show z = z • (1 : ℤ) by simp]
-    rw [map_zsmul]
-    simp
-  obtain ⟨n, hn⟩ := hf 1
-  have hne : f 1 ≠ 0 := by
-    intro h
-    rw [heq, h, mul_zero] at hn
-    exact zero_ne_one hn
-  intro a b hab
-  rw [heq a, heq b] at hab
-  exact mul_right_cancel₀ hne hab
 
 theorem IsTopologicalSolidTorus.fundamentalGroup_map_bijective_of_surjective
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {S : Set X} {T : Set Y}
@@ -37,7 +23,7 @@ theorem IsTopologicalSolidTorus.fundamentalGroup_map_bijective_of_surjective
   have hgi : Function.Injective g := by
     intro a b hab
     apply Multiplicative.toAdd.injective
-    exact int_endomorphism_injective_of_surjective ga hga
+    exact intAddEndomorphism_injective_of_surjective ga hga
       (congrArg Multiplicative.toAdd hab)
   refine ⟨fun a b hab => eS.injective (hgi ?_), hf⟩
   simpa [g] using congrArg eT hab
@@ -64,12 +50,12 @@ theorem CarriesFundamentalGroupOnto.of_intermediate_solid_torus
     intro z
     obtain ⟨w, hw⟩ := hcomp z
     refine ⟨FundamentalGroup.map iJS x w, ?_⟩
-    exact (DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp iJS iST x) w).symm.trans hw
+    exact (DFunLike.congr_fun (fundamentalGroup_map_comp iJS iST x) w).symm.trans hw
   have hi := (hS.fundamentalGroup_map_bijective_of_surjective hT iST (iJS x) hs).1
   intro z
   obtain ⟨w, hw⟩ := hcomp (FundamentalGroup.map iST (iJS x) z)
   refine ⟨w, hi ?_⟩
-  exact (DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp iJS iST x) w).symm.trans hw
+  exact (DFunLike.congr_fun (fundamentalGroup_map_comp iJS iST x) w).symm.trans hw
 
 universe u
 

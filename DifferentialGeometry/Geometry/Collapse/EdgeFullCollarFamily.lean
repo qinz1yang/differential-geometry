@@ -24,6 +24,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -159,7 +160,7 @@ theorem radialScaled_low_collar_gradient (g : SmoothRiemannianMetric I M)
     {y : M} {ε : ℝ} (hF : MDifferentiableAt I 𝓘(ℝ, ℝ) F y)
     (hgrad : ∀ v ∈ minimizingDirectionsTo g hEnorm A y,
       Real.sqrt (g.inner y (gradFun g F y + v) (gradFun g F y + v)) < ε) :
-    (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -310,7 +311,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ P, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
-        (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+        (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

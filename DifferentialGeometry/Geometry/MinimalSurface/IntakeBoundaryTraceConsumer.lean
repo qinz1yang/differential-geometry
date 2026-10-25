@@ -38,12 +38,4 @@ theorem exists_open_pullback_neighborhood
   obtain ⟨N, _, _, hN, _⟩ := hU.exists_pullback_metric_neighborhood g himm
   exact ⟨N, hN⟩
 
-theorem factor_degree_one_or_neg_one
-    {γ : freeLoop M} {u : C(closedDisk, M)} (hu : DiskWeakJordanTrace γ u)
-    (hγ : Function.Injective γ) {τ ρ : C(loopCircle, loopCircle)}
-    (hfactor : diskTrace u = (γ.comp τ).comp ρ) (F : C(ℝ, ℝ)) (n : ℤ)
-    (hlift : ∀ t : ℝ, (F t : loopCircle) = ρ (t : loopCircle))
-    (hshift : ∀ t : ℝ, F (t + 1) = F t + (n : ℝ)) : n = 1 ∨ n = -1 :=
-  hu.integer_shift_eq_one_or_neg_one_of_factor hγ hfactor F n hlift hshift
-
 end DifferentialGeometry.Geometry

@@ -143,7 +143,7 @@ theorem MetricComparisonOn.metricUniformEquivalentOn
   · simpa only [hpb, href, witnessLambda, inv_inv] using hlow
   · rw [hpb, href]
     exact hhigh.trans (mul_le_mul_of_nonneg_right (one_add_le_witnessLambda heps heps1)
-      (inner_self_nonneg (h s) (y : N) v))
+      (HasCurvDerivBound.inner_self_nonneg (h s) (y : N) v))
 
 theorem MetricComparisonOn.metricCovDerivOrderBoundOn
     (g₀ : SmoothRiemannianMetric I3 N) (hg₀ : RiemannianMetricComplete g₀)
@@ -198,14 +198,6 @@ theorem MetricComparisonOn.metricCovDerivOrderBoundOn
   rw [hactual, hnorm, hrestrict, hjetnorm]
   exact C.close a 0 (by simpa only [mul_zero, add_zero] using ha) s hs (y : N) hy
 
-private theorem sqrt_le_of_squared_bound {A B a b c : ℝ} (hB : 0 ≤ B)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ B ^ 2 * a * b * c) :
-    Real.sqrt A ≤ B * Real.sqrt a * Real.sqrt b * Real.sqrt c := by
-  have hprod : B ^ 2 * a * b * c = (B * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2 := by
-    rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt ha, Real.sq_sqrt hb, Real.sq_sqrt hc]
-  rw [hprod] at hA
-  exact (Real.sqrt_le_sqrt hA).trans_eq (Real.sqrt_sq (by positivity))
-
 theorem MetricComparisonOn.riemannOp_sub_norm_le
     (g₀ : SmoothRiemannianMetric I3 N) (hg₀ : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
@@ -226,8 +218,8 @@ theorem MetricComparisonOn.riemannOp_sub_norm_le
   have hJet2 := C.metricCovDerivOrderBoundOn g₀ hg₀ p hR hs (a := 2) (by omega) horder
   have hh := riemannDiff_gJet_le (witnessModelMetric F h s) (witnessPullbackMetric F g s)
     hEq hJet1 hJet2 hy v w u
-  exact sqrt_le_of_squared_bound (witnessRiemannC_nonneg heps heps1)
-    (inner_self_nonneg _ _ _) (inner_self_nonneg _ _ _) (inner_self_nonneg _ _ _) hh
+  exact sqrt_le_of_sq_bound (witnessRiemannC_nonneg heps heps1)
+    (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) hh
 
 theorem MetricComparisonOn.riemannOp_norm_le
     (g₀ : SmoothRiemannianMetric I3 N) (hg₀ : RiemannianMetricComplete g₀)
@@ -281,8 +273,8 @@ theorem MetricComparisonOn.riemannOp_norm_le
   have hRhb : Real.sqrt (href.inner y Rh Rh) ≤
       Real.sqrt Kb * Real.sqrt (href.inner y v v) * Real.sqrt (href.inner y w w) *
         Real.sqrt (href.inner y u u) := by
-    apply sqrt_le_of_squared_bound (Real.sqrt_nonneg Kb)
-      (inner_self_nonneg _ _ _) (inner_self_nonneg _ _ _) (inner_self_nonneg _ _ _)
+    apply sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb)
+      (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _)
     rw [Real.sq_sqrt hKb0]
     exact hKb v w u
   have hsum : Real.sqrt (href.inner y Rv Rv) ≤

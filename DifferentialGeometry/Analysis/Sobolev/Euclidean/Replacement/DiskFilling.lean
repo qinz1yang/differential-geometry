@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
 import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
 import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
 
 noncomputable section
 open Set MeasureTheory Filter
@@ -14,20 +15,6 @@ open scoped Topology NNReal ENNReal
 namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-
-private theorem lipschitz_circle_parameter :
-    LipschitzWith ⟨2 * Real.pi, by positivity⟩
-      (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) := by
-  have hd (t : ℝ) : HasDerivAt (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi))
-      ((2 * Real.pi) • (circleMap 0 1 (2 * Real.pi * t - Real.pi) * Complex.I)) t := by
-    have hθ : HasDerivAt (fun t : ℝ => 2 * Real.pi * t - Real.pi) (2 * Real.pi) t := by
-      simpa using ((hasDerivAt_id t).const_mul (2 * Real.pi)).sub_const Real.pi
-    exact (hasDerivAt_circleMap 0 1 (2 * Real.pi * t - Real.pi)).scomp t hθ
-  apply lipschitzWith_of_nnnorm_deriv_le (fun t => (hd t).differentiableAt)
-  intro t
-  change ‖deriv (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) t‖ ≤ _
-  rw [(hd t).deriv]
-  simp [abs_of_pos Real.pi_pos]
 
 private theorem integrableOn_plane_energy_of_lipschitz {f : ℂ → F} {C : ℝ≥0}
     (hf : LipschitzWith C f) (R : ℝ) :
@@ -156,21 +143,6 @@ theorem exists_lipschitz_retracted_disk_filling_energy_le
     have hwhole := integral_plane_energy_constant_cap u p T hf
     norm_num only [show (1 : ℝ) - 1/2 = 1/2 by norm_num] at hAnn'
     simpa only [mul_assoc] using hwhole.trans hAnn'
-
-private theorem exists_unit_circle_parameter {z : ℂ} (hz : ‖z‖ = 1) :
-    ∃ t ∈ Icc (0 : ℝ) 1, circleMap 0 1 (2 * Real.pi * t - Real.pi) = z := by
-  have hmem : z ∈ range (circleMap 0 1) := by
-    rw [range_circleMap, Metric.mem_sphere, dist_zero_right]
-    simpa using hz
-  rw [← (periodic_circleMap 0 1).image_Ioc Real.two_pi_pos (-Real.pi)] at hmem
-  obtain ⟨θ, hθ, hθz⟩ := hmem
-  refine ⟨(θ + Real.pi) / (2 * Real.pi), ⟨?_, ?_⟩, ?_⟩
-  · exact div_nonneg (by linarith [hθ.1]) (by positivity)
-  · exact (div_le_one (by positivity : 0 < 2 * Real.pi)).mpr (by linarith [hθ.2])
-  · have heq : 2 * Real.pi * ((θ + Real.pi) / (2 * Real.pi)) - Real.pi = θ := by
-      field_simp
-      ring
-    rwa [heq]
 
 theorem exists_lipschitz_retracted_disk_filling_of_small_boundary_energy
     {u : ℂ → F} {C : ℝ≥0} (hu : LipschitzWith C u) (p : F)

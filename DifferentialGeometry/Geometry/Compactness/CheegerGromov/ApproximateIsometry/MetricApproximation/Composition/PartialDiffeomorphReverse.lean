@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.PartialDiffeomorphForward
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Composition.ForwardBounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -14,10 +15,6 @@ namespace CheegerGromovCompactness
 
 open Bundle
 open scoped Manifold ContDiff
-
-private theorem add_sub_add_sub_eq_sub_sub {A : Type*} [AddCommGroup A] (a b c d : A) :
-    (a - d) + (b - c) = (b - d) - (c - a) := by
-  abel
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -292,7 +289,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_reverse
         h'.inner y v v ≤ (1 + ε₀') * G₂r.inner y v v := by
     intro y hy v
     have hE := hEqG₂r y hy v
-    have hnn : 0 ≤ h'.inner y v v := metric_inner_self_nonneg (I := I) h' y v
+    have hnn : 0 ≤ h'.inner y v v := DifferentialGeometry.metric_inner_self_nonneg (I := I) h' y v
     exact metric_equiv_of_one_sub_bounds hε'0' hε'2 hε₀'def hnn hE
   have hδ₀rF5 : ∀ y ∈ (VP : Set P), ∀ r : ℕ, 0 < r → r ≤ p →
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y (2 + r)

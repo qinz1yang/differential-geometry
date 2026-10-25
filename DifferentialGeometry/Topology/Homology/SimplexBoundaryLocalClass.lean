@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Homology.SimplexFaceLocalHomology
 import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
 import DifferentialGeometry.Topology.Homology.TetrahedronLocalGenerator
 import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+import DifferentialGeometry.Topology.Homology.CubeLocalClass
 
 noncomputable section
 
@@ -39,27 +40,6 @@ private theorem simplexChainHom_eq {X : Type u} [TopologicalSpace X]
   rw [hk, map_zsmul, map_zsmul]
   congr 1
   exact SimplexDegree.integralChainHom_apply_one n _
-
-private theorem simplexChain_projection_zero {X : Type u} [TopologicalSpace X]
-    (n : ℕ) (A : Set X) (σ : C(coordinateSet ℝ (Fin (n + 1)), X))
-    (hσ : ∀ t, σ t ∈ A) :
-    SimplexDegree.integralSimplexChain n σ ≫ (integralRelativeProjection A).f n = 0 := by
-  let τ : C(coordinateSet ℝ (Fin (n + 1)), A) :=
-    ⟨fun t => ⟨σ t, hσ t⟩, σ.continuous.subtype_mk _⟩
-  have hchain : SimplexDegree.integralSimplexChain n τ ≫
-      (integralSingularChainMap (singularSubspaceInclusion A)).f n =
-      SimplexDegree.integralSimplexChain n σ :=
-    SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of A))
-      (TopCat.toSSet.obj (TopCat.of X))
-      (TopCat.toSSet.map (TopCat.ofHom (singularSubspaceInclusion A)))
-      integralSingularCoefficients
-      ((TopCat.toSSetObjEquiv (TopCat.of A) (.op ⦋n⦌)).symm
-        (τ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
-  have hπ : (integralSingularChainMap (singularSubspaceInclusion A)).f n ≫
-      (integralRelativeProjection A).f n = 0 :=
-    congrArg (fun f => f.f n) (integralRelativeProjection_condition A)
-  rw [← hchain]
-  erw [Category.assoc, hπ, Limits.comp_zero]
 
 theorem simplexBoundaryFace_ne_face_zero_barycenter (n : ℕ)
     (i : Fin (n + 3)) (hi : i ≠ 0) (q : Convexity.StdSimplex ℝ (Fin (n + 2))) :
@@ -110,7 +90,7 @@ theorem simplexBoundaryChain_comp_projection_face_zero (n : ℕ) :
   rw [Preadditive.sum_comp, Finset.sum_eq_single (0 : Fin (n + 3))]
   · simp
   · intro i _ hi
-    rw [Linear.smul_comp, simplexChain_projection_zero]
+    rw [Linear.smul_comp, singularSimplexChain_comp_projection_of_mem]
     · exact smul_zero _
     · exact fun q => simplexBoundaryFace_ne_face_zero_barycenter n i hi
         ((coordinateHomeomorph ℝ _).symm q)

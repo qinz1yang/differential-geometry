@@ -34,35 +34,6 @@ private local instance pointedLimitRegular_O67b (L : PointedRiemannianManifold.{
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-private theorem isCompact_closedBall_of_lt_dist_puncture_O67 {W : Type*} [MetricSpace W]
-    {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
-    (hcover : Metric.closedBall q d ⊆
-      insert q (range (fun z : W => (z : UniformSpace.Completion W))))
-    (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
-    (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
-    IsCompact (Metric.closedBall x r) := by
-  let K := Metric.closedBall (x : UniformSpace.Completion W) r
-  have hKd : K ⊆ Metric.closedBall q d := by
-    intro z hz
-    have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-    change dist z q ≤ d
-    linarith [dist_triangle z (x : UniformSpace.Completion W) q]
-  have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
-  have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
-    intro z hz
-    rcases hcover (hKd hz) with hzq | hzr
-    · exfalso
-      have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
-      rw [hzq, dist_comm] at hz'
-      linarith
-    · exact hzr
-  have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
-    ext z
-    simp only [K, mem_preimage, Metric.mem_closedBall, UniformSpace.Completion.dist_eq]
-  rw [← hpre]
-  exact ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-    hKr).mpr hKc
-
 private theorem punctured_cone_compact_radius_kcan_O67 {c R d delta : ℝ}
     (hc : 0 < c) (hR : 2 ≤ R) (hd : 0 ≤ d) (hcd : c ≤ R * d ^ 2)
     (hdelta : 0 < delta) (hnear : d < delta / 2) :
@@ -237,7 +208,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
         (le_of_lt (div_pos (mul_pos (by norm_num : (0 : ℝ) < 4) hR₀)
           (Real.sqrt_pos.mpr hRn))), dist_comm]
     rw [hball]
-    exact isCompact_closedBall_of_lt_dist_puncture_O67 hK hcover (xW' n) hbounds.1 hbounds.2
+    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) hbounds.1 hbounds.2
   have hQW' : Tendsto (fun n => scalarP (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨φ, -, hφnear⟩ := exists_strictMono_edist_map_le F M hcanonical hradial hcompactP

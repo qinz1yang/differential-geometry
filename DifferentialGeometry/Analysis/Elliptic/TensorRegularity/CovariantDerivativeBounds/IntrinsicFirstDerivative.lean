@@ -97,7 +97,7 @@ private lemma two_product_sum_le
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma u_contDiffOn_goodSet
+lemma u_contDiffOn_goodSet
     (α : M) (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContDiffOn ℝ ∞
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)

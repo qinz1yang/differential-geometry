@@ -106,7 +106,7 @@ private theorem time_lt_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.ho
   rw [he] at h
   exact h
 
-private theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
+theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -154,7 +154,7 @@ private theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
   · exact absurd h (H.not_capWindowPoint_of_scalar_le records hqM one_le_two hwinScale hbig t i
       hi y hyM hslabs hcurrent)
 
-private theorem isParabolicallyRmControlledBall_of_scalar_le_of_last
+theorem isParabolicallyRmControlledBall_of_scalar_le_of_last
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -232,7 +232,7 @@ private theorem ball_volume_of_spatialCanonicalWitness {κW ε C1 C2 : ℝ} (hκ
   rw [← ENNReal.ofReal_pow hr.le, ← ENNReal.ofReal_mul hκW]
   exact hv
 
-private theorem exists_spatialCanonicalWitness_of_castSucc {ε C1 C2 qs t₁ : ℝ}
+theorem exists_spatialCanonicalWitness_of_castSucc {ε C1 C2 qs t₁ : ℝ}
     (t : Icc (0 : ℝ) H.toHistory.horizon) (i : Fin H.eventCount)
     (hi : H.toHistory.activeStage t = i.castSucc)
     (hSC : (H.toHistory.event i).incoming.SpatiallyCanonicalBefore ε C1 C2 qs t₁)
@@ -247,7 +247,7 @@ private theorem exists_spatialCanonicalWitness_of_castSucc {ε C1 C2 qs t₁ : �
   rw [ObservedHistory.stageMetric_castSucc_apply] at hp ⊢
   exact hSC p t ht hp
 
-private theorem exists_spatialCanonicalWitness_of_last {ε C1 C2 qs t₁ : ℝ}
+theorem exists_spatialCanonicalWitness_of_last {ε C1 C2 qs t₁ : ℝ}
     (t : Icc (0 : ℝ) H.toHistory.horizon) (h : H.time (Fin.last H.eventCount) < H.horizon)
     (hlastA : H.toHistory.activeStage t = Fin.last H.eventCount)
     (hSC : ((H.finalSlab h).restrictIncoming le_rfl h le_rfl).SpatiallyCanonicalBefore ε C1 C2
@@ -263,7 +263,7 @@ private theorem exists_spatialCanonicalWitness_of_last {ε C1 C2 qs t₁ : ℝ}
   rw [ObservedHistory.stageMetric_last_of_lt (h := h)] at hp ⊢
   exact hSC p t ht hp
 
-private theorem exists_eventSlab_bounds_of_castSucc_lt {Ctime Cgrad : ℝ≥0} {qcan qs ε C1 C2 : ℝ}
+theorem exists_eventSlab_bounds_of_castSucc_lt {Ctime Cgrad : ℝ≥0} {qcan qs ε C1 C2 : ℝ}
     {k : Fin (H.eventCount + 1)} (hder : H.EventSlabsDerivative Ctime qcan k)
     (hgrad : H.EventSlabsGradient Cgrad qcan k)
     (hspat : H.EventSlabsSpatiallyCanonical ε C1 C2 qs k)
@@ -372,7 +372,7 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
 
 end RetainedCoreHistory
 
-private theorem exists_cutoff_record_bounds (Dcw K : ℝ) (hK : 0 < K)
+theorem exists_cutoff_record_bounds (Dcw K : ℝ) (hK : 0 < K)
     (hDcw : StandardCap.transitionEnd < Dcw) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (H : RetainedCoreHistory.{u})
       {p₀ : CutoffParameters} {δbound ρbound : ℝ},
@@ -433,37 +433,9 @@ private theorem exists_cutoff_record_bounds (Dcw K : ℝ) (hK : 0 < K)
 
 namespace ObservedHistory
 
-private theorem ball_volume_lower_bound_of_closedSlab_stage_zero
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
-    (A : InitialIdentification P g H) {τ ρ κ : ℝ}
-    (hbound : ∀ {Q : OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
-        (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier),
-        (∀ x : P.Carrier, ∀ v w : TangentSpace ThreeModel x,
-          (G.flow.base.metric 0).inner (φ x)
-            (mfderiv ThreeModel ThreeModel φ x v)
-            (mfderiv ThreeModel ThreeModel φ x w) = g.inner x v w) →
-        ∀ t ∈ Icc (0 : ℝ) b, t ≤ τ → ∀ x : Q.Carrier,
-          ∀ r : ℝ, 0 < r → r ≤ ρ →
-            ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.base.metric t)
-                (riemannianBallOf (G.flow.base.metric t) x r))
-    (k : Fin (H.eventCount + 1)) (hk : k = 0) {a b : ℝ} (ha : a = H.time k)
-    (G : (H.stage k).ClosedSlab a b) (hG : G.flow.base.metric a = H.initialMetric k)
-    (t : ℝ) (ht : t ∈ Icc a b) (htτ : t ≤ τ) (x : (H.stage k).Carrier)
-    (r : ℝ) (hr : 0 < r) (hrρ : r ≤ ρ) :
-    ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stage k).Carrier (G.flow.base.metric t)
-        (riemannianBallOf (G.flow.base.metric t) x r) := by
-  subst hk
-  rw [H.time_zero] at ha
-  subst ha
-  refine hbound G A.map (fun y v w => ?_) t ht htτ x r hr hrρ
-  rw [hG]
-  exact A.metric_eq y v w
-
 end ObservedHistory
 
-private theorem exists_initial_layer_noncollapsed_of_initialIdentification
+theorem exists_initial_layer_noncollapsed_of_initialIdentification
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ κ η : ℝ, 0 < κ ∧ 0 < η ∧
       ∀ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
@@ -521,7 +493,7 @@ private theorem exists_initial_layer_noncollapsed_of_initialIdentification
     _ ≤ ENNReal.ofReal κ * ENNReal.ofReal s ^ 3 := by
         gcongr
     _ ≤ _ := hv
-    _ ≤ _ := MeasureTheory.measure_mono (riemannianBallOf_mono _ _ (min_le_left _ _))
+    _ ≤ _ := MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ (min_le_left _ _))
 
 theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
     (P₀ : OrientedThreeStage.{u}) [SimplyConnectedSpace P₀.Carrier] (g₀ : P₀.Metric) :

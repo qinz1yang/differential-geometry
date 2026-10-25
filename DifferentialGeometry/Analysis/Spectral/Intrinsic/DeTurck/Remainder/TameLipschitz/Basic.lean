@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLi
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.KernelTameEnvelope
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.PathIntegralDeviation
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifferences
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -31,21 +32,8 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
 open DifferentialGeometry.Integral.DivergenceTheorem
   (extChartAt_target_subset_interior_of_boundaryless)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField
-  pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness
-  linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero linearizedRicciCovariantJetJointSmoothness_add
-  linearizedRicciCovariantJetJointSmoothness_add_smul linearizedRicciCovariantJetJointSmoothness_smul_add
-  exists_linearizedRicci_covariantJet_coeffFields ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply
-  linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz
-  linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff
-  linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff
-  linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth
-  linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff
-  exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand
-  unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
-  ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
-  riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero linearizedRicciCovariantJetJointSmoothness_add linearizedRicciCovariantJetJointSmoothness_add_smul linearizedRicciCovariantJetJointSmoothness_smul_add exists_linearizedRicciOrder1DivCoeff ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection) open DifferentialGeometry.Analysis.Spectral (operatorFieldApplication_zero_left)
+
 open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
@@ -79,39 +67,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
-
-set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma slotInsertEndoCc_sub (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ s (A - B) =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ s A -
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((endoSlotZeroCcTensor (I := I) (M := M) g₀ s A -
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x) =
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ s A).toSection x -
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x from by
-    rw [SmoothCcTensor.toSection_sub]; rfl]
-  rw [sub_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A - B) x) = A x - B x from by rw [ContMDiffSection.coe_sub]; rfl]
-  rw [slotInsertEndoFib_sub_left, sub_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_add_model_apply (g₀ : SmoothRiemannianMetric I M)
-    (S S' : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2 (S + S') x v =
-      unitModel (I := I) (M := M) g₀ 2 S x v +
-        unitModel (I := I) (M := M) g₀ 2 S' x v := by
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, add_apply]
 
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
@@ -158,69 +113,6 @@ private lemma rsDomDomCongrSection_sub (g₀ : SmoothRiemannianMetric I M)
     Tensor0SSpace.toModel_sub,
     toModel_rsDomDomCongr_apply, toModel_rsDomDomCongr_apply]
   simp only [ContinuousMultilinearMap.domDomCongr_apply, sub_apply]
-
-set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma reindexCoefficientInputSlots_sub (g₀ : SmoothRiemannianMetric I M)
-    (A B : SmoothCcTensor g₀ 2 2) (ρ : Equiv.Perm (Fin 2)) :
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2 (A - B) ρ =
-      reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2 A ρ -
-        reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2 B ρ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlots_toSection,
-    SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [sub_apply, reindexCoefficientInputSlotsFiber_apply, reindexCoefficientInputSlotsFiber_apply,
-    reindexCoefficientInputSlotsFiber_apply, sub_apply]
-
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-private lemma lieCorrectionZero_NEndoInsertion_difference_decomposition (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-        (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg -
-          lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀) =
-      lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ g₀ - lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ g_bg := by
-  rw [slotInsertEndoCc_sub (I := I) (M := M) g₀ 0,
-    lieCorrectionZero_NEndoIns_decomp (I := I) (M := M) g₀ g₁ g_bg,
-    lieCorrectionZero_NEndoIns_decomp (I := I) (M := M) g₀ g₁ g₀]
-  abel
-
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieCorrectionZero_insertionField_sub (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg -
-        lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g₀ =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
-          (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg -
-            lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀)
-        + reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
-                (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg -
-                  lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀)))
-            (Equiv.swap (0 : Fin 2) 1) := by
-  rw [slotInsertEndoCc_sub (I := I) (M := M) g₀ 1,
-    rsDomDomCongrSection_sub (I := I) (M := M) g₀ (Equiv.swap (0 : Fin 2) 1),
-    reindexCoefficientInputSlots_sub (I := I) (M := M) g₀]
-  rw [show lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg)
-        + reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
-                (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg)))
-            (Equiv.swap (0 : Fin 2) 1) from rfl]
-  rw [show lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g₀ =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀)
-        + reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
-                (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀)))
-            (Equiv.swap (0 : Fin 2) 1) from rfl]
-  abel
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieEndoTermField
   deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_toModel deTurckVectorFieldCovariantDerivativeEndomorphism) in
@@ -332,7 +224,7 @@ private theorem lieCorrectionZero_add_baseEndomorphism_decomposition (g₀ g₁ 
         + lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg
         + lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁ := by
   have h1 := lieCorrectionZero_total_decomp (I := I) (M := M) g₀ g₁ g_bg
-  have h5 := lieCorrectionZero_insertionField_sub (I := I) (M := M) g₀ g₁ g_bg
+  have h5 := lieCorrectionZeroInsertionField_sub_eq_nEndoInsert (I := I) (M := M) g₀ g₁ g_bg
   have h6 := lieCorrectionZero_insertionField_add_baseEndomorphism (I := I) (M := M) g₀ g₁ g_bg
   rw [h1, ← h5]
   rw [show lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg -
@@ -431,7 +323,7 @@ private theorem exists_connectionDifferenceSection_coeffJetEnvelope (g₀ : Smoo
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) := by
   classical
   obtain ⟨Λ, F, hΛ_nn, hF_nn, hfeed⟩ :=
-    lieCorrectionZero_connectionDifferenceSection_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
+    lieFirstOrder_connectionDifference_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Fw, hFw_nn, hFw⟩ :=
     pAO_connectionDifferenceSection_jetL2_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
   refine ⟨Λ, fun i => ∑ q ∈ Finset.range (i + 1), Fw q, hΛ_nn,
@@ -505,10 +397,10 @@ private theorem exists_pureDoubleTraceCoeff_coeffJetEnvelope (g₀ : SmoothRiema
   obtain ⟨Λdt, Fdt, hΛdt_nn, hFdt_nn, hdt⟩ :=
     lieCorrectionZero_pureDoubleTrace_bounds (I := I) (M := M) g₀ s a ha_super hR hδ₀
   obtain ⟨Λsf, Fsf, hΛsf_nn, hFsf_nn, hsf⟩ :=
-    lieCorrectionZero_sharpFlat_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
+    lieFirstOrder_sharpFlat_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Fsfw, hFsfw_nn, hsfw⟩ :=
     pAO_sharpFlat_jetSum_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
-  obtain ⟨c0, hc0_nn, hc0⟩ := lieCorrectionZero_fixedField_riemannianFiberNormSq_jet (I := I) (M := M) g₀ (s + 2) s
+  obtain ⟨c0, hc0_nn, hc0⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound (I := I) (M := M) g₀ (s + 2) s
     (cometricDoubleTraceField (I := I) g₀ s)
   obtain ⟨C2, hC2_nn, hC2⟩ := lieCorrectionZero_twoTerm_fn (I := I) (M := M) g₀ (s + 2) (s + 2) s (s + 2)
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
@@ -554,7 +446,7 @@ private theorem exists_pureDoubleTraceCoeff_coeffJetEnvelope (g₀ : SmoothRiema
     have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) (M := M) g₀ (s + 1)
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) 0 x
     simp only [iteratedCovGrad_zero] at h
-    rw [← lieCorrectionZero_sharpFlat_eq_slotInsert_fullRaised (I := I) (M := M) g₀ g₁] at h
+    rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁] at h
     rw [← hfr_def] at h
     exact le_trans h (mul_le_mul_of_nonneg_left (hsfsup x) hfrpow_nn)
   have hKW : ∀ q : ℕ, q ≤ i →
@@ -575,7 +467,7 @@ private theorem exists_pureDoubleTraceCoeff_coeffJetEnvelope (g₀ : SmoothRiema
       intro x
       have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) (M := M) g₀ (s + 1)
         (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) l x
-      rw [← lieCorrectionZero_sharpFlat_eq_slotInsert_fullRaised (I := I) (M := M) g₀ g₁] at h
+      rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁] at h
       rw [← hfr_def] at h
       exact h
     refine le_trans (Finset.sum_le_sum hterm) ?_
@@ -1494,7 +1386,7 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
   have hδP_nn : 0 ≤ δP := le_max_right _ _
   have hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ Pc) δP :=
-    lieCorrectionZero_gFibreOpBound_mono (I := I) (M := M) g₀ _ (le_max_left _ _) hδs_raw
+    metricCauchySchwarzBound_mono (I := I) (M := M) g₀ _ (le_max_left _ _) hδs_raw
   have hδP_le : δP ≤ δ₁ := by
     refine max_le ?_ hδ₁_nn
     rw [abs_of_nonneg h1ms, abs_of_nonneg hs0]
@@ -1591,7 +1483,7 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
         (lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 +
       2 * ‖iteratedCovGrad (I := I) g₀ 1 1 i
         (lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2 := by
-    rw [lieCorrectionZero_NEndoInsertion_difference_decomposition (I := I) (M := M) g₀ g₁ g_bg]
+    rw [lieCorrectionZeroNEndoSec_sub_insert_eq_lieCorrectionZeroCdVField_sub (I := I) (M := M) g₀ g₁ g_bg]
     exact lieCorrectionZero_normSq_iteratedCovGrad_sub_le (I := I) (M := M) g₀ 1 1 i
       (lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ g₀)
       (lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ g_bg)
@@ -1752,7 +1644,7 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λz := by
       rw [hEndoEq s]
       exact hsupz T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
-    refine le_trans (DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+    refine le_trans (DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroField (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg)
       (deTurckLieEndoTermField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀) x) ?_
@@ -1762,7 +1654,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieEndoTermF
   deTurckLieCovariantDerivativeTermField deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm
   exists_deTurckLieCovariantDerivativeTerm_curvatureDecomposition_with_bounds
   exists_deTurckLieEndoTerm_backgroundDifference_order0_bounds) in
-private theorem exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_data
+theorem exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_data
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (hδ₀_half : δ₀ ≤ 1 / 2) :
@@ -1968,51 +1860,6 @@ private theorem exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_
     nlinarith [mul_nonneg (hKda_nn i) hW, mul_nonneg (hKdf_nn i) hW,
       mul_nonneg (hKrs_nn i) hW]
 
-private theorem exists_lieDerivativeCorrection_curvatureDecomposition_data
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
-    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (hδ₀_half : δ₀ ≤ 1 / 2) :
-    ∃ Λlc : ℝ, 0 ≤ Λlc ∧ ∃ Klc : ℕ → ℝ, (∀ i, 0 ≤ Klc i) ∧
-      ∀ (T : SmoothCcTensor g₀ 0 2)
-        (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
-        {δ : ℝ} (_hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        ∃ (C0lc : ℝ → SmoothCcTensor g₀ 2 2) (C2lc : ℝ → SmoothCcTensor g₀ 4 2),
-          linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 C0lc (δ := δ) (δ' := δ) ∧
-          linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 4 C2lc (δ := δ) (δ' := δ) ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1,
-            operatorFieldApply (I := I) (M := M) g₀ 2 2
-                (deTurckLieCoeffField (I := I) (M := M) g₀
-                    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-                  + lieCorrectionZeroField (I := I) (M := M) g₀
-                    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg)
-                (iteratedCovGrad (I := I) g₀ 0 2 0 T) =
-              operatorFieldApply (I := I) (M := M) g₀ 2 2 (C0lc s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 0 T) +
-                operatorFieldApply (I := I) (M := M) g₀ 4 2 (C2lc s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 T)) ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x ((C0lc s).toSection x) ≤
-              Λlc ^ 2) ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x ((C2lc s).toSection x) ≤
-              (max (10 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0) ^ 2) ∧
-          (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i (C0lc s)‖ ^ 2 ≤
-              Klc i * (1 + ∑ j ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) ∧
-          (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
-            ‖iteratedCovGrad (I := I) g₀ 4 2 i (C2lc s)‖ ^ 2 ≤
-              Klc i * (1 + ∑ j ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) :=
-  exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_data (I := I) (M := M) g₀ g_bg a ha_super
-    hR hδ₀
-    hδ₀_half
-
 private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_data
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -2074,7 +1921,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     exists_riemannPalatini_curvatureDecomposition_with_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
       hδ₀_half
   obtain ⟨Λlc, hΛlc_nn, Klc, hKlc_nn, hLC⟩ :=
-    exists_lieDerivativeCorrection_curvatureDecomposition_data (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
+    exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_data (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
       hδ₀_half
   refine ⟨Real.sqrt (3 * Λra ^ 2 + 2 * Λlc ^ 2), Real.sqrt_nonneg _,
     fun i => 2 * Kra i + 2 * Klc i,
@@ -2129,7 +1976,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     abel
   · intro s hs x
     try dsimp only
-    have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2 (C0ra s) (C0lc s) x
+    have hadd := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 2 2 (C0ra s) (C0lc s) x
     have h1 := hsupC0ra s hs x
     have h2 := hsupC0lc s hs x
     have h3 := sq_nonneg Λra
@@ -2143,7 +1990,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     linarith
   · intro s hs x
     try dsimp only
-    have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 4 2 (C2ra s) (C2lc s) x
+    have hadd := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 4 2 (C2ra s) (C2lc s) x
     have h8 := hsupC2ra s hs x
     have h10 := hsupC2lc s hs x
     rcases le_or_gt 0 (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) with hu | hu
@@ -2354,7 +2201,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
   have hR_nn : (0 : ℝ) ≤ Cbr * R₀ := mul_nonneg hCbr_nn hR₀
   have h13 : (1 : ℝ) / 3 < 1 := by norm_num
   obtain ⟨ΛC, hΛC_nn, hC0r⟩ :=
-    uniform_C0_bound_concrete_lichnerowicz_coeffFields (I := I) (M := M) g₀ a
+    Parabolic.TensorSpectral.ricciCovariantTermFields_concrete_lichnerowicz_uniform_riemannianFiberNormSq_ballUniform (I := I) (M := M) g₀ a
       ha_super hR_nn h13
   obtain ⟨Λrl, hΛrl_nn, Krl, hKrl_nn, hchild⟩ :=
     exists_riemannLieDerivativeCorrection_curvatureDecomposition_data (I := I) (M := M) g₀ g_bg a
@@ -2511,7 +2358,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
     rw [pathIntegralCoeffField_operatorFieldApplication_eq (I := I) (M := M) g₀ 2 2 Ψ₀
       (iteratedCovGrad (I := I) g₀ 0 2 0 T₀)
       (metricPerturbationPathDomain (δ := δ) (δ' := δ)) hSopen hSI hj0 hc0 x v]
-    rw [unitModel_add_model_apply]
+    rw [Parabolic.TensorSpectral.unitModel_add2_apply]
     rw [pathIntegralCoeffField_operatorFieldApplication_eq (I := I) (M := M) g₀ 2 2 Φ₀
       (iteratedCovGrad (I := I) g₀ 0 2 0 T₀)
       (metricPerturbationPathDomain (δ := δ) (δ' := δ)) hSopen hSI hjΦ₀ hcΦ x v]
@@ -2537,7 +2384,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
       simp only [hΦ₀def]
       rw [operatorFieldApplication_add_left]
       exact (add_assoc _ _ _).symm
-    rw [h1, unitModel_add_model_apply]
+    rw [h1, Parabolic.TensorSpectral.unitModel_add2_apply]
   · intro x
     have hsup : ∀ t ∈ Set.Icc (0 : ℝ) 1,
         Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
@@ -2546,7 +2393,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
       intro t ht
       refine Real.sqrt_le_sqrt ?_
       have hΛrl_sq : (0 : ℝ) ≤ Λrl ^ 2 := sq_nonneg _
-      have hadd1 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+      have hadd1 := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
         ((-2 : ℝ) • (linearizedRicciOrderZeroCorrectionField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
             hδT hδZ t
           + (3 / 2 : ℝ) •
@@ -2600,7 +2447,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
                   (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ t)).toSection
                 x) from by
           rw [SmoothCcTensor.toSection_smul]; rfl]
-        rw [riemannianFiberNormSq_smul_value_tame]
+        rw [Parabolic.TensorSpectral.riemannianFiberNormSq_smul_local]
         norm_num
       have hcombo_eq : linearizedRicciOrderZeroCorrectionField (I := I) g₀ T₀
             (0 : SmoothCcTensor g₀ 0 2) hδT hδZ t
@@ -2652,7 +2499,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
                 (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
                   hδT hδZ t)).toSection x) := by
         rw [hcombo_eq]
-        exact DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2 _ _ x
+        exact DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 2 2 _ _ x
       have hsm2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           (((1 / 2 : ℝ) •
             DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
@@ -2675,9 +2522,9 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
                 (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
                   hδT hδZ t)).toSection x) from by
           rw [SmoothCcTensor.toSection_smul]; rfl]
-        rw [riemannianFiberNormSq_smul_value_tame]
+        rw [Parabolic.TensorSpectral.riemannianFiberNormSq_smul_local]
         norm_num
-      have hTerm0 := le_sq_of_sqrt_le
+      have hTerm0 := DifferentialGeometry.Analysis.le_sq_of_sqrt_le
         (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x _)
         ((hC0r T₀ (0 : SmoothCcTensor g₀ 0 2) hδ_le hδT hδ_le hδZ hTball hZball t ht x).1)
       have hRm := hsupRm t ht x
@@ -2945,7 +2792,7 @@ private theorem deTurckPhiOnePathIntegral_zero_coeffSup_jetEnvelope
   have hR_nn : (0 : ℝ) ≤ Cbr * R₀ := mul_nonneg hCbr_nn hR₀
   have h13 : (1 : ℝ) / 3 < 1 := by norm_num
   obtain ⟨ΛCr, hΛCr_nn, hC0r⟩ :=
-    uniform_C0_bound_concrete_lichnerowicz_coeffFields (I := I) (M := M) g₀ a
+    Parabolic.TensorSpectral.ricciCovariantTermFields_concrete_lichnerowicz_uniform_riemannianFiberNormSq_ballUniform (I := I) (M := M) g₀ a
       ha_super hR_nn h13
   obtain ⟨ΛL1, hΛL1_nn, hL1r⟩ :=
     deTurckLieFirstOrderCoeff_metricPerturbationPath_riemannianFiberNormSq_order0_ballUniform (I := I) (M := M) g₀ g_bg a
@@ -3038,7 +2885,7 @@ private theorem deTurckPhiOnePathIntegral_zero_coeffSup_jetEnvelope
       intro t ht
       refine Real.sqrt_le_sqrt ?_
       simp only [hΨ₁def]
-      have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 3 2
+      have hadd := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 3 2
         ((-2 : ℝ) • linearizedRicciFirstOrderField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
           hδT hδZ t)
         (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
@@ -3054,9 +2901,9 @@ private theorem deTurckPhiOnePathIntegral_zero_coeffSup_jetEnvelope
             (-2 : ℝ) • ((linearizedRicciFirstOrderField (I := I) g₀ T₀
               (0 : SmoothCcTensor g₀ 0 2) hδT hδZ t).toSection x) from by
           rw [SmoothCcTensor.toSection_smul]; rfl]
-        rw [riemannianFiberNormSq_smul_value_tame]
+        rw [Parabolic.TensorSpectral.riemannianFiberNormSq_smul_local]
         norm_num
-      have hRb := le_sq_of_sqrt_le
+      have hRb := DifferentialGeometry.Analysis.le_sq_of_sqrt_le
         (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 3 2 x _)
         ((hC0r T₀ (0 : SmoothCcTensor g₀ 0 2) hδ_le hδT hδ_le hδZ hTball hZball
           t ht x).2.1)

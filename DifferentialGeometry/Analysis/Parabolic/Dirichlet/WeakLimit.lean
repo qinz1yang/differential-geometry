@@ -93,21 +93,6 @@ private theorem eventually_mem_smoothDirichletBasisFinset_comp
   rw [mem_smoothDirichletBasisFinset_iff]
   exact Nat.lt_of_succ_le hm
 
-private theorem norm_integral_weighted_bilinear_le
-    {Y Z : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
-    [CompleteSpace Y] [TopologicalSpace.SeparableSpace Y]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    {T : ℝ} (u : timeL2 Y T)
-    (B : ℝ → Y →L[ℝ] Z →L[ℝ] ℝ)
-    (hB : ∀ y z, AEStronglyMeasurable (fun t ↦ B t y z) (timeMeasure T))
-    {C : ℝ} (hC : ∀ᵐ t ∂(timeMeasure T), ‖B t‖ ≤ C)
-    (c : ℝ → ℝ) (hc : AEStronglyMeasurable c (timeMeasure T))
-    {K : ℝ} (hK : ∀ᵐ t ∂(timeMeasure T), ‖c t‖ ≤ K)
-    (z : Z) :
-    ‖∫ t in Icc (0 : ℝ) T, c t * B t (u t) z‖ ≤
-      max 0 K * max 0 C * Real.sqrt T * ‖u‖ * ‖z‖ := by
-  exact MeasureTheory.norm_integral_weighted_bilinear_le u B hB hC c hc hK z
-
 private noncomputable def integralWeightedBilinearRight
     {Y Z : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
     [CompleteSpace Y] [TopologicalSpace.SeparableSpace Y]

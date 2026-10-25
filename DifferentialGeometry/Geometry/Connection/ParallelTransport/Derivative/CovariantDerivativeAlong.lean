@@ -695,7 +695,7 @@ lemma chartRepAtBase_foot (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t)) (t
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [Module.Finite ℝ E] in
-private theorem trivCoord_comp_symmL_eq_transition [I.Boundaryless]
+theorem trivCoord_comp_symmL_eq_transition [I.Boundaryless]
     (α β : M) {b : M}
     (hα : b ∈ (chartAt H α).source) (hβ : b ∈ (chartAt H β).source) (v : E) :
     (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ b

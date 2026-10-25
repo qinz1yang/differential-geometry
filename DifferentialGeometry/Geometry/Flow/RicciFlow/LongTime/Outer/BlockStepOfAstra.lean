@@ -108,36 +108,6 @@ theorem blockStep_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
   blockStep_of_preparedSpatialStepShape j
     (hshape_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax prepareClass analytic j)
 
-theorem blockSteps_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
-    (hεReserve : 0 < εReserve) (Cdist : ℝ≥0) {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} (cMax : ℝ) (hcMax : 0 < cMax)
-    (prepareClass : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
-    (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
-      ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
-        0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
-        max 1 (max qcan qs) ≤ Qbirth ∧
-        0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
-      ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
-        p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
-        δbound ≤ δmax → ρbound ≤ ρmax → p₀.recenterConstant * δbound ≤ 1 / 2 →
-      ∀ (K : RetainedCoreHistory.{u}) (_I : InitialIdentification P g K.toHistory)
-        (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
-        K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
-        K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
-        ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
-          (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
-          K.toHistory.activeStage t ≠ 0 →
-          ∀ y : (K.toHistory.stageAt t).Carrier,
-            Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
-              C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} :
-    ∀ j : ℕ, BlockStep pBase C P g Cdist cMax Dstar εReserve j :=
-  fun j => blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax prepareClass
-    analytic j
-
 theorem exists_blockSteps_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     (hεReserve : 0 < εReserve) (cMax : ℝ) (hcMax : 0 < cMax) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
@@ -155,6 +125,6 @@ theorem exists_blockSteps_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     rw [hfixed, hrc]
     exact prepareClass
   exact ⟨pBase, prepared, hbase, hdist, hres,
-    blockSteps_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
+    blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

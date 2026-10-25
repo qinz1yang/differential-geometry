@@ -360,10 +360,10 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     have h4 := hDx _ hz'
     simp only at h2 h4
     constructor
-    · apply bigonInt_eq_zero_of_abs_lt_one
+    · apply int_eq_zero_of_abs_lt_one
       rw [abs_lt]
       constructor <;> linarith only [h3.1, h3.2, h4.1, h4.2]
-    · apply bigonInt_eq_zero_of_abs_lt_one
+    · apply int_eq_zero_of_abs_lt_one
       rw [abs_lt]
       constructor <;> linarith only [h1.1, h1.2, h2.1, h2.2]
   have hinjD : InjOn torusCover D := by
@@ -436,7 +436,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     apply ht.1.2
     refine ⟨(t, n), ⟨⟨n, rfl⟩, fun hm => hcon ?_⟩, rfl⟩
     have hn : n = 0 := by
-      refine bigonInt_eq_zero_of_abs_lt_one ?_
+      refine int_eq_zero_of_abs_lt_one ?_
       rw [abs_lt]
       constructor <;> linarith only [hm.2.1, hm.2.2]
     exact ⟨hn, hm.1⟩
@@ -628,7 +628,7 @@ theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
     exact this
   set f : Circle → Torus := fun w => φ (betaCircle w) with hfdef
   have hfγ (t : ℝ) : f (cexp t) = torusCover (γo t) := by
-    simp only [f, betaCircle_cexp', hlift, γo]
+    simp only [f, betaCircle_cexp, hlift, γo]
   have hemp : ∀ z (y : ℝ × ℝ), y ∈ No → f z = torusCover y →
       ∃ t ∈ Ioo (a - ε) (b + ε), cexp t = z ∧ γo t = y := by
     intro z y hy hzy
@@ -695,7 +695,7 @@ theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : torusMatrix φ = 1) 
   set xo : ℝ → ℝ := fun t => (Φ (0, t)).1 with hxodef
   have hxo : ContDiff ℝ ∞ xo := hΦc.fst.comp (contDiff_const.prodMk contDiff_id)
   have hfx (t : ℝ) : (φ (betaCircle (cexp t))).1 = cexp (xo t) := by
-    rw [betaCircle_cexp', hlift, torusCover_eq]
+    rw [betaCircle_cexp, hlift, torusCover_eq]
   have hxo0 : xo 0 = 0 := by
     change (Φ (0, 0)).1 = 0
     rw [hband (0, 0) (by simpa using hε)]

@@ -319,7 +319,7 @@ theorem exists_staticNeck_inverse (b : G.ChildBoundary c) :
   · rw [show σ.source = ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V
         hVne).symm.toPartialEquiv.trans Φ.symm.toPartialEquiv).source from rfl]
     rw [PartialEquiv.trans_source]
-    rw [PartialDiffeomorph.symm_toPartialEquiv_source]
+    rw [PartialDiffeomorph.symm_source]
     rw [show (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V
         hVne).target = (V : Set (G.Parent c).Carrier) from
       DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target ThreeModel V hVne]

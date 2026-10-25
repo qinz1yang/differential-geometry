@@ -27,49 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-theorem hess_half_norm_sq_pos_of_pullback_extension
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (gExt : SmoothRiemannianMetric 𝓘(ℝ, E) E)
-    (hcomplete : RiemannianMetricComplete gExt) {B K : ℝ}
-    (hdom : MapsTo (normalFrame g p) (Metric.closedBall (0 : E) B) (expDomain g p))
-    (hmetric : ∀ z : E, ‖z‖ ≤ B → ∀ v w : E,
-      gExt.inner z v w = g.inner (framedExpMap g p z)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z v)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z w))
-    (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
-      gExt.inner z
-        ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
-        K * gExt.inner z v v * gExt.inner z w w)
-    {z : E} (hz : ‖z‖ < B) (hsmall : K * ‖z‖ ^ 2 < (Real.pi / 2) ^ 2)
-    (v : E) (hv : v ≠ 0) :
-    0 < hessFun gExt (fun y : E => (1 / 2 : ℝ) * ‖y‖ ^ 2) z v v :=
-  DifferentialGeometry.Geometry.Comparison.Hessian.hess_half_norm_sq_pos_of_curvature_le
-    g p gExt hcomplete hdom hmetric hcurv hz hsmall v hv
-
-theorem strictConvexOn_half_norm_sq_of_pullback_extension
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (gExt : SmoothRiemannianMetric 𝓘(ℝ, E) E)
-    (hcomplete : RiemannianMetricComplete gExt) {B K : ℝ}
-    (hdom : MapsTo (normalFrame g p) (Metric.closedBall (0 : E) B) (expDomain g p))
-    (hmetric : ∀ z : E, ‖z‖ ≤ B → ∀ v w : E,
-      gExt.inner z v w = g.inner (framedExpMap g p z)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z v)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z w))
-    (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
-      gExt.inner z
-        ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
-        K * gExt.inner z v v * gExt.inner z w w)
-    {γ : ℝ → E} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ) {D : Set ℝ}
-    (hgeo : IsGeodesicOn gExt γ (interior D)) (hD : Convex ℝ D)
-    (hfence : ∀ t ∈ interior D, ‖γ t‖ < B)
-    (hsmall : ∀ t ∈ interior D, K * ‖γ t‖ ^ 2 < (Real.pi / 2) ^ 2)
-    (hvel : ∀ t ∈ interior D, (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t (1 : ℝ) : E) ≠ 0) :
-    StrictConvexOn ℝ D ((fun y : E => (1 / 2 : ℝ) * ‖y‖ ^ 2) ∘ γ) :=
-  DifferentialGeometry.Geometry.Comparison.Hessian.strictConvexOn_half_norm_sq_of_curvature_le
-    g p gExt hcomplete hdom hmetric hcurv hγ hgeo hD hfence hsmall hvel
-
 end Hessian
 
 section Fence
@@ -340,7 +297,7 @@ theorem norm_intrinsicGeodesic_le_of_pullback_extension
     nlinarith
   have hstrict : StrictConvexOn ℝ (Icc (0 : ℝ) 1)
       ((fun z : E => (1 / 2 : ℝ) * ‖z‖ ^ 2) ∘ γ) :=
-    strictConvexOn_half_norm_sq_of_pullback_extension g p gExt hcomplete hdom hmetric hcurv
+    Comparison.Hessian.strictConvexOn_half_norm_sq_of_curvature_le g p gExt hcomplete hdom hmetric hcurv
       (intrinsicGeodesic_contMDiff gExt hExt x v)
       (by simpa only [interior_Icc] using
         (intrinsicGeodesic_isGeodesic gExt hExt x v).isGeodesicOn (Ioo (0 : ℝ) 1))
@@ -568,7 +525,7 @@ theorem intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
   have hnot : ∀ x₀ q : E, ‖x₀‖ ≤ a → Real.sqrt (gExt.inner x₀ q q) ≤ L →
       ¬ IsConjVec gExt hExt x₀ q := by
     intro x₀ q hx₀ hq
-    have hqnn := metric_inner_self_nonneg gExt x₀ q
+    have hqnn := DifferentialGeometry.metric_inner_self_nonneg gExt x₀ q
     have hqSq : gExt.inner x₀ q q ≤ L ^ 2 := by
       nlinarith [Real.sq_sqrt hqnn, Real.sqrt_nonneg (gExt.inner x₀ q q)]
     apply extension_launch_not_conj gExt hcomplete hcurv x₀ q (hsmaller hqnn hqSq)
@@ -581,7 +538,7 @@ theorem intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
   let γ := intrinsicGeodesic gExt hExt x₁ u₁
   have hstrict : StrictConvexOn ℝ (Icc (0 : ℝ) (2 * T))
       ((fun z : E => (1 / 2 : ℝ) * ‖z‖ ^ 2) ∘ γ) :=
-    strictConvexOn_half_norm_sq_of_pullback_extension g p gExt hcomplete hdom hmetric hcurv
+    Comparison.Hessian.strictConvexOn_half_norm_sq_of_curvature_le g p gExt hcomplete hdom hmetric hcurv
       (intrinsicGeodesic_contMDiff gExt hExt x₁ u₁)
       (by simpa only [interior_Icc] using
         (intrinsicGeodesic_isGeodesic gExt hExt x₁ u₁).isGeodesicOn (Ioo (0 : ℝ) (2 * T)))
@@ -671,7 +628,7 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
   have huL : Real.sqrt (gExt.inner (pt : E) u u) < L :=
     huLen.trans_lt (hdistReal.trans_lt h2aL)
   have hnot : ¬ IsConjVec gExt hExt (pt : E) (u : E) := by
-    have hunn := metric_inner_self_nonneg gExt (pt : E) u
+    have hunn := DifferentialGeometry.metric_inner_self_nonneg gExt (pt : E) u
     have huSq : gExt.inner (pt : E) u u ≤ L ^ 2 :=
       (Real.sq_sqrt hunn).symm.trans_le
         ((sq_le_sq₀ (Real.sqrt_nonneg _) hLpos.le).mpr huL.le)

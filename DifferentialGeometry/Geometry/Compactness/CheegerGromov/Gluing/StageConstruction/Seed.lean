@@ -275,11 +275,11 @@ theorem MetricCompactBase.exists_stage_seed
     choose radSeq hpos hactive hsmall hcapLocal using hlocal
     refine ⟨radSeq, hcover, hhat, hweight, hpos, hactive, ?_, ?_⟩
     · intro epsilon hepsilon
-      exact @finite_cover_two_tail (LiveSlot Lphi inp.pack r) _
+      exact @exists_forall_two_tail_of_finite (LiveSlot Lphi inp.pack r) _
         (Finite.of_injective Subtype.val Subtype.val_injective) _
         (fun alpha a b x => radSeq alpha a b x < epsilon)
         (fun alpha => hsmall alpha epsilon hepsilon)
-    · exact @finite_cover_two_tail (LiveSlot Lphi inp.pack r) _
+    · exact @exists_forall_two_tail_of_finite (LiveSlot Lphi inp.pack r) _
         (Finite.of_injective Subtype.val Subtype.val_injective) _ _ hcapLocal
   have hq : ∀ alpha : LiveSlot L inp.pack r, 0 < q alpha := by
     intro alpha

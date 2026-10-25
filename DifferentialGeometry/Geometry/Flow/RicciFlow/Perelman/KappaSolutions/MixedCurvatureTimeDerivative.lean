@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Univ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Evolution.Curvature.MixedJetPolynomials
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 set_option autoImplicit false
 
@@ -28,11 +29,8 @@ section Bridge
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem mixedTimeThreeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 private local instance mixedTimeThreeSpaceNeZero : NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by rw [mixedTimeThreeSpaceFinrank]; norm_num⟩
+  ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 omit [SigmaCompactSpace M] in
 private theorem mixedTime_curv_apply_iterCov (g : SmoothRiemannianMetric I3 M) :

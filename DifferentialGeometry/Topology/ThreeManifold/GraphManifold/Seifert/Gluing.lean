@@ -280,7 +280,7 @@ private theorem snd_eq_zero_of_mem_seamSurface {p : Torus × ℝ} (hp : p ∈ si
   rw [← (G.seam j).toPartialEquiv.injOn
     (G.mem_seam_source j (zero_mem_signedCollarSource t)) (G.mem_seam_source j hp) ht]
 
-private theorem prod_Ioo_subset {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1) :
+theorem prod_Ioo_subset {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1) :
     (Set.univ : Set Torus) ×ˢ Set.Ioo a b ⊆ signedCollarSource :=
   fun _ hp => ⟨lt_of_le_of_lt ha hp.2.1, lt_of_lt_of_le hp.2.2 hb⟩
 

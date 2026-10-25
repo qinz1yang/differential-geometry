@@ -519,22 +519,6 @@ theorem exists_affineLowerScaleActionCoefficients_pairing_secondOrder_bound
   have hop := hact AT AU Qt hQt hcoeff
   simpa only [AT, AU, Qt, Q, Q0, Q1] using hop
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem gFibreOpBound_zero
-    (g : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 ≤ δ) :
-    gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ := by
-  intro x u v
-  refine
-    (gFibreOpBound_ccTensorBilinSymm_zero
-      (I := I) (M := M) g x u v).trans ?_
-  simp only [zero_mul]
-  exact mul_nonneg
-    (mul_nonneg hδ (Real.sqrt_nonneg _))
-    (Real.sqrt_nonneg _)
-
 theorem tensorHsInclusion_ccTensorToHs_two_three
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     tensorHsInclusion (I := I) (M := M) (g := g)
@@ -605,7 +589,7 @@ noncomputable def radialLowerScaleActionCoefficients
     (lowRadial_symm (I := I) (M := M) g ρ T)
     (lt_of_le_of_lt hδ_le (by norm_num))
     (hreal S (lowRadial_norm (I := I) (M := M) g hρ T))
-    (gFibreOpBound_zero (I := I) (M := M) g hδ0)
+    (zeroBound (I := I) (M := M) g hδ0)
 
 theorem radialLowerScaleActionCoefficients_apply_self
     (g : SmoothRiemannianMetric I M)
@@ -620,7 +604,7 @@ theorem radialLowerScaleActionCoefficients_apply_self
         (lowerScaleActionCoefficients (I := I) (M := M) g g S
           (lt_of_le_of_lt hδ_le (by norm_num))
           (hreal S (lowRadial_norm (I := I) (M := M) g hρ T))
-          (gFibreOpBound_zero (I := I) (M := M) g hδ0)).zeroOrderCoefficient S =
+          (zeroBound (I := I) (M := M) g hδ0)).zeroOrderCoefficient S =
       (radialLowerScaleActionCoefficients (I := I) (M := M)
         g hρ hδ0 hδ_le hreal T).firstOrderAction (I := I) (M := M) S := by
   dsimp only
@@ -630,7 +614,7 @@ theorem radialLowerScaleActionCoefficients_apply_self
       (lowRadial_symm (I := I) (M := M) g ρ T)
       (lt_of_le_of_lt hδ_le (by norm_num))
       (hreal _ (lowRadial_norm (I := I) (M := M) g hρ T))
-      (gFibreOpBound_zero (I := I) (M := M) g hδ0)
+      (zeroBound (I := I) (M := M) g hδ0)
 
 theorem exists_radialLowerScaleActionCoefficients_lipschitz_on_hs_three_ball
     (hDim : Module.finrank ℝ E = 3)
@@ -712,7 +696,7 @@ theorem exists_radialLowerScaleActionCoefficients_lipschitz_on_hs_three_ball
       (ccTensorBilinSymm (I := I) g V) δ := hreal V hVρ
   have hZδ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ :=
-    gFibreOpBound_zero (I := I) (M := M) g hδ0
+    zeroBound (I := I) (M := M) g hδ0
   have hS2 : covariantJetNormSq (I := I) (M := M) g 2 S ≤ R2 ^ 2 := by
     refine (hjet2 S).trans ?_
     exact pow_le_pow_left₀

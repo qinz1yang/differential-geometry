@@ -151,7 +151,7 @@ theorem exists_boundedPlugMeridionalDiffeomorph (t : Bool) :
     have hsp := (halfSpaceScale hσ p.2).property
     have hsq : (halfSpaceScale hσ p.2).val 0 < σ := halfSpaceScale_lt hσ hp
     have hh := hfc p.1 ((halfSpaceScale hσ p.2).val 0) hsp hsq
-    simpa only [halfPoint_coord] using hh
+    simpa only [halfPoint_coord_eq] using hh
   intro θ
   have hh := hfc (θ, 1) 0 le_rfl hσ
   simpa only [ite_self, inv_one, germHol_apply, one_zpow, one_mul,

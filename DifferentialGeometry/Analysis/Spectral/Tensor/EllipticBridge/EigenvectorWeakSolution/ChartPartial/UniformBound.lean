@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.Bi
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.CovariantComponentBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.ChartPartialBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.LeibnizDecomposition
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
@@ -123,22 +124,6 @@ private lemma tensorChartComponent_contDiff
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma tensorChartComponent_hasCompactSupport'
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    HasCompactSupport
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
-  rw [tensorChartComponent_def]
-  exact
-    chartPushedRaw_smooth_hasCompactSupport_local
-    (I := I) (M := M)
-    (tensorChartComponentPou_support_subset_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx)
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma tensorChartComponent_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
@@ -175,7 +160,7 @@ private lemma chosenWeakPartialOrZero_tensorChartComponent_ae_eq_euclidPartial
   have hu_smooth : ContDiff ℝ (⊤ : ℕ∞) u :=
     tensorChartComponent_contDiff (I := I) (M := M) g r s S α Idx Jdx
   have hu_compact : HasCompactSupport u :=
-    tensorChartComponent_hasCompactSupport' (I := I) (M := M) g r s S α Idx Jdx
+    tensorChartComponent_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx
   have hu_tsupp : tsupport u ⊆ chartTargetEuclid (I := I) (M := M) α :=
     tensorChartComponent_tsupport_subset (I := I) (M := M) g r s S α Idx Jdx
   have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
@@ -276,31 +261,6 @@ private lemma euclidPartial_tensorChartComponent_eq_leibniz
     smul_apply, smul_eq_mul, smul_eq_mul,
     euclidPartial_def, euclidPartial_def]
   ring
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma euclidPartial_rawPushed_eq_covDerivComponent_sub
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (k : Fin (Module.finrank ℝ E))
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    euclidPartial (E := E) k
-        (chartPushedRaw (I := I) (M := M) α
-          (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) y =
-      tensorChartComponentProjection (E := E) r s Idx Jdx
-          ((trivializationAt (TensorRSModel r s ℝ E)
-              (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-            (chartTensorRSCovariantDerivative (I := I) r s g α S.toSection
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))))
-        - covDerivLowerOrderTerm (I := I) (M := M) g r s S α k Idx Jdx y := by
-  have h := covDerivComponent_eq_euclidPartial_add_lowerOrder
-    (I := I) (M := M) g r s S α k Idx Jdx hy
-  linarith [h]
 
 private def leibnizCrossTerm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

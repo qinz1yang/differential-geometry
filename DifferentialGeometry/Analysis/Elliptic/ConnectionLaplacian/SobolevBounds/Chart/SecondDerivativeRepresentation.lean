@@ -88,29 +88,6 @@ private lemma lintegral_fintype_sum_two
   refine Finset.sum_congr rfl fun i _ => ?_
   exact lintegral_finsetSum' Finset.univ fun j _ => hf i j
 
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} {_ : MeasurableSpace α} (f : α → ℝ) (μ : Measure α)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-  classical
-  have h_rpow : eLpNorm f 2 μ = (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ≥0∞).toReal ∂μ) ^
-      (1 / (2 : ℝ≥0∞).toReal) :=
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hf
-  have h_two_toReal : ((2 : ℝ≥0∞)).toReal = (2 : ℝ) := by norm_num
-  rw [h_rpow, h_two_toReal]
-  set I : ℝ≥0∞ := ∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ with hI_def
-  have hI_eq : I = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-    refine lintegral_congr ?_
-    intro x
-    rw [show ‖f x‖ₑ ^ (2 : ℝ) = ‖f x‖ₑ ^ ((2 : ℕ) : ℝ) from by norm_num,
-      ENNReal.rpow_natCast]
-  have h_step1 : (I ^ ((1 : ℝ) / 2)) ^ 2 = (I ^ ((1 : ℝ) / 2)) ^ ((2 : ℕ) : ℝ) := by
-    rw [ENNReal.rpow_natCast]
-  rw [h_step1]
-  rw [← ENNReal.rpow_mul]
-  have h_eq : ((1 : ℝ) / 2) * ((2 : ℕ) : ℝ) = 1 := by norm_num
-  rw [h_eq, ENNReal.rpow_one, hI_eq]
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma scalar_fderiv_two_mul_eq
     (f g : E → ℝ) {x : E}
@@ -1710,17 +1687,6 @@ private lemma tangent_continuousLinearMapAt_eq_of_chartAt_eq
   congr 1
   exact Subtype.ext h_chart
 
-private lemma finset_sum_sq_le_card_mul_sum_sq
-    {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
-    (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, (f i) ^ 2 := by
-  classical
-  have hbase := Finset.sum_mul_sq_le_sq_mul_sq s
-    (fun _ : ι => (1 : ℝ)) f
-  simp only [one_mul, one_pow] at hbase
-  have h_sum_one : (∑ _i ∈ s, (1 : ℝ)) = (s.card : ℝ) := by simp
-  rw [h_sum_one] at hbase
-  exact hbase
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma tensorChartComponentRaw_chartTransition_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -1801,7 +1767,7 @@ private lemma tensorChartComponentRaw_sq_chartTransition_bound
   have hCS : (∑ Q, f Q) ^ 2 ≤
       ((Finset.univ : Finset (TensorCompIdx (E := E) r s)).card : ℝ) *
         ∑ Q, (f Q) ^ 2 :=
-    finset_sum_sq_le_card_mul_sum_sq
+    sum_finset_sq_le_card_mul_sum_sq
       (Finset.univ : Finset (TensorCompIdx (E := E) r s)) f
   refine hCS.trans ?_
   have h_sum_bound :

@@ -71,7 +71,7 @@ private theorem palatiniMonoDecomposition_operatorFieldApplication_eq_pairTrace_
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro v
-  rw [CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t]
+  rw [Sobolev.tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t]
   simp only [map_smul, Tensor0SSpace.toModel_smul, smul_apply,
     smul_eq_mul]
   congr 1
@@ -192,7 +192,7 @@ private lemma lrConnectionDifference_linearization (g₀ : SmoothRiemannianMetri
     rw [show realizedVelocityCc (I := I) g₀ T 0 hδ hδZ 0 =
         ccTensorRetagMetric (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
           (ccTensor02Symm (I := I) (M := M) g₀ (T - 0)) from rfl]
-    rw [sub_zero, ccTensor02Symm_eq_self (I := I) (M := M) g₀ T hTsymm]
+    rw [sub_zero, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g₀ T hTsymm]
     rw [hzero]
     exact HEq.rfl
   have hlkc : linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
@@ -242,7 +242,7 @@ private lemma lrKT_unitModel (g₀ : SmoothRiemannianMetric I M)
           tangentSpaceModelContinuousLinearEquiv (I := I) x u,
           tangentSpaceModelContinuousLinearEquiv (I := I) x ζ] =
       linearizedKoszulCovec (I := I) g₀ T x u ζ z := by
-  rw [linearizedKoszulTensor, palatiniUnitModel_smul, palatiniUnitModel_sub, palatiniUnitModel_add]
+  rw [linearizedKoszulTensor, unitModel_smul, unitModel_sub, unitModel_add]
   simp only [smul_apply, sub_apply, add_apply, smul_eq_mul]
   rw [domDomCongrSection_unitModel, domDomCongrSection_unitModel,
     domDomCongrSection_unitModel]
@@ -276,17 +276,6 @@ private lemma lrKT_unitModel (g₀ : SmoothRiemannianMetric I M)
     funext i
     fin_cases i <;> rfl
   rw [h1, h2, h3]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lrUnitEval_tsmdiffAt (g : SmoothRiemannianMetric I M) (n : ℕ)
-    (W : SmoothCcTensor g 0 n) (x : M) :
-    TensorSectionMDiffAt (I := I) n
-      (fun y : M =>
-        (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace n I y from
-          W.toSection y) (unitZeroSec (I := I) (M := M) y)) x := by
-  have hsm := ContMDiff.clm_bundle_apply (b := id) W.toSection.contMDiff
-    (unitZeroSec (I := I) (M := M)).contMDiff
-  exact ((hsm x).mdifferentiableAt (by simp))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private lemma lrUnitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ)
@@ -580,7 +569,7 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
         lrKT_unitModel (I := I) (M := M) g₀ T b (Z1 b) (Pe b) (Qe b)]
     have hW_mdiff : TensorSectionMDiffAt (I := I) 3 KTsec x := by
       rw [hKTsec_def]
-      exact lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 3
+      exact unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 3
         (linearizedKoszulTensor (I := I) (M := M) g₀ T) x
     have hpeel := tensor0SCovariantDerivative_three_toModel (I := I) (M := M) g₀ KTsec hW_mdiff Z1s Ps Qs v0
     have hZ1s_coe : (fun y : M => (Z1s y : TangentSpace I y)) = Z1 := rfl
@@ -1070,7 +1059,7 @@ private lemma lrQuadF_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
       funext i
       fin_cases i <;> rfl]
   rw [connectionDifferenceQuadraticCurvatureTerm]
-  rw [palatiniUnitModel_add, palatiniUnitModel_add, palatiniUnitModel_add, palatiniUnitModel_add, palatiniUnitModel_add]
+  rw [unitModel_add, unitModel_add, unitModel_add, unitModel_add, unitModel_add]
   simp only [add_apply]
   rw [domDomCongrSection_unitModel, domDomCongrSection_unitModel,
     domDomCongrSection_unitModel, domDomCongrSection_unitModel,
@@ -1172,7 +1161,7 @@ private lemma lrRiemW1_toModel (g₀ : SmoothRiemannianMetric I M) (x : M)
       ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)).toSection x) D]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [palatiniSlotExtendIter_two_toModel (I := I) (M := M) g₀
+    rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtendIter_two_toModel (I := I) (M := M) g₀
       (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x D
       (fun i => w (lrSigmaW1 i))]
     refine congrArg₂ (· * ·) ?_ ?_
@@ -1268,7 +1257,7 @@ private lemma lrRiemW2_toModel (g₀ : SmoothRiemannianMetric I M) (x : M)
       ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)).toSection x) D]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [palatiniSlotExtendIter_two_toModel (I := I) (M := M) g₀
+    rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtendIter_two_toModel (I := I) (M := M) g₀
       (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x D
       (fun i => w (lrSigmaW2 i))]
     refine congrArg₂ (· * ·) ?_ ?_
@@ -1351,7 +1340,7 @@ private lemma lrCurvF_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
     (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) from by
       funext i
       fin_cases i <;> rfl]
-  rw [riemannCurvatureCoefficientField, palatiniUnitModel_add]
+  rw [riemannCurvatureCoefficientField, unitModel_add]
   simp only [add_apply]
   have hTu : ∀ (a b : TangentSpace I x),
       Tensor0SSpace.toModel
@@ -1392,7 +1381,7 @@ private lemma lrCurvF_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
         ∑ e : Fin (Module.finrank ℝ E),
           g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x (m 0) (m 1) (m 2))
             (smoothOrthoFrame (I := I) g₀ x e x) • smoothOrthoFrame (I := I) g₀ x e x := by
-      have hrep := palatiniOrthoFrame_center_repr (I := I) (M := M) g₀ x
+      have hrep := smoothOrthoFrame_parseval_expand (I := I) (M := M) g₀ x
         (riemannOp (LeviCivita (I := I) g₀) x (m 0) (m 1) (m 2))
       conv_lhs => rw [hrep]
       refine Finset.sum_congr rfl fun e _ => ?_
@@ -1436,7 +1425,7 @@ private lemma lrCurvF_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
         ∑ e : Fin (Module.finrank ℝ E),
           g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x (m 0) (m 1) (m 3))
             (smoothOrthoFrame (I := I) g₀ x e x) • smoothOrthoFrame (I := I) g₀ x e x := by
-      have hrep := palatiniOrthoFrame_center_repr (I := I) (M := M) g₀ x
+      have hrep := smoothOrthoFrame_parseval_expand (I := I) (M := M) g₀ x
         (riemannOp (LeviCivita (I := I) g₀) x (m 0) (m 1) (m 3))
       conv_lhs => rw [hrep]
       refine Finset.sum_congr rfl fun e _ => ?_
@@ -1459,43 +1448,6 @@ private lemma lrCurvF_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
     rw [hTu (m 2) (smoothOrthoFrame (I := I) g₀ x e x)]
     ring
   rw [h1, h2]
-
-private lemma lrVec2_upd_zero {F : Type*} (a b z : F) :
-    Function.update ![a, b] 0 z = ![z, b] := by
-  funext k
-  fin_cases k <;> simp [Function.update]
-
-private lemma lrVec2_upd_one {F : Type*} (a b z : F) :
-    Function.update ![a, b] 1 z = ![a, z] := by
-  funext k
-  fin_cases k <;> simp [Function.update]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lrTensor0sClmExtUnit {s : ℕ} {x : M}
-    {φ ψ : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x}
-    (h : φ (unitZeroSec (I := I) (M := M) x) = ψ (unitZeroSec (I := I) (M := M) x)) :
-    φ = ψ := by
-  classical
-  ext D
-  rw [zeroTensor_eq_smul_unit (I := I) (M := M) x D, map_smul, map_smul, h]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lrCoeff_eq_unitScalarRSLift (g₀ : SmoothRiemannianMetric I M)
-    (P : SmoothCcTensor g₀ 0 2) (x : M) :
-    (P.toSection x : TensorRSSpace 0 2 I x) =
-      unitScalarRSLift (I := I) (M := M) x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          P.toSection x) (unitZeroSec (I := I) (M := M) x)) := by
-  have h : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-      P.toSection x) =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-        unitScalarRSLift (I := I) (M := M) x
-          ((show Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SSpace 2 I x from P.toSection x)
-            (unitZeroSec (I := I) (M := M) x))) := by
-    apply lrTensor0sClmExtUnit (I := I) (M := M)
-    rw [unitScalarRSLift_apply_unit]
-  exact h
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
@@ -1616,7 +1568,7 @@ private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀
       unitScalarRSLift (I := I) (M := M) x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           T.toSection x) (unitZeroSec (I := I) (M := M) x)) from
-    lrCoeff_eq_unitScalarRSLift (I := I) (M := M) g₀ T x]
+    coefficient_eq_unitScalarRSLift (I := I) (M := M) g₀ T x]
   rw [riemannOp_tensorCov_unitScalarRSLift_unitEval (I := I) (M := M) g₀ 2 x (X x) (Y x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
       T.toSection x) (unitZeroSec (I := I) (M := M) x))]
@@ -1657,7 +1609,7 @@ private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀
   rw [Fin.sum_univ_two]
   rw [show (![c, d] : Fin 2 → TangentSpace I x) 0 = c from rfl,
     show (![c, d] : Fin 2 → TangentSpace I x) 1 = d from rfl,
-    lrVec2_upd_zero, lrVec2_upd_one]
+    vec2_upd_zero, vec2_upd_one]
   have hbase : ∀ u : TangentSpace I x,
       baseSlotCurv (I := I) g₀ Xb Yb x u =
         riemannOp (LeviCivita (I := I) g₀) x (X x) (Y x) u := by
@@ -1732,8 +1684,8 @@ private lemma lrCovGrad_ddc_unitModel (g₀ : SmoothRiemannianMetric I M)
     (domDomCongrSection (I := I) g₀ σ W) x w]
   rw [lrUnitModel_covGrad_eval (I := I) (M := M) g₀ 3 W x
     (Fin.cons (w 0) (fun j => Matrix.vecTail w (σ j)))]
-  have hW := lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 3 W x
-  have hW' := lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 3
+  have hW := unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 3 W x
+  have hW' := unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 3
     (domDomCongrSection (I := I) g₀ σ W) x
   have hstep := tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) 2 g₀ σ
     (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 3 I y from W.toSection y)
@@ -1809,7 +1761,7 @@ private lemma lrCovGradT_argswap (g₀ : SmoothRiemannianMetric I M)
       fin_cases i <;> rfl]
   rw [lrUnitModel_covGrad_eval (I := I) (M := M) g₀ 2 T y w,
     lrUnitModel_covGrad_eval (I := I) (M := M) g₀ 2 T y ![w 0, w 2, w 1]]
-  have hW := lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 2 T y
+  have hW := unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 2 T y
   have hstep := tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) 1 g₀
     (Equiv.swap (0 : Fin 2) 1)
     (fun z : M => (show Tensor0SSpace 0 I z →L[ℝ] Tensor0SSpace 2 I z from T.toSection z)
@@ -1918,7 +1870,7 @@ private lemma lrICG2_argswap (g₀ : SmoothRiemannianMetric I M)
     (covGrad (I := I) (M := M) g₀ 0 2 T) x ![a, b, c, d]]
   rw [lrUnitModel_covGrad_eval (I := I) (M := M) g₀ 3
     (covGrad (I := I) (M := M) g₀ 0 2 T) x ![a, b, d, c]]
-  have hW := lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 3
+  have hW := unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 3
     (covGrad (I := I) (M := M) g₀ 0 2 T) x
   have hstep := tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) 2 g₀
     (Equiv.swap (1 : Fin 3) 2)
@@ -2003,9 +1955,9 @@ private lemma lrCovGradKT_unitModel (g₀ : SmoothRiemannianMetric I M)
     fun v => rfl
   rw [hUM, hUM, hUM]
   rw [linearizedKoszulTensor, covGrad_smul, covGrad_sub, covGrad_add]
-  rw [palatiniUnitModel_smul]
+  rw [unitModel_smul]
   rw [smul_apply, smul_eq_mul]
-  rw [palatiniUnitModel_sub, sub_apply, palatiniUnitModel_add, add_apply]
+  rw [unitModel_sub, sub_apply, unitModel_add, add_apply]
   rw [show (![tangentSpaceModelContinuousLinearEquiv (I := I) x w0,
       tangentSpaceModelContinuousLinearEquiv (I := I) x w1,
       tangentSpaceModelContinuousLinearEquiv (I := I) x w2,
@@ -2157,7 +2109,7 @@ private theorem lrSummand (g₀ : SmoothRiemannianMetric I M)
               tangentSpaceModelContinuousLinearEquiv (I := I) x v1,
               tangentSpaceModelContinuousLinearEquiv (I := I) x pf,
               tangentSpaceModelContinuousLinearEquiv (I := I) x qf] := by
-    rw [deTurckLieCovariantDerivativeRemainderTensor, palatiniUnitModel_sub, sub_apply, palatiniUnitModel_smul,
+    rw [deTurckLieCovariantDerivativeRemainderTensor, unitModel_sub, sub_apply, unitModel_smul,
       smul_apply, smul_eq_mul]
   have hquad := lrQuadF_unitModel_apply (I := I) (M := M) g₀
     (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x ![v0, v1, pf, qf]

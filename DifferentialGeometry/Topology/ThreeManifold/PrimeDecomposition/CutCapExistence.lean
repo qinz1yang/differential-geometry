@@ -12,6 +12,7 @@ import DifferentialGeometry.Topology.Manifold.SmoothOrientation
 import DifferentialGeometry.Topology.ThreeManifold.CutCap
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedSmoothCutCapTransition
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
 
 set_option autoImplicit false
 
@@ -134,12 +135,6 @@ private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 private def tubeStrip : TopologicalSpace.Opens (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :=
   ⟨{q | -2 < q.2 ∧ q.2 < 2},
     (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩
-
-private theorem mem_bufferedCylinder_half (q : bufferedCylinder (1 / 2)) :
-    -3 < q.1.2 ∧ q.1.2 < 3 := by
-  have h : -(1 / 2 : ℝ)⁻¹ - 1 < q.1.2 ∧ q.1.2 < (1 / 2 : ℝ)⁻¹ + 1 := q.2
-  norm_num at h
-  exact h
 
 private def squeezeDiffeomorph :
     bufferedCylinder (1 / 2) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), (𝓡 2).prod 𝓘(ℝ)⟯

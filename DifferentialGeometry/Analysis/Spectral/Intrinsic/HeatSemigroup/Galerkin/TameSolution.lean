@@ -685,7 +685,7 @@ theorem galerkinTameSolutionOne (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R
         (show (Kaff : ℝ) ≤ (Kmax : ℝ) from
           NNReal.coe_le_coe.mpr (le_max_right Klip Kaff)) (norm_nonneg x)))
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound
+    forward_solution_of_lipschitzWith_affine_bound
       (E := EuclideanSpace ℝ {i // i ∈ S})
       (f := fun _ => field) hT hCst
       hlip_t hcont_t haff_t (0 : EuclideanSpace ℝ {i // i ∈ S})

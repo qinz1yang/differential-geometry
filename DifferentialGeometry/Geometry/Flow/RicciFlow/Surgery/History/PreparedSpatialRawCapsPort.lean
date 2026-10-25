@@ -63,7 +63,7 @@ private theorem metric_cast_open_heq
   cases hUV
   exact HEq.rfl
 
-private theorem translated_terminal_metric_heq
+theorem translated_terminal_metric_heq
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
     HEq (translate_retained_event E c).terminal.metric E.terminal.metric :=

@@ -18,7 +18,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem compactSet_derivWithin_nonpos_at_Icc_min_of_pos
+theorem compactSet_derivWithin_nonpos_at_Icc_min_of_pos
     {phi : Real → Real} {T t : Real}
     (hmin : IsLocalMinOn phi (Set.Icc 0 T) t)
     (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
@@ -44,7 +44,7 @@ private theorem compactSet_derivWithin_nonpos_at_Icc_min_of_pos
   exact nonpos_of_mul_nonneg_right hnonneg (sub_neg.mpr htpos)
 
 omit [TopologicalSpace M] in
-private theorem compactSet_derivWithin_add_eps_mul_time
+theorem compactSet_derivWithin_add_eps_mul_time
     {w : Real → M → Real} {T t epsilon : Real} {x : M}
     (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
     (hw : DifferentiableWithinAt Real (fun s => w s x) (Set.Icc 0 T) t) :

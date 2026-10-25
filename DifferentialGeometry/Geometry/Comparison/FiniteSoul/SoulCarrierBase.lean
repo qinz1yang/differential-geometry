@@ -3,6 +3,9 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircleR7A
+import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 
 set_option autoImplicit false
 
@@ -142,46 +145,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem coe_add_int_addCircle (a : ℝ) (k : ℤ) :
-    (((a + k : ℝ)) : AddCircle (1 : ℝ)) = (a : AddCircle (1 : ℝ)) := by
-  rw [AddCircle.coe_add]
-  have hk : ((k : ℝ) : AddCircle (1 : ℝ)) = 0 :=
-    (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mpr ⟨k, by simp⟩
-  rw [hk, add_zero]
-
-theorem exists_int_of_coe_eq_addCircle {a b : ℝ}
-    (h : (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ))) : ∃ k : ℤ, b = a + k := by
-  have h' : ((b - a : ℝ) : AddCircle (1 : ℝ)) = 0 := by rw [AddCircle.coe_sub, h, sub_self]
-  obtain ⟨k, hk⟩ := (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mp h'
-  refine ⟨k, ?_⟩
-  have : (k : ℝ) = b - a := by simpa using hk
-  linarith
-
 theorem cexp_two_pi_mul_I_eq_of_coe_eq {a b : ℝ}
     (h : (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ))) :
     Complex.exp (((2 * Real.pi * a : ℝ) : ℂ) * Complex.I) =
       Complex.exp (((2 * Real.pi * b : ℝ) : ℂ) * Complex.I) := by
-  obtain ⟨k, rfl⟩ := exists_int_of_coe_eq_addCircle h
+  obtain ⟨k, rfl⟩ := DifferentialGeometry.Geometry.exists_int_of_coe_eq h
   have : (((2 * Real.pi * (a + k) : ℝ) : ℂ) * Complex.I) =
       ((2 * Real.pi * a : ℝ) : ℂ) * Complex.I + (k : ℂ) * (2 * Real.pi * Complex.I) := by
     push_cast; ring
   rw [this, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
-
-theorem coe_arg_cexp_div_two_pi (σ : ℝ) :
-    ((Complex.arg (Complex.exp (((2 * Real.pi * σ : ℝ) : ℂ) * Complex.I)) / (2 * Real.pi) : ℝ) :
-      AddCircle (1 : ℝ)) = (σ : AddCircle (1 : ℝ)) := by
-  rw [Complex.arg_exp]
-  have him : ((((2 * Real.pi * σ : ℝ) : ℂ) * Complex.I).im) = 2 * Real.pi * σ := by simp
-  rw [him]
-  have hdecomp := toIocMod_add_toIocDiv_zsmul Real.two_pi_pos (-Real.pi) (2 * Real.pi * σ)
-  have hpi : (2 * Real.pi) ≠ 0 := Real.two_pi_pos.ne'
-  have heq : toIocMod Real.two_pi_pos (-Real.pi) (2 * Real.pi * σ) / (2 * Real.pi) =
-      σ + ((-(toIocDiv Real.two_pi_pos (-Real.pi) (2 * Real.pi * σ)) : ℤ) : ℝ) := by
-    rw [zsmul_eq_mul] at hdecomp
-    field_simp
-    push_cast
-    linarith
-  rw [heq, coe_add_int_addCircle]
 
 theorem coe_arg_mul_cexp_div_two_pi {w : ℂ} (hw : w ≠ 0) (σ : ℝ) :
     ((σ + Complex.arg (w * Complex.exp (((-(2 * Real.pi * σ)) : ℝ) * Complex.I)) /
@@ -202,7 +174,7 @@ theorem coe_arg_mul_cexp_div_two_pi {w : ℂ} (hw : w ≠ 0) (σ : ℝ) :
       Complex.arg w / (2 * Real.pi) + (k : ℝ) := by
     field_simp
     linarith
-  rw [heq, coe_add_int_addCircle]
+  rw [heq, RicciFlow.Extinction.CurveShortening.coe_add_intCast_period]
 
 theorem exists_leftInverse_addCircle_of_local {n : ℕ∞} {b : AddCircle (1 : ℝ) → M}
     (hb : Continuous b)
@@ -255,7 +227,7 @@ theorem exists_leftInverse_addCircle_of_local {n : ℕ∞} {b : AddCircle (1 : �
     | H σ =>
       change ((Complex.arg (F (b σ)) / (2 * Real.pi) : ℝ) : AddCircle (1 : ℝ)) = σ
       rw [hFb σ, Complex.real_smul, Complex.arg_real_mul _ (hsum_pos σ)]
-      exact coe_arg_cexp_div_two_pi σ
+      exact Topology.circleMap_arg_twoPi σ
   refine ⟨R, hRb, fun s => ?_⟩
   obtain ⟨σ, rfl⟩ := QuotientAddGroup.mk_surjective s
   set x : M := b σ with hx
@@ -399,7 +371,7 @@ theorem soulBase_closedGeodesic
       have := mul_left_cancel₀ hℓ.ne' this
       linarith
     change ((s : ℝ) : AddCircle (1 : ℝ)) = ((t : ℝ) : AddCircle (1 : ℝ))
-    rw [hst, coe_add_int_addCircle]
+    rw [hst, RicciFlow.Extinction.CurveShortening.coe_add_intCast_period]
   have hrange : range b = range (fun t => (g.geodesicFlow p t).proj) := by
     ext x
     constructor

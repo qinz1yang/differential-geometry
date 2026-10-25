@@ -122,73 +122,6 @@ theorem ccTensorToHs_norm_three_sq_le_norm_two_mul_norm_four
     (fun _ ht => ccTensorToHs_norm_three_sq_le_weighted_average_two_four
       (I := I) (M := M) g s S ht)
 
-private theorem ccTensorToHs_norm_three_sq_le_interpolation
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    ‖ccTensorToHs (I := I) (M := M) g s ((3 : ℕ) : ℝ) S‖ ^ 2 ≤
-      ‖ccTensorToHs (I := I) (M := M) g s ((2 : ℕ) : ℝ) S‖ *
-        ‖ccTensorToHs (I := I) (M := M) g s ((4 : ℕ) : ℝ) S‖ := by
-  classical
-  let c : TensorEigenIdx (I := I) (M := M) g 0 s → ℝ := fun i =>
-    tensorL2Coeff (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-      (SmoothCcTensor.toL2 S) i
-  have hn : ∀ σ : ℝ, ‖ccTensorToHs (I := I) (M := M) g s σ S‖ ^ 2 =
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i σ * (c i) ^ 2 := by
-    intro σ
-    rw [TensorHs.norm_sq_eq_tsum]
-    rfl
-  have hsm : ∀ σ : ℝ, Summable (fun i =>
-      tensorSobolevWeight (I := I) (M := M) i σ * (c i) ^ 2) := by
-    intro σ
-    exact (ccTensorToHs (I := I) (M := M) g s σ S).weighted_summable
-  have hcount : Countable (TensorEigenIdx (I := I) (M := M) g 0 s) :=
-    DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.countable_tensorEigenIdx
-      (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-  let : Countable (TensorEigenIdx (I := I) (M := M) g 0 s) := hcount
-  have hweight := DifferentialGeometry.Analysis.Integration.tsum_weight_mul_sq_interpolation
-    (w0 := fun i => tensorSobolevWeight (I := I) (M := M) i ((2 : ℕ) : ℝ))
-    (w1 := fun i => tensorSobolevWeight (I := I) (M := M) i ((4 : ℕ) : ℝ))
-    (c := c) (theta := (1 / 2 : ℝ))
-    (fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i _)
-    (fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i _)
-    (by norm_num) (by norm_num) (hsm _) (hsm _)
-  have hhalf : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
-  rw [hhalf] at hweight
-  have hw : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 s,
-      (tensorSobolevWeight (I := I) (M := M) i ((2 : ℕ) : ℝ)) ^
-        (1 / 2 : ℝ) *
-        (tensorSobolevWeight (I := I) (M := M) i ((4 : ℕ) : ℝ)) ^
-          (1 / 2 : ℝ) =
-      tensorSobolevWeight (I := I) (M := M) i ((3 : ℕ) : ℝ) := by
-    intro i
-    rw [← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow]
-    have hmid := tensorSobolevWeight_mid_eq_sqrt_mul_sqrt
-      (I := I) (M := M) i (2 : ℝ)
-    norm_num at hmid
-    rw [mul_comm]
-    norm_num
-    rw [← hmid]
-  calc
-    ‖ccTensorToHs (I := I) (M := M) g s ((3 : ℕ) : ℝ) S‖ ^ 2 =
-        ∑' i, tensorSobolevWeight (I := I) (M := M) i ((3 : ℕ) : ℝ) * (c i) ^ 2 :=
-      hn _
-    _ = ∑' i, (tensorSobolevWeight (I := I) (M := M) i ((2 : ℕ) : ℝ)) ^
-          (1 / 2 : ℝ) *
-          (tensorSobolevWeight (I := I) (M := M) i ((4 : ℕ) : ℝ)) ^
-            (1 / 2 : ℝ) * (c i) ^ 2 := by
-      apply tsum_congr
-      intro i
-      rw [← hw i]
-    _ ≤ (∑' i, tensorSobolevWeight (I := I) (M := M) i ((2 : ℕ) : ℝ) *
-          (c i) ^ 2) ^ (1 / 2 : ℝ) *
-        (∑' i, tensorSobolevWeight (I := I) (M := M) i ((4 : ℕ) : ℝ) *
-          (c i) ^ 2) ^ (1 / 2 : ℝ) := hweight
-    _ = ‖ccTensorToHs (I := I) (M := M) g s ((2 : ℕ) : ℝ) S‖ *
-        ‖ccTensorToHs (I := I) (M := M) g s ((4 : ℕ) : ℝ) S‖ := by
-      rw [← hn ((2 : ℕ) : ℝ), ← hn ((4 : ℕ) : ℝ),
-        ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow,
-        Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)]
-
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
 theorem covariantJetNormSq_le_sq_sum_norm
@@ -346,7 +279,7 @@ theorem covariantJetNormSq_three_interpolation
         K4 * (Real.sqrt 5 * A4) := mul_le_mul_of_nonneg_left hbd hK4
       _ = K4 * Real.sqrt 5 * A4 := by ring
   have hprod : N3 ^ 2 ≤ (K2 * Real.sqrt 3 * R) * (K4 * Real.sqrt 5 * A4) :=
-    (ccTensorToHs_norm_three_sq_le_interpolation
+    (ccTensorToHs_norm_three_sq_le_norm_two_mul_norm_four
       (I := I) (M := M) g s S).trans
       (mul_le_mul hN2le hN4le (norm_nonneg _) (by positivity))
   calc

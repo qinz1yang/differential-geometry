@@ -86,8 +86,8 @@ private lemma chartPushed_pou_mul_smooth_compactSupport
       (I := I) (M := M) (α := β) (u := g_M) hg_M_smooth hg_M_support
   · rw [hv_def]
     exact
-      chartPushedRaw_smooth_hasCompactSupport_local
-      (I := I) (M := M) (α := β) (u := g_M) hg_M_support
+      Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
+      (I := I) (M := M) (α := β) (f := g_M) hg_M_support
   · rw [hv_def]
     exact
       tsupport_chartPushedRaw_subset_chartTargetEuclid

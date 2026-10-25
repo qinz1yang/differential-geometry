@@ -89,7 +89,7 @@ theorem inv_sqrt_sub_inv_sqrt_scalar_le_of_threshold_gradient_bound
         (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))
       calc _ ≤ _ := hgd
         _ = _ := by ring
-    have hbud := abs_sub_le_of_hasDerivAt_of_lintegral_le
+    have hbud := Analysis.abs_sub_le_of_abs_deriv_le_mul_of_lintegral_le
       (f := fun σ : ℝ => (Real.sqrt (S.scalar s (gam σ)))⁻¹) (a := 0) (b := v) (c := 0) (d := 1)
       (v := fun w : ℝ => Real.sqrt ((S.base.metric s).inner (gam w)
         (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))

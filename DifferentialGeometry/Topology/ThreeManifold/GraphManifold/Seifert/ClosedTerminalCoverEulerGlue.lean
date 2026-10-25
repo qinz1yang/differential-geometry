@@ -45,10 +45,10 @@ theorem exists_hom_glue_region (A L : Set X) (hA : IsOpen A) (hL : IsOpen L)
   have hU : IsOpen U := hL.preimage continuous_subtype_val
   have hV : IsOpen V := hA.preimage continuous_subtype_val
   have hcover : U ∪ V = univ := eq_univ_of_forall fun z => z.2
-  have : PathConnectedSpace U := pathConnectedSpace_preimage hpL subset_union_left
-  have : PathConnectedSpace V := pathConnectedSpace_preimage hpA subset_union_right
+  have : PathConnectedSpace U := pi1PathConnectedSpace_preimage hpL subset_union_left
+  have : PathConnectedSpace V := pi1PathConnectedSpace_preimage hpA subset_union_right
   have : PathConnectedSpace ↑(U ∩ V) :=
-    pathConnectedSpace_preimage hpLA (inter_subset_left.trans subset_union_left)
+    pi1PathConnectedSpace_preimage hpLA (inter_subset_left.trans subset_union_left)
   have : PathConnectedSpace A := isPathConnected_iff_pathConnectedSpace.mp hpA
   let τ : C(Torus, ↑(U ∩ V)) := ⟨fun t => ⟨⟨sg t, Or.inl (hs t).1⟩, (hs t).1, (hs t).2⟩,
     (sg.continuous.subtype_mk _).subtype_mk _⟩
@@ -62,7 +62,7 @@ theorem exists_hom_glue_region (A L : Set X) (hA : IsOpen A) (hL : IsOpen L)
         continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _ }
     exact surjective_fundamentalGroup_map_of_comp_eq τ (e : C(↑(U ∩ V), ↑(L ∩ A)))
       (closedTriangleCod sg (L ∩ A) hs) (ContinuousMap.ext fun t => rfl) torusBase
-      (bijective_map_homeomorph e _).1 hsπ
+      (bijective_fundamentalGroupMap_homeomorph e _).1 hsπ
   let eU : C(U, L) := ⟨fun z => ⟨z.1.1, z.2⟩,
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
   have hφ' : (φ.comp eU).comp ((interToLeft U V).comp τ) = ContinuousMap.snd :=

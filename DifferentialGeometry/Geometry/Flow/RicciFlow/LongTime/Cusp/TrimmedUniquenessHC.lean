@@ -64,7 +64,7 @@ theorem trimmed_morrey_disk_unique
     (fun z hz => hrank z (Metric.sphere_subset_closedBall hz)) hsep
   have hsingle : ∀ z : closedDisk, ‖(z : ℂ)‖ = 1 → ∀ w, q w = q z → w = z := by
     intro z hz w hw
-    obtain ⟨θ, hθ⟩ := exists_diskBoundary_coe_eq hz
+    obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hz
     have hzθ : z = diskBoundary θ := Subtype.ext hθ.symm
     rw [hzθ] at hw ⊢
     exact hboundary θ w hw

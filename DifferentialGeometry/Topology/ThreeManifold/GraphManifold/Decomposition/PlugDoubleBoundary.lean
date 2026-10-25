@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryReversalFoldTransport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawClosedBoundaryGluing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionConnectedData
 
 set_option autoImplicit false
 noncomputable section
@@ -14,11 +15,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 private theorem doubleExternal_collar {N : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori N n)
     (hn : n = 1) (i : Fin 1) (p : Torus × EuclideanHalfSpace 1) :
     ((hn ▸ E : BoundaryTori N 1).collar i p) = E.collar (Fin.cast hn.symm i) p := by
-  cases hn
-  rfl
-
-private theorem doubleExternal_image {N : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori N n)
-    (hn : n = 1) : (hn ▸ E : BoundaryTori N 1).image = E.image := by
   cases hn
   rfl
 
@@ -83,7 +79,7 @@ theorem exists_plugDoubleBoundary
       ((hport 0 p hp).trans (hsquare1 _))
   have hr2 := firstQuotientSecondFold_reversal C W D N hC hW hD hN T1 hcut1
     ΓD EW EN hδ1 hδ11 f1 hp hr1
-  have hbN := T1.external_exhausted.trans (doubleExternal_image T1.external hn).symm
+  have hbN := T1.external_exhausted.trans (onePort_cast_image T1.external hn).symm
   have hbDs : D.model.boundary D.Carrier = (ΓD.shrink hδ1 hδ11).image :=
     hbD.trans (ΓD.shrink_image hδ1 hδ11).symm
   obtain ⟨δ2, hδ2, hδ21, Q, T2, hcut2, hcomp2, hpair2, hzero, hraw, e2, hsquare2⟩ :=

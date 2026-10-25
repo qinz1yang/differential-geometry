@@ -49,7 +49,7 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem rm_bound_of_mem_lMinDomain
+theorem rm_bound_of_mem_lMinDomain
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -70,7 +70,7 @@ private theorem rm_bound_of_mem_lMinDomain
   simpa only [heq] using h
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem lMinDomain_down_of_slab_bounds
+theorem lMinDomain_down_of_slab_bounds
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -81,7 +81,7 @@ private theorem lMinDomain_down_of_slab_bounds
   exact lMinDomain_down_of_rm S hS K T x Z hmin hrho hle hK
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem lMinimizingVector_nconj_lt_of_slab_bounds
+theorem lMinimizingVector_nconj_lt_of_slab_bounds
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,

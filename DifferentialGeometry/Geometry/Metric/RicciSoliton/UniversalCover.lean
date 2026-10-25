@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Curvature.UniversalCover
 
 set_option autoImplicit false
 
@@ -21,17 +22,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
-omit [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem liftedMetric_eq_localPullMetric
-    (g : SmoothRiemannianMetric I M) :
-    liftedMetric (I := I) g = localPullMetric g
-      (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-      (proj_localDiffeo (I := I)) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rw [localPullMetric_inner, (hasMFDerivAt_proj (I := I) x).mfderiv]
-  rfl
-
 theorem normalizedGradientRicciSoliton_liftedMetric
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f) :
@@ -42,7 +32,7 @@ theorem normalizedGradientRicciSoliton_liftedMetric
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
   have hc := liftedMetric_complete g h.1
-  rw [liftedMetric_eq_localPullMetric] at hc ⊢
+  rw [DifferentialGeometry.Geometry.universalCover_liftedMetric_eq_localPull] at hc ⊢
   exact normalizedGradientRicciSoliton_localPullMetric h (proj_localDiffeo (I := I)) hc
 
 end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover

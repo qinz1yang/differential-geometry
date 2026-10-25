@@ -133,7 +133,7 @@ def SubsequenceCurvatureEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
       Filter.Tendsto (fun k : ℕ => (X.term (subseq k)).S.scalar 0 (points k))
         Filter.atTop Filter.atTop
 
-private theorem scalar_le_of_rmNormSqBounded {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
+theorem scalar_le_of_rmNormSqBounded {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) {C : ℝ}
     (hC : PointedFlowRmNormSqBounded (X.term i) C) (y : (X.term i).M) :
     (X.term i).S.scalar 0 y ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C 0) := by
@@ -150,7 +150,7 @@ private theorem scalar_le_of_rmNormSqBounded {eps kappa sigma : ℝ} {Phi : ℝ 
   exact le_trans (le_abs_self _) (le_trans hscal
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
 
-private theorem exists_scalar_le_prefix {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
+theorem exists_scalar_le_prefix {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (N : ℕ) :
     ∃ C : ℝ, ∀ i : ℕ, i < N → ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ C := by
   induction N with
@@ -171,7 +171,7 @@ theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
     SubsequenceCurvatureEscape X := by
   obtain ⟨R, hR, hinner, houter⟩ := h
   obtain ⟨I, hI, pts, hdist, hcurv⟩ :=
-    DifferentialGeometry.Analysis.exists_subsequence_tendsto_distance_curvature_atTop
+    DifferentialGeometry.Analysis.exists_subsequence_escape_points
       (fun i (y : (X.term i).M) =>
         metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
       (fun i (y : (X.term i).M) => (X.term i).S.scalar 0 y)

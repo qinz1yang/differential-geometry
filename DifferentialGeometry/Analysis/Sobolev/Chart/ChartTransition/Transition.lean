@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 import DifferentialGeometry.Analysis.Calculus.DiffeomorphismExtension
+import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
 
 noncomputable section
 
@@ -37,7 +38,7 @@ theorem chartTransition_smoothDiffeoBoundedAtOrder
   set K_E_γ : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I γ x)) '' K with hKEγ_def
   have hKEγ_compact : IsCompact K_E_γ :=
-    kEuclid_compact (I := I) (M := M) γ hK_compact hK_γ
+    chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hK_compact hK_γ
   have hKEγ_subset_overlap_γα : K_E_γ ⊆ chartOverlapEuclid (I := I) (M := M) γ α :=
     kEuclid_subset_overlap (I := I) (M := M) γ α hK_γ hK_α
   obtain ⟨Ω_γα, Ω_αγ, hΩ_γα, hΩ_αγ, Φ, hK_sub, -, hEqOn⟩ :=

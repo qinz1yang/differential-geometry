@@ -83,25 +83,6 @@ theorem ricciCompInFrame_eq_rm04_trace
     (S.ricci t) (Rm04 t) (gInv t) frame (htrace t) x i j
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem metricInverseInBasis_of_solution_frame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (t : Real) {x : M} (hx : x ∈ u) :
-    Tensor0SBundle.MetricInverseInBasis
-      (I := I) (M := M) (S.family.metric t) x
-      (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) := by
-  intro i j
-  constructor
-  · simpa [metricCompInFrame, IsLocalFrameOn.toBasisAt_coe] using
-      (hinv t x hx i j).1
-  · simpa [metricCompInFrame, IsLocalFrameOn.toBasisAt_coe] using
-      (hinv t x hx i j).2
-
-omit [SigmaCompactSpace M] [T2Space M] in
 theorem metricInverseInBasis_of_local
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -362,27 +343,6 @@ theorem rm04InputSkew_regular_first_two
     (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
     (Rm04 (t : Real))
     (rm04Realizes_regular (I := I) S Rm13 Rm04 hRm13 hLower t)
-
-omit [SigmaCompactSpace M] in
-theorem rm04InputSkew_regular
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
-    (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
-    (hRm13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
-      DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (S.family.connection (t : Real)) (Rm13 (t : Real)))
-    (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-      (x : M),
-      DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
-        (S.family.metric (t : Real)) x
-        (Rm13 (t : Real) x) (Rm04 (t : Real) x)) :
-    forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
-      forall X Y Z W : TangentSpace I x,
-        Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 Y X Z W) =
-          -Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 X Y Z W) :=
-  rm04InputSkew_regular_first_two
-    (I := I) S Rm13 Rm04 hRm13 hLower
 
 omit [SigmaCompactSpace M] in
 theorem ricciSymm_regular

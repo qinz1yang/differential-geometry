@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+import DifferentialGeometry.Geometry.Metric.Convergence.FiniteCoefficientDistance
 
 set_option autoImplicit false
 
@@ -20,13 +21,6 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   {s : ℕ∞ω} {m : ℕ}
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
-  [IsManifold I ∞ M] [IsManifold J ∞ N] in
-private theorem finite_codRestrict_smoothAt {V : Opens N} {f : M → V} {x : M}
-    (hf : ContMDiffAt I J s (fun y => (f y : N)) x) : ContMDiffAt I J s f x := by
-  rw [contMDiffAt_iff] at hf ⊢
-  exact ⟨Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hf.1, hf.2⟩
-
 def finitePatchDiffeomorph (Φ : PartialDiffeomorph I J M N s) :
     Diffeomorph I J (⟨Φ.source, Φ.open_source⟩ : Opens M)
       (⟨Φ.target, Φ.open_target⟩ : Opens N) s where
@@ -36,14 +30,14 @@ def finitePatchDiffeomorph (Φ : PartialDiffeomorph I J M N s) :
   right_inv y := Subtype.ext (Φ.right_inv' y.property)
   contMDiff_toFun := by
     intro x
-    apply finite_codRestrict_smoothAt
+    apply Metric.contMDiffAt_to_open_subtype
     change ContMDiffAt I J s
       (fun y : (⟨Φ.source, Φ.open_source⟩ : Opens M) => Φ (y : M)) x
     rw [contMDiffAt_subtype_iff]
     exact Φ.contMDiffOn.contMDiffAt (Φ.open_source.mem_nhds x.property)
   contMDiff_invFun := by
     intro y
-    apply finite_codRestrict_smoothAt
+    apply Metric.contMDiffAt_to_open_subtype
     change ContMDiffAt J I s
       (fun x : (⟨Φ.target, Φ.open_target⟩ : Opens N) => Φ.symm (x : N)) y
     rw [contMDiffAt_subtype_iff]

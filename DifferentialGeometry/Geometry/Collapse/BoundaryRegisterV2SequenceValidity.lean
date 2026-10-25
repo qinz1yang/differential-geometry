@@ -71,12 +71,6 @@ theorem cuspQuality_lt (h : BoundaryStrategyRefines T U) (R : BoundaryRegisterV2
 
 end BoundaryStrategyRefines
 
-theorem integral_sinh_sq_pos : 0 < ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 :=
-  intervalIntegral.intervalIntegral_pos_of_pos_on
-    (f := fun t : ℝ => Real.sinh t ^ 2)
-    ((Real.continuous_sinh.pow 2).intervalIntegrable 0 1)
-    (fun x hx => pow_pos (Real.sinh_pos_iff.mpr hx.1) 2) one_pos
-
 def boundaryEarlyData (K : ℕ) : BoundaryEarlyData :=
   { closedEarlyData K with δStar := 1, δStar_pos := one_pos, C₀ := 1, C₀_pos := one_pos }
 
@@ -92,7 +86,7 @@ def boundaryThresholds (K : ℕ) : BoundaryThresholdsV2 (boundaryEarlyData K) wh
       lc18 := threeSplittingExclusionThreshold.{0, 0}
       lc18_pos := threeSplittingExclusionThreshold_pos
       I₁ := ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
-      I₁_pos := integral_sinh_sq_pos }
+      I₁_pos := VolumeComparison.sectionalThree_hyperbolic_integral_pos }
   cuspUp := fun _ _ _ _ _ => 1
   cuspUp_pos := fun _ _ _ _ _ => one_pos
   cuspRadii := fun _ _ _ _ _ _ => 0

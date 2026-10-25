@@ -484,7 +484,7 @@ theorem branchHess_intrinsicJacobi_eq_endpoint
   have hq : γL 1 = γ L := by simpa only [mul_one] using hγscale 1
   have huL_pos : 0 < g.inner p uL uL := by
     dsimp only [uL]
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have hroot : Real.sqrt (g.inner p uL uL) = L := by
     dsimp only [uL]
@@ -636,7 +636,7 @@ private theorem branchLap_le_weighted_ricci_of_minimizing
     rw [hgauss]
     simp only [map_smul, smul_apply, smul_eq_mul, huw, mul_zero]
   have huL : 0 < g.inner p (L • u) (L • u) := by
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have htrace := branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     (I := I) g hEnorm p (L • u) B hsrc huL F' hFON' hFperp'

@@ -197,7 +197,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-private theorem inner_symm_of_partialDiffeomorph_inner
+theorem inner_symm_of_partialDiffeomorph_inner
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Φ : PartialDiffeomorph I J M N ∞)
     (hinner : ∀ x ∈ Φ.source, ∀ v w : TangentSpace I x,

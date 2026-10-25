@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -35,7 +36,7 @@ theorem metricFormAt_apply (g : SmoothRiemannianMetric I M) (b : M) (v w : E) :
 omit [FiniteDimensional ℝ E] in
 theorem metricFormAt_self_nonneg (g : SmoothRiemannianMetric I M) (b : M) (w : E) :
     0 ≤ metricFormAt g b w w :=
-  metric_inner_self_nonneg g b w
+  DifferentialGeometry.metric_inner_self_nonneg g b w
 
 omit [FiniteDimensional ℝ E] in
 theorem metricFormAt_symm (g : SmoothRiemannianMetric I M) (b : M) (v w : E) :
@@ -175,7 +176,7 @@ theorem eventually_chart_metric_comparison (g : SmoothRiemannianMetric I M) (b :
     exact (hΦ.continuousAt hmem).eventually (Ioo_mem_nhds hlt hgt)
   filter_upwards [htube, (chartAt H b).open_source.mem_nhds (mem_chart_source H b)] with z hz hsrc
   refine ⟨hsrc, fun w => ?_⟩
-  have hΦnn : 0 ≤ Φ (z, w) := metric_inner_self_nonneg g z _
+  have hΦnn : 0 ≤ Φ (z, w) := DifferentialGeometry.metric_inner_self_nonneg g z _
   by_cases hq : metricFormAt g b w w = 0
   · have hw0 : w = 0 := by
       by_contra hw
@@ -201,7 +202,7 @@ theorem eventually_chart_metric_comparison (g : SmoothRiemannianMetric I M) (b :
         ((trivializationAt E (TangentSpace I) b).symmL ℝ z w) =
         s ^ 2 * g.inner z ((trivializationAt E (TangentSpace I) b).symmL ℝ z w₁)
         ((trivializationAt E (TangentSpace I) b).symmL ℝ z w₁)
-      rw [hwsplit, map_smul, gInner_smul_self]
+      rw [hwsplit, map_smul, SmoothRiemannianMetric.metric_inner_smul_self]
     obtain ⟨h1, h2⟩ := hz w₁ hw₁K
     change metricFormAt g b w w ≤ κ * Φ (z, w) ∧ Φ (z, w) ≤ κ * metricFormAt g b w w
     rw [hΦw, ← hs2]
@@ -239,7 +240,7 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
   have hγ0 : γ 0 = x := intrinsicGeodesic_zero g hEnorm x v
   have hγ1 : γ 1 = x' := by simpa only [expMapIntrinsic_def] using hv
   have hvv : g.inner x v v = D ^ 2 := by
-    rw [← hlen, Real.sq_sqrt (metric_inner_self_nonneg g x v)]
+    rw [← hlen, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g x v)]
   have hγV : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ Metric.ball b ε := by
     intro t ht
     have h := intrinsicGeodesic_riemannianEDist_le g hEnorm x v ht.1

@@ -385,7 +385,7 @@ theorem iter_cov_one_christoffel_change {r : ℕ}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem cont_mdiff_on_finset_sum' {ι : Type*} {u : Set M} (t : Finset ι)
+theorem cont_mdiff_on_finset_sum' {ι : Type*} {u : Set M} (t : Finset ι)
     (f : ι → M → Real) (hf : ∀ i ∈ t, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => f i y) u) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ t, f i y) u := by
   classical
@@ -461,7 +461,7 @@ theorem iter_cov_comp_finset_sum {ι : Type*} {r : ℕ} {u : Set M} (hu : IsOpen
       Finset.sum_insert hb]
 
 omit [DecidableEq Idx] in
-private theorem component_l2_finset_sum_le {ι : Type*} {r : ℕ} (t : Finset ι)
+theorem component_l2_finset_sum_le {ι : Type*} {r : ℕ} (t : Finset ι)
     (f : ι → (Fin r → Idx) → Real) :
     compL2 (fun n : Fin r → Idx => ∑ i ∈ t, f i n) ≤ ∑ i ∈ t, compL2 (f i) := by
   classical

@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Composition
 import DifferentialGeometry.Geometry.Metric.Pullback.Localization
 import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
 
 section
 
@@ -42,7 +43,7 @@ end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Analysis
 
-private theorem mfderiv_comp_linearEquiv
+theorem mfderiv_comp_linearEquiv
     {V W E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -127,7 +128,7 @@ private theorem coefficient_pullback_continuous_compact_posSemidef
     hB.bounded_above_of_compact_support hBc⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private theorem pullbackForm_fderiv_linearEquiv_self
+theorem pullbackForm_fderiv_linearEquiv_self
     {m : ℕ} (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
     (Q : E →L[ℝ] E →L[ℝ] ℝ)
     (f : EuclideanSpace ℝ (Fin 2) → E)
@@ -141,7 +142,7 @@ private theorem pullbackForm_fderiv_linearEquiv_self
   change Q (L.symm (L (fderiv ℝ f x w))) (L.symm (L (fderiv ℝ f x w))) = _
   exact congrArg (fun v : E => Q v v) (L.symm_apply_apply _)
 
-private theorem sum_integral_bilinear_fderiv_eq_of_ae
+theorem sum_integral_bilinear_fderiv_eq_of_ae
     {m : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin 2))} [IsFiniteMeasure μ]
     (f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin m))
     {K : ℝ≥0} (hf : LipschitzWith K f)
@@ -172,7 +173,7 @@ private theorem sum_integral_bilinear_fderiv_eq_of_ae
   exact (integral_finsetSum Finset.univ (fun j _ => hiInt j)).symm.trans
     ((integral_congr_ae hpoint).trans (integral_const_mul (2 : ℝ) r))
 
-private theorem half_mul_le_of_le_two_mul {a b : ℝ} (h : a ≤ 2 * b) :
+theorem half_mul_le_of_le_two_mul {a b : ℝ} (h : a ≤ 2 * b) :
     (1 / 2 : ℝ) * a ≤ b := by
   have hh := mul_le_mul_of_nonneg_left h (by norm_num : (0 : ℝ) ≤ 1 / 2)
   simpa only [← mul_assoc, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_mul] using hh
@@ -183,7 +184,7 @@ private theorem dirichletEnergyDensity_nonneg
     (x : EuclideanSpace ℝ (Fin 2)) : 0 ≤ dirichletEnergyDensity g u x := by
   unfold dirichletEnergyDensity
   exact div_nonneg
-    (add_nonneg (metric_inner_self_nonneg g (u x) _) (metric_inner_self_nonneg g (u x) _))
+    (add_nonneg (DifferentialGeometry.metric_inner_self_nonneg g (u x) _) (DifferentialGeometry.metric_inner_self_nonneg g (u x) _))
     (by norm_num)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T3Space M] in
@@ -271,38 +272,6 @@ private theorem integrableOn_dirichletEnergyDensity_of_lipschitz
   rw [Real.norm_eq_abs, abs_of_nonneg (dirichletEnergyDensity_nonneg g u x)]
   exact dirichletEnergyDensity_le_of_lipschitz g hu x
 
-private theorem norm_sq_le_two_mul_norm_single_zero_sq_add_single_one_sq
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] F) :
-    ‖A‖ ^ 2 ≤ 2 * (‖A (EuclideanSpace.single 0 1)‖ ^ 2 +
-      ‖A (EuclideanSpace.single 1 1)‖ ^ 2) := by
-  have hA : ‖A‖ ≤ ‖A (EuclideanSpace.single 0 1)‖ +
-      ‖A (EuclideanSpace.single 1 1)‖ := by
-    refine A.opNorm_le_bound (by positivity) fun z => ?_
-    have hz : z = z 0 • (EuclideanSpace.single 0 1) +
-        z 1 • (EuclideanSpace.single 1 1) := by
-      ext i
-      fin_cases i <;> simp
-    have hAz := congrArg A hz
-    simp only [map_add, map_smul] at hAz
-    calc
-      ‖A z‖ ≤ |z 0| * ‖A (EuclideanSpace.single 0 1)‖ +
-          |z 1| * ‖A (EuclideanSpace.single 1 1)‖ := by
-        rw [hAz]
-        simpa only [norm_smul, Real.norm_eq_abs] using
-          norm_add_le (z 0 • A (EuclideanSpace.single 0 1))
-            (z 1 • A (EuclideanSpace.single 1 1))
-      _ ≤ ‖z‖ * ‖A (EuclideanSpace.single 0 1)‖ +
-          ‖z‖ * ‖A (EuclideanSpace.single 1 1)‖ :=
-        add_le_add
-          (mul_le_mul_of_nonneg_right (PiLp.norm_apply_le z 0) (norm_nonneg _))
-          (mul_le_mul_of_nonneg_right (PiLp.norm_apply_le z 1) (norm_nonneg _))
-      _ = (‖A (EuclideanSpace.single 0 1)‖ +
-          ‖A (EuclideanSpace.single 1 1)‖) * ‖z‖ := by ring
-  have hsq := mul_self_le_mul_self (norm_nonneg A) hA
-  nlinarith [sq_nonneg (‖A (EuclideanSpace.single 0 1)‖ -
-    ‖A (EuclideanSpace.single 1 1)‖)]
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T3Space M] in
 private theorem norm_fderiv_comp_sq_le_dirichletEnergyDensity
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -335,8 +304,8 @@ private theorem norm_fderiv_comp_sq_le_dirichletEnergyDensity
     have h := hC (u z) (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E) u z v)
     have hs := (sq_le_sq₀ (norm_nonneg _)
       (mul_nonneg C.coe_nonneg (Real.sqrt_nonneg _))).mpr h
-    simpa only [mul_pow, Real.sq_sqrt (metric_inner_self_nonneg g (u z) _)] using hs
-  have hnorm := norm_sq_le_two_mul_norm_single_zero_sq_add_single_one_sq
+    simpa only [mul_pow, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g (u z) _)] using hs
+  have hnorm := Sobolev.Euclidean.norm_plane_map_sq_le_columns
     (fderiv ℝ (Φ ∘ u) z)
   have h0 := hdir (EuclideanSpace.single 0 1)
   have h1 := hdir (EuclideanSpace.single 1 1)
@@ -370,7 +339,6 @@ private theorem integral_norm_fderiv_comp_sq_le_dirichletEnergyDensity
     simpa only [Real.norm_of_nonneg (sq_nonneg _)] using hz
   simpa only [integral_const_mul] using
     integral_mono_ae hInt (hdensity.const_mul (4 * (C : ℝ) ^ 2)) hpoint
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T3Space M] in
 private theorem sum_metric_mfderiv_plane
@@ -685,7 +653,6 @@ theorem exists_weighted_chart_energy_le_liminf
     rw [← hlim2]
     simpa only [hidentity] using hls
   exact ⟨hv, half_mul_le_of_le_two_mul hls'⟩
-
 
 end DifferentialGeometry.Analysis
 

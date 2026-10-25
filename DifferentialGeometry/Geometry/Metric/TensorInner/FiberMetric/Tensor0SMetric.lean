@@ -321,20 +321,6 @@ def coordInner0S
       tensor0SComponent (I := I) A (fun i => basis i) I0 *
         tensor0SComponent (I := I) B (fun i => basis i) J0
 
-private theorem sum_fin_two_fun {Idx : Type*} [Fintype Idx]
-    {α : Type*} [AddCommMonoid α]
-    (F : (Fin 2 -> Idx) -> α) :
-    (∑ I0 : Fin 2 -> Idx, F I0) =
-      ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
-  classical
-  rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
-    (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro I0
-    congr
-    funext a
-    fin_cases a <;> simp [finTwoArrowEquiv]
-
 private theorem sum_fin_succ_fun {Idx : Type*} [Fintype Idx]
     {α : Type*} [AddCommMonoid α] (s : Nat)
     (F : (Fin (s + 1) -> Idx) -> α) :
@@ -526,48 +512,6 @@ private theorem hom_inner_eq_basis
     (basis j)]
   exact MetricFiberData.adjoint_inner
     (tangentMetricData (I := I) g x).metric D B (A (basis i)) (basis j)
-
-private theorem homCLM_normSq_eq_basis
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {W : Type*} [AddCommGroup W] [Module Real W] [TopologicalSpace W]
-    (hTopAdd : IsTopologicalAddGroup W) (hContSMul : ContinuousSMul Real W)
-    [FiniteDimensional Real W]
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (D : MetricFiberData W)
-    (A : TangentSpace I x →L[Real] W) :
-    (@MetricFiberData.homCLM
-      (TangentSpace I x) W
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-        inferInstance
-      inferInstance inferInstance inferInstance hTopAdd hContSMul inferInstance
-      (tangentMetricData (I := I) g x).metric D).flat A A =
-      ∑ i : Idx, ∑ j : Idx,
-        gInv i j * D.inner (A (basis i)) (A (basis j)) := by
-  exact hom_normSq_eq_basis (I := I) g x basis gInv hinv D A.toLinearMap
-
-private theorem homCLM_inner_eq_basis
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {W : Type*} [AddCommGroup W] [Module Real W] [TopologicalSpace W]
-    (hTopAdd : IsTopologicalAddGroup W) (hContSMul : ContinuousSMul Real W)
-    [FiniteDimensional Real W]
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (D : MetricFiberData W)
-    (A B : TangentSpace I x →L[Real] W) :
-    (@MetricFiberData.homCLM
-      (TangentSpace I x) W
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-        inferInstance
-      inferInstance inferInstance inferInstance hTopAdd hContSMul inferInstance
-      (tangentMetricData (I := I) g x).metric D).flat A B =
-      ∑ i : Idx, ∑ j : Idx,
-        gInv i j * D.inner (A (basis i)) (B (basis j)) := by
-  exact hom_inner_eq_basis (I := I) g x basis gInv hinv D A.toLinearMap B.toLinearMap
 
 omit [FiniteDimensional ℝ E] in
 private theorem tensor0S_curry_one_apply

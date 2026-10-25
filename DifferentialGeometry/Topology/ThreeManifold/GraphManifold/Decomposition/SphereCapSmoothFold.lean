@@ -29,12 +29,6 @@ variable {E F G H K L M P N : Type*}
   [TopologicalSpace P] [ChartedSpace K P]
   [TopologicalSpace N] [ChartedSpace L N]
 
-private theorem sphereCapLocalParameter_smooth
-    (e : PartialDiffeomorph I J M P ∞) (f : P → N)
-    (hf : ContMDiffOn I Z ∞ (f ∘ e) e.source) {x : P} (hx : x ∈ e.target) :
-    ContMDiffAt J Z ∞ f x :=
-  DifferentialGeometry.PartialDiffeomorph.contMDiffAt_of_comp_of_contMDiffOn e f hf hx
-
 private theorem sphereCapLocalParameter_bijective
     (e : PartialDiffeomorph I J M P ∞) (f : P → N)
     (hf : ContMDiffOn I Z ∞ (f ∘ e) e.source)
@@ -212,7 +206,7 @@ theorem sphereCapCore_smooth : ContMDiff C.model (𝓡∂ 3) ∞ B.sphereCapCore
       change (0 : ℝ) < 1
       exact zero_lt_one
     have ht : x ∈ (B.sphere i).target := hz ▸ (B.sphere i).map_source' hp
-    apply sphereCapLocalParameter_smooth (B.sphere i) B.sphereCapCore ?_ ht
+    apply PartialDiffeomorph.contMDiffAt_of_comp_of_contMDiffOn (B.sphere i) B.sphereCapCore ?_ ht
     rw [B.sphere_source]
     exact B.sphereCapCoreHalf_smooth hA i
 
@@ -280,7 +274,7 @@ private theorem sphereCapBallLocalDiffeomorph_eventuallyEq (i : Fin B.sphereCoun
   exact (B.sphereCapBallLocalDiffeomorph_eq hA i x hx hy).symm
 
 omit hA in
-private theorem sphereCapBallCollar_target_of_not_open (x : ClosedCell 3)
+theorem sphereCapBallCollar_target_of_not_open (x : ClosedCell 3)
     (hx : x ∉ sphereCapBallOpen) : x ∈ sphereCapBallCollar.{u}.target := by
   have hn : ‖x.val‖ = 1 := by
     have hb : ‖x.val‖ ≤ 1 := by
@@ -306,7 +300,7 @@ theorem sphereCapBall_smooth (i : Fin B.sphereCount) :
     exact (e.contMDiffOn.contMDiffAt (e.open_source.mem_nhds hxe)).congr_of_eventuallyEq
       (B.sphereCapBallLocalDiffeomorph_eventuallyEq hA i x hx)
   · have ht := sphereCapBallCollar_target_of_not_open.{u} x hx
-    apply sphereCapLocalParameter_smooth sphereCapBallCollar.{u} (B.sphereCapBall i) ?_ ht
+    apply PartialDiffeomorph.contMDiffAt_of_comp_of_contMDiffOn sphereCapBallCollar.{u} (B.sphereCapBall i) ?_ ht
     rw [sphereCapBallCollar_source]
     exact B.sphereCapBallHalf_smooth hA i
 

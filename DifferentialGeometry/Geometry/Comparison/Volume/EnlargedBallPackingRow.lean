@@ -13,14 +13,6 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open _root_.Metric
 
-theorem ratio_mem_Icc {X : Type*} [PseudoMetricSpace X] {ρ : X → ℝ} {Λ : NNReal}
-    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C : ℝ}
-    (hbudget : (Λ : ℝ) * max R C ≤ 1 / 4) {c p : X} {S : Set X}
-    (hS : S ⊆ closedBall c (C * ρ c)) (hmeet : (S ∩ ball p (R * ρ p)).Nonempty) :
-    ρ c / ρ p ∈ Icc (1 / 2 : ℝ) 2 :=
-  DifferentialGeometry.Geometry.Metric.scale_ratio_mem_Icc_of_lipschitz
-    hρ hρpos hbudget hS hmeet
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -50,7 +42,7 @@ theorem ncard_supports_meeting_ball_le_and_scale_ratio (g : SmoothRiemannianMetr
       ∀ j ∈ J, (S j ∩ ball p (R * ρ p)).Nonempty → ρ (c j) / ρ p ∈ Icc (1 / 2 : ℝ) 2 :=
   ⟨VolumeComparison.ncard_supports_meeting_ball_le_of_complete_ricci_bound g hEnorm J c S hρ hρpos hR hC
       ha hκ hbudget hS hdisj p hRic,
-    fun j hj hmeet => ratio_mem_Icc hρ hρpos hbudget (hS j hj) hmeet⟩
+    fun j hj hmeet => Metric.scale_ratio_mem_Icc_of_lipschitz hρ hρpos hbudget (hS j hj) hmeet⟩
 
 theorem row_three (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hdim : Module.finrank ℝ E = 3)

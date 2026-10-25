@@ -12,7 +12,7 @@ open DifferentialGeometry.Analysis.ODE.Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private lemma hasDerivWithinAt_Ici_of_Icc'
+lemma hasDerivWithinAt_Ici_of_Icc'
     {y : ℝ → E} {y' : E} {a b τ : ℝ}
     (h : HasDerivWithinAt y y' (Icc a b) τ) (hτ : τ ∈ Ico a b) :
     HasDerivWithinAt y y' (Ici τ) τ := by
@@ -22,7 +22,7 @@ private lemma hasDerivWithinAt_Ici_of_Icc'
   intro s hs
   exact ⟨hτ.1.trans hs.2, le_of_lt hs.1.2⟩
 
-private lemma hasDerivWithinAt_Iic_of_Icc'
+lemma hasDerivWithinAt_Iic_of_Icc'
     {y : ℝ → E} {y' : E} {a b τ : ℝ}
     (h : HasDerivWithinAt y y' (Icc a b) τ) (hτ : τ ∈ Ioc a b) :
     HasDerivWithinAt y y' (Iic τ) τ := by

@@ -32,13 +32,6 @@ theorem pow_mul_lt_ofReal {C : ℝ} (hC : 1 ≤ C) (k : ℕ) {y : ℝ≥0∞} {z
   have h' := ENNReal.mul_lt_mul_left h0 hinf h
   rwa [mul_comm y, mul_comm (ENNReal.ofReal z)] at h'
 
-theorem point_heq_of_eq {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
-    {hle : first ≤ last} {y : (H.stage last).Carrier} (B : BackwardPointTrace H first last hle y)
-    {j k : Fin (H.eventCount + 1)} (hjk : j = k) (h1 : first ≤ j) (h2 : j ≤ last)
-    (h1' : first ≤ k) (h2' : k ≤ last) : HEq (B.point j h1 h2) (B.point k h1' h2') := by
-  subst hjk
-  rfl
-
 theorem trace_window_of_crossing_control (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
@@ -405,7 +398,7 @@ theorem trace_window_of_crossing_control (P : OrientedThreeStage.{u}) (g : P.Met
     · intro _A v huv hvt
       exact hline1 u hau hut B' v huv hvt
     · exact (heq_of_eq hpoint.symm).trans
-        (point_heq_of_eq Bj hact.symm le_rfl hl _ _)
+        (DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq Bj hact.symm le_rfl hl _ _)
     · have hRb := B'.scalar_at_stage_time_le_two_mul (s := (u : ℝ)) hut hMpos hqM
         (fun w huw hwt _huwl _hwtl hR =>
           hGood n t p r hTGt htime hsmall hvol' aSeed haT hclock seedTrace w

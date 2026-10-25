@@ -42,8 +42,8 @@ theorem hpre_of_supply_tower {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hle : ∀ n, c n * (q.neckRadius (c n * t n) ^ 2)⁻¹ ≤ max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹ :=
     fun n => (heq n) ▸ le_max_right _ _
   refine ⟨fun n e he => ?_, fun n => ?_⟩
-  · exact derivativeBoundBefore_mono_qcan _ (hle n) (h1 n e he)
-  · exact derivativeBoundBefore_mono_qcan _ (hle n) (h2 n)
+  · exact OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he)
+  · exact OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)
 
 namespace ObservedHistory
 

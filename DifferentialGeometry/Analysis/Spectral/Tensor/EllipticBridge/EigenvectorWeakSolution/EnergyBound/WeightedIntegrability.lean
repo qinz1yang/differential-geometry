@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightLimit
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.CoefficientLimits
 import DifferentialGeometry.Analysis.Integration.MeasureComparison
+import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.EffectiveSource
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -57,39 +58,6 @@ lemma ae_eq_zero_off_of_tendsto_Lp
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartPulledWeightedMeasure_restrict_le_volume_of_compact
-    {g : SmoothRiemannianMetric I M} (α : M)
-    {K : Set EuclN} (hK_compact : IsCompact K) (hK_meas : MeasurableSet K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∃ c : ℝ, 0 < c ∧
-      (chartPulledWeightedMeasure (I := I) g α).restrict K ≤
-        ENNReal.ofReal c • ((volume : Measure EuclN).restrict K) := by
-  classical
-  obtain ⟨_c_min, c_max, hc_min_pos, hc_le, h_bd⟩ :=
-    densityOnEuclid_bounded_on_compact (I := I) (M := M) g α hK_compact hK_in
-  refine ⟨c_max, lt_of_lt_of_le hc_min_pos hc_le, ?_⟩
-  refine Measure.le_iff.2 ?_
-  intro A hA
-  rw [Measure.restrict_apply hA, Measure.smul_apply, Measure.restrict_apply hA]
-  unfold chartPulledWeightedMeasure
-  rw [withDensity_apply _ (hA.inter hK_meas)]
-  have h_pointwise_bd :
-      ∫⁻ y in A ∩ K,
-          ENNReal.ofReal (densityOnEuclid (I := I) g α y)
-            ∂(volume : Measure EuclN) ≤
-      ∫⁻ _y in A ∩ K, ENNReal.ofReal c_max ∂(volume : Measure EuclN) := by
-    refine MeasureTheory.setLIntegral_mono_ae' (hA.inter hK_meas) ?_
-    refine Filter.Eventually.of_forall fun y hy => ?_
-    exact ENNReal.ofReal_le_ofReal (h_bd y hy.2).2
-  have h_const_eval :
-      ∫⁻ _y in A ∩ K, ENNReal.ofReal c_max ∂(volume : Measure EuclN) =
-      ENNReal.ofReal c_max * (volume : Measure EuclN) (A ∩ K) :=
-    MeasureTheory.setLIntegral_const _ _
-  rw [smul_eq_mul]
-  exact h_pointwise_bd.trans (le_of_eq h_const_eval)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
 theorem memLp_chartPulledWeightedMeasure_of_memLp_volume_of_ae_zero_off_compact
     (g : SmoothRiemannianMetric I M) (α : M) {w : EuclN → ℝ}
     {K : Set EuclN} (hK_compact : IsCompact K) (hK_meas : MeasurableSet K)
@@ -111,7 +79,7 @@ theorem memLp_chartPulledWeightedMeasure_of_memLp_volume_of_ae_zero_off_compact
       y ∉ K → w y = 0 :=
     h_abs.ae_le hwK
   obtain ⟨c, hc_pos, h_le⟩ :=
-    chartPulledWeightedMeasure_restrict_le_volume_of_compact (I := I) (M := M)
+    Laplacian.DiffChartEffectiveSource.chartPulledWeightedMeasure_restrict_compact_le_volume (I := I) (M := M)
       (g := g) α hK_compact hK_meas hK_in
   have h_le_Ω : ((chartPulledWeightedMeasure (I := I) g α).restrict Ω).restrict K ≤
       ENNReal.ofReal c • ((volume : Measure EuclN).restrict Ω).restrict K := by

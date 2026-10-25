@@ -28,7 +28,7 @@ private theorem iterated_ds_slice_congr (c : CurveMap M) (g : ℝ → SmoothRiem
     rw [funext ih]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-private theorem iterated_ds_add (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
+theorem iterated_ds_add (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (f h : ℝ → ℝ → ℝ) (t : ℝ) (ht : t ∈ J)
     (hf : ContDiff ℝ ∞ (fun x => f x t)) (hh : ContDiff ℝ ∞ (fun x => h x t))

@@ -77,11 +77,6 @@ private abbrev productEuclideanMetric :
   (((euclideanMetric (E := ℝ)).prod (euclideanMetric (E := ℝ))).prod
     (euclideanMetric (E := ℝ)))
 
-theorem lintegral_exp_neg_sq_div_four_volume :
-    (∫⁻ t : ℝ, ENNReal.ofReal (Real.exp (-(t ^ 2 / 4))) ∂(volume : Measure ℝ)) =
-      ENNReal.ofReal (2 * Real.sqrt Real.pi) :=
-  lintegral_exp_neg_sq_div_four
-
 private theorem lintegral_exp_neg_planeGaussianPotential :
     (∫⁻ z : ℝ × ℝ, ENNReal.ofReal (Real.exp (-planeGaussianPotential z))
       ∂riemannianVolumeMeasure (I := (𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) (M := ℝ × ℝ)
@@ -93,7 +88,7 @@ private theorem lintegral_exp_neg_planeGaussianPotential :
   have h2 := normalizedShrinkerMass_prod_real (I := 𝓘(ℝ, ℝ)) (M := ℝ)
     (euclideanMetric (E := ℝ)) (f := lineOffsetPotential) (φ := lineOffsetPotential)
       (by fun_prop) (by fun_prop)
-  rw [riemannianVolumeMeasure_euclideanMetric, lintegral_exp_neg_sq_div_four_volume] at h2
+  rw [riemannianVolumeMeasure_euclideanMetric, lintegral_exp_neg_sq_div_four] at h2
   have h2' : normalizedShrinkerMass (I := (𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) (M := ℝ × ℝ)
         planeEuclideanMetric planeGaussianPotential =
       ENNReal.ofReal ((4 * Real.pi) ^ (-(Module.finrank ℝ (ℝ × ℝ) : ℝ) / 2)) *
@@ -113,7 +108,7 @@ theorem normalizedShrinkerMass_flatGaussianProduct_eq_one :
   change normalizedShrinkerMass (I := ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ))
     (M := (ℝ × ℝ) × ℝ) productEuclideanMetric
     (fun z : (ℝ × ℝ) × ℝ => planeGaussianPotential z.1 + lineOffsetPotential z.2) = 1
-  rw [h3, lintegral_exp_neg_planeGaussianPotential, lintegral_exp_neg_sq_div_four_volume,
+  rw [h3, lintegral_exp_neg_planeGaussianPotential, lintegral_exp_neg_sq_div_four,
     show Module.finrank ℝ ((ℝ × ℝ) × ℝ) = 3 by simp [Module.finrank_prod]]
   rw [← ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ _),
     ← ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ _),

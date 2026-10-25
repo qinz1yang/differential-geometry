@@ -19,7 +19,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u v z uSmoothJoin uPositiveStages uStageSmooth
 
-private theorem exists_directed_local_joins_of_pullback_germ
+theorem exists_directed_local_joins_of_pullback_germ
     {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
     {Y : Type z} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
@@ -158,7 +158,7 @@ private theorem exists_directed_local_joins_of_pullback_germ
   exact ⟨F, hEq, hsource, htarget, hpoint, hpointInv, hcenter, hcenterInv,
     hforward, hinverse, hvel, hvelInv, hscalar, hLag⟩
 
-private theorem survivor_pullback_at_strict_join_clocks
+theorem survivor_pullback_at_strict_join_clocks
     (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]

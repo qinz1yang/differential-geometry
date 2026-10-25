@@ -98,7 +98,7 @@ theorem staircaseSimplex_refl_face_ne_cubeStaircasePoint (i : Fin 4)
   rw [hi] at hh
   norm_num at hh
 
-private theorem singularSimplexChain_comp_projection_of_mem {X : Type u} [TopologicalSpace X]
+theorem singularSimplexChain_comp_projection_of_mem {X : Type u} [TopologicalSpace X]
     (n : ℕ) (A : Set X) (σ : C(coordinateSet ℝ (Fin (n + 1)), X))
     (hσ : ∀ t, σ t ∈ A) :
     SimplexDegree.integralSimplexChain n σ ≫ (integralRelativeProjection A).f n = 0 := by
@@ -125,16 +125,6 @@ private theorem moduleCat_sum_apply {ι : Type*} {M N : ModuleCat.{u} ℤ} (s : 
   induction s using Finset.induction with
   | empty => simp
   | insert a s ha ih => simp [Finset.sum_insert ha]
-
-private theorem cubeTetrahedralChain_eq_sum :
-    cubeTetrahedralChain =
-      ∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) •
-        DifferentialGeometry.Topology.integralSimplexChain 3
-          ((TopCat.toSSetObjEquiv (TopCat.of (Fin 3 → unitInterval)) (.op ⦋3⦌)).symm
-            (staircaseSimplex e)) := by
-  rw [cubeTetrahedralChain, cubeChain]
-  erw [moduleCat_sum_apply]
-  exact Finset.sum_congr rfl fun e _ => rfl
 
 private theorem integralChainHom_cubeTetrahedralChain_image {X : Type u} [TopologicalSpace X]
     (f : C(Fin 3 → unitInterval, X)) :

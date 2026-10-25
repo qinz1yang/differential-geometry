@@ -41,13 +41,13 @@ theorem reversesBoundaryOrientation_of_orientedFold {C N : CompactCarrier.{u}}
   · have hOL : Orientation.map (Fin 3) (L.trans A).symm
         (N.orientation.orientation (F (l (t, halfZero)))) =
         Orientation.map (Fin 3) L.symm (C.orientation.orientation (l (t, halfZero))) := by
-      rw [LinearEquiv.trans_symm, orientation_map_trans_fin_three, ← hoA]
+      rw [LinearEquiv.trans_symm, DifferentialGeometry.Topology.orientation_map_trans, ← hoA]
       exact congrArg (Orientation.map (Fin 3) L.symm)
         ((Orientation.map (Fin 3) A).symm_apply_apply _)
     have hOR : Orientation.map (Fin 3) (R.trans B).symm
         (N.orientation.orientation (F (r (t, halfZero)))) =
         Orientation.map (Fin 3) R.symm (C.orientation.orientation (r (t, halfZero))) := by
-      rw [LinearEquiv.trans_symm, orientation_map_trans_fin_three, ← hoB]
+      rw [LinearEquiv.trans_symm, DifferentialGeometry.Topology.orientation_map_trans, ← hoB]
       exact congrArg (Orientation.map (Fin 3) R.symm)
         ((Orientation.map (Fin 3) B).symm_apply_apply _)
     exact hOL.trans (ho.trans (congrArg Neg.neg hOR.symm))
@@ -66,10 +66,10 @@ private theorem orientedFold_comp {A B C : CompactCarrier.{u}}
     rw [hR, hL]
     exact (mfderiv_comp_apply x (hsf.mdifferentiable (by simp) _)
       (hsg.mdifferentiable (by simp) _) v).symm
-  · rw [orientation_map_trans_fin_three, hoL]
+  · rw [DifferentialGeometry.Topology.orientation_map_trans, hoL]
     exact hoR
 
-private theorem sumInl_smooth (C D : CompactCarrier.{u})
+theorem sumInl_smooth (C D : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary) :
     ContMDiff C.model (C.withBoundarySum D hC hD).model ∞
       (Sum.inl : C.Carrier → (C.withBoundarySum D hC hD).Carrier) := by
@@ -81,7 +81,7 @@ private theorem sumInl_smooth (C D : CompactCarrier.{u})
       cases hD
       exact ContMDiff.inl
 
-private theorem sumInr_smooth (C D : CompactCarrier.{u})
+theorem sumInr_smooth (C D : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary) :
     ContMDiff D.model (C.withBoundarySum D hC hD).model ∞
       (Sum.inr : D.Carrier → (C.withBoundarySum D hC hD).Carrier) := by
@@ -131,7 +131,7 @@ private theorem sumElim_positive (C D N : CompactCarrier.{u})
       exact hd.trans (congrArg
         (mfderiv (C.withBoundarySum D hC hD).model N.model H (Sum.inl y))
         (A.apply_symm_apply v))
-    · exact (orientation_map_trans_fin_three A.toLinearEquiv.symm R _).trans
+    · exact (DifferentialGeometry.Topology.orientation_map_trans A.toLinearEquiv.symm R _).trans
         ((congrArg (Orientation.map (Fin 3) R)
           ((congrArg (Orientation.map (Fin 3) A.toLinearEquiv.symm)
             (C.withBoundarySumInl_positive D hC hD y).symm).trans
@@ -151,7 +151,7 @@ private theorem sumElim_positive (C D N : CompactCarrier.{u})
       exact hd.trans (congrArg
         (mfderiv (C.withBoundarySum D hC hD).model N.model H (Sum.inr y))
         (A.apply_symm_apply v))
-    · exact (orientation_map_trans_fin_three A.toLinearEquiv.symm R _).trans
+    · exact (DifferentialGeometry.Topology.orientation_map_trans A.toLinearEquiv.symm R _).trans
         ((congrArg (Orientation.map (Fin 3) R)
           ((congrArg (Orientation.map (Fin 3) A.toLinearEquiv.symm)
             (C.withBoundarySumInr_positive D hC hD y).symm).trans

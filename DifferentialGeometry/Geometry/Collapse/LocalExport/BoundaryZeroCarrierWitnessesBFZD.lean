@@ -269,7 +269,7 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
           (fun j => (instM_BDRY3 (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.2.1))
           (fun j => inferInstance) (fun j => inferInstance) (fun j => inferInstance)
           (fun j => ((instM_BDRY3 (a j)).rescale_completeSpace_iff _ _).mpr (instC_BDRY3 (a j)))
-          (fun j => connectedSpace_pieceInterior_top (W (a j)))
+          (fun j => Seifert.connectedSpace_pieceInterior_top (W (a j)))
           (fun j => normalizedCenterMetric (ĝ (a j)) ((z j).1.2) (z j).2.2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
       refine h49.elim fun k e1 => ?_

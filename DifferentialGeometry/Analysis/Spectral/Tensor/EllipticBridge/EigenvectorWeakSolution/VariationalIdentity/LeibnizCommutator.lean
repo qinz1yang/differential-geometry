@@ -38,7 +38,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma contDiff_partial
+lemma contDiff_partial
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (l : Fin (Module.finrank ℝ E)) :
     ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN =>
@@ -51,7 +51,7 @@ private lemma contDiff_partial
   exact h_eval.comp h_fderiv
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasCompactSupport_partial
+lemma hasCompactSupport_partial
     {ψ : EuclN → ℝ} (hψ_cs : HasCompactSupport ψ)
     (l : Fin (Module.finrank ℝ E)) :
     HasCompactSupport (fun y : EuclN =>
@@ -59,14 +59,14 @@ private lemma hasCompactSupport_partial
   hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma tsupport_partial_subset
+lemma tsupport_partial_subset
     (ψ : EuclN → ℝ) (l : Fin (Module.finrank ℝ E)) :
     tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) ⊆
       tsupport ψ :=
   tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single l 1)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma partial_swap
+lemma partial_swap
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (y : EuclN)
     (j l : Fin (Module.finrank ℝ E)) :
     (fderiv ℝ
@@ -409,7 +409,7 @@ theorem chartBilinear_diff_variational_identity
     fun i j =>
       (weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α i j l).continuousOn
   have h_dens_cont : ContinuousOn (densityOnEuclid (I := I) g α) Ω :=
-    densityOnEuclid_continuousOn (I := I) g α
+    DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl.densityOnEuclid_continuousOn (I := I) g α
   have h_dens_deriv_cont : ContinuousOn (densityDerivOnEuclid (I := I) g α l) Ω :=
     (densityDerivOnEuclid_contDiffOn (I := I) g α l).continuousOn
   have h_da_fderiv_cont : ∀ i j : Fin (Module.finrank ℝ E),

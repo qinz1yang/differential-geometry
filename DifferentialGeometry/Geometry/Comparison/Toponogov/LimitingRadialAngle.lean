@@ -71,7 +71,7 @@ theorem radialComparisonAngle_sideInequalities {X : Type*} [MetricSpace X]
     |s - t| ≤ dist (γ i s) (γ j t) ∧
       dist (γ i s) (γ j t) ≤ s + t := by
   simpa only [hrad i s hs, hrad j t ht] using
-    (metricComparisonAngle_sideInequalities (γ i s) E (γ j t))
+    (Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities (γ i s) E (γ j t))
 
 theorem radialComparisonAngle_mem_Icc {X : Type*} [MetricSpace X] {ι : Type*}
     (γ : ι → ℝ → X) (i j : ι) (s t : ℝ) :

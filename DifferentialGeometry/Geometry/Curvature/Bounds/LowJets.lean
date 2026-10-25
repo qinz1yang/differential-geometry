@@ -34,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma gBase_le_scaled (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
+lemma gBase_le_scaled (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
@@ -69,8 +69,8 @@ theorem uniformRicSup
   intro x v
   have hbase := hC g₀ (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) (δ := Λ - 1)
     (le_of_eq (max_eq_left hΛ1).symm)
-    (metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
-    (fun y a b => metricDifference_tie (I := I) (M := M) gBase g₀ y a b) x
+    (Geometry.Metric.metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
+    (fun y a b => Geometry.Metric.metricDifference_tie (I := I) (M := M) gBase g₀ y a b) x
     (metricDifference_jetEnvelope (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v
   set R : TangentSpace I x := ricEndoRaisedFib (I := I) g₀ x v with hR
   have hout : g₀.inner x R R ≤ Λ * gBase.inner x R R := (hcomp x R).2

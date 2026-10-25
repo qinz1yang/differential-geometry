@@ -81,7 +81,7 @@ theorem plateauSpanningFrontier_constLoops (g : SmoothRiemannianMetric 𝓘(ℝ,
      trace := SmoothDisk.const_trace q SmoothWeaklyMonotoneCircleMap.id
      conformal := SmoothDisk.const_isConformal g q
      harmonic := SmoothDisk.const_isHarmonic g q
-     minimizing := fun v => minimizing_disk_area_le_constant_competitor g q v }⟩
+     minimizing := fun v => diskArea_const_le_diskCompetitor g q v }⟩
 
 end StandardEuclideanConstDisk
 

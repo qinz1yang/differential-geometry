@@ -50,10 +50,6 @@ theorem supply6_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨fun t _ => hκ t, fun s _ t _ hst => hκanti hst, fun n => ?_⟩
   exact hnc n (n : ℝ) ⟨Nat.cast_nonneg n, le_rfl⟩
 
-theorem supply7_of_astra (q : CutoffParameters) (hδanti : AntitoneOn q.delta (Ici 0)) :
-    LargerBallAccuracySupply q.delta (diagonalAccuracy q.delta) :=
-  largerBallAccuracySupply_diagonal q hδanti
-
 theorem supply9_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q)
@@ -85,7 +81,7 @@ theorem supplies_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
   ⟨supply1_of_astra q hδanti hδlim, supply2_of_astra q hρanti,
     supply3_of_astra records hwin, hconst,
     supply5_of_astra F q ε C1 C2 hcan, supply6_of_astra F κ ε hκ hκanti hnc,
-    supply7_of_astra q hδanti, supply9_of_astra records hrecent⟩
+    largerBallAccuracySupply_diagonal q hδanti, supply9_of_astra records hrecent⟩
 
 theorem surgerySupplies_of_astra {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)

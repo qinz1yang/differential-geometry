@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Cone
-import DifferentialGeometry.Tensor.Alternating.ExteriorPower.Simple
+import DifferentialGeometry.Analysis.Multilinear.Alternating.ExteriorPower.Simple
 
 set_option autoImplicit false
 

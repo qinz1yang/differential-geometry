@@ -9,6 +9,8 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Approximation
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartialLpLimitBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.GradientEnergyBound
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -47,7 +49,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] in
-private lemma mu_mul_inv_pow_le_inv_pow
+lemma mu_mul_inv_pow_le_inv_pow
     {μ : ℝ} (hμ_pos : 0 < μ) (hμ_le_one : μ ≤ 1) (eN : ℕ) :
     μ * μ⁻¹ ^ eN ≤ μ⁻¹ ^ eN := by
   have hμ_inv_nn : 0 ≤ μ⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
@@ -59,35 +61,7 @@ private lemma mu_mul_inv_pow_le_inv_pow
 section MainResults
 
 omit [CompleteSpace E] in
-private lemma vec_norm_eq_one_local
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    ‖tensorResolventEigenbasisVec (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i‖ = 1 :=
-  (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
-    (g := g) (r := r) (s := s)
-    (tensorResolventL2_isCompactOperator (I := I) (M := M)
-      g r s)).norm_eq_one i
-
-omit [CompleteSpace E] in
-private lemma eigenval_pos_local
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val :=
-  (tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M)
-        g r s) i)
-    (by
-      intro h_zero
-      have h_norm := vec_norm_eq_one_local
-        (I := I) (M := M) g r s i
-      rw [h_zero, norm_zero] at h_norm
-      exact one_ne_zero h_norm.symm)).1
-
-omit [CompleteSpace E] in
-private lemma eigenval_le_one_local
+lemma eigenval_le_one_local
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     i.fst.val ≤ 1 :=
@@ -97,7 +71,7 @@ private lemma eigenval_le_one_local
         g r s) i)
     (by
       intro h_zero
-      have h_norm := vec_norm_eq_one_local
+      have h_norm := norm_tensorResolventEigenbasisVec_eq_one
         (I := I) (M := M) g r s i
       rw [h_zero, norm_zero] at h_norm
       exact one_ne_zero h_norm.symm)).2
@@ -146,20 +120,6 @@ theorem eigenvector_chartComponent_perK_from_uniform_β
   exact h_mono.trans (hCN_bd α P₀ i)
 
 omit [CompleteSpace E] in
-private lemma resolvent_eq_mul_eigenvector
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (eigenvectorResolvent (I := I) (M := M) g r s i) =
-      i.fst.val •
-        tensorResolventEigenbasisVec (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M)
-            g r s) i := by
-  have hμ_ne : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  rw [eigenvector_eq_resolvent_smul (I := I) (M := M) g r s i,
-    smul_smul, mul_inv_cancel₀ hμ_ne, one_smul]
-
-omit [CompleteSpace E] in
 private lemma resolvent_chartComponent_eq_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -172,7 +132,7 @@ private lemma resolvent_chartComponent_eq_smul
           (tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i) β Q := by
-  rw [resolvent_eq_mul_eigenvector (I := I) (M := M) g r s i]
+  rw [resolventL2_eq_smul_eigenvector (I := I) (M := M) g r s i]
   exact tensorL2ChartComponent_smul (I := I) (M := M) g r s i.fst.val
     (tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M)
@@ -300,7 +260,7 @@ theorem eigenvector_resolventHigh_perK_from_uniform_β
   intro K' hK' i β Q
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) β with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) β
-  have hμ_pos : 0 < i.fst.val := eigenval_pos_local
+  have hμ_pos : 0 < i.fst.val := eigenvalue_pos
     (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 := eigenval_le_one_local
     (I := I) (M := M) g r s i
@@ -465,7 +425,7 @@ theorem eigenvector_resolventLow_perK_from_uniform_β
   intro K' hK' i β Q
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) β with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) β
-  have hμ_pos : 0 < i.fst.val := eigenval_pos_local
+  have hμ_pos : 0 < i.fst.val := eigenvalue_pos
     (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 := eigenval_le_one_local
     (I := I) (M := M) g r s i

@@ -9,6 +9,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierContact
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierOpen
 import DifferentialGeometry.Topology.PiecewiseLinear.TriodFrontierWitnesses
+import DifferentialGeometry.Topology.Connected.ComponentIn
 
 open Set Topology
 
@@ -155,7 +156,7 @@ theorem moise267 : Moise267 := by
     intro y hy
     by_contra hyTotal
     have hyU : y ∈ U :=
-      (DifferentialGeometry.Topology.closure_connectedComponentIn_inter _ x).subset
+      (closure_connectedComponentIn_inter _ x).subset
         ⟨hy.1, hyTotal⟩
     exact hy.2 (hUopen.interior_eq.symm ▸ hyU)
   have hfront : frontier U = (M i).space ∪ (M j).space := by
@@ -170,7 +171,7 @@ theorem moise267 : Moise267 := by
     have hyk : y ∈ I k :=
       ⟨hak ▸ hya, fun hyB => hyPair (Or.inl (hBS i hyB))⟩
     exact hInotX y hyk
-      ((DifferentialGeometry.Topology.closure_connectedComponentIn_inter _ x).subset
+      ((closure_connectedComponentIn_inter _ x).subset
         ⟨closure_mono hUX hy.1, hyPair⟩)
   refine ⟨i, j, k, hij, hik, hjk, hfront, ?_⟩
   intro y hy

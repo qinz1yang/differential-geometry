@@ -36,24 +36,9 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-private lemma hyperbolicSn_div_tendsto (q : Real) :
-    Tendsto (fun t => hyperbolicSn q t / t) (𝓝[>] (0 : Real)) (𝓝 1) := by
-  have hzero : hyperbolicSn q 0 = 0 := by
-    by_cases hq : q = 0 <;> simp [hyperbolicSn, hq]
-  have hval : hyperbolicSnDeriv q 0 = 1 := by
-    by_cases hq : q = 0 <;> simp [hyperbolicSnDeriv, hq]
-  have hderiv : HasDerivAt (hyperbolicSn q) (hyperbolicSnDeriv q 0) 0 := hasDerivAt_hyperbolicSn q 0
-  have hslope := (hasDerivAt_iff_tendsto_slope).mp hderiv
-  rw [hval] at hslope
-  have hfun : slope (hyperbolicSn q) 0 = fun t => hyperbolicSn q t / t := by
-    funext t
-    rw [slope_def_field, hzero, sub_zero, sub_zero]
-  rw [hfun] at hslope
-  exact hslope.mono_left (nhdsWithin_mono 0 (fun x hx => ne_of_gt hx))
-
 private lemma hyperbolicDensity_div_tendsto (q : Real) (d : ℕ) :
     Tendsto (fun t => hyperbolicDensity q d t / t ^ d) (𝓝[>] (0 : Real)) (𝓝 1) := by
-  have hpow := (hyperbolicSn_div_tendsto q).pow d
+  have hpow := (hyperbolicSnRatio_tendsto q).pow d
   rw [one_pow] at hpow
   have hfun : (fun t : Real => hyperbolicDensity q d t / t ^ d)
       = fun t : Real => (hyperbolicSn q t / t) ^ d := by
@@ -552,20 +537,6 @@ theorem transDens_le_one_on
   filter_upwards [Ioo_mem_nhdsLT (show (0 : Real) < 1 by norm_num)] with t ht
   simpa only [γ, V, ell] using hbound t ht
 
-private lemma clm_smul_apply
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
-    (B : F →L[Real] F →L[Real] Real) (c : Real) (v w : F) :
-    B (c • v) w = c * B v w := by
-  have h := congrArg (fun L : F →L[Real] Real => L w) (B.map_smul c v)
-  simpa only [_root_.smul_apply, smul_eq_mul] using h
-
-private lemma clm_sum_apply
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
-    {κ : Type*} [Fintype κ]
-    (B : F →L[Real] F →L[Real] Real) (v : κ → F) (w : F) :
-    B (∑ i, v i) w = ∑ i, B (v i) w := by
-  rw [map_sum, _root_.sum_apply]
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [T2Space (TangentBundle I M)] in
@@ -581,18 +552,18 @@ theorem linIndep_of_ortho
   intro c hc j
   have hpair := congrArg (fun z : TangentSpace I x => g.inner x z (e j)) hc
   change g.inner x (∑ i, c i • e i) (e j) = g.inner x 0 (e j) at hpair
-  rw [clm_sum_apply, map_zero, _root_.zero_apply] at hpair
+  rw [Volume.clm_sum_apply, map_zero, _root_.zero_apply] at hpair
   rw [Finset.sum_eq_single j] at hpair
   · calc
       c j = c j * 1 := by rw [mul_one]
       _ = c j * g.inner x (e j) (e j) := by rw [hON j j, ite_eq_left rfl]
       _ = g.inner x (c j • e j) (e j) :=
-        (clm_smul_apply (g.inner x) (c j) (e j) (e j)).symm
+        (bilin_smul_left (g.inner x) (c j) (e j) (e j)).symm
       _ = 0 := hpair
   · intro i _ hij
     calc
       g.inner x (c i • e i) (e j) = c i * g.inner x (e i) (e j) :=
-        clm_smul_apply (g.inner x) (c i) (e i) (e j)
+        bilin_smul_left (g.inner x) (c i) (e i) (e j)
       _ = c i * (if i = j then 1 else 0) := by rw [hON i j]
       _ = c i * 0 := by rw [ite_eq_right (by simpa using hij)]
       _ = 0 := mul_zero _

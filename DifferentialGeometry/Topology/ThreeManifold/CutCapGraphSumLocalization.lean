@@ -9,23 +9,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private theorem forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor
-    {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S) :
-    ∀ {K : List (ConnectedClosedOrientedManifold.{u} 3)},
-      (∀ F ∈ K, isSphereTwoTimesCircleFactor F) →
-      List.Forall₂ (fun (A B : ConnectedClosedOrientedManifold.{u} 3) =>
-        Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-          A.toClosedOrientedManifold B.toClosedOrientedManifold)) K
-        (List.replicate K.length S)
-  | [], _ => by simp
-  | a :: t, h => by
-    simp only [List.length_cons, List.replicate_succ]
-    exact List.Forall₂.cons
-      (nonempty_orientedDiffeomorph_of_isSphereTwoTimesCircleFactor (h a (by simp)) hS)
-      (forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor hS
-        fun F hF => h F (by simp [hF]))
-
-private theorem exists_orientedDiffeomorph_finiteConnectedSum_replicate
+theorem exists_orientedDiffeomorph_finiteConnectedSum_replicate
     {L K : List (ConnectedClosedOrientedManifold.{u} 3)}
     {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S)
     (hKfac : ∀ F ∈ K, isSphereTwoTimesCircleFactor F) :
@@ -36,7 +20,7 @@ private theorem exists_orientedDiffeomorph_finiteConnectedSum_replicate
     (connectedSumLaws_of_associative connectedSumAssociative_holds)
     (List.rel_append (List.forall₂_same.mpr fun _ _ =>
       ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩)
-      (forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor hS hKfac))
+      (forall₂_replicate_of_forall_mem_of_isSphereTwoTimesCircleFactor hS hKfac))
 
 private theorem forall_mem_replicate_isSphereTwoTimesCircleFactor
     {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S) (b : ℕ) :

@@ -33,31 +33,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
-theorem exists_poincare_const [ConnectedSpace M] (g : SmoothRiemannianMetric I M) :
-    ∃ C : ℝ, 0 < C ∧ ∀ u : C^∞⟮I, M; ℝ⟯,
-      (∫ x, u x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 →
-        (∫ x, u x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
-          C * ∫ x, g.inner x ((gradG (I := I) g u :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  obtain ⟨C, hC, hCg⟩ :=
-    exists_poincare_const_of_uniformly_equivalent (I := I) (M := M) g 1
-  exact ⟨C, hC, fun u hu => hCg g (fun x v => by
-    rw [inv_one, one_mul]
-    exact ⟨le_rfl, le_rfl⟩) u hu⟩
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
-private theorem ΔG_sub_const' (g : SmoothRiemannianMetric I M) {f : M → ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (c : ℝ) (x : M) :
-    ΔG (I := I) g (⟨(fun y : M => f y - c), hf.sub contMDiff_const⟩ : C^∞⟮I, M; ℝ⟯) x =
-      ΔG (I := I) g (⟨f, hf⟩ : C^∞⟮I, M; ℝ⟯) x := by
-  have h := BochnerPolarised.Δ_g_sub (I := I) (M := M) g (f := f) (h := fun _ : M => c)
-    hf contMDiff_const (hf.sub contMDiff_const) x
-  have hc : ΔG (I := I) g (⟨(fun _ : M => c), contMDiff_const⟩ : C^∞⟮I, M; ℝ⟯) x = 0 := by
-    convert Δ_g_const (I := I) g c x using 1
-    rfl
-  linarith [h, hc]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem poisson_energy_estimate [ConnectedSpace M]
@@ -105,7 +80,7 @@ private theorem poisson_energy_estimate [ConnectedSpace M]
       smul_eq_mul]
     linarith
   have hΔu : ∀ x, ΔG (I := I) g u x = ΔG (I := I) g F x := fun x =>
-    ΔG_sub_const' (I := I) g F.contMDiff c x
+    ΔG_sub_const (I := I) g F.contMDiff c x
   have hgru : ∀ x, (gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
       (gradG (I := I) g F : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := fun x => by
     simp only [grad_g_apply]

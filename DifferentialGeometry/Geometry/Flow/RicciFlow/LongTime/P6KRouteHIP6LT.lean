@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ControlledBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedDepthHIP6LT
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
 
 set_option autoImplicit false
 
@@ -20,15 +21,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-private theorem scalar_congr_P6LTH (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
-    (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
-    (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
-    metricScalarAt g p = metricScalarAt (H.stageMetric m' v) p' := by
-  subst hg
-  subst hm
-  obtain rfl := eq_of_heq hp
-  rfl
-
 private theorem scalar_eq_of_eventPrefix_P6LTH (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -45,7 +37,7 @@ private theorem scalar_eq_of_eventPrefix_P6LTH (K : RetainedCoreHistory.{u}) (j 
     ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ
   rw [hττ] at hmet
   rw [hττ]
-  exact scalar_congr_P6LTH K.toHistory hidx τ' _ hmet p p' hp
+  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
 theorem exists_hctrl_lateHI
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}

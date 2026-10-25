@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 
 set_option autoImplicit false
 noncomputable section

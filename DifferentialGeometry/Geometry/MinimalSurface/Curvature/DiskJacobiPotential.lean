@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Cont
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.ScalarGaussTrace
+import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
 
 set_option autoImplicit false
 noncomputable section
@@ -16,9 +17,6 @@ private theorem jacobi_trace_algebra (a r t k s kg : ℝ)
     (hscalar : a = r + t) (hgauss : t = a / 2 + k + s / 2)
     (hK : k = kg / 2) : r + s = (a + s) / 2 - kg / 2 := by
   linarith only [hscalar, hgauss, hK]
-
-private theorem real_eq_zero_of_eq_neg (x : ℝ) (h : x = -x) : x = 0 := by
-  linarith only [h]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M] [T2Space M]
@@ -103,7 +101,7 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
     have h := congrArg (fun v : E => B v n) hs
     change B (R n n n) n = B (-(R n n n)) n at h
     simp only [map_neg, _root_.neg_apply] at h
-    exact real_eq_zero_of_eq_neg _ h
+    exact real_eq_zero_of_eq_neg_self _ h
   have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n :=
     (riemannOp_inner_pair_symm g (U z) ν (P i) (P i) ν).symm
   have hnormalRic : Ric n n = ∑ i : Fin 2, B (R n (P i) (P i)) n := by

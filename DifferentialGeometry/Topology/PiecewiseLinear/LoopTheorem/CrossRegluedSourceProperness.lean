@@ -36,66 +36,6 @@ theorem preimage_frontier_of_isPLHomeomorphOn_of_subset
     (hx : x ∈ P) (hxf : f x ∈ frontier W) : x ∈ frontier P := by
   exact IsPLHomeomorphOn.preimage_frontier_of_subset hf (by simp) hP hQ hQW hx hxf
 
-theorem preimage_boundary_subset_frontier_of_source_two_piece_glue
-    {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    {H : SingularTwoCell M} {BdM : Set M}
-    {P Q R T : Set (EuclideanSpace ℝ (Fin 2))}
-    {a b : EuclideanSpace ℝ (Fin 2)}
-    {F₁ F₂ : EuclideanSpace ℝ (Fin 2) → M}
-    (hHdomain : H.domain = P ∪ Q)
-    (hleft : ∀ x ∈ P, F₁ x ∈ BdM → x ∈ frontier P)
-    (hright : ∀ x ∈ Q, F₂ x ∈ BdM → x ∈ frontier Q)
-    (hseam : ∀ x ∈ P ∩ Q, F₁ x ∈ BdM → x = a ∨ x = b)
-    (hcutP : Schoenflies.IsCutPair (frontier P) a b (P ∩ Q) R)
-    (hcutQ : Schoenflies.IsCutPair (frontier Q) a b (P ∩ Q) T)
-    (hfront : frontier H.domain = R ∪ T)
-    (hH₁ : EqOn H F₁ P) (hH₂ : EqOn H F₂ Q) :
-    H.domain ∩ H ⁻¹' BdM ⊆ frontier H.domain :=
-  preimage_boundary_subset_frontier_of_two_piece_glue hHdomain hleft hright hseam hcutP hcutQ
-    hfront hH₁ hH₂
-
-theorem frontier_subset_preimage_boundary_of_source_two_piece_glue
-    {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    {H : SingularTwoCell M} {BdM : Set M}
-    {P Q R T : Set (EuclideanSpace ℝ (Fin 2))}
-    {a b : EuclideanSpace ℝ (Fin 2)}
-    {F₁ F₂ : EuclideanSpace ℝ (Fin 2) → M}
-    (hP : IsPLBall 2 P) (hQ : IsPLBall 2 Q)
-    (hHdomain : H.domain = P ∪ Q)
-    (hRboundary : ∀ x ∈ R, F₁ x ∈ BdM)
-    (hTboundary : ∀ x ∈ T, F₂ x ∈ BdM)
-    (hcutP : Schoenflies.IsCutPair (frontier P) a b (P ∩ Q) R)
-    (hcutQ : Schoenflies.IsCutPair (frontier Q) a b (P ∩ Q) T)
-    (hfront : frontier H.domain = R ∪ T)
-    (hH₁ : EqOn H F₁ P) (hH₂ : EqOn H F₂ Q) :
-    frontier H.domain ⊆ H.domain ∩ H ⁻¹' BdM :=
-  frontier_subset_preimage_boundary_of_two_piece_glue hP hQ hHdomain hRboundary hTboundary
-    hcutP hcutQ hfront hH₁ hH₂
-
-theorem preimage_boundary_eq_frontier_of_source_two_piece_glue
-    {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    {H : SingularTwoCell M} {BdM : Set M}
-    {P Q R T : Set (EuclideanSpace ℝ (Fin 2))}
-    {a b : EuclideanSpace ℝ (Fin 2)}
-    {F₁ F₂ : EuclideanSpace ℝ (Fin 2) → M}
-    (hP : IsPLBall 2 P) (hQ : IsPLBall 2 Q)
-    (hHdomain : H.domain = P ∪ Q)
-    (hleft : ∀ x ∈ P, F₁ x ∈ BdM → x ∈ frontier P)
-    (hright : ∀ x ∈ Q, F₂ x ∈ BdM → x ∈ frontier Q)
-    (hseam : ∀ x ∈ P ∩ Q, F₁ x ∈ BdM → x = a ∨ x = b)
-    (hRboundary : ∀ x ∈ R, F₁ x ∈ BdM)
-    (hTboundary : ∀ x ∈ T, F₂ x ∈ BdM)
-    (hcutP : Schoenflies.IsCutPair (frontier P) a b (P ∩ Q) R)
-    (hcutQ : Schoenflies.IsCutPair (frontier Q) a b (P ∩ Q) T)
-    (hfront : frontier H.domain = R ∪ T)
-    (hH₁ : EqOn H F₁ P) (hH₂ : EqOn H F₂ Q) :
-    H.domain ∩ H ⁻¹' BdM = frontier H.domain :=
-  preimage_boundary_eq_frontier_of_two_piece_glue hP hQ hHdomain hleft hright hseam
-    hRboundary hTboundary hcutP hcutQ hfront hH₁ hH₂
-
 theorem preimage_boundary_eq_frontier_of_cross_reglued_source
     {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]

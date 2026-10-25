@@ -44,7 +44,6 @@ structure TensorFirstNullData
   null :
     tensorBarrierFamily (I := I) (M := M) G S epsilon delta t0 t1 x1 v v = 0
 
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] in
 private theorem fin2_update_zero {x : M} (u w : TangentSpace I x) :
     Function.update (fun _ : Fin 2 => w) (0 : Fin 2) u = vec2 u w := by
@@ -370,130 +369,6 @@ theorem nablaEval_extDeriv
   rw [hsum]
   simp
 
-theorem nabla2Eval_extDeriv
-    {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
-    {nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 3}
-    {nabla2B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 4}
-    (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        3 cov nablaB nabla2B)
-    (X Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _))
-    (V : Fin 2 ->
-      ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    {x : M} {v : TangentSpace I x}
-    (hV : ∀ q : Fin 2, V q x = v)
-    (hcovY : ((cov (fun p : M => Y p) x) (X x)) = 0)
-    (hcovV :
-      ∀ q : Fin 2, ((cov (fun p : M => V q p) x) (X x)) = 0) :
-    nabla2B x (Fin.cons (X x) (Fin.cons (Y x) (vec2 (I := I) v v))) =
-      mvfderiv (I := I)
-        (fun p : M => nablaB p (Fin.cons (Y p) (fun q : Fin 2 => V q p)))
-        x (X x) := by
-  exact DifferentialGeometry.Geometry.Connection.nabla2_eval_eq_deriv_of_parallel_slots
-    hreal X Y V hV hcovY hcovV
-
-
-private theorem nabla2Eval_extDeriv_oneSec_hess
-    [T2Space M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
-    {B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 2}
-    {nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 3}
-    {nabla2B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 4}
-    (hreal1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 cov B nablaB)
-    (hreal2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        3 cov nablaB nabla2B)
-    (X Y V : ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _))
-    {x : M} {v : TangentSpace I x}
-    (hV : V x = v)
-    (hcovVX : ((cov (fun p : M => V p) x) (X x)) = 0)
-    (hcovVY : ((cov (fun p : M => V p) x) (Y x)) = 0)
-    (hA_at :
-      ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
-        (fun p : M =>
-          (⟨p, ((cov (fun q : M => V q) p) (Y p))⟩ :
-            TotalSpace E (TangentSpace I : M -> Type _))) x)
-    (hkerL : ∀ w : TangentSpace I x, B x (vec2 (I := I) v w) = 0)
-    (hkerR : ∀ w : TangentSpace I x, B x (vec2 (I := I) w v) = 0)
-    (hdphi :
-      MDifferentiableAt I 𝓘(Real, Real)
-        (fun p : M =>
-          mvfderiv (I := I)
-            (fun q : M => B q (vec2 (I := I) (V q) (V q))) p (Y p)) x) :
-    nabla2B x (Fin.cons (X x) (Fin.cons (Y x) (vec2 (I := I) v v))) =
-      mvfderiv (I := I)
-        (fun p : M =>
-          mvfderiv (I := I)
-            (fun q : M => B q (vec2 (I := I) (V q) (V q))) p (Y p))
-        x (X x) -
-      mvfderiv (I := I)
-        (fun p : M => B p (vec2 (I := I) (V p) (V p))) x
-        ((cov (fun p : M => Y p) x) (X x)) := by
-  exact DifferentialGeometry.Geometry.Connection.nabla2_eval_self_eq_iterated_deriv_sub_correction
-    hreal1 hreal2 X Y V hV hcovVX hcovVY hA_at hkerL hkerR hdphi
-
-
-private theorem nabla2Eval_hess
-    [T2Space M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
-    {B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 2}
-    {nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 3}
-    {nabla2B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 4}
-    {du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 1}
-    {Hess : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y}
-    (hreal1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 cov B nablaB)
-    (hreal2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        3 cov nablaB nabla2B)
-    (X Y V : ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _))
-    {x : M} {v : TangentSpace I x}
-    (hV : V x = v)
-    (hcovVX : ((cov (fun p : M => V p) x) (X x)) = 0)
-    (hcovVY : ((cov (fun p : M => V p) x) (Y x)) = 0)
-    (hA_at :
-      ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
-        (fun p : M =>
-          (⟨p, ((cov (fun q : M => V q) p) (Y p))⟩ :
-            TotalSpace E (TangentSpace I : M -> Type _))) x)
-    (hkerL : ∀ w : TangentSpace I x, B x (vec2 (I := I) v w) = 0)
-    (hkerR : ∀ w : TangentSpace I x, B x (vec2 (I := I) w v) = 0)
-    (hdu :
-      DuFieldRealizes (I := I)
-        (fun p : M => B p (vec2 (I := I) (V p) (V p))) du)
-    (hHess :
-      HessianRealizesNablaDuAt (I := I) cov du Hess x)
-    (hdphi :
-      MDifferentiableAt I 𝓘(Real, Real)
-        (fun p : M =>
-          mvfderiv (I := I)
-            (fun q : M => B q (vec2 (I := I) (V q) (V q))) p (Y p)) x) :
-    nabla2B x (Fin.cons (X x) (Fin.cons (Y x) (vec2 (I := I) v v))) =
-      Hess x (vec2 (I := I) (X x) (Y x)) := by
-  exact DifferentialGeometry.Geometry.Connection.nabla2_eval_self_eq_hessian_at
-    hreal1 hreal2 X Y V hV hcovVX hcovVY hA_at hkerL hkerR hdu hHess hdphi
-
-
 theorem nabla2Eval_hess_slots
     [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -542,7 +417,6 @@ theorem nabla2Eval_hess_slots
         Hess x (vec2 (I := I) U W) := by
   exact DifferentialGeometry.Geometry.Connection.nabla2_eval_self_eq_hessian
     hreal1 hreal2 V hV hcovV hkerL hkerR hdu hHess hAreg
-
 
 theorem nablaEval_zero
     {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}

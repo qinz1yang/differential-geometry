@@ -12,6 +12,7 @@ import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Topology.MetricSpace.CompactBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 
 set_option autoImplicit false
 
@@ -41,27 +42,6 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
-
-private theorem scaleMetric_mul_eq_CXSP {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
-    scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  simp only [scaleMetric_inner]
-  rw [habc]
-  ring
-
-private theorem isCompact_closedBall_away_from_puncture_CXSP {W : Type*} [MetricSpace W]
-    {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
-    (hcover : Metric.closedBall q d ⊆
-      insert q (range (fun z : W => (z : UniformSpace.Completion W))))
-    (x : W) {r : ℝ} (hr : r < dist (x : UniformSpace.Completion W) q)
-    (hd : dist (x : UniformSpace.Completion W) q + r ≤ d) :
-    IsCompact (Metric.closedBall x r) := by
-  exact (UniformSpace.Completion.coe_isometry (α := W)).isCompact_closedBall_of_punctured_closedBall
-    hK hcover hr hd
 
 private theorem scaled_ball_subset_CXSP {N : Type*}
     [TopologicalSpace N]
@@ -263,7 +243,7 @@ theorem RetainedCoreHistory.exists_backward_limit_of_fixed_depth_chains
   let Fcmp := fun m => inc.trans (F.partialDiffeomorph (k m))
   let Gcmp := fun m => scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
     (Pl.metric.restrictOpen W)
-  have hHeq (m : ℕ) := scaleMetric_mul_eq_CXSP (L (f (k m))).metric
+  have hHeq (m : ℕ) := scaleMetric_mul_eq (L (f (k m))).metric
     (lt_of_lt_of_le zero_lt_one (hqk1 m)) (hQpos (f (k m))) (zero_lt_one.trans_le (hQ₂ m))
     (hQ₂eq m)
   have hcapture (m : ℕ) : riemannianClosedBallOf
@@ -590,7 +570,7 @@ theorem RetainedCoreHistory.cone_end_exclusion_of_fixed_depth_chains
       rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_away_from_puncture_CXSP hK hcover (xW' n) (by linarith)
+    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) (by linarith)
       (by linarith)
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)

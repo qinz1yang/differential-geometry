@@ -21,26 +21,12 @@ section Chain
 variable {pBase : CutoffParameters} {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem state_delta_compat (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
-    (m n : ℕ) (hmn : m ≤ n) (t : ℝ) (ht : t ≤ DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon m) :
-    (S.state n).parameters.delta t = (S.state m).parameters.delta t := by
-  have hclock : Monotone DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon := by
-    apply monotone_nat_of_le_succ
-    intro k
-    have h := (S.successor k).initial_prefix.1.horizon_le
-    change (S.state k).history.horizon ≤ (S.state (k + 1)).history.horizon at h
-    simpa only [(S.state k).horizon_eq, (S.state (k + 1)).horizon_eq] using h
-  induction n, hmn using Nat.le_induction with
-  | base => rfl
-  | succ n hmn ih =>
-    exact ((S.successor n).parameters_past t (ht.trans (hclock hmn))).1.trans ih
-
 theorem diagonal_delta_antitone (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g) :
     AntitoneOn (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta
       (Ici 0) := by
   apply CutoffParameters.diagonal_delta_antitone
   · intro m n hmn t ht
-    exact (state_delta_compat S (m + 1) (n + 1) (Nat.add_le_add_right hmn 1)
+    exact (PreparedSpatialChain.state_delta_compat S (m + 1) (n + 1) (Nat.add_le_add_right hmn 1)
       t (ht.2.trans (DifferentialGeometry.RicciFlow.Surgery.nat_lt_three_pow m).le)).symm
   · intro n s hs t ht hst
     exact (S.state (n + 1)).delta_antitone hs.1 ht.1 hst
@@ -69,7 +55,7 @@ theorem diagonal_delta_activation (S : DifferentialGeometry.RicciFlow.Surgery.Pr
       linarith
   change (S.state (Nat.ceil ((5 / 6 : ℝ) * 3 ^ k) + 1)).parameters.delta ((5 / 6 : ℝ) * 3 ^ k) =
     S.accuracy k
-  rw [state_delta_compat S (k + 1) _ hidx _ hle]
+  rw [PreparedSpatialChain.state_delta_compat S (k + 1) _ hidx _ hle]
   exact (S.successor k).delta_after _ hafter
 
 theorem paramCompat_of_chain_accuracy (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)

@@ -48,7 +48,7 @@ namespace DifferentialGeometry.Analysis
 open Set Filter
 open scoped _root_.Topology
 
-private theorem time_spatial_derivatives_eq_zero
+theorem time_spatial_derivatives_eq_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ψ : ℝ × E → ℝ) {z : ℝ × E} (hz : z ∉ tsupport ψ) :
     deriv (fun t => ψ (t, z.2)) z.1 = 0 ∧

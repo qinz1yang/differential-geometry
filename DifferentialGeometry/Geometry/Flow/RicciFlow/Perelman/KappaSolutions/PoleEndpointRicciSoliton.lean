@@ -17,34 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private theorem contMDiffOn_of_normalized_exponential
-    {k : WithTop ℕ∞} (n : ℝ) (ell : M × ℝ → ℝ)
-    {J : Set ℝ} (hJ : J ⊆ Set.Ioi 0)
-    (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) k
-      (fun z : ℝ × M => Real.exp (-ell (z.2, z.1) -
-        n / 2 * Real.log z.1 - n / 2 * Real.log (4 * Real.pi)))
-      (J ×ˢ Set.univ)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) k
-      (fun z : ℝ × M => ell (z.2, z.1)) (J ×ˢ Set.univ) := by
-  let u := fun z : ℝ × M => Real.exp (-ell (z.2, z.1) -
-    n / 2 * Real.log z.1 - n / 2 * Real.log (4 * Real.pi))
-  have hlogu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) k
-      (fun z : ℝ × M => Real.log (u z)) (J ×ˢ Set.univ) :=
-    hu.log (fun z _ => (Real.exp_pos _).ne')
-  have hlogt : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) k
-      (fun z : ℝ × M => Real.log z.1) (J ×ˢ Set.univ) :=
-    contMDiffOn_fst.log (fun z hz => (hJ hz.1).ne')
-  have hrestore : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) k
-      (fun z : ℝ × M => -Real.log (u z) -
-        n / 2 * Real.log z.1 - n / 2 * Real.log (4 * Real.pi))
-      (J ×ˢ Set.univ) :=
-    (hlogu.neg.sub (contMDiffOn_const.mul hlogt)).sub contMDiffOn_const
-  apply hrestore.congr
-  intro z _
-  dsimp only [u]
-  rw [Real.log_exp]
-  ring
-
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.CheegerGromovCompactness

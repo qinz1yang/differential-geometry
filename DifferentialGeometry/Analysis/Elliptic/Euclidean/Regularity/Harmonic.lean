@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
 
 noncomputable section
 
@@ -13,11 +14,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-omit [NeZero d] in
-private theorem matMulE_one (v : E) : DeGiorgi.matMulE 1 v = v := by
-  ext i
-  simp only [DeGiorgi.matMulE_apply, Matrix.one_mulVec]
-
 private def laplaceCoeff (Ω : Set E) : DeGiorgi.EllipticCoeff d Ω where
   a := fun _ => 1
   lam := 1
@@ -26,9 +22,9 @@ private def laplaceCoeff (Ω : Set E) : DeGiorgi.EllipticCoeff d Ω where
   hlam := zero_lt_one
   hΛ := le_rfl
   coercive := Filter.Eventually.of_forall fun _ v => by
-    rw [one_mul, matMulE_one, real_inner_self_eq_norm_sq]
+    rw [one_mul, DeGiorgi.matMulE_one, real_inner_self_eq_norm_sq]
   coercive_inv := Filter.Eventually.of_forall fun _ v => by
-    rw [inv_one, one_mul, inv_one, matMulE_one, real_inner_self_eq_norm_sq]
+    rw [inv_one, one_mul, inv_one, DeGiorgi.matMulE_one, real_inner_self_eq_norm_sq]
 
 private def laplaceForm :
     NirenbergEuclidean.SmoothEllipticBilinearForm d (Set.univ : Set E) where
@@ -44,7 +40,7 @@ private def laplaceForm :
   ellipticity_pos := zero_lt_one
   ellipticity_le_upper := le_rfl
   coercive := fun _ _ v => by
-    rw [one_mul, matMulE_one, real_inner_self_eq_norm_sq]
+    rw [one_mul, DeGiorgi.matMulE_one, real_inner_self_eq_norm_sq]
 
 private theorem isSolution_laplaceCoeff_of_integral_inner_weakGrad_smoothGrad_eq_zero
     {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
@@ -58,7 +54,7 @@ private theorem isSolution_laplaceCoeff_of_integral_inner_weakGrad_smoothGrad_eq
     (fun _ => 0) (by intros; simp) (by intros; simp) 0 (by intros; simp) hu
   intro φ hφ
   simpa only [DeGiorgi.bilinFormOfCoeff, DeGiorgi.bilinFormIntegrandOfCoeff,
-    laplaceCoeff, matMulE_one, DeGiorgi.smoothTestWitness] using hweak φ hφ
+    laplaceCoeff, DeGiorgi.matMulE_one, DeGiorgi.smoothTestWitness] using hweak φ hφ
 
 theorem memWkp_of_integral_inner_weakGrad_smoothGrad_eq_zero
     (k : ℕ) {Ω V : Set E} (hΩ : IsOpen Ω) (hV : IsOpen V)

@@ -884,117 +884,6 @@ theorem strict_barrier_nonnegative_of_positive_time_interior
     subst t
     exact hw0 x
 
-theorem strict_barrier_positive_region
-    [I.Boundaryless]
-    [CompactSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (T : Real)
-    (X : Real -> (x : M) -> TangentSpace I x)
-    (w : Real -> M -> Real)
-    (hw_cont : ContinuousOn (fun p : Real × M => w p.1 p.2) (spacetimeSlab (M := M) T))
-    (hw0 : forall x : M, 0 <= w 0 x)
-    (hw_time : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      forall x : M, DifferentiableWithinAt Real (fun s : Real => w s x) (Set.Icc 0 T) t)
-    (hw_mdiff : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      forall x : M, MDifferentiableAt I 𝓘(Real, Real) (w t) x)
-    (hw_grad : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      forall x : M, MDiffAt (T% fun y : M =>
-        gradientFun (I := I) (G.metric t) (w t) y) x)
-    (hnegative : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      forall x : M, w t x < 0 ->
-        0 <= parabolicOperatorWithDrift (I := I) G T X w t x) :
-    forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, 0 <= w t x := by
-  classical
-  have hbarrier_nonneg :
-      forall ε : Real, 0 < ε ->
-        forall t : Real, t ∈ Set.Icc 0 T -> forall x : M,
-          0 <= w t x + ε * t := by
-    intro ε hε
-    by_contra hnot
-    push Not at hnot
-    rcases hnot with ⟨tb, htb, xb, hbneg⟩
-    let Φ : Real × M -> Real := fun p => w p.1 p.2 + ε * p.1
-    have hΦ_cont : ContinuousOn Φ (spacetimeSlab (M := M) T) := by
-      have hlinear :
-          ContinuousOn (fun p : Real × M => ε * p.1) (spacetimeSlab (M := M) T) :=
-        (continuous_const.mul continuous_fst).continuousOn
-      exact hw_cont.add hlinear
-    have hslab_compact : IsCompact (spacetimeSlab (M := M) T) :=
-      spacetimeSlab_isCompact (M := M) T
-    have hslab_nonempty : (spacetimeSlab (M := M) T).Nonempty :=
-      ⟨(tb, xb), ⟨htb, trivial⟩⟩
-    obtain ⟨p0, hp0, hp0min⟩ :=
-      hslab_compact.exists_isMinOn hslab_nonempty hΦ_cont
-    rcases p0 with ⟨t0, x0⟩
-    have hp0_time : t0 ∈ Set.Icc 0 T := hp0.1
-    have hΦ_min_bad : Φ (t0, x0) <= Φ (tb, xb) :=
-      hp0min (show (tb, xb) ∈ spacetimeSlab (M := M) T from ⟨htb, trivial⟩)
-    have hΦ0_neg : Φ (t0, x0) < 0 := lt_of_le_of_lt hΦ_min_bad hbneg
-    have ht0_ne_zero : t0 ≠ 0 := by
-      intro ht0
-      have hnonneg0 : 0 <= Φ (t0, x0) := by
-        simp [Φ, ht0, hw0 x0]
-      exact not_lt_of_ge hnonneg0 hΦ0_neg
-    have ht0_pos : 0 < t0 := lt_of_le_of_ne hp0_time.1 (Ne.symm ht0_ne_zero)
-    have hT_pos : 0 < T := lt_of_lt_of_le ht0_pos hp0_time.2
-    have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t0 :=
-      (uniqueDiffOn_Icc hT_pos).uniqueDiffWithinAt hp0_time
-    have htime_min : IsMinOn (fun s : Real => w s x0 + ε * s) (Set.Icc 0 T) t0 := by
-      intro s hs
-      exact hp0min (show (s, x0) ∈ spacetimeSlab (M := M) T from ⟨hs, trivial⟩)
-    have htime_diff :
-        DifferentiableWithinAt Real (fun s : Real => w s x0 + ε * s)
-          (Set.Icc 0 T) t0 := by
-      exact (hw_time t0 hp0_time ht0_pos x0).add
-        ((differentiableWithinAt_fun_id (𝕜 := Real) (s := Set.Icc 0 T) (x := t0)).const_mul ε)
-    have hbarrier_deriv_nonpos :
-        derivWithin (fun s : Real => w s x0 + ε * s) (Set.Icc 0 T) t0 <= 0 :=
-      derivWithin_nonpos_at_Icc_min_of_pos htime_min.isLocalMinOn hp0_time ht0_pos
-    have hderiv_eq :
-      derivWithin (fun s : Real => w s x0 + ε * s) (Set.Icc 0 T) t0 =
-        derivWithin (fun s : Real => w s x0) (Set.Icc 0 T) t0 + ε :=
-      derivWithin_add_eps_mul_time (M := M) huniq (hw_time t0 hp0_time ht0_pos x0)
-    have hw_deriv_le : derivWithin (fun s : Real => w s x0) (Set.Icc 0 T) t0 <= -ε := by
-      linarith
-    have hw_t0_neg : w t0 x0 < 0 := by
-      have hεt_nonneg : 0 <= ε * t0 := mul_nonneg (le_of_lt hε) hp0_time.1
-      nlinarith [hΦ0_neg, hεt_nonneg]
-    have hspatial_min : IsLocalMin (w t0) x0 := by
-      unfold IsLocalMin IsMinFilter
-      exact Filter.Eventually.of_forall fun y => by
-        have hymin : Φ (t0, x0) <= Φ (t0, y) :=
-          hp0min (show (t0, y) ∈ spacetimeSlab (M := M) T from ⟨hp0_time, trivial⟩)
-        dsimp [Φ] at hymin ⊢
-        linarith
-    have hheat_nonneg :
-        0 <= heatOperatorWithDrift (I := I) G t0 (X t0) (w t0) x0 :=
-      heatOperatorWithDrift_at_spatial_min_nonneg (I := I) G t0 (X t0)
-        hspatial_min (hw_mdiff t0 hp0_time ht0_pos x0)
-        (Filter.Eventually.of_forall fun y => hw_mdiff t0 hp0_time ht0_pos y)
-        (hw_grad t0 hp0_time ht0_pos x0)
-    have hP_neg :
-        parabolicOperatorWithDrift (I := I) G T X w t0 x0 < 0 := by
-      unfold parabolicOperatorWithDrift
-      linarith
-    exact not_lt_of_ge (hnegative t0 hp0_time ht0_pos x0 hw_t0_neg) hP_neg
-  intro t ht x
-  by_contra hnot
-  have hw_neg : w t x < 0 := lt_of_not_ge hnot
-  by_cases ht_zero : t = 0
-  · exact not_lt_of_ge (by simpa [ht_zero] using hw0 x) hw_neg
-  · have ht_pos : 0 < t := lt_of_le_of_ne ht.1 (Ne.symm ht_zero)
-    let ε : Real := -(w t x) / (2 * t)
-    have hε_pos : 0 < ε := by
-      exact div_pos (neg_pos.mpr hw_neg) (mul_pos two_pos ht_pos)
-    have hbarrier := hbarrier_nonneg ε hε_pos t ht x
-    have hε_mul : ε * t = -(w t x) / 2 := by
-      dsimp [ε]
-      field_simp [ht_zero]
-    have hbarrier_neg : w t x + ε * t < 0 := by
-      rw [hε_mul]
-      linarith
-    exact not_lt_of_ge hbarrier hbarrier_neg
-
 theorem strict_barrier_compact
     [I.Boundaryless]
     (G : MetricConnectionFamily (I := I) (M := M) Real)
@@ -1396,7 +1285,7 @@ theorem scalar_sub_const_positive_region
     exact neg_nonneg.mpr (hsub t ht htpos x)
   have hw_nonneg :
       forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, 0 <= w t x :=
-    strict_barrier_positive_region (I := I) G T X w
+    strict_barrier_nonnegative_of_positive_time (I := I) G T X w
       (by simpa [w] using hw_cont) hw0
       (by simpa [w] using hw_time)
       (by simpa [w] using hw_mdiff)
@@ -2344,50 +2233,6 @@ theorem scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_value_set_o
 
 end
 
-theorem scalar_weak_maximum_principle_ode_compare_supersolution
-    [I.Boundaryless]
-    [CompactSpace M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (T : Real) (hT : 0 <= T)
-    (X : Real -> (x : M) -> TangentSpace I x)
-    (u : Real -> M -> Real) (c : Real -> Real)
-    (F : Real -> Real -> Real) (K : NNReal)
-    (hw_cont : ContinuousOn
-      (fun p : Real × M => Real.exp (-(K : Real) * p.1) * (u p.1 p.2 - c p.1))
-      (spacetimeSlab (M := M) T))
-    (hw_mdiff : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      forall x : M, MDifferentiableAt I 𝓘(Real, Real)
-        (fun y : M => Real.exp (-(K : Real) * t) * (u t y - c t)) x)
-    (hw_grad : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      forall x : M, MDiffAt (T% fun y : M =>
-        gradientFun (I := I) (G.metric t)
-          (fun z : M => Real.exp (-(K : Real) * t) * (u t z - c t)) y) x)
-    (hu_time : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t -> forall x : M,
-      DifferentiableWithinAt Real (fun s : Real => u s x) (Set.Icc 0 T) t)
-    (hc_time : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      DifferentiableWithinAt Real c (Set.Icc 0 T) t)
-    (hu_space : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      forall y : M, MDifferentiableAt I 𝓘(Real, Real) (u t) y)
-    (hv_space : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      forall y : M, MDifferentiableAt I 𝓘(Real, Real)
-        (fun z : M => u t z - c t) y)
-    (hv_grad : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      forall x : M, MDiffAt (T% fun y : M =>
-        gradientFun (I := I) (G.metric t) (fun z : M => u t z - c t) y) x)
-    (hsuper : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t -> forall x : M,
-      F (u t x) t <= parabolicOperatorWithDrift (I := I) G T X u t x)
-    (hode : forall t : Real, t ∈ Set.Icc 0 T -> 0 < t ->
-      derivWithin c (Set.Icc 0 T) t = F (c t) t)
-    (hinit : forall x : M, c 0 <= u 0 x)
-    (hF_lip : forall t : Real, t ∈ Set.Icc 0 T ->
-      LipschitzOnWith K (fun a : Real => F a t)
-        (scalarWeakMaximumPrincipleValueSet (M := M) T u c)) :
-    forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, c t <= u t x :=
-  scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_value_set_of_regular_positive_time
-    (I := I) G T hT X u c F K hw_cont hw_mdiff hw_grad hu_time hc_time
-    hu_space hv_space hv_grad hsuper hode hinit hF_lip
-
 theorem scalar_weak_maximum_principle_ode_compare_subsolution
     [I.Boundaryless]
     [CompactSpace M]
@@ -2439,7 +2284,7 @@ theorem scalar_weak_maximum_principle_ode_compare_subsolution
     forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, u t x <= c t := by
   have hneg :
       forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, -c t <= -u t x :=
-    scalar_weak_maximum_principle_ode_compare_supersolution
+    scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_value_set_of_regular_positive_time
       (I := I) G T hT X (fun t x => -u t x) (fun t => -c t)
       (fun a t => -F (-a) t) K
       hw_cont hw_mdiff hw_grad hneg_u_time hneg_c_time
@@ -2488,7 +2333,7 @@ theorem scalar_weak_maximum_principle_ode_compare_supersolution_autonomous
       LipschitzOnWith K (fun a : Real => F a)
         (scalarWeakMaximumPrincipleValueSet (M := M) T u c)) :
     forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, c t <= u t x :=
-  scalar_weak_maximum_principle_ode_compare_supersolution
+  scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_value_set_of_regular_positive_time
     (I := I) G T hT X u c (fun a _ => F a) K
     hw_cont hw_mdiff hw_grad hu_time hc_time hu_space hv_space hv_grad
     hsuper hode hinit (fun t ht => by simpa using hF_lip t ht)
@@ -2659,7 +2504,7 @@ private theorem
     intro t ht
     exact (hF_lip t ⟨ht.1, le_trans ht.2 hT'lt.le⟩).mono
       (scalarWeakMaximumPrincipleValueSet_mono (M := M) hT'lt.le u c)
-  exact scalar_weak_maximum_principle_ode_compare_supersolution
+  exact scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_value_set_of_regular_positive_time
     (I := I) G T' hT'le X u c F K hw_cont hw_mdiff hw_grad
     hu_time hc_time' hu_space hv_space hv_grad hsuper hode' hinit hF_lip'
 

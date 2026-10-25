@@ -13,20 +13,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem scalar_le_of_inv_max_bound
-    {q Qend Qcap R Rlast L : ℝ} (hq : 0 < q) (hqend : q ≤ Qend) (hendcap : Qend ≤ Qcap)
-    (hlast : Rlast ≤ Qend) (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ L)
-    (hbudget : L ≤ Qend⁻¹ - Qcap⁻¹) : R ≤ Qcap :=
-  DifferentialGeometry.Analysis.le_of_abs_inv_max_sub_inv_max_le
-    hq hqend hendcap hlast hrec hbudget
-
-private theorem scalar_lt_of_inv_max_bound
-    {q Qend Qcap R Rlast L : ℝ} (hq : 0 < q) (hqend : q ≤ Qend) (hendcap : Qend ≤ Qcap)
-    (hlast : Rlast ≤ Qend) (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ L)
-    (hbudget : L < Qend⁻¹ - Qcap⁻¹) : R < Qcap :=
-  DifferentialGeometry.Analysis.lt_of_abs_inv_max_sub_inv_max_lt
-    hq hqend hendcap hlast hrec hbudget
-
 private theorem inv_max_initial_sub_terminal_le
     {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
@@ -103,7 +89,7 @@ private theorem exists_backwardPointTrace_of_crossing_time_lower_bound
           · have hcpos : 0 < (C : ℝ) := lt_of_le_of_ne C.coe_nonneg (Ne.symm hc)
             exact (mul_lt_mul_of_pos_left
               (sub_lt_sub_left (hcrossTime j le_rfl hl) _) hcpos).trans_le htime
-        have hlow := scalar_lt_of_inv_max_bound hq hqend hendcap.le hscalar hrec hstrict
+        have hlow := Analysis.lt_of_abs_inv_max_sub_inv_max_lt hq hqend hendcap.le hscalar hrec hstrict
         rw [← H.event_output j] at hlow
         obtain ⟨p, hp⟩ := (H.event j).exists_regularCrossing_of_scalar_lt
           (hOld j le_rfl hl) Qcap (hcap j le_rfl hl) (A.point j.succ le_rfl hl) hlow
@@ -117,7 +103,7 @@ private theorem exists_backwardPointTrace_of_crossing_time_lower_bound
     apply le_trans _ htime
     exact mul_le_mul_of_nonneg_left
       (sub_le_sub_left hct _) C.coe_nonneg
-  exact scalar_le_of_inv_max_bound hq hqend hendcap.le hscalar hrec hbudget
+  exact Analysis.le_of_abs_inv_max_sub_inv_max_le hq hqend hendcap.le hscalar hrec hbudget
 
 theorem ObservedHistory.exists_backwardPointTrace_to_terminal_of_cap_scalar_lower_bound
     (H : ObservedHistory.{u}) (i : Fin H.eventCount)

@@ -22,7 +22,7 @@ def conformalCircleGeodesicCurvature (f : ℂ → ℝ) (hf : ContDiff ℝ ∞ f)
       (conformalCircleTangent f) z (conformalCircleTangent f z))
     (conformalCircleNormal f z)
 
-private theorem conformal_exp_cancel (r : ℝ) :
+theorem conformal_exp_cancel (r : ℝ) :
     Real.exp (2 * r) * Real.exp (-r) ^ 2 = 1 := by
   rw [← Real.exp_nat_mul, ← Real.exp_add]
   ring_nf

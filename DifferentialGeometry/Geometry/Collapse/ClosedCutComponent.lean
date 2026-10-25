@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 
 set_option autoImplicit false
 
@@ -32,13 +33,6 @@ theorem sectionalBoundedBelowAt_pullbackMetricCross
     DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner,
     DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner]
   exact hK _ _
-
-theorem sectionalBoundedBelow_pullbackMetricCross
-    (g : SmoothRiemannianMetric J Y) (Φ : X ≃ₘ⟮I, J⟯ Y) {K : ℝ}
-    (hK : Riemannian.SectionalBoundedBelow g K) :
-    Riemannian.SectionalBoundedBelow
-      (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Φ) K :=
-  fun x => sectionalBoundedBelowAt_pullbackMetricCross g Φ x (hK (Φ x))
 
 omit [CompleteSpace F] in
 theorem pullbackMetricCross_symm_pullbackMetricCross
@@ -152,7 +146,7 @@ theorem exists_sectionalBoundedBelow_isInducedCutMetric_of_closed_cut_component
   obtain ⟨e, he⟩ := exists_diffeomorph_of_closed_cut_component M D i hclosed
   have hfun : (⇑e : (D.component i).Carrier → M.Carrier) = cutPieceMap D i := funext he
   refine ⟨DifferentialGeometry.Diffeomorph.pullbackMetricCross h e.symm,
-    sectionalBoundedBelow_pullbackMetricCross h e.symm hsec, ?_⟩
+    DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_pullbackMetricCross h e.symm hsec, ?_⟩
   intro x v w
   have hback := pullbackMetricCross_symm_pullbackMetricCross h e
   calc h.inner x v w
@@ -192,7 +186,7 @@ theorem sectionalBoundedBelow_of_isInducedCutMetric_of_closed
     rw [hh]
     exact (pullbackMetricCross_symm_pullbackMetricCross g e.symm).symm
   rw [hg]
-  exact sectionalBoundedBelow_pullbackMetricCross h e.symm hsec
+  exact DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_pullbackMetricCross h e.symm hsec
 
 theorem sectionalBoundedBelow_zero_of_nonnegative_cut_piece
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) (D : TorusDecomposition M) (K : ℕ)

@@ -39,20 +39,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-theorem chosenSecondPartialChartPushedU_isWeakPartial_of_chartPushedWeakPartialLp
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
-    (i l : Fin (Module.finrank ℝ E)) :
-    DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) l
-      (chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l)
-      (((chartPushedWeakPartialLp (I := I) (M := M) g α i
-        (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α i) u_h
-       ) : EuclN → ℝ))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  hasWeakPartialDeriv_chosenSecond_of_chartPushedWeakPartialLp
-    (I := I) (M := M) g α hu_h i l
-
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
 lemma exists_smooth_global_extension
@@ -152,7 +138,7 @@ private lemma cross_derivative_term_ibp_single
   have hw_isWeakPartial : ∀ j' : Fin (Module.finrank ℝ E),
       DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) j' (w j') v Ω :=
     fun j' =>
-      chosenSecondPartialChartPushedU_isWeakPartial_of_chartPushedWeakPartialLp
+      hasWeakPartialDeriv_chosenSecond_of_chartPushedWeakPartialLp
         (I := I) (M := M) g α hu_h i j'
   set K : Set EuclN := tsupport ψ with hK_def
   have hK_compact : IsCompact K := hψ_cs

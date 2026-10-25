@@ -18,6 +18,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -71,7 +72,7 @@ theorem edge_family_shared_smoothing_rankTwo :
       ∃ F : M → ℝ, ∀ p ∈ P,
         (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           ∀ x, |F x / ρ p - infDist x A| ≤ μ * Δ) ∧
-        (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+        (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

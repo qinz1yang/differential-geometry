@@ -9,6 +9,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 
 set_option autoImplicit false
 
@@ -128,15 +129,6 @@ private theorem norm_radialProfile_le_one {P : ℝ → ℝ} (hP : ContDiff ℝ �
     simpa [hP1] using h.le
   · simp [heq, hP1]
 
-private theorem convex_combination_pos {b x y : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
-    (hx : 0 < x) (hy : 0 < y) : 0 < (1 - b) * x + b * y := by
-  rcases eq_or_lt_of_le hb0 with h | h
-  · rw [← h]
-    linarith
-  · have h1 : 0 ≤ (1 - b) * x := mul_nonneg (by linarith) hx.le
-    have h2 : 0 < b * y := mul_pos h hy
-    linarith
-
 private theorem contDiff_affineProfileMix {P₀ P₁ : ℝ → ℝ} (hP₀ : ContDiff ℝ ∞ P₀)
     (hP₁ : ContDiff ℝ ∞ P₁) (b : ℝ) :
     ContDiff ℝ ∞ (fun s : ℝ => (1 - b) * P₀ s + b * P₁ s) :=
@@ -151,7 +143,7 @@ private theorem affineProfileMix_pos {P₀ P₁ : ℝ → ℝ} {b : ℝ} (hb : b
     (hP₀pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₀ s)
     (hP₁pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₁ s) :
     ∀ s, 0 ≤ s → s ≤ 1 → 0 < (1 - b) * P₀ s + b * P₁ s := fun s hs hs' =>
-  convex_combination_pos hb.1 hb.2 (hP₀pos s hs hs') (hP₁pos s hs hs')
+  Topology.ThreeManifold.Seifert.convex_comb_pos hb.1 hb.2 (hP₀pos s hs hs') (hP₁pos s hs hs')
 
 private theorem affineProfileMix_deriv_pos {P₀ P₁ : ℝ → ℝ} {b : ℝ} (hb : b ∈ Icc 0 1)
     (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
@@ -175,7 +167,7 @@ private theorem affineProfileMix_deriv_pos {P₀ P₁ : ℝ → ℝ} {b : ℝ} (
         b * deriv (fun r : ℝ => r * P₁ (r ^ 2)) r) r :=
     (hd0.const_mul (1 - b)).add (hd1.const_mul b)
   rw [e, hsum.deriv]
-  exact convex_combination_pos hb.1 hb.2 (hP₀mono r hr hr') (hP₁mono r hr hr')
+  exact Topology.ThreeManifold.Seifert.convex_comb_pos hb.1 hb.2 (hP₀mono r hr hr') (hP₁mono r hr hr')
 
 private theorem contDiff_radialProfileCylinder
     (rot : ℝ → E₂ ≃ₗᵢ[ℝ] E₂)
@@ -232,7 +224,7 @@ theorem surjOn_radial_disk
         rw [mul_div_assoc', mul_comm, hr', div_self hnu.ne']
       rw [hc, one_smul, hu, LinearIsometryEquiv.apply_symm_apply]
 
-private theorem surjOn_radialProfile
+theorem surjOn_radialProfile
     (rot : ℝ → E₂ ≃ₗᵢ[ℝ] E₂) {P₀ P₁ β φ : ℝ → ℝ}
     (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
     (hP₀1 : P₀ 1 = 1) (hP₁1 : P₁ 1 = 1)
@@ -318,17 +310,6 @@ theorem injOn_radial_profile_cylinder
     (by simpa [mem_closedBall, dist_zero_right] using hz)
     (by simpa [mem_closedBall, dist_zero_right] using hz') (by simpa [radialProfile] using hfst)
   exact Prod.ext hzz rfl
-
-theorem surjOn_radial_profile_cylinder
-    (rot : ℝ → E₂ ≃ₗᵢ[ℝ] E₂) {P₀ P₁ β φ : ℝ → ℝ}
-    (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
-    (hP₀1 : P₀ 1 = 1) (hP₁1 : P₁ 1 = 1)
-    (hφcont : ContinuousOn φ (Icc 0 1)) (hφ0 : φ 0 = 0) (hφ1 : φ 1 = 1) :
-    SurjOn (fun p : E₂ × ℝ =>
-      (rot (β p.2) (((1 - β p.2) * P₀ (‖p.1‖ ^ 2) +
-        β p.2 * P₁ (‖p.1‖ ^ 2)) • p.1), φ p.2))
-      (closedBall 0 1 ×ˢ Icc 0 1) (closedBall 0 1 ×ˢ Icc 0 1) :=
-  surjOn_radialProfile rot hP₀ hP₁ hP₀1 hP₁1 hφcont hφ0 hφ1
 
 theorem bijective_fderiv_radial_profile_cylinder_of_differentiableAt
     (rot : ℝ → E₂ ≃ₗᵢ[ℝ] E₂) {P₀ P₁ β φ : ℝ → ℝ}
@@ -451,7 +432,7 @@ theorem bijOn_radial_profile_cylinder
       hP₀mono hP₁mono hβ hφ01
   · simpa [F] using injOn_radial_profile_cylinder rot hP₀ hP₁ hP₀pos hP₁pos
       hP₀mono hP₁mono hβ hφmono
-  · simpa [F] using surjOn_radial_profile_cylinder rot hP₀ hP₁ hP₀1 hP₁1
+  · simpa [F] using surjOn_radialProfile rot hP₀ hP₁ hP₀1 hP₁1
       hφcont hφ0 hφ1
   · intro p hp
     simpa [F] using bijective_fderiv_radial_profile_cylinder rot hrot hP₀ hP₁ hP₀pos hP₁pos

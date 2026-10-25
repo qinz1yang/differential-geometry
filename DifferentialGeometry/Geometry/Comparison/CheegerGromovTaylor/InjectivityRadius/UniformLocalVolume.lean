@@ -120,7 +120,7 @@ theorem exists_local_volume_inj_radius_scale {ρ K : ℝ} (hρ : 0 < ρ) (hK : 0
               ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (R / 4))) ≤
           intrinsicInjRadius (I := I) g hEnorm p := by
   obtain ⟨r, hr, hrρ, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E) hρ hK.le
+    Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E) hρ hK.le
   let R : ℝ := min r (Real.pi / Real.sqrt K)
   have hR : 0 < R := lt_min hr (div_pos Real.pi_pos (Real.sqrt_pos.mpr hK))
   have hRr : R ≤ r := min_le_left _ _

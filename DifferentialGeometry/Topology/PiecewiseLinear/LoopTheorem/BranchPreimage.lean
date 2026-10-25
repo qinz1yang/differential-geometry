@@ -801,7 +801,7 @@ theorem exists_local_branchPreimage_manifold [T2Space M]
     rw [hHspace]
     exact hSball
   have hxC : x ∈ C := mem_of_mem_nhdsWithin hx hCnhds
-  have hxS : x ∈ S := ⟨hxC, mem_closedStar_self R hyR⟩
+  have hxS : x ∈ S := ⟨hxC, mem_closedStar_of_singleton_mem R hyR⟩
   have hstarWithin : closedStar R y ∈ 𝓝[L.space] y := by
     rw [← hR.space_eq]
     exact closedStar_mem_nhdsWithin R y

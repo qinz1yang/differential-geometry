@@ -21,10 +21,8 @@ open DifferentialGeometry.Analysis.Sobolev
   (iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero)
 open DifferentialGeometry.Analysis.Elliptic
   (exists_iteratedCovGrad_pointwiseTensorCurv_l2Norm_le)
-open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs cc_h1_jet_sq deTurckMetricPrincipalDefectTotal smooth_cc_tensor_h1_norm_sq_eq_covariant_jet hsJet_le
-    iteratedCovGrad_comp_norm norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound
-    smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
+open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs cc_h1_jet_sq deTurckMetricPrincipalDefectTotal hsJet_le iteratedCovGrad_comp_norm norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap) open DifferentialGeometry.Analysis.Sobolev (h1_norm_sq_jet)
+
 open DifferentialGeometry.Geometry.Curvature (pointwiseTensorCurv)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -185,7 +183,7 @@ private theorem defect_arg_h1_fixed
       _ = _ := by ring
   have hroot : ‖(⟨GT⟩ : SmoothCcTensorH1 g 0 4)‖ ≤
       ‖GT‖ + ‖covGrad (I := I) (M := M) g 0 4 GT‖ := by
-    have hsq := smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 4 GT
+    have hsq := Analysis.Sobolev.h1_norm_sq_jet (I := I) (M := M) g 0 4 GT
     refine le_of_sq_le_sq ?_ (add_nonneg (norm_nonneg _) (norm_nonneg _))
     rw [hsq]
     nlinarith [mul_nonneg (norm_nonneg GT)
@@ -292,7 +290,7 @@ theorem curvature_commutator_pairing_h5_uniform_bound
         simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
           iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add,
           Nat.add_zero] using
-            (smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 4 GT).symm
+            (Analysis.Sobolev.h1_norm_sq_jet (I := I) (M := M) g 0 4 GT).symm
       _ ≤ (Cg * y) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hGTh1 2
   have hjet1 := hjet 1 (by norm_num)
   have hjet2 := hjet 2 (by norm_num)
@@ -306,7 +304,7 @@ theorem curvature_commutator_pairing_h5_uniform_bound
       ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) Y‖ =
         ‖(⟨Y⟩ : SmoothCcTensorH1 g 0 2)‖ := by
     have hspectral := cc_h1_jet_sq (I := I) (M := M) g Y
-    have hintrinsic := smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 2 Y
+    have hintrinsic := Analysis.Sobolev.h1_norm_sq_jet (I := I) (M := M) g 0 2 Y
     nlinarith [norm_nonneg
       (ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) Y),
       norm_nonneg (⟨Y⟩ : SmoothCcTensorH1 g 0 2)]

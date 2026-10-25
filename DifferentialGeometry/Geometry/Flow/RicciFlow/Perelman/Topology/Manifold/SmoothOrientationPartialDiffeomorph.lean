@@ -3,6 +3,7 @@ import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Topology.Manifold.Orientation
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
 noncomputable section
 
@@ -21,29 +22,6 @@ def standardOrientationModel {n : ℕ} :
       (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) :=
   Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) (finCongr (by simp)) (standardOrientation 0)
 
-private theorem alternatingMap_domDomCongr_compLinearMap
-    {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
-    [AddCommGroup N] [Module R N] {ι ι' : Type*} (e : ι ≃ ι')
-    (f : M ≃ₗ[R] N) (v : M [⋀^ι]→ₗ[R] R) :
-    AlternatingMap.domDomCongr e (v.compLinearMap (f.symm : N →ₗ[R] M)) =
-      AlternatingMap.compLinearMap (AlternatingMap.domDomCongr e v) (f.symm : N →ₗ[R] M) := by
-  ext g
-  change v (fun i => f.symm (g (e i))) = v (fun i => f.symm (g (e i)))
-  rfl
-
-private theorem orientation_reindex_map_comm
-    {R M N : Type*} [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
-    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-    {ι ι' : Type*} (e : ι ≃ ι') (f : M ≃ₗ[R] N) (o : Orientation R M ι) :
-    Orientation.reindex R N e (Orientation.map ι f o) =
-      Orientation.map ι' f (Orientation.reindex R M e o) := by
-  induction o using Module.Ray.ind R with
-  | h v hv =>
-    have hfun : AlternatingMap.domDomCongr e (v.compLinearMap (f.symm : N →ₗ[R] M)) =
-        AlternatingMap.compLinearMap (AlternatingMap.domDomCongr e v) (f.symm : N →ₗ[R] M) :=
-      alternatingMap_domDomCongr_compLinearMap e f v
-    simp only [Orientation.map_apply, Orientation.reindex_apply, hfun]
-
 def reindexManifoldOrientationBy {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H M' : Type*} [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [TopologicalSpace M'] [ChartedSpace H M']
@@ -55,9 +33,9 @@ def reindexManifoldOrientationBy {E : Type*} [NormedAddCommGroup E] [NormedSpace
   locally_constant p x hx := by
     obtain ⟨U, hUo, hxU, hU, h⟩ := o.locally_constant p x hx
     refine ⟨U, hUo, hxU, hU, fun y hy => ?_⟩
-    have h1 := orientation_reindex_map_comm (R := ℝ) (M := TangentSpace I y) (N := E) e
+    have h1 := ThreeManifold.ConnectedSum.SeamOrientation.orientation_reindex_map_comm (R := ℝ) (M := TangentSpace I y) (N := E) e
       (DifferentialGeometry.tangentChartEquiv I M' p y (hU hy)) (o.orientation y)
-    have h2 := orientation_reindex_map_comm (R := ℝ) (M := TangentSpace I x) (N := E) e
+    have h2 := ThreeManifold.ConnectedSum.SeamOrientation.orientation_reindex_map_comm (R := ℝ) (M := TangentSpace I x) (N := E) e
       (DifferentialGeometry.tangentChartEquiv I M' p x hx) (o.orientation x)
     exact h1.symm.trans ((congrArg (Orientation.reindex ℝ E e) (h y hy)).trans h2)
 
@@ -132,7 +110,7 @@ theorem orientation_map_chartTangentEquiv_of_pullbackSmoothOrientation_eq
         (Orientation.map (Fin n) D.toLinearEquiv (standardOrientation x))
       = Orientation.map (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))
           D.toLinearEquiv standardOrientationModel := by
-    have h1 := orientation_reindex_map_comm (R := ℝ)
+    have h1 := ThreeManifold.ConnectedSum.SeamOrientation.orientation_reindex_map_comm (R := ℝ)
       (M := TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x)
       (N := EuclideanSpace ℝ (Fin n)) csIdx D.toLinearEquiv (standardOrientation x)
     have hstd' : Orientation.reindex ℝ

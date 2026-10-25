@@ -186,20 +186,6 @@ private theorem sumFin4Slot {Idx α : Type*} [Fintype Idx] [AddCommMonoid α]
     congr 1
     exact ((fin4ikjl (Idx := Idx)).left_inv u).symm
 
-private theorem sumPairProd {Idx : Type*} [Fintype Idx]
-    (A B : Idx -> Idx -> Real) :
-    (∑ a : Idx, ∑ c : Idx, A a c) *
-        (∑ b : Idx, ∑ d : Idx, B b d) =
-      ∑ a : Idx, ∑ c : Idx, ∑ b : Idx, ∑ d : Idx, A a c * B b d := by
-  classical
-  rw [Finset.sum_mul]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Finset.sum_mul]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [Finset.mul_sum]
-
 omit [FiniteDimensional ℝ E] in
 private theorem pairSum_eq
     {Idx : Type*} [Fintype Idx] {x : M}

@@ -2,6 +2,8 @@ import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivativ
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CovariantDerivativeComponents
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.ChartComponents
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.Field
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.ChartComponents
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -39,7 +41,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private lemma lieSecondOrder_operatorFieldApplication_value_invGram
+lemma lieSecondOrder_operatorFieldApplication_value_invGram
     (g₀ g₁ : SmoothRiemannianMetric I M) (D : SmoothCcTensor g₀ 0 4)
     (x : M) (i j : Fin (Module.finrank ℝ E)) :
     unitModel (I := I) (M := M) g₀ 2
@@ -58,7 +60,7 @@ private lemma lieSecondOrder_operatorFieldApplication_value_invGram
               ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j,
                 (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k₁]) := by
   classical
-  refine (deTurckLieSecondOrderPrincipalCoeff_apply_eq (I := I) g₀ g₁ D x
+  refine (deTurckLieSecondOrderPrincipalCoeff_operatorFieldApplication_eq (I := I) g₀ g₁ D x
     ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j]).trans ?_
   have hv0 : (![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] :
       Fin 2 → E) 0 = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := rfl
@@ -153,17 +155,8 @@ private lemma lieSecondOrder_operatorFieldApplication_value_invGram
   ring
 
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization (realizedGramDeriv)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (domDomCongrSection_unitModel unitModel_basisChart_eq_tensorChartComponentRaw
-  tensorChartComponentRaw tensorChartComponentRaw_add tensorChartComponentRaw_smul
-  secondOrderCovariantDerivativeCorrection firstOrderCovariantDerivativeCorrection iteratedCovGrad2_chartComponent_decomposition
-  iteratedCovGrad1_chartComponent_decomposition partialDeriv2_realizedGramDeriv_eq_half_sum_euclidPartial2
-  partialDeriv_realizedGramDeriv_eq_half_sum_euclidPartial
-  realizedGramDeriv_eventuallyEq_symm_scalarOnE_raw
-  euclidPartial_swap_chartPushedRaw_tensorChartComponentRaw covDerivLowerOrderTerm02_center_eq
-  covDerivLowerOrderTerm03_center_eq euclidPartial2_chartPushedRaw_eq_partialDeriv2_scalarOnE
-  partialDeriv_scalarOnE_eq_euclidPartial_local toEuclidean_extChartAt_mem_chartTargetEuclid
-  symm_toEuclidean_symm_toEuclidean_extChartAt)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (domDomCongrSection_unitModel unitModel_basisChart_eq_tensorChartComponentRaw tensorChartComponentRaw tensorChartComponentRaw_add tensorChartComponentRaw_smul secondOrderCovariantDerivativeCorrection firstOrderCovariantDerivativeCorrection iteratedCovGrad2_chartComponent_decomposition iteratedCovGrad1_chartComponent_decomposition partialDeriv2_realizedGramDeriv_eq_half_sum_euclidPartial2 partialDeriv_realizedGramDeriv_eq_half_sum_euclidPartial realizedGramDeriv_eventuallyEq_symm_scalarOnE_raw euclidPartial_swap_chartPushedRaw_tensorChartComponentRaw covDerivLowerOrderTerm02_center_eq covDerivLowerOrderTerm03_center_eq euclidPartial2_chartPushedRaw_eq_partialDeriv2_scalarOnE toEuclidean_extChartAt_mem_chartTargetEuclid symm_toEuclidean_symm_toEuclidean_extChartAt) open DifferentialGeometry.Analysis.Sobolev.Chart (partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw)
+
 open DifferentialGeometry.Analysis.Sobolev.Chart
   (chartPushedRaw chartPushedRaw_apply_of_mem chartTargetEuclid chartTargetEuclid_isOpen)
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
@@ -173,14 +166,6 @@ open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
   (chartDeTurckCorrectionPrincipalSymbolExprRaw chartDeTurckCorrectionHessBlockRaw)
 open DifferentialGeometry.Geometry.Operator (chartGramOnE chartInvGramOnE)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_frame0_eq_unitTensor (x b : M) :
-    chartFrameBasisModel (I := I) (M := M) x b 0 ![] = unitTensor (I := I) (M := M) b := by
-  apply ContinuousMultilinearMap.ext
-  intro v
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -195,20 +180,9 @@ private lemma lieTerm_rawComponent_eq_unitModel_frame
   rw [lieTerm_frame0_eq_unitTensor (I := I) (M := M) x b]
   rfl
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_euclidPartial_add_local
-    (l : Fin (Module.finrank ℝ E))
-    {f h : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hf : DifferentiableAt ℝ f y) (hh : DifferentiableAt ℝ h y) :
-    euclidPartial (E := E) l (fun z => f z + h z) y =
-      euclidPartial (E := E) l f y + euclidPartial (E := E) l h y := by
-  rw [euclidPartial_def, euclidPartial_def, euclidPartial_def, fderiv_fun_add hf hh,
-    add_apply]
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_covDerivLowerOrderTerm_differentiableAt_center
+lemma lieTerm_covDerivLowerOrderTerm_differentiableAt_center
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g₀ r s) (x : M)
     (m : Fin (Module.finrank ℝ E))
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -231,7 +205,7 @@ private lemma lieTerm_covDerivLowerOrderTerm_differentiableAt_center
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_euclidPartial_chartPushedRaw_differentiableAt_center
+lemma lieTerm_euclidPartial_chartPushedRaw_differentiableAt_center
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g₀ r s) (x : M)
     (k : Fin (Module.finrank ℝ E))
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -257,7 +231,7 @@ private lemma lieTerm_euclidPartial_chartPushedRaw_differentiableAt_center
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_unitModel4_basisChart_decomposition
+lemma lieTerm_unitModel4_basisChart_decomposition
     (g₀ : SmoothRiemannianMetric I M) (h : SmoothCcTensor g₀ 0 2) (x : M)
     (a b c d : Fin (Module.finrank ℝ E)) :
     unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 h) x
@@ -303,45 +277,8 @@ private lemma lieTerm_unitModel4_basisChart_decomposition
       (covDerivLowerOrderTerm (I := I) (M := M) g₀ 0 2 h x b ![] ![c, d])
       (toEuclidean (E := E) (extChartAt I x x)) :=
     lieTerm_covDerivLowerOrderTerm_differentiableAt_center (I := I) (M := M) g₀ 0 2 h x b ![] ![c, d]
-  rw [lieTerm_euclidPartial_add_local a hPdiff hQdiff]
+  rw [euclidPartial_add_local a hPdiff hQdiff]
   ring
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_unitModel3_basisChart_decomposition
-    (g₀ : SmoothRiemannianMetric I M) (h : SmoothCcTensor g₀ 0 2) (x : M)
-    (a b c : Fin (Module.finrank ℝ E)) :
-    unitModel (I := I) (M := M) g₀ 3 (iteratedCovGrad (I := I) g₀ 0 2 1 h) x
-        ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c] =
-      euclidPartial (E := E) a
-          (chartPushedRaw I x (tensorChartComponentRaw (I := I) (M := M) g₀ 0 2
-            h x ![] ![b, c]))
-          (toEuclidean (E := E) (extChartAt I x x))
-        + firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ h x ![a, b, c] := by
-  classical
-  have hmemsrc : x ∈ (chartAt H x).source := mem_chart_source H x
-  have hroundtrip : (extChartAt I x).symm
-      ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) (extChartAt I x x))) = x :=
-    symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) x hmemsrc
-  rw [show (![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c] :
-        Fin 3 → E) =
-      (fun j => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E ((![a, b, c] : Fin 3 → Fin (Module.finrank ℝ E)) j)) from by
-    funext j; fin_cases j <;> rfl]
-  rw [unitModel_basisChart_eq_tensorChartComponentRaw (I := I) (M := M) g₀ (2 + 1)
-    (iteratedCovGrad (I := I) g₀ 0 2 1 h) x (![a, b, c])]
-  rw [show tensorChartComponentRaw (I := I) (M := M) g₀ 0 (2 + 1)
-        (iteratedCovGrad (I := I) g₀ 0 2 1 h) x ![] (![a, b, c]) x =
-      tensorChartComponentRaw (I := I) (M := M) g₀ 0 (2 + 1)
-        (iteratedCovGrad (I := I) g₀ 0 2 1 h) x ![] (![a, b, c])
-        ((extChartAt I x).symm
-          ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) (extChartAt I x x)))) from by
-    rw [hroundtrip] ]
-  rw [iteratedCovGrad1_chartComponent_decomposition (I := I) g₀ h x (![a, b, c])]
-  have hJ0 : (![a, b, c] : Fin (2 + 1) → Fin (Module.finrank ℝ E)) 0 = a := rfl
-  have hJtail : Matrix.vecTail (![a, b, c] : Fin (2 + 1) → Fin (Module.finrank ℝ E)) = ![b, c] := by
-    funext j; fin_cases j <;> rfl
-  simp only [firstOrderCovariantDerivativeCorrection, hJ0, hJtail]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -406,7 +343,7 @@ private lemma lieTerm_scalarOnE_ccTensor02Symm_eventuallyEq_realizedGramDeriv
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma lieTerm_partialDeriv_ccTensor02Symm_scalar_eventuallyEq
+lemma lieTerm_partialDeriv_ccTensor02Symm_scalar_eventuallyEq
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -428,7 +365,7 @@ private lemma lieTerm_partialDeriv_ccTensor02Symm_scalar_eventuallyEq
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_secondOrderCovariantJet_chartComponent
+lemma lieTerm_secondOrderCovariantJet_chartComponent
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -470,7 +407,7 @@ private lemma lieTerm_secondOrderCovariantJet_chartComponent
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_firstOrderCovariantJet_chartComponent
+lemma lieTerm_firstOrderCovariantJet_chartComponent
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -504,7 +441,7 @@ private lemma lieTerm_firstOrderCovariantJet_chartComponent
         (by rw [extChartAt_source (I := I)]; exact mem_chart_source H x)
     rw [(extChartAt I x).right_inv htarget]
   have h :=
-    partialDeriv_scalarOnE_eq_euclidPartial_local
+    partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw
     (I := I) (M := M)
     (tensorChartComponentRaw (I := I) (M := M) g₀ 0 2
       (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![] ![b, c]) x a hYmem
@@ -515,73 +452,11 @@ private lemma lieTerm_firstOrderCovariantJet_chartComponent
   unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
   rw [hev1.fderiv_eq]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_chartInvGramOnE_center (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I) g x a b
-        (extChartAt I x x) =
-      chartInvGramMatrix (I := I) g x x a b := by
-  rw [DifferentialGeometry.Geometry.Operator.chartInvGramOnE_def]
-  have hx_source : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source (I := I)]; exact mem_chart_source H x
-  rw [(extChartAt I x).left_inv hx_source]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_chartGramOnE_center (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g x a b
-        (extChartAt I x x) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x a b := by
-  rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_def]
-  have hx_source : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source (I := I)]; exact mem_chart_source H x
-  rw [(extChartAt I x).left_inv hx_source]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_chartInvGramMatrix_symm (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) :
-    chartInvGramMatrix (I := I) g x x a b = chartInvGramMatrix (I := I) g x x b a := by
-  have hherm : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x
-    x)⁻¹.IsHermitian :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g x x).inv
-  have h := congrFun (congrFun hherm a) b
-  rw [Matrix.conjTranspose_apply, star_trivial] at h
-  exact h.symm
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_gram_invGram_collapse (g : SmoothRiemannianMetric I M) (x : M)
-    (l j : Fin (Module.finrank ℝ E)) :
-    (∑ k : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j *
-          chartInvGramMatrix (I := I) g x x k l) =
-      if l = j then (1 : ℝ) else 0 := by
-  classical
-  have hx_base : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
-    rw [TangentBundle.trivializationAt_baseSet]; exact mem_chart_source H x
-  have hmul :=
-    DifferentialGeometry.Geometry.Operator.chartInvGramMatrix_mul_chartGramMatrix (I := I)
-    g x hx_base
-  have h := congrFun (congrFun hmul l) j
-  rw [Matrix.mul_apply, Matrix.one_apply] at h
-  rw [show (∑ k : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j *
-        chartInvGramMatrix (I := I) g x x k l) =
-    ∑ k : Fin (Module.finrank ℝ E),
-      chartInvGramMatrix (I := I) g x x l k *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j from
-    Finset.sum_congr rfl (fun k _ => by
-      rw [lieTerm_chartInvGramMatrix_symm (I := I) g x k l]; ring)]
-  rw [h]
-
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma lieTerm_partialDeriv2_realizedGramDeriv_swap
+lemma lieTerm_partialDeriv2_realizedGramDeriv_swap
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -608,7 +483,7 @@ open DifferentialGeometry.Geometry.Operator (chartGramOnE chartInvGramOnE)
 omit [CompactSpace M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private lemma lieTerm_P2_halfCollapse
+lemma lieTerm_P2_halfCollapse
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -654,7 +529,7 @@ private lemma lieTerm_P2_halfCollapse
     rw [chartDeTurckCorrectionHessBlockRaw]
     refine congrArg (fun t : ℝ => (1 / 2 : ℝ) * t) ?_
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x k l]
+    rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x k l]
   have hstep1 : (∑ k : Fin (Module.finrank ℝ E),
       chartGramOnE (I := I) g₁ x k e (extChartAt I x x) *
         ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
@@ -679,10 +554,10 @@ private lemma lieTerm_P2_halfCollapse
           CIM a b * ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
             CIM k l * (pd2 d a l b + pd2 d b l a - pd2 d l a b)) from by
       refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [lieTerm_chartGramOnE_center (I := I) g₁ x k e]
+      rw [chartGramOnE_extChartAt_self (I := I) g₁ x k e]
       refine congrArg (fun t : ℝ => CGM k e * t) ?_
       refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => ?_))
-      rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x a b, hHB k a b]]
+      rw [chartInvGramOnE_extChartAt_self (I := I) g₁ x a b, hHB k a b]]
     simp only [Finset.mul_sum, Finset.sum_mul]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl (fun a _ => ?_)
@@ -721,14 +596,14 @@ private lemma lieTerm_P2_halfCollapse
         CIM k₁ l * ((1 / 2 : ℝ) * pd2 d l e k₁) := by
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun l _ => ?_))
-    rw [show CIM l k₁ = CIM k₁ l from lieTerm_chartInvGramMatrix_symm (I := I) g₁ x l k₁]
+    rw [show CIM l k₁ = CIM k₁ l from chartInvGramMatrix_self_symm (I := I) g₁ x l k₁]
   have hterm3 : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
       CIM a b * ((1 / 2 : ℝ) * pd2 d e a b)) =
       ∑ k₁ : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         CIM k₁ l * ((1 / 2 : ℝ) * pd2 d e l k₁) := by
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun l _ => ?_))
-    rw [show CIM l k₁ = CIM k₁ l from lieTerm_chartInvGramMatrix_symm (I := I) g₁ x l k₁]
+    rw [show CIM l k₁ = CIM k₁ l from chartInvGramMatrix_self_symm (I := I) g₁ x l k₁]
   have hsplit : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
       CIM a b * ((1 / 2 : ℝ) * (pd2 d a e b + pd2 d b e a - pd2 d e a b))) =
       (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
@@ -748,10 +623,7 @@ private lemma lieTerm_P2_halfCollapse
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl (fun l _ => ?_)
   ring
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (deTurckLieSecondOrderPrincipalCoeff deTurckLieSecondOrderPrincipalCoeff_apply_eq
-  cometricFinBasisTrace_eq_chartInvGram_bilin quadrilinearMapSlotBilinearAt
-  unitModel4SlotBilin_apply)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieSecondOrderPrincipalCoeff deTurckLieSecondOrderPrincipalCoeff_operatorFieldApplication_eq cometricFinBasisTrace_eq_chartInvGram_bilin quadrilinearMapSlotBilinearAt unitModel4SlotBilin_apply)
 
 def lieTopTail
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)

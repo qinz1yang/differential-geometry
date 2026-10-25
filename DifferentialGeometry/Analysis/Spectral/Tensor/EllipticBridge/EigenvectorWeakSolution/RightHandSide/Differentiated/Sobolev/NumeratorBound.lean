@@ -281,7 +281,7 @@ variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma layerA_coeff_contDiffOn
+lemma layerA_coeff_contDiffOn
     (a b : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ (⊤ : ℕ∞)
       (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedNon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBandPost
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckWideBand
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 
 set_option autoImplicit false
 noncomputable section
@@ -14,13 +15,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciF
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-
-theorem exists_pos_le_of_finite {ι : Type*} [Finite ι] (f : ι → ℝ) (hf : ∀ b, 0 < f b) :
-    ∃ d : ℝ, 0 < d ∧ ∀ b, d ≤ f b := by
-  rcases isEmpty_or_nonempty ι with hι | hι
-  · exact ⟨1, one_pos, fun b => isEmptyElim b⟩
-  · obtain ⟨b₀, hb₀⟩ := Finite.exists_min f
-    exact ⟨f b₀, hf b₀, hb₀⟩
 
 section Transport
 
@@ -142,7 +136,7 @@ theorem scalar_lower_on_neckSlab_flow (R : GeometricCutoffRecord H i p)
               2 * ((R.backward b.1.1).sliceMetric s).inner x v v) :=
     fun b => (R.backward b.1.1).slice_band_estimates_center (R.two_le_order b.1.1) (hδ b)
   choose d hd hband using hex
-  obtain ⟨d₀, hd₀, hle⟩ := exists_pos_le_of_finite d hd
+  obtain ⟨d₀, hd₀, hle⟩ := DifferentialGeometry.Topology.PiecewiseLinear.exists_pos_forall_le_of_finite d hd
   refine ⟨d₀, hd₀, fun s hs1 hs2 b x hx => ?_⟩
   have hsb : H.time i.succ - d b ≤ s := by linarith [hle b]
   have hδb : (40000 : ℝ) ≤ (R.delta b.1.1)⁻¹ := by
@@ -180,7 +174,7 @@ theorem metricScalarAt_eq_of_heq_homeo {A X : OrientedThreeStage.{u}} (h : X = A
 theorem postMetric_heq_flow (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (T.history N).horizon)
     (hact : (T.history N).activeStage ⟨s, hs0, hsh⟩ = i.castSucc) :
     HEq (postMetric T s) (((T.history N).event i).incoming.flow.base.metric s) := by
-  refine (postMetric_heq_stageMetric_ST T N ⟨s, hs0, hsh⟩).trans ?_
+  refine (DifferentialGeometry.RicciFlow.LongTime.postMetric_heq_stageMetric T N ⟨s, hs0, hsh⟩).trans ?_
   have key : ∀ j j' : Fin ((T.history N).eventCount + 1), j = j' →
       HEq ((T.history N).stageMetric j s) ((T.history N).stageMetric j' s) := by
     intro j j' hjj

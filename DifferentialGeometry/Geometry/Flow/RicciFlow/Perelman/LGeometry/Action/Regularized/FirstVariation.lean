@@ -87,7 +87,7 @@ theorem hasDerivAt_lRegularizedLagrangian
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem lRegularizedScalar_contDiffOn_two
+theorem lRegularizedScalar_contDiffOn_two
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f) :
     ContDiffOn Real 2
@@ -125,7 +125,7 @@ private theorem lRegularizedScalar_contDiffOn_two
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem lRegularizedSpeed_contDiffOn_two
+theorem lRegularizedSpeed_contDiffOn_two
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f) :
     ContDiffOn Real 2

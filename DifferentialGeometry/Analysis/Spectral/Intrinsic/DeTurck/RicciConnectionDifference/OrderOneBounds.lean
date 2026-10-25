@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrder
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
 import DifferentialGeometry.Analysis.Calculus.EnergyAbsorption
 import DifferentialGeometry.Geometry.Metric.TensorSymmetrization
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.QuadraticBounds
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_add_le
@@ -64,16 +65,6 @@ private local instance oneTensorRSNormedAddCommGroupOfRiemannianBundle
     NormedAddCommGroup (TensorRSSpace r s I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TensorRSSpace r s I y) x
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-  [SigmaCompactSpace M] in
-private lemma one_symm_eq (g : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g 0 2)
-    (hsymm : ∀ (x : M) (u w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g S x u w =
-        smoothCcTensorBilinForm (I := I) g S x w u) :
-    ccTensor02Symm (I := I) (M := M) g S = S := by
-  exact DifferentialGeometry.TensorMetric.symmetrization_eq_self_of_symm (I := I) (M := M) g S hsymm
 
 private def oneOut0312 : Equiv.Perm (Fin 4) :=
   ⟨![0, 3, 1, 2], ![0, 2, 3, 1], by decide, by decide⟩
@@ -192,24 +183,6 @@ private theorem reindexedOneTerm_riemannianFiberNormSq
       (connectionDifferenceContravariantInsertionField (I := I) g gm)) rho q x]
   exact oneTerm_riemannianFiberNormSq (I := I) (M := M) g gm sigma q x
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private theorem one_riemannianFiberNormSq_neg
-    (g : SmoothRiemannianMetric I M) (r s : Nat)
-    (x : M) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x (-v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_neg]
-  rw [← neg_one_smul Real
-    (TensorRSSpace.toModel (𝕜 := Real) (E := E) (I := I) (M := M)
-      (r := r) (s := s) (x := x) v),
-    tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
-
 omit [SigmaCompactSpace M] in
 theorem linearizedRicciConnectionDifferenceOrderOneKernel_fiberNormSq_le
     (g gm : SmoothRiemannianMetric I M) (x : M) :
@@ -260,51 +233,8 @@ theorem linearizedRicciConnectionDifferenceOrderOneKernel_fiberNormSq_le
     SmoothCcTensor.toSection_neg]
   change riemannianFiberNormSq (I := I) (M := M) g 3 4 x
       (-(A0 + A1 + A2 + A3 + A4)) ≤ 46 * Q
-  rw [one_riemannianFiberNormSq_neg (I := I) (M := M) g 3 4 x]
+  rw [riemannianFiberNormSq_neg_fib (I := I) (M := M) g 3 4 x]
   exact hsum
-
-omit [SigmaCompactSpace M] in
-private theorem one_insert_riemannianFiberNormSq
-    (g gm : SmoothRiemannianMetric I M) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 3 4 x
-        ((connectionDifferenceContravariantInsertionField (I := I) g gm).toSection x) ≤
-      (Module.finrank Real E : Real) ^ 2 *
-        riemannianFiberNormSq (I := I) (M := M) g 1 2 x
-          ((connectionDifferenceSection (I := I) gm g).toSection x) := by
-  let A := connectionDifferenceSection (I := I) gm g
-  let B := slotExtend (I := I) (M := M) g 1 2 A
-  have h0 :
-      riemannianFiberNormSq (I := I) (M := M) g 3 4 x
-          ((connectionDifferenceContravariantInsertionField (I := I) g gm).toSection x) =
-        riemannianFiberNormSq (I := I) (M := M) g 3 4 x
-          ((slotExtend (I := I) (M := M) g 2 3 B).toSection x) := by
-    rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
-      (I := I) (M := M) g gm]
-    simpa only [A, B, iteratedCovGrad_zero, Nat.add_zero] using
-      riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
-        (I := I) (M := M) g 3 4
-        (slotExtend (I := I) (M := M) g 2 3 B)
-        connectionDifferenceContrInsertionReindexPerm 0 x
-  have houter := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
-    (I := I) (M := M) g 2 3 B 0 x
-  have hinner := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
-    (I := I) (M := M) g 1 2 A 0 x
-  simp only [iteratedCovGrad_zero, Nat.add_zero] at houter hinner
-  rw [h0]
-  calc
-    _ ≤ (Module.finrank Real E : Real) *
-        riemannianFiberNormSq (I := I) (M := M) g 2 3 x
-          (B.toSection x) := houter
-    _ ≤ (Module.finrank Real E : Real) *
-        ((Module.finrank Real E : Real) *
-          riemannianFiberNormSq (I := I) (M := M) g 1 2 x
-            (A.toSection x)) :=
-      mul_le_mul_of_nonneg_left hinner (Nat.cast_nonneg (Module.finrank Real E))
-    _ = (Module.finrank Real E : Real) ^ 2 *
-        riemannianFiberNormSq (I := I) (M := M) g 1 2 x
-          ((connectionDifferenceSection (I := I) gm g).toSection x) := by
-      simp only [A]
-      ring
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
@@ -367,7 +297,7 @@ theorem linearizedRicciConnectionDifferenceOrderOneCoefficient_fiberNormSq_le (g
         exact congrArg (fun z : Real => Ca ^ 2 * z) hn.symm
   have hAi : Ai ≤ d ^ 2 * Ac := by
     simpa only [Ai, Ac, d] using
-      one_insert_riemannianFiberNormSq (I := I) (M := M) g gm x
+      aa_outer_le (I := I) (M := M) g gm x
   have hKr : Kr ≤ 46 * Ai := by
     simpa only [Kr, Ai] using linearizedRicciConnectionDifferenceOrderOneKernel_fiberNormSq_le (I := I) (M := M) g gm x
   have hTr : Tr ≤ Ct 0 := by
@@ -491,20 +421,6 @@ private theorem onePair_point
     simpa only [abs_abs] using sq_le_sq.mp hsqabs
   simpa only [abs_of_nonneg hrhs0] using hle
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private lemma one_bound_mono
-    (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
-    {a b : Real} (hab : a ≤ b)
-    (ha : metricCauchySchwarzBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g W) a) :
-    metricCauchySchwarzBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g W) b := by
-  intro x u v
-  exact (ha x u v).trans (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_right hab (Real.sqrt_nonneg _))
-    (Real.sqrt_nonneg _))
-
 theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothRiemannianMetric I M) :
     ∃ delta0 : Real, 0 < delta0 ∧ delta0 < 1 / 2 ∧
       ∀ (W : SmoothCcTensor g 0 2)
@@ -555,7 +471,7 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
         ccTensorBilinSymm (I := I) g P y u v := by
     intro y u v
     have hpath := metricPerturbationPath_inner_of_mem (I := I) (M := M)
-      g W 0 hWbound (zero_metricPerturbation_bound (I := I) (M := M) g)
+      g W 0 hWbound (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g)
       hsSmall y u v
     simpa only [gm, metricPerturbationPathFromZero, P, convexPerturbation, smul_zero,
       zero_add] using hpath
@@ -574,7 +490,7 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
       mul_le_mul_of_nonneg_right hsabs hdelta0'
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
-    one_bound_mono (I := I) (M := M) g P hrad
+    aa_bound_mono (I := I) (M := M) g P hrad
       hPraw
   have hgrad : ∀ y : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 y
@@ -603,8 +519,8 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
       _ ≤ C0 ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 3 x
           (D.toSection x) := mul_le_mul_of_nonneg_left (hgrad x) (sq_nonneg C0)
   have hWfix : ccTensor02Symm (I := I) (M := M) g W = W :=
-    one_symm_eq (I := I) (M := M) g W hWsymm
-  have hWpt := symmC0_riemannianFiberNormSq_le
+    ccTensor02Symm_eq_self (I := I) (M := M) g W hWsymm
+  have hWpt := riemannianFiberNormSq_ccTensor02Symm_zero_le_deTurckLieConnectionDifferenceDerivative
     (I := I) (M := M) g W hdelta0' hWbound
   rw [hWfix] at hWpt
   have hpt : ∀ x : M,

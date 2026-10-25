@@ -200,7 +200,7 @@ private lemma cauchySeq_tensorL2_of_componentBounded
           ((S (φ j)).toCcTensor : TensorL2 r s g)) := by
   classical
   obtain ⟨φ, hφ_mono, h_per_triple⟩ :=
-    tensorChartComponent_rellich_extraction (I := I) (M := M) g r s
+    tensorChartComponent_rellich_extraction_of_uniform_bound (I := I) (M := M) g r s
       (S := S) (R := R) hu_bdd
   obtain ⟨C, hC_nn, h_const_bound⟩ :=
     tensorL2_diff_sq_le_const_mul_sum_componentDiff_sq

@@ -16,13 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-private theorem activeStage_eq_of_mem_CXJF2 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
-    H.activeStage v = e.castSucc :=
-  (H.mem_stageDomain_iff v e.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
-
 theorem hRicC_gen_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT : (KH.toHistory.stageAt
@@ -165,7 +158,7 @@ theorem hRicC_gen_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   rcases Fin.eq_castSucc_or_eq_last k with ⟨e, rfl⟩ | rfl
   · have hte := hnext e rfl
     have hact : KH.toHistory.activeStage tI = e.castSucc :=
-      activeStage_eq_of_mem_CXJF2 KH.toHistory e tI hkt.le hte
+      activeStage_eq_of_slab KH.toHistory e tI hkt.le hte
     have hxR : (KH.toHistory.event e).incoming.flow.scalar t (A.point e.castSucc hka hkσ) ≤
         2 * (Qb * R) := by
       have h := hceilk e.castSucc hact hka hkσ

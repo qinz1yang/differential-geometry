@@ -73,21 +73,6 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 local notation "dimE" => Module.finrank ℝ E
 
-omit [FiniteDimensional ℝ E] [NeZero dimE] in
-private lemma contDiff_of_contDiffOn_zero_off_closed
-    {P : EuclN → ℝ} {U C : Set EuclN}
-    (hU : IsOpen U) (hC : IsClosed C) (hCU : C ⊆ U)
-    (hP : ContDiffOn ℝ ∞ P U) (hzero : ∀ y, y ∉ C → P y = 0) :
-    ContDiff ℝ ∞ P := by
-  classical
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy : y ∈ U
-  · exact hP.contDiffAt (hU.mem_nhds hy)
-  · refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
-    filter_upwards [hC.isOpen_compl.mem_nhds (fun hyC => hy (hCU hyC))] with z hz
-      using hzero z hz
-
 private structure ChartCutoff (α : M) {K : Set EuclN}
     (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
     where
@@ -133,7 +118,7 @@ private lemma cutoff_mul_coeff_contDiff (α : M) {K : Set EuclN}
     ContDiff ℝ ∞ (fun y => ζ.toFun y * c y) := by
   classical
   refine contDiff_of_contDiffOn_zero_off_closed
-    (U := chartTargetEuclid (I := I) (M := M) α) (C := tsupport ζ.toFun)
+    (U := chartTargetEuclid (I := I) (M := M) α) (K := tsupport ζ.toFun)
     (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α) (isClosed_tsupport _)
     ζ.tsupport_subset (ζ.smooth.contDiffOn.mul hc) ?_
   intro y hy
@@ -191,19 +176,6 @@ lemma euclidPartial_contDiff {v : EuclN → ℝ} (hv : ContDiff ℝ ∞ v)
   change ContDiff ℝ ∞
     (fun x => fderiv ℝ v x (EuclideanSpace.single l (1 : ℝ)))
   exact h
-
-omit [FiniteDimensional ℝ E] [NeZero dimE] in
-private lemma euclidPartial_eq_zero_of_notMem_tsupport {v : EuclN → ℝ}
-    (l : Fin dimE) {y : EuclN} (hy : y ∉ tsupport v) :
-    euclidPartial (E := E) l v y = 0 := by
-  classical
-  have hy_nhds : (tsupport v)ᶜ ∈ 𝓝 y :=
-    (isClosed_tsupport v).isOpen_compl.mem_nhds hy
-  have hv_zero_evt : v =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
-    Filter.eventually_of_mem hy_nhds
-      (fun y' hy' => image_eq_zero_of_notMem_tsupport hy')
-  rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hv_zero_evt,
-    fderiv_const_apply, zero_apply]
 
 omit [FiniteDimensional ℝ E] [NeZero dimE] in
 lemma euclidPartial_tsupport_subset {v : EuclN → ℝ}

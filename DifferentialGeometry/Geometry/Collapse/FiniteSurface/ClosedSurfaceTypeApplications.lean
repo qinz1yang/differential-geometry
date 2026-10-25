@@ -40,7 +40,7 @@ theorem roundTwoSphere_sectionalCurvature_pos (x : S2) {v w : TangentSpace (𝓡
 theorem not_nonempty_diffeomorph_torus_sphere :
     ¬ Nonempty (T2 ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), 𝓡 2⟯ S2) := by
   rintro ⟨Φ⟩
-  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
   have : Nonempty S2 := ConnectedSpace.toNonempty
   let x : S2 := Classical.arbitrary _
   obtain ⟨v, w, hvw⟩ :=

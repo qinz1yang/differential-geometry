@@ -31,23 +31,4 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {G₀ : VertexIndex 𝒦 𝒦' → M₁ → M₂}
   {c : VertexIndex 𝒦 𝒦' → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
 
-theorem exists_section34_relative_vertex_crossings
-    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
-      Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
-    (hG₀ : ∀ w, IsPLHomeomorphInto 3 (G₀ w) (Cc w))
-    (hclose : ∀ w, ∀ x ∈ Cc w, dist (G₀ w x) (h x) < ε w)
-    (hc : ∀ w, c w ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hchart : ∀ w, G₀ w '' Cc w ⊆ (c w).source) (hκ : ∀ w, 0 < κ w) :
-    ∃ G : VertexIndex 𝒦 𝒦' → M₁ → M₂,
-      (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) ∧
-      (∀ w x, dist (G w x) (G₀ w x) < κ w) ∧
-      (∀ w, G w '' Cc w ⊆ (c w).source) ∧
-      ∀ e, ∀ y ∈ (G (ends e).1 '' CpBd (ends e).1) ∩
-          (G (ends e).2 '' CpBd (ends e).2),
-        HasPLCrossingAt
-          (c (ends e).1 '' ((G (ends e).1 '' CpBd (ends e).1) ∩ (c (ends e).1).source))
-          (c (ends e).1 '' ((G (ends e).2 '' CpBd (ends e).2) ∩ (c (ends e).1).source))
-          (c (ends e).1 y) :=
-  exists_pl_surface_general_position hprep hG₀ hclose hc hchart hκ
-
 end DifferentialGeometry.Topology.PiecewiseLinear

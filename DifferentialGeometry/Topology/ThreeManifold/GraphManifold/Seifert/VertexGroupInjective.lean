@@ -58,7 +58,7 @@ theorem inclusionInj_of_preimage {A X : Set M} (h : A ⊆ X) (hpc : IsPathConnec
     (a₀ : (Subtype.val ⁻¹' A : Set X)) (ha₀ : Function.Injective
       (FundamentalGroup.map (subsetToAmbient (Subtype.val ⁻¹' A : Set X)) a₀)) :
     InclusionInj A X := by
-  have := pathConnectedSpace_preimage hpc h
+  have := pi1PathConnectedSpace_preimage hpc h
   exact inclusionInj_of_forall_preimage h fun a =>
     (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff _ a₀ a).mp ha₀
 
@@ -336,7 +336,7 @@ theorem injective_cutOpen_empty (hext : G.externalCount = 0)
     rw [G.cutOpen_univ]
     exact isClopen_univ
   rw [he, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-  exact (injective_subsetToAmbient_of_isClopen _ hcl _).comp (hinj y)
+  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.injective_subsetToAmbient_of_isClopen _ hcl _).comp (hinj y)
 
 theorem injective_comp_cutOpen_empty (hext : G.externalCount = 0)
     (hports : ∀ i, (G.pieceBoundaryTori i).incompressible) {X : Type*} [TopologicalSpace X]

@@ -68,7 +68,7 @@ private lemma chartSmoothExt_apply_of_mem_chartTargetEuclid
   exact hy
 
 omit [IsManifold I ∞ M] in
-private lemma chartSmoothExt_apply_of_notMem_chartTargetEuclid
+lemma chartSmoothExt_apply_of_notMem_chartTargetEuclid
     (α : M) (f : M → ℝ) {y : EuclN}
     (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
     chartSmoothExt (I := I) (M := M) α f y = 0 := by
@@ -89,26 +89,6 @@ private lemma chartSmoothExt_eq_chartPushed_on_target
   rw [chartSmoothExt_apply_of_mem_chartTargetEuclid (I := I) (M := M) α _ hy]
   unfold chartPushed
   rfl
-
-omit [IsManifold I ∞ M] in
-private lemma image_toEuclidean_chart_tsupport_isCompact
-    [CompactSpace M] {f : M → ℝ} {α : M}
-    (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    IsCompact ((toEuclidean (E := E)) ''
-      ((extChartAt I α) '' (tsupport f))) := by
-  have hKE := image_extChartAt_tsupport_compact_subset_target
-    (I := I) (M := M) (u := f) (α := α) hf_support
-  exact hKE.1.image (toEuclidean (E := E)).continuous
-
-omit [IsManifold I ∞ M] in
-private lemma image_toEuclidean_chart_tsupport_subset_chartTargetEuclid
-    {f : M → ℝ} {α : M}
-    (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    (toEuclidean (E := E)) ''
-        ((extChartAt I α) '' (tsupport f)) ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-  image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
-    (I := I) (M := M) (u := f) (α := α) hf_support
 
 omit [IsManifold I ∞ M] in
 private lemma chartSmoothExt_eq_zero_off_image_tsupport
@@ -143,8 +123,8 @@ private lemma hasCompactSupport_chartSmoothExt
   set K : Set EuclN :=
     (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) with hK_def
   have hK_compact : IsCompact K :=
-    image_toEuclidean_chart_tsupport_isCompact
-      (I := I) (M := M) (f := f) (α := α) hf_support
+    image_toEuclidean_extChartAt_tsupport_compact
+      (I := I) (M := M) (u := f) (α := α) hf_support
   apply HasCompactSupport.of_support_subset_isCompact hK_compact
   intro y hy_support
   by_contra hyK
@@ -162,8 +142,8 @@ private lemma tsupport_chartSmoothExt_subset
   set K : Set EuclN :=
     (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) with hK_def
   have hK_compact : IsCompact K :=
-    image_toEuclidean_chart_tsupport_isCompact
-      (I := I) (M := M) (f := f) (α := α) hf_support
+    image_toEuclidean_extChartAt_tsupport_compact
+      (I := I) (M := M) (u := f) (α := α) hf_support
   have hK_closed : IsClosed K := hK_compact.isClosed
   have h_support_sub : Function.support (chartSmoothExt (I := I) (M := M) α f) ⊆ K := by
     intro y hy
@@ -258,8 +238,8 @@ private lemma contDiff_chartSmoothExt
         ((extChartAt I α) '' (tsupport f)) := by
       intro hy_in
       apply hy_target
-      exact image_toEuclidean_chart_tsupport_subset_chartTargetEuclid
-        (I := I) (M := M) (f := f) (α := α) hf_support hy_in
+      exact image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
+        (I := I) (M := M) (u := f) (α := α) hf_support hy_in
     exact contDiffAt_chartSmoothExt_of_notMem_image_tsupport
       (I := I) (M := M) α (f := f) hf_support hf_compact hy_off
 
@@ -509,13 +489,6 @@ private lemma chartSmoothExt_morrey_sup_uniform
       linarith
     exact h_RHS_nn
 
-omit [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-private lemma chartSmoothExt_eq_zero_off_target
-    (α : M) (f : M → ℝ) {y : EuclN}
-    (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
-    chartSmoothExt (I := I) (M := M) α f y = 0 :=
-  chartSmoothExt_apply_of_notMem_chartTargetEuclid (I := I) (M := M) α f hy
-
 omit [FiniteDimensional ℝ E] in
 private lemma fderiv_eq_zero_off_tsupport_subset_closed
     {h : EuclN → ℝ} {K : Set EuclN} (hK_closed : IsClosed K)
@@ -547,7 +520,7 @@ private lemma eLpNorm_chartSmoothExt_eq_restrict_target
     by_cases hy : y ∈ Ω
     · rw [Set.indicator_of_mem hy]
     · rw [Set.indicator_of_notMem hy]
-      exact chartSmoothExt_eq_zero_off_target (I := I) (M := M) α f hy
+      exact chartSmoothExt_apply_of_notMem_chartTargetEuclid (I := I) (M := M) α f hy
   calc eLpNorm h q volume
       = eLpNorm (Ω.indicator h) q volume := by rw [← h_eq]
     _ = eLpNorm h q (volume.restrict Ω) :=
@@ -634,7 +607,7 @@ private lemma eLpNorm_chartSmoothExt_pou_mul_restrict_ball_eq_restrict_target
     by_cases hy : y ∈ Ω
     · rw [Set.indicator_of_mem hy]
     · rw [Set.indicator_of_notMem hy]
-      exact chartSmoothExt_eq_zero_off_target (I := I) (M := M) α _ hy
+      exact chartSmoothExt_apply_of_notMem_chartTargetEuclid (I := I) (M := M) α _ hy
   calc eLpNorm h q (volume.restrict BR)
       = eLpNorm (BR.indicator h) q volume :=
         (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas).symm
@@ -745,7 +718,7 @@ private lemma eLpNorm_chartSmoothExt_ball_le_wkpNormChart
   exact eLpNorm_chartPushed_p_le_wkpNorm_one (I := I) (M := M) (p := q) u α
 
 omit [FiniteDimensional ℝ E] in
-private lemma euclN_norm_le_sum_components_norms (w : EuclN) :
+lemma euclN_norm_le_sum_components_norms (w : EuclN) :
     ‖w‖ ≤ ∑ i : Fin (Module.finrank ℝ E), ‖w i‖ := by
   classical
   have h_w_sum :
@@ -788,7 +761,7 @@ private lemma norm_fderiv_eq_norm_partials_local
   rw [h_fderiv_norm_eq_v, h_v_eq_components]
 
 omit [FiniteDimensional ℝ E] in
-private lemma norm_fderiv_le_sum_partials_local
+lemma norm_fderiv_le_sum_partials_local
     (ψ : EuclN → ℝ) (y : EuclN) :
     ‖fderiv ℝ ψ y‖ ≤
       ∑ i : Fin (Module.finrank ℝ E), ‖(fderiv ℝ ψ y) (EuclideanSpace.single i 1)‖ := by
@@ -800,7 +773,7 @@ private lemma norm_fderiv_le_sum_partials_local
   simp
 
 omit [FiniteDimensional ℝ E] in
-private lemma eLpNorm_norm_fderiv_le_sum_eLpNorm_partials
+lemma eLpNorm_norm_fderiv_le_sum_eLpNorm_partials
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) {μ : Measure EuclN}
     {f : EuclN → ℝ} (hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f) :
     eLpNorm (fun z : EuclN => ‖fderiv ℝ f z‖) q μ ≤
@@ -853,7 +826,7 @@ private lemma eLpNorm_norm_fderiv_le_sum_eLpNorm_partials
   rw [eLpNorm_norm _ (h_aesm_comp i)]
 
 omit [FiniteDimensional ℝ E] in
-private lemma classical_partial_ae_eq_chosenWeakPartial_local
+lemma classical_partial_ae_eq_chosenWeakPartial_local
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     {f : EuclN → ℝ} (hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f)
     (hf_compact : HasCompactSupport f) (hf_support : tsupport f ⊆ Ω)
@@ -894,7 +867,7 @@ private lemma classical_partial_ae_eq_chosenWeakPartial_local
     h_classical_isWeak h_chosen_isWeak h_classical_local h_chosen_local
 
 omit [FiniteDimensional ℝ E] in
-private lemma eLpNorm_norm_fderiv_le_d_mul_wkpNorm
+lemma eLpNorm_norm_fderiv_le_d_mul_wkpNorm
     [NeZero (Module.finrank ℝ E)]
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     {f : EuclN → ℝ} (hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -1402,7 +1375,7 @@ private lemma eLpNorm_riemannianMeasure_le_const_mul_wkpNormChart
   rw [show (∑ α ∈ S, ENNReal.ofReal (Cα α)) = ENNReal.ofReal (∑ α ∈ S, Cα α) from ?_]
   refine (ENNReal.ofReal_sum_of_nonneg (fun α _ => (hCα_pos α).le)).symm
 
-private lemma tendsto_one_div_natCast_add_one :
+lemma tendsto_one_div_natCast_add_one :
     Tendsto (fun n : ℕ => 1 / (n + 1 : ℝ)) atTop (nhds 0) := by
   have hcast : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop

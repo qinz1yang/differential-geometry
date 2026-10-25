@@ -42,157 +42,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] in
-lemma sharpDiff_wkpNorm_coef_mul_factor_le_uniform
-    (α : M) (K : ℕ)
-    {coef : EuclN → ℝ}
-    (hcoef_chart : ContDiffOn ℝ (⊤ : ℕ∞) coef
-      (chartTargetEuclid (I := I) (M := M) α)) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ factor : EuclN → ℝ,
-      MemWkp (d := Module.finrank ℝ E) K 2 factor
-          (chartTargetEuclid (I := I) (M := M) α) →
-      (factor =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartPouKernel (I := I) (M := M) α)] (fun _ => (0 : ℝ))) →
-      MemWkp (d := Module.finrank ℝ E) K 2
-          (fun y => coef y * factor y)
-          (chartTargetEuclid (I := I) (M := M) α) ∧
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => coef y * factor y)
-            (chartTargetEuclid (I := I) (M := M) α)
-          ≤ ENNReal.ofReal C *
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 factor
-              (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hKα_compact : IsCompact (chartPouKernel (I := I) (M := M) α) :=
-    chartPouKernel_isCompact (I := I) (M := M) α
-  have hKα_in : chartPouKernel (I := I) (M := M) α ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  obtain ⟨δ, χ, _hδ_pos, _hδ_in, hχ_smooth, hχ_cs, _hχ_range, hχ_one, hχ_tsupp⟩ :=
-    exists_smooth_cutoff_with_neighborhood (d := Module.finrank ℝ E)
-      hKα_compact hΩ_open hKα_in
-  have hχ_coef_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun y => χ y * coef y) := by
-    have h_open_compl : IsOpen ((tsupport χ)ᶜ) :=
-      (isClosed_tsupport _).isOpen_compl
-    rw [contDiff_iff_contDiffAt]
-    intro y
-    by_cases hy_support : y ∈ tsupport χ
-    · have hy_chart : y ∈ chartTargetEuclid (I := I) (M := M) α := hχ_tsupp hy_support
-      exact hχ_smooth.contDiffAt.mul
-        ((hcoef_chart y hy_chart).contDiffAt (hΩ_open.mem_nhds hy_chart))
-    · have h_eq_zero : (fun y => χ y * coef y)
-          =ᶠ[𝓝 y] (fun _ : EuclN => (0 : ℝ)) := by
-        filter_upwards [h_open_compl.mem_nhds hy_support] with z hz
-        rw [image_eq_zero_of_notMem_tsupport hz, zero_mul]
-      exact contDiffAt_const.congr_of_eventuallyEq h_eq_zero
-  have hχ_coef_cs : HasCompactSupport (fun y => χ y * coef y) :=
-    HasCompactSupport.mul_right hχ_cs
-  obtain ⟨C₀, hC₀_nn, hC₀_bd⟩ :=
-    exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
-      (d := Module.finrank ℝ E) hχ_coef_smooth hχ_coef_cs K
-  obtain ⟨Kc, hKc_pos, hKc_bd⟩ :=
-    wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ_open hχ_coef_smooth
-      hC₀_nn (fun j _hj y _hy => hC₀_bd y j _hj)
-  set Cδ : Set EuclN := Metric.cthickening δ (chartPouKernel (I := I) (M := M) α)
-    with hCδ_def
-  have hCδ_closed : IsClosed Cδ := Metric.isClosed_cthickening
-  have hCδ_meas : MeasurableSet Cδ := hCδ_closed.measurableSet
-  have hΩ_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    hΩ_open.measurableSet
-  refine ⟨Kc, le_of_lt hKc_pos, fun factor hfactor_memWkp hfactor_ae_zero => ?_⟩
-  have h_prod_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => (χ y * coef y) * factor y)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    MemWkp.smul_smooth_bounded (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hχ_coef_smooth
-      (fun j _hj y _hy => hC₀_bd y j _hj) hfactor_memWkp
-  have h_ae_eq : (fun y => (χ y * coef y) * factor y)
-      =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y => coef y * factor y) := by
-    have h_eq_on_Cδ : (fun y => (χ y * coef y) * factor y)
-        =ᵐ[(volume : Measure EuclN).restrict Cδ]
-        (fun y => coef y * factor y) := by
-      refine (ae_restrict_iff' hCδ_meas).mpr ?_
-      refine Filter.Eventually.of_forall fun y hy => ?_
-      have hχy : χ y = 1 := hχ_one y hy
-      change (χ y * coef y) * factor y = coef y * factor y
-      rw [hχy]; ring
-    have hKα_in_Cδ : chartPouKernel (I := I) (M := M) α ⊆ Cδ :=
-      Metric.self_subset_cthickening _
-    have h_diff_sub : chartTargetEuclid (I := I) (M := M) α \ Cδ ⊆
-        chartTargetEuclid (I := I) (M := M) α \
-          chartPouKernel (I := I) (M := M) α := fun y hy =>
-      ⟨hy.1, fun hyK => hy.2 (hKα_in_Cδ hyK)⟩
-    have h_factor_ae_zero_diff : factor =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \ Cδ)] (fun _ => (0 : ℝ)) := by
-      have h_abs : (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α \ Cδ) ≪
-          (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α \
-            chartPouKernel (I := I) (M := M) α) :=
-        MeasureTheory.Measure.absolutelyContinuous_of_le
-          (MeasureTheory.Measure.restrict_mono h_diff_sub le_rfl)
-      exact h_abs.ae_le hfactor_ae_zero
-    have h_eq_on_diff : (fun y => (χ y * coef y) * factor y)
-        =ᵐ[(volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α \ Cδ)]
-        (fun y => coef y * factor y) := by
-      filter_upwards [h_factor_ae_zero_diff] with y hy
-      show (χ y * coef y) * factor y = coef y * factor y
-      rw [hy]; ring
-    have h_eq_on_inter : (fun y => (χ y * coef y) * factor y)
-        =ᵐ[(volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α ∩ Cδ)]
-        (fun y => coef y * factor y) := by
-      have h_abs : (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α ∩ Cδ) ≪
-          (volume : Measure EuclN).restrict Cδ :=
-        MeasureTheory.Measure.absolutelyContinuous_of_le
-          (MeasureTheory.Measure.restrict_mono Set.inter_subset_right le_rfl)
-      exact h_abs.ae_le h_eq_on_Cδ
-    have h_diff_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α \ Cδ) :=
-      hΩ_meas.diff hCδ_meas
-    have h_cover : chartTargetEuclid (I := I) (M := M) α =
-        (chartTargetEuclid (I := I) (M := M) α ∩ Cδ) ∪
-          (chartTargetEuclid (I := I) (M := M) α \ Cδ) := by
-      ext y; constructor
-      · intro hy
-        by_cases h : y ∈ Cδ
-        · exact Or.inl ⟨hy, h⟩
-        · exact Or.inr ⟨hy, h⟩
-      · rintro (⟨hy, _⟩ | ⟨hy, _⟩) <;> exact hy
-    have h_disj : Disjoint
-        (chartTargetEuclid (I := I) (M := M) α ∩ Cδ)
-        (chartTargetEuclid (I := I) (M := M) α \ Cδ) :=
-      Set.disjoint_left.mpr fun y hy hy' => hy'.2 hy.2
-    have hΩ_restrict_eq : (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α) =
-        (volume : Measure EuclN).restrict
-          ((chartTargetEuclid (I := I) (M := M) α ∩ Cδ) ∪
-            (chartTargetEuclid (I := I) (M := M) α \ Cδ)) := by
-      rw [← h_cover]
-    rw [hΩ_restrict_eq, MeasureTheory.Measure.restrict_union h_disj h_diff_meas]
-    exact (MeasureTheory.ae_add_measure_iff).mpr ⟨h_eq_on_inter, h_eq_on_diff⟩
-  have h_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => coef y * factor y) (chartTargetEuclid (I := I) (M := M) α) :=
-    (MemWkp_congr_ae (d := Module.finrank ℝ E)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae_eq).mp h_prod_memWkp
-  refine ⟨h_memWkp, ?_⟩
-  have h_norm_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-      (fun y => coef y * factor y) (chartTargetEuclid (I := I) (M := M) α) =
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun y => (χ y * coef y) * factor y)
-        (chartTargetEuclid (I := I) (M := M) α) :=
-    (wkpNorm_congr_ae (d := Module.finrank ℝ E)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae_eq).symm
-  rw [h_norm_eq]
-  exact hKc_bd hfactor_memWkp
-
-omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma sharpDiff_wkpNorm_indicator_eq
     (α : M) (K : ℕ) {Q : EuclN → ℝ}
@@ -256,14 +105,6 @@ lemma sharpDiff_eigen_inv_nn
     (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
   le_trans zero_le_one
     (eigen_inv_one_le (I := I) (M := M) g r s i)
-
-omit [CompleteSpace E] in
-lemma sharpDiff_pow_eigen_inv_mono
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) {a b : ℕ} (hab : a ≤ b) :
-    (i.fst.val)⁻¹ ^ a ≤ (i.fst.val)⁻¹ ^ b :=
-  pow_le_pow_right₀
-    (eigen_inv_one_le (I := I) (M := M) g r s i) hab
 
 open DifferentialGeometry.Analysis.Spectral in
 structure EigenvectorChartRightHandSideDifferentiatedSharpWkpBounds
@@ -668,7 +509,7 @@ private lemma sharpDiff_recursion
           C_K1 e_K1 hC_K1_nn hAtomE_bd
           h_prev_mem_succ h_prev_ae_zero
       obtain ⟨Cden, hCden_nn, hCden_bd⟩ :=
-        sharpDiff_wkpNorm_coef_mul_factor_le_uniform (I := I) (M := M) α K
+        sharp_wkpNorm_coef_mul_factor_le_uniform (I := I) (M := M) α K
           (one_div_densityOnEuclid_contDiffOn
             (I := I) (M := M) g α)
       refine ⟨Cden * Cnum, eNum, mul_nonneg hCden_nn hCnum_nn, fun i => ?_⟩

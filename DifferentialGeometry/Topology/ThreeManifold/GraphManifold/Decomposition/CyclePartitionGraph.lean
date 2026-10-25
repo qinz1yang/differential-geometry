@@ -75,7 +75,7 @@ theorem nonempty_cyclePartition (hsph : D.sphereSeamCount = 0)
   let src : Fin D.handleCount → V := fun h => ⟨D.handleEnd h false, D.isBall_handleEnd hball h false⟩
   let tgt : Fin D.handleCount → V := fun h => ⟨D.handleEnd h true, D.isBall_handleEnd hball h true⟩
   obtain ⟨C, nC, hfin, hpos, vtx, edg, hcyc⟩ :=
-    exists_cycle_decomposition_of_degree_two src tgt (D.card_src_add_card_tgt_eq_two hsph hball)
+    Combinatorics.exists_cycle_decomposition_of_degree_two src tgt (D.card_src_add_card_tgt_eq_two hsph hball)
   let eC : Fin (Nat.card C) ≃ C := (Finite.equivFin C).symm
   let σC : (Σ j : Fin (Nat.card C), Fin (nC (eC j))) ≃ Σ c : C, Fin (nC c) :=
     Equiv.sigmaCongrLeft (β := fun c => Fin (nC c)) eC

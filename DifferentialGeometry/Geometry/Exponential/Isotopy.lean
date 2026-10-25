@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.GlobalDiffeomorphism
 import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
+import DifferentialGeometry.Geometry.Metric.HCX3ExtNoSpeed
 
 set_option autoImplicit false
 
@@ -21,14 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
-
-omit [LocallyCompactSpace M] in
-private theorem scaledExp_zero_S15 (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (X : ∀ y : M, TangentSpace I y) (x : M) :
-    scaledExp g hEnorm X 0 x = x := by
-  simp only [scaledExp, zero_smul]
-  exact expMapIntrinsic_zero g hEnorm x
 
 theorem exp_flow_of_inverse_cocycle (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -73,13 +66,13 @@ theorem exp_flow_of_inverse_cocycle (g : SmoothRiemannianMetric I M)
   · intro hG1 t ht x
     have h0 : G 0 x = x := by
       have := hG1 0 x
-      rwa [clamp_zero, scaledExp_zero_S15 g hEnorm] at this
+      rwa [clamp_zero, scaledExp_zero g hEnorm] at this
     have ht' : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2) :=
       ⟨(show (-1 / 2 : ℝ) < 0 by norm_num).trans_le ht.1,
         ht.2.trans_lt (show (1 : ℝ) < 3 / 2 by norm_num)⟩
     simp only [h0, clamp_eq_self ht']
   · intro s y
-    rw [clamp_zero, scaledExp_zero_S15 g hEnorm]
+    rw [clamp_zero, scaledExp_zero g hEnorm]
   · intro hG1 s t y hy
     have h1 : scaledExp g hEnorm X (clamp s) y = y :=
       scaledExp_zero_field g hEnorm X _ hy
@@ -89,7 +82,7 @@ theorem exp_flow_of_inverse_cocycle (g : SmoothRiemannianMetric I M)
     simp only [h2]
     exact scaledExp_zero_field g hEnorm X _ hy
   · intro hG2 μ hμ p htan
-    rw [clamp_zero, scaledExp_zero_S15 g hEnorm]
+    rw [clamp_zero, scaledExp_zero g hEnorm]
     have hμ' : μ ∈ Ioo (-1 / 2 : ℝ) (3 / 2) :=
       ⟨(show (-1 / 2 : ℝ) < 0 by norm_num).trans_le hμ.1,
         hμ.2.trans_lt (show (1 : ℝ) < 3 / 2 by norm_num)⟩

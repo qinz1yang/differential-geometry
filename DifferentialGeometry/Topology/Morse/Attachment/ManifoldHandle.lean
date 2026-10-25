@@ -649,7 +649,7 @@ theorem cocoreModelPoint_norm_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 
   · change morseNorm n (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (p.1 : EuclideanSpace ℝ (Fin k)))) (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))) ^ 2 ≤
       (Real.sqrt (2 * ε + 2 * r ^ 2)) ^ 2
-    rw [morseNorm_recombine_sq hk (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
+    rw [morseNorm_sq_recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
       (p.1 : EuclideanSpace ℝ (Fin k)))) (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))]
     have h1 : ‖negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (p.1 : EuclideanSpace ℝ (Fin k)))‖ ^ 2 = 2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 := by
@@ -688,7 +688,7 @@ theorem modelLowerRoundMap_cocore_norm_le {n k : ℕ} (hk : k ≤ n) (ε r δ θ
     have hneg : ‖negPart hk (cocoreModelPoint hk ε r p)‖ ^ 2 =
         2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 := by
       dsimp [cocoreModelPoint]
-      rw [negPart_recombine]
+      rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
       rw [negPart_cellMap_norm_sq hk
         (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (p.1 : EuclideanSpace ℝ (Fin k))]
@@ -887,7 +887,7 @@ theorem negPart_cocoreModelPoint {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
       negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (p.1 : EuclideanSpace ℝ (Fin k))) := by
   dsimp [cocoreModelPoint]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem posPart_cocoreModelPoint {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (p : CellBoundary k × ClosedCell (n - k)) :
@@ -4096,14 +4096,6 @@ theorem contMDiff_morseLowerInclusion {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ 
   apply Quot.sound
   refine ⟨a, Or.inl ?_⟩
   constructor <;> rfl
-
-theorem morseAttachedIsManifold {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ : ℝ)
-    (hε : 0 ≤ ε) (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) :
-    @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
-      (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
-      (morseAttachedSpace hk c ε r δ hε hδ0 hδr hr) _
-      (morseAttachedChartedSpace hk c ε r δ hε hδ0 hδr hr) := by
-  exact morseAttachedIsManifoldNatural hk c ε r δ hε hδ0 hδr hr
 
 noncomputable def morseAttachedDiffeomorphUpper {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ : ℝ)
     (hε : 0 ≤ ε) (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) :
@@ -7547,7 +7539,7 @@ theorem morseTopCapPushdown_mem_modelHandle {n k : ℕ} (hk : k ≤ n) (c ε r :
   · rw [hv, sq]
   · have hu : ‖negPart hk (morseTopCapPushdown hk r w)‖ ^ 2 ≤ r ^ 2 + 2 * ε := by
       dsimp [morseTopCapPushdown]
-      rw [negPart_recombine]
+      rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
       by_cases hu0 : ‖negPart hk w‖ = 0
       · rw [ite_eq_left hu0, norm_zero, zero_pow (by norm_num : 2 ≠ 0)]
         positivity
@@ -7679,7 +7671,7 @@ theorem isCompact_morseCollarClosedBall (m : ℕ) (R : ℝ) :
       Metric.closedBall (0 : MorseModel (m + 1)) R := by
     intro y hy
     simpa [Metric.mem_closedBall, dist_eq_norm, sub_zero] using
-      (le_trans (supNorm_le_morseNorm y) hy)
+      (le_trans (morseNorm_piNorm_le y) hy)
   exact (isCompact_closedBall (0 : MorseModel (m + 1)) R).of_isClosed_subset hclosed hsub
 
 noncomputable def morseCollarChartBallHomeo {m k : ℕ} (hk : k ≤ m + 1) (c : ℝ)
@@ -9287,7 +9279,7 @@ theorem morseFarExpandTimeSmooth_deriv_nonpos {c ε δ ρ ρ' : ℝ} (hρ : 0 < 
       exact Real.smoothTransition.nonneg _
     have hβ'0 : 0 ≤ deriv β t := by
       rw [hderβ]
-      exact mul_nonneg (smoothTransition_deriv_nonneg _) (by positivity)
+      exact mul_nonneg (DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg _) (by positivity)
     have hh0 : h t ≤ 0 := by
       dsimp [h]
       have hw0 : 0 ≤ t - c + ε + δ := by linarith
@@ -11251,8 +11243,8 @@ theorem contMDiff_morseModifiedFunction {n k : ℕ} (hk : k ≤ n) (c ε δ R r�
       rw [Metric.isBounded_iff]
       refine ⟨2 * R, ?_⟩
       intro x hx y hy
-      have hx' : ‖x‖ ≤ R := le_trans (supNorm_le_morseNorm x) hx
-      have hy' : ‖y‖ ≤ R := le_trans (supNorm_le_morseNorm y) hy
+      have hx' : ‖x‖ ≤ R := le_trans (morseNorm_piNorm_le x) hx
+      have hy' : ‖y‖ ≤ R := le_trans (morseNorm_piNorm_le y) hy
       rw [dist_eq_norm]
       exact le_trans (norm_sub_le x y) (by nlinarith only [hx', hy'])
     exact Metric.isCompact_iff_isClosed_bounded.2 ⟨hclosed, hbounded⟩
@@ -11266,7 +11258,7 @@ theorem contMDiff_morseModifiedFunction {n k : ℕ} (hk : k ≤ n) (c ε δ R r�
   · by_cases hball : morseNorm n (χ.symm x) < min R rΦ
     · have hy : χ.symm x ∈ Metric.ball (0 : MorseModel n) rΦ := by
         have hlt : morseNorm n (χ.symm x) < rΦ := lt_of_lt_of_le hball (min_le_right R rΦ)
-        have hsup : ‖χ.symm x‖ ≤ morseNorm n (χ.symm x) := supNorm_le_morseNorm (χ.symm x)
+        have hsup : ‖χ.symm x‖ ≤ morseNorm n (χ.symm x) := morseNorm_piNorm_le (χ.symm x)
         rw [Metric.mem_ball, dist_zero_right]
         exact lt_of_le_of_lt hsup hlt
       have hxball : x ∈ χ '' Metric.ball (0 : MorseModel n) rΦ := by
@@ -11425,8 +11417,8 @@ private lemma isClosed_chartBallImage {n : ℕ} {M : Type}
     rw [Metric.isBounded_iff]
     refine ⟨2 * R, ?_⟩
     intro x hx y hy
-    have hx' : ‖x‖ ≤ R := le_trans (supNorm_le_morseNorm x) hx
-    have hy' : ‖y‖ ≤ R := le_trans (supNorm_le_morseNorm y) hy
+    have hx' : ‖x‖ ≤ R := le_trans (morseNorm_piNorm_le x) hx
+    have hy' : ‖y‖ ≤ R := le_trans (morseNorm_piNorm_le y) hy
     rw [dist_eq_norm]
     exact le_trans (norm_sub_le x y) (by nlinarith only [hx', hy'])
   have hballComp : IsCompact ball := Metric.isCompact_iff_isClosed_bounded.2 ⟨hclosed, hbounded⟩
@@ -11602,7 +11594,7 @@ theorem no_critical_point_morseModifiedFunction {n k : ℕ} (hk : k ≤ n) (c ε
           rw [ite_eq_left hz.1.1]
           rw [ite_eq_left (le_of_lt hz.1.2)]
         have hy' : χ.symm x ∈ Metric.ball (0 : MorseModel n) rΦ := by
-          have hsup : ‖χ.symm x‖ ≤ morseNorm n (χ.symm x) := supNorm_le_morseNorm (χ.symm x)
+          have hsup : ‖χ.symm x‖ ≤ morseNorm n (χ.symm x) := morseNorm_piNorm_le (χ.symm x)
           rw [Metric.mem_ball, dist_zero_right]
           exact lt_of_le_of_lt hsup hΦlt
         have hleft : (χ ∘ χ.symm) =ᶠ[nhds x] id := by
@@ -12679,7 +12671,7 @@ theorem handleRoundAttachingEmbedding_mem_rounded {m k : ℕ} (hk : k ≤ m + 1)
       (le_of_eq (morseNormalForm_cocoreModelPoint hk c ε r (le_of_lt hε) p))
   · have hneg : ‖negPart hk (cocoreModelPoint hk ε r p)‖ ^ 2 ≤ 2 * ε + r ^ 2 := by
       dsimp [cocoreModelPoint]
-      rw [negPart_recombine]
+      rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
       rw [negPart_cellMap_norm_sq hk
         (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2))
         (p.1 : EuclideanSpace ℝ (Fin k))]
@@ -15334,7 +15326,7 @@ theorem continuousOn_morseSharpUnionRound {m k : ℕ} (hk : k ≤ m + 1) (c ε r
                             morseNorm (m + 1) (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
                           rw [recombine_decompose hk y]
                         _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-                          morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+                          morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
                     nlinarith only [hsqy, hnorm_sq']
                   have hsqneg : (data.R / 2) ^ 2 ≤ ‖negPart hk y‖ ^ 2 := by
                     nlinarith only [hpos, hnorm_sq, hε, sq_nonneg (‖posPart hk y‖)]
@@ -15550,7 +15542,7 @@ theorem continuousOn_morseSharpUnionUnround {m k : ℕ} (hk : k ≤ m + 1) (c ε
                         morseNorm (m + 1) (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
                       rw [recombine_decompose hk y]
                     _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-                      morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+                      morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
                 nlinarith only [hsqy, hnorm_sq']
               have hsqneg : (data.R / 2) ^ 2 ≤ ‖negPart hk y‖ ^ 2 := by
                 nlinarith only [hpos, hnorm_sq, hε, sq_nonneg (‖posPart hk y‖)]
@@ -17027,7 +17019,7 @@ theorem sublevel_morseRoundedFunction_eq_roundedAttachment {m k : ℕ} (hk : k �
                   morseNorm (m + 1) (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
                     rw [recombine_decompose hk y]
               _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-                morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+                morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
           have hneg2 : ‖negPart hk y‖ ^ 2 < (data.R / 2) ^ 2 := by
             rw [hsymm] at hnegp
             have hnon : 0 ≤ ‖negPart hk y‖ := norm_nonneg _
@@ -17078,7 +17070,7 @@ theorem sublevel_morseRoundedFunction_eq_roundedAttachment {m k : ℕ} (hk : k �
                     morseNorm (m + 1) (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
                       rw [recombine_decompose hk y]
                 _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-                  morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+                  morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
             have hneglt : ‖negPart hk y‖ ^ 2 < (data.R / 2) ^ 2 := by
               have hnon : 0 ≤ ‖negPart hk y‖ := norm_nonneg _
               have hR2 : 0 ≤ data.R / 2 := by nlinarith only [data.radius_pos]
@@ -17478,7 +17470,7 @@ theorem morseRoundedFunction_no_critical_at_level {m k : ℕ} (hk : k ≤ m + 1)
               morseNorm (m + 1) y ^ 2 = morseNorm (m + 1) (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
                 rw [recombine_decompose hk y]
               _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-                morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+                morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
           have hsmall : morseNorm (m + 1) y ^ 2 < R₀ ^ 2 := by
             nlinarith only [hle, hpos, hnormSq, hε, hbig]
           have hltR : morseNorm (m + 1) y < R₀ := by

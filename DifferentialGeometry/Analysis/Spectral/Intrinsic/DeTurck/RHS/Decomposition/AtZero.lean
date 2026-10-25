@@ -148,9 +148,9 @@ private lemma ricciDecomposition2_eq
         (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
         (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1 := by
   have hsymm : ccTensor02Symm (I := I) (M := M) g T = T :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g T hT
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hT
   rw [ricciDecomposition2,
-    riemannPalatiniDecompositionC2Family_eq_ccTensor02Symm_kernel
+    Geometry.Operator.riemannPalatiniDecomposition_eq_curvatureActionKernel_symm
       (I := I) (M := M) g T hδ hδZ
       ricciDecompositionQA ricciDecompositionQB (fun _ => rfl) s,
     hsymm, smul_smul]

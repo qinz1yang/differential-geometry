@@ -71,7 +71,7 @@ theorem exists_linearizedRicciOrder1DivCoeff (g₀ : SmoothRiemannianMetric I M)
               (tangentModel (I := I) x v) := by
   classical
   obtain ⟨_, _, _, hident, _, _⟩ :=
-    (exists_orderZero_firstOrder_correctionFields (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec
+    (exists_correctionFieldChristoffelConst (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec
   refine ⟨linearizedRicciOrderZeroField (I := I) g₀ T T' hδ hδ',
     linearizedRicciFirstOrderField (I := I) g₀ T T' hδ hδ',
     linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ',
@@ -98,69 +98,6 @@ theorem exists_linearizedRicciOrder1DivCoeff (g₀ : SmoothRiemannianMetric I M)
     with_unfolding_all
       exact hident hTsymm hT'symm s hs x v hδ_lt hδ'_lt
 
-theorem linearizedRicci_lichnerowicz_firstOrder_identity (g₀ : SmoothRiemannianMetric I M)
-    (T T' : SmoothCcTensor g₀ 0 2)
-    (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
-    (hT'symm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ T' x v w = smoothCcTensorBilinForm (I := I) g₀ T' x w v)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ') :
-    ∃ (Φ₀ : ℝ → SmoothCcTensor g₀ 2 2) (Φ₁ : ℝ → SmoothCcTensor g₀ 3 2)
-      (Φ₂ : ℝ → SmoothCcTensor g₀ 4 2),
-      linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 Φ₀ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 3 Φ₁ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 4 Φ₂ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointContinuity (I := I) (M := M) g₀ 2 Φ₀ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointContinuity (I := I) (M := M) g₀ 3 Φ₁ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointContinuity (I := I) (M := M) g₀ 4 Φ₂ (δ := δ) (δ' := δ') ∧
-      ∀ (s : ℝ), s ∈ Set.Ioo (0 : ℝ) 1 →
-        ∀ (x : M) (v : Fin 2 → TangentSpace I x),
-          linearizedRicciAt (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (v 0) (v 1) s =
-            unitModel (I := I) (M := M) g₀ 2
-              (operatorFieldApply (I := I) (M := M) g₀ 2 2 (Φ₀ s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))
-                + operatorFieldApply (I := I) (M := M) g₀ 3 2 (Φ₁ s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
-                + operatorFieldApply (I := I) (M := M) g₀ 4 2 (Φ₂ s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x
-              (tangentModel (I := I) x v) :=
-  exists_linearizedRicciOrder1DivCoeff (I := I) g₀ T T' hTsymm hT'symm hδ_lt hδ hδ'_lt hδ'
-
-theorem exists_linearizedRicci_covariantJet_coeffFields
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
-    (hT'symm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ T' x v w = smoothCcTensorBilinForm (I := I) g₀ T' x w v)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ') :
-    ∃ (Φ₀ : ℝ → SmoothCcTensor g₀ 2 2) (Φ₁ : ℝ → SmoothCcTensor g₀ 3 2)
-      (Φ₂ : ℝ → SmoothCcTensor g₀ 4 2),
-      linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 Φ₀ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 3 Φ₁ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 4 Φ₂ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointContinuity (I := I) (M := M) g₀ 2 Φ₀ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointContinuity (I := I) (M := M) g₀ 3 Φ₁ (δ := δ) (δ' := δ') ∧
-      linearizedRicciCovariantJetJointContinuity (I := I) (M := M) g₀ 4 Φ₂ (δ := δ) (δ' := δ') ∧
-      ∀ (s : ℝ), s ∈ Set.Ioo (0 : ℝ) 1 →
-        ∀ (x : M) (v : Fin 2 → TangentSpace I x),
-          linearizedRicciAt (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (v 0) (v 1) s =
-            unitModel (I := I) (M := M) g₀ 2
-              (operatorFieldApply (I := I) (M := M) g₀ 2 2 (Φ₀ s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))
-                + operatorFieldApply (I := I) (M := M) g₀ 3 2 (Φ₁ s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
-                + operatorFieldApply (I := I) (M := M) g₀ 4 2 (Φ₂ s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x
-              (tangentModel (I := I) x v) := by
-  exact linearizedRicci_lichnerowicz_firstOrder_identity (I := I) g₀ T T'
-    hTsymm hT'symm hδ_lt hδ hδ'_lt hδ'
-
 theorem exists_ricciFirstOrderCoeff
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
@@ -186,7 +123,7 @@ theorem exists_ricciFirstOrderCoeff
             (tangentModel (I := I) x v) := by
   classical
   obtain ⟨Φ₀, Φ₁, Φ₂, hj0, hj1, hj2, hc0, hc1, hc2, hid⟩ :=
-    exists_linearizedRicci_covariantJet_coeffFields (I := I) (M := M) g₀ T T'
+    exists_linearizedRicciOrder1DivCoeff (I := I) (M := M) g₀ T T'
       hTsymm hT'symm hδ_lt hδ hδ'_lt hδ'
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ') := by
     rw [Set.uIcc_of_le (zero_le_one)]
@@ -307,7 +244,7 @@ theorem ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply
   set A₂ : SmoothCcTensor g₀ 0 2 :=
     operatorFieldApply (I := I) (M := M) g₀ 4 2 R₂ (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T')) with
       hA₂
-  rw [operatorFieldApplication_smul_left_local, operatorFieldApplication_smul_left_local, operatorFieldApplication_smul_left_local, ← hA₀, ← hA₁, ← hA₂]
+  rw [operatorFieldApplication_smul_left, operatorFieldApplication_smul_left, operatorFieldApplication_smul_left, ← hA₀, ← hA₁, ← hA₂]
   have hsmulsum : (-2 : ℝ) • A₀ + (-2 : ℝ) • A₁ + (-2 : ℝ) • A₂ =
       (-2 : ℝ) • (A₀ + A₁ + A₂) := by
     rw [smul_add, smul_add]

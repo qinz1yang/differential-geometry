@@ -435,20 +435,6 @@ structure LWindowChain (H : ObservedHistory.{u}) {first last : Fin (H.eventCount
     c (k + 1) ∈ Ioo (H.regularizedStageStart T (W (k + 1)).a (stage (k + 1)))
       (H.regularizedStageEnd T (W (k + 1)).b (stage (k + 1)))
 
-private theorem le_of_mem_stageDomain {H : ObservedHistory.{u}} {j k : Fin (H.eventCount + 1)}
-    {t t' : ℝ} (ht : t ∈ H.stageDomain j) (ht' : t' ∈ H.stageDomain k) (htt' : t ≤ t') :
-    j ≤ k := by
-  by_contra h
-  have h1 := H.stageEndTime_le_time_of_lt (not_le.1 h)
-  have h2 : t' < H.stageEndTime k := by
-    cases k using Fin.lastCases with
-    | last => exact absurd (not_le.1 h) (not_lt.2 (Fin.le_last j))
-    | cast i =>
-      simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht'
-      rw [stageEndTime_castSucc]
-      exact ht'.2
-  linarith [H.time_le_of_mem_stageDomain ht]
-
 namespace LWindowChain
 
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {T v : ℝ}
@@ -534,7 +520,7 @@ theorem historyLIndex_add {Y Z Y' : ch.Field} (hY : ch.IsRegularField Y)
 def boundaryForm (J : ch.Field) (k : ℕ) (s : ℝ) : TangentSpace ThreeModel (ch.γ k s) →ₗ[ℝ] ℝ :=
   ((ch.W k).S.base.metric (T - s ^ 2)).inner (ch.γ k s) (ch.covDerivField J k s) |>.toLinearMap
 
-private theorem inner_congr_point {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+theorem inner_congr_point {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) {p q : N} (h : p = q)
     (a b : TangentSpace ThreeModel p) (a' b' : TangentSpace ThreeModel q)
     (ha : (a : ThreeSpace) = a') (hb : (b : ThreeSpace) = b') :
@@ -873,22 +859,6 @@ theorem first_le_stage {m : ℕ} (hm : m ≤ ch.n) : first ≤ ch.stage m :=
 theorem stage_le_last {m : ℕ} (hm : m ≤ ch.n) : ch.stage m ≤ last :=
   (ch.stage_anti (Nat.zero_le m) hm).trans ch.stage_zero.le
 
-private theorem mem_regularizedStage_Icc {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Icc a b)
-    {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Icc (H.time j) (H.stageEndTime j)) :
-    r ∈ Icc (H.regularizedStageStart T a j) (H.regularizedStageEnd T b j) := by
-  have hr0 : 0 ≤ r := ha.trans hr.1
-  have ha2 : a ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ ha hr.1 2
-  have hb2 : r ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ hr0 hr.2 2
-  constructor
-  · apply (Real.sqrt_le_left hr0).2
-    have := le_min (show T - r ^ 2 ≤ T - a ^ 2 by linarith) ht.2
-    linarith
-  · apply (Real.le_sqrt hr0 ?_).2
-    · have := max_le (show T - b ^ 2 ≤ T - r ^ 2 by linarith) ht.1
-      linarith
-    · have := max_le (show T - b ^ 2 ≤ T - r ^ 2 by linarith) ht.1
-      nlinarith
-
 theorem mem_piece_stage {k m : ℕ} (hk : k < ch.n) (hm : m = k ∨ m = k + 1) :
     ch.c m ∈ Icc (H.regularizedStageStart T (ch.W k).a (ch.stage m))
       (H.regularizedStageEnd T (ch.W k).b (ch.stage m)) := by
@@ -1068,7 +1038,7 @@ private theorem differentiableAt_lRegularizedAction {X : Type u} [TopologicalSpa
     (Filter.Eventually.of_forall fun w => ?_)
   simp only [Function.comp_apply, add_sub_cancel]
 
-private theorem lVelocity_eq_of_eventuallyEq {N : Type*} [TopologicalSpace N]
+theorem lVelocity_eq_of_eventuallyEq {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] {γ δ : ℝ → N} {t : ℝ} (h : γ =ᶠ[𝓝 t] δ) :
     (lVelocity (I := ThreeModel) γ t : ThreeSpace) = lVelocity (I := ThreeModel) δ t := by
   have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
@@ -1515,19 +1485,6 @@ end Nonnegativity
 
 section NonConjugacy
 
-private theorem exists_neg_scale {a b : ℝ} (ha : 0 < a) : ∃ ε : ℝ, 2 * ε * a + ε ^ 2 * b < 0 := by
-  have hden : 0 < |b| + 1 := by positivity
-  refine ⟨-a / (|b| + 1), ?_⟩
-  have hneg : -a / (|b| + 1) < 0 := div_neg_of_neg_of_pos (neg_neg_of_pos ha) hden
-  have hsb : |(-a / (|b| + 1)) * b| < a := by
-    rw [abs_mul, abs_div, abs_neg, abs_of_pos ha, abs_of_pos hden, div_mul_eq_mul_div,
-      div_lt_iff₀ hden]
-    nlinarith [abs_nonneg b]
-  have hsum : 0 < 2 * a + (-a / (|b| + 1)) * b := by linarith [(abs_lt.mp hsb).1]
-  calc 2 * (-a / (|b| + 1)) * a + (-a / (|b| + 1)) ^ 2 * b =
-        (-a / (|b| + 1)) * (2 * a + (-a / (|b| + 1)) * b) := by ring
-    _ < 0 := mul_neg_of_neg_of_pos hneg hsum
-
 theorem exists_testField {k : ℕ} (hk : k + 1 < ch.n)
     (P : TangentSpace ThreeModel (ch.γ k (ch.c (k + 1)))) :
     ∃ Y : ch.Field, (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun s => (Bundle.TotalSpace.mk'
@@ -1797,7 +1754,7 @@ theorem covDerivField_eq_zero_of_conjugate (hle : first ≤ last)
     rfl
   have hPpos : 0 < ((ch.W k₀).S.base.metric (T - ch.c (k₀ + 1) ^ 2)).inner
       (ch.γ k₀ (ch.c (k₀ + 1))) P P := ((ch.W k₀).S.base.metric _).pos _ P hP
-  obtain ⟨ε, hε⟩ := exists_neg_scale (a := ch.historyLIndex X Wt) (b := ch.historyLIndex Wt Wt)
+  obtain ⟨ε, hε⟩ := Analysis.ODE.exists_quad_neg (κ := ch.historyLIndex X Wt) (Q := ch.historyLIndex Wt Wt)
     (by rw [hXW]; positivity)
   have hnn := ch.historyLIndex_nonneg hn hle hfloor hα hmin (X + ε • Wt)
     (fun k _ => ((hXs k).add_bundle (contMDiff_const.smul_bundle (hWs k))).of_le (by decide))

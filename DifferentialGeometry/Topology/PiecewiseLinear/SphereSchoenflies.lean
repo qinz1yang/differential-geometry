@@ -65,7 +65,7 @@ private theorem exists_isPLBall_disjoint_of_isPLSphere_two
     cases b with
     | false => rfl
     | true =>
-        exact (hstarU (mem_closedStar_self R hxR) (by simp)).elim
+        exact (hstarU (mem_closedStar_of_singleton_mem R hxR) (by simp)).elim
   have hstarJ : closedStar R x ⊆ Jᶜ := by
     rw [hbfalse] at hstarU
     change closedStar R x ⊆ Jᶜ at hstarU

@@ -166,7 +166,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence
+theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X L f) (M : MetricConvergenceData F)
@@ -332,7 +332,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
   have hAbig := (hAlim.comp hφ.tendsto_atTop).eventually_gt_atTop
     (C2 * (metricScalarAt Pl.metric (g τ) + 1))
   have hRτup := hRτ.eventually (eventually_lt_nhds (lt_add_one (metricScalarAt Pl.metric (g τ))))
-  apply nonempty_spatial_neck_at_limit_of_endpoint_blowup M2 hcanonical2 halpha halpha1
+  apply Geometry.SpatialNeck.nonempty_of_pointed_limit_blowup M2 hcanonical2 halpha halpha1
     (fun n => γ (φ n) τ) (fun n => γ (φ n) (ell (φ n))) (g τ) τ.property.1 τ.property.2
     hcompact ((le_max_left _ _).trans_lt hτ)
     ((hconv {τ} isCompact_singleton).tendsto_at (mem_singleton τ)) ?_ (fun n => ell (φ n))

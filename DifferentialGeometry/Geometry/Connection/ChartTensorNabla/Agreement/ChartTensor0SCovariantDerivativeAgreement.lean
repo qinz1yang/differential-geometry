@@ -26,7 +26,7 @@ open DifferentialGeometry.Tensor0SNabla
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma tensor0Iso_symm_apply_empty (x : M) (a : ℝ) :
+lemma tensor0Iso_symm_apply_empty (x : M) (a : ℝ) :
     (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I x) ℝ from
         ((tensor0Iso (I := I) (M := M) x).symm a))
       (fun i => Fin.elim0 i) = a := by

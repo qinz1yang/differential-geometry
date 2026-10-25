@@ -56,11 +56,6 @@ theorem faces_of_family {X Y : Type*} [TopologicalSpace X] [T2Space X] [Topologi
     exact ⟨(Homeomorph.setCongr heq).trans
       ((hcont.isClosedEmbedding hinj).isEmbedding.toHomeomorph).symm⟩
 
-theorem connectedSpace_sphereThree :
-    ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-  isConnected_iff_connectedSpace.mp (isConnected_sphere (by
-    rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
-
 theorem isEmpty_actualComponent_of_boundary_empty {X : Type*} [TopologicalSpace X]
     {B : Set X} (hB : B = ∅) : IsEmpty (Component B) := by
   refine ⟨fun C => ?_⟩
@@ -72,7 +67,7 @@ theorem faces_ball {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (e : P.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) :
     Finite (ModelBoundaryFace P) ∧ ∀ m : ModelBoundaryFace P,
       Nonempty (P.map '' m.1 ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  have _ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
+  have _ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
   have hS : ∀ x : ClosedCell 3, (𝓡∂ 3).IsBoundaryPoint x ↔ ‖x.1‖ = 1 := fun x =>
     Set.ext_iff.mp (DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2) x
   have hbd : ∀ q : P.Piece, q ∈ (𝓡∂ 3).boundary P.Piece ↔ ‖(e q).1‖ = 1 := fun q =>
@@ -101,7 +96,7 @@ theorem faces_puncturedRP3_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (hr : range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}) :
     Finite (ModelBoundaryFace P) ∧ ∀ m : ModelBoundaryFace P,
       Nonempty (P.map '' m.1 ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  have _ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
+  have _ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
   have hc2 := c.closedBall_subset_source
   have hc1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ c.chart.source :=
     (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hc2
@@ -141,7 +136,7 @@ theorem faces_sphereInterval {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece) :
     Finite (ModelBoundaryFace P) ∧ ∀ m : ModelBoundaryFace P,
       Nonempty (P.map '' m.1 ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  have _ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
+  have _ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
   let g : Bool → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → P.Piece := fun b z =>
     e (ULift.up z, iccEnd b)
   have hend : ∀ b b' : Bool, iccEnd b = iccEnd b' → b = b' := fun b b' h =>
@@ -194,8 +189,8 @@ theorem faces_torusFaced {W : CompactCarrier.{u}} (v : Vertex W)
   · rintro _ ⟨t, rfl⟩ ⟨s, hs⟩
     have h := ψ.injective hs
     exact Set.disjoint_left.mp (R.external.disjoint hij.symm)
-      (PortRestriction.torusMap_mem_target R.external j s)
-      (h ▸ PortRestriction.torusMap_mem_target R.external i t)
+      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PortRestriction.torusMap_mem_target R.external j s)
+      (h ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PortRestriction.torusMap_mem_target R.external i t)
   · ext q
     simp only [mem_iUnion, mem_range]
     constructor

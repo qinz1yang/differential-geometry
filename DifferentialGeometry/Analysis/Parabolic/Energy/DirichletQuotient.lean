@@ -226,36 +226,6 @@ end DifferentialGeometry.Analysis
 open Set
 namespace DifferentialGeometry.Analysis
 
-theorem exists_first_zero_of_nonneg_on_interval
-    {energy : ℝ → ℝ} {a b : ℝ} (hab : a < b)
-    (hcont : ContinuousOn energy (Icc a b))
-    (hnonneg : ∀ t ∈ Icc a b, 0 ≤ energy t)
-    (hpositive : 0 < energy a) (hzero : energy b = 0) :
-    ∃ c ∈ Ioc a b, energy c = 0 ∧ ∀ t ∈ Ico a c, 0 < energy t := by
-  let Z := {t ∈ Icc a b | energy t = 0}
-  have hZ : IsCompact Z := by
-    have hc := hcont.lowerSemicontinuousOn.isCompact_inter_preimage_Iic isCompact_Icc 0
-    convert hc using 1
-    ext t
-    simp only [Z,mem_ofPred_eq,mem_inter_iff,mem_preimage,mem_Iic]
-    exact and_congr_right fun ht => ⟨fun h => h.le,fun h => le_antisymm h (hnonneg t ht)⟩
-  have hZn : Z.Nonempty := ⟨b,⟨hab.le,le_rfl⟩,hzero⟩
-  obtain ⟨c,hc,hmin⟩ := hZ.exists_isMinOn hZn continuousOn_id
-  have hac : a < c := by
-    have hh : a ≤ c := hc.1.1
-    rcases hh.eq_or_lt with h | h
-    · have hz : energy a = 0 := h ▸ hc.2
-      linarith
-    · exact h
-  refine ⟨c,⟨hac,hc.1.2⟩,hc.2,?_⟩
-  intro t ht
-  have hti : t ∈ Icc a b := ⟨ht.1,ht.2.le.trans hc.1.2⟩
-  have hnn := hnonneg t hti
-  by_contra hnot
-  have hz : energy t = 0 := le_antisymm (not_lt.mp hnot) hnn
-  have hct : c ≤ t := hmin ⟨hti,hz⟩
-  exact (not_le.mpr ht.2) hct
-
 end DifferentialGeometry.Analysis
 
 noncomputable section
@@ -317,7 +287,7 @@ theorem eq_zero_of_terminal_zero_of_dirichlet_quotient_bounds
   have hzero (t : ℝ) (ht : t ∈ Ioo a b) : energy t = 0 := by
     by_contra hne
     have hp : 0 < energy t := lt_of_le_of_ne (hnonneg t (Ioo_subset_Icc_self ht)) (Ne.symm hne)
-    obtain ⟨c, hc, hcz, hpos⟩ := exists_first_zero_of_nonneg_on_interval ht.2
+    obtain ⟨c, hc, hcz, hpos⟩ := ODE.exists_first_zero_of_nonneg_on_interval ht.2
       (henergy.mono (Icc_subset_Icc_left ht.1.le))
       (fun s hs => hnonneg s ⟨ht.1.le.trans hs.1, hs.2⟩) hp hterminal
     have hsub : Icc t c ⊆ Icc a b := fun s hs => ⟨ht.1.le.trans hs.1, hs.2.trans hc.2⟩

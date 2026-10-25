@@ -14,12 +14,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.SphereSeparation
 
-private theorem compactSide_cast
-    {X : Type*} [TopologicalSpace X] {S T : Set X} (h : S = T) (d : SphereSides S) :
-    (h ▸ d).compactSide = d.compactSide := by
-  cases h
-  rfl
-
 theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →

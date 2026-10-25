@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Cl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointMetricBounds
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricJetBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -14,32 +15,6 @@ namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-omit [I.Boundaryless] in
-private theorem zero_norm_bound (g gRef : SmoothRiemannianMetric I M) (Λ : ℝ) (hΛ : 1 ≤ Λ)
-    (he : MetricUniformEquivalentOn univ gRef g Λ) (x : M) :
-    metricCovDerivNorm 0 g gRef x ≤ Real.sqrt (Λ ^ 2) * Real.sqrt (Module.finrank ℝ E) := by
-  classical
-  have hsymm := metricUniformEquivalentOn_symm he
-  have hc := sqrt_normSq0S_le_of_metric_equiv (g := g) (h := gRef) x 2 hΛ
-    (fun v => hsymm.2 x (mem_univ x) v) (metricTensor0S g x)
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g x
-  have hinv : MetricInverseInBasis g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have hh := metricInverseInBasis_of_orthonormal g basis hON
-    intro i j
-    simpa only [identityInvMetric, diagonalInvMetric] using hh i j
-  have hcard := normSq0S_metricTensor0S_eq_card g basis
-    (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) hinv
-  rw [Fintype.card_fin, show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl] at hcard
-  have hz : metricCovDerivNorm 0 g gRef x = Real.sqrt (normSq0S gRef x 2 (metricTensor0S g x)) := by
-    change Real.sqrt (normSq0S gRef x 2 (metricTensorField g x)) = _
-    have heq : metricTensorField g x = metricTensor0S g x := by
-      ext v
-      rw [metricTensorField_apply, metricTensor0S_apply]
-    rw [heq]
-  rw [hz]
-  simpa only [hcard] using hc
 
 private theorem time_constant_mono (C B s T A : ℝ) (hsT : s ≤ T) :
     metricCovOrderEvolutionConstant C B s A ≤ metricCovOrderEvolutionConstant C B T A := by
@@ -110,7 +85,7 @@ private theorem exists_shorter_spatial_bounds (T Λ : ℝ) (hΛ : 1 ≤ Λ)
     hbound N D θ hθ hθT hreg S ⟨hS, hgram, hequiv, hShi⟩ t ht x⟩
 
 omit [CompleteSpace E] [I.Boundaryless] in
-private theorem reference_ricci_zero_bound {D : RealTimeInterval}
+theorem reference_ricci_zero_bound {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (gRef : SmoothRiemannianMetric I M)
     (t Λ κ : ℝ) (hΛ : 1 ≤ Λ)
     (he : MetricUniformEquivalentOn univ gRef (S.base.metric t) Λ)
@@ -125,7 +100,7 @@ private theorem reference_ricci_zero_bound {D : RealTimeInterval}
   rw [Real.sqrt_sq (le_trans (by norm_num : (0 : ℝ) ≤ 1) hΛ)] at hh
   exact hh.trans (mul_le_mul_of_nonneg_left hRic (le_trans (by norm_num) hΛ))
 
-private theorem reference_metric_interior_evolution {D : RealTimeInterval}
+theorem reference_metric_interior_evolution {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (gRef : SmoothRiemannianMetric I M) (a : ℕ) {s : ℝ} (hs : s ∈ D.regular)
     (x : M) (v : Fin (a + 2) → TangentSpace I x) :

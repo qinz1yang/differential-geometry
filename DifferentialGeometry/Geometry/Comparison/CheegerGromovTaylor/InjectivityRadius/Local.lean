@@ -550,7 +550,7 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
       (DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.intrinsicFramedExp
         (I := I) g hEnormM x)
       (Metric.ball (0 : E) (c₁ * r)) := by
-    refine DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.intrinsicFrame_localOn_of_local_curvature
+    refine DifferentialGeometry.Geometry.Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall
       (I := I) (M := M) g hEnormM x (K := 1 / r ^ 2) (R := r) (r := c₁ * r)
       (le_of_lt hKpos) ?_ ?_ ?_
     · simpa only [one_mul] using mul_le_mul_of_nonneg_right hc₁one hr.le

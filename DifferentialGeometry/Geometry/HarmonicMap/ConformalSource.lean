@@ -2,35 +2,13 @@ import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.Tactic.Module
 import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
 import DifferentialGeometry.Analysis.Calculus.Complex.Laplacian
+import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
-
-private theorem complex_decompose (z : ℂ) :
-    z = z.re • (1 : ℂ) + z.im • Complex.I := by
-  simp [Complex.real_smul]
-
-private theorem complex_mul_I_decompose (z : ℂ) :
-    z * Complex.I = -z.im • (1 : ℂ) + z.re • Complex.I := by
-  apply Complex.ext <;> simp [Complex.real_smul]
-
-private theorem bilin_trace_mul {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] V) (d : ℂ) :
-    B d d + B (d * Complex.I) (d * Complex.I) =
-      ‖d‖ ^ 2 • (B 1 1 + B Complex.I Complex.I) := by
-  rw [complex_mul_I_decompose, complex_decompose d]
-  simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply]
-  simp only [← complex_decompose d, Complex.sq_norm, Complex.normSq_apply]
-  module
-
-private theorem real_deriv_apply {ψ : ℂ → ℂ} {z : ℂ}
-    (hψ : DifferentiableAt ℂ ψ z) (v : ℂ) :
-    fderiv ℝ ψ z v = deriv ψ z * v := by
-  rw [(hψ.hasDerivAt.hasFDerivAt.restrictScalars ℝ).fderiv]
-  simp [mul_comm]
 
 open Riemannian.Geodesic Riemannian.AlongCurve Riemannian.CovariantDerivativeAlong
 
@@ -90,7 +68,7 @@ private theorem christoffel_trace_mul (g : SmoothRiemannianMetric I M) (a : M)
     (by intros; rw [map_smul, ChartChristoffel.contraction_smul_left])
     (by intros; rw [map_add, ChartChristoffel.contraction_add_right])
     (by intros; rw [map_smul, ChartChristoffel.contraction_smul_right])
-  exact bilin_trace_mul B d
+  exact Analysis.bilin_trace_mul B d
 
 theorem planarTension_comp_holomorphic [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {U : ℂ → M} {ψ : ℂ → ℂ} {z : ℂ}
@@ -107,7 +85,7 @@ theorem planarTension_comp_holomorphic [I.Boundaryless]
       fderiv ℝ X (ψ z) (deriv ψ z * v) := by
     rw [fderiv_comp z (hX.differentiableAt (by norm_num))
       (hψ.differentiableAt.restrictScalars ℝ), ContinuousLinearMap.comp_apply,
-      real_deriv_apply hψ.differentiableAt]
+      Analysis.real_deriv_apply hψ.differentiableAt]
   have hT := chart_planarTension g hU hsrc
   have hTc := chart_planarTension g hc hsrc
   dsimp only at hT hTc
@@ -146,7 +124,7 @@ theorem conformal_mfderiv_comp_complex (g : SmoothRiemannianMetric I M)
       mfderiv 𝓘(ℝ, ℂ) I U (ψ z) (deriv ψ z * v) := by
     have hd : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ z v = deriv ψ z * v := by
       rw [mfderiv_eq_fderiv]
-      exact real_deriv_apply hψ v
+      exact Analysis.real_deriv_apply hψ v
     exact (mfderiv_comp_apply z hU (hψ.restrictScalars ℝ).mdifferentiableAt v).trans
       (congrArg (mfderiv 𝓘(ℝ, ℂ) I U (ψ z)) hd)
   let D : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) I U (ψ z)
@@ -158,10 +136,10 @@ theorem conformal_mfderiv_comp_complex (g : SmoothRiemannianMetric I M)
   change B (D (deriv ψ z)) (D (deriv ψ z * Complex.I)) = 0 ∧
     B (D (deriv ψ z)) (D (deriv ψ z)) =
       B (D (deriv ψ z * Complex.I)) (D (deriv ψ z * Complex.I))
-  rw [complex_mul_I_decompose, complex_decompose (deriv ψ z)]
+  rw [Analysis.complex_mul_I_decompose, Analysis.complex_eq_real_smul_add (deriv ψ z)]
   simp only [map_add, map_smul, _root_.add_apply, _root_.smul_apply, smul_eq_mul]
   rw [hsym, ho, he]
-  simp only [← complex_decompose (deriv ψ z)]
+  simp only [← Analysis.complex_eq_real_smul_add (deriv ψ z)]
   constructor <;> ring
 
 end DifferentialGeometry.Geometry

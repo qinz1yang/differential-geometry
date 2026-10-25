@@ -17,13 +17,13 @@ section MetricLine
 
 variable {X : Type*} [MetricSpace X]
 
-private theorem positive_ray_isometry {γ : ℝ → X} (hγ : Isometry γ) :
+theorem positive_ray_isometry {γ : ℝ → X} (hγ : Isometry γ) :
     Isometry (fun t : ℝ≥0 => γ t) := by
   apply Isometry.of_dist_eq
   intro s t
   exact hγ.dist_eq s t
 
-private theorem negative_ray_isometry {γ : ℝ → X} (hγ : Isometry γ) :
+theorem negative_ray_isometry {γ : ℝ → X} (hγ : Isometry γ) :
     Isometry (fun t : ℝ≥0 => γ (-(t : ℝ))) := by
   apply Isometry.of_dist_eq
   intro s t
@@ -56,27 +56,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-private theorem laplacian_add_at_smooth (g : SmoothRiemannianMetric I M)
-    {f h : M → ℝ} {x : M}
-    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x)
-    (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x) :
-    laplacian (I := I) (LeviCivita (I := I) g) g (fun y => f y + h y) x =
-      laplacian (I := I) (LeviCivita (I := I) g) g f x +
-        laplacian (I := I) (LeviCivita (I := I) g) g h x := by
-  have hnear : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) h y := by
-    have h1 : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ, ℝ) 1 h y :=
-      (contMDiffAt_iff_contMDiffAt_nhds (by decide)).mp (hh.of_le (by simp))
-    exact h1.mono fun _ hy => hy.mdifferentiableAt (by simp)
-  have hneg := laplacian_smul_at (I := I) (LeviCivita (I := I) g) g (-1 : ℝ)
-    hnear ((gradientFun_contMDiffAt (I := I) g hh).mdifferentiableAt (by simp))
-  have heq : (-1 : ℝ) • h = fun y => -h y := by
-    funext y
-    simp only [Pi.smul_apply, smul_eq_mul, neg_one_mul]
-  rw [heq, neg_one_mul] at hneg
-  have hsub := laplacian_sub_at_of_contMDiffAt (I := I) (LeviCivita (I := I) g) g hf hh.neg
-  rw [hneg] at hsub
-  simpa only [sub_neg_eq_add] using hsub
 
 end LocalCalculus
 
@@ -132,7 +111,7 @@ theorem opposite_busemann_sum_eq_zero
     · change φp y + φn y = busemann cp y + busemann cn y
       rw [hcp, hcn]
     · exact Eventually.of_forall fun z => add_le_add (hbp z) (hbn z)
-    · rw [laplacian_add_at_smooth (I := I) g hpa hna]
+    · rw [laplacian_add_of_contMDiffAt (I := I) g hpa hna]
       linarith
   have heq := eq_of_smooth_lower_support_at_global_max (I := I) g w hw hsupport (γ 0) hmax x
   exact heq.trans hzero

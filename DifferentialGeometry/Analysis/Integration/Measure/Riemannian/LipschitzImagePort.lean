@@ -24,6 +24,7 @@ import DifferentialGeometry.Topology.FiberBundle.Separation
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 
 noncomputable section
 
@@ -98,7 +99,7 @@ private theorem inner_mfderiv_le_of_eventually_edist_le
       rw [hfin]
       exact ENNReal.ofReal_ne_top
     exact mul_le_mul_of_nonneg_left (ENNReal.toReal_mono htop ht) (abs_nonneg t)
-  exact (Real.sqrt_le_sqrt_iff (metric_inner_self_nonneg g _ _)).mp hsqrt
+  exact (Real.sqrt_le_sqrt_iff (DifferentialGeometry.metric_inner_self_nonneg g _ _)).mp hsqrt
 
 private theorem volume_image_chart_le
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.AnnularDirections
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 
 set_option autoImplicit false
 
@@ -49,10 +50,10 @@ theorem one_add_inner_le_of_nearest_direction (g : SmoothRiemannianMetric I M)
     have h := dist_intrinsicGeodesic_le_mul g hEnorm x v (s := 0) (t := a) ha.le
     rwa [intrinsicGeodesic_zero, hvu, Real.sqrt_one, one_mul, sub_zero] at h
   have hminA : (riemannianEDist I x (intrinsicGeodesic g hEnorm x v a)).toReal = a := by
-    rw [toReal_riemannianEDist_eq_dist]
+    rw [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian]
     exact hxz
   have hminB : (riemannianEDist I x (intrinsicGeodesic g hEnorm x w ℓ)).toReal = ℓ := by
-    rw [hwend, toReal_riemannianEDist_eq_dist]
+    rw [hwend, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian]
   have hlens : ∀ s ∈ Icc (0 : ℝ) a, ∀ t ∈ Icc (0 : ℝ) ℓ, ∀ y' : M,
       riemannianEDist I (intrinsicGeodesic g hEnorm x v s) y' +
         riemannianEDist I y' (intrinsicGeodesic g hEnorm x w t) =
@@ -83,7 +84,7 @@ theorem one_add_inner_le_of_nearest_direction (g : SmoothRiemannianMetric I M)
   have hhinge :=
     hyperbolicComparisonAngle_le_arccos_inner_of_sectional_lower_bound_on_minimizing_lenses
       g hEnorm x v w hk ha hℓ hvu hwu hminA hminB hlens
-  rw [hwend, toReal_riemannianEDist_eq_dist] at hhinge
+  rw [hwend, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian] at hhinge
   set c := dist z y with hc_def
   have hhi : c ≤ a + ℓ := by
     have h := dist_triangle z x y

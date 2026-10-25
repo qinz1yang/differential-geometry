@@ -28,7 +28,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma tensorTrivProj_eq_tensorRSChartE_section_repr_aux
+lemma tensorTrivProj_eq_tensorRSChartE_section_repr_aux
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M) :
     tensorTrivProj (I := I) (M := M) g r s S α =
@@ -38,7 +38,7 @@ private lemma tensorTrivProj_eq_tensorRSChartE_section_repr_aux
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private theorem fderiv_tensorTrivProj_pullback_apply_eq_triv_intrinsic_aux
+theorem fderiv_tensorTrivProj_pullback_apply_eq_triv_intrinsic_aux
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s) {b : M}
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) (w : E) :
@@ -89,7 +89,6 @@ theorem tensorRSIntrinsicChartCLM_apply_eq_covariantDerivative_sub_corrections
   rw [chartTensorRSCovariantDerivative_def
     (I := I) r s g α T X b]
   abel
-
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in

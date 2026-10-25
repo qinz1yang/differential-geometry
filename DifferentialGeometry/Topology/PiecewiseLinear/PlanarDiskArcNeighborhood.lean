@@ -173,7 +173,7 @@ theorem IsPLBall.exists_isPLBall_neighborhood_with_arc_traces
     · exact hi' (derivedNeighborhoodCell_space_eq_closedStar R (hLR hs) ▸ hxs)
     · have hcent : s.centroid ℝ id ∈ D :=
         hLD ▸ L.convexHull_subset_space hs (s.centroid_mem_convexHull (L.nonempty_of_mem_faces hs))
-      exact (hi' (mem_closedStar_self _ hc) hcent).elim
+      exact (hi' (mem_closedStar_of_singleton_mem _ hc) hcent).elim
   have hDN : D ⊆ interior N.space := by
     intro x hx
     apply mem_interior_iff_mem_nhds.mpr

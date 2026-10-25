@@ -129,7 +129,7 @@ private theorem exists_diffeomorph_face_of_compact_trace_core_EFC
     have hγc : Continuous γ := continuous_iff_continuousAt.mpr
       (fun t => (hflow s t y).continuousAt)
     have hqc : Continuous q := hγc.prodMk continuous_id
-    have hInv := face_invariant_on_Icc_of_neighborhood_derivatives
+    have hInv := Analysis.sublevel_level_invariant_on_Icc_of_neighborhood_derivatives
       (fun t => h (q t)) (fun t => T (q t)) (hh.continuous.comp hqc) (hT.continuous.comp hqc)
       a c (isOpen_interior.preimage hqc) (isOpen_interior.preimage hqc)
       (fun t ht hta htc => hASA ⟨ht, hta, htc⟩)

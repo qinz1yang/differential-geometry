@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Handle.Manifold
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseLinearTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceAtlas
 
 set_option autoImplicit false
 
@@ -25,87 +26,6 @@ theorem hasPLPieceAtlas_of_homeomorph {X : Type u} [TopologicalSpace X] (G : X �
   obtain ⟨S'⟩ := nonempty_plPieceIn_preimage_of_homeomorph G S
   rw [hY] at S'
   exact ⟨Handle.chartedSpaceOfHomeomorph G, hasGroupoid_chartedSpaceOfHomeomorph G, N, ⟨S'⟩⟩
-
-private theorem isPiecewiseAffineWithinAt_of_subset_of_mem_nhdsWithin {E F : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {f : E → F} {R S : Set E} {x : E} (hf : IsPiecewiseAffineWithinAt f R x) (hRS : R ⊆ S)
-    (hR : R ∈ 𝓝[S] x) : IsPiecewiseAffineWithinAt f S x := by
-  obtain ⟨ι, hι, C, A, hC, hCx⟩ := hf
-  refine ⟨ι, hι, C, A, fun i => ⟨(hC i).1, (hC i).2.1.trans hRS, (hC i).2.2⟩, ?_⟩
-  rw [nhdsWithin_restrict'' S hR, inter_eq_right.mpr hRS]
-  exact hCx
-
-private theorem isPLHomeomorphInto_mono_of_isPolyhedron {X : Type*} [TopologicalSpace X]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {W Q : Set (EuclideanSpace ℝ (Fin 3))}
-    {f : EuclideanSpace ℝ (Fin 3) → X} (hf : IsPLHomeomorphInto 3 f W) (hQ : IsPolyhedron Q)
-    (hQW : Q ⊆ W) : IsPLHomeomorphInto 3 f Q := by
-  refine ⟨hf.isPLOn.mono_of_isPolyhedron hQ hQW, hf.injOn.mono hQW, ?_⟩
-  rintro _ ⟨x, hx, rfl⟩
-  obtain ⟨g, hg, hgf⟩ := hf.2.2 (f x) ⟨x, hQW hx, rfl⟩
-  refine ⟨g, ?_, hgf.mono hQW⟩
-  set e := chartAt (EuclideanSpace ℝ (Fin 3)) (f x) with he
-  have hfx : f x ∈ e.source := mem_chart_source _ _
-  have hgx : g (f x) = x := hgf (hQW hx)
-  have hg' : ChartedSpace.LiftPropWithinAt (piecewiseAffineProperty 3 3) g (f '' W) (f x) := hg
-  rw [StructureGroupoid.liftPropWithinAt_self_target] at hg'
-  obtain ⟨hgc, hgpa⟩ := hg'
-  change IsPiecewiseAffineWithinAt (g ∘ e.symm) (e.symm ⁻¹' (f '' W)) (e (f x)) at hgpa
-  change ChartedSpace.LiftPropWithinAt (piecewiseAffineProperty 3 3) g (f '' Q) (f x)
-  rw [StructureGroupoid.liftPropWithinAt_self_target]
-  refine ⟨hgc.mono (image_mono hQW), ?_⟩
-  change IsPiecewiseAffineWithinAt (g ∘ e.symm) (e.symm ⁻¹' (f '' Q)) (e (f x))
-  have hfx' : ChartedSpace.LiftPropWithinAt (piecewiseAffineProperty 3 3) f Q x :=
-    hf.isPLOn.mono_of_isPolyhedron hQ hQW x hx
-  rw [StructureGroupoid.liftPropWithinAt_self_source] at hfx'
-  obtain ⟨hfc, hFpa⟩ := hfx'
-  change IsPiecewiseAffineWithinAt (e ∘ f) Q x at hFpa
-  obtain ⟨U, hUopen, hxU, hUsub⟩ := mem_nhdsWithin.mp
-    (hfc.preimage_mem_nhdsWithin (e.open_source.mem_nhds hfx))
-  obtain ⟨ι, hι, C, A, hCprop, hCnhds⟩ := hFpa.inter_of_mem_nhds (hUopen.mem_nhds hxU)
-  have hPpoly : IsPolyhedron (⋃ i, C i) := ⟨ι, hι, C, fun i => (hCprop i).1, rfl⟩
-  have hPsub : (⋃ i, C i) ⊆ Q ∩ U := iUnion_subset fun i => (hCprop i).2.1
-  have hPsrc : ∀ z ∈ ⋃ i, C i, f z ∈ e.source := fun z hz =>
-    hUsub ⟨(hPsub hz).2, (hPsub hz).1⟩
-  have hFP : IsPiecewiseAffineOn (e ∘ f) (⋃ i, C i) := fun _ _ =>
-    ⟨ι, hι, C, A, fun i => ⟨(hCprop i).1, subset_iUnion C i, (hCprop i).2.2⟩,
-      self_mem_nhdsWithin⟩
-  have hFinj : InjOn (e ∘ f) (⋃ i, C i) := by
-    intro z hz w hw hzw
-    change e (f z) = e (f w) at hzw
-    have hzw' : f z = f w := by
-      rw [← e.left_inv (hPsrc z hz), ← e.left_inv (hPsrc w hw), hzw]
-    exact hf.injOn (hQW (hPsub hz).1) (hQW (hPsub hw).1) hzw'
-  have hR : IsPolyhedron ((e ∘ f) '' ⋃ i, C i) := hPpoly.image_of_isPiecewiseAffineOn hFP hFinj
-  have hRQ : (e ∘ f) '' (⋃ i, C i) ⊆ e.symm ⁻¹' (f '' Q) := by
-    rintro _ ⟨z, hz, rfl⟩
-    simp only [mem_preimage, Function.comp_apply, e.left_inv (hPsrc z hz)]
-    exact ⟨z, (hPsub hz).1, rfl⟩
-  have hRW : (e ∘ f) '' (⋃ i, C i) ⊆ e.symm ⁻¹' (f '' W) :=
-    hRQ.trans (preimage_mono (image_mono hQW))
-  have hnhds : (e ∘ f) '' (⋃ i, C i) ∈ 𝓝[e.symm ⁻¹' (f '' Q)] (e (f x)) := by
-    obtain ⟨V, hVopen, hxV, hVsub⟩ := mem_nhdsWithin.mp hCnhds
-    have hgx' : (g ∘ e.symm) (e (f x)) = x := by
-      simp only [Function.comp_apply, e.left_inv hfx, hgx]
-    have h1 : (g ∘ e.symm) ⁻¹' (V ∩ U) ∈ 𝓝[e.symm ⁻¹' (f '' Q)] (e (f x)) := by
-      apply nhdsWithin_mono _ (preimage_mono (image_mono hQW))
-      apply hgpa.continuousWithinAt.preimage_mem_nhdsWithin
-      rw [hgx']
-      exact (hVopen.inter hUopen).mem_nhds ⟨hxV, hxU⟩
-    have h2 : e.target ∈ 𝓝[e.symm ⁻¹' (f '' Q)] (e (f x)) :=
-      mem_nhdsWithin_of_mem_nhds (e.open_target.mem_nhds (e.map_source hfx))
-    filter_upwards [h1, h2, self_mem_nhdsWithin] with w hw1 hw2 hw3
-    obtain ⟨q, hq, hqw⟩ := hw3
-    have hgq : g (e.symm w) = q := by
-      rw [← hqw]
-      exact hgf (hQW hq)
-    have hqVU : q ∈ V ∩ U := by
-      rw [← hgq]
-      exact hw1
-    refine ⟨q, hVsub ⟨hqVU.1, hq, hqVU.2⟩, ?_⟩
-    change e (f q) = w
-    rw [hqw, e.right_inv hw2]
-  exact isPiecewiseAffineWithinAt_of_subset_of_mem_nhdsWithin
-    (hgpa.mono_of_isPolyhedron hR hRW) hRQ hnhds
 
 theorem hasPLPieceAtlas_of_isPLHomeomorphInto {X : Type u} [TopologicalSpace X]
     (A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X) (hA : letI := A; HasGroupoid X (plGroupoid 3))

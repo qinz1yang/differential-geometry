@@ -131,7 +131,7 @@ theorem hsBlock_le_hsNorm_sq
   exact le_trans h_order (le_trans h_comp h_tsum)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclN_coord_le_norm (v : EuclN) (i : Fin (Module.finrank ℝ E)) :
+lemma euclN_coord_le_norm (v : EuclN) (i : Fin (Module.finrank ℝ E)) :
     |v i| ≤ ‖v‖ := by
   classical
   have h_sq : (v i) ^ 2 ≤ ‖v‖ ^ 2 := by

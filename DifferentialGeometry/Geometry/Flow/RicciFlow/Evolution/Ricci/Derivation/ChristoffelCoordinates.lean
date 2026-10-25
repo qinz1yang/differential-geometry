@@ -383,16 +383,16 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
         ext y
         simp
       rw [hsumfun]
-      rw [metric_mvfderiv_finset_sum (I := I)
+      rw [mvfderiv_finset_sum_real (I := I)
         (t := (Finset.univ : Finset (CoordinateIdx (𝕜 := Real) E)))
         (f := fun l y =>
           gInv (t : Real) y k l *
             christoffelVariationLoweredRHSInFrame nablaRic (t : Real) y i j l)
         (x := x₀) (v := frame d x₀)]
       · refine Finset.sum_congr rfl fun l _ => ?_
-        rw [mvfderiv_mul_real (I := I) (v := frame d x₀)
+        rw [Geometry.Operator.mvfderiv_mul (I := I) (v := frame d x₀)
           (f := fun y : M => gInv (t : Real) y k l)
-          (g := fun y : M =>
+          (h := fun y : M =>
             christoffelVariationLoweredRHSInFrame nablaRic (t : Real) y i j l)
           (hginv_mdiff k l) (hlower_mdiff i j l)]
         rw [hlower_deriv i j l]

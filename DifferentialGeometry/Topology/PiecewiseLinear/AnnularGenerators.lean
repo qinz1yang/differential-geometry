@@ -74,7 +74,7 @@ private theorem annulus_level_carries_of_core
     a g f ⟨j, hj⟩ y hfa hg γ
   refine ⟨FundamentalGroup.map k y ℓ, ?_⟩
   rw [← hℓ]
-  exact (DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp k
+  exact (DFunLike.congr_fun (fundamentalGroup_map_comp k
     (⟨inclusion hsub, continuous_inclusion hsub⟩ : C(E, T)) y) ℓ).symm
 
 theorem IsAnnulusOn.boundaries_carry_of_core

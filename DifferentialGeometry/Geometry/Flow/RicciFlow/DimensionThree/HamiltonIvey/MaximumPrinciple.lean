@@ -1377,45 +1377,6 @@ variable (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
 variable (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
 variable (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
 
-omit [CompleteSpace E] [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M]
-  [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [I.Boundaryless] in
-private theorem compUhlenbeck_mem_algebraicCurvatureTensorSubmodule
-    {x : M}
-    (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
-    (iota : MatrixComp M (Fin 3)) (t : Real)
-    (X : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
-    (X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-        (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) ∈
-      algebraicCurvatureTensorSubmodule (I := I) (M := M) x := by
-  have hform : IsAlgCurvForm (tensor04StandardAt (I := I) (M := M) (X : Tensor04At (I := I) (M := M) x)) :=
-    (mem_algebraicCurvatureTensorSubmodule (I := I) (M := M)).mp X.2
-  rw [show (X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-        (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) ∈
-        algebraicCurvatureTensorSubmodule (I := I) (M := M) x ↔
-      IsAlgCurvForm (tensor04StandardAt (I := I) (M := M)
-        ((X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-          (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t))) from
-    mem_algebraicCurvatureTensorSubmodule (I := I) (M := M)]
-  change IsAlgCurvForm (fun v y z w =>
-    tensor04StandardAt (I := I) (M := M)
-      ((X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-        (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t)) v y z w)
-  simp_rw [tensor04StandardAt_compContinuousLinearMap]
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · intro x₁ x₂ y z w
-    rw [map_add (uhlenbeckEndomorphismAt (basisAt x) iota t)]
-    exact hform.add_left _ _ _ _ _
-  · intro a u y z w
-    rw [map_smul (uhlenbeckEndomorphismAt (basisAt x) iota t)]
-    exact hform.smul_left _ _ _ _ _
-  · intro u v y z
-    exact hform.anti_first _ _ _ _
-  · intro u v y z
-    exact hform.anti_last _ _ _ _
-  · intro u v y z
-    exact hform.bianchi _ _ _ _
-
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M]
   [I.Boundaryless] in
 private theorem curvatureOperatorMatrixAt_compU_eq_moving
@@ -1432,7 +1393,7 @@ private theorem curvatureOperatorMatrixAt_compU_eq_moving
     curvatureOperatorMatrixAt (I := I) x (basisAt x)
         ⟨(A : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
           (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t),
-          compUhlenbeck_mem_algebraicCurvatureTensorSubmodule basisAt iota t A⟩ =
+          uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule basisAt iota t A⟩ =
       curvatureOperatorMatrixAt (I := I) x
         (uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x) A := by
   classical
@@ -3589,7 +3550,7 @@ private lemma fiberRegion_pulledTensor_apply_basis
       (fun s x a b c d => tensor04StandardAt (I := I) (M := M) Q
         (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d))
       t x a b c d
-  simp only [uhlenbeckPullbackRmInFrame, tensor04StandardAt_apply]
+  simp only [uhlenbeckPullbackRmInFrame, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
   let g : Fin 4 → TangentSpace I x := fun _ => 0
   have harg : (fun i : Fin 4 =>
       uhlenbeckEndomorphismAt (basisAt x) iota t
@@ -4353,7 +4314,7 @@ private theorem regionProjMatrix_uhlenbeckPullback_eq_moving
     ContinuousMultilinearMap.compContinuousLinearMap
       (pt : Tensor04At (I := I) (M := M) x)
       (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t),
-    compUhlenbeck_mem_algebraicCurvatureTensorSubmodule basisAt iota t pt⟩
+    uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule basisAt iota t pt⟩
   have hproj := algebraicCurvatureTensorProjection_compUhlenbeck_commute
     (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x A
   have hpu : p0 = u := by
@@ -5002,7 +4963,7 @@ theorem hamilton_ivey_pinching
             Real.log (1 + 2 * K * (t - t0)) - 3)) := by
   have hprop := curvatureOperatorRegionPropagationOn_of_initial_lower_bound
     (I := I) (M := M) S hS hT hK hslab hreg hdim hinit
-  exact hamilton_ivey_pinching_of_curvatureOperatorRegionPropagationOn
+  exact scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPropagationOn
     (I := I) (M := M) S hprop
 
 theorem hamilton_ivey_pinching_k_one

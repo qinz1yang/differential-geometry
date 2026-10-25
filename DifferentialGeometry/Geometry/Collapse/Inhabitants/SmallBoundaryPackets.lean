@@ -9,6 +9,8 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternat
 import DifferentialGeometry.Geometry.Metric.WarpedProduct.FiberVolume
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.CompactDerivativeControl
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGeometry
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInst
 
 set_option autoImplicit false
 
@@ -30,21 +32,6 @@ local instance smallBoundaryConnected : ConnectedSpace annulusCircleCarrier.{u}.
 local instance smallBoundarySigma : SigmaCompactSpace (productSet.{u} 2) :=
   CompactSpace.sigmaCompact
 
-private theorem smallBoundaryVolume_of_total (W : CompactCarrier.{u})
-    (g : SmoothRiemannianMetric W.model W.Carrier) {w R : ℝ} (hw : 0 < w) (hR : 0 < R)
-    (hfloor : ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p →
-      ENNReal.ofReal R ≤ curvatureRadius g p)
-    (hvolume : (Integral.Measure.riemannianVolumeMeasure W.model W.Carrier g) univ ≤
-      ENNReal.ofReal (w * R ^ 3)) : boundaryVolumeCollapsed W g w := by
-  intro p hp r hr hrad
-  have hf := hfloor p hp
-  rw [hrad] at hf
-  have hRr := ENNReal.toReal_mono (by simp) hf
-  rw [ENNReal.toReal_ofReal hR.le, ENNReal.toReal_ofReal hr.le] at hRr
-  have hpow := pow_le_pow_left₀ hR.le hRr 3
-  exact (measure_mono (subset_univ _)).trans (hvolume.trans
-    (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hpow hw.le)))
-
 private theorem smallBoundary_scale (D V R w : ℝ) (hD : 0 ≤ D) (hV : 0 ≤ V)
     (hR : 0 < R) (hw : 0 < w) :
     ∃ a : ℝ, 0 < a ∧ a * D ≤ w ∧ a ^ 2 * V ≤ w * R ^ 3 := by
@@ -63,21 +50,6 @@ private theorem smallBoundary_scale (D V R w : ℝ) (hD : 0 ≤ D) (hV : 0 ≤ V
   have hs : a ^ 2 ≤ a := by nlinarith
   have hv := mul_le_mul_of_nonneg_right hs hV
   nlinarith
-
-private theorem smallBoundary_torus_bound :
-    ∃ D : ℝ, 0 < D ∧ ∀ x y : Topology.Torus,
-      riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D := by
-  obtain ⟨D, hD, hd⟩ := exists_uniform_riemannianEDistOf_bound_of_compact_preconnected
-    standardCuspTorusMetric (ContinuousMap.id Topology.Torus) (1, 1)
-  refine ⟨D + D + 1, by linarith, ?_⟩
-  intro x y
-  have hy : riemannianEDistOf standardCuspTorusMetric (1, 1) y ≤ ENNReal.ofReal D := by
-    rw [riemannianEDistOf_comm]
-    exact hd y
-  refine (riemannianEDistOf_triangle standardCuspTorusMetric x (1, 1) y).trans
-    ((add_le_add (hd x) hy).trans ?_)
-  rw [← ENNReal.ofReal_add hD hD]
-  exact ENNReal.ofReal_le_ofReal (by linarith)
 
 private theorem smallBoundary_curvature_floor (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {C : ℝ} (hC : 0 < C)
@@ -165,7 +137,7 @@ theorem exists_doubleCuspBoundaryExport (K : ℕ) (hK : 2 ≤ K) (w₀ ε : ℝ)
         (doubleCuspMetric.{u} a ha) K A w₀ ε, P.cusp.count = 2 := by
   obtain ⟨C, hC, hsec⟩ := exists_doubleCuspRealMetric_sectionalBound
   obtain ⟨V, hV, hvol⟩ := smallBoundary_volume_bound.{u}
-  obtain ⟨D, hD, hdiam⟩ := smallBoundary_torus_bound
+  obtain ⟨D, hD, hdiam⟩ := exists_standardCuspTorus_diameter
   let R : ℝ := 1 / (C + 1)
   have hR : 0 < R := by dsimp [R]; positivity
   obtain ⟨a, ha, haD, haV⟩ := smallBoundary_scale D V R w₀ hD.le hV.le hR hw₀
@@ -176,7 +148,7 @@ theorem exists_doubleCuspBoundaryExport (K : ℕ) (hK : 2 ≤ K) (w₀ ε : ℝ)
     smallBoundary_curvature_floor annulusCircleCarrier.{u} g hC
       (fun p hp => doubleCuspMetric_sectional_interior a ha C (hsec a ha) p hp)
   have hvolume : boundaryVolumeCollapsed annulusCircleCarrier.{u} g w₀ :=
-    smallBoundaryVolume_of_total annulusCircleCarrier.{u} g hw₀ hR hfloor
+    boundaryVolumeCollapsed_of_floor annulusCircleCarrier.{u} g hw₀ hR hfloor
       ((hvol a ha).trans (ENNReal.ofReal_le_ofReal haV))
   obtain ⟨A, hA, hderiv⟩ := exists_compact_curvatureDerivativeControl
     annulusCircleCarrier.{u} g K hw₀

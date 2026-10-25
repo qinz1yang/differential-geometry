@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.ConnectionLaplacian
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.IteratedCovGradJetBounds
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -116,16 +117,6 @@ theorem iterL_jet_le (g : SmoothRiemannianMetric I M) (s a : ℕ) :
               add_le_add hleft hright
         _ = (C p + D p * ∑ b ∈ Finset.range (p + 3), C b) * J := by ring
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem jetSum_mono (g : SmoothRiemannianMetric I M) (s : ℕ)
-    {m n : ℕ} (h : m ≤ n) (v : SmoothCcTensor g 0 s) :
-    ∑ q ∈ Finset.range m, ‖iteratedCovGrad (I := I) g 0 s q v‖ ≤
-      ∑ q ∈ Finset.range n, ‖iteratedCovGrad (I := I) g 0 s q v‖ :=
-  Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr h)
-    (fun _ _ _ => norm_nonneg _)
-
 private theorem sum_window_le (P w : ℕ) (c A B : ℕ → ℝ)
     (hc : ∀ i, 0 ≤ c i) (hB : ∀ j, 0 ≤ B j)
     (h : ∀ i, i < P → A i ≤ c i * ∑ j ∈ Finset.range (i + w + 1), B j) :
@@ -151,14 +142,6 @@ private theorem iterL_norm_le (g : SmoothRiemannianMetric I M) (s a : ℕ) :
   refine ⟨C 0, hC_nn 0, fun v => ?_⟩
   simpa only [Nat.zero_add, iteratedCovGrad_zero] using hC 0 v
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] in
-private theorem inner_abs_le (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : SmoothCcTensor g 0 s) :
-    |tensorL2Inner (I := I) (M := M) g 0 s A.toFun B.toFun| ≤ ‖A‖ * ‖B‖ := by
-  rw [← SmoothCcTensor.inner_def (I := I) (M := M) A B]
-  exact abs_real_inner_le_norm A B
-
 omit [CompactSpace M] in
 theorem iterL_pair_le (g : SmoothRiemannianMetric I M)
     (s a r : ℕ) (hr : r ≤ a) (A B : SmoothCcTensor g 0 s) :
@@ -174,7 +157,7 @@ theorem iterL_pair_le (g : SmoothRiemannianMetric I M)
     omega
   rw [hsplit, oneMinusConnLapSmoothIter_l2Inner_selfAdjoint
     (I := I) (M := M) g 0 s r]
-  exact inner_abs_le (I := I) (M := M) g s _ _
+  exact termJet_abs_pairing_le (I := I) (M := M) g s _ _
 
 theorem iterL_window_pair (g : SmoothRiemannianMetric I M)
     (s₀ σ a r dX dY NA NB : ℕ) (hr : r ≤ a)
@@ -219,7 +202,7 @@ theorem iterL_window_pair (g : SmoothRiemannianMetric I M)
     rw [← mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_
       (mul_nonneg hCL_nn (Finset.sum_nonneg fun p _ => hcX_nn p))
-    exact jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+    exact termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
   have hYb : ‖oneMinusConnLapSmoothIter (I := I) g 0 σ r Y‖ ≤
       (CR * ∑ p ∈ Finset.range (2 * r + 1), cY p) *
         ∑ j ∈ Finset.range (NB + 1),
@@ -238,7 +221,7 @@ theorem iterL_window_pair (g : SmoothRiemannianMetric I M)
     rw [← mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_
       (mul_nonneg hCR_nn (Finset.sum_nonneg fun p _ => hcY_nn p))
-    exact jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+    exact termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
   refine le_trans (iterL_pair_le (I := I) (M := M) g σ a r hr X Y) ?_
   calc
     ‖oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X‖ *
@@ -261,77 +244,6 @@ theorem iterL_window_pair (g : SmoothRiemannianMetric I M)
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem covJet_norm_comp (g : SmoothRiemannianMetric I M) (s j i : ℕ)
-    (S : SmoothCcTensor g 0 s) :
-    ‖iteratedCovGrad (I := I) g 0 (s + j) i
-        (iteratedCovGrad (I := I) g 0 s j S)‖ =
-      ‖iteratedCovGrad (I := I) g 0 s (j + i) S‖ := by
-  have hleft : ‖iteratedCovGrad (I := I) g 0 (s + j) i
-      (iteratedCovGrad (I := I) g 0 s j S)‖ =
-      tensorL2Norm (I := I) (M := M) g 0 ((s + j) + i)
-        (iteratedCovGrad (I := I) g 0 (s + j) i
-          (iteratedCovGrad (I := I) g 0 s j S)).toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) _
-  have hright : ‖iteratedCovGrad (I := I) g 0 s (j + i) S‖ =
-      tensorL2Norm (I := I) (M := M) g 0 (s + (j + i))
-        (iteratedCovGrad (I := I) g 0 s (j + i) S).toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) _
-  have hsq : ‖iteratedCovGrad (I := I) g 0 (s + j) i
-        (iteratedCovGrad (I := I) g 0 s j S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g 0 s (j + i) S‖ ^ 2 := by
-    rw [hleft, hright,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-        (I := I) (M := M) g ((s + j) + i)
-        (iteratedCovGrad (I := I) g 0 (s + j) i
-          (iteratedCovGrad (I := I) g 0 s j S)),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-        (I := I) (M := M) g (s + (j + i))
-        (iteratedCovGrad (I := I) g 0 s (j + i) S)]
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g 0 s j i S x
-  have hleft_nn : 0 ≤ ‖iteratedCovGrad (I := I) g 0 (s + j) i
-      (iteratedCovGrad (I := I) g 0 s j S)‖ := norm_nonneg _
-  have hright_nn : 0 ≤ ‖iteratedCovGrad (I := I) g 0 s (j + i) S‖ := norm_nonneg _
-  rw [← Real.sqrt_sq hleft_nn, ← Real.sqrt_sq hright_nn, hsq]
-
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem covJet_norm_order (g : SmoothRiemannianMetric I M) (s : ℕ)
-    {i j : ℕ} (hij : i = j) (S : SmoothCcTensor g 0 s) :
-    ‖iteratedCovGrad (I := I) g 0 s i S‖ =
-      ‖iteratedCovGrad (I := I) g 0 s j S‖ := by
-  subst j
-  rfl
-
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem grad_jet_sum_le (g : SmoothRiemannianMetric I M) (s m : ℕ)
-    (S : SmoothCcTensor g 0 s) :
-    ∑ q ∈ Finset.range m,
-        ‖iteratedCovGrad (I := I) g 0 (s + 1) q
-          (covGrad (I := I) (M := M) g 0 s S)‖ ≤
-      ∑ q ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g 0 s q S‖ := by
-  have hterm : ∀ q : ℕ,
-      ‖iteratedCovGrad (I := I) g 0 (s + 1) q
-          (covGrad (I := I) (M := M) g 0 s S)‖ =
-        ‖iteratedCovGrad (I := I) g 0 s (q + 1) S‖ := by
-    intro q
-    have hgrad : covGrad (I := I) (M := M) g 0 s S =
-        iteratedCovGrad (I := I) g 0 s 1 S := rfl
-    rw [hgrad, covJet_norm_comp (I := I) (M := M) g s 1 q S]
-    exact covJet_norm_order (I := I) (M := M) g s (by omega) S
-  rw [Finset.sum_congr rfl (fun q _ => hterm q)]
-  have hsum := Finset.sum_range_succ'
-    (fun q => ‖iteratedCovGrad (I := I) g 0 s q S‖) m
-  have hzero : 0 ≤ ‖iteratedCovGrad (I := I) g 0 s 0 S‖ := norm_nonneg _
-  linarith
-
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
 private theorem jetProduct_le (g : SmoothRiemannianMetric I M) (s n p q : ℕ)
     (hp : p ≤ n + 2) (hq : q ≤ n + 2) (hpq : p + q ≤ 2 * n + 3)
     (S : SmoothCcTensor g 0 s) :
@@ -344,8 +256,8 @@ private theorem jetProduct_le (g : SmoothRiemannianMetric I M) (s n p q : ℕ)
     fun m => Finset.sum_nonneg (fun j _ => norm_nonneg _)
   rcases le_total p q with hpq' | hqp'
   · have hp' : p ≤ n + 1 := by omega
-    exact mul_le_mul (jetSum_mono (I := I) (M := M) g s hp' S)
-      (jetSum_mono (I := I) (M := M) g s hq S) (hnonneg q) (hnonneg (n + 1))
+    exact mul_le_mul (termJet_jetSum_mono (I := I) (M := M) g s hp' S)
+      (termJet_jetSum_mono (I := I) (M := M) g s hq S) (hnonneg q) (hnonneg (n + 1))
   · have hq' : q ≤ n + 1 := by omega
     calc
       (∑ j ∈ Finset.range p, ‖iteratedCovGrad (I := I) g 0 s j S‖) *
@@ -356,8 +268,8 @@ private theorem jetProduct_le (g : SmoothRiemannianMetric I M) (s n p q : ℕ)
             ‖iteratedCovGrad (I := I) g 0 s j S‖) *
           (∑ j ∈ Finset.range (n + 2),
             ‖iteratedCovGrad (I := I) g 0 s j S‖) :=
-        mul_le_mul (jetSum_mono (I := I) (M := M) g s hq' S)
-          (jetSum_mono (I := I) (M := M) g s hp S)
+        mul_le_mul (termJet_jetSum_mono (I := I) (M := M) g s hq' S)
+          (termJet_jetSum_mono (I := I) (M := M) g s hp S)
           (hnonneg p) (hnonneg (n + 1))
 
 theorem iterL_pair_jet_of (g : SmoothRiemannianMetric I M) (s n : ℕ)
@@ -414,10 +326,10 @@ theorem iterL_pair_jet_of (g : SmoothRiemannianMetric I M) (s n : ℕ)
       refine le_trans hstep ?_
       refine mul_le_mul_of_nonneg_left ?_ (hCG_nn q)
       refine le_trans
-        (jetSum_mono (I := I) (M := M) g (s + 1)
-          (m := q + 1) (n := 2 * a + 1) (by omega)
+        (termJet_jetSum_mono (I := I) (M := M) g (s + 1)
+          (m := q + 1) (m' := 2 * a + 1) (by omega)
           (covGrad (I := I) (M := M) g 0 s S)) ?_
-      exact grad_jet_sum_le (I := I) (M := M) g s (2 * a + 1) S
+      exact termJet_jetSum_covGrad_le (I := I) (M := M) g s (2 * a + 1) S
     refine le_trans (Finset.sum_le_sum hterm) ?_
     rw [← Finset.sum_mul]
   refine le_trans hpair ?_
@@ -561,7 +473,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
               ‖iteratedCovGrad (I := I) g 0 s₀ j u‖ ≤
             ∑ j ∈ Finset.range (NA + 1),
               ‖iteratedCovGrad (I := I) g 0 s₀ j u‖ :=
-        jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+        termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
       calc
         CL * ∑ c ∈ Finset.range (2 * (i - (i + q) / 2) + 1),
             ‖iteratedCovGrad (I := I) g 0 (σ + 1) c
@@ -608,7 +520,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
       rw [← mul_assoc]
       refine mul_le_mul_of_nonneg_left ?_
         (mul_nonneg hCR_nn (Finset.sum_nonneg fun p _ => hcZ p))
-      exact jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+      exact termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
     refine le_trans (iterL_pair_le (I := I) (M := M) g (σ + 1) i
       ((i + q) / 2) (by omega)
       (pointwiseTensorCurv (I := I) (M := M) g σ
@@ -688,7 +600,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
       rw [← mul_assoc]
       refine mul_le_mul_of_nonneg_left ?_
         (mul_nonneg hCL_nn (Finset.sum_nonneg fun p _ => hcS p))
-      exact jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+      exact termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
     set D : SmoothCcTensor g 0 σ :=
       rawTensorConnLapSmooth (I := I) g 0 σ
           (covDivergence (I := I) (M := M) g σ
@@ -748,7 +660,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
               ‖iteratedCovGrad (I := I) g 0 s₀ j u‖ ≤
             ∑ j ∈ Finset.range (NB + 1),
               ‖iteratedCovGrad (I := I) g 0 s₀ j u‖ :=
-        jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+        termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
       calc
         CR * ∑ c ∈ Finset.range (2 * ((q - i - 1) / 2) + 1),
             ‖iteratedCovGrad (I := I) g 0 σ c D‖

@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -12,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open scoped ContDiff Manifold Topology ENNReal
+open scoped ContDiff Manifold _root_.Topology ENNReal
 open MeasureTheory
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -28,45 +29,6 @@ variable
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] in
-private theorem l2_sq_eq_fiber_int
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    tensorL2Norm (I := I) (M := M) g r s S.toFun ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x
-          (S.toSection x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have hfun : S.toFun = fun x =>
-      Tensor0SBundle.TensorRSSpace.toModel (𝕜 := ℝ) (E := E)
-        (I := I) (M := M)
-        (r := r) (s := s) (x := x) (S.toSection x) := rfl
-  rw [hfun]
-  exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
-    (I := I) (M := M) g r s _
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] in
-private theorem l2_sq_le_integral
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (F : M → ℝ)
-    (hF : Integrable F (riemannianVolumeMeasure (I := I) (M := M) g))
-    (hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g r s x
-        (S.toSection x) ≤ F x) :
-    ‖S‖ ^ 2 ≤
-      ∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) S,
-    l2_sq_eq_fiber_int (I := I) (M := M) g r s S]
-  have hint : Integrable
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g r s x
-        (S.toSection x))
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g r s S
-  exact integral_mono hint hF hpt
 
 noncomputable def fiberLpFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -118,7 +80,7 @@ private theorem fiber_lp2_eq_l2
   simp_rw [hpoint]
   rw [show ((2 : ENNReal).toReal)⁻¹ = (1 / 2 : ℝ) by norm_num,
     ← Real.sqrt_eq_rpow]
-  rw [← l2_sq_eq_fiber_int
+  rw [← Sobolev.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
     (I := I) (M := M) g r s S,
     Real.sqrt_sq (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun),
     ← SmoothCcTensor.norm_def (I := I) (M := M) S]
@@ -436,12 +398,12 @@ theorem operatorFieldApplication_l2_right
           (Φ.toSection x) := by ring
   have hsq : ‖operatorFieldApply (I := I) (M := M) g r s Φ W‖ ^ 2 ≤
       ‖Φ‖ ^ 2 * B ^ 2 := by
-    have h1 := l2_sq_le_integral
+    have h1 := Sobolev.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
       (I := I) (M := M) g 0 s
       (operatorFieldApply (I := I) (M := M) g r s Φ W) F hF_int hpt
     rw [hF_def, integral_const_mul] at h1
     have hbridge :=
-      l2_sq_eq_fiber_int
+      Sobolev.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g r s Φ
     rw [← hbridge, ← SmoothCcTensor.norm_def (I := I) (M := M)] at h1
     nlinarith [h1]

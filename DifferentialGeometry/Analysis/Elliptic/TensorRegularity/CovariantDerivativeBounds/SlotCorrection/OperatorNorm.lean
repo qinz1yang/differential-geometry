@@ -158,16 +158,6 @@ theorem tensorSlotSubstCLM_inputSlotChartCLM_opNorm_le (r : ℕ)
   tensorSlotSubstCLM_tangentSlotCLM_opNorm_le (I := I) r b k _
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem tensorSlotSubstCLM_outputSlotChartCLM_opNorm_le (s : ℕ)
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (X : Π b' : M, TangentSpace I b') (b : M) (l : Fin s) :
-    ‖tensorSlotSubstCLMRS (I := I) s b
-        (tangentSlotCLM (I := I) s l
-          (chartLeviCivitaParallelCLM (I := I) g α b X))‖ ≤
-      (max ‖chartLeviCivitaParallelCLM (I := I) g α b X‖ 1) ^ s :=
-  tensorSlotSubstCLM_tangentSlotCLM_opNorm_le (I := I) s b l _
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem chartTensorRSInputSlotCorrection_opNorm_le (r s : ℕ)
     (g : SmoothRiemannianMetric I M) (α : M)
     (T : Π b' : M, TensorRSSpace r s I b')

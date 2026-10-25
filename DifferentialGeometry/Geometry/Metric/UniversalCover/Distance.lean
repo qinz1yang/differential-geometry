@@ -17,7 +17,7 @@ theorem localPullMetric_proj (g : SmoothRiemannianMetric I M) :
     localPullMetric g (proj : UniversalCover M → M) proj_localDiffeo = liftedMetric g := by
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
-  rw [localPullMetric_inner, (hasMFDerivAt_proj (I := I) y).mfderiv]
+  rw [localPullMetric_inner, (proj_deriv_id (I := I) y).mfderiv]
   rfl
 
 theorem image_riemannianBallOf_proj (g : SmoothRiemannianMetric I M)

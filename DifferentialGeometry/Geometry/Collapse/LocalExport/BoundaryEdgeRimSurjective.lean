@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
 import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
 
 set_option autoImplicit false
 
@@ -107,7 +108,7 @@ theorem edge_conorm (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 
   intro ξ hξ
   obtain ⟨u, hu, h9⟩ := hco ξ hξ
   refine ⟨u, hu, ?_⟩
-  rw [inner_two, edgeReferenceCoordinates_derivative hFc u 0,
+  rw [inner_fin_two, edgeReferenceCoordinates_derivative hFc u 0,
     edgeReferenceCoordinates_derivative hFc u 1] at h9
   rw [hηfun]
   exact h9

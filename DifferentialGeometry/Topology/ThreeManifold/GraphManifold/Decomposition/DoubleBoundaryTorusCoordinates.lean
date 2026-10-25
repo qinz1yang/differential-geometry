@@ -103,16 +103,6 @@ variable (K0 W K1 : CompactCarrier.{u})
   (hpair2 : (hcut2 ▸ T2.pairing) =
     (boundaryPortPairing N K1 hN hK1 EN (Γ1.shrink hδ1 hδ11) f1.symm hr2).shrink hδ2 hδ21)
 
-private theorem doubleDepth_halfPoint {s : ℝ} (hs : 0 ≤ s) :
-    halfSpaceScale hδ1 (halfSpacePoint (s / δ1) (div_nonneg hs hδ1.le)) = halfSpacePoint s hs := by
-  apply Subtype.ext
-  ext i
-  have hi : i = 0 := Subsingleton.elim i 0
-  subst i
-  rw [halfSpaceScale_coord]
-  change δ1 * (s / δ1) = s
-  exact mul_div_cancel₀ s hδ1.ne'
-
 include hpair1 hport hpair2 in
 theorem exists_doubleBoundaryTorusCoordinates :
     ∃ (j1 : Fin T1.pairing.count) (j2 : Fin T2.pairing.count),
@@ -158,7 +148,7 @@ theorem exists_doubleBoundaryTorusCoordinates :
     simp only [seamFlipChart_apply, neg_neg]
     change T2.seam j2 (f1 t, s / (δ1 * δ2)) = _
     rw [← div_div, hR2 (f1 t) (s / δ1) hd0 hd2, f1.symm_apply_apply,
-      BoundaryTori.shrink_collar_apply, doubleDepth_halfPoint hδ1 hs]
+      BoundaryTori.shrink_collar_apply, physicalDepth_halfPoint hδ1 hs]
   · intro t s hs hlt
     have hd0 : 0 ≤ s / δ1 := div_nonneg hs hδ1.le
     have hd2 : s / δ1 < δ2 := (div_lt_iff₀ hδ1).mpr (by rw [mul_comm]; exact hlt)
@@ -168,6 +158,6 @@ theorem exists_doubleBoundaryTorusCoordinates :
     simp only [seamFlipChart_apply]
     change T2.seam j2 (f1 t, -(s / (δ1 * δ2))) = _
     rw [← div_div, hL2 (f1 t) (s / δ1) hd0 hd2, hport _ hp,
-      doubleDepth_halfPoint hδ1 hs]
+      physicalDepth_halfPoint hδ1 hs]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

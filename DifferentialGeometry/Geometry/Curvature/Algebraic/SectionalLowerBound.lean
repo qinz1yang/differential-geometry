@@ -16,7 +16,7 @@ private theorem smul_third (hA : IsAlgCurvForm A) (a : ℝ) (u v w z : V) :
     A u v (a • w) z = a * A u v w z := by
   rw [hA.pair_swap u v, hA.smul_left, hA.pair_swap w z]
 
-private theorem sectional_sub_smul (hA : IsAlgCurvForm A) (u v : V) (a : ℝ) :
+theorem sectional_sub_smul (hA : IsAlgCurvForm A) (u v : V) (a : ℝ) :
     A u (v - a • u) (v - a • u) u = A u v v u := by
   have hfirst (w z : V) : A u u w z = 0 := by
     have h := hA.anti_first u u w z

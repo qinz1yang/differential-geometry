@@ -26,7 +26,7 @@ variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
 def transferLog (z : M × M) : TangentBundle I M :=
   ⟨z.1, if h : Manifold.riemannianEDist I z.1 z.2 ≠ ⊤ then
-    Classical.choose (hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm z.1 z.2 h)
+    Classical.choose (minExp_of_ne_top g hEnorm z.1 z.2 h)
     else 0⟩
 
 theorem transferLog_proj (z : M × M) : (transferLog g hEnorm z).proj = z.1 := rfl
@@ -37,7 +37,7 @@ theorem transferLog_spec {z : M × M} (h : Manifold.riemannianEDist I z.1 z.2 �
         (Manifold.riemannianEDist I z.1 z.2).toReal := by
   simp only [transferLog, dite_eq_left h, tanLen]
   exact Classical.choose_spec
-    (hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm z.1 z.2 h)
+    (minExp_of_ne_top g hEnorm z.1 z.2 h)
 
 theorem transferLog_zero (p : M) :
     transferLog g hEnorm (p, p) = (⟨p, (0 : TangentSpace I p)⟩ : TangentBundle I M) := by

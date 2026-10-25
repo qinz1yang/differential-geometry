@@ -21,13 +21,6 @@ namespace CollaredGluing
 
 variable {G : CollaredGluing I X ι}
 
-private theorem eq_of_rel_of_not_isBoundaryPoint (G : CollaredGluing I X ι) [IsManifold I 1 X]
-    {x y : X} (hy : ¬ I.IsBoundaryPoint y) (h : (G.toBoundaryGluing).rel x y) : x = y := by
-  rcases h with rfl | ⟨i, hx, hy'⟩
-  · rfl
-  · exact (hy (hy' ▸ G.block_subset_boundary i
-      ((G.toBoundaryGluing).flip_mem_block hx))).elim
-
 theorem quotientMk_preimage_seamChartOpen_image (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (i : ι) (V : Set (↥(G.left i).carrier × ↥(Ioo (-(G.ε i)) (G.ε i)))) :
     Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) ⁻¹' (G.seamChartOpen i '' V)

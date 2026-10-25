@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restri
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequence
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
 
 set_option autoImplicit false
 
@@ -52,12 +53,6 @@ theorem arcInterval_regular_subset {A T : Real} (hA : 0 < A) (hAT : A ≤ T) :
   rw [arcInterval_regular hA, arcInterval_regular hT]
   intro t ht
   exact ⟨by linarith [ht.1], ht.2⟩
-
-theorem realTimeInterval_ext {D D' : RealTimeInterval} (hc : D.carrier = D'.carrier)
-    (hr : D.regular = D'.regular) (hi : D.initial = D'.initial) : D = D' := by
-  cases D
-  cases D'
-  simp_all
 
 theorem not_arcInterval_eq_ancient (A : Real) (hA : 0 < A) :
     arcInterval A ≠ CanonicalNeighborhood.ancientTimeInterval := by
@@ -131,24 +126,6 @@ theorem eventually_arcInterval_carrier_subset_of_tendsto (T : Nat → Real)
     ∀ᶠ n in atTop, (arcInterval A).carrier ⊆ (arcInterval (T n)).carrier := by
   filter_upwards [hT.eventually_ge_atTop A] with n hn
   exact arcInterval_carrier_subset hA hn
-
-theorem tendsto_mul_atTop_of_pos_le_scalar (θ : Real) (hθ : 0 < θ) (t Q : Nat → Real)
-    (ht : ∀ i, θ ≤ t i) (hQ : Tendsto Q atTop atTop) :
-    Tendsto (fun i => t i * Q i) atTop atTop := by
-  rw [Filter.tendsto_atTop_atTop]
-  intro B
-  obtain ⟨N, hN⟩ := eventually_atTop.mp (hQ.eventually_ge_atTop (max 1 (B / θ)))
-  refine ⟨N, fun i hi => ?_⟩
-  have h1 : (1 : Real) ≤ Q i := (le_max_left _ _).trans (hN i hi)
-  have hQpos : 0 < Q i := lt_of_lt_of_le one_pos h1
-  have hti : 0 < t i := lt_of_lt_of_le hθ (ht i)
-  by_cases hB : B ≤ 0
-  · have : 0 < t i * Q i := mul_pos hti hQpos
-    linarith
-  · have h2 : B / θ ≤ Q i := (le_max_right _ _).trans (hN i hi)
-    have hprod : θ * (B / θ) ≤ t i * Q i :=
-      mul_le_mul (ht i) h2 (le_of_lt (div_pos (lt_of_not_ge hB) hθ)) hti.le
-    rwa [mul_div_cancel₀ B (ne_of_gt hθ)] at hprod
 
 theorem iUnion_arcWindow_carrier :
     (⋃ m : Nat, (arcInterval ((m : Real) + 1)).carrier) = Set.Iic 0 := by
@@ -424,7 +401,7 @@ theorem highCurvatureInterval_eq_arcInterval {T : Real} (hT : 0 < T)
     CanonicalNeighborhood.FiniteHorn.highCurvatureInterval hT S x t htpos hpos i =
       arcInterval (t i * S.scalar (t i) (x i)) := by
   have hc : 0 < t i * S.scalar (t i) (x i) := mul_pos (htpos i) (hpos i)
-  refine realTimeInterval_ext ?_ ?_ ?_
+  refine RealTimeInterval.ext ?_ ?_ ?_
   · rw [arcInterval_carrier hc,
       CanonicalNeighborhood.FiniteHorn.highCurvatureInterval_carrier]
   · rw [arcInterval_regular hc,
@@ -463,7 +440,7 @@ theorem highCurvatureArcSeq_horizon_tendsto {T theta : Real} (hT : 0 < T) (hthet
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop) :
     Tendsto (highCurvatureArcSeq hT S hS x t htmem htpos hpos).horizon atTop atTop := by
   simpa only [highCurvatureArcSeq_horizon] using
-    tendsto_mul_atTop_of_pos_le_scalar theta htheta t (fun i => S.scalar (t i) (x i)) htle
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.tendsto_mul_atTop_of_pos_le theta htheta t (fun i => S.scalar (t i) (x i)) htle
       hscalar
 
 end Blowup

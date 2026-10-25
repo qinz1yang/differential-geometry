@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 import DifferentialGeometry.Geometry.TensorField.Field
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 set_option autoImplicit false
 
@@ -15,21 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem mvfderiv_mul_real
-    {f h : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
-    mvfderiv (I := I) (fun y : M => f y * h y) x v =
-      f x * mvfderiv (I := I) h x v +
-        mvfderiv (I := I) f x v * h x := by
-  change mvfderiv (I := I) (f • h) x v =
-      f x * mvfderiv (I := I) h x v +
-        mvfderiv (I := I) f x v * h x
-  have hprod := congrArg (fun L : TangentSpace I x →L[ℝ] ℝ => L v)
-    (mvfderiv_mul hf hh)
-  simpa [smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using hprod
 
 private theorem castAdd_natAdd_ne {s q : ℕ} (a : Fin s) (b : Fin q) :
     Fin.castAdd q a ≠ Fin.natAdd s b := by
@@ -125,7 +111,7 @@ theorem nabla0SFun_product_eval {s q : ℕ}
           mvfderiv (I := I) af x (X x) * bf x := by
     rw [show (fun y : M => P y (fun a : Fin (s + q) => V a y)) =
         fun y : M => af y * bf y from funext hPeval]
-    exact mvfderiv_mul_real (I := I) (f := af) (h := bf) (X x) haf hbf
+    exact Geometry.Operator.mvfderiv_mul (I := I) (f := af) (h := bf) (X x) haf hbf
   have hAeval := TotalNabla0SRealizes.eval_smooth_slots (I := I) hA X Vfirst x
   have hBeval := TotalNabla0SRealizes.eval_smooth_slots (I := I) hB X Vlast x
   rw [heval]

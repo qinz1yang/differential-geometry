@@ -215,14 +215,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem covGrad_heq_congr_hw (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
-    (h : a = b) {Y : SmoothCcTensor g r a} {Z : SmoothCcTensor g r b} (hYZ : HEq Y Z) :
-    HEq (covGrad (I := I) (M := M) g r a Y) (covGrad (I := I) (M := M) g r b Z) := by
-  subst h
-  rw [eq_of_heq hYZ]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private theorem iteratedCovGrad_comp_heq (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (S : SmoothCcTensor g r s) (i : ℕ) :
     HEq (iteratedCovGrad g r (s + j) i (iteratedCovGrad g r s j S))
@@ -234,18 +226,8 @@ private theorem iteratedCovGrad_comp_heq (g : SmoothRiemannianMetric I M) (r s j
         (iteratedCovGrad g r s j S)]
       rw [show iteratedCovGrad g r s (j + (i + 1)) S =
         covGrad (I := I) (M := M) g r (s + (j + i)) (iteratedCovGrad g r s (j + i) S) from rfl]
-      exact covGrad_heq_congr_hw (I := I) (M := M) g r
+      exact covGrad_heq_congr_db (I := I) (M := M) g r
         (by omega : (s + j) + i = s + (j + i)) ihi
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_congr_of_heq (g : SmoothRiemannianMetric I M) (r : ℕ)
-    {a b : ℕ}
-    (h : a = b) {Y : SmoothCcTensor g r a} {Z : SmoothCcTensor g r b} (hYZ : HEq Y Z) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r a x (Y.toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r b x (Z.toSection x) := by
-  subst h
-  rw [eq_of_heq hYZ]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
@@ -255,13 +237,13 @@ theorem riemannianFiberNormSq_iteratedCovGrad_comp (g : SmoothRiemannianMetric I
         ((iteratedCovGrad g r (s + j) i (iteratedCovGrad g r s j S)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g r (s + (j + i)) x
         ((iteratedCovGrad g r s (j + i) S).toSection x) :=
-  riemannianFiberNormSq_congr_of_heq (I := I) (M := M) g r
+  riemannianFiberNormSq_toSection_heq_congr (I := I) (M := M) g r
     (by omega : (s + j) + i = s + (j + i))
     (iteratedCovGrad_comp_heq (I := I) (M := M) g r s j S i) x
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_iteratedCovGrad_order_congr (g : SmoothRiemannianMetric I M)
+theorem riemannianFiberNormSq_iteratedCovGrad_order_congr (g : SmoothRiemannianMetric I M)
     (r s : ℕ) {n n' : ℕ} (h : n = n') (S : SmoothCcTensor g r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g r (s + n) x
         ((iteratedCovGrad g r s n S).toSection x) =

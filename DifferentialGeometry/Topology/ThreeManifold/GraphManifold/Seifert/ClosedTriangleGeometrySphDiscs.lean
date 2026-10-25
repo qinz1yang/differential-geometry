@@ -126,12 +126,6 @@ theorem re_mul_ge (c z u : ℂ) : (c * u).re - ‖c‖ * ‖z - u‖ ≤ (c * z)
   have h3 := (abs_le.mp h2).1
   linarith only [h, h3]
 
-theorem one_sub_ne_of_norm_lt {a : ℂ} (h : ‖a‖ < 1) : 1 - a ≠ 0 := by
-  intro h0
-  have ha : a = 1 := by linear_combination -h0
-  rw [ha, norm_one] at h
-  exact lt_irrefl _ h
-
 theorem abs_wallSide_one_sub_le (σ : CompactShape) (z w : ℂ) :
     |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
   change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
@@ -151,12 +145,6 @@ theorem sides_of_arg {w : ℂ} {θ : ℝ} (hθ : θ ≤ Real.pi) (h0 : 0 ≤ arg
   rw [e]
   exact mul_nonneg (norm_nonneg _)
     (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith only [h1]) (by linarith only [hθ, h0]))
-
-theorem im_exp_neg_mul (θ : ℝ) (w : ℂ) :
-    (exp (-((θ : ℂ) * I)) * w).im = -(exp ((θ : ℂ) * I) * conj w).im := by
-  have h : exp (-((θ : ℂ) * I)) * w = conj (exp ((θ : ℂ) * I) * conj w) := by
-    rw [map_mul, conj_conj, EuclidShape.conj_exp_mul_I]
-  rw [h, conj_im]
 
 theorem arg_mem_Icc_of_sides' {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hw : w ≠ 0)
     (h1 : 0 ≤ w.im) (h2 : 0 ≤ (exp ((θ : ℂ) * I) * conj w).im) : 0 ≤ arg w ∧ arg w ≤ θ := by
@@ -340,7 +328,7 @@ theorem discTwo_slit : ∀ z ∈ discTwoR K (radTwo K), 1 + conj K.σ.vertexTwo 
 
 theorem den_ne {v z : ℂ} {r : ℝ} (hv : ‖v‖ ≤ 1) (hr : r ≤ 1 / 2) (hz : ‖discV v z‖ < r)
     (θ : ℝ) : 1 - conj v * (exp (θ * I) * discV v z) ≠ 0 := by
-  refine one_sub_ne_of_norm_lt ?_
+  refine DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt ?_
   rw [norm_mul, norm_mul, Complex.norm_conj, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
   have h := mul_le_of_le_one_left (norm_nonneg (discV v z)) hv
   linarith only [hz, hr, h]
@@ -359,12 +347,6 @@ theorem discOne_im_pos : ∀ z ∈ discOneR K (radOne K), 0 < z.im := fun _ hz =
   have h := im_gt_of_mem_discOne K hz
   have hμ := sphMu_pos K
   linarith only [h, hμ]
-
-theorem norm_sub_lt_of_disc {a b : ℂ} {r s d : ℝ} {z : ℂ} (hz : ‖z - a‖ < r) (hw : ‖z - b‖ < s)
-    (hd : d ≤ ‖a - b‖) (hrs : r + s ≤ d) : False := by
-  have h := norm_sub_le_norm_sub_add_norm_sub a z b
-  rw [norm_sub_rev a z] at h
-  linarith only [hz, hw, hd, hrs, h]
 
 theorem disjoint_one_two : Disjoint (discOneR K (radOne K)) (discTwoR K (radTwo K)) := by
   rw [Set.disjoint_left]

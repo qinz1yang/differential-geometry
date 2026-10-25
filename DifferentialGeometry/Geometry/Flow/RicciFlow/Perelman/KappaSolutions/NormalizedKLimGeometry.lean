@@ -115,7 +115,7 @@ theorem exists_normalized_klim_base_injectivity [NeZero (Module.finrank ℝ E)]
     exists_normalized_bounded_distance_scalar_constant (I := I) hdim kappa 1
   let rho : ℝ := 1 / (4 * (C + 1))
   have hrho : 0 < rho := by dsimp only [rho]; positivity
-  let hscale := exists_uniform_local_jacobi_scale (Module.finrank ℝ E)
+  let hscale := Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E)
     (R := rho) (K := 2 * C + 1) hrho (by linarith)
   let rJ : ℝ := hscale.choose
   let R : ℝ := min rJ (Real.pi / Real.sqrt (2 * C + 1))

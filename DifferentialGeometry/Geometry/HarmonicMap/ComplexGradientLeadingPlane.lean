@@ -187,7 +187,7 @@ private theorem chartGramBilin_symm
   rw [hG]
   ring
 
-private theorem chartGramBilin_pos
+theorem chartGramBilin_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source) {v : E} (hv : v ≠ 0) :
     0 < chartGramBilin g p x v v := by

@@ -18,6 +18,7 @@ import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 import DifferentialGeometry.Geometry.Operator.Scaling
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -281,22 +282,6 @@ omit [SigmaCompactSpace M] in
       DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric]
 
 omit [SigmaCompactSpace M] in
-private theorem metricRm04_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
-    DifferentialGeometry.Geometry.Curvature.metricRm04 (I := I) (M := M)
-      (scaleMetric (I := I) c hc g) x =
-      c • DifferentialGeometry.Geometry.Curvature.metricRm04 (I := I) (M := M) g x := by
-  ext v
-  have hv :
-      v = DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
-    funext i
-    fin_cases i <;> simp [DifferentialGeometry.Geometry.Curvature.vec4]
-  rw [hv]
-  simp [DifferentialGeometry.Geometry.Curvature.metricRm04,
-    DifferentialGeometry.Geometry.Curvature.metricCov, scaleMetric_inner,
-    DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric, smul_eq_mul]
-
-omit [SigmaCompactSpace M] in
 @[simp] theorem parabolicSolution_rm04
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -305,7 +290,7 @@ omit [SigmaCompactSpace M] in
     (parabolicSolution (I := I) S τ R hR hτ).base.rm04 s x =
       R • S.base.rm04 (parabolicTime τ R s) x := by
   simpa [parabolicSolution, parabolicFamily, SolutionFamily.rm04] using
-    metricRm04_scaleMetric (I := I) R hR (S.base.metric (parabolicTime τ R s)) x
+    metricRm_scale (I := I) R hR (S.base.metric (parabolicTime τ R s)) x
 
 omit [SigmaCompactSpace M] in
 theorem parabolicRmNormSq

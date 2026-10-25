@@ -21,7 +21,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private theorem diagonal_rank_three_nonzero (d : Fin 3 → Real)
+theorem diagonal_rank_three_nonzero (d : Fin 3 → Real)
     (h : (Matrix.diagonal d).rank = 3) : ∀ i, d i ≠ 0 := by
   intro i hi
   have hcard : Fintype.card {j : Fin 3 // d j ≠ 0} = 3 := by

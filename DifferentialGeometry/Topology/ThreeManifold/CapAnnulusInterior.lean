@@ -51,7 +51,7 @@ theorem capInteriorChart_apply (b : T.Boundary)
     C.capInteriorChart b B x = C.cap b (B ⟨x, hx.le⟩) :=
   (C.exists_capInteriorChart b B).choose_spec.2.2 x hx
 
-private theorem norm_sphere_smul (q : Sphere × ℝ) (hq : 0 < q.2) :
+theorem norm_sphere_smul (q : Sphere × ℝ) (hq : 0 < q.2) :
     ‖q.2 • q.1.val‖ = q.2 := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos hq, norm_eq_of_mem_sphere, mul_one]
 

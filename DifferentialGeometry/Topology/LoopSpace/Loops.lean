@@ -339,13 +339,6 @@ theorem isLipschitzLoop_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem riemannianEDistOf_comm (g : SmoothRiemannianMetric I Q) (x y : Q) :
-    riemannianEDistOf g x y = riemannianEDistOf g y x := by
-  let : RiemannianBundle (TangentSpace I : Q → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem riemannianEDistOf_le_speed_bound (g : SmoothRiemannianMetric I Q)
     (γ : ℝ → Q) (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) {a b V : ℝ} (hab : a ≤ b)
     (hV : ∀ t ∈ Icc a b, Real.sqrt (g.inner (γ t)
@@ -1093,7 +1086,7 @@ theorem regularFamily_uniform_bounds
       _ = V := by simp
 
 omit finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
-private theorem sqrt_metric_smul_tangent (g : SmoothRiemannianMetric I Q) (p : Q) (c : ℝ)
+theorem sqrt_metric_smul_tangent (g : SmoothRiemannianMetric I Q) (p : Q) (c : ℝ)
     (v : TangentSpace I p) :
     Real.sqrt (g.inner p (c • v) (c • v)) = |c| * Real.sqrt (g.inner p v v) := by
   have h : g.inner p (c • v) (c • v) = c ^ 2 * g.inner p v v := by

@@ -39,14 +39,6 @@ private theorem tendsto_boundary_of_corrected_isometries
     actρ isoρ actσ isoσ f hf hequiv a b γ k A B
     (by simpa only [hσ] using hA) (by simpa only [hρ] using hB)
 
-private theorem nonpole_iff (Q : S2 ≃ₜ S2) (hQ : Q sphereNorthPole = sphereNorthPole)
-    (ξ : S2) : ξ ≠ sphereNorthPole ↔ Q ξ ≠ sphereNorthPole := by
-  constructor
-  · intro hξ heq
-    exact hξ (Q.injective (heq.trans hQ.symm))
-  · intro hξ heq
-    exact hξ (heq ▸ hQ)
-
 private theorem boundary_homothety_chart (c : ℂ) (r : ℝ) (hr : 0 < r) (w : ℂ) :
     boundaryHomeomorph
       (((boundaryTranslation (-c)).trans

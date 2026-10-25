@@ -60,7 +60,7 @@ private theorem ball_half_subset_of_quad_four_forward_CXSP
     (hquad : ∀ z (v : TangentSpace ThreeModel z), g.inner z v v ≤ 4 * h.inner z v v) :
     riemannianBallOf h p (r / 2) ⊆ riemannianBallOf g p r := by
   intro z hz
-  have hd := edistOf_le_of_quad h g (by norm_num : (0 : ℝ) < 4) hquad p z
+  have hd := DifferentialGeometry.edistOf_le_of_quad h g (by norm_num : (0 : ℝ) < 4) hquad p z
   have h2 : ENNReal.ofReal (Real.sqrt (4 : ℝ)) = 2 := by norm_num
   rw [h2] at hd
   change riemannianEDistOf g p z < ENNReal.ofReal r
@@ -202,7 +202,7 @@ private theorem forward_half_ball_volume_CXSP {H : ObservedHistory.{u}}
     change riemannianEDistOf _ p p < ENNReal.ofReal (r / 4)
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
-  have hv := volume_lower_of_nearby_center hseed hvol hp
+  have hv := hasSmallParabolicCurvature.volume_lower_of_nearby_center hseed hvol hp
     (by positivity : 0 < r / 4) (by linarith only [hr] : r / 4 ≤ r / 2)
   have hcmp := Geometry.Measure.riemannianVolumeMeasure_ball_le_of_inner_bounds
     (H.stageMetric (H.activeStage t) t) g1 (by norm_num : (0 : ℝ) < 4)
@@ -334,7 +334,7 @@ theorem exists_forward_regular_seed_in_history
     (hfour τ t ⟨htt, le_rfl⟩ ⟨le_rfl, htt⟩)
   have hvolτ := hv.trans_eq (LongTime.ballVolume_heq (congrArg H.stage hτk)
     (stage_metric_heq_forward_CXSP H hτk τ) hp (r / 2)).symm
-  have hdist := edistOf_le_of_quad (H.stageMetric k t) (H.stageMetric k τ)
+  have hdist := DifferentialGeometry.edistOf_le_of_quad (H.stageMetric k t) (H.stageMetric k τ)
     (by norm_num : (0 : ℝ) < 4)
     (hfour τ t ⟨htt, le_rfl⟩ ⟨le_rfl, htt⟩) p x
   have hxτ0 : x ∈ riemannianBallOf (H.stageMetric k τ) p (2 * A * r) := by

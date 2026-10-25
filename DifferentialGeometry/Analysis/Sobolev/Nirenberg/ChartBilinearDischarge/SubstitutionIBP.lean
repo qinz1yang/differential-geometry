@@ -36,7 +36,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma exists_bound_of_contDiff_compactSupport
+lemma exists_bound_of_contDiff_compactSupport
     {η : EuclN → ℝ} (hη_cont : Continuous η) (hη_cs : HasCompactSupport η) :
     ∃ M_η : ℝ, 0 ≤ M_η ∧ ∀ x, |η x| ≤ M_η := by
   obtain ⟨C, hC⟩ := hη_cont.bounded_above_of_compact_support hη_cs
@@ -63,15 +63,6 @@ private lemma exists_bound_partial_eta
     h_partial_eta_cs
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_bound_weightedInvGram
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |weightedInvGramOnEuclid (I := I) g α i j y| ≤ C :=
-  weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j hK hK_in
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma F_ij_memLp_restrict
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
@@ -90,7 +81,7 @@ private lemma F_ij_memLp_restrict
   have h_thick_meas : MeasurableSet (Metric.cthickening |h| K_0) :=
     h_thick_compact.measurableSet
   obtain ⟨C, hC_nn, hC_bd⟩ :=
-    exists_bound_weightedInvGram (I := I) (M := M) g α i j h_thick_compact h_thick
+    weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j h_thick_compact h_thick
   have hwp_lp : MemLp (D.weakPartial i) 2
       ((volume : Measure EuclN).restrict (Metric.cthickening |h| K_0)) :=
     D.weak_partial_locally_memLp i (Metric.cthickening |h| K_0) h_thick_compact
@@ -154,7 +145,7 @@ private lemma F_ij_extended_memLp
     (F_ij_memLp_restrict (I := I) (M := M) D hK_0_compact h_thick i j)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma u_chart_indicator_memLp
+lemma u_chart_indicator_memLp
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
@@ -174,7 +165,7 @@ private lemma u_chart_indicator_memLp
     D.u_chart_memLp_weighted h_thick_compact h_thick_meas h_thick
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma weak_partial_indicator_memLp
+lemma weak_partial_indicator_memLp
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
@@ -195,7 +186,7 @@ private lemma weak_partial_indicator_memLp
     h_thick_compact h_thick
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma memLp_diffQuot_of_memLp
+lemma memLp_diffQuot_of_memLp
     {F : EuclN → ℝ} (hF_lp : MemLp F 2 (volume : Measure EuclN))
     (k : Fin (Module.finrank ℝ E)) {h : ℝ} (hh : h ≠ 0) :
     MemLp (DifferentialGeometry.Analysis.Sobolev.diffQuot

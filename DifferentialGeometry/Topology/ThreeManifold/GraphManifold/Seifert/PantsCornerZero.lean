@@ -534,7 +534,7 @@ theorem contDiffAt_cornerHalf {z : ℂ} (hz : 0 < z.im)
 
 private theorem det_neg_conj :
     LinearMap.det ((-(Complex.conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 := by
-  rw [LinearMap.det_complex]
+  rw [Geometry.complex_linearMap_det]
   simp
 
 theorem det_fderiv_cornerHalf_ne_zero {z : ℂ} (hz : 0 < z.im)

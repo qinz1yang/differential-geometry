@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
 import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSphere
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSectors
 
 open Set Topology Metric
 
@@ -50,7 +51,7 @@ theorem crossQuarter_inter_crossQuarter {i j : Fin 4} (hij : i ≠ j) :
     have hdot := congrArg (fun x : ℝ × ℝ =>
       (fourSpokeModelLeaf i).1 * x.1 + (fourSpokeModelLeaf i).2 * x.2) h1
     simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at hdot
-    have hii := fourSpokeModelLeaf_dot_self i
+    have hii := fourSpokeModelLeaf_norm i
     have hij' := fourSpokeModelLeaf_dot_nonpos hij
     have ha0 : a = 0 := by nlinarith
     refine ⟨?_, hb⟩

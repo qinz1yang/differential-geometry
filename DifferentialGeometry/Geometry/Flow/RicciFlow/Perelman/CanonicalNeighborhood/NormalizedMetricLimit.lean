@@ -165,7 +165,7 @@ private theorem rescaled_sequence_local_injectivity
         _ = ENNReal.ofReal (R + 1) := (ENNReal.ofReal_add hR.le zero_le_one).symm
     have hj := hi z hz'
     have hsq : Tensor0SBundle.normSq0S Y.metric z 4 (metricRm04At Y.metric z) ≤ C ^ 2 := by
-      apply le_sq_of_sqrt_le (Tensor0SBundle.normSq0S_nonneg _ _ _ _)
+      apply Analysis.le_sq_of_sqrt_le (Tensor0SBundle.normSq0S_nonneg _ _ _ _)
       change Real.sqrt (Tensor0SBundle.normSq0S Y.metric z 4 (metricRm04 Y.metric z)) ≤ C at hj
       rwa [metricRm04_apply] at hj
     exact (mul_le_mul_of_nonneg_left hsq (pow_nonneg hr.le 4)).trans hscaled

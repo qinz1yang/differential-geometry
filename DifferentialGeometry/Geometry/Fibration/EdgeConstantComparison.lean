@@ -53,7 +53,7 @@ theorem exists_scaled_minimizing_seg (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X
   have hfin : riemannianEDist 𝓘(ℝ, E3) x y ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
     exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm x y
+  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm x y
     hfin
   have hdlen : (riemannianEDist 𝓘(ℝ, E3) x y).toReal = dist x y := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
@@ -64,7 +64,7 @@ theorem exists_scaled_minimizing_seg (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X
     rw [← hlen, Real.sq_sqrt hvpos.le]
   set w₀ : TangentSpace 𝓘(ℝ, E3) x := (dist x y)⁻¹ • v with hw₀def
   have hw₀ : g.inner x w₀ w₀ = 1 := by
-    rw [hw₀def, gInner_smul_self, hvv]
+    rw [hw₀def, SmoothRiemannianMetric.metric_inner_smul_self, hvv]
     field_simp
   have hgeo : intrinsicGeodesic g hEnorm x w₀ (dist x y) = y := by
     rw [← intrinsicGeodesic_smul g hEnorm x w₀ (dist x y), hw₀def, smul_smul,
@@ -142,7 +142,7 @@ theorem circle_test_of_scaled
     linarith
   have hunit : (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner x (ρ j • w₀)
       (ρ j • w₀) = 1 := by
-    rw [scaleMetric_inner, gInner_smul_self, hw₀]
+    rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   have hT := htest x hxR z hzR hdR (ρ j • w₀) hunit hgj
   rw [circleRaw_KA3_eq P hj, circleRaw_KA3_eq P hj]
@@ -189,7 +189,7 @@ theorem edge_test_of_scaled
     linarith
   have hunit : (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner x (ρ j • w₀)
       (ρ j • w₀) = 1 := by
-    rw [scaleMetric_inner, gInner_smul_self, hw₀]
+    rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   have hcen := L.edge.chart_center j hj
   unfold EdgeFamily.coord edgeRaw
@@ -637,7 +637,7 @@ theorem edge_derivative_comparison
     have ha : a = 0 := Subsingleton.elim _ _
     subst a
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
-    · rw [hnorm, gInner_smul_self, hw₀]
+    · rw [hnorm, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
       rw [mul_one, ← mul_pow, inv_mul_cancel₀ hri.ne', one_pow, Real.sqrt_one]
     · rw [hfv, map_smul, smul_eq_mul]
       have he : ((ρ j / ρ i) • EuclideanSpace.single (0 : Fin 1)

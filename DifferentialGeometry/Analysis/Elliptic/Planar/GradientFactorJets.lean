@@ -15,78 +15,6 @@ open scoped Topology ContDiff ComplexConjugate
 
 namespace DifferentialGeometry.Analysis
 
-private theorem coefficient_zero_of_monomial_littleO {c : ℝ} {n : ℕ}
-    (h : (fun t : ℝ => c * t ^ n) =o[𝓝 (0 : ℝ)] (fun t => t ^ n)) : c = 0 := by
-  by_contra hc
-  have hcpos : 0 < |c| := abs_pos.mpr hc
-  have hb : ∀ᶠ t in 𝓝[>] (0 : ℝ), ‖c * t ^ n‖ ≤ |c| / 2 * ‖t ^ n‖ :=
-    (h.bound (half_pos hcpos)).filter_mono nhdsWithin_le_nhds
-  obtain ⟨t, ht, htpos⟩ := (hb.and (self_mem_nhdsWithin : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t)).exists
-  have hp : 0 < t ^ n := pow_pos htpos n
-  simp only [norm_mul, norm_pow, Real.norm_eq_abs, abs_of_pos htpos] at ht
-  nlinarith
-
-private theorem taylor_eq_last_of_lower_zero (f : ℝ → ℝ) (n : ℕ)
-    (h : ∀ j < n, iteratedDeriv j f 0 = 0) (t : ℝ) :
-    taylorWithinEval f n univ 0 t =
-      (n.factorial : ℝ)⁻¹ * iteratedDeriv n f 0 * t ^ n := by
-  rw [taylor_within_apply, Finset.sum_range_succ]
-  have hsum : ∑ j ∈ Finset.range n,
-      ((j.factorial : ℝ)⁻¹ * (t - 0) ^ j) • iteratedDerivWithin j f univ 0 = 0 := by
-    apply Finset.sum_eq_zero
-    intro j hj
-    rw [iteratedDerivWithin_univ, h j (Finset.mem_range.mp hj), smul_zero]
-  rw [hsum]
-  simp only [zero_add, sub_zero, iteratedDerivWithin_univ, smul_eq_mul]
-  ring
-
-private theorem scalar_jets_of_monomial_asymptotic {f : ℝ → ℝ}
-    (hf : ContDiff ℝ ∞ f) {n : ℕ} {c : ℝ}
-    (h : (fun t : ℝ => f t - c * t ^ n) =o[𝓝 (0 : ℝ)] (fun t => t ^ n)) :
-    (∀ j < n, iteratedDeriv j f 0 = 0) ∧
-      (n.factorial : ℝ)⁻¹ * iteratedDeriv n f 0 = c := by
-  have hzero : ∀ j < n, iteratedDeriv j f 0 = 0 := by
-    intro j
-    induction j using Nat.strong_induction_on with
-    | h j ih =>
-      intro hj
-      have hbelow : ∀ i < j, iteratedDeriv i f 0 = 0 :=
-        fun i hi => ih i hi (lt_trans hi hj)
-      have hp : (fun t : ℝ => t ^ n) =o[𝓝 (0 : ℝ)] (fun t => t ^ j) :=
-        isLittleO_pow_pow hj
-      have hs : f =o[𝓝 (0 : ℝ)] (fun t => t ^ j) := by
-        have hh := (h.trans_isBigO hp.isBigO).add (hp.const_mul_left c)
-        simpa only [sub_add_cancel] using hh
-      have ht := taylor_isLittleO_univ (hf.of_le (m := (j : ℕ∞ω)) (by simp))
-        (x₀ := (0 : ℝ))
-      simp only [sub_zero, taylor_eq_last_of_lower_zero f j hbelow] at ht
-      have hc : (j.factorial : ℝ)⁻¹ * iteratedDeriv j f 0 = 0 := by
-        apply coefficient_zero_of_monomial_littleO (n := j)
-        have hh := hs.sub ht
-        simpa only [sub_sub_cancel] using hh
-      exact (mul_eq_zero.mp hc).resolve_left (inv_ne_zero (by exact_mod_cast Nat.factorial_ne_zero j))
-  refine ⟨hzero, ?_⟩
-  have ht := taylor_isLittleO_univ (hf.of_le (m := (n : ℕ∞ω)) (by simp))
-    (x₀ := (0 : ℝ))
-  simp only [sub_zero, taylor_eq_last_of_lower_zero f n hzero] at ht
-  have hc : (n.factorial : ℝ)⁻¹ * iteratedDeriv n f 0 - c = 0 := by
-    apply coefficient_zero_of_monomial_littleO (n := n)
-    convert h.sub ht using 1
-    ext t
-    ring
-  exact sub_eq_zero.mp hc
-
-private theorem scalar_jets_of_derivative_factor {f : ℝ → ℝ}
-    (hf : ContDiff ℝ ∞ f) (hvalue : f 0 = 0) {k : ℕ} {c : ℝ → ℝ}
-    (hc : ContinuousAt c 0)
-    (hfactor : deriv f =ᶠ[𝓝 (0 : ℝ)] (fun t => t ^ k * c t)) :
-    (∀ j ≤ k, iteratedDeriv j f 0 = 0) ∧
-      ((k + 1).factorial : ℝ)⁻¹ * iteratedDeriv (k + 1) f 0 =
-        c 0 / ((k + 1 : ℕ) : ℝ) := by
-  have h := Calculus.jets_of_derivative_factor hf hvalue hc hfactor
-  refine ⟨h.1, ?_⟩
-  simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using h.2
-
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 private theorem exists_smooth_extension_same_germ
@@ -113,15 +41,6 @@ private theorem exists_smooth_extension_same_germ
   · filter_upwards [ball_mem_nhds a (half_pos hr)] with z hz
     have hχ : χ z = 1 := χ.one_of_mem_closedBall (ball_subset_closedBall hz)
     simp only [w, hχ, one_smul]
-
-private theorem fderiv_eq_planarComplexGradient_pair (v : ℂ → ℝ) (z B : ℂ) :
-    (fderiv ℝ v z B : ℂ) =
-      B * planarComplexGradient v z + conj B * conj (planarComplexGradient v z) := by
-  have hB : B = B.re • (1 : ℂ) + B.im • Complex.I := by
-    apply Complex.ext <;> simp
-  conv_lhs => rw [hB, map_add, map_smul, map_smul]
-  apply Complex.ext <;>
-    simp [planarComplexGradient, Complex.mul_re, Complex.mul_im, smul_eq_mul] <;> ring
 
 private theorem fderiv_eq_two_re_planarComplexGradient (v : ℂ → ℝ) (x z : ℂ) :
     fderiv ℝ v x z = 2 * (z * planarComplexGradient v x).re := by
@@ -166,7 +85,7 @@ private theorem planar_line_jets_of_gradient_factor
     rw [he]
     simp only [Complex.smul_re, smul_eq_mul, c]
     ring
-  obtain ⟨hlower, htop⟩ := scalar_jets_of_derivative_factor hf hf0 hc hdf
+  obtain ⟨hlower, htop⟩ := Calculus.scalar_jets_of_derivative_factor hf hf0 hc hdf
   refine ⟨?_, ?_⟩
   · intro j hj
     rw [← iteratedDeriv_line hv.contDiffAt j]

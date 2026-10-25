@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBlend
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
 import Mathlib.Analysis.Complex.Trigonometric
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
 
 set_option autoImplicit false
 
@@ -162,7 +163,7 @@ theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he
     (he : 2 * e ≤ τ) (hZ : ‖Z‖ < 1) (hY0 : 0 ≤ Z.im) (hY : 64 * Z.im ≤ τ * (1 - τ ^ 2))
     (hc : -e ≤ canonForm τ ‖mob (τ : ℂ) Z‖) (hs : (mob (τ : ℂ) Z).re ≤ 0) :
     Z.re ≤ e + 4 * Z.im ^ 2 / (τ * (1 - τ ^ 2)) := by
-  have hne := one_sub_ofReal_mul_ne_zero hτ0 hτ1 hZ
+  have hne := Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero hτ0 hτ1 hZ
   have hN : 0 < normSq (1 - (τ : ℂ) * Z) := normSq_pos.2 hne
   have hm := norm_mob_ofReal_lt_one hτ0 hτ1 hZ
   have ho := outside_of_canonForm hτ0 hτ1 (by linarith only [he, he0]) hm hc
@@ -267,10 +268,6 @@ theorem ge_of_canonForm {τ ϖ s : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hϖ0 
   have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ0, hϖ1]
   rw [canonForm, le_div_iff₀ hD] at h
   nlinarith only [h, hs, hϖ0, hτ0, mul_nonneg hs (mul_nonneg hϖ0 hτ0)]
-
-theorem norm_exp_neg_ofReal_mul_I (x : ℝ) : ‖exp (-((x : ℂ) * I))‖ = 1 := by
-  rw [show -((x : ℂ) * I) = ((-x : ℝ) : ℂ) * I by push_cast; ring]
-  exact _root_.Complex.norm_exp_ofReal_mul_I _
 
 theorem norm_mob_I_sq {k : ℝ} {Z : ℂ} (hk : |k| < 1) (hZ : ‖Z‖ < 1) :
     ‖mob ((k : ℂ) * I) Z‖ ^ 2 * ((1 - k * Z.im) ^ 2 + (k * Z.re) ^ 2) =
@@ -515,7 +512,7 @@ theorem cofMin_pos : 0 < cofMin σ := by
 
 omit h in
 theorem sinMin_pos : 0 < sinMin σ :=
-  lt_min (sin_pos_of_le (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
+  lt_min (EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
 
 omit h in
 theorem sinMin_le_one' : sinMin σ ≤ 1 := le_trans (min_le_left _ _) (_root_.Real.sin_le_one _)
@@ -607,10 +604,10 @@ theorem hypLayout_params :
   have hc2 := layoutScale_le_cof_two h
   have ho := outerEnd_pos h
   have hτ3 := tauThree_pos h
-  have hsin1 := sin_pos_of_le (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
+  have hsin1 := EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
   have hsin1' := _root_.Real.sin_le_one σ.θ₁
   have hsin2' := _root_.Real.sin_le_one σ.θ₂
-  have hsin2 := sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
+  have hsin2 := EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
   have ht1 := tauOne_pos h
   have ht2 := tauTwo_pos h
   have hx1 : tauOne σ * (1 - tauOne σ ^ 2) ≤ tauOne σ :=
@@ -683,7 +680,7 @@ theorem mob_sideOneTwo_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
   have h21 := tauTwo_lt_one (σ := σ)
   have hab : 1 - sideOneTwo σ * tauTwo σ ≠ 0 := by nlinarith only [ht0, ht1, h20, h21]
   have hab' : ((1 - sideOneTwo σ * tauTwo σ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hab
-  have hc := one_sub_ofReal_mul_ne_zero (tauOne_pos h) tauOne_lt_one hZ
+  have hc := Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero (tauOne_pos h) tauOne_lt_one hZ
   have hc' : 1 - (((sideOneTwo σ - tauTwo σ) / (1 - sideOneTwo σ * tauTwo σ) : ℝ) : ℂ) *
       pChart σ z ≠ 0 := by
     rw [sideOneTwo_comp h]; exact hc
@@ -733,7 +730,7 @@ theorem im_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (pChart σ z
   have hW := norm_rotTwo_lt_one h hz1
   have e := im_mob_ofReal (tauTwo σ) (σ.rotTwo z)
   have hN : 0 < normSq (1 - (tauTwo σ : ℂ) * σ.rotTwo z) :=
-    normSq_pos.2 (one_sub_ofReal_mul_ne_zero (tauTwo_pos h) tauTwo_lt_one hW)
+    normSq_pos.2 (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero (tauTwo_pos h) tauTwo_lt_one hW)
   have hq : 0 ≤ 1 - tauTwo σ ^ 2 := by nlinarith only [tauTwo_pos h, tauTwo_lt_one (σ := σ)]
   have hi := (sector_two h hz).1
   have : 0 ≤ (pChart σ z).im * normSq (1 - (tauTwo σ : ℂ) * σ.rotTwo z) := by
@@ -769,13 +766,13 @@ theorem coreUnit_small : 1024 * coreUnit σ ≤ 1 := by
 theorem coreUnit_le_sin_one : 1024 * coreUnit σ ≤ tauOne σ * Real.sin σ.θ₁ := by
   have h1 := layoutScale_le_sin_one h
   have h2 := mul_le_mul_of_nonneg_right (tauMin_le_one (σ := σ))
-    (sin_pos_of_le (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)).le
+    (EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)).le
   unfold coreUnit; linarith only [h1, h2]
 
 theorem coreUnit_le_sin_two : 1024 * coreUnit σ ≤ tauTwo σ * Real.sin σ.θ₂ := by
   have h1 := layoutScale_le_sin_two h
   have h2 := mul_le_mul_of_nonneg_right (tauMin_le_two (σ := σ))
-    (sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)).le
+    (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)).le
   unfold coreUnit; linarith only [h1, h2]
 
 omit h in
@@ -854,7 +851,7 @@ theorem norm_ge_of_pChart {z : ℂ} (hz : z ∈ σ.triangle) :
 
 theorem norm_pChartInv_aux {w : ℂ} (hw : ‖w‖ < 1) :
     ‖-(exp (-((σ.θ₂ : ℂ) * I)) * mobInv (tauTwo σ : ℂ) w)‖ < 1 := by
-  rw [norm_neg, norm_mul, norm_exp_neg_ofReal_mul_I, one_mul]
+  rw [norm_neg, norm_mul, norm_exp_neg_mul_I, one_mul]
   exact norm_mobInv_lt_one (tauTwo_norm_lt_one h) hw
 
 theorem norm_pChartInv_lt_one {w : ℂ} (hw : ‖w‖ < 1) : ‖pChartInv σ w‖ < 1 :=
@@ -866,7 +863,7 @@ theorem pChart_pChartInv {w : ℂ} (hw : ‖w‖ < 1) : pChart σ (pChartInv σ 
     (one_add_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hy)]
   rw [show -exp ((σ.θ₂ : ℂ) * I) * -(exp (-((σ.θ₂ : ℂ) * I)) * mobInv (tauTwo σ : ℂ) w) =
       (exp ((σ.θ₂ : ℂ) * I) * exp (-((σ.θ₂ : ℂ) * I))) * mobInv (tauTwo σ : ℂ) w by ring,
-    exp_mul_exp_neg, one_mul]
+    EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   exact mob_mobInv (normSq_tauTwo_ne_one h)
     (one_add_conj_mul_ne_zero (tauTwo_norm_lt_one h) hw)
 
@@ -1063,10 +1060,10 @@ theorem wallSide_zero_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
   have e2 := im_rot_mob_neg σ.θ₂ (tauTwo σ) (pChart σ z)
   rw [← rotTwo_eq_mob_pChart h hz] at e2
   have hk := sin_bound_aux (tauTwo_pos h) tauTwo_lt_one (coreUnit_pos h) hX hY0 hY
-    (sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)) (_root_.Real.sin_le_one _)
-    (cos_nonneg_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)) (Real.cos_le_one _) (coreUnit_le_sin_two h)
+    (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)) (_root_.Real.sin_le_one _)
+    (EuclidShape.cos_nonneg_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)) (Real.cos_le_one _) (coreUnit_le_sin_two h)
   have hXa : -|(pChart σ z).re| ≤ (pChart σ z).re := neg_abs_le _
-  have hs := sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
+  have hs := EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
   have hm : -|(pChart σ z).re| * (1 + tauTwo σ ^ 2) * Real.sin σ.θ₂ ≤
       (pChart σ z).re * (1 + tauTwo σ ^ 2) * Real.sin σ.θ₂ :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hXa (add_nonneg zero_le_one (sq_nonneg _))) hs.le
@@ -1098,14 +1095,14 @@ theorem wallSide_one_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
   have e2 := im_rot_mob σ.θ₁ (tauOne σ) (pChart σ z)
   rw [← mob_sideOneTwo_rotTwo h hz, ← rotOne_eq_mob_rotTwo h hz] at e2
   have hk := sin_bound_aux (tauOne_pos h) tauOne_lt_one (coreUnit_pos h) hX hY0 hY
-    (sin_pos_of_le (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (_root_.Real.sin_le_one _)
-    (cos_nonneg_of_le (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (Real.cos_le_one _) (coreUnit_le_sin_one h)
+    (EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (_root_.Real.sin_le_one _)
+    (EuclidShape.cos_nonneg_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (Real.cos_le_one _) (coreUnit_le_sin_one h)
   have hXa : (pChart σ z).re ≤ |(pChart σ z).re| := le_abs_self _
-  have hs := sin_pos_of_le (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
+  have hs := EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
   have hm : (pChart σ z).re * (1 + tauOne σ ^ 2) * Real.sin σ.θ₁ ≤
       |(pChart σ z).re| * (1 + tauOne σ ^ 2) * Real.sin σ.θ₁ :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hXa (add_nonneg zero_le_one (sq_nonneg _))) hs.le
-  have hne := one_sub_ofReal_mul_ne_zero (tauOne_pos h) tauOne_lt_one hZ
+  have hne := Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero (tauOne_pos h) tauOne_lt_one hZ
   have hN := normSq_pos.2 hne
   have hpos : 0 < (σ.rotOne z).im := by
     by_contra hn

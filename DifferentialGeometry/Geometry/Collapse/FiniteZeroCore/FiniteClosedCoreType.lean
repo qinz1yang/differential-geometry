@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModel
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreClosed
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -71,7 +72,7 @@ theorem exists_scale_eventually_closed_core_type_finite
             {y | η y ≤ ρ} ⊆ Ψ.source ∧ Ψ '' {y | η y ≤ ρ} = {x | u x ≤ ρ'} := by
   obtain ⟨B₀, hB₀⟩ := (hucpt T₀).isBounded.subset_ball n
   have hmetricM : ∀ i a b, riemannianEDistOf (gSeq i) a b = ENNReal.ofReal (dist a b) :=
-    fun i => riemannianEDistOf_eq_ofReal_dist (gSeq i) (hSeqNorm i)
+    fun i => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment (gSeq i) (hSeqNorm i)
   refine ⟨max (20 * |A₂| + 1) (20 * |B₀| + 1), lt_of_lt_of_le (by positivity) (le_max_left _ _),
     fun R hR hRR => ?_⟩
   have hRA : 20 * |A₂| + 1 ≤ R := (le_max_left _ _).trans hRR

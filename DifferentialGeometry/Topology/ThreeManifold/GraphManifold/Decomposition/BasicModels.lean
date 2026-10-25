@@ -14,7 +14,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem solidTorusCarrier_connected : ConnectedSpace solidTorusCarrier.{u}.Carrier :=
+theorem solidTorusCarrier_connected : ConnectedSpace solidTorusCarrier.{u}.Carrier :=
   solidTorusDiscCircle.toHomeomorph.connectedSpace_iff.mpr inferInstance
 
 theorem solidTorus_boundary_eq : solidTorusCarrier.{u}.model.boundary

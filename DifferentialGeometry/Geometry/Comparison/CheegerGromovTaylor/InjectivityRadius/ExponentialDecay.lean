@@ -40,7 +40,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.riemBundle PointedRiemannianManifold.riemInner
   PointedRiemannianManifold.riemBundle_cont PointedRiemannianManifold.emetricSpace
 
-private lemma hyperbolic_shift_le
+lemma hyperbolic_shift_le
     (d : Nat) {q s D : Real} (hq : 0 ≤ q) (hs : 0 < s) (hD : 0 ≤ D) :
     hyperbolicRadialVolume q d (D + s) ≤
       (2 ^ (d + 1) * Real.exp (q * (d : Real) * s)) *
@@ -106,7 +106,7 @@ private lemma hyperbolic_shift_le
                 rw [Real.exp_add]
                 ring
 
-private lemma ofReal_add_mul {a b c : Real}
+lemma ofReal_add_mul {a b c : Real}
     (ha : 0 ≤ a) (hb : 0 ≤ b) :
     ENNReal.ofReal a * ENNReal.ofReal c +
         ENNReal.ofReal b * ENNReal.ofReal c =
@@ -114,15 +114,15 @@ private lemma ofReal_add_mul {a b c : Real}
   rw [← add_mul, ← ENNReal.ofReal_add ha hb,
     ← ENNReal.ofReal_mul (add_nonneg ha hb)]
 
-private lemma cheeger_gromov_taylor_fit {s : Real} (hs : 0 < s) :
+lemma cheeger_gromov_taylor_fit {s : Real} (hs : 0 < s) :
     s + 2 * s < 5 * s := by
   nlinarith
 
-private lemma cheeger_gromov_taylor_quarter {s : Real} (hs : 0 < s) :
+lemma cheeger_gromov_taylor_quarter {s : Real} (hs : 0 < s) :
     s < (5 * s) / 4 := by
   nlinarith
 
-private lemma shift_exp_mul_decay
+lemma shift_exp_mul_decay
     {shift lower s C D : Real} (hshift : shift ≠ 0) :
     (shift * Real.exp (C * D)) *
         ((lower / shift) * s * Real.exp (-C * D)) = lower * s := by
@@ -135,7 +135,7 @@ private lemma shift_exp_mul_decay
       ring_nf
       norm_num
 
-private lemma decay_ratio_eq
+lemma decay_ratio_eq
     {lower tau b shift spheres upper e : Real} (n : Nat)
     (hshift : shift ≠ 0) (hspheres : spheres ≠ 0)
     (hupper : upper ≠ 0) (htau : tau ≠ 0) (hb : b ≠ 0) :
@@ -179,7 +179,7 @@ theorem decay_of_curvatureBound
     dsimp only [Kpos]
     linarith
   obtain ⟨rCtrl, hrCtrl, _hrCtrlOne, hcontrol⟩ :=
-    exists_uniform_local_intrFrame_control (I := I) Y.metric hEnorm
+    Comparison.Jacobi.exists_uniform_intrinsicFrame_metric_bounds_and_localDiffeomorph (I := I) Y.metric hEnorm
       (R := 1) (K := K) one_pos hK
   have hcontrolX : ∀ x : Y.M,
       (∀ z ∈ Metric.ball (0 : E) rCtrl, ∀ v : E,

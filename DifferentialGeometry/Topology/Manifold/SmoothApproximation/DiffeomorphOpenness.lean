@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 open DifferentialGeometry.CheegerGromovCompactness
 
-private theorem eventually_forall_of_isCompact {X : Type*} [TopologicalSpace X] {S : Set X}
+theorem eventually_forall_of_isCompact {X : Type*} [TopologicalSpace X] {S : Set X}
     (hS : IsCompact S) {P : ℕ → X → Prop}
     (hP : ∀ x ∈ S, ∃ N ∈ 𝓝 x, ∀ᶠ j in atTop, ∀ z ∈ N, P j z) :
     ∀ᶠ j in atTop, ∀ z ∈ S, P j z := by

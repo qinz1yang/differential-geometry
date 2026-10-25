@@ -77,51 +77,6 @@ theorem exists_descendingSurgery_not_loopClassMeets_preserving_witness_of_inject
     ev hev (PathConnectedSpace.somePath x a) (PathConnectedSpace.somePath a b) hσ hτ hυ hφ γ hγ
     N hγN
 
-theorem exists_descendingSurgery_not_loopClassMeets_reversing_witness_of_equiv
-    {U : Set M} {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
-    {Gd : SingularTwoCell M} (hGd : NormalSingularCellData Gd BdM B)
-    (ebranch : hGd.singularSet.Branch ≃ {b : hD.singularSet.Branch // b ≠ c})
-    (R : CrossSeamResolutionData hD c U)
-    {Q : Type w} [TopologicalSpace Q] {p' q' u' v' : Q}
-    (σ₀ : Path p' q') (τ₀ : Path q' u') (υ₀ : Path u' v') (φ₀ : Path v' p')
-    (ev : loopCircle → Q)
-    (hev : ∀ θ, ev θ = pathToCircle (σ₀.trans (τ₀.trans (υ₀.trans φ₀))) θ)
-    {X : Type v} [TopologicalSpace X] [PathConnectedSpace X] {f : Q → X} {x a b : X}
-    {σ υ : Path a b} {τ φ : Path b a}
-    (hσ : ∀ t, σ t = f (σ₀ t)) (hτ : ∀ t, τ t = f (τ₀ t)) (hυ : ∀ t, υ t = f (υ₀ t))
-    (hφ : ∀ t, φ t = f (φ₀ t)) (γ : freeLoop X) (hγ : ∀ θ, γ θ = f (ev θ))
-    {N : Subgroup (FundamentalGroup X x)} [N.Normal] (hγN : ¬loopClassMeets γ x N)
-    {ρ : X → M} (Wdirect : BoundaryWordWitness Gd ρ (pathToCircle (σ.trans υ.symm)))
-    (Wcross : BoundaryWordWitness R.cell ρ (pathToCircle (σ.trans (φ.trans (υ.trans τ))))) :
-    ∃ (S : hD.DescendingSurgery) (e : loopCircle ≃ₜ frontier S.cell.domain) (δ : freeLoop X),
-      (∀ θ, ρ (δ θ) = S.cell (e θ)) ∧ ¬loopClassMeets δ x N :=
-  exists_descendingSurgery_not_loopClassMeets_reversing_witness_of_injection hGd
-    (fun b => (ebranch b).1) (Subtype.val_injective.comp ebranch.injective)
-    (fun b => (ebranch b).2) R σ₀ τ₀ υ₀ φ₀ ev hev hσ hτ hυ hφ γ hγ hγN Wdirect Wcross
-
-theorem exists_descendingSurgery_not_loopClassMeets_preserving_witness_of_equiv
-    {U : Set M} {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
-    {Gd : SingularTwoCell M} (hGd : NormalSingularCellData Gd BdM B)
-    (ebranch : hGd.singularSet.Branch ≃ {b : hD.singularSet.Branch // b ≠ c})
-    (R : CrossSeamResolutionData hD c U)
-    {Q : Type w} [TopologicalSpace Q] {p' q' u' v' : Q}
-    (σ₀ : Path p' q') (τ₀ : Path q' u') (υ₀ : Path u' v') (φ₀ : Path v' p')
-    (ev : loopCircle → Q)
-    (hev : ∀ θ, ev θ = pathToCircle (σ₀.trans (τ₀.trans (υ₀.trans φ₀))) θ)
-    {X : Type v} [TopologicalSpace X] [PathConnectedSpace X] {f : Q → X} {x a b : X}
-    {σ : Path a b} {τ : Path b b} {υ : Path b a} {φ : Path a a}
-    (hσ : ∀ t, σ t = f (σ₀ t)) (hτ : ∀ t, τ t = f (τ₀ t)) (hυ : ∀ t, υ t = f (υ₀ t))
-    (hφ : ∀ t, φ t = f (φ₀ t)) (γ : freeLoop X) (hγ : ∀ θ, γ θ = f (ev θ))
-    {N : Subgroup (FundamentalGroup X x)} [N.Normal] (hγN : ¬loopClassMeets γ x N)
-    {ρ : X → M} (Wdirect : BoundaryWordWitness Gd ρ (pathToCircle (σ.trans υ)))
-    (Wcross :
-      BoundaryWordWitness R.cell ρ (pathToCircle (σ.trans (τ.symm.trans (υ.trans φ.symm))))) :
-    ∃ (S : hD.DescendingSurgery) (e : loopCircle ≃ₜ frontier S.cell.domain) (δ : freeLoop X),
-      (∀ θ, ρ (δ θ) = S.cell (e θ)) ∧ ¬loopClassMeets δ x N :=
-  exists_descendingSurgery_not_loopClassMeets_preserving_witness_of_injection hGd
-    (fun b => (ebranch b).1) (Subtype.val_injective.comp ebranch.injective)
-    (fun b => (ebranch b).2) R σ₀ τ₀ υ₀ φ₀ ev hev hσ hτ hυ hφ γ hγ hγN Wdirect Wcross
-
 end NormalSingularCellData
 
 namespace BoundaryWordWitness

@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.LoopSpace.AffineLift
 import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 import Mathlib.Order.Hom.Set
 import Mathlib.Topology.Order.MonotoneContinuity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircleR7A
 
 set_option autoImplicit false
 
@@ -11,15 +12,6 @@ open Set Metric
 open scoped Topology
 
 namespace DifferentialGeometry.Topology
-
-private theorem norm_coe_le_abs_loopCircle (r : ℝ) : ‖(r : loopCircle)‖ ≤ |r| := by
-  simpa using (QuotientAddGroup.norm_mk_le_norm (m := r))
-
-private theorem dist_coe_eq_norm_loopCircle (a b : ℝ) :
-    dist (a : loopCircle) (b : loopCircle) = ‖((b - a : ℝ) : loopCircle)‖ := by
-  rw [dist_eq_norm, ← AddCircle.coe_sub, ← norm_neg, ← AddCircle.coe_neg]
-  congr 2
-  ring
 
 theorem lift_increment_lt_of_dist_lt {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
     (hψc : Continuous ψ) (hψl : ∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle))
@@ -45,12 +37,12 @@ theorem lift_increment_lt_of_dist_lt {σ : C(loopCircle, loopCircle)} {ψ : ℝ 
   obtain ⟨t, ht, hteq⟩ := intermediate_value_Icc hab hcont hmem
   simp only at hteq
   have hdt : dist (t : loopCircle) (a : loopCircle) < η := by
-    rw [dist_coe_eq_norm_loopCircle]
-    refine (norm_coe_le_abs_loopCircle _).trans_lt ?_
+    rw [Geometry.dist_coe_eq_norm]
+    refine (Geometry.norm_coe_le_abs _).trans_lt ?_
     rw [abs_of_nonpos (by linarith [ht.1])]
     linarith [ht.2]
   have hd := hmod _ _ hdt
-  rw [← hψl, ← hψl, dist_coe_eq_norm_loopCircle] at hd
+  rw [← hψl, ← hψl, Geometry.dist_coe_eq_norm] at hd
   have hnorm : ‖((ψ a - ψ t : ℝ) : loopCircle)‖ = ε := by
     have hx : ψ a - ψ t = -ε := by linarith
     rw [hx]

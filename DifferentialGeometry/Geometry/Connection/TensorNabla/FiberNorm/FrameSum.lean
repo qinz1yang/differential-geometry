@@ -21,6 +21,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Boun
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Parseval
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
 import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -179,43 +180,6 @@ lemma riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma curry_covGradBundleEquiv_unit
-    (s : ℕ) (x : M) (Φ : TangentSpace I x →L[ℝ] TensorRSSpace 0 s I x)
-    (v : TangentSpace I x) :
-    tensor0SCurry (I := I) (M := M) s x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-          (unitZeroSec (I := I) (M := M) x)) v =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Φ v)
-        (unitZeroSec (I := I) (M := M) x) := by
-  classical
-  apply Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  rw [show Tensor0SSpace.toModel
-      (tensor0SCurry (I := I) (M := M) s x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-          (unitZeroSec (I := I) (M := M) x)) v) m =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-          (unitZeroSec (I := I) (M := M) x))
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m) by
-    simpa only [ContinuousLinearEquiv.symm_apply_apply] using
-      TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          covGradBundleEquiv (I := I) (M := M) 0 s x Φ)
-          (unitZeroSec (I := I) (M := M) x))
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m]
-  rw [covGradBundleEquiv_apply_toModel (I := I) (M := M) 0 s x Φ
-    (unitZeroSec (I := I) (M := M) x)
-    (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m)]
-  simp only [Fin.cons_zero, Matrix.vecTail, ContinuousLinearEquiv.symm_apply_apply]
-  rw [show (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m ∘
-      Fin.succ) = m from funext (fun j => by simp [Fin.cons_succ])]
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_slot0Curry_covGradBundleEquiv_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (Φ : TangentSpace I x →L[ℝ] TensorRSSpace 0 s I x)
@@ -253,7 +217,7 @@ lemma riemannianFiberNormSq_slot0Curry_covGradBundleEquiv_eq
       coframeS_apply (I := I) (M := M) g x 0 e K₀]
     simp
   rw [hscalar, one_smul, coframeS_zero_eq_unitZeroSec (I := I) (M := M),
-    curry_covGradBundleEquiv_unit (I := I) (M := M)]
+    tensor0S_curry_covGradBundleEquiv_unit (I := I) (M := M)]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -374,7 +338,7 @@ lemma riemannianFiberNormSq_covGradBundleEquiv_symm_reading_eq_slot0Curry
       coframeS_apply (I := I) (M := M) g x 0 e K₀]
     simp
   rw [hscalar, one_smul, coframeS_zero_eq_unitZeroSec (I := I) (M := M)]
-  have h := curry_covGradBundleEquiv_unit (I := I) (M := M) s x
+  have h := tensor0S_curry_covGradBundleEquiv_unit (I := I) (M := M) s x
     ((covGradBundleEquiv (I := I) (M := M) 0 s x).symm T) (e a)
   rw [ContinuousLinearEquiv.apply_symm_apply] at h
   exact congrArg (fun Q : Tensor0SSpace s I x =>

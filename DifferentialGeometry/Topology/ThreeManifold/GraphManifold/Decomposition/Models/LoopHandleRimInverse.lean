@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 
 set_option autoImplicit false
 noncomputable section
@@ -26,12 +27,9 @@ private theorem handleScale_pos : (0 : ℝ) < 1 / 16 := by norm_num
 
 private theorem handleScale_le : (1 / 16 : ℝ) ≤ 1 / 8 := by norm_num
 
-private theorem planeOfCircle_norm (θ : Circle) : ‖planeOfCircle θ‖ = 1 := by
-  simp [planeOfCircle]
-
-private theorem handleRim_neck_domain (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
+theorem handleRim_neck_domain (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     neckRim (1 / 16) (θ, v) ∈ neckDomain (1 / 16) := by
-  have hθ := planeOfCircle_norm θ
+  have hθ := norm_planeOfCircle_eq_one θ
   have hx := abs_lt.mp hv.1
   have hy := abs_lt.mp hv.2
   have hp : 0 < 1 + (1 / 16 : ℝ) * v.1 := by linarith [hx.1]
@@ -75,7 +73,7 @@ theorem loopHandleChart_inverse_rim_norm (b : Bool) (θ : Circle) {v : ℝ × �
     (hv : v ∈ rimBox 2) : ‖(loopHandleChart.symm (standardLoopBallHandleCycle.rimChart
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v))).1‖ = 1 + (1 / 16) * v.1 := by
   rw [loopHandleChart_inverse_rim b θ hv]
-  have hθ := planeOfCircle_norm θ
+  have hθ := norm_planeOfCircle_eq_one θ
   have hp : 0 < 1+(1/16 : ℝ)*v.1 := by linarith [(abs_lt.mp hv.1).1]
   cases b <;> simp only [neckFlip_false, neckFlip_true, neckRim, norm_smul, hθ, mul_one,
     Real.norm_of_nonneg hp.le]

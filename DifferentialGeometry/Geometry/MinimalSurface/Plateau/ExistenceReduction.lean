@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 
 noncomputable section
 
@@ -39,13 +40,6 @@ theorem exists_isMorreyDisk_of_hasMinimalConformalSpanningDisk_of_areaDenseForWe
   obtain ⟨vj, hvj, ht⟩ := hdensity σ hσ v ⟨htr, hLip⟩
   exact ge_of_tendsto ht
     (Eventually.of_forall fun j => hmin (vj j) (hvj j).1 (hvj j).2)
-
-theorem exists_morrey_disk_of_minimalConformalSpanningDisk_of_areaDenseForWeakTraces
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
-    (h : HasMinimalConformalSpanningDisk g γ)
-    (hdensity : SmoothDisksAreAreaDenseForWeakTracesAt g γ) :
-    ∃ u : C(closedDisk, M), IsMorreyDisk g γ u :=
-  exists_isMorreyDisk_of_hasMinimalConformalSpanningDisk_of_areaDenseForWeakTraces h hdensity
 
 theorem hasMinimalConformalSpanningDisk_const (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : M) :
     HasMinimalConformalSpanningDisk g (ContinuousMap.const loopCircle q) :=
@@ -92,29 +86,6 @@ private theorem surjective_of_continuous_of_add_one (ψ : ℝ → ℝ) (hcont : 
   obtain ⟨s, -, hs⟩ := (intermediate_value_Icc (by linarith : (n : ℝ) ≤ (n : ℝ) + 1)
     hcont.continuousOn) ⟨hb1, hb2⟩
   exact ⟨s, hs⟩
-
-theorem IsWeaklyMonotoneOnce.surjective {σ : C(loopCircle, loopCircle)}
-    (hσ : IsWeaklyMonotoneOnce σ) : Function.Surjective σ := by
-  obtain ⟨ψ, hψc, hψl, hinc⟩ := hσ
-  have hsurjψ : Function.Surjective ψ := by
-    rcases hinc with ⟨-, hper⟩ | ⟨-, hper⟩
-    · exact surjective_of_continuous_of_add_one ψ hψc hper
-    · have hsurjm : Function.Surjective (fun t : ℝ => ψ (-t)) :=
-        surjective_of_continuous_of_add_one (fun t : ℝ => ψ (-t))
-          (hψc.comp continuous_neg) (fun t => by
-            have h1 : ψ ((-t - 1) + 1) = ψ (-t - 1) - 1 := hper (-t - 1)
-            have h2 : (-t - 1) + 1 = -t := by ring
-            rw [h2] at h1
-            have h3 : -(t + 1) = -t - 1 := by ring
-            rw [h3]
-            linarith)
-      intro y
-      obtain ⟨s, hs⟩ := hsurjm y
-      exact ⟨-s, by simpa using hs⟩
-  intro y
-  obtain ⟨t, ht⟩ : ∃ t : ℝ, (t : loopCircle) = y := Quotient.exists_rep y
-  obtain ⟨s, hs⟩ := hsurjψ t
-  exact ⟨(s : loopCircle), by rw [← hψl s, hs]; exact ht⟩
 
 theorem isMorreyDisk_const_iff {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {q : M} :

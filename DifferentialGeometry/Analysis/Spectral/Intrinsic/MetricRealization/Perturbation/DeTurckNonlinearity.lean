@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.RicciFlow
@@ -98,11 +99,6 @@ def deTurckRemainderSection (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
             (I := I) (M := M) u h.choose)
   else
     0
-
-omit [BoundarylessManifold I M] in
-private lemma hCompact (g_bg : SmoothRiemannianMetric I M) :
-    IsCompactOperator (tensorResolventL2 (I := I) (M := M) g_bg 0 2) :=
-  tensorResolventL2_isCompactOperator (I := I) (M := M) g_bg 0 2
 
 def deTurckGeometricN (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1)) :

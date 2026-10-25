@@ -207,7 +207,7 @@ theorem zero_derivative_comparison_KA5_BAUGP
         hE A
       hA hTR
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
-    · rw [hnorm, gInner_smul_self, hw₀]
+    · rw [hnorm, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
       have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by
         rw [mul_one, ← mul_pow, inv_mul_cancel₀ (ne_of_gt hri), one_pow]
       rw [this, Real.sqrt_one]

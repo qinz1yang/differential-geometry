@@ -120,6 +120,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
 
 set_option autoImplicit false
 
@@ -131,20 +132,6 @@ open DifferentialGeometry.Topology.Manifold
   (isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
-
-theorem smoothTransition_one_sub (y : ℝ) :
-    Real.smoothTransition (1 - y) = 1 - Real.smoothTransition y := by
-  unfold Real.smoothTransition
-  have hd := (Real.smoothTransition.pos_denom y).ne'
-  rw [sub_sub_cancel, add_comm (expNegInvGlue (1 - y)) (expNegInvGlue y), eq_sub_iff_add_eq,
-    ← add_div, div_eq_one_iff_eq hd]
-  ring
-
-theorem smoothTransition_deriv_nonneg' (y : ℝ) : 0 ≤ deriv Real.smoothTransition y := by
-  rw [(DifferentialGeometry.Topology.smoothTransition_hasDerivAt y).deriv]
-  have h1 := expNegInvGlue.nonneg y
-  have h2 := expNegInvGlue.nonneg (1 - y)
-  positivity
 
 def smoothSign (x : ℝ) : ℝ := 2 * Real.smoothTransition (x + 1 / 2) - 1
 
@@ -162,7 +149,7 @@ theorem smoothSign_of_le {x : ℝ} (hx : x ≤ -1 / 2) : smoothSign x = -1 := by
 
 theorem smoothSign_neg (x : ℝ) : smoothSign (-x) = -smoothSign x := by
   have h : -x + 1 / 2 = 1 - (x + 1 / 2) := by ring
-  rw [smoothSign, smoothSign, h, smoothTransition_one_sub]
+  rw [smoothSign, smoothSign, h, Analysis.smoothTransition_one_sub]
   ring
 
 theorem smoothSign_zero : smoothSign 0 = 0 := by
@@ -205,7 +192,7 @@ theorem hasDerivAt_smoothSign (x : ℝ) :
   · ring
 
 theorem smoothSign_deriv_nonneg (x : ℝ) : 0 ≤ 2 * deriv Real.smoothTransition (x + 1 / 2) := by
-  have := smoothTransition_deriv_nonneg' (x + 1 / 2)
+  have := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (x + 1 / 2)
   positivity
 
 theorem smoothSign_deriv_pos {x : ℝ} (hx : |x| < 1 / 2) :

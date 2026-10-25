@@ -91,7 +91,7 @@ private theorem finiteJetR_connEnd (G : SmoothRiemannianMetric I M) (U : Opens M
   rfl
 
 omit [CompleteSpace E] [T2Space M] in
-private theorem finiteJetR_model_eq {s : ℕ} (U : Opens M) (A : (x : M) → Tensor0SSpace s I x)
+theorem finiteJetR_model_eq {s : ℕ} (U : Opens M) (A : (x : M) → Tensor0SSpace s I x)
     (x : U) {y : E} (hy : y ∈ (extChartAt I x).target) :
     tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) s x
         (fun z : U => Tensor0SSpace.ofModel (I := I) (x := z)

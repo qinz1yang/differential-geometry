@@ -58,13 +58,13 @@ theorem modelLift_spec {c₀ s : ℝ} (hs : s < c₀) {y : Fin n → ℝ} (hu : 
         negPart hk y := by
     intro s'
     unfold modelLift
-    exact ModelField.negPart_recombine hk _ _
+    exact Morse.CellAttachment.negPart_recombine hk _ _
   have hpos : ∀ s' : ℝ, posPart hk (modelLift hk c₀ s' y) =
       (‖negPart hk y‖ / liftScale c₀ s' (‖negPart hk y‖ ^ 2 * ‖posPart hk y‖ ^ 2)) •
         posPart hk y := by
     intro s'
     unfold modelLift
-    exact ModelField.posPart_recombine hk _ _
+    exact Morse.CellAttachment.posPart_recombine hk _ _
   obtain ⟨hL, hL2, hR2, hR0⟩ := hgen s hs
   have hnegs := hneg s
   have hposs := hpos s
@@ -245,7 +245,7 @@ theorem hasDerivAt_modelLift {c₀ s r₀ : ℝ} (hr₀ : 0 < r₀) (hs : s < c�
   have hlift : modelLift hk c₀ s y = recombine hk ((L / w) • u) ((w / L) • v) := rfl
   have hnormsq : morseNorm n (modelLift hk c₀ s y) ^ 2 = 2 * R := by
     rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart hk,
-      hlift, ModelField.negPart_recombine, ModelField.posPart_recombine, norm_smul, norm_smul,
+      hlift, Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_smul, norm_smul,
       Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (div_pos hL hw),
       abs_of_pos (div_pos hw hL)]
     have hv2 : w ^ 2 * ‖v‖ ^ 2 = a := rfl
@@ -257,13 +257,13 @@ theorem hasDerivAt_modelLift {c₀ s r₀ : ℝ} (hr₀ : 0 < r₀) (hs : s < c�
   have hneg : negPart hk (-(ModelField.modelField k r₀ (modelLift hk c₀ s y))) =
       ((-L / (2 * R)) / w) • u := by
     rw [ModelField.negPart_neg, ModelField.negPart_modelField, htheta, hlift,
-      ModelField.negPart_recombine, smul_smul, ← neg_smul]
+      Morse.CellAttachment.negPart_recombine, smul_smul, ← neg_smul]
     congr 1
     field_simp
   have hpos : posPart hk (-(ModelField.modelField k r₀ (modelLift hk c₀ s y))) =
       (-(w * (-L / (2 * R))) / L ^ 2) • v := by
     rw [ModelField.posPart_neg, ModelField.posPart_modelField, neg_neg, htheta, hlift,
-      ModelField.posPart_recombine, smul_smul]
+      Morse.CellAttachment.posPart_recombine, smul_smul]
     congr 1
     field_simp
   rw [← hneg, ← hpos,
@@ -1161,7 +1161,7 @@ theorem mem_arc_of_qExtendedChart {x : M} (hx : x ∈ c.qDom) (h₁ : c.qPerp (c
     rw [hΨ] at hy
     rw [hy] at hy'lt
     have hnorm : morseNorm n (recombine c.dq.hk (t • c.u₀) 0) = t := by
-      have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq
+      have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine
         c.dq.hk (t • c.u₀) 0
       rw [norm_smul, hu₀, norm_zero, Real.norm_eq_abs, abs_of_nonneg h₃] at hsq
       have h0 : 0 ≤ morseNorm n (recombine c.dq.hk (t • c.u₀) 0) := by
@@ -1189,8 +1189,8 @@ theorem mem_arc_of_qExtendedChart {x : M} (hx : x ∈ c.qDom) (h₁ : c.qPerp (c
       linarith only [hfx, this, hε]
     obtain ⟨-, hdir, hprod, -⟩ := modelLift_spec c.dq.hk hs hy''u
     set t := c.qArc (c.qExtendedChart x) with ht
-    rw [← hΨ, hy, ModelField.negPart_recombine] at hdir
-    rw [← hΨ, hy, ModelField.negPart_recombine, ModelField.posPart_recombine] at hprod
+    rw [← hΨ, hy, Morse.CellAttachment.negPart_recombine] at hdir
+    rw [← hΨ, hy, Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine] at hprod
     have hN : ‖negPart c.dq.hk y''‖ ≠ 0 := norm_ne_zero_iff.2 hy''u
     have hv : posPart c.dq.hk y'' = 0 := by
       rw [smul_zero] at hprod
@@ -1266,7 +1266,7 @@ theorem qExtendedChart_p_ray {t : ℝ} (ht : 0 < t) (ht' : |t ^ 2 - 2 * c.ε| �
   have hRq' : c.dq.R < c.dq.R' := c.dq.hRR'
   have hRq0 : 0 < c.dq.R := c.dq.R_pos
   have hyn : morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ^ 2 = t ^ 2 := by
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq, norm_zero,
+    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine, norm_zero,
       norm_smul, he₁, Real.norm_eq_abs, mul_one, sq_abs]
     ring
   have hyR : morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ≤ c.dp.R :=
@@ -1274,7 +1274,7 @@ theorem qExtendedChart_p_ray {t : ℝ} (ht : 0 < t) (ht' : |t ^ 2 - 2 * c.ε| �
       rw [hyn]; linarith only [hRp, ht2, hβ1, hε])
   have hfx : f (c.dp.χ (recombine c.dp.hk 0 (t • c.e₁))) = f p + t ^ 2 / 2 := by
     rw [c.dp.hnorm _ hyR, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul, he₁,
+      Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero, norm_smul, he₁,
       Real.norm_eq_abs, mul_one, sq_abs]
     ring
   have hfxlt : f (c.dp.χ (recombine c.dp.hk 0 (t • c.e₁))) < f q - c.ε := by
@@ -1504,8 +1504,8 @@ theorem transversal_y₀ :
       refine ⟨w, ?_⟩
       rw [hΦdef, ContinuousLinearMap.prod_apply, hA, hB, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.comp_apply, hw, ModelField.fderiv_nf_apply, hΨ, ModelField.posPartL_apply,
-        ModelField.posPart_recombine, ModelField.posPart_recombine, ModelField.negPart_recombine,
-        ModelField.negPart_recombine, inner_zero_left, zero_sub, inner_smul_left, inner_smul_right,
+        Morse.CellAttachment.posPart_recombine, Morse.CellAttachment.posPart_recombine, Morse.CellAttachment.negPart_recombine,
+        Morse.CellAttachment.negPart_recombine, inner_zero_left, zero_sub, inner_smul_left, inner_smul_right,
         real_inner_self_eq_norm_sq, hu₀]
       congr 1
       simp only [RCLike.conj_to_real]
@@ -1551,8 +1551,8 @@ theorem transversal_y₀ :
       have c4 : ContMDiffAt 𝓘(ℝ, Fin c.dq.k → ℝ) 𝓘(ℝ, Fin n → ℝ) ∞ ℓ c.w₀ :=
         hsymm.comp c.w₀ (hfl2.comp c.w₀ (hfl1.comp c.w₀ (hχq.comp c.w₀ hsp)))
       exact (contMDiffAt_iff_contDiffAt.1 c4).differentiableAt (by simp)
-  have hv₀ : posPart c.dp.hk c.y₀ = s₀ • c.e₁ := by rw [hy₀, ModelField.posPart_recombine]
-  have hu₀y : negPart c.dp.hk c.y₀ = 0 := by rw [hy₀, ModelField.negPart_recombine]
+  have hv₀ : posPart c.dp.hk c.y₀ = s₀ • c.e₁ := by rw [hy₀, Morse.CellAttachment.posPart_recombine]
+  have hu₀y : negPart c.dp.hk c.y₀ = 0 := by rw [hy₀, Morse.CellAttachment.negPart_recombine]
   have hv₀ne : posPart c.dp.hk c.y₀ ≠ 0 := by
     rw [hv₀]
     exact smul_ne_zero hs₀.ne' (norm_ne_zero_iff.1 (by rw [he₁]; exact one_ne_zero))
@@ -1651,7 +1651,7 @@ theorem transversal_y₀ :
         rw [hχℓ, c.qExtendedChart_eq_of_mem_qTube hmemT', hπ, hx₁,
           c.dq.χ.left_inv (c.dq.hsrc _ (c.dq.morseNorm_sphereParam_le hε.le hεR hw'))]
         unfold modelLift
-        rw [ModelField.posPart_recombine, hsph.1, smul_zero]
+        rw [Morse.CellAttachment.posPart_recombine, hsph.1, smul_zero]
   have hw₀dom : c.w₀ ∈ c.D.sardDom p hqc c.ε c.c c.ε (mem_pair_left p q) := c.hw₀
   have hNℓ : (fun w => morseNormalForm c.dp.hk (f p) (ℓ w)) =ᶠ[𝓝 c.w₀] fun _ => f p + c.ε :=
     eventuallyEq_of_mem (hdomO.mem_nhds hw₀dom) fun w hw => (hdom w hw).1

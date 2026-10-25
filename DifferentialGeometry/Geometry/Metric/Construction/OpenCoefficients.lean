@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
 
 set_option autoImplicit false
 noncomputable section
@@ -8,16 +9,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
-omit [FiniteDimensional ℝ E] in
-private theorem symmL_open_model_space (U : Opens E) (x₀ x : U) :
-    (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).symmL ℝ x =
-      (1 : E →L[ℝ] E) := by
-  have hx : x ∈ (chartAt E x₀).source := by
-    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source]
-    exact mem_univ _
-  rw [TangentBundle.symmL_trivializationAt_eq_core hx,
-    tangentCoordChange_opens x₀ x x (mem_univ _), TangentBundle.coordChange_model_space]
 
 private def openMetricInner (U : Opens E)
     (B : E → E →L[ℝ] E →L[ℝ] ℝ) (x : U) :
@@ -46,7 +37,7 @@ theorem exists_smoothMetric_of_contDiffOn_bilinearField
         (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).baseSet := by
     intro x₀ i j
     simp only [gm, openMetricInner, frameVec]
-    simp only [symmL_open_model_space]
+    simp only [symmL_open_model_space_finite]
     exact (((hB.clm_apply contDiffOn_const).clm_apply contDiffOn_const).contMDiffOn.comp
       (contMDiff_subtype_val (I := 𝓘(ℝ, E)) (U := U)).contMDiffOn
       (fun x _ => x.property))

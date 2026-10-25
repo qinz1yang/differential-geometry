@@ -7,33 +7,6 @@ open Set Filter Metric InnerProductSpace
 open scoped Topology ContDiff NNReal
 namespace DifferentialGeometry.Analysis
 
-private theorem halfDisk_geometry {R : ℝ} (hR : 0 < R) :
-    Convex ℝ {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} ∧
-      UniqueDiffOn ℝ {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} ∧
-      closure {z : ℂ | ‖z‖ < R ∧ 0 < z.im} = {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} := by
-  let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
-  have hKeq : K = closedBall (0 : ℂ) R ∩ {z : ℂ | 0 ≤ z.im} := by
-    ext z
-    simp [K]
-  have hc : Convex ℝ K := by
-    rw [hKeq]
-    exact (convex_closedBall (0 : ℂ) R).inter (convex_halfSpace_im_ge 0)
-  have hclosed : IsClosed K := (isClosed_le continuous_norm continuous_const).inter
-    (isClosed_le continuous_const Complex.continuous_im)
-  have hi : interior K = {z : ℂ | ‖z‖ < R ∧ 0 < z.im} := by
-    rw [hKeq, interior_inter, interior_closedBall _ hR.ne', Complex.interior_setOfPred_le_im]
-    ext z
-    simp
-  have hne : (interior K).Nonempty := by
-    rw [hi]
-    refine ⟨((R / 2 : ℝ) : ℂ) * Complex.I, ?_⟩
-    simp only [mem_ofPred_eq, norm_mul, Complex.norm_real, Complex.norm_I, mul_one,
-      Real.norm_eq_abs, abs_of_pos (by positivity : 0 < R / 2), Complex.mul_I_im,
-      Complex.ofReal_re]
-    constructor <;> linarith
-  refine ⟨hc, uniqueDiffOn_convex hc hne, ?_⟩
-  rw [← hi, hc.closure_interior_eq_closure_of_nonempty_interior hne, hclosed.closure_eq]
-
 private theorem contDiffOn_one_and_holder_halfDisk_of_conformal_transverse
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : ℂ → E} (l : E →L[ℝ] ℝ) (t : E) {R β : ℝ} (hR : 0 < R) (hβ : 0 ≤ β)

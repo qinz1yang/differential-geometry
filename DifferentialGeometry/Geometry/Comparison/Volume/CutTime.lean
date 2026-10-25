@@ -95,11 +95,11 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
       (congrArg (fun r : ℝ => r ^ 2) hlen)
   have hu_unit : g.inner x u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self (I := I) g x, hvinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hvinner]
     simp only [← mul_pow, inv_mul_cancel₀ hLne, one_pow]
   have hz_unit : g.inner x z z = 1 := by
     dsimp only [z]
-    rw [gInner_smul_self (I := I) g x, hwinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hwinner]
     simp only [← mul_pow, inv_mul_cancel₀ hLne, one_pow]
   have hLu : L • u = v := smul_inv_smul₀ hLne v
   have hLz : L • z = w := smul_inv_smul₀ hLne w

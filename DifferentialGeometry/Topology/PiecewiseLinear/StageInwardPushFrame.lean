@@ -29,7 +29,7 @@ theorem IsLocallyFinitePolyhedralManifoldWithBoundary.exists_isOpen_inter_eq_fro
   have hAO : A ⊆ O := subset_union_left.trans hACO
   have hCO : C ⊆ O := subset_union_right.trans hACO
   have hint : O ∩ interior K = O ∩ interior P :=
-    inter_interior_eq_inter_interior_of_inter_eq hO hOP
+    inter_interior_eq_of_inter_eq hO hOP
   have hPcl : IsClosed P := hP.isCompact.isClosed
   refine ⟨O, hO, hAO, hCO, P, hP, hPK, hOP, fun x hx => ?_, fun x hx => ?_, fun x hx => ?_⟩
   · have hxP : x ∈ P := (hOP.subset ⟨hAO hx, (hAK hx).1⟩).2

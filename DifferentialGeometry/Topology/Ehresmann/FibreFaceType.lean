@@ -45,7 +45,7 @@ theorem exists_sameDisk_faceTransport
   dsimp only
   intro κ hκ hwhole hboundary
   obtain ⟨Ψ, hsupport, htrace, hfaceImage⟩ :=
-    exists_diffeomorph_face_of_compact_transport h T hh hT a c hε hreg hface hQ hloc
+    exists_ambientDiffeomorph_sublevel_of_compact_transport h T hh hT a c hε hreg hface hQ hloc
   refine ⟨Ψ, Ψ ∘ κ, hsupport, rfl,
     ⟨hκ.isImmersion.comp_diffeomorph Ψ, Ψ.toHomeomorph.isEmbedding.comp hκ.isEmbedding⟩, ?_, ?_⟩
   · rw [show range (Ψ ∘ κ) = Ψ '' range κ from range_comp Ψ κ, hwhole]

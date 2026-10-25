@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.ODE.Flow.Variation
 
 noncomputable section
 
@@ -40,34 +41,6 @@ private theorem fderiv_prod_apply_eq_add {F G : Type*} [NormedAddCommGroup F] [N
           fderiv ℝ (fun y : F => φ (p.1, y)) p.2 b := by
       rw [h1.fderiv, h2.fderiv]
 
-private theorem deriv_snd_slice_eq_fderiv {G : ℝ × ℝ → E} {u t : ℝ}
-    (h : DifferentiableAt ℝ G (u, t)) :
-    deriv (fun v : ℝ => G (u, v)) t = fderiv ℝ G (u, t) (0, 1) := by
-  have hincl : HasFDerivAt (fun v : ℝ => (u, v)) (ContinuousLinearMap.inr ℝ ℝ ℝ) t :=
-    hasFDerivAt_prodMk_right u t
-  have hG : HasFDerivAt G (fderiv ℝ G (u, t)) (u, t) := h.hasFDerivAt
-  have hcomp : HasFDerivAt (fun v : ℝ => G (u, v))
-      ((fderiv ℝ G (u, t)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) t :=
-    hG.comp t hincl
-  calc
-    deriv (fun v : ℝ => G (u, v)) t = (fderiv ℝ (fun v : ℝ => G (u, v)) t) 1 := rfl
-    _ = ((fderiv ℝ G (u, t)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) 1 := by rw [hcomp.fderiv]
-    _ = fderiv ℝ G (u, t) (0, 1) := rfl
-
-private theorem deriv_fst_slice_eq_fderiv {G : ℝ × ℝ → E} {u t : ℝ}
-    (h : DifferentiableAt ℝ G (u, t)) :
-    deriv (fun v : ℝ => G (v, t)) u = fderiv ℝ G (u, t) (1, 0) := by
-  have hincl : HasFDerivAt (fun v : ℝ => (v, t)) (ContinuousLinearMap.inl ℝ ℝ ℝ) u :=
-    hasFDerivAt_prodMk_left u t
-  have hG : HasFDerivAt G (fderiv ℝ G (u, t)) (u, t) := h.hasFDerivAt
-  have hcomp : HasFDerivAt (fun v : ℝ => G (v, t))
-      ((fderiv ℝ G (u, t)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) u :=
-    hG.comp u hincl
-  calc
-    deriv (fun v : ℝ => G (v, t)) u = (fderiv ℝ (fun v : ℝ => G (v, t)) u) 1 := rfl
-    _ = ((fderiv ℝ G (u, t)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) 1 := by rw [hcomp.fderiv]
-    _ = fderiv ℝ G (u, t) (1, 0) := rfl
-
 private theorem deriv_snd_slice_contDiff_one {f : ℝ → ℝ → E}
     (hf : ContDiff ℝ 2 (fun p : ℝ × ℝ => f p.1 p.2)) :
     ContDiff ℝ 1 (fun p : ℝ × ℝ => deriv (f p.1) p.2) := by
@@ -82,7 +55,7 @@ private theorem deriv_snd_slice_contDiff_one {f : ℝ → ℝ → E}
   have hfun : (fun p : ℝ × ℝ => fderiv ℝ G p (0, 1)) =
       (fun p : ℝ × ℝ => deriv (f p.1) p.2) := by
     funext p
-    exact (deriv_snd_slice_eq_fderiv (G := G)
+    exact (ODE.deriv_snd_line (H := G)
       ((hG.differentiable (by norm_num)) p)).symm
   rwa [hfun] at hfd'
 
@@ -100,7 +73,7 @@ private theorem deriv_fst_slice_contDiff_one {f : ℝ → ℝ → E}
   have hfun : (fun p : ℝ × ℝ => fderiv ℝ G p (1, 0)) =
       (fun p : ℝ × ℝ => deriv (fun u : ℝ => f u p.2) p.1) := by
     funext p
-    exact (deriv_fst_slice_eq_fderiv (G := G)
+    exact (ODE.deriv_fst_line (H := G)
       ((hG.differentiable (by norm_num)) p)).symm
   rwa [hfun] at hfd'
 

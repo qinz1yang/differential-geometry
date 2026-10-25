@@ -411,7 +411,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_frozen [ConnectedSpace W.Carrier]
     ((inducedMetricSpace e.cusp.torusMetric).rescale (r⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
       (mul_pos (inv_pos.mpr hr) (Real.exp_pos _))) id surjective_id (fun _ _ => rfl)
 
-private theorem collarSplit_exp_mul_le (x : ℝ) : Real.exp x * (1 - x) ≤ 1 := by
+theorem collarSplit_exp_mul_le (x : ℝ) : Real.exp x * (1 - x) ≤ 1 := by
   have h := Real.add_one_le_exp (-x)
   have h1 : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
   have h2 : 0 < Real.exp x := Real.exp_pos x

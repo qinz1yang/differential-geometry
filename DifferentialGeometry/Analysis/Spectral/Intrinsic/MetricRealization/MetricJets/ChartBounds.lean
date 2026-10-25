@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.GramDifference
 import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.SecondDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -37,49 +38,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma chartGramOnE_diffAt_interior
-    (g : SmoothRiemannianMetric I M) (α : M) (l b : Fin (Module.finrank ℝ E))
-    {y : E} (hy : y ∈ interior ((extChartAt I α).target : Set E)) :
-    DifferentiableAt ℝ (chartGramOnE (I := I) g α l b) y := by
-  have hcd_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α l b)
-      (interior ((extChartAt I α).target : Set E)) :=
-    (chartGramOnE_contDiffOn (I := I) g α l b).mono interior_subset
-  exact (hcd_int.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma partialDeriv_contDiffOn_interior
-    (α : M) {f : E → ℝ}
-    (hf : ContDiffOn ℝ ∞ f (interior ((extChartAt I α).target : Set E)))
-    (a : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a f)
-      (interior ((extChartAt I α).target : Set E)) := by
-  have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ f)
-      (interior ((extChartAt I α).target : Set E)) :=
-    hf.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  have hrw : (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a f) =
-      fun y => fderiv ℝ f y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) := rfl
-  rw [hrw]
-  exact hfderiv.clm_apply contDiffOn_const
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma partialDeriv_chartGramOnE_diffAt_interior
-    (g : SmoothRiemannianMetric I M) (α : M) (a l b : Fin (Module.finrank ℝ E))
-    {y : E} (hy : y ∈ interior ((extChartAt I α).target : Set E)) :
-    DifferentiableAt ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α l b)) y := by
-  have hcd_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α l b)
-      (interior ((extChartAt I α).target : Set E)) :=
-    (chartGramOnE_contDiffOn (I := I) g α l b).mono interior_subset
-  have hcd_partial : ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α l b))
-      (interior ((extChartAt I α).target : Set E)) :=
-    partialDeriv_contDiffOn_interior (I := I) α hcd_int a
-  exact (hcd_partial.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
 
 def reprDiffChartCompOnE (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
     {u₁ u₂ : TensorHs (I := I) (M := M) g_bg 0 2 σ}
@@ -141,8 +99,8 @@ theorem partialDeriv_chartGramOnE_realizeMetricAt_sub_eq
   rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv, ← sub_apply]
   congr 1
   exact (fderiv_sub
-    (chartGramOnE_diffAt_interior (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b hy)
-    (chartGramOnE_diffAt_interior (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b hy)).symm
+    (chartGramOnE_differentiableAt_int (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b hy)
+    (chartGramOnE_differentiableAt_int (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b hy)).symm
 
 omit [BoundarylessManifold I M] in
 theorem partialDeriv2_chartGramOnE_realizeMetricAt_sub_eq
@@ -182,9 +140,9 @@ theorem partialDeriv2_chartGramOnE_realizeMetricAt_sub_eq
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
             (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b) z) y :=
     (fderiv_sub
-      (partialDeriv_chartGramOnE_diffAt_interior (I := I) (realizeMetricAt (I := I) g_bg u₁)
+      (gramD1_diffAt (I := I) (realizeMetricAt (I := I) g_bg u₁)
         α a l b hy)
-      (partialDeriv_chartGramOnE_diffAt_interior (I := I) (realizeMetricAt (I := I) g_bg u₂)
+      (gramD1_diffAt (I := I) (realizeMetricAt (I := I) g_bg u₂)
         α a l b hy)).symm
   rw [hfd_sub]
   have hev : (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a

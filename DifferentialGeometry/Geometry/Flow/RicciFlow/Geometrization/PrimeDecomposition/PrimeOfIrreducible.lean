@@ -193,12 +193,6 @@ private theorem image_closedBall_eq {Y : Type*} [TopologicalSpace Y]
     G '' closedBall (0 : E³) 1 = G '' ball (0 : E³) 1 ∪ G '' sphere (0 : E³) 1 := by
   rw [← image_union, ball_union_sphere]
 
-private theorem nonempty_diffeomorph_sphere_of_simplyConnected
-    (A : ConnectedClosedOrientedManifold.{u} 3) [SimplyConnectedSpace A.Carrier] :
-    Nonempty (A.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
-  obtain ⟨f⟩ := smooth_poincare_conjecture A.Carrier
-  exact ⟨f.trans standardThreeSphereLiftDiffeomorph⟩
-
 theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
     (h : IsIrreducible M) : IsPrime M := by
   intro A B ⟨D⟩
@@ -297,7 +291,7 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
       (ConnectedSumQuotient.inl_injective c d a)
       G hG heq
     have := simplyConnectedSpace_of_punctured A c
-    exact nonempty_diffeomorph_sphere_of_simplyConnected A
+    exact diffeomorph_sphere_of_simplyConnected A
   · right
     have hO := image_ball_eq_of_subset G hG
       ((isPreconnected_outerSet d).image _ hι₂.continuousOn)
@@ -318,7 +312,7 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
       (ConnectedSumQuotient.inr_injective c d a)
       G hG heq
     have := simplyConnectedSpace_of_punctured B d
-    exact nonempty_diffeomorph_sphere_of_simplyConnected B
+    exact diffeomorph_sphere_of_simplyConnected B
 
 private theorem isPrime_sphereTwoTimesCircleLift_ulift :
     IsPrime sphereTwoTimesCircleLift.ulift.{0, u} := by

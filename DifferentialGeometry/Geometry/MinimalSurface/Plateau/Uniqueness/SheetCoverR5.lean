@@ -143,7 +143,7 @@ theorem partner_of_tendsto [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) 
 theorem diskExtension_mem_range_of_norm_eq_one {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u) {z : ℂ} (hz : ‖z‖ = 1) :
     diskExtension u z ∈ range Γ := by
-  obtain ⟨θ, hθ⟩ := exists_diskBoundary_coe_eq hz
+  obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hz
   obtain ⟨σ, -, htr⟩ := hu.trace
   have hmem : z ∈ closedDisk := by simpa [Metric.mem_closedBall, dist_zero_right] using hz.le
   have hpt : (⟨z, hmem⟩ : closedDisk) = diskBoundary θ := Subtype.ext hθ.symm

@@ -35,7 +35,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular
+theorem continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     {T : ℝ} (hT : 0 < T)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),

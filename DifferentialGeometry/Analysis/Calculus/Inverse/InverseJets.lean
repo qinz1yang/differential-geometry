@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import DifferentialGeometry.Analysis.Calculus.Inverse.InverseSetup
+import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
 
 set_option autoImplicit false
 
@@ -9,18 +10,6 @@ open scoped ContDiff NNReal Nat
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-theorem norm_iteratedFDeriv_id_le_S126 (i : ℕ) (hi : 1 ≤ i) (x : E) :
-    ‖iteratedFDeriv ℝ i (fun y : E => y) x‖ ≤ 1 := by
-  obtain ⟨m, rfl⟩ : ∃ m, i = m + 1 := ⟨i - 1, by omega⟩
-  rcases m with _ | m
-  · rw [norm_iteratedFDeriv_one, fderiv_fun_id]
-    exact ContinuousLinearMap.norm_id_le
-  · rw [iteratedFDeriv_succ_eq_comp_right]
-    have h : (fun y : E => fderiv ℝ (fun y : E => y) y) = fun _ => ContinuousLinearMap.id ℝ E := by
-      funext y; exact fderiv_fun_id
-    rw [h, iteratedFDeriv_const_of_ne (by omega)]
-    simp
 
 theorem jets_fixedpoint {W : Set E} (hW : IsOpen W) {v : E → E} {B : E → E →L[ℝ] E}
     (hv : ContDiffOn ℝ ∞ v W) (hB : ContDiffOn ℝ ∞ B W)
@@ -115,7 +104,7 @@ theorem norm_iteratedFDeriv_le_sub_id {Φ : E → E} {x : E} (hΦ : ContDiffAt �
       iteratedFDeriv ℝ i (fun z : E => z) x := by
     rw [h]; abel
   rw [h2]
-  exact (norm_add_le _ _).trans (by linarith [norm_iteratedFDeriv_id_le_S126 i hi x])
+  exact (norm_add_le _ _).trans (by linarith [DifferentialGeometry.Analysis.norm_iteratedFDeriv_id_le_one i hi x])
 
 theorem term_bound {c b ch K m η : ℝ} (hb0 : 0 ≤ b) (hch : 0 ≤ ch)
     (hK : 0 ≤ K) (hm : 0 ≤ m) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (hc : c ≤ K * η) (hb : b ≤ m * η) :

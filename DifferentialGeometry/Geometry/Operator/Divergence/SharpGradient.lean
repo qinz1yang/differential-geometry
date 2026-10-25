@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -29,28 +30,6 @@ variable [T2Space M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
-omit [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I (∞ : WithTop ℕ∞) M] [T2Space M] in
-private theorem vec3_cons
-    {x : M} (X Y Z : TangentSpace I x) :
-    (Fin.cons X (vec2 (I := I) Y Z) : Fin 3 → TangentSpace I x) =
-      vec3 (I := I) X Y Z := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I (∞ : WithTop ℕ∞) M] [T2Space M] in
-private theorem update_vec2_zero
-    {x : M} (X Y Z : TangentSpace I x) :
-    Function.update (vec2 (I := I) X Y) 0 Z = vec2 (I := I) Z Y := by
-  funext a
-  fin_cases a <;> simp [vec2, Function.update]
-
-omit [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I (∞ : WithTop ℕ∞) M] [T2Space M] in
-private theorem update_vec2_one
-    {x : M} (X Y Z : TangentSpace I x) :
-    Function.update (vec2 (I := I) X Y) 1 Z = vec2 (I := I) X Z := by
-  funext a
-  fin_cases a <;> simp [vec2, Function.update]
-
 omit [I.Boundaryless] in
 private theorem nabla0SFun_last_two_symm
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -65,7 +44,7 @@ private theorem nabla0SFun_last_two_symm
     (x : M) (X Y Z : TangentSpace I x) :
     nablaT x (vec3 (I := I) X Y Z) = nablaT x (vec3 (I := I) X Z Y) := by
   classical
-  rw [← vec3_cons (I := I) X Y Z, ← vec3_cons (I := I) X Z Y]
+  rw [← Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) X Y Z, ← Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) X Z Y]
   obtain ⟨Xs, hXs⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   obtain ⟨Ys, hYs⟩ := ContMDiffSection.exists_eq_at
@@ -120,14 +99,13 @@ private theorem nabla0SFun_last_two_symm
   congr 1
   rw [Fin.sum_univ_two, Fin.sum_univ_two]
   simp only [Fin.isValue, reduceIte, one_ne_zero, V1, V2]
-  rw [update_vec2_zero (I := I) Y Z ((cov (fun p : M => Ys p) x) (Xs x))]
-  rw [update_vec2_one (I := I) Y Z ((cov (fun p : M => Zs p) x) (Xs x))]
-  rw [update_vec2_zero (I := I) Z Y ((cov (fun p : M => Zs p) x) (Xs x))]
-  rw [update_vec2_one (I := I) Z Y ((cov (fun p : M => Ys p) x) (Xs x))]
+  rw [vec2_update_zero (I := I) Y Z ((cov (fun p : M => Ys p) x) (Xs x))]
+  rw [vec2_update_one (I := I) Y Z ((cov (fun p : M => Zs p) x) (Xs x))]
+  rw [vec2_update_zero (I := I) Z Y ((cov (fun p : M => Zs p) x) (Xs x))]
+  rw [vec2_update_one (I := I) Z Y ((cov (fun p : M => Ys p) x) (Xs x))]
   rw [hT x ((cov (fun p : M => Zs p) x) (Xs x)) Y]
   rw [hT x Z ((cov (fun p : M => Ys p) x) (Xs x))]
   abel
-
 
 noncomputable def nablaTensor
     (g : SmoothRiemannianMetric I M)
@@ -139,7 +117,6 @@ noncomputable def nablaTensor
     2 (metricCov (I := I) (M := M) g) T
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       2 (metricCov (I := I) (M := M) g) (metricCov_smooth (I := I) (M := M) g) T)
-
 
 theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
     (g : SmoothRiemannianMetric I M)
@@ -325,6 +302,5 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
     _ = metricTraceFirstTwo0SAt (I := I) g (nablaT x) (fun _ : Fin 1 => G x) +
         inner02 (I := I) g x (T x) Hess := by
       rw [hinner_final]
-
 
 end DifferentialGeometry.Geometry.Operator

@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.ChristoffelLimit
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.PartitionOfUnityLeibniz
 import DifferentialGeometry.Geometry.Connection.WeakCovariantDerivative
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightDivergence
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -38,57 +39,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
-    (β : M) {y : EuclN} (hy : y ∉ chartPouKernel (I := I) (M := M) β) :
-    chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) y = 0 := by
-  classical
-  by_cases htar : y ∈ chartTargetEuclid (I := I) (M := M) β
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ htar]
-    refine image_eq_zero_of_notMem_tsupport (fun hb => hy ?_)
-    have hmem : (toEuclidean (E := E)).symm y ∈ (extChartAt I β).target :=
-      DifferentialGeometry.Analysis.Laplacian.MetricExtension.toEuclidean_symm_mem_target
-        (I := I) (M := M) htar
-    refine ⟨(toEuclidean (E := E)).symm y,
-      ⟨(extChartAt I β).symm ((toEuclidean (E := E)).symm y), hb, ?_⟩, ?_⟩
-    · exact (extChartAt I β).right_inv hmem
-    · exact toEuclidean.apply_symm_apply y
-  · exact chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ htar
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma euclidPartial_chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
-    (β : M) (k : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∉ chartPouKernel (I := I) (M := M) β) :
-    euclidPartial (E := E) k
-        (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y =
-      0 := by
-  classical
-  have hsupp : Function.support
-      (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
-      chartPouKernel (I := I) (M := M) β := by
-    intro z hz
-    by_contra hzk
-    exact hz (chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
-      (I := I) (M := M) β hzk)
-  have htsupp : tsupport
-      (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
-      chartPouKernel (I := I) (M := M) β :=
-    closure_minimal hsupp
-      (chartPouKernel_isCompact (I := I) (M := M) β).isClosed
-  have hy_compl : y ∈ (tsupport
-      (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)))ᶜ :=
-    fun hc => hy (htsupp hc)
-  have hopen : IsOpen (tsupport
-      (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)))ᶜ :=
-    (isClosed_tsupport _).isOpen_compl
-  have hevt :
-      chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-        =ᶠ[𝓝 y] (fun _ : EuclN => (0 : ℝ)) :=
-    Filter.eventually_of_mem (hopen.mem_nhds hy_compl)
-      (fun z hz => image_eq_zero_of_notMem_tsupport hz)
-  rw [euclidPartial_def, hevt.fderiv_eq]
-  simp
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma contDiffOn_euclidPartial_chartPushedRaw_chartAtlasPOU
@@ -154,7 +104,7 @@ private lemma crossMultiplier_eq
   by_cases hy : y ∈ chartPouKernel (I := I) (M := M) β
   · rw [Set.indicator_of_mem hy]
   · rw [Set.indicator_of_notMem hy]
-    exact (euclidPartial_chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
+    exact (euclidPartial_chartPushedRaw_pou_eq_zero_off_chartPouKernel
       (I := I) (M := M) β k hy).symm
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
@@ -220,7 +170,7 @@ private lemma crossMultiplier_mul_chartPushedRaw_eq_cutoffComponent
       unfold cutoffComponentScalar
       rw [← hb_def, hcut_one, one_mul]
     rw [hcomp_eq]
-  · rw [euclidPartial_chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
+  · rw [euclidPartial_chartPushedRaw_pou_eq_zero_off_chartPouKernel
       (I := I) (M := M) β k hker, zero_mul, zero_mul]
 
 omit [CompactSpace M] in

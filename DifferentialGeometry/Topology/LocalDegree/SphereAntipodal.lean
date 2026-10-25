@@ -82,15 +82,6 @@ theorem poleIntersectionHomologyIso_antipodal (v : Metric.sphere (0 : E) 1) (n :
   rw [← Category.assoc, hh, Category.assoc, e.inv_hom_id, Category.comp_id,
     ← Category.assoc, e.inv_hom_id, Category.id_comp]
 
-private theorem poleCover (v : Metric.sphere (0 : E) 1) : ∀ x : Metric.sphere (0 : E) 1,
-    x ∈ (poleComplement v : Set (Metric.sphere (0 : E) 1)) ∨
-      x ∈ (poleComplement (-v) : Set (Metric.sphere (0 : E) 1)) := by
-  intro x
-  have h : x ∈ (poleComplement v ⊔ poleComplement (-v)) := by
-    rw [poleComplement_sup]
-    trivial
-  exact h
-
 theorem reducedConnectingMap_of_coverExchange {X : TopCat.{u}} {s t : Set X} (f : X ⟶ X)
     (hs : Set.MapsTo f s t) (ht : Set.MapsTo f t s)
     (hsO : IsOpen s) (htO : IsOpen t) (hc : ∀ x : X, x ∈ s ∨ x ∈ t) (n : ℕ) :
@@ -119,7 +110,7 @@ theorem sphereEquatorReducedHomologyIso_antipodal (v : Metric.sphere (0 : E) 1) 
   have ht := contractibleSpace_poleComplement (-v)
   have h := reducedConnectingMap_of_coverExchange R (TopCat.ofHom (unitSphereAntipodal E))
     (antipodal_maps_first v) (antipodal_maps_second v)
-    (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleCover v) n
+    (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleComplement_cover v) n
   rw [reducedMayerVietorisConnectingMap_eq_iso] at h
   change _ ≫ (_ ≫ _) = -((_ ≫ _) ≫ _)
   rw [← Category.assoc, h, Preadditive.neg_comp, Category.assoc]
@@ -128,7 +119,7 @@ theorem sphereEquatorReducedHomologyIso_antipodal (v : Metric.sphere (0 : E) 1) 
     (reducedMayerVietorisConnectingIso R (TopCat.of (Metric.sphere (0 : E) 1))
       (poleComplement v : Set (Metric.sphere (0 : E) 1))
       (poleComplement (-v) : Set (Metric.sphere (0 : E) 1))
-      (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleCover v) n).hom ≫ f) hh
+      (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleComplement_cover v) n).hom ≫ f) hh
   simpa only [Category.assoc] using! congrArg Neg.neg hhh
 
 theorem equatorialSphereHomeomorph_antipodal {E : Type}

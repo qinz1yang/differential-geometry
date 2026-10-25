@@ -587,7 +587,7 @@ structure RampFamilyInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
           (sol c hs hr).IsRampOn B.family.metric lambda (Icc a b) ∧
           ∀ z, (sol c hs hr).map z a = c.map z a
 
-private theorem ramp_initialMinAngle_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem ramp_initialMinAngle_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda a : ℝ)

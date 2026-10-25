@@ -32,26 +32,4 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 variable {X : PointedRiemannianSeq.{u, 0, 0} I3} {L : PointedRiemannianManifold.{u, 0, 0} I3}
   {f : ℕ → ℕ} {F : PointedRiemannianConvergenceMaps X L f}
 
-theorem nonempty_spatial_neck_at_limit_of_endpoint_blowup
-    (C : MetricConvergenceData F)
-    (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    {alpha : ℝ} (halpha : 0 < alpha) (halphaSmall : alpha < 1 / 11)
-    (x y : ∀ n, (X.obj (f n)).M) (z : L.M)
-    {rho t : ℝ} (ht : 0 ≤ t) (htrho : t < rho)
-    (hcompact : ∀ r : ℝ, 0 ≤ r → r < rho →
-      IsCompact (riemannianClosedBallOf L.metric L.basepoint r))
-    (hscalar : 2 < metricScalarAt L.metric z)
-    (hconv : Tendsto (fun n => (F.partialDiffeomorph n).symm (x n)) atTop (𝓝 z))
-    (hy : Tendsto (fun n => metricScalarAt (X.obj (f n)).metric (y n)) atTop atTop)
-    (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
-    (hdist : ∀ᶠ n in atTop, riemannianEDistOf (X.obj (f n)).metric (x n) (y n) ≤
-      ENNReal.ofReal (ell n - t))
-    (hbase : ∀ᶠ n in atTop, riemannianEDistOf (X.obj (f n)).metric
-      (X.obj (f n)).basepoint (x n) ≤ ENNReal.ofReal t)
-    (hnecks : ∀ᶠ n in atTop, Nonempty (SpatialNeck (X.obj (f n)).metric
-      (min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)) (x n))) :
-    Nonempty (SpatialNeck L.metric alpha z) :=
-  DifferentialGeometry.Geometry.SpatialNeck.nonempty_of_pointed_limit_blowup C hcanonical
-    halpha halphaSmall x y z ht htrho hcompact hscalar hconv hy ell hell hdist hbase hnecks
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

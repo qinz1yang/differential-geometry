@@ -220,14 +220,6 @@ section Trace
 
 variable {Q : Type*} [TopologicalSpace Q]
 
-theorem periodic_circle_coe_of_add_one {ψ : ℝ → ℝ}
-    (hinc : ∀ t, ψ (t + 1) = ψ t + 1) :
-    Function.Periodic (fun t : ℝ => (ψ t : Surgery.Topology.Circle)) 1 := by
-  intro t
-  change ((ψ (t + 1) : ℝ) : Surgery.Topology.Circle) =
-    ((ψ t : ℝ) : Surgery.Topology.Circle)
-  rw [hinc t, AddCircle.coe_add, AddCircle.coe_period, add_zero]
-
 theorem periodic_circle_coe_of_sub_one {ψ : ℝ → ℝ}
     (hinc : ∀ t, ψ (t + 1) = ψ t - 1) :
     Function.Periodic (fun t : ℝ => (ψ t : Surgery.Topology.Circle)) 1 := by
@@ -269,7 +261,7 @@ theorem isSignedWeaklyMonotoneTrace_iff_diskWeakJordanTrace (u : C(Disk, Q))
   constructor
   · rintro ⟨φ, hφ, hm, ht⟩
     have hper : Function.Periodic (fun t : ℝ => (φ t : Surgery.Topology.Circle)) 1 :=
-      hm.elim (fun h => periodic_circle_coe_of_add_one h.2)
+      hm.elim (fun h => periodic_circle_coe h.2)
         (fun h => periodic_circle_coe_of_sub_one h.2)
     obtain ⟨σ, hσ⟩ := circleMapOfLift hφ hper
     refine ⟨σ, ⟨φ, hφ, fun t => (hσ t).symm, hm⟩, ?_⟩

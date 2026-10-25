@@ -123,10 +123,6 @@ theorem lRegularizedAction_sqrt_sub_sq
   simpa only [Function.comp_def] using lRegularizedLagrangian_sqrt_sub_sq_mul S hd hrpos
     alpha ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
 
-private theorem sqrt_add_sq_div_le {d a r : ℝ} (hd : 0 ≤ d) (ha : 0 < a) (har : a ≤ r) :
-    Real.sqrt (r ^ 2 + d) / r ≤ Real.sqrt (a ^ 2 + d) / a :=
-  Real.sqrt_sq_add_div_le hd ha har
-
 variable [T2Space M]
 
 theorem lRegularizedAction_sqrt_sub_sq_le
@@ -150,10 +146,10 @@ theorem lRegularizedAction_sqrt_sub_sq_le
   have hint := intervalIntegral.integral_mono_on (μ := volume) hac
     ((hweight.mul hlag).intervalIntegrable_of_Icc hac)
     ((hlag.intervalIntegrable_of_Icc hac).const_mul (Real.sqrt (a ^ 2 + d) / a))
-    (fun r hr => mul_le_mul_of_nonneg_right (sqrt_add_sq_div_le hd ha hr.1) (by
+    (fun r hr => mul_le_mul_of_nonneg_right (Real.sqrt_sq_add_div_le hd ha hr.1) (by
       dsimp only [lRegularizedLagrangian]
       exact add_nonneg
-        (mul_nonneg (by norm_num) (metric_inner_self_nonneg _ _ _))
+        (mul_nonneg (by norm_num) (DifferentialGeometry.metric_inner_self_nonneg _ _ _))
         (mul_nonneg (by positivity) (hscalar r hr (alpha r)))))
   rw [intervalIntegral.integral_const_mul] at hint
   exact hint

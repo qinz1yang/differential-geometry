@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleBase
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdgeBase
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 
 set_option autoImplicit false
 
@@ -183,7 +184,7 @@ theorem sphereEdgeBundle_vertical_eq :
     rw [hc']
     rcases hψ with h | h
     · refine mem_iUnion.2 ⟨false, (planeOfCircle s, t), ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
-      · rw [mem_ball_zero_iff, planeOfCircle_norm]
+      · rw [mem_ball_zero_iff, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one]
         norm_num
       · constructor <;> linarith [ht.1, ht.2]
       · change edgeLineEquiv.symm (edgeLineEquiv (t + edgeShift false)) ∈ edgeCbaseReal
@@ -191,12 +192,12 @@ theorem sphereEdgeBundle_vertical_eq :
           edgeCbase_side_iff false ⟨by linarith [ht.1], by linarith [ht.2]⟩]
         exact ht
       · change ‖planeOfCircle s‖ ^ 2 = 1
-        rw [planeOfCircle_norm, one_pow]
+        rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one, one_pow]
       · rw [h, ← htr, sphereCircleChart_equiv_symm, cycleHandleChart_eq, one_smul]
         rfl
     · refine mem_iUnion.2 ⟨true, (planeOfCircle (circleAntipode s), 1 - t),
         ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
-      · rw [mem_ball_zero_iff, planeOfCircle_norm]
+      · rw [mem_ball_zero_iff, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one]
         norm_num
       · constructor <;> linarith [ht.1, ht.2]
       · change edgeLineEquiv.symm (edgeLineEquiv (1 - t + edgeShift true)) ∈ edgeCbaseReal
@@ -204,7 +205,7 @@ theorem sphereEdgeBundle_vertical_eq :
           edgeCbase_side_iff true ⟨by linarith [ht.2], by linarith [ht.1]⟩]
         constructor <;> linarith [ht.1, ht.2]
       · change ‖planeOfCircle (circleAntipode s)‖ ^ 2 = 1
-        rw [planeOfCircle_norm, one_pow]
+        rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one, one_pow]
       · have hs := sphereCircleChart_neg (ψ := 1) one_pos (sphereCircleEquiv c).2
           (circleAntipode s)
         rw [one_smul, circleAntipode_antipode, div_one] at hs

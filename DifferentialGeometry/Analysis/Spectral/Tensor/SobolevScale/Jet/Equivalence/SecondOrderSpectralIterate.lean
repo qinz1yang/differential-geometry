@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.AllOrder
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.SecondOrder
+import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderReduction
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -80,7 +81,7 @@ theorem exists_order2IterateNspec_le_tensorPouSobolevHsNorm
         ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (0 + j) T‖ ≤ N2 := by
       rw [hN2_def, ← tensorPouSobolevHilbert_norm_eq (I := I) (M := M) g 2 T]
       have h0j : (0 + j) ≤ 2 := by omega
-      exact toHs_norm_mono (I := I) (M := M) (g := g) (r := 0) (s := 2) h0j T
+      exact DifferentialGeometry.Analysis.Sobolev.toHs_norm_mono_order (I := I) (M := M) (g := g) (r := 0) (s := 2) h0j T
     calc ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖
         ≤ Cl2 * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) 0
             (rawTensorConnLapIter (I := I) g 0 2 j T)‖ := hstep2

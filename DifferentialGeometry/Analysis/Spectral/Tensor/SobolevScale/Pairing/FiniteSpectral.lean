@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
 import DifferentialGeometry.Analysis.InnerProductSpace.HilbertBasisFunctionalCalculus
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Elliptic
@@ -124,37 +125,6 @@ theorem cc_iter_coeff
     rw [← inv_pow, ← one_add_lambda_eq_inv_val (I := I) (M := M) (g := g) i]
   rw [hcoef]
 
-omit [BoundarylessManifold I M] in
-theorem cc_l2_pair_tsum
-    (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : SmoothCcTensor g 0 s) :
-    tensorL2Inner (I := I) (M := M) g 0 s A.toFun B.toFun =
-      ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-          (I := I) (M := M) g 0 s,
-        tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-            (SmoothCcTensor.toL2 A) i *
-          tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-            (SmoothCcTensor.toL2 B) i := by
-  classical
-  let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s
-  let b := tensorResolventHilbertEigenbasisSigma (I := I) (M := M) hc
-  have hinner : tensorL2Inner (I := I) (M := M) g 0 s A.toFun B.toFun =
-      (⟪SmoothCcTensor.toL2 A, SmoothCcTensor.toL2 B⟫_ℝ : ℝ) := by
-    rw [DifferentialGeometry.Integral.L2.SmoothCcTensor.inner_toL2
-      (I := I) (M := M) A B]
-    exact (SmoothCcTensor.inner_def (I := I) (M := M) A B).symm
-  rw [hinner]
-  have hparseval := b.tsum_inner_mul_inner
-    (SmoothCcTensor.toL2 A) (SmoothCcTensor.toL2 B)
-  rw [← hparseval]
-  refine tsum_congr (fun i => ?_)
-  rw [tensorL2Coeff_eq_inner (I := I) (M := M) hc,
-    tensorL2Coeff_eq_inner (I := I) (M := M) hc]
-  rw [show (⟪SmoothCcTensor.toL2 A, b i⟫_ℝ : ℝ) =
-      ⟪b i, SmoothCcTensor.toL2 A⟫_ℝ from real_inner_comm _ _]
-
 theorem cc_pair_tsum
     (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (U A : SmoothCcTensor g 0 s) :
@@ -170,7 +140,7 @@ theorem cc_pair_tsum
       tensorL2Inner (I := I) (M := M) g 0 s
         (oneMinusConnLapSmoothIter (I := I) g 0 s n U).toFun A.toFun := by
   classical
-  rw [cc_l2_pair_tsum (I := I) (M := M) g s
+  rw [DifferentialGeometry.Analysis.Spectral.tensorL2Inner_eq_tsum_l2Coeff_cross (I := I) (M := M) g s
     (oneMinusConnLapSmoothIter (I := I) g 0 s n U) A]
   refine tsum_congr (fun i => ?_)
   rw [cc_iter_coeff (I := I) (M := M) g s n U i]
@@ -199,7 +169,7 @@ theorem cc_pair_tsum_split
         (oneMinusConnLapSmoothIter (I := I) g 0 s b U).toFun
         (oneMinusConnLapSmoothIter (I := I) g 0 s a A).toFun := by
   classical
-  rw [cc_l2_pair_tsum (I := I) (M := M) g s
+  rw [DifferentialGeometry.Analysis.Spectral.tensorL2Inner_eq_tsum_l2Coeff_cross (I := I) (M := M) g s
     (oneMinusConnLapSmoothIter (I := I) g 0 s b U)
     (oneMinusConnLapSmoothIter (I := I) g 0 s a A)]
   refine tsum_congr (fun i => ?_)

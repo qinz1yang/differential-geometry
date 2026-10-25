@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedMetricLipschitz
 import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShorterMetricTimeBounds
 
 set_option autoImplicit false
 
@@ -24,21 +25,6 @@ def defectJet {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (N + 2) x :=
   metricCovDeriv (S.base.metric r) h N x +
     (2 * r) • nablaRicReal (fun _ s => S.base.metric s) h N 0 r x
-
-theorem metricCovDeriv_hasDerivAt {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (gRef : SmoothRiemannianMetric I M) (a : ℕ) {s : ℝ} (hs : s ∈ D.regular)
-    (x : M) (v : Fin (a + 2) → TangentSpace I x) :
-    HasDerivAt (fun r => metricCovDeriv (S.base.metric r) gRef a x v)
-      (((-2 : ℝ) • nablaRicReal (fun _ t => S.base.metric t) gRef a 0 s x) v) s := by
-  have hwin : ∀ _i : ℕ, Icc s s ⊆ D.regular := by
-    intro _ r hr
-    have he : r = s := le_antisymm hr.2 hr.1
-    exact he ▸ hs
-  exact hevComp_of_solutions (I := I) (N := a) (gRef := gRef)
-    (fun _ => D) (fun _ => S) (fun _ => hS) (fun _ _ => rfl) hwin
-    (fun _ => solutionTowerSwap_regularity gRef S hS a (fun {t} ht => D.regular_isOpen.mem_nhds ht))
-    0 x s ⟨le_rfl, le_rfl⟩ v
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
 theorem rescaled_hgram (g : ℝ → SmoothRiemannianMetric I M) {t u : ℝ} (ht : 0 < t)
@@ -89,7 +75,7 @@ theorem rescaled_metricDerivNorm_duhamel {D : RealTimeInterval}
         (Ev s x v) s := by
     intro x _ s hs v
     have hs0 : 0 < s := lt_trans ht hs.1
-    have hF := metricCovDeriv_hasDerivAt S hS h N (hreg (Ioo_subset_Icc_self hs)) x v
+    have hF := reference_metric_interior_evolution S hS h N (hreg (Ioo_subset_Icc_self hs)) x v
     have hmaxev : (fun r : ℝ => (max r t)⁻¹) =ᶠ[𝓝 s] fun r => r⁻¹ := by
       filter_upwards [Ioi_mem_nhds hs.1] with r hr
       rw [max_eq_left (le_of_lt hr)]

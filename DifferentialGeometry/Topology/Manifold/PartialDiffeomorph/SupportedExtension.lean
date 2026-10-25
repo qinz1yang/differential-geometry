@@ -14,7 +14,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private theorem mapsTo_of_injective_of_fix_compl {X : Type*} {f : X → X}
+theorem mapsTo_of_injective_of_fix_compl {X : Type*} {f : X → X}
     (hf : Function.Injective f) {K U : Set X} (hKU : K ⊆ U)
     (hfix : ∀ x, x ∉ K → f x = x) : MapsTo f U U := by
   intro x hx

@@ -35,7 +35,7 @@ theorem exists_level_loop_through_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
   have hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf.smooth
   have hfc : Continuous f := hfs.continuous
   have hab : a < b := hf.lt
-  obtain ⟨⟨U, hUo, hUeq⟩, r, hrc, hrprop, -⟩ := exists_levelRetraction hf D hc hcU
+  obtain ⟨⟨U, hUo, hUeq⟩, r, hrc, hrprop, -⟩ := exists_level_retraction hf D hc hcU
   set R : Set M := {x | f x ∈ Icc a b ∧ ∃ t, f (D.flow t x) = c₂} with hR
   set Z : Set M := f ⁻¹' {a} \ U with hZ
   have hZc : IsClosed Z := (isClosed_singleton.preimage hfc).inter hUo.isClosed_compl
@@ -47,7 +47,7 @@ theorem exists_level_loop_through_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     rw [hUeq] at hxR
     exact hxR.1
   have hthin : isThin I 2 Z := by
-    obtain ⟨ι, hι, U', g, h1, h2, h3⟩ := isThin_nonReaching_below hf D hcrit hc hcU hdn
+    obtain ⟨ι, hι, U', g, h1, h2, h3⟩ := isThin_forall_flow_ne_level hf D hcrit hc hcU hdn
     exact ⟨ι, hι, U', g, h1, h2, hZsub.trans h3⟩
   have hpc : IsPathConnected (f ⁻¹' {a} \ Z) :=
     isPathConnected_level_diff_thin hfs (fun x hx => hf.regular x (Or.inl hx))

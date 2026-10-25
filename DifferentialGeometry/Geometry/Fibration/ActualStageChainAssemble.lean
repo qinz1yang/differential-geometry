@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainRow
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 
 set_option autoImplicit false
 
@@ -402,7 +403,7 @@ theorem chain_choice_full (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     fin_cases j
     · exact lt_of_lt_of_le one_pos one_le_tcpGraphConst
     · exact edgeGraphBound_pos
-    · exact slim_graph_bound_pos
+    · exact sgpGraphBound_pos
   obtain ⟨c, Γ, S, eg, hA, hB, hC, hj⟩ := hchoice _ hCg cadj hcadj
   obtain ⟨hθΓ₀, hc₀, hc1₀, hΓ₀, hΓc₀, -, -, -, hS₀, hS2₀, hSΞ₀, hSΓ₀, hSC₀, he₀, he1₀, heΓ₀, heS₀,
       -⟩ := (hj 0).1

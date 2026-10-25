@@ -345,7 +345,7 @@ theorem metricDifference_chart_derivative_uniform_bound
       rw [(Filter.EventuallyEq.iteratedFDeriv ℝ hev0 j).self_of_nhds,
         iteratedFDeriv_fun_zero]
       simpa using hC_nn
-  · have hzero := tensorChartComp_eq_zero_of_notMem_finset
+  · have hzero := tensorChartComp_eq_zero_of_notMem_chartAtlasPOU_finset
       (I := I) (M := M) gBase 0 2
       (metricDifferenceCcTensor (I := I) (M := M) gBase (gSeq k))
       hα (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx

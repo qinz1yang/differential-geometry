@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+import DifferentialGeometry.Geometry.Curvature.Bounds.PersistGeom
 
 set_option autoImplicit false
 
@@ -15,21 +16,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
-
-omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem sectionalCurvatureDenominator_eq_zero_of_not_linearIndependent
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (v w : TangentSpace I x) (hdep : ¬ LinearIndependent ℝ ![v, w]) :
-    g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 = 0 := by
-  have hnonneg : 0 ≤ g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-    simpa only [Riemannian.sectionalCurvatureDenominator_def]
-      using Riemannian.sectionalCurvatureDenominator_nonneg g x v w
-  have hnotpos : ¬ 0 < g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-    intro hpos
-    exact hdep (Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
-      g x v w (by
-        simpa only [Riemannian.sectionalCurvatureDenominator_def] using hpos))
-  exact le_antisymm (le_of_not_gt hnotpos) hnonneg
 
 theorem constantPositiveSectionalCurvatureMetric_iff [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) :
@@ -55,7 +41,7 @@ theorem constantPositiveSectionalCurvatureMetric_iff [I.Boundaryless]
       field_simp [ne_of_gt hden] at hcurv
       linarith
     · rw [Geometry.metricRm04StandardAt_eq_zero_of_not_linearIndependent g x v w hLI]
-      have hden := sectionalCurvatureDenominator_eq_zero_of_not_linearIndependent g x v w hLI
+      have hden := RicciFlow.LongTime.gram_eq_zero_of_not_li g x v w hLI
       have hden' : g.inner x v v * g.inner x w w -
           g.inner x v w * g.inner x v w = 0 := by
         simpa only [pow_two] using hden

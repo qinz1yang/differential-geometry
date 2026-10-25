@@ -28,12 +28,6 @@ theorem uniform_scalar_divergence_of_isProperMap_of_compact_sublevel
   have htu : max T 0 + 1 ≤ t.val := ht
   linarith [le_max_left T 0]
 
-theorem uniform_scalar_divergence_of_isProperMap
-    (R : M → ℝ) (hcompact : ∀ B : ℝ, IsCompact {x : M | R x ≤ B})
-    (f : N × ℝ≥0 → M) (hf : IsProperMap f) (B : ℝ) :
-    ∃ T : ℝ≥0, ∀ (x : N) (t : ℝ≥0), T ≤ t → B < R (f (x, t)) :=
-  uniform_scalar_divergence_of_isProperMap_of_compact_sublevel R hcompact f hf B
-
 theorem isProperMap_of_uniform_scalar_divergence
     [CompactSpace N] [T2Space M] [CompactlyCoherentSpace M]
     (R : M → ℝ) (hR : UpperSemicontinuous R) (f : N × ℝ≥0 → M) (hf : Continuous f)
@@ -243,7 +237,7 @@ theorem uniform_scalar_divergence_of_isProperMap_half_cylinder
     (B : ℝ) :
     ∃ T : ℝ, ∀ (x : N) (t : ℝ), T ≤ t → B < R (f (x, t)) := by
   exact (uniform_scalar_divergence_nnreal_iff R f B).mp
-    (uniform_scalar_divergence_of_isProperMap R hcompact
+    (uniform_scalar_divergence_of_isProperMap_of_compact_sublevel R hcompact
       (fun p : N × ℝ≥0 => f (p.1, p.2)) ((isProperMap_half_cylinder_iff f).mp hf) B)
 
 end DifferentialGeometry.Topology

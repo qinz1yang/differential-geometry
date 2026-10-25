@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.S
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryQuotientAtlas
 
 set_option autoImplicit false
 
@@ -1126,32 +1127,6 @@ variable {E F H K M N M' N' Q : Type*}
   [ChartedSpace H M] [ChartedSpace K N] [ChartedSpace H M'] [ChartedSpace K N']
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
 
-private theorem contMDiffOn_sphereCutLiftedTransition
-    (a : M' ≃ₘ⟮I, I⟯ M) (b : N' ≃ₘ⟮J, J⟯ N)
-    (e : OpenPartialHomeomorph M Q) (f : OpenPartialHomeomorph N Q)
-    (hf : ContMDiffOn I J ∞ (e.trans f.symm) (e.trans f.symm).source)
-    (hb : ContMDiffOn J I ∞ (f.trans e.symm) (f.trans e.symm).source) :
-    ContMDiffOn I J ∞
-      ((a.toHomeomorph.toOpenPartialHomeomorph.trans e).trans
-        (b.toHomeomorph.toOpenPartialHomeomorph.trans f).symm)
-      ((a.toHomeomorph.toOpenPartialHomeomorph.trans e).trans
-        (b.toHomeomorph.toOpenPartialHomeomorph.trans f).symm).source := by
-  let t : PartialDiffeomorph I J M N ∞ :=
-    { toPartialEquiv := (e.trans f.symm).toPartialEquiv
-      open_source := (e.trans f.symm).open_source
-      open_target := (e.trans f.symm).open_target
-      contMDiffOn_toFun := hf
-      contMDiffOn_invFun := hb }
-  have h := ((a.toPartialDiffeomorph.trans t).trans b.symm.toPartialDiffeomorph).contMDiffOn
-  change ContMDiffOn I J ∞
-    ((a.toHomeomorph.toOpenPartialHomeomorph.trans (e.trans f.symm)).trans
-      b.symm.toHomeomorph.toOpenPartialHomeomorph)
-    ((a.toHomeomorph.toOpenPartialHomeomorph.trans (e.trans f.symm)).trans
-      b.symm.toHomeomorph.toOpenPartialHomeomorph).source at h
-  simpa only [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
-    OpenPartialHomeomorph.trans_assoc, Diffeomorph.symm_toHomeomorph,
-    Homeomorph.symm_toOpenPartialHomeomorph] using h
-
 end LiftTransitions
 
 abbrev SphereCutPatchIndex := Option (Fin 1 × Bool)
@@ -1225,7 +1200,7 @@ theorem sphereCutPatch_compatible (c : SphereCutSignedCollars W)
           intro p hp
           exact (sphereCutAmbientPatch c hs hd).left_inv hp.1
       | some a =>
-          have h := contMDiffOn_sphereCutLiftedTransition
+          have h := contMDiffOn_surgeryLiftedTransition
             (Diffeomorph.refl W.model W.Carrier ∞)
             (uliftDiffeomorph.{u, u} sphereHalfCollarModel
               (ClosureSphere.{u} × EuclideanHalfSpace 1)).symm
@@ -1236,7 +1211,7 @@ theorem sphereCutPatch_compatible (c : SphereCutSignedCollars W)
   | some a =>
       cases j with
       | none =>
-          have h := contMDiffOn_sphereCutLiftedTransition
+          have h := contMDiffOn_surgeryLiftedTransition
             (uliftDiffeomorph.{u, u} sphereHalfCollarModel
               (ClosureSphere.{u} × EuclideanHalfSpace 1)).symm
             (Diffeomorph.refl W.model W.Carrier ∞)
@@ -1245,7 +1220,7 @@ theorem sphereCutPatch_compatible (c : SphereCutSignedCollars W)
             (sphereCutAmbient_to_half_smooth c hs hd a.1 a.2)
           simpa [sphereCutPatch] using h
       | some a' =>
-          exact contMDiffOn_sphereCutLiftedTransition
+          exact contMDiffOn_surgeryLiftedTransition
             (uliftDiffeomorph.{u, u} sphereHalfCollarModel
               (ClosureSphere.{u} × EuclideanHalfSpace 1)).symm
             (uliftDiffeomorph.{u, u} sphereHalfCollarModel

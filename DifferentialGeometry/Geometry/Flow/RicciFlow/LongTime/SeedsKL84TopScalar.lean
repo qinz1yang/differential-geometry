@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanRegularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
 
 set_option autoImplicit false
 
@@ -37,7 +38,7 @@ theorem slice_canonical_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSurg
   let t : Icc (0 : ℝ) (v : ℝ) := ⟨v, hv0, le_rfl⟩
   have hst := F.observation.observe_slice_stage v s.time hv0 s.positive.le hvs t
   have hmet := F.observation.observe_slice_metric v s.time hv0 s.positive.le hvs t
-  obtain ⟨hs0, hm0⟩ := postData_observe_O3 F.observation v hv0
+  obtain ⟨hs0, hm0⟩ := postStage_eq_observe F.observation v hv0
   have hlast : (F.observation.observe v hv0).activeStage t =
       Fin.last (F.observation.observe v hv0).eventCount :=
     (F.observation.observe v hv0).activeStage_at_horizon

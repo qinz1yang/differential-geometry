@@ -5,34 +5,13 @@ Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
-private theorem boundaryComplex_space_eq_pair_of_space_eq_Icc_surfaceSplit
-    (R : Geometry.SimplicialComplex ℝ ℝ) [Finite R.faces]
-    (hRspace : R.space = Icc 0 1) (hRball : IsPLBall 1 R.space) :
-    (@boundaryComplex _ _ _ (Classical.decEq _) 1 R).space = {(0 : ℝ), 1} := by
-  have hsub : (@boundaryComplex _ _ _ (Classical.decEq _) 1 R).space ⊆
-      frontier R.space :=
-    boundaryComplex_space_subset_frontier_of_finrank (n := 0) (by simp) R
-      hRball.isCombinatorialManifoldWithBoundary
-  rw [hRspace, frontier_Icc (by norm_num : (0 : ℝ) ≤ 1)] at hsub
-  have hsphere : IsPLSphere 0
-      (@boundaryComplex _ _ _ (Classical.decEq _) 1 R).space :=
-    isPLSphere_boundaryComplex_space_of_isPLBall R hRball
-  obtain ⟨a, b, hab, hboundary⟩ := isPLSphere_zero_iff.mp hsphere
-  rw [hboundary] at hsub
-  have ha : a ∈ ({(0 : ℝ), 1} : Set ℝ) := hsub (Or.inl rfl)
-  have hb : b ∈ ({(0 : ℝ), 1} : Set ℝ) := hsub (Or.inr rfl)
-  rcases ha with (rfl | rfl) <;> rcases hb with (rfl | rfl)
-  · exact (hab rfl).elim
-  · exact hboundary
-  · rw [hboundary, pair_comm]
-  · exact (hab rfl).elim
 
 private theorem exists_parametrization_Icc_boundaryComplex_surfaceSplit
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -55,7 +34,7 @@ private theorem exists_parametrization_Icc_boundaryComplex_surfaceSplit
     exact hγ.trans hf
   have hsourceBoundary :
       (@boundaryComplex _ _ _ (Classical.decEq _) 1 R).space = {(0 : ℝ), 1} :=
-    boundaryComplex_space_eq_pair_of_space_eq_Icc_surfaceSplit R hRspace hRball
+    boundaryComplex_space_eq_pair_of_space_eq_Icc R hRspace hRball
   refine ⟨γ, hγ, fun t ht => ?_⟩
   have htR : t ∈ R.space := hRspace.symm ▸ ht
   have hiff := mem_boundaryComplex_space_iff_of_isPLHomeomorphOn R K

@@ -119,25 +119,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped ENNReal
 
-private theorem exists_uniform_injectivity_of_complete_metric_extension
-    {κ : ℝ} (hκ : 0 < κ) :
-    ∃ iota : ℝ, 0 < iota ∧
-      ∀ (P : PointedRiemannianManifold.{u, uE, uH} I)
-        (g' : SmoothRiemannianMetric I P.M) (U : Set P.M),
-        RiemannianMetricComplete g' → IsOpen U →
-        ∀ {r a R C : ℝ}, 0 ≤ r → 0 < a → r + a ≤ R → a ^ 4 * C ^ 2 ≤ 1 →
-          riemannianClosedBallOf P.metric P.basepoint R ⊆ U →
-          (∀ z ∈ U, g'.inner z = P.metric.inner z) →
-          (∀ z (v : TangentSpace I z), P.metric.inner z v v ≤ g'.inner z v v) →
-          (∀ z ∈ riemannianClosedBallOf P.metric P.basepoint R,
-            curvDerivNorm 0 P.metric z ≤ C) →
-          (∀ x ∈ riemannianClosedBallOf P.metric P.basepoint r,
-            ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
-              riemannianVolumeMeasure I P.M P.metric (riemannianBallOf P.metric x a)) →
-          ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint r,
-            HasInjRadiusAt { P with metric := g' } x (iota * a) := by
-  exact DifferentialGeometry.Geometry.exists_uniform_injectivity_of_complete_metric_extension (I := I) hκ
-
 private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hconn : ∀ k, ConnectedSpace (X.obj k).M)

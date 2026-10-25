@@ -28,7 +28,7 @@ theorem slide_mem (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t
       ⋃ q', cuspCollar (E.truncation i) q' b := by
     refine mem_iUnion.mpr ⟨q, (x, halfSpaceOneLift (τ * b)), ⟨trivial, ?_⟩, rfl⟩
     change (halfSpaceOneLift (τ * b)).val 0 ≤ b
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by positivity)]
+    rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by positivity)]
     nlinarith
   have hD := collar_subset_domain E hb ht i hcol
   refine ⟨hD, ?_⟩
@@ -53,7 +53,7 @@ theorem nullhomotopic_transfer (E : PersistentCuspExterior cores) {b : ℝ} (hb 
     (E.truncation i).cuspMap q (y.2, halfSpaceOneLift ((y.1 : ℝ) * b))
   have hSc : Continuous S := by
     refine ((E.truncation i).cuspEmbedding q).contMDiff.continuous.comp
-      (continuous_snd.prodMk (GraphManifold.continuous_shellLift.comp ?_))
+      (continuous_snd.prodMk (Manifold.continuous_lift.comp ?_))
     exact (continuous_subtype_val.comp continuous_fst).mul continuous_const
   have hSm : ∀ y, S y ∈ (cores.domain i t : Set (cores.model i).Carrier) ∧
       cores.map i t hc (S y) ∈ E.region t := fun y =>

@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestriction
 import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSurface
 import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
+import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestrictionE
 
 open Set
 
@@ -15,43 +16,13 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open Classical in
-theorem derivedNeighborhood_restrict_right
-    (M A L : Geometry.SimplicialComplex ℝ E) (hAM : A.faces ⊆ M.faces)
-    (hLM : L.faces ⊆ M.faces) :
-    derivedNeighborhood A (restrict L A.space) = derivedNeighborhood A L := by
-  ext u
-  constructor
-  · rintro ⟨D, hD, hne, hmeet, rfl⟩
-    refine ⟨D, hD, hne, ?_, rfl⟩
-    intro e he
-    obtain ⟨s, hs, hse⟩ := hmeet e he
-    exact ⟨s, hs.1, hse⟩
-  · rintro ⟨D, hD, hne, hmeet, rfl⟩
-    refine ⟨D, hD, hne, ?_, rfl⟩
-    intro e he
-    obtain ⟨s, hs, hse⟩ := hmeet e he
-    have hcA : s.centroid ℝ id ∈ A.space := by
-      exact (barycentricSubdivision_isSubdivision A).space_eq ▸
-        (barycentricSubdivision A).subset_space (hD.mem_faces he) hse
-    have hsA : s ∈ A.faces := mem_faces_of_mem_openSimplex_of_mem_space hAM (hLM hs)
-      (centroid_mem_openSimplex_of_mem_faces M s (hLM hs)) hcA
-    exact ⟨s, ⟨hs, A.convexHull_subset_space hsA⟩, hse⟩
-
-open Classical in
-theorem graphDualCell_restrict_right
-    (M A L : Geometry.SimplicialComplex ℝ E) (hAM : A.faces ⊆ M.faces)
-    (hLM : L.faces ⊆ M.faces) (v : E) :
-    graphDualCell A (restrict L A.space) v = graphDualCell A L v := by
-  simp only [graphDualCell, derivedNeighborhood_restrict_right M A L hAM hLM]
-
-open Classical in
 theorem graphDualCell_space_inter_subcomplex_restrict
     (M A L : Geometry.SimplicialComplex ℝ E) (hAM : A.faces ⊆ M.faces)
     (hLM : L.faces ⊆ M.faces) {v : E} (hv : {v} ∈ A.faces) :
     (graphDualCell M L v).space ∩ A.space =
       (graphDualCell A (restrict L A.space) v).space := by
   rw [graphDualCell_space_inter_subcomplex M A L hAM hv,
-    graphDualCell_restrict_right M A L hAM hLM v]
+    graphDualCell_restrict_core_eq M A L hAM hLM v]
 
 open Classical in
 theorem graphDualCell_inter_boundaryComplex

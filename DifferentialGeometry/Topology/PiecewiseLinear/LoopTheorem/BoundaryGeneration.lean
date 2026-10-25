@@ -236,28 +236,6 @@ theorem pathHomotopicQuotient_map_symm
   induction p using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
-theorem fundamentalGroupChangeBasepoint_map
-    {A C : Type u} [TopologicalSpace A] [TopologicalSpace C]
-    {a₀ a₁ : A} (f : C(A, C)) (q : Path a₀ a₁)
-    (g : FundamentalGroup A a₁) :
-    fundamentalGroupChangeBasepoint (q.map f.continuous)
-        (FundamentalGroup.map f a₁ g) =
-      FundamentalGroup.map f a₀ (fundamentalGroupChangeBasepoint q g) := by
-  rw [fundamentalGroupChangeBasepoint_apply, fundamentalGroupChangeBasepoint_apply]
-  change (Path.Homotopic.Quotient.trans
-      (Path.Homotopic.Quotient.mk (q.map f.continuous))
-      (FundamentalGroup.map f a₁ g)).trans
-        (Path.Homotopic.Quotient.symm
-          (Path.Homotopic.Quotient.mk (q.map f.continuous))) = _
-  change ((Path.Homotopic.Quotient.mk (q.map f.continuous)).trans
-      (Path.Homotopic.Quotient.map g f)).trans
-        (Path.Homotopic.Quotient.mk (q.map f.continuous)).symm =
-    Path.Homotopic.Quotient.map
-      (((Path.Homotopic.Quotient.mk q).trans g).trans
-        (Path.Homotopic.Quotient.mk q).symm) f
-  rw [pathHomotopicQuotient_map_trans, pathHomotopicQuotient_map_trans,
-    pathHomotopicQuotient_map_symm, Path.Homotopic.Quotient.mk_map]
-
 open Classical in
 theorem FreeLoop.conjugacyClass_postcompose
     {A C : Type u} [TopologicalSpace A] [TopologicalSpace C]
@@ -519,31 +497,6 @@ noncomputable def attachedCellBaseToOuterHomotopyEquiv
   }
 
 open Classical in
-theorem bijective_fundamentalGroupMap_attachedCellBaseToOuter
-    {Y : Type u} [TopologicalSpace Y] {X D : Set Y}
-    (e : ClosedCell 2 ≃ₜ D) (hX : IsClosed X) (hD : IsClosed D)
-    (hboundary : ∀ d : ClosedCell 2, (e d : Y) ∈ X ↔
-      ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1) (p : X) :
-    Function.Bijective (FundamentalGroup.map (attachedCellBaseToOuter e hboundary) p) := by
-  let hbase : attachedCellBaseToOuter e hboundary p =
-      attachedCellBaseToOuter e hboundary p := rfl
-  have hbij := fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
-    (attachedCellBaseToOuterHomotopyEquiv e hX hD hboundary) p
-    (attachedCellBaseToOuter e hboundary p) hbase
-  change Function.Bijective
-    (FundamentalGroup.mapOfEq (attachedCellBaseToOuter e hboundary) hbase) at hbij
-  have hmaps :
-      FundamentalGroup.mapOfEq (attachedCellBaseToOuter e hboundary) hbase =
-        FundamentalGroup.map (attachedCellBaseToOuter e hboundary) p := by
-    ext g
-    rw [FundamentalGroup.mapOfEq_apply]
-    rw [show hbase = rfl from Subsingleton.elim _ _,
-      Path.Homotopic.Quotient.cast_rfl_rfl]
-    rfl
-  rw [hmaps] at hbij
-  exact hbij
-
-open Classical in
 theorem surjective_fundamentalGroupMap_attachedCellOuter_at
     {Y : Type u} [TopologicalSpace Y] [T1Space Y]
     {X D : Set Y} [PathConnectedSpace X]
@@ -572,7 +525,7 @@ theorem surjective_attachedTwoCellFundamentalGroupHom
       ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1)
     (p : X) : Function.Surjective (attachedTwoCellFundamentalGroupHom e hboundary p) :=
   (surjective_fundamentalGroupMap_attachedCellOuter_at e hX hD hboundary p).comp
-    (bijective_fundamentalGroupMap_attachedCellBaseToOuter e hX hD hboundary p).2
+    (bijective_fundamentalGroupMap_attachedCellBaseToOuterAux e hX hD hboundary p).2
 
 open Classical in
 noncomputable def attachedTwoCellBoundaryFreeLoop
@@ -622,7 +575,7 @@ theorem ker_attachedTwoCellFundamentalGroupHom_le_of_loopClassMeets
   let qA := q.map j.continuous
   let γ := attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀
   let Nouter := N.map a
-  have ha := bijective_fundamentalGroupMap_attachedCellBaseToOuter
+  have ha := bijective_fundamentalGroupMap_attachedCellBaseToOuterAux
     e hX hD hboundary p
   let _ : PathConnectedSpace U :=
     pathConnectedSpace_attachedCellOuter e hX hD hboundary

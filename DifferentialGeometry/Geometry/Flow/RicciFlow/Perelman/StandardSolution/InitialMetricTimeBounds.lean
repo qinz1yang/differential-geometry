@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedMetricLipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricJetBounds
 import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShorterMetricTimeBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -12,37 +13,6 @@ namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-omit [CompleteSpace E] [I.Boundaryless] in
-private theorem reference_ricci_zero_bound {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (gRef : SmoothRiemannianMetric I M)
-    (t Λ κ : ℝ) (hΛ : 1 ≤ Λ)
-    (he : MetricUniformEquivalentOn univ gRef (S.base.metric t) Λ)
-    (x : M)
-    (hRic : Real.sqrt (normSq0S (S.base.metric t) x 2
-      (ricCovTower (S.base.metric t) (S.base.metric t) 0 x)) ≤ κ) :
-    Real.sqrt (normSq0S gRef x 2
-      (nablaRicReal (fun _ s => S.base.metric s) gRef 0 0 t x)) ≤ Λ * κ := by
-  have hh := sqrt_normSq0S_le_of_metric_equiv (g := S.base.metric t) (h := gRef) x 2 hΛ
-    (fun v => (metricUniformEquivalentOn_symm he).2 x (mem_univ x) v)
-    (nablaRicReal (fun _ s => S.base.metric s) gRef 0 0 t x)
-  rw [Real.sqrt_sq (le_trans (by norm_num : (0 : ℝ) ≤ 1) hΛ)] at hh
-  exact hh.trans (mul_le_mul_of_nonneg_left hRic (le_trans (by norm_num) hΛ))
-
-private theorem reference_metric_interior_evolution {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (gRef : SmoothRiemannianMetric I M) (a : ℕ) {s : ℝ} (hs : s ∈ D.regular)
-    (x : M) (v : Fin (a + 2) → TangentSpace I x) :
-    HasDerivAt (fun r => metricCovDeriv (S.base.metric r) gRef a x v)
-      (((-2 : ℝ) • nablaRicReal (fun _ t => S.base.metric t) gRef a 0 s x) v) s := by
-  have hwin : ∀ _i : ℕ, Icc s s ⊆ D.regular := by
-    intro _ r hr
-    have he : r = s := le_antisymm hr.2 hr.1
-    exact he ▸ hs
-  exact hevComp_of_solutions (I := I) (N := a) (gRef := gRef)
-    (fun _ => D) (fun _ => S) (fun _ => hS) (fun _ _ => rfl) hwin
-    (fun _ => solutionTowerSwap_regularity gRef S hS a (fun {t} ht => D.regular_isOpen.mem_nhds ht))
-    0 x s ⟨le_rfl, le_rfl⟩ v
 
 theorem exists_uniform_closed_initial_metric_time_bounds {D : RealTimeInterval}
     (T : ℝ) (hT : 0 ≤ T) (hreg : Ioo 0 T ⊆ D.regular)

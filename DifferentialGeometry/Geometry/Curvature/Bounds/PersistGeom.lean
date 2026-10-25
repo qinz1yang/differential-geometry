@@ -46,25 +46,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem riemannianEDistOf_le_of_inner_le (g h : SmoothRiemannianMetric I M) {c : ℝ}
-    (hc : 0 < c) (hcomp : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ c * g.inner x v v)
-    (x y : M) :
-    riemannianEDistOf (I := I) h x y ≤ ENNReal.ofReal (Real.sqrt c) * riemannianEDistOf (I := I) g x y := by
-  have h0 : ENNReal.ofReal (Real.sqrt c) ≠ 0 := by
-    simpa using Real.sqrt_pos.mpr hc
-  have htop : ENNReal.ofReal (Real.sqrt c) ≠ ⊤ := ENNReal.ofReal_ne_top
-  rw [edistOf_iInf (I := I) g x y, ENNReal.mul_iInf_of_ne h0 htop]
-  refine le_iInf fun γ => ?_
-  rw [ENNReal.mul_iInf_of_ne h0 htop]
-  refine le_iInf fun hγ => ?_
-  rw [edistOf_iInf (I := I) h x y]
-  refine (iInf₂_le γ hγ).trans ?_
-  rw [← lintegral_const_mul' _ _ htop]
-  refine lintegral_mono fun t => ?_
-  rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), ← Real.sqrt_mul hc.le]
-  exact ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt (hcomp _ _))
-
-omit [FiniteDimensional ℝ E] [T2Space M] in
 theorem riemannianBallOf_subset_of_inner_le (g h : SmoothRiemannianMetric I M) {c : ℝ}
     (hc : 0 < c) (hcomp : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ c * g.inner x v v)
     (x : M) (r : ℝ) :
@@ -75,7 +56,7 @@ theorem riemannianBallOf_subset_of_inner_le (g h : SmoothRiemannianMetric I M) {
   have htop : ENNReal.ofReal (Real.sqrt c) ≠ ⊤ := ENNReal.ofReal_ne_top
   change riemannianEDistOf (I := I) h x y < ENNReal.ofReal (Real.sqrt c * r)
   calc _ ≤ ENNReal.ofReal (Real.sqrt c) * riemannianEDistOf (I := I) g x y :=
-        riemannianEDistOf_le_of_inner_le g h hc hcomp x y
+        edistOf_le_of_quad g h hc hcomp x y
     _ < ENNReal.ofReal (Real.sqrt c) * ENNReal.ofReal r := (ENNReal.mul_lt_mul_iff_right h0 htop).2 hy
     _ = _ := (ENNReal.ofReal_mul (Real.sqrt_nonneg _)).symm
 

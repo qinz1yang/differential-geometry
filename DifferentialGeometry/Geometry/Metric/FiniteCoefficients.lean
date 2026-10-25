@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-private theorem symmL_open_model_space_finite (U : Opens E) (x₀ x : U) :
+theorem symmL_open_model_space_finite (U : Opens E) (x₀ x : U) :
     (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).symmL ℝ x =
       (1 : E →L[ℝ] E) := by
   have hx : x ∈ (chartAt E x₀).source := by

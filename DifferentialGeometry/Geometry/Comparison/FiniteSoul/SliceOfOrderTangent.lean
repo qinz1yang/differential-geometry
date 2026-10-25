@@ -13,19 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {k : WithTop ℕ∞}
 
-theorem mem_of_hasDerivAt_of_eventually_sub_mem {F : Type*} [NormedAddCommGroup F]
-    [NormedSpace ℝ F] {p : Submodule ℝ F} (hp : IsClosed (p : Set F)) {γ : ℝ → F}
-    {c : F} (hγ : HasDerivAt γ c 0)
-    (h : ∀ᶠ t in 𝓝[>] (0 : ℝ), γ t - γ 0 ∈ p) : c ∈ p := by
-  have hmono : (𝓝[>] (0 : ℝ)) ≤ 𝓝[≠] (0 : ℝ) :=
-    nhdsWithin_mono _ fun t ht => ne_of_gt ht
-  refine hp.mem_of_tendsto (hγ.tendsto_slope.mono_left hmono) ?_
-  filter_upwards [h] with t ht
-  have hslope : slope γ 0 t = (t - 0)⁻¹ • (γ t - γ 0) := by
-    rw [slope_def_module]
-  rw [hslope]
-  exact p.smul_mem _ ht
-
 theorem mfderiv_symm_apply_mfderiv_ofOrder (hk : k ≠ 0)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {x : M} (hxc : x ∈ c.source)
     (v : TangentSpace I x) :
@@ -81,7 +68,7 @@ theorem sliceTangent_eq_comap_ofOrder (hk : k ≠ 0) {S : Set M} {x : M} (hx : x
       filter_upwards [hS, hsrc.filter_mono nhdsWithin_le_nhds] with t htS htsrc
       have h2 : c (f 0) ∈ A := by rw [hxf]; exact hxA
       exact A.vsub_mem_direction ((himage.apply_mem_iff htsrc).2 htS) h2
-    have hres := mem_of_hasDerivAt_of_eventually_sub_mem hclosed hderiv hmem
+    have hres := mem_of_hasDerivAt_of_eventually hclosed hderiv hmem
     have hfm : fderiv ℝ (fun t : ℝ => c (f t)) 0 =
         mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => c (f t)) 0 := mfderiv_eq_fderiv.symm
     rw [hfm, hchain, hxf] at hres

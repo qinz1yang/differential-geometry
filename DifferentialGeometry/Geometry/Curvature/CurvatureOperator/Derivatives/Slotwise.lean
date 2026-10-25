@@ -616,19 +616,6 @@ theorem nablaTensor0SCurv_apply_eval
           Tensor0SSpace.eval (A x)
             (Function.update u k (nablaBaseSlotCurv (I := I) g X Y Z x (u k))))]
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem nablaTensorCov_baseSlot_eval
-    (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A)
-    (x : M) (u : Fin s → TangentSpace I x) :
-    Tensor0SSpace.eval
-        (nablaTensor0SCurv (I := I) g s X Y Z A x) u =
-      - ∑ k : Fin s,
-          Tensor0SSpace.eval (A x)
-            (Function.update u k (nablaBaseSlotCurv (I := I) g X Y Z x (u k))) :=
-  nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u
-
 omit [CompleteSpace E] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 lemma nablaBaseSlotCurv_eq_nablaCurvSec
@@ -667,9 +654,9 @@ theorem nablaTensor0SCurv_cyclic_eq_zero
   change Tensor0SSpace.eval (nablaTensor0SCurv (I := I) g s X Y Z A x) u
       + Tensor0SSpace.eval (nablaTensor0SCurv (I := I) g s Y Z X A x) u
       + Tensor0SSpace.eval (nablaTensor0SCurv (I := I) g s Z X Y A x) u = 0
-  rw [nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s Y Z X A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s Z X Y A hA x u]
+  rw [nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s Y Z X A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s Z X Y A hA x u]
   have hkey : ∀ k : Fin s,
       Tensor0SSpace.eval (A x)
           (Function.update u k (nablaBaseSlotCurv (I := I) g X Y Z x (u k)))
@@ -726,7 +713,7 @@ theorem frame_sum_nablaTensor0SCurv_baseSlot_eval
                 (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
                   (smoothOrthoFrame_smooth (I := I) g x i)) Z x (u k))) := by
   classical
-  rw [Finset.sum_congr rfl (fun i _ => nablaTensorCov_baseSlot_eval (I := I) g s X
+  rw [Finset.sum_congr rfl (fun i _ => nablaTensor0SCurv_apply_eval (I := I) g s X
     (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
       (smoothOrthoFrame_smooth (I := I) g x i)) Z A hA x u)]
   rw [Finset.sum_neg_distrib, Finset.sum_comm]
@@ -826,7 +813,7 @@ theorem frame_sum_nablaTensor0SCurv_diag_baseSlot_eval
                   (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
                     (smoothOrthoFrame_smooth (I := I) g x i)) Y x (u k))) := by
   classical
-  rw [Finset.sum_congr rfl (fun i _ => nablaTensorCov_baseSlot_eval (I := I) g s
+  rw [Finset.sum_congr rfl (fun i _ => nablaTensor0SCurv_apply_eval (I := I) g s
     (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
       (smoothOrthoFrame_smooth (I := I) g x i))
     (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)

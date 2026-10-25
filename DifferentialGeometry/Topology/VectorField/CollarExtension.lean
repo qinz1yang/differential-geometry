@@ -31,7 +31,7 @@ theorem monotone_collarTransition : Monotone collarTransition := by
 theorem collarTransition_mem_Icc (t : ℝ) : collarTransition t ∈ Icc 0 1 :=
   ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
-private theorem hasDerivAt_expNegInvGlue (t : ℝ) :
+theorem hasDerivAt_expNegInvGlue (t : ℝ) :
     HasDerivAt expNegInvGlue (t⁻¹ ^ 2 * expNegInvGlue t) t := by
   simpa using expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul 1 t
 

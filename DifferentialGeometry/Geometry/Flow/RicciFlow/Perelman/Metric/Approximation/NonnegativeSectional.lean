@@ -81,14 +81,6 @@ theorem exists_smooth_sectional_nonneg_of_smooth [ConnectedSpace M]
   exists_smooth_sectional_nonneg_of_finite_metric hdim (by simp) g
     (sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
 
-theorem exists_smooth_sectional_nonneg_of_smooth_via_metric2 [ConnectedSpace M]
-    (hdim : Module.finrank ℝ E = 3) (g : SmoothRiemannianMetric I M)
-    (hg : SectionalBoundedBelow g 0) :
-    ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 :=
-  exists_smooth_sectional_nonneg_of_metric2 hdim (SmoothRiemannianMetric.toMetric2 g)
-    fun x v w => (sectionalCurvature_toMetric2 g x v w).symm ▸
-      sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg x v w
-
 end DifferentialGeometry.Geometry.MetricSmoothing
 
 namespace DifferentialGeometry.Topology.ThreeManifold

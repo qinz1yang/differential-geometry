@@ -87,7 +87,7 @@ theorem survives_of_traced_ball (H : ObservedHistory.{u})
     have hdτ : τ ∈ H.stageDomain (H.activeStage τI) := H.activeStage_mem τI
     have hm := hmetric Jτ τ hτI hdτ
     have hHI := hpinJ (H.activeStage τI) τ hdτ (by linarith [hτ.1]) hτ.2.le (f Jτ q)
-    have hlowg := DifferentialGeometry.RicciFlow.LongTime.curvatureOperatorLowerBoundAt_of_fixedHI hPhi hbound
+    have hlowg := DifferentialGeometry.RicciFlow.Perelman.curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion hPhi hbound
       (H.stageMetric (H.activeStage τI) τ) (by linarith [hτ.1]) (f Jτ q) hHI
     have hlowS := (curvatureOperatorLowerBoundAt_localPullMetric_iff
       (H.stageMetric (H.activeStage τI) τ) (f Jτ) (hf Jτ) q _).mpr hlowg

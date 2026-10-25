@@ -44,7 +44,7 @@ theorem exists_intrinsicFramedExp_eq_of_riemannianEDist_ne_top
     ∃ z : E, intrinsicFramedExp g hEnorm p z = q ∧
       ‖z‖ = (riemannianEDist I p q).toReal := by
   obtain ⟨v, hvexp, hvnorm⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm p q hfin
+    minExp_of_ne_top g hEnorm p q hfin
   let w : E := (normalFrame (I := I) g p).symm v
   have hw : ‖w‖ = (riemannianEDist I p q).toReal := by
     rw [← normalFrame_sqrt (I := I) g p w]

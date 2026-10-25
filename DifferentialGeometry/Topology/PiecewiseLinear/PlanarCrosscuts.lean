@@ -7,7 +7,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-private theorem image_Ioo_subset_interior_of_boundary_inter_private
+theorem image_Ioo_subset_interior_of_boundary_inter_private
     {γ : ℝ → E2} {J N : Set E2} (hγ : IsPLHomeomorphOn γ (Icc 0 1) J)
     (hJN : J ⊆ N) (hends : J ∩ frontier N = {γ 0, γ 1}) :
     γ '' Ioo 0 1 ⊆ interior N := by
@@ -21,7 +21,7 @@ private theorem image_Ioo_subset_interior_of_boundary_inter_private
   · have := hγ.bijOn.injOn ⟨hs.1.le, hs.2.le⟩ (by norm_num : (1 : ℝ) ∈ Icc 0 1) h
     exact hs.2.ne this
 
-private theorem exists_isPLBall_side_of_ordered_crossing_crosscuts
+theorem exists_isPLBall_side_of_ordered_crossing_crosscuts
     {N J L : Set E2} (hN : IsPLBall 2 N) {γ δ : ℝ → E2}
     (hγ : IsPLHomeomorphOn γ (Icc 0 1) J) (hJN : J ⊆ N)
     (hJends : J ∩ frontier N = {γ 0, γ 1})
@@ -157,8 +157,6 @@ private theorem exists_isPLBall_side_of_ordered_crossing_crosscuts
     exact hfinish B hB hBN hLB
       (closure_minimal h₀B hB.isPolyhedron.isClosed h₀cl)
       (closure_minimal h₁B hB.isPolyhedron.isClosed h₁cl)
-
-
 
 theorem exists_isPLBall_side_of_two_crossing_crosscuts
     {N J L : Set E2} {γ δ : ℝ → E2} (hN : IsPLBall 2 N)

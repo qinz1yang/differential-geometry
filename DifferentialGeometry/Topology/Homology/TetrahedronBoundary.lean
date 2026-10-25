@@ -82,7 +82,7 @@ private def tetrahedronFaceMap (i : Fin 4) :
       standardTetrahedronSimplex_face_ne_zero i q⟩,
     (standardTetrahedronSimplex.continuous.comp (orientedSimplexFace i).continuous).subtype_mk _⟩
 
-private theorem simplexChain_comp {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+theorem simplexChain_comp {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
     (n : ℕ) (f : C(X, Y)) (σ : C(coordinateSet ℝ (Fin (n + 1)), X)) :
     integralSimplexChain n σ ≫ (integralSingularChainMap f).f n =
       integralSimplexChain n (f.comp σ) :=

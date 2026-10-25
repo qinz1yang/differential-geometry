@@ -77,8 +77,8 @@ theorem MetricComparisonOn.secLower_image
     have heq : K ^ 2 * G.inner yU a a * G.inner yU b b * G.inner yU d d =
         (K * Real.sqrt (G.inner yU a a) * Real.sqrt (G.inner yU b b) *
           Real.sqrt (G.inner yU d d)) ^ 2 := by
-      rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (inner_self_nonneg G yU a),
-        Real.sq_sqrt (inner_self_nonneg G yU b), Real.sq_sqrt (inner_self_nonneg G yU d)]
+      rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (HasCurvDerivBound.inner_self_nonneg G yU a),
+        Real.sq_sqrt (HasCurvDerivBound.inner_self_nonneg G yU b), Real.sq_sqrt (HasCurvDerivBound.inner_self_nonneg G yU d)]
     rw [heq] at hh
     exact (Real.sqrt_le_sqrt hh).trans_eq (Real.sqrt_sq (by positivity))
   let D := (F.isLocalDiffeomorphAt I3 I3 ∞ (hU hy)).mfderivToContinuousLinearEquiv (by simp)

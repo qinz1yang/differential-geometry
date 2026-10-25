@@ -15,7 +15,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-private theorem exists_polar_angle_in_Icc (z : ℂ) :
+theorem exists_polar_angle_in_Icc (z : ℂ) :
     ∃ θ ∈ Icc 0 (2 * Real.pi),
       (‖z‖ : ℂ) * Complex.exp ((θ : ℂ) * Complex.I) = z := by
   by_cases harg : 0 ≤ z.arg
@@ -32,7 +32,7 @@ private theorem exists_polar_angle_in_Icc (z : ℂ) :
       rw [hp]
       exact Complex.norm_mul_exp_arg_mul_I z
 
-private theorem exists_common_positive_radius
+theorem exists_common_positive_radius
     {ι : Type*} [Finite ι] {ε : ι → ℝ} (hε : ∀ i, 0 < ε i) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ i, ρ ≤ ε i := by
   have hevent : ∀ᶠ r : ℝ in 𝓝 0, ∀ i, r < ε i :=

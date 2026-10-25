@@ -508,7 +508,7 @@ theorem inv_cov_expand
     ((hb.metric_equiv k x).coercive hzMetric) V hVmd v
   simpa only [V, VTan, DifferentialGeometry.Geometry.Curvature.metricCov] using hcov
 
-private theorem hess_inv_lower_aux
+theorem hess_inv_lower_aux
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
     (hcomplete : MetricComplete (I := I) (X.obj k))
@@ -721,7 +721,7 @@ private theorem hess_inv_lower_aux
     (le_abs_self _).trans hKabs
   nlinarith
 
-private theorem hess_inv_sixth_aux
+theorem hess_inv_sixth_aux
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
     (hcomplete : MetricComplete (I := I) (X.obj k))

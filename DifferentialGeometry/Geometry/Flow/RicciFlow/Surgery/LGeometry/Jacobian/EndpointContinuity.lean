@@ -13,9 +13,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private mem_regularizedStage_Icc mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc
-  IsHistoryLGeodesicPrefix HasPrefixFamily hasPrefixFamily_end from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open private mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc IsHistoryLGeodesicPrefix HasPrefixFamily hasPrefixFamily_end from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private LWindowChain.exists_contMDiff_eqOn from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
@@ -96,7 +94,7 @@ theorem paramDensity_eq_lJacobianDensity_sq {X : Type*} [TopologicalSpace X]
   unfold lJacobianDensity DifferentialGeometry.Integral.Measure.paramDensity
   congr 2
   ext i j
-  exact (inner_congr_point' _ hpt _ _ _ _ (hFd i) (hFd j)).symm
+  exact (LWindowChain.inner_congr_point _ hpt _ _ _ _ (hFd i) (hFd j)).symm
 
 theorem continuousWithinAt_historyReducedJacobianAlong {B₀ : ℝ}
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,

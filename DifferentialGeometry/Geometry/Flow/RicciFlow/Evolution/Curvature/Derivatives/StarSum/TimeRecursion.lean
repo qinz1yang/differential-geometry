@@ -455,7 +455,7 @@ private theorem frameExtGerm {Idx : Type*} {r : ℕ}
     frameDirectionalDerivatives (I := I) frame A1 y = frameDirectionalDerivatives (I := I) frame A2 y := by
   funext m d
   simp only [frameDirectionalDerivatives]
-  exact mvfderiv_eventuallyEq_congr (I := I) (frame d y) (hfield.mono fun z hz => congrFun hz m)
+  exact deriv_congr_nhds (I := I) (frame d y) (hfield.mono fun z hz => congrFun hz m)
 
 def resStarNext
     (S : SolutionOn (I := I) (M := M) D)

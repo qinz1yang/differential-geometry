@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10FinalSlabCeilingCXJF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceLateCgFinalLocalP6SD
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10TopCeilingCXJF2
 
 set_option autoImplicit false
 
@@ -202,7 +203,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter {eps C1' C2' : ℝ} {Ctime' : �
       (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) := by
     rw [hAeq (K.toHistory.activeStage vI) (K.toHistory.activeStage_mono le_rfl) hIl
       (K.toHistory.activeStage_mono hvIJ)]
-    exact point_heq_of_eq Btr hactI (hfI.trans (K.toHistory.activeStage_mono le_rfl)) hIl hf
+    exact DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq Btr hactI (hfI.trans (K.toHistory.activeStage_mono le_rfl)) hIl hf
       (Fin.castSucc_lt_last i).le
   have hsc := scalar_stage_eq (H := K.toHistory) i hactI (vI : ℝ) _ _ hpt
   have hscJ := K.scalar_stage_eq_last hfin hactJ (vJ : ℝ) z' z hzz
@@ -294,7 +295,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter {eps C1' C2' : ℝ} {Ctime' : �
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / 2 / Real.sqrt R) := by
-    have hs := point_heq_of_eq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
+    have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
       (K.toHistory.activeStage_mono hvJT) h1 h2
     exact (K.edist_stage_eq_last hfin hactJ v _ w' _ w hs hww).trans_le hwseed
   have hc' : 0 ≤ L / 2 / Real.sqrt R :=
@@ -319,7 +320,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter {eps C1' C2' : ℝ} {Ctime' : �
         (Real.sqrt_le_sqrt hRw))
   have hzy : z' ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ) w'
       (max Rad 0 / Real.sqrt R) := by
-    have hz2 := riemannianBallOf_mono _ _ hrr hz
+    have hz2 := DifferentialGeometry.riemannianBallOf_mono _ _ hrr hz
     change riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ) w' z' <
       ENNReal.ofReal (max Rad 0 / Real.sqrt R)
     rw [K.edist_stage_eq_last hfin hactJ (vJ : ℝ) w' z' w z hww hzz]
@@ -350,7 +351,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter {eps C1' C2' : ℝ} {Ctime' : �
         K.toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v'' z'' :=
     fun v'' hav'' hvs'' hw'' z'' hd'' hR'' =>
       hgood v'' hav'' (hvs''.trans hvJσ) (hLJ _ hw'') z'' (hd''.trans hbud) hR''
-  have hprot := ObservedHistory.hprotC_gen_of_ceiling K haT hsmall hclock seedTrace hvJT hvJa
+  have hprot := ObservedHistory.hprotC_top_of_ceiling K haT hsmall hclock seedTrace hvJT hvJa
     w' (L / 2) hR0 (by linarith only [hL0]) hgood' hQb hstep hvIa hvIJ haL hdepth hzc A rec' hDm
     (fun e he w'' hw'' => hnc e (hT₀v'.trans he) w'' hw'')
     (fun e he b _ => by

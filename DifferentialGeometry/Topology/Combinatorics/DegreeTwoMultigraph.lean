@@ -170,7 +170,7 @@ private theorem sameCycle_dartFlip {x y : Ed × Bool} (h : (dartStep src tgt hde
 
 end DegreeTwoMultigraph
 open DegreeTwoMultigraph in
-private theorem val_finRotate_of_pos {n : ℕ} (hn : 0 < n) (k : Fin n) :
+theorem val_finRotate_of_pos {n : ℕ} (hn : 0 < n) (k : Fin n) :
     (finRotate n k : ℕ) = (k + 1) % n := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
   rw [finRotate_apply, Fin.val_add_one]

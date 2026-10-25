@@ -90,39 +90,6 @@ private theorem cov_sq_smul
   exact hprod
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem lPair_test_field
-    (beta : Real → M) (s : Real) (hbeta : ContinuousAt beta s)
-    (W0 : TangentSpace I (beta s)) :
-    ∃ W : (r : Real) → TangentSpace I (beta r),
-      W s = W0 ∧
-        DifferentiableAt Real (chartRepAt (I := I) beta W s) s := by
-  let x : M := beta s
-  let e := trivializationAt E (TangentSpace I : M → Type _) x
-  let w : E := e.continuousLinearMapAt Real x W0
-  let W : (r : Real) → TangentSpace I (beta r) :=
-    fun r ↦ tangentConstInChart (I := I) x w (beta r)
-  have hxbase : x ∈ e.baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt E
-      (TangentSpace I : M → Type _) x
-  have hWs : W s = W0 := by
-    change tangentConstInChart (I := I) x
-      (e.continuousLinearMapAt Real x W0) x = W0
-    exact tangentConstInChart_self_continuousLinearMapAt (I := I) x W0
-  have hpre : {r : Real | beta r ∈ e.baseSet} ∈ nhds s :=
-    hbeta.preimage_mem_nhds
-      (e.open_baseSet.mem_nhds (by simpa only [x] using hxbase))
-  have hWrep : chartRepAt (I := I) beta W s =ᶠ[nhds s]
-      fun _ : Real ↦ w := by
-    filter_upwards [hpre] with r hr
-    change e.continuousLinearMapAt Real (beta r)
-      (e.symmL Real (beta r) w) = w
-    exact e.continuousLinearMapAt_symmL (R := Real) hr w
-  refine ⟨W, hWs, ?_⟩
-  exact (differentiableAt_const (c := w)).congr_of_eventuallyEq hWrep
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem differentiableAt_chartRepAt_lVelocity
@@ -298,7 +265,7 @@ private theorem lPair_second_eq
   have hPZ : P s = Z s := by
     rfl
   obtain ⟨Wb, hWs, hWdiff⟩ :=
-    lPair_test_field (I := I) alpha s halpha.continuousAt W
+    lRegularized_test_field (I := I) alpha s halpha.continuousAt W
   have hchart : DifferentiableAt Real
       (chartCurve (I := I) (alpha s) alpha) s := by
     change DifferentiableAt Real (extChartAt I (alpha s) ∘ alpha) s

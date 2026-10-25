@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelParent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapGroups
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 
 set_option autoImplicit false
 
@@ -11,27 +12,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topolo
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem injective_clopen_subtype {Y : Type*} [TopologicalSpace Y] (S : Set Y)
-    (hS : IsClopen S) (x : S) :
-    Function.Injective (FundamentalGroup.map (subsetToAmbient S) x) := by
-  classical
-  have hcont : Continuous (Set.piecewise S (id : Y → Y) (fun _ => x.1)) := by
-    apply Continuous.piecewise
-    · intro y hy
-      rw [hS.frontier_eq] at hy
-      exact hy.elim
-    · exact continuous_id
-    · exact continuous_const
-  let r : C(Y, S) :=
-    ⟨fun y => if h : y ∈ S then ⟨y, h⟩ else x, by
-      apply continuous_induced_rng.2
-      refine hcont.congr fun y => ?_
-      by_cases h : y ∈ S <;> simp [h, Set.piecewise]⟩
-  refine injective_fundamentalGroup_map_of_leftInverse (subsetToAmbient S) r ?_ x
-  intro y
-  apply Subtype.ext
-  simp [r, subsetToAmbient]
 
 section Child
 
@@ -85,7 +65,7 @@ theorem injective_childCoreInclusion (c : ConnectedComponents Q.Carrier)
 theorem injective_childCoreToQ (c : ConnectedComponents Q.Carrier) (x : E.ChildCore c) :
     Function.Injective (FundamentalGroup.map (childCoreToQ E c) x) := by
   have h1 := injective_childCoreInclusion E c x
-  have h2 := injective_clopen_subtype {y : Q.Carrier | ConnectedComponents.mk y = c}
+  have h2 := ThreeManifold.Seifert.injective_subsetToAmbient_of_isClopen {y : Q.Carrier | ConnectedComponents.mk y = c}
     (isClopen_component c) (E.childCoreInclusion c x)
   exact injective_comp (E.childCoreInclusion c)
     (subsetToAmbient {y : Q.Carrier | ConnectedComponents.mk y = c}) x h1 h2

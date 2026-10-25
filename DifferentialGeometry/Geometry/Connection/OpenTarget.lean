@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+import DifferentialGeometry.Geometry.Connection.GermInvariance
 
 open Bundle Manifold DifferentialGeometry Set Filter
 open DifferentialGeometry.Geometry.Riemannian
@@ -11,20 +12,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem tangent_trivialization_open
-    (U : TopologicalSpace.Opens M) (a x : U)
-    (hx : (x : M) ∈ (chartAt H (a : M)).source) :
-    (trivializationAt E (TangentSpace I (M := U)) a).continuousLinearMapAt ℝ x =
-      (trivializationAt E (TangentSpace I (M := M)) (a : M)).continuousLinearMapAt
-        ℝ (x : M) := by
-  have hxU : x ∈ (chartAt H a).source := by
-    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source]
-    exact hx
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hxU,
-    TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hx,
-    tangentCoordChange_opens x a x (mem_chart_source H (x : M))]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 private theorem tangent_symm_trivialization_open
@@ -47,7 +34,7 @@ theorem covDerivAlong_restrictOpen
       (continuous_subtype_val.continuousAt.comp hγ).eventually
         ((chartAt H (γ t : M)).open_source.mem_nhds (mem_chart_source H (γ t : M)))
     filter_upwards [hn] with s hs
-    exact congrArg (fun L => L (V s)) (tangent_trivialization_open U (γ t) (γ s) hs)
+    exact congrArg (fun L => L (V s)) (RicciFlow.LongTime.tangent_trivialization_open U (γ t) (γ s) hs)
   unfold covDerivAlong
   erw [tangent_symm_trivialization_open]
   congr 1

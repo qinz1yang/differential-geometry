@@ -17,7 +17,7 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-private theorem hasDerivAt_integral_compactOn_scalar
+theorem hasDerivAt_integral_compactOn_scalar
     {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X] [T2Space X] [SecondCountableTopology X]
     (μ : Measure X) [IsFiniteMeasure μ] {T : Set ℝ} (hT : IsOpen T)

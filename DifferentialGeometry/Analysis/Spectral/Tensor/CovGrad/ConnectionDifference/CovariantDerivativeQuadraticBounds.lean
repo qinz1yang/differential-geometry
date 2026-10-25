@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeFibreExtraction
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantOrderFibreNormBounds
+import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
@@ -179,61 +180,6 @@ private theorem exists_norm_covGrad_connectionDifferenceSection_le_of_jetEnvelop
       Tensor0SBundle.TensorRSSpace 1 3 I x)‖ := norm_nonneg _
   rw [← Real.sqrt_sq hWnn]
   exact Real.sqrt_le_sqrt hWsq
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private theorem covGrad_connectionDifferenceSection_flat_eval_eq_inner
-    (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
-          (g0FlatCLM (I := I) g₀ x
-            (covDerivConnectionDifference (I := I) g₀ g₁
-              (smoothExtensionTangent (I := I) x v)
-              (smoothExtensionTangent (I := I) x w)
-              (smoothExtensionTangent (I := I) x u) x)))
-        (Fin.cons v (Fin.cons u ![w])) =
-      g₀.inner x
-        (covDerivConnectionDifference (I := I) g₀ g₁
-          (smoothExtensionTangent (I := I) x v)
-          (smoothExtensionTangent (I := I) x w)
-          (smoothExtensionTangent (I := I) x u) x)
-        (covDerivConnectionDifference (I := I) g₀ g₁
-          (smoothExtensionTangent (I := I) x v)
-          (smoothExtensionTangent (I := I) x w)
-          (smoothExtensionTangent (I := I) x u) x) := by
-  classical
-  set A : TangentSpace I x :=
-    covDerivConnectionDifference (I := I) g₀ g₁
-      (smoothExtensionTangent (I := I) x v)
-      (smoothExtensionTangent (I := I) x w)
-      (smoothExtensionTangent (I := I) x u) x with hA_def
-  set Xsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x v)
-      (smoothExtensionTangent_contMDiff (I := I) x v) with hXsec_def
-  set Ysec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x u)
-      (smoothExtensionTangent_contMDiff (I := I) x u) with hYsec_def
-  set Zsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x w)
-      (smoothExtensionTangent_contMDiff (I := I) x w) with hZsec_def
-  have hXx : Xsec x = v := smoothExtensionTangent_eq (I := I) x v
-  have hYx : Ysec x = u := smoothExtensionTangent_eq (I := I) x u
-  have hZx : Zsec x = w := smoothExtensionTangent_eq (I := I) x w
-  have hA_bridge : covDerivConnectionDifference (I := I) g₀ g₁ Xsec Zsec Ysec x = A := by
-    rw [hA_def]; rfl
-  obtain ⟨om, hom⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := Tensor0SModel 1 ℝ E) (V := fun y : M => Tensor0SSpace 1 I y) x
-    (g0FlatCLM (I := I) g₀ x A)
-  have hbridge := connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) g₁ g₀ om Xsec Ysec Zsec x
-  rw [hom, hXx, hYx, hZx, hA_bridge] at hbridge
-  have hflatA : (g0FlatCLM (I := I) g₀ x A) (fun _ : Fin 1 => A) = g₀.inner x A A := by
-    rw [show (g0FlatCLM (I := I) g₀ x A) (fun _ : Fin 1 => A) =
-        cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x A) A from
-      (cotangentToDual_apply (I := I) (x := x) _ _).symm]
-    rw [cotangentToDual_g0FlatCLM (I := I) g₀ x A A]
-  rw [hflatA] at hbridge
-  rw [hA_def]
-  exact hbridge
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in

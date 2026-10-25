@@ -175,7 +175,7 @@ private lemma chartE_section_repr_covApply_linExt_eventuallyEq
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartChristoffel_differentiableAt_basepoint
+lemma chartChristoffel_differentiableAt_basepoint
     (g : SmoothRiemannianMetric I M) (x₀ : M) (i j m : Fin (Module.finrank ℝ E)) :
     DifferentiableAt ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
       (extChartAt I x₀ x₀) := by
@@ -1172,14 +1172,6 @@ private lemma fderiv_jetCancel_Aterm (g : SmoothRiemannianMetric I M) (x₀ : M)
     rwa [zero_add] at this
   rw [hAfull.fderiv, smul_apply, add_apply,
     ContinuousLinearMap.flip_apply]
-
-omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartChristoffel_differentiableAt_basepoint'
-    (g : SmoothRiemannianMetric I M) (x₀ : M) (i j m : Fin (Module.finrank ℝ E)) :
-    DifferentiableAt ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-      (extChartAt I x₀ x₀) :=
-  chartChristoffel_differentiableAt_basepoint (I := I) g x₀ i j m
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

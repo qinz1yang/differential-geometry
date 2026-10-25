@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+import DifferentialGeometry.Topology.VectorField.CollarExtension
 
 open scoped ContDiff
 
@@ -38,17 +39,13 @@ theorem eq_half_iff {x : ℝ} : Real.smoothTransition x = (2 : ℝ)⁻¹ ↔ x =
   · rintro rfl
     exact half
 
-private theorem expNegInvGlue_hasDerivAt (x : ℝ) :
-    HasDerivAt expNegInvGlue (x⁻¹ ^ 2 * expNegInvGlue x) x := by
-  simpa using expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul (1 : Polynomial ℝ) x
-
 theorem hasDerivAt_half : HasDerivAt Real.smoothTransition 2 ((2 : ℝ)⁻¹) := by
   have he : HasDerivAt expNegInvGlue (4 * expNegInvGlue ((2 : ℝ)⁻¹)) ((2 : ℝ)⁻¹) := by
-    convert! expNegInvGlue_hasDerivAt ((2 : ℝ)⁻¹) using 1
+    convert! DifferentialGeometry.VectorField.hasDerivAt_expNegInvGlue ((2 : ℝ)⁻¹) using 1
     norm_num
   have he' : HasDerivAt (fun x : ℝ => expNegInvGlue (1 - x))
       (-(4 * expNegInvGlue ((2 : ℝ)⁻¹))) ((2 : ℝ)⁻¹) := by
-    convert! (expNegInvGlue_hasDerivAt (1 - (2 : ℝ)⁻¹)).comp ((2 : ℝ)⁻¹)
+    convert! (DifferentialGeometry.VectorField.hasDerivAt_expNegInvGlue (1 - (2 : ℝ)⁻¹)).comp ((2 : ℝ)⁻¹)
       ((hasDerivAt_id ((2 : ℝ)⁻¹)).const_sub 1) using 1
     norm_num [Function.comp_def]
   have h := he.div (he.add he') (pos_denom ((2 : ℝ)⁻¹)).ne'

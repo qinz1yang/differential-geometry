@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-private theorem exists_connectedComponentComplex_space_eq_of_closed_partition
+theorem exists_connectedComponentComplex_space_eq_of_closed_partition
     (K : Geometry.SimplicialComplex ℝ E) {S T : Set E}
     (hS : IsClosed S) (hT : IsClosed T) (hconn : IsConnected S)
     (hdis : Disjoint S T) (hcover : K.space = S ∪ T) :
@@ -202,7 +202,6 @@ theorem IsCombinatorialManifoldWithBoundary.exists_twoSidedCollar_of_interior_su
   rintro y ⟨z, rfl⟩
   exact hWU (hkrange.subset (hc ⟨z, rfl⟩))
 
-
 section
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -260,9 +259,9 @@ theorem exists_isPLBall_pair_of_oneSided
   have hYdis : Disjoint Y L.space := disjoint_left.mpr fun z hz hzL => (hYs hz).2 hzL
   have hXc : IsPreconnected X := isPreconnected_connectedComponentIn
   have hYc : IsPreconnected Y := isPreconnected_connectedComponentIn
-  have hX2 := subset_or_disjoint_of_closed_mem_nhdsWithin hRc hopen hXc
+  have hX2 := DifferentialGeometry.Topology.PiecewiseLinear.subset_or_disjoint_of_closed_mem_nhdsWithin hRc hopen hXc
     ((hXs.trans sdiff_subset).trans hWK) hXdis
-  have hY2 := subset_or_disjoint_of_closed_mem_nhdsWithin hRc hopen hYc
+  have hY2 := DifferentialGeometry.Topology.PiecewiseLinear.subset_or_disjoint_of_closed_mem_nhdsWithin hRc hopen hYc
     ((hYs.trans sdiff_subset).trans hWK) hYdis
   have hpL := hp.1
   have hpR := hp.2
@@ -391,7 +390,7 @@ theorem isPolyhedron_of_clopen_sdiff
       ⟨hTK ▸ T.convexHull_subset_space hs (openSimplex_subset_convexHull s hy),
         hA ▸ notMem_space_of_notMem_faces hAT hs hsA hy⟩
     have hSW : openSimplex s ⊆ W := by
-      rcases subset_or_disjoint_of_closed_mem_nhdsWithin hWc hopen (convex_openSimplex s).isPreconnected
+      rcases DifferentialGeometry.Topology.PiecewiseLinear.subset_or_disjoint_of_closed_mem_nhdsWithin hWc hopen (convex_openSimplex s).isPreconnected
         (hopenS.trans sdiff_subset) (disjoint_left.mpr fun y hy hyL => (hopenS hy).2 hyL) with h | h
       · exact h
       · exact (disjoint_left.mp h hxs hx.1).elim
@@ -420,10 +419,10 @@ theorem exists_cutManifold
       R.space = W ∧ IsCombinatorialManifoldWithBoundary 3 R ∧
       (boundaryComplex 3 R).space = (L.space ∩ W) ∪ (W ∩ (boundaryComplex 3 K).space) ∧
       (IsOrientable 3 K → IsOrientable 3 R) := by
-  obtain ⟨R, hRfin, hR⟩ := (isPolyhedron_of_clopen_sdiff hLK hWK hWc hopen hdense).exists_simplicialComplex
+  obtain ⟨R, hRfin, hR⟩ := (DifferentialGeometry.Topology.PiecewiseLinear.isPolyhedron_of_clopen_sdiff hLK hWK hWc hopen hdense).exists_simplicialComplex
   let _ : Finite R.faces := hRfin.to_subtype
   subst hR
-  obtain ⟨hman, hbd⟩ := isCombinatorialManifoldWithBoundary_of_oneSided hK hL hLK hB hWK
+  obtain ⟨hman, hbd⟩ := DifferentialGeometry.Topology.PiecewiseLinear.isCombinatorialManifoldWithBoundary_of_oneSided hK hL hLK hB hWK
     hopen hdense hone
   exact ⟨R, hRfin, rfl, hman, hbd, fun h => IsOrientable.of_space_subset K R hWK hK hman h⟩
 

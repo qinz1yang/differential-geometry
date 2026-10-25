@@ -48,36 +48,6 @@ section Algebra
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem fderiv_apply_symm_of_eventually_symm {Γ : E → E →L[ℝ] E →L[ℝ] E} {y : E}
-    (hΓ : DifferentiableAt ℝ Γ y) (hsymm : ∀ᶠ z in 𝓝 y, ∀ u v : E, Γ z u v = Γ z v u)
-    (a u v : E) : fderiv ℝ Γ y a u v = fderiv ℝ Γ y a v u := by
-  exact _root_.Jacobi.fderiv_apply_symm_of_eventually_symm hΓ hsymm a u v
-
-theorem connectionFormCurvature_cyclic {Γ : E → E →L[ℝ] E →L[ℝ] E} {y : E}
-    (hsy : ∀ u v : E, Γ y u v = Γ y v u) (hdsy : ∀ a u v : E, fderiv ℝ Γ y a u v = fderiv ℝ Γ y a v u)
-    (X Y Z : E) :
-    connectionFormCurvature Γ y X Y Z + connectionFormCurvature Γ y Y Z X +
-      connectionFormCurvature Γ y Z X Y = 0 := by
-  exact _root_.Jacobi.connectionFormCurvature_cyclic hsy hdsy X Y Z
-
-theorem jacobi_covariant_eq {Γ : E → E →L[ℝ] E →L[ℝ] E} {y : E}
-    (hsy : ∀ u v : E, Γ y u v = Γ y v u) (hdsy : ∀ a u v : E, fderiv ℝ Γ y a u v = fderiv ℝ Γ y a v u)
-    (J U K : E) :
-    (-(fderiv ℝ Γ y J U U) - (2 : ℝ) • Γ y K U) +
-        ((fderiv ℝ Γ y U U + Γ y (-(Γ y U U))) J + Γ y U K) =
-      -(connectionFormCurvature Γ y J U U) - Γ y U (K + Γ y U J) := by
-  exact _root_.Jacobi.jacobi_covariant_eq hsy hdsy J U K
-
-theorem hasDerivAt_jacobi_covariant {Γ : E → E →L[ℝ] E →L[ℝ] E} {x U J K : ℝ → E} {h : ℝ}
-    (hΓ : DifferentiableAt ℝ Γ (x h)) (hsym : ∀ᶠ y in 𝓝 (x h), ∀ u v : E, Γ y u v = Γ y v u)
-    (hx : HasDerivAt x (U h) h) (hU : HasDerivAt U (-(Γ (x h) (U h) (U h))) h)
-    (hJ : HasDerivAt J (K h) h)
-    (hK : HasDerivAt K (-(fderiv ℝ Γ (x h) (J h) (U h) (U h)) - (2 : ℝ) • Γ (x h) (K h) (U h)) h) :
-    HasDerivAt (fun τ => K τ + Γ (x τ) (U τ) (J τ))
-      (-(connectionFormCurvature Γ (x h) (J h) (U h) (U h)) -
-        Γ (x h) (U h) (K h + Γ (x h) (U h) (J h))) h := by
-  exact _root_.Jacobi.hasDerivAt_jacobi_covariant hΓ hsym hx hU hJ hK
-
 theorem hasDerivAt_pairing_of_parallel {b : E → E →L[ℝ] E →L[ℝ] ℝ}
     {Γ : E → E →L[ℝ] E →L[ℝ] E} {x Z W : ℝ → E} {h : ℝ} {u z₁ : E}
     (hb : DifferentiableAt ℝ b (x h))
@@ -150,7 +120,7 @@ theorem hasDerivAt_jacobi_pairing {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x U J
   have hbd : DifferentiableAt ℝ b (x h) := hb.differentiableAt (by simp)
   refine ⟨hasDerivAt_pairing_of_parallel
     (Γ := fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) hbd hcompat hx hJ hW, ?_⟩
-  have hcov := hasDerivAt_jacobi_covariant
+  have hcov := Jacobi.hasDerivAt_jacobi_covariant
     (Γ := fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) hΓd hΓsym hx hU hJ hK
   have h2 := hasDerivAt_pairing_of_parallel
     (Γ := fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) hbd hcompat hx hcov hW
@@ -162,8 +132,8 @@ theorem coefficientRm04_first_bianchi {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x)) (X Y Z W : E) :
     coefficientRm04 b x X Y Z W + coefficientRm04 b x Y Z X W + coefficientRm04 b x Z X Y W = 0 := by
   obtain ⟨hΓsym, hΓd, -⟩ := koszul_christoffel_data hb hsymm hco
-  have hcyc := connectionFormCurvature_cyclic hΓsym.self_of_nhds
-    (fderiv_apply_symm_of_eventually_symm hΓd hΓsym) X Y Z
+  have hcyc := Jacobi.connectionFormCurvature_cyclic hΓsym.self_of_nhds
+    (Jacobi.fderiv_apply_symm_of_eventually_symm hΓd hΓsym) X Y Z
   rw [DifferentialGeometry.Analysis.coefficientRm04_eq_connectionFormCurvature hb hsymm hco,
     DifferentialGeometry.Analysis.coefficientRm04_eq_connectionFormCurvature hb hsymm hco,
     DifferentialGeometry.Analysis.coefficientRm04_eq_connectionFormCurvature hb hsymm hco,

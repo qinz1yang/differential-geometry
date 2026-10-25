@@ -32,14 +32,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 
-
-theorem ClosedSlab.scalar_hasDerivWithinAt_Ici
-    (G : P.ClosedSlab a b) {t : ℝ} (ht : t ∈ Ico a b) (x : P.Carrier) :
-    HasDerivWithinAt (fun r => G.flow.scalar r x)
-      (laplacianAt (flowG G.flow) t (G.flow.scalar t) x +
-        2 * normSq0S (G.flow.base.metric t) x 2 (G.flow.ricci t x)) (Ici t) t :=
-  DifferentialGeometry.PDE.RicciFlow.scalar_hasDerivWithinAt_Ici G ht x
-
 theorem ClosedSlab.scalar_derivWithin_Ici_eq
     (G : P.ClosedSlab a b) {t : ℝ} (ht : t ∈ Ico a b) (x : P.Carrier) :
     derivWithin (fun r => G.flow.scalar r x) (Ici t) t =

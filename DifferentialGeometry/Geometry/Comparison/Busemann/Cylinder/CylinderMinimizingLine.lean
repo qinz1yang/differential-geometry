@@ -10,6 +10,7 @@ import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -166,7 +167,7 @@ private theorem line_unit_initial_between
   let w : TangentSpace I p := (dist p q)⁻¹ • v
   have hw : g.inner p w w = 1 := by
     dsimp only [w]
-    rw [gInner_smul_self, hvv, ← mul_pow,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, ← mul_pow,
       inv_mul_cancel₀ hpositive.ne', one_pow]
   let u : MetricUnitTangent g := ⟨(⟨p, w⟩ : TangentBundle I M), hw⟩
   refine ⟨u, rfl, ?_⟩

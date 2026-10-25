@@ -16,12 +16,6 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem isOpen_ball (H : FiniteVolumeHyperbolicModel.{u}) (ρ : ℝ) :
-    IsOpen (riemannianBallOf H.metric H.basepoint ρ) :=
-  isOpen_lt (by
-    unfold riemannianEDistOf
-    exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist H.metric H.basepoint) continuous_const
-
 theorem isCompact_closedBall (H : FiniteVolumeHyperbolicModel.{u}) (ρ : ℝ) :
     IsCompact {x : H.Carrier | riemannianEDistOf H.metric H.basepoint x ≤ ENNReal.ofReal ρ} := by
   have : LocallyCompactSpace H.Carrier :=

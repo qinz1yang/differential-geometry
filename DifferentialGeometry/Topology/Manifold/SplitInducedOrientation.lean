@@ -34,7 +34,7 @@ theorem splitFrameBasis_apply_inr (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V) 
     splitFrameBasis bF bV σ L (σ (Sum.inr i)) = L (0, bV i) := by
   simp [splitFrameBasis, Basis.prod_apply]
 
-private theorem prod_toMatrix_eq_fromBlocks [DecidableEq ιF] (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V) :
+theorem prod_toMatrix_eq_fromBlocks [DecidableEq ιF] (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V) :
     (bF.prod bV).toMatrix (bF.prod bV') = Matrix.fromBlocks 1 0 0 (bV.toMatrix bV') := by
   ext i j
   rcases i with i | i <;> rcases j with j | j <;>
@@ -67,7 +67,7 @@ def splitInducedOrientation (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V) (σ : 
   if (splitFrameBasis bF bV σ L).orientation = oE then bV.orientation else -bV.orientation
 
 omit [Fintype ιE] [DecidableEq ιE] [Fintype ιV] [DecidableEq ιV] in
-private theorem orientation_cases_of_neg {X : Type*} [AddCommGroup X] [Module ℝ X]
+theorem orientation_cases_of_neg {X : Type*} [AddCommGroup X] [Module ℝ X]
     {o p q : Orientation ℝ X ιE} (hq : q = -p) (hop : o = p ∨ o = -p) : (p = o ↔ ¬ q = o) := by
   rw [hq]
   rcases hop with h | h

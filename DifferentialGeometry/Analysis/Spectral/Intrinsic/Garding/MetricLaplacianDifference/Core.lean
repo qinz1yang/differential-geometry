@@ -44,7 +44,7 @@ abbrev ScalarH2Core (g : SmoothRiemannianMetric I M) :=
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem toRS0_sub {x : M} (A B : Tensor0SSpace 0 I x) :
+theorem toRS0_sub {x : M} (A B : Tensor0SSpace 0 I x) :
     Tensor0SSpace.toRS0 (A - B) =
       Tensor0SSpace.toRS0 A - Tensor0SSpace.toRS0 B := by
   apply ContinuousLinearMap.ext

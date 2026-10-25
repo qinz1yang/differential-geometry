@@ -74,7 +74,7 @@ theorem ricci_riemannianFiberNormSq_le
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + j) x
           ((iteratedCovGrad (I := I) g₀ 2 2 j
             (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) := by
-  refine (ricci_sub_riemannianFiberNormSq (I := I) (M := M) g₀ g₁ i x).trans ?_
+  refine (riemannianFiberNormSq_iteratedCovGrad_ricciDeTurckPrincipalCoefficient_sub_le (I := I) (M := M) g₀ g₁ i x).trans ?_
   calc
     _ ≤ (10 / 4 : ℝ) * (pccJetC (E := E) i *
           ∑ j ∈ Finset.range (i + 1),
@@ -108,7 +108,7 @@ theorem traceCoeff_sub_eq
   apply ContinuousLinearMap.ext
   intro D
   rw [sub_apply, reindexCoefficientInputSlotsFiber_apply,
-    deTurckPrincipalCometricCoeff_toSection_clm_eq,
+    deTurckCoeff_clm_eq_doubleTrace_sub,
     sub_apply, traceHessianFib, traceHessianFib,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     domDomCongrFib_apply]

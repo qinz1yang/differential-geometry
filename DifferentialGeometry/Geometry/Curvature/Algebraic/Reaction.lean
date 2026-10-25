@@ -1,5 +1,6 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 
 noncomputable section
 
@@ -24,7 +25,7 @@ private theorem sumSix_swap_cd
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [Finset.sum_comm]
 
-private theorem sumTwo_swap
+theorem sumTwo_swap
     (F : ι → ι → ℝ) :
     (∑ a, ∑ b, F a b) = ∑ a, ∑ b, F b a := by
   rw [Finset.sum_comm]
@@ -296,16 +297,15 @@ theorem curvatureReaction_quadraticForm_eq
   rw [hReaction, hE, hT, hSquare]
   ring
 
-
 omit [DecidableEq ι] in
-private theorem sumFive_swap12
+theorem sumFive_swap12
     (F : ι → ι → ι → ι → ι → ℝ) :
     (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) =
       ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F b a c d e := by
   rw [Finset.sum_comm]
 
 omit [DecidableEq ι] in
-private theorem sumFive_swap23
+theorem sumFive_swap23
     (F : ι → ι → ι → ι → ι → ℝ) :
     (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) =
       ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a c b d e := by
@@ -322,17 +322,7 @@ private theorem sumFive_swap34
   rw [Finset.sum_comm]
 
 omit [DecidableEq ι] in
-private theorem sumFive_swap45
-    (F : ι → ι → ι → ι → ι → ℝ) :
-    (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) =
-      ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c e d := by
-  refine Finset.sum_congr rfl fun a _ => ?_
-  refine Finset.sum_congr rfl fun b _ => ?_
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [Finset.sum_comm]
-
-omit [DecidableEq ι] in
-private theorem sumFive_neg
+theorem sumFive_neg
     (F : ι → ι → ι → ι → ι → ℝ) :
     (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, -F a b c d e) =
       -(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) := by
@@ -362,8 +352,8 @@ private theorem triangular_curvature_contraction
     R a b d c * S e b * W a * S e d * W c
   have hT1 : T1 = T := by
     unfold T1 T
-    rw [sumFive_swap45, sumFive_swap34, sumFive_swap23,
-      sumFive_swap34, sumFive_swap45, sumFive_swap12, sumFive_swap23]
+    rw [Tensor0SBundle.sum5_swap_fourth_last, sumFive_swap34, sumFive_swap23,
+      sumFive_swap34, Tensor0SBundle.sum5_swap_fourth_last, sumFive_swap12, sumFive_swap23]
     refine Finset.sum_congr rfl fun a _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
     refine Finset.sum_congr rfl fun c _ => ?_
@@ -385,7 +375,7 @@ private theorem triangular_curvature_contraction
     ring
   have hT3 : T3 = -T := by
     unfold T3 T
-    rw [sumFive_swap45, sumFive_swap34, sumFive_swap12, sumFive_swap23]
+    rw [Tensor0SBundle.sum5_swap_fourth_last, sumFive_swap34, sumFive_swap12, sumFive_swap23]
     rw [← sumFive_neg (fun a b c d e =>
       R a d e b * S c d * S c e * W a * W b)]
     refine Finset.sum_congr rfl fun a _ => ?_

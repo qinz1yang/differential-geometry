@@ -165,7 +165,7 @@ theorem exists_ambient_homeo_of_smooth_families [T2Space M] [SigmaCompactSpace M
   obtain ⟨Ψ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ :=
     exists_ambient_isotopy_of_smooth_families hJ hU hK hKU hab hJab hF himm hinj hdisj
   let ψ : M ≃ₜ M := isotopyHomeo Ψ hsm.continuous hself hcoc s t
-  obtain ⟨ψ', hψ', -⟩ := exists_homeo_extension hιs hCc ψ (fun x hx => hsupp s t x hx)
+  obtain ⟨ψ', hψ', -⟩ := Topology.Homeomorph.exists_extension_of_isOpenEmbedding hιs hCc ψ (fun x hx => hsupp s t x hx)
   refine ⟨ψ'.trans e, fun i x hx => ?_⟩
   change e (ψ' (fs i x)) = ft i x
   rw [hfs i x hx, hψ', he, hft i x hx]

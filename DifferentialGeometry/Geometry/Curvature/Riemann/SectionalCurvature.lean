@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
@@ -104,71 +105,12 @@ omit [NeZero (Module.finrank ℝ E)] in
         sectionalCurvatureDenominator (I := I) g p v w := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma chart_metric_cauchy_schwarz
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (v w : TangentSpace I p) :
-    (g.inner p v w) ^ 2 ≤ g.inner p v v * g.inner p w w := by
-  have hq_nonneg : ∀ t : ℝ, 0 ≤ g.inner p (t • v + w) (t • v + w) := by
-    intro t
-    by_cases htv : t • v + w = 0
-    · rw [htv]; simp
-    · exact (g.pos p _ htv).le
-  have hq_expand : ∀ t : ℝ,
-      g.inner p (t • v + w) (t • v + w) =
-        t ^ 2 * g.inner p v v + 2 * t * g.inner p v w + g.inner p w w := by
-    intro t
-    have h_first : g.inner p (t • v + w) =
-        t • g.inner p v + g.inner p w := by
-      rw [map_add, map_smul]
-    rw [h_first, add_apply, smul_apply,
-        smul_eq_mul, ContinuousLinearMap.map_add, ContinuousLinearMap.map_add,
-        ContinuousLinearMap.map_smul, ContinuousLinearMap.map_smul,
-        smul_eq_mul, smul_eq_mul, g.symm p w v]
-    ring
-  have hA_nonneg : 0 ≤ g.inner p v v := by
-    by_cases hv : v = 0
-    · rw [hv]; simp
-    · exact (g.pos p v hv).le
-  have hC_nonneg : 0 ≤ g.inner p w w := by
-    by_cases hw : w = 0
-    · rw [hw]; simp
-    · exact (g.pos p w hw).le
-  by_cases hA_zero : g.inner p v v = 0
-  · have hv_zero : v = 0 := by
-      by_contra hv_ne
-      exact absurd hA_zero (ne_of_gt (g.pos p v hv_ne))
-    have hB_zero : g.inner p v w = 0 := by
-      rw [hv_zero]
-      simp
-    rw [hB_zero, hA_zero]
-    simp
-  · have hA_pos : 0 < g.inner p v v :=
-      lt_of_le_of_ne hA_nonneg (Ne.symm hA_zero)
-    have h_at_t := hq_nonneg (-g.inner p v w / g.inner p v v)
-    rw [hq_expand] at h_at_t
-    have h_simplify :
-        (-g.inner p v w / g.inner p v v) ^ 2 * g.inner p v v +
-            2 * (-g.inner p v w / g.inner p v v) * g.inner p v w +
-            g.inner p w w =
-          g.inner p w w - (g.inner p v w) ^ 2 / g.inner p v v := by
-      field_simp; ring
-    rw [h_simplify] at h_at_t
-    have h_expand :
-        g.inner p v v *
-          (g.inner p w w - (g.inner p v w) ^ 2 / g.inner p v v) =
-          g.inner p v v * g.inner p w w - (g.inner p v w) ^ 2 := by
-      field_simp
-    have h_mul := mul_nonneg hA_pos.le h_at_t
-    rw [h_expand] at h_mul
-    linarith
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem sectionalCurvatureDenominator_nonneg
     (g : SmoothRiemannianMetric I M) (p : M)
     (v w : TangentSpace I p) :
     0 ≤ sectionalCurvatureDenominator (I := I) g p v w := by
   rw [sectionalCurvatureDenominator_def]
-  linarith [chart_metric_cauchy_schwarz (I := I) g p v w]
+  linarith [SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (I := I) g p v w]
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem sectionalCurvatureDenominator_pos_of_linearIndependent

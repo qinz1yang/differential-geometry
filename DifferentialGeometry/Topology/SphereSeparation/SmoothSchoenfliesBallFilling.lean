@@ -17,7 +17,7 @@ local notation "S²" => sphere (0 : E³) 1
 private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by norm_num [Module.finrank_fin_fun]⟩
 
-private theorem isSmoothEmbedding_coe_sphereThree :
+theorem isSmoothEmbedding_coe_sphereThree :
     IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (fun x : S² => (x : E³)) :=
   isSmoothEmbedding_coe_sphere (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 

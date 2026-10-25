@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfOfMemCellInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.RevolutionOfCellInteriorSubsetInterior
+import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFaceBIF
 
 open Set Topology Metric
 
@@ -23,17 +24,14 @@ section Cylinder
 private theorem continuous_radiusSq : Continuous fun p : E3 => p 0 ^ 2 + p 2 ^ 2 := by
   fun_prop
 
-private theorem norm_sq_eq_coords (p : E3) : ‖p‖ ^ 2 = p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2 := by
-  rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-
 private theorem norm_le_of_coords {p : E3} {R : ℝ} (hR : 0 ≤ R)
     (h : p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2 ≤ R ^ 2) : ‖p‖ ≤ R := by
-  have h' : ‖p‖ ^ 2 ≤ R ^ 2 := by rw [norm_sq_eq_coords]; exact h
+  have h' : ‖p‖ ^ 2 ≤ R ^ 2 := by rw [Surface.norm_sq_three]; exact h
   nlinarith [norm_nonneg p]
 
 private theorem norm_lt_of_coords {p : E3} {R : ℝ} (hR : 0 < R)
     (h : p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2 < R ^ 2) : ‖p‖ < R := by
-  have h' : ‖p‖ ^ 2 < R ^ 2 := by rw [norm_sq_eq_coords]; exact h
+  have h' : ‖p‖ ^ 2 < R ^ 2 := by rw [Surface.norm_sq_three]; exact h
   nlinarith [norm_nonneg p]
 
 private theorem isClosed_setOf_band (a b c d : ℝ) :

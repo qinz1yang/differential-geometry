@@ -6,10 +6,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 
-open private TerminalStaticPresentation TerminalStaticPresentation.ofPresented
-  TerminalStaticPresentation.toPresented TerminalStaticPresentation.castOpen
-  TerminalStaticPresentation.witness metric_event_heq_of_retained_event_heq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+open private TerminalStaticPresentation TerminalStaticPresentation.ofPresented TerminalStaticPresentation.toPresented TerminalStaticPresentation.castOpen TerminalStaticPresentation.witness from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+open DifferentialGeometry.RicciFlow.Surgery (metric_event_heq_of_retained_event_heq)
 
 set_option autoImplicit false
 

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteCurveFlow
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
 import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 
 set_option autoImplicit false
 
@@ -32,12 +33,6 @@ private local instance minimizingLimitDual : DifferentialGeometry.ContinuousDual
 private local instance minimizingLimitBilinNormedGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
-
-omit [FiniteDimensional ℝ E] in
-private theorem minimizingLimit_two_le {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
-  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast hr
-  calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
-    _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
 
 omit [FiniteDimensional ℝ E] in
 private theorem tendsto_bilin_apply_self {X : Type*} {l : Filter X}
@@ -156,7 +151,7 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
     filter_upwards [hσ₁.tendsto_atTop.eventually (hexh C hC)] with i hi
     exact hi (hx (σ₁ i))
   have hccont : ContinuousAt c z₀ :=
-    ((contDiffOn_chartCoeff G (minimizingLimit_two_le hr) xInf).continuousOn).continuousAt htgt
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) xInf).continuousOn).continuousAt htgt
   have hBlim : Tendsto (fun i => b (σ₁ i) (ψ (x (σ₁ i)))) atTop (𝓝 (c z₀)) := by
     refine (hccont.tendsto.comp hzlim).congr_dist ?_
     rw [Metric.tendsto_nhds]
@@ -173,7 +168,7 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
     exact pullbackMetricCoefficients_extChartAt_inverse (g (σ₁ i)) hK (j (σ₁ i)) xInf hi hij
       (w (σ₁ i))
   have hco : IsCoercive (c z₀) :=
-    DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun _ hv =>
+    ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
       chartCoeff_pos G xInf hz₀t hv
   obtain ⟨κ, hκ, hκu⟩ := hco
   have hnear : ∀ᶠ i in atTop, ‖b (σ₁ i) (ψ (x (σ₁ i))) - c z₀‖ < κ / 2 := by

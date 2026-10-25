@@ -8,7 +8,7 @@ open CategoryTheory Set
 
 namespace DifferentialGeometry.Topology.VanKampen
 
-private theorem mapOfEq_rfl {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+theorem mapOfEq_rfl {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     (f : C(Y, Z)) (y : Y) :
     FundamentalGroup.mapOfEq f (rfl : f y = f y) = FundamentalGroup.map f y := by
   ext p

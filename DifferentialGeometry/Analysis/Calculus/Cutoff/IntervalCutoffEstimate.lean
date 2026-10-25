@@ -9,7 +9,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-private theorem exists_bound_deriv_smoothTransition :
+theorem exists_bound_deriv_smoothTransition :
     ∃ D : ℝ, 0 < D ∧ ∀ t, |deriv Real.smoothTransition t| ≤ D := by
   have hc : ContDiff ℝ ∞ Real.smoothTransition := Real.smoothTransition.contDiff
   have hd : Continuous (deriv Real.smoothTransition) := hc.continuous_deriv (by simp)

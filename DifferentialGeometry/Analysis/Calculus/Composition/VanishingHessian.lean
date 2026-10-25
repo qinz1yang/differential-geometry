@@ -46,7 +46,7 @@ private theorem norm_second_fderiv_comp_sub_le
   have h2 := mul_le_mul_of_nonneg_right hchain (norm_nonneg (fderiv ℝ σ w))
   nlinarith
 
-private theorem norm_fderiv_order_of_hessian_order
+theorem norm_fderiv_order_of_hessian_order
     {h : ℂ → ℝ} {a : ℂ} {m : ℕ} {C : ℝ}
     (hh : ContDiffAt ℝ 2 h a) (ha : fderiv ℝ h a = 0) (hC : 0 ≤ C)
     (hbound : ∀ᶠ z in 𝓝 a,

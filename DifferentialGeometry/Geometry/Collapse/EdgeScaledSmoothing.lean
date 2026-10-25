@@ -67,7 +67,7 @@ theorem sqrt_gInner_gradFun_le_of_lipschitzWith (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {f : M → ℝ} {L : ℝ≥0} (hf : LipschitzWith L f) {x : M}
     (hx : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :
     Real.sqrt (g.inner x (gradFun g f x) (gradFun g f x)) ≤ L :=
-  grad_norm_le_lip g (fun y z => by
+  grad_norm_le_lip_ne g (fun y z => by
     rw [riemannianEDistOf_eq_riemannianEDist g hEnorm, ← IsRiemannianManifold.out (I := I)]
     exact hf.edist_le_mul y z) hx
 

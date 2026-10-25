@@ -22,13 +22,9 @@ open DifferentialGeometry.Geometry.Connection (trivToE)
 
 open private inner_chartVector_sum from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
-open private mem_regularizedStage_Icc mem_regularizedStage_Ioo LWindow.mem_range_of_mem_Icc
-  contDiffAt_familySeed eq_of_mem_Ioo_of_mem_Icc from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open private isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn
-  hasHistoryLInitialVector_of_eq_of_le exists_stage_window_lift
-  stageRegularizedLagrangian_congr_nhds from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
+open private mem_regularizedStage_Ioo contDiffAt_familySeed eq_of_mem_Ioo_of_mem_Icc from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open private isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn hasHistoryLInitialVector_of_eq_of_le exists_stage_window_lift from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageRegularizedLagrangian_congr_nhds)
 open private lt_stageEndTime_of_mem_stageDomain from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
 

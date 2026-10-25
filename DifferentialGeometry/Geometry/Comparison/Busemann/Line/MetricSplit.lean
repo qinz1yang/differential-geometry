@@ -325,7 +325,7 @@ theorem busemannLevelMetric_inner
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem inner_mfderiv_busemannProdDiffeomorph_inl_eq
+theorem inner_mfderiv_busemannProdDiffeomorph_inl_eq
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -416,7 +416,7 @@ private theorem inner_mfderiv_busemannProdDiffeomorph_inl_eq
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem inner_mfderiv_busemannProdDiffeomorph_inr_eq
+theorem inner_mfderiv_busemannProdDiffeomorph_inr_eq
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -555,7 +555,7 @@ private theorem inner_mfderiv_busemannProdDiffeomorph_inr_eq
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem inner_mfderiv_busemannProdDiffeomorph_inl_inr_eq
+theorem inner_mfderiv_busemannProdDiffeomorph_inl_inr_eq
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -826,269 +826,6 @@ theorem inner_mfderiv_busemannProdDiffeomorph
         hcross
         (inner_mfderiv_busemannProdDiffeomorph_inr_eq
           (I := I) g hEnorm hγ hd hRic e z t s r))
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem inner_mfderiv_busemannProdDiffeomorph_inl
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
-    (hd : 2 < Module.finrank ℝ E)
-    (hRic : RicciBoundedBelow (I := I) g 0)
-    {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
-    let _ : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
-      hEnorm.isContinuousRiemannianBundle
-    let b : M → ℝ := busemann (I := I) γ
-    let J : ModelWithCorners ℝ (Topology.Morse.MorseModel (m + 1)) H :=
-      I.transContinuousLinearEquiv e
-    letI : J.Boundaryless := by
-      constructor
-      change Set.range (I.transContinuousLinearEquiv e) = Set.univ
-      rw [ModelWithCorners.transContinuousLinearEquiv_range, I.range_eq_univ,
-        Set.image_univ]
-      exact Set.range_eq_univ.mpr e.surjective
-    letI : IsManifold J ((⊤ : ℕ∞) : WithTop ℕ∞) M := by
-      dsimp [J]
-      infer_instance
-    let hbJ : ContMDiff J 𝓘(ℝ, ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) b := by
-      exact (ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_left
-        (I := I) (e := e)).2 (hγ.busemann_contMDiff (I := I) hEnorm hd hRic)
-    let hregJ : ∀ x : M, b x = 0 → ¬ Topology.Morse.IsCriticalPointAt J b x := by
-      intro x _ hx
-      exact mfderiv_busemann_ne_zero (I := I) g hEnorm hγ.positive_ray x
-        ((hγ.busemann_contMDiff hEnorm hd hRic).contMDiffAt.mdifferentiableAt (by simp))
-        ((Topology.Morse.isCriticalPointAt_transContinuousLinearEquiv_iff I e b x).1 hx)
-    letI : ChartedSpace (Topology.Morse.MorseModel m)
-        (Topology.Morse.LevelSetSpace b 0) :=
-      Topology.Morse.manifoldLevelSetChartedSpace J b 0 hbJ hregJ
-    letI : IsManifold (𝓘(ℝ, Topology.Morse.MorseModel m)) (⊤ : ℕ∞)
-        (Topology.Morse.LevelSetSpace b 0) :=
-      Topology.Morse.manifoldLevelSetIsManifold J b 0 hbJ hregJ
-    let Φ := busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-    ∀ (z : Topology.Morse.LevelSetSpace b 0) (t : ℝ)
-        (v w : Topology.Morse.MorseModel m),
-      g.inner (Φ (z, t))
-          (mfderiv
-            ((𝓘(ℝ, Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ)) I
-            Φ (z, t) (v, 0))
-          (mfderiv
-            ((𝓘(ℝ, Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ)) I
-            Φ (z, t) (w, 0)) =
-        (busemannLevelMetric (I := I) g hEnorm hγ hd hRic e).inner z v w :=
-  let _ : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
-    hEnorm.isContinuousRiemannianBundle
-  let b : M → ℝ := busemann (I := I) γ
-  let J : ModelWithCorners ℝ (Topology.Morse.MorseModel (m + 1)) H :=
-    I.transContinuousLinearEquiv e
-  letI : J.Boundaryless := by
-    constructor
-    change Set.range (I.transContinuousLinearEquiv e) = Set.univ
-    rw [ModelWithCorners.transContinuousLinearEquiv_range, I.range_eq_univ,
-      Set.image_univ]
-    exact Set.range_eq_univ.mpr e.surjective
-  letI : IsManifold J ((⊤ : ℕ∞) : WithTop ℕ∞) M := by
-    dsimp [J]
-    infer_instance
-  let hbJ : ContMDiff J 𝓘(ℝ, ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) b := by
-    exact (ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_left
-      (I := I) (e := e)).2 (hγ.busemann_contMDiff (I := I) hEnorm hd hRic)
-  let hregJ : ∀ x : M, b x = 0 → ¬ Topology.Morse.IsCriticalPointAt J b x := by
-    intro x _ hx
-    exact mfderiv_busemann_ne_zero (I := I) g hEnorm hγ.positive_ray x
-        ((hγ.busemann_contMDiff hEnorm hd hRic).contMDiffAt.mdifferentiableAt (by simp))
-      ((Topology.Morse.isCriticalPointAt_transContinuousLinearEquiv_iff I e b x).1 hx)
-  letI : ChartedSpace (Topology.Morse.MorseModel m)
-      (Topology.Morse.LevelSetSpace b 0) :=
-    Topology.Morse.manifoldLevelSetChartedSpace J b 0 hbJ hregJ
-  letI : IsManifold (𝓘(ℝ, Topology.Morse.MorseModel m)) (⊤ : ℕ∞)
-      (Topology.Morse.LevelSetSpace b 0) :=
-    Topology.Morse.manifoldLevelSetIsManifold J b 0 hbJ hregJ
-  letI : T2Space (Topology.Morse.LevelSetSpace b 0) := inferInstance
-  let Φ := busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-  by
-    dsimp only
-    intro z t v w
-    have hflat : (flatModelMetric ℝ).inner t 0 0 = 0 := map_zero _
-    exact (inner_mfderiv_busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-      z t v w 0 0).trans ((congrArg (fun q ↦
-        (busemannLevelMetric (I := I) g hEnorm hγ hd hRic e).inner z v w + q)
-          hflat).trans (add_zero _))
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem inner_mfderiv_busemannProdDiffeomorph_inr
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
-    (hd : 2 < Module.finrank ℝ E)
-    (hRic : RicciBoundedBelow (I := I) g 0)
-    {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
-    let _ : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
-      hEnorm.isContinuousRiemannianBundle
-    let b : M → ℝ := busemann (I := I) γ
-    let J : ModelWithCorners ℝ (Topology.Morse.MorseModel (m + 1)) H :=
-      I.transContinuousLinearEquiv e
-    letI : J.Boundaryless := by
-      constructor
-      change Set.range (I.transContinuousLinearEquiv e) = Set.univ
-      rw [ModelWithCorners.transContinuousLinearEquiv_range, I.range_eq_univ,
-        Set.image_univ]
-      exact Set.range_eq_univ.mpr e.surjective
-    letI : IsManifold J ((⊤ : ℕ∞) : WithTop ℕ∞) M := by
-      dsimp [J]
-      infer_instance
-    let hbJ : ContMDiff J 𝓘(ℝ, ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) b := by
-      exact (ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_left
-        (I := I) (e := e)).2 (hγ.busemann_contMDiff (I := I) hEnorm hd hRic)
-    let hregJ : ∀ x : M, b x = 0 → ¬ Topology.Morse.IsCriticalPointAt J b x := by
-      intro x _ hx
-      exact mfderiv_busemann_ne_zero (I := I) g hEnorm hγ.positive_ray x
-        ((hγ.busemann_contMDiff hEnorm hd hRic).contMDiffAt.mdifferentiableAt (by simp))
-        ((Topology.Morse.isCriticalPointAt_transContinuousLinearEquiv_iff I e b x).1 hx)
-    letI : ChartedSpace (Topology.Morse.MorseModel m)
-        (Topology.Morse.LevelSetSpace b 0) :=
-      Topology.Morse.manifoldLevelSetChartedSpace J b 0 hbJ hregJ
-    letI : IsManifold (𝓘(ℝ, Topology.Morse.MorseModel m)) (⊤ : ℕ∞)
-        (Topology.Morse.LevelSetSpace b 0) :=
-      Topology.Morse.manifoldLevelSetIsManifold J b 0 hbJ hregJ
-    let Φ := busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-    ∀ (z : Topology.Morse.LevelSetSpace b 0) (t s r : ℝ),
-      g.inner (Φ (z, t))
-          (mfderiv
-            ((𝓘(ℝ, Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ)) I
-            Φ (z, t) (0, s))
-          (mfderiv
-            ((𝓘(ℝ, Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ)) I
-            Φ (z, t) (0, r)) =
-        (flatModelMetric ℝ).inner t s r :=
-  let _ : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
-    hEnorm.isContinuousRiemannianBundle
-  let b : M → ℝ := busemann (I := I) γ
-  let J : ModelWithCorners ℝ (Topology.Morse.MorseModel (m + 1)) H :=
-    I.transContinuousLinearEquiv e
-  letI : J.Boundaryless := by
-    constructor
-    change Set.range (I.transContinuousLinearEquiv e) = Set.univ
-    rw [ModelWithCorners.transContinuousLinearEquiv_range, I.range_eq_univ,
-      Set.image_univ]
-    exact Set.range_eq_univ.mpr e.surjective
-  letI : IsManifold J ((⊤ : ℕ∞) : WithTop ℕ∞) M := by
-    dsimp [J]
-    infer_instance
-  let hbJ : ContMDiff J 𝓘(ℝ, ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) b := by
-    exact (ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_left
-      (I := I) (e := e)).2 (hγ.busemann_contMDiff (I := I) hEnorm hd hRic)
-  let hregJ : ∀ x : M, b x = 0 → ¬ Topology.Morse.IsCriticalPointAt J b x := by
-    intro x _ hx
-    exact mfderiv_busemann_ne_zero (I := I) g hEnorm hγ.positive_ray x
-        ((hγ.busemann_contMDiff hEnorm hd hRic).contMDiffAt.mdifferentiableAt (by simp))
-      ((Topology.Morse.isCriticalPointAt_transContinuousLinearEquiv_iff I e b x).1 hx)
-  letI : ChartedSpace (Topology.Morse.MorseModel m)
-      (Topology.Morse.LevelSetSpace b 0) :=
-    Topology.Morse.manifoldLevelSetChartedSpace J b 0 hbJ hregJ
-  letI : IsManifold (𝓘(ℝ, Topology.Morse.MorseModel m)) (⊤ : ℕ∞)
-      (Topology.Morse.LevelSetSpace b 0) :=
-    Topology.Morse.manifoldLevelSetIsManifold J b 0 hbJ hregJ
-  letI : T2Space (Topology.Morse.LevelSetSpace b 0) := inferInstance
-  let Φ := busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-  by
-    dsimp only
-    intro z t s r
-    have hlevel : (busemannLevelMetric (I := I) g hEnorm hγ hd hRic e).inner z 0 0 = 0 :=
-      map_zero _
-    exact (inner_mfderiv_busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-      z t 0 0 s r).trans ((congrArg (fun q ↦ q + (flatModelMetric ℝ).inner t s r)
-        hlevel).trans (zero_add _))
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem inner_mfderiv_busemannProdDiffeomorph_inl_inr
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} (hγ : IsMinimizingLine (I := I) g γ)
-    (hd : 2 < Module.finrank ℝ E)
-    (hRic : RicciBoundedBelow (I := I) g 0)
-    {m : ℕ} (e : E ≃L[ℝ] Topology.Morse.MorseModel (m + 1)) :
-    let _ : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
-      hEnorm.isContinuousRiemannianBundle
-    let b : M → ℝ := busemann (I := I) γ
-    let J : ModelWithCorners ℝ (Topology.Morse.MorseModel (m + 1)) H :=
-      I.transContinuousLinearEquiv e
-    letI : J.Boundaryless := by
-      constructor
-      change Set.range (I.transContinuousLinearEquiv e) = Set.univ
-      rw [ModelWithCorners.transContinuousLinearEquiv_range, I.range_eq_univ,
-        Set.image_univ]
-      exact Set.range_eq_univ.mpr e.surjective
-    letI : IsManifold J ((⊤ : ℕ∞) : WithTop ℕ∞) M := by
-      dsimp [J]
-      infer_instance
-    let hbJ : ContMDiff J 𝓘(ℝ, ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) b := by
-      exact (ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_left
-        (I := I) (e := e)).2 (hγ.busemann_contMDiff (I := I) hEnorm hd hRic)
-    let hregJ : ∀ x : M, b x = 0 → ¬ Topology.Morse.IsCriticalPointAt J b x := by
-      intro x _ hx
-      exact mfderiv_busemann_ne_zero (I := I) g hEnorm hγ.positive_ray x
-        ((hγ.busemann_contMDiff hEnorm hd hRic).contMDiffAt.mdifferentiableAt (by simp))
-        ((Topology.Morse.isCriticalPointAt_transContinuousLinearEquiv_iff I e b x).1 hx)
-    letI : ChartedSpace (Topology.Morse.MorseModel m)
-        (Topology.Morse.LevelSetSpace b 0) :=
-      Topology.Morse.manifoldLevelSetChartedSpace J b 0 hbJ hregJ
-    letI : IsManifold (𝓘(ℝ, Topology.Morse.MorseModel m)) (⊤ : ℕ∞)
-        (Topology.Morse.LevelSetSpace b 0) :=
-      Topology.Morse.manifoldLevelSetIsManifold J b 0 hbJ hregJ
-    let Φ := busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-    ∀ (z : Topology.Morse.LevelSetSpace b 0) (t s : ℝ)
-        (v : Topology.Morse.MorseModel m),
-      g.inner (Φ (z, t))
-          (mfderiv
-            ((𝓘(ℝ, Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ)) I
-            Φ (z, t) (v, 0))
-          (mfderiv
-            ((𝓘(ℝ, Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ)) I
-            Φ (z, t) (0, s)) = 0 :=
-  let _ : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
-    hEnorm.isContinuousRiemannianBundle
-  let b : M → ℝ := busemann (I := I) γ
-  let J : ModelWithCorners ℝ (Topology.Morse.MorseModel (m + 1)) H :=
-    I.transContinuousLinearEquiv e
-  letI : J.Boundaryless := by
-    constructor
-    change Set.range (I.transContinuousLinearEquiv e) = Set.univ
-    rw [ModelWithCorners.transContinuousLinearEquiv_range, I.range_eq_univ,
-      Set.image_univ]
-    exact Set.range_eq_univ.mpr e.surjective
-  letI : IsManifold J ((⊤ : ℕ∞) : WithTop ℕ∞) M := by
-    dsimp [J]
-    infer_instance
-  let hbJ : ContMDiff J 𝓘(ℝ, ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) b := by
-    exact (ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_left
-      (I := I) (e := e)).2 (hγ.busemann_contMDiff (I := I) hEnorm hd hRic)
-  let hregJ : ∀ x : M, b x = 0 → ¬ Topology.Morse.IsCriticalPointAt J b x := by
-    intro x _ hx
-    exact mfderiv_busemann_ne_zero (I := I) g hEnorm hγ.positive_ray x
-        ((hγ.busemann_contMDiff hEnorm hd hRic).contMDiffAt.mdifferentiableAt (by simp))
-      ((Topology.Morse.isCriticalPointAt_transContinuousLinearEquiv_iff I e b x).1 hx)
-  letI : ChartedSpace (Topology.Morse.MorseModel m)
-      (Topology.Morse.LevelSetSpace b 0) :=
-    Topology.Morse.manifoldLevelSetChartedSpace J b 0 hbJ hregJ
-  letI : IsManifold (𝓘(ℝ, Topology.Morse.MorseModel m)) (⊤ : ℕ∞)
-      (Topology.Morse.LevelSetSpace b 0) :=
-    Topology.Morse.manifoldLevelSetIsManifold J b 0 hbJ hregJ
-  letI : T2Space (Topology.Morse.LevelSetSpace b 0) := inferInstance
-  let Φ := busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-  by
-    dsimp only
-    intro z t s v
-    have hlevel : (busemannLevelMetric (I := I) g hEnorm hγ hd hRic e).inner z v 0 = 0 :=
-      map_zero _
-    have hflat : (flatModelMetric ℝ).inner t 0 s = 0 := by
-      exact DFunLike.congr_fun ((flatModelMetric ℝ).inner t).map_zero s
-    exact (inner_mfderiv_busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e
-      z t v 0 0 s).trans ((congrArg₂ (· + ·) hlevel hflat).trans (zero_add _))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

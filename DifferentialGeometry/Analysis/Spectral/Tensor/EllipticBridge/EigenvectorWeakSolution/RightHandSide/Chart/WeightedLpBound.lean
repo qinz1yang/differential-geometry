@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RotationL2Bounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.WeightedL2Bounds
 import DifferentialGeometry.Analysis.Integration.Lp.FiniteSum
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.WeakPartials
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -74,18 +75,6 @@ private lemma le_sixSum (a₁ a₂ a₃ a₄ a₅ a₆ : ℝ≥0∞) :
 end Aggregate
 
 section MainBound
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma eigenIdx_val_pos
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val := by
-  obtain ⟨u, hu_mem, hu_ne⟩ := i.fst.hasEigenvalue.exists_hasEigenvector
-  have hu_in : u ∈ tensorResolventEigenspace
-      (I := I) (M := M) g r s i.fst.val := hu_mem
-  exact (tensorResolvent_eigenvalue_mem_unit_interval
-    (I := I) (M := M) g r s hu_in hu_ne).1
 
 end MainBound
 
@@ -197,22 +186,6 @@ private lemma eigenvectorChartCrossRightContraction_memLp_unconditional :
         g r s i α P₀ P Q))
 
 omit [CompleteSpace E] in
-private lemma covPrincipalRotationCoeffLimit_memLp_unconditional :
-    MemLp (covPrincipalRotationCoeffLimit (I := I) (M := M) g r s i α P₀) 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-      (chartTargetEuclid (I := I) (M := M) α)) :=
-  covPrincipalRotationCoeffLimit_memLp_weighted
-    (I := I) (M := M) g r s i α P₀
-
-omit [CompleteSpace E] in
-private lemma covLowerOrderRotationValueCoeffLimit_memLp_unconditional :
-    MemLp (covLowerOrderRotationValueCoeffLimit (I := I) (M := M) g r s i α P₀) 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-      (chartTargetEuclid (I := I) (M := M) α)) :=
-  covLowerOrderRotationValueCoeffLimit_memLp_weighted
-    (I := I) (M := M) g r s i α P₀
-
-omit [CompleteSpace E] in
 private lemma weightedGradCoeffDivLimit_sum_memLp_unconditional :
     MemLp
       (fun y => ∑ l : Fin (Module.finrank ℝ E),
@@ -237,29 +210,6 @@ private lemma weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel_unconditi
     Finset.sum_eq_zero (fun l _ =>
       weightedGradCoeffDivLimit_eq_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ l hy))
-
-omit [CompleteSpace E] in
-private lemma crossRightGradCoeffDivLimit_memLp_weighted :
-    MemLp (crossRightGradCoeffDivLimit (I := I) (M := M)
-        g r s i α P₀) 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
-  classical
-  have h_plain : MemLp (crossRightGradCoeffDivLimit (I := I) (M := M)
-      g r s i α P₀) 2
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
-    crossRightGradCoeffDivLimit_memLp (I := I) (M := M)
-      g r s i α P₀
-  exact memLp_chartPulledWeightedMeasure_of_memLp_volume_of_ae_zero_off_compact
-    (I := I) (M := M) g α
-    (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_measurableSet (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-    (Filter.Eventually.of_forall (fun y hy =>
-      crossRightGradCoeffDivLimit_eq_zero_off_chartPouKernel
-        (I := I) (M := M) g r s i α P₀ hy))
-    h_plain
 
 omit [CompleteSpace E] in
 private lemma eigenvectorChartWeightedDivergence_memLp_unconditional :

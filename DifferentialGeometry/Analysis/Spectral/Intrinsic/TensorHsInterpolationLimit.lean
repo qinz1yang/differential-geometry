@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Interpolation
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -146,18 +147,6 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma weight_mul_coeff_sq_le_normSq {σ : ℝ}
-    (T : TensorHs (I := I) (M := M) g r s σ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 ≤ ‖T‖ ^ 2 := by
-  rw [norm_sq_eq_tsum (I := I) (M := M) T]
-  refine Summable.le_tsum T.weighted_summable i (fun j _ => ?_)
-  have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) j σ :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) j σ
-  positivity
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
 lemma coeff_tendsto_zero_of_norm_tendsto_zero {σ : ℝ}
     (d : ℕ → TensorHs (I := I) (M := M) g r s σ)
     (hd : Tendsto (fun n => ‖d n‖) atTop (𝓝 0))
@@ -171,7 +160,7 @@ lemma coeff_tendsto_zero_of_norm_tendsto_zero {σ : ℝ}
     have hsqrtpos : 0 < Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) :=
       Real.sqrt_pos.mpr hwpos
     have hterm : tensorSobolevWeight (I := I) (M := M) i σ * ((d n).coeff i) ^ 2 ≤
-        ‖d n‖ ^ 2 := weight_mul_coeff_sq_le_normSq (I := I) (M := M) (d n) i
+        ‖d n‖ ^ 2 := DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsWeightMulCoeffSqLeNormSq (I := I) (M := M) (d n) i
     have hsq : ((d n).coeff i) ^ 2 ≤
         ((Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))⁻¹ * ‖d n‖) ^ 2 := by
       have hsqrt_sq :

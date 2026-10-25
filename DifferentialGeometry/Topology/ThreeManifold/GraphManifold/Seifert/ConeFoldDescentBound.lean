@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
-private theorem norm_modelCoordinates_le (p : ModelCoordinates) : ‖p‖ ≤ |p 0| + |p 1| + |p 2| := by
+theorem norm_modelCoordinates_le (p : ModelCoordinates) : ‖p‖ ≤ |p 0| + |p 1| + |p 2| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_three]
   simp only [Real.norm_eq_abs, sq_abs]
   rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ |p 0| + |p 1| + |p 2|)]

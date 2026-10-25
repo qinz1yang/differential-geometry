@@ -80,19 +80,9 @@ end TorusMatrix
 
 section MarkedMaps
 
-private theorem markedMap_cast_refl {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (f : C(X, Y)) (x : X) {y : Y} (h : f x = y) :
-    DifferentialGeometry.Topology.markedMap f x ((Path.refl y).cast rfl h) = FundamentalGroup.mapOfEq f h := by
-  subst h
-  ext a
-  change fundamentalGroupChangeBasepoint (Path.refl (f x)) (FundamentalGroup.map f x a) =
-    FundamentalGroup.mapOfEq f rfl a
-  rw [changeBasepoint_refl, FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
-  rfl
-
 theorem torusAut_eq_mapOfEq (f : C(Torus, Torus)) (h : f torusBase = torusBase) :
     torusAut f = FundamentalGroup.mapOfEq f h := by
-  rw [torusAut_eq f ((Path.refl torusBase).cast rfl h), markedMap_cast_refl]
+  rw [torusAut_eq f ((Path.refl torusBase).cast rfl h), markedMap_constant_path]
 
 theorem torusMapMatrix_matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
     torusMapMatrix (Circle.matrixContinuousMap A) = A := by

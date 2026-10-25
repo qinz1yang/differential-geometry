@@ -75,7 +75,7 @@ private theorem nabla0SFun_one_eval_smooth_slots
     simp
   simpa [V, hupdate] using h
 
-private theorem leviCivita_nablaDuSec_pointwise_symm_direct
+theorem leviCivita_nablaDuSec_pointwise_symm_direct
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (u : M -> Real)
     (hu : ContMDiff I 𝓘(Real, Real) ∞ u)
@@ -200,33 +200,6 @@ private theorem leviCivita_nablaDuSec_coordFrame_symm
     (coordinateFrameAtToBasis (I := I) x i)
     (coordinateFrameAtToBasis (I := I) x j)
 
-private theorem leviCivita_nablaDuSec_pointwise_symm
-    [T2Space M]
-    (g : SmoothRiemannianMetric I M) (u : M -> Real)
-    (hu : ContMDiff I 𝓘(Real, Real) ∞ u)
-    (duSec : OneFormSection (I := I) (M := M))
-    (nablaDuSec : TwoTensorSection (I := I) (M := M))
-    (hnabla : NablaOneFormRealizes (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) duSec nablaDuSec)
-    (hdu : DuFieldRealizes (I := I) u duSec)
-    (x : M) :
-    ∀ U V : TangentSpace I x,
-      nablaDuSec x (vec2 U V) = nablaDuSec x (vec2 V U) := by
-  intro U V
-  have hsymm := DifferentialGeometry.Tensor.Coordinates.tensor0S_two_symm_of_coordFrame
-    (I := I) (coordinateFrameAtToBasis (I := I) x) (nablaDuSec x) ?_
-  · exact hsymm U V
-  intro i j
-  have h := leviCivita_nablaDuSec_coordFrame_symm
-    (I := I) g u hu duSec nablaDuSec hnabla hdu x i j
-  rw [coordinateFrameAt_toBasis_apply, coordinateFrameAt_toBasis_apply] at h
-  change nablaDuSec x
-      (fun q : Fin 2 => if q = 0 then coordinateFrameAt x i x else coordinateFrameAt x j x) =
-    nablaDuSec x
-      (fun q : Fin 2 => if q = 0 then coordinateFrameAt x j x else coordinateFrameAt x i x) at h
-  rw [coordinateFrameAt_toBasis_apply, coordinateFrameAt_toBasis_apply]
-  exact h
-
 theorem hessSymm
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (u : M -> Real)
@@ -252,7 +225,7 @@ theorem hessSymm
   have hdu : DuFieldRealizes (I := I) u du := by
     simpa [du] using duSec_realizes (I := I) u hu
   simpa [cov, hcov, du, Hess] using
-    leviCivita_nablaDuSec_pointwise_symm
+    leviCivita_nablaDuSec_pointwise_symm_direct
       (I := I) g u hu du Hess hnabla hdu x U V
 
 theorem oneFormLastTwoSymmAt_of_leviCivita_du
@@ -276,7 +249,7 @@ theorem oneFormLastTwoSymmAt_of_leviCivita_du
       nablaDuSec y (vec2 (I := I) U V) =
         nablaDuSec y (vec2 (I := I) V U) :=
     fun y U V =>
-      leviCivita_nablaDuSec_pointwise_symm
+      leviCivita_nablaDuSec_pointwise_symm_direct
         (I := I) g u hu duSec nablaDuSec hnabla hdu y U V
   intro X Y Z
   let cov := leviCivitaConnectionOfMetric (I := I) g

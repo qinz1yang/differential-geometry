@@ -152,7 +152,7 @@ theorem phi_dev_h2_uniform
   let P : SmoothCcTensor g 0 2 := convexPerturbation (I := I) g T T' s
   let g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g T T' hδ hδ' s
   have hP : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ R := by
-    exact convex_hs_bound (I := I) (M := M) g T T' hs0 hs1 hT hT'
+    exact convexPerturbation_hsNorm_le (I := I) (M := M) g T T' hs0 hs1 hT hT'
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt ⟨hs0, hs1⟩
   have htie : ∀ (y : M) (v w : TangentSpace I y),

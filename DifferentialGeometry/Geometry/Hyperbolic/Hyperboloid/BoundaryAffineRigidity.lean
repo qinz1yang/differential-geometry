@@ -10,12 +10,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "inv₂" => EuclideanGeometry.inversion (0 : ℂ) 2
 
-private theorem inversion_zero_two_smul (z : ℂ) : inv₂ z = (4 / ‖z‖ ^ 2 : ℝ) • z := by
-  simp only [EuclideanGeometry.inversion, dist_zero_right, vsub_eq_sub, sub_zero,
-    vadd_eq_add, add_zero]
-  congr 1
-  norm_num [div_pow]
-
 private theorem similarity_of_inversion_intertwining (L M : ℂ ≃ₗ[ℝ] ℂ)
     (h : ∀ z : ℂ, z ≠ 0 → M (inv₂ z) = inv₂ (L z)) :
     ∃ c : ℝ, 0 < c ∧ ∃ Q : ℂ ≃ₗᵢ[ℝ] ℂ, ∀ z : ℂ, L z = c • Q z := by
@@ -24,7 +18,7 @@ private theorem similarity_of_inversion_intertwining (L M : ℂ ≃ₗ[ℝ] ℂ)
   have hrad (z : ℂ) (hz : z ≠ 0) : T z = r z • z := by
     have hn : ‖z‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hz)
     have hh := congrArg L.symm (h z hz)
-    simp only [inversion_zero_two_smul, map_smul, L.symm_apply_apply] at hh
+    simp only [inversion_zero_two, map_smul, L.symm_apply_apply] at hh
     have hh' := congrArg (fun w : ℂ => (‖z‖ ^ 2 / 4 : ℝ) • w) hh
     rw [smul_smul, smul_smul] at hh'
     have hleft : (‖z‖ ^ 2 / 4 : ℝ) * (4 / ‖z‖ ^ 2) = 1 := by field_simp [hn]
@@ -82,17 +76,6 @@ private theorem similarity_of_inversion_intertwining (L M : ℂ ≃ₗ[ℝ] ℂ)
   change L z = c • (c⁻¹ • L z)
   rw [smul_smul, mul_inv_cancel₀ hc.ne', one_smul]
 
-private theorem inverse_north_ne_of_move (e : Hyperboloid E3 ≃ᵢ Hyperboloid E3)
-    (he : boundaryHomeomorph e sphereNorthPole ≠ sphereNorthPole) :
-    (boundaryHomeomorph e).symm sphereNorthPole ≠ sphereNorthPole := by
-  intro h
-  apply he
-  calc
-    boundaryHomeomorph e sphereNorthPole =
-        boundaryHomeomorph e ((boundaryHomeomorph e).symm sphereNorthPole) :=
-      congrArg (boundaryHomeomorph e) h.symm
-    _ = sphereNorthPole := (boundaryHomeomorph e).apply_symm_apply _
-
 private theorem north_fixed_of_affine_stereographic (H : S2 ≃ₜ S2) (A : ℂ ≃ᵃ[ℝ] ℂ)
     (hA : ∀ z : ℂ, H (stereographicComplex.symm z).val =
       (stereographicComplex.symm (A z)).val) :
@@ -122,10 +105,10 @@ theorem exists_similarity_of_affine_boundary_conjugacy
     rw [hHn, hp] at hh
     exact he (H.injective (hh.trans hHn.symm))
   let a := stereographicComplex
-    ⟨(boundaryHomeomorph e).symm sphereNorthPole, inverse_north_ne_of_move e he⟩
+    ⟨(boundaryHomeomorph e).symm sphereNorthPole, inverse_north_ne e he⟩
   let b := stereographicComplex ⟨boundaryHomeomorph e sphereNorthPole, he⟩
   let a' := stereographicComplex
-    ⟨(boundaryHomeomorph e').symm sphereNorthPole, inverse_north_ne_of_move e' he'⟩
+    ⟨(boundaryHomeomorph e').symm sphereNorthPole, inverse_north_ne e' he'⟩
   let b' := stereographicComplex ⟨boundaryHomeomorph e' sphereNorthPole, he'⟩
   have hchi : Function.Injective (fun z : ℂ => (stereographicComplex.symm z).val) := by
     intro z w hzw

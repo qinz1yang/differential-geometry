@@ -295,7 +295,7 @@ theorem eventually_nonempty_boundaryPacketsBFRZ
   have htypes := y7'.1
   have y7 := y7'.2
   let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
-  exact ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, connectedSpace_pieceInterior_top (W n),
+  exact ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, Seifert.connectedSpace_pieceInterior_top (W n),
     ĝ n, O n, hO n, hKO n, heqO n, hle n, hcN, fun oM => ⟨
     { toLocalPacketsOnBFR := {
       toLocalPacketsOnBF :=

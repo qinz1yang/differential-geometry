@@ -785,8 +785,8 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
       rP v ∈ (D.chart p hp).rightModelSphere ε := by
     intro v hv
     have hn : 0 < ‖v‖ := norm_pos_iff.2 hv
-    refine ⟨ModelField.negPart_recombine (D.chart p hp).hk _ _, ?_⟩
-    rw [ModelField.posPart_recombine, norm_smul, Real.norm_eq_abs,
+    refine ⟨Morse.CellAttachment.negPart_recombine (D.chart p hp).hk _ _, ?_⟩
+    rw [Morse.CellAttachment.posPart_recombine, norm_smul, Real.norm_eq_abs,
       abs_of_nonneg (div_nonneg hs2.le hn.le), div_mul_cancel₀ _ hn.ne', Real.sq_sqrt (by linarith only [hε])]
   have hrPR : ∀ v : EuclideanSpace ℝ (Fin (n - (D.chart p hp).k)), v ≠ 0 →
       morseNorm n (rP v) ≤ (D.chart p hp).R := fun v hv =>
@@ -831,7 +831,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     simp only [hGRf, hΦR]
     rw [hflowR, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc _ (hrPR v hv0))]
     simp only [hrP]
-    rw [ModelField.posPart_recombine, hv, div_one, smul_smul, inv_mul_cancel₀ hs2.ne', one_smul]
+    rw [Morse.CellAttachment.posPart_recombine, hv, div_one, smul_smul, inv_mul_cancel₀ hs2.ne', one_smul]
   have hΦGR : ∀ z ∈ D.rightSphere p hp ε c, ‖GRf z‖ = 1 ∧ ΦR (GRf z) = z := by
     rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
     have hyR := (D.chart p hp).morseNorm_le_R_of_mem_rightModelSphere hRp.le hy

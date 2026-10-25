@@ -9,7 +9,7 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-private theorem exists_embedded_open_subset_of_locallyCompact
+theorem exists_embedded_open_subset_of_locallyCompact
     {X Y : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
     [TopologicalSpace Y] [T2Space Y]
     {f : X → Y} (hf : Continuous f) (hloc : IsLocallyInjective f)
@@ -26,7 +26,7 @@ private theorem exists_embedded_open_subset_of_locallyCompact
   simpa only [Set.domRestrict_eq, Function.comp_def] using
     hemb.comp (IsEmbedding.inclusion (show interior K ⊆ K from interior_subset))
 
-private theorem map_nhds_eq_image_nhdsWithin_of_embedded_open
+theorem map_nhds_eq_image_nhdsWithin_of_embedded_open
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} {U : Set X} (hU : IsOpen U)
     (hemb : IsEmbedding (U.domRestrict f)) {x : X} (hx : x ∈ U) :

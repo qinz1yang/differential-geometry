@@ -24,7 +24,7 @@ local instance carrierSmooth_StageRowsJN74 : IsManifold (𝓡∂ 3) ∞ carrier.
 local instance radialSlimsCountSubsingleton74 : Subsingleton (Fin radialSlims.count) :=
   inferInstanceAs (Subsingleton (Fin 1))
 
-private theorem radialK3Req74_aux :
+theorem radialK3Req74_aux :
     radialSlimStage74.slabImage ∪ radialSlimStage74.facePoints ⊆ interior radialSlimInterval := by
   change (∅ : Set (EuclideanSpace ℝ (Fin 1))) ∪ ∅ ⊆ interior radialSlimInterval
   simp
@@ -86,26 +86,22 @@ theorem radialCut74_M₃ : radialCut74.M₃ = radialCircleBundle.region := by
   rw [radialCut74_M₂, radialCut74_edgeSet]
   exact radial_M3_circle
 
-theorem radialReq74 :
-    radialSlimStage74.slabImage ∪ radialSlimStage74.facePoints ⊆ interior radialSlimInterval :=
-  radialK3Req74_aux
-
 theorem radialEdgeFacts74 : EdgeCutFacts74 radialStage74 radialCut74 :=
   edgeCutFacts_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
 
 def radialCircleFacts74 : CircleCutFacts74 radialStage74 radialCut74 :=
   circleCutFacts_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
     (radialCut74_M₃.trans radialCut74_circleRegion.symm)
 
 def radialEdgeModels74 :
     EdgeComponentModels (edgeBundle74 radialStage74 radialCut74 radialEdgeFacts74) :=
   edgeModels_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialReq74 (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
     radialEdgeComponentModels
 
 def radialRows74 : StageCutRows74 radialStage74 radialCut74 where

@@ -114,7 +114,7 @@ theorem WindowedModelWitness.exists_blowup_limit
             (mfderiv I3 I3 (G.map i) y v) (mfderiv I3 I3 (G.map i) y v) := hh
       rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
       linarith
-    have hcap := ball_subset_image_of_metric_lower_crossModel (L.S.base.metric 0)
+    have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (L.S.base.metric 0)
       (X.obj ((phi ∘ sigma) i)).metric (G.partialDiffeomorph i) L.basepoint
       hR hsqrt hK hsrc hlower
     have hr' : r ≤ R / Real.sqrt 2 := by
@@ -130,7 +130,7 @@ theorem WindowedModelWitness.exists_blowup_limit
       have hb : G.partialDiffeomorph i L.basepoint = (X.obj ((phi ∘ sigma) i)).basepoint :=
         G.basepoint_map i
       rw [hb]
-      exact riemannianBallOf_mono _ _ hr' hy
+      exact DifferentialGeometry.riemannianBallOf_mono _ _ hr' hy
     obtain ⟨z, hz, hzy⟩ := hcap hy'
     exact ⟨z, hsrc hz, hzy⟩
   obtain ⟨tau, htau, O, hO⟩ := exists_subsequence_preserves_tangentOrientation G

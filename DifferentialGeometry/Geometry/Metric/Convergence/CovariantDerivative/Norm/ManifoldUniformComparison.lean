@@ -139,7 +139,7 @@ theorem exists_manifold_uniform_iterated_covariant_derivative_norm_comparison
     covariant_derivative_norm_comparison_of_intrinsic_metric_equivalence g gRef T p
       (x := x) hC (hequiv x hx) 1 Cc zero_le_one hCc hF3 r hr0 hrp
 
-private theorem metricDerivNorm_eq_sqrt_normSq_iterCov {M : Type*} [TopologicalSpace M]
+theorem metricDerivNorm_eq_sqrt_normSq_iterCov {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     (A B R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
     metricDerivNorm q A B R x =

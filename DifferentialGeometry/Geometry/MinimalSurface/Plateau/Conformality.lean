@@ -96,8 +96,8 @@ theorem norm_hopfDifferentialCoefficient_le_diskMapEnergyDensity
   have hc := hp.abs_apply_le_mul_self_add_inv_mul_self (1 : ℂ) Complex.I
     (show (0 : ℝ) < 1 by norm_num)
   simp only [one_mul, inv_one] at hc
-  have ha := metric_inner_self_nonneg g (U z) (diskMapPartial U z 1)
-  have hb := metric_inner_self_nonneg g (U z) (diskMapPartial U z Complex.I)
+  have ha := DifferentialGeometry.metric_inner_self_nonneg g (U z) (diskMapPartial U z 1)
+  have hb := DifferentialGeometry.metric_inner_self_nonneg g (U z) (diskMapPartial U z Complex.I)
   change 0 ≤ Q 1 1 at ha
   change 0 ≤ Q Complex.I Complex.I at hb
   change |Q 1 Complex.I| ≤ (Q 1 1 + Q Complex.I Complex.I) / 2 at hc
@@ -197,7 +197,7 @@ theorem diskMapConformalAt_of_holomorphic_hopf_of_radial_variations
     ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g (diskExtension q) z := by
   have hi := integrableOn_hopfDifferentialCoefficient_of_differentiableOn g
     Metric.isOpen_ball.measurableSet hhol henergy
-  have hzero := eq_zero_on_unit_disk_of_holomorphic_radial_variations hhol hi (fun ψ hψ hLip hper => by
+  have hzero := Complex.eq_zero_on_unit_disk_of_holomorphic_radial_variations hhol hi (fun ψ hψ hLip hper => by
     have h := hstationary ψ hψ hLip hper
     rw [radialDiskEnergyFirstVariation_eq_re_hopf_integral] at h
     linarith)

@@ -17,6 +17,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExte
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPrefixChain
 
 set_option autoImplicit false
 noncomputable section
@@ -29,39 +31,6 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
 universe u
-
-private theorem nominal_bound_of_samePresentation
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
-    {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
-    (R : E.SamePresentation F)
-    (f : Nonempty E.transition.trace.tubes.Index → ℝ)
-    (f' : Nonempty F.transition.trace.tubes.Index → ℝ)
-    (hf : HEq f f') (hbound : ∀ h, f' h ≤ bound) :
-    ∀ h, f h ≤ bound := by
-  cases R.incomingStage_eq
-  cases R.outgoingStage_eq
-  cases R.leftTime_eq
-  cases R.eventTime_eq
-  cases E
-  cases F
-  cases R.discarded_eq
-  cases R.capped_eq
-  cases eq_of_heq R.transition_heq
-  cases eq_of_heq hf
-  exact hbound
-
-private theorem event_samePresentation_of_prefix
-    {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
-    (hn : H.eventCount ≤ J.eventCount) (i : Fin H.eventCount) :
-    (J.event (i.castLE hn)).SamePresentation (H.event i) := by
-  let a : Icc (0 : ℝ) J.horizon := ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩
-  let iR : Fin (J.restrict a).eventCount := Fin.cast hp.presentation.count_eq.symm i
-  have hi : Fin.cast hp.presentation.count_eq iR = i := Fin.ext rfl
-  have hE := hp.presentation.event_eq iR
-  change (J.event (i.castLE hn)).SamePresentation
-    (H.event (Fin.cast hp.presentation.count_eq iR)) at hE
-  rw [hi] at hE
-  exact hE
 
 theorem exists_surgery_with_spatial_control_and_decay
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -163,7 +132,7 @@ theorem exists_surgery_with_spatial_control_and_decay
     change (S.tower.history m).toHistory.time (i.castLE (hc hnm)).succ ∈ Icc (t / 2) t
     rw [ht]
     exact hi
-  exact nominal_bound_of_samePresentation hE.symm _ _
+  exact PDE.RicciFlow.Surgery.Topology.nominal_bound_of_samePresentation hE.symm _ _
     ((hOld n m hnm).2 i).1.symm
     (hlocal t htt m htm (i.castLE (hc hnm)) hi')
 

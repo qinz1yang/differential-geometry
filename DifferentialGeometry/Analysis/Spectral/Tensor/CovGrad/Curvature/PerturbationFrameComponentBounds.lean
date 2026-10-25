@@ -62,11 +62,6 @@ private local instance tensorRSModelSMul_local (r s : ℕ) :
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma inv_le_inv_of_le_of_pos {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
-    a⁻¹ ≤ b⁻¹ := by
-  have ha : 0 < a := lt_of_lt_of_le hb hab
-  rw [inv_le_inv₀ ha hb]; exact hab
-
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem orthoFrame_to_basis
@@ -750,83 +745,6 @@ theorem exists_ricciOrderZeroCurvCoeffFib_perturbed_riemannianFiberNormSq_le_of_
     C hC_nn (fun e horth K => hC g₁ P hδ_le hδ htie x henv e horth K)
   refine le_trans hred (le_of_eq ?_)
   rw [mul_pow]
-
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-theorem exists_riemannBiContrFib_perturbed_frameComponent_sum_sq_le_of_jetEnvelope
-    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
-    (hB : 0 ≤ B) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
-        {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
-        (_htie : ∀ (x : M) (v w : TangentSpace I x),
-          g₁.inner x v w = g₀.inner x v w +
-            ccTensorBilinSymm (I := I) g₀ P x v w)
-        (x : M),
-        (∑ j ∈ Finset.range 3,
-            (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-            ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
-          ∀ (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
-            (_horth : ∀ a b : Fin (Module.finrank ℝ E),
-              g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
-            (K : Fin 2 → Fin (Module.finrank ℝ E)),
-            (∑ J : Fin 2 → Fin (Module.finrank ℝ E),
-              (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-                (show TensorRSSpace 2 2 I x from
-                  TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x))
-                (Module.finrank ℝ E) e K J) ^ 2) ≤ C ^ 2 := by
-  classical
-  obtain ⟨C, hC_nn, hC⟩ :=
-    exists_riemannBiContrFib_perturbed_riemannianFiberNormSq_le_of_jetEnvelope
-      (I := I) (M := M) g₀ hδ₀ B hB
-  refine ⟨C, hC_nn, ?_⟩
-  intro g₁ P δ hδ_le hδ htie x henv e horth K
-  refine le_trans
-    (componentSlice_sq_sum_le_riemannianFiberNormSq (I := I) (M := M) g₀ x
-      (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x))
-      e horth K)
-    (hC g₁ P hδ_le hδ htie x henv)
-
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-theorem exists_ricciOrderZeroCurvCoeffFib_perturbed_frameComponent_sum_sq_le_of_jetEnvelope
-    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
-    (hB : 0 ≤ B) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
-        {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
-        (_htie : ∀ (x : M) (v w : TangentSpace I x),
-          g₁.inner x v w = g₀.inner x v w +
-            ccTensorBilinSymm (I := I) g₀ P x v w)
-        (x : M),
-        (∑ j ∈ Finset.range 3,
-            (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-            ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
-          ∀ (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
-            (_horth : ∀ a b : Fin (Module.finrank ℝ E),
-              g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
-            (K : Fin 2 → Fin (Module.finrank ℝ E)),
-            (∑ J : Fin 2 → Fin (Module.finrank ℝ E),
-              (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-                (show TensorRSSpace 2 2 I x from
-                  TensorRSSpace.ofCLM (ricciOrderZeroCurvCoeffFib (I := I) g₁ x))
-                (Module.finrank ℝ E) e K J) ^ 2) ≤ C ^ 2 := by
-  classical
-  obtain ⟨C, hC_nn, hC⟩ :=
-    exists_ricciOrderZeroCurvCoeffFib_perturbed_riemannianFiberNormSq_le_of_jetEnvelope
-      (I := I) (M := M) g₀ hδ₀ B hB
-  refine ⟨C, hC_nn, ?_⟩
-  intro g₁ P δ hδ_le hδ htie x henv e horth K
-  refine le_trans
-    (componentSlice_sq_sum_le_riemannianFiberNormSq (I := I) (M := M) g₀ x
-      (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
-        (ricciOrderZeroCurvCoeffFib (I := I) g₁ x))
-      e horth K)
-    (hC g₁ P hδ_le hδ htie x henv)
 
 end Curvature
 end Geometry

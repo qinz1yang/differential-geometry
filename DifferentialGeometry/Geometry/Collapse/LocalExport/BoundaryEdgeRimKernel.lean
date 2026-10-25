@@ -19,25 +19,6 @@ theorem norm_toLp_le_abs_add_abs (x y : ℝ) :
   calc Real.sqrt (x ^ 2 + y ^ 2) ≤ Real.sqrt ((|x| + |y|) ^ 2) := Real.sqrt_le_sqrt h
     _ = |x| + |y| := Real.sqrt_sq (by positivity)
 
-theorem inner_toLp_two (x y : ℝ) (ξ : EuclideanSpace ℝ (Fin 2)) :
-    inner ℝ (WithLp.toLp 2 ![x, y] : EuclideanSpace ℝ (Fin 2)) ξ = x * ξ 0 + y * ξ 1 := by
-  simp only [PiLp.inner_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-    RCLike.inner_apply, conj_trivial]
-  ring
-
-theorem inner_two (v ξ : EuclideanSpace ℝ (Fin 2)) :
-    inner ℝ v ξ = v 0 * ξ 0 + v 1 * ξ 1 := by
-  simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial]
-  ring
-
-theorem pair_surjective_of_conorm {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
-    (dη dt dgq dT : V →ₗ[ℝ] ℝ)
-    (hco : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 →
-      ∃ W ∈ Sp, 9 / 10 < dη W * ξ 0 + dt W * ξ 1)
-    (hpert : ∀ W ∈ Sp, |dgq W - dη W| + |dT W - dt W| < 1 / 2) :
-    Function.Surjective (fun W => (dgq W, dT W)) :=
-  DifferentialGeometry.Analysis.surjective_prod_of_conorm_perturbation Sp dη dt dgq dT hco hpert
-
 theorem rim_pair_surjective_kernel {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
     (dη dP dρ dA ds dgq dt dT : V →ₗ[ℝ] ℝ) {ρj ρq Pq Aq sq c₃ κ Δ : ℝ} (hρj : 0 < ρj)
     (hq : 99 / 100 < ρq / ρj) (hS : |sq / ρj - ρq / ρj| ≤ κ * (ρq / ρj))

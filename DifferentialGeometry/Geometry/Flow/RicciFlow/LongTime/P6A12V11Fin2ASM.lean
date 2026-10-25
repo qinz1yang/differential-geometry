@@ -102,10 +102,6 @@ theorem a12EnhancedFull_v11fin2
   · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
     exact hresJF8 hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
 
-theorem a12_v11fin2_apply (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (a12EnhancedFull_v11fin2 P g) :=
-  a12EnhancedFull_v11fin2 P g
-
 theorem fin_of_fin2 (P : OrientedThreeStage.{u}) (g : P.Metric) :
     type_of% (a12EnhancedFull_v11fin2 P g) → type_of% (a12EnhancedFull_v11fin P g) :=
   fun h _ _ h3 h4 _ => h h3 h4

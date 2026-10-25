@@ -27,7 +27,7 @@ private lemma abs_mul_le {a b A B : ℝ} (hA_nn : 0 ≤ A)
   rw [abs_mul]
   exact mul_le_mul ha hb (abs_nonneg _) hA_nn
 
-private lemma abs_add4_le (a b c d : ℝ) :
+lemma abs_add4_le (a b c d : ℝ) :
     |a + b + c + d| ≤ ((|a| + |b|) + |c|) + |d| := by
   exact (abs_add_le _ _).trans
     (add_le_add ((abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)) le_rfl)

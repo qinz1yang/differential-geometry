@@ -9,6 +9,7 @@ import DifferentialGeometry.Topology.Homotopy.ConvexProduct
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimCylinder
 import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfOfMemCellInterior
 import DifferentialGeometry.Topology.FundamentalGroup.Level
+import DifferentialGeometry.Topology.PiecewiseLinear.RevolvedTorusConfiguration
 
 open Set Topology
 open scoped ContinuousMap
@@ -38,15 +39,6 @@ theorem IsCanonicalTower.circle_fundamentalGroup_bijective
   obtain ⟨c, hc⟩ := htw.exists_annuli_cylinder_homeomorph
   exact fundamentalGroup_map_real_level_bijective c (i : ℝ) (hc i) hsub x
 
-private theorem spine_image_of_embedding {f : E3 → E3} {V Z : Set E3}
-    (hf : IsEmbedding (V.domRestrict f)) (hZ : IsSpine V Z) : IsSpine (f '' V) (f '' Z) := by
-  obtain ⟨e, p, hp, hZ⟩ := hZ
-  let ef := hf.toHomeomorph.trans (Homeomorph.setCongr (Set.range_domRestrict f V))
-  refine ⟨e.trans ef, p, hp, ?_⟩
-  rw [hZ]
-  simp only [image_image]
-  rfl
-
 theorem IsCanonicalTower.outer_spine
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
     IsSpine (φ '' S i) (φ '' J i) := by
@@ -56,7 +48,7 @@ theorem IsCanonicalTower.outer_spine
     exact mem_iUnion.mpr ⟨0, by simpa using hx⟩
   have hemb : IsEmbedding ((S i).domRestrict φ) :=
     hc.isEmbedding.comp (IsEmbedding.inclusion hSN)
-  apply spine_image_of_embedding hemb
+  apply isSpine_image_of_isEmbedding hemb
   have hsolid : S i = revolutionOf (Dp i) := by simpa using hc.base.solidEq (0 : Fin 3)
   have hcircle : J i = revolutionOf {Pt i} := by simpa using hc.base.circleEq (0 : Fin 4)
   rw [hsolid, hcircle]

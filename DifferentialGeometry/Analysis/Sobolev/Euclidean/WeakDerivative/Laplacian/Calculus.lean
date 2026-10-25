@@ -109,7 +109,7 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 variable {d : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin d)
 
-private theorem hasWeakDiv_fderiv_apply_of_contDiffOn
+theorem hasWeakDiv_fderiv_apply_of_contDiffOn
     {Ω : Set V} (hΩ : IsOpen Ω) {u f : V → ℝ}
     (hu : ContDiffOn ℝ 2 u Ω) (hf : ContDiffOn ℝ 1 f Ω)
     (hdiv : DeGiorgi.HasWeakDiv f (DeGiorgi.smoothGradField u) Ω) (l : Fin d) :
@@ -198,15 +198,6 @@ theorem hasWeakDiv_iteratedFDeriv_apply_of_contDiffOn
           exact hequ hy
         ext j
         exact congrArg (fun L : V →L[ℝ] ℝ => L (EuclideanSpace.single j 1)) hgerm.fderiv_eq
-
-theorem hasWeakDiv_partial_of_contDiffOn
-    {Ω : Set V} (hΩ : IsOpen Ω) {u f : V → ℝ}
-    (hu : ContDiffOn ℝ 2 u Ω) (hf : ContDiffOn ℝ 1 f Ω)
-    (hdiv : DeGiorgi.HasWeakDiv f (DeGiorgi.smoothGradField u) Ω) (l : Fin d) :
-    DeGiorgi.HasWeakDiv (fun x => fderiv ℝ f x (EuclideanSpace.single l 1))
-      (DeGiorgi.smoothGradField (fun x => fderiv ℝ u x (EuclideanSpace.single l 1))) Ω := by
-  simpa only [iteratedFDeriv_one_apply] using
-    hasWeakDiv_iteratedFDeriv_apply_of_contDiffOn (N := 1) hΩ hu hf hdiv (fun _ => l)
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 

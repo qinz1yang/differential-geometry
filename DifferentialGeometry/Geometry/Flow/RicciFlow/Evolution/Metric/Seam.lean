@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Seam
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 
 noncomputable section
 
@@ -57,23 +58,6 @@ private theorem chartGramPi_hasDerivAt_of_metricPDE
     (hAt.differentiableAt (by simp)) hG1 hG2 i j
   exact (hentry.hasDerivAt (univ_mem : univ ∈ 𝓝 t)).congr_deriv hflow.symm
 
-omit [I.Boundaryless] [T2Space M] in
-private theorem chartGramPi_det_ne_zero
-    (g : SmoothRiemannianMetric I M) (p : M) {y : E}
-    (hy : y ∈ (extChartAt I p).target) :
-    (Matrix.of (jet2 (chartGramPi (I := I) g p) y).1).det ≠ 0 := by
-  have hbase : (extChartAt I p).symm y ∈
-      (trivializationAt E (TangentSpace I) p).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    have hs := (extChartAt I p).map_target hy
-    rwa [extChartAt_source_eq_chartAt_source (I := I)] at hs
-  have heq : Matrix.of (jet2 (chartGramPi (I := I) g p) y).1 =
-      chartGramMatrix (I := I) g p ((extChartAt I p).symm y) := by
-    ext i j
-    rfl
-  rw [heq]
-  exact (chartGramMatrix_det_pos (I := I) g p hbase).ne'
-
 theorem metricCLMSection_jointContMDiffOn_ite_of_ricciFlow
     (gL gR : ℝ → SmoothRiemannianMetric I M) {a c b : ℝ} (ha : a < c) (hb : c < b)
     (hL : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -118,8 +102,8 @@ theorem metricCLMSection_jointContMDiffOn_ite_of_ricciFlow
     contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
       chartGramOnE_joint_contDiffOn gR (Icc c b) hR p i j
   have hG := contDiffOn_ite_of_jet_pde ha hb (isOpen_extChartAt_target p) hΩ hGL hGR hΦ
-    (fun q hq => chartGramPi_det_ne_zero (gL q.1) p hq.2)
-    (fun q hq => chartGramPi_det_ne_zero (gR q.1) p hq.2)
+    (fun q hq => CheegerGromovCompactness.chartGram_jet2_det_ne (gL q.1) p hq.2)
+    (fun q hq => CheegerGromovCompactness.chartGram_jet2_det_ne (gR q.1) p hq.2)
     (fun t ht y hy => chartGramPi_hasDerivAt_of_metricPDE gL p (hpdeL t ht) hy)
     (fun t ht y hy => chartGramPi_hasDerivAt_of_metricPDE gR p (hpdeR t ht) hy)
     (fun y _ => congrArg (fun g => chartGramPi (I := I) g p y) hmatch)

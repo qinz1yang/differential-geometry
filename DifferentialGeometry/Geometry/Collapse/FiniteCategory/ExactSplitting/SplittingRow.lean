@@ -91,7 +91,7 @@ theorem exactSplitting_regularity
   have hregularZero := splitting_regularZero_input g hr hnorm e
   refine ⟨contMDiff_splitting_fst g hr hnorm e, splittingFactor_isManifold g hr hnorm e,
     contMDiff_splittingFactor_val g hr hnorm e, fun z => ?_, fun z => ?_,
-    inducedMetric_inner g hr hnorm e, isRiemannianManifold_inducedMetric g hr hnorm e,
+    inducedMetric_inner g hr hnorm e, zero_isRiemannianManifold_inducedMetric g hr hnorm e,
     completeSpace_splittingFactor e, fun hM => connectedSpace_splittingFactor e,
     splittingFactorEquiv_apply e, (splittingProductDiffeomorph g hr hnorm e).contMDiff,
     (splittingProductDiffeomorph g hr hnorm e).symm.contMDiff, fun p => ?_,

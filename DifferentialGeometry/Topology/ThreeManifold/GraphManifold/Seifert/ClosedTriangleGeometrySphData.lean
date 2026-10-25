@@ -56,19 +56,6 @@ namespace ClosedTriangle
 
 namespace Sph
 
-theorem sph_dvd_aux {b c : ℤ} (hb : 2 ≤ b) (hc : 2 ≤ c) (h : b * c < 2 * b + 2 * c) :
-    (2 * b + 2 * c - b * c) ∣ 2 * b * c ∧ (2 * b + 2 * c - b * c) ∣ 4 * c ∧
-      (2 * b + 2 * c - b * c) ∣ 4 * b := by
-  convert DifferentialGeometry.Geometry.spherical_triple_dvd (a := 2) (by norm_num) hb hc
-    (by linarith) using 1 <;> ring_nf
-
-theorem sph_dvd {a b c : ℤ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
-    (h : a * b * c < b * c + a * c + a * b) :
-    (b * c + a * c + a * b - a * b * c) ∣ 2 * b * c ∧
-      (b * c + a * c + a * b - a * b * c) ∣ 2 * a * c ∧
-        (b * c + a * c + a * b - a * b * c) ∣ 2 * a * b :=
-  DifferentialGeometry.Geometry.spherical_triple_dvd ha hb hc h
-
 variable (d : SeifertData)
 
 def sphStep : ℝ := Real.pi * (d.orbChi : ℝ) / (d.euler : ℝ)
@@ -124,7 +111,7 @@ theorem exists_two_pi_eq_mul_sphStep {W : CompactCarrier.{u}} (C : SeifertBlockC
       (div_pos_iff_of_pos_right (by positivity)).1 h1
     have h3 : ((a : ℤ) : ℝ) * b * c < b * c + a * c + a * b := by push_cast; linarith
     exact_mod_cast h3
-  obtain ⟨⟨k₀, hk₀⟩, ⟨k₁, hk₁⟩, ⟨k₂, hk₂⟩⟩ := sph_dvd (by omega : (2 : ℤ) ≤ a)
+  obtain ⟨⟨k₀, hk₀⟩, ⟨k₁, hk₁⟩, ⟨k₂, hk₂⟩⟩ := spherical_triple_dvd (by omega : (2 : ℤ) ≤ a)
     (by omega : (2 : ℤ) ≤ b) (by omega : (2 : ℤ) ≤ c) hlt
   set Dz : ℤ := b * c + a * c + a * b - a * b * c with hDz
   refine ⟨-(C.holeTwist hc h3 0 * k₀ + C.holeTwist hc h3 1 * k₁ + C.holeTwist hc h3 2 * k₂),

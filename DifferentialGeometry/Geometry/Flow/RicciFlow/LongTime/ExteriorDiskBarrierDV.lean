@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierC1DV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDV
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountableDV
 
 set_option autoImplicit false
 noncomputable section
@@ -191,7 +192,7 @@ theorem not_nonnegative_exteriorDiskArea_of_C1_barriers (O : ObservationTower P 
       HasDerivAt F d t ∧ F t = exteriorDiskArea O W T γ t ∧
       (∀ s ∈ V ∩ Set.Ici T, exteriorDiskArea O W T γ s ≤ F s) ∧
       d < 3 * exteriorDiskArea O W T γ t / (4 * (t + c)) - Real.pi) : False :=
-  DifferentialGeometry.Analysis.not_nonnegative_of_C1_majorants_pi_shift
+  DifferentialGeometry.Analysis.not_nonnegative_of_C1_majorants_pi_shift_via_off_countable
     (exteriorDiskArea O W T γ) T c hT hcont
     (fun t _ => exteriorDiskArea_nonneg O W T γ t) hbar
 

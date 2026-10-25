@@ -86,11 +86,6 @@ theorem surjective_fundamentalGroup_map_of_comp_eq (s : C(X, Y)) (f : C(Y, Z)) (
   rw [← hb, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   rfl
 
-theorem surjective_fundamentalGroup_map_homeomorph (e : X ≃ₜ Y) (x : X) :
-    Function.Surjective (FundamentalGroup.map (e : C(X, Y)) x) :=
-  (bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e.symm.toHomotopyEquiv
-    (e : C(X, Y)) (fun y => e.symm_apply_apply y) x).2
-
 end FundamentalGroup
 
 theorem PlanarBase.simplyConnectedSpace_one (B : PlanarBase.{u} 1) :
@@ -660,7 +655,7 @@ theorem surjective_seamTorus_of_twoSolidTori (hext : G.externalCount = 0)
     exact PL.surjective_map_portMap torusBase
   · rw [G.rightPortTorus_eq j PR]
     exact surjective_fundamentalGroup_map_comp _ _ _
-      (surjective_fundamentalGroup_map_homeomorph _ torusBase) (PR.surjective_map_portMap _)
+      (PiecewiseLinear.surjective_fundamentalGroup_map_homeomorph _ torusBase) (PR.surjective_map_portMap _)
 
 theorem mul_comm_of_twoSolidTori [ConnectedSpace W.Carrier] (hext : G.externalCount = 0)
     (hc : G.pairing.count = 1) (PL : SolidTorusPiece G (G.leftPiece j))

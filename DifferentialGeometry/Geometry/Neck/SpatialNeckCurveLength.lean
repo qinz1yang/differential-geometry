@@ -31,20 +31,6 @@ namespace SpatialNeckWitness
 variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
-private theorem neck_speed_bilipschitz (hsmall : epsilon ≤ spatialNeckControlEpsilon)
-    (x : spatialNeckBuffer epsilon) (hx : x ∈ spatialNeckClosedCore epsilon)
-    (v : TangentSpace SpatialNeckCylinderModel x) :
-    let gRef := unitCylinderMetric.restrictOpen (spatialNeckBuffer epsilon)
-    (11 / 12 * spatialNeckScale h p) * Real.sqrt (gRef.inner x v v) ≤
-        Real.sqrt (h.inner (W.embedding x)
-          (mfderiv SpatialNeckCylinderModel I W.embedding x v)
-          (mfderiv SpatialNeckCylinderModel I W.embedding x v)) ∧
-      Real.sqrt (h.inner (W.embedding x)
-          (mfderiv SpatialNeckCylinderModel I W.embedding x v)
-          (mfderiv SpatialNeckCylinderModel I W.embedding x v)) ≤
-        (13 / 12 * spatialNeckScale h p) * Real.sqrt (gRef.inner x v v) := by
-  exact DifferentialGeometry.Geometry.spatialNeck_speed_bilipschitz W hsmall x hx v
-
 theorem pathELength_bilipschitz (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {γ : ℝ → spatialNeckBuffer epsilon} {a b : ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) SpatialNeckCylinderModel 1 γ (Icc a b))

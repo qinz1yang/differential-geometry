@@ -161,7 +161,7 @@ theorem circle_tests_common_dir
     linarith
   have hunit : (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner x (ρ j • w₀)
       (ρ j • w₀) = 1 := by
-    rw [scaleMetric_inner, gInner_smul_self, hw₀]
+    rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   have hT := htest x hxR z hzR hdR (ρ j • w₀) hunit hgj
   rw [circleRaw_KA3_eq P hj, circleRaw_KA3_eq P hj]
@@ -442,7 +442,7 @@ theorem circle_derivative_comparison
     obtain ⟨w₀, hw₀, h1, h2⟩ := circle_component_saturation P hi hj hs hdij hx hxj hβ hE A hA
       hTR a
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
-    · rw [hnorm, gInner_smul_self, hw₀]
+    · rw [hnorm, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
       have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by
         rw [mul_one, ← mul_pow, inv_mul_cancel₀ hri.ne', one_pow]
       rw [this, Real.sqrt_one]

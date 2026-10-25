@@ -504,11 +504,6 @@ theorem hopfS3_screwS3 (v : ModelCoordinates) (θ s : ℝ) (u : RoundThree) :
       quatRotate (axisQuat (coneAxis v) (norm_coneAxis v) θ) (hopfS3 u) :=
   hopfS3_s3Act (screwLiftS3 v θ s) u
 
-private theorem screwDiffeomorph_eq (θ s : ℝ) (x : ModelCoordinates) :
-    screwDiffeomorph θ s x = planeRotation θ x + fibreShift s := by
-  change planeRotation (θ * ((1 : ℤ) : ℝ)) x + fibreShift (s * ((1 : ℤ) : ℝ)) = _
-  simp only [Int.cast_one, mul_one]
-
 theorem hopfParam_screwDiffeomorph (θ s : ℝ) (x : ModelCoordinates) :
     hopfParam (screwDiffeomorph θ s x) = screwS3 0 θ s (hopfParam x) := by
   apply Subtype.ext
@@ -517,7 +512,7 @@ theorem hopfParam_screwDiffeomorph (θ s : ℝ) (x : ModelCoordinates) :
     s3Quat (s3Act (screwLiftS3 0 θ s) (hopfAmbient x))
   have hg : ((screwLiftS3 0 θ s).1 : Quaternion ℝ) = s3FibreUnit (-(θ / 2)) := by
     ext <;> simp [screwLiftS3, axisQuat, coneAxis, planeDot, s3FibreUnit]
-  rw [screwDiffeomorph_eq, s3Quat_hopfAmbient_add, s3Quat_hopfAmbient_rotation, s3Act_apply, hg,
+  rw [screwDiffeomorph_apply, s3Quat_hopfAmbient_add, s3Quat_hopfAmbient_rotation, s3Act_apply, hg,
     mul_assoc, mul_assoc, ← s3FibreUnit_add]
   simp [screwLiftS3, add_comm, mul_assoc]
 
@@ -528,7 +523,7 @@ theorem hopfParam_fibreTranslation (s : ℝ) (x : ModelCoordinates) :
   change s3Quat (hopfAmbient (screwDiffeomorph 0 s x)) =
     s3Quat (s3Act (fibreLiftS3 s) (hopfAmbient x))
   have hx : planeRotation 0 x = x := by ext i; fin_cases i <;> simp
-  rw [screwDiffeomorph_eq, hx, s3Quat_hopfAmbient_add, s3Act_apply]
+  rw [screwDiffeomorph_apply, hx, s3Quat_hopfAmbient_add, s3Act_apply]
   simp [fibreLiftS3]
 
 theorem coneProfile_inner_hopfParam (x v w : ModelCoordinates) :
@@ -694,12 +689,6 @@ theorem screwBezoutLiftS3 (v : ModelCoordinates) (p : ℕ+) (q a b : ℤ) (ℓ :
     rw [hθ, hs, screwLiftS3_add_two_pi]
     exact ((s3Period_commute _).zpow_left _).eq.symm
 
-private theorem bezoutAlgebra {G : Type*} [Group G] (u h : G) (p : ℕ+) (q a b : ℤ)
-    (hu : u ^ (p : ℕ) = h) (hpb : (p : ℤ) * b - a * q = 1) :
-    (u ^ (-q)) ^ (p : ℕ) = h ^ (-q) ∧ (u ^ (-q)) ^ a * h ^ b = u ∧
-      Subgroup.closure ({u ^ (-q), h} : Set G) = Subgroup.zpowers u :=
-  DifferentialGeometry.Topology.zpow_pair_closure_eq_zpowers u h p q a b hu hpb
-
 theorem screwBezoutS3 (v : ModelCoordinates) (p : ℕ+) (q a b : ℤ) (ℓ : ℝ)
     (hpb : (p : ℤ) * b - a * q = 1) :
     let u := (screwGeneratorS3 v p a ℓ).toEquiv
@@ -714,7 +703,7 @@ theorem screwBezoutS3 (v : ModelCoordinates) (p : ℕ+) (q a b : ℤ) (ℓ : ℝ
     change s3Perm (screwGeneratorLiftS3 v p a ℓ) ^ (p : ℕ) = s3Perm (fibreLiftS3 ℓ)
     rw [← map_pow, hlp, map_mul, map_zpow, s3Perm_s3Period, one_zpow, one_mul]
   obtain ⟨hpower, hlongitude, hsubgroup⟩ :=
-    bezoutAlgebra (screwGeneratorS3 v p a ℓ).toEquiv (fibreTranslationS3 ℓ).toEquiv p q a b hu hpb
+    Topology.zpow_pair_closure_eq_zpowers (screwGeneratorS3 v p a ℓ).toEquiv (fibreTranslationS3 ℓ).toEquiv p q a b hu hpb
   refine ⟨hu, hpower, hlongitude, hsubgroup, ?_⟩
   change s3Perm (screwAtLiftS3 v p q ℓ) = s3Perm (screwGeneratorLiftS3 v p a ℓ) ^ (-q)
   rw [← map_zpow, hlq, map_mul, map_zpow, s3Perm_s3Period, one_zpow, one_mul]
@@ -931,7 +920,7 @@ theorem hopfChart_screwS3_zero (θ s a : ℝ) (x : ModelCoordinates)
   apply (hopfChart (a + s)).right_inv'
   obtain ⟨h1, h2⟩ := hx
   have hz : screwDiffeomorph θ s x 2 = x 2 + s := by
-    rw [screwDiffeomorph_eq]
+    rw [screwDiffeomorph_apply]
     simp
   change a + s - Real.pi < screwDiffeomorph θ s x 2 ∧ screwDiffeomorph θ s x 2 < a + s + Real.pi
   rw [hz]

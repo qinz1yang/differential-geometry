@@ -56,7 +56,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma g1_inner_injective (g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma g1_inner_injective (g₁ : SmoothRiemannianMetric I M) (x : M)
     {a b : TangentSpace I x} (hab : ∀ u : TangentSpace I x, g₁.inner x a u = g₁.inner x b u) :
     a = b := by
   by_contra hne
@@ -71,7 +71,7 @@ private lemma g1_inner_injective (g₁ : SmoothRiemannianMetric I M) (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma cometricLmodel_covectorOfCLM_inner_local (g₁ : SmoothRiemannianMetric I M) (y : M)
+lemma cometricLmodel_covectorOfCLM_inner_local (g₁ : SmoothRiemannianMetric I M) (y : M)
     (φ : E →L[ℝ] ℝ) (u : TangentSpace I y) :
     g₁.inner y ((tangentSpaceModelContinuousLinearEquiv (I := I) y).symm
       (cometricLmodel (I := I) g₁ y
@@ -289,7 +289,7 @@ theorem deTurckPrincipalCometricTerm_unitModel_eq_gInvDiffContraction
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private lemma deTurckCoeff_clm_eq_doubleTrace_sub (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
+lemma deTurckCoeff_clm_eq_doubleTrace_sub (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
         (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁).toSection x) =
       cometricDoubleTraceFib (I := I) g₁ 2 x - cometricDoubleTraceFib (I := I) g₀ 2 x := by
@@ -300,7 +300,7 @@ private lemma deTurckCoeff_clm_eq_doubleTrace_sub (g₀ g₁ : SmoothRiemannianM
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private lemma deTurckCoeff_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma deTurckCoeff_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (w : Tensor0SSpace 4 I x) (m : Fin 2 → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -373,7 +373,7 @@ lemma deTurckPrincipalCometricCoeff_eq_operatorFieldComposition_doubleTrace_slot
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma cometricLmodel_covOf_g0flat_eq (g₀ : SmoothRiemannianMetric I M) (x : M)
+lemma cometricLmodel_covOf_g0flat_eq (g₀ : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
     cometricLmodel (I := I) g₀ x
         (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -393,7 +393,7 @@ private lemma cometricLmodel_covOf_g0flat_eq (g₀ : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma flatRecon_eq_basisVec (g₀ : SmoothRiemannianMetric I M) (x : M)
+lemma flatRecon_eq_basisVec (g₀ : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (b : Fin n) :
     ∑ k : Fin (Module.finrank ℝ E),
         (g₀.inner x (e b) ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
@@ -443,7 +443,7 @@ private lemma flatRecon_eq_basisVec (g₀ : SmoothRiemannianMetric I M) (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private lemma deTurckCoeff_component_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma deTurckCoeff_component_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ i j : Fin n, g₀.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
     (K : Fin 4 → Fin n) (J : Fin 2 → Fin n) :
@@ -524,7 +524,7 @@ private lemma deTurckCoeff_component_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     rw [map_smul, hRk, ContinuousLinearEquiv.apply_symm_apply]
   rw [← hpull, hflat]
 
-private lemma sum_pi_fin_succ {n : ℕ} {β : Type*} [AddCommMonoid β]
+lemma sum_pi_fin_succ {n : ℕ} {β : Type*} [AddCommMonoid β]
     {N : ℕ} (g : (Fin (N + 1) → Fin n) → β) :
     (∑ p : Fin (N + 1) → Fin n, g p)
       = ∑ a : Fin n, ∑ q : Fin N → Fin n, g (Fin.cons a q) := by
@@ -533,7 +533,7 @@ private lemma sum_pi_fin_succ {n : ℕ} {β : Type*} [AddCommMonoid β]
   rw [Fintype.sum_prod_type]
   rfl
 
-private lemma deTurckCoeff_componentSqSum_eq (n : ℕ) (f : Fin n → Fin n → ℝ) :
+lemma deTurckCoeff_componentSqSum_eq (n : ℕ) (f : Fin n → Fin n → ℝ) :
     (∑ K : Fin 4 → Fin n, ∑ J : Fin 2 → Fin n,
       (f (K 0) (K 1) *
         ((if K 2 = J 0 then (1 : ℝ) else 0) * (if K 3 = J 1 then (1 : ℝ) else 0))) ^ 2)
@@ -714,20 +714,9 @@ theorem riemannianFiberNormSq_deTurckPrincipalCometricTerm_le
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 4 x _
   exact mul_le_mul_of_nonneg_right hcoeff hW_nn
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma iteratedCovGrad_smul_local (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_smul_local (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
+lemma riemannianFiberNormSq_smul_local (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (c : ℝ) (v : TensorRSSpace r s I x) :
     riemannianFiberNormSq (I := I) (M := M) g r s x (c • v) =
       c ^ 2 * riemannianFiberNormSq (I := I) (M := M) g r s x v := by
@@ -794,7 +783,7 @@ theorem ricciDeTurckPrincipalCoefficient_sub_add_self_eq_reindex_sum
   ring
 
 omit [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_iteratedCovGrad_ricciDeTurckPrincipalCoefficient_sub_le
+lemma riemannianFiberNormSq_iteratedCovGrad_ricciDeTurckPrincipalCoefficient_sub_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
         ((iteratedCovGrad (I := I) g₀ 4 2 i
@@ -1104,19 +1093,6 @@ theorem pcc_riemannianFiberNormSq_of_bound
   riemannianFiberNormSq_iteratedCovGrad_deTurckPrincipalCometricCoeff_le
     (I := I) (M := M) g₀ g₁ hK hKb i x
 
-omit [SigmaCompactSpace M] in
-theorem ricci_sub_riemannianFiberNormSq
-    (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
-        ((iteratedCovGrad (I := I) g₀ 4 2 i
-          (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-            - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)).toSection x) ≤
-      (10 / 4 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
-        ((iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)).toSection x) :=
-  riemannianFiberNormSq_iteratedCovGrad_ricciDeTurckPrincipalCoefficient_sub_le
-    (I := I) (M := M) g₀ g₁ i x
-
 theorem exists_ricciDeTurckPrincipalCoefficient_sub_pointwise_jet_bound
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ (g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M),
@@ -1158,15 +1134,6 @@ theorem exists_ricciDeTurckPrincipalCoefficient_sub_pointwise_jet_bound
                 ((iteratedCovGrad (I := I) g₀ 2 2 l
                   (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) := by
         simp only [mul_assoc]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem deTurckPrincipalCometricCoeff_toSection_clm_eq
-    (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁).toSection x) =
-      cometricDoubleTraceFib (I := I) g₁ 2 x - cometricDoubleTraceFib (I := I) g₀ 2 x :=
-  deTurckCoeff_clm_eq_doubleTrace_sub (I := I) (M := M) g₀ g₁ x
 
 theorem exists_deTurckPrincipalCometricCoeff_pointwise_jet_bound
     (g₀ : SmoothRiemannianMetric I M) :
@@ -1222,7 +1189,7 @@ theorem coeff_grad_riemannianFiberNormSq_le
         (ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2 D S) = _
     rw [covGrad_operatorFieldComposition_eq,
       cometricDoubleTraceField_covGrad_eq_zero (I := I) g₀ 2,
-      operatorFieldComposition_zero_left, zero_add]
+      DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_zero_left, zero_add]
   rw [hgrad, operatorFieldComposition_toSection]
   refine le_trans
     (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 4 5 3 x

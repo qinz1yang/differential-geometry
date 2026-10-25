@@ -278,7 +278,7 @@ theorem eventually_nonempty_boundaryPacketsBF
   refine y5.elim fun o y6 => ?_
   refine y6.elim fun Fz y7 => ?_
   let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
-  exact ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, connectedSpace_pieceInterior_top (W n),
+  exact ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, Seifert.connectedSpace_pieceInterior_top (W n),
     ĝ n, O n, hO n, hKO n, heqO n, hle n, hcN,
     { toLocalPacketsOnB :=
         { toLocalPacketsOn :=

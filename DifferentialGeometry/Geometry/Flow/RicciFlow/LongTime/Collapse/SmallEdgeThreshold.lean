@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
 import DifferentialGeometry.Geometry.Collapse.SmallEdgeRows
 import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
 import DifferentialGeometry.Geometry.Collapse.SmallEdgeThreshold
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -98,7 +99,7 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
         letI _smallBundle := smallModel_edgeBundle S g
         letI _smallContinuous := smallModel_edgeContinuous S g
         letI _smallRiemannian := smallModel_edgeManifold S g
-          (fun a b => riemannianEDistOf_eq_ofReal_dist g hEnorm a b)
+          (fun a b => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm a b)
         let pS := S.diffeo.symm p
         let FS := F ∘ S.diffeo
         let fS := f ∘ S.diffeo
@@ -155,7 +156,7 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
   let smallBundle := smallModel_edgeBundle S g
   let smallContinuous := smallModel_edgeContinuous S g
   have hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b) :=
-    fun a b => riemannianEDistOf_eq_ofReal_dist g hEnorm a b
+    fun a b => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm a b
   let smallRiemannian := smallModel_edgeManifold S g hmetric
   let smallComplete : CompleteSpace S.Carrier := S.isometryEquiv.completeSpace
   let smallConnected : ConnectedSpace S.Carrier :=

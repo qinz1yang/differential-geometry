@@ -88,7 +88,7 @@ theorem scalar_heat_positive_of_initial_point
       intro x
       have hle : u τ x ≤ 0 := le_of_not_gt (fun hx => hnot ⟨x, hx⟩)
       exact le_antisymm hle (hu_nonnegτ τ ⟨hτ.le, le_rfl⟩ x)
-    have hpast := scalar_strong_maximum_principle_fixed_metric (I := I)
+    have hpast := fixed_metric_zero_drift (I := I)
       g hτ u hu_contτ hu_nonnegτ hu_timeτ hu_spaceτ hu_superτ
       (y := c) (hzero c)
     have hczero : u 0 c = 0 := hpast 0 ⟨le_rfl, hτ.le⟩ c

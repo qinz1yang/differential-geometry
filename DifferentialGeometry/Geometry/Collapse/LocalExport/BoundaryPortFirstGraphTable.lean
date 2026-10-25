@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimConsta
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroConstantComparison
 import DifferentialGeometry.Geometry.Fibration.FirstGraph
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
 
 set_option autoImplicit false
 
@@ -259,7 +260,7 @@ theorem tcp05_centre_table_PLN_BAUGP
         (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Aef j.1)
           (hAef j.1 hjc hm).1), hr⟩
   · have hx : x ∈ ball i (10 * ρ i) :=
-      mem_ball.mpr (LocalPacketsOnBF.dist_lt_of_norm_coord_le_BAUGP P hi (mem_ball.mp hxi) h8)
+      mem_ball.mpr (_root_.DifferentialGeometry.Geometry.Collapse.LocalPacketsOnBF.dist_lt_of_norm_coord_le P hi (mem_ball.mp hxi) h8)
     have hF : MDifferentiableAt 𝓘(ℝ, E3)
         𝓘(ℝ, BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))
         (globalBlockMap P.toLocalPacketsOnB P.zero) x :=

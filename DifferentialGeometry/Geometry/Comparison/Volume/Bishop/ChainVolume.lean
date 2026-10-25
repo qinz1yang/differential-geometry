@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcoreVolumeChainRev
+import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
 set_option autoImplicit false
 
@@ -45,7 +46,7 @@ theorem ballVolume_lower_of_centre_volume (g : SmoothRiemannianMetric I M) (x : 
           rw [← ENNReal.ofReal_add (by positivity) hh.le]; ring_nf
       _ ≤ ENNReal.ofReal ((N + 4) * h) := ENNReal.ofReal_le_ofReal (by nlinarith)
   have hr := ballVolume_ratio_of_isCompact g p hq hℓ hℓh
-    (hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf g p h)
+    (hcpt.of_isClosed_subset (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf g p h)
       (fun z hz => (hin z hz).le))
     (fun z hz v => hRic z (hin z hz.le) v)
   have ht := ballVolume_through_centre g x hq hh N hcpt hRic hw hp
@@ -63,7 +64,6 @@ theorem ballVolume_lower_of_centre_volume (g : SmoothRiemannianMetric I M) (x : 
           (ℓ / (2 * h)) ^ Module.finrank ℝ E) *
         riemannianVolumeMeasure I M g (riemannianBallOf g p h) := mul_le_mul' le_rfl ht
     _ ≤ _ := hr
-
 
 theorem exists_ballVolume_lower_bound_of_centre_volume_of_pow
     {M : ℕ → Type*} [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace H (M n)]
@@ -128,12 +128,12 @@ theorem exists_ballVolume_lower_bound_of_centre_volume_of_pow
   filter_upwards [hvx, hgeoR] with m hvxm hgeom
   obtain ⟨hcpt, hRic⟩ := hgeom
   have hcpt' : IsCompact (riemannianClosedBallOf (G m) (x m) ((N + 4) * h)) :=
-    hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf (G m) (x m) _)
+    hcpt.of_isClosed_subset (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf (G m) (x m) _)
       (riemannianClosedBallOf_mono (G m) (x m) hNR)
   have hRic' : ∀ z ∈ riemannianBallOf (G m) (x m) ((N + 4) * h), ∀ v : TangentSpace I z,
       -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) * (G m).inner z v v ≤
         ricciTensor (I := I) (G m) z v v :=
-    fun z hz v => hRic z (riemannianBallOf_mono (G m) (x m) hNR hz) v
+    fun z hz v => hRic z (DifferentialGeometry.riemannianBallOf_mono (G m) (x m) hNR hz) v
   intro y hy
   have hyN : riemannianEDistOf (G m) (x m) y < ENNReal.ofReal ((N + 1) * h) :=
     lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith))
@@ -158,7 +158,7 @@ theorem exists_ballVolume_lower_bound_of_centre_volume_of_pow
         ring
     _ ≤ riemannianVolumeMeasure I (M m) (G m) (riemannianBallOf (G m) y h) := hloc
     _ ≤ riemannianVolumeMeasure I (M m) (G m) (riemannianBallOf (G m) y a) :=
-        measure_mono (riemannianBallOf_mono (G m) y hha)
+        measure_mono (DifferentialGeometry.riemannianBallOf_mono (G m) y hha)
 
 theorem exists_ballVolume_lower_bound_of_centre_volume
     {M : ℕ → Type*} [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace H (M n)]
@@ -183,4 +183,3 @@ theorem exists_ballVolume_lower_bound_of_centre_volume
     G x hκ ha₀ hvx hgeo
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-

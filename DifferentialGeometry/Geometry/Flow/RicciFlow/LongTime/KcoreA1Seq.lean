@@ -99,7 +99,7 @@ theorem A1_slice (g : SmoothRiemannianMetric ThreeModel M) (x w p : M)
       ENNReal.ofReal (c1 * (ℓ' / lam) ^ 3) ≤
         riemannianVolumeMeasure ThreeModel M g (riemannianBallOf g p (ℓ' / lam)) := by
     intro ℓ' hℓ' hℓ'h
-    have hs := ballVolume_small_of_centre g x (mul_nonneg hQ0 hlam.le) hhl N hcpt hRic' hw hp
+    have hs := VolumeComparison.ballVolume_lower_of_centre_volume g x (mul_nonneg hQ0 hlam.le) hhl N hcpt hRic' hw hp
       hκ₀ (div_pos hℓ' hlam) (div_le_div_of_nonneg_right hℓ'h hlam.le)
     refine le_trans (le_of_eq ?_) hs
     congr 1
@@ -119,7 +119,7 @@ theorem A1_slice (g : SmoothRiemannianMetric ThreeModel M) (x w p : M)
     have := pow_nonneg (div_pos hℓ hlam).le 3
     nlinarith [mul_nonneg hc1n this]
   · refine le_trans (ENNReal.ofReal_le_ofReal ?_) ((key h0 hh0 le_rfl).trans
-      (MeasureTheory.measure_mono (riemannianBallOf_mono g p
+      (MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono g p
         (div_le_div_of_nonneg_right hlt.le hlam.le))))
     have hl3 : ℓ ^ 3 ≤ 1 := pow_le_one₀ hℓ.le hℓ1
     have e1 : c1 * h0 ^ 3 * (ℓ / lam) ^ 3 = c1 * (h0 / lam) ^ 3 * ℓ ^ 3 := by
@@ -239,7 +239,7 @@ theorem hA1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
   have hlam : 0 < Real.sqrt (metricScalarAt (s n).metric (y n)) := Real.sqrt_pos.mpr hRypos
   refine A1_slice (s n).metric (y n) w p (Q0 := Q0) (h0 := h0)
     (lam := Real.sqrt (metricScalarAt (s n).metric (y n))) (κ := κ) hQ0n hh0pos hh01 hlam
-    hκ.le N (isCompact_univ.of_isClosed_subset (isClosed_riemannianClosedBallOf _ _ _)
+    hκ.le N (isCompact_univ.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _)
       (subset_univ _)) ?_ ?_ ?_ ?_ hℓ hℓ1
   · intro x hx v
     have hx' : x ∈ riemannianBallOf (s n).metric (y n)

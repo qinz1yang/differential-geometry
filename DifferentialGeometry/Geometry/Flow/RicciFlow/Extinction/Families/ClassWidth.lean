@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open Surgery.Topology CurveShortening
 
-private theorem upper_slope_of_comparison {W f : ℝ → ℝ} {a b t L : ℝ}
+theorem upper_slope_of_comparison {W f : ℝ → ℝ} {a b t L : ℝ}
     (ht : t ∈ Ico a b) (heq : W t = f t)
     (hcompare : ∀ h : ℝ, 0 < h → t + h ≤ b → W (t + h) ≤ f (t + h))
     (hd : HasDerivWithinAt f L (Icc a b) t) :

@@ -576,19 +576,6 @@ theorem framed_rm04_bounds
   rw [framed_metric_jacobi (I := I) Y x z v v hzGp]
   exact ⟨hlower, hupper⟩
 
-private lemma exists_pos_mul_sq_le {S κ : Real} (hκ : 0 < κ) :
-    ∃ r : Real, 0 < r ∧ S * r ^ 2 ≤ κ := by
-  let T : Real := max S 1
-  have hT : 0 < T := lt_of_lt_of_le zero_lt_one (le_max_right S 1)
-  have hdiv : 0 < κ / T := div_pos hκ hT
-  refine ⟨Real.sqrt (κ / T), Real.sqrt_pos.mpr hdiv, ?_⟩
-  calc
-    S * Real.sqrt (κ / T) ^ 2 ≤
-        T * Real.sqrt (κ / T) ^ 2 :=
-      mul_le_mul_of_nonneg_right (le_max_left S 1) (sq_nonneg _)
-    _ = T * (κ / T) := by rw [Real.sq_sqrt hdiv.le]
-    _ = κ := by field_simp [hT.ne']
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma exists_smul_lt (v : E) {r : Real} (hr : 0 < r) :
     ∃ a : Real, 0 < a ∧ ‖a • v‖ < r := by
@@ -608,19 +595,6 @@ private lemma exists_smul_lt (v : E) {r : Real} (hr : 0 < r) :
     _ = r := by
       dsimp only [a]
       field_simp [hd.ne']
-
-private lemma quarter_models {K s : Real} (hs : 0 ≤ s)
-    (herr : gronwallBound 0 (max K 1) K 1 ≤ 1 / 4) :
-    s + gronwallBound 0 (max K 1) (K * s) 1 ≤ (5 / 4) * s ∧
-      (3 / 4) * s ≤ s - gronwallBound 0 (max K 1) (K * s) 1 := by
-  have hscale :
-      gronwallBound 0 (max K 1) (K * s) 1 =
-        s * gronwallBound 0 (max K 1) K 1 := by
-    have heps : K * s = s * K := by ring
-    rw [heps, gronwallBound_zero_mul_eps]
-  have hmul := mul_le_mul_of_nonneg_left herr hs
-  rw [hscale]
-  constructor <;> nlinarith
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -721,7 +695,6 @@ theorem exists_intr_control
   exact ⟨fun z hz v => (hk x).1 z
       (by simpa only [Metric.mem_ball, dist_zero_right] using hz) v,
     (hk x).2.2⟩
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -940,7 +913,7 @@ theorem exists_uniform_framedMetricEquiv_radius
       (Fin 1 -> Fin (Module.finrank Real E)) : Real)) * hgeom.C 0
   have hS : 0 ≤ S := by
     exact mul_nonneg (Real.sqrt_nonneg _) (hgeom.nonneg 0)
-  obtain ⟨r₀, hr₀, hcap⟩ := exists_pos_mul_sq_le (S := S) hκ
+  obtain ⟨r₀, hr₀, hcap⟩ := Geometry.Comparison.Jacobi.local_exists_pos_mul_sq_le (S := S) hκ
   refine ⟨r₀, hr₀, ?_⟩
   intro k x
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -971,7 +944,7 @@ theorem exists_uniform_framedMetricEquiv_radius
   have hnormScale : ‖a • v‖ = a * ‖v‖ := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos ha]
   obtain ⟨hmodelLe₀, hmodelGe₀⟩ :=
-    quarter_models (K := K) (s := ‖a • v‖) (norm_nonneg _) herr
+    Geometry.Comparison.Jacobi.local_quarter_models (A := K) (s := ‖a • v‖) (norm_nonneg _) herr
   have hmodelLe :
       ‖a • v‖ + gronwallBound 0 (max K 1) (K * ‖a • v‖) 1 ≤
         a * ((5 / 4 : Real) * ‖v‖) := by

@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Homology.Algebra.Biproduct
 import DifferentialGeometry.Topology.Homology.Reduced
 import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
 import DifferentialGeometry.Topology.Homology.SmallChains.Union
+import DifferentialGeometry.Topology.Homology.MayerVietoris
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
@@ -191,20 +192,6 @@ def augmentedSmallConnectingIso [ContractibleSpace s] [ContractibleSpace t] (n :
 @[simp]
 theorem augmentedSmallConnectingIso_hom [ContractibleSpace s] [ContractibleSpace t] (n : ℕ) :
     (augmentedSmallConnectingIso R X s t n).hom = augmentedSmallConnectingMap R X s t n := rfl
-
-private theorem twoSetFamily_open (hs : IsOpen s) (ht : IsOpen t) :
-    ∀ b, IsOpen (twoSetFamily X s t b) := by
-  intro b
-  cases b
-  · exact ht
-  · exact hs
-
-private theorem twoSetFamily_cover (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) :
-    ∀ x : X, ∃ b, x ∈ twoSetFamily X s t b := by
-  intro x
-  rcases hcover x with h | h
-  · exact ⟨true, h⟩
-  · exact ⟨false, h⟩
 
 def reducedMayerVietorisConnectingIso [ContractibleSpace s] [ContractibleSpace t]
     (hs : IsOpen s) (ht : IsOpen t) (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) (n : ℕ) :

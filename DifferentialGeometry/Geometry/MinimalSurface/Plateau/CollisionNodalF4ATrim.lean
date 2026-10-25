@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3C
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedSeedR5
 
 set_option autoImplicit false
 
@@ -14,15 +15,6 @@ open DifferentialGeometry.Geometry.Analytic DifferentialGeometry.Topology
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-theorem diskExtension_affineSubdisk_eq (u : C(closedDisk, M)) (s : ℝ) {z : ℂ}
-    (hz : z ∈ closedBall (0 : ℂ) 1) :
-    diskExtension (affineSubdisk u 0 s) z = diskExtension u ((s : ℂ) * z) := by
-  have h := diskExtension_coe (affineSubdisk u 0 s) ⟨z, hz⟩
-  change diskExtension (affineSubdisk u 0 s) z = _ at h
-  rw [h]
-  change diskExtension u (0 + s • z) = _
-  rw [zero_add, Complex.real_smul]
 
 theorem diskExtension_mem_of_range_affineSubdisk (u : C(closedDisk, M)) {s : ℝ}
     (hs : 0 < s) {P : Set M} (hP : Set.range (affineSubdisk u 0 s) ⊆ P) {z : ℂ}
@@ -83,6 +75,6 @@ theorem second_trim_hFa {P : Set M} (hPo : IsOpen P)
       ∀ z ∈ closedBall (0 : ℂ) 1,
         diskExtension u ((s : ℂ) * z) = diskExtension (affineSubdisk u 0 s) z := by
   obtain ⟨V, hVo, hV, -, hVa⟩ := second_trim_analytic_near_closedDisk hPo h𝒜 hG hu hs0 hs1 hP
-  exact ⟨V, hVo, hV, hVa, fun z hz => (diskExtension_affineSubdisk_eq u s hz).symm⟩
+  exact ⟨V, hVo, hV, hVa, fun z hz => (DifferentialGeometry.Geometry.diskExtension_affineSubdisk u s hz).symm⟩
 
 end DifferentialGeometry.Geometry

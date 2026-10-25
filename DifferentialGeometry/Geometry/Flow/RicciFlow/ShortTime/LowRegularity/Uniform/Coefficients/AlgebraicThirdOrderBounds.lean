@@ -35,7 +35,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private theorem insOneICG
+theorem insOneICG
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -97,7 +97,7 @@ private theorem insOneICG
           (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖]
 
 omit [SigmaCompactSpace M] in
-private theorem idSlotPt
+theorem idSlotPt
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 2 x
@@ -121,7 +121,7 @@ private theorem idSlotPt
     exact hb
   linarith
 
-private theorem idSlotSucc
+theorem idSlotSucc
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (m : ℕ) :
     ‖iteratedCovGrad (I := I) g 2 2 (m + 1)
@@ -160,13 +160,13 @@ private theorem idSlotJet
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem fullSlotSplit (g gm : SmoothRiemannianMetric I M) :
+theorem fullSlotSplit (g gm : SmoothRiemannianMetric I M) :
     slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g gm) =
       inverseMetricDifferenceSlotCoefficient (I := I) g gm +
         slotInsertEndoCc (I := I) (M := M) g 1
           (metricComparisonEndomorphismField (I := I) (M := M) g g) := by
-  rw [metricComparisonEndomorphismField_diff_split (I := I) (M := M) g gm,
+  rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.metricComparisonEndomorphismField_diff_split (I := I) (M := M) g gm,
     slotInsertEndoCc_add,
     inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gm]
 

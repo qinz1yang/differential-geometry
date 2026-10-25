@@ -174,8 +174,8 @@ theorem exists_uniform_smooth_tail_variation_with_geodesic_endpoint_norm_bounds 
       (γ := f 0) (γ' := Gamma) Y (fun s ↦ chi s • W s)
       (Filter.Eventually.of_forall fun s ↦ congrFun hcentral s)
       (Filter.Eventually.of_forall hY)
-    have hWdiff := chartRepAt_differentiableAt_of_total_contMDiffAt (I := I)
-      (gamma := Gamma) (V := W) (t := t)
+    have hWdiff := differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
+      (γ := Gamma) (V := W) (t := t)
       (hWtotal.contMDiffAt.of_le (by norm_num : (2 : ℕ∞ω) ≤ 8))
     rw [htransport, covDerivAlong_smulFun g Gamma chi W t
       (hchi.differentiable (by simp) t) hWdiff,

@@ -3,6 +3,8 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
 import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
 import DifferentialGeometry.Topology.Order.DiagonalExtraction
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
 
 noncomputable section
 
@@ -165,37 +167,6 @@ namespace DifferentialGeometry.Analysis.Sobolev
 
 variable {d : ℕ} [NeZero d]
 
-omit [NeZero d] in
-private lemma tendsto_toLp_iff_tendsto_eLpNorm_two
-    {Ω : Set (EuclideanSpace ℝ (Fin d))}
-    {u : ℕ → EuclideanSpace ℝ (Fin d) → ℝ} {v : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hu : ∀ n, MemLp (u n) 2 (volume.restrict Ω))
-    (hv : MemLp v 2 (volume.restrict Ω)) :
-    Tendsto (fun n => (hu n).toLp (u n)) atTop
-        (𝓝 (hv.toLp v)) ↔
-      Tendsto (fun n => eLpNorm (fun x => u n x - v x) 2
-        (volume.restrict Ω)) atTop (𝓝 0) := by
-  have hnorm_eq : ∀ n,
-      ‖(hu n).toLp (u n) - hv.toLp v‖ =
-        (eLpNorm (fun x => u n x - v x) 2 (volume.restrict Ω)).toReal := by
-    intro n
-    rw [← dist_eq_norm, Lp.dist_edist, Lp.edist_toLp_toLp]
-    rfl
-  rw [tendsto_iff_norm_sub_tendsto_zero]
-  constructor
-  · intro h
-    have hreal : Tendsto
-        (fun n => (eLpNorm (fun x => u n x - v x) 2
-          (volume.restrict Ω)).toReal) atTop (𝓝 0) :=
-      Tendsto.congr' (Eventually.of_forall hnorm_eq) h
-    have hfin : ∀ n,
-        eLpNorm (fun x => u n x - v x) 2 (volume.restrict Ω) ≠ ∞ :=
-      fun n => ((hu n).sub hv).eLpNorm_lt_top.ne
-    exact (ENNReal.tendsto_toReal_zero_iff hfin).mp hreal
-  · intro h
-    have hreal := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h
-    exact Tendsto.congr' (Eventually.of_forall fun n => (hnorm_eq n).symm) hreal
-
 private theorem rellich_kondrachov_W12_seq_unitBall_finset
     {ι : Type*} (s : Finset ι)
     (u : ι → ℕ → EuclideanSpace ℝ (Fin d) → ℝ)
@@ -223,7 +194,7 @@ private theorem rellich_kondrachov_W12_seq_unitBall_finset
         (fun n => hu t.1 (ψ n)) (fun n => hfun t.1 (ψ n))
         (fun n => hgrad t.1 (ψ n))
     refine ⟨σ, hσ, hv.toLp v, ?_⟩
-    exact (tendsto_toLp_iff_tendsto_eLpNorm_two
+    exact (Euclidean.tendsto_toLp_iff_tendsto_eLpNorm_two
       (u := fun n => u t.1 (ψ (σ n))) (v := v)
       (fun n => (hu t.1 (ψ (σ n))).memLp) hv).mpr hlim
   obtain ⟨ψ, hψ, hconv⟩ :=
@@ -233,7 +204,7 @@ private theorem rellich_kondrachov_W12_seq_unitBall_finset
   let t : {i // i ∈ s} := ⟨i, hi⟩
   obtain ⟨a, ha⟩ := hconv t
   refine ⟨a, Lp.memLp a, ?_⟩
-  exact (tendsto_toLp_iff_tendsto_eLpNorm_two
+  exact (Euclidean.tendsto_toLp_iff_tendsto_eLpNorm_two
     (u := fun n => u i (ψ n)) (v := a)
     (fun n => (hu i (ψ n)).memLp) (Lp.memLp a)).mp (by
       simpa [S, t] using ha)
@@ -257,17 +228,6 @@ theorem rellich_kondrachov_W12_seq_unitBall_coordinates
     u hu R hfun hgrad
   choose v hv ht using fun i => h i (Finset.mem_univ i)
   exact ⟨φ, v, hφ, hv, ht⟩
-
-private theorem euclidean_norm_le_sum_norm {ι : Type*} [Fintype ι]
-    (v : EuclideanSpace ℝ ι) : ‖v‖ ≤ ∑ i, ‖v i‖ := by
-  classical
-  have hsum : (∑ i, EuclideanSpace.single i (v i)) = v := by
-    ext j
-    simp
-  calc
-    ‖v‖ = ‖∑ i, EuclideanSpace.single i (v i)‖ := by rw [hsum]
-    _ ≤ ∑ i, ‖EuclideanSpace.single i (v i)‖ := norm_sum_le _ _
-    _ = ∑ i, ‖v i‖ := by simp only [PiLp.norm_single]
 
 theorem rellich_kondrachov_W12_seq_unitBall_euclidean
     {ι : Type*} [Fintype ι]

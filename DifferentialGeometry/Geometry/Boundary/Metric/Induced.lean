@@ -18,6 +18,7 @@ import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import DifferentialGeometry.Geometry.Bundle.TangentSpace
 import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 noncomputable section
 
@@ -79,11 +80,6 @@ private lemma projE_comp_Phi (I : ModelWithCorners ℝ E H)
   change hI.projE (Phi I e) = e
   rw [Phi_eq]
   simpa [Function.comp] using h1.trans h2
-
-private lemma infty_ne_zero_withTopENat : (∞ : WithTop ℕ∞) ≠ 0 := by
-  intro h
-  have h' : ((⊤ : ℕ∞) : WithTop ℕ∞) = ((0 : ℕ∞) : WithTop ℕ∞) := h
-  exact ENat.top_ne_zero (WithTop.coe_eq_coe.mp h')
 
 omit [FiniteDimensional ℝ E] in
 theorem boundaryInclusion_contMDiff
@@ -199,7 +195,7 @@ omit [FiniteDimensional ℝ E] in
 private lemma boundaryInclusion_mdifferentiableAt (x : BoundaryManifold I M) :
     MDifferentiableAt hI.boundaryI I (boundaryInclusion I M) x :=
   (boundaryInclusion_contMDiff (I := I) (M := M)).mdifferentiableAt
-    infty_ne_zero_withTopENat
+    Analysis.inftyW_ne_zero
 
 omit [FiniteDimensional ℝ E] in
 theorem boundaryInclusionMfderiv_model_eq_fderiv (x : BoundaryManifold I M) :

@@ -384,7 +384,7 @@ private theorem exists_nonzero_minimizing_bigon_of_loop
         (I := 𝓘(Real, E)) gExt m (by norm_num) (-w)
     have hneg : gExt.inner m (-w) (-w) = gExt.inner m w w := by
       have h :=
-        gInner_smul_self
+        SmoothRiemannianMetric.metric_inner_smul_self
           (I := 𝓘(Real, E)) gExt m (-1 : Real) w
       rw [show (-w : E) = (-1 : Real) • w by
         exact (neg_one_smul Real w).symm]
@@ -1115,7 +1115,7 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
     calc
       gExt.inner y₀ (lu⁻¹ • U) (lu⁻¹ • U) =
           lu⁻¹ ^ 2 * gExt.inner y₀ U U :=
-        gInner_smul_self
+        SmoothRiemannianMetric.metric_inner_smul_self
           (I := 𝓘(Real, E)) gExt y₀ lu⁻¹ U
       _ = 1 := by
         rw [hUSpeed, ← hluSq, inv_pow]
@@ -1125,7 +1125,7 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
     calc
       gExt.inner y₀ (lv⁻¹ • V) (lv⁻¹ • V) =
           lv⁻¹ ^ 2 * gExt.inner y₀ V V :=
-        gInner_smul_self
+        SmoothRiemannianMetric.metric_inner_smul_self
           (I := 𝓘(Real, E)) gExt y₀ lv⁻¹ V
       _ = 1 := by
         rw [hVSpeed, ← hlvSq, inv_pow]
@@ -1403,7 +1403,7 @@ private theorem exists_period_of_minimal_bigon
   have hlenU : ell (y₁, -U) = lu := by
     have hneg :
         gExt.inner y₁ (-U) (-U) = gExt.inner y₁ U U := by
-      have h := gInner_smul_self
+      have h := SmoothRiemannianMetric.metric_inner_smul_self
         (I := 𝓘(Real, E)) gExt y₁ (-1 : Real) U
       rw [neg_one_smul (R := Real)] at h
       norm_num only [neg_one_sq, one_mul] at h
@@ -1413,7 +1413,7 @@ private theorem exists_period_of_minimal_bigon
   have hlenV : ell (y₁, -V) = lv := by
     have hneg :
         gExt.inner y₁ (-V) (-V) = gExt.inner y₁ V V := by
-      have h := gInner_smul_self
+      have h := SmoothRiemannianMetric.metric_inner_smul_self
         (I := 𝓘(Real, E)) gExt y₁ (-1 : Real) V
       have hnegV := neg_one_smul (R := Real)
         (show TangentSpace 𝓘(Real, E) y₁ from V)

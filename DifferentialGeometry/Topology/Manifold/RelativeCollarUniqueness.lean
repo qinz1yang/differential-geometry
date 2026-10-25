@@ -6,6 +6,7 @@ import Mathlib.Analysis.ODE.Basic
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
 
 set_option autoImplicit false
 
@@ -18,10 +19,6 @@ namespace DifferentialGeometry.Topology.Collar
 
 universe u
 
-private theorem norm_fin_one_eq_abs (x : EuclideanSpace ℝ (Fin 1)) : ‖x‖ = |x 0| := by
-  rw [EuclideanSpace.norm_eq]
-  simp [Real.sqrt_sq_eq_abs]
-
 private theorem exists_pos_forall_mem_of_mem_nhds_zero
     {V : Set (EuclideanHalfSpace 1)} (hV : V ∈ 𝓝 (0 : EuclideanHalfSpace 1)) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ t : EuclideanHalfSpace 1, t.1 0 < ε → t ∈ V := by
@@ -32,7 +29,7 @@ private theorem exists_pos_forall_mem_of_mem_nhds_zero
   refine hrsub ?_
   rw [Metric.mem_ball]
   have hmem : dist t.1 (0 : EuclideanSpace ℝ (Fin 1)) < r := by
-    rw [dist_eq_norm, sub_zero, norm_fin_one_eq_abs, abs_of_nonneg t.2]
+    rw [dist_eq_norm, sub_zero, MetricGeometry.norm_euclideanSpace_fin_one, abs_of_nonneg t.2]
     exact ht
   exact hmem
 

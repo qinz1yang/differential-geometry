@@ -14,11 +14,6 @@ open scoped Matrix.Norms.Elementwise
 
 namespace DifferentialGeometry.Geometry
 
-private theorem complexPlaneMatrixOperator_one :
-    complexPlaneMatrixOperator 1 = ContinuousLinearMap.id ℝ ℂ := by
-  ext z
-  apply Complex.ext <;> simp [complexPlaneMatrixOperator, Complex.real_smul]
-
 private theorem complexPlaneMatrixOperator_mul
     (A B : Matrix (Fin 2) (Fin 2) ℝ) :
     complexPlaneMatrixOperator (A * B) =

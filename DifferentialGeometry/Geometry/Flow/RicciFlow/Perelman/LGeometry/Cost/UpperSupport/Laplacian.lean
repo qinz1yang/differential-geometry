@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Hessian
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LaplacianBound
 
 set_option autoImplicit false
 
@@ -26,45 +27,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
-
-omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
-private theorem exists_basis_eq_of_metric_orthonormal
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (e : Fin (Module.finrank Real E) → TangentSpace I x)
-    (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
-    ∃ basis : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x),
-      ∀ i, basis i = e i := by
-  classical
-  let cd : InnerProductSpace.Core Real (TangentSpace I x) :=
-    g.toRiemannianMetric.toCore x
-  have hc : ContinuousAt (fun v : TangentSpace I x ↦ cd.inner v v) 0 :=
-    g.toRiemannianMetric.continuousAt x
-  have hbnd : Bornology.IsVonNBounded Real
-      {v : TangentSpace I x | RCLike.re (cd.inner v v) < 1} :=
-    g.toRiemannianMetric.isVonNBounded x
-  let nag : NormedAddCommGroup (TangentSpace I x) :=
-    cd.toNormedAddCommGroupOfTopology hc hbnd
-  let ips : InnerProductSpace Real (TangentSpace I x) :=
-    InnerProductSpace.ofCoreOfTopology cd hc hbnd
-  have : Nonempty (Fin (Module.finrank Real E)) :=
-    ⟨⟨0, NeZero.pos _⟩⟩
-  have hinner : ∀ u v : TangentSpace I x,
-      (inner Real u v : Real) = g.inner x u v := fun _ _ ↦ rfl
-  have hon : Orthonormal Real e := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    rw [hinner (e i) (e j)]
-    exact hON i j
-  have hcard : Fintype.card (Fin (Module.finrank Real E)) =
-      Module.finrank Real (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
-  let basis : Module.Basis (Fin (Module.finrank Real E)) Real
-      (TangentSpace I x) :=
-    basisOfOrthonormalOfCardEqFinrank hon hcard
-  refine ⟨basis, fun i ↦ ?_⟩
-  exact congrFun (coe_basisOfOrthonormalOfCardEqFinrank hon hcard) i
 
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -138,7 +100,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
     hKconn.ordConnected.out h0K hbK
   have haK : a ∈ K := hsegK ⟨ha0.le, hab.le⟩
   obtain ⟨basis, hbasis⟩ :=
-    exists_basis_eq_of_metric_orthonormal (I := I) g y (fun i ↦ P i b) (by
+    exists_basis_eq_gON (I := I) g y (fun i ↦ P i b) (by
       simpa only [g, y, beta] using hON)
   have hONbasis : ∀ i j,
       g.inner y (basis i) (basis j) = if i = j then 1 else 0 := by

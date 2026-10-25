@@ -60,18 +60,6 @@ private theorem map_mem_closure_interior_compl
     exact interior_subset hxS hx'S
   exact ⟨e b, hbM.2, interior_maximal hsub hMopen heb⟩
 
-theorem planar_boundary_cauchy_zero_germ
-    {U : Set ℂ} (hU : IsOpen U) {v : ℂ → ℝ} {B : ℂ → ℂ} {q : ℂ → ℝ}
-    (hv : ContDiffOn ℝ ∞ v U) (hB : ContDiffOn ℝ ∞ B U)
-    (hq : ContDiffOn ℝ ∞ q U)
-    (hpde : ∀ z ∈ U, 0 < z.im →
-      Laplacian.laplacian v z + fderiv ℝ v z (B z) + q z * v z = 0)
-    (hzero : ∀ z ∈ U, z.im = 0 → v z = 0 ∧ fderiv ℝ v z = 0)
-    {a : ℂ} (ha : a ∈ U) (haim : a.im = 0) :
-    ∃ r : ℝ, 0 < r ∧ ball a r ⊆ U ∧
-      ∀ z ∈ ball a r, 0 ≤ z.im → v z = 0 ∧ fderiv ℝ v z = 0 :=
-  local_eq_zero_of_elliptic_of_boundary_cauchy hU hv hB hq hpde hzero ha haim
-
 theorem planar_boundary_cauchy_zero_germ_on_regular_side_in_same_isothermal_coordinates
     (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c w : ℂ → ℝ)
     (e : OpenPartialHomeomorph ℂ ℂ) (lam : ℂ → ℝ)

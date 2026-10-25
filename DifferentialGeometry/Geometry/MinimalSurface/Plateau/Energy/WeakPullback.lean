@@ -24,22 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "F" => EuclideanSpace ℝ ι
 
-theorem integral_diskMapEnergyDensity_comp_eq_weak_pullback_energy
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {r : F → M} {U K : Set F}
-    (hU : IsOpen U) (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 r U)
-    (hK : IsCompact K) (hKU : K ⊆ U) {R : ℝ} {v : V → F}
-    (hv : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => v x i) (Metric.ball 0 R))
-    (hvc : ContDiffOn ℝ 1 v (Metric.ball 0 R)) (hvK : MapsTo v (Metric.ball 0 R) K) :
-    IntegrableOn (diskMapEnergyDensity g (fun z => r (v (Complex.orthonormalBasisOneI.repr z))))
-        (Metric.ball (0 : ℂ) R) ∧
-      (∫ z in Metric.ball (0 : ℂ) R,
-        diskMapEnergyDensity g (fun z => r (v (Complex.orthonormalBasisOneI.repr z))) z) =
-        (∑ j : Fin 2, ∫ x in Metric.ball (0 : V) R, pullbackMetricCoefficients g r (v x)
-          (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))
-          (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))) / 2 := by
-  exact DifferentialGeometry.Analysis.integral_dirichletEnergy_comp_eq_weak_pullback_of_contDiffOn
-    g hU hr hK hKU hv hvc hvK
-
 end DifferentialGeometry.Geometry
 
 end
@@ -222,7 +206,7 @@ theorem integrable_diskMapEnergyDensity_and_energy_eq_of_contDiffOn_representati
           (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))) / 2 := by
   let hv (i : ι) : DeGiorgi.MemW1pWitness 2 (fun x => v x i) (Metric.ball 0 1) :=
     (hw i).congr (hvw.symm.mono fun x hx => congrArg (fun a : F => a i) hx)
-  have hmain := integral_diskMapEnergyDensity_comp_eq_weak_pullback_energy
+  have hmain := Analysis.integral_dirichletEnergy_comp_eq_weak_pullback_of_contDiffOn
     g hN hr hK hKN hv hvc hvK
   have henergy : (∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
       pullbackMetricCoefficients g r (v x) (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))

@@ -39,13 +39,6 @@ theorem negPart_neg (y : Fin n → ℝ) : negPart hk (-y) = -negPart hk y :=
 theorem posPart_neg (y : Fin n → ℝ) : posPart hk (-y) = -posPart hk y :=
   (posPartL hk).map_neg y
 
-theorem negPart_recombine (a : EuclideanSpace ℝ (Fin k)) (b : EuclideanSpace ℝ (Fin (n - k))) :
-    negPart hk (recombine hk a b) = a := by
-  ext i; exact recombine_negPart hk a b i
-theorem posPart_recombine (a : EuclideanSpace ℝ (Fin k)) (b : EuclideanSpace ℝ (Fin (n - k))) :
-    posPart hk (recombine hk a b) = b := by
-  ext j; exact recombine_posPart hk a b j
-
 theorem morseNorm_sq_eq (y : Fin n → ℝ) :
     morseNorm n y ^ 2 = ‖(EuclideanSpace.equiv (Fin n) ℝ).symm y‖ ^ 2 := rfl
 

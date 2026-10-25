@@ -70,7 +70,7 @@ theorem geodesicSpray_eq_geodesicVectorField
     rw [I.range_eq_univ, mfderivWithin_univ] at h
     exact congrArg (fun L => L a) h
   have hco : IsCoercive (b y) := by
-    refine DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal (b y) fun a ha => ?_
+    refine ContinuousLinearMap.isCoercive_of_posDef (b y) fun a ha => ?_
     have hpos := g.pos ((extChartAt I α).symm y) a ha
     change 0 < (g.inner ((extChartAt I α).symm y) : E →L[ℝ] E →L[ℝ] ℝ)
       ((mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm y : E →L[ℝ] E) a)

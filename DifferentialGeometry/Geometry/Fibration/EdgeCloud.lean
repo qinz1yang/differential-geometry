@@ -210,7 +210,7 @@ theorem reference_bounds_wide
     have hbud := reference_budget hΔ hb0 hbΔ
     have hd0 : 0 < d := by linarith only [hd399, hΔρi]
     refine ⟨(ρ i / d) • v, ?_, ?_⟩
-    · rw [gInner_smul_self, hvv, ← hd]
+    · rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, ← hd]
       field_simp
     · rw [map_smul, smul_eq_mul]
       have hcr : ρ i / d = r⁻¹ := by rw [hr]; field_simp

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleOrbit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopPositiveGeometry
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRawRim
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopPieceInteriors
 
 set_option autoImplicit false
 noncomputable section
@@ -8,23 +10,6 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem projectionSigns_single (k : Fin standardLoopBallHandleCycle.len) :
-    k = ⟨0, standardLoopBallHandleCycle.len_pos⟩ := by
-  apply Fin.ext
-  have hbound : standardLoopBallHandleCycle.len ≤ 1 := by
-    rw [standardLoopBallHandleCycle_len]
-  have hlt := lt_of_lt_of_le k.isLt hbound
-  change k.val = 0
-  omega
-
-private theorem projectionSigns_handleSource (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1) :
-    (y.1.val,y.2.val) ∈ loopHandleChart.source := by
-  rw [loopHandleChart_source]
-  change ‖y.1.val‖ < 13/10 ∧ -1/4 < y.2.val ∧ y.2.val < 5/4
-  constructor
-  · linarith [y.1.property]
-  · constructor <;> linarith [y.2.property.1,y.2.property.2]
-
 theorem loopHandleProjection_middle (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1)
     (hd : (standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y
       ∈ loopCircleDomain) :
@@ -32,7 +17,7 @@ theorem loopHandleProjection_middle (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1)
       ⟨(standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y, hd⟩) =
     16*(1-‖y.1.val‖) := by
   let q : ModelSpace := (y.1.val,y.2.val)
-  have hq := projectionSigns_handleSource y
+  have hq := pieceInterior_handleSource y
   have he : loopHandleChart q =
       (standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y :=
     loopHandleChart_handle y
@@ -75,7 +60,7 @@ theorem loopHandleBall_intersection_face {p : SphereCarrier.{0}}
   have hi : p ∈ Set.range (standardLoopBallHandleCycle.handle k).map ∩
       Set.range (standardLoopBallHandleCycle.ball k).map := ⟨hh,hb⟩
   rw [standardLoopBallHandleCycle.handle_ball_inter k k] at hi
-  have hrot : finRotate standardLoopBallHandleCycle.len k = k := projectionSigns_single _
+  have hrot : finRotate standardLoopBallHandleCycle.len k = k := rawRim_single _
   rw [hrot] at hi
   change p ∈ (standardLoopBallHandleCycle.ball k).map ''
     (𝓡∂ 3).boundary (standardLoopBallHandleCycle.ball k).Piece

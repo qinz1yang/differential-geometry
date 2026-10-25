@@ -67,23 +67,6 @@ private noncomputable def quarterRunningMin (d : ℕ → ℝ) : ℕ → ℝ
   | 0 => d 0 / 4
   | i + 1 => min (quarterRunningMin d i) (d (i + 1) / 4)
 
-private theorem exists_antitone_pos_four_mul_le_of_forall_pos {d : ℕ → ℝ} (hd : ∀ i, 0 < d i) :
-    ∃ ε : ℕ → ℝ, (∀ i, 0 < ε i) ∧ Antitone ε ∧ ∀ i, 4 * ε i ≤ d i := by
-  refine ⟨quarterRunningMin d, ?_, antitone_nat_of_succ_le fun i => min_le_left _ _, ?_⟩
-  · intro i
-    induction i with
-    | zero => exact div_pos (hd 0) (by norm_num)
-    | succ k ih => exact lt_min ih (div_pos (hd (k + 1)) (by norm_num))
-  · intro i
-    cases i with
-    | zero =>
-      have h0 : quarterRunningMin d 0 = d 0 / 4 := rfl
-      rw [h0]
-      linarith
-    | succ k =>
-      have h1 : quarterRunningMin d (k + 1) ≤ d (k + 1) / 4 := min_le_right _ _
-      linarith
-
 section Obligation
 
 def Moise352StageStep (n : ℕ) : Prop :=
@@ -124,7 +107,7 @@ theorem moise352_of_stageStep {n : ℕ} (H : Moise352StageStep.{u} n) : Moise352
       exact ⟨φ x₀, hpos x₀ (T.core_space_subset_union i hx₀),
         fun x hx => isMinOn_iff.mp hle x hx⟩
   choose c hcpos hcle using hcex
-  obtain ⟨ε, hεpos, hεanti, hεd⟩ := exists_antitone_pos_four_mul_le_of_forall_pos
+  obtain ⟨ε, hεpos, hεanti, hεd⟩ := exists_antitone_pos_four_mul_le
     (d := fun i => min (ρ i) (c i)) fun i => lt_min (hρpos i) (hcpos i)
   obtain ⟨β, hβ⟩ : ∃ β : M₁ → ℝ, ∀ x ∈ K, ∃ i, x ∈ T.coreSpace i ∧ β x = ε i ∧
       ∀ j, x ∈ T.coreSpace j → i ≤ j := by

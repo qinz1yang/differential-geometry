@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
+import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
 
 set_option autoImplicit false
 
@@ -94,9 +95,6 @@ def cellAffine (x : EuclideanSpace ℝ (Fin 1)) : ℝ := (x 0 + 1) / 2
 theorem contDiff_cellAffine : ContDiff ℝ ∞ cellAffine :=
   (((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).contDiff).add
     contDiff_const).div_const 2
-
-theorem norm_eq_abs (x : EuclideanSpace ℝ (Fin 1)) : ‖x‖ = |x 0| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]
 
 theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) N] [IsManifold (𝓡 1) ∞ N] [T2Space N]
@@ -209,13 +207,13 @@ theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
     · rintro ⟨c, hc, rfl⟩
       have hb := hc.2
       change j.symm c ∈ Metric.ball 0 (δ + 1) at hb
-      rw [mem_ball_zero_iff, norm_eq_abs, abs_lt] at hb
+      rw [mem_ball_zero_iff, DifferentialGeometry.MetricGeometry.norm_euclideanSpace_fin_one, abs_lt] at hb
       change ((j.symm c) 0 + 1) / 2 ∈ Ioo (-(δ / 2)) (1 + δ / 2)
       constructor <;> linarith [hb.1, hb.2]
     · intro hs
       have hxb : EuclideanSpace.single (0 : Fin 1) (2 * s - 1) ∈
           Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) := by
-        rw [mem_ball_zero_iff, norm_eq_abs, single_apply_zero, abs_lt]
+        rw [mem_ball_zero_iff, DifferentialGeometry.MetricGeometry.norm_euclideanSpace_fin_one, single_apply_zero, abs_lt]
         constructor <;> linarith [hs.1, hs.2]
       refine ⟨_, (hjV _ hxb).1, ?_⟩
       rw [(hjV _ hxb).2]
@@ -227,7 +225,7 @@ theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
       intro x hx
       have h := hKsub hx
       change (x 0 + 1) / 2 ∈ Ioo (-(δ / 2)) (1 + δ / 2) at h
-      rw [mem_ball_zero_iff, norm_eq_abs, abs_lt]
+      rw [mem_ball_zero_iff, DifferentialGeometry.MetricGeometry.norm_euclideanSpace_fin_one, abs_lt]
       constructor <;> linarith [h.1, h.2]
     have hAc : IsCompact (cellAffine ⁻¹' K) :=
       Metric.isCompact_of_isClosed_isBounded (hK.isClosed.preimage contDiff_cellAffine.continuous)

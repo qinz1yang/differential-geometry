@@ -99,41 +99,6 @@ private lemma fHLeibnizResidualLp_sub
   rw [smul_sub, neg_sub]
   abel
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma volume_restrict_absolutelyContinuous_chartPulledWeighted_restrict
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α) ≪
-      (chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α) := by
-  intro A hA
-  have h_chartTarget_meas : MeasurableSet
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-  unfold chartPulledWeightedMeasure at hA
-  rw [show ((volume : Measure EuclN).withDensity
-        (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y))).restrict
-        (chartTargetEuclid (I := I) (M := M) α) =
-      ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)).withDensity
-        (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y))
-    from MeasureTheory.restrict_withDensity h_chartTarget_meas _] at hA
-  rw [MeasureTheory.withDensity_apply_eq_zero'
-    (μ := (volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α))
-    (f := fun y : EuclN => ENNReal.ofReal (densityOnEuclid (I := I) g α y))
-    (ENNReal.measurable_ofReal.comp_aemeasurable
-      ((densityOnEuclid_continuousOn (I := I) g α).aemeasurable h_chartTarget_meas))]
-    at hA
-  rw [Measure.restrict_apply' h_chartTarget_meas]
-  rw [Measure.restrict_apply' h_chartTarget_meas] at hA
-  refine MeasureTheory.measure_mono_null ?_ hA
-  intro y ⟨hy_A, hy_chart⟩
-  refine ⟨⟨?_, hy_A⟩, hy_chart⟩
-  have h_pos : 0 < densityOnEuclid (I := I) g α y :=
-    densityOnEuclid_pos (I := I) g α hy_chart
-  exact (ENNReal.ofReal_pos.mpr h_pos).ne'
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem smoothFChartResidual_ae_sub
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -209,7 +174,7 @@ theorem smoothFChartResidual_ae_sub
     rw [h_chartPushed_eq]
     exact h_coeFn_sub
   have h_vol_abs :=
-    volume_restrict_absolutelyContinuous_chartPulledWeighted_restrict
+    vol_abs_chartPulledWeighted_on_chartTarget
       (I := I) (M := M) g α
   unfold
     DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidual.smoothFChartResidual

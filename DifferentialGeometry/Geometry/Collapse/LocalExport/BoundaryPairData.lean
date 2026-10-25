@@ -89,7 +89,7 @@ attribute [local instance] interiorCharted interiorManifold
 
 local instance connectedSpace_interior (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] :
     ConnectedSpace (W.pieceInterior ⊤) :=
-  connectedSpace_pieceInterior_top W
+  Seifert.connectedSpace_pieceInterior_top W
 
 variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -235,6 +235,6 @@ theorem normalized_sequence_hypotheses_boundary :
   · filter_upwards [hev] with j ⟨h3, hw⟩ y hy
     have hsec := (hdat j h3 hw).2.1
     refine (hpd j h3 hw (by positivity) (by linarith)).2.1 _ (fun y' hy' => hsec y' ?_) y hy
-    exact riemannianBallOf_mono _ _ (by linarith) hy'
+    exact DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith) hy'
 
 end DifferentialGeometry.Geometry.Collapse

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResJ10JP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HnotPrefixHNF
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.Filter.AtTop
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 set_option autoImplicit false
 
@@ -26,10 +27,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExten
 theorem eventually_add {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ n in atTop, P n) :
     ∀ᶠ n in atTop, P (n + N) :=
   (Filter.eventually_atTop_add_nat_iff N).2 h
-
-theorem eventually_of_add {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ n in atTop, P (n + N)) :
-    ∀ᶠ n in atTop, P n :=
-  (Filter.eventually_atTop_add_nat_iff N).1 h
 
 theorem shiftLe (n N : ℕ) : (n : ℝ) + 1 ≤ ((n + N : ℕ) : ℝ) + 1 := by
   have : (n : ℝ) ≤ ((n + N : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right n N
@@ -88,7 +85,7 @@ theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
   obtain ⟨Cst, hsurv, hext⟩ := h
   refine ⟨Cst, fun A T Q hA hT hQ hCQ => ?_, fun σs hσs Tstar M hTs hM hDE hcur => ?_⟩
   · obtain ⟨Kc, hKc, hev⟩ := hsurv A T Q hA hT hQ hCQ
-    exact ⟨Kc, hKc, eventually_of_add (P := fun n =>
+    exact ⟨Kc, hKc, eventually_atTop_of_eventually_add_nat (P := fun n =>
       (∀ z ∈ riemannianBallOf ((K n).toHistory.stageMetric
           ((K n).toHistory.activeStage (σ n)) (σ n)) (yK n) (A / Real.sqrt (R n)),
         metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
@@ -147,7 +144,7 @@ theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
     intro A hA
     obtain ⟨Kc, hKc, hev⟩ := hfin A hA
     refine ⟨Kc, hKc, ?_⟩
-    refine eventually_of_add (P := fun i => (K (σs i)).toHistory.isTracedRegion (σ (σs i))
+    refine eventually_atTop_of_eventually_add_nat (P := fun i => (K (σs i)).toHistory.isTracedRegion (σ (σs i))
       (yK (σs i)) (A / Real.sqrt (R (σs i)))
       ((Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))) / R (σs i)) (Kc * R (σs i))) N ?_
     exact hev.mono fun i hi => keyT A _ Kc _ _ (hidx i) hi

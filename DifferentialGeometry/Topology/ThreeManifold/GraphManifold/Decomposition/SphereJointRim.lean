@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersRim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimLabels
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 
 set_option autoImplicit false
 
@@ -151,17 +152,17 @@ theorem sphereHandle_rim_eq_fibre (b : Bool) (t : Icc (0 : ℝ) 1) :
       rfl
   · rintro ⟨s, rfl⟩
     cases b
-    · refine ⟨⟨planeOfCircle s, (planeOfCircle_norm s).le⟩,
-        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm s), ?_⟩
+    · refine ⟨⟨planeOfCircle s, (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one s).le⟩,
+        DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one s), ?_⟩
       change cycleHandleChart false (planeOfCircle s, t.val) = _
-      rw [cycleHandleChart_false_eq_circle, planeOfCircle_norm, unitOf_planeOfCircle]
+      rw [cycleHandleChart_false_eq_circle, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one, unitOf_planeOfCircle]
       rfl
     · refine ⟨⟨planeOfCircle (circleAntipode s),
-        (planeOfCircle_norm _).le⟩, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (planeOfCircle_norm _), ?_⟩
+        (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one _).le⟩, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.mem_diskRim_iff.2 (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one _), ?_⟩
       have hw0 : planeOfCircle (circleAntipode s) ≠ 0 :=
-        norm_ne_zero_iff.1 (by rw [planeOfCircle_norm]; norm_num)
+        norm_ne_zero_iff.1 (by rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one]; norm_num)
       change cycleHandleChart true (planeOfCircle (circleAntipode s), t.val) = _
-      rw [cycleHandleChart_true_eq_circle hw0, planeOfCircle_norm,
+      rw [cycleHandleChart_true_eq_circle hw0, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one,
         unitOf_planeOfCircle, circleAntipode_antipode, div_one]
       rfl
 

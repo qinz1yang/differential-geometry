@@ -1231,14 +1231,14 @@ private lemma density_crossRightTestGradTerm_partialTest_integrable
     intro y hy
     rw [Function.mem_support] at hy
     by_contra hyψ
-    exact hy (euclidPartial_zero_off_tsupport (E := E) l hyψ)
+    exact hy (euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hyψ)
   have hdψ_support : tsupport (euclidPartial (E := E) l ψ) ⊆
       chartTargetEuclid (I := I) (M := M) α := by
     refine (closure_minimal ?_ (isClosed_tsupport _)).trans hψ_support
     intro z hz
     rw [Function.mem_support] at hz
     by_contra hz'
-    exact hz (euclidPartial_zero_off_tsupport (E := E) l hz')
+    exact hz (euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hz')
   have hcd : ContDiff ℝ ∞ (fun y => densityOnEuclid (I := I) g α y *
       crossRightTestGradTerm (I := I) (M := M) g r s
         (eigenvectorSmoothApprox (I := I) (M := M)
@@ -1254,7 +1254,7 @@ private lemma density_crossRightTestGradTerm_partialTest_integrable
         (eigenvectorSmoothApprox (I := I) (M := M)
           g r s i n).toCcTensor α P₀ l y *
       euclidPartial (E := E) l ψ y) :=
-    hasCompactSupport_mul_chartTest (E := E) hdψ_cs
+    hasCompactSupport_coeff_mul_test (E := E) hdψ_cs
   exact (hcd.continuous.integrable_of_hasCompactSupport hcs).restrict
 
 omit [CompleteSpace E] in

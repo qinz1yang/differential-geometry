@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Measure.Restrict
 import Mathlib.Topology.Compactness.Lindelof
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
 
 set_option autoImplicit false
 
@@ -111,7 +112,7 @@ private theorem openRestrictionVolume_chart_source
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem openRestrictionVolume_inverse_chart
+theorem openRestrictionVolume_inverse_chart
     (U : Opens M) (a : U) {y : E} (hy : y ∈ (extChartAt I a).target) :
     (((extChartAt I a).symm y : U) : M) = (extChartAt I (a : M)).symm y := by
   have hxU : (extChartAt I a).symm y ∈ (chartAt H a).source := by
@@ -130,24 +131,6 @@ private theorem openRestrictionVolume_inverse_chart
           ((extChartAt I (a : M)) (((extChartAt I a).symm y : U) : M)) :=
       ((extChartAt I (a : M)).left_inv hxM).symm
     _ = (extChartAt I (a : M)).symm y := congrArg _ hforward
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem openRestrictionVolume_chart_target_subset
-    (U : Opens M) (a : U) :
-    (extChartAt I a).target ⊆ (extChartAt I (a : M)).target := by
-  intro y hy
-  have hxU : (extChartAt I a).symm y ∈ (chartAt H a).source := by
-    rw [← extChartAt_source (I := I) a]
-    exact (extChartAt I a).map_target hy
-  have hxM : (((extChartAt I a).symm y : U) : M) ∈
-      (extChartAt I (a : M)).source := by
-    rw [extChartAt_source]
-    exact (openRestrictionVolume_chart_source U a _).mp hxU
-  have hforward :
-      (extChartAt I (a : M)) (((extChartAt I a).symm y : U) : M) = y :=
-    (extChartAt I a).right_inv hy
-  rw [← hforward]
-  exact (extChartAt I (a : M)).map_source hxM
 
 omit [SigmaCompactSpace M] in
 private theorem openRestrictionVolume_chart_density
@@ -200,7 +183,7 @@ private theorem openRestrictionVolume_chart_apply
     measurableSet_extChartAt_target a
   have hTM : MeasurableSet (extChartAt I (a : M)).target :=
     measurableSet_extChartAt_target (a : M)
-  have hsub := openRestrictionVolume_chart_target_subset (I := I) U a
+  have hsub := extChartAt_opens_target_subset (I := I) U a
   have hextend (f : E → ℝ≥0∞) :
       ∫⁻ y in (extChartAt I a).target, f y ∂modelHaar (E := E) =
         ∫⁻ y in (extChartAt I (a : M)).target,

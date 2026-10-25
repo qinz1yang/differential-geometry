@@ -67,8 +67,6 @@ private theorem capture_periodic_half_ray
     rw [hγ0, heq t]
     exact le_of_lt hmem
 
-private theorem quarter_negative : (-1 / 4 : ℝ) < 0 := by norm_num
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]

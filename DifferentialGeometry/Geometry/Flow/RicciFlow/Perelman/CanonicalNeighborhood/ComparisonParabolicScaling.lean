@@ -63,7 +63,7 @@ def MetricComparisonOn.parabolicRescale
     have hh := C.equivalence _ (hmap hs) y hy v
     have hlo := mul_le_mul_of_nonneg_left hh.1 hc.le
     have hhi := mul_le_mul_of_nonneg_left hh.2 hc.le
-    have hv := inner_self_nonneg (h (parabolicTime tau c s)) y v
+    have hv := HasCurvDerivBound.inner_self_nonneg (h (parabolicTime tau c s)) y v
     have hloss := mul_nonneg (sub_nonneg.mpr hle) (mul_nonneg hc.le hv)
     simp only [scaleMetric_inner, ContMDiffSection.coe_smul, Pi.smul_apply,
       Tensor0SSpace.smul_apply, smul_eq_mul]

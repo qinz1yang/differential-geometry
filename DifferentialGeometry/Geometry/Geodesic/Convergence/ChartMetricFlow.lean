@@ -56,7 +56,7 @@ theorem tendstoUniformlyOn_geodesicFlow_chart_of_metricCP
     contDiffOn_pullback_metric_coefficients G hU (contMDiffOn_extChartAt_symm q.proj)
   have hco : ∀ y ∈ U, IsCoercive (b gInf y) := by
     intro y hy
-    apply DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal
+    apply ContinuousLinearMap.isCoercive_of_posDef
     intro v hv
     apply pullbackMetricCoefficients_pos gInf
     · let Phi := (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ q.proj).symm

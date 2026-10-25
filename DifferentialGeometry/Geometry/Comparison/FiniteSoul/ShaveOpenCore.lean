@@ -75,7 +75,7 @@ theorem exists_expMap_smul_mem_interior
   rwa [(hexp (a • v) (hsmul_src v hvV)).2] at hint
 
 omit [IsManifold I ∞ M] in
-private theorem convex_comb_mem_Ioo {a b s θ : ℝ} (hab : a < b) (hs : s ∈ Icc a b)
+theorem convex_comb_mem_Ioo {a b s θ : ℝ} (hab : a < b) (hs : s ∈ Icc a b)
     (hθ : θ ∈ Ioc (0 : ℝ) 1) : s + θ * ((a + b) / 2 - s) ∈ Ioo a b := by
   obtain ⟨hθ0, hθ1⟩ := hθ
   constructor <;> nlinarith [hs.1, hs.2]

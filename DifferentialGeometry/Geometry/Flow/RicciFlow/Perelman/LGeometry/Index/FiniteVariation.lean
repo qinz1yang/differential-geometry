@@ -22,7 +22,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH
 
-private theorem exists_compatible_lAdapted_frames
+theorem exists_compatible_lAdapted_frames
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -433,7 +433,7 @@ private theorem finite_piece_weighted_trace_bound
     2 * v * R (Fin.last n) v * delta ^ 2 ≤ 2 * (Module.finrank ℝ E : ℝ) * delta
   linarith only [hsum, hp]
 
-private theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
+theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type uH} [TopologicalSpace H]

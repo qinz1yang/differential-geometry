@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderPairing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LowerScaleBounds
 
 noncomputable section
 
@@ -24,26 +25,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private theorem inclCc32
-    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-        (show (2 : ℝ) ≤ (3 : ℝ) by norm_num)
-        (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T) =
-      ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff,
-    ccTensorToHs_coeff]
-
-private theorem ccToHsSub
-    (g : SmoothRiemannianMetric I M) (σ : ℝ)
-    (T U : SmoothCcTensor g 0 2) :
-    ccTensorToHs (I := I) (M := M) g 2 σ (T - U) =
-      ccTensorToHs (I := I) (M := M) g 2 σ T -
-        ccTensorToHs (I := I) (M := M) g 2 σ U := by
-  simpa only [ccToHsLin_apply] using
-    map_sub (ccToHsLin (I := I) (M := M) g 2 σ) T U
 
 theorem radialFirstOrderActionSecondToFirstOrder_pairing_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -171,12 +152,12 @@ theorem radialFirstOrderActionSecondToFirstOrder_pairing_bound
       (show (2 : ℝ) ≤ (3 : ℝ) by norm_num)
       (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T -
         ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U)
-    rw [map_sub, inclCc32 (I := I) (M := M) g T,
-      inclCc32 (I := I) (M := M) g U] at h
+    rw [map_sub, RicciDeTurckPairing.tensorHsInclusion_ccTensorToHs_two_three (I := I) (M := M) g T,
+      RicciDeTurckPairing.tensorHsInclusion_ccTensorToHs_two_three (I := I) (M := M) g U] at h
     simpa only [D, ccToHsLin_apply] using h
   have hrad₂ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T₀ - U₀)‖ ≤ D := by
-    rw [ccToHsSub]
+    rw [ccToHs_sub]
     exact (lowRadial_lip (I := I) (M := M) g hρ0 T U).trans hincl
   have hTU₂ :
       covariantJetNormSq (I := I) (M := M) g 2 (T₀ - U₀) ≤ D₂ ^ 2 := by
@@ -200,7 +181,7 @@ theorem radialFirstOrderActionSecondToFirstOrder_pairing_bound
   have hrad₃ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T₀ - U₀)‖ ≤
         L * D := by
-    rw [ccToHsSub]
+    rw [ccToHs_sub]
     refine (lowRadial_h3_sub (I := I) (M := M) g hρ T U).trans ?_
     have hscaled := mul_le_mul_of_nonneg_left hprod hρinv
     have hscaled' :

@@ -74,12 +74,6 @@ private instance tangentSpace_finiteDimensional (x : M) :
   inferInstanceAs (FiniteDimensional ℝ E)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private lemma metricFlatLinear_finrank_eq (x : M) :
-    Module.finrank ℝ (TangentSpace I x) =
-      Module.finrank ℝ (TangentSpace I x →ₗ[ℝ] ℝ) :=
-  Subspace.dual_finrank_eq.symm
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private lemma hasMFDerivAt_rexp
     {f : M → ℝ} {x : M} {f' : TangentSpace I x →L[ℝ] ℝ}
     (hf : HasMFDerivAt I 𝓘(ℝ, ℝ) f x f') :

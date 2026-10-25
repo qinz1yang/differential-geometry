@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCro
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionLocalLimitDepthSchedule
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -39,13 +40,6 @@ private local instance {M : Type u} [TopologicalSpace M] (U : Opens M) : Measura
   borel U
 
 private local instance {M : Type u} [TopologicalSpace M] (U : Opens M) : BorelSpace U := ⟨rfl⟩
-
-private theorem curvDerivNormSq_zero_eq_normSq0S {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (z : M) :
-    curvDerivNormSq 0 g z = Tensor0SBundle.normSq0S g z 4 (metricRm04At g z) := by
-  have h0 : curvCovDeriv (I := ThreeModel) (M := M) g 0 = metricRm04 g := rfl
-  rw [curvDerivNormSq, h0, metricRm04_apply]
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -124,7 +118,7 @@ theorem curvDerivNormSq_zero_le_of_survivor_maps_of_isTracedRegion (H : Observed
   have hbound := hA.1 v hav hvt
   rw [hpt] at hbound
   rw [hs', curvDerivNormSq_scaleMetric, curvDerivNormSq_localPullMetric,
-    curvDerivNormSq_zero_eq_normSq0S]
+    FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At]
   calc (R)⁻¹ ^ (0 + 2) * Tensor0SBundle.normSq0S (H.stageMetric (H.activeStage v) v) (f j x) 4
         (metricRm04At (H.stageMetric (H.activeStage v) v) (f j x))
       ≤ (R)⁻¹ ^ (0 + 2) * (K * R) ^ 2 := mul_le_mul_of_nonneg_left hbound (by positivity)
@@ -152,7 +146,7 @@ theorem normSq0S_metricRm04At_le_of_local_flow_limit_on_window
     ∀ s ∈ Ioc (-T) 0, ∀ x : P.M,
       Tensor0SBundle.normSq0S (G s) x 4 (metricRm04At (G s) x) ≤ K ^ 2 := by
   intro s hs x
-  rw [← curvDerivNormSq_zero_eq_normSq0S]
+  rw [← FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At]
   obtain ⟨k, hxk⟩ := hVcover x
   obtain ⟨l, hl⟩ := hcT s hs
   set m := max k l with hm
@@ -183,10 +177,10 @@ theorem normSq0S_metricRm04At_le_of_local_flow_limit_on_window
     rw [← curvDerivNormSq_localPullMetric (h m (f (ψ (i + i0))) s)
       (φ m (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
       (hφ m (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-      0 ⟨x, hxm⟩, curvDerivNormSq_zero_eq_normSq0S] at h1
+      0 ⟨x, hxm⟩, FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At] at h1
     exact h1
   have hle := le_of_tendsto hlim (Eventually.of_forall hterm)
-  rw [← curvDerivNormSq_zero_eq_normSq0S, curvDerivNormSq_restrictOpen] at hle
+  rw [← FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At, curvDerivNormSq_restrictOpen] at hle
   exact hle
 
 theorem exists_window_pointed_flow_limit_of_isTracedRegion

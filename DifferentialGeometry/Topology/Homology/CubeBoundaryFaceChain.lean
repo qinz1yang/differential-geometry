@@ -120,24 +120,6 @@ private theorem cubeChain_tetrahedron_boundary (e : Equiv.Perm (Fin 3)) :
   norm_num
   abel
 
-private theorem signed_swap_pairing {A : Type*} [AddCommGroup A] (F : Equiv.Perm (Fin 3) → A)
-    (i j : Fin 3) (hij : i ≠ j) (hF : ∀ e, F ((Equiv.swap i j).trans e) = F e) :
-    (∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) • F e) = 0 := by
-  classical
-  apply Finset.sum_ninvolution (fun e => (Equiv.swap i j).trans e)
-  · intro e
-    rw [hF]
-    simp [Equiv.Perm.sign_trans, Equiv.Perm.sign_swap hij]
-  · intro e _ he
-    have h := congrArg (fun p : Equiv.Perm (Fin 3) => p i) he
-    have hji : j = i := e.injective (by simpa using h)
-    exact hij hji.symm
-  · intro e
-    exact Finset.mem_univ _
-  · intro e
-    ext k
-    exact congrArg (fun z => (e z).val) (Equiv.swap_apply_self i j k)
-
 theorem cubeChain_boundary :
     cubeChain ≫ (IntegralChains cube3).d 3 2 =
       ∑ i : Fin 3, (cubeTopFaceChain i - cubeBottomFaceChain i) := by

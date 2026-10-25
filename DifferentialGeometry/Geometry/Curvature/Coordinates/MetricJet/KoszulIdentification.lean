@@ -79,7 +79,7 @@ private theorem apply_connectionFormCurvature_eq_sum {E : Type*} [NormedAddCommG
     (ContinuousLinearMap.compL ℝ E E (E →L[ℝ] ℝ) B)).comp
       (Geometry.Connection.connectionFormCurvatureCLM Γ x)) X Y Z W
 
-private theorem lower_connectionFormCurvature {E : Type*} [NormedAddCommGroup E]
+theorem lower_connectionFormCurvature {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) (Γ : E → E →L[ℝ] E →L[ℝ] E) (x a c d t : E) :
     B (Geometry.Connection.connectionFormCurvature Γ x a c d) t =
       B (fderiv ℝ Γ x a c d) t - B (fderiv ℝ Γ x c a d) t + B (Γ x a (Γ x c d)) t -

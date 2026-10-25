@@ -33,7 +33,7 @@ theorem integrable_metric_energy_of_memLp [T2Space M] [SigmaCompactSpace M]
       (riemannianVolumeMeasure I M g)) :
     Integrable (fun x => g.inner x (G x) (G x)) (riemannianVolumeMeasure I M g) := by
   exact hG.integrable_sq.congr (Eventually.of_forall fun x =>
-    Real.sq_sqrt (metric_inner_self_nonneg g x (G x)))
+    Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g x (G x)))
 
 private lemma sq_mul_log_sq_const_mul (c x : ℝ) :
     (c * x) ^ 2 * Real.log ((c * x) ^ 2) =
@@ -92,7 +92,7 @@ theorem integral_wform_const_smul (g : SmoothRiemannianMetric I M)
           (c ^ 2 * Real.log (c ^ 2)) * f x ^ 2 ∂μ := by
       apply integral_congr_ae
       filter_upwards with x
-      rw [Geometry.Connection.gradFun_const_smul g c (hf.mdifferentiableAt (by norm_num)),
+      rw [Geometry.Operator.gradFun_const_smul g c (hf.mdifferentiableAt (by norm_num)),
         metric_inner_smul_self, sq_mul_log_sq_const_mul, mul_pow]
       ring
     _ = _ := by

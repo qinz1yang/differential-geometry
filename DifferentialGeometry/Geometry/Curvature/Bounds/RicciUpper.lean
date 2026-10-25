@@ -19,7 +19,7 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
-private theorem metricRicciAt_le_half_scalar_of_unit
+theorem metricRicciAt_le_half_scalar_of_unit
     (g : SmoothRiemannianMetric I M) (x : M)
     (hR : metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))

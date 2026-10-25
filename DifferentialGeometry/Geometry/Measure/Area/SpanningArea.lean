@@ -348,10 +348,6 @@ omit [TopologicalSpace Q] in
     diskExtension u (z : ℂ) = u z := by
   simp [diskExtension, z.property]
 
-omit [TopologicalSpace Q] in
-theorem diskExtension_agrees (u : Disk → Q) :
-    ∀ z : Disk, diskExtension u z = u z := diskExtension_coe u
-
 structure LipschitzDisk (g : SmoothRiemannianMetric I Q) where
   map : C(Disk, Q)
   isLipschitz : ∃ L : ℝ≥0, ∀ z w : Disk,
@@ -368,7 +364,7 @@ def LipschitzDisk.changeMetric (g h : SmoothRiemannianMetric I Q)
     calc
       riemannianEDistOf h (u.map z) (u.map w) ≤
           ENNReal.ofReal (Real.sqrt c) * riemannianEDistOf g (u.map z) (u.map w) :=
-        edistOf_le_of_quad g h hc hmetric _ _
+        DifferentialGeometry.edistOf_le_of_quad g h hc hmetric _ _
       _ ≤ ENNReal.ofReal (Real.sqrt c) * ((L : ℝ≥0∞) * edist z w) :=
         mul_le_mul' le_rfl (hL z w)
       _ = ((Real.toNNReal (Real.sqrt c) * L : ℝ≥0) : ℝ≥0∞) * edist z w := by
@@ -1652,7 +1648,7 @@ theorem isLipschitzLoop_metric_iff (g h : SmoothRiemannianMetric I Q)
     calc
       riemannianEDistOf h (γ x) (γ y) ≤
           ENNReal.ofReal (Real.sqrt c⁻¹) * riemannianEDistOf g (γ x) (γ y) :=
-        edistOf_le_of_quad g h (inv_pos.mpr hc) hquad _ _
+        DifferentialGeometry.edistOf_le_of_quad g h (inv_pos.mpr hc) hquad _ _
       _ ≤ ENNReal.ofReal (Real.sqrt c⁻¹) * ((L : ℝ≥0∞) * edist x y) :=
         mul_le_mul' le_rfl (hL x y)
       _ = ((Real.toNNReal (Real.sqrt c⁻¹) * L : ℝ≥0) : ℝ≥0∞) * edist x y := by
@@ -2050,14 +2046,14 @@ theorem disk_annulus_gluing (g : SmoothRiemannianMetric I Q)
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace Q]
   [ChartedSpace H Q] [IsManifold I ∞ Q] finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
-private theorem edist_proj_le' (x y : ℝ) :
+theorem edist_proj_le' (x y : ℝ) :
     edist ((x : Surgery.Topology.Circle)) ((y : Surgery.Topology.Circle)) ≤ edist x y := by
   rw [edist_dist, edist_dist, dist_eq_norm, dist_eq_norm, ← AddCircle.coe_sub]
   exact ENNReal.ofReal_le_ofReal QuotientAddGroup.norm_mk_le_norm
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace Q]
   [ChartedSpace H Q] [IsManifold I ∞ Q] finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
-private theorem loopLength_eq_riemannianCurveLength_real'
+theorem loopLength_eq_riemannianCurveLength_real'
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     {Q' : Type*} [TopologicalSpace Q'] [ChartedSpace E' Q'] [IsManifold 𝓘(ℝ, E') ∞ Q']
     [T2Space Q'] [CompactSpace Q']

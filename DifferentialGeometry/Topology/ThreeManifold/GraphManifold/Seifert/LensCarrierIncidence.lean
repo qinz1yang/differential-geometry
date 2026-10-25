@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 
 set_option autoImplicit false
 
@@ -101,12 +102,6 @@ theorem genusOne_counts_of_solidSides : E.toTorus.components.count = 2 ∧ E.com
 
 end ElementaryPresentation
 
-theorem delta_smul_meridian_fiber (A : GL (Fin 2) ℤ) :
-    PrimitiveSlope.delta (A • meridianSlope) fiberSlope =
-      ((A : Matrix (Fin 2) (Fin 2) ℤ) 0 0).natAbs := by
-  simp [meridianSlope, fiberSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.delta_mk,
-    smulVec, slopeDet]
-
 theorem delta_smul_fiber_meridian (A : GL (Fin 2) ℤ) :
     PrimitiveSlope.delta (A • fiberSlope) meridianSlope =
       ((A : Matrix (Fin 2) (Fin 2) ℤ) 1 1).natAbs := by
@@ -125,7 +120,7 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 
 theorem fillingDistance_true_eq_matrix : E.fillingDistance j true =
     (torusMatrix (E.toTorus.pairing.matching j) 0 0).natAbs :=
-  delta_smul_meridian_fiber _
+  delta_smul_meridianSlope _
 
 theorem fillingDistance_false_eq_matrix : E.fillingDistance j false =
     (torusMatrix (E.toTorus.pairing.matching j) 1 1).natAbs :=

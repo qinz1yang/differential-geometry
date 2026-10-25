@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -116,7 +117,7 @@ private theorem normalized_minimizing_vector
   let v : TangentSpace I x := (dist x q)⁻¹ • w
   have hv : g.inner x v v = 1 := by
     dsimp only [v]
-    rw [gInner_smul_self, hww, ← mul_pow, inv_mul_cancel₀ hd.ne', one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hww, ← mul_pow, inv_mul_cancel₀ hd.ne', one_pow]
   refine ⟨v, hv, ?_⟩
   have hscale : dist x q • v = w := by
     dsimp only [v]

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 
 set_option autoImplicit false
 
@@ -23,18 +24,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance pullbackSprayDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-omit [FiniteDimensional ℝ E] in
-private theorem two_le_succ_order {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
-  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast hr
-  calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
-    _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
-
 theorem contDiffOn_metricSpray_chartCoeff {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _)) (x₀ : N) :
     ContDiffOn ℝ 1 (metricSpray (chartCoeff G x₀)) ((extChartAt I x₀).target ×ˢ univ) :=
   metricSpray_contDiffOn_succ (n := 1) (isOpen_extChartAt_target x₀)
-    ((contDiffOn_chartCoeff G (two_le_succ_order hr) x₀).of_le (by norm_num))
-    (fun _ hy => DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun _ hv =>
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).of_le (by norm_num))
+    (fun _ hy => ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
       chartCoeff_pos G x₀ hy hv)
 
 theorem tendstoUniformlyOn_metricSpray_pullback {r : ℕ∞} (hr : 1 ≤ r)
@@ -75,10 +70,10 @@ theorem tendstoUniformlyOn_metricSpray_pullback {r : ℕ∞} (hr : 1 ≤ r)
     exact Bundle.ContMDiffRiemannianMetric.contDiffOn_pullback_inner (g (i + i₁)) (r := 1) (s := (K : ℕ∞ω)) (by exact_mod_cast le_top)
       (by exact_mod_cast hK) hVo hF
   have hbInf : ContDiffOn ℝ 1 (chartCoeff G x₀) V :=
-    ((contDiffOn_chartCoeff G (two_le_succ_order hr) x₀).of_le (by norm_num)).mono
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).of_le (by norm_num)).mono
       (subset_closure.trans hVU)
   have hco : ∀ y ∈ V, IsCoercive (chartCoeff G x₀ y) := fun y hy =>
-    DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun _ hv =>
+    ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
       chartCoeff_pos G x₀ (hVU (subset_closure hy)) hv
   have hconvV : ∀ L : Set E, IsCompact L → L ⊆ V → MapCPConvergenceOn L 1 b (chartCoeff G x₀) :=
     fun L hL hLV => (hconv x₀ L hL (hLV.trans (subset_closure.trans hVU))).comp_subseq hshift

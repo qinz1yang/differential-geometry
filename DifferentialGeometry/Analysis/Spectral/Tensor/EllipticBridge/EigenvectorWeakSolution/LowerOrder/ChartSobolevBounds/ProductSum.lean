@@ -277,38 +277,6 @@ lemma wkpNorm_finsetSum_le_const_mul_atomSum
     hF h_bd
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma memWkp_of_weakPartial_of_memWkp_succ
-    {K : ℕ} {Ω : Set EuclN} (hΩ : IsOpen Ω)
-    (k : Fin (Module.finrank ℝ E))
-    {gpart u : EuclN → ℝ}
-    (hgpart_memLp : MemLp gpart 2 ((volume : Measure EuclN).restrict Ω))
-    (hgpart_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
-      gpart u Ω)
-    (hu : MemWkp (d := Module.finrank ℝ E) (K + 1) 2 u Ω) :
-    MemWkp (d := Module.finrank ℝ E) K 2 gpart Ω := by
-  classical
-  have hu_w1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 u Ω := hu.memW1p
-  have h_chosen_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k u Ω) u Ω :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hu_w1p k
-  have h_chosen_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k u Ω) Ω :=
-    hu.chosenWeakPartial_mem k
-  have hgpart_local : LocallyIntegrable gpart
-      ((volume : Measure EuclN).restrict Ω) :=
-    hgpart_memLp.locallyIntegrable (by norm_num)
-  have h_chosen_local : LocallyIntegrable
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k u Ω)
-      ((volume : Measure EuclN).restrict Ω) :=
-    h_chosen_memWkp.memLp.locallyIntegrable (by norm_num)
-  have h_ae : gpart =ᵐ[(volume : Measure EuclN).restrict Ω]
-      chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k u Ω :=
-    DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ hgpart_weak h_chosen_weak
-      hgpart_local h_chosen_local
-  exact (MemWkp_congr_ae (d := Module.finrank ℝ E)
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ h_ae).mpr h_chosen_memWkp
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma hasWeakPartialDeriv_ae_zero_off_of_ae_zero_off
     {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     (k : Fin (Module.finrank ℝ E))

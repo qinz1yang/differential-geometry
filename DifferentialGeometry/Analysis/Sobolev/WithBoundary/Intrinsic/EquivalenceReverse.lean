@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
 import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Rellich
 
 noncomputable section
 
@@ -33,35 +34,6 @@ private local instance : MeasurableSpace EuN' :=
   WithLp.measurableSpace 2 (Fin (Module.finrank ℝ EuN) → ℝ)
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [IsManifold I_hs ∞ M] [T2Space M] [CompactSpace M] in
-private lemma chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
-    (α : M) (f : M → ℝ) :
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
-        (I := I_hs) (M := M) α f =
-      fun y => chartSmoothExt (n := n) (M := M) α f
-        ((toEuclidean (E := EuN)).symm y) := by
-  classical
-  funext y
-  have hy_iff : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I_hs) (M := M) α ↔
-      (toEuclidean (E := EuN)).symm y ∈ (extChartAt I_hs α).target := by
-    unfold DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      simpa using hz
-    · intro hy
-      exact ⟨(toEuclidean (E := EuN)).symm y, hy,
-        (toEuclidean (E := EuN)).apply_symm_apply y⟩
-  by_cases hy : (toEuclidean (E := EuN)).symm y ∈ (extChartAt I_hs α).target
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I_hs) (M := M) α f (hy_iff.mpr hy)]
-    unfold chartSmoothExt
-    rw [ite_eq_left hy]
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I_hs) (M := M) α f (hy_iff.not.mpr hy)]
-    unfold chartSmoothExt
-    rw [ite_eq_right hy]
 
 omit [IsManifold I_hs ∞ M] [T2Space M] [CompactSpace M] in
 private lemma exists_eLpNorm_chartSmoothExt_le_const_mul_chartPushedRaw

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 
 set_option autoImplicit false
 
@@ -52,13 +53,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
-  [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem riemannianEDist_toReal_eq_dist (x y : M) :
-    (riemannianEDist I x y).toReal = dist x y := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
 
 omit [ConnectedSpace M] in
 theorem dist_intrinsicGeodesic_infDist_eq
@@ -120,10 +114,10 @@ theorem exists_common_outward_direction
   have hR0 : 0 < dist p (q (φ k)) := hd (φ k)
   have hmin1 : (riemannianEDist I p (intrinsicGeodesic (I := I) g hEnorm p (U (φ n))
       (dist p (q (φ n))))).toReal = dist p (q (φ n)) := by
-    rw [hUq, riemannianEDist_toReal_eq_dist (I := I)]
+    rw [hUq, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   have hfirst := complete_hinge_sq (I := I) g hEnorm hsec p (U (φ n)) (U (φ k))
     (dist p (q (φ n))) (dist p (q (φ k))) hr0 hR0 (hU _) (hU _) hmin1
-  rw [hUq, hUq, riemannianEDist_toReal_eq_dist (I := I)] at hfirst
+  rw [hUq, hUq, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hfirst
   have hβlow : dist p (q (φ k)) - dist p (q (φ n)) ≤ dist (q (φ n)) (q (φ k)) := by
     have := dist_triangle p (q (φ n)) (q (φ k))
     linarith
@@ -152,10 +146,10 @@ theorem exists_common_outward_direction
     linarith
   have hmin2 : (riemannianEDist I (q (φ n)) (intrinsicGeodesic (I := I) g hEnorm (q (φ n)) v a)).toReal
       = a := by
-    rw [hγ, riemannianEDist_toReal_eq_dist (I := I), hdist]
+    rw [hγ, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I), hdist]
   have hsecond := complete_hinge_sq (I := I) g hEnorm hsec (q (φ n)) v w a
     (dist (q (φ n)) (q (φ k))) ha hβpos hv1 hw hmin2
-  rw [hγ, hwx, riemannianEDist_toReal_eq_dist (I := I)] at hsecond
+  rw [hγ, hwx, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hsecond
   have hc : dist p (q (φ k)) - D ≤ dist s (q (φ k)) := by
     have := dist_triangle p s (q (φ k))
     linarith

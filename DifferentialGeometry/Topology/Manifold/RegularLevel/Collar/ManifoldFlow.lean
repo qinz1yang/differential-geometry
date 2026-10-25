@@ -8,23 +8,6 @@ open DifferentialGeometry.Topology.Morse DifferentialGeometry.Analysis.ODE
 noncomputable section
 namespace DifferentialGeometry.Manifold.RegularLevel
 
-private theorem exists_uniform_time
-    {E : Type*} [TopologicalSpace E]
-    {F : E × ℝ → E} (hF : Continuous F) (hzero : ∀ x, F (x, 0) = x)
-    {K U : Set E} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ x ∈ K, ∀ t ∈ Icc (-ε) ε, F (x, t) ∈ U := by
-  obtain ⟨A, B, _, hB, hKA, h0B, hAB⟩ := generalized_tube_lemma hK
-    (isCompact_singleton (x := (0 : ℝ))) (hU.preimage hF)
-    (by rintro ⟨x, t⟩ ⟨hx, ht⟩; simp only [mem_singleton_iff] at ht
-        simpa [ht, hzero x] using hKU hx)
-  obtain ⟨δ, hδ, hδB⟩ := Metric.mem_nhds_iff.mp
-    (hB.mem_nhds (h0B (mem_singleton 0)))
-  refine ⟨δ / 2, by linarith, ?_⟩
-  intro x hx t ht
-  apply hAB ⟨hKA hx, hδB ?_⟩
-  rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
-  constructor <;> linarith [ht.1, ht.2]
-
 variable {m : ℕ} {H : Type*} [TopologicalSpace H]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
@@ -47,7 +30,7 @@ theorem exists_transverseFlow_on_compact_regularSet_manifold
     (contMDiff_globalFlow_joint_of_compactSupport V hV hsupp).comp
       (contMDiff_snd.prodMk contMDiff_fst)
   have hzero : ∀ x, F (x, 0) = x := curveAt_zero V hc
-  obtain ⟨ε, hε, hstay⟩ := exists_uniform_time hF.continuous hzero hK hU hKU
+  obtain ⟨ε, hε, hstay⟩ := exists_uniform_flow_time hF.continuous hzero hK hU hKU
   refine ⟨ε, hε, F, hF, hzero, ?_, ?_⟩
   · intro x s t
     exact (curveAt_add V (hV.of_le (by norm_num)) hc x s t).symm
@@ -81,7 +64,7 @@ theorem exists_flowCollar_of_compact_regularLevel_manifold
     exists_open_between_and_isCompact_closure hK hR hKR
   obtain ⟨ε, hε, F, hF, hzero, hadd, hvalue⟩ :=
     exists_transverseFlow_on_compact_regularSet_manifold I hf hWc (fun x hx => hregR x (hcl hx))
-  obtain ⟨δ, hδ, hstay⟩ := exists_uniform_time hF.continuous hzero hK hW hKW
+  obtain ⟨δ, hδ, hstay⟩ := exists_uniform_flow_time hF.continuous hzero hK hW hKW
   let r := min ε δ
   have hr : 0 < r := lt_min hε hδ
   have hrε : r ≤ ε := min_le_left _ _

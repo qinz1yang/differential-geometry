@@ -49,19 +49,12 @@ theorem finiteTorusDeckContinuousConstSMul :
   let _instAction := finiteTorusDeckAction G b hb
   exact ⟨fun γ => (finiteTorusDeckHom G b hb γ).continuous⟩
 
-private theorem finiteTorus_period_eq {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
-    {b : Module.Basis (Fin 3) ℝ E3}
-    {hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G} {x y : E3} :
-    periodicTriple b x = periodicTriple b y ↔ y - x ∈ affineTranslationModule G := by
-  rw [← hb, periodicTriple_eq_iff, Submodule.mem_span_range_iff_exists_fun ℤ]
-  exact exists_congr fun m => eq_comm
-
 include hb in
 private theorem finiteTorus_fixed_translation
     (hfree : ∀ g : G, g ≠ 1 → ∀ x : E3, (g : E3 ≃ᵃⁱ[ℝ] E3) x ≠ x)
     (g : G) (x : E3) (he : periodicTriple b ((g : E3 ≃ᵃⁱ[ℝ] E3) x) =
       periodicTriple b x) : g ∈ affineTranslationKernel G := by
-  have hv := (finiteTorus_period_eq (hb := hb)).mp he
+  have hv := (affineTorus_period_eq (hb := hb)).mp he
   let τ : G := ⟨AffineIsometryEquiv.constVAdd ℝ E3 (x - (g : E3 ≃ᵃⁱ[ℝ] E3) x), hv⟩
   have hfix : ((τ * g : G) : E3 ≃ᵃⁱ[ℝ] E3) x = x := by
     change x - (g : E3 ≃ᵃⁱ[ℝ] E3) x + (g : E3 ≃ᵃⁱ[ℝ] E3) x = x
@@ -108,7 +101,7 @@ include hb in
 private theorem finiteTorus_cover_periods {p : E3 → Y}
     (hrel : ∀ x y, p x = p y ↔ ∃ g : G, (g : E3 ≃ᵃⁱ[ℝ] E3) x = y)
     {x y : E3} (he : periodicTriple b x = periodicTriple b y) : p x = p y := by
-  have hv := (finiteTorus_period_eq (hb := hb)).mp he
+  have hv := (affineTorus_period_eq (hb := hb)).mp he
   let τ : G := ⟨AffineIsometryEquiv.constVAdd ℝ E3 (y - x), hv⟩
   apply (hrel x y).mpr
   refine ⟨τ, ?_⟩

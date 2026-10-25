@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibrePuncture
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionConnectedData
 
 set_option autoImplicit false
 
@@ -11,17 +12,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-private theorem rawPhysicalOnePort_collar {K : CompactCarrier.{u}} {n : ℕ}
-    (Γ : BoundaryTori K n) (he : n = 1) (i : Fin 1) :
-    (he ▸ Γ : BoundaryTori K 1).collar i = Γ.collar (Fin.cast he.symm i) := by
-  subst n
-  rfl
-
-private theorem rawPhysicalOnePort_image {K : CompactCarrier.{u}} {n : ℕ}
-    (Γ : BoundaryTori K n) (he : n = 1) : (he ▸ Γ : BoundaryTori K 1).image = Γ.image := by
-  subst n
-  rfl
 
 theorem exists_rawPhysicalExcisionData
     (M : ConnectedClosedOrientedManifold.{u} 3)
@@ -54,9 +44,9 @@ theorem exists_rawPhysicalExcisionData
   let φ := G.transportRegularFibreTube ψ h3 hI
   let Γ : BoundaryTori K 1 := he ▸ R.external
   have hΓ : ∀ a : Fin 1, Γ.collar a = R.external.collar (Fin.cast he.symm a) :=
-    rawPhysicalOnePort_collar R.external he
+    onePort_cast_collar R.external he
   have hb : K.model.boundary K.Carrier = Γ.image :=
-    R.external_exhausted.trans (rawPhysicalOnePort_image R.external he).symm
+    R.external_exhausted.trans (onePort_cast_image R.external he).symm
   refine ⟨φ, G.transportRegularFibreTube_closedRadius ψ h3 hI,
     K, ι, R, hrest.2.1, hrest.2.2.1, hrest.2.2.2.1, hrest.2.2.2.2.1,
     hrest.2.2.2.2.2.1, hrest.2.2.2.2.2.2.1, he, Γ, hΓ, hb, ?_⟩

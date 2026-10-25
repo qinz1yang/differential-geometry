@@ -61,11 +61,6 @@ namespace GradientLikeStrip
 
 variable (D : GradientLikeStrip I f a b crit)
 
-theorem constant_of_locallyConstant (hconn : ConnectedSpace (f ⁻¹' Icc a b)) {α : Type*}
-    {cls : M → α} (hloc : ∀ x, f x ∈ Icc a b → ∀ᶠ y in 𝓝 x, cls y = cls x) :
-    ∀ x y, f x ∈ Icc a b → f y ∈ Icc a b → cls x = cls y :=
-  strip_constant_of_locallyConstant hconn hloc
-
 theorem notMem_smallBall_of_notMem_Ioo {z : M} (hz : f z ∉ Ioo a b) (p : M) (hp : p ∈ crit) :
     z ∉ D.smallBall p hp := fun h =>
   hz (D.inStrip p hp (D.smallBall_subset_image_ball p hp h))

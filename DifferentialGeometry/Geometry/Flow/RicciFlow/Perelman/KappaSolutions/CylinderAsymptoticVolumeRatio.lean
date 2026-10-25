@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Cove
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
 import DifferentialGeometry.Geometry.Metric.Product.ProductBall
 import DifferentialGeometry.Geometry.Measure.Product
+import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
+import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 
 set_option autoImplicit false
 
@@ -27,12 +29,6 @@ private local instance cylinderAvrSphereBorel : BorelSpace SphereTwo := ⟨rfl�
 private local instance cylinderAvrProductMeasurable : MeasurableSpace (SphereTwo × ℝ) :=
   borel (SphereTwo × ℝ)
 private local instance cylinderAvrProductBorel : BorelSpace (SphereTwo × ℝ) := ⟨rfl⟩
-
-private theorem cylinderAvr_cast_apply {X : Type*}
-    {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂) (mu : @Measure X m₁) (U : Set X) :
-    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) mu) U = mu U := by
-  cases hm
-  rfl
 
 private theorem cylinderAvr_product_ball_volume_le
     (h : SmoothRiemannianMetric (𝓡 2) SphereTwo)
@@ -66,7 +62,7 @@ private theorem cylinderAvr_product_ball_volume_le
     _ = riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ *
         (volume : Measure ℝ) (Ioo (p.2 - r) (p.2 + r)) := by
       rw [riemannianVolumeMeasure_product_real_of_inner_eq h gP hproduct,
-        cylinderAvr_cast_apply
+        surfaceProductVolume_cast_apply
           (@BorelSpace.measurable_eq (SphereTwo × ℝ) _
             (@Prod.instMeasurableSpace SphereTwo ℝ _ _) inferInstance),
         Measure.prod_prod]
@@ -169,7 +165,7 @@ theorem cylinderCover_ball_volume_le
   have himage : (UniversalCover.proj : UniversalCover M → M) ''
       riemannianBallOf gLift p' r = riemannianBallOf g p r :=
     universalCover_image_ball_liftedMetric g p' r hr
-  have hcover := universalCover_volume_image_le g (riemannianBallOf gLift p' r) hopen
+  have hcover := Comparison.Volume.universalCover_volume_image_le_geometry g (riemannianBallOf gLift p' r) hopen
   rw [himage] at hcover
   have hcross := riemannianBallOf_volume_pullbackMetricCross gLift Psi u r
   have hPu : Psi u = p' := Psi.apply_symm_apply p'

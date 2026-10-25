@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Cliffor
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
 
 set_option autoImplicit false
 
@@ -131,7 +133,7 @@ theorem fillingHostPhase_smooth {r : ℕ} (B : PlanarBase.{u} r) (i : Fin r)
     intro he
     rw [he, norm_zero] at hnorm
     norm_num at hnorm
-  exact (contMDiff_circle_zpow n).contMDiffAt.comp z
+  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow n).contMDiffAt.comp z
     ((contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hne)).comp z
       ((B.isSmoothEmbedding.contMDiff.sub contMDiff_const).contMDiffAt))
 
@@ -180,10 +182,10 @@ def fillingSolidBasisChange (n : ℤ) :
     dsimp
     rw [discRotate_discRotate, ← zpow_add, add_neg_cancel, zpow_zero, discRotate_one]
   contMDiff_toFun := (contMDiff_discRotate.comp
-    (((contMDiff_circle_zpow n).comp contMDiff_snd).prodMk contMDiff_fst)).prodMk
+    (((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow n).comp contMDiff_snd).prodMk contMDiff_fst)).prodMk
       contMDiff_snd
   contMDiff_invFun := (contMDiff_discRotate.comp
-    (((contMDiff_circle_zpow (-n)).comp contMDiff_snd).prodMk contMDiff_fst)).prodMk
+    (((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-n)).comp contMDiff_snd).prodMk contMDiff_fst)).prodMk
       contMDiff_snd
 
 def fillingDiscBoundary (t : Circle) : UnitDisc.{0} :=
@@ -209,15 +211,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 open Set
 open DifferentialGeometry.Topology.Manifold
 open ElementaryPresentation
-
-private theorem fillingHalfLift_coordinate (s : EuclideanHalfSpace 1) :
-    halfSpaceOneLift (s.val 0) = s := by
-  apply Subtype.ext
-  ext i
-  have hi : i = 0 := Subsingleton.elim i 0
-  subst hi
-  change max (s.val 0) 0 = s.val 0
-  exact max_eq_left s.property
 
 theorem exists_collarExtension_of_isotopic_identity {C : CompactCarrier}
     (c : PartialDiffeomorph halfCollarModel C.model
@@ -257,7 +250,7 @@ theorem exists_collarExtension_of_isotopic_identity {C : CompactCarrier}
       by_contra h
       apply hz
       exact ⟨mem_univ z.1, z.2.val 0,
-        ⟨z.2.property, (not_le.mp h).le⟩, fillingHalfLift_coordinate z.2⟩
+        ⟨z.2.property, (not_le.mp h).le⟩, Geometry.Collapse.halfSpaceOneLift_val_zero_self z.2⟩
     change (F (seamCut (z.2.val 0)) z.1, z.2) = z
     rw [seamCut_of_ge hle, hF1]
     rfl
@@ -553,12 +546,6 @@ theorem cappingPantsBaseDiffeomorph_boundary (B : PlanarBase.{u} 3)
   rw [cappingPantsBaseDiffeomorph_embedding, B.embedding_collar]
   exact planarCollar_zero_val.{u} (Or.inr rfl) i t
 
-private theorem sq_le_sq_of_le {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) : a ^ 2 ≤ b ^ 2 := by
-  have h1 : 0 ≤ (b - a) * (b + a) := mul_nonneg (sub_nonneg.mpr hab) (by linarith)
-  have h2 : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  rw [h2] at h1
-  linarith
-
 private theorem sq_lt_sq_of_lt {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) : a ^ 2 < b ^ 2 := by
   have h1 : 0 < (b - a) * (b + a) := mul_pos (sub_pos.mpr hab) (by linarith)
   have h2 : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
@@ -567,15 +554,7 @@ private theorem sq_lt_sq_of_lt {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) : a ^ 2 
 
 private theorem lt_of_sq_lt_sq {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 < b ^ 2) : a < b := by
   by_contra hle
-  exact absurd (sq_le_sq_of_le hb (not_lt.mp hle)) (not_le.mpr h)
-
-private theorem le_of_sq_le_sq {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) : a ≤ b := by
-  by_contra hle
-  exact absurd (sq_lt_sq_of_lt hb (not_le.mp hle)) (not_lt.mpr h)
-
-private theorem eq_of_sq_eq_sq_of_nonneg {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a ^ 2 = b ^ 2) :
-    a = b :=
-  le_antisymm (le_of_sq_le_sq hb h.le) (le_of_sq_le_sq ha h.ge)
+  exact absurd (sq_le_of_mem hb (not_lt.mp hle)) (not_le.mpr h)
 
 def cappingOuterRadius (t : Circle) : ℝ :=
   (3 / 2) * (t : ℂ).re + Real.sqrt ((9 / 4) * (t : ℂ).re ^ 2 + 27 / 4)
@@ -636,7 +615,7 @@ theorem cappingPolarPoint_outer (t : Circle) :
   have hsq : ‖cappingPolarPoint (cappingOuterRadius t) t‖ ^ 2 = 3 ^ 2 := by
     rw [hn, he]
     norm_num
-  exact eq_of_sq_eq_sq_of_nonneg hp (by norm_num) hsq
+  exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_sq_eq hp (by norm_num) hsq
 
 theorem cappingPolarPoint_mem_iff (r : ℝ) (hr : 1 / 2 ≤ r) (t : Circle) :
     ConeFilling.filledFunction (cappingPolarPoint r t) ≤ 0 ↔
@@ -657,7 +636,7 @@ theorem cappingPolarPoint_mem_iff (r : ℝ) (hr : 1 / 2 ≤ r) (t : Circle) :
         Real.sqrt ((9 / 4) * (t : ℂ).re ^ 2 + 27 / 4) := by
       by_contra hle
       push Not at hle
-      linarith [sq_le_sq_of_le hsp hle, h1]
+      linarith [sq_le_of_mem hsp hle, h1]
     dsimp [cappingOuterRadius]
     linarith
   have hf : r ^ 2 - 3 * (t : ℂ).re * r - 27 / 4 =
@@ -670,7 +649,7 @@ theorem cappingPolarPoint_mem_iff (r : ℝ) (hr : 1 / 2 ≤ r) (t : Circle) :
         (cappingOuterRadius t + r - 3 * (t : ℂ).re) ≤ 0 := by
       rw [← hf]
       have h9 : ‖cappingPolarPoint r t‖ ^ 2 ≤ 3 ^ 2 :=
-        sq_le_sq_of_le (norm_nonneg _) h
+        sq_le_of_mem (norm_nonneg _) h
       linarith [hn]
     exact sub_nonpos.mp ((mul_nonpos_iff.mp hprod).resolve_left
       (by intro h; exact (not_le.mpr hsq) h.2)).1
@@ -678,7 +657,7 @@ theorem cappingPolarPoint_mem_iff (r : ℝ) (hr : 1 / 2 ≤ r) (t : Circle) :
     have hprod := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) hsq.le
     rw [← hf] at hprod
     have h9 : ‖cappingPolarPoint r t‖ ^ 2 ≤ 3 ^ 2 := by linarith [hn, hprod]
-    exact le_of_sq_le_sq (by norm_num) h9
+    exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (by norm_num) h9
 
 theorem cappingOuterRadius_smooth : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ cappingOuterRadius := by
   have h : ContDiff ℝ ∞ (fun z : ℂ =>
@@ -982,7 +961,7 @@ def cappingOuterPhasePath (q : ℤ) : C(unitInterval × Circle, Circle) where
         Real.norm_of_nonneg hp] at hh
       norm_num at hh
       linarith [p.1.property.2]
-    exact (contMDiff_circle_zpow q).continuous.comp
+    exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow q).continuous.comp
       (contMDiffOn_unitOf.continuousOn.comp_continuous hv hne)
 
 theorem cappingOuterPhasePath_zero (q : ℤ) (t : Circle) :
@@ -1017,7 +996,7 @@ def cappingOtherPhasePath (q : ℤ) : C(unitInterval × Circle, Circle) where
         Real.norm_of_nonneg hp] at hh
       norm_num at hh
       linarith [p.1.property.2]
-    exact (contMDiff_circle_zpow q).continuous.comp
+    exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow q).continuous.comp
       (contMDiffOn_unitOf.continuousOn.comp_continuous hv hne)
 
 theorem cappingOtherPhasePath_zero (q : ℤ) (t : Circle) :
@@ -1209,7 +1188,7 @@ theorem cappingOuterDisc_denominator (x : UnitDisc.{u}) :
   have hx : ‖x.down.val‖ ≤ 1 := by
     have hh := x.down.property
     change ‖x.down.val‖ ^ 2 ≤ 1 at hh
-    exact le_of_sq_le_sq (by norm_num) (by simpa using hh)
+    exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (by norm_num) (by simpa using hh)
   intro he
   have hh := congrArg norm (sub_eq_zero.mp he)
   rw [norm_mul] at hh
@@ -1298,7 +1277,7 @@ theorem outerCapping_inverse_mem (z : ℂ)
     exact (div_le_iff₀ hd).mpr (by linarith)
   · have hsq : (2 / 35 : ℝ) ^ 2 ≤
         ‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 := by linarith
-    exact le_of_sq_le_sq (norm_nonneg _) hsq
+    exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (norm_nonneg _) hsq
 
 theorem outerCapping_inverse_mem_iff (z : ℂ) (hne : z - (3 / 2 : ℂ) ≠ 0) :
     (z - (3 / 2 : ℂ))⁻¹ ∈ outerCappingRing ↔
@@ -1319,7 +1298,7 @@ theorem outerCapping_inverse_mem_iff (z : ℂ) (hne : z - (3 / 2 : ℂ) ≠ 0) :
           ‖z - (3 / 2 : ℂ)‖ ^ 2 :=
       mul_nonneg
         (by
-          have h35 := sq_le_sq_of_le (by norm_num : (0 : ℝ) ≤ 2 / 35) hz.2
+          have h35 := sq_le_of_mem (by norm_num : (0 : ℝ) ≤ 2 / 35) hz.2
           linarith)
         (sq_nonneg ‖z - (3 / 2 : ℂ)‖)
     constructor
@@ -1339,7 +1318,7 @@ theorem outerCapping_inverse_mem_iff (z : ℂ) (hne : z - (3 / 2 : ℂ) ≠ 0) :
       have h4' : 0 ≤ (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) * (4 / 35 : ℝ) := by
         rw [mul_comm]; exact h4
       have h5 := nonneg_of_mul_nonneg_left h4' (by norm_num : (0 : ℝ) < 4 / 35)
-      exact le_of_sq_le_sq (norm_nonneg _) (by linarith [h5])
+      exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (norm_nonneg _) (by linarith [h5])
   · rintro ⟨hp, hm⟩
     exact outerCapping_inverse_mem z hp hm
 
@@ -1463,11 +1442,11 @@ theorem outerCappingFunction_nonpos_iff (z : ℂ) :
   · rintro ⟨h1, h2⟩
     exact mul_nonpos_of_nonpos_of_nonneg
       (by
-        have h3 : ‖z‖ ^ 2 ≤ 2 ^ 2 := sq_le_sq_of_le hz h1
+        have h3 : ‖z‖ ^ 2 ≤ 2 ^ 2 := sq_le_of_mem hz h1
         linarith)
       (by
         have h3 : (2 / 35 : ℝ) ^ 2 ≤ ‖z + (12 / 35 : ℂ)‖ ^ 2 :=
-          sq_le_sq_of_le (by norm_num) h2
+          sq_le_of_mem (by norm_num) h2
         linarith)
 
 theorem outerCappingFunction_regular {z : ℂ} (hz : outerCappingFunction z = 0) :
@@ -1536,7 +1515,7 @@ def outerCappingDisc (x : UnitDisc.{u}) : outerCappingBaseSet.{u} :=
     have hx : ‖x.down.val‖ ≤ 1 := by
       have hh := x.down.property
       change ‖x.down.val‖ ^ 2 ≤ 1 at hh
-      exact le_of_sq_le_sq (by norm_num) (by simpa using hh)
+      exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (by norm_num) (by simpa using hh)
     exact (outerCappingFunction_nonpos_iff _).mpr
       (outerCapping_disc_mem x.down.val hx)⟩
 
@@ -1587,7 +1566,7 @@ theorem outerCapping_cover (y : outerCappingBaseSet.{u}) :
   · right
     refine ⟨ULift.up ⟨z, ?_⟩, ?_⟩
     · change ‖z‖ ^ 2 ≤ 1
-      have h3 : ‖z‖ ^ 2 ≤ 1 ^ 2 := sq_le_sq_of_le (norm_nonneg z) hz
+      have h3 : ‖z‖ ^ 2 ≤ 1 ^ 2 := sq_le_of_mem (norm_nonneg z) hz
       simpa using h3
     · apply Subtype.ext
       exact ULift.ext he.symm
@@ -1701,7 +1680,7 @@ theorem outerCappingPolarPoint_outer (t : Circle) :
   have hsq : ‖outerCappingPolarPoint (outerCappingOuterRadius t) t‖ ^ 2 = 2 ^ 2 := by
     rw [hn, he]
     norm_num
-  exact eq_of_sq_eq_sq_of_nonneg hp (by norm_num) hsq
+  exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_sq_eq hp (by norm_num) hsq
 
 theorem outerCappingPolarPoint_mem_iff (r : ℝ) (hr : 2 / 35 ≤ r) (t : Circle) :
     outerCappingFunction (outerCappingPolarPoint r t) ≤ 0 ↔
@@ -1722,7 +1701,7 @@ theorem outerCappingPolarPoint_mem_iff (r : ℝ) (hr : 2 / 35 ≤ r) (t : Circle
         Real.sqrt ((144 / 1225) * (t : ℂ).re ^ 2 + 4756 / 1225) := by
       by_contra hle
       push Not at hle
-      linarith [sq_le_sq_of_le hsp hle, h1]
+      linarith [sq_le_of_mem hsp hle, h1]
     dsimp [outerCappingOuterRadius]
     linarith
   have hf : r ^ 2 - (24 / 35) * (t : ℂ).re * r - 4756 / 1225 =
@@ -1735,7 +1714,7 @@ theorem outerCappingPolarPoint_mem_iff (r : ℝ) (hr : 2 / 35 ≤ r) (t : Circle
         (outerCappingOuterRadius t + r - (24 / 35) * (t : ℂ).re) ≤ 0 := by
       rw [← hf]
       have h9 : ‖outerCappingPolarPoint r t‖ ^ 2 ≤ 2 ^ 2 :=
-        sq_le_sq_of_le (norm_nonneg _) h
+        sq_le_of_mem (norm_nonneg _) h
       linarith [hn]
     exact sub_nonpos.mp ((mul_nonpos_iff.mp hprod).resolve_left
       (by intro h; exact (not_le.mpr hsq) h.2)).1
@@ -1743,7 +1722,7 @@ theorem outerCappingPolarPoint_mem_iff (r : ℝ) (hr : 2 / 35 ≤ r) (t : Circle
     have hprod := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) hsq.le
     rw [← hf] at hprod
     have h9 : ‖outerCappingPolarPoint r t‖ ^ 2 ≤ 2 ^ 2 := by linarith [hn, hprod]
-    exact le_of_sq_le_sq (by norm_num) h9
+    exact Analysis.Elliptic.nonneg_le_of_sq_le_sq (by norm_num) h9
 
 theorem outerCappingOuterRadius_smooth : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ outerCappingOuterRadius := by
   have h : ContDiff ℝ ∞ (fun z : ℂ =>
@@ -2011,7 +1990,7 @@ theorem outerCappingCapPhase_smooth (q : ℤ) :
   have ha : ContDiff ℝ ∞ (fun z : ℂ => 3 - (3 / 2 : ℂ) * z) :=
     contDiff_const.sub (contDiff_const.mul contDiff_id)
   intro x
-  exact (contMDiff_circle_zpow (-q)).contMDiffAt.comp x
+  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-q)).contMDiffAt.comp x
     ((contMDiffOn_unitOf.contMDiffAt
       (isOpen_ne.mem_nhds (cappingOuterDisc_denominator x))).comp x
         (ha.contMDiff.comp contMDiff_disc_val).contMDiffAt)
@@ -2064,7 +2043,7 @@ theorem outerCappingHostPhase_smooth (q : ℤ) :
   have ha : ContDiff ℝ ∞ (fun z : ℂ => z - (3 / 2 : ℂ)) :=
     contDiff_id.sub contDiff_const
   intro x
-  exact (contMDiff_circle_zpow (-q)).contMDiffAt.comp x
+  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-q)).contMDiffAt.comp x
     ((contMDiffOn_unitOf.contMDiffAt
       (isOpen_ne.mem_nhds (cappingOuterHost_denominator x))).comp x
         (ha.contMDiff.comp (contMDiff_planarSet_down 3)).contMDiffAt)

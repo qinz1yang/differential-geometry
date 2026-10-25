@@ -485,24 +485,6 @@ theorem smooth_manifold_morrey_iteratedFDeriv_bound_uniform_perChart
             (wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) v).toReal :=
   per_chart_smooth_iteratedFDeriv_sup_bound (I := I) (M := M) g hp m α
 
-theorem smooth_manifold_morrey_iteratedFDeriv_bound_uniform
-    {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-      [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [I.Boundaryless]
-    [NeZero (Module.finrank ℝ E)]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ} (hp : (Module.finrank ℝ E : ℝ) < p) (m : ℕ) :
-    ∀ α : M, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ {v : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ v →
-        ∀ y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)),
-          ‖iteratedFDeriv ℝ m (chartSmoothExt (I := I) (M := M) α
-            (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) x * v x)) y‖ ≤ C *
-            (wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) v).toReal :=
-  fun α => smooth_manifold_morrey_iteratedFDeriv_bound_uniform_perChart
-    (I := I) (M := M) g hp m α
-
 end Chart
 end Sobolev
 end Analysis

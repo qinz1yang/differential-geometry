@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjOpen
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.FinitePoleRegularity
 
 noncomputable section
 
@@ -18,49 +19,6 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   {D : RealTimeInterval}
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem rm_bound_of_mem_lMinDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    {Z : E} {sigma : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x) :
-    ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-      Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K := by
-  have hdom := ((mem_lMinDomain S T x Z sigma).mp hmin).1
-  have hsigma := lMinDomain_pos S T x Z sigma hmin
-  apply hRm sigma hsigma
-  intro t ht
-  have ht0 : 0 ≤ T - t := sub_nonneg.mpr ht.2
-  have htS : T - t ≤ sigma := by linarith only [ht.1]
-  have hsqrt : Real.sqrt (T - t) ∈ Icc (0 : ℝ) (Real.sqrt sigma) :=
-    ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt htS⟩
-  have h := lExpPosDom_regularity S T x Z hdom hsqrt
-  have heq : T - (Real.sqrt (T - t)) ^ 2 = t := by rw [Real.sq_sqrt ht0]; ring
-  simpa only [heq] using h
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem lMinDomain_down_of_slab_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    (Z : E) {sigma rho : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x)
-    (hrho : 0 < rho) (hle : rho ≤ sigma) : (Z, rho) ∈ lMinDomain S T x := by
-  obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
-  exact lMinDomain_down_of_rm S hS K T x Z hmin hrho hle hK
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem lMinimizingVector_nconj_lt_of_slab_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    {Z : E} {sigma rho : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x)
-    (hle : rho < sigma) : ¬ IsLConjugate S T x Z rho := by
-  obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
-  exact lMinVec_nconj_lt_of_rm S hS K T x hmin hle hK
 
 theorem lCost_joint_contMDiffAt_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

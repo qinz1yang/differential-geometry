@@ -11,8 +11,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def discInv (a w : ℂ) : ℂ := (a - conj a * w) / (1 - w)
 
-theorem one_sub_ne_of_norm_lt' {w : ℂ} (hw : ‖w‖ < 1) : 1 - w ≠ 0 := one_sub_ne_of_norm_lt hw
-
 theorem discInv_im (a : ℂ) {w : ℂ} (hw : ‖w‖ < 1) :
     (discInv a w).im = a.im * (1 - normSq w) / normSq (1 - w) := by
   have h1 := one_sub_ne_of_norm_lt hw

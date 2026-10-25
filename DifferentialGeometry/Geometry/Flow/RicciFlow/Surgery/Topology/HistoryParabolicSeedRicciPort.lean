@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq
+theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -58,7 +58,7 @@ private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq
       rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
       ring
 
-private theorem sqrt_le_inv_sq_of_scale_bound {r X : ℝ}
+theorem sqrt_le_inv_sq_of_scale_bound {r X : ℝ}
     (hr : 0 < r) (hX : 0 ≤ X) (h : r ^ 4 * X ≤ 1) :
     Real.sqrt X ≤ 1 / r ^ 2 := by
   have hs : (r ^ 2 * Real.sqrt X) ^ 2 ≤ 1 := by

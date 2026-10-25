@@ -14,7 +14,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis.ODE
 
-private theorem integral_slope_ge {g : ℝ → ℝ} {a b x : ℝ} (hg : ContinuousOn g (Icc a b))
+theorem integral_slope_ge {g : ℝ → ℝ} {a b x : ℝ} (hg : ContinuousOn g (Icc a b))
     (hx : x ∈ Icc a b) (hxb : x < b) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, x + h ≤ b →
       g x - ε ≤ h⁻¹ * ∫ y in x..(x + h), g y := by
@@ -53,20 +53,20 @@ private theorem integral_slope_ge {g : ℝ → ℝ} {a b x : ℝ} (hg : Continuo
     _ ≤ h⁻¹ * ∫ y in x..(x + h), g y :=
       mul_le_mul_of_nonneg_left hineq (inv_nonneg.mpr hh0.le)
 
-private theorem sub_sub_sub_swap (a b c d : ℝ) : (a - b) - (c - d) = (a - c) - (b - d) := by
+theorem sub_sub_sub_swap (a b c d : ℝ) : (a - b) - (c - d) = (a - c) - (b - d) := by
   ring
 
-private theorem inv_mul_sub (t a c : ℝ) : t⁻¹ * (a - c) = a * t⁻¹ - c * t⁻¹ := by
+theorem inv_mul_sub (t a c : ℝ) : t⁻¹ * (a - c) = a * t⁻¹ - c * t⁻¹ := by
   ring
 
-private theorem slope_neg_eq (f : ℝ → ℝ) (x z : ℝ) : slope (-f) x z = - slope f x z := by
+theorem slope_neg_eq (f : ℝ → ℝ) (x z : ℝ) : slope (-f) x z = - slope f x z := by
   simp only [slope, Pi.neg_apply, vsub_eq_sub, smul_eq_mul]
   ring
 
-private theorem slope_eq_div (f : ℝ → ℝ) (x z : ℝ) : slope f x z = (f z - f x) / (z - x) := by
+theorem slope_eq_div (f : ℝ → ℝ) (x z : ℝ) : slope f x z = (f z - f x) / (z - x) := by
   rw [slope, smul_eq_mul, vsub_eq_sub, div_eq_mul_inv, mul_comm]
 
-private theorem exists_delta_of_eventually_sdiff {P : ℝ → Prop} {a b x : ℝ}
+theorem exists_delta_of_eventually_sdiff {P : ℝ → Prop} {a b x : ℝ}
     (h : ∀ᶠ z in 𝓝[Icc a b \ {x}] x, P z) (hax : a ≤ x) :
     ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b → P (x + h') := by
   rw [eventually_nhdsWithin_iff] at h
@@ -79,7 +79,7 @@ private theorem exists_delta_of_eventually_sdiff {P : ℝ → Prop} {a b x : ℝ
     simp only [Set.mem_singleton_iff]
     linarith [hh'.1]
 
-private theorem exp_integral_deriv_bound {rho : ℝ → ℝ} {s t x : ℝ}
+theorem exp_integral_deriv_bound {rho : ℝ → ℝ} {s t x : ℝ}
     (hrho : ContinuousOn rho (Icc s t)) (hx : x ∈ Ioo s t) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, x + h ≤ t →
       |(Real.exp (∫ w in s..(x + h), rho w) - Real.exp (∫ w in s..x, rho w)) / h
@@ -117,14 +117,14 @@ private theorem exp_integral_deriv_bound {rho : ℝ → ℝ} {s t x : ℝ}
   refine ⟨δ, hδpos, fun h hh hb => ?_⟩
   simpa only [add_sub_cancel_left] using hδ h hh hb
 
-private theorem areaExpansion (h φz φx Az Ax Iz Ix P : ℝ) (hIP : Iz - Ix = P) :
+theorem areaExpansion (h φz φx Az Ax Iz Ix P : ℝ) (hIP : Iz - Ix = P) :
     ((φz * Az - Iz) - (φx * Ax - Ix)) * h⁻¹ =
       φz * ((Az - Ax) / h) + Ax * ((φz - φx) / h) - P * h⁻¹ := by
   have h1 : (φz * Az - Iz) - (φx * Ax - Ix) = (φz * Az - φx * Ax) - (Iz - Ix) := by ring
   rw [h1, hIP]
   ring
 
-private theorem area_comparison_error_bound
+theorem area_comparison_error_bound
     (z φ a r f B K ε target p q j : ℝ)
     (hB : B = -r * a + f) (hK : K = |φ| + |B| + |a| + 1)
     (hK1 : 1 ≤ K) (hKpos : 0 < K) (hεpos : 0 < ε)
@@ -185,7 +185,7 @@ private theorem area_comparison_error_bound
       add_le_add (add_le_add (add_le_add hKε hKε) hKε) hKε
     _ ≤ target := by linarith only [htarget]
 
-private theorem le_integral_of_dini_right {f g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+theorem le_integral_of_dini_right {f g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hf : ContinuousOn f (Icc a b)) (hg : ContinuousOn g (Icc a b))
     (h : ∀ x ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b →
       (f (x + h') - f x) / h' ≤ g x + ε) :
@@ -252,7 +252,7 @@ private theorem le_integral_of_dini_right {f g : ℝ → ℝ} {a b : ℝ} (hab :
   simp only [zero_mul, add_zero] at hb
   linarith
 
-private theorem le_of_dini_interior {C : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+theorem le_of_dini_interior {C : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hC : ContinuousOn C (Icc a b))
     (h : ∀ x ∈ Ioo a b, ∀ ε > 0, ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b →
       (C (x + h') - C x) / h' ≤ ε) :
@@ -289,7 +289,7 @@ private theorem le_of_dini_interior {C : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b
   have h2 := hkey (a + min (δ / 2) ((b - a) / 2)) ⟨hgta, hltb⟩
   linarith
 
-private theorem le_of_dini_off_finset : ∀ (n : ℕ) (a b : ℝ) (C : ℝ → ℝ) (E : Finset ℝ),
+theorem le_of_dini_off_finset : ∀ (n : ℕ) (a b : ℝ) (C : ℝ → ℝ) (E : Finset ℝ),
     a ≤ b → ContinuousOn C (Icc a b) → E.card ≤ n →
     (∀ x ∈ Ioo a b, x ∉ E → ∀ ε > 0, ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b →
       (C (x + h') - C x) / h' ≤ ε) → C b ≤ C a := by
@@ -340,7 +340,7 @@ private theorem le_of_dini_off_finset : ∀ (n : ℕ) (a b : ℝ) (C : ℝ → �
           (fun hxE' => hxE (Finset.mem_filter.mpr ⟨hxE', hx⟩)))
       linarith
 
-private theorem area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s ≤ t)
+theorem area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s ≤ t)
     (hA : ContinuousOn A (Icc s t)) (hrho : ContinuousOn rho (Icc s t))
     (hF : ContinuousOn F (Icc s t)) (exceptional : Finset ℝ)
     (hDini : ∀ v ∈ Ico s t, v ∉ exceptional → ∀ ε > 0, ∃ δ > 0,

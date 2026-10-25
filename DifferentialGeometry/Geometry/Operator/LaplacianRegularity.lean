@@ -68,11 +68,11 @@ private theorem contMDiffOn_laplacian_leviCivita_euclidean_prod
           inf_le_left] with r hr hsrc
     simp only [Function.comp_apply, DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_extChartAt z.2 _ hsrc]
     exact (laplacian_levi_eq g (hfs r.1 hr.1) r.2).trans
-      (voss_weyl_laplacian_formula_pointwise g z.2 (hfs r.1 hr.1)
+      (voss_weyl_laplacian_formula_of_closed g z.2 (hfs r.1 hr.1)
         (by rwa [extChartAt_source (I := I) z.2] at hsrc))
   · simp only [Function.comp_apply, DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_extChartAt z.2 _ (mem_extChartAt_source z.2)]
     exact (laplacian_levi_eq g (hfs z.1 hz.1) z.2).trans
-      (voss_weyl_laplacian_formula_pointwise g z.2 (hfs z.1 hz.1) (mem_chart_source H z.2))
+      (voss_weyl_laplacian_formula_of_closed g z.2 (hfs z.1 hz.1) (mem_chart_source H z.2))
 
 private theorem contMDiff_laplacian_leviCivita_prod
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]

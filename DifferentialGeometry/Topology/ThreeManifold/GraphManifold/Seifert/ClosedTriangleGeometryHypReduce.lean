@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSurj
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 
 set_option autoImplicit false
 
@@ -162,7 +164,7 @@ theorem ne_vertices_of_discOne {z : ℂ} (hd : z ∈ discOne D) (h : σ.rotOne z
 
 theorem ne_vertices_of_discTwo {z : ℂ} (hd : z ∈ discTwo D) (h : σ.rotTwo z ≠ 0) :
     z ≠ 0 ∧ z ≠ σ.vertexOne ∧ z ≠ σ.vertexTwo := by
-  refine ⟨fun h0 => ?_, fun h1 => ?_, fun h2 => h (by rw [h2, rotTwo_vertexTwo hσ])⟩
+  refine ⟨fun h0 => ?_, fun h1 => ?_, fun h2 => h (by rw [h2, HypFold.rotTwo_vertexTwo hσ])⟩
   · exact disjoint_left.mp (disjoint_discTwo_discThree hσ) hd (h0 ▸ zero_mem_discThree)
   · exact disjoint_left.mp (disjoint_discOne_discTwo hσ) (h1 ▸ mem_discOne_vertexOne hσ) hd
 
@@ -278,7 +280,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D
   by_cases h : K.σ.rotOne (hb x) = 0
   · refine ⟨x, FoldRel.refl (hypDomain K).isOpen (discOne_subset_domain K hd), Or.inl ?_⟩
     by_contra hne
-    exact rotOne_ne_zero K.hσ hd.1 hne h
+    exact DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotOne_ne_zero K.hσ hd.1 hne h
   have hθ := K.σ.θ₁_pos
   have hθ' := K.σ.θ₁_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₁) K.p₁_pos (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph K.σ)
@@ -313,7 +315,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D
   · refine ⟨x, FoldRel.refl (hypDomain K).isOpen (discTwo_subset_domain K hd),
       Or.inr (Or.inl ?_)⟩
     by_contra hne
-    exact rotTwo_ne_zero K.hσ hd.1 hne h
+    exact HypFold.rotTwo_ne_zero_of_ne K.hσ hd.1 hne h
   have hθ := K.σ.θ₂_pos
   have hθ' := K.σ.θ₂_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := 0) K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)

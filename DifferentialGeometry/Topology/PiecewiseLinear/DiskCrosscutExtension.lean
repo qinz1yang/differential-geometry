@@ -44,7 +44,7 @@ theorem isCrosscut_image_of_disk_arc {E : Type*} [NormedAddCommGroup E] [NormedS
       (Schoenflies.jordan_curve_theorem (isJordanCurve_of_isPLSphere_one hC))] at hxD
     exact hxD.resolve_right fun hxC => hx.2 (hmeet.subset ⟨hx.1, hxC⟩)
 
-private theorem exists_planar_disk_coordinates {E : Type*} [NormedAddCommGroup E]
+theorem exists_planar_disk_coordinates {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {D : Set E} (hD : IsPLBall 2 D) :
     ∃ (C : Set (EuclideanSpace ℝ (Fin 2))) (s : E → EuclideanSpace ℝ (Fin 2)),
       IsPLSphere 1 C ∧ IsPLHomeomorphOn s D (closure (Schoenflies.inside C)) := by

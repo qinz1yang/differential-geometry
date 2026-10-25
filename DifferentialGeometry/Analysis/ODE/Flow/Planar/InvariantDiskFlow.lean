@@ -33,7 +33,7 @@ theorem exists_zero_of_forward_invariant_disk
       (φ.continuous continuous_const continuous_subtype_val).subtype_mk _⟩
   let a : C(closedBall (0 : ℂ) 1, K) := ⟨e, e.continuous⟩
   let b : C(K, closedBall (0 : ℂ) 1) := ⟨e.symm, e.symm.continuous⟩
-  obtain ⟨z, hz⟩ := DifferentialGeometry.Topology.FixedPoint.exists_fixedPoint_closed_unitDisk
+  obtain ⟨z, hz⟩ := DifferentialGeometry.Topology.FixedPoint.exists_fixedPoint_closed_unitDisk_aux
     (b.comp (f.comp a))
   have hfix : f (e z) = e z := by
     have he := congrArg e hz

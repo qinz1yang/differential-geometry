@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Family
 
 set_option autoImplicit false
 
@@ -32,7 +33,7 @@ theorem hasDerivAt_integral_eq_zero_of_conjugate_heat
         -ΔG (I := I) (G.metric t) ⟨u t, huSmooth⟩ x + σ t x * u t x) :
     HasDerivAt
       (fun s => ∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M) G s)) 0 t := by
-  have hvariation := volumeVariation_hasDerivAt
+  have hvariation := DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.volumeVariation_hasDerivAt_with_boundary
     (I := I) (M := M) (g_fam := metricFamilyForMeasure G) (f := u) (t₀ := t)
     hg hu
   have hvariation' : HasDerivAt

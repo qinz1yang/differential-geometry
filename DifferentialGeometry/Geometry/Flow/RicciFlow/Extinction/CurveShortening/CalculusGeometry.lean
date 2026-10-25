@@ -426,7 +426,7 @@ private theorem slice_smul_contMDiff (gamma : ℝ → M)
   exact (e.linear ℝ hy).2 (f y) (V y)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem slice_inner_contDiff (g : SmoothRiemannianMetric I M) (gamma : ℝ → M)
+theorem slice_inner_contDiff (g : SmoothRiemannianMetric I M) (gamma : ℝ → M)
     (V W : ∀ x, TangentSpace I (gamma x))
     (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
     (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
@@ -448,7 +448,7 @@ private theorem slice_inner_contDiff (g : SmoothRiemannianMetric I M) (gamma : �
   exact hx.2
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem slice_velocity_contMDiff (gamma : ℝ → M)
+theorem slice_velocity_contMDiff (gamma : ℝ → M)
     (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma) :
     ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (gamma x) (mfderiv 𝓘(ℝ, ℝ) I gamma x (1 : ℝ))) := by

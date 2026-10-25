@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
 omit [CompleteSpace E] in
-private theorem exists_larger_riemannianClosedBall_subset
+theorem exists_larger_riemannianClosedBall_subset
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (p : M) {R : ℝ} (hR : 0 ≤ R) {U : Set M} (hU : IsOpen U)
     (hsub : riemannianClosedBallOf g p R ⊆ U) :
@@ -62,7 +62,7 @@ private theorem exists_larger_riemannianClosedBall_subset
     exact hne ⟨y, hy, hnot⟩
 
 omit [CompleteSpace E] in
-private theorem exists_moving_riemannianClosedBall_subset
+theorem exists_moving_riemannianClosedBall_subset
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (p : M) {R : ℝ} (hR : 0 ≤ R) {U : Set M} (hU : IsOpen U)
     (hsub : riemannianClosedBallOf g p R ⊆ U) :

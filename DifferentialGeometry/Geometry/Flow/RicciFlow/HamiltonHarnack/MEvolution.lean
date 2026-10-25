@@ -23,7 +23,7 @@ def hamiltonCurvatureCommutatorComponent
     (R c d p i * R p j k l + R c d p j * R i p k l +
       R c d p k * R i j p l + R c d p l * R i j k p)
 
-private theorem sum_cycle_four
+theorem sum_cycle_four
     (F : Idx -> Idx -> Idx -> Idx -> Real) :
     (∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d) =
       ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, ∑ a : Idx, F a b c d := by

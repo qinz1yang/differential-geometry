@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.FirstDerivative
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.IntrinsicFirstDerivative
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -121,22 +122,6 @@ private lemma c_contDiffOn_goodSet
   have h_le : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by rw [ENat.coe_top_add_one]
   exact hF_cd.fderiv_of_isOpen hU_open h_le
 
-omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma u_contDiffOn_goodSet'
-    (α : M) (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ContDiffOn ℝ ∞
-      (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
-  classical
-  have hB_total : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E
-        (E := fun y : M => TangentSpace I y) x (B.toFun x)) := B.contMDiff
-  have hB_on : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (B.toFun : Π x : M, TangentSpace I x))
-      (chartLeviCivitaGoodSet (I := I) α) := hB_total.contMDiffOn
-  exact chartE_pullback_contDiffOn_goodSet (I := I) α hB_on
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma pouTsupport_subset_goodSet' (α : M) :
     tsupport (fun x : M =>
@@ -164,7 +149,7 @@ private lemma iteratedFDeriv_u_continuousOn
   have hU_open : IsOpen U := chartLeviCivitaGoodSet_image_isOpen (I := I) α
   have hu_cd : ContDiffOn ℝ ∞
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm) U :=
-    u_contDiffOn_goodSet' (I := I) α B
+    u_contDiffOn_goodSet (I := I) α B
   have hk_le : ((k : ℕ) : WithTop ℕ∞) ≤ ∞ := by
     show ((k : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
     have h1 : ((k : ℕ) : ℕ∞) ≤ (⊤ : ℕ∞) := le_top
@@ -317,7 +302,7 @@ theorem intrinsic_piece_iteratedFDeriv_two_bound
     obtain ⟨hu0_le, hu1_le, hu2_le⟩ := hC_bound b hb.1
     exact (iteratedFDeriv_two_fderiv_apply_norm_le F u U x
       (R_contDiffOn_goodSet (I := I) (M := M) g r s α T)
-      (u_contDiffOn_goodSet' (I := I) α B)
+      (u_contDiffOn_goodSet (I := I) α B)
       (chartLeviCivitaGoodSet_image_isOpen (I := I) α) ⟨b, hb.2, rfl⟩).trans
       (three_product_sum_le hC_nn (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
         hu0_le hu1_le hu2_le)

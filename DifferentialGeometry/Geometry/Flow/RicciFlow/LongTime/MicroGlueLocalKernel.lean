@@ -175,22 +175,6 @@ theorem exists_normalized_scalar_bound_of_local_volume_test
     hdelta hK
     hcover hcone xW hxW hQW' _ (by norm_num) hlower' hupper'
 
-private theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O3 {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) {f : M → ℝ} (hf : Continuous f) {y z : M}
-    {r : ℝ} (hyz : riemannianEDistOf g y z < ENNReal.ofReal r) {c : ℝ}
-    (hc : c ∈ Icc (f y) (f z)) :
-    ∃ x, f x = c ∧ riemannianEDistOf g x z < ENNReal.ofReal r := by
-  have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hyz)
-  have hy : y ∈ riemannianBallOf g z r := by
-    simpa only [riemannianBallOf, Set.mem_setOf_eq, riemannianEDistOf_comm] using hyz
-  have hz : z ∈ riemannianBallOf g z r := by
-    simpa only [riemannianBallOf, Set.mem_setOf_eq, riemannianEDistOf_self] using ENNReal.ofReal_pos.mpr hr
-  obtain ⟨x, hx, hfx⟩ :=
-    (isPathConnected_riemannianBallOf g z hr).isConnected.isPreconnected.intermediate_value
-      hy hz hf.continuousOn hc
-  exact ⟨x, hfx, by simpa only [riemannianBallOf, Set.mem_setOf_eq, riemannianEDistOf_comm] using hx⟩
-
 theorem scalar_bound_at_distance_of_local_volume_test
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
@@ -270,7 +254,7 @@ theorem scalar_bound_at_distance_of_local_volume_test
       exact (hRle.trans_lt (hbad n)).le
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
     (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
-  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O3
+  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc_scalar
     ((S n).flow.base.metric (t n)) (hcontR n)
       (show riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) from hz n) (hcmem n)

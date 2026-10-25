@@ -96,7 +96,7 @@ theorem hasDerivAt_integral_normGradSqFun_of_ricciFlow
         (mvfderiv (I := I) ut x v) t :=
     (hswap t (mem_singleton t) x (mem_univ x) v).hasDerivAt
       (D.regular_isOpen.mem_nhds ht)
-  have hnorm := normGradSq_time (I := I) S.family.metric u ut (S.ricciAt t x)
+  have hnorm := Geometry.hasDerivAt_normGradSq (I := I) S.family.metric u ut (S.ricciAt t x)
     (DifferentialGeometry.RicciFlow.metricDerivAt S hS ⟨t, ht⟩ x) hdf
   rw [hnorm.deriv, htrace x]
   simp only [DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,

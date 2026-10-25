@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.Homology.IntegralChainMaps
 import DifferentialGeometry.Topology.Manifold.Background
 import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
 
 noncomputable section
 

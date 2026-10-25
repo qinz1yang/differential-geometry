@@ -56,7 +56,7 @@ theorem completion_original_buffer :
   have hpd := completion_pair_data W g ĝ heq p hp hr
     (hdat.2.2.2 (lt_of_le_of_lt zero_le hp)) (R := n / 8) (by positivity) (by linarith)
   have hsec := hpd.2.1 (-((n / 4) ^ 2)⁻¹) (fun y' hy' => hdat.2.1 y'
-    (riemannianBallOf_mono _ _ (by linarith) hy'))
+    (DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith) hy'))
   let := inducedMetricSpace ĝ
   have hy' : y ∈ riemannianBallOf (normalizedCenterMetric ĝ r hr) p (n / 8) := by
     change riemannianEDistOf (normalizedCenterMetric ĝ r hr) p y < ENNReal.ofReal (n / 8)
@@ -225,7 +225,7 @@ theorem uniform_joint_zero_witnesses_boundary :
           (fun j => (instM_BDRY3 (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.2.1))
           (fun j => inferInstance) (fun j => inferInstance) (fun j => inferInstance)
           (fun j => ((instM_BDRY3 (a j)).rescale_completeSpace_iff _ _).mpr (instC_BDRY3 (a j)))
-          (fun j => connectedSpace_pieceInterior_top (W (a j)))
+          (fun j => Seifert.connectedSpace_pieceInterior_top (W (a j)))
           (fun j => normalizedCenterMetric (ĝ (a j)) ((z j).1.2) (z j).2.2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
       obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=

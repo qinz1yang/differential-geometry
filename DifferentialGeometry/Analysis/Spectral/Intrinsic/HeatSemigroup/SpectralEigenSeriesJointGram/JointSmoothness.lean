@@ -41,35 +41,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem ccTensorBilinSymm_add (g : SmoothRiemannianMetric I M)
-    (S T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g (S + T) x v w =
-      ccTensorBilinSymm (I := I) g S x v w + ccTensorBilinSymm (I := I) g T x v w := by
-  rw [ccTensorBilinSymm_apply, ccTensorBilinSymm_apply, ccTensorBilinSymm_apply]
-  have hbilin : ∀ (a b : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g (S + T) x a b =
-        smoothCcTensorBilinForm (I := I) g S x a b + smoothCcTensorBilinForm (I := I) g T x a
-          b := by
-    intro a b
-    rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply]
-    show ccTensorModel (I := I) g (S + T) x ![a, b] =
-      ccTensorModel (I := I) g S x ![a, b] + ccTensorModel (I := I) g T x ![a, b]
-    have hmodel : ccTensorModel (I := I) g (S + T) x =
-        ccTensorModel (I := I) g S x + ccTensorModel (I := I) g T x := by
-      rw [ccTensorModel, ccTensorModel, ccTensorModel]
-      have hmul : (ccTensorMultilinear (I := I) g (S + T) x :
-            Tensor0SBundle.Tensor0SSpace 2 I x) =
-          (ccTensorMultilinear (I := I) g S x : Tensor0SBundle.Tensor0SSpace 2 I x) +
-            (ccTensorMultilinear (I := I) g T x : Tensor0SBundle.Tensor0SSpace 2 I x) := by
-        rw [ccTensorMultilinear_apply, ccTensorMultilinear_apply, ccTensorMultilinear_apply,
-          SmoothCcTensor.toSection_add]
-        exact add_apply _ _ _
-      rw [hmul, Tensor0SBundle.Tensor0SSpace.toModel_add]
-    rw [hmodel, add_apply]
-  rw [hbilin v w, hbilin w v]; ring
-
 omit [BoundarylessManifold I M] in
 theorem allHs_of_weighted_summable
     (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
@@ -101,7 +72,7 @@ private theorem ccTensorBilinSymm_finiteEigenCombo
         rw [zero_smul]
       rw [h0, ccTensorBilinSymm_smul, zero_mul]
   | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha, ccTensorBilinSymm_add,
+      rw [Finset.sum_insert ha, Finset.sum_insert ha, DeTurck.RicciLinearization.ccTensorBilinSymm_add,
         ccTensorBilinSymm_smul, ih]
 
 def fibreSymmBilinForm (x : M) (T : Tensor0SBundle.TensorRSSpace 0 2 I x)
@@ -274,7 +245,7 @@ theorem spectralChartComponent_tendsto
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral in
 open DifferentialGeometry.Analysis.Sobolev.Chart in
-private theorem spectralPartialSum_ccTensorBilinSymm_tendsto
+theorem spectralPartialSum_ccTensorBilinSymm_tendsto
     (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
     (hu : ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
       ∃ v : TensorHs (I := I) (M := M) g 0 2 σ,

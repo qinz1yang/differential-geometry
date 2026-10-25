@@ -19,14 +19,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
-private lemma contDiffOn_extChartAt_comp
-    {f : E → M} {U s : Set E} (hf : ContMDiffOn 𝓘(ℝ, E) I 1 f U)
-    (hsU : s ⊆ U) (y₀ : M) (hs_chart : ∀ x ∈ s, f x ∈ (chartAt H y₀).source) :
-    ContDiffOn ℝ 1 (fun x : E => extChartAt I y₀ (f x)) s := by
-  exact contMDiffOn_iff_contDiffOn.mp
-    ((contMDiffOn_extChartAt (I := I) (x := y₀) (n := 1)).comp (hf.mono hsU) hs_chart)
-
 private lemma pou_term_map_le
     (g : SmoothRiemannianMetric I M) {f : E → M} {U K : Set E}
     (hU : IsOpen U) (hK : MeasurableSet K) (hKU : K ⊆ U)

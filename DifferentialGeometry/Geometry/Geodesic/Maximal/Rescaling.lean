@@ -418,19 +418,6 @@ theorem maximalGeodesic_rescale_at_one_of_agreement
   exact maximalGeodesicChosenCurve_rescale_at_one (I := I)
     g p v a ha_dom h1_dom h1_in
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem maximalGeodesic_rescale_at_one
-    (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) (a : ℝ)
-    (ha_dom : a ∈ maximalGeodesicInterval (I := I) g p v)
-    (h1_dom : (1 : ℝ) ∈ maximalGeodesicInterval (I := I) g p (a • v))
-    (h1_in_agreement : (1 : ℝ) ∈ {s : ℝ |
-        maximalGeodesicChosenCurve (I := I) g p v ha_dom (a * s) =
-          maximalGeodesicChosenCurve (I := I) g p (a • v) h1_dom s}) :
-    maximalGeodesic (I := I) g p (a • v) 1 =
-      maximalGeodesic (I := I) g p v a :=
-  maximalGeodesic_rescale_at_one_of_agreement (I := I) g p v a ha_dom h1_dom
-    h1_in_agreement
-
 end RescaleAtOneSmallScale
 
 section

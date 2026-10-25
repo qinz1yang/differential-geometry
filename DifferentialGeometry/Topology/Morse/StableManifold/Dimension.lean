@@ -103,7 +103,6 @@ theorem isThin_forall_flow_ne_level (hf : MorseStrip I f a b) (D : GradientLikeS
     obtain ⟨h1, h2⟩ := hgen _ he
     exact mem_iUnion.2 ⟨(e ⟨r, hr⟩, m), w, h1, h2⟩
 
-
 theorem isThin_forall_flow_ne_level_of_index_ge (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {c : ℝ} (hc : c ∈ Ioo a b)
     (hcU : ∀ x hx, ∀ y ∈ D.closedSmallBall x hx, f y ≠ c)
@@ -183,7 +182,7 @@ theorem isThin_forall_flow_ne_level_of_index_ge (hf : MorseStrip I f a b) (D : G
     · change Y w ∈ Metric.ball 0 (D.chart (rr j).1 (rr j).2).R'
       rw [hj, hYw, mem_ball_zero_iff]
       calc ‖z‖ ≤ morseNorm n z :=
-            DifferentialGeometry.Topology.Morse.CellAttachment.supNorm_le_morseNorm z
+            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_piNorm_le z
         _ ≤ morseNorm n y := hz1
         _ < D.rm r hr := hy1
         _ < (D.chart r hr).R' := D.rm_lt_R' r hr

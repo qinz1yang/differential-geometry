@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalDomain
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
 import DifferentialGeometry.Geometry.Curve.Reparametrization
 import DifferentialGeometry.Topology.Manifold.SmoothInterval
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -27,12 +28,10 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem physicalIndex_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      physicalIndex_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -88,7 +87,7 @@ theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
                       Z 0 = 0 → Z (T - ε) = 0 →
                       0 ≤ indexForm k Γ 0 (T - ε) Z Z := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    physicalIndex_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

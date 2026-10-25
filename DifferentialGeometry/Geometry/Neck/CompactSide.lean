@@ -220,7 +220,7 @@ private theorem SpatialNeck.exists_orientation_into_compact_side
     simp only [neg_one_mul]
     exact hnc ⟨(q, -t), ⟨mem_univ _, by constructor <;> linarith⟩, rfl⟩
 
-private theorem compactSide_cast
+theorem compactSide_cast
     {X : Type*} [TopologicalSpace X] {S T : Set X} (h : S = T) (d : SphereSides S) :
     (h ▸ d).compactSide = d.compactSide := by
   cases h

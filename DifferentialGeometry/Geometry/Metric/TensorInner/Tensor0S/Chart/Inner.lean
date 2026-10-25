@@ -32,54 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private lemma chartGramMatrix_adjugate_entry_contMDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).adjugate i j)
-      (trivializationAt E (TangentSpace I) α).baseSet := by
-  classical
-  have hexp :
-      (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).adjugate i j)
-        = (fun b : M =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).updateRow j (Pi.single i 1)).det) := by
-    funext b
-    rw [Matrix.adjugate_apply]
-  rw [hexp]
-  have hexp2 :
-      (fun b : M =>
-          ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).updateRow j (Pi.single i 1)).det)
-        = (fun b : M =>
-            ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ E)),
-              (Equiv.Perm.sign σ : ℝ) *
-                ∏ k,
-                  ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).updateRow j (Pi.single i 1))
-                    (σ k) k) := by
-    funext b
-    rw [Matrix.det_apply]
-    simp [Units.smul_def]
-  rw [hexp2]
-  refine contMDiffOn_finsetSum (fun σ _ => ?_)
-  refine ContMDiffOn.mul (contMDiffOn_const) ?_
-  refine contMDiffOn_finsetProd (fun k _ => ?_)
-  by_cases hσkj : σ k = j
-  · have heq :
-        (fun b : M =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).updateRow j (Pi.single i 1)) (σ k) k)
-          = (fun _ : M => (Pi.single i 1 : Fin (Module.finrank ℝ E) → ℝ) k) := by
-      funext b
-      rw [hσkj, Matrix.updateRow_self]
-    rw [heq]
-    exact contMDiffOn_const
-  · have heq :
-        (fun b : M =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).updateRow j (Pi.single i 1)) (σ k) k)
-          = (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b (σ k) k) := by
-      funext b
-      rw [Matrix.updateRow_ne hσkj]
-    rw [heq]
-    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α (σ k) k
-
 lemma chartGramMatrix_inv_entry_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :

@@ -139,30 +139,6 @@ omit [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
   [MeasurableSpace V]
-  [BorelSpace V] in
-theorem linear_weighted_boundOn
-    (B : ℝ × V → G →L[ℝ] F)
-    {T K C : ℝ} {d : ℝ × V → G}
-    (hK : ∀ t x, 0 < t → t ≤ T → ‖B (t, x)‖ ≤ K)
-    (hK0 : 0 ≤ K) (hd : GradientWeightedBound T C d) :
-    GradientWeightedBound T (K * C) (fun z ↦ B z (d z)) := by
-  exact linear_weighted_bound_on B hK hK0 hd
-
-theorem linear_carleson_boundOn
-    (B : ℝ × V → G →L[ℝ] F)
-    {T K : ℝ} {C : ℝ≥0∞} {d : ℝ × V → G}
-    (hK : ∀ t x, 0 < t → t ≤ T → ‖B (t, x)‖ ≤ K)
-    (hK0 : 0 ≤ K)
-    (hae : AEStronglyMeasurable (fun z ↦ B z (d z))
-      (spaceTimeVolume : Measure (ℝ × V)))
-    (hd : GradientCarlesonBound T C d) :
-    GradientCarlesonBound T (ENNReal.ofReal (K ^ 2) * C) (fun z ↦ B z (d z)) := by
-  exact linear_carleson_bound_on B hK hK0 hae hd
-
-omit [NormedAddCommGroup V]
-  [InnerProductSpace ℝ V]
-  [FiniteDimensional ℝ V]
-  [MeasurableSpace V]
   [BorelSpace V]
   [NormedSpace ℝ Y] in
 theorem harmonicMapFlowStateFluxTermsWeightedBounds

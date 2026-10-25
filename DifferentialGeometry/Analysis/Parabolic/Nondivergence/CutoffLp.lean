@@ -13,24 +13,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [OpensMeasurableSpace E]
 
-theorem memLp_parabolic_cutoff_derivatives
-    {Ω : Set E} {μ : Measure E} {u dtU du d2u η : E → ℝ} {p : ℝ≥0∞}
-    (hu : MemLp u p (μ.restrict Ω))
-    (hdtU : MemLp dtU p (μ.restrict Ω))
-    (hdu : MemLp du p (μ.restrict Ω))
-    (hd2u : MemLp d2u p (μ.restrict Ω))
-    (et ex : E) (hη : ContDiff ℝ 2 η) (hηc : HasCompactSupport η)
-    (hηs : tsupport η ⊆ Ω) :
-    let v := fun x => η x * u x
-    let vt := fun x => η x * dtU x + fderiv ℝ η x et * u x
-    let vx := fun x => η x * du x + fderiv ℝ η x ex * u x
-    let vxx := fun x => η x * d2u x + 2 * fderiv ℝ η x ex * du x +
-      fderiv ℝ (fun y => fderiv ℝ η y ex) x ex * u x
-    MemLp v p μ ∧ MemLp vt p μ ∧ MemLp vx p μ ∧ MemLp vxx p μ := by
-  dsimp only
-  exact DifferentialGeometry.Analysis.memLp_cutoff_derivatives
-    hu hdtU hdu hd2u et ex hη hηc hηs
-
 theorem memLp_nondivergence_cutoff
     {Ω : Set E} {μ : Measure E} {u dtU du d2u a f η : E → ℝ} {p : ℝ≥0∞}
     (hu : MemLp u p (μ.restrict Ω))
@@ -53,7 +35,7 @@ theorem memLp_nondivergence_cutoff
       MemLp vxx p μ ∧ MemLp residual p μ := by
   dsimp only
   obtain ⟨hv, hvt, hvx, hvxx⟩ :=
-    memLp_parabolic_cutoff_derivatives hu hdtU hdu hd2u et ex hη hηc hηs
+    memLp_cutoff_derivatives hu hdtU hdu hd2u et ex hη hηc hηs
   have hz : MemLp (0 : E → ℝ) p (μ.restrict Ω) := MemLp.zero
   obtain ⟨hcutf, -, -, -⟩ :=
     DifferentialGeometry.Analysis.memLp_cutoff_derivatives

@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Sectio
 import DifferentialGeometry.Geometry.Operator.RicciLinearization
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.Conversion
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le)
 open DifferentialGeometry.Tensor.Multilinear
@@ -65,26 +66,6 @@ lemma riemannianFiberNormSq_addsub4_le (g : SmoothRiemannianMetric I M)
   have huv := riemannianFiberNormSq_add_le (I := I) (M := M) g r s x u v
   have hwz := riemannianFiberNormSq_add_le (I := I) (M := M) g r s x w z
   linarith
-
-omit [BoundarylessManifold I M] in
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem riemannPalatiniDecompositionC2Family_eq_ccTensor02Symm_kernel
-    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ)
-    (qA qB : Fin 4 → Equiv.Perm (Fin 4))
-    (hq : IsFramePairPartner qA qB) (s : ℝ) :
-    riemannPalatiniDecompositionC2Family (I := I) (M := M) g₀ T hδ hδZ qA qB s =
-      s • curvatureActionKernelCoeffField (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-        (ccTensorUnitValueSection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T))
-        (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀
-          (ccTensor02Symm (I := I) (M := M) g₀ T))
-        (qA 0) (qA 1) (qA 2) (qA 3) := by
-  exact DifferentialGeometry.Geometry.Operator.riemannPalatiniDecomposition_eq_curvatureActionKernel_symm
-    (I := I) (M := M) g₀ T hδ hδZ qA qB hq s
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem covariantJetJointSmoothness_const_local (g₀ : SmoothRiemannianMetric I M) {r : ℕ}
@@ -352,7 +333,7 @@ private lemma palatiniRicciContractionWeights_pair_smul (g₀ : SmoothRiemannian
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  have hdecomp := CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t
+  have hdecomp := Sobolev.tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t
   rw [hdecomp, map_smul, map_smul]
   beta_reduce
   rw [Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_smul,
@@ -364,7 +345,7 @@ private lemma palatiniRicciContractionWeights_pair_smul (g₀ : SmoothRiemannian
     unitModel (I := I) (M := M) g₀ 4
       (c • (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
         palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)) x m
-  rw [palatiniUnitModel_smul (I := I) (M := M) g₀ 4 c
+  rw [unitModel_smul (I := I) (M := M) g₀ 4 c
     (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T + palatiniRicciContractionWeightB (I := I) (M := M) g₀
       T) x]
   rw [smul_apply, smul_eq_mul]
@@ -454,51 +435,17 @@ lemma palatiniRicciContractionXi_smul (g₀ : SmoothRiemannianMetric I M)
     rw [toModel_rsDomDomCongr_apply (I := I) (M := M) termPairTraceSlotPerm6
       ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
-    exact palatiniSlotExtendIter_two_toModel (I := I) (M := M) g₀ X x D
+    exact DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtendIter_two_toModel (I := I) (M := M) g₀ X x D
       (fun i => w (termPairTraceSlotPerm6 i))
   rw [hchain (c • (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
       palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)),
     hchain (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
       palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)]
-  rw [palatiniUnitModel_smul (I := I) (M := M) g₀ 4 c
+  rw [unitModel_smul (I := I) (M := M) g₀ 4 c
     (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
       palatiniRicciContractionWeightB (I := I) (M := M) g₀ T) x]
   rw [smul_apply, smul_eq_mul]
   ring
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem palatiniJointTotalSpace0S_smulFun_local {d : ℕ} {S : Set ℝ}
-    {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
-    (A : ∀ p : M × ℝ, Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (f p.2 • A p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hfm : ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun p : M × ℝ => f p.2) :=
-    hf.contMDiff.comp contMDiff_snd
-  have hfj : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-      (fun p : M × ℝ => f p.2) ((Set.univ : Set M) ×ˢ S) p₀ :=
-    (hfm.contMDiffAt).contMDiffWithinAt
-  refine (hfj.smul hA'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_smul (f p.2) (A p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_smul
-      (f p₀.2) (A p₀)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma connectionDifferenceQuadraticMonomial_chartBasis_eq (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -539,78 +486,6 @@ private lemma connectionDifferenceQuadraticMonomial_chartBasis_eq (g₀ g₁ : S
   rw [map_smul, smul_apply, map_smul, smul_apply,
     smul_eq_mul, houter c]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma palatiniChartChristoffel_g0_jointContMDiffOn
-    (g₀ : SmoothRiemannianMetric I M) (α : M) (i j k : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ => chartChristoffel (I := I) g₀ α i j k (extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) := by
-  classical
-  have hG := chartGramFamilyJointSmoothOn_const (I := I) g₀ α S
-  have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) := by
-    refine ContMDiffOn.prodMk contMDiffOn_snd ?_
-    exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
-  intro p hp
-  obtain ⟨hx, hs⟩ := hp
-  have hxsrc : p.1 ∈ (extChartAt I α).source := by rw [extChartAt_source (I := I)]; exact hx
-  have hy : extChartAt I α p.1 ∈ interior (extChartAt I α).target :=
-    extChartAt_target_subset_interior_of_boundaryless (I := I) α
-      ((extChartAt I α).map_source hxsrc)
-  have hentry := chartChristoffel_joint_contDiffAt (I := I) (fun _ : ℝ => g₀) α hG i j k hs hy
-  have hentryM : ContMDiffAt (𝓘(ℝ, ℝ × E)) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => chartChristoffel (I := I) g₀ α i j k r.2) (p.2, extChartAt I α p.1) :=
-    hentry.contMDiffAt
-  have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) p := by
-    have hm := hmove p ⟨hx, hs⟩
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
-    exact hm
-  exact (hentryM.comp_contMDiffWithinAt p hmoveAt).congr (fun q _ => rfl) rfl
-
-omit [CompactSpace M] [BoundarylessManifold I M]
-  [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma metricPerturbationPath_chartGramMatrix_jointContMDiffOn
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ')
-    (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 i j)
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
-  have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' α
-  have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
-    refine ContMDiffOn.prodMk contMDiffOn_snd ?_
-    exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
-  intro p hp
-  obtain ⟨hx, hs⟩ := hp
-  have hxsrc : p.1 ∈ (extChartAt I α).source := by rw [extChartAt_source (I := I)]; exact hx
-  have hy : extChartAt I α p.1 ∈ interior (extChartAt I α).target :=
-    extChartAt_target_subset_interior_of_boundaryless (I := I) α
-      ((extChartAt I α).map_source hxsrc)
-  have hentry := hG i j hs hy
-  have hentryM : ContMDiffAt (𝓘(ℝ, ℝ × E)) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => chartGramOnE (I := I)
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) α i j r.2) (p.2, extChartAt I α p.1) :=
-    hentry.contMDiffAt
-  have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p := by
-    have hm := hmove p ⟨hx, hs⟩
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
-    exact hm
-  refine (hentryM.comp_contMDiffWithinAt p hmoveAt).congr ?_ ?_
-  · intro q hq
-    have hqx : q.1 ∈ (extChartAt I α).source := by rw [extChartAt_source (I := I)]; exact hq.1
-    rw [Function.comp_apply, chartGramOnE_def, (extChartAt I α).left_inv hqx]
-  · rw [Function.comp_apply, chartGramOnE_def, (extChartAt I α).left_inv hxsrc]
-
 omit [CompactSpace M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -635,7 +510,7 @@ private lemma connectionDifferenceQuadraticCommKernel_metricPerturbationPath_joi
             chartChristoffel (I := I) g₀ α i j c (extChartAt I α p.1))
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := fun i j c =>
     (correctionField_metricPerturbationPath_chartChristoffel_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α i j c).sub
-      (palatiniChartChristoffel_g0_jointContMDiffOn (I := I) g₀ α i j c)
+      (christ_const_joint (I := I) g₀ α i j c)
   have hcomb : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ =>
         (∑ c : Fin (Module.finrank ℝ E),
@@ -662,12 +537,12 @@ private lemma connectionDifferenceQuadraticCommKernel_metricPerturbationPath_joi
       refine (hΓd m k c).mul ?_
       refine contMDiffOn_finsetSum (fun d _ => ?_)
       exact (hΓd u c d).mul
-        (metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
+        (correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
     · refine contMDiffOn_finsetSum (fun c _ => ?_)
       refine (hΓd u k c).mul ?_
       refine contMDiffOn_finsetSum (fun d _ => ?_)
       exact (hΓd m c d).mul
-        (metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
+        (correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
   refine hcomb.congr (fun p hp => ?_)
   have hxgood : p.1 ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α, extChartAt_source (I := I)]
@@ -821,10 +696,10 @@ private lemma connectionDifferenceQuadraticCommBiContraction_applyY_chartCoord_j
                   (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l p.1)])))
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     refine contMDiffOn_finsetSum (fun m _ => contMDiffOn_finsetSum (fun n _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T T'
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T T'
       hδ hδ' α m n).mul ?_
     refine contMDiffOn_finsetSum (fun k _ => contMDiffOn_finsetSum (fun l _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T T'
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T T'
       hδ hδ' α k l).mul ?_
     exact (connectionDifferenceQuadraticCommKernel_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
       α m k (σc 0) (σc 1)).mul (hYpair n l)

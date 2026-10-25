@@ -58,7 +58,7 @@ private theorem northInversion_boundary_zero :
     boundaryHomeomorph northInversion (stereographicComplex.symm 0).val = sphereNorthPole := by
   rw [← northInversion_boundary_north, northInversion_boundary_involutive]
 
-private theorem inversion_zero_two (z : ℂ) :
+theorem inversion_zero_two (z : ℂ) :
     EuclideanGeometry.inversion (0 : ℂ) 2 z = (4 / ‖z‖ ^ 2 : ℝ) • z := by
   simp only [EuclideanGeometry.inversion, dist_zero_right, vsub_eq_sub, sub_zero,
     vadd_eq_add, add_zero]
@@ -104,7 +104,7 @@ private theorem northInversion_boundary_stereographic (z : ℂ) (hz : z ≠ 0) :
     stereographicComplex.injective (hchart.trans (stereographicComplex.apply_symm_apply _).symm)
   exact congrArg Subtype.val heq
 
-private theorem inverse_north_ne (e : Hyperboloid E3 ≃ᵢ Hyperboloid E3)
+theorem inverse_north_ne (e : Hyperboloid E3 ≃ᵢ Hyperboloid E3)
     (he : boundaryHomeomorph e sphereNorthPole ≠ sphereNorthPole) :
     (boundaryHomeomorph e).symm sphereNorthPole ≠ sphereNorthPole := by
   intro h

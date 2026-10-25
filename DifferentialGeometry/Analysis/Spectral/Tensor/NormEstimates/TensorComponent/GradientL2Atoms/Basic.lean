@@ -340,7 +340,7 @@ private theorem indicator_eLpNorm_raw_le_const_mul_tensorL2Norm
   exact h_eLpNorm_le
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma tensorL2Norm_eq_norm_toCcTensor
+lemma tensorL2Norm_eq_norm_toCcTensor
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
     tensorL2Norm (I := I) (M := M) g r s S.toCcTensor.toFun =
@@ -375,7 +375,7 @@ private lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma ofReal_tensorL2Norm_le_norm_ennreal
+lemma ofReal_tensorL2Norm_le_norm_ennreal
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
     ENNReal.ofReal

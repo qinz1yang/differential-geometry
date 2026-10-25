@@ -633,7 +633,7 @@ theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
           (mfderiv 𝓘(ℝ, Fin (n - 1) → ℝ) I Φ (emb u₀) (fderiv ℝ P z₀ v)) = 0
         rw [← hchain]
         exact hFv
-    filter_upwards [zero_set_eq_of_fderiv F z₀ hF (Finset.univ.image e) hP hinj] with z hz
+    filter_upwards [Analysis.Calculus.eventually_eq_zero_iff_coord_eq_of_fderiv_injective F z₀ hF (Finset.univ.image e) hP hinj] with z hz
     change F z = 0 ↔ _
     rw [hz]
     simp

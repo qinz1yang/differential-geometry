@@ -19,6 +19,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -46,7 +47,7 @@ theorem radialScaled_field_pairing_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (n q : M)
     (V : TangentSpace I q) {a : ℝ}
     (hV : ∀ w ∈ inwardMinimizingDirections (I := I) g hEnorm n q, g.inner q V w ≤ -a) :
-    (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

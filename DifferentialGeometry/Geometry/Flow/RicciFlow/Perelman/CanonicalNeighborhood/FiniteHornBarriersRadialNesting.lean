@@ -55,24 +55,6 @@ def HornRadialOuterPosition (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     ∀ x : W, (1 + e) * d i < dist (x : UniformSpace.Completion W) H.endpoint →
       (1 / 2 : ℝ) < (neckTube g H ray d i).height x
 
-private theorem radial_spread_lt_half {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
-    (h : (2 * L / eta) ^ 2 < s * e) : L / Real.sqrt (s * e) < eta / 2 := by
-  have hpos : 0 < 2 * L / eta := by positivity
-  have hlt : 2 * L / eta < Real.sqrt (s * e) := by
-    rw [Real.lt_sqrt hpos.le]
-    exact h
-  have hdiv := div_lt_div_of_pos_left hL hpos hlt
-  have heq : L / (2 * L / eta) = eta / 2 := by field_simp
-  simpa only [heq] using hdiv
-
-private theorem div_sqrt_lt_mul {L eta s d : ℝ} (hs : 0 < s) (hd : 0 < d)
-    (h : L / Real.sqrt (s * d ^ 2) < eta) : L / Real.sqrt s < d * eta := by
-  have hsqrt : Real.sqrt (s * d ^ 2) = Real.sqrt s * d := by
-    rw [Real.sqrt_mul hs.le, Real.sqrt_sq hd.le]
-  rw [hsqrt] at h
-  calc L / Real.sqrt s = d * (L / (Real.sqrt s * d)) := by field_simp
-    _ < d * eta := mul_lt_mul_of_pos_left h hd
-
 omit [SigmaCompactSpace W] in
 theorem subend_contains_ball {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
     (d : ℕ → ℝ) (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) (e : ℝ) :
@@ -153,7 +135,7 @@ theorem hornRadialOuterPosition_of_subendRadialNesting {g : SmoothRiemannianMetr
     nlinarith [hsmul, sq_nonneg (d i), sq_pos_of_pos hdpos]
   have hspread : transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < e / 2 := by
-    refine radial_spread_lt_half (transverseShortcutConstant_pos W) he ?_
+    refine sqrt_ratio_bound (transverseShortcutConstant_pos W) he ?_
     have h2 : (2 * transverseShortcutConstant W / e) ^ 2 + 1 ≤
         metricScalarAt g (ray.point (d i)) * d i ^ 2 := le_trans (le_max_right _ _) hbig
     linarith

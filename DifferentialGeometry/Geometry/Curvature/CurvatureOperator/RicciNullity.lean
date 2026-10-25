@@ -42,7 +42,7 @@ theorem tensor04StdAt_eq_zero_of_sectional_eq_zero_of_curvatureOperator_nonnegat
 
 variable [T2Space M] [BoundarylessManifold I M]
 
-private theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero_aux
+theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero_aux
     (g : SmoothRiemannianMetric I M) (x : M)
     (hR : (⟨metricRm04At g x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ :
@@ -148,17 +148,5 @@ theorem mem_curvatureOperatorImageAnnihilatorAt_iff_ricciSharp_eq_zero
       ricciSharp g x v = 0 := by
   rw [curvatureOperatorImageAnnihilatorAt_eq_ker_ricciSharp g x hR]
   exact LinearMap.mem_ker
-
-theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (hR : (⟨metricRm04At g x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ :
-        algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
-          algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    {v : TangentSpace I x} (hv : ricciTensor g x v v = 0) :
-    v ∈ curvatureOperatorImageAnnihilatorAt g x
-      ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ :=
-  (mem_curvatureOperatorImageAnnihilatorAt_iff_ricciSharp_eq_zero g x hR v).mpr
-    (ricciSharp_eq_zero_of_ricciTensor_self_eq_zero_aux g x hR hv)
 
 end DifferentialGeometry.Geometry.Curvature

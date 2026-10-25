@@ -28,10 +28,11 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private quality_common_prefix_open_stage PreparedSpatialChain.quality_state_prefix from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
+open private quality_common_prefix_open_stage from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (quality_state_prefix)
 open DifferentialGeometry.RicciFlow.Surgery (quality_prefix_stage)
-open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
 
 namespace PreparedSpatialChain
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -68,7 +69,7 @@ private theorem diagonal_neckRadius_eq_state
     (le_max_right _ _) s hceil).symm.trans
       (state_neckRadius_compat S n (max n (Nat.ceil s + 1)) (le_max_left _ _) s hs)
 
-private theorem exists_geometric_open_band (s : ℝ) (hs : 0 ≤ s) :
+theorem exists_geometric_open_band (s : ℝ) (hs : 0 ≤ s) :
     ∃ m : ℕ, preparedSpatialHorizon m ≤ s ∧ s < (3 : ℝ) ^ m := by
   classical
   have hex : ∃ m : ℕ, s < (3 : ℝ) ^ m :=

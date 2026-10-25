@@ -61,7 +61,7 @@ theorem continuous_shift (b : ℝ) : Continuous (shift b) := by
   have h1 : Continuous (fun q : CuspHalfSpace => q.2.val 0 + b) :=
     ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd)).add
       continuous_const
-  exact GraphManifold.continuous_shellLift.comp h1
+  exact Topology.Manifold.continuous_lift.comp h1
 
 theorem isEmbedding_shift {b : ℝ} (hb : 0 ≤ b) : Topology.IsEmbedding (shift b) := by
   let r : CuspHalfSpace → CuspHalfSpace := fun q => (q.1, halfSpaceOneLift (q.2.val 0 - b))
@@ -70,7 +70,7 @@ theorem isEmbedding_shift {b : ℝ} (hb : 0 ≤ b) : Topology.IsEmbedding (shift
     have h1 : Continuous (fun q : CuspHalfSpace => q.2.val 0 - b) :=
       ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd)).sub
         continuous_const
-    exact GraphManifold.continuous_shellLift.comp h1
+    exact Topology.Manifold.continuous_lift.comp h1
   have hl : Function.LeftInverse r (shift b) := by
     intro q
     refine Prod.ext rfl ?_

@@ -50,18 +50,6 @@ private theorem det_coefficientGram_ne_zero_of_isCoercive {E : Type*} [NormedAdd
     exact hall i
   exact absurd hinner (ne_of_gt (hpos v hvne))
 
-private theorem contDiffAt_jetRm04_of_det_ne_zero {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {p₀ : MatJet E (Module.finrank ℝ E)}
-    (hp₀ : (Matrix.of p₀.1).det ≠ 0) (X Y Z W : E) :
-    ContDiffAt ℝ ∞ (fun p : MatJet E (Module.finrank ℝ E) => jetRm04 p X Y Z W) p₀ := by
-  unfold jetRm04
-  refine ContDiffAt.sum (fun i _ => ?_)
-  refine ContDiffAt.sum (fun j _ => ?_)
-  refine ContDiffAt.sum (fun k _ => ?_)
-  refine ContDiffAt.sum (fun l _ => ?_)
-  refine contDiffAt_const.mul (ContDiffAt.sum (fun l' _ => ?_))
-  exact (contDiff_jetVal l l').contDiffAt.mul (contDiffAt_jetRiemann _ hp₀ k i j l')
-
 theorem coefficientRm04_contDiffOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {U : Set E} (hU : IsOpen U) {b : E → E →L[ℝ] E →L[ℝ] ℝ}
     {K' : ℕ} (hb : ContDiffOn ℝ K' b U) (hco : ∀ x ∈ U, IsCoercive (b x)) (hK : 2 ≤ K')
@@ -81,7 +69,7 @@ theorem coefficientRm04_contDiffOn {E : Type*} [NormedAddCommGroup E] [NormedSpa
   have h0 : (m : ℕ∞ω) ≤ m + 1 + 1 := h1.trans (le_add_of_nonneg_right zero_le_one)
   have hjet : ContDiffOn ℝ m (fun w => jet2 (coefficientGram b) w) U :=
     (hG.of_le h0).prodMk ((hG1.of_le h1).prodMk hG2)
-  exact fun w hw => (contDiffAt_infty.mp (contDiffAt_jetRm04_of_det_ne_zero
+  exact fun w hw => (contDiffAt_infty.mp (contDiffAt_jetRm04
     (p₀ := jet2 (coefficientGram b) w) (det_coefficientGram_ne_zero_of_isCoercive (hco w hw))
     X Y Z W) m).comp_contDiffWithinAt w (hjet w hw)
 

@@ -49,8 +49,8 @@ private theorem abs_ricciTensor_le_of_rmNormSq_le
       _ ≤ K ^ 2 * g.inner z a a * g.inner z b b * g.inner z c c :=
         riemannOp_normSq_le_of_rmNormSq_le g z hrm a b c
       _ = _ := by
-        rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (inner_self_nonneg g z a),
-          Real.sq_sqrt (inner_self_nonneg g z b), Real.sq_sqrt (inner_self_nonneg g z c)]
+        rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (HasCurvDerivBound.inner_self_nonneg g z a),
+          Real.sq_sqrt (HasCurvDerivBound.inner_self_nonneg g z b), Real.sq_sqrt (HasCurvDerivBound.inner_self_nonneg g z c)]
   have hh := abs_ricciTensor_le_of_riemannOp_le g hKr v w
   simpa only [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace], Nat.cast_ofNat] using hh
 

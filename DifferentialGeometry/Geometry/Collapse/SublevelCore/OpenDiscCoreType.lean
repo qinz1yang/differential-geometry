@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
 import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
-import DifferentialGeometry.Bundle.VectorBundle.DiscBundle
+import DifferentialGeometry.Topology.VectorBundle.DiscBundle
 
 set_option autoImplicit false
 

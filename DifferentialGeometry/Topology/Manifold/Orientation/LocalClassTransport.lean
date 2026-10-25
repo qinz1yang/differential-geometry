@@ -18,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem exists_diffeomorphIsotopy_translate_on_closedBall
+theorem exists_diffeomorphIsotopy_translate_on_closedBall
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (a b : E) {r R : ℝ} (hr : 0 ≤ r) (hR : r + ‖b - a‖ < R) :
     ∃ D : ℝ → Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞,
@@ -96,7 +96,7 @@ private def toManifoldOrientation (o : TangentOrientationSection M) :
     orientation := o.orientation
     locally_constant := o.locally_constant }
 
-private theorem exists_diffeomorphIsotopy_apply_eq_of_mem_nhds [T2Space M] (x : M) :
+theorem exists_diffeomorphIsotopy_apply_eq_of_mem_nhds [T2Space M] (x : M) :
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∀ z ∈ U,
       ∃ J : ℝ → Diffeomorph ThreeModel ThreeModel M M ∞,
         J 0 = Diffeomorph.refl ThreeModel M ∞ ∧
@@ -147,7 +147,7 @@ private theorem exists_diffeomorphIsotopy_apply_eq_of_mem_nhds [T2Space M] (x : 
   exact ⟨J, hJ0, hJc, hJx⟩
 
 omit [IsManifold ThreeModel ∞ M] in
-private theorem homotopic_id_of_isotopy_from_refl {J : ℝ → Diffeomorph ThreeModel ThreeModel M M ∞}
+theorem homotopic_id_of_isotopy_from_refl {J : ℝ → Diffeomorph ThreeModel ThreeModel M M ∞}
     (hJ0 : J 0 = Diffeomorph.refl ThreeModel M ∞)
     (hJc : ContMDiff ((𝓘(ℝ, ℝ)).prod ThreeModel) ThreeModel ∞
       (fun q : ℝ × M => J q.1 q.2)) :
@@ -209,6 +209,6 @@ theorem localClassRealizationLocallyConstant_of_preconnectedSpace [T2Space M]
     [PreconnectedSpace M] (o : TangentOrientationSection M) :
     localClassRealizationLocallyConstant o :=
   localClassRealizationLocallyConstant_of_localClassTransport o
-    (localClassTransport_of_preconnectedSpace o)
+    (DifferentialGeometry.Topology.localClassTransport_of_preconnectedSpace o)
 
 end DifferentialGeometry.Topology

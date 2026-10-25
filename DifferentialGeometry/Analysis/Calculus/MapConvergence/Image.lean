@@ -53,7 +53,7 @@ private theorem eventually_closedBall_subset_image
   obtain ⟨z, hz, hzy⟩ := (hN n hnN).2 y hy
   exact ⟨z, hDU (Metric.closedBall_subset_ball hrR hz), hn ▸ hzy⟩
 
-private theorem eventually_subset_image_of_compact_local_smoothness
+theorem eventually_subset_image_of_compact_local_smoothness
     {U K : Set E} (hU : IsOpen U) {f : ℕ → E → E}
     (hconv : MapCInfConvergenceOnCompacts U f id)
     (hf : ∀ L : Set E, IsCompact L → L ⊆ U →
@@ -91,17 +91,6 @@ theorem MapCInfConvergenceOnCompacts.exists_compact_eventually_subset_image
   have hcap := eventually_subset_image_of_compact_local_smoothness isOpen_interior hconvI
     (fun A hA hAI => hf A hA (hAI.trans hIU)) hK hKL
   exact ⟨L, hL, hKL, hLU, hcap.mono fun _ hn => hn.trans (image_mono interior_subset)⟩
-
-theorem MapCInfConvergenceOnCompacts.eventually_subset_image
-    {U K : Set E} (hU : IsOpen U) {f : ℕ → E → E}
-    (hconv : MapCInfConvergenceOnCompacts U f id)
-    (hf : ∀ L : Set E, IsCompact L → L ⊆ U →
-      ∀ᶠ n in atTop, ContDiffOn ℝ ∞ (f n) L)
-    (hK : IsCompact K) (hKU : K ⊆ U) :
-    ∀ᶠ n in atTop, K ⊆ f n '' U := by
-  obtain ⟨L, _, _, hLU, hcap⟩ :=
-    hconv.exists_compact_eventually_subset_image hU hf hK hKU
-  exact hcap.mono fun _ hn => hn.trans (image_mono hLU)
 
 end DifferentialGeometry.CheegerGromovCompactness
 

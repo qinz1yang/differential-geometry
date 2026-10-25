@@ -31,9 +31,6 @@ theorem nonempty_rawGraphPresentation_of_carrierDiffeomorph {W W' : CompactCarri
   obtain ⟨G', -⟩ := exists_rawGraphPresentation_of_carrierDiffeomorph G e
   exact ⟨G'⟩
 
-theorem solidTorusCarrier_connectedSpace : ConnectedSpace solidTorusCarrier.{u}.Carrier :=
-  solidTorusDiscCircle.toHomeomorph.connectedSpace_iff.mpr inferInstance
-
 theorem mobiusBundleCarrier_connectedSpace : ConnectedSpace mobiusBundleCarrier.{u}.Carrier :=
   mobiusRegularTotalCover_surjective.connectedSpace contMDiff_mobiusRegularTotalCover.continuous
 
@@ -44,7 +41,7 @@ theorem exists_rawGraphPresentation_of_solidTorus_diffeomorph {W : CompactCarrie
     (e : solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, W.model⟯ W.Carrier) :
     ∃ G : RawGraphPresentation W,
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 1 := by
-  have := solidTorusCarrier_connectedSpace.{u}
+  have := solidTorusCarrier_connected.{u}
   obtain ⟨G, h, hc, hp, -⟩ :=
     exists_rawGraphPresentation_of_carrierDiffeomorph solidTorusRawPresentation.{u} e
   obtain ⟨hc₀, hp₀, he₀⟩ := solidTorusRawPresentation_counts.{u}

@@ -43,7 +43,7 @@ theorem inv_is_min_of_fiber_ball_subset
       Real.sqrt (g.inner y v v) = (riemannianEDist I y pt).toReal := by
   have hfin := ne_of_lt (hd.trans ENNReal.ofReal_lt_top)
   obtain ⟨v, hexp, hlen⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm y pt hfin
+    minExp_of_ne_top g hEnorm y pt hfin
   have hv : Real.sqrt (g.inner y v v) < r := by
     rw [hlen]
     exact (ENNReal.lt_ofReal_iff_toReal_lt hfin).mp hd

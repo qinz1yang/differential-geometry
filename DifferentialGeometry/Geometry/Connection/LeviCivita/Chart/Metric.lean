@@ -514,7 +514,7 @@ private lemma mfderiv_g_inner_chart_expand
             chartChristoffel (I := I) g α k j l (extChartAt I α x) *
               chartGramOnE (I := I) g α l i (extChartAt I α x))) from by
     refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [partialDeriv_chartGramOnE_eq_chartChristoffel_sum (I := I) g α i j k
+    rw [chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) g α i j k
       hx_int]]
 
 omit [NeZero (Module.finrank ℝ E)] in

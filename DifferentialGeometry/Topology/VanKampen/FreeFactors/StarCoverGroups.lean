@@ -9,9 +9,9 @@ open DifferentialGeometry.Topology.VanKampen
 universe u v
 namespace DifferentialGeometry.Topology
 
-open private subtypePreimageHomeomorph pathConnectedSpace_of_subtype_preimage
-  simplyConnectedSpace_of_subtype_preimage
-  from DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
+open private subtypePreimageHomeomorph from DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
+open DifferentialGeometry.Topology.VanKampen (pathConnectedSpace_of_subtype_preimage)
+open DifferentialGeometry.Topology.VanKampen (simplyConnectedSpace_of_subtype_preimage)
 
 theorem pathConnectedSpace_union {X : Type u} [TopologicalSpace X]
     (U V : Set X) [PathConnectedSpace U] [PathConnectedSpace V]
@@ -20,7 +20,7 @@ theorem pathConnectedSpace_union {X : Type u} [TopologicalSpace X]
     ((isPathConnected_iff_pathConnectedSpace.mpr inferInstance).union
       (isPathConnected_iff_pathConnectedSpace.mpr inferInstance) h)
 
-private theorem union_fundamentalGroup_equiv_aux {X : Type u} [TopologicalSpace X]
+theorem union_fundamentalGroup_equiv_aux {X : Type u} [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
     [PathConnectedSpace U] [SimplyConnectedSpace V] [SimplyConnectedSpace ↥(U ∩ V)]
     (x : U) (y : ↥(U ∪ V)) :
@@ -154,43 +154,6 @@ theorem star_cover_fundamentalGroup_equiv {X : Type u} [TopologicalSpace X]
     inferInstance (fun i => inferInstanceAs (SimplyConnectedSpace (V (e.symm i))))
     (fun i => inferInstanceAs (SimplyConnectedSpace ↥(U ∩ V (e.symm i)))) x (D.symm y)
   exact ⟨(fundamentalGroupMulEquivOfHomotopyEquiv D.symm.toHomotopyEquiv y (D.symm y) rfl).trans hg⟩
-
-theorem union_fundamentalGroup_equiv {X : Type u} [TopologicalSpace X]
-    (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    [PathConnectedSpace U] [SimplyConnectedSpace V] [SimplyConnectedSpace ↥(U ∩ V)]
-    (x : U) (y : ↥(U ∪ V)) :
-    Nonempty (FundamentalGroup ↥(U ∪ V) y ≃* FundamentalGroup U x) := by
-  let U' : Set ↥(U ∪ V) := Subtype.val ⁻¹' U
-  let V' : Unit → Set ↥(U ∪ V) := fun _ => Subtype.val ⁻¹' V
-  have hcover : U' ∪ ⋃ i, V' i = univ := by
-    ext z
-    constructor
-    · intro _
-      trivial
-    · intro _
-      rcases z.property with hz | hz
-      · exact Or.inl hz
-      · exact Or.inr (mem_iUnion.mpr ⟨Unit.unit, hz⟩)
-  let : PathConnectedSpace U' := pathConnectedSpace_of_subtype_preimage
-    (show U ⊆ U ∪ V from subset_union_left) inferInstance
-  let : SimplyConnectedSpace (V' Unit.unit) := simplyConnectedSpace_of_subtype_preimage
-    (show V ⊆ U ∪ V from subset_union_right) inferInstance
-  have hinter : U' ∩ V' Unit.unit = Subtype.val ⁻¹' (U ∩ V) := by
-    rw [← preimage_inter]
-  let : SimplyConnectedSpace ↥(U' ∩ V' Unit.unit) := by
-    rw [hinter]
-    exact simplyConnectedSpace_of_subtype_preimage
-      (show U ∩ V ⊆ U ∪ V from inter_subset_left.trans subset_union_left)
-      (inferInstance : SimplyConnectedSpace ↥(U ∩ V))
-  let x' : U' := ⟨⟨x.val, Or.inl x.property⟩, x.property⟩
-  have hdisj' : Pairwise (fun i j : Unit => Disjoint (V' i) (V' j)) := by
-    intro i j hij
-    exact (hij (Subsingleton.elim i j)).elim
-  obtain ⟨e⟩ := star_cover_fundamentalGroup_equiv U' V' (hU.preimage continuous_subtype_val)
-    (fun _ => hV.preimage continuous_subtype_val) hcover hdisj' x' y
-  let f := subtypePreimageHomeomorph (show U ⊆ U ∪ V from subset_union_left)
-  let a := fundamentalGroupMulEquivOfHomotopyEquiv f.toHomotopyEquiv x' (f x') rfl
-  exact ⟨e.trans (a.trans (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected (f x') x))⟩
 
 theorem star_union_fundamentalGroup_equiv {X : Type u} [TopologicalSpace X] :
     ∀ (n : ℕ) (U : Set X) (V : Fin n → Set X),

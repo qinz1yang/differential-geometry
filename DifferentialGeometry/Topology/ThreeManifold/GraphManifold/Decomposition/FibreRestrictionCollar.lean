@@ -114,6 +114,8 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 
 set_option autoImplicit false
 
@@ -148,10 +150,6 @@ variable (γ : PartialDiffeomorph circleCollarModel (SurfaceModel.model B'.kind)
 variable (hγ : γ.source = circleCollarSource)
 variable (hγradial : ∀ p ∈ circleCollarSource,
   b (γ p) = β (ULift.up ((1 + p.2.val 0 / 2) • (p.1 : ℂ))))
-
-private theorem restrictionHalfSource_open : IsOpen halfCollarSource :=
-  isOpen_lt ((EuclideanSpace.proj 0).continuous.comp
-    (continuous_subtype_val.comp continuous_snd)) continuous_const
 
 private def restrictionRadial (p : Torus × EuclideanHalfSpace 1) : PlaneLift.{u} × Circle :=
   (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2)
@@ -343,7 +341,7 @@ private def restrictionCollarHomeomorph :
     B' b hinj γ hγ hγradial hp
   right_inv' x hx := restrictionCollar_right_inv F β φ hβ hφ hU hprojection hsaturated
     B' b hinj γ hγ hγradial hx
-  open_source := restrictionHalfSource_open
+  open_source := ConeFilling.isOpen_halfCollarSource
   open_target := γ.open_target.preimage (F.fibrePullbackProjection B' b hinj).continuous
   continuousOn_toFun := restrictionCollar_continuous F β φ hβ hφ hU hprojection B' b γ hγradial
   continuousOn_invFun := restrictionCollarInv_continuous F β φ hβ hφ hsaturated
@@ -498,7 +496,7 @@ private theorem restrictionCollar_smooth :
     exact mem_univ _
   have hs := (d.contMDiffOn.contMDiffAt (d.open_source.mem_nhds hd)).comp p hg
   have hn : ∀ᶠ q in 𝓝 p, q ∈ halfCollarSource ∧ a q ∈ α.source :=
-    Filter.Eventually.and (restrictionHalfSource_open.mem_nhds hp)
+    Filter.Eventually.and (ConeFilling.isOpen_halfCollarSource.mem_nhds hp)
       (ha.continuous.continuousAt.preimage_mem_nhds (α.open_source.mem_nhds hα))
   apply (hs.congr_of_eventuallyEq ?_).contMDiffWithinAt
   filter_upwards [hn] with q hq
@@ -551,18 +549,6 @@ theorem fibreRestrictionRadialCollar_symm_apply
         (φ.symm (F.fibreRestrictionInclusion B' b hinj hsm hbij x)).2),
         (γ.symm (F.fibreRestrictionBaseProjection B' b hinj hsm hbij x)).2) := rfl
 
-private theorem restrictionHalfZero_boundary (t : Torus) :
-    halfCollarModel.IsBoundaryPoint (t, halfZero) := by
-  rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint]
-  intro h
-  change (t, halfZero) ∈ halfCollarModel.interior (Torus × EuclideanHalfSpace 1) at h
-  rw [ModelWithCorners.interior_prod] at h
-  have hh := h.2
-  change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint halfZero at hh
-  rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace] at hh
-  change (0 : ℝ) < 0 at hh
-  exact lt_irrefl _ hh
-
 theorem fibreRestrictionRadialCollar_zero (t : Torus) :
     F.fibreRestrictionRadialCollar β φ hβ hφ hU hprojection hsaturated
       B' b hinj hsm hbij γ hγ hγradial (t, halfZero) ∈
@@ -575,6 +561,6 @@ theorem fibreRestrictionRadialCollar_zero (t : Torus) :
     norm_num
   exact ((Γ.isLocalDiffeomorphAt halfCollarModel
     (F.fibreRestrictionCarrier B' b hinj hsm hbij).model ∞ hp).isBoundaryPoint_iff
-      (by simp)).mp (restrictionHalfZero_boundary t)
+      (by simp)).mp (halfCollar_isBoundaryPoint_halfZero t)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

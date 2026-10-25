@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 import DifferentialGeometry.Geometry.Measure.Product
 import DifferentialGeometry.Geometry.Metric.RoundCylinder
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
+import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 
 noncomputable section
 
@@ -17,12 +18,6 @@ private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private instance : MeasurableSpace S2 := borel S2
 private instance : BorelSpace S2 := ⟨rfl⟩
 
-private theorem cast_measure_apply {X : Type*} {m₁ m₂ : MeasurableSpace X}
-    (hm : m₁ = m₂) (μ : @Measure X m₁) (S : Set X) :
-    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) S = μ S := by
-  cases hm
-  rfl
-
 theorem riemannianVolumeMeasure_roundCylinder_interval (a b : ℝ) :
     riemannianVolumeMeasure ((𝓡 2).prod 𝓘(ℝ)) (S2 × ℝ)
       (Metric.roundCylinderMetric (E := E3) (n := 2)) (univ ×ˢ Icc a b) =
@@ -36,7 +31,7 @@ theorem riemannianVolumeMeasure_roundCylinder_interval (a b : ℝ) :
       ((show EuclideanSpace ℝ (Fin 2) from w), t) = _
     exact Metric.cylinderMetric_inner _ (y, s) _ _
   rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_product_real_of_inner_eq
-    h _ hp, cast_measure_apply
+    h _ hp, RicciFlow.Perelman.KappaSolutions.surfaceProductVolume_cast_apply
       (@BorelSpace.measurable_eq (S2 × ℝ) _ (@Prod.instMeasurableSpace S2 ℝ _ _) inferInstance)]
   rw [Measure.prod_prod, Real.volume_Icc]
   congr 1

@@ -28,7 +28,7 @@ private theorem exists_hasDerivAt_on_Ioo_of_lipschitz
         simpa [dist_eq_norm] using h
       _ = ‖v 0‖ + (K : ℝ) * ‖y‖ := by ring
   obtain ⟨γf, hγf0, _hγfcont, hγfderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound (f := fun _ : ℝ => v) hT
+    forward_solution_of_lipschitzWith_affine_bound (f := fun _ : ℝ => v) hT
       (K := K) (C := ‖v 0‖) hC (fun _ _ => hv) (fun _ => continuous_const.continuousOn)
       (fun _ _ y => hbound y) x
   have hvneg : LipschitzWith K (fun y : E => -v y) := by
@@ -43,7 +43,7 @@ private theorem exists_hasDerivAt_on_Ioo_of_lipschitz
     intro y
     simpa only [norm_neg] using hbound y
   obtain ⟨γb, hγb0, _hγbcont, hγbderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound (f := fun _ : ℝ => fun y : E => -v y) hT
+    forward_solution_of_lipschitzWith_affine_bound (f := fun _ : ℝ => fun y : E => -v y) hT
       (K := K) (C := ‖v 0‖) hC (fun _ _ => hvneg) (fun _ => continuous_const.continuousOn)
       (fun _ _ y => hboundneg y) x
   let γ : ℝ → E := fun t => if 0 ≤ t then γf t else γb (-t)

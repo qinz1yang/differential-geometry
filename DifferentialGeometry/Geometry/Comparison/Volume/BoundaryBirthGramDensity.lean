@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
 import DifferentialGeometry.Geometry.Geodesic.Jacobi.Naturality
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -20,8 +21,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem birthGram_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryBirthJacobi_gram_density
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
@@ -29,7 +28,7 @@ theorem boundaryBirthJacobi_gram_density
       G.inner y w z = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y w z) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      birthGram_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -51,7 +50,7 @@ theorem boundaryBirthJacobi_gram_density
           curveDensity G (boundaryPoleFlowFamily G (extChartAt I p p) q.1)
             (fun i r => boundaryPoleJacobiLinear G (extChartAt I p p) q.1 r (e i)) q.2 := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    birthGram_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

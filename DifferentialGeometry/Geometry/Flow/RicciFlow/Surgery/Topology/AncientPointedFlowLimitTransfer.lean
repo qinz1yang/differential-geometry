@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPoin
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
 
 set_option autoImplicit false
 
@@ -15,257 +16,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-
-theorem abs_sub_le_mul_of_abs_deriv_le_of_finite {u : ℝ → ℝ} {L : ℝ} {S : Set ℝ}
-    (hS : S.Finite) : ∀ {a b : ℝ}, a ≤ b → (∀ s ∈ Icc a b, DifferentiableAt ℝ u s) →
-      (∀ s ∈ Ioo a b, s ∉ S → |deriv u s| ≤ L) → |u b - u a| ≤ L * (b - a) := by
-  induction S, hS using Set.Finite.induction_on with
-  | empty =>
-    intro a b hab hdiff hbound
-    rcases hab.eq_or_lt with rfl | hlt
-    · simp
-    obtain ⟨c, hc, hslope⟩ := exists_deriv_eq_slope u hlt
-      (fun s hs => (hdiff s hs).continuousAt.continuousWithinAt)
-      (fun s hs => (hdiff s (Ioo_subset_Icc_self hs)).differentiableWithinAt)
-    have hb := hbound c hc (by simp)
-    rw [hslope, abs_div, abs_of_pos (sub_pos.mpr hlt), div_le_iff₀ (sub_pos.mpr hlt)] at hb
-    exact hb
-  | @insert p S' hp _ ih =>
-    intro a b hab hdiff hbound
-    by_cases hpab : p ∈ Ioo a b
-    · have h1 := ih hpab.1.le (fun s hs => hdiff s ⟨hs.1, hs.2.trans hpab.2.le⟩)
-        (fun s hs hsS => hbound s ⟨hs.1, hs.2.trans hpab.2⟩ (by
-          rintro (rfl | h)
-          · exact lt_irrefl _ hs.2
-          · exact hsS h))
-      have h2 := ih hpab.2.le (fun s hs => hdiff s ⟨hpab.1.le.trans hs.1, hs.2⟩)
-        (fun s hs hsS => hbound s ⟨hpab.1.trans hs.1, hs.2⟩ (by
-          rintro (rfl | h)
-          · exact lt_irrefl _ hs.1
-          · exact hsS h))
-      calc |u b - u a| = |(u b - u p) + (u p - u a)| := by ring_nf
-        _ ≤ |u b - u p| + |u p - u a| := abs_add_le _ _
-        _ ≤ L * (b - p) + L * (p - a) := add_le_add h2 h1
-        _ = L * (b - a) := by ring
-    · exact ih hab hdiff (fun s hs hsS => hbound s hs (by
-        rintro (rfl | h)
-        · exact hpab hs
-        · exact hsS h))
-
-theorem le_two_mul_of_abs_deriv_le_mul_sq_of_right_le_of_finite {u : ℝ → ℝ} {B K a b : ℝ}
-    {S : Set ℝ} (hS : S.Finite) (hB : 0 < B) (hK : 0 ≤ K)
-    (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
-    (hder : ∀ s ∈ Icc a b, s ∉ S → B < u s → |deriv u s| ≤ K * u s ^ 2) (hb : u b ≤ B)
-    (hlen : K * (b - a) ≤ 1 / (2 * B)) : ∀ s ∈ Icc a b, u s ≤ 2 * B := by
-  intro s₁ hs₁
-  by_contra hlt
-  push Not at hlt
-  have hcont : ContinuousOn u (Icc a b) := fun s hs => (hdiff s hs).continuousAt.continuousWithinAt
-  let T := {s ∈ Icc s₁ b | u s ≤ B}
-  have hsub : Icc s₁ b ⊆ Icc a b := Icc_subset_Icc_left hs₁.1
-  have hTclosed : IsClosed T :=
-    (hcont.mono hsub).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
-  have hTne : T.Nonempty := ⟨b, ⟨hs₁.2, le_rfl⟩, hb⟩
-  have hTbdd : BddBelow T := ⟨s₁, fun s hs => hs.1.1⟩
-  set c := sInf T with hc
-  have hcT : c ∈ T := hTclosed.csInf_mem hTne hTbdd
-  have hs₁c : s₁ < c := by
-    rcases hcT.1.1.eq_or_lt with h | h
-    · rw [← h] at hcT
-      linarith [hcT.2]
-    · exact h
-  have hgt : ∀ s ∈ Ico s₁ c, B < u s := by
-    intro s hs
-    by_contra hle
-    push Not at hle
-    exact absurd (csInf_le hTbdd ⟨⟨hs.1, hs.2.le.trans hcT.1.2⟩, hle⟩) (not_le.mpr hs.2)
-  have hsc : Icc s₁ c ⊆ Icc a b := fun s hs => hsub ⟨hs.1, hs.2.trans hcT.1.2⟩
-  have hge : ∀ s ∈ Icc s₁ c, B ≤ u s := by
-    have hclosed : IsClosed {s ∈ Icc s₁ c | B ≤ u s} :=
-      (hcont.mono hsc).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
-    have hIco : Ico s₁ c ⊆ {s ∈ Icc s₁ c | B ≤ u s} :=
-      fun s hs => ⟨Ico_subset_Icc_self hs, (hgt s hs).le⟩
-    have hcl := hclosed.closure_subset_iff.mpr hIco
-    rw [closure_Ico hs₁c.ne] at hcl
-    exact fun s hs => (hcl hs).2
-  have hpos : ∀ s ∈ Icc s₁ c, 0 < u s := fun s hs => hB.trans_le (hge s hs)
-  have hmvt := abs_sub_le_mul_of_abs_deriv_le_of_finite (u := fun s => (u s)⁻¹) (L := K) hS
-    hs₁c.le (fun s hs => ((hdiff s (hsc hs)).inv (hpos s hs).ne'))
-    (fun s hs hsS => by
-      have hs' := Ioo_subset_Icc_self hs
-      change |deriv (u⁻¹) s| ≤ K
-      rw [((hdiff s (hsc hs')).hasDerivAt.inv (hpos s hs').ne').deriv, abs_div, abs_neg,
-        abs_of_pos (pow_pos (hpos s hs') 2), div_le_iff₀ (pow_pos (hpos s hs') 2)]
-      exact hder s (hsc hs') hsS (hgt s (Ioo_subset_Ico_self hs)))
-  have hcb : c - s₁ ≤ b - a := by linarith [hcT.1.2, hs₁.1]
-  have hKlen : K * (c - s₁) ≤ 1 / (2 * B) := (mul_le_mul_of_nonneg_left hcb hK).trans hlen
-  have hinvc : 1 / B ≤ (u c)⁻¹ := by
-    rw [one_div]
-    exact inv_anti₀ (hpos c ⟨hs₁c.le, le_rfl⟩) hcT.2
-  have hdiffle : (u c)⁻¹ - (u s₁)⁻¹ ≤ K * (c - s₁) := (le_abs_self _).trans hmvt
-  have hfinal : 1 / (2 * B) ≤ (u s₁)⁻¹ := by
-    have : 1 / B - 1 / (2 * B) = 1 / (2 * B) := by field_simp; ring
-    linarith
-  have hu1 : 0 < u s₁ := by linarith
-  rw [one_div, inv_le_inv₀ (by positivity) hu1] at hfinal
-  linarith
-
-theorem half_lt_of_abs_deriv_le_mul_sq_of_le_right_of_finite {u : ℝ → ℝ} {A K a b : ℝ}
-    {S : Set ℝ} (hS : S.Finite) (hA : 0 < A) (hK : 0 ≤ K)
-    (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
-    (hder : ∀ s ∈ Icc a b, s ∉ S → A / 2 < u s → |deriv u s| ≤ K * u s ^ 2) (hb : A ≤ u b)
-    (hlen : K * (b - a) ≤ 1 / (2 * A)) : ∀ s ∈ Icc a b, A / 2 < u s := by
-  intro s₁ hs₁
-  by_contra hle
-  push Not at hle
-  have hcont : ContinuousOn u (Icc a b) := fun s hs => (hdiff s hs).continuousAt.continuousWithinAt
-  let T := {s ∈ Icc s₁ b | u s ≤ A / 2}
-  have hsub : Icc s₁ b ⊆ Icc a b := Icc_subset_Icc_left hs₁.1
-  have hTclosed : IsClosed T :=
-    (hcont.mono hsub).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
-  have hTne : T.Nonempty := ⟨s₁, ⟨le_rfl, hs₁.2⟩, hle⟩
-  have hTbdd : BddAbove T := ⟨b, fun s hs => hs.1.2⟩
-  set c := sSup T with hc
-  have hcT : c ∈ T := hTclosed.csSup_mem hTne hTbdd
-  have hcb : c < b := by
-    rcases hcT.1.2.eq_or_lt with h | h
-    · rw [h] at hcT
-      linarith [hcT.2]
-    · exact h
-  have hgt : ∀ s ∈ Ioc c b, A / 2 < u s := by
-    intro s hs
-    by_contra hle'
-    push Not at hle'
-    exact absurd (le_csSup hTbdd ⟨⟨hcT.1.1.trans hs.1.le, hs.2⟩, hle'⟩) (not_le.mpr hs.1)
-  have hsc : Icc c b ⊆ Icc a b := fun s hs => hsub ⟨hcT.1.1.trans hs.1, hs.2⟩
-  have hge : ∀ s ∈ Icc c b, A / 2 ≤ u s := by
-    have hclosed : IsClosed {s ∈ Icc c b | A / 2 ≤ u s} :=
-      (hcont.mono hsc).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
-    have hIoc : Ioc c b ⊆ {s ∈ Icc c b | A / 2 ≤ u s} :=
-      fun s hs => ⟨Ioc_subset_Icc_self hs, (hgt s hs).le⟩
-    have hcl := hclosed.closure_subset_iff.mpr hIoc
-    rw [closure_Ioc hcb.ne] at hcl
-    exact fun s hs => (hcl hs).2
-  have hpos : ∀ s ∈ Icc c b, 0 < u s := fun s hs => (half_pos hA).trans_le (hge s hs)
-  have hmvt := abs_sub_le_mul_of_abs_deriv_le_of_finite (u := fun s => (u s)⁻¹) (L := K) hS
-    hcb.le (fun s hs => ((hdiff s (hsc hs)).inv (hpos s hs).ne'))
-    (fun s hs hsS => by
-      have hs' := Ioo_subset_Icc_self hs
-      change |deriv (u⁻¹) s| ≤ K
-      rw [((hdiff s (hsc hs')).hasDerivAt.inv (hpos s hs').ne').deriv, abs_div, abs_neg,
-        abs_of_pos (pow_pos (hpos s hs') 2), div_le_iff₀ (pow_pos (hpos s hs') 2)]
-      exact hder s (hsc hs') hsS (hgt s (Ioo_subset_Ioc_self hs)))
-  have hlenc : b - c ≤ b - a := by linarith [hcT.1.1, hs₁.1]
-  have hKlen : K * (b - c) ≤ 1 / (2 * A) := (mul_le_mul_of_nonneg_left hlenc hK).trans hlen
-  have hinvb : (u b)⁻¹ ≤ 1 / A := by
-    rw [one_div]
-    exact inv_anti₀ hA hb
-  have hinvc : 2 / A ≤ (u c)⁻¹ := by
-    have hu : 0 < u c := hpos c ⟨le_rfl, hcb.le⟩
-    have h1 := inv_anti₀ hu hcT.2
-    have h2 : (A / 2)⁻¹ = 2 / A := by field_simp
-    linarith
-  have hdiffle : (u c)⁻¹ - (u b)⁻¹ ≤ K * (b - c) := by
-    rw [abs_sub_comm] at hmvt
-    exact (le_abs_self _).trans hmvt
-  have : 1 / A + 1 / (2 * A) < 2 / A := by
-    have : 1 / A + 1 / (2 * A) = 3 / (2 * A) := by field_simp; ring
-    rw [this, div_lt_div_iff₀ (by positivity) hA]
-    nlinarith
-  linarith
-
-theorem reflect_hypotheses_of_finite {u : ℝ → ℝ} {S : Set ℝ} (hS : S.Finite) {a b : ℝ}
-    (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s) :
-    (Neg.neg ⁻¹' S).Finite ∧
-      ∀ s ∈ Icc (-b) (-a), DifferentiableAt ℝ (fun v => u (-v)) s := by
-  refine ⟨hS.preimage (neg_injective.injOn), fun s hs => ?_⟩
-  exact (hdiff (-s) ⟨by linarith [hs.2], by linarith [hs.1]⟩).comp s
-    (differentiableAt_neg_iff.mpr differentiableAt_id)
-
-theorem le_two_mul_of_abs_deriv_le_mul_sq_of_left_le_of_finite {u : ℝ → ℝ} {B K a b : ℝ}
-    {S : Set ℝ} (hS : S.Finite) (hB : 0 < B) (hK : 0 ≤ K)
-    (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
-    (hder : ∀ s ∈ Icc a b, s ∉ S → B < u s → |deriv u s| ≤ K * u s ^ 2) (ha : u a ≤ B)
-    (hlen : K * (b - a) ≤ 1 / (2 * B)) : ∀ s ∈ Icc a b, u s ≤ 2 * B := by
-  obtain ⟨hS', hdiff'⟩ := reflect_hypotheses_of_finite hS hdiff
-  have hmem : ∀ s ∈ Icc (-b) (-a), -s ∈ Icc a b :=
-    fun s hs => ⟨by linarith [hs.2], by linarith [hs.1]⟩
-  have hv := le_two_mul_of_abs_deriv_le_mul_sq_of_right_le_of_finite (u := fun s => u (-s))
-    (a := -b) (b := -a) hS' hB hK hdiff'
-    (fun s hs hsS hlt => by
-      rw [deriv_comp_neg, abs_neg]
-      exact hder (-s) (hmem s hs) hsS hlt)
-    (by simpa only [neg_neg] using ha) (by linarith)
-  intro s hs
-  simpa only [neg_neg] using hv (-s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
-
-theorem half_lt_of_abs_deriv_le_mul_sq_of_le_left_of_finite {u : ℝ → ℝ} {A K a b : ℝ}
-    {S : Set ℝ} (hS : S.Finite) (hA : 0 < A) (hK : 0 ≤ K)
-    (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
-    (hder : ∀ s ∈ Icc a b, s ∉ S → A / 2 < u s → |deriv u s| ≤ K * u s ^ 2) (ha : A ≤ u a)
-    (hlen : K * (b - a) ≤ 1 / (2 * A)) : ∀ s ∈ Icc a b, A / 2 < u s := by
-  obtain ⟨hS', hdiff'⟩ := reflect_hypotheses_of_finite hS hdiff
-  have hmem : ∀ s ∈ Icc (-b) (-a), -s ∈ Icc a b :=
-    fun s hs => ⟨by linarith [hs.2], by linarith [hs.1]⟩
-  have hv := half_lt_of_abs_deriv_le_mul_sq_of_le_right_of_finite (u := fun s => u (-s))
-    (a := -b) (b := -a) hS' hA hK hdiff'
-    (fun s hs hsS hlt => by
-      rw [deriv_comp_neg, abs_neg]
-      exact hder (-s) (hmem s hs) hsS hlt)
-    (by simpa only [neg_neg] using ha) (by linarith)
-  intro s hs
-  simpa only [neg_neg] using hv (-s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
-
-theorem abs_sub_le_of_abs_deriv_le_mul_sq_of_finite {u : ℝ → ℝ} {A B K a b t₀ : ℝ}
-    {S : Set ℝ} (hS : S.Finite) (hA : 0 < A) (hAB : A ≤ B) (hK : 0 ≤ K)
-    (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
-    (hder : ∀ s ∈ Icc a b, s ∉ S → A / 2 < u s → |deriv u s| ≤ K * u s ^ 2)
-    (ht₀ : t₀ ∈ Icc a b) (hlow : A ≤ u t₀) (hup : u t₀ ≤ B) (hlen : K * (b - a) ≤ 1 / (2 * B)) :
-    ∀ s ∈ Icc a b, ∀ s' ∈ Icc a b, |u s - u s'| ≤ K * (2 * B) ^ 2 * |s - s'| := by
-  have hB : 0 < B := hA.trans_le hAB
-  have hlenA : K * (b - a) ≤ 1 / (2 * A) :=
-    hlen.trans (one_div_le_one_div_of_le (by positivity) (by linarith))
-  have hsub1 : Icc a t₀ ⊆ Icc a b := Icc_subset_Icc_right ht₀.2
-  have hsub2 : Icc t₀ b ⊆ Icc a b := Icc_subset_Icc_left ht₀.1
-  have hl1 : K * (t₀ - a) ≤ K * (b - a) := mul_le_mul_of_nonneg_left (by linarith [ht₀.2]) hK
-  have hl2 : K * (b - t₀) ≤ K * (b - a) := mul_le_mul_of_nonneg_left (by linarith [ht₀.1]) hK
-  have hlower : ∀ s ∈ Icc a b, A / 2 < u s := by
-    intro s hs
-    rcases le_total s t₀ with hst | hst
-    · exact half_lt_of_abs_deriv_le_mul_sq_of_le_right_of_finite hS hA hK
-        (fun v hv => hdiff v (hsub1 hv)) (fun v hv => hder v (hsub1 hv)) hlow
-        (hl1.trans hlenA) s ⟨hs.1, hst⟩
-    · exact half_lt_of_abs_deriv_le_mul_sq_of_le_left_of_finite hS hA hK
-        (fun v hv => hdiff v (hsub2 hv)) (fun v hv => hder v (hsub2 hv)) hlow
-        (hl2.trans hlenA) s ⟨hst, hs.2⟩
-  have hderB : ∀ s ∈ Icc a b, s ∉ S → B < u s → |deriv u s| ≤ K * u s ^ 2 :=
-    fun s hs hsS hBs => hder s hs hsS (lt_of_lt_of_le (by linarith) hBs.le)
-  have hupper : ∀ s ∈ Icc a b, u s ≤ 2 * B := by
-    intro s hs
-    rcases le_total s t₀ with hst | hst
-    · exact le_two_mul_of_abs_deriv_le_mul_sq_of_right_le_of_finite hS hB hK
-        (fun v hv => hdiff v (hsub1 hv)) (fun v hv => hderB v (hsub1 hv)) hup
-        (hl1.trans hlen) s ⟨hs.1, hst⟩
-    · exact le_two_mul_of_abs_deriv_le_mul_sq_of_left_le_of_finite hS hB hK
-        (fun v hv => hdiff v (hsub2 hv)) (fun v hv => hderB v (hsub2 hv)) hup
-        (hl2.trans hlen) s ⟨hst, hs.2⟩
-  have hbound : ∀ s ∈ Icc a b, s ∉ S → |deriv u s| ≤ K * (2 * B) ^ 2 := by
-    intro s hs hsS
-    refine (hder s hs hsS (hlower s hs)).trans (mul_le_mul_of_nonneg_left ?_ hK)
-    have h0 : 0 ≤ u s := (half_pos hA).le.trans (hlower s hs).le
-    exact pow_le_pow_left₀ h0 (hupper s hs) 2
-  have hmain : ∀ s ∈ Icc a b, ∀ s' ∈ Icc a b, s ≤ s' →
-      |u s' - u s| ≤ K * (2 * B) ^ 2 * (s' - s) := by
-    intro s hs s' hs' hss'
-    exact abs_sub_le_mul_of_abs_deriv_le_of_finite hS hss'
-      (fun v hv => hdiff v ⟨hs.1.trans hv.1, hv.2.trans hs'.2⟩)
-      (fun v hv hvS => hbound v ⟨hs.1.trans hv.1.le, hv.2.le.trans hs'.2⟩ hvS)
-  intro s hs s' hs'
-  rcases le_total s s' with h | h
-  · rw [abs_sub_comm, abs_of_nonpos (by linarith : s - s' ≤ 0), neg_sub]
-    exact hmain s hs s' hs' h
-  · rw [abs_of_nonneg (by linarith : 0 ≤ s - s')]
-    exact hmain s' hs' s hs h
 
 section PointedLimit
 
@@ -406,7 +156,7 @@ theorem abs_derivWithin_scalar_le_of_local_flow_limit
         ring
       have h4 : 1 / (2 * (2 * a)) = 1 / (4 * a) := by ring
       linarith
-    exact abs_sub_le_of_abs_deriv_le_mul_sq_of_finite (u := fun v => F i v) (A := a / 2)
+    exact Analysis.abs_sub_le_of_abs_deriv_le_mul_sq_of_finite (u := fun v => F i v) (A := a / 2)
       (B := 2 * a) (hE (f (ψ i))) (by positivity) (by linarith) hK hdiff hder
       ⟨by linarith, by linarith⟩ hlow hup hlen
   have hlip : ∀ s ∈ J, ∀ s' ∈ J, |metricScalarAt (G s) x - metricScalarAt (G s') x| ≤
@@ -698,7 +448,7 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
     exact isClosed_le (by
       unfold riemannianEDistOf
       exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
-  have hcapture := ball_subset_image_of_metric_lower_crossModel (g.restrictOpen V) h Φ x
+  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (g.restrictOpen V) h Φ x
     (R := R) (L := Real.sqrt 2) hR (Real.sqrt_pos.mpr (by norm_num)) hKin
     (fun y _ => hΦs ▸ mem_univ y) (fun y hy v => by
       rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), hisoΦ y (hΦs ▸ mem_univ y)]
@@ -867,7 +617,7 @@ theorem monotone_and_cover_of_riemannianBallOf_eq {P : PointedRiemannianManifold
   · change z ∈ (V l : Set P.M)
     have hz' : z ∈ (V k : Set P.M) := hz
     rw [hV] at hz' ⊢
-    refine riemannianBallOf_mono _ _ ?_ hz'
+    refine DifferentialGeometry.riemannianBallOf_mono _ _ ?_ hz'
     have : ((k + 1 : ℕ) : ℝ) ≤ ((l + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.add_le_add_right hkl 1
     linarith
   · have hne := riemannianEDistOf_ne_top P.metric P.basepoint x

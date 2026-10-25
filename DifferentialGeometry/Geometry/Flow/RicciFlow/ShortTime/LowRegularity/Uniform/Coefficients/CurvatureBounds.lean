@@ -141,7 +141,7 @@ theorem phiCurv_jet_uniform
           (metricPrincipalDefectCurvCoeff (I := I) g g)‖ ^ 2) =
         ‖(⟨metricPrincipalDefectCurvCoeff (I := I) g g⟩ :
           SmoothCcTensorH1 g 2 2)‖ ^ 2 := by
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M)]
+    rw [h1_norm_sq_jet (I := I) (M := M)]
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
       iteratedCovGrad_zero, iteratedCovGrad_succ]
   rw [hjet_eq]
@@ -244,7 +244,7 @@ theorem curv_pair_abs_uniform
         ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) W‖ := by
     rw [smoothToTensorH1Compl_apply, UniformSpace.Completion.norm_coe]
     have hspectral := cc_h1_jet_sq (I := I) (M := M) g W
-    have hintrinsic := smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 2 W
+    have hintrinsic := h1_norm_sq_jet (I := I) (M := M) g 0 2 W
     nlinarith [
       norm_nonneg (ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) W),
       norm_nonneg (⟨W⟩ : SmoothCcTensorH1 g 0 2)]

@@ -73,7 +73,7 @@ lemma eigen_inv_one_le
   exact (one_le_inv₀ hμ_pos).mpr hμ_le_one
 
 omit [CompleteSpace E] in
-private lemma pow_eigen_inv_le
+lemma pow_eigen_inv_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     {k e : ℕ} (hke : k ≤ e) :

@@ -212,7 +212,7 @@ theorem contMDiff_liftFlowTurnInv_ECM {M : Type*} [TopologicalSpace M]
       (hloc.localInverse_open_source.mem_nhds (by rw [hz₀]; exact hloc.localInverse_mem_source))
   have hpσ : ∀ᶠ q in 𝓝 q₀, p q = Circle.exp (2 * Real.pi * σ q) := by
     filter_upwards [hsrc] with q hq
-    rw [← DifferentialGeometry.Topology.Ehresmann.CircleFibre.diffeomorphCircle_coe]
+    rw [← AddCircle.diffeomorphCircle_apply_coe]
     change p q = C (hloc.localInverse (C.symm (p q)) : AddCircle (1 : ℝ))
     rw [hloc.localInverse_right_inv hq]
     exact (C.apply_symm_apply (p q)).symm

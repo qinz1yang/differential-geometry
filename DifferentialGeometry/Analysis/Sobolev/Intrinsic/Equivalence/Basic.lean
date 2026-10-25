@@ -98,26 +98,6 @@ private lemma chartPushedExt_eq_chartPushed_on_target
   rfl
 
 omit [IsManifold I ∞ M] in
-private lemma image_toEuclidean_chart_tsupport_isCompact
-    [CompactSpace M] {f : M → ℝ} {α : M}
-    (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    IsCompact ((toEuclidean (E := E)) ''
-      ((extChartAt I α) '' (tsupport f))) := by
-  have hKE := image_extChartAt_tsupport_compact_subset_target
-    (I := I) (M := M) (u := f) (α := α) hf_support
-  exact hKE.1.image (toEuclidean (E := E)).continuous
-
-omit [IsManifold I ∞ M] in
-private lemma image_toEuclidean_chart_tsupport_subset_chartTargetEuclid
-    {f : M → ℝ} {α : M}
-    (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    (toEuclidean (E := E)) ''
-        ((extChartAt I α) '' (tsupport f)) ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-  image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
-    (I := I) (M := M) (u := f) (α := α) hf_support
-
-omit [IsManifold I ∞ M] in
 private lemma chartPushedExt_eq_zero_off_image_tsupport
     (α : M) {f : M → ℝ}
     (_hf_support : tsupport f ⊆ (chartAt H α).source) {y : EuclN E}
@@ -152,8 +132,8 @@ private lemma hasCompactSupport_chartPushedExt
   set K : Set (EuclN E) :=
     (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) with hK_def
   have hK_compact : IsCompact K :=
-    image_toEuclidean_chart_tsupport_isCompact
-      (I := I) (M := M) (f := f) (α := α) hf_support
+    image_toEuclidean_extChartAt_tsupport_compact
+      (I := I) (M := M) (u := f) (α := α) hf_support
   apply HasCompactSupport.of_support_subset_isCompact hK_compact
   intro y hy_support
   by_contra hyK
@@ -246,15 +226,10 @@ private lemma contDiff_chartPushedExt
         ((extChartAt I α) '' (tsupport f)) := by
       intro hy_in
       apply hy_target
-      exact image_toEuclidean_chart_tsupport_subset_chartTargetEuclid
-        (I := I) (M := M) (f := f) (α := α) hf_support hy_in
+      exact image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
+        (I := I) (M := M) (u := f) (α := α) hf_support hy_in
     exact contDiffAt_chartPushedExt_of_notMem_image_tsupport_compact
       (I := I) (M := M) α (f := f) hf_support hf_compact hy_off
-
-omit [IsManifold I ∞ M] in
-private lemma chartTargetEuclid_isOpen' [I.Boundaryless] (α : M) :
-    IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-  chartTargetEuclid_isOpen (I := I) (M := M) α
 
 private lemma memLp_chartPushedExt
     [CompactSpace M] [I.Boundaryless]
@@ -344,7 +319,7 @@ private lemma memW1p_chartPushedExt
         (EuclideanSpace.single i 1), ?_, ?_⟩
     · exact fderiv_chartPushedExt_memLp (I := I) (M := M) α ρ hρ hu p i
     · exact DeGiorgi.HasWeakPartialDeriv.of_contDiff
-        (chartTargetEuclid_isOpen' (I := I) (M := M) α)
+        (chartTargetEuclid_isOpen (I := I) (M := M) α)
         (hsmooth.of_le (by norm_cast))
 
 private theorem memW1p_chartPushed_of_contMDiff
@@ -374,7 +349,7 @@ private theorem memW1p_chartPushed_of_contMDiff
     exact chartPushedExt_eq_chartPushed_on_target
       (I := I) (M := M) ρ α u hy
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-    (chartTargetEuclid_isOpen' (I := I) (M := M) α) hae_eq).mp hExt_memW1p
+    (chartTargetEuclid_isOpen (I := I) (M := M) α) hae_eq).mp hExt_memW1p
 
 theorem MemWkpChart_of_contMDiff
     [CompactSpace M] [I.Boundaryless]

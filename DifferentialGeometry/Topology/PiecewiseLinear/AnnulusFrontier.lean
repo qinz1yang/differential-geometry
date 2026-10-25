@@ -19,16 +19,6 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem frontier_range_cylinder_eq {E M N : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [TopologicalSpace M] [CompactSpace M] [ChartedSpace E (M × ℝ)]
-    [TopologicalSpace N] [T2Space N] [ChartedSpace E N]
-    (g : M × unitInterval → N) (hg : Continuous g) (hinj : Function.Injective g) :
-    frontier (range g) =
-      g '' {p | (p.2 : ℝ) = 0} ∪ g '' {p | (p.2 : ℝ) = 1} := by
-  exact DifferentialGeometry.Topology.Manifold.frontier_range_prod_Icc_eq
-    (E := E) (M := M) (N := N) g hg hinj
-
 theorem IsAnnulusOn.frontier_eq_ends {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] {A A₀ A₁ : Set M}
     (hA : IsAnnulusOn A A₀ A₁) : frontier A = A₀ ∪ A₁ := by

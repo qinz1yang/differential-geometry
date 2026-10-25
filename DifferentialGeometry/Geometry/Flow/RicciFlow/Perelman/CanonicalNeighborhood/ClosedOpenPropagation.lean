@@ -104,7 +104,7 @@ theorem exists_closedOpenLocalPropagation [I.Boundaryless]
       ClosedOpenLocalPropagation.{u, uE, uH} I kappa
         (localPropagationRadius CStar) (4 * Real.sqrt 3) :=
   exists_closedOpenLocalPropagation_of_modelBound hdim
-    (modelCurvatureBoundNearBase hdim hkappa)
+    (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase hdim hkappa)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -9,16 +9,6 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-theorem boundaryHomeomorph_eq_self_of_tendsto_kleinHomeomorph_of_dist_bounded
-    {α : Type*} {l : Filter α} [l.NeBot]
-    (f : Hyperboloid E ≃ᵢ Hyperboloid E) {x : α → Hyperboloid E}
-    {ξ : Metric.sphere (0 : E) 1} {C : ℝ}
-    (hx : Filter.Tendsto (fun i => (kleinHomeomorph (x i) : E)) l (𝓝 (ξ : E)))
-    (hdisp : ∀ᶠ i in l, dist (x i) (f (x i)) ≤ C) :
-    boundaryHomeomorph f ξ = ξ :=
-  DifferentialGeometry.Geometry.Hyperbolic.boundaryHomeomorph_eq_self_of_tendsto_kleinHomeomorph_of_dist_bounded
-    f hx hdisp
-
 theorem tendsto_dist_isometry_atTop_of_tendsto_kleinHomeomorph
     {α : Type*} {l : Filter α}
     (f : Hyperboloid E ≃ᵢ Hyperboloid E) {x : α → Hyperboloid E}

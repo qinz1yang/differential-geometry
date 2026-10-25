@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricDifference
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.LowOrderRicciBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceFirstDerivativePairingBounds
 
 section
 
@@ -23,8 +25,7 @@ open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral
-  (ccOperatorFieldComp operatorFieldComposition_sub_left operatorFieldComposition_sub_right ccTensorToHs permCoeff)
+open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp operatorFieldComposition_sub_left ccOperatorFieldComp_sub_right ccTensorToHs permCoeff)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -40,11 +41,6 @@ private lemma second_le_three_term_sum
     (D3 D2 A : ℝ) (hD3 : 0 ≤ D3) (hD2 : 0 ≤ D2) (hA : 0 ≤ A) :
     D2 ≤ D3 + D2 + A * D2 := by
   nlinarith only [hD3, mul_nonneg hA hD2]
-
-private lemma two_mul_sq_add_sq_le_four_sum_sq
-    (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    2 * (x ^ 2 + y ^ 2) ≤ (2 * (x + y)) ^ 2 := by
-  nlinarith only [sq_nonneg x, sq_nonneg y, mul_nonneg hx hy]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -257,7 +253,7 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_pairing_secondOrder_bou
             ccOperatorFieldComp (I := I) (M := M) g 3 3 3
               (permCoeff (I := I) (M := M) g pm) IU) ≤ ZD ^ 2 := by
     intro pm hpm
-    rw [← operatorFieldComposition_sub_right]
+    rw [← Analysis.Spectral.ccOperatorFieldComp_sub_right]
     have hraw := hmid
       (permCoeff (I := I) (M := M) g pm) (IT - IU)
       P (Bp * (D2 + R * N)) hP
@@ -456,7 +452,7 @@ theorem exists_ricciCometricFourTraceCastG0_pairing_secondOrder_bound
         cometricDoubleTraceCoefficient (I := I) (M := M) g gU) ≤
       (C0 * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (T - U)‖) ^ 2 := by
-    rw [cometricDoubleTraceCoefficient_eq_pureTrace, cometricDoubleTraceCoefficient_eq_pureTrace]
+    rw [pure_eq, pure_eq]
     exact hlip T U gT gU hTtie hUtie hTn hUn
   have heq :
       ricciCometricFourTraceCastG0 (I := I) g gT -
@@ -483,7 +479,7 @@ theorem exists_ricciCometricFourTraceCastG0_pairing_secondOrder_bound
       reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub]
     module
   rw [heq]
-  refine (covariantJetNormSq_ricciFourTraceCombination_le (I := I) (M := M) g _).trans ?_
+  refine (fourtrace_jet_le (I := I) (M := M) g _).trans ?_
   calc
     22 * covariantJetNormSq (I := I) (M := M) g 2
         (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
@@ -514,7 +510,7 @@ private theorem ricciConnectionDifferenceQuadraticDerivativeCoefficient_sub_eq_t
           (ricciCometricFourTraceCastG0 (I := I) g gU)
           (ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gT T -
             ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gU U) := by
-  simp only [ricciConnectionDifferenceQuadraticDerivativeCoefficient, operatorFieldComposition_sub_left, operatorFieldComposition_sub_right]
+  simp only [ricciConnectionDifferenceQuadraticDerivativeCoefficient, operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
   module
 
 theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_pairing_secondOrder_bound
@@ -723,15 +719,9 @@ open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply operatorFieldApplication_sub_left ccOperatorFieldComp operatorFieldComposition_sub_left operatorFieldComposition_sub_right
-    operatorFieldComposition_zero_eq_operatorFieldApply ccOperatorFieldComp metricComparisonEndomorphismField operatorFieldApply)
-open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc)
+open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldApplication_sub_left ccOperatorFieldComp operatorFieldComposition_sub_left ccOperatorFieldComp_sub_right operatorFieldComposition_zero_eq_operatorFieldApply ccOperatorFieldComp metricComparisonEndomorphismField operatorFieldApply)
 
-private lemma two_mul_sum_sq_le_square_two_mul_sum
-    (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    2 * (x ^ 2 + y ^ 2) ≤ (2 * (x + y)) ^ 2 := by
-  nlinarith only [sq_nonneg x, sq_nonneg y, mul_nonneg hx hy]
+open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc)
 
 private lemma one_add_square_le_square_one_add (x : ℝ) (hx : 0 ≤ x) :
     1 + x ^ 2 ≤ (1 + x) ^ 2 := by
@@ -845,7 +835,7 @@ theorem exists_ricciConnectionDifferenceDerivativeMetricWeight_pairing_secondOrd
         (operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g 2 2 Φ (V - W)).symm
       _ = ccOperatorFieldComp (I := I) (M := M) g 0 2 2 Φ V -
           ccOperatorFieldComp (I := I) (M := M) g 0 2 2 Φ W :=
-        operatorFieldComposition_sub_right (I := I) (M := M) g 0 2 2 Φ V W
+        Analysis.Spectral.ccOperatorFieldComp_sub_right (I := I) (M := M) g 0 2 2 Φ V W
       _ = operatorFieldApply (I := I) (M := M) g 2 2 Φ V -
           operatorFieldApply (I := I) (M := M) g 2 2 Φ W :=
         congrArg₂ (fun A B : SmoothCcTensor g 0 2 => A - B)
@@ -866,7 +856,7 @@ theorem exists_ricciConnectionDifferenceDerivativeMetricWeight_pairing_secondOrd
       2 * (x ^ 2 + y ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
     _ ≤ (2 * (x + y)) ^ 2 :=
-      two_mul_sum_sq_le_square_two_mul_sum x y hx0 hy0
+      two_mul_sq_add_sq_le_four_sum_sq x y hx0 hy0
     _ = (B R * D2) ^ 2 := by
       simp only [B, x, y]
       ring
@@ -1156,7 +1146,7 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_pairing_secondOrde
           RicciDeTurckLowOrder.ricciConnectionDerivativeTransposedCoefficient (I := I) (M := M) g gU U =
         X + Y := by
     simp only [RicciDeTurckLowOrder.ricciConnectionDerivativeTransposedCoefficient, CT, CU, DT, DU, X, Y]
-    rw [operatorFieldComposition_sub_left, operatorFieldComposition_sub_right]
+    rw [operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
     module
   have hD2Q : D2 ≤ Q := by
     dsimp only [Q]
@@ -1202,7 +1192,7 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_pairing_secondOrde
       2 * (x ^ 2 + y ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
     _ ≤ (2 * (x + y)) ^ 2 :=
-      two_mul_sum_sq_le_square_two_mul_sum x y hx0 hy0
+      two_mul_sq_add_sq_le_four_sum_sq x y hx0 hy0
     _ ≤ (B R * (1 + A) * Q) ^ 2 :=
       pow_le_pow_left₀ (mul_nonneg (by norm_num) (add_nonneg hx0 hy0)) hlin 2
 
@@ -1312,9 +1302,9 @@ theorem exists_ricciConnectionDifferenceDerivativeCoefficient_pairing_secondOrde
   have hx0 : 0 ≤ x := mul_nonneg (mul_nonneg (hBa R hR) h1A) hD
   have hy0 : 0 ≤ y := mul_nonneg (mul_nonneg (hBd R hR) h1A) hD
   have hsymmT : ccTensor02Symm (I := I) (M := M) g T = T :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g T hT
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hT
   have hsymmU : ccTensor02Symm (I := I) (M := M) g U = U :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g U hU
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g U hU
   have haa' : covariantJetNormSq (I := I) (M := M) g 2
       (ricciConnectionDifferenceQuadraticDerivativeCoefficient (I := I) (M := M) g gT T -
         ricciConnectionDifferenceQuadraticDerivativeCoefficient (I := I) (M := M) g gU U) ≤ x ^ 2 := by

@@ -586,10 +586,4 @@ theorem derivShuffleLeftInsertRankedRepresentative_inr
   rw [show (1 : Equiv.Perm (Fin n)) b = b from rfl]
   rw [derivShuffleLeftInsertRepresentative_inr]
 
-theorem derivShuffleEquivLeft_sign_mk
-    (k : Fin (m + n + 1)) (σ : Equiv.Perm (Fin m ⊕ Fin n)) :
-    Equiv.Perm.sign (derivShuffleLeftInsertRepresentative k σ) =
-      (-1 : ℤˣ) ^ k.val * Equiv.Perm.sign σ :=
-  derivShuffleLeftInsertRepresentative_sign k σ
-
 end ContinuousAlternatingMap

@@ -31,7 +31,7 @@ theorem hasDerivWithinAt_pushforward_geodesic {U V : Set F} (hU : IsOpen U) (hV 
   have hcurve : IsIntegralCurveOn (fun t => (x t, x' t))
       (fun _ z => (z.2, -raisedKoszulOp (c z.1) (fderiv ℝ c z.1) z.2 z.2)) s :=
     fun t ht => HasDerivWithinAt.prodMk (hx t ht) (hx' t ht)
-  have hpush := DifferentialGeometry.Geometry.Connection.isIntegralCurveOn_tangent_lift_geodesic
+  have hpush := DifferentialGeometry.Analysis.ODE.isIntegralCurveOn_tangentLift_of_second_order
     (A := fun y => raisedKoszulOp (c y) (fderiv ℝ c y))
     (C := fun y => raisedKoszulOp (b y) (fderiv ℝ b y)) hcurve
     (fun t ht => hψ.contDiffAt (hV.mem_nhds (hxV t ht)))

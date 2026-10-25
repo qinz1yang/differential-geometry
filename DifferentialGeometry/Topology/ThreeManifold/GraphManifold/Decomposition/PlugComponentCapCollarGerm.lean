@@ -14,7 +14,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate
 
-private theorem capExtension_smul {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
+theorem capExtension_smul {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
     (i : Fin B.sphereCount) (r : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     B.capBallAmbientExtension i (r • x) = r • B.capBallAmbientExtension i x := by
   rcases B.capBallAmbientExtension_choices i with hid | hneg
@@ -24,7 +24,7 @@ private theorem capExtension_smul {C : CompactCarrier.{u}} (B : MixedBoundaryCer
     change -(r • x) = r • -x
     exact smul_neg r x |>.symm
 
-private theorem capExtension_sphere {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
+theorem capExtension_sphere {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
     (i : Fin B.sphereCount) (z : ClosureSphere.{u}) :
     B.capBallAmbientExtension i z.down.val =
       (B.sphereCapOrientationData.attaching i z).down.val := by

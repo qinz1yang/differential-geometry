@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthGramDensity
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -21,8 +22,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem phaseBirthDensity_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryPhase_birth_density_limit
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
@@ -30,7 +29,7 @@ theorem boundaryPhase_birth_density_limit
       G.inner y w z = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y w z) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      phaseBirthDensity_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -53,7 +52,7 @@ theorem boundaryPhase_birth_density_limit
             (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t / t ^ 2)
             (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ)) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    phaseBirthDensity_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

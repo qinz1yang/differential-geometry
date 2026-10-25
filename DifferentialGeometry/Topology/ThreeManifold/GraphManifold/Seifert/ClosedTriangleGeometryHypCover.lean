@@ -137,10 +137,6 @@ omit hσ in
 theorem exp_neg_mul_exp (x : ℝ) : exp (-((x : ℂ) * I)) * exp ((x : ℂ) * I) = 1 := by
   rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
 
-omit hσ in
-theorem conj_exp_ofReal_mul_I (x : ℝ) : conj (exp ((x : ℂ) * I)) = exp (-((x : ℂ) * I)) := by
-  rw [← Complex.exp_conj, map_mul, conj_ofReal, conj_I, mul_neg]
-
 theorem rotOne_ray {t : ℝ} (ht : t < 1) :
     σ.rotOne ((t : ℂ) * exp ((σ.θ₃ : ℂ) * I)) =
       (((σ.sideTanOne - t) / (1 - σ.sideTanOne * t) : ℝ) : ℂ) := by
@@ -153,7 +149,7 @@ theorem rotOne_ray {t : ℝ} (ht : t < 1) :
     · nlinarith
   have hd' : (1 : ℂ) - (σ.sideTanOne : ℂ) * t ≠ 0 := by exact_mod_cast hd
   rw [HypFold.rotOne_eq_mul_mob hσ, HypFold.mob, σ.vertexOne_eq_ray, map_mul, conj_ofReal,
-    conj_exp_ofReal_mul_I]
+    EuclidShape.conj_exp_mul_I]
   have hEE := exp_neg_mul_exp σ.θ₃
   have e2 : 1 - (σ.sideTanOne : ℂ) * exp (-((σ.θ₃ : ℂ) * I)) * ((t : ℂ) *
       exp ((σ.θ₃ : ℂ) * I)) = 1 - (σ.sideTanOne : ℂ) * t := by
@@ -272,11 +268,6 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     exact ofReal_mem_wedgeSet (div_pos (by linarith) hdpos) (by linarith [σ.θ₁_pos])
   · rw [← mul_assoc, mul_comm (exp _) (t : ℂ), mul_assoc, exp_neg_mul_exp, mul_one]
     exact ofReal_mem_wedgeSet htp (by linarith [σ.θ₃_pos])
-
-omit hσ in
-theorem normSq_one_sub_ge {a z : ℂ} {t : ℝ} (ha : ‖a‖ ≤ t) (ht : t < 1) (hz : ‖z‖ < 1) :
-    (1 - t) ^ 2 ≤ normSq (1 - a * z) :=
-  Complex.normSq_one_sub_ge ha ht hz
 
 omit hσ in
 theorem im_exp_mul_ofReal (θ R : ℝ) : (exp ((θ : ℂ) * I) * (R : ℂ)).im = R * Real.sin θ := by

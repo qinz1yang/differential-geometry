@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Acti
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingTerms
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.HomFieldActionL2JetBound
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.TameBound
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
 
 noncomputable section
 
@@ -31,53 +32,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_domDomCongrSection_norm_eq
-    (g : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 2))
-    (T : SmoothCcTensor g 0 2) (j : ℕ) :
-    ‖iteratedCovGrad (I := I) g 0 2 j
-        (domDomCongrSection (I := I) g σ T)‖ =
-      ‖iteratedCovGrad (I := I) g 0 2 j T‖ := by
-  classical
-  have hbridge : ∀ W : SmoothCcTensor g 0 2,
-      ‖iteratedCovGrad (I := I) g 0 2 j W‖ ^ 2 =
-        ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g 0 2 j W).toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    intro W
-    rw [SmoothCcTensor.norm_def]
-    exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-      (I := I) (M := M) g (2 + j) (iteratedCovGrad (I := I) g 0 2 j W)
-  have hsq :
-      ‖iteratedCovGrad (I := I) g 0 2 j
-          (domDomCongrSection (I := I) g σ T)‖ ^ 2 =
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
-    rw [hbridge, hbridge]
-    exact MeasureTheory.integral_congr_ae
-      (Filter.Eventually.of_forall fun x =>
-        riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-          (I := I) (M := M) g (s := 2) σ T j x)
-  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem iteratedCovGrad_ccTensor02Symm_norm_le
-    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (j : ℕ) :
-    ‖iteratedCovGrad (I := I) g 0 2 j (ccTensor02Symm (I := I) (M := M) g T)‖ ≤
-      ‖iteratedCovGrad (I := I) g 0 2 j T‖ := by
-  classical
-  have hiter :
-      iteratedCovGrad (I := I) g 0 2 j (ccTensor02Symm (I := I) (M := M) g T) =
-        (1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j T +
-          (1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j
-            (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) :=
-    iteratedCovGrad_ccTensor02Symm_eq (I := I) (M := M) g T j
-  rw [hiter]
-  refine (norm_add_le _ _).trans ?_
-  rw [norm_smul, norm_smul, show ‖(1 / 2 : ℝ)‖ = 1 / 2 by
-    rw [Real.norm_eq_abs]; norm_num]
-  rw [iteratedCovGrad_domDomCongrSection_norm_eq (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1) T j]
-  linarith [norm_nonneg (iteratedCovGrad (I := I) g 0 2 j T)]
 
 theorem galerkinRepresentation_iteratedCovGrad_sum_le (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -120,7 +74,7 @@ theorem galerkinRepresentation_iteratedCovGrad_sum_le (g₀ : SmoothRiemannianMe
     intro j
     rw [hrep, iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs,
       abs_of_nonneg hθ0]
-    have hsymm := iteratedCovGrad_ccTensor02Symm_norm_le (I := I) (M := M) g₀
+    have hsymm := symm_iteratedCovGrad_norm (I := I) (M := M) g₀
       (finiteEigenCombo (I := I) (M := M) g₀ F c) j
     nlinarith [norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j
       (ccTensor02Symm (I := I) (M := M) g₀
@@ -169,56 +123,6 @@ theorem iteratedCovGrad_l2_window_le_l1_window (g : SmoothRiemannianMetric I M) 
   exact sqrt_finset_sum_sq_le_sum (Finset.range m)
     (fun j => ‖iteratedCovGrad (I := I) g 0 2 j T‖)
     (fun _ _ => norm_nonneg _)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] in
-theorem iteratedCovGrad_l2_window_mono (g : SmoothRiemannianMetric I M) {m n : ℕ} (hmn : m ≤ n)
-    (T : SmoothCcTensor g 0 2) :
-    Real.sqrt (∑ j ∈ Finset.range m,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
-      Real.sqrt (∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :=
-  Real.sqrt_le_sqrt (Finset.sum_le_sum_of_subset_of_nonneg
-    (Finset.range_mono hmn) (fun _ _ _ => sq_nonneg _))
-
-theorem lowerScaleActions_covariantJetNorm_two_tame_bound (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ Ctop Kr2 Kr1 Kmid : ℝ, 0 ≤ Ctop ∧ 0 ≤ Kr2 ∧ 0 ≤ Kr1 ∧ 0 ≤ Kmid ∧
-      ∀ (T : SmoothCcTensor g 0 2)
-        (hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
-        (hδg : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
-        {Cδ : ℝ} (hCδ : 0 ≤ Cδ)
-        (hfib : ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g (2 + 2) 2 x
-            ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-              (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderCoefficient.toSection x) ≤
-            Cδ ^ 2)
-        {X Y Z : ℝ} (hY : 0 ≤ Y) (hZ : 0 ≤ Z)
-        (h5 : Real.sqrt (∑ j ∈ Finset.range 5,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ X)
-        (h4 : Real.sqrt (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Y)
-        (h3 : Real.sqrt (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Z),
-        ∑ q ∈ Finset.range 3,
-            (‖iteratedCovGrad (I := I) g 0 2 q
-                ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-                  (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction
-                    (I := I) (M := M) T)‖ +
-              ‖iteratedCovGrad (I := I) g 0 2 q
-                ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-                  (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).firstOrderAction
-                    (I := I) (M := M) T)‖) ≤
-          (Ctop * Cδ + Kr2 * Z + Kr1 * Z) * X +
-            Kmid * (1 + Cδ) * ((1 + Y) ^ 2 * (1 + Z) ^ 2) :=
-  DifferentialGeometry.Analysis.Spectral.lower_scale_action_h2_tame_bound
-    (I := I) (M := M) hDim g
 
 def galerkinActionVector (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 ≤ R)
     (hδ : δ < 1)
@@ -270,7 +174,7 @@ theorem exists_galerkin_action_h2_tame_bound_constants (hDim : Module.finrank �
                   tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2)) ^ 2 := by
   classical
   obtain ⟨Ctop, Kr2, Kr1, Kmid, hCtop, hKr2, hKr1, hKmid, hlad⟩ :=
-    lowerScaleActions_covariantJetNorm_two_tame_bound (I := I) (M := M) hDim g₀
+    lower_scale_action_h2_tame_bound (I := I) (M := M) hDim g₀
   obtain ⟨Kcap, hKcap, hsplit⟩ := lowData_split (I := I) (M := M) g₀ g₀
   obtain ⟨Chs, hChs, hhs⟩ := hs_le_jet (I := I) (M := M) g₀ 2 2
   obtain ⟨C4, hC4, hjet4⟩ := galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 4

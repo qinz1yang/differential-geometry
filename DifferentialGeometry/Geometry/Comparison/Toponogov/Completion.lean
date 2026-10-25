@@ -49,7 +49,7 @@ private theorem smooth_geodesic_rescale
   change g.inner (gamma (L⁻¹ * t + 0))
     (mfderiv 𝓘(ℝ, ℝ) I (fun u => gamma (L⁻¹ * u + 0)) t 1)
     (mfderiv 𝓘(ℝ, ℝ) I (fun u => gamma (L⁻¹ * u + 0)) t 1) = 1
-  rw [hd', gInner_smul_self, hspeed _ (harg ht), ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
+  rw [hd', SmoothRiemannianMetric.metric_inner_smul_self, hspeed _ (harg ht), ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
 
 private theorem unitSpeedGeodesicOn_Ioo_of_smooth_geodesic [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {beta : ℝ → M} {L : ℝ}

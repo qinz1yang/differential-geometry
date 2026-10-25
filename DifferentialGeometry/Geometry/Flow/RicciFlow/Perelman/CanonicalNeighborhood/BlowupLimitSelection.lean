@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureBlowupFrontierReduction
 
 set_option autoImplicit false
 
@@ -26,26 +27,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-
-theorem highCurvatureFlowSequence_scalar_base_one {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
-    (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
-    (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
-    PointedFlowScalarAtBase (I := I3)
-      ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i) 1 := by
-  have hmain : (parabolicSolution (I := I3) (M := M) S (t i) (S.scalar (t i) (x i))
-      (hpos i) (htmem i)).scalar 0 (x i) = 1 := by
-    have h1 := congrFun (congrFun (parabolicSolution_scalar (I := I3) (M := M) S (t i)
-      (S.scalar (t i) (x i)) (hpos i) (htmem i)) 0) (x i)
-    have h2 : (parabolicSolution (I := I3) (M := M) S (t i) (S.scalar (t i) (x i))
-        (hpos i) (htmem i)).scalar 0 (x i) =
-        (S.scalar (t i) (x i))⁻¹ * S.scalar (t i) (x i) := by
-      simpa only [parabolicTime_zero] using h1
-    exact h2.trans (inv_mul_cancel₀ (ne_of_gt (hpos i)))
-  change ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S.scalar 0
-    ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).basepoint = 1
-  exact hmain
 
 def BlowupLimitSelection {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
@@ -119,7 +100,7 @@ theorem pointedFlowScalarAtBase_one_of_canonicalMetricSourceConverges {T : ℝ} 
       simpa only [PointedRiemannianConvergenceMaps.map, PointedFlowData.atTime]
         using F.basepoint_map k
     rw [hmap]
-    exact highCurvatureFlowSequence_scalar_base_one hT S hS x t htmem htpos hpos (phi k)
+    exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.highCurvatureFlowSequence_scalar_at_base hT S hS x t htmem htpos hpos (phi k)
   rw [funext hconst] at hlim
   have hone : metricScalarAt (I := I3) (L.atTime (I := I3) 0).metric L.basepoint = 1 :=
     (tendsto_nhds_unique tendsto_const_nhds hlim).symm

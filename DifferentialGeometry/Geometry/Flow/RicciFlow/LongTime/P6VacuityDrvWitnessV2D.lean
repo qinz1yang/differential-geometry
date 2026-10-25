@@ -497,12 +497,6 @@ theorem not_E2_DT_Cg_DC_of_hfinFail
     ¬ DrvResE2_DT_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
   fun h => hbad (hfinTel_of_E2_DT_Cg h)
 
-theorem eventSlabsDerivative_mono {H : RetainedCoreHistory.{u}} {Ctime : ℝ≥0} {Q Q' : ℝ}
-    {k : Fin (H.eventCount + 1)} (h : H.EventSlabsDerivative Ctime Q k) (hQ : Q ≤ Q') :
-    H.EventSlabsDerivative Ctime Q' k := by
-  intro j hj y t ht hR
-  exact h j hj y t ht (lt_of_le_of_lt hQ hR)
-
 theorem qslab_refuted (K : ℕ → RetainedCoreHistory.{u}) (Ctime : ℝ≥0) (s R : ℕ → ℝ)
     (hR : ∀ n, 0 < R n) (j : ∀ n, Fin (K n).eventCount)
     (hj : ∀ n, s n < (K n).time (j n).succ) (S : ℕ → ℝ)
@@ -531,7 +525,7 @@ theorem qslab_refuted (K : ℕ → RetainedCoreHistory.{u}) (Ctime : ℝ≥0) (s
   have hQ : Q n ≤ S n / ((n : ℝ) + 1) := by
     rw [le_div_iff₀ hn0]
     simpa only [mul_comm] using hmx.trans (h1.trans hb)
-  exact hn2 (eventSlabsDerivative_mono (hsl n) hQ)
+  exact hn2 (RetainedCoreHistory.eventSlabsDerivative_threshold_mono (hsl n) hQ)
 
 theorem hfin_of_hevF (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon)
     (hevF : ∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧

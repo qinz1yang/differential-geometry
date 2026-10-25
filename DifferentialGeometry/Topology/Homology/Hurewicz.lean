@@ -92,7 +92,7 @@ private noncomputable def loopCircleLiftedSphereHomeomorph :
       rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
         Complex.orthonormalBasisOneI.repr.norm_map]).trans Homeomorph.ulift.symm)
 
-private theorem intAddEndomorphism_injective_of_surjective (f : ℤ →+ ℤ)
+theorem intAddEndomorphism_injective_of_surjective (f : ℤ →+ ℤ)
     (hs : Function.Surjective f) : Function.Injective f := by
   have hf (z : ℤ) : f z = z * f 1 := by
     conv_lhs => rw [show z = z • (1 : ℤ) by simp]

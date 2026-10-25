@@ -31,32 +31,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem connLow_self_zero
-    (g : SmoothRiemannianMetric I M) :
-    metricLoweredConnectionDifferenceCoefficient (I := I) g g = 0 := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
-  intro x
-  apply ContinuousMultilinearMap.ext
-  intro m
-  change unitModel (I := I) (M := M) g 3
-      (metricLoweredConnectionDifferenceCoefficient (I := I) g g) x m = 0
-  rw [show m = fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)) by
-    funext i
-    exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).apply_symm_apply (m i)]
-  rw [connectionDifferenceLoweredCc_unitModel_apply]
-  rw [RicciFlow.DeTurck.connectionDifference_self]
-  simp
-
-private theorem norm_add_sq_le
-    {V : Type*} [SeminormedAddCommGroup V] (u v : V) :
-    ‖u + v‖ ^ 2 ≤ 2 * ‖u‖ ^ 2 + 2 * ‖v‖ ^ 2 := by
-  have htri : ‖u + v‖ ≤ ‖u‖ + ‖v‖ := norm_add_le u v
-  have hsq : ‖u + v‖ ^ 2 ≤ (‖u‖ + ‖v‖) ^ 2 :=
-    pow_le_pow_left₀ (norm_nonneg _) htri 2
-  nlinarith [hsq, sq_nonneg (‖u‖ - ‖v‖)]
-
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem dom_h1_eq
     (g : SmoothRiemannianMetric I M) {s : ℕ}
@@ -132,7 +106,7 @@ private theorem wAlphaB_sub_eq_ccOperatorFieldComp
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
         (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gA -
           deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gB) :=
-      (operatorFieldComposition_sub_right (I := I) (M := M) g₀ 0 1 2
+      (ccOperatorFieldComp_sub_right (I := I) (M := M) g₀ 0 1 2
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
         (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gA)
         (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gB)).symm
@@ -292,7 +266,7 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
           (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD⟩ :
             SmoothCcTensorH1 g₀ 0 2))
       hnorm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 0 2
+    rw [h1_norm_sq_jet (I := I) (M := M) g₀ 0 2
       (ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD)] at hsquare
     simpa only [BAB, Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
@@ -312,7 +286,7 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
         apply Finset.sum_le_sum
         intro i _
         rw [iteratedCovGrad_add]
-        exact norm_add_sq_le _ _
+        exact Analysis.norm_sq_add_le _ _
       _ = 2 * (∑ i ∈ Finset.range 2,
             ‖iteratedCovGrad (I := I) g₀ 0 2 i AA‖ ^ 2) +
           2 * (∑ i ∈ Finset.range 2,

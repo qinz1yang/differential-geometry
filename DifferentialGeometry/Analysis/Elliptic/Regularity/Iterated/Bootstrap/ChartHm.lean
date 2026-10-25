@@ -38,24 +38,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-theorem MemWkp.extend_of_ae_zero_outside_compact
-    (k : ℕ)
-    {Ω Ω' K : Set EuclN}
-    (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
-    (hΩ'_in_Ω : Ω' ⊆ Ω)
-    (hK_compact : IsCompact K) (hK_in_Ω' : K ⊆ Ω')
-    {u : EuclN → ℝ}
-    (hu_local : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) k 2 u Ω')
-    (hu_ae_zero : ∀ᵐ y ∂((volume : Measure EuclN).restrict (Ω \ K)),
-      u y = 0) :
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) k 2 u Ω :=
-  DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.extend_of_ae_zero_off_compact
-    (d := Module.finrank ℝ E) (k := k) (p := 2) (by norm_num)
-    hΩ_open hΩ'_open hK_compact hK_in_Ω' hΩ'_in_Ω hu_ae_zero hu_local
-
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem chosenMthMixed_memWkp_of_chartH_at_all_multi_indices
     (g : SmoothRiemannianMetric I M) (α : M)

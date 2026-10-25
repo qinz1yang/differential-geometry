@@ -12,7 +12,7 @@ open Filter
 
 open scoped BigOperators Topology
 
-private theorem inner_comm_core {F : Type*} [AddCommGroup F] [Module ℝ F]
+theorem inner_comm_core {F : Type*} [AddCommGroup F] [Module ℝ F]
     (g : InnerProductSpace.Core ℝ F) (x y : F) :
     g.inner x y = g.inner y x := by
   simpa using g.conj_inner_symm y x
@@ -217,7 +217,6 @@ private theorem hasDerivWithinAt_inner_of_vanishing_family_orthonormal {F : Type
       (g 0).inner Z v := by
     rw [add_zero, ← hkey Z]
   exact (hsum.congr (fun r _ => hdecomp r) (hdecomp s)).congr_deriv hval
-
 
 theorem hasDerivWithinAt_inner_of_vanishing_family {F : Type*} [AddCommGroup F]
     [Module ℝ F] [FiniteDimensional ℝ F]

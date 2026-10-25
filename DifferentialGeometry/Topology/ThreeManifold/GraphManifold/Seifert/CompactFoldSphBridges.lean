@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -720,9 +721,9 @@ theorem norm_sphBridgeTwo_lt {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
   obtain ⟨e1, e2⟩ := norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)
   have hA := sphModOne_mem hs hz
   have hB := sphModTwo_mem hs hz
-  have q1 := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph (σ.sphBridgeTwo z - 3 / 2)
-  have q2 := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph (σ.sphBridgeTwo z + 3 / 2)
-  have q := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph (σ.sphBridgeTwo z)
+  have q1 := _root_.DifferentialGeometry.Geometry.sq_norm_complex (σ.sphBridgeTwo z - 3 / 2)
+  have q2 := _root_.DifferentialGeometry.Geometry.sq_norm_complex (σ.sphBridgeTwo z + 3 / 2)
+  have q := _root_.DifferentialGeometry.Geometry.sq_norm_complex (σ.sphBridgeTwo z)
   rw [e1] at q1
   rw [e2] at q2
   simp only [sub_re, add_re, sub_im, add_im, div_ofNat_re, div_ofNat_im, Complex.re_ofNat,

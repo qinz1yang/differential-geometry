@@ -36,7 +36,7 @@ open MeasureTheory Set
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-private theorem surfaceProductVolume_cast_apply {X : Type*}
+theorem surfaceProductVolume_cast_apply {X : Type*}
     {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂)
     (μ : @Measure X m₁) (A : Set X) :
     (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) A = μ A := by

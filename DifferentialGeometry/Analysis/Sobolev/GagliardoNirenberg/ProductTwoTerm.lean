@@ -110,7 +110,7 @@ private theorem integrable_riemannianFiberNormSq_mul
     (continuous_riemannianFiberNormSq g r₂ s₂ T)).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
-private theorem young_term_split
+theorem young_term_split
     (wi wl CS CT ΛS ΛT NS NT Iφp Iψq : ℝ)
     (hwi_nn : 0 ≤ wi) (hwl_nn : 0 ≤ wl) (hwsum : wi + wl = 1)
     (hCS : 0 ≤ CS) (hCT : 0 ≤ CT) (hΛS : 0 ≤ ΛS) (hΛT : 0 ≤ ΛT)

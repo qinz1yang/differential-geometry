@@ -17,7 +17,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-private theorem continuousWithinAt_scalar_time (G : P.IncomingSlab a s) (y : P.Carrier)
+theorem continuousWithinAt_scalar_time (G : P.IncomingSlab a s) (y : P.Carrier)
     {t : ℝ} (ht : t ∈ Ico a s) :
     ContinuousWithinAt (fun v => G.flow.scalar v y) (Ico a s) t :=
   (G.equation.scalarTime (K := Ico a s) ht (fun _ h => h) y).continuousWithinAt
@@ -52,7 +52,7 @@ private theorem scalar_le_on_backward_window_of_derivativeBoundBefore
       show τ - σ ≤ τ by linarith [hσ.1]⟩
   have hBpos : 0 < 9 / r ^ 2 := by positivity
   have hBC : 9 / r ^ 2 < 18 / r ^ 2 := div_lt_div_of_pos_right (by norm_num) hr2
-  have hkey := Perelman.CanonicalNeighborhood.forall_le_of_no_crossing (a := 0)
+  have hkey := DifferentialGeometry.Analysis.le_of_no_crossing (a := 0)
     (b := δ * r ^ 2) (B := 9 / r ^ 2) (C := 18 / r ^ 2)
     (f := fun σ => G.flow.scalar (τ - σ) y) hBC hcont ?_
   · intro u hu

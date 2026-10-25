@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Embedding.CrossModelPartialOCX
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeStageSTR
 import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFaceBIF
 import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
 
 set_option autoImplicit false
 
@@ -269,18 +270,12 @@ def rimSet (τ : ℝ) : Set Wc.Carrier :=
   {y | ∃ _ : y ∈ edgeParent, tOf (sphereSecond y.val) = τ ∧
     ‖sphereFirst y.val‖ ^ 2 = 1 / 16}
 
-theorem isBoundaryPoint_cell {w : ClosedCell 2} :
-    w ∈ diskRim ↔ ‖w.val‖ = 1 := by
-  change w ∈ (𝓡∂ 2).boundary (ClosedCell 2) ↔ _
-  rw [DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 1]
-  rfl
-
 theorem slice_rim (τ : ℝ) :
     (fun w : ClosedCell 2 => edgeToW (cellPt w τ)) '' diskRim = rimSet τ := by
   ext y
   constructor
   · rintro ⟨w, hw, rfl⟩
-    have h1 := isBoundaryPoint_cell.1 hw
+    have h1 := mem_diskRim_iff.1 hw
     refine ⟨edgeToW_mem_parent (rho2_cellPt_lt w τ), ?_, ?_⟩
     · rw [tOf_edgeToW (rho2_cellPt_lt w τ)]
       simp [cellPt]
@@ -289,7 +284,7 @@ theorem slice_rim (τ : ℝ) :
   · rintro ⟨hy, ht, h1⟩
     obtain ⟨w, hw⟩ := exists_cell hy h1.le
     rw [ht] at hw
-    refine ⟨w, isBoundaryPoint_cell.2 ?_, hw⟩
+    refine ⟨w, mem_diskRim_iff.2 ?_, hw⟩
     have h2 := sphereFirst_sq_edgeToW (rho2_cellPt_lt w τ)
     rw [hw, h1, rho2_cellPt] at h2
     have h3 : ‖w.val‖ ^ 2 = 1 := by linarith

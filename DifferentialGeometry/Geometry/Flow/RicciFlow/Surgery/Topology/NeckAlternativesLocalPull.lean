@@ -62,7 +62,7 @@ theorem exists_neckAlternatives_localPull_of_metric_lower :
   have hsc : ∀ y : N, metricScalarAt gp y = metricScalarAt g (f y) := fun y =>
     metricScalarAt_localPull g f hf y
   have hcap : riemannianBallOf g (f z) (r / L) ⊆ range f := by
-    have h1 := ball_subset_image_of_metric_lower_crossModel h0 g Φ z hr hL hcpt
+    have h1 := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h0 g Φ z hr hL hcpt
       (by rw [hsrc]; exact subset_univ _) (fun y hy u => by
         rw [hΦf]
         have h2 := hlower y hy u

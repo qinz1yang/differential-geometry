@@ -122,49 +122,4 @@ theorem cfs12_actual_cover_CFSA (st : Fin 3) (bb : ℝ) (hbb : 1 ≤ bb) :
     (fun x hx y hy hd => hin.2.2.2 x (hin.1 hx) y (hin.1 hy) hd) hcloud
   exact hk.elim fun I hI => ⟨I, hI.1, hI.2.1, hI.2.2.2.2.1⟩
 
-theorem cfs13_actual_zero_set_CFSA (st : Fin 3) (bb : ℝ) (hbb : 1 ≤ bb) :
-    ∃ δ₀ : ℝ, 0 < δ₀ ∧
-      ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
-        [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
-        (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
-        (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
-        (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
-        (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
-          εr e T V vs ζ Λz),
-        0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
-        1000000 * Δ * Λ < 1 / 100000 →
-        ∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
-        (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
-          cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
-            (sel x) = x) →
-        ∀ sg : ℝ, 0 < sg → 128 * bb * sg ≤ 1 / 5 →
-        ∀ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-          Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-        (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
-          Module.finrank ℝ (plane x) = gafStageDim st) →
-        ∀ δc : ℝ, 0 < δc → δc ≤ δ₀ →
-        (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
-          hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
-              ball x (sg * ρ (sel x) / δc))
-            ((AffineSubspace.mk' x (plane x) :
-                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
-              ball x (sg * ρ (sel x) / δc)) ≤ ENNReal.ofReal (δc * (sg * ρ (sel x)))) →
-        ∃ I : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), I.Finite ∧
-          I ⊆ gafCloud P.toLocalChartFamily P.zero st ∧
-          (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (8 * bb * (sg * ρ (sel x)))) ⊆
-            ⋃ i ∈ I, ball i (20 * bb * (sg * ρ (sel i))) := by
-  obtain ⟨F, -, δ₀, hδ₀, hker⟩ := cfs13_row_CFSA.{0} (gafStageDim st) bb (5 / 3) hbb (by norm_num)
-  refine ⟨δ₀, hδ₀, ?_⟩
-  intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
-    hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hbsg plane hdim δc hδc hδcd hcloud
-  have hin := cfs1213_actual_inputs_CFSA P hΛ hΔ hμ hτ he hLΛ st sel hsel hbb hsg hbsg
-  have h3 := hin.2.2.1
-  obtain ⟨rmin, h3'⟩ := h3
-  obtain ⟨R, h3''⟩ := h3'
-  have hk := hker (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
-    hin.1 hin.2.1 (fun x => sg * ρ (sel x)) plane hdim rmin R δc h3''.1 h3''.2.1 h3''.2.2 hδc hδcd
-    hin.2.2.2 hcloud
-  exact hk.elim fun I hI => ⟨I, hI.1, hI.2.1, hI.2.2.2.2.1⟩
-
 end DifferentialGeometry.Geometry.Collapse

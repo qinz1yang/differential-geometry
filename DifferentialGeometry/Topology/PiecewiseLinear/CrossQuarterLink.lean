@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
 import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSectors
 
 open Set Topology Metric
 
@@ -15,11 +16,6 @@ def crossQuarter (i : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
 
 def crossQuarterTriangle (r : ℝ) (i : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
   {p | ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a + b ≤ r ∧ p = (a • fourSpokeModelLeaf i, b)}
-
-theorem fourSpokeModelLeaf_dot_self (i : Fin 4) :
-    (fourSpokeModelLeaf i).1 * (fourSpokeModelLeaf i).1 +
-      (fourSpokeModelLeaf i).2 * (fourSpokeModelLeaf i).2 = 1 := by
-  rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;> norm_num [fourSpokeModelLeaf]
 
 theorem norm_fourSpokeModelLeaf (i : Fin 4) : ‖fourSpokeModelLeaf i‖ = 1 := by
   rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;>
@@ -122,7 +118,7 @@ theorem exists_isPLHomeomorphOn_Icc_geometricLink_crossQuarterTriangle
           β 1 ∈ G '' {p | ∃ a : ℝ, 0 < a ∧ p = (a • fourSpokeModelLeaf i, 0)} := by
   classical
   set l := fourSpokeModelLeaf i with hldef
-  have hl : l.1 * l.1 + l.2 * l.2 = 1 := fourSpokeModelLeaf_dot_self i
+  have hl : l.1 * l.1 + l.2 * l.2 = 1 := fourSpokeModelLeaf_norm i
   have hG0 : G 0 = 0 := by simpa using hhom 0 0 le_rfl
   set Ginv := Function.invFunOn G univ with hGinvdef
   have hGinvG : ∀ q, Ginv (G q) = q := fun q => hG.bijOn.invOn_invFunOn.1 (mem_univ q)

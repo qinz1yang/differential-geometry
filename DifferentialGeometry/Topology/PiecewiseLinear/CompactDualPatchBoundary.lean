@@ -6,21 +6,13 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSubcomplex
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTetraBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactPatchRecognition
+import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraces
 
 open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-private theorem patch_incident_subset {K : Geometry.SimplicialComplex ℝ E3}
-    {e s : Finset E3} (he : e ∈ K.faces) (hs : s ∈ K.faces)
-    (h : Incident e s) : e ⊆ s := by
-  classical
-  intro v hv
-  have hvK := K.down_closed he (Finset.singleton_subset_iff.mpr hv)
-    (Finset.singleton_nonempty v)
-  exact mem_of_mem_convexHull_of_singleton_mem K hvK hs (h hv)
 
 open Classical in
 theorem compactTetraBoundary_eq_iUnion_faces
@@ -60,7 +52,7 @@ theorem compactTetraBoundary_eq_iUnion_faces
       convexHull_mono (Finset.coe_subset.mpr hrs) hzr⟩
   · intro z hz
     obtain ⟨s, hst, hzs⟩ := mem_iUnion₂.mp hz
-    have hsub := patch_incident_subset s.2.1 t.2.1 hst
+    have hsub := subset_of_section34Incident s.2.1 t.2.1 hst
     have hsB : s.1 ∈ B.faces := by
       rw [hSB]
       refine ⟨hsub, K.nonempty_of_mem_faces s.2.1, ?_⟩
@@ -91,7 +83,7 @@ theorem compactDualPatch_inter_tetraBoundary
   apply Subset.antisymm
   · rintro z ⟨hp, hb⟩
     obtain ⟨s, hst, hzs⟩ := mem_iUnion₂.mp hb
-    have hsub := patch_incident_subset s.2.1 t.2.1 hst
+    have hsub := subset_of_section34Incident s.2.1 t.2.1 hst
     have hzR : z ∈ compactDualResidualCell M K s.1 :=
       (compactDualResidualCell_inter_convexHull M K hKM t.2.1 s.2.1 hsub) ▸ ⟨hp.1, hzs⟩
     have hvs : v ∈ s.1 := by
@@ -109,7 +101,7 @@ theorem compactDualPatch_inter_tetraBoundary
     exact mem_iUnion₂.mpr ⟨a, ⟨rfl, hst⟩, hp.2, hzR⟩
   · intro z hz
     obtain ⟨a, ⟨haw, hat⟩, hza⟩ := mem_iUnion₂.mp hz
-    have hsub := patch_incident_subset a.1.1.2.1 t.2.1 hat
+    have hsub := subset_of_section34Incident a.1.1.2.1 t.2.1 hat
     have hzI : z ∈ compactDualResidualCell M K t.1 ∩
         convexHull ℝ (a.1.1.1 : Set E3) :=
       (compactDualResidualCell_inter_convexHull M K hKM t.2.1 a.1.1.2.1 hsub).symm ▸ hza.2

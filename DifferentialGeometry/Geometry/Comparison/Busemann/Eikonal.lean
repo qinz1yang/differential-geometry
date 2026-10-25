@@ -153,13 +153,13 @@ theorem normGradSqFun_busemann_eq_one
   have hupper : Real.sqrt
       (g.inner x (gradFun (I := I) g b x)
         (gradFun (I := I) g b x)) ≤ 1 := by
-    have hgrad := grad_norm_le_lip (I := I) g hb_lip hB
+    have hgrad := grad_norm_le_lip_ne (I := I) g hb_lip hB
     simpa only [NNReal.coe_one] using hgrad
   let v : TangentSpace I x := gradFun (I := I) g b x
   have hcs : |g.inner x v u| ≤
       Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x u u) := by
     exact
-      DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
+      _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
         (I := I) (M := M) g x v u
   have hlower : 1 ≤ Real.sqrt (g.inner x v v) := by
     rw [show g.inner x v u = -1 by simpa only [v] using hpair,

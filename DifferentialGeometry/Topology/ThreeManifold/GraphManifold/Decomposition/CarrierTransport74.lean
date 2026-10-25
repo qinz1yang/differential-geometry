@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleBinderECM
 
 set_option autoImplicit false
 
@@ -18,14 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
-theorem mfderiv_diffeo_bijective {EN HN EN' HN' : Type*} [NormedAddCommGroup EN]
-    [NormedSpace ℝ EN] [TopologicalSpace HN] [NormedAddCommGroup EN'] [NormedSpace ℝ EN']
-    [TopologicalSpace HN'] {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'}
-    {N N' : Type*} [TopologicalSpace N] [ChartedSpace HN N] [TopologicalSpace N']
-    [ChartedSpace HN' N'] (e : N ≃ₘ⟮I, I'⟯ N') (x : N) : Bijective (mfderiv I I' e x) := by
-  have h := (e.mfderivToContinuousLinearEquiv (by simp) x).bijective
-  rwa [← ContinuousLinearEquiv.coe_coe, Diffeomorph.mfderivToContinuousLinearEquiv_coe] at h
-
 def PieceEmbedding.ofComp74 {W : CompactCarrier.{u}} {EN HN : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {I : ModelWithCorners ℝ EN HN} {N : Type*}
     [TopologicalSpace N] [ChartedSpace HN N] (Q : Type u) [TopologicalSpace Q]
@@ -40,7 +33,7 @@ def PieceEmbedding.ofComp74 {W : CompactCarrier.{u}} {EN HN : Type*} [NormedAddC
     have hd : MDifferentiableAt (𝓡∂ 3) I j q := (hj q).mdifferentiableAt (by simp)
     have he : MDifferentiableAt I W.model e (j q) := e.mdifferentiable (by simp) _
     rw [mfderiv_comp q he hd]
-    exact (mfderiv_diffeo_bijective e (j q)).comp (hjb q)
+    exact (Decomposition.mfderiv_diffeo_bijective e (j q)).comp (hjb q)
   injective := e.injective.comp hji
 
 theorem PieceEmbedding.ofComp74_range {W : CompactCarrier.{u}} {EN HN : Type*}
@@ -64,7 +57,7 @@ theorem mapCarrier74_facts (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ 
   have hd : MDifferentiableAt (𝓡∂ 3) W₀.model P.map q := P.mdifferentiable_map q
   have he : MDifferentiableAt W₀.model W₁.model e (P.map q) := e.mdifferentiable (by simp) _
   rw [mfderiv_comp q he hd]
-  exact (mfderiv_diffeo_bijective e (P.map q)).comp (P.mfderiv_bijective q)
+  exact (Decomposition.mfderiv_diffeo_bijective e (P.map q)).comp (P.mfderiv_bijective q)
 
 def PieceEmbedding.mapCarrier74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (P : PieceEmbedding W₀) : PieceEmbedding W₁ :=

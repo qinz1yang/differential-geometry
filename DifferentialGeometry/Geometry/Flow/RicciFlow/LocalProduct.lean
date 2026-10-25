@@ -30,34 +30,6 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
   [IsManifold K ∞ P] [T2Space P] [SigmaCompactSpace P] [K.Boundaryless]
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
-theorem metric_hasDerivWithinAt_fst_of_local_product
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (Phi : N × P → M)
-    (hPhi : IsLocalDiffeomorph (J.prod K) I ∞ Phi)
-    (g : ℝ → SmoothRiemannianMetric J N) (h : ℝ → SmoothRiemannianMetric K P)
-    {A : Set ℝ} {t : ℝ} (ht : t ∈ A) (htD : t ∈ D.regular)
-    (hprod : ∀ s ∈ A, localPullMetric (S.family.metric s) Phi hPhi = (g s).prod (h s))
-    (x : N) (y : P) (u v : TangentSpace J x) :
-    HasDerivWithinAt (fun s => (g s).inner x u v)
-      (-2 * ricciTensor (g t) x u v) A t :=
-  DifferentialGeometry.PDE.RicciFlow.metric_hasDerivWithinAt_fst_of_prod
-    S hS Phi hPhi g h ht htD hprod x y u v
-
-omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
-theorem metric_hasDerivWithinAt_snd_of_local_product
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (Phi : N × P → M)
-    (hPhi : IsLocalDiffeomorph (J.prod K) I ∞ Phi)
-    (g : ℝ → SmoothRiemannianMetric J N) (h : ℝ → SmoothRiemannianMetric K P)
-    {A : Set ℝ} {t : ℝ} (ht : t ∈ A) (htD : t ∈ D.regular)
-    (hprod : ∀ s ∈ A, localPullMetric (S.family.metric s) Phi hPhi = (g s).prod (h s))
-    (x : N) (y : P) (u v : TangentSpace K y) :
-    HasDerivWithinAt (fun s => (h s).inner y u v)
-      (-2 * ricciTensor (h t) y u v) A t :=
-  DifferentialGeometry.PDE.RicciFlow.metric_hasDerivWithinAt_snd_of_prod
-    S hS Phi hPhi g h ht htD hprod x y u v
-
-omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem metric_hasDerivAt_fst_of_local_product
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) (Phi : N × P → M)
@@ -68,7 +40,7 @@ theorem metric_hasDerivAt_fst_of_local_product
     (x : N) (y : P) (u v : TangentSpace J x) :
     HasDerivAt (fun s => (g s).inner x u v)
       (-2 * ricciTensor (g t) x u v) t :=
-  (metric_hasDerivWithinAt_fst_of_local_product S hS Phi hPhi g h
+  (PDE.RicciFlow.metric_hasDerivWithinAt_fst_of_prod S hS Phi hPhi g h
     (mem_of_mem_nhds hA) htD hprod x y u v).hasDerivAt hA
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
@@ -82,7 +54,7 @@ theorem metric_hasDerivAt_snd_of_local_product
     (x : N) (y : P) (u v : TangentSpace K y) :
     HasDerivAt (fun s => (h s).inner y u v)
       (-2 * ricciTensor (h t) y u v) t :=
-  (metric_hasDerivWithinAt_snd_of_local_product S hS Phi hPhi g h
+  (PDE.RicciFlow.metric_hasDerivWithinAt_snd_of_prod S hS Phi hPhi g h
     (mem_of_mem_nhds hA) htD hprod x y u v).hasDerivAt hA
 
 end DifferentialGeometry.RicciFlow

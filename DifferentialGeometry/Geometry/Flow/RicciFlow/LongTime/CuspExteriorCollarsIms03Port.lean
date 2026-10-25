@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Topology.Manifold.FiniteCollarDefiningFunction
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
 
 set_option autoImplicit false
 noncomputable section
@@ -137,87 +138,6 @@ private abbrev CI := torusModel.prod 𝓘(ℝ, ℝ)
 
 private abbrev TorusE := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
-private theorem halfSpaceOneLift_eq_halfPoint {r : ℝ} (hr : 0 ≤ r) :
-    halfSpaceOneLift r = halfSpacePoint r hr := by
-  apply Subtype.ext
-  apply (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).injective
-  change max r 0 = r
-  exact max_eq_left hr
-
-private theorem exists_model_signed_collar
-    (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
-    (w : ℝ) (hw : 0 < w) :
-    ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)),
-      d.radius ≤ w ∧
-      ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-        d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp) := by
-  let := halfClosedIntervalChartedSpace hw
-  have := halfClosedInterval_isManifold hw
-  let e : Ico (0 : ℝ) w → EuclideanHalfSpace 1 := fun r => halfSpacePoint r.val r.property.1
-  let j : Torus × Ico (0 : ℝ) w → CuspHalfSpace := Prod.map id e
-  let c : Torus × Ico (0 : ℝ) w → H.Carrier := T.cuspMap i ∘ j
-  have hval := isSmoothEmbedding_halfClosedInterval_inclusion hw
-  have he : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ e := by
-    have heq : e = halfSpaceOneLift ∘ (Subtype.val : Ico (0 : ℝ) w → ℝ) :=
-      funext (fun r => (halfSpaceOneLift_eq_halfPoint r.property.1).symm)
-    rw [heq]
-    exact contMDiffOn_halfSpaceOneLift.comp_contMDiff hval.contMDiff (fun r => r.property.1)
-  have hj : ContMDiff halfCollarModel halfCollarModel ∞ j := contMDiff_id.prodMap he
-  have hc : ContMDiff halfCollarModel (𝓡 3) ∞ c := (T.cuspEmbedding i).contMDiff.comp hj
-  have heinj (r : Ico (0 : ℝ) w) :
-      Function.Injective (mfderiv (𝓡∂ 1) (𝓡∂ 1) e r) := by
-    let A : EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
-      mfderiv (𝓡∂ 1) (𝓡∂ 1) e r
-    let B : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ :=
-      mfderiv (𝓡∂ 1) 𝓘(ℝ) (fun t : EuclideanHalfSpace 1 => t.val 0) (e r)
-    let C : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ :=
-      mfderiv (𝓡∂ 1) 𝓘(ℝ) (Subtype.val : Ico (0 : ℝ) w → ℝ) r
-    have hC : Function.Injective C :=
-      (hval.isImmersion.isImmersionAt r).mfderiv_injective (by simp)
-    have hcomp : C = B.comp A :=
-      mfderiv_comp r (contMDiff_halfSpaceOneCoordinate.mdifferentiableAt (by simp))
-        (he.mdifferentiableAt (by simp))
-    change Function.Injective A
-    intro a b hab
-    apply hC
-    rw [hcomp]
-    exact congrArg B hab
-  have hcinj : Function.Injective (fun s => c (s, ⟨0, le_rfl, hw⟩)) := by
-    intro s t hst
-    have hpair := (T.cuspEmbedding i).isEmbedding.injective hst
-    exact congrArg Prod.fst hpair
-  have hcderiv (s : Torus) : Function.Bijective
-      (mfderiv halfCollarModel (𝓡 3) c (s, ⟨0, le_rfl, hw⟩)) := by
-    let p : Torus × Ico (0 : ℝ) w := (s, ⟨0, le_rfl, hw⟩)
-    let A : TorusE × EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
-      mfderiv halfCollarModel (𝓡 3) c p
-    have hA : Function.Injective A := by
-      have hDj : Function.Injective (mfderiv halfCollarModel halfCollarModel j p) := by
-        rw [mfderiv_prodMap mdifferentiableAt_id (he.mdifferentiableAt (by simp)), mfderiv_id]
-        exact Function.injective_id.prodMap (heinj p.2)
-      have hDc := (T.cuspEmbedding i).isImmersion.isImmersionAt (j p)
-      have hcomp := mfderiv_comp p
-        ((T.cuspEmbedding i).contMDiff.mdifferentiableAt (by simp))
-        (hj.mdifferentiableAt (by simp))
-      change A = _ at hcomp
-      rw [hcomp]
-      exact (hDc.mfderiv_injective (by simp)).comp hDj
-    exact A.toLinearMap.linearEquivOfInjective hA (by simp [TorusE, Module.finrank_prod]) |>.bijective
-  obtain ⟨d, hdwidth, hd⟩ := exists_smoothTwoSidedCollar_of_halfClosedInterval hw c hc hcinj hcderiv
-  exact ⟨d, hdwidth, hd⟩
-
-private theorem common_positive_radius {ι : Type*} [Finite ι]
-    {R : ℝ} (hR : 0 < R) (f : ι → ℝ) (hf : ∀ i, 0 < f i) :
-    ∃ r : ℝ, 0 < r ∧ r < R ∧ ∀ i, r < f i := by
-  have hnear : ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ i, r < f i := by
-    apply Filter.eventually_all.mpr
-    intro i
-    exact (eventually_lt_nhds (hf i)).filter_mono nhdsWithin_le_nhds
-  have hnearR : ∀ᶠ r : ℝ in 𝓝[>] 0, r < R :=
-    (eventually_lt_nhds hR).filter_mono nhdsWithin_le_nhds
-  have hpos : ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r := eventually_mem_nhdsWithin
-  exact (hpos.and (hnearR.and hnear)).exists
-
 section FiniteCollars
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M]
@@ -313,7 +233,7 @@ private theorem exists_precompact_model_collar
         (∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
           d.toFun p = D.cuspMap j (p.1, halfSpacePoint p.2.val hp)) ∧
         IsCompact B ∧ (d.neighborhood : Set H.Carrier) ⊆ B := by
-  obtain ⟨c, _, hc⟩ := exists_model_signed_collar H D j 1 zero_lt_one
+  obtain ⟨c, _, hc⟩ := CuspConvexity.exists_cusp_signed_collar H D j 1 zero_lt_one
   let q := c.radius / 2
   have hq : 0 < q := half_pos c.radius_pos
   have hqc : q < c.radius := half_lt_self c.radius_pos
@@ -839,7 +759,7 @@ theorem PersistentHyperbolicCores.eventually_compact_subset_advertised_ball
       (hsmall.trans_le (min_le_right _ _))
   have hball (i : Fin C.count) : B i ⊆ riemannianBallOf (C.model i).metric
       (C.model i).basepoint (C.accuracy t)⁻¹ :=
-    (hBR i).trans (riemannianBallOf_mono _ _ ((hRA i).trans_lt hinv).le)
+    (hBR i).trans (DifferentialGeometry.riemannianBallOf_mono _ _ ((hRA i).trans_lt hinv).le)
   refine ⟨hεt, (Nat.lt_ceil.mpr (hnA.trans hinv)).le.trans (le_max_right _ _),
     hball, ?_⟩
   intro i

@@ -39,58 +39,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma tensorRepr_norm_le_sum_components
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M) (b : M) :
-    ‖tensorRSChartESectionRepr (I := I) r s α
-        (fun y : M => T.toSection y) b‖ ≤
-      ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          |tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b| *
-            tensorChartBasisNormConstant (E := E) r s := by
-  classical
-  let bvec : TensorCompIdx r s → TensorRSModel r s ℝ E :=
-    fun p => tensorChartBasisElement (E := E) r s p.1 p.2
-  let c : TensorCompIdx r s → M → ℝ :=
-    fun p y => tensorChartComponentRaw (I := I) (M := M) g r s T α p.1 p.2 y
-  have hrep : ∀ y : M,
-      tensorRSChartESectionRepr (I := I) r s α
-          (fun z : M => T.toSection z) y = ∑ p, c p y • bvec p := by
-    intro y
-    rw [Fintype.sum_prod_type]
-    change tensorRSChartESectionRepr (I := I) r s α
-        (fun z : M => T.toSection z) y =
-      ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx y •
-            tensorChartBasisElement (E := E) r s Idx Jdx
-    exact tensorRSModel_eq_sum_basis (E := E) r s _
-  have h := DifferentialGeometry.Analysis.Calculus.norm_le_sum_norm_of_eq_sum_smul
-    (b := bvec)
-    (f := fun y : M => tensorRSChartESectionRepr (I := I) r s α
-      (fun z : M => T.toSection z) y) (c := c) (x := b) hrep
-  refine h.trans ?_
-  calc
-    ∑ p : TensorCompIdx r s, ‖c p b‖ * ‖bvec p‖
-        ≤ ∑ p : TensorCompIdx r s,
-            ‖c p b‖ * tensorChartBasisNormConstant (E := E) r s := by
-          refine Finset.sum_le_sum ?_
-          intro p _
-          exact mul_le_mul_of_nonneg_left
-            (tensorChartBasisElement_norm_le (E := E) r s p.1 p.2)
-            (norm_nonneg _)
-    _ = ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            |tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b| *
-              tensorChartBasisNormConstant (E := E) r s := by
-          rw [Fintype.sum_prod_type]
-          simp [c, Real.norm_eq_abs]
-
-
-
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem chart_pulled_tensor_repr_norm_le_chartComp_bounds
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
@@ -126,7 +74,7 @@ theorem chart_pulled_tensor_repr_norm_le_chartComp_bounds
   have hb_chart : b ∈ (chartAt H α).source := hK_sub hb
   refine ⟨?_, ?_⟩
   · refine le_trans
-      (tensorRepr_norm_le_sum_components (I := I) (M := M)
+      (reprNorm_le_sum_components (I := I) (M := M)
         g r s T α b) ?_
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum ?_

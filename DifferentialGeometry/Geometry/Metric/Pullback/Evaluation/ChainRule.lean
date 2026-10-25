@@ -178,7 +178,7 @@ theorem pullback_metric_chain_rule_of_slots
     HasDerivAt
       (fun s : ℝ => (Diffeomorph.pullbackMetric (g_fam s) (Φ_fam s)).inner x v w)
       (G' + L') t :=
-  pullback_time_derivative_chain_rule g_fam Φ_fam t x v w G' L'
+  combine_pullback_derivative_pieces g_fam Φ_fam t x v w G' L'
     (pullback_eval_form_chain_hasDerivAt g_fam Φ_fam t x v w B' a' b' G' L'
       hB ha hb hG' hL')
 

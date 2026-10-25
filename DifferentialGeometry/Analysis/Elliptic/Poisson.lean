@@ -141,7 +141,7 @@ private theorem smoothScalar_coe_toContMDiffMap (g : SmoothRiemannianMetric I M)
     (⟨f.toFun, f.smooth⟩ : C^∞⟮I, M; ℝ⟯) = f.toContMDiffMap := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem inner_smoothToLp_eq_integral_mul
+theorem inner_smoothToLp_eq_integral_mul
     (g : SmoothRiemannianMetric I M) (f h : SmoothScalar g) :
     ⟪smoothToLp (I := I) (M := M) g f, smoothToLp (I := I) (M := M) g h⟫_ℝ =
       ∫ x, f.toFun x * h.toFun x
@@ -161,7 +161,7 @@ private theorem ΔG_const (g : SmoothRiemannianMetric I M) (c : ℝ) (x : M) :
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
-private theorem ΔG_sub_const (g : SmoothRiemannianMetric I M) {f : M → ℝ}
+theorem ΔG_sub_const (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (c : ℝ) (x : M) :
     ΔG (I := I) g (⟨(fun y : M => f y - c),
         hf.sub contMDiff_const⟩ : C^∞⟮I, M; ℝ⟯) x =

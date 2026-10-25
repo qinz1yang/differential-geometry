@@ -101,7 +101,7 @@ theorem normalized_sequence_hypotheses_boundary_succ :
   · filter_upwards [hev] with j ⟨h3, hw⟩ y hy
     have hsec := (hdat j h3 hw).2.1
     refine (hpd j h3 hw (by positivity) (by linarith)).2.1 _ (fun y' hy' => hsec y' ?_) y hy
-    exact riemannianBallOf_mono _ _ (by linarith) hy'
+    exact DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith) hy'
 
 end DifferentialGeometry.Geometry.Collapse
 
@@ -288,7 +288,7 @@ theorem uniform_joint_zero_witnesses_boundary_succ :
           (fun j => (instM_BDRY3 (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.2.1))
           (fun j => inferInstance) (fun j => inferInstance) (fun j => inferInstance)
           (fun j => ((instM_BDRY3 (a j)).rescale_completeSpace_iff _ _).mpr (instC_BDRY3 (a j)))
-          (fun j => connectedSpace_pieceInterior_top (W (a j)))
+          (fun j => Seifert.connectedSpace_pieceInterior_top (W (a j)))
           (fun j => normalizedCenterMetric (ĝ (a j)) ((z j).1.2) (z j).2.2.1) hmetric'
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
       obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=

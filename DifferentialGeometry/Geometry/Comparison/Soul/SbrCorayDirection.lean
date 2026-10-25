@@ -128,7 +128,7 @@ theorem exists_busemann_reversed_coray
     hgamma.comp (contMDiff_const.sub contMDiff_id)
   have hvel (s : ℝ) : (curveVelocity (I := I) delta s : E) =
       -(curveVelocity (I := I) gamma (T - s) : E) := by
-    have h := curveVelocity_affine (I := I) gamma (-1) T s
+    have h := curveVelocity_comp_affine (I := I) gamma (-1) T s
       (hgamma.contMDiffAt.mdifferentiableAt (by simp))
     have hfun : (fun r : ℝ => gamma (-1 * r + T)) = delta := by
       funext r

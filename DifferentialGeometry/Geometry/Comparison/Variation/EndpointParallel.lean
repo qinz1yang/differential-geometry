@@ -27,43 +27,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
-lemma chartRepAt_differentiableAt_of_total_contMDiffAt
-    {gamma : ℝ → M} {V : ∀ t, TangentSpace I (gamma t)} {t : ℝ}
-    (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 2
-      (fun s : ℝ ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (gamma s) (V s) : TangentBundle I M)) t) :
-    DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t := by
-  let F : ℝ → TangentBundle I M := fun s ↦
-    TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (gamma s) (V s)
-  have hAt := Bundle.contMDiffAt_totalSpace.mp hV
-  have hbase := hAt.1
-  have hfiber := hAt.2
-  have hmem :
-      gamma t ∈ (trivializationAt E (TangentSpace I) (gamma t)).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (gamma t)
-  have hpre :
-      gamma ⁻¹' (trivializationAt E (TangentSpace I) (gamma t)).baseSet ∈ 𝓝 t :=
-    hbase.continuousAt.preimage_mem_nhds
-      ((trivializationAt E (TangentSpace I) (gamma t)).open_baseSet.mem_nhds hmem)
-  have heq :
-      (fun s : ℝ ↦
-        ((trivializationAt E (TangentSpace I) (gamma t)) (F s)).2)
-        =ᶠ[𝓝 t] chartRepAt (I := I) gamma V t := by
-    filter_upwards [hpre] with s hs
-    rw [chartRepAt_apply]
-    simp only [F, TotalSpace.mk']
-    rw [(trivializationAt E (TangentSpace I) (gamma t)).continuousLinearMapAt_apply
-      (R := ℝ)]
-    rw [(trivializationAt E (TangentSpace I) (gamma t)).coe_linearMapAt_of_mem hs]
-  have hcoord : ContDiffAt ℝ 2
-      (fun s : ℝ ↦
-        ((trivializationAt E (TangentSpace I) (gamma t)) (F s)).2) t :=
-    contMDiffAt_iff_contDiffAt.mp hfiber
-  exact (hcoord.differentiableAt (by norm_num)).congr_of_eventuallyEq heq.symm
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] in
 lemma ContMDiffAt.smul_tangentBundleAlong
     {gamma : ℝ → M} {a : ℝ → ℝ}
     {V : ∀ t, TangentSpace I (gamma t)} {t : ℝ} {n : WithTop ℕ∞}
@@ -229,7 +192,7 @@ theorem exists_smooth_parallel_unit_field_with_terminal
   have hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) Gamma V t) t := by
     intro t _ht
-    exact chartRepAt_differentiableAt_of_total_contMDiffAt (I := I)
+    exact differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       ((htotal.contMDiffAt (x := t)).of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
   have hVpar : ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -478,7 +441,7 @@ theorem exists_smooth_parallel_field_with_terminal
   have hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) Gamma V t) t := by
     intro t _ht
-    exact chartRepAt_differentiableAt_of_total_contMDiffAt (I := I)
+    exact differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       ((htotal.contMDiffAt (x := t)).of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
   have hVpar : ∀ t ∈ Set.Icc (0 : ℝ) L,

@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Bundle.SectionExtension
+import DifferentialGeometry.Geometry.Bundle.SectionExtension
 import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
 
 set_option autoImplicit false

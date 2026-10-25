@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private theorem common_positive_radius {ι : Type*} [Finite ι]
+theorem common_positive_radius {ι : Type*} [Finite ι]
     {R : ℝ} (hR : 0 < R) (f : ι → ℝ) (hf : ∀ i, 0 < f i) :
     ∃ r : ℝ, 0 < r ∧ r < R ∧ ∀ i, r < f i := by
   have hnear : ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ i, r < f i := by

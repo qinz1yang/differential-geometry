@@ -161,7 +161,7 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     have hd := abs_metric_deriv_le_riemannNorm j ⟨htlo, ht.2⟩
       (A.point j.castSucc hf hl) v
     apply hd.trans
-    have hv := inner_self_nonneg ((H.event j).incoming.flow.base.metric t)
+    have hv := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg ((H.event j).incoming.flow.base.metric t)
       (A.point j.castSucc hf hl) v
     nlinarith only [hrm, hv]
   · intro x hx A j hf hl y hy t ht htime
@@ -190,7 +190,7 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     refine ⟨hboth.1,hboth.2,?_⟩
     intro v
     apply (abs_extendedMetric_derivWithin_le_riemannNorm j ht y v).trans
-    have hv := inner_self_nonneg ((H.event j).terminal.extendedMetric t) y v
+    have hv := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg ((H.event j).terminal.extendedMetric t) y v
     nlinarith only [hboth.2, hv]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

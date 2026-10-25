@@ -213,7 +213,7 @@ private lemma chartLocalMeasure_open_pos_under_boundaryless [I.Boundaryless]
     exact measure_eq_zero_iff_ae_notMem.mpr hyNotW
   exact (ne_of_gt hW_pos) hW_zero
 
-private lemma exists_open_neighborhood_positive
+lemma exists_open_neighborhood_positive
     {f : M → ℝ} {U : Set M} (hU : IsOpen U) (hfcont : ContinuousOn f U)
     {x : M} (hxU : x ∈ U) (hfx : 0 < f x) :
     ∃ V : Set M, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ∀ y ∈ V, f x / 2 < f y := by
@@ -231,7 +231,7 @@ private lemma exists_open_neighborhood_positive
   intro y hy
   exact hV₀ y (hW_sub hy.1)
 
-private lemma exists_smooth_bump_in_open [T2Space M]
+lemma exists_smooth_bump_in_open [T2Space M]
     {V : Set M} (hVopen : IsOpen V) {x : M} (hxV : x ∈ V) :
     ∃ φ : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ φ ∧ HasCompactSupport φ ∧
       tsupport φ ⊆ V ∧ (∀ y, 0 ≤ φ y) ∧ 0 < φ x := by

@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
 import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Quotient
+import DifferentialGeometry.Geometry.DifferentialForm.Descent
 
 set_option autoImplicit false
 
@@ -74,14 +75,6 @@ private theorem cast_continuousLinearEquiv_apply
     (hxy ▸ e) v = hxy ▸ e v := by
   cases hxy
   rfl
-
-omit [FiniteDimensional Real E] [IsManifold I ∞ N] in
-private theorem cast_tangent_eq_of_heq
-    {x y : N} (hxy : x = y)
-    (v : TangentSpace I x) (w : TangentSpace I y)
-    (hvw : HEq v w) : hxy ▸ v = w := by
-  cases hxy
-  exact eq_of_heq hvw
 
 def metricFiberCompatible
     (g : SmoothRiemannianMetric I M) (f : M → N)
@@ -192,7 +185,7 @@ theorem localPushInner_eq_of_fiber_preserving_isometry
     rw [cast_continuousLinearEquiv_apply]
     change hmap ▸ mfderiv I I f (Phi x) (mfderiv I I Phi x u) =
       mfderiv I I f x u
-    exact cast_tangent_eq_of_heq hmap _ _ (heq_of_eq hu.symm)
+    exact DifferentialForm.cast_tangent_eq_of_heq hmap _ _ (heq_of_eq hu.symm)
   have hinv (v : TangentSpace I (f x)) : A.symm v = C (B.symm v) := by
     apply A.injective
     rw [A.apply_symm_apply, hAC, B.apply_symm_apply]
@@ -418,7 +411,7 @@ theorem inverse_mfderiv_eq
           TangentSpace I (f (S.toSource z)) =>
         L (mfderiv I I S.toSource z (tangentOpenEquiv S.U z v))) hcoe
   rw [heq]
-  exact (cast_tangent_eq_of_heq hsec _ _ (heq_of_eq hright)).symm
+  exact (DifferentialForm.cast_tangent_eq_of_heq hsec _ _ (heq_of_eq hright)).symm
 
 theorem pullback_inner_eval
     [T2Space M] [T2Space N]

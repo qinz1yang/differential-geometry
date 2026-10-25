@@ -63,7 +63,7 @@ private theorem tensor04_vec4_sum_last
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-private theorem cotangentSharp_orthoBasis_expand
+theorem cotangentSharp_orthoBasis_expand
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j : Fin n,
@@ -269,7 +269,7 @@ theorem abs_nablaLapComm_T2_orthoBasis_le
       basis horth (nablaRm04Field (I := I) S t x₀) a c sidx
   simpa using hmain
 
-private theorem sum_pi_fin_succ {Idx : Type*} [Fintype Idx] {k : ℕ}
+theorem sum_pi_fin_succ {Idx : Type*} [Fintype Idx] {k : ℕ}
     (f : (Fin (k + 1) → Idx) → Real) :
     (∑ idx : Fin (k + 1) → Idx, f idx) =
       ∑ a : Idx, ∑ rest : Fin k → Idx, f (Fin.cons a rest) := by

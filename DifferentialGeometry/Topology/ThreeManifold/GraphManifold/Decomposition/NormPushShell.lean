@@ -44,31 +44,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 local instance sphereDim : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by simp⟩
 
-theorem exists_deriv_smoothTransition_bound :
-    ∃ B : ℝ, 0 < B ∧ ∀ x, |deriv Real.smoothTransition x| ≤ B := by
-  have hc : Continuous (deriv Real.smoothTransition) :=
-    (Real.smoothTransition.contDiff (n := 1)).continuous_deriv le_rfl
-  obtain ⟨C, hC⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_bound_of_continuousOn
-    hc.continuousOn
-  refine ⟨max C 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), fun x => ?_⟩
-  rcases lt_or_ge x 0 with hx | hx
-  · have h0 : deriv Real.smoothTransition x = 0 := by
-      have hev : Real.smoothTransition =ᶠ[𝓝 x] fun _ => 0 := by
-        filter_upwards [Iio_mem_nhds hx] with y hy
-        exact Real.smoothTransition.zero_of_nonpos (le_of_lt hy)
-      rw [hev.deriv_eq, deriv_const]
-    rw [h0, abs_zero]
-    exact le_trans zero_le_one (le_max_right _ _)
-  rcases le_or_gt x 1 with hx1 | hx1
-  · exact le_trans (hC x ⟨hx, hx1⟩) (le_max_left _ _)
-  · have h0 : deriv Real.smoothTransition x = 0 := by
-      have hev : Real.smoothTransition =ᶠ[𝓝 x] fun _ => 1 := by
-        filter_upwards [Ioi_mem_nhds hx1] with y hy
-        exact Real.smoothTransition.one_of_one_le (le_of_lt hy)
-      rw [hev.deriv_eq, deriv_const]
-    rw [h0, abs_zero]
-    exact le_trans zero_le_one (le_max_right _ _)
-
 def radialPushProfile (η r : ℝ) : ℝ :=
   r + η * (1 - Real.smoothTransition (2 * (r - 1)))
 

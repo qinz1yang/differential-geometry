@@ -340,7 +340,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
   have ht : |mvfderiv 𝓘(ℝ, E3) t x v| ≤ (1 + γc) / ρ x * ν :=
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 htd htlip v
   obtain ⟨hBd, hB⟩ := abs_mvfderiv_profile_div_le hgd hg hΔ htd v
-  rw [mvfderiv_mul_apply hAd hBd v]
+  rw [Connection.mvfderiv_mul_apply hAd hBd v]
   have hfx := (edgeProfiles_mem_Icc (u x / Δ)).1
   have hgx := (edgeProfiles_mem_Icc (t x / Δ)).2.1
   have hratio' : ρ j / ρ x ≤ 100 / 99 := by
@@ -536,7 +536,7 @@ theorem edgeMarker_block_budget_KA2_BDFB
           mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (edgeCutoffSum L y)) x v +
         cfsRamp lc87EdgeTransition (1 / 2) 1 (edgeCutoffSum L x) *
           mvfderiv 𝓘(ℝ, E3) (fun y => cgpEdgeH (edgeHeight L y / Δ)) x v :=
-    mvfderiv_mul_apply hAd hBd v
+    Connection.mvfderiv_mul_apply hAd hBd v
   have hHx := cgpEdgeH_mem_Icc (edgeHeight L x / Δ)
   have hRx := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (edgeCutoffSum L x)
   have hzd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (edgeMarker L) x :=

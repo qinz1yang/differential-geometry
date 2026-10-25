@@ -163,7 +163,7 @@ theorem not_curveShorteningTransportedAreaVariation_of_eventually_eq
   obtain ⟨u, hu⟩ := hmin
   obtain ⟨φ, hid, hcont, htraj, hlip⟩ := hiso
   obtain ⟨c, hc, htend⟩ := hvar t ht u hu φ hid hcont htraj hlip
-  have hc0 : c = 0 := tendsto_div_eq_zero_of_eventually_eq_zero (hz u φ) htend
+  have hc0 : c = 0 := Analysis.tendsto_div_eq_zero_of_eventually_eq_zero (hz u φ) htend
   linarith
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in

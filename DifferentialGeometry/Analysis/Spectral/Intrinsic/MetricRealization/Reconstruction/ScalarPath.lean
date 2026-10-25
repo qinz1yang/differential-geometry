@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regula
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.RankZero
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+import DifferentialGeometry.Analysis.Spectral.Eigenfunction.JointSmoothness
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -292,27 +293,6 @@ private lemma sqrt_mul_tail
       (tensorSobolevWeight_nonneg (I := I) (M := M) i _))
     hbound ((hC.add htail').div_const 2)
 
-private lemma clm_jet_le
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    (L : F →L[ℝ] G) (i : ℕ) (hi : 1 ≤ i) (x : F) :
-    ‖iteratedFDeriv ℝ i (fun y => L y) x‖ ≤ (‖L‖ + 1) ^ i := by
-  rcases Nat.lt_or_ge i 2 with hlt | hge
-  · interval_cases i
-    rw [norm_iteratedFDeriv_one, ContinuousLinearMap.fderiv]
-    simp only [pow_one]
-    linarith [norm_nonneg L]
-  · obtain ⟨j, rfl⟩ : ∃ j, i = (j + 1) + 1 := ⟨i - 2, by omega⟩
-    have hz : ‖iteratedFDeriv ℝ ((j + 1) + 1) (fun y => L y) x‖ = 0 := by
-      rw [← norm_iteratedFDeriv_fderiv]
-      have hfd : fderiv ℝ (fun y => L y) = fun _ : F => (L : F →L[ℝ] G) := by
-        funext y
-        exact ContinuousLinearMap.fderiv L
-      rw [hfd, iteratedFDeriv_const_of_ne (by omega) (L : F →L[ℝ] G)]
-      simp
-    rw [hz]
-    positivity
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma jet_fst_le
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -347,7 +327,7 @@ private lemma jet_fst_le
         iteratedFDerivWithin_eq_iteratedFDeriv hUD
           ((contDiff_fst (𝕜 := ℝ)).contDiffAt.of_le le_top) hq
       rw [heq]
-      exact clm_jet_le L j hj q)
+      exact norm_iteratedFDeriv_clm_le L j hj q)
   change ‖iteratedFDerivWithin ℝ n (fun y : ℝ × X => f y.1)
       (A ×ˢ B) q‖ ≤
     (n.factorial : ℝ) * C *
@@ -384,7 +364,7 @@ private lemma jet_snd_le
         iteratedFDerivWithin_eq_iteratedFDeriv hUD
           ((contDiff_snd (𝕜 := ℝ)).contDiffAt.of_le le_top) hq
       rw [heq]
-      exact clm_jet_le L j hj q)
+      exact norm_iteratedFDeriv_clm_le L j hj q)
   change ‖iteratedFDerivWithin ℝ n (fun y : ℝ × X => f y.2)
       (A ×ˢ B) q‖ ≤
     (n.factorial : ℝ) * C *

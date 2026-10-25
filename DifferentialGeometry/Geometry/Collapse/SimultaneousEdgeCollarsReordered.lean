@@ -32,7 +32,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private theorem preserve_conjunction_tail {P Q R : Prop} (h : P ∧ Q) (f : Q → R) :
+theorem preserve_conjunction_tail {P Q R : Prop} (h : P ∧ Q) (f : Q → R) :
     P ∧ R :=
   ⟨h.1, f h.2⟩
 

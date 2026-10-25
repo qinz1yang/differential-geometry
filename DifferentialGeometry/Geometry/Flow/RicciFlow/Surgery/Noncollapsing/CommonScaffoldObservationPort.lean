@@ -19,9 +19,6 @@ open scoped _root_.Manifold ContDiff ENNReal NNReal
 
 universe u
 
-open private observation_initial_budget_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricObservationExtension
-
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -97,7 +94,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
   refine ⟨Cdist, hCdist, fixed, Λ, hΛfour, ?_⟩
   intro P g B hB
   obtain ⟨εcanbar, hεcanbar, hcn⟩ := general_strong_canonical P g
-  obtain ⟨εregbar, hεregbar, hregular⟩ := exists_regular_observation_noncollapsed P g
+  obtain ⟨εregbar, hεregbar, hregular⟩ := DifferentialGeometry.RicciFlow.Surgery.exists_regular_observation_noncollapsed P g
   let εbar : ℝ := min εcanbar εregbar
   have hεbar : 0 < εbar := lt_min hεcanbar hεregbar
   have hΛ : 0 < Λ := (by norm_num : (0 : ℝ) < 4).trans_le hΛfour.1
@@ -346,7 +343,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     obtain ⟨hfixedK, hlowerK⟩ := A.fixedHamiltonIveyRegion_and_scalar_lower_bound hfixed hlower
     have hb := K.toHistory.eventCount_le_card_initial_add_volume_bound_of_fixedHamiltonIveyRegion
       records ha hfixedK hlowerK hv hKB hdebit
-    rw [observation_initial_budget_eq hA.1 v (3 / a) B] at hb
+    rw [DifferentialGeometry.RicciFlow.Surgery.Topology.prefix_initial_budget hA.1 v (3 / a) B] at hb
     exact (Nat.cast_le (α := ℝ)).mp (hb.trans (Nat.le_ceil budget))
   have hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab

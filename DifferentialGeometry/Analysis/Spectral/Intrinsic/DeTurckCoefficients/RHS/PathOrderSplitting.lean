@@ -35,52 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance instCompleteSpaceE : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
-    [T2Space M] [I.Boundaryless] in
-private theorem unitModel_add_app
-    (g₀ : SmoothRiemannianMetric I M) (A B : SmoothCcTensor g₀ 0 2)
-    (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2 (A + B) x v =
-      unitModel (I := I) (M := M) g₀ 2 A x v +
-        unitModel (I := I) (M := M) g₀ 2 B x v := by
-  have hfun : unitModel (I := I) (M := M) g₀ 2 (A + B) x =
-      unitModel (I := I) (M := M) g₀ 2 A x +
-        unitModel (I := I) (M := M) g₀ 2 B x := by
-    simp only [unitModel]
-    rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-      add_apply, Tensor0SBundle.Tensor0SSpace.toModel_add]
-  rw [hfun, add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
-    [T2Space M] [I.Boundaryless] in
-private theorem unitModel_sub_app
-    (g₀ : SmoothRiemannianMetric I M) (A B : SmoothCcTensor g₀ 0 2)
-    (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2 (A - B) x v =
-      unitModel (I := I) (M := M) g₀ 2 A x v -
-        unitModel (I := I) (M := M) g₀ 2 B x v := by
-  have hfun : unitModel (I := I) (M := M) g₀ 2 (A - B) x =
-      unitModel (I := I) (M := M) g₀ 2 A x -
-        unitModel (I := I) (M := M) g₀ 2 B x := by
-    simp only [unitModel]
-    rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-      sub_apply, Tensor0SBundle.Tensor0SSpace.toModel_sub]
-  rw [hfun, sub_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem ccBilin_sub
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g₀ (T - T') x v w =
-      smoothCcTensorBilinForm (I := I) g₀ T x v w - smoothCcTensorBilinForm (I := I) g₀ T' x v
-        w := by
-  rw [← unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ (T - T') x v w,
-    ← unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ T x v w,
-    ← unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ T' x v w]
-  exact unitModel_sub_app (I := I) (M := M) g₀ T T' x
-    (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![v, w] i))
-
 def rhsPathSlope
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -642,17 +596,17 @@ theorem rhsTopTerm_eq_principal_lie_expansion
       smoothCcTensorBilinForm (I := I) g₀ (T - T') y u z =
         smoothCcTensorBilinForm (I := I) g₀ (T - T') y z u := by
     intro y u z
-    rw [ccBilin_sub (I := I) (M := M) g₀ T T' y u z,
-      ccBilin_sub (I := I) (M := M) g₀ T T' y z u,
+    rw [ccTensorBilin_sub (I := I) (M := M) g₀ T T' y u z,
+      ccTensorBilin_sub (I := I) (M := M) g₀ T T' y z u,
       hTsymm y u z, hT'symm y u z]
   have hccTensor02Symm : ccTensor02Symm (I := I) (M := M) g₀ (T - T') = T - T' :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g₀ (T - T') hSsymm
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g₀ (T - T') hSsymm
   have hLie := lieTop_add_swap (I := I) g₀ T T'
     hδ_lt hδ hδ'_lt hδ' x v w s
   rw [hccTensor02Symm] at hLie
   unfold rhsTopTerm
   rw [deTurckMetricPrincipalDefectTotal_metricPerturbationPath_eq (I := I) (M := M) g₀ T T' hδ hδ' s,
-    operatorFieldApplication_sub_left, operatorFieldApplication_add_left, unitModel_sub_app, unitModel_add_app,
+    operatorFieldApplication_sub_left, operatorFieldApplication_add_left, unitModel_sub2_apply_local, unitModel_add2_apply,
     ← hLie]
   ring
 
@@ -677,7 +631,7 @@ theorem rhsSlope_eq_split [BoundarylessManifold I M]
   rw [rhsTopTerm_eq_principal_lie_expansion (I := I) g₀ T T' hTsymm hT'symm
     hδ_lt hδ hδ'_lt hδ' x v w s]
   unfold rhsLowTerm
-  rw [unitModel_add_app, unitModel_add_app]
+  rw [unitModel_add2_apply, unitModel_add2_apply]
   ring
 
 omit [CompactSpace M] in

@@ -13,7 +13,7 @@ open Riemannian.Geodesic
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-private theorem chartGramOnE_euclideanMetric (x : V) (i j : Fin (Module.finrank ℝ V)) :
+theorem chartGramOnE_euclideanMetric (x : V) (i j : Fin (Module.finrank ℝ V)) :
     chartGramOnE (euclideanMetric (E := V)) x i j =
       fun _ => inner ℝ ((chartModelBasis V) i) ((chartModelBasis V) j) := by
   funext y
@@ -31,7 +31,7 @@ theorem chartChristoffel_euclideanMetric (x : V) (i j k : Fin (Module.finrank �
 theorem chartChristoffelContraction_euclideanMetric (x u v y : V) :
     chartChristoffelContraction (euclideanMetric (E := V)) x u v y = 0 := by
   rw [chartChristoffelContraction_def]
-  simp_rw [chartChristoffel_euclideanMetric]
+  simp_rw [DifferentialGeometry.Geometry.Connection.chartChristoffel_euclideanMetric]
   simp
 
 end DifferentialGeometry.Geometry.Connection

@@ -65,17 +65,9 @@ def LocalBoundedGeometryOn.ofBoundedGeometry
     intro x _
     exact hX.bound k x
 
-private theorem localSqrt_le_of_sq_le_mul {q A : Real}
-    (hq : 0 <= q) (hA : 0 <= A) (h : q ^ 2 <= A * q) :
-    q <= A := by
-  rcases hq.eq_or_lt with hq0 | hqpos
-  · rw [← hq0]
-    exact hA
-  · exact le_of_mul_le_mul_right (by simpa [pow_two] using h) hqpos
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] in
-private theorem localInner_self_nonneg
+theorem localInner_self_nonneg
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M)
     (x : M) (v : TangentSpace I x) :
@@ -355,39 +347,6 @@ theorem HasCurvDerivBound.curvature_along_le_local
   simpa only [Geometry.Riemannian.Variation.curvAlong] using
     (HasCurvDerivBound.riemann_op_le_local (I := I) P p hP
       (γ t) ht (X t) (Y t) (Z t))
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem localLaunchSpeed_le
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (p : P.M) (u a : E) {r R U D : Real} :
-    letI : TopologicalSpace P.M := P.topology
-    letI : ChartedSpace H P.M := P.charted
-    letI : IsManifold I ∞ P.M := P.smooth
-    Real.sqrt (P.metric.inner p a a) <= D ->
-    |r| <= R ->
-    0 <= D ->
-    Real.sqrt (P.metric.inner p u u) + R * D <= U ->
-    Real.sqrt
-        (P.metric.inner p (u + r • a) (u + r • a)) <= U := by
-  let _ : TopologicalSpace P.M := P.topology
-  let _ : ChartedSpace H P.M := P.charted
-  let _ : IsManifold I ∞ P.M := P.smooth
-  intro ha hr hD hu
-  have hR : 0 <= R := (abs_nonneg r).trans hr
-  calc
-    Real.sqrt
-        (P.metric.inner p (u + r • a) (u + r • a)) <=
-      Real.sqrt (P.metric.inner p u u) +
-        Real.sqrt (P.metric.inner p (r • a) (r • a)) :=
-      Geometry.Riemannian.sqrt_inner_add_le (I := I) P.metric p u (r • a)
-    _ = Real.sqrt (P.metric.inner p u u) +
-        |r| * Real.sqrt (P.metric.inner p a a) := by
-      congr 1
-      exact Geometry.Riemannian.sqrt_inner_smul
-        (I := I) P.metric p r (show TangentSpace I p from a)
-    _ <= Real.sqrt (P.metric.inner p u u) + R * D := by
-      gcongr
-    _ <= U := hu
 
 section
 
@@ -908,7 +867,7 @@ theorem intrinsic_jacobi_jets_le_local
       have hspeed :
           Real.sqrt
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
-        localLaunchSpeed_le (I := I) P p u a ha hr hD hu
+        launch_speed_le (I := I) P p u a ha hr hD hu
       have hpair :=
         intrinsic_jacobi_jet_pair_le_of_local (I := I) P hcomplete hconn p
           (C0 := hbnd.C 0) (U := U) (eps := 0) (delta := D) (A := A)
@@ -980,7 +939,7 @@ theorem intrinsic_jacobi_jets_le_local
       have hspeed :
           Real.sqrt
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
-        localLaunchSpeed_le (I := I) P p u a ha hr hD hu
+        launch_speed_le (I := I) P p u a ha hr hD hu
       have hprev := ih a b ha hb r hr
       have hself := ih a a ha ha r hr
       have hcap : 0 <= jacobiJetBound hbnd.C U D n :=
@@ -1688,7 +1647,7 @@ theorem intrinsic_jacobi_jets_le_local_order
       have hspeed :
           Real.sqrt
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
-        localLaunchSpeed_le (I := I) P p u a ha hr hD hu
+        launch_speed_le (I := I) P p u a ha hr hD hu
       have hpair :=
         intrinsic_jacobi_jet_pair_le_of_local (I := I) P hcomplete hconn p
           (C0 := C 0) (U := U) (eps := 0) (delta := D) (A := A)
@@ -1802,7 +1761,7 @@ theorem intrinsic_jacobi_jets_le_local_order
       have hspeed :
           Real.sqrt
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
-        localLaunchSpeed_le (I := I) P p u a ha hr hD hu
+        launch_speed_le (I := I) P p u a ha hr hD hu
       have hprev := ih (by omega) a b ha hb r hr
       have hself := ih (by omega) a a ha ha r hr
       have hcap : 0 <= jacobiJetBound C U D n :=

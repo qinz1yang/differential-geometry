@@ -2886,21 +2886,21 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
     exact ⟨htors, m, Int.eq_one_or_neg_one_of_mul_eq_one hmk, hm⟩
   have hι : ∀ ρ₁ ρ₂ (h₁ : ρ₁ ∈ Ioo (0 : ℝ) 1) (h₂ : ρ₂ ∈ Ioo (0 : ℝ) 1) (h₁₂ : ρ₁ ≤ ρ₂),
       relativeHomologyMap integerCoefficients (𝟙 (Sphere.liftedSphere.{u} ℓ))
-          (mapsTo_id_of_subset (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ (e ρ₂) = e ρ₁ ∧
+          (id_mapsTo (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ (e ρ₂) = e ρ₁ ∧
         relativeHomologyMap integerCoefficients (𝟙 (Sphere.liftedSphere.{u} ℓ))
-          (mapsTo_id_of_subset (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ (b ρ₂ h₂) = b ρ₁ h₁ := by
+          (id_mapsTo (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ (b ρ₂ h₂) = b ρ₁ h₁ := by
     intro ρ₁ ρ₂ h₁ h₂ h₁₂
     constructor
     · have hn := relπ_natural integerCoefficients (𝟙 (Sphere.liftedSphere.{u} ℓ))
-        (mapsTo_id_of_subset (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ
+        (id_mapsTo (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ
       rw [singularHomologyMap_id, Category.id_comp] at hn
       change (relπ integerCoefficients (Sphere.liftedSphere.{u} ℓ) (V ρ₂) ℓ ≫ relativeHomologyMap integerCoefficients (𝟙 (Sphere.liftedSphere.{u} ℓ))
-          (mapsTo_id_of_subset (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ) gS = _
+          (id_mapsTo (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ) gS = _
       rw [hn]
     · change (relativeHomologyMap integerCoefficients (bm ρ₂ h₂) (hbmV ρ₂ ρ₂ h₂ h₂.1.le le_rfl) ℓ ≫ relativeHomologyMap integerCoefficients (𝟙 (Sphere.liftedSphere.{u} ℓ))
-          (mapsTo_id_of_subset (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ) gD = _
+          (id_mapsTo (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)) ℓ) gD = _
       rw [← relativeHomologyMap_comp integerCoefficients _ _ _ _ (mapsTo_comp (hbmV ρ₂ ρ₂ h₂ h₂.1.le le_rfl)
-        (mapsTo_id_of_subset (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le))),
+        (id_mapsTo (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le))),
         relativeHomologyMap_eq_of_eq integerCoefficients (Category.comp_id (bm ρ₂ h₂))]
       exact congrArg (fun φ => φ gD) (hG ρ₁ ρ₂ h₁ h₂ h₁₂)
   have hmain : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ ∀ ρ (h : ρ ∈ Ioo (0 : ℝ) 1), e ρ = s • b ρ h := by
@@ -2997,14 +2997,14 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
     have hP : IsOpen ({p}ᶜ : Set (TopCat.of (EU.{u} m))) := isClosed_singleton.isOpen_compl
     have hQ : IsOpen Aᶜ := hA.isOpen_compl
     have hmt : MapsTo (𝟙 (TopCat.of (EU.{u} m))) ({p} ∪ A)ᶜ ({p}ᶜ ∩ Aᶜ) :=
-      mapsTo_id_of_subset (Set.compl_union _ _).le
+      id_mapsTo (Set.compl_union _ _).le
     have hmt' : MapsTo (𝟙 (TopCat.of (EU.{u} m))) ({p}ᶜ ∩ Aᶜ) ({p} ∪ A)ᶜ :=
-      mapsTo_id_of_subset (Set.compl_union _ _).ge
+      id_mapsTo (Set.compl_union _ _).ge
     have hinj : Function.Injective (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) hmt m) := by
       intro a b hab
       have := congrArg (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EU.{u} m))) hmt' m) hab
-      rw [hcompId _ _ _ hmt hmt' (mapsTo_id_of_subset le_rfl),
-        hcompId _ _ _ hmt hmt' (mapsTo_id_of_subset le_rfl), relativeHomologyMap_id] at this
+      rw [hcompId _ _ _ hmt hmt' (id_mapsTo le_rfl),
+        hcompId _ _ _ hmt hmt' (id_mapsTo le_rfl), relativeHomologyMap_id] at this
       exact this
     apply hinj
     rw [map_zero]
@@ -3020,7 +3020,7 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
     · rw [hcompId _ _ _ hmt _ (compl_mapsTo (Or.inl rfl : p ∈ {p} ∪ A))]
       exact hα p (Or.inl rfl)
     · rw [hcompId _ _ _ hmt _
-        (mapsTo_id_of_subset (Set.compl_subset_compl.2 Set.subset_union_right))]
+        (id_mapsTo (Set.compl_subset_compl.2 Set.subset_union_right))]
       refine hInjA _ fun x hx => ?_
       rw [hcompId _ _ _ _ _ (compl_mapsTo (Or.inr hx : x ∈ {p} ∪ A))]
       exact hα x (Or.inr hx)

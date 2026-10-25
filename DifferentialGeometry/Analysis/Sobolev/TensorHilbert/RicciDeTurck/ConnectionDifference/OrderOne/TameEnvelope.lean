@@ -231,17 +231,6 @@ theorem cometricDoubleTraceCoefficient_eq_doubleTrace_add_ccOperatorFieldComp
     rfl
   rw [← hsub]; abel
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma fourTrace_iteratedCovGrad_smul (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma fourTrace_riemannianFiberNormSq_smul (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
@@ -399,7 +388,7 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
       ‖iteratedCovGrad (I := I) g₀ 4 2 q (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ≤
         2 * ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖ := by
     intro q
-    rw [hcomb, fourTrace_iteratedCovGrad_smul (I := I) g₀ 4 2 q,
+    rw [hcomb, iteratedCovGrad_smul (I := I) g₀ 4 2 q,
       iteratedCovGrad_sub, iteratedCovGrad_sub, iteratedCovGrad_add,
       norm_smul, Real.norm_eq_abs, show |(1 : ℝ) / 2| = 1 / 2 from by norm_num]
     have ha := norm_add_le (iteratedCovGrad (I := I) g₀ 4 2 q R1)
@@ -747,7 +736,7 @@ def kInPerm120 : Equiv.Perm (Fin 3) := kernelInnerSlotCyclePerm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-private theorem slotPermCcFib_contMDiff (_g₀ : SmoothRiemannianMetric I M) {d : ℕ}
+theorem slotPermCcFib_contMDiff (_g₀ : SmoothRiemannianMetric I M) {d : ℕ}
     (ρ : Equiv.Perm (Fin d)) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel d d ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SBundle.TensorRSModel d d ℝ E)
@@ -908,18 +897,13 @@ private theorem term_riemannianFiberNormSq0_eq (g₀ g₁ : SmoothRiemannianMetr
   have h := term_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ ρ 0 x
   simpa only [iteratedCovGrad_zero] using h
 
-private lemma c3_norm_eq_of_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (h : a ^ 2 = b ^ 2) : a = b := by
-  have hs := congrArg Real.sqrt h
-  rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb] at hs
-
 private theorem termOuter_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (q : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 3 4 q
         (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ σ)
           (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁))‖ =
       ‖iteratedCovGrad (I := I) g₀ 3 4 q (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
-  refine c3_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)
       (iteratedCovGrad (I := I) g₀ 3 4 q
@@ -944,7 +928,7 @@ private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
           (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ σ)
             (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ρ)‖ =
       ‖iteratedCovGrad (I := I) g₀ 3 4 q (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
-  refine c3_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)
       (iteratedCovGrad (I := I) g₀ 3 4 q
@@ -964,7 +948,7 @@ private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     funext fun x => term_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ ρ q x
   rw [hpt]
 
-private lemma c3_norm_five_le {V : Type*} [SeminormedAddCommGroup V] {a b c d e : V} {n : ℝ}
+lemma c3_norm_five_le {V : Type*} [SeminormedAddCommGroup V] {a b c d e : V} {n : ℝ}
     (ha : ‖a‖ = n) (hb : ‖b‖ = n) (hc : ‖c‖ = n) (hd : ‖d‖ = n) (he : ‖e‖ = n) :
     ‖a + b + c + d + e‖ ≤ 5 * n := by
   have t1 := norm_add_le (a + b + c + d) e

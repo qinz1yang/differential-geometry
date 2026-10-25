@@ -202,7 +202,7 @@ private theorem exists_contDiff_inverse_of_bijective_deriv_ne_zero
   exact (heinv.contDiffAt (e.open_target.mem_nhds ht)).snd.congr_of_eventuallyEq hagree
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] in
-private theorem bijective_of_deriv_pos_of_add_int {f : ℝ → ℝ} (hpos : ∀ x, 0 < deriv f x)
+theorem bijective_of_deriv_pos_of_add_int {f : ℝ → ℝ} (hpos : ∀ x, 0 < deriv f x)
     (hper : ∀ x (n : ℤ), f (x + n) = f x + n) : Function.Bijective f := by
   have hmono : StrictMono f := strictMono_of_deriv_pos hpos
   have hcont : Continuous f :=

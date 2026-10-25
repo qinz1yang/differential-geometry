@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.Quotient
+import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 
 set_option autoImplicit false
 
@@ -15,35 +16,6 @@ namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-omit [FiniteDimensional ℝ E] in
-private theorem injective_mfderiv_coe_comp_LFR54Q0 (L : E →L[ℝ] ℝ) (y : E) :
-    ∀ w w', mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y w =
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y w' → L w = L w' := by
-  have hc : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y) :=
-    AddCircle.contMDiff_coe.mdifferentiable (by simp) (L y)
-  have hl : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y :=
-    (L.contDiff (n := 1)).contMDiff.mdifferentiable (by simp) y
-  have hcomp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y =
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y)).comp
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y) :=
-    mfderiv_comp (f := fun z => L z) (g := fun t : ℝ => (t : AddCircle (1 : ℝ))) y hc hl
-  have hL : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y = L := by
-    rw [mfderiv_eq_fderiv]
-    exact L.fderiv
-  intro w w' h
-  rw [hcomp, hL] at h
-  exact (AddCircle.bijective_mfderiv_coe (L y)).1 h
-
-private theorem addCircle_coe_eq_coe_iff_LFR54Q0 {a b : ℝ} :
-    (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ)) ↔ ∃ m : ℤ, b - a = m := by
-  rw [QuotientAddGroup.eq, AddSubgroup.mem_zmultiples_iff]
-  constructor
-  · rintro ⟨m, hm⟩
-    rw [zsmul_eq_mul, mul_one] at hm
-    exact ⟨m, by linarith⟩
-  · rintro ⟨m, hm⟩
-    exact ⟨m, by rw [zsmul_eq_mul, mul_one]; linarith⟩
 
 theorem exists_diffeomorph_addCircle_prod_apply_of_periodic_cover (hdim : Module.finrank ℝ E = 2)
     {c : E → M} (hc : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ c) (hsurj : Surjective c)
@@ -99,8 +71,8 @@ theorem exists_diffeomorph_addCircle_prod_apply_of_periodic_cover (hdim : Module
   have hpair_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) pair y) := by
     intro y w w' h
     rw [mfderiv_prodMk (h₁.mdifferentiableAt (by simp)) (h₂.mdifferentiableAt (by simp))] at h
-    have e1 := injective_mfderiv_coe_comp_LFR54Q0 c₁ y w w' (congrArg Prod.fst h)
-    have e2 := injective_mfderiv_coe_comp_LFR54Q0 c₂ y w w' (congrArg Prod.snd h)
+    have e1 := FlatSurface.injective_mfderiv_coe_comp c₁ y w w' (congrArg Prod.fst h)
+    have e2 := FlatSurface.injective_mfderiv_coe_comp c₂ y w w' (congrArg Prod.snd h)
     rw [← hrepr w, ← hrepr w', e1, e2]
   have hpair : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ pair :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv pair hpair_s
@@ -114,7 +86,7 @@ theorem exists_diffeomorph_addCircle_prod_apply_of_periodic_cover (hdim : Module
     exact ⟨s • u + t • v, hpair_uv s t⟩
   have hpair_eq : ∀ y z, pair y = pair z ↔ ∃ m n : ℤ, z - y = m • u + n • v := by
     intro y z
-    simp only [pair, Prod.mk.injEq, addCircle_coe_eq_coe_iff_LFR54Q0]
+    simp only [pair, Prod.mk.injEq, FlatSurface.addCircle_coe_eq_coe_iff]
     constructor
     · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
       refine ⟨m, n, ?_⟩

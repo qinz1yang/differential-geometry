@@ -61,7 +61,7 @@ theorem contMDiff_discCircleToSublevel :
   let _ := closedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := Trivial S1 E2)
       finrank_circle_plane 1 one_pos
   apply (contMDiff_sublevel_iff (bundleRadiusBoundaryModel (IB := 𝓘(ℝ, ℝ)) finrank_circle_plane)
-    ((𝓡∂ 2).prod (𝓡 1)) (contMDiff_fiberRadiusSquared_boundaryModel (V := Trivial S1 E2) finrank_circle_plane)
+    ((𝓡∂ 2).prod (𝓡 1)) (radiusSquared_smooth (V := Trivial S1 E2) finrank_circle_plane)
     (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero finrank_circle_plane one_pos z hz)
     le_rfl).mpr
   refine (bundleRadiusBoundaryEquiv finrank_circle_plane).contMDiff_transContinuousLinearEquiv_right.mpr ?_
@@ -79,7 +79,7 @@ theorem contMDiff_sublevelToDiscCircle :
       finrank_circle_plane 1 one_pos
   have hval := contMDiff_sublevel_inclusion
     (bundleRadiusBoundaryModel (IB := 𝓘(ℝ, ℝ)) finrank_circle_plane)
-    (contMDiff_fiberRadiusSquared_boundaryModel (V := Trivial S1 E2) finrank_circle_plane)
+    (radiusSquared_smooth (V := Trivial S1 E2) finrank_circle_plane)
     (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero finrank_circle_plane one_pos z hz)
     (a := 1 ^ 2)
   have hval' : ContMDiff (morseModelWithCornersHalfSpace 2) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E2)) ∞

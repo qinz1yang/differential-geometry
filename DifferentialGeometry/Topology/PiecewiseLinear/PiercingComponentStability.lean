@@ -7,6 +7,7 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.NatEmbedding
 import DifferentialGeometry.Topology.Connected.BicollarComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedDescent
 
 open Set Topology
 
@@ -42,21 +43,6 @@ theorem IsPLCellOn.frontier_inter_interior_nonempty {M : Type*} [TopologicalSpac
     isOpen_interior hC.isOpen_compl
     (disjoint_compl_right.mono_left interior_subset) hcover ⟨a, haS, haC⟩
   exact hbC (interior_subset (hsub hbS))
-
-private theorem preconnectedSide {X : Type*} [TopologicalSpace X] {S P : Set X}
-    (hS : IsPreconnected S) (hP : IsClosed P) (hSP : Disjoint S (frontier P)) :
-    S ⊆ interior P ∨ Disjoint S P := by
-  have hcover : S ⊆ interior P ∪ Pᶜ := by
-    intro z hzS
-    by_cases hzP : z ∈ P
-    · refine Or.inl ?_
-      by_contra hzi
-      exact Set.disjoint_left.mp hSP hzS (by rw [hP.frontier_eq]; exact ⟨hzP, hzi⟩)
-    · exact Or.inr hzP
-  rcases hS.subset_or_subset isOpen_interior hP.isOpen_compl
-    (disjoint_compl_right.mono_left interior_subset) hcover with h | h
-  · exact Or.inl h
-  · exact Or.inr (subset_compl_iff_disjoint_right.mp h)
 
 theorem compact_connected_sides_of_component_pair {X : Type*} [TopologicalSpace X]
     {R P : Set X} (hR : IsCompact R) (hP : IsClosed P) (hRP : Disjoint R (frontier P))
@@ -128,7 +114,7 @@ theorem exists_compact_connected_buffers_of_bicollar {X : Type*} [TopologicalSpa
     Set.disjoint_left.mpr fun _ hx hxf => hx.2 (hfrontier.subset ⟨hx.1, hxf⟩)
   have hside (x : X) : connectedComponentIn (N \ S) x ⊆ interior P ∨
       Disjoint (connectedComponentIn (N \ S) x) P :=
-    preconnectedSide isPreconnected_connectedComponentIn hP
+    subset_interior_or_disjoint_of_isPreconnected isPreconnected_connectedComponentIn hP
       (havoid.mono_left (connectedComponentIn_subset _ _))
   have hinR : (R ∩ interior P).Nonempty := by
     obtain ⟨x, hxN, hxP⟩ := hin

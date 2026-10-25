@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Tactic.Module
+import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 
 noncomputable section
 
@@ -9,24 +10,20 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem complex_decompose (z : ℂ) :
-    z = z.re • (1 : ℂ) + z.im • Complex.I := by
-  simp [Complex.real_smul]
-
-private theorem complex_mul_I_decompose (z : ℂ) :
+theorem complex_mul_I_decompose (z : ℂ) :
     z * Complex.I = -z.im • (1 : ℂ) + z.re • Complex.I := by
   apply Complex.ext <;> simp [Complex.real_smul]
 
-private theorem bilin_trace_mul {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem bilin_trace_mul {V : Type*} [AddCommGroup V] [Module ℝ V]
     (B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] V) (d : ℂ) :
     B d d + B (d * Complex.I) (d * Complex.I) =
       ‖d‖ ^ 2 • (B 1 1 + B Complex.I Complex.I) := by
-  rw [complex_mul_I_decompose, complex_decompose d]
+  rw [complex_mul_I_decompose, complex_eq_real_smul_add d]
   simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply]
-  simp only [← complex_decompose d, Complex.sq_norm, Complex.normSq_apply]
+  simp only [← complex_eq_real_smul_add d, Complex.sq_norm, Complex.normSq_apply]
   module
 
-private theorem real_deriv_apply {ψ : ℂ → ℂ} {z : ℂ}
+theorem real_deriv_apply {ψ : ℂ → ℂ} {z : ℂ}
     (hψ : DifferentiableAt ℂ ψ z) (v : ℂ) :
     fderiv ℝ ψ z v = deriv ψ z * v := by
   rw [(hψ.hasDerivAt.hasFDerivAt.restrictScalars ℝ).fderiv]

@@ -18,7 +18,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] in
-private theorem injective_mfderiv_coe_comp (L : E →L[ℝ] ℝ) (y : E) :
+theorem injective_mfderiv_coe_comp (L : E →L[ℝ] ℝ) (y : E) :
     ∀ u u', mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u =
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u' → L u = L u' := by
   have hc : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y) :=
@@ -36,7 +36,7 @@ private theorem injective_mfderiv_coe_comp (L : E →L[ℝ] ℝ) (y : E) :
   rw [hcomp, hL] at h
   exact (AddCircle.bijective_mfderiv_coe (L y)).1 h
 
-private theorem addCircle_coe_eq_coe_iff {a b : ℝ} :
+theorem addCircle_coe_eq_coe_iff {a b : ℝ} :
     (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ)) ↔ ∃ m : ℤ, b - a = m := by
   rw [QuotientAddGroup.eq, AddSubgroup.mem_zmultiples_iff]
   constructor

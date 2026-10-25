@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -118,7 +119,7 @@ theorem re_sphMoeb_real_sph (s : ℝ) {w : ℂ} (h0 : 1 + (s : ℂ) * w ≠ 0) :
   rw [sphMoeb, Complex.conj_ofReal]
   have hN : Complex.normSq (1 + (s : ℂ) * w) ≠ 0 := (Complex.normSq_pos.2 h0).ne'
   rw [Complex.div_re, add_mul, div_mul_cancel₀ _ hN, div_mul_cancel₀ _ hN,
-    _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph]
+    _root_.DifferentialGeometry.Geometry.sq_norm_complex]
   simp only [sub_re, sub_im, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, one_re,
     one_im]
   ring
@@ -164,7 +165,7 @@ theorem sphChartSideOne_segment (a b : ℂ) (s : ℝ) :
     σ.sphChartSideOne (a + (s : ℂ) * (b - a)) =
       (1 - s) * σ.sphChartSideOne a + s * σ.sphChartSideOne b +
         Real.sin σ.θ₁ * σ.sphTOneTwo * (s * (1 - s)) * ‖b - a‖ ^ 2 := by
-  simp only [sphChartSideOne, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph, add_re, add_im, mul_re, mul_im, ofReal_re,
+  simp only [sphChartSideOne, _root_.DifferentialGeometry.Geometry.sq_norm_complex, add_re, add_im, mul_re, mul_im, ofReal_re,
     ofReal_im, sub_re, sub_im, zero_mul, sub_zero, add_zero]
   ring
 
@@ -340,7 +341,7 @@ theorem im_sphApexOne_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < 
     0 < (σ.sphApexOne z).im := by
   obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₁_pos_sph σ.θ₁_le_sph
     (sector_rotOne_pos_sph hs hz hpos)
-  have hne : σ.rotOne z ≠ 0 := EuclidShape.ne_zero_of_norm_add_re_pos hψ
+  have hne : σ.rotOne z ≠ 0 := Seifert.ne_zero_of_pos_norm_add_re_sph hψ
   rw [sphApexOne, show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₁; omega) σ.θ₁_mul_sph d0 d1
@@ -367,7 +368,7 @@ theorem im_sphApexTwo_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < 
     0 < (σ.sphApexTwo z).im := by
   obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₂_pos_sph σ.θ₂_le_sph
     (sector_rotTwo_pos_sph hs hz hpos)
-  have hne : σ.rotTwo z ≠ 0 := EuclidShape.ne_zero_of_norm_add_re_pos hψ
+  have hne : σ.rotTwo z ≠ 0 := Seifert.ne_zero_of_pos_norm_add_re_sph hψ
   rw [sphApexTwo, show (-(3 / 2) : ℂ) = ((-(3 / 2) : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₂; omega) σ.θ₂_mul_sph d0 d1
@@ -413,7 +414,7 @@ theorem sphAngleCornerOne_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a2 := negHalfArg_mem_Icc_sph r2.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
   exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.combo_Icc' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
 
 theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) :

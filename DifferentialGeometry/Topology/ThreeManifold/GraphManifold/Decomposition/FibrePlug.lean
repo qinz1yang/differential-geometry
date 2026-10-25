@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortOrientation
 
 set_option autoImplicit false
 
@@ -48,22 +49,6 @@ private theorem plugRightMatched_source : plugRightMatched.{u}.source = halfColl
   simp only [mem_univ, true_and]
   rfl
 
-private theorem collarPullback_orientation {C : CompactCarrier.{u}}
-    (c : PartialDiffeomorph halfCollarModel C.model
-      (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
-    (hc : c.source = halfCollarSource)
-    (O : ManifoldOrientation halfCollarModel surgeryHalfDomain 3)
-    (hO : ∀ p, Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv c
-      (hc.symm ▸ (show p.val ∈ halfCollarSource from p.property)))
-      (O.orientation p) = C.orientation.orientation (c p.val))
-    (p : surgeryHalfDomain) :
-    Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv c
-      (hc.symm ▸ (show p.val ∈ halfCollarSource from p.property))).symm
-      (C.orientation.orientation (c p.val)) = O.orientation p := by
-  rw [← hO p]
-  exact (Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv c
-    (hc.symm ▸ (show p.val ∈ halfCollarSource from p.property)))).symm_apply_apply _
-
 private theorem collarReversing_of_base {C : CompactCarrier.{u}}
     (l r : PartialDiffeomorph halfCollarModel C.model
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
@@ -80,8 +65,8 @@ private theorem collarReversing_of_base {C : CompactCarrier.{u}}
   let p0 : surgeryHalfDomain := ⟨(torusBase, halfZero), zero_mem_halfCollarSource torusBase⟩
   have he0 : OL.orientation p0 = OR.opposite.orientation p0 := by
     change OL.orientation p0 = -OR.orientation p0
-    rw [← collarPullback_orientation l hl OL hOL p0,
-      ← collarPullback_orientation r hr OR hOR p0]
+    rw [← boundaryPortPullback l hl OL hOL p0,
+      ← boundaryPortPullback r hr OR hOR p0]
     exact h0
   have he : OL = OR.opposite := OL.eq_of_eq_at OR.opposite p0 he0
   intro t
@@ -91,10 +76,10 @@ private theorem collarReversing_of_base {C : CompactCarrier.{u}}
   let R := carrierSurgeryPatchTangentEquiv r
     (hr.symm ▸ (show p.val ∈ halfCollarSource from p.property))
   refine ⟨L, R, fun v => rfl, fun v => rfl, ?_⟩
-  exact (collarPullback_orientation l hl OL hOL p).trans
+  exact (boundaryPortPullback l hl OL hOL p).trans
     ((congrArg (fun O : ManifoldOrientation halfCollarModel surgeryHalfDomain 3 =>
       O.orientation p) he).trans
-      (congrArg Neg.neg (collarPullback_orientation r hr OR hOR p).symm))
+      (congrArg Neg.neg (boundaryPortPullback r hr OR hOR p).symm))
 
 private def plugSolidOrientation : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3 :=
   solidAtlas.orientation planeCircleOrientation

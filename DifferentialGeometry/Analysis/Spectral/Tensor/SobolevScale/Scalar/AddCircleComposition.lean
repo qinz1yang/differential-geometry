@@ -372,7 +372,7 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_add_two_le_of_add_one_bound
   have hA₀ : 0 ≤ A₀ := Finset.sum_nonneg (fun i _ => hA i)
   have hAi (i : ι) : A i ≤ A₀ :=
     Finset.single_le_sum (fun j _ => hA j) (Finset.mem_univ i)
-  obtain ⟨P, hP, hp⟩ := scalar_product_hs_bound g (n + 1) (by norm_num)
+  obtain ⟨P, hP, hp⟩ := exists_norm_pointwiseMul_le_mul_norm g (n + 1) (by norm_num)
   obtain ⟨D, hD, hd⟩ := norm_parameterDerivativeCcTensor_le g (n + 1)
   obtain ⟨H, hH, hh⟩ := exists_norm_ccTensorToHs_add_two_le_add_parameterDerivative g n
   let Q := P * A₀ * D
@@ -460,7 +460,7 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_h2_le_of_h1_bound
   have hA₀ : 0 ≤ A₀ := Finset.sum_nonneg (fun i _ => hA i)
   have hAi (i : ι) : A i ≤ A₀ :=
     Finset.single_le_sum (fun j _ => hA j) (Finset.mem_univ i)
-  obtain ⟨P, hP, hp⟩ := scalar_product_hs_bound g 1 (by norm_num)
+  obtain ⟨P, hP, hp⟩ := exists_norm_pointwiseMul_le_mul_norm g 1 (by norm_num)
   obtain ⟨D, hD, hd⟩ := norm_parameterDerivativeCcTensor_le g 1
   obtain ⟨H, hH, hh⟩ := exists_norm_ccTensorToHs_add_two_le_add_parameterDerivative g 0
   let Q := P * A₀ * D

@@ -100,7 +100,7 @@ private theorem exists_continuous_distance_upper_support
     ∃ F : ℝ × M → ℝ, ContinuousAt F (t, x) ∧
       F (t, x) = (Manifold.riemannianEDist I O x).toReal ∧
       ∀ᶠ p in nhds (t, x), riemannianEDistOf (I := I) (g p.1) O p.2 ≤ ENNReal.ofReal (F p) := by
-  obtain ⟨v, hvexp, hvnorm⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+  obtain ⟨v, hvexp, hvnorm⟩ := minExp_of_ne_top
     (I := I) (g t) hEnorm O x hfin
   let B := standardDiagonalInverseBranch (I := I) (g t) hEnorm x
   let w : M → TangentSpace I x := fun y =>

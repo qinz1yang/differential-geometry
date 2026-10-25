@@ -17,8 +17,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-open private depth_schedule_facts opensSigmaCompactAnchor from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
+open private opensSigmaCompactAnchor from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
+open DifferentialGeometry.RicciFlow.Surgery.Topology (depth_schedule_facts)
 open private RetainedCoreHistory.exists_spatialCanonicalWitness_before_birth
   RetainedCoreHistory.curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort

@@ -35,38 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance instCompleteSpaceE : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
-    [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem unitModel_add_app
-    (g₀ : SmoothRiemannianMetric I M) (A B : SmoothCcTensor g₀ 0 2)
-    (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2 (A + B) x v =
-      unitModel (I := I) (M := M) g₀ 2 A x v +
-        unitModel (I := I) (M := M) g₀ 2 B x v := by
-  have hfun : unitModel (I := I) (M := M) g₀ 2 (A + B) x =
-      unitModel (I := I) (M := M) g₀ 2 A x +
-        unitModel (I := I) (M := M) g₀ 2 B x := by
-    simp only [unitModel]
-    rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-      add_apply, Tensor0SBundle.Tensor0SSpace.toModel_add]
-  rw [hfun, add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
-    [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem unitModel_sub_app
-    (g₀ : SmoothRiemannianMetric I M) (A B : SmoothCcTensor g₀ 0 2)
-    (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2 (A - B) x v =
-      unitModel (I := I) (M := M) g₀ 2 A x v -
-        unitModel (I := I) (M := M) g₀ 2 B x v := by
-  have hfun : unitModel (I := I) (M := M) g₀ 2 (A - B) x =
-      unitModel (I := I) (M := M) g₀ 2 A x -
-        unitModel (I := I) (M := M) g₀ 2 B x := by
-    simp only [unitModel]
-    rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-      sub_apply, Tensor0SBundle.Tensor0SSpace.toModel_sub]
-  rw [hfun, sub_apply]
-
 def deTurckRHSAtMetricPerturbation
     (g₀ g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -377,7 +345,7 @@ theorem de_turck_rhs_at_metric_perturbation_sub_eq_path_integrals
   have hv : v = ![v 0, v 1] := by
     funext i
     fin_cases i <;> rfl
-  rw [hv, unitModel_sub_app]
+  rw [hv, unitModel_sub2_apply_local]
   have hone := rhs_chart_sum_one (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
@@ -435,7 +403,7 @@ theorem de_turck_rhs_at_metric_perturbation_sub_eq_path_integrals
     have hsIoo : s ∈ Set.Ioo (0 : ℝ) 1 :=
       ⟨hsmem.1, lt_of_le_of_ne hsmem.2 hne⟩
     refine hsneq ?_
-    simpa only [hΨ₀def, hΨ₁def, hΨ₂def, unitModel_add_app,
+    simpa only [hΨ₀def, hΨ₁def, hΨ₂def, unitModel_add2_apply,
       ContinuousLinearEquiv.apply_symm_apply] using
       ricciDeTurckRemainderSlope_eq_terms (I := I) g₀ g_bg T T' hTsymm hT'symm
         hδ_lt hδ hδ'_lt hδ' x
@@ -444,7 +412,7 @@ theorem de_turck_rhs_at_metric_perturbation_sub_eq_path_integrals
   rw [intervalIntegral.integral_congr_ae hintegrand]
   rw [intervalIntegral.integral_add (hI0.add hI1) hI2,
     intervalIntegral.integral_add hI0 hI1]
-  rw [unitModel_add_app, unitModel_add_app, hPi0, hPi1, hPi2]
+  rw [unitModel_add2_apply, unitModel_add2_apply, hPi0, hPi1, hPi2]
   rw [pathIntegralCoeffField_operatorFieldApplication_eq (I := I) (M := M) g₀ 2 2 Ψ₀
       (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))
       (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hSopen hSI hj0 hc0,

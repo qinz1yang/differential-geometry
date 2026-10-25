@@ -26,28 +26,12 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_isLeviCivita_smoothFile
-    (g : SmoothRiemannianMetric I M) :
-    IsLeviCivita (I := I) (leviCivitaConnectionOfMetric (I := I) g) g :=
-  leviCivitaConnectionOfMetric_isLeviCivita (I := I) g
-
 private def localMetricCoeff
     {ι : Type*}
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
     [MemTrivializationAtlas e] (b : Module.Basis ι Real E) (g : SmoothRiemannianMetric I M)
     (i j : ι) (y : M) : Real :=
   g.inner y (e.localFrame b i y) (e.localFrame b j y)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem localFrame_contMDiffAt
-    {ι : Type*}
-    (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
-    [MemTrivializationAtlas e] (b : Module.Basis ι Real E)
-    {x : M} (hx : x ∈ e.baseSet) (i : ι) :
-    ContMDiffAt I (I.prod 𝓘(Real, E)) ∞ (T% (e.localFrame b i)) x :=
-  (e.isLocalFrameOn_localFrame_baseSet I ∞ b).contMDiffAt
-    e.open_baseSet hx i
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem localMetricCoeff_contMDiffAt
@@ -112,30 +96,6 @@ private theorem localMetricFlatBasis_apply {ι : Type*} [Fintype ι]
       ∑ i : ι, ∑ j : ι,
         localMetricCoeff (I := I) e b g i j y * b.coord i v * b.coord j w := by
   simp [localMetricFlatBasis, basisBilin_apply, mul_assoc]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem localFrame_sum_coord_smul
-    {ι : Type*} [Fintype ι]
-    (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
-    [MemTrivializationAtlas e] (b : Module.Basis ι Real E)
-    {x : M} (hx : x ∈ e.baseSet) (v : E) :
-    (∑ i : ι, b.coord i v • e.localFrame b i x) = e.symmL Real x v := by
-  calc
-    (∑ i : ι, b.coord i v • e.localFrame b i x)
-        = ∑ i : ι, b.coord i v • e.symmL Real x (b i) := by
-          apply Finset.sum_congr rfl
-          intro i _
-          rw [e.localFrame_apply_of_mem_baseSet (b := b) hx]
-          exact congrArg ((b.coord i v) • ·) (e.symmL_apply hx (b i)).symm
-    _ = e.symmL Real x (∑ i : ι, b.coord i v • b i) := by
-          rw [map_sum]
-          apply Finset.sum_congr rfl
-          intro i _
-          simp [map_smul]
-    _ = e.symmL Real x v := by
-          have hsum : (∑ i : ι, b.coord i v • b i) = v := by
-            simp [b.sum_repr v]
-          rw [hsum]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 omit [CompleteSpace E] in

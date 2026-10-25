@@ -60,7 +60,6 @@ theorem inner_self_eq_sq_of_normal (g : SmoothRiemannianMetric I M) (q : M)
     DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq] at h
   exact h
 
-
 end LinearAlgebra
 
 section Gauss
@@ -120,7 +119,7 @@ theorem inner_gradFun_acceleration_eq_neg_hessFun (g : SmoothRiemannianMetric I 
   have htot : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E)) ∞
       (fun s => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (β s)
         (gradFun g ρ (β s))) :=
-    (gradFun_contMDiff_total_section g hρ).comp hβ
+    (gradFun_contMDiff_total g hρ).comp hβ
   have hGd : DifferentiableAt ℝ (chartRepAt (I := I) β (fun s => gradFun g ρ (β s)) t) t :=
     differentiableAt_chartRepAt_of_contMDiff_two
       (htot.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))) t
@@ -135,7 +134,7 @@ theorem inner_gradFun_acceleration_eq_neg_hessFun (g : SmoothRiemannianMetric I 
   have hX : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun x => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) x (gradFun g ρ x))
       (β t) :=
-    ((gradFun_contMDiff_total_section g hρ) (β t)).mdifferentiableAt (by simp)
+    ((gradFun_contMDiff_total g hρ) (β t)).mdifferentiableAt (by simp)
   have hLC := covDerivAlong_restrict_eq_leviCivita g β (gradFun g ρ) t hβ hX
   have hH := hessFun_eq_cov_grad g hρ (β t) (mfderiv 𝓘(ℝ, ℝ) I β t 1)
     (mfderiv 𝓘(ℝ, ℝ) I β t 1)

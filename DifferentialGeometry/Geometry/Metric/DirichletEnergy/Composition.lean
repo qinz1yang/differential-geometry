@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem norm_sq_le_two_mul_norm_one_sq_add_norm_I_sq (A : ℂ →L[ℝ] F) :
+theorem norm_sq_le_two_mul_norm_one_sq_add_norm_I_sq (A : ℂ →L[ℝ] F) :
     ‖A‖ ^ 2 ≤ 2 * (‖A 1‖ ^ 2 + ‖A Complex.I‖ ^ 2) := by
   have hA : ‖A‖ ≤ ‖A 1‖ + ‖A Complex.I‖ := by
     refine A.opNorm_le_bound (by positivity) fun z => ?_
@@ -64,7 +64,7 @@ theorem norm_fderiv_comp_sq_le_diskMapEnergyDensity_of_metric_bound
     change ‖(mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) Φ (u z)) (diskMapPartial u z v)‖ ^ 2 ≤ _
     have h := hC (u z) (diskMapPartial u z v)
     have hs := (sq_le_sq₀ (norm_nonneg _) (mul_nonneg C.coe_nonneg (Real.sqrt_nonneg _))).mpr h
-    simpa only [mul_pow, Real.sq_sqrt (metric_inner_self_nonneg g (u z) _)] using hs
+    simpa only [mul_pow, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g (u z) _)] using hs
   have hnorm := norm_sq_le_two_mul_norm_one_sq_add_norm_I_sq (fderiv ℝ (Φ ∘ u) z)
   have h₁ := hdir 1
   have hI := hdir Complex.I

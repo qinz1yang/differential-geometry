@@ -2,6 +2,7 @@ import Mathlib.Topology.Piecewise
 import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.PiecewiseAffineLipschitz
 import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.SmallPerturbation
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -227,7 +228,7 @@ theorem exists_vertex_perturbation_constant
   have hHnorm (x : E) : ‖H x - x‖ ≤ δ := by
     rw [smallPerturbationHomeomorph_norm_sub]
     exact hUnorm x
-  refine ⟨H, hHeq, hHfix, homeomorph_image_eq_of_fixed_compl H
+  refine ⟨H, hHeq, hHfix, DifferentialGeometry.Analysis.homeomorph_image_eq_self_of_apply_eq H
     (fun x hx => hHfix x (fun hi => hx (interior_subset hi))), hHnorm, ?_⟩
   intro x
   simpa only [H.apply_symm_apply, norm_sub_rev] using hHnorm (H.symm x)

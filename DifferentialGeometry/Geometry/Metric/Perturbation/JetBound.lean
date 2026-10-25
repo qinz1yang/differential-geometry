@@ -196,83 +196,6 @@ theorem uniformCurvatureSup_singleLink_of_diff
     _ = (Λ ^ 2 * (Cd + Real.sqrt Kb)) ^ 2 *
           g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := by ring
 
-omit [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless]
-  [BoundarylessManifold I M]
-  in
-theorem metricDifference_ccBilin (gBase g₀ : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) gBase
-        (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x v w =
-      g₀.inner x v w - gBase.inner x v w := by
-  exact DifferentialGeometry.Geometry.Metric.metricDifference_ccBilin (I := I) (M := M) gBase g₀ x v w
-
-omit [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless]
-  [BoundarylessManifold I M]
-  in
-theorem metricDifference_ccBilinSymm (gBase g₀ : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) gBase
-        (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x v w =
-      g₀.inner x v w - gBase.inner x v w := by
-  exact DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M) gBase g₀ x v w
-
-omit [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless]
-  [BoundarylessManifold I M]
-  in
-theorem metricDifference_tie (gBase g₀ : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    g₀.inner x v w =
-      gBase.inner x v w +
-        ccTensorBilinSymm (I := I) gBase
-          (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x v w := by
-  exact DifferentialGeometry.Geometry.Metric.metricDifference_tie (I := I) (M := M) gBase g₀ x v w
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] in
-private lemma clm_offdiag_le_of_diag {x : M} (gBase : SmoothRiemannianMetric I M)
-    (D : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (hDsymm : ∀ v w : TangentSpace I x, D v w = D w v)
-    {c : ℝ} (hc : 0 ≤ c)
-    (hdiag : ∀ u : TangentSpace I x, |D u u| ≤ c * gBase.inner x u u) :
-    ∀ v w : TangentSpace I x,
-      |D v w| ≤ c * Real.sqrt (gBase.inner x v v) * Real.sqrt (gBase.inner x w w) := by
-  exact DifferentialGeometry.Geometry.Metric.metric_abs_apply_le_of_quadratic_bound (I := I) (M := M) (x := x) gBase D hDsymm hc hdiag
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] in
-private lemma metricDifference_diag_le (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
-    (hΛ : 1 ≤ Λ)
-    (hcomp : ∀ (x : M) (v : TangentSpace I x),
-      Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
-        g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (x : M) (u : TangentSpace I x) :
-    |g₀.inner x u u - gBase.inner x u u| ≤ (Λ - 1) * gBase.inner x u u := by
-  exact DifferentialGeometry.Geometry.Metric.metricDifference_diag_le (I := I) (M := M) gBase g₀ hΛ hcomp x u
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-  in
-theorem metricDifference_gFibreOpBound (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
-    (hΛ : 1 ≤ Λ)
-    (hcomp : ∀ (x : M) (v : TangentSpace I x),
-      Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
-        g₀.inner x v v ≤ Λ * gBase.inner x v v) :
-    metricCauchySchwarzBound (I := I) gBase
-      (ccTensorBilinSymm (I := I) gBase
-        (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)) (Λ - 1) := by
-  exact DifferentialGeometry.Geometry.Metric.metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp
-
-omit [NeZero (Module.finrank ℝ E)]
-  [BoundarylessManifold I M] in
-theorem metricDifference_iterCovGrad_sub (gBase g₀ : SmoothRiemannianMetric I M) (j : ℕ) :
-    iteratedCovGrad gBase 0 2 j
-        (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) =
-      iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase g₀) -
-        iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase gBase) := by
-  exact DifferentialGeometry.Geometry.Metric.metricDifference_iterCovGrad_sub (I := I) (M := M) gBase g₀ j
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   in
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
@@ -351,8 +274,8 @@ theorem uniformCurvatureSup_singleLink
     intro x v w u
     exact hCd g₀ (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) (δ := Λ - 1)
       (le_of_eq (max_eq_left hΛ1).symm)
-      (metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
-      (fun x v w => metricDifference_tie (I := I) (M := M) gBase g₀ x v w) x
+      (Geometry.Metric.metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
+      (fun x v w => Geometry.Metric.metricDifference_tie (I := I) (M := M) gBase g₀ x v w) x
       (metricDifference_jetEnvelope (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v w u
   exact uniformCurvatureSup_singleLink_of_diff (I := I) (M := M) gBase g₀ hΛ hcomp hCd0 hdiff
 

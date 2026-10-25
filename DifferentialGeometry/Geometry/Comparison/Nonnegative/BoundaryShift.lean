@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.ConvexStratum
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 
 set_option autoImplicit false
 
@@ -30,34 +32,13 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem shift_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-private theorem shift_dist_intrinsicGeodesic_le
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (v : TangentSpace I p) {s t : ℝ} (hst : s ≤ t) :
-    dist (intrinsicGeodesic (I := I) g hEnorm p v s)
-        (intrinsicGeodesic (I := I) g hEnorm p v t)
-      ≤ Real.sqrt (g.inner p v v) * (t - s) := by
-  have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
-  rw [← shift_toReal_eq_dist (I := I)]
-  refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans ?_
-  rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (by linarith))]
-
-omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-private theorem shift_dist_le_radius
+theorem shift_dist_le_radius
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p) {t : ℝ} (ht : 0 ≤ t) :
     dist p (intrinsicGeodesic (I := I) g hEnorm p v t)
       ≤ Real.sqrt (g.inner p v v) * t := by
-  have h := shift_dist_intrinsicGeodesic_le (I := I) g hEnorm p v ht
+  have h := Collapse.dist_intrinsicGeodesic_le_mul (I := I) g hEnorm p v ht
   rwa [intrinsicGeodesic_zero, sub_zero] at h
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -96,56 +77,12 @@ theorem interior_nonempty_of_maxSliceDim_eq
   exact ⟨z, ((isOpen_maxSliceLocus_of_maxSliceDim (I := I) hEnorm hC
     hdim).subset_interior_iff).2 maxSliceLocus_subset hz⟩
 
-omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-private theorem shift_source_tube
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
-    ∃ A ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧ ∀ y ∈ A, ∀ v : TangentSpace I y,
-      Real.sqrt (g.inner y v v) < r → (⟨y, v⟩ : TangentBundle I M) ∈ B.hom.source := by
-  let e := trivializationAt E (TangentSpace I) p
-  let O : Set (M × E) := e '' (e.source ∩ B.hom.source)
-  have hpbase : p ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' p
-  have hO : IsOpen O := e.toOpenPartialHomeomorph.isOpen_image_source_inter B.hom.open_source
-  have hpO : (p, (0 : E)) ∈ O := by
-    refine ⟨⟨p, 0⟩, ⟨?_, B.zero_mem⟩, e.zeroSection ℝ hpbase⟩
-    rwa [e.mem_source]
-  obtain ⟨U, hU, V, hV, hUV⟩ := mem_nhds_prod_iff.1 (hO.mem_nhds hpO)
-  obtain ⟨r, hr, hrV⟩ := Metric.mem_nhds_iff.1 hV
-  obtain ⟨Cb, hCb, hbound⟩ :=
-    eventually_norm_trivializationAt_lt E (fun x : M => TangentSpace I x) p
-  change ∀ᶠ y in 𝓝 p, ‖e.continuousLinearMapAt ℝ y‖ < Cb at hbound
-  let A := (U ∩ {y | ‖e.continuousLinearMapAt ℝ y‖ < Cb}) ∩ e.baseSet
-  have hA : A ∈ 𝓝 p := inter_mem (inter_mem hU hbound) (e.open_baseSet.mem_nhds hpbase)
-  refine ⟨A, hA, r / Cb, div_pos hr hCb, ?_⟩
-  intro y hy v hv
-  have hnorm : ‖v‖ = Real.sqrt (g.inner y v v) := by
-    have h := hEnorm y v
-    rw [← ofReal_norm] at h
-    exact (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg v) (Real.sqrt_nonneg _)).1 h
-  let w := e.continuousLinearMapAt ℝ y v
-  have hw : ‖w‖ < r := by
-    calc
-      ‖w‖ ≤ ‖e.continuousLinearMapAt ℝ y‖ * ‖v‖ := (e.continuousLinearMapAt ℝ y).le_opNorm v
-      _ ≤ Cb * ‖v‖ := mul_le_mul_of_nonneg_right hy.1.2.le (norm_nonneg v)
-      _ < Cb * (r / Cb) := mul_lt_mul_of_pos_left (by rwa [hnorm]) hCb
-      _ = r := mul_div_cancel₀ r hCb.ne'
-  have hwV : w ∈ V := hrV (by simpa only [Metric.mem_ball, dist_zero_right] using hw)
-  obtain ⟨z, hz, hez⟩ := hUV (Set.mk_mem_prod hy.1.1 hwV)
-  have hvsource : (⟨y, v⟩ : TangentBundle I M) ∈ e.source := by
-    rw [e.mem_source]
-    exact hy.2
-  have hev : e (⟨y, v⟩ : TangentBundle I M) = (y, w) := by
-    rw [e.apply_eq_prod_continuousLinearEquivAt ℝ y hy.2 v]
-    exact congrArg (fun a : E => (y, a)) (congrFun (e.coe_continuousLinearEquivAt_eq hy.2) v)
-  have hzv := e.toOpenPartialHomeomorph.injOn hz.1 hvsource (hez.trans hev.symm)
-  exact hzv ▸ hz.2
-
-private theorem exists_minimizingVec_radius_near
+theorem exists_minimizingVec_radius_near
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g) (p : M) :
     ∃ A ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧ ∀ y ∈ A, ∀ v : TangentSpace I y,
       Real.sqrt (g.inner y v v) < r →
       minimizingVec (I := I) g hEnorm y (expMapIntrinsic (I := I) g hEnorm y v) = v := by
-  obtain ⟨A, hA, r, hr, hsrc⟩ := shift_source_tube (standardDiagonalInverseBranch (I := I) g hEnorm p)
+  obtain ⟨A, hA, r, hr, hsrc⟩ := branch_source_tube (standardDiagonalInverseBranch (I := I) g hEnorm p)
   refine ⟨A, hA, r, hr, ?_⟩
   intro y hy v hv
   have hvsrc : (⟨y, v⟩ : TangentBundle I M) ∈ (standardDiagonalInverseBranch (I := I) g hEnorm p).hom.source :=
@@ -161,7 +98,7 @@ private theorem exists_minimizingVec_radius_near
       (minimizingVec (I := I) g hEnorm y (expMapIntrinsic (I := I) g hEnorm y v))
       (minimizingVec (I := I) g hEnorm y (expMapIntrinsic (I := I) g hEnorm y v)))
       = dist y (expMapIntrinsic (I := I) g hEnorm y v) := by
-    rw [minimizingVec_len, shift_toReal_eq_dist (I := I)]
+    rw [minimizingVec_len, Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   have hmsrc : (⟨y, minimizingVec (I := I) g hEnorm y
       (expMapIntrinsic (I := I) g hEnorm y v)⟩ : TangentBundle I M)
       ∈ (standardDiagonalInverseBranch (I := I) g hEnorm p).hom.source :=
@@ -173,7 +110,7 @@ private theorem exists_minimizingVec_radius_near
       (minimizingVec_exp (I := I) g hEnorm y (expMapIntrinsic (I := I) g hEnorm y v))
   exact congrArg (fun b : TangentBundle I M => (b.snd : E)) (h2.symm.trans h1)
 
-private theorem exists_uniform_cone_radius
+theorem exists_uniform_cone_radius
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) {K : Set M} (hK : IsCompact K) :
     ∃ r : ℝ, 0 < r ∧ ∀ p ∈ K, p ∈ C → ∀ v : TangentSpace I p,
@@ -244,50 +181,7 @@ private theorem exists_uniform_cone_radius
   rw [expMapIntrinsic_def, intrinsicGeodesic_smul]
   exact hjoin
 
-omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-private theorem shift_geodesicSegment_eqOn_intrinsic
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {gamma : ℝ → M} {a b : ℝ} (hab : a < b)
-    (hgeo : Geodesic.IsGeodesicOn (I := I) g gamma (Icc a b))
-    (hcont : ContinuousOn gamma (Icc a b)) :
-    ∃ (q : M) (v : TangentSpace I q) (r : ℝ),
-      EqOn gamma (fun t => intrinsicGeodesic (I := I) g hEnorm q v (t - r)) (Icc a b) := by
-  let r : ℝ := (a + b) / 2
-  let delta : ℝ → M := fun t => gamma (t + r)
-  let q : M := delta 0
-  let v : TangentSpace I q := mfderiv 𝓘(ℝ, ℝ) I delta 0 1
-  let eta := intrinsicGeodesic (I := I) g hEnorm q v
-  have hrleft : a < r := by dsimp [r]; linarith
-  have hrright : r < b := by dsimp [r]; linarith
-  have hmap : MapsTo (fun t : ℝ => t + r) (Icc (a - r) (b - r)) (Icc a b) := by
-    intro t ht
-    constructor <;> linarith [ht.1, ht.2]
-  have hdcont : ContinuousOn delta (Icc (a - r) (b - r)) :=
-    hcont.comp (continuous_id.add continuous_const).continuousOn hmap
-  have hdgeo : Geodesic.IsGeodesicOn (I := I) g delta (Ioo (a - r) (b - r)) := by
-    have h := Geodesic.isGeodesicOn_comp_affine (I := I) (c := 1) (d := r) hgeo
-    intro t ht
-    simpa only [one_mul] using h t (by
-      change 1 * t + r ∈ Icc a b
-      simpa only [one_mul] using hmap (Ioo_subset_Icc_self ht))
-  have heq : EqOn delta eta (Ioo (a - r) (b - r)) := by
-    apply geo_eqOn_of_initial (I := I) g isOpen_Ioo isPreconnected_Ioo
-      (show (0 : ℝ) ∈ Ioo (a - r) (b - r) by constructor <;> linarith)
-      hdgeo ((intrinsicGeodesic_isGeodesic (I := I) g hEnorm q v).isGeodesicOn _)
-      (hdcont.mono Ioo_subset_Icc_self)
-      (intrinsicGeodesic_continuous g hEnorm q v).continuousOn
-    · exact (intrinsicGeodesic_zero (I := I) g hEnorm q v).symm
-    · exact (intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm q v).symm
-  have heqClosed : EqOn delta eta (Icc (a - r) (b - r)) := by
-    apply heq.of_subset_closure hdcont
-      (intrinsicGeodesic_continuous g hEnorm q v).continuousOn Ioo_subset_Icc_self
-    rw [closure_Ioo (by linarith : a - r ≠ b - r)]
-  refine ⟨q, v, r, ?_⟩
-  intro t ht
-  have ht' : t - r ∈ Icc (a - r) (b - r) := by constructor <;> linarith [ht.1, ht.2]
-  simpa only [delta, sub_add_cancel] using heqClosed ht'
-
-private theorem exists_locus_propagation
+theorem exists_locus_propagation
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) (q : M) (v : TangentSpace I q)
     (t₀ : ℝ) :
@@ -326,7 +220,7 @@ theorem hasOpenCore_relBoundary
   intro γ a b _ hgeo hcont hmaps hex t ht
   have hab : a < b := lt_trans ht.1 ht.2
   obtain ⟨q, v, r, heq⟩ :=
-    shift_geodesicSegment_eqOn_intrinsic (I := I) g hEnorm hab hgeo hcont
+    geodesicSegment_eqOn_intrinsic (I := I) g hEnorm hab hgeo hcont
   have hγeq : ∀ y ∈ Icc a b, γ y = intrinsicGeodesic (I := I) g hEnorm q v (y - r) :=
     fun y hy => heq hy
   have hmapsσ : ∀ s : ℝ, s ∈ Icc (a - r) (b - r) →

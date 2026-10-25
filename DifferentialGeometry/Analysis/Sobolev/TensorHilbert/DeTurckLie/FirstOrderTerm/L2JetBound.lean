@@ -292,7 +292,7 @@ theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturbationPath
         intro x
         rw [lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg]
-        refine le_trans (lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
+        refine le_trans (ts_section_norm_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
         have h1 := hcd0 x
         have h2 := hΛfx x
         linarith
@@ -598,7 +598,7 @@ theorem lieFirstOrderPiece_connectionDifferenceBackground_pointwise_perturbation
         2 * Λcd + 2 * Λfx := by
       rw [lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg]
-      refine le_trans (lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
+      refine le_trans (ts_section_norm_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
       have h2 := hcd0 x
       have h3 := hΛfx x
       linarith
@@ -896,19 +896,6 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_jetL2_perOrder_ballUnif
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem lieFirstOrder_riemannianFiberNormSq_sub_le (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (a b : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (a - b) ≤
-      2 * riemannianFiberNormSq (I := I) (M := M) g r s x a +
-        2 * riemannianFiberNormSq (I := I) (M := M) g r s x b := by
-  rw [sub_eq_add_neg]
-  have h := riemannianFiberNormSq_add_le (I := I) (M := M) g r s x a (-b)
-  rw [lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g r s x b] at h
-  exact h
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
 private theorem lieFirstOrder_riemannianFiberNormSq_block6_le (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (b1 b2 b3 b4 b5 b6 : TensorRSSpace r s I x) :
     riemannianFiberNormSq (I := I) (M := M) g r s x (b1 - b2 - b3 - b4 - b5 - b6) ≤
@@ -918,11 +905,11 @@ private theorem lieFirstOrder_riemannianFiberNormSq_block6_le (g : SmoothRiemann
         8 * riemannianFiberNormSq (I := I) (M := M) g r s x b4 +
         4 * riemannianFiberNormSq (I := I) (M := M) g r s x b5 +
         2 * riemannianFiberNormSq (I := I) (M := M) g r s x b6 := by
-  have h6 := lieFirstOrder_riemannianFiberNormSq_sub_le (I := I) (M := M) g r s x (b1 - b2 - b3 - b4 - b5) b6
-  have h5 := lieFirstOrder_riemannianFiberNormSq_sub_le (I := I) (M := M) g r s x (b1 - b2 - b3 - b4) b5
-  have h4 := lieFirstOrder_riemannianFiberNormSq_sub_le (I := I) (M := M) g r s x (b1 - b2 - b3) b4
-  have h3 := lieFirstOrder_riemannianFiberNormSq_sub_le (I := I) (M := M) g r s x (b1 - b2) b3
-  have h2 := lieFirstOrder_riemannianFiberNormSq_sub_le (I := I) (M := M) g r s x b1 b2
+  have h6 := riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g r s x (b1 - b2 - b3 - b4 - b5) b6
+  have h5 := riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g r s x (b1 - b2 - b3 - b4) b5
+  have h4 := riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g r s x (b1 - b2 - b3) b4
+  have h3 := riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g r s x (b1 - b2) b3
+  have h2 := riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g r s x b1 b2
   have hn5 := riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x b5
   have hn6 := riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x b6
   linarith
@@ -939,10 +926,10 @@ private theorem lieFirstOrder_riemannianFiberNormSq_block6_le' (g : SmoothRieman
         8 * riemannianFiberNormSq (I := I) (M := M) g r s x b4 +
         4 * riemannianFiberNormSq (I := I) (M := M) g r s x b5 +
         2 * riemannianFiberNormSq (I := I) (M := M) g r s x b6 := by
-  have h6 := lieFirstOrder_riemannianFiberNormSq_sub_le (I := I) (M := M) g r s x (b1 + b2 - b3 - b4 - b5) b6
-  have h5 := lieFirstOrder_riemannianFiberNormSq_sub_le (I := I) (M := M) g r s x (b1 + b2 - b3 - b4) b5
-  have h4 := lieFirstOrder_riemannianFiberNormSq_sub_le (I := I) (M := M) g r s x (b1 + b2 - b3) b4
-  have h3 := lieFirstOrder_riemannianFiberNormSq_sub_le (I := I) (M := M) g r s x (b1 + b2) b3
+  have h6 := riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g r s x (b1 + b2 - b3 - b4 - b5) b6
+  have h5 := riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g r s x (b1 + b2 - b3 - b4) b5
+  have h4 := riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g r s x (b1 + b2 - b3) b4
+  have h3 := riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g r s x (b1 + b2) b3
   have h2 := riemannianFiberNormSq_add_le (I := I) (M := M) g r s x b1 b2
   have hn5 := riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x b5
   have hn6 := riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x b6

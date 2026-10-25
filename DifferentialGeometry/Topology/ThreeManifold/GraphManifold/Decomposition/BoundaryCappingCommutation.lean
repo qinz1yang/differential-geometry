@@ -52,7 +52,7 @@ def boundaryCappingCappedPairing : TorusPairing (withBoundarySum C1 Q2 hC1 hQ2) 
 local notation "P0" => boundaryCappingUncappedPairing C1 C2 hC1 hC2 B ht E1 f hrev0
 local notation "P1" => boundaryCappingCappedPairing C1 C2 Q2 hC1 hQ2 B ht K E1 f hrev1
 
-private theorem boundaryTori_cast_map {C : CompactCarrier.{u}} {n m : ℕ}
+theorem boundaryTori_cast_map {C : CompactCarrier.{u}} {n m : ℕ}
     (hn : n = m) (E : BoundaryTori C n) (i : Fin m) (t : Torus) :
     (hn ▸ E).torusMap i t = E.torusMap (Fin.cast hn.symm i) t := by
   cases hn

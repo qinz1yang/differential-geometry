@@ -165,7 +165,7 @@ theorem complete_edge_comparison_list_card_le
     (by simpa only [hcore] using hdisjs) p hRics
   exact add_le_add he hs
 
-private theorem negative_modelVolume_mono_radius {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) (n : ℕ) :
+theorem negative_modelVolume_mono_radius {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) (n : ℕ) :
     modelVolume (-(1 ^ 2)) n r ≤ modelVolume (-(1 ^ 2)) n t := by
   unfold modelVolume
   apply intervalIntegral.integral_mono_interval le_rfl hr hrt

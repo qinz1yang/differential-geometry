@@ -43,7 +43,7 @@ theorem exists_unit_of_inner_neg (g : SmoothRiemannianMetric I M) (q : M)
     have h0 : g.inner q W W * g.inner q u₀ u₀ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hle hnn
     nlinarith [sq_pos_of_neg hW]
   refine ⟨(Real.sqrt (g.inner q W W))⁻¹, inv_pos.mpr (Real.sqrt_pos.mpr hWW), ?_⟩
-  rw [gInner_smul_self, inv_pow, Real.sq_sqrt hWW.le, inv_mul_cancel₀ hWW.ne']
+  rw [SmoothRiemannianMetric.metric_inner_smul_self, inv_pow, Real.sq_sqrt hWW.le, inv_mul_cancel₀ hWW.ne']
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 theorem exists_unit_strict_outward_of_fields (g : SmoothRiemannianMetric I M)

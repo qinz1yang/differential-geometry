@@ -12,11 +12,6 @@ namespace DifferentialGeometry.Morse
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ}
 
-private theorem isOpen_surjective_clm
-    {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B] : IsOpen {L : A →L[ℝ] B | Surjective L} :=
-  ContinuousLinearMap.isOpen_setOf_surjective
-
 def perturbationDifferential (f : E → ℝ) (φ : Fin n → E → ℝ)
     (q : (Fin n → ℝ) × E) : E →L[ℝ] ℝ := fderiv ℝ (finitePerturbation f φ q.1) q.2
 
@@ -87,7 +82,7 @@ theorem continuous_parameterDifferential {φ : Fin n → E → ℝ}
 theorem isOpen_regularPerturbationBase [FiniteDimensional ℝ E] {φ : Fin n → E → ℝ}
     (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
     IsOpen {x : E | Surjective (parameterDifferential (I := 𝓘(ℝ, E)) φ x)} :=
-  isOpen_surjective_clm.preimage (continuous_parameterDifferential hφ)
+  ContinuousLinearMap.isOpen_setOf_surjective.preimage (continuous_parameterDifferential hφ)
 
 section FiniteDimension
 variable [FiniteDimensional ℝ E]

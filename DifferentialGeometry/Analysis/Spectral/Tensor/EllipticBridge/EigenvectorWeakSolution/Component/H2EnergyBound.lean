@@ -37,75 +37,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private theorem wkpNorm_le_of_memWkp_precompact_uniform
-    {d : ℕ} [NeZero d] {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
-    {Ω Ω' K : Set (EuclideanSpace ℝ (Fin d))}
-    (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
-    (hK_compact : IsCompact K) (hKΩ' : K ⊆ Ω')
-    (hΩ'_cl : closure Ω' ⊆ Ω) :
-    ∃ K_prom : ℝ, 0 < K_prom ∧
-      ∀ u : EuclideanSpace ℝ (Fin d) → ℝ,
-        u =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω \ K)] 0 →
-        MemWkp (d := d) k p u Ω' →
-        iteratedWeakSobolevNorm (d := d) k p u Ω ≤
-          ENNReal.ofReal K_prom * iteratedWeakSobolevNorm (d := d) k p u Ω' := by
-  classical
-  have hΩ'Ω : Ω' ⊆ Ω := subset_closure.trans hΩ'_cl
-  obtain ⟨δ, χ, hδ_pos, _hδ_sub, hχ_smooth, hχ_compact, _hχ_range,
-      hχ_one, hχ_support⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
-      (d := d) hK_compact hΩ'_open hKΩ'
-  set N : Set (EuclideanSpace ℝ (Fin d)) := Metric.cthickening δ K with hN_def
-  have hN_closed : IsClosed N := Metric.isClosed_cthickening
-  have hN_meas : MeasurableSet N := hN_closed.measurableSet
-  have hK_sub_N : K ⊆ N := Metric.self_subset_cthickening K
-  obtain ⟨Cχ, hCχ_nn, hCχ_bound⟩ :=
-    exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
-      (d := d) hχ_smooth hχ_compact k
-  obtain ⟨K_prom, hK_prom_pos, hK_prom_bound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le
-      (d := d) k hp hp_top hΩ'_open hχ_smooth hCχ_nn
-      (fun j hj x hx => hCχ_bound x j hj)
-  refine ⟨K_prom, hK_prom_pos, fun u hu_ae_zero hu_precompact => ?_⟩
-  set v : EuclideanSpace ℝ (Fin d) → ℝ := fun x => χ x * u x with hv_def
-  have hv_memWkp_Ω' : MemWkp (d := d) k p v Ω' :=
-    MemWkp.smul_smooth_bounded (d := d) k hp hΩ'_open hχ_smooth
-      (fun j _hj x _hx => hCχ_bound x j _hj) hu_precompact
-  have hv_tsupp : tsupport v ⊆ Ω' :=
-    (tsupport_smul_subset_left χ u).trans hχ_support
-  have hv_compact : HasCompactSupport v := hχ_compact.mul_right
-  have hv_ae_eq_u : v =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict Ω] u := by
-    have h_split : Ω = (Ω ∩ N) ∪ (Ω \ N) := by rw [Set.inter_union_sdiff]
-    have h_on_inter :
-        v =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω ∩ N)] u := by
-      refine (ae_restrict_iff' (hΩ_open.measurableSet.inter hN_meas)).mpr ?_
-      refine Filter.Eventually.of_forall fun x hx => ?_
-      simp only [hv_def, hχ_one x hx.2, one_mul]
-    have h_on_diff :
-        v =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω \ N)] u := by
-      have h_sub : Ω \ N ⊆ Ω \ K := Set.sdiff_subset_sdiff_right hK_sub_N
-      have hu_zero_diff :
-          u =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω \ N)] 0 :=
-        hu_ae_zero.filter_mono
-          (ae_mono (Measure.restrict_mono_set volume h_sub))
-      filter_upwards [hu_zero_diff] with x hx
-      simp only [hv_def, hx, Pi.zero_apply, mul_zero]
-    have h_union :
-        v =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict
-            ((Ω ∩ N) ∪ (Ω \ N))] u := by
-      rw [Filter.EventuallyEq, ae_restrict_union_eq]
-      exact ⟨h_on_inter, h_on_diff⟩
-    rwa [← h_split] at h_union
-  calc
-    iteratedWeakSobolevNorm (d := d) k p u Ω
-        = iteratedWeakSobolevNorm (d := d) k p v Ω :=
-          (wkpNorm_congr_ae (d := d) hp hΩ_open hv_ae_eq_u).symm
-    _ = iteratedWeakSobolevNorm (d := d) k p v Ω' :=
-          wkpNorm_extend_zero (d := d) hp hΩ'_open hΩ_open hΩ'Ω
-            hv_memWkp_Ω' hv_tsupp hv_compact
-    _ ≤ ENNReal.ofReal K_prom * iteratedWeakSobolevNorm (d := d) k p u Ω' :=
-          hK_prom_bound hu_precompact
-
 private lemma sqrt_energy_le_of_atoms_le
     {n : ℕ} {T : ℝ} (hT : 0 ≤ T) {a : Fin n → ℝ} {a_u a_f : ℝ}
     (ha : ∀ l, |a l| ≤ T) (ha_u : |a_u| ≤ T) (ha_f : |a_f| ≤ T) :
@@ -399,7 +330,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       ← ENNReal.ofReal_toReal hc_d_enn_ne_top, ← hc_d_def] at h_mono
     exact h_mono
   obtain ⟨K_prom, hK_prom_pos, hK_prom_bd⟩ :=
-    wkpNorm_le_of_memWkp_precompact_uniform
+    wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact_uniform
       (d := Module.finrank ℝ E) (k := 2) (p := 2)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
       h_chart_open hΩ''_open hK_compact hK_in_Ω'' h_closureΩ''_in_chart

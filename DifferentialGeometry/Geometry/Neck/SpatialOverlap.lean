@@ -90,7 +90,7 @@ private theorem intrinsic_edist_triangle
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem intrinsic_edist_comm
+theorem intrinsic_edist_comm
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     (g : SmoothRiemannianMetric I3 M) (x y : M) :
     riemannianEDistOf g x y = riemannianEDistOf g y x := by

@@ -34,16 +34,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma section_norm_eq_toFun_norm
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (S : SmoothCcTensor g r s) (b : M) :
-    ‖S.toSection b‖ = ‖S.toFun b‖ := rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompactSpace M] in
-private lemma tsupport_chartAtlasPOU_subset_chartAt_source (α : M) :
+lemma tsupport_chartAtlasPOU_subset_chartAt_source (α : M) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
       (chartAt H α).source := by
@@ -52,13 +45,6 @@ private lemma tsupport_chartAtlasPOU_subset_chartAt_source (α : M) :
     pouTsupport_subset_baseSet (I := I) (M := M) α hb
   rw [trivializationAt_baseSet_eq_chartAt_source (I := I)] at hb_base
   exact hb_base
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private theorem tsupport_chartAtlasPOU_subset_chartAt_source_of_isSubordinate (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      (chartAt H α).source :=
-  (chartAtlasPOU_isSubordinate I M) α
 
 private noncomputable def chartModelBasisCoordSup (E : Type*) [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E]

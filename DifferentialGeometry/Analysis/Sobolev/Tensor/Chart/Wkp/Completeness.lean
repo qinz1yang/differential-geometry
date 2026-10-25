@@ -65,42 +65,6 @@ private lemma memWkp_sum
         (hf i (Finset.mem_insert_self i t))
         (ih (fun j hj => hf j (Finset.mem_insert_of_mem hj)))
 
-private lemma wkpNorm_sum_le
-    {d k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
-    {ι : Type*} (t : Finset ι)
-    (f : ι → EuclideanSpace ℝ (Fin d) → ℝ)
-    (hf : ∀ i ∈ t, MemWkp (d := d) k p (f i) Ω) :
-    iteratedWeakSobolevNorm (d := d) k p (fun x => ∑ i ∈ t, f i x) Ω ≤
-      ∑ i ∈ t, iteratedWeakSobolevNorm (d := d) k p (f i) Ω := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      simp only [Finset.sum_empty]
-      rw [wkpNorm_zero_fun_zero (d := d) hp hΩ]
-  | @insert i t hi ih =>
-      have htail_mem :
-          MemWkp (d := d) k p (fun x => ∑ j ∈ t, f j x) Ω :=
-        memWkp_sum (d := d) hp hΩ t f
-          (fun j hj => hf j (Finset.mem_insert_of_mem hj))
-      have hadd :
-          iteratedWeakSobolevNorm (d := d) k p
-              (fun x => f i x + ∑ j ∈ t, f j x) Ω ≤
-            iteratedWeakSobolevNorm (d := d) k p (f i) Ω +
-              iteratedWeakSobolevNorm (d := d) k p
-                (fun x => ∑ j ∈ t, f j x) Ω :=
-        wkpNorm_add_le (d := d) hp hΩ
-        (hf i (Finset.mem_insert_self i t))
-        htail_mem
-      have htail :
-          iteratedWeakSobolevNorm (d := d) k p
-              (fun x => ∑ j ∈ t, f j x) Ω ≤
-            ∑ j ∈ t, iteratedWeakSobolevNorm (d := d) k p (f j) Ω :=
-        ih (fun j hj => hf j (Finset.mem_insert_of_mem hj))
-      simpa only [Finset.sum_insert hi] using
-        hadd.trans (add_le_add_right htail
-          (iteratedWeakSobolevNorm (d := d) k p (f i) Ω))
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma secComp_sum
     {r s : ℕ} {ι : Type*} (t : Finset ι)

@@ -78,8 +78,8 @@ theorem metricDifference_ccBilinSymm (gBase g₀ : SmoothRiemannianMetric I M)
     ccTensorBilinSymm (I := I) gBase
         (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x v w =
       g₀.inner x v w - gBase.inner x v w := by
-  rw [ccTensorBilinSymm_apply, metricDifference_ccBilin gBase g₀ x v w,
-    metricDifference_ccBilin gBase g₀ x w v, gBase.symm x w v, g₀.symm x w v]
+  rw [ccTensorBilinSymm_apply, DifferentialGeometry.Geometry.Metric.metricDifference_ccBilin gBase g₀ x v w,
+    DifferentialGeometry.Geometry.Metric.metricDifference_ccBilin gBase g₀ x w v, gBase.symm x w v, g₀.symm x w v]
   ring
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -209,45 +209,6 @@ private lemma lowerAllUpper_zero_eq_unit'
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] in
-private lemma riemannianFiberNormSq_eq_normSq0S_unit'
-    (gBase : SmoothRiemannianMetric I M) (s : ℕ) (x : M) (W : SmoothCcTensor gBase 0 s) :
-    riemannianFiberNormSq (I := I) (M := M) gBase 0 s x (W.toSection x) =
-      Tensor0SBundle.normSq0S (I := I) gBase x s
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-          (unitZeroSec (I := I) (M := M) x)) := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gBase x
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) gBase 0 s x
-    (W.toSection x)]
-  rw [show tensorInnerPointwise (I := I) (M := M) gBase 0 s x
-        (TensorRSSpace.toModel (W.toSection x)) (TensorRSSpace.toModel (W.toSection x)) =
-      covariantTensorInnerPointwise (I := I) (M := M) (0 + s) gBase x
-        (lowerAllUpperIndices (I := I) (M := M) gBase 0 s x
-          (TensorRSSpace.toModel (W.toSection x)))
-        (lowerAllUpperIndices (I := I) (M := M) gBase 0 s x
-          (TensorRSSpace.toModel (W.toSection x))) from rfl]
-  rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) gBase x (0 + s)
-    basis hON _ _]
-  rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) gBase x s basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) gBase basis hON) _]
-  symm
-  refine Fintype.sum_equiv
-    (Equiv.arrowCongr (finCongr (Nat.zero_add s).symm) (Equiv.refl _)) _ _ ?_
-  intro slots
-  rw [Tensor0SBundle.component0S_apply]
-  with_unfolding_all
-    rw [lowerAllUpper_zero_eq_unit' (I := I) gBase s x W]
-  rw [sq]
-  congr 1 <;>
-    (congr 1; funext a;
-     simp only [Equiv.arrowCongr_apply, Equiv.coe_refl, Function.comp_apply, id_eq];
-     rw [tangentSpaceModelContinuousLinearEquiv_apply];
-     congr 1;
-     apply Fin.ext;
-     simp)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] in
 private lemma component0S_unit_eq_ccBilin
     (gBase : SmoothRiemannianMetric I M) (S : SmoothCcTensor gBase 0 2) (x : M)
     (basis : Module.Basis (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ (TangentSpace I x))
@@ -290,7 +251,7 @@ theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) 
   have hΛ1 : (0 : ℝ) ≤ Λ - 1 := by linarith
   rw [norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M) gBase 0 2 x
     (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)]
-  rw [riemannianFiberNormSq_eq_normSq0S_unit' (I := I) gBase 2 x
+  rw [riemannianFiberNormSq_eq_normSq0S_unit (I := I) gBase 2 x
     (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)]
   have hcompbound : ∀ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x)),
       |Tensor0SBundle.component0S (I := I) basis
@@ -306,7 +267,7 @@ theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) 
         ccTensorBilinSymm (I := I) gBase
           (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x
           (basis (slots 0)) (basis (slots 1)) := by
-      rw [metricDifference_ccBilin, metricDifference_ccBilinSymm]
+      rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilin, metricDifference_ccBilinSymm]
     rw [heq]
     have hbound := metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp
       x (basis (slots 0)) (basis (slots 1))
@@ -402,7 +363,6 @@ theorem metricDifference_jetEnvelope_le (gBase g₀ : SmoothRiemannianMetric I M
       Finset.sum_range_zero, zero_add, ite_eq_left (rfl : (0 : ℕ) = 0),
       ite_eq_right (by norm_num : ¬(1 : ℕ) = 0), ite_eq_right (by norm_num : ¬(2 : ℕ) = 0)]
     ring
-
 
 end Metric
 end Geometry

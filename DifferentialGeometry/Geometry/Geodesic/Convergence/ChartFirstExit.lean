@@ -58,7 +58,7 @@ theorem eventually_mapsTo_chart_of_coordinate_ODE
       by simpa using hr⟩
   obtain ⟨L, hL⟩ := hfield.exists_lipschitzOnWith_of_isCompact e.open_target hS hrTarget
   obtain ⟨theta, htheta, hsmall, hbound⟩ :=
-    exists_pos_gronwallBound_lt_of_pos (L : ℝ) (b - a) r hr
+    Analysis.ODE.exists_pos_gronwallBound_lt (L : ℝ) (b - a) r hr
   have hcoordInit : Tendsto (fun i => e (gamma i a)) atTop (𝓝 (zInf a)) :=
     (e.continuousAt (hsourceInf (left_mem_Icc.mpr hab))).tendsto.comp hinit
   filter_upwards [hinit.eventually (hO.mem_nhds hstart),

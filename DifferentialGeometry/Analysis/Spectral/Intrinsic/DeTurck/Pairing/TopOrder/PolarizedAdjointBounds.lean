@@ -56,37 +56,6 @@ private local instance edgePartnerBiTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma edge_app_le (g : SmoothRiemannianMetric I M)
-    (r s : Nat) (Phi : SmoothCcTensor g r s)
-    (W : SmoothCcTensor g 0 r) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 s x
-        ((operatorFieldApply (I := I) (M := M) g r s Phi W).toSection x) ≤
-      riemannianFiberNormSq (I := I) (M := M) g r s x (Phi.toSection x) *
-        riemannianFiberNormSq (I := I) (M := M) g 0 r x (W.toSection x) := by
-  rw [operatorFieldApplication_toSection]
-  exact riemannianFiberNormSq_compRS_le_mul
-    (I := I) (M := M) g 0 r s x (Phi.toSection x) (W.toSection x)
-
-omit [SigmaCompactSpace M] in
-private lemma edge_extend2_one (g : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g 0 2) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 2 5 x
-        ((covGrad (I := I) (M := M) g 2 4
-          (slotExtendIter (I := I) (M := M) g 0 2 2 T)).toSection x) =
-      (Module.finrank Real E : Real) ^ 2 *
-        riemannianFiberNormSq (I := I) (M := M) g 0 3 x
-          ((covGrad (I := I) (M := M) g 0 2 T).toSection x) := by
-  change riemannianFiberNormSq (I := I) (M := M) g 2 5 x
-      ((covGrad (I := I) (M := M) g 2 4
-        (slotExtend (I := I) (M := M) g 1 3
-          (slotExtend (I := I) (M := M) g 0 2 T))).toSection x) = _
-  rw [riemannianFiberNormSq_covGrad_slotExtend_scale (I := I) (M := M) g 1 3
-    (slotExtend (I := I) (M := M) g 0 2 T) x]
-  rw [riemannianFiberNormSq_covGrad_slotExtend_scale (I := I) (M := M) g 0 2 T x]
-  ring
-
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma edgeRaise_zero_mul (g gm : SmoothRiemannianMetric I M)

@@ -265,7 +265,7 @@ private theorem grad_cc_apply
   rw [covGrad_toSection_apply_natural (I := I) (M := M) g 0 0 U x
     (unitZeroSec (I := I) (M := M) x) (fun _ : Fin 1 => X)]
   rw [tensorCovDerivAt_def,
-    tensorRSCovariantDerivative_zeroS_unit_eval, hsection,
+    covDeriv_unit_eval_eq, hsection,
     Tensor0SNabla.tensor0SCovariantDerivative_apply_zero, hscalar]
   change Tensor0SNabla.tensor0Iso I M x
       ((Tensor0SNabla.tensor0Iso I M x).symm

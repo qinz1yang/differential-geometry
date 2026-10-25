@@ -21,13 +21,10 @@ section ShellCollar
 variable {C Q : CompactCarrier.{u}} {B : MixedBoundaryCertificate C}
   (K : RelativeSphereCapping C Q B) (i : Fin B.sphereCount)
 
-
-
-
 theorem shellLift_mem_source (z : ClosureSphere.{u}) {s : ℝ} (hs : s < 1) :
     (z, halfSpaceOneLift s) ∈ sphereHalfCollarSource := by
   change (halfSpaceOneLift s).val 0 < 1
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max]
+  rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero]
   exact max_lt hs one_pos
 
 def capCollar (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) : Q.Carrier :=
@@ -84,7 +81,7 @@ theorem capCollar_notMem_range_cap (z : Metric.sphere (0 : EuclideanSpace ℝ (F
   have he := (B.sphere i).toPartialEquiv.injOn hs hw' hw
   have hc := congrArg (fun q : ClosureSphere.{u} × EuclideanHalfSpace 1 => q.2.val 0) he
   change (halfSpaceOneLift s).val 0 = (halfZero : EuclideanHalfSpace 1).val 0 at hc
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left hs0.le] at hc
+  rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left hs0.le] at hc
   change s = (0 : ℝ) at hc
   linarith
 
@@ -100,7 +97,7 @@ theorem capCollar_injOn : InjOn (capCollar K i) {p | 0 ≤ p.2 ∧ p.2 < 1} := b
   have h1 : p.1 = q.1 := ULift.up_injective (congrArg Prod.fst he)
   have h2 := congrArg (fun r : ClosureSphere.{u} × EuclideanHalfSpace 1 => r.2.val 0) he
   change (halfSpaceOneLift p.2).val 0 = (halfSpaceOneLift q.2).val 0 at h2
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left hp.1, max_eq_left hq.1] at h2
+  rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left hp.1, max_eq_left hq.1] at h2
   exact Prod.ext h1 h2
 
 def capRegion (s₁ : ℝ) : Set Q.Carrier :=
@@ -130,7 +127,7 @@ private theorem mem_lowCut_iff_capCollar {s₁ : ℝ} {c : C.Carrier} :
   · rintro ⟨p, hp, rfl⟩
     refine ⟨(ULift.up p.1, halfSpaceOneLift p.2), ?_, rfl⟩
     change (halfSpaceOneLift p.2).val 0 < s₁
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left hp.1]
+    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left hp.1]
     exact hp.2
 
 theorem isOpen_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ ≤ 1) :
@@ -179,18 +176,10 @@ theorem isOpen_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ ≤ 1) :
   rw [heq]
   exact hZ.isClosed.isOpen_compl
 
-theorem continuous_shellLift : Continuous halfSpaceOneLift := by
-  have he : halfSpaceOneLift = fun t : ℝ =>
-      halfSpaceOneHomeomorph.symm ⟨max 0 t, le_max_left 0 t⟩ :=
-    funext halfSpaceOneLift_eq
-  rw [he]
-  exact halfSpaceOneHomeomorph.symm.continuous.comp
-    ((continuous_const.max continuous_id).subtype_mk (fun t => le_max_left 0 t))
-
 theorem continuousOn_capCollar : ContinuousOn (capCollar K i) {p | p.2 < 1} := by
   have hf : Continuous fun p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ =>
       ((ULift.up p.1 : ClosureSphere.{u}), halfSpaceOneLift p.2) :=
-    (continuous_uliftUp.comp continuous_fst).prodMk (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.continuous_shellLift.comp continuous_snd)
+    (continuous_uliftUp.comp continuous_fst).prodMk (DifferentialGeometry.Topology.Manifold.continuous_lift.comp continuous_snd)
   refine K.core.continuous.comp_continuousOn
     ((B.sphere i).contMDiffOn.continuousOn.comp hf.continuousOn ?_)
   intro p hp

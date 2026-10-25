@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongTori
 import DifferentialGeometry.Topology.Manifold.SliceTorusFamilyEmbed
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
 
 set_option autoImplicit false
 noncomputable section
@@ -113,13 +114,10 @@ def stageFamily : CollaredTorusFamily (postStage F.observation t).Carrier where
   disjoint := fun k l hkl => stageCollar_disjoint D ht
     (fun h => hkl ((Equiv.injective _) h))
 
-theorem zero_mem_source (p : Torus) : (p, (0 : ℝ)) ∈ signedCollarSource := by
-  simp [signedCollarSource]
-
 theorem stageCollar_zero (x : SliceIdx D) (p : Torus) :
     stageCollar D ht x (p, 0) =
       cores.map x.1 t ht ((D.truncation x.1).cuspMap x.2 (p, halfZero)) := by
-  rw [stageCollar_apply D ht x _ (zero_mem_source p)]
+  rw [stageCollar_apply D ht x _ (GraphManifold.TwistedCover.zero_mem_signedCollarSource p)]
   exact congrArg _ (levelSignedCollar_zero (D.base x.1) D.two_le x.2 p)
 
 theorem stageCollar_pos (x : SliceIdx D) (p : Torus) (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s < 1) :
@@ -141,7 +139,7 @@ theorem stageCollar_neg_mem_core (x : SliceIdx D) (p : Torus) (s : ℝ) (hs0 : s
   rw [TruncatedCutData.truncation, truncationAtLevel_core_image]
   refine Or.inr (mem_iUnion.mpr ⟨x.2, ⟨(p, halfSpaceOneLift (s + D.level)), ⟨trivial, ?_⟩, ?_⟩⟩)
   · change (halfSpaceOneLift (s + D.level)).val 0 ≤ D.level
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith [D.two_le])]; linarith
+    rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith [D.two_le])]; linarith
   · exact (levelSignedCollar_apply (D.base x.1) D.level x.2 (p, s)).symm
 
 def TruncatedCutData.ofBuffered (B : BufferedPersistentCores F K) {t : ℝ}

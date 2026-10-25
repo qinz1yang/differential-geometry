@@ -57,6 +57,7 @@ import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Topology.Manifold.Orientation
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -137,7 +138,7 @@ theorem slimChart_model_embedding_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
     squeeze_zero' (Eventually.of_forall fun n => (hβ0 n).le)
       (Eventually.of_forall fun n => (hβlt n).le) tendsto_one_div_add_atTop_nhds_zero_nat
   have hmetric : ∀ n a b, riemannianEDistOf (g n) a b = ENNReal.ofReal (dist a b) :=
-    fun n => riemannianEDistOf_eq_ofReal_dist (g n) (hEnorm n)
+    fun n => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment (g n) (hEnorm n)
   have hball : ∀ n R, riemannianBallOf (g n) (p n) R = ball (p n) R :=
     fun n R => DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm (g n) (hEnorm n) (p n) R
   have hL : Tendsto (fun n => (β n)⁻¹) atTop atTop :=

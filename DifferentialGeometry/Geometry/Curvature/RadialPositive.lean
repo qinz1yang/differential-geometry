@@ -11,24 +11,6 @@ namespace DifferentialGeometry.Geometry.Riemannian
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-omit [FiniteDimensional ℝ E] in
-private theorem radialBilinearField_gram (a : ℝ → ℝ) {x : E} (hx : x ≠ 0) (u v : E) :
-    let r := ‖x‖
-    let uT := u - (⟪x, u⟫_ℝ / r ^ 2) • x
-    let vT := v - (⟪x, v⟫_ℝ / r ^ 2) • x
-    radialBilinearField a x u u * radialBilinearField a x v v -
-      radialBilinearField a x u v ^ 2 =
-      a r ^ 2 / r ^ 4 * ‖⟪x, u⟫_ℝ • v - ⟪x, v⟫_ℝ • u‖ ^ 2 +
-        a r ^ 4 / r ^ 4 * (‖uT‖ ^ 2 * ‖vT‖ ^ 2 - ⟪uT, vT⟫_ℝ ^ 2) := by
-  have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
-  dsimp only
-  simp only [radialBilinearField_apply, ← real_inner_self_eq_norm_sq,
-    inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
-  simp only [real_inner_comm]
-  rw [real_inner_self_eq_norm_sq x]
-  field_simp
-  ring
-
 theorem metricRm04StdAt_radialBilinearField_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) {a : ℝ → ℝ} {x : E}
     (hg : (fun y : E => tangentBilinearFormToModel y (g.inner y)) =ᶠ[𝓝 x]
@@ -59,7 +41,7 @@ theorem metricRm04StdAt_radialBilinearField_pos
     change 0 < tangentBilinearFormToModel x (g.inner x) u u *
       tangentBilinearFormToModel x (g.inner x) v v -
       tangentBilinearFormToModel x (g.inner x) u v ^ 2 at hplane
-    rw [hg.eq_of_nhds, radialBilinearField_gram a hx u v] at hplane
+    rw [hg.eq_of_nhds, Metric.radialBilinearField_gramDet a hx u v] at hplane
     exact hplane
   have hpos : 0 < B ∨ 0 < D := by
     by_contra! h

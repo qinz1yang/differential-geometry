@@ -26,11 +26,6 @@ theorem scalar_ge_of_age_factor {c q age R : ℝ} (hc : 0 < c) (hq : 0 < q)
   have hqa : 0 ≤ q * age := mul_nonneg hq.le hage0
   nlinarith [mul_nonneg hqa hR.le]
 
-theorem derivativeBoundBefore_mono_qcan {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) {Ctime : ℝ≥0} {q q' t₀ : ℝ} (hq : q ≤ q')
-    (h : G.DerivativeBoundBefore Ctime q t₀) : G.DerivativeBoundBefore Ctime q' t₀ :=
-  fun y t ht hR => h y t ht (lt_of_le_of_lt hq hR)
-
 theorem cws_uniform_of_diagonal :
     ∃ c : ℝ, 0 < c ∧ ∀ C : ℝ≥0, ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -95,12 +90,12 @@ theorem cws_uniform_of_diagonal :
       field_simp] at h1
   have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
   have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (j n).castSucc :=
-    fun j' hj' => derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
+    fun j' hj' => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _)
       (hslabK n j' (hj'.trans_le (Fin.le_last _)))
   have hcur : ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore C (max (Q n) 1)
       (t n) :=
     ((K n).toHistory.event (j n)).incoming.derivativeBoundBefore_mono (htj n).le
-      (derivativeBoundBefore_mono_qcan _ (le_max_left _ _)
+      (OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (le_max_left _ _)
         (hslabK n (j n) (Fin.castSucc_lt_last (j n))))
   have hbirth' : max (Q n) 1 ≤ Cb n * q :=
     (hbirth n i hi b).trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)

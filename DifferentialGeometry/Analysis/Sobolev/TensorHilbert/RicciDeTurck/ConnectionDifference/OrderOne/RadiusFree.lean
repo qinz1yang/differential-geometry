@@ -88,7 +88,7 @@ private lemma iteratedCovGradSmul (g : SmoothRiemannianMetric I M) (r s j : ℕ)
   | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSqSmul (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
+lemma riemannianFiberNormSqSmul (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (c : ℝ) (v : TensorRSSpace r s I x) :
     riemannianFiberNormSq (I := I) (M := M) g r s x (c • v) =
       c ^ 2 * riemannianFiberNormSq (I := I) (M := M) g r s x v := by
@@ -100,7 +100,7 @@ private lemma riemannianFiberNormSqSmul (g : SmoothRiemannianMetric I M) (r s : 
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private lemma riemannianFiberNormSqNegIteratedCovGrad (g : SmoothRiemannianMetric I M) {r s : ℕ} (l : ℕ) (x : M)
+lemma riemannianFiberNormSqNegIteratedCovGrad (g : SmoothRiemannianMetric I M) {r s : ℕ} (l : ℕ) (x : M)
     (X : SmoothCcTensor g r s) :
     riemannianFiberNormSq (I := I) (M := M) g r (s + l) x
         ((iteratedCovGrad (I := I) g r s l (-X)).toSection x) =

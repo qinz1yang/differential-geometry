@@ -40,7 +40,7 @@ theorem PartialStandardSolution.curvature_time_jet_regular (S : PartialStandardS
   let B := fun t (i j : CoordinateIdx (𝕜 := ℝ) E3) =>
     inverseMetricFlatModelInChartComponent (S.metric t) x i j (extChartAt (𝓡 3) x x)
   have hJ := uniqueDiffOn_lifetimeInterval S.lifetime S.lifetime_pos
-  have hg := chartGram_contMDiffOn_of_cartesian S.metric S.domain S.smooth
+  have hg := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric S.domain S.smooth
   have hT : ContDiffOn ℝ ∞ T S.domain := by
     apply tensor0S_contDiffOn_of_components basis
     intro m

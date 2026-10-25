@@ -18,10 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_strictMono_forall_or {P Q : ℕ → Prop} (h : ∀ n, P n ∨ Q n) :
-    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ((∀ m, P (ψ m)) ∨ (∀ m, Q (ψ m))) := by
-  exact DifferentialGeometry.Analysis.Calculus.exists_strictMono_forall_or h
-
 theorem exists_eventSlab_pos_of_lt_last (K : RetainedCoreHistory.{u}) {σ : ℝ}
     (h0 : 0 ≤ σ) (hσ : σ < K.time (Fin.last K.eventCount)) :
     ∃ (j : Fin K.eventCount) (t : ℝ), K.time j.castSucc < t ∧ t < K.time j.succ ∧ σ ≤ t := by

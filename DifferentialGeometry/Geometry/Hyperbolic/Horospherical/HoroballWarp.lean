@@ -40,7 +40,7 @@ theorem warpCoeff_apply (p0 p1 p2 : E →L[ℝ] ℝ) (x v w : E) :
 theorem warpCoeff_isCoercive (p0 p1 p2 : E →L[ℝ] ℝ)
     (hinj : ∀ v : E, p0 v = 0 → p1 v = 0 → p2 v = 0 → v = 0) (x : E) :
     IsCoercive (warpCoeff p0 p1 p2 x) := by
-  apply DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal
+  apply ContinuousLinearMap.isCoercive_of_posDef
   intro v hv
   rw [warpCoeff_apply]
   have h : p0 v ≠ 0 ∨ p1 v ≠ 0 ∨ p2 v ≠ 0 := by

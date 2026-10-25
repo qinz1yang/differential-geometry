@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
+import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 
 open Set Topology
 
@@ -35,7 +36,7 @@ theorem exists_isSubdivision_closedStar_subset_of_mem_nhds
     simpa only [Finset.mem_singleton, iUnion_iUnion_eq_left] using hb
   refine ⟨R, hR.trans hK₀, hRfin, hpR, ?_⟩
   cases b
-  · exact False.elim (hstar (mem_closedStar_self R hpR) rfl)
+  · exact False.elim (hstar (mem_closedStar_of_singleton_mem R hpR) rfl)
   · exact hstar.trans hVU
 
 theorem IsCombinatorialManifoldWithBoundary.exists_isPLBall_subset_of_mem_nhdsWithin

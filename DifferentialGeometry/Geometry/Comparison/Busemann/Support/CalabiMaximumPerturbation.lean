@@ -96,14 +96,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-omit [FiniteDimensional ℝ E] in
-private theorem eventually_mdifferentiable_of_smooth {f : M → ℝ} {x : M}
-    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) :
-    ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y := by
-  have h : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ, ℝ) 1 f y :=
-    (contMDiffAt_iff_contMDiffAt_nhds (by decide)).mp (hf.of_le (by simp))
-  exact h.mono fun _ hy => hy.mdifferentiableAt (by simp)
-
 private theorem laplacian_neg_of_contMDiffAt
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) :
@@ -118,7 +110,7 @@ private theorem laplacian_neg_of_contMDiffAt
   rw [heq, neg_one_mul] at h
   exact h
 
-private theorem laplacian_add_of_contMDiffAt
+theorem laplacian_add_of_contMDiffAt
     (g : SmoothRiemannianMetric I M) {f h : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x)
     (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x) :

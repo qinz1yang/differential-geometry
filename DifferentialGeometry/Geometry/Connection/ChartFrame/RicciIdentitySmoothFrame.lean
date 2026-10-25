@@ -1175,7 +1175,7 @@ theorem smoothOrtho_isLocal
       rfl
     exact ge_of_eq
       ((smoothOrtho_li (I := I) g α hb).span_eq_top_of_card_eq_finrank hcard)
-  contMDiffOn i := (smoothOrthoFrame_smooth (I := I) g α i).contMDiffOn
+  contMDiffOn i := (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g α i).contMDiffOn
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem smoothOrtho_local
@@ -1194,25 +1194,6 @@ theorem smoothOrtho_localOne
   linearIndependent hb := (smoothOrtho_local (I := I) g α).linearIndependent hb
   generating hb := (smoothOrtho_local (I := I) g α).generating hb
   contMDiffOn i := (smoothOrtho_local (I := I) g α).contMDiffOn i |>.of_le (by simp)
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem heart_of_bochner_smoothOrthoFrame [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
-    (x : M)
-    (hInner : ∀ w : TangentSpace I x,
-      g.inner x (localConnLapVector (LeviCivita (I := I) g)
-                  (smoothOrthoFrame (I := I) g x)
-                  (fun b => gradFun (I := I) g f b) x) w =
-        g.inner x (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) w +
-          g.inner x (ricciSharp (I := I) g x (gradFun (I := I) g f x)) w) :
-    localConnLapVector (LeviCivita (I := I) g) (smoothOrthoFrame (I := I) g x)
-        (fun b => gradFun (I := I) g f b) x =
-      gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x +
-        ricciSharp (I := I) g x (gradFun (I := I) g f x) :=
-  bochner_identity_smoothOrthoFrame_of_inner_form (I := I) g hf x
-    hInner
 
 omit [SigmaCompactSpace M] [T2Space M] [NeZero (Module.finrank ℝ E)]
     [BoundarylessManifold I M] in

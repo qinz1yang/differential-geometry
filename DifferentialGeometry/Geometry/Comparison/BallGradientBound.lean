@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Geometry.Operator.GradientEstimate
+import DifferentialGeometry.Analysis.Calculus.NoCrossing
 
 set_option autoImplicit false
 
@@ -14,74 +16,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Comparison
-
-private theorem forall_le_of_no_crossing {a b B C : ℝ} {f : ℝ → ℝ}
-    (hBC : B < C) (hcont : ContinuousOn f (Set.Icc a b))
-    (hno : ∀ u v : ℝ, a ≤ u → u ≤ v → v ≤ b →
-      (∀ w ∈ Set.Icc u v, B ≤ f w) → f u ≤ max B (f a) → C ≤ f v → False) :
-    ∀ t ∈ Set.Icc a b, f t ≤ C := by
-  intro t ht
-  by_contra hcon
-  push Not at hcon
-  have hat : a ≤ t := ht.1
-  have htb : t ≤ b := ht.2
-  have hsubT : Set.Icc a t ⊆ Set.Icc a b := Set.Icc_subset_Icc le_rfl htb
-  have hTclosed : IsClosed (Set.Icc a t ∩ f ⁻¹' Set.Ici C) :=
-    (hcont.mono hsubT).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
-  have hTcompact : IsCompact (Set.Icc a t ∩ f ⁻¹' Set.Ici C) :=
-    IsCompact.of_isClosed_subset isCompact_Icc hTclosed Set.inter_subset_left
-  have hTne : (Set.Icc a t ∩ f ⁻¹' Set.Ici C).Nonempty := ⟨t, ⟨hat, le_rfl⟩, hcon.le⟩
-  obtain ⟨t0, ht0mem, ht0min⟩ := hTcompact.exists_isMinOn hTne continuousOn_id
-  have ht0a : a ≤ t0 := ht0mem.1.1
-  have ht0t : t0 ≤ t := ht0mem.1.2
-  have ht0b : t0 ≤ b := le_trans ht0t htb
-  have ht0C : C ≤ f t0 := ht0mem.2
-  have hUclosed : IsClosed (Set.Icc a t0 ∩ f ⁻¹' Set.Iic B) :=
-    (hcont.mono (Set.Icc_subset_Icc le_rfl ht0b)).preimage_isClosed_of_isClosed
-      isClosed_Icc isClosed_Iic
-  have hUcompact : IsCompact (Set.Icc a t0 ∩ f ⁻¹' Set.Iic B) :=
-    IsCompact.of_isClosed_subset isCompact_Icc hUclosed Set.inter_subset_left
-  rcases Set.eq_empty_or_nonempty (Set.Icc a t0 ∩ f ⁻¹' Set.Iic B) with hUe | hUne
-  · refine hno a t0 le_rfl ht0a ht0b ?_ (le_max_right _ _) ht0C
-    intro w hw
-    by_contra hlt
-    push Not at hlt
-    have hmem : w ∈ Set.Icc a t0 ∩ f ⁻¹' Set.Iic B := ⟨hw, hlt.le⟩
-    rw [hUe] at hmem
-    exact hmem.elim
-  · obtain ⟨t1, ht1mem, ht1max⟩ := hUcompact.exists_isMaxOn hUne continuousOn_id
-    have ht1a : a ≤ t1 := ht1mem.1.1
-    have ht1t0 : t1 ≤ t0 := ht1mem.1.2
-    have ht1B : f t1 ≤ B := ht1mem.2
-    have ht1lt : t1 < t0 := by
-      rcases lt_or_eq_of_le ht1t0 with h | h
-      · exact h
-      · rw [h] at ht1B
-        linarith
-    have habove : ∀ w : ℝ, t1 < w → w ≤ t0 → B < f w := by
-      intro w h1 h2
-      by_contra hw
-      push Not at hw
-      have hle : w ≤ t1 :=
-        isMaxOn_iff.mp ht1max w ⟨⟨le_trans ht1a h1.le, h2⟩, hw⟩
-      linarith
-    have hBt1 : B ≤ f t1 := by
-      have hsubIoc : Set.Ioc t1 t0 ⊆ Set.Icc a b := by
-        intro w hw
-        exact ⟨le_trans ht1a hw.1.le, le_trans hw.2 ht0b⟩
-      have hcw : Filter.Tendsto f (nhdsWithin t1 (Set.Ioc t1 t0)) (nhds (f t1)) :=
-        (hcont t1 ⟨ht1a, le_trans ht1t0 ht0b⟩).mono hsubIoc
-      have hmem : Set.Ioc t1 t0 ∈ nhdsWithin t1 (Set.Ioi t1) := Ioc_mem_nhdsGT ht1lt
-      have htend : Filter.Tendsto f (nhdsWithin t1 (Set.Ioi t1)) (nhds (f t1)) :=
-        hcw.mono_left (nhdsWithin_le_of_mem hmem)
-      refine ge_of_tendsto htend ?_
-      filter_upwards [hmem] with w hw using (habove w hw.1 hw.2).le
-    refine hno t1 t0 ht1a ht1t0 ht0b ?_ (le_trans ht1B (le_max_left _ _)) ht0C
-    intro w hw
-    rcases eq_or_lt_of_le hw.1 with h | h
-    · rw [← h]
-      exact hBt1
-    · exact (habove w h hw.2).le
 
 private theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
     (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
@@ -171,30 +105,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem exists_path_lintegral_speed_lt_of_mem_closedBall
-    (g : SmoothRiemannianMetric I M) {z y : M} {r eta : ℝ}
-    (hr : 0 ≤ r) (heta : 0 < eta)
-    (hy : y ∈ riemannianClosedBallOf (I := I) g z r) :
-    ∃ gamma : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 gamma ∧ gamma 0 = z ∧ gamma 1 = y ∧
-      (∫⁻ tau in Set.Icc (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt
-        (g.inner (gamma tau)
-          (mfderiv 𝓘(ℝ, ℝ) I gamma tau (realTangentOne tau))
-          (mfderiv 𝓘(ℝ, ℝ) I gamma tau (realTangentOne tau))))) <
-        ENNReal.ofReal (r + eta) := by
-  have hball : riemannianEDistOf (I := I) g z y ≤ ENNReal.ofReal r := hy
-  have hlt : riemannianEDistOf (I := I) g z y < ENNReal.ofReal (r + eta) :=
-    lt_of_le_of_lt hball ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hr).2 (by linarith))
-  let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  have hlt' : Manifold.riemannianEDist I z y < ENNReal.ofReal (r + eta) := hlt
-  obtain ⟨gamma, h0, h1, hsm, hlen, -, -⟩ :=
-    Manifold.exists_lt_locally_constant_of_riemannianEDist_lt hlt' zero_lt_one
-  refine ⟨gamma, hsm, h0, h1, ?_⟩
-  rw [Manifold.pathELength_eq_lintegral_mfderiv_Icc] at hlen
-  refine lt_of_le_of_lt (le_of_eq ?_) hlen
-  refine lintegral_congr fun tau => ?_
-  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-  congr 2
-
 end Path
 
 attribute [instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -241,7 +151,7 @@ theorem le_four_mul_max_of_gradient_bound_on_ball
     exact (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (min_le_right r η₀) hC) hm.le).trans hη₀b
   obtain ⟨gam, hgam, hgam0, hgam1, hspeed⟩ :=
-    exists_path_lintegral_speed_lt_of_mem_closedBall (I := I) g hrpos.le hη hy
+    Operator.exists_path_lintegral_speed_lt_of_mem_closedBall (I := I) g hrpos.le hη hy
   have hlength : metricPathELength (I := I) g gam 0 1 < ENNReal.ofReal (r + η) := by
     rw [metricPathELength_eq]
     exact (MeasureTheory.lintegral_mono_set Ioo_subset_Icc_self).trans_lt hspeed
@@ -255,7 +165,7 @@ theorem le_four_mul_max_of_gradient_bound_on_ball
   have hcont : ContinuousOn (fun sig : ℝ => f (gam sig)) (Icc 0 1) :=
     (hf.continuous.comp hgam.continuous).continuousOn
   have hkey : ∀ τ ∈ Icc (0 : ℝ) 1, (fun sig : ℝ => f (gam sig)) τ ≤ 4 * N := by
-    refine forall_le_of_no_crossing (B := 9 / 4 * N) (by linarith) hcont ?_
+    refine Analysis.le_of_no_crossing (B := 9 / 4 * N) (by linarith) hcont ?_
     intro uu vv h0u huv hv1 hge hstart hend
     have hsub : Icc uu vv ⊆ Icc (0 : ℝ) 1 := Icc_subset_Icc h0u hv1
     have hpos : ∀ w ∈ Icc uu vv, 0 < f (gam w) := fun w hw =>

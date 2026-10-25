@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Homology.SingularPair
+import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex Simplicial
 
@@ -251,20 +252,9 @@ def singularSubcomplexRelativeHomologyIso (A : Set X) (n : ℕ) : (singSub X A).
 lemma singularSubcomplexRelativeHomologyIso_hom (A : Set X) (n : ℕ) :
     (singularSubcomplexRelativeHomologyIso X R A n).hom = SSetPair.homologyMap (singSubPairIso X A).hom R n := rfl
 
-lemma chainComplexMap_chainComplexπ {P P' : SSetPair.{u}} (f : P ⟶ P') :
-    SSet.chainComplexMap f.right R ≫ P'.chainComplexπ R =
-      P.chainComplexπ R ≫ SSetPair.chainComplexMap f R :=
-  ((SSetPair.chainComplexFunctorπ.{u} (ModuleCat.{u} ℤ)).app R).naturality f
-
-lemma homologyMap_homologyπ {P P' : SSetPair.{u}} (f : P ⟶ P') (n : ℕ) :
-    SSet.homologyMap f.right R n ≫ P'.homologyπ R n =
-      P.homologyπ R n ≫ SSetPair.homologyMap f R n := by
-  simp only [SSet.homologyMap, SSetPair.homologyπ, SSetPair.homologyMap, ← homologyMap_comp,
-    chainComplexMap_chainComplexπ]
-
 lemma homologyπ_singularSubcomplexRelativeHomologyIso_hom (A : Set X) (n : ℕ) :
     (singSub X A).pair.homologyπ R n ≫ (singularSubcomplexRelativeHomologyIso X R A n).hom = relπ R X A n := by
-  rw [singularSubcomplexRelativeHomologyIso_hom, ← homologyMap_homologyπ, singSubPairIso_hom_right]
+  rw [singularSubcomplexRelativeHomologyIso_hom, ← DifferentialGeometry.Topology.SingularPair.homologyMap_right_homologyπ, singSubPairIso_hom_right]
   exact (SSet.homologyMap_id _ R n).symm ▸ Category.id_comp _
 
 section embedding

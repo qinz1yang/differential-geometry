@@ -132,7 +132,7 @@ private lemma grad_inner_le_gradSupBound_sq
       gradSupBound (I := I) (M := M) g φ ^ 2 := by
   have h_inner_nn : 0 ≤ g.inner x (gradFun (I := I) g (φ : M → ℝ) x)
       (gradFun (I := I) g (φ : M → ℝ) x) :=
-    SmoothRiemannianMetric_inner_self_nonneg g x _
+    metric_inner_self_nonneg g x _
   have h_sqrt_le := sqrt_inner_grad_self_le_gradSupBound (I := I) (M := M) g φ x
   have h_sqrt_nn : 0 ≤ Real.sqrt (g.inner x (gradFun (I := I) g (φ : M → ℝ) x)
       (gradFun (I := I) g (φ : M → ℝ) x)) := Real.sqrt_nonneg _

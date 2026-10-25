@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientLipschitzBound
+import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
 
 noncomputable section
 
@@ -66,26 +67,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     chartPushedPartialCLM (I := I) (M := M) g α j hLip v =
       chartPushedPartialLpLin (I := I) (M := M) g α j v := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_smoothToH1Compl_local
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (smoothToH1Compl (I := I) (M := M) g) := by
-  unfold smoothToH1Compl
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_smoothToH1Compl_local
-    (g : SmoothRiemannianMetric I M) :
-    IsUniformInducing (smoothToH1Compl (I := I) (M := M) g) := by
-  unfold smoothToH1Compl
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalar g)
-
 noncomputable def H1ComplPartialCLM
     (g : SmoothRiemannianMetric I M) (α : M)
     (j : Fin (Module.finrank ℝ E))
@@ -110,8 +91,8 @@ lemma H1ComplPartialCLM_smoothToH1Compl
   exact ContinuousLinearMap.extend_eq
     (chartPushedPartialCLM (I := I) (M := M) g α j hLip)
     (e := smoothToH1Compl (I := I) (M := M) g)
-    (denseRange_smoothToH1Compl_local (I := I) (M := M) g)
-    (isUniformInducing_smoothToH1Compl_local (I := I) (M := M) g) v
+    (Sobolev.H1.denseRange_smoothToH1Compl (I := I) (M := M) g)
+    (Sobolev.H1.isUniformInducing_smoothToH1Compl (I := I) (M := M) g) v
 
 noncomputable def chartPushedWeakPartialLp
     (g : SmoothRiemannianMetric I M) (α : M)

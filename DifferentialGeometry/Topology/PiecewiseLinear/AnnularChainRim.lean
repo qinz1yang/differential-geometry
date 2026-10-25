@@ -117,7 +117,7 @@ private theorem rim_subset_closure_of_prism
   have hfa : Function.Surjective (FundamentalGroup.map ((r.comp q).comp a) z) := by
     have heq : (r.comp q).comp a = (r.comp d).comp aD := by
       rw [ContinuousMap.comp_assoc, hqa, ← ContinuousMap.comp_assoc]
-    rw [heq, fundamentalGroup_map_continuousMap_comp, MonoidHom.coe_comp]
+    rw [heq, fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact (hrd (aD z)).comp (htw.circle_fundamentalGroup_bijective (2 * j) _ z).2
   have htorus : IsTopologicalSolidTorus (S'' (2 * j)) := by
     simpa using ((htw.config (2 * j)).isPolyhedralSolidTorus (0 : Fin 3)).1

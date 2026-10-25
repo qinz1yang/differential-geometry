@@ -95,7 +95,7 @@ theorem sqrt_inner_ricciSharp_cylinderReferenceMetric_le {s : ℝ} (hs : s ≤ 0
     _ ≤ (1 / 2) * Real.sqrt (g.inner y v v) :=
       mul_le_mul hcoef hn (Real.sqrt_nonneg _) (by norm_num)
 
-private theorem abs_trace_le_of_sqrt_inner_bound
+theorem abs_trace_le_of_sqrt_inner_bound
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]

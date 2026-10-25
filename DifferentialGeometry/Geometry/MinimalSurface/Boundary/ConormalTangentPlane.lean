@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 
 set_option autoImplicit false
 noncomputable section
@@ -14,15 +15,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M]
-
-private theorem conormal_mfderivWithin_congr {F G : ℂ → M} {S : Set ℂ}
-    (heq : EqOn F G S) {z : ℂ} (hz : z ∈ S) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F S z) =
-      (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G S z) := by
-  have hd := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
-  ext w
-  simpa only [ContinuousLinearMap.comp_apply] using!
-    congrArg (fun D : ℂ →L[ℝ] E => D w) hd
 
 private theorem mfderiv_one_eq_of_real_trace {F₁ F₂ : ℂ → M} {x : ℝ}
     (hd₁ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₁ (x : ℂ))
@@ -158,11 +150,11 @@ theorem mfderiv_range_eq_of_trace_conormal_cancellation
   have hD₁ : (show ℂ →L[ℝ] E from
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₁ S (x : ℂ)) =
       (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U₁ (x : ℂ)) :=
-    (conormal_mfderivWithin_congr heq₁ hx).trans (mfderivWithin_eq_mfderiv huniq hd₁)
+    (seam_mfderivWithin_congr heq₁ hx).trans (mfderivWithin_eq_mfderiv huniq hd₁)
   have hD₂ : (show ℂ →L[ℝ] E from
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₂ S (x : ℂ)) =
       (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U₂ (x : ℂ)) :=
-    (conormal_mfderivWithin_congr heq₂ hx).trans (mfderivWithin_eq_mfderiv huniq hd₂)
+    (seam_mfderivWithin_congr heq₂ hx).trans (mfderivWithin_eq_mfderiv huniq hd₂)
   have hsame : (show ℂ →L[ℝ] E from
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₁ S (x : ℂ)) 1 =
       (show ℂ →L[ℝ] E from

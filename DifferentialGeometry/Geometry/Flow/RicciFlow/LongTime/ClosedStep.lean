@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FlowlineUnique
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
 import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
 
 set_option autoImplicit false
 
@@ -40,7 +41,7 @@ theorem liftMap_continuous (p : PersistentModelPatch F Hold start α (sourceSlic
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b) :
     Continuous (liftMap (F := F) p.n p.first p.last p.ordered τ (p.stages τ hτ).1 (p.stages τ hτ).2) :=
   (continuous_cast (postStage_eq_stage_active F.observation p.n τ).symm).comp
-    (backwardSurvivorMap_contMDiff (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _).continuous
+    (contMDiff_survivorMap (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _).continuous
 
 theorem patch_flowline2 (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (y : (F.tower.history p.n).toHistory.backwardSurvivorDomain p.first p.last p.ordered)
@@ -140,7 +141,7 @@ theorem closed_step {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differentia
       have h1 : riemannianEDistOf Hold.metric q' a ≤ ENNReal.ofReal c.toReal := hmem
       rwa [← hcr] at h1
     exact absurd (this.trans_lt hc2) (lt_irrefl _)
-  have hB := riemannianBallOf_mono Hold.metric Hold.basepoint (hRα s hs.1).le (hρ haK)
+  have hB := DifferentialGeometry.riemannianBallOf_mono Hold.metric Hold.basepoint (hRα s hs.1).le (hρ haK)
   obtain ⟨p⟩ := hpatch s hss a (hball s hss hB)
   have hsab : s ∈ Ioo p.a p.b := ⟨p.before, p.after⟩
   let τs : Icc (0 : ℝ) (F.tower.history p.n).horizon :=

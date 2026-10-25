@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 
 set_option autoImplicit false
 
@@ -13,67 +14,6 @@ open scoped Topology
 namespace DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Parabolic.Euclidean
-
-private theorem norm_lapEval_le_F3C
-    {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : V →L[ℝ] V →L[ℝ] F) :
-    ‖lapEval A‖ ≤ Module.finrank ℝ V * ‖A‖ := by
-  have h := lapEval_dist_le A 0
-  have hd : dist A 0 = ‖A‖ := dist_zero_right A
-  rw [map_zero, dist_zero_right, hd] at h
-  exact h
-
-private theorem norm_laplacian_ballCutoff_le_F3C
-    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V] {c : V} {r R : ℝ} (hr : 0 ≤ r) (hrR : r < R) (x : V) :
-    ‖Laplacian.laplacian (ballCutoff c r R) x‖ ≤
-      Module.finrank ℝ V * ballCutoffFDeriv2Bound r R := by
-  have he : Laplacian.laplacian (ballCutoff c r R) x =
-      lapEval (ballCutoffFDeriv2 c r R x) := by
-    simp only [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis,
-      iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      fderiv_ballCutoff, fderiv_ballCutoffFDeriv, lapEval_apply]
-  rw [he]
-  exact (norm_lapEval_le_F3C _).trans (mul_le_mul_of_nonneg_left
-    (norm_ballCutoffFDeriv2_le hr hrR x) (Nat.cast_nonneg _))
-
-private theorem exists_weighted_max_ball_F3C
-    {X : Type*} [PseudoMetricSpace X] [ProperSpace X]
-    {u : X → ℝ} {c : X} {R : ℝ} (hR : 0 < R)
-    (hu : ContinuousOn u (closedBall c R)) (hc : 0 < u c) :
-    ∃ q ∈ ball c R, 0 < u q ∧
-      R * u c ≤ (R - dist q c) * u q ∧
-      ∀ y ∈ ball q ((R - dist q c) / 2), y ∈ ball c R ∧ u y ≤ 2 * u q := by
-  have hcont : ContinuousOn (fun x => (R - dist x c) * u x) (closedBall c R) :=
-    (continuousOn_const.sub (continuous_id.dist continuous_const).continuousOn).mul hu
-  obtain ⟨q, hq, hmax⟩ := (isCompact_closedBall c R).exists_isMaxOn
-    ⟨c, mem_closedBall_self hR.le⟩ hcont
-  have hmaxc : R * u c ≤ (R - dist q c) * u q := by
-    have h := hmax (mem_closedBall_self hR.le)
-    change (R - dist c c) * u c ≤ (R - dist q c) * u q at h
-    simpa only [dist_self, sub_zero] using h
-  have hpos : 0 < (R - dist q c) * u q := (mul_pos hR hc).trans_le hmaxc
-  have hdist : dist q c ≤ R := mem_closedBall.mp hq
-  have hρ : 0 < R - dist q c := by
-    by_contra hn
-    have he : R - dist q c = 0 := by linarith
-    rw [he, zero_mul] at hpos
-    exact lt_irrefl 0 hpos
-  have huq : 0 < u q := (mul_pos_iff_of_pos_left hρ).mp hpos
-  refine ⟨q, mem_ball.mpr (by linarith), huq, hmaxc, ?_⟩
-  intro y hy
-  have hyq : dist y q < (R - dist q c) / 2 := mem_ball.mp hy
-  have hyc : dist y c < R := by linarith [dist_triangle y q c]
-  refine ⟨mem_ball.mpr hyc, ?_⟩
-  have hm : (R - dist y c) * u y ≤ (R - dist q c) * u q :=
-    hmax (mem_closedBall.mpr hyc.le)
-  have hweight : (R - dist q c) / 2 ≤ R - dist y c := by
-    linarith [dist_triangle y q c]
-  by_cases hy0 : 0 ≤ u y
-  · have hm' := mul_le_mul_of_nonneg_right hweight hy0
-    nlinarith [hm]
-  · linarith
 
 variable {V F : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -125,7 +65,7 @@ private theorem norm_fderiv_center_le_cutoff_F3C
     exact norm_ballCutoffFDeriv_le hr hrR x
   have hχB (x : V) : ‖Laplacian.laplacian χ x‖ ≤
       Module.finrank ℝ V * ballCutoffFDeriv2Bound (R / 4) (R / 2) :=
-    norm_laplacian_ballCutoff_le_F3C hr hrR x
+    norm_laplacian_ballCutoff_le hr hrR x
   have hgB (x : V) : ‖Laplacian.laplacian g x‖ ≤
       B + 2 * ballCutoffFDerivBound (R / 4) (R / 2) * D +
         Module.finrank ℝ V * ballCutoffFDeriv2Bound (R / 4) (R / 2) * M := by
@@ -304,7 +244,7 @@ theorem norm_fderiv_le_gradConst
   rcases (norm_nonneg (fderiv ℝ f c)).eq_or_lt with h0 | hpos
   · rw [← h0]
     exact hrhs
-  obtain ⟨q, hq, huq, hmax, hloc⟩ := exists_weighted_max_ball_F3C hR hucont hpos
+  obtain ⟨q, hq, huq, hmax, hloc⟩ := exists_weighted_max_ball hR hucont hpos
   set r : ℝ := (R - dist q c) / 2 with hrdef
   have hdq : dist q c < R := mem_ball.mp hq
   have hr : 0 < r := by rw [hrdef]; linarith

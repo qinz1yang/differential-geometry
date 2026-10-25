@@ -94,47 +94,10 @@ theorem gZeroInner_self_le_neumann_of_g1_unit
   rw [show (1 - δ)⁻¹ = 1 / (1 - δ) from (one_div _).symm, le_div_iff₀ hcoeff]
   linarith
 
-private lemma inv_le_inv_of_le_of_pos {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
+lemma inv_le_inv_of_le_of_pos {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
     a⁻¹ ≤ b⁻¹ := by
   have ha : 0 < a := lt_of_lt_of_le hb hab
   rw [inv_le_inv₀ ha hb]; exact hab
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma gNorm_triangle
-    (g : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
-    Real.sqrt (g.inner x (a + b) (a + b)) ≤
-      Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) := by
-  have haa : 0 ≤ g.inner x a a := metric_inner_self_nonneg (I := I) (M := M) g x a
-  have hbb : 0 ≤ g.inner x b b := metric_inner_self_nonneg (I := I) (M := M) g x b
-  have hcs : g.inner x a b ≤ Real.sqrt (g.inner x a a) * Real.sqrt (g.inner x b b) := by
-    refine le_trans (le_abs_self _) ?_
-    exact abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g x a b
-  have hexpand : g.inner x (a + b) (a + b) =
-      g.inner x a a + 2 * g.inner x a b + g.inner x b b := by
-    have h1 : g.inner x (a + b) (a + b) =
-        g.inner x a (a + b) + g.inner x b (a + b) := by
-      rw [map_add (g.inner x), add_apply]
-    have h2 : g.inner x a (a + b) = g.inner x a a + g.inner x a b :=
-      map_add (g.inner x a) a b
-    have h3 : g.inner x b (a + b) = g.inner x b a + g.inner x b b :=
-      map_add (g.inner x b) a b
-    have h4 : g.inner x b a = g.inner x a b := g.symm x b a
-    rw [h1, h2, h3, h4]; ring
-  have hsum_nn : 0 ≤ Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) :=
-    add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  rw [show Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) =
-      Real.sqrt ((Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b)) ^ 2) from
-    (Real.sqrt_sq hsum_nn).symm]
-  refine Real.sqrt_le_sqrt ?_
-  rw [hexpand]
-  have hsq : (Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b)) ^ 2 =
-      g.inner x a a + 2 * (Real.sqrt (g.inner x a a) * Real.sqrt (g.inner x b b)) +
-        g.inner x b b := by
-    rw [add_sq, Real.sq_sqrt haa, Real.sq_sqrt hbb]; ring
-  rw [hsq]
-  linarith [hcs]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -151,7 +114,7 @@ private lemma gNorm_sq_sub_eq_self_le
   have hb' : Real.sqrt (g.inner x b b) ≤ Cb * Real.sqrt p := by
     have : Real.sqrt (g.inner x b b) ≤ Real.sqrt (Cb ^ 2 * p) := Real.sqrt_le_sqrt hb
     rwa [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hCb] at this
-  have htri := gNorm_triangle (I := I) (M := M) g x a b
+  have htri := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g x a b
   have hsum_le : Real.sqrt (g.inner x (a + b) (a + b)) ≤ (Ka + Cb) * Real.sqrt p := by
     calc Real.sqrt (g.inner x (a + b) (a + b))
         ≤ Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) := htri

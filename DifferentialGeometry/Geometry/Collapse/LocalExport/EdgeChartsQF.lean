@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeFullCollarFamilyQF
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -52,7 +53,7 @@ theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (h
         {x | @isEdgePoint.{uM, w} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ J, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
-        (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+        (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -94,7 +95,7 @@ theorem exists_edge_full_collar_cover_with_low_collar_smoothing {β γ : ℝ} (h
             (∀ a ∈ A ∩ ball p (190 * Δ), (Qn a).snd ≤ τ * Δ) ∧
             (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball p (190 * Δ),
               dist (Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ))) ∧
-          (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+          (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -234,7 +235,7 @@ theorem exists_edgeCharts_at_edge_points_with_low_collar_smoothing {β γ : ℝ}
         {x | @isEdgePoint.{uM, 0} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ J, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
-          (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+          (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -298,7 +299,7 @@ theorem exists_edgeCharts_at_edge_points_with_low_collar_smoothing {β γ : ℝ}
   have hL := (hcent p hp).2.1
   obtain ⟨Y, mY, q, Fp, Qn, hQn, hQprops, hcl⟩ := (hcent p hp).2.2
   have hsecbR := radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
-  have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+  have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let _ := m.rescale (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

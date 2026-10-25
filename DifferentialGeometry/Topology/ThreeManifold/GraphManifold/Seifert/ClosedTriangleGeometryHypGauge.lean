@@ -114,7 +114,7 @@ theorem screwAt_universalSL2_two_gaugeU (hm : ConnectionModel.universalSL2.baseC
     exact (recentre .universalSL2 hm v).symm_apply_apply _
   have h3 : ∀ y : ModelCoordinates, screwDiffeomorph (-2 * Real.pi / p) (-ℓ * q / p) y 2 =
       y 2 + -ℓ * q / p := fun y => by
-    rw [screwDiffeomorph_apply']
+    rw [screwDiffeomorph_apply]
     simp [fibreShift]
   rw [hS, h3, h2] at h1
   have e : -ℓ * q / ((p : ℕ) : ℝ) = -(ℓ * q / ((p : ℕ) : ℝ)) := by ring

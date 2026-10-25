@@ -1623,17 +1623,6 @@ theorem curvature_evolution_le_of_rfs_csf_curvature
   rw [hmain]
   linarith [hbound]
 
-theorem curvature_evolution_le (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
-    (x t : ℝ) (ht : t ∈ Icc s u) :
-    derivWithin (c.curvatureSq B.family.metric x) (Icc s u) t ≤
-      c.ds B.family.metric (c.ds B.family.metric (c.curvatureSq B.family.metric)) x t -
-      2 * c.normSq B.family.metric (c.normalCurvatureDerivative B.family.metric) x t +
-      2 * c.curvatureSq B.family.metric x t ^ 2 +
-      2 * B.C * (c.curvatureSq B.family.metric x t + c.curvature B.family.metric x t) :=
-  curvature_evolution_le_of_rfs_csf_curvature B hsu hwindow c hc x t ht
-
 theorem curvature_evolution_le_of_curvatureSq_le
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
@@ -1657,7 +1646,7 @@ theorem curvature_evolution_le_of_curvatureSq_le
   have hsum : c.curvatureSq B.family.metric x t + c.curvature B.family.metric x t ≤ 2 * Λ ^ 2 := by
     linarith
   have hamb := mul_le_mul_of_nonneg_left hsum (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hC)
-  have hh := curvature_evolution_le B hsu hwindow c hc x t ht
+  have hh := curvature_evolution_le_of_rfs_csf_curvature B hsu hwindow c hc x t ht
   rw [c.normSq_normalCurvatureDerivative B.family.metric (Icc s u) hc.smooth hc.immersed x t ht] at hh
   nlinarith
 
@@ -1998,7 +1987,7 @@ theorem rfs_csf_regularized_curvature (B : RicciBackground (I := I) (M := M) D a
       linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
     exact CurveMap.derivWithin_curvatureSq_le_regularized B.family.metric c s u hsu hc.smooth
       hc.immersed ε B.C hε hCnn x t ht hdiff.hasDerivWithinAt
-      (curvature_evolution_le B hsu hwindow c hc x t ht)
+      (curvature_evolution_le_of_rfs_csf_curvature B hsu hwindow c hc x t ht)
 
 theorem weighted_regularized_curvature_density_evolution_le
     (B : RicciBackground (I := I) (M := M) D a b)

@@ -37,7 +37,7 @@ private theorem mixed_bound_of_curvature (S : PartialStandardSolution)
     intro t ht
     exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos t).mpr
       ⟨ht.1, (ENNReal.ofReal_le_ofReal ht.2.le).trans_lt hθT⟩
-  have hg := chartGram_contMDiffOn_of_cartesian S.metric S.domain S.smooth
+  have hg := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric S.domain S.smooth
   have hh := curvature_endpoint_mixed_bound θ hθ N K A _ S.toSolutionOn S.isSolutionOn
     (uniqueDiffOn_lifetimeInterval S.lifetime S.lifetime_pos) hg (original_regular_dense S)
     (Or.inl (S.complete 0 (hslab ⟨le_rfl, hθ⟩))) hslab hreg hcurv

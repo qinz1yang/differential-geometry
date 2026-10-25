@@ -80,8 +80,8 @@ theorem norm_le_of_jacobi_vector {R : ℝ → F →L[ℝ] F} {Λ ρ : ℝ} (hρ 
       (jacobiSystemVec (R t) (z t, z' t)) (Icc 0 ρ) t := fun t ht => (hz t ht).prodMk (hz' t ht)
   have hw₂ : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt (fun τ => ((Z τ).1 a, (Z τ).2 a))
       (jacobiSystemVec (R t) ((Z t).1 a, (Z t).2 a)) (Icc 0 ρ) t := fun t ht =>
-    (hasDerivWithinAt_clm_apply_const (hY t ht) a).prodMk
-      (hasDerivWithinAt_clm_apply_const (hY' t ht) a)
+    (Analysis.hasDerivWithinAt_clm_apply_const (hY t ht) a).prodMk
+      (Analysis.hasDerivWithinAt_clm_apply_const (hY' t ht) a)
   have hK : ∀ t ∈ Icc 0 ρ, ‖jacobiSystemVec (R t)‖ ≤ ((⟨1 + Λ, by positivity⟩ : ℝ≥0) : ℝ) :=
     fun t ht => norm_jacobiSystemVec_le (hRbd t ht)
   have h0 : (0 : ℝ) ∈ Icc 0 ρ := ⟨le_rfl, hρ.le⟩

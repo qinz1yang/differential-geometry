@@ -23,7 +23,7 @@ private theorem translate_mem_of_support
   rw [mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul]
   simp only [PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs, le_refl]
 
-private theorem diffQuot_indicator_eq_on_support
+theorem diffQuot_indicator_eq_on_support
     {Ω : Set E} {η u : E → ℝ} (k : Fin d) (h : ℝ)
     (hηs : cthickening |h| (tsupport η) ⊆ Ω) {x : E} (hx : η x ≠ 0) :
     diffQuot k h (Ω.indicator u) x = diffQuot k h u x := by
@@ -38,7 +38,7 @@ private theorem diffQuot_indicator_eq_on_support
     simp only [PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs, le_refl]
   simp only [diffQuot_apply_of_ne k hh, indicator_of_mem hbase, indicator_of_mem hshift]
 
-private theorem memLp_cutoff_mul_diffQuot
+theorem memLp_cutoff_mul_diffQuot
     {Ω : Set E} (hΩ : MeasurableSet Ω) {η u : E → ℝ}
     (hu : MemLp u 2 (volume.restrict Ω))
     (hη : Continuous η) (hηc : HasCompactSupport η) (k : Fin d) (h : ℝ)

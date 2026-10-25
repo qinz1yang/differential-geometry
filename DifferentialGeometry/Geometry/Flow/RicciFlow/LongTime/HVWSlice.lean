@@ -32,15 +32,6 @@ section Slice
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem slice_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (s : RegularSlice F.observation) (x : s.stage.Carrier)
-    (hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x) :
-    ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
-      W.capTubeHasNeckChart Hp.epsilon := by
-  have h := sliceSlab_canonical Hp s x (by rw [slice_flow_scalar]; exact hR)
-  rw [sliceSlabR_metric_time_O3] at h
-  exact h
-
 theorem hStrongTrue (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -48,7 +39,7 @@ theorem hStrongTrue (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurger
       ∃ W : SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon ∧ True := by
   refine ⟨0, fun s _ x hR => ?_⟩
-  obtain ⟨W, hW⟩ := slice_witness Hp s x hR
+  obtain ⟨W, hW⟩ := slice_canonical_above_neck Hp s x hR
   exact ⟨W, hW, trivial⟩
 
 theorem hA1_unif (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
@@ -130,7 +121,7 @@ theorem hA1_unif (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
   have hlam : 0 < Real.sqrt (metricScalarAt (s n).metric (y n)) := Real.sqrt_pos.mpr hRypos
   refine A1_slice (s n).metric (y n) w p (Q0 := Q0) (h0 := h0)
     (lam := Real.sqrt (metricScalarAt (s n).metric (y n))) (κ := κ) hQ0n hh0pos hh01 hlam
-    hκ.le N (isCompact_univ.of_isClosed_subset (isClosed_riemannianClosedBallOf _ _ _)
+    hκ.le N (isCompact_univ.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _)
       (subset_univ _)) ?_ ?_ ?_ ?_ hℓ hℓ1
   · intro x hx v
     have hx' : x ∈ riemannianBallOf (s n).metric (y n)
@@ -304,7 +295,7 @@ theorem hvw_slice (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
       le_mul_of_one_le_left (by linarith) hC2
     rw [hRy] at hq
     linarith
-  obtain ⟨W, hWc⟩ := slice_witness Hp s w.val hRwn
+  obtain ⟨W, hWc⟩ := slice_canonical_above_neck Hp s w.val hRwn
   have hreq : W.alternative.requiresVolume := by
     cases hA : W.alternative with
     | neck _ => trivial

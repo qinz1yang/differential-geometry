@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeQuadraticBounds
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.OrderZero.Identities
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 
@@ -35,57 +36,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma gNorm_self_triangle
-    (g : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
-    Real.sqrt (g.inner x (a + b) (a + b)) ≤
-      Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) := by
-  have haa : 0 ≤ g.inner x a a := metric_inner_self_nonneg (I := I) (M := M) g x a
-  have hbb : 0 ≤ g.inner x b b := metric_inner_self_nonneg (I := I) (M := M) g x b
-  have hcs : g.inner x a b ≤ Real.sqrt (g.inner x a a) * Real.sqrt (g.inner x b b) := by
-    refine le_trans (le_abs_self _) ?_
-    exact abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g x a b
-  have hexpand : g.inner x (a + b) (a + b) =
-      g.inner x a a + 2 * g.inner x a b + g.inner x b b := by
-    have h1 : g.inner x (a + b) (a + b) =
-        g.inner x a (a + b) + g.inner x b (a + b) := by
-      rw [map_add (g.inner x), add_apply]
-    have h2 : g.inner x a (a + b) = g.inner x a a + g.inner x a b :=
-      map_add (g.inner x a) a b
-    have h3 : g.inner x b (a + b) = g.inner x b a + g.inner x b b :=
-      map_add (g.inner x b) a b
-    have h4 : g.inner x b a = g.inner x a b := g.symm x b a
-    rw [h1, h2, h3, h4]; ring
-  have hsum_nn : 0 ≤ Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) :=
-    add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  rw [show Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) =
-      Real.sqrt ((Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b)) ^ 2) from
-    (Real.sqrt_sq hsum_nn).symm]
-  refine Real.sqrt_le_sqrt ?_
-  rw [hexpand]
-  have hsq : (Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b)) ^ 2 =
-      g.inner x a a + 2 * (Real.sqrt (g.inner x a a) * Real.sqrt (g.inner x b b)) +
-        g.inner x b b := by
-    rw [add_sq, Real.sq_sqrt haa, Real.sq_sqrt hbb]; ring
-  rw [hsq]
-  linarith [hcs]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma gNorm_self_sub_triangle
-    (g : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
-    Real.sqrt (g.inner x (a - b) (a - b)) ≤
-      Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) := by
-  have h := gNorm_self_triangle (I := I) (M := M) g x a (-b)
-  have hnb : g.inner x (-b) (-b) = g.inner x b b := by
-    rw [map_neg (g.inner x), neg_apply, map_neg, neg_neg]
-  rw [hnb] at h
-  rw [show a - b = a + (-b) from by abel]
-  exact h
 
 private lemma riemann_difference_composition_scalar_bound
     (C N B a b c s q : ℝ) (hC : 0 ≤ C) (hN : 0 ≤ N) (hNB : N ≤ B)
@@ -295,9 +245,9 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
     rw [hRsub]
     apply riemann_difference_four_scalar_bound CA (C0 ^ 2 * B ^ 2) Sv Sw Su
       _ _ _ _ _ hA1_bd hA2_bd hQ1_bd hQ2_bd
-    exact le_trans (gNorm_self_triangle (I := I) (M := M) g₀ x (A1 - A2) (Q1 - Q2))
-      (add_le_add (gNorm_self_sub_triangle (I := I) (M := M) g₀ x A1 A2)
-        (gNorm_self_sub_triangle (I := I) (M := M) g₀ x Q1 Q2))
+    exact le_trans (SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x (A1 - A2) (Q1 - Q2))
+      (add_le_add (sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x A1 A2)
+        (sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x Q1 Q2))
   exact riemann_difference_square_scalar_bound
     (g₀.inner x (R1 - R0) (R1 - R0)) (g₀.inner x v v) (g₀.inner x w w) (g₀.inner x u u)
     Kc (metric_inner_self_nonneg (I := I) (M := M) g₀ x (R1 - R0))

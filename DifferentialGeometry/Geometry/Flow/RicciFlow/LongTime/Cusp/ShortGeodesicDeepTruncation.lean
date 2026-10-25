@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepColl
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepIso
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +27,7 @@ theorem exists_deepCuspMap_of_tail {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count)
   congr 1
   refine Prod.ext rfl ?_
   change halfSpaceOneLift (((halfSpaceOneLift (q.2.val 0 - b)).val 0) + b) = q.2
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith), sub_add_cancel]
+  rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith), sub_add_cancel]
   apply Subtype.ext
   ext j
   rw [Subsingleton.elim j 0]
@@ -83,7 +84,7 @@ theorem deepBoundary_image_eq :
     refine Prod.ext rfl ?_
     change halfSpaceOneLift b = q.2
     rw [← hqb]
-    exact halfSpaceOneLift_coord q.2
+    exact Geometry.Collapse.halfSpaceOneLift_val_zero_self q.2
   · intro hx
     obtain ⟨i, t, rfl⟩ := mem_iUnion.mp hx
     exact collar_zero_isBoundaryPoint T hclosed hb i t
@@ -108,13 +109,13 @@ theorem deep_intersection (i : Fin T.count) :
     rw [← hq]
     change T.cuspMap i (shift b (q.1, halfZero)) = T.cuspMap i (shift b q)
     congr 2
-    exact (DifferentialGeometry.RicciFlow.LongTime.halfZero_of_height_zero' hz).symm ▸ rfl
+    exact (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation.eq_halfZero_of_coord hz).symm ▸ rfl
   · rintro ⟨x, rfl⟩
     refine ⟨⟨⟨deepCuspMap T b i (x, halfZero), ?_⟩, rfl⟩, ⟨(x, halfZero), rfl⟩⟩
     rw [deepCuspMap_zero]
     apply mem_deepSet_cuspMap T (by linarith) i
-    · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg hb0]; linarith
-    · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg hb0]
+    · rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg hb0]; linarith
+    · rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg hb0]
 
 include hb in
 theorem deep_exhausts :

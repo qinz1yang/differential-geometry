@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ChartField
 import DifferentialGeometry.Geometry.Boundary.LocalFlow
 import DifferentialGeometry.Geometry.Boundary.CollarCoordinates
 import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
 
 noncomputable section
 open Set Function Filter Topology Manifold TopologicalSpace
@@ -12,37 +13,6 @@ open scoped ContDiff
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Geometry.Boundary
-
-private theorem hasDerivWithinAt_chartField
-    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-    (I : ModelWithCorners ℝ E H) [IsManifold I 1 M]
-    (p : M) {V : (y : M) → TangentSpace I y} {γ : ℝ → M} {s : Set ℝ}
-    (hγ : IsMIntegralCurveOn γ V s) {t : ℝ} (ht : t ∈ s)
-    (hsrc : γ t ∈ (extChartAt I p).source) :
-    HasDerivWithinAt ((extChartAt I p) ∘ γ)
-      (chartField I p V (extChartAt I p (γ t))) s t := by
-  have hsrc' : γ t ∈ (chartAt H p).source := by simpa only [extChartAt_source] using hsrc
-  have he : chartField I p V (extChartAt I p (γ t)) =
-      (show E →L[ℝ] E from mfderiv I 𝓘(ℝ, E) (extChartAt I p) (γ t)) (V (γ t)) := by
-    let Q : M → E := fun y => (mfderiv I 𝓘(ℝ, E) (extChartAt I p) y) (V y)
-    have hh : chartField I p V (extChartAt I p (γ t)) =
-        Q ((extChartAt I p).symm (extChartAt I p (γ t))) :=
-      chartField_eq_mfderiv I p V ((extChartAt I p).map_source hsrc)
-    rw [(extChartAt I p).left_inv hsrc] at hh
-    exact hh
-  apply hasDerivWithinAt_iff_hasFDerivWithinAt.mpr
-  apply HasMFDerivWithinAt.hasFDerivWithinAt
-  apply (HasMFDerivWithinAt.comp t ((mdifferentiableAt_extChartAt (I := I) hsrc').hasMFDerivAt.hasMFDerivWithinAt)
-    (hγ t ht) (Set.subset_preimage_image _ _)).congr_mfderiv
-  apply ContinuousLinearMap.ext
-  intro a
-  change ℝ at a
-  let L : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I p) (γ t)
-  let v : E := V (γ t)
-  change L (a • v) = a • chartField I p V (extChartAt I p (γ t))
-  rw [map_smul]
-  exact congrArg (fun w : E => a • w) he.symm
 
 private theorem isMIntegralCurveOn_Icc_local_unique
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -141,20 +111,6 @@ private theorem isMIntegralCurveOn_Icc_unique_of_interior
       (hγ.mono Ioo_subset_Icc_self) (hη.mono Ioo_subset_Icc_self) hsame
   apply hopen.of_subset_closure hγ.continuousOn hη.continuousOn Ioo_subset_Icc_self
   rw [closure_Ioo hb.ne]
-
-private theorem isMIntegralCurveOn_reverse
-    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-    (I : ModelWithCorners ℝ E H)
-    {V : (y : M) → TangentSpace I y} {γ : ℝ → M} {b : ℝ}
-    (hγ : IsMIntegralCurveOn γ V (Icc (0 : ℝ) b)) :
-    IsMIntegralCurveOn (fun t => γ (b - t)) (-V) (Icc (0 : ℝ) b) := by
-  have hh := ((hγ.comp_mul (-1)).comp_add (-b)).mono
-    (show Icc (0 : ℝ) b ⊆ {t | (t + -b) * -1 ∈ Icc (0 : ℝ) b} from by
-      intro t ht
-      change 0 ≤ (t + -b) * -1 ∧ (t + -b) * -1 ≤ b
-      constructor <;> linarith [ht.1, ht.2])
-  simpa only [comp_def, mul_neg_one, neg_add, neg_neg, neg_add_eq_sub, neg_one_smul] using hh
 
 private theorem isMIntegralCurveOn_Icc_unique_of_interior_of_eq_right
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

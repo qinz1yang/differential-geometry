@@ -192,7 +192,7 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt [NeZero (Module.finrank ℝ E
   have hu : u ∈ Ioo 0 T' := ⟨by linarith [ht.1], by linarith [ht.2]⟩
   let grad' : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun r =>
     ⟨fun y => gradFun (I := I) (g' r) (f (r + t₀)) y,
-      gradFun_contMDiff_total_section (I := I) (g' r) (f (r + t₀)).contMDiff⟩
+      gradFun_contMDiff_total (I := I) (g' r) (f (r + t₀)).contMDiff⟩
   let X' : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun r => (-1 : ℝ) • grad' r
   have hode' : ∀ y : M, ∀ r ∈ Ioo (0 : ℝ) T',
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ' s : M → M) y) (Ici (0 : ℝ)) r
@@ -214,7 +214,7 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt [NeZero (Module.finrank ℝ E
       rfl
     rw [hX]
     exact hcomp.congr_mfderiv (by ext; rfl)
-  have hpush := flow_slot_deriv (g' u) X' T' Φ' hode' hjoint' u hu x v w
+  have hpush := Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt_of_neg_velocity_aux (g' u) X' T' Φ' hode' hjoint' u hu x v w
   have hlie : lieDerivMetric (I := I) (g' u) (X' u) ((Φ' u : M → M) x)
       (mfderiv I I (Φ' u : M → M) x v) (mfderiv I I (Φ' u : M → M) x w) =
       -(2 * hessFun (I := I) (g' u) (f (u + t₀)) ((Φ' u : M → M) x)

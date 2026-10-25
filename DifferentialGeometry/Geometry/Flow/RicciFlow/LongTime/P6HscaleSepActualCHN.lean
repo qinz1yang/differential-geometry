@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilOfOuterSupplyCHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilOfOuterSupplyP6HC2
 
 set_option autoImplicit false
 
@@ -81,7 +82,7 @@ theorem hscaleSep_slot_of_actualLate_S14CXW_CHN {P : OrientedThreeStage.{u}} {g 
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hLate hacc hrad hord
     ε C1 C2 Ctime hε hC1 hC2 hCt
   exact ObservedHistory.hscaleSep_of_ceiling
-    (hdeltaq_of_scrsPlus_P6HC2_CHN εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.hdeltaq_of_scrsPlus εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
       hacc hrad hord)
     (ObservedHistory.hrec_of_lateRecords
       (ObservedHistory.late_records_of_supply hLate))

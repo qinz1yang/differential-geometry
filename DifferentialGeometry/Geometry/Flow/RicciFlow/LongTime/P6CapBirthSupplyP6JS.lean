@@ -37,14 +37,10 @@ theorem qcan_le_radius (S : PreparedSpatialChain pBase C P g) (m : ℕ) :
     exact le_max_left _ _
   exact hq.trans (hQ.trans h3)
 
-theorem radius_antitone (S : PreparedSpatialChain pBase C P g) :
-    Antitone (fun m => (S.state m).radius) :=
-  antitone_nat_of_succ_le fun n => (S.successor n).radius_le
-
 theorem invSq_radius_mono (S : PreparedSpatialChain pBase C P g) {m M : ℕ} (h : m ≤ M) :
     ((S.state m).radius ^ 2)⁻¹ ≤ ((S.state M).radius ^ 2)⁻¹ :=
   inv_anti₀ (pow_pos (S.state M).radius_pos 2)
-    (pow_le_pow_left₀ (S.state M).radius_pos.le (radius_antitone S h) 2)
+    (pow_le_pow_left₀ (S.state M).radius_pos.le (PreparedSpatialChain.state_radius_antitone S h) 2)
 
 theorem qcan_le_qcanSup (S : PreparedSpatialChain pBase C P g) {v : ℝ} {m : ℕ}
     (hm : m ≤ ⌈v⌉₊) : (S.state m).prepared.qcan ≤ qcanSup S v :=
@@ -204,7 +200,7 @@ theorem neckRadius_diagonal_le_band (S : PreparedSpatialChain pBase C P g) {v : 
   have hleft : ∀ i < Nat.find (exists_activation_ge v), (5 / 6 : ℝ) * 3 ^ i < v :=
     fun i hi => not_le.mp (Nat.find_min (exists_activation_ge v) hi)
   rw [neckRadius_diagonal_eq_band S _ hv hright hleft]
-  refine radius_antitone S ?_
+  refine PreparedSpatialChain.state_radius_antitone S ?_
   by_contra hlt
   have h1 := le_of_lt_bandIdx (not_le.mp hlt)
   have h3 : (0 : ℝ) < 3 ^ Nat.find (exists_activation_ge v) := by positivity
@@ -226,12 +222,6 @@ theorem scale_gt_of_params {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
       (R.static b).neck.scale :=
   RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta R hΛ le_rfl le_rfl le_rfl b
 
-theorem birth_arith {Q r δ ρ Cb s : ℝ} (hr : 0 < r) (hδ : 0 < δ) (hρ : 0 < ρ)
-    (hQ : Q ≤ (r ^ 2)⁻¹) (hδρ : δ * ρ ≤ r) (hCb : 2 * δ ^ 2 ≤ Cb)
-    (hs : (2 * (δ ^ 2 * ρ) ^ 2)⁻¹ < s) : Q ≤ Cb * s :=
-  DifferentialGeometry.Analysis.Estimates.le_mul_of_inv_sq_and_two_mul_sq_le
-    hr hδ hρ hQ hδρ hCb hs
-
 def CapBirthSupply (Ho : ℕ → RetainedCoreHistory.{u}) (thr : ℕ → ℝ)
     (p : ℕ → CutoffParameters) (ρt Cb : ℕ → ℝ) : Prop :=
   ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
@@ -249,7 +239,7 @@ theorem capBirthBudget_of_supply {Ho : ℕ → RetainedCoreHistory.{u}} {thr : �
   intro n i hi b
   obtain ⟨hΛ, hCb, hδρ⟩ := hsup n i hi
   have ht : 0 ≤ (Ho n).time i.succ := (Ho n).toHistory.time_nonneg i.succ
-  exact birth_arith (hρt n) ((p n).delta_pos _ ht) ((p n).neckRadius_pos _ ht) (hQ n) hδρ hCb
+  exact Analysis.Estimates.le_mul_of_inv_sq_and_two_mul_sq_le (hρt n) ((p n).delta_pos _ ht) ((p n).neckRadius_pos _ ht) (hQ n) hδρ hCb
     (scale_gt_of_params (recordsK n i hi) hΛ b)
 
 section Instances
@@ -354,20 +344,10 @@ theorem exists_farRadius_violates {s Cb rprev : ℝ} (hs : 0 < s) (hCb : 0 < Cb)
       _ = (Cb * s + 1)⁻¹ := one_div _
   linarith
 
-theorem two_step_core {δ ρ₀ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hρ : 0 < ρ₀) :
-    ∃ ρ₁ ρ₂ : ℝ, 0 < ρ₂ ∧ ρ₂ ≤ ρ₁ ∧ ρ₁ ≤ ρ₀ ∧ δ * ρ₀ ≤ ρ₁ ∧ δ * ρ₁ ≤ ρ₂ ∧ ρ₂ < δ * ρ₀ :=
-  DifferentialGeometry.Analysis.Estimates.exists_two_step_contraction_undershoot hδ0 hδ1 hρ
-
 theorem sub_sq_div_le_sub_div {σ L R : ℝ} (hL : 1 ≤ L) (hR : 0 < R) :
     σ - L ^ 2 / R ≤ σ - L / R := by
   have h : L / R ≤ L ^ 2 / R := div_le_div_of_nonneg_right (by nlinarith) hR.le
   linarith
-
-theorem window_le_three_of_normalized {h Tno c Tn σ L R τ : ℝ} (hc : 0 < c)
-    (hcT : c * Tn = Tno) (h2c : 2 * c < Tno) (hT1 : 1 ≤ Tno) (hσ : Tn - 1 / 2 ≤ σ - L / R)
-    (hh : h ≤ Tno + 1) (hτ : c * (σ - L / R) ≤ τ) : h ≤ 3 * τ :=
-  DifferentialGeometry.Analysis.Estimates.le_three_mul_of_normalized_window
-    hc hcT h2c hT1 hσ hh hτ
 
 theorem hbirth_horizon_of_supply {pBase : CutoffParameters}
     {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}

@@ -246,7 +246,7 @@ private lemma natAdd_ne_castAdd {r s : ℕ} (j : Fin s) (i : Fin r) :
     Fin.natAdd r j ≠ Fin.castAdd s i := fun h => castAdd_ne_natAdd i j h.symm
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma update_castAdd_first
+lemma update_castAdd_first
     {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
     (fun k : Fin r => Function.update v (Fin.castAdd s i) c (Fin.castAdd s k)) =
       Function.update (fun k : Fin r => v (Fin.castAdd s k)) i c := by
@@ -261,7 +261,7 @@ private lemma update_castAdd_first
     exact hk (Fin.castAdd_injective r s h.symm).symm
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma update_castAdd_first_noop_last
+lemma update_castAdd_first_noop_last
     {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
     (fun j : Fin s => Function.update v (Fin.castAdd s i) c (Fin.natAdd r j)) =
       (fun j : Fin s => v (Fin.natAdd r j)) := by
@@ -271,7 +271,7 @@ private lemma update_castAdd_first_noop_last
   rw [ite_eq_right (natAdd_ne_castAdd j i)]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma update_natAdd_last_noop_first
+lemma update_natAdd_last_noop_first
     {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
     (fun k : Fin r => Function.update v (Fin.natAdd r j) c (Fin.castAdd s k)) =
       (fun k : Fin r => v (Fin.castAdd s k)) := by
@@ -281,7 +281,7 @@ private lemma update_natAdd_last_noop_first
   rw [ite_eq_right (castAdd_ne_natAdd k j)]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma update_natAdd_last
+lemma update_natAdd_last
     {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
     (fun k : Fin s => Function.update v (Fin.natAdd r j) c (Fin.natAdd r k)) =
       Function.update (fun k : Fin s => v (Fin.natAdd r k)) j c := by

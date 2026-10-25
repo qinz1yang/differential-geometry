@@ -466,7 +466,7 @@ private theorem halfSpaceOneLift_coordinate (s : EuclideanHalfSpace 1) :
   change max (s.1 0) 0 = s.1 0
   exact max_eq_left s.2
 
-private theorem halfZero_coord : halfZero.1 0 = 0 := rfl
+theorem halfZero_coord : halfZero.1 0 = 0 := rfl
 
 private theorem halfZero_eq_lift : halfZero = halfSpaceOneLift 0 := by
   conv_lhs => rw [← halfSpaceOneLift_coordinate halfZero, halfZero_coord]

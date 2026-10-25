@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+import DifferentialGeometry.Topology.Manifold.OneManifold.CompactIntersectionFacesBCF
 
 set_option autoImplicit false
 
@@ -22,19 +23,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
-
-theorem relInterior_inter {Y : Type*} [TopologicalSpace Y] {Bs A B : Set Y} :
-    Subtype.val '' interior (Subtype.val ⁻¹' (A ∩ B) : Set Bs) =
-      Subtype.val '' interior (Subtype.val ⁻¹' A : Set Bs) ∩
-        Subtype.val '' interior (Subtype.val ⁻¹' B : Set Bs) := by
-  ext x
-  simp only [DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff, mem_inter_iff]
-  constructor
-  · rintro ⟨hx, O, hO, hxO, hOAB⟩
-    exact ⟨⟨hx, O, hO, hxO, fun y hy => (hOAB hy).1⟩, ⟨hx, O, hO, hxO, fun y hy => (hOAB hy).2⟩⟩
-  · rintro ⟨⟨hx, O, hO, hxO, hOA⟩, ⟨-, O', hO', hxO', hOB⟩⟩
-    exact ⟨hx, O ∩ O', hO.inter hO', ⟨hxO, hxO'⟩,
-      fun y hy => ⟨hOA ⟨hy.1.1, hy.2⟩, hOB ⟨hy.1.2, hy.2⟩⟩⟩
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -182,7 +170,7 @@ theorem slim_piece_frontier_eq
     exact hOK ⟨hxO, hxB⟩
   have hint : Subtype.val '' interior
       (Subtype.val ⁻¹' (Kb ∩ C.slimC3) : Set C.slimBs) = rK ∩ rC :=
-    relInterior_inter
+    DifferentialGeometry.Topology.relInterior_inter
   have h1 : (Kb ∩ C.slimC3) \ Subtype.val '' interior
       (Subtype.val ⁻¹' (Kb ∩ C.slimC3) : Set C.slimBs) =
       ((Kb \ rK) ∩ rC) ∪ (rK ∩ (C.slimC3 \ rC)) := by

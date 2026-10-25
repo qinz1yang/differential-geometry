@@ -258,7 +258,7 @@ theorem zero_adapted_physical
       (scaleMetric ((P.zero.zero k hk).radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g)).inner x
       (((P.zero.zero k hk).radius / r)⁻¹ • ((P.zero.zero k hk).radius • w₀))
       (((P.zero.zero k hk).radius / r)⁻¹ • ((P.zero.zero k hk).radius • w₀)) = 1 := by
-    rw [scaleMetric_inner, scaleMetric_inner, gInner_smul_self, gInner_smul_self, hw₀]
+    rw [scaleMetric_inner, scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     exact zero_adapted_phys_unit_scalar_KA5_BAUGP _ _ (ne_of_gt hR) (ne_of_gt hlam)
   have hT := htest x hx1 y hy hsep _ hu
     (zero_double_geodesic_KA5_BAUGP g hmetric hR hlam ((P.zero.zero k hk).radius • w₀)

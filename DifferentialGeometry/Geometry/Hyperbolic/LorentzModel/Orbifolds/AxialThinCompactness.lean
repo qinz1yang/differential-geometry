@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Normal
 
 noncomputable section
 
@@ -17,24 +18,6 @@ open HyperbolicConvexity AxisGeometry BoundaryStabilizer
 open OrbifoldStrata ElementaryEnds OrbifoldThinRegions CuspCrossSections
 
 variable {n : ℕ}
-
-theorem axisFoot_normal_geod (ξ η : BoundaryH n) (hne : ξ ≠ η)
-    (y : HUpper n) (hy : axisFoot ξ η hne y ≠ y) (t : ℝ) :
-    axisFoot ξ η hne (geodFromTo (axisFoot ξ η hne y) y hy t) = axisFoot ξ η hne y := by
-  apply Eq.symm
-  apply eq_axisFoot_of_dist_le ξ η hne _ _ (axisFoot_mem ξ η hne y)
-  apply (Real.cosh_strictMonoOn.le_iff_le dist_nonneg dist_nonneg).mp
-  rw [cosh_dist_normal_geod ξ η hne y hy _ (axisFoot_mem ξ η hne y),
-    cosh_dist_normal_geod ξ η hne y hy _ (axisFoot_mem ξ η hne _),
-    dist_self, Real.cosh_zero, mul_one]
-  exact le_mul_of_one_le_right (Real.cosh_pos _).le (Real.one_le_cosh _)
-
-theorem dist_normal_axisFoot (ξ η : BoundaryH n) (hne : ξ ≠ η)
-    (y : HUpper n) (hy : axisFoot ξ η hne y ≠ y) (t : ℝ) :
-    dist (geodFromTo (axisFoot ξ η hne y) y hy t)
-      (axisFoot ξ η hne (geodFromTo (axisFoot ξ η hne y) y hy t)) = |t| := by
-  rw [axisFoot_normal_geod]
-  simpa only [geodFromTo_zero, sub_zero] using dist_geodFromTo hy t 0
 
 theorem exists_frontier_ge_of_eventually_notMem
     {X : Type*} [TopologicalSpace X] {Z : Set X} (hZ : IsClosed Z)

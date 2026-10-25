@@ -136,7 +136,7 @@ private theorem projected_affine_geodesic_properties
     rw [hspeed]
     nlinarith only [ha]
 
-private theorem quarter_negative : (-1 / 4 : ℝ) < 0 := by norm_num
+theorem quarter_negative : (-1 / 4 : ℝ) < 0 := by norm_num
 
 private theorem contMDiff_geodFromTo (x y : H₃) (hxy : x ≠ y) :
     ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (HyperbolicConvexity.geodFromTo x y hxy) := by

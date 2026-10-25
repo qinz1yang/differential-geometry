@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.SmoothRepresentative
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Representative
+import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.SmoothTensorAllOrderCompleteness
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -54,49 +55,6 @@ private lemma chartTargetEuclid_sdiff_chartPouKernel_subset' (α : M) :
       chartTargetEuclid (I := I) (M := M) α :=
   Set.sdiff_subset
 
-private lemma superCriticalChartComponent_ae_zero_off_kernel
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (w : TensorL2 r s g) (α : M)
-    (P₀ : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorCompIdx
-      (E := E) r s) :
-    (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s w α P₀ :
-        Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-      =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartPouKernel (I := I) (M := M) α)] (fun _ : EuclN => (0 : ℝ)) := by
-  classical
-  have h_ae :
-      ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
-        y ∉ chartPouKernel (I := I) (M := M) α →
-          ((tensorL2ChartComponent (I := I) (M := M) g r s w α P₀ :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 :=
-    tensorL2ChartComponent_ae_zero_off_chartPouKernel
-      (I := I) (M := M) g r s w α P₀
-  have hV_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α \
-      chartPouKernel (I := I) (M := M) α) :=
-    (chartTargetEuclid_sdiff_chartPouKernel_isOpen' (I := I) (M := M) α).measurableSet
-  have h_ae_V :
-      ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartPouKernel (I := I) (M := M) α)),
-        y ∉ chartPouKernel (I := I) (M := M) α →
-          ((tensorL2ChartComponent (I := I) (M := M) g r s w α P₀ :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
-    refine ae_mono ?_ h_ae
-    show (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartPouKernel (I := I) (M := M) α) ≤
-      chartLebesgueMeasure (I := I) (M := M) α
-    rw [show chartLebesgueMeasure (I := I) (M := M) α =
-        (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α) from rfl]
-    exact Measure.restrict_mono_set _
-      (chartTargetEuclid_sdiff_chartPouKernel_subset' (I := I) (M := M) α)
-  rw [Filter.EventuallyEq, ae_restrict_iff' hV_meas]
-  filter_upwards [(ae_restrict_iff' hV_meas).mp h_ae_V] with y hy
-  intro hy_V
-  exact hy hy_V hy_V.2
-
 theorem exists_smooth_supercritical_chart_component_representative
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : TensorL2 r s g) (α : M)
@@ -136,7 +94,7 @@ theorem exists_smooth_supercritical_chart_component_representative
   have hu_ae_zero :
       u =ᵐ[(volume : Measure EuclN).restrict (Ω \ K)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    superCriticalChartComponent_ae_zero_off_kernel
+    tensorL2ChartComponent_aeEq_zero_off_chartPouKernel
       (I := I) (M := M) g r s w α P₀
   obtain ⟨u_smooth, hu_smooth_cdiff, hu_smooth_compact, hu_smooth_tsupp,
       hu_ae_u_smooth⟩ :=
@@ -162,7 +120,7 @@ private def chosenComp_w (w : TensorL2 r s g)
     (exists_smooth_supercritical_chart_component_representative
       (I := I) (M := M) g r s w α P (fun k => h_all k α P))
 
-private lemma chosenComp_w_contDiffOn (w : TensorL2 r s g)
+lemma chosenComp_w_contDiffOn (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
         (wChartComp (I := I) (M := M) g r s w α P₀)
@@ -211,17 +169,6 @@ private lemma chosenComp_w_ae_eq (w : TensorL2 r s g)
     (exists_smooth_supercritical_chart_component_representative
       (I := I) (M := M) g r s w α P (fun k => h_all k α P))).2.2.2
 
-private lemma chosenComp_w_hu (w : TensorL2 r s g)
-    (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
-      MemWkp (d := Module.finrank ℝ E) (2 * k) 2
-        (wChartComp (I := I) (M := M) g r s w α P₀)
-        (chartTargetEuclid (I := I) (M := M) α))
-    (α : M) :
-    ∀ P : TensorCompIdx (E := E) r s,
-      ContDiffOn ℝ ∞ (chosenComp_w (I := I) (M := M) g r s w h_all α P)
-        (chartTargetEuclid (I := I) (M := M) α) :=
-  fun P => chosenComp_w_contDiffOn (I := I) (M := M) g r s w h_all α P
-
 private lemma chosenComp_w_hsupp (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
@@ -243,7 +190,7 @@ private def wSmoothChart (w : TensorL2 r s g)
     (α : M) : SmoothCcTensor g r s :=
   tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
     (chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (chosenComp_w_hu (I := I) (M := M) g r s w h_all α)
+    (chosenComp_w_contDiffOn (I := I) (M := M) g r s w h_all α)
     (chosenComp_w_hsupp (I := I) (M := M) g r s w h_all α)
 
 private lemma tensorChartComponentRaw_wSmoothChart_self (w : TensorL2 r s g)
@@ -260,7 +207,7 @@ private lemma tensorChartComponentRaw_wSmoothChart_self (w : TensorL2 r s g)
   tensorChartComponentRaw_tensorBundleSectionOfChartComponents
     (I := I) (M := M) g r s α
     (chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (chosenComp_w_hu (I := I) (M := M) g r s w h_all α)
+    (chosenComp_w_contDiffOn (I := I) (M := M) g r s w h_all α)
     (chosenComp_w_hsupp (I := I) (M := M) g r s w h_all α) P hy
 
 private lemma wSmoothChart_toSection_eq_zero_off_source (w : TensorL2 r s g)
@@ -273,7 +220,7 @@ private lemma wSmoothChart_toSection_eq_zero_off_source (w : TensorL2 r s g)
   tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
     (I := I) (M := M) g r s α
     (chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (chosenComp_w_hu (I := I) (M := M) g r s w h_all α)
+    (chosenComp_w_contDiffOn (I := I) (M := M) g r s w h_all α)
     (chosenComp_w_hsupp (I := I) (M := M) g r s w h_all α) hx
 
 private lemma tensorChartComponentRaw_wSmoothChart_eq_zero_off_source
@@ -313,40 +260,6 @@ private lemma wSmooth_eq (w : TensorL2 r s g)
     wSmooth (I := I) (M := M) g r s w h_all =
       ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         wSmoothChart (I := I) (M := M) g r s w h_all α := rfl
-
-omit [I.Boundaryless] in
-private lemma transportChartCenters_subset_chartAtlasPOU_finset' (β : M) :
-    transportChartCenters (I := I) (M := M) β ⊆
-      chartAtlasPOUFinset (I := I) (M := M) := by
-  intro γ hγ
-  rw [mem_transportChartCenters] at hγ
-  rw [chartAtlasPOU_finset_mem]
-  exact hγ.mono (Set.inter_subset_left)
-
-private lemma ae_eq_of_ae_eq_restrict_of_eqOn_compl'
-    {X : Type*} [MeasurableSpace X] {μ : Measure X}
-    {f h : X → ℝ} {t : Set X} (ht : MeasurableSet t)
-    (h_restrict : f =ᵐ[μ.restrict t] h)
-    (h_compl : ∀ x, x ∉ t → f x = h x) :
-    f =ᵐ[μ] h := by
-  rw [Filter.EventuallyEq, MeasureTheory.ae_iff]
-  have h_diff_subset : {x | ¬ f x = h x} ⊆ t := by
-    intro x hx
-    by_contra hxt
-    exact hx (h_compl x hxt)
-  have h_inter : {x | ¬ f x = h x} = {x | ¬ f x = h x} ∩ t :=
-    (Set.inter_eq_left.mpr h_diff_subset).symm
-  rw [Filter.EventuallyEq, MeasureTheory.ae_iff] at h_restrict
-  rw [MeasureTheory.Measure.restrict_apply₀'] at h_restrict
-  · rwa [h_inter]
-  · exact ht.nullMeasurableSet
-
-private lemma ite_finsetSum_eq_finsetSum_ite'
-    {ι : Type*} (t : Finset ι) (p : Prop) [Decidable p] (f : ι → ℝ) :
-    (if p then ∑ a ∈ t, f a else 0) = ∑ a ∈ t, (if p then f a else 0) := by
-  by_cases hp : p
-  · simp only [ite_eq_left hp]
-  · simp only [ite_eq_right hp, Finset.sum_const_zero]
 
 open Classical in
 private lemma chartPushedRaw_ite_transitionSum_eq_finsetSum_w (w : TensorL2 r s g)
@@ -388,7 +301,7 @@ private lemma chartPushedRaw_ite_transitionSum_eq_finsetSum_w (w : TensorL2 r s 
                 α Q.1 Q.2 x
           else 0) := by
     funext x
-    exact ite_finsetSum_eq_finsetSum_ite' (Finset.univ) _ _
+    exact ite_finsetSum_eq_finsetSum_ite (Finset.univ) _ _
   rw [h_ite]
   exact chartPushedRaw_finsetSum (I := I) (M := M) β
     (Finset.univ : Finset (TensorCompIdx (E := E) r s))
@@ -518,17 +431,6 @@ private lemma chartKernelCutoffPushed_toEuclidean_extChartAt
       (toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) γ hz),
     symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) γ hz]
 
-omit [CompactSpace M] [I.Boundaryless] in
-private lemma chartPushedPouWeight_toEuclidean_extChartAt'
-    (α : M) {z : M} (hz : z ∈ (chartAt H α).source) :
-    chartPushedPouWeight (I := I) (M := M) α
-        ((toEuclidean (E := E)) (extChartAt I α z)) =
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
-  unfold chartPushedPouWeight
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _
-      (toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) α hz),
-    symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) α hz]
-
 private lemma wChartComp_ae_eq_chartKernelCutoffPushed_mul (w : TensorL2 r s g)
     (γ : M) (Q : TensorCompIdx (E := E) r s) :
     wChartComp (I := I) (M := M) g r s w γ Q
@@ -554,7 +456,7 @@ private lemma wChartComp_ae_eq_chartKernelCutoffPushed_mul (w : TensorL2 r s g)
             (chartTargetEuclid (I := I) (M := M) γ \
               chartPouKernel (I := I) (M := M) γ)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    superCriticalChartComponent_ae_zero_off_kernel (I := I) (M := M) g r s w γ Q
+    tensorL2ChartComponent_aeEq_zero_off_chartPouKernel (I := I) (M := M) g r s w γ Q
   have h_off_restrict :
       wChartComp (I := I) (M := M) g r s w γ Q
         =ᵐ[((volume : Measure EuclN).restrict
@@ -818,7 +720,7 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
           dsimp only [W]
           exact chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target
         rw [hWy, zero_mul, zero_mul]
-    exact ae_eq_of_ae_eq_restrict_of_eqOn_compl' hΩ_meas h_on_overlap
+    exact Integration.Measure.ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩ_meas h_on_overlap
       h_off_overlap
   refine h_goal.trans ?_
   exact (Filter.EventuallyEq.refl _ W).mul hB_eq.symm
@@ -1011,7 +913,7 @@ private lemma chartTransitionTransportCLM_w_ae_zero_of_notMem (w : TensorL2 r s 
           (I := I) (M := M) β α hρα_ne hχβ)
       have hw_zero : chartPushedPouWeight (I := I) (M := M) α
           (chartTransitionEuclid (I := I) (M := M) β α y) = 0 := by
-        rw [hT_eq, chartPushedPouWeight_toEuclidean_extChartAt'
+        rw [hT_eq, chartPushedPouWeight_toEuclidean_extChartAt
           (I := I) (M := M) α hz_sourceα, hρα]
       have hy_gate' : (if chartPushedPouWeight (I := I) (M := M) α
             (chartTransitionEuclid (I := I) (M := M) β α y) = 0 then
@@ -1047,31 +949,7 @@ private lemma chartTransitionTransportCLM_w_ae_zero_of_notMem (w : TensorL2 r s 
       rw [h_coeff_zero, zero_mul]
     · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target,
         zero_mul]
-  exact ae_eq_of_ae_eq_restrict_of_eqOn_compl' hΩ_meas h_on_overlap h_off_overlap
-
-private lemma transportSum_w_ae_zero_of_notMem (w : TensorL2 r s g)
-    (α β : M) (P₀ : TensorCompIdx (E := E) r s)
-    (hα : α ∉ transportChartCenters (I := I) (M := M) β) :
-    (fun y => ∑ Q : TensorCompIdx (E := E) r s,
-        ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-            (tensorL2ChartComponent (I := I) (M := M) g r s w α Q) :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-      =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
-      (fun _ : EuclN => (0 : ℝ)) := by
-  classical
-  have h_each : ∀ Q : TensorCompIdx (E := E) r s,
-      ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-          (tensorL2ChartComponent (I := I) (M := M) g r s w α Q) :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ)
-        =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] (fun _ : EuclN => (0 : ℝ)) :=
-    fun Q => chartTransitionTransportCLM_w_ae_zero_of_notMem
-      (I := I) (M := M) g r s w α β P₀ Q hα
-  have h_sum := finsetSum_ae_eq (I := I) (M := M) β
-    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-    (fun Q _ => h_each Q)
-  refine h_sum.trans (Filter.EventuallyEq.of_eq ?_)
-  funext y
-  rw [Finset.sum_const_zero]
+  exact Integration.Measure.ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩ_meas h_on_overlap h_off_overlap
 
 open Classical in
 private lemma wSmooth_tensorL2ChartComponent_eq (w : TensorL2 r s g)
@@ -1135,7 +1013,7 @@ private lemma wSmooth_tensorL2ChartComponent_eq (w : TensorL2 r s g)
       g r s w β P₀).trans ?_)
   have h_subset : transportChartCenters (I := I) (M := M) β ⊆
       chartAtlasPOUFinset (I := I) (M := M) :=
-    transportChartCenters_subset_chartAtlasPOU_finset' (I := I) (M := M) β
+    transportChartCenters_subset_chartAtlasPOU_finset (I := I) (M := M) β
   set F : M → EuclN → ℝ := fun α y =>
     chartPushedRaw I β
         (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
@@ -1184,7 +1062,7 @@ private lemma wSmooth_tensorL2ChartComponent_eq (w : TensorL2 r s g)
       intro α hα
       have hα_notin : α ∉ transportChartCenters (I := I) (M := M) β :=
         (Finset.mem_sdiff.mp hα).2
-      have h_zero := transportSum_w_ae_zero_of_notMem
+      have h_zero := transportSum_u_ae_zero_of_notMem
         (I := I) (M := M) g r s w α β P₀ hα_notin
       filter_upwards [h_zero] with y hy
       rw [hF_def]

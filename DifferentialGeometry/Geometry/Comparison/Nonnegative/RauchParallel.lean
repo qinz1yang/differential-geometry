@@ -8,6 +8,7 @@ import Mathlib.Topology.UniformSpace.Dini
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 
 set_option autoImplicit false
 
@@ -37,14 +38,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem rauch_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem dist_le_arcLength (g : SmoothRiemannianMetric I M)
@@ -56,7 +49,7 @@ theorem dist_le_arcLength (g : SmoothRiemannianMetric I M)
     exact intervalIntegral.integral_nonneg hab fun _ _ => Real.sqrt_nonneg _
   have h := Geodesic.riemannianEDist_le_arcLength (I := I) g hab hη
     fun t _ => hEnorm (η t) _
-  rw [← rauch_toReal_eq_dist (I := I)]
+  rw [← Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   calc (riemannianEDist I (η a) (η b)).toReal
       ≤ (ENNReal.ofReal (arcLength (I := I) g η a b)).toReal :=
         ENNReal.toReal_mono ENNReal.ofReal_ne_top h

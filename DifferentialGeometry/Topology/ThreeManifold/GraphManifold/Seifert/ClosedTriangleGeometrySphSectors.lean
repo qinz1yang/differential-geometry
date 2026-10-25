@@ -125,7 +125,7 @@ theorem im_rot_rotOne_neg {z : ℂ} (hd1 : 1 + conj K.σ.vertexOne * z ≠ 0)
     by_contra hn
     rw [not_lt] at hn
     exact absurd hpos (not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg hn (normSq_nonneg _)))
-  rw [im_exp_neg_mul]
+  rw [CompactShape.im_exp_neg_mul_eq]
   exact neg_lt_zero.mpr hX
 
 theorem im_rot_rotTwo_neg {z : ℂ} (hd : 0 < (1 + conj K.σ.vertexTwo * z).re)
@@ -141,12 +141,12 @@ theorem im_rot_rotTwo_neg {z : ℂ} (hd : 0 < (1 + conj K.σ.vertexTwo * z).re)
     by_contra hn
     rw [not_lt] at hn
     exact absurd hpos (not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg hn hp.le))
-  rw [im_exp_neg_mul]
+  rw [CompactShape.im_exp_neg_mul_eq]
   exact neg_lt_zero.mpr hX
 
 theorem im_rot_three_neg {z : ℂ} (h : 0 < K.σ.wallSide 1 z) :
     (exp (-((K.σ.θ₃ : ℂ) * I)) * z).im < 0 := by
-  rw [im_exp_neg_mul]
+  rw [CompactShape.im_exp_neg_mul_eq]
   change 0 < (exp ((K.σ.θ₃ : ℂ) * I) * conj z).im at h
   exact neg_lt_zero.mpr h
 

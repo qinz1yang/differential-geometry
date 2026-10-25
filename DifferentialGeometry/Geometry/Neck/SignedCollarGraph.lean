@@ -9,17 +9,6 @@ namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev S := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private theorem between_signed (σ u v z : ℝ) (hσ : σ = 1 ∨ σ = -1)
-    (horder : σ * u < σ * v) :
-    min u v ≤ z ∧ z ≤ max u v ↔ σ * u ≤ σ * z ∧ σ * z ≤ σ * v := by
-  rcases hσ with rfl | rfl
-  · simp only [one_mul] at horder ⊢
-    rw [min_eq_left horder.le, max_eq_right horder.le]
-  · have hvu : v ≤ u := by linarith
-    rw [min_eq_right hvu, max_eq_left hvu]
-    simp only [neg_one_mul]
-    constructor <;> rintro ⟨h₀, h₁⟩ <;> constructor <;> linarith only [h₀, h₁]
-
 theorem cylindricalChart.exists_signed_graph_band_of_gradient_close
     {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [TopologicalSpace H] {J : ModelWithCorners ℝ F H}
@@ -127,7 +116,7 @@ theorem cylindricalChart.exists_signed_graph_band_of_gradient_close
     have hset : {x : S × ℝ | τ₁ * u x.1 ≤ τ₁ * x.2 ∧ τ₁ * x.2 ≤ τ₁ * v x.1} =
         {x : S × ℝ | min (u x.1) (v x.1) ≤ x.2 ∧ x.2 ≤ max (u x.1) (v x.1)} := by
       ext x
-      exact (between_signed τ₁ _ _ _ hτ₁ (hord x.1)).symm
+      exact (raw_between_iff_signed τ₁ _ _ _ hτ₁ (hord x.1)).symm
     refine ⟨fun p ↦ τ₁ * u p, fun p ↦ τ₁ * v p, continuous_const.mul hucont,
       continuous_const.mul hvcont, hord, ha, hb, ?_, ?_, ?_, ?_⟩
     · simpa only [L, ite_eq_left rfl, ← mul_assoc, hsquare₁, one_mul] using huface
@@ -146,7 +135,7 @@ theorem cylindricalChart.exists_signed_graph_band_of_gradient_close
         {x : S × ℝ | min (u x.1) (v x.1) ≤ x.2 ∧ x.2 ≤ max (u x.1) (v x.1)} := by
       ext x
       simpa only [mem_ofPred_eq, min_comm, max_comm] using
-        (between_signed τ₁ _ _ _ hτ₁ (hord x.1)).symm
+        (raw_between_iff_signed τ₁ _ _ _ hτ₁ (hord x.1)).symm
     refine ⟨fun p ↦ τ₁ * v p, fun p ↦ τ₁ * u p, continuous_const.mul hvcont,
       continuous_const.mul hucont, hord, ha, hb, ?_, ?_, ?_, ?_⟩
     · simpa only [R, show (-1 : ℝ) ≠ 1 by norm_num, ite_false, ← mul_assoc, hsquare₁,

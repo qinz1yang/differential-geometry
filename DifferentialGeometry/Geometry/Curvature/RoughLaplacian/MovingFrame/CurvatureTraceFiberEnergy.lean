@@ -47,15 +47,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] in
-private lemma g_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
 private lemma riemannianFiberNormSq_eq_sum_toModel_sq
@@ -447,8 +438,8 @@ theorem exists_uniform_genuineCurvTracePureR_fiberNormSq_bound
         0 ≤ g.inner x v v * g.inner x w w *
           riemannianFiberNormSq (I := I) (M := M) g 0 s x T :=
       mul_nonneg
-        (mul_nonneg (g_inner_self_nonneg (I := I) (M := M) g x v)
-          (g_inner_self_nonneg (I := I) (M := M) g x w))
+        (mul_nonneg (metric_inner_self_nonneg (I := I) (M := M) g x v)
+          (metric_inner_self_nonneg (I := I) (M := M) g x w))
         (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 s x T)
     have hstep : Ccurv x * g.inner x v v * g.inner x w w *
           riemannianFiberNormSq (I := I) (M := M) g 0 s x T ≤

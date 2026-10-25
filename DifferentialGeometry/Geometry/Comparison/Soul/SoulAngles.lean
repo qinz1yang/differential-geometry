@@ -45,13 +45,6 @@ private theorem growth_of_upper_support {f : ℝ → ℝ} {a b c : ℝ}
     c * (b - a) ≤ f b - f a := by
   exact DifferentialGeometry.Analysis.Calculus.growth_of_upper_support hab hf hsupp
 
-private theorem escape_of_growth {f : ℝ → ℝ} {R c : ℝ}
-    (hf : Continuous f) (hstart : R < f 0) (hc : 0 ≤ c)
-    (hg : ∀ a b : ℝ, a ≤ b → (∀ t ∈ Ioc a b, R ≤ f t) →
-      c * (b - a) ≤ f b - f a) :
-    ∀ t : ℝ, 0 ≤ t → R < f t ∧ c * t ≤ f t - f 0 := by
-  exact DifferentialGeometry.Analysis.Calculus.escape_of_growth hf hstart hc hg
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -90,7 +83,7 @@ theorem soul_unit_minimizing_initial
     rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hlen]
   have hu : g.inner p u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
       inv_mul_cancel₀ hd.ne', one_pow]
   have hsmul : d • u = v := by
     dsimp only [u]
@@ -473,7 +466,7 @@ theorem exists_globalIntegralCurve_of_bounded
     apply ENNReal.ofReal_le_ofReal
     apply (Real.sqrt_le_left hC).mpr
     change g.inner (γ t) (f (γ t) • V (γ t)) (f (γ t) • V (γ t)) ≤ C ^ 2
-    rw [gInner_smul_self (I := I)]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I)]
     have hfval := hf01 (mem_range_self (γ t))
     have hf_sq : (f (γ t)) ^ 2 ≤ 1 := by nlinarith [hfval.1, hfval.2]
     exact (mul_le_mul_of_nonneg_left (hbound (γ t)) (sq_nonneg _)).trans
@@ -500,7 +493,7 @@ theorem exists_globalIntegralCurve_of_bounded
   exact hh
 
 omit [ConnectedSpace M] in
-private theorem soul_distance_upper_support
+theorem soul_distance_upper_support
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p q : M) (hpq : 0 < dist p q) :
     ∃ ρ : M → ℝ, ∃ u : TangentSpace I q,
@@ -532,7 +525,7 @@ private theorem soul_distance_upper_support
   refine ⟨ρ, u, hρ, hval, ?_, ?_, ?_, ?_⟩
   · simpa only [soul_riemannian_toReal (I := I)] using hupper
   · dsimp only [u]
-    rw [gInner_smul_self (I := I), hspeed, neg_sq, ← mul_pow,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I), hspeed, neg_sq, ← mul_pow,
       inv_mul_cancel₀ hpq.ne', one_pow]
   · have hcont := congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm p v 1) (-1)
     rw [neg_add_cancel, intrinsicGeodesic_zero, hv] at hcont
@@ -585,7 +578,7 @@ theorem escape_of_outward_integralCurve
     (hstart : R < dist p (γ 0)) :
     ∀ t : ℝ, 0 ≤ t → R < dist p (γ t) ∧ c * t ≤ dist p (γ t) - dist p (γ 0) := by
   have hγc : Continuous γ := continuous_iff_continuousAt.mpr (fun t => (hγ t).continuousAt)
-  apply escape_of_growth (continuous_const.dist hγc) hstart hc
+  apply Analysis.Calculus.escape_of_growth (continuous_const.dist hγc) hstart hc
   intro a b hab hfar
   exact distance_growth_of_outward_integralCurve (I := I) g hEnorm p V hγ hab
     (fun t ht => hR.trans_le (hfar t ht)) (fun t ht => hout (γ t) (hfar t ht))

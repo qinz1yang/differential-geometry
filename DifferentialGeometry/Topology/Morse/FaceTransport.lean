@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import DifferentialGeometry.Topology.Ehresmann.FaceTransportField
 import DifferentialGeometry.Topology.Ehresmann.FaceTransportInvariance
 import DifferentialGeometry.Topology.Ehresmann.FaceTransportNeighborhoods
+import DifferentialGeometry.Topology.FiberBundle.DiskFibre
 
 set_option autoImplicit false
 
@@ -18,40 +19,6 @@ variable {E F H Y : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
   [I.Boundaryless] [T2Space Y] [SigmaCompactSpace Y]
-
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
-  [IsManifold I ∞ Y] [I.Boundaryless] [T2Space Y] [SigmaCompactSpace Y] in
-private theorem hasFDerivAt_time_comp_of_total_zero
-    (g : Y × ℝ → F) (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ g)
-    (γ : ℝ → Y) (t : ℝ) (v : TangentSpace I (γ t))
-    (hγ : HasMFDerivAt 𝓘(ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight v))
-    (hz : mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) g (γ t, t) (v, 1) = 0) :
-    HasFDerivAt (fun u => g (γ u, u)) (0 : ℝ →L[ℝ] F) t := by
-  have hq : HasMFDerivAt 𝓘(ℝ) (I.prod 𝓘(ℝ)) (fun u => (γ u, u)) t
-      (((1 : ℝ →L[ℝ] ℝ).smulRight v).prod (1 : ℝ →L[ℝ] ℝ)) :=
-    hγ.prodMk (hasMFDerivAt_id (I := 𝓘(ℝ)) (x := t))
-  have hdg : HasMFDerivAt (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) g (γ t, t)
-      (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) g (γ t, t)) :=
-    ((hg (γ t, t)).mdifferentiableAt (by simp)).hasMFDerivAt
-  have hc := hdg.comp (f := fun u => (γ u, u)) t hq
-  let L : E × ℝ →L[ℝ] F := mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) g (γ t, t)
-  let w : E := v
-  have hz' : L (w, 1) = (0 : F) := hz
-  have heq : L.comp (((1 : ℝ →L[ℝ] ℝ).smulRight w).prod (1 : ℝ →L[ℝ] ℝ)) = 0 := by
-    apply ContinuousLinearMap.ext
-    intro r
-    change L (r • w, r) = 0
-    have hp : (r • w, r) = r • (w, (1 : ℝ)) := by
-      apply Prod.ext
-      · rfl
-      · change r = r * 1
-        exact (mul_one r).symm
-    rw [hp, map_smul]
-    rw [hz', smul_zero]
-  have hc' : HasFDerivAt (fun u => g (γ u, u))
-      (L.comp (((1 : ℝ →L[ℝ] ℝ).smulRight w).prod (1 : ℝ →L[ℝ] ℝ))) t := hc.hasFDerivAt
-  rw [heq] at hc'
-  exact hc'
 
 theorem exists_ambientDiffeomorph_sublevel_of_compact_transport
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
@@ -85,7 +52,7 @@ theorem exists_ambientDiffeomorph_sublevel_of_compact_transport
     have hγc : Continuous γ := continuous_iff_continuousAt.mpr
       (fun t => (hflow s t y).continuousAt)
     have hqc : Continuous q := hγc.prodMk continuous_id
-    have hInv := face_invariant_on_Icc_of_neighborhood_derivatives
+    have hInv := Analysis.sublevel_level_invariant_on_Icc_of_neighborhood_derivatives
       (fun t => h (q t)) (fun t => T (q t)) (hh.continuous.comp hqc) (hT.continuous.comp hqc)
       a c (isOpen_interior.preimage hqc) (isOpen_interior.preimage hqc)
       (fun t ht hta htc => hASA ⟨ht, hta, htc⟩)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamGlobal
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
 
 set_option autoImplicit false
 
@@ -134,7 +135,7 @@ theorem exists_normalParametrization_data
     intro s
     refine contMDiffAt_finsetSum fun α _ => contMDiffAt_finsetSum fun β _ => ?_
     have hGs : ContMDiffAt 𝓘(ℝ, EB) 𝓘(ℝ, ℝ) mm (fun s => G s α β) s :=
-      contMDiffAt_inner_along g hmm_le (hσreg α s) (hσreg β s)
+      contMDiffAt_inner_field_tube g hmm_le (hσreg α s) (hσreg β s)
     exact hGs.smul contMDiffAt_const
   have hJsP : ∀ s a, Js s (P s a) = Js s a := fun s a =>
     (congrArg (Js s) (hP_apply s a)).trans (hJsJv s _ (hJs_nor s a))
@@ -255,7 +256,7 @@ theorem exists_normalParametrization_data
       have hid : ContMDiffAt I.tangent I.tangent mm
           (fun v : TangentBundle I M => (⟨v.proj, v.snd⟩ : TangentBundle I M)) v :=
         contMDiffAt_id
-      exact contMDiffAt_inner_along g hmm_le hid ((hσtreg α v.proj hv).comp v hproj)
+      exact contMDiffAt_inner_field_tube g hmm_le hid ((hσtreg α v.proj hv).comp v hproj)
     have hvec : ContMDiffAt I.tangent 𝓘(ℝ, EuclideanSpace ℝ (Fin K)) mm
         (fun v : TangentBundle I M => ∑ α, g.inner v.proj v.snd (σt α v.proj) • e α) v :=
       contMDiffAt_finsetSum fun α _ => (hcoefs α).smul contMDiffAt_const

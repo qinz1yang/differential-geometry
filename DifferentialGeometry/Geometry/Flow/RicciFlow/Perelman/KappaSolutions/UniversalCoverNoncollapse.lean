@@ -26,13 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-omit [CompleteSpace E] [T2Space M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
-  [SemilocallySimplyConnectedSpace M] [Inhabited M] in
-private theorem coverNoncollapseSecondCountable (I : ModelWithCorners ℝ E H) :
-    SecondCountableTopology M := by
-  let _ : SecondCountableTopology H := I.secondCountableTopology
-  exact ChartedSpace.secondCountable_of_sigmaCompact H M
-
 private local instance coverNoncollapseMeasurable : MeasurableSpace M := borel M
 private local instance coverNoncollapseBorel : BorelSpace M := ⟨rfl⟩
 private local instance coverNoncollapseLiftMeasurable :
@@ -57,7 +50,7 @@ theorem universalCover_tensor_noncollapsed
       riemannianBallOf (I := I) (UniversalCover.liftedMetric (I := I) g) x r,
       r ^ 4 * normSq0S (I := I) (UniversalCover.liftedMetric (I := I) g) y 4
         (metricRm04At (I := I) (UniversalCover.liftedMetric (I := I) g) y) ≤ 1) :
-    let _ : SecondCountableTopology M := coverNoncollapseSecondCountable (M := M) I
+    let _ : SecondCountableTopology M := Geometry.Comparison.Volume.universalCoverNoncollapseSecondCountable (M := M) I
     ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure (I := I) (M := UniversalCover M)
         (UniversalCover.liftedMetric (I := I) g)
@@ -78,13 +71,13 @@ theorem universalCover_solution_slice_noncollapsed
         (UniversalCover.liftedMetric (I := I) (S.base.metric (time : ℝ))) y 4
         (metricRm04At (I := I)
           (UniversalCover.liftedMetric (I := I) (S.base.metric (time : ℝ))) y) ≤ 1) :
-    let _ : SecondCountableTopology M := coverNoncollapseSecondCountable (M := M) I
+    let _ : SecondCountableTopology M := Geometry.Comparison.Volume.universalCoverNoncollapseSecondCountable (M := M) I
     ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure (I := I) (M := UniversalCover M)
         (UniversalCover.liftedMetric (I := I) (S.base.metric (time : ℝ)))
         (riemannianBallOf (I := I)
           (UniversalCover.liftedMetric (I := I) (S.base.metric (time : ℝ))) x r) := by
-  let _ : SecondCountableTopology M := coverNoncollapseSecondCountable (M := M) I
+  let _ : SecondCountableTopology M := Geometry.Comparison.Volume.universalCoverNoncollapseSecondCountable (M := M) I
   apply universalCover_tensor_noncollapsed (S.base.metric (time : ℝ))
     kappa ?_ x r hr hcurvature
   intro p rho hrho hRm

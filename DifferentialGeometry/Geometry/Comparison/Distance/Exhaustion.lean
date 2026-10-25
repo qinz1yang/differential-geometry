@@ -156,7 +156,7 @@ private theorem hessFun_comp_of_contDiff
     hphiDeriv.contMDiff.comp hf
   have hgradf : ContMDiff I (I.prod (modelWithCornersSelf Real E)) ∞
       (T% fun y : M ↦ gradFun (I := I) g f y) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    gradFun_contMDiff_total (I := I) g hf
   have hgradEq :
       (fun y : M ↦ gradFun (I := I) g (phi ∘ f) y) =
         coeffFun • fun y : M ↦ gradFun (I := I) g f y := by
@@ -457,7 +457,7 @@ theorem exists_proper_distance_exhaustion
           g.inner x
               (gradientFun (I := I) g hbar x)
               (gradientFun (I := I) g hbar x) ≤ C := by
-        rw [hgradEq, Geometry.Riemannian.Exponential.gInner_smul_self
+        rw [hgradEq, DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self
           (I := I) g x, hrhoNorm]
         simp only [mul_one]
         have habs := hDfirst (rho x)
@@ -668,7 +668,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
           g.inner x
               (gradientFun (I := I) g hbar x)
               (gradientFun (I := I) g hbar x) ≤ C := by
-        rw [hgradEq, Geometry.Riemannian.Exponential.gInner_smul_self
+        rw [hgradEq, DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self
           (I := I) g x, hrhoNorm]
         simp only [mul_one]
         have habs := hDfirst (rho x)

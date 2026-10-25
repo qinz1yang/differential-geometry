@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitDerivativeCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAlternativesLocalPullCompact
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
 
 set_option autoImplicit false
 
@@ -11,44 +14,9 @@ open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.scaleMetric_restrictOpen
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.riemannianBallOf_scaleMetric_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpen ObservedHistory.riemannianBallOf_scaleMetric_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 universe u
-
-private theorem closedBall_one_subset_of_ball_eq_window_P6L {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
-    (hW : (W : Set M) = riemannianBallOf g b ((k + 3 : ℕ) : ℝ)) (z : M)
-    (hz : z ∈ riemannianClosedBallOf g b ((k + 1 : ℕ) : ℝ)) :
-    riemannianClosedBallOf g z 1 ⊆ W := by
-  intro w hw
-  rw [hW]
-  have hz' : riemannianEDistOf g b z ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) := hz
-  have hw' : riemannianEDistOf g z w ≤ ENNReal.ofReal 1 := hw
-  change riemannianEDistOf g b w < ENNReal.ofReal ((k + 3 : ℕ) : ℝ)
-  calc riemannianEDistOf g b w ≤ riemannianEDistOf g b z + riemannianEDistOf g z w :=
-        riemannianEDistOf_triangle _ _ _ _
-    _ ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) + ENNReal.ofReal 1 := add_le_add hz' hw'
-    _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) + 1) :=
-        (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
-    _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
-        (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
-
-private theorem lt_ofReal_div_of_ofReal_mul_lt_P6L {a b : ℝ} (ha : 0 < a) {d : ENNReal}
-    (h : ENNReal.ofReal a * d < ENNReal.ofReal b) : d < ENNReal.ofReal (b / a) := by
-  have hd : d ≠ ⊤ := by
-    rintro rfl
-    rw [ENNReal.mul_top (ENNReal.ofReal_pos.mpr ha).ne'] at h
-    exact (not_top_lt h)
-  rw [← ENNReal.ofReal_toReal hd, ← ENNReal.ofReal_mul ha.le] at h
-  obtain ⟨h1, hb⟩ := (ENNReal.ofReal_lt_ofReal_iff').mp h
-  rw [← ENNReal.ofReal_toReal hd]
-  refine (ENNReal.ofReal_lt_ofReal_iff' ).mpr ⟨?_, div_pos hb ha⟩
-  rw [lt_div_iff₀ ha]
-  linarith
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -235,8 +203,8 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L :
       simpa using (Hs n).activeStage_mem (ts n)
     rw [hcn 0 ⟨neg_nonpos.mpr (hτ k).le, le_rfl⟩ hdom, zero_div, add_zero,
       ObservedHistory.scaleMetric_restrictOpen]
-    exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _
-      (closedBall_one_subset_of_ball_eq_window_P6L _ _ _ k hWn _ hz)
+    exact FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset _ _ _ _
+      (closedBall_one_subset_of_ball_eq _ _ _ k hWn _ hz)
   have hsmall : Real.exp 1 * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) *
       Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k n s) z) := by
     refine lt_of_le_of_lt ?_ ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
@@ -433,7 +401,7 @@ theorem survivor_blocks_scalar_le_at_distance_P6L
   have hd : riemannianEDistOf ((Hs n).stageMetric j.val v) (fs j z) (fs j x) <
       ENNReal.ofReal (max Dd 1 / Real.sqrt (R n)) := by
     rw [hs1, edistOf_scale] at hzx
-    have h1 := lt_ofReal_div_of_ofReal_mul_lt_P6L (Real.sqrt_pos.mpr hR0) hzx
+    have h1 := lt_ofReal_div_of_ofReal_mul_lt (Real.sqrt_pos.mpr hR0) hzx
     have h2 := edistOf_le_of_quad_of_localDiffeomorph
       (localPullMetric ((Hs n).stageMetric j.val v) (fs j) (hfs j))
       ((Hs n).stageMetric j.val v) (fs j) (hfs j) one_pos

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePositiveFamily
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -21,14 +22,12 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem poleInterior_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem exists_boundary_pole_interior_family (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) (v : E)
     (hin : ∃ w : modelBoundary.boundaryE, ∃ c : ℝ, 0 < c ∧
       v = fderiv ℝ (modelBoundaryParam I) b w + c • modelBoundary.inwardCoordE) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      poleInterior_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -49,7 +48,7 @@ theorem exists_boundary_pole_interior_family (g : SmoothRiemannianMetric I M) (p
                 (boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2) ∧
               HasGeodesicEquationAt k (fun t => ρ (q.1, t)) q.2 := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    poleInterior_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

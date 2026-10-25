@@ -73,7 +73,7 @@ theorem exists_lift_of_solidPt {z : ℂ} (hz : ‖z‖ ≤ 3) (w : Circle) :
       change (2 : ℝ) • (1 / 2 : ℝ) • z = z
       rw [smul_smul]
       norm_num
-    have e2 : q.2 ^ (E.splitCharts h hlin).e₀ = w := zpow_zpow_unit he₀ w
+    have e2 : q.2 ^ (E.splitCharts h hlin).e₀ = w := AnnulusStraightening.zpow_sign_zpow_sign he₀ w
     rw [e1, e2]
 
 theorem cutMap_solidPt_three (τ : Torus) :
@@ -136,7 +136,7 @@ theorem exists_lift_of_hostPt {z : ℂ} (hz : z ∈ planarModel 3) (ν : Circle)
         rw [hpt, hostChart_hostInv]
       have e2 : E.liftFib h hlin q = ν := by
         unfold liftFib
-        rw [hu, hθ, zpow_zpow_unit he₁, mul_comm ν, mul_inv_cancel_left]
+        rw [hu, hθ, AnnulusStraightening.zpow_sign_zpow_sign he₁, mul_comm ν, mul_inv_cancel_left]
       rw [e1, e2]
 
 theorem exists_solidPt_eq {y : E.toTorus.cutCarrier.Carrier}
@@ -189,7 +189,6 @@ theorem coreMap_boundarySphere_eq_cap (c : (E.splitSeamTube j b h hlin).Boundary
   rw [K.boundary_eq c, Diffeomorph.apply_symm_apply,
     coreMap_of_mem K ((E.splitSeamTube j b h hlin).boundarySphere_mem_core c p)]
   rfl
-
 
 namespace SideCap
 

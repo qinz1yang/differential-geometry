@@ -67,7 +67,7 @@ noncomputable def firstOrderActionSecondToFirstOrder
     (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-private theorem grad_jet_two_le_three
+theorem grad_jet_two_le_three
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (W : SmoothCcTensor g 0 s) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -83,7 +83,7 @@ private theorem grad_jet_two_le_three
   nlinarith only [sq_nonneg ‖W‖]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-private theorem grad_jet_one_le_two
+theorem grad_jet_one_le_two
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (W : SmoothCcTensor g 0 s) :
     covariantJetNormSq (I := I) (M := M) g 1
@@ -215,9 +215,9 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
                 covariantJetNormSq (I := I) (M := M) g 2 C₁) *
             ‖ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) W‖ := by
   obtain ⟨B0, hB0, hB0bound⟩ :=
-    operator_field_composition_h2_h1_to_h1_bound (I := I) (M := M) hDim g 0 2 2
+    exists_sobolev_norm_comp_le_of_h2_h1 (I := I) (M := M) hDim g 0 2 2
   obtain ⟨B1, hB1, hB1bound⟩ :=
-    operator_field_composition_h2_h1_to_h1_bound (I := I) (M := M) hDim g 0 3 2
+    exists_sobolev_norm_comp_le_of_h2_h1 (I := I) (M := M) hDim g 0 3 2
   obtain ⟨K, hK, hKbound⟩ :=
     exists_spectralSobolevNorm_le_of_covariantJetNormSq_le_sq (I := I) (M := M) g 2 1
   obtain ⟨J2, hJ2, hJ2bound⟩ :=
@@ -277,7 +277,7 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
       (B0 * B * D) ^ 2 := by
     have hsq := pow_le_pow_left₀
       (norm_nonneg (⟨Y0⟩ : SmoothCcTensorH1 g 0 2)) hY0norm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 2 Y0] at hsq
+    rw [h1_norm_sq_jet (I := I) (M := M) g 0 2 Y0] at hsq
     simpa only [covariantJetNormSq, Finset.sum_range_succ,
       Finset.sum_range_zero, zero_add, Nat.reduceAdd,
       iteratedCovGrad_zero, iteratedCovGrad_succ] using hsq
@@ -285,7 +285,7 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
       (B1 * B * D) ^ 2 := by
     have hsq := pow_le_pow_left₀
       (norm_nonneg (⟨Y1⟩ : SmoothCcTensorH1 g 0 2)) hY1norm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 2 Y1] at hsq
+    rw [h1_norm_sq_jet (I := I) (M := M) g 0 2 Y1] at hsq
     simpa only [covariantJetNormSq, Finset.sum_range_succ,
       Finset.sum_range_zero, zero_add, Nat.reduceAdd,
       iteratedCovGrad_zero, iteratedCovGrad_succ] using hsq

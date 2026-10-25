@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
 import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
 
 set_option autoImplicit false
 
@@ -20,16 +21,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private theorem reference_pair_norm {v : EuclideanSpace ℝ (Fin 2)} {a : ℝ}
-    (ha : 0 ≤ a) (hv : ∀ j, |v j| ≤ a) : ‖v‖ ≤ 2 * a := by
-  have hsq : ‖v‖ ^ 2 = v 0 ^ 2 + v 1 ^ 2 := by
-    simp [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two, Real.norm_eq_abs]
-  have h0 := (sq_le_sq₀ (abs_nonneg (v 0)) ha).mpr (hv 0)
-  have h1 := (sq_le_sq₀ (abs_nonneg (v 1)) ha).mpr (hv 1)
-  rw [sq_abs] at h0 h1
-  nlinarith only [hsq, h0, h1, ha, norm_nonneg v]
-
-private theorem reference_plane_scale {X : Type*} [MetricSpace X]
+theorem reference_plane_scale {X : Type*} [MetricSpace X]
     (Q : X → WithLp 2 (ℝ × ℝ)) (p x y : X) (Δ q : ℝ) :
     planeReferenceIsometry (planeComparisonMap Q p x Δ q y) =
       q⁻¹ • planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y) := by
@@ -39,7 +31,7 @@ private theorem reference_plane_scale {X : Type*} [MetricSpace X]
   · rw [planeComparisonMap_of_not_mem hy, planeComparisonMap_of_not_mem hy,
       map_zero, smul_zero]
 
-private theorem reference_scaled_derivative
+theorem reference_scaled_derivative
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -160,7 +152,7 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
   have hGram (y : M) (hy : y ∈ ball x 305) :
       ‖(mvfderiv (I := I) F y).comp (mvfderiv (I := I) F y).adjoint -
         ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))‖ < γ / 4 := by
-    apply lt_of_le_of_lt (rankTwo_gram_operator_bound _
+    apply lt_of_le_of_lt (Analysis.InnerProductSpace.rank_two_gram_operator_bound _
       (fun j => gradFun g (f j) y) hc ?_ ?_) hcγ
     · intro v i
       rw [edgeReferenceCoordinates_derivative (hfAt y hy)]
@@ -192,7 +184,7 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
     have hRy : y ∈ ball x (R + 3) := _root_.Metric.ball_subset_ball (by linarith only [hR, h100]) hy
     have he : ‖F y - planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y)‖ ≤
         2 * (ε * dist y x + ε ^ 2 / 40) := by
-      apply reference_pair_norm (by positivity)
+      apply rankTwo_norm_le (by positivity)
       intro j
       simpa only [F, edgeReferenceCoordinates, PiLp.sub_apply] using (hvalue j y hRy).le
     rw [reference_plane_scale]
@@ -244,7 +236,7 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
     have hy305 := _root_.Metric.ball_subset_ball h300.le hy
     have hgradχ : q • gradFun g (fun z => χ z j) y = gradFun g (f j) y := by
       change q • gradFun g (q⁻¹ • f j) y = _
-      rw [DifferentialGeometry.Geometry.Connection.gradFun_const_smul g q⁻¹
+      rw [DifferentialGeometry.Geometry.Operator.gradFun_const_smul g q⁻¹
         ((hfAt y hy305 j).mdifferentiableAt (by simp)), smul_smul,
         mul_inv_cancel₀ hqpos.ne', one_smul]
     rw [hgradχ]
@@ -297,7 +289,7 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
       field_simp
     rw [hder, htarget]
     apply lt_of_le_of_lt
-      (reference_pair_norm (a := ε + ε ^ 2 / 40) (by positivity) ?_)
+      (rankTwo_norm_le (a := ε + ε ^ 2 / 40) (by positivity) ?_)
       (by linarith only [hεγ, hεsq, hε])
     intro j
     have ht := htest j y hy305 z hzR (by linarith only [hq, hyz] : 1 / 2 < dist y z)

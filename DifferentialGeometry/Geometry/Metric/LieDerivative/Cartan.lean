@@ -41,11 +41,11 @@ theorem metric_compat_coord_identity
   have hint : extChartAt I α x ∈ interior ((extChartAt I α).target : Set E) :=
     (mem_chartLeviCivitaGoodSet_iff.mp hx).2.2
   exact
-    partialDeriv_chartGramOnE_eq_chartChristoffel_sum (I := I) g α i j k hint
+    Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) g α i j k hint
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma cartan_trivToE_self_apply (x : M) (v : TangentSpace I x) :
+lemma cartan_trivToE_self_apply (x : M) (v : TangentSpace I x) :
     trivToE (I := I) x x v = v := by
   classical
   have h := TangentBundle.continuousLinearMapAt_trivializationAt (𝕜 := ℝ) (I := I)

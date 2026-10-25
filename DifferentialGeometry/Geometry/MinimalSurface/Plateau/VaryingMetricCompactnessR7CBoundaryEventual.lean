@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CoveringLift
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CBoundaryDecay
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CLift
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 
 set_option autoImplicit false
 
@@ -68,7 +69,7 @@ theorem eventually_boundary_dyadic_decay [T3Space M] [SecondCountableTopology M]
     have h1 := (abs_le.mp (hrn x (hWB' x.property) v)).2
     have h2 := hGle x v
     rw [SmoothRiemannianMetric.restrictOpen_inner] at h2
-    have h3 := metric_inner_self_nonneg G (x : M) v
+    have h3 := DifferentialGeometry.metric_inner_self_nonneg G (x : M) v
     linarith
   have hlo : ∀ x ∈ O, ∀ v : TangentSpace 𝓘(ℝ, E) x, G.inner x v v ≤ 2 * (Gn n).inner x v v := by
     intro x hx v
@@ -99,7 +100,7 @@ theorem eventually_boundary_dyadic_decay [T3Space M] [SecondCountableTopology M]
     have h := congrArg (fun f : freeLoop M => f (t : loopCircle)) htr
     change u n (diskBoundary (t : loopCircle)) = Γ (σ (t : loopCircle)) at h
     rw [h, hψl]
-  have hinc := lift_increment_lt_of_circle_modulus hψc hψl (by norm_num)
+  have hinc := lift_increment_lt_of_dist_lt hψc hψl (by norm_num)
     (hn σ hσ htr)
   have hmod : ∀ a b : ℝ, a ≤ b → b - a ≤ η / 2 → ψL b - ψL a ≤ 2 / 3 := by
     intro a b hab hba
@@ -130,7 +131,7 @@ theorem eventually_boundary_dyadic_decay [T3Space M] [SecondCountableTopology M]
         ≤ ∫ z in closedBall (0 : ℂ) 1,
             2 * diskMapEnergyDensity (Gn n) (diskExtension (u n)) z :=
           integral_mono_of_nonneg (Eventually.of_forall fun z => div_nonneg
-            (add_nonneg (metric_inner_self_nonneg G _ _) (metric_inner_self_nonneg G _ _))
+            (add_nonneg (DifferentialGeometry.metric_inner_self_nonneg G _ _) (DifferentialGeometry.metric_inner_self_nonneg G _ _))
             (by norm_num)) ((hu n).finiteEnergy.const_mul 2) (Eventually.of_forall hpt)
       _ = 2 * riemannianDiskArea (Gn n) (u n) := by rw [integral_const_mul, hEn]
       _ ≤ 2 * Λ := by linarith [hA n]

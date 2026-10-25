@@ -185,7 +185,7 @@ theorem exists_level_annulus (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
       rw [hcrit]
       simp
     linarith
-  obtain ⟨h', hh's, hh'per, hh'lev, hh'P, -, hemb⟩ := exists_embedded_slices h5 hfs hreg hF's
+  obtain ⟨h', hh's, hh'per, hh'lev, hh'P, -, hemb⟩ := exists_embedded_level_slices h5 hfs hreg hF's
     hF'per hF'lev (U := {z : ℝ × ℝ | z.2 < 1 / 8} ∪ {z | 7 / 8 < z.2})
     (P := {z : ℝ × ℝ | z.2 ≤ 1 / 16} ∪ {z | 15 / 16 ≤ z.2})
     ((isOpen_lt continuous_snd continuous_const).union (isOpen_lt continuous_const continuous_snd))

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.SlotSwapPairingCalculus
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TopOrder.Transport
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -64,24 +65,6 @@ private lemma cons_cons_comp_decomposeFin_double {α : Type*} {s : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma domDomCongrSection_add {s : ℕ} (σ : Equiv.Perm (Fin s))
-    (A B : SmoothCcTensor g 0 s) :
-    domDomCongrSection (I := I) g σ (A + B) =
-      domDomCongrSection (I := I) g σ A + domDomCongrSection (I := I) g σ B := by
-  refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g (fun x => ?_)
-  rw [domDomCongrSection_unitModel (I := I) g σ (A + B) x,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) (M := M) g s A B x,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) (M := M) g s
-      (domDomCongrSection (I := I) g σ A) (domDomCongrSection (I := I) g σ B) x,
-    domDomCongrSection_unitModel (I := I) g σ A x,
-    domDomCongrSection_unitModel (I := I) g σ B x]
-  refine ContinuousMultilinearMap.ext (fun w => ?_)
-  rw [ContinuousMultilinearMap.domDomCongr_apply, add_apply,
-    add_apply, ContinuousMultilinearMap.domDomCongr_apply,
-    ContinuousMultilinearMap.domDomCongr_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma domDomCongrSection_swap_swap (T : SmoothCcTensor g 0 2) :
     domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) = T := by
@@ -128,7 +111,7 @@ theorem inner_domDomCongrSection_swap (A B : SmoothCcTensor g 0 2) :
   have hsum : domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) A + B =
       domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
         (A + domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) B) := by
-    rw [domDomCongrSection_add (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1) A
+    rw [CurvatureCoefficientDifferenceJetTower.domDomCongrSection_add (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1) A
       (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) B),
       domDomCongrSection_swap_swap (I := I) (M := M) g B]
   rw [hsum,
@@ -249,7 +232,7 @@ private lemma eigenbasis_eq_toL2_eigenSmooth
   exact (eigenvectorSmooth_toL2 (I := I) (M := M) g 0 2 i).symm
 
 omit [BoundarylessManifold I M] in
-private lemma tensorL2_ext_of_coeff_eq {U V : TensorL2 0 2 g}
+lemma tensorL2_ext_of_coeff_eq {U V : TensorL2 0 2 g}
     (h : ∀ k, tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g) U k =
       tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g) V k) :
     U = V := by
@@ -356,7 +339,7 @@ theorem orthonormal_toL2_swap_eigenSmooth :
 
 open scoped Classical in
 omit [BoundarylessManifold I M] in
-private lemma tensorL2Coeff_sum_smul_eigenbasis
+lemma tensorL2Coeff_sum_smul_eigenbasis
     (S : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     (k : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :

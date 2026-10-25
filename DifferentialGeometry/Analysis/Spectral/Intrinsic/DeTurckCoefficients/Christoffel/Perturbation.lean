@@ -49,7 +49,7 @@ lemma symm_mem_baseSet_of_mem_interior_target
   exact hsource
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma partialDeriv_contDiffOn_interior_of_contDiffOn
+lemma partialDeriv_contDiffOn_interior_of_contDiffOn
     (α : M) {f : E → ℝ}
     (hf : ContDiffOn ℝ ∞ f (interior (extChartAt I α).target))
     (a : Fin (Module.finrank ℝ E)) :
@@ -60,7 +60,7 @@ private lemma partialDeriv_contDiffOn_interior_of_contDiffOn
   exact hfderiv.clm_apply contDiffOn_const
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partial_chartGramOnE_contDiffOn_int
+lemma partial_chartGramOnE_contDiffOn_int
     (g : SmoothRiemannianMetric I M) (α : M)
     (a l b : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α l b))
@@ -88,7 +88,7 @@ private lemma partial2_chartGramOnE_contDiffOn_int
     (partial_chartGramOnE_contDiffOn_int (I := I) g α a l b) c
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma exists_bound_of_contDiffOn_interior
+lemma exists_bound_of_contDiffOn_interior
     {f : E → ℝ}
     (α : M)
     (hf : ContDiffOn ℝ ∞ f (interior (extChartAt I α).target))
@@ -102,7 +102,7 @@ private lemma exists_bound_of_contDiffOn_interior
   simpa only [norm_iteratedFDerivWithin_zero, Real.norm_eq_abs] using h
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma exists_uniform_bound_of_family
+lemma exists_uniform_bound_of_family
     {ι : Type*} [Finite ι] [Nonempty ι]
     (α : M) (f : ι → E → ℝ)
     (hf : ∀ i, ContDiffOn ℝ ∞ (f i) (interior (extChartAt I α).target))
@@ -118,7 +118,7 @@ private lemma exists_uniform_bound_of_family
   · intro y hy i
     exact (hC_bd i y hy).trans (Finset.le_sup' C (Finset.mem_univ i))
 
-private lemma exists_chartInvGramOnE_bound_on_compact
+lemma exists_chartInvGramOnE_bound_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ k l : Fin (Module.finrank ℝ E),
@@ -151,7 +151,7 @@ private lemma exists_chartChristoffelBracket_bound_on_compact
     hbracket_smooth hK hKsub
   exact ⟨C, hC_nn, fun y hy i j l => hC y hy ((i, j), l)⟩
 
-private lemma exists_partialDeriv_chartInvGramOnE_bound_on_compact
+lemma exists_partialDeriv_chartInvGramOnE_bound_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ m k l : Fin (Module.finrank ℝ E),
@@ -231,7 +231,7 @@ private lemma exists_chartChristoffelBracketDeriv_bound_on_compact
     hsmooth hK hKsub
   exact ⟨C, hC_nn, fun y hy m i j l => hC y hy (((m, i), j), l)⟩
 
-private lemma exists_partial_chartGramOnE_bound_on_compact
+lemma exists_partial_chartGramOnE_bound_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ m a b : Fin (Module.finrank ℝ E),

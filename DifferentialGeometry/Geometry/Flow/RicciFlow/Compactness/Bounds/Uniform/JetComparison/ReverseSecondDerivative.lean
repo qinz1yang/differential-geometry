@@ -51,6 +51,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Alge
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
 
 noncomputable section
 
@@ -115,25 +116,6 @@ private theorem metric_self_norm
     rw [metricTensorField_apply, metricTensor0S_apply]]
   simpa only [Fintype.card_fin] using hcard
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem sqrt_normSq_zero
-    (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) :
-    Real.sqrt (normSq0S (I := I) g x s
-      (0 : Tensor0SSpace s I x)) = 0 := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
-  rw [show (∑ slots : Fin s → Fin (Module.finrank ℝ (TangentSpace I x)),
-      (component0S (I := I) basis (0 : Tensor0SSpace s I x) slots) ^ 2) = 0 from ?_]
-  · exact Real.sqrt_zero
-  · refine Finset.sum_eq_zero (fun slots _ => ?_)
-    rw [component0S_apply]
-    simp
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem metric_self_sum
     (g : SmoothRiemannianMetric I M) (x : M) (N : ℕ) :
@@ -150,7 +132,7 @@ theorem metric_self_sum
   · intro k hk hk0
     obtain ⟨a, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk0
     rw [iterCov_metric_zero (I := I) g a]
-    exact sqrt_normSq_zero (I := I) g x _
+    exact sqrtNormSq0SZero (I := I) g x _
   · simp
 
 noncomputable def revJetOneC (Λ : ℝ) : ℝ :=

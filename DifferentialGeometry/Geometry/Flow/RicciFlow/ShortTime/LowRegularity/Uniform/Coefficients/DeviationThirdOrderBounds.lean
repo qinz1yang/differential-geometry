@@ -141,7 +141,7 @@ theorem phi_dev_h3_uniform
     dsimp only [N]
     positivity
   have hP₂ : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ R := by
-    simpa [P] using convex_hs_bound (I := I) (M := M) g T T' hs0 hs1 hT hT'
+    simpa [P] using convexPerturbation_hsNorm_le (I := I) (M := M) g T T' hs0 hs1 hT hT'
   have hP₃ : ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) P‖ ≤ N := by
     have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
     rw [show P = (1 - s) • T' + s • T from rfl,

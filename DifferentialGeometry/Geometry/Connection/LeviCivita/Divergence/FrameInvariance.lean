@@ -41,29 +41,6 @@ omit [T2Space M] [SigmaCompactSpace M] in
   simp only [nablaCovTensor]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma chartInvGram_metricInverse (g : SmoothRiemannianMetric I M) (α : M) {b : M}
-    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    MetricInverseInBasis (I := I) g b (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb)
-      (fun m n => chartInvGramMatrix (I := I) g α b m n) := by
-  intro i j
-  refine ⟨?_, ?_⟩
-  · have hmul := chartInvGramMatrix_mul_chartGramMatrix (I := I) g α hb
-    have hentry : (chartInvGramMatrix (I := I) g α b * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b) i j
-        = (1 : Matrix _ _ ℝ) i j := by rw [hmul]
-    rw [Matrix.mul_apply, Matrix.one_apply] at hentry
-    rw [← hentry]
-    exact Finset.sum_congr rfl fun k _ => by
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
-  · have hmul := chartGramMatrix_mul_chartInvGramMatrix (I := I) g α hb
-    have hentry : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b * chartInvGramMatrix (I := I) g α b) i j
-        = (1 : Matrix _ _ ℝ) i j := by rw [hmul]
-    rw [Matrix.mul_apply, Matrix.one_apply] at hentry
-    rw [← hentry]
-    exact Finset.sum_congr rfl fun k _ => by
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [T2Space M] [SigmaCompactSpace M] in
 private lemma metricTracePair0SAt_nablaCov_eq_chartSum
@@ -78,7 +55,7 @@ private lemma metricTracePair0SAt_nablaCov_eq_chartSum
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b) := by
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb)
     (fun m n => chartInvGramMatrix (I := I) g α b m n)
-    (chartInvGram_metricInverse (I := I) g α hb)]
+    (chartInvGram_inverse (I := I) g α hb)]
   refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun n _ => ?_
   rw [nablaCovTensor_apply]
   rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]

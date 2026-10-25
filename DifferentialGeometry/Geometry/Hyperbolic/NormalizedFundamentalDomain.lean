@@ -48,7 +48,7 @@ private theorem lifted_inner_proj [Inhabited M] [LocallyPathConnectedSpace M]
     (UniversalCover.liftedMetric (I := I) g).inner x v w =
       g.inner (UniversalCover.proj x) (mfderiv I I UniversalCover.proj x v)
         (mfderiv I I UniversalCover.proj x w) := by
-  rw [(UniversalCover.hasMFDerivAt_proj (I := I) x).mfderiv]
+  rw [(Riemannian.Topology.UniversalCover.proj_deriv_id (I := I) x).mfderiv]
   rfl
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

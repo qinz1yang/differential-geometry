@@ -47,9 +47,6 @@ theorem roundedLevel_eq : R.roundedLevel = {x | x ∈ R.domain ∧ R.roundedFunc
 
 end CircleRegion
 
-theorem halfSpaceOneLift_coord_eq_max (s : ℝ) : (halfSpaceOneLift s).1 0 = max s 0 :=
-  rfl
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
@@ -73,7 +70,7 @@ theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : �
     rintro ⟨t, _⟩ ⟨-, s, hs, rfl⟩
     rw [hsrc]
     change (halfSpaceOneLift s).1 0 < 1
-    rw [halfSpaceOneLift_coord_eq_max, max_eq_left hs.1]
+    rw [Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left hs.1]
     exact hs.2.trans_lt (hδ'δ.trans_le hδ1)
   have hK : IsCompact (c '' A) := hA.image_of_continuousOn (c.contMDiffOn.continuousOn.mono hAsrc)
   have h1 : ((E.shrink hδ' (hδ'δ.le.trans hδ1)).collar i).target ⊆ c '' A := by
@@ -96,11 +93,11 @@ theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : �
     have hq : (t, halfSpaceOneLift (s / δ)) ∈ L.source := by
       rw [show L.source = halfCollarSource from (E.shrink hδ hδ1).source_eq i]
       change (halfSpaceOneLift (s / δ)).1 0 < 1
-      rw [halfSpaceOneLift_coord_eq_max, max_eq_left (div_nonneg hs.1 hδ.le), div_lt_one hδ]
+      rw [Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (div_nonneg hs.1 hδ.le), div_lt_one hδ]
       exact hs.2.trans_lt hδ'δ
     have hval : L (t, halfSpaceOneLift (s / δ)) = c (t, halfSpaceOneLift s) := by
       change c (t, halfSpaceOneLift (δ * (halfSpaceOneLift (s / δ)).1 0)) = _
-      rw [halfSpaceOneLift_coord_eq_max, max_eq_left (div_nonneg hs.1 hδ.le),
+      rw [Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (div_nonneg hs.1 hδ.le),
         mul_div_cancel₀ s hδ.ne']
     rw [← hval]
     exact L.map_source hq

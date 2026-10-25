@@ -220,7 +220,7 @@ theorem segmentDom_not_conj
     let u : E := (ℓ⁻¹ • v : E)
     have hunit : g.inner x u u = 1 := by
       dsimp [u]
-      rw [gInner_smul_self (I := I) g x ℓ⁻¹ v, hinner]
+      rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x ℓ⁻¹ v, hinner]
       have hpow : (ℓ⁻¹) ^ 2 * ℓ ^ 2 = 1 := by
         rw [← mul_pow, inv_mul_cancel₀ (ne_of_gt hℓ_pos), one_pow]
       exact hpow
@@ -1299,7 +1299,7 @@ theorem gBall_model_int
                         = (r.1 * Real.sqrt (g.inner x u.1 u.1)) ^ 2
                     calc
                       g.inner x (r.1 • (u.1 : TangentSpace I x)) (r.1 • (u.1 : TangentSpace I x))
-                          = r.1 ^ 2 * g.inner x u.1 u.1 := gInner_smul_self (I := I) g x r.1 u.1
+                          = r.1 ^ 2 * g.inner x u.1 u.1 := SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x r.1 u.1
                       _ = (r.1 * Real.sqrt (g.inner x u.1 u.1)) ^ 2 := by
                             rw [mul_pow]
                             conv_lhs => rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g x u.1)]
@@ -1396,7 +1396,7 @@ theorem gBall_model_int
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private lemma segmentBall_vol_le_explicit
+lemma segmentBall_vol_le_explicit
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
@@ -1478,26 +1478,6 @@ private lemma segmentBall_vol_le_explicit
           ∂(modelHaar (E := E)).toSphere)
         * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R) := by
           simpa [F] using hstep4
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem segmentBall_vol_le [ConnectedSpace M] [PseudoEMetricSpace M]
-    [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (x : M) {q R : ℝ} (hq : 0 ≤ q) (hR : 0 < R)
-    (hd : 0 < Module.finrank ℝ E - 1)
-    (hRic : RicciBoundedBelow (I := I) g
-      (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2))) :
-    riemannianVolumeMeasure (I := I) (M := M) g
-        {y : M | riemannianEDist I x y < ENNReal.ofReal R}
-      ≤ (∫⁻ θ : sphere (0 : E) 1,
-          ENNReal.ofReal (normalChartDensity (I := I) g x 0 *
-            (Real.sqrt (g.inner x θ.1 θ.1) ^ (Module.finrank ℝ E))⁻¹)
-          ∂(modelHaar (E := E)).toSphere)
-        * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R) := by
-  exact segmentBall_vol_le_explicit (I := I) g hEnorm x hq hR hd hRic
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1595,7 +1575,7 @@ private lemma gUnit_speedSq_one
       (((Real.sqrt (g.inner x v v))⁻¹ • v) : TangentSpace I x) = 1 := by
   have hpos : 0 < g.inner x v v := g.pos x v hvne
   have hℓ : Real.sqrt (g.inner x v v) ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hpos)
-  rw [gInner_smul_self (I := I) g x (Real.sqrt (g.inner x v v))⁻¹ v]
+  rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x (Real.sqrt (g.inner x v v))⁻¹ v]
   calc
     ((Real.sqrt (g.inner x v v))⁻¹) ^ 2 * g.inner x v v =
         ((Real.sqrt (g.inner x v v))⁻¹) ^ 2 * (Real.sqrt (g.inner x v v)) ^ 2 := by
@@ -1632,7 +1612,7 @@ private lemma segmentDom_ext_dist
     exact ((mem_segmentDom (I := I) (g := g) (hEnorm := hEnorm) (x := x)
       (v := ((ℓ + ε) • u : TangentSpace I x))).mp hseg').symm
   have hsqrt : Real.sqrt (g.inner x ((ℓ + ε) • u) ((ℓ + ε) • u)) = ℓ + ε := by
-    rw [gInner_smul_self (I := I) g x (ℓ + ε) u]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x (ℓ + ε) u]
     have hu : g.inner x u u = 1 := by
       simpa [u, ℓ] using gUnit_speedSq_one (I := I) g x v hvne
     rw [hu, mul_one]

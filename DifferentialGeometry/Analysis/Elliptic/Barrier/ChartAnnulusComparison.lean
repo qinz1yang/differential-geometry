@@ -30,7 +30,7 @@ private theorem euclidean_dist_norm (z w : E) :
     Euclidean.dist z w = ‖toEuclidean (z - w)‖ := by
   rw [Euclidean.dist, dist_eq_norm, map_sub]
 
-private theorem norm_dist_le_euclidean (z w : E) :
+theorem norm_dist_le_euclidean (z w : E) :
     dist z w ≤ ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ *
       Euclidean.dist z w := by
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := toEuclidean

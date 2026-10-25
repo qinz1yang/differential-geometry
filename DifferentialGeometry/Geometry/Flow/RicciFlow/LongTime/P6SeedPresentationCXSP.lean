@@ -10,9 +10,8 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-open private regularCrossing_iff_of_samePresentation
-  terminal_curvature_normSq_eq_of_samePresentation from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
+open private regularCrossing_iff_of_samePresentation from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
+open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_curvature_normSq_eq_of_samePresentation)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 

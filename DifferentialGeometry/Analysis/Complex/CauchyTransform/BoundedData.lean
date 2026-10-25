@@ -18,7 +18,7 @@ theorem integrable_diskCauchyIntegral_kernel {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     Integrable (fun w : closedBall a R => ((z : ℂ) - (w : ℂ))⁻¹ • f w)
       (volume.comap ((↑) : closedBall a R → ℂ)) := by
-  have hi := (integrable_disk_inverse_kernel_and_bound hR z).1.mul_const B
+  have hi := (kernel_one_integrable_bound hR z).1.mul_const B
   apply hi.mono'
   · exact ((measurable_const.sub measurable_subtype_coe).inv.aestronglyMeasurable).smul
       hf
@@ -39,7 +39,7 @@ theorem norm_diskCauchyIntegral_le {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     ‖diskCauchyIntegral f z‖ ≤ (4 * R) * B := by
   have hi := integrable_diskCauchyIntegral_kernel hR f hf hbound z
-  obtain ⟨hk, hb⟩ := integrable_disk_inverse_kernel_and_bound hR z
+  obtain ⟨hk, hb⟩ := kernel_one_integrable_bound hR z
   have hπ : ‖(Real.pi : ℂ)⁻¹‖ = Real.pi⁻¹ := by
     rw [norm_inv, Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le]
   calc
@@ -75,8 +75,8 @@ theorem norm_diskCauchyIntegral_sub_le {a : ℂ} {R : ℝ} (hR : 0 < R)
   let b : ℝ := Real.sqrt (2 * δ) * B
   let k (z : closedBall a R) (w : closedBall a R) := ‖(z : ℂ) - (w : ℂ)‖ ^ (-(3 / 2 : ℝ))
   have hb : 0 ≤ b := by positivity
-  obtain ⟨hk, hkb⟩ := integrable_disk_three_halves_kernel_and_bound hR z
-  obtain ⟨hk', hkb'⟩ := integrable_disk_three_halves_kernel_and_bound hR z'
+  obtain ⟨hk, hkb⟩ := kernel_three_halves_integrable_bound hR z
+  obtain ⟨hk', hkb'⟩ := kernel_three_halves_integrable_bound hR z'
   have hmajor : Integrable (fun w => b * (k z w + k z' w)) μ :=
     (hk.add hk').const_mul b
   have hsing : ∀ᵐ w : closedBall a R ∂μ,
@@ -92,7 +92,7 @@ theorem norm_diskCauchyIntegral_sub_le {a : ℂ} {R : ℝ} (hR : 0 < R)
         b * (k z w + k z' w) := by
     filter_upwards [hsing, hbound] with w hw hfw
     rw [← sub_smul, norm_smul]
-    have hh := norm_inv_sub_le_sqrt hw.1 hw.2
+    have hh := inverse_sub_holder hw.1 hw.2
     rw [sub_sub_sub_cancel_right] at hh
     calc
       _ ≤ (Real.sqrt (2 * δ) * (k z w + k z' w)) * B :=

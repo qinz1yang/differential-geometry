@@ -10,15 +10,6 @@ open scoped ContDiff ComplexConjugate
 
 namespace DifferentialGeometry.Analysis
 
-private theorem fderiv_eq_planarComplexGradient_pair (v : ℂ → ℝ) (z B : ℂ) :
-    (fderiv ℝ v z B : ℂ) =
-      B * planarComplexGradient v z + conj B * conj (planarComplexGradient v z) := by
-  have hB : B = B.re • (1 : ℂ) + B.im • Complex.I := by
-    apply Complex.ext <;> simp
-  conv_lhs => rw [hB, map_add, map_smul, map_smul]
-  apply Complex.ext <;>
-    simp [planarComplexGradient, Complex.mul_re, Complex.mul_im, smul_eq_mul] <;> ring
-
 theorem planarGradientSection_weak_rhs_eq (v : ℂ → ℝ) (z B : ℂ) (q : ℝ) :
     (-((fderiv ℝ v z B + q * v z : ℝ) : ℂ) / 4,
       conj (planarComplexGradient v z)) =

@@ -12,7 +12,6 @@ open Riemannian.Topology
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 local notation "B₃" => HyperbolicBoundary.BoundaryH 3
-private theorem quarter_negative : (-1 / 4 : ℝ) < 0 := by norm_num
 
 universe u v
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]

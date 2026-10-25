@@ -83,66 +83,6 @@ private lemma chartPushed_u_h_ae_zero_off_Kα
   exact chartPushed_eq_zero_off_chartImagePOUTsupport
     (I := I) (M := M) α _ hy.1 hy.2
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma chosenWeakPartialOrZero_ae_zero_on_open_sub_of_ae_zero
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω V : Set EuclN}
-    (_hΩ : IsOpen Ω) (hV : IsOpen V) (hV_sub : V ⊆ Ω)
-    {u : EuclN → ℝ}
-    (hu : DeGiorgi.MemW1p (d := Module.finrank ℝ E) p u Ω)
-    (hu_ae_zero_V : u =ᵐ[(volume : Measure EuclN).restrict V] (fun _ => (0 : ℝ)))
-    (i : Fin (Module.finrank ℝ E)) :
-    chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω
-      =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ)) := by
-  classical
-  have hu_V : DeGiorgi.MemW1p (d := Module.finrank ℝ E) p u V := by
-    refine ⟨?_, ?_⟩
-    · exact hu.1.mono_measure
-        (MeasureTheory.Measure.restrict_mono_set _ hV_sub)
-    · intro j
-      obtain ⟨g, hg_memLp, hg_weak⟩ := hu.2 j
-      refine ⟨g, ?_, ?_⟩
-      · exact hg_memLp.mono_measure
-          (MeasureTheory.Measure.restrict_mono_set _ hV_sub)
-      · exact DeGiorgi.HasWeakPartialDeriv.restrict hV hV_sub hg_weak
-  have h_partial_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V) u V :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hu_V i
-  have h_partial_Ω : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω) u Ω :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hu i
-  have h_partial_Ω_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω) u V :=
-    DeGiorgi.HasWeakPartialDeriv.restrict hV hV_sub h_partial_Ω
-  have h_chosen_V_zero :
-      chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V
-        =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := Module.finrank ℝ E)
-      hp hV hu_ae_zero_V i
-  have hg_lp_Ω : MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω) p
-      ((volume : Measure EuclN).restrict Ω) :=
-    chosenWeakPartialOrZero_memLp_of_mem hu i
-  have hg_lp_Ω_V : MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω) p
-      ((volume : Measure EuclN).restrict V) :=
-    hg_lp_Ω.mono_measure (MeasureTheory.Measure.restrict_mono_set _ hV_sub)
-  have hg_local_Ω_V : LocallyIntegrable
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω)
-      ((volume : Measure EuclN).restrict V) :=
-    hg_lp_Ω_V.locallyIntegrable hp
-  have hgV_lp : MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V) p
-      ((volume : Measure EuclN).restrict V) :=
-    chosenWeakPartialOrZero_memLp_of_mem hu_V i
-  have hgV_local : LocallyIntegrable
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V)
-      ((volume : Measure EuclN).restrict V) :=
-    hgV_lp.locallyIntegrable hp
-  have h_unique :
-      chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω
-        =ᵐ[(volume : Measure EuclN).restrict V]
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V :=
-    DeGiorgi.HasWeakPartialDeriv.ae_eq hV h_partial_Ω_V h_partial_V
-      hg_local_Ω_V hgV_local
-  exact h_unique.trans h_chosen_V_zero
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chosenMthMixed_ae_zero_off_Kα
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -193,7 +133,7 @@ lemma chosenMthMixed_ae_zero_off_Kα
       have h_diff_subset : Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α ⊆
           Ωα (I := I) (M := M) α := fun _ hy => hy.1
       have h_step :=
-        chosenWeakPartialOrZero_ae_zero_on_open_sub_of_ae_zero
+        TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
           (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
           (Ωα_isOpen (I := I) (M := M) α)
           h_diff_open h_diff_subset
@@ -728,7 +668,7 @@ private lemma layer_E_memWkp
         =ᵐ[(volume : Measure EuclN).restrict
           (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_on_open_sub_of_ae_zero
+    TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
       (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (Ωα_isOpen (I := I) (M := M) α) h_diff_open h_diff_subset
       h_prev_memW1p h_prev_ae_zero l
@@ -864,7 +804,7 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
         =ᵐ[(volume : Measure EuclN).restrict
           (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_on_open_sub_of_ae_zero
+    TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
       (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (Ωα_isOpen (I := I) (M := M) α) h_diff_open h_diff_subset
       h_prev_memW1p h_prev_ae_zero l

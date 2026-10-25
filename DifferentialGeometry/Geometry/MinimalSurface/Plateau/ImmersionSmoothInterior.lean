@@ -11,7 +11,7 @@ open scoped Bundle Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-private theorem diskMapPartial_comp_of_mdifferentiableAt
+theorem diskMapPartial_comp_of_mdifferentiableAt
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]

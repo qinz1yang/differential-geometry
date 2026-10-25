@@ -67,7 +67,7 @@ private theorem inner_pullbackMetricCross_comp_diffeomorphCross
   rw [Diffeomorph.pullbackMetricCross_inner, φ.symm_apply_apply]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [T2Space Q] hBoundary in
-private theorem mfderiv_symm_apply_mfderiv_apply
+theorem mfderiv_symm_apply_mfderiv_apply
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A]
     (φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (p : Q) (X : TangentSpace I p) :
     mfderiv 𝓘(ℝ, E) I (φ.symm : A → Q) (φ p) (mfderiv I 𝓘(ℝ, E) (φ : Q → A) p X) = X := by

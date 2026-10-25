@@ -31,13 +31,12 @@ section LocalOperators
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-private theorem eventually_mdifferentiable_of_smooth {f : M → ℝ} {x : M}
+theorem eventually_mdifferentiable_of_smooth {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) :
     ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y := by
   have h : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ, ℝ) 1 f y :=
     (contMDiffAt_iff_contMDiffAt_nhds (by decide)).mp (hf.of_le (by simp))
   exact h.mono fun _ hy => hy.mdifferentiableAt (by simp)
-
 
 theorem laplacian_le_of_smooth_upper_support [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f h : M → ℝ} {x : M}

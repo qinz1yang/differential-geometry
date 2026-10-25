@@ -47,16 +47,12 @@ theorem comparisonAngle_tendsto_of_sideInequalities {a b c : ℕ → ℝ} {a₀ 
   ⟨comparisonSideInequalities_limit ha hb hc hca hac,
     comparisonAngle_tendsto ha hb hc ha₀ hb₀⟩
 
-theorem metricComparisonAngle_sideInequalities {X : Type*} [PseudoMetricSpace X] (x o y : X) :
-    |dist o x - dist o y| ≤ dist x y ∧ dist x y ≤ dist o x + dist o y :=
-  Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities x o y
-
 theorem metricComparisonCosine_mem_Icc {X : Type*} [MetricSpace X] {x o y : X}
     (hxo : x ≠ o) (hyo : y ≠ o) :
     comparisonCosine (dist o x) (dist o y) (dist x y) ∈ Icc (-1) 1 :=
   comparisonCosine_mem_Icc (dist_pos.mpr hxo.symm) (dist_pos.mpr hyo.symm)
-    (metricComparisonAngle_sideInequalities x o y).1
-    (metricComparisonAngle_sideInequalities x o y).2
+    (Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities x o y).1
+    (Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities x o y).2
 
 theorem cos_metricComparisonAngle {X : Type*} [MetricSpace X] {x o y : X}
     (hxo : x ≠ o) (hyo : y ≠ o) :

@@ -387,21 +387,6 @@ private theorem scalar_gt_of_rm {A R rm : Real}
     mul_nonneg hdiff hsum
   nlinarith
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private theorem hamilton_scalar_cont_slab
-    {omega : Real} (h0ω : 0 < omega)
-    {g0 : SmoothRiemannianMetric I M}
-    (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
-    (T : Real) :
-    T < omega ->
-    ContinuousOn
-      (fun p : Real × M => hamiltonScalar (I := I) P p.1 p.2)
-      (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
-  intro hTω
-  exact hamilton_scalar_slab_continuous_on (I := I) (M := M) h0ω P hD T hTω
-
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem slab_max_of_continuousOn
     [CompactSpace M]
@@ -507,7 +492,7 @@ theorem exists_hamilton_blowup_point_sequence
       ContinuousOn
         (fun p : Real × M => hamiltonScalar (I := I) P p.1 p.2)
         (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) half) :=
-    hamilton_scalar_cont_slab (I := I) (M := M) h0ω P hD half hhalf_lt_omega
+    hamilton_scalar_slab_continuous_on (I := I) (M := M) h0ω P hD half hhalf_lt_omega
   have hbounded_half :
       DifferentialGeometry.RicciFlow.ScalarBoundedAboveOnSlab
         (M := M) (hamiltonScalar (I := I) P) half :=
@@ -551,7 +536,7 @@ theorem exists_hamilton_blowup_point_sequence
     exact slab_max_of_continuousOn (M := M)
       (f := fun p : Real × M => hamiltonScalar (I := I) P p.1 p.2)
       (T := rawTime i) (t := rawTime i) (x := rawPoint i)
-      (hamilton_scalar_cont_slab (I := I) (M := M) h0ω P hD (rawTime i) (hraw_lt_omega i))
+      (hamilton_scalar_slab_continuous_on (I := I) (M := M) h0ω P hD (rawTime i) (hraw_lt_omega i))
       ⟨hraw_nonneg i, le_rfl⟩
   let qTime : Nat -> Real := fun i => Classical.choose (hmax_exists i)
   let qPoint : Nat -> M := fun i =>

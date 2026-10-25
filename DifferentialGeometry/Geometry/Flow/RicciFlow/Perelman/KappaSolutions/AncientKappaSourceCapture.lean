@@ -59,7 +59,7 @@ theorem metricSourceCapture_of_convergesOn
           (mfderiv I3 I3 (F.partialDiffeomorph i) y v) := hh
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
     linarith only [hh']
-  have hcap := ball_subset_image_of_metric_lower_crossModel (L.S.base.metric 0)
+  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (L.S.base.metric 0)
     ((X (f i)).S.base.metric 0) (F.partialDiffeomorph i) L.basepoint hR hsqrt hK hsrc hlower
   have hbase : F.partialDiffeomorph i L.basepoint = (X (f i)).basepoint := F.basepoint_map i
   have hr' : r ≤ R / Real.sqrt 2 := by
@@ -74,7 +74,7 @@ theorem metricSourceCapture_of_convergesOn
   have hy' : y ∈ riemannianBallOf (I := I3) ((X (f i)).S.base.metric 0)
       (F.partialDiffeomorph i L.basepoint) (R / Real.sqrt 2) := by
     rw [hbase]
-    exact riemannianBallOf_mono _ _ hr' hy
+    exact DifferentialGeometry.riemannianBallOf_mono _ _ hr' hy
   obtain ⟨z, hz, hzy⟩ := hcap hy'
   exact ⟨z, hsrc hz, hzy⟩
 

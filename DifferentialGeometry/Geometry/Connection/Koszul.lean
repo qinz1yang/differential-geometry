@@ -23,18 +23,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private lemma norm_eq_of_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (h : a ^ 2 = b ^ 2) : a = b := by
-  have hsqrt := congrArg Real.sqrt h
-  rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb] at hsqrt
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma norm_iteratedCovGrad_domDomCongrSection_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
     (S : SmoothCcTensor g 0 s) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 s n (domDomCongrSection (I := I) g σ S)‖ =
       ‖iteratedCovGrad (I := I) g 0 s n S‖ := by
-  refine norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq]
@@ -48,7 +43,7 @@ private lemma norm_iteratedCovGrad_domDomCongrSection_eq
   rw [hpt]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma norm_iteratedCovGrad_ccTensor02Symm_le
+lemma norm_iteratedCovGrad_ccTensor02Symm_le
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2) (m : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 2 m (ccTensor02Symm (I := I) g P)‖ ≤
       ‖iteratedCovGrad (I := I) g 0 2 m P‖ := by
@@ -74,7 +69,7 @@ theorem norm_iteratedCovGrad_koszulCovec_le
     rw [koszulCovecCc, hDA, hDB, hDC, hW]
   have hWeq : ‖iteratedCovGrad (I := I) g 0 3 n W‖ =
       ‖iteratedCovGrad (I := I) g 0 2 (n + 1) (ccTensor02Symm (I := I) g P)‖ := by
-    refine norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+    refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
     rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
       tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq,
       tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq, hW, ccTensor02SymmCovGrad3_def]
@@ -84,7 +79,7 @@ theorem norm_iteratedCovGrad_koszulCovec_le
         (fun x => riemannianFiberNormSq (I := I) (M := M) g 0 (2 + (n + 1)) x
           ((iteratedCovGrad (I := I) g 0 2 (n + 1) (ccTensor02Symm (I := I) g P)).toSection x)) :=
       funext fun x =>
-        riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) g 0 2 n
+        riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) g 0 2 n
           (ccTensor02Symm (I := I) g P) x
     rw [hpt]
   have hDAeq : ‖iteratedCovGrad (I := I) g 0 3 n DA‖ =

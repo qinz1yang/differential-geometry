@@ -188,7 +188,7 @@ private noncomputable def quarterMin (d : ℕ → ℝ) : ℕ → ℝ
   | 0 => d 0 / 4
   | i + 1 => min (quarterMin d i) (d (i + 1) / 4)
 
-private theorem exists_antitone_pos_four_mul_le {d : ℕ → ℝ} (hd : ∀ i, 0 < d i) :
+theorem exists_antitone_pos_four_mul_le {d : ℕ → ℝ} (hd : ∀ i, 0 < d i) :
     ∃ ε : ℕ → ℝ, (∀ i, 0 < ε i) ∧ Antitone ε ∧ ∀ i, 4 * ε i ≤ d i := by
   refine ⟨quarterMin d, ?_, antitone_nat_of_succ_le fun i => min_le_left _ _, ?_⟩
   · intro i

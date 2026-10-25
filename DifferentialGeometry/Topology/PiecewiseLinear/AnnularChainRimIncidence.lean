@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import Mathlib.Analysis.Convex.Between
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+import DifferentialGeometry.Topology.PiecewiseLinear.RevolvedTorusConfiguration
 
 open Set Topology
 
@@ -22,22 +23,6 @@ private theorem endpoint_mem_of_mem_segments {a b c z : E3}
   rcases wbtw_total_of_sameRay_vsub_left hr with h | h
   · exact Or.inl (mem_segment_iff_wbtw.mpr h)
   · exact Or.inr (segment_symm ℝ b a ▸ mem_segment_iff_wbtw.mpr h)
-
-private theorem revolutionOf_inter (X Y : Set E3) :
-    revolutionOf X ∩ revolutionOf Y = revolutionOf (X ∩ Y) := by
-  ext p
-  constructor
-  · rintro ⟨⟨q, hqX, hq2, hq0, hq1, hqsq⟩, ⟨q', hq'Y, hq'2, hq'0, hq'1, hq'sq⟩⟩
-    have h0 : q 0 = q' 0 := (sq_eq_sq₀ hq0 hq'0).mp (hqsq.trans hq'sq.symm)
-    have hqq' : q = q' := by
-      refine PiLp.ext fun i => ?_
-      fin_cases i
-      · exact h0
-      · exact hq1.trans hq'1.symm
-      · exact hq2.trans hq'2.symm
-    exact ⟨q, ⟨hqX, hqq' ▸ hq'Y⟩, hq2, hq0, hq1, hqsq⟩
-  · rintro ⟨q, ⟨hqX, hqY⟩, hrest⟩
-    exact ⟨⟨q, hqX, hrest⟩, ⟨q, hqY, hrest⟩⟩
 
 variable {φ : E3 → E3} {Pt : ℤ → E3}
   {Dp Dpint J A S T S'' T'' : ℤ → Set E3}

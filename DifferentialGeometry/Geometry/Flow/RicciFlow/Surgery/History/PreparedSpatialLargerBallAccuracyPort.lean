@@ -15,8 +15,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
 universe u
 
-open private state_delta_compat diagonal_delta_antitone from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDecay
+open private diagonal_delta_antitone from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDecay
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (state_delta_compat)
 
 private theorem diagonal_delta_eq_state
     {pBase : CutoffParameters} {C : ClosedBirthConstants}

@@ -197,7 +197,7 @@ private theorem lt_time_of_mem_stageDomain_of_lt {j k : Fin (H.eventCount + 1)} 
     simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht
     exact ht.2.trans_le (H.time_strictMono.monotone (Fin.castSucc_lt_iff_succ_le.1 hjk))
 
-private theorem mem_stageDomain_of_le_of_lt {j : Fin (H.eventCount + 1)} {t : ℝ}
+theorem mem_stageDomain_of_le_of_lt {j : Fin (H.eventCount + 1)} {t : ℝ}
     (h₁ : H.time j ≤ t) (h₂ : t < H.stageEndTime j) : t ∈ H.stageDomain j := by
   cases j using Fin.lastCases with
   | last =>

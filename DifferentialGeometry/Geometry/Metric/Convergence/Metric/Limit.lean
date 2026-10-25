@@ -19,20 +19,20 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem terminalMetric_half_error_bound {L ε : ℝ} (hL : 0 ≤ L) (hε : 0 < ε) :
+theorem terminalMetric_half_error_bound {L ε : ℝ} (hL : 0 ≤ L) (hε : 0 < ε) :
     0 < ε / (2 * (L + 1)) ∧ L * (ε / (2 * (L + 1))) < ε / 2 := by
   have hδ : 0 < ε / (2 * (L + 1)) := div_pos hε (by positivity)
   refine ⟨hδ, ?_⟩
   have he : 2 * (L + 1) * (ε / (2 * (L + 1))) = ε := by field_simp
   nlinarith only [he, hδ]
 
-private theorem terminalMetric_time_distance {t u s δ : ℝ}
+theorem terminalMetric_time_distance {t u s δ : ℝ}
     (htlow : s - δ < t) (ht : t < s) (hulow : s - δ < u) (hu : u < s) :
     |t - u| < δ := by
   apply abs_lt.mpr
   constructor <;> linarith only [htlow, ht, hulow, hu]
 
-private theorem terminalMetric_triangle_error {d u v b c ε : ℝ}
+theorem terminalMetric_triangle_error {d u v b c ε : ℝ}
     (htriangle : d ≤ u + v) (htime : u ≤ b) (hprod : b ≤ c)
     (hsmall : c < ε / 2) (hclose : v < ε / 2) : d < ε := by
   apply lt_of_le_of_lt htriangle

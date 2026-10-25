@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Ehresmann.Interval
 import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import DifferentialGeometry.Analysis.NormedSpace.RadialExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 
 set_option autoImplicit false
 noncomputable section
@@ -62,11 +63,6 @@ def collarHeight (r : Icc (0 : ℝ) 1) : Icc (-2 : ℝ) 2 :=
   ⟨4 * (r : ℝ) - 2, by
     obtain ⟨h0, h1⟩ := r.2
     constructor <;> linarith⟩
-
-private theorem norm_sphere_eq_one (u : Sphere 2) : ‖(u : ThreeSpace)‖ = 1 := by
-  have h := u.2
-  rw [Metric.mem_sphere, dist_eq_norm, sub_zero] at h
-  exact h
 
 private theorem norm_ne_zero_of_punctured (x : PuncturedClosedCell) :
     ‖(x.1 : ThreeSpace)‖ ≠ 0 := norm_ne_zero_iff.mpr x.2
@@ -232,7 +228,7 @@ theorem range_collarPolarCoordinates :
     have hwval : (w : ThreeSpace) = r • (z.1 : ThreeSpace) := by
       rw [hw', homeomorphUnitSphereProd_symm_apply_coe]
     have hwnorm : ‖(w : ThreeSpace)‖ = r := by
-      rw [hwval, norm_smul, Real.norm_of_nonneg hrpos.le, norm_sphere_eq_one z.1, mul_one]
+      rw [hwval, norm_smul, Real.norm_of_nonneg hrpos.le, GeometricCutoffRecord.spherePoint_norm z.1, mul_one]
     have hle : ‖(w : ThreeSpace)‖ ≤ 1 := by
       rw [hwnorm, hr]
       exact z.2.2.2
@@ -263,7 +259,7 @@ theorem range_collarFilling :
     have hrpos : 0 < r := by rw [hr]; linarith
     have hrle : r ≤ 1 := by rw [hr]; linarith
     have hnorm : ‖r • (z.1 : ThreeSpace)‖ = r := by
-      rw [norm_smul, Real.norm_of_nonneg hrpos.le, norm_sphere_eq_one z.1, mul_one]
+      rw [norm_smul, Real.norm_of_nonneg hrpos.le, GeometricCutoffRecord.spherePoint_norm z.1, mul_one]
     have hv0 : r • (z.1 : ThreeSpace) ≠ 0 := by
       rw [← norm_ne_zero_iff, hnorm]
       exact hrpos.ne'
@@ -346,7 +342,7 @@ private def sphereToPunctured (z : Sphere 2) : PuncturedClosedCell :=
   ⟨DifferentialGeometry.Topology.sphereToClosedCell z, by
     intro h
     have h1 : (z : ThreeSpace) = 0 := h
-    have h2 : ‖(z : ThreeSpace)‖ = 1 := norm_sphere_eq_one z
+    have h2 : ‖(z : ThreeSpace)‖ = 1 := GeometricCutoffRecord.spherePoint_norm z
     rw [h1, norm_zero] at h2
     exact one_ne_zero h2.symm⟩
 
@@ -356,11 +352,11 @@ theorem collarFilling_sphereToClosedCell (z : Sphere 2) :
   · refine Subtype.ext ?_
     rw [collarFilling_fst]
     have hcoe : ((sphereToPunctured z).1 : ThreeSpace) = (z : ThreeSpace) := rfl
-    rw [hcoe, norm_sphere_eq_one z, inv_one, one_smul]
+    rw [hcoe, GeometricCutoffRecord.spherePoint_norm z, inv_one, one_smul]
   · refine Subtype.ext ?_
     rw [collarFilling_snd]
     have hcoe : ((sphereToPunctured z).1 : ThreeSpace) = (z : ThreeSpace) := rfl
-    rw [hcoe, norm_sphere_eq_one z]
+    rw [hcoe, GeometricCutoffRecord.spherePoint_norm z]
     norm_num
 
 theorem range_collarFilling_sphereToClosedCell :

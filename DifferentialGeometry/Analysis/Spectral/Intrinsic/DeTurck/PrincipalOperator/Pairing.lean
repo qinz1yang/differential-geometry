@@ -132,152 +132,6 @@ private theorem traceH1_core
   exact appHs_apply_ccTensorToHs (I := I) (M := M) g 4 2 1
     (cometricDoubleTraceField (I := I) g 2) V
 
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem perm_iteratedCovGrad_norm
-    (g : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 2))
-    (T : SmoothCcTensor g 0 2) (k : ℕ) :
-    ‖iteratedCovGrad (I := I) g 0 2 k
-        (domDomCongrSection (I := I) g σ T)‖ =
-      ‖iteratedCovGrad (I := I) g 0 2 k T‖ := by
-  classical
-  set μ := riemannianVolumeMeasure (I := I) (M := M) g
-  have hbridge : ∀ W : SmoothCcTensor g 0 2,
-      ‖iteratedCovGrad (I := I) g 0 2 k W‖ ^ 2 =
-        ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 (2 + k) x
-          ((iteratedCovGrad (I := I) g 0 2 k W).toSection x) ∂μ := by
-    intro W
-    rw [SmoothCcTensor.norm_def (I := I) (M := M)
-      (iteratedCovGrad (I := I) g 0 2 k W)]
-    exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-      (I := I) (M := M) g (2 + k)
-        (iteratedCovGrad (I := I) g 0 2 k W)
-  have hintegrand : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g 0 (2 + k) x
-          ((iteratedCovGrad (I := I) g 0 2 k
-            (domDomCongrSection (I := I) g σ T)).toSection x) =
-        riemannianFiberNormSq (I := I) (M := M) g 0 (2 + k) x
-          ((iteratedCovGrad (I := I) g 0 2 k T).toSection x) :=
-    fun x => riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-      (I := I) (M := M) g (s := 2) σ T k x
-  have hsq :
-      ‖iteratedCovGrad (I := I) g 0 2 k
-          (domDomCongrSection (I := I) g σ T)‖ ^ 2 =
-        ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
-    rw [hbridge (domDomCongrSection (I := I) g σ T), hbridge T]
-    exact MeasureTheory.integral_congr_ae
-      (Filter.Eventually.of_forall hintegrand)
-  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem symm_iteratedCovGrad_norm
-    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (k : ℕ) :
-    ‖iteratedCovGrad (I := I) g 0 2 k
-        (ccTensor02Symm (I := I) (M := M) g T)‖ ≤
-      ‖iteratedCovGrad (I := I) g 0 2 k T‖ := by
-  classical
-  let Tsw : SmoothCcTensor g 0 2 :=
-    domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T
-  have hiter :
-      iteratedCovGrad (I := I) g 0 2 k
-          (ccTensor02Symm (I := I) (M := M) g T) =
-        (1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k T +
-          (1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k Tsw := by
-    dsimp only [Tsw]
-    exact iteratedCovGrad_ccTensor02Symm_eq (I := I) (M := M) g T k
-  rw [hiter]
-  refine (norm_add_le _ _).trans ?_
-  rw [norm_smul, norm_smul]
-  have habs : ‖(1 / 2 : ℝ)‖ = 1 / 2 := by
-    rw [Real.norm_eq_abs]
-    norm_num
-  rw [habs]
-  have hperm :
-      ‖iteratedCovGrad (I := I) g 0 2 k Tsw‖ =
-        ‖iteratedCovGrad (I := I) g 0 2 k T‖ := by
-    exact perm_iteratedCovGrad_norm (I := I) (M := M) g
-      (Equiv.swap (0 : Fin 2) 1) T k
-  rw [hperm]
-  exact le_of_eq (by ring)
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem raise_iteratedCovGrad_norm
-    (g : SmoothRiemannianMetric I M) (s i : ℕ)
-    (W : SmoothCcTensor g 0 (s + 2)) :
-    ‖iteratedCovGrad (I := I) g 1 (s + 1) i
-        (cometricRaiseSlot0Field (I := I) (M := M) g s W)‖ =
-      ‖iteratedCovGrad (I := I) g 0 (s + 2) i W‖ := by
-  have hsq :
-      ‖iteratedCovGrad (I := I) g 1 (s + 1) i
-          (cometricRaiseSlot0Field (I := I) (M := M) g s W)‖ ^ 2 =
-        ‖iteratedCovGrad (I := I) g 0 (s + 2) i W‖ ^ 2 := by
-    rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
-    refine MeasureTheory.integral_congr_ae
-      (Filter.Eventually.of_forall fun x => ?_)
-    exact riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq
-      (I := I) (M := M) g s W i x
-  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
-
-private theorem insert3_iteratedCovGrad_le
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (i : ℕ)
-    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    ‖iteratedCovGrad (I := I) g 4 4 i
-        (slotInsertEndoCc (I := I) (M := M) g 3 Λ)‖ ≤
-      27 * ‖iteratedCovGrad (I := I) g 1 1 i
-        (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ := by
-  classical
-  set F : M → ℝ := fun x => 27 *
-    riemannianFiberNormSq (I := I) (M := M) g 1 (1 + i) x
-      ((iteratedCovGrad (I := I) g 1 1 i
-        (slotInsertEndoCc (I := I) (M := M) g 0 Λ)).toSection x)
-  have hFint : MeasureTheory.Integrable F
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    dsimp only [F]
-    exact (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g 1 (1 + i)
-        (iteratedCovGrad (I := I) g 1 1 i
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ))).const_mul _
-  have hpt : ∀ x,
-      riemannianFiberNormSq (I := I) (M := M) g 4 (4 + i) x
-          ((iteratedCovGrad (I := I) g 4 4 i
-            (slotInsertEndoCc (I := I) (M := M) g 3 Λ)).toSection x) ≤
-        F x := by
-    intro x
-    have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
-      (I := I) (M := M) g 3 Λ i x
-    rw [hDim] at h
-    norm_num at h
-    simpa only [F, Nat.reduceAdd] using h
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-    (I := I) (M := M) g 4 (4 + i)
-      (iteratedCovGrad (I := I) g 4 4 i
-        (slotInsertEndoCc (I := I) (M := M) g 3 Λ)) F hFint hpt
-  have hint :
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g 1 (1 + i) x
-          ((iteratedCovGrad (I := I) g 1 1 i
-            (slotInsertEndoCc (I := I) (M := M) g 0 Λ)).toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ‖iteratedCovGrad (I := I) g 1 1 i
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
-    rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-        (I := I) (M := M) g 1 (1 + i)]
-  rw [MeasureTheory.integral_const_mul, hint] at hsq
-  refine le_of_sq_le_sq ?_
-    (mul_nonneg (by norm_num) (norm_nonneg _))
-  calc
-    ‖iteratedCovGrad (I := I) g 4 4 i
-        (slotInsertEndoCc (I := I) (M := M) g 3 Λ)‖ ^ 2
-        ≤ 27 * ‖iteratedCovGrad (I := I) g 1 1 i
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ^ 2 := hsq
-    _ ≤ (27 * ‖iteratedCovGrad (I := I) g 1 1 i
-        (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖) ^ 2 := by
-      rw [mul_pow]
-      exact mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _)
-
 private theorem pcoeff_iteratedCovGrad_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (i : ℕ) :
@@ -327,7 +181,7 @@ private theorem pcoeff1_bound
   obtain ⟨CinW, hCinW, hinW⟩ := hsJet_le (I := I) (M := M) g 4 1
   obtain ⟨Cout, hCout, hout⟩ := hs_le_jet (I := I) (M := M) g 4 1
   obtain ⟨Cmul, hCmul, hmul⟩ :=
-    operator_field_composition_h2_h1_to_h1_bound (I := I) (M := M) hDim g 0 4 4
+    exists_sobolev_norm_comp_le_of_h2_h1 (I := I) (M := M) hDim g 0 4 4
   let C : ℝ := 54 * Cout * Cmul * CinT * CinW
   refine ⟨C, by dsimp only [C]; positivity, ?_⟩
   intro T
@@ -446,25 +300,6 @@ private theorem pcoeff1_bound
       dsimp only [C, A, B]
       ring
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-private theorem pcoeff_add
-    (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
-    metricPerturbationCoefficientH2 (I := I) (M := M) g (T + U) =
-      metricPerturbationCoefficientH2 (I := I) (M := M) g T +
-        metricPerturbationCoefficientH2 (I := I) (M := M) g U := by
-  simp only [metricPerturbationCoefficientH2, symmRaiseEndo_add, slotInsertEndoCc_add]
-
-omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-private theorem pcoeff_smul
-    (g : SmoothRiemannianMetric I M) (a : ℝ) (T : SmoothCcTensor g 0 2) :
-    metricPerturbationCoefficientH2 (I := I) (M := M) g (a • T) =
-      a • metricPerturbationCoefficientH2 (I := I) (M := M) g T := by
-  simp only [metricPerturbationCoefficientH2, symmRaiseEndo_smul, slotInsertEndoCc_smul]
-
 private noncomputable def perturbCcLin1
     (g : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 0 2 →ₗ[ℝ]
@@ -475,12 +310,12 @@ private noncomputable def perturbCcLin1
   map_add' := fun T U => by
     apply ContinuousLinearMap.ext
     intro V
-    rw [pcoeff_add, appHs_add, add_apply]
+    rw [perturbCoeff4_add, appHs_add, add_apply]
   map_smul' := fun a T => by
     apply ContinuousLinearMap.ext
     intro V
     simpa only [RingHom.id_apply, smul_apply,
-      pcoeff_smul] using
+      perturbCoeff4_smul] using
       appHs_smul (I := I) (M := M) g 4 4 1 a
         (metricPerturbationCoefficientH2 (I := I) (M := M) g T) V
 
@@ -530,51 +365,6 @@ private theorem perturbH1_norm
   exact (perturbH1 (I := I) (M := M) g).le_opNorm T |>.trans
     (mul_le_mul_of_nonneg_right hop (norm_nonneg _))
 
-private lemma inv_add_sub_one_le
-    {R : Type*} [NormedRing R] [CompleteSpace R]
-    (B : R) (hnorm1 : ‖(1 : R)‖ ≤ 1)
-    (hhalf : ‖B‖ ≤ (1 : ℝ) / 2) :
-    ‖Ring.inverse (1 + B) - 1‖ ≤ 2 * ‖B‖ := by
-  have hB0 : 0 ≤ ‖B‖ := norm_nonneg _
-  have hlt : ‖B‖ < 1 := hhalf.trans_lt (by norm_num)
-  have hneg : ‖-B‖ < 1 := by
-    simpa only [norm_neg] using hlt
-  have hu : IsUnit (1 + B) := by
-    have h := isUnit_one_sub_of_norm_lt_one (x := -B) hneg
-    simpa only [sub_neg_eq_add] using h
-  have hinv :
-      ‖Ring.inverse (1 + B)‖ ≤ (1 - ‖B‖)⁻¹ := by
-    have hseries := tsum_geometric_le_of_norm_lt_one (-B) hneg
-    rw [geom_series_eq_inverse (-B) hneg] at hseries
-    have hseries' :
-        ‖Ring.inverse (1 + B)‖ ≤
-          ‖(1 : R)‖ - 1 + (1 - ‖B‖)⁻¹ := by
-      simpa only [sub_neg_eq_add, norm_neg] using hseries
-    exact hseries'.trans (by linarith only [hnorm1])
-  have hden : 0 < 1 - ‖B‖ := sub_pos.mpr hlt
-  have hinv2 : (1 - ‖B‖)⁻¹ ≤ 2 := by
-    have h : (1 : ℝ) * (1 - ‖B‖)⁻¹ ≤ 2 := by
-      rw [mul_inv_le_iff₀ hden]
-      linarith only [hhalf]
-    simpa only [one_mul] using h
-  have hcorr :
-      Ring.inverse (1 + B) - 1 =
-        -(Ring.inverse (1 + B) * B) := by
-    calc
-      _ = Ring.inverse (1 + B) -
-          Ring.inverse (1 + B) * (1 + B) := by
-            rw [Ring.inverse_mul_cancel (1 + B) hu]
-      _ = _ := by noncomm_ring
-  rw [hcorr, norm_neg]
-  calc
-    ‖Ring.inverse (1 + B) * B‖ ≤
-        ‖Ring.inverse (1 + B)‖ * ‖B‖ :=
-      norm_mul_le _ _
-    _ ≤ (1 - ‖B‖)⁻¹ * ‖B‖ :=
-      mul_le_mul_of_nonneg_right hinv hB0
-    _ ≤ 2 * ‖B‖ :=
-      mul_le_mul_of_nonneg_right hinv2 hB0
-
 private noncomputable def invPerturbH1
     (g : SmoothRiemannianMetric I M)
     (T : metricH2 (I := I) (M := M) g) :
@@ -621,7 +411,7 @@ private theorem invPerturbH1_norm
         change ‖ContinuousLinearMap.id ℝ
           (rank4H1 (I := I) (M := M) g)‖ ≤ 1
         exact ContinuousLinearMap.norm_id_le
-      exact inv_add_sub_one_le
+      exact Analysis.Calculus.norm_inverse_one_add_sub_one_le
         (perturbH1 (I := I) (M := M) g T) hnorm1 hsmall
     _ ≤ 2 * (C₀ * ‖T‖) :=
       mul_le_mul_of_nonneg_left (hpert T) (by norm_num)

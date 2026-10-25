@@ -8,6 +8,7 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Topology.Sets.Opens
 import Mathlib.Topology.Subpath
 import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
 
 noncomputable section
 
@@ -325,26 +326,10 @@ theorem fundamentalGroup_eq_one_of_path {X : Type*} [TopologicalSpace X] {x y : 
   obtain ⟨h, rfl⟩ := e.surjective g
   rw [hx h, map_one]
 
-theorem simplyConnectedSpace_iff_fundamentalGroup_eq_one {X : Type*} [TopologicalSpace X]
-    [PathConnectedSpace X] (x : X) : SimplyConnectedSpace X ↔ ∀ g : FundamentalGroup X x, g = 1 :=
-  by
-  constructor
-  · intro h
-    let : SimplyConnectedSpace X := h
-    exact fun _ => Subsingleton.elim _ _
-  · intro hx
-    apply simply_connected_iff_loops_nullhomotopic.mpr
-    refine ⟨inferInstance, ?_⟩
-    intro y γ
-    exact
-      Path.Homotopic.Quotient.eq.mp
-        (fundamentalGroup_eq_one_of_path (PathConnectedSpace.somePath x y) hx
-          (Path.Homotopic.Quotient.mk γ))
-
 theorem simplyConnectedSpace_of_fundamentalGroup_eq_one {X : Type*} [TopologicalSpace X]
     [PathConnectedSpace X] (x : X) (hx : ∀ g : FundamentalGroup X x, g = 1) :
     SimplyConnectedSpace X :=
-  (simplyConnectedSpace_iff_fundamentalGroup_eq_one x).mpr hx
+  (Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one x).mpr hx
 
 theorem SphereHomology.twoOpenCover_pathConnectedSpace {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) : PathConnectedSpace X := by

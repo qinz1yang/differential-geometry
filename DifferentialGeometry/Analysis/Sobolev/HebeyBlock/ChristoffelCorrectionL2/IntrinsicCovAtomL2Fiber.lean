@@ -40,14 +40,8 @@ private local instance intrinsicCovAtomTensorRSRiemannianNormedAddCommGroup
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma covAtom_pouTsupport_isCompact (α : M) :
-    IsCompact (tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  (isClosed_tsupport _).isCompact
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma covAtom_pouTsupport_subset_chartSource (α : M) :
+lemma covAtom_pouTsupport_subset_chartSource (α : M) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
       (chartAt H α).source :=
@@ -102,7 +96,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
   have hK_compact :
       IsCompact (tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-    covAtom_pouTsupport_isCompact (I := I) (M := M) α
+    pouTsupport_isCompact (I := I) (M := M) α
   have hK_sub :
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
@@ -280,7 +274,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
     rw [h_indicator, aestronglyMeasurable_indicator_iff
       (isClosed_tsupport _).measurableSet]
     refine ContinuousOn.aestronglyMeasurable_of_isCompact ?_
-      (covAtom_pouTsupport_isCompact (I := I) (M := M) α)
+      (pouTsupport_isCompact (I := I) (M := M) α)
       (isClosed_tsupport _).measurableSet
     have hsub : tsupport ρ ⊆ (chartAt H α).source := by
       rw [show ρ = fun x : M =>

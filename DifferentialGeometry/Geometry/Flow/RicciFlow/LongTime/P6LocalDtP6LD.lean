@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Iterated
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalScalarDifferentialBounds
 
 set_option autoImplicit false
 
@@ -21,9 +22,6 @@ universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
 
-theorem finrank_threeSpace : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
-  simp [ThreeSpace]
-
 theorem abs_derivWithin_scalar_le_jets {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {t : ℝ} (ht : t ∈ D.regular) (x : P.Carrier) :
@@ -36,7 +34,7 @@ theorem abs_derivWithin_scalar_le_jets {P : OrientedThreeStage.{u}} {D : RealTim
   have hric := ricciSq_le_rm04 (I := ThreeModel) (S.base.metric t) (S.base.metric t) x
   have hric0 := Tensor0SBundle.normSq0S_nonneg (I := ThreeModel) (S.family.metric t) x 2
     (S.ricci t x)
-  rw [finrank_threeSpace] at hlap hric
+  rw [Perelman.KappaSolutions.threeSpace_finrank_cast] at hlap hric
   rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq] at hlap
   have h0 : nablaKRm04NormSqIntrinsic (I := ThreeModel) S 0 t x =
       curvDerivNormSq 0 (S.base.metric t) x :=

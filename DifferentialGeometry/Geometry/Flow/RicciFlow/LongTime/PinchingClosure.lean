@@ -45,7 +45,7 @@ theorem exists_tracedPinching_of_pre841 {H : ℕ → ObservedHistory.{u}}
     (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
   have hage : d.native.pinchingShift ≤ d.native.pinchingShift + (v : ℝ) :=
     le_add_of_nonneg_right v.2.1
-  exact DifferentialGeometry.RicciFlow.LongTime.curvatureOperatorLowerBoundAt_of_fixedHI
+  exact DifferentialGeometry.RicciFlow.Perelman.curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion
     hPhi hbound _ hage _ hfixed
 
 theorem false_of_selection_eventSlab_main :

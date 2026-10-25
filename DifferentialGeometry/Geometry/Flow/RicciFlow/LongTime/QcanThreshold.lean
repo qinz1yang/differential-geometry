@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateSupplyAntiP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Asymptotics.EventuallyBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDiagonalDerivativePort
 
 set_option autoImplicit false
 
@@ -155,7 +156,7 @@ theorem hQ_qcanSup {pBase : CutoffParameters} {C : ClosedBirthConstants}
     (v : ℝ) (hv : 0 ≤ v) :
     ∃ m : ℕ, preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
       (S.state m).prepared.qcan ≤ qcanSup S v := by
-  obtain ⟨m, h1, h2⟩ := exists_band v hv
+  obtain ⟨m, h1, h2⟩ := PreparedSpatialChain.exists_geometric_open_band v hv
   refine ⟨m, h1, h2, ?_⟩
   have hm : m < ⌈v⌉₊ + 1 := by
     cases m with

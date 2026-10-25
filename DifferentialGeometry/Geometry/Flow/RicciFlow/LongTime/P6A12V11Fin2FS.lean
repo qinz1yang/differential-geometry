@@ -101,10 +101,6 @@ theorem exists_enhancedSurgeryProfile_of_twoConj2Estimates
   · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
     exact hresJF8 hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
 
-theorem a12_v11fin2_apply_FS (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (exists_enhancedSurgeryProfile_of_twoConj2Estimates P g) :=
-  exists_enhancedSurgeryProfile_of_twoConj2Estimates P g
-
 theorem fin2_of_fin2FS (P : OrientedThreeStage.{u}) (g : P.Metric) :
     type_of% (exists_enhancedSurgeryProfile_of_twoConj2Estimates P g) → type_of% (a12EnhancedFull_v11fin2 P g) := by
   intro h hJF hJF8

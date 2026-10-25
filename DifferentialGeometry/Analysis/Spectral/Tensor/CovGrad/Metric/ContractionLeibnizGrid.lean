@@ -32,7 +32,7 @@ section RankCast
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem covGrad_heq_congr_db (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
+theorem covGrad_heq_congr_db (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
     (h : a = b) {Y : SmoothCcTensor g r a} {Z : SmoothCcTensor g r b} (hYZ : HEq Y Z) :
     HEq (covGrad g r a Y) (covGrad g r b Z) := by
   subst h; rw [eq_of_heq hYZ]
@@ -52,7 +52,7 @@ private theorem iteratedCovGrad_covGrad_comm_heq_db (g : SmoothRiemannianMetric 
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-private theorem riemannianFiberNormSq_toSection_heq_congr (g : SmoothRiemannianMetric I M)
+theorem riemannianFiberNormSq_toSection_heq_congr (g : SmoothRiemannianMetric I M)
     (r : ℕ) {a b : ℕ} (h : a = b) {Y : SmoothCcTensor g r a} {Z : SmoothCcTensor g r b}
     (hYZ : HEq Y Z) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g r a x (Y.toSection x) =
@@ -61,7 +61,7 @@ private theorem riemannianFiberNormSq_toSection_heq_congr (g : SmoothRiemannianM
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (g : SmoothRiemannianMetric I M)
+theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (g : SmoothRiemannianMetric I M)
     (r s m : ℕ) (W : SmoothCcTensor g r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g r ((s + 1) + m) x
         ((iteratedCovGrad g r (s + 1) m (covGrad g r s W)).toSection x) =
@@ -85,12 +85,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_castCcTensorRank (g : SmoothRieman
         ((iteratedCovGrad g r a j W).toSection x) := by
   subst h; rfl
 
-private lemma sum_range_shift_le_db (n : ℕ) (f : ℕ → ℝ) (hf : ∀ i, 0 ≤ f i) :
+lemma sum_range_shift_le_db (n : ℕ) (f : ℕ → ℝ) (hf : ∀ i, 0 ≤ f i) :
     ∑ i ∈ Finset.range n, f (i + 1) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
   rw [Finset.sum_range_succ' f n]
   exact le_add_of_nonneg_right (hf 0)
 
-private lemma sum_range_le_succ_of_nonneg_db (n : ℕ) (f : ℕ → ℝ) (hlast : 0 ≤ f n) :
+lemma sum_range_le_succ_of_nonneg_db (n : ℕ) (f : ℕ → ℝ) (hlast : 0 ≤ f n) :
     ∑ i ∈ Finset.range n, f i ≤ ∑ i ∈ Finset.range (n + 1), f i := by
   rw [Finset.sum_range_succ]
   exact le_add_of_nonneg_right hlast

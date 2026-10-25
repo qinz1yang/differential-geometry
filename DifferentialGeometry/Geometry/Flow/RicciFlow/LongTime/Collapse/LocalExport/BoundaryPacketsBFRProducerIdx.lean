@@ -310,7 +310,7 @@ theorem eventually_nonempty_boundaryPackets
           zero_adapted := y7.2.2.2.2.1
           zero_curvature := y7.2.2.1 }
       rank_le_two := e2.2.2.2.1 }
-  refine ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, connectedSpace_pieceInterior_top (W n),
+  refine ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, Seifert.connectedSpace_pieceInterior_top (W n),
     ĝ n, O n, hO n, hKO n, heqO n, hle n, hcN,
     F, ?_, ?_, y7.1, ?_, ?_, y7.2.2.2.2.2.1, y7.2.2.2.2.2.2.1,
     y7.2.2.2.2.2.2.2.1, y7.2.2.2.2.2.2.2.2⟩

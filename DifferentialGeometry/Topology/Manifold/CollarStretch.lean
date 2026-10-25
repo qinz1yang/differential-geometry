@@ -94,8 +94,6 @@ theorem collarStretchIso_symm_lt_one {a : ℝ} (ha : 0 ≤ a) {u : ℝ} (hu : u 
   have h := (collarStretchIso ha).symm.strictMono hu
   rwa [← collarStretch_one a, ← collarStretchIso_apply ha, OrderIso.symm_apply_apply] at h
 
-private theorem lift_val (t : ℝ) : (halfSpaceOneLift t).val 0 = max t 0 := rfl
-
 private theorem lift_coord (h : EuclideanHalfSpace 1) : halfSpaceOneLift (h.val 0) = h := by
   apply Subtype.ext
   apply PiLp.ext
@@ -103,10 +101,10 @@ private theorem lift_coord (h : EuclideanHalfSpace 1) : halfSpaceOneLift (h.val 
   rw [Subsingleton.elim i 0]
   exact max_eq_left h.2
 
-private theorem lift_val_of_nonneg {t : ℝ} (ht : 0 ≤ t) : (halfSpaceOneLift t).val 0 = t :=
+theorem lift_val_of_nonneg {t : ℝ} (ht : 0 ≤ t) : (halfSpaceOneLift t).val 0 = t :=
   max_eq_left ht
 
-private theorem continuous_lift : Continuous halfSpaceOneLift :=
+theorem continuous_lift : Continuous halfSpaceOneLift :=
   (𝓡∂ 1).continuous_symm.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.continuous
 
 def halfStretch {a : ℝ} (ha : 0 ≤ a) :

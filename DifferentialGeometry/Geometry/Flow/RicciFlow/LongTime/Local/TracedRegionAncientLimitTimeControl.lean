@@ -18,12 +18,7 @@ open private ObservedHistory.isScaledSurvivorData
   ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
-open private ObservedHistory.scaleMetric_restrictOpenOfSubset
-  ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.exists_curvDerivNorm_bound_of_window
-  ObservedHistory.riemannianBallOf_scaleMetric_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.exists_curvDerivNorm_bound_of_window ObservedHistory.riemannianBallOf_scaleMetric_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 namespace ObservedHistory
 
@@ -43,17 +38,6 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
-
-private theorem metricScalarAt_le_of_curvDerivNormSq_zero_le_P6L {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (x : M) {K : ℝ}
-    (h : curvDerivNormSq 0 g x ≤ K ^ 2) :
-    metricScalarAt g x ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K| := by
-  have hsq : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ |K| := by
-    rw [← Real.sqrt_sq_eq_abs]
-    exact Real.sqrt_le_sqrt h
-  exact (le_abs_self _).trans ((scalar_abs_le_rm g x).trans
-    (mul_le_mul_of_nonneg_left hsq (by positivity)))
 
 private theorem metric_inner_le_exp_two_of_pinching_le_P6L {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
@@ -290,7 +274,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
     filter_upwards [hsurv k] with n hn s hs x hx
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) x 1) := by
       rw [hn.2.2.1]
-      apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
+      apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
       refine (riemannianClosedBallOf_subset_of_add_radius_le _ (Nat.cast_nonneg _) zero_le_one
         ?_ hx).trans (hsubW k n hn)
       push_cast
@@ -355,7 +339,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
     refine hL (h k n) (hn.2.1 _ (by positivity) le_rfl) hn.2.2.2.1 U ?_ σ hσ σ' hσ' z ?_ a ha
     · intro x hx
       rw [hn.2.2.1]
-      apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
+      apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
       intro w hw
       rw [hWset k n hn]
       have hx' : riemannianEDistOf (X.obj n).metric (X.obj n).basepoint (x : (X.obj n).M) <
@@ -383,7 +367,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
     intro k
     refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|, ?_⟩
     filter_upwards [hsurv k] with n hn s hs x
-    exact metricScalarAt_le_of_curvDerivNormSq_zero_le_P6L (h k n s) x
+    exact metricScalarAt_le_of_curvDerivNormSq_zero_le (h k n s) x
       (hn.2.2.2.1 s ⟨by
         have hs1 := hs.1
         push_cast at hs1 ⊢
@@ -460,7 +444,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
           have hs1 := hs.1
           push_cast at hs1 ⊢
           linarith only [hs1, hq.1, show (0 : ℝ) ≤ (k : ℝ) from Nat.cast_nonneg _], hq.2.le⟩
-      exact hδ _ (metricScalarAt_le_of_curvDerivNormSq_zero_le_P6L (h k n q) x
+      exact hδ _ (metricScalarAt_le_of_curvDerivNormSq_zero_le (h k n q) x
         (hn.2.2.2.1 q hqθ x))
   have hncW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n,
       ∀ r : ℝ, 0 < r → r ≤ ρnc n * Real.sqrt (R n) →
@@ -500,7 +484,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
       change z ∈ (V l : Set P.M)
       have hz' : z ∈ (V k : Set P.M) := hz
       rw [hV] at hz' ⊢
-      refine riemannianBallOf_mono _ _ ?_ hz'
+      refine DifferentialGeometry.riemannianBallOf_mono _ _ ?_ hz'
       have : ((k + 1 : ℕ) : ℝ) ≤ ((l + 1 : ℕ) : ℝ) := by
         exact_mod_cast Nat.add_le_add_right hkl 1
       linarith only [this]

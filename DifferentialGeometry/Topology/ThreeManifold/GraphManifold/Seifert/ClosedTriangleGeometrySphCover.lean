@@ -81,7 +81,7 @@ theorem goodZero_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSid
     · rw [re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₂_nonneg (CompactShape.re_rotTwo_nonneg_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₂_pos.le (CompactShape.sector_two_sph K.hσ hz).1)
-    · rw [im_exp_neg_mul]
+    · rw [CompactShape.im_exp_neg_mul_eq]
       have e := CompactShape.wallSide_zero_eq_rotTwo_sph K.hσ z
       have hp := normSq_vertexTwo_pos K hre.2
       rw [hw, zero_mul] at e
@@ -108,7 +108,7 @@ theorem goodOne_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     · rw [re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₃_nonneg (CompactShape.re_nonneg_of_mem_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₃_pos.le (CompactShape.im_nonneg_of_mem_sph K.hσ hz))
-    · rw [im_exp_neg_mul]
+    · rw [CompactShape.im_exp_neg_mul_eq]
       change -K.σ.wallSide 1 z = 0
       rw [hw, neg_zero]
 
@@ -142,7 +142,7 @@ theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     · rw [re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₁_nonneg (CompactShape.re_rotOne_nonneg_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₁_pos.le (CompactShape.sector_one_sph K.hσ hz).1)
-    · rw [im_exp_neg_mul]
+    · rw [CompactShape.im_exp_neg_mul_eq]
       have e := CompactShape.wallSide_two_eq_rotOne_sph K.hσ (Complex.ne_zero_of_re_pos hre.1)
         (Complex.ne_zero_of_re_pos hre.2)
       have hp : 0 < normSq (1 + (K.σ.sphTOneTwo : ℂ) * K.σ.rotTwo z) :=

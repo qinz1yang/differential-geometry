@@ -16,16 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-private theorem lt_time_succ_of_le_castSucc_CXJD5 (H : ObservedHistory.{u})
-    (v : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (h : H.activeStage v ≤ e.castSucc) :
-    (v : ℝ) < H.time e.succ :=
-  H.lt_time_succ_of_le_castSucc v e h
-
-private theorem activeStage_eq_of_mem_CXJD5 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
-    H.activeStage v = e.castSucc :=
-  H.activeStage_eq_of_mem_slab e v h1 h2
-
 theorem hprotC_of_ceiling
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg Cball Qb T : ℝ} (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
@@ -82,7 +72,7 @@ theorem hprotC_of_ceiling
   intro e h1 h2 h3 h4 he hgoodE b
   have hτσ : H.time e.succ ≤ σ :=
     (H.time_strictMono.monotone h4).trans (H.activeStage_time_le σ)
-  have haτ : (a : ℝ) < H.time e.succ := lt_time_succ_of_le_castSucc_CXJD5 H a e h3
+  have haτ : (a : ℝ) < H.time e.succ := LongTime.lt_time_succ_of_activeStage_le H a e h3
   let τI : Icc (0 : ℝ) H.horizon := ⟨H.time e.succ, H.time_nonneg _, hτσ.trans σ.2.2⟩
   have haτI : a ≤ τI := haτ.le
   have hτIσ : τI ≤ σ := hτσ
@@ -91,7 +81,7 @@ theorem hprotC_of_ceiling
     rw [← he2]
     exact H.time_strictMono e2.castSucc_lt_succ
   have hact : H.activeStage τI = e.succ :=
-    (activeStage_eq_of_mem_CXJD5 H e2 τI (by rw [he2]) hlt).trans he2
+    (activeStage_eq_of_slab H e2 τI (by rw [he2]) hlt).trans he2
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hXle : ∀ X : ℝ≥0∞, X + ENNReal.ofReal (L / 2 / Real.sqrt R) ≤
       X + ENNReal.ofReal (L / Real.sqrt R) := fun X =>

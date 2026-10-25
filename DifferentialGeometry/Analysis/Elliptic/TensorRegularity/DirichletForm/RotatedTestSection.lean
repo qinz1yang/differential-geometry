@@ -310,7 +310,7 @@ noncomputable def rotatedTestSection
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma tensorTrivProj_finsetSum
+lemma tensorTrivProj_finsetSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {ι : Type*} (t : Finset ι) (S : ι → SmoothCcTensor g r s) (b : M) :
     tensorTrivProj (I := I) (M := M) g r s (∑ i ∈ t, S i) α b =
@@ -339,7 +339,7 @@ private lemma tensorTrivProj_finsetSum
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma tensorChartComponentRaw_finsetSum
+lemma tensorChartComponentRaw_finsetSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {ι : Type*} (t : Finset ι) (S : ι → SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

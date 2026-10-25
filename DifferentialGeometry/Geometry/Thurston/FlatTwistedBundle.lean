@@ -4,6 +4,7 @@ import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeChartSTR
 
 set_option autoImplicit false
 
@@ -491,12 +492,6 @@ theorem kleinLensMap_eq_iff {x y : E3} (hx : x 2 ^ 2 ≤ 1) (hy : y 2 ^ 2 ≤ 1)
   · rintro ⟨γ, rfl⟩
     exact kleinLensMap_smul hy γ
 
-theorem modelAnnulusPoint_ne_zero {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
-    modelAnnulusPoint p ≠ 0 := by
-  obtain ⟨h1, h2⟩ := sub_ne_zero_of_sq_sub_sq_ne_zero hab
-  rw [modelAnnulusPoint]
-  exact div_ne_zero (neg_ne_zero.mpr h2) h1
-
 theorem exists_kleinLens_eq (y : mobiusLens.{u}.Carrier) (hy : mobiusBundleFunction y ≤ 0) :
     ∃ x : E3, x 2 ^ 2 ≤ 1 ∧ kleinLensMap x = y := by
   obtain ⟨p, hp⟩ := mobiusLensGroup.projection_surjective (lensDown y)
@@ -507,7 +502,7 @@ theorem exists_kleinLens_eq (y : mobiusLens.{u}.Carrier) (hy : mobiusBundleFunct
   set z := modelFibrePoint (lensPair (p : E4)) with hzdef
   set w := modelAnnulusPoint (lensPair (p : E4)) with hwdef
   have hz : ‖-z‖ = 1 := by rw [norm_neg]; exact Collapse.ZeroModel.Klein.norm_modelFibrePoint hab
-  have hw : w ≠ 0 := modelAnnulusPoint_ne_zero hab
+  have hw : w ≠ 0 := Collapse.ZeroModel.Klein.modelAnnulusPoint_ne_zero hab
   have hJ : ‖joukowski w‖ ≤ 3 := by
     rw [hwdef, joukowski_modelAnnulusPoint hab, ← bundleQuartic_nonpos_iff hab]
     exact hq
@@ -548,22 +543,19 @@ theorem contDiff_kleinWidth : ContDiff ℝ ∞ kleinWidth :=
       simp only [Function.comp_apply, id] at h
       linarith [three_le_kleinWidth_arg b]
 
-private theorem contDiff_coord (j : Fin 3) : ContDiff ℝ ∞ (fun q : E3 => q j) :=
-  (EuclideanSpace.proj (𝕜 := ℝ) j).contDiff
-
 theorem contDiff_kleinPairCoord :
     ContDiff ℝ ∞ (fun x : E3 => kleinPair (x 0) (x 1) (x 2)) := by
   have hw : ContDiff ℝ ∞ (fun x : E3 => kleinWidth (x 1)) :=
-    contDiff_kleinWidth.comp (contDiff_coord 1)
+    contDiff_kleinWidth.comp (Decomposition.SolidTorusSTR.contDiff_coord 1)
   have hh : ContDiff ℝ ∞ (fun x : E3 => kleinHeight (x 1) (x 2)) :=
-    Real.contDiff_arsinh.comp ((contDiff_coord 2).mul hw)
+    Real.contDiff_arsinh.comp ((Decomposition.SolidTorusSTR.contDiff_coord 2).mul hw)
   have harg : ContDiff ℝ ∞ (fun x : E3 => kleinArg (x 1) (x 2)) :=
     (Complex.ofRealCLM.contDiff.comp (hh.div_const 2)).add
-      ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (contDiff_coord 1))).mul
+      ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (Decomposition.SolidTorusSTR.contDiff_coord 1))).mul
         contDiff_const)
   have hph : ContDiff ℝ ∞ (fun x : E3 => kleinPhase (x 0)) :=
     Complex.contDiff_exp.comp
-      ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (contDiff_coord 0))).mul
+      ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (Decomposition.SolidTorusSTR.contDiff_coord 0))).mul
         contDiff_const)
   exact (hph.mul ((Complex.contDiff_sinh.restrict_scalars ℝ).comp harg)).prodMk
     (hph.mul ((Complex.contDiff_cosh.restrict_scalars ℝ).comp harg))
@@ -639,7 +631,7 @@ theorem exists_smul_unitSquare (x : E3) : ∃ k m : ℤ,
 def kleinBox : Set E3 := {x | x 2 ^ 2 ≤ 1 ∧ 0 ≤ x 0 ∧ x 0 ≤ 1 ∧ 0 ≤ x 1 ∧ x 1 ≤ 1}
 
 theorem isCompact_kleinBox : IsCompact kleinBox := by
-  have hc (j : Fin 3) : Continuous (fun q : E3 => q j) := (contDiff_coord j).continuous
+  have hc (j : Fin 3) : Continuous (fun q : E3 => q j) := (Decomposition.SolidTorusSTR.contDiff_coord j).continuous
   refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
   · exact (isClosed_le ((hc 2).pow 2) continuous_const).inter
       ((isClosed_le continuous_const (hc 0)).inter ((isClosed_le (hc 0) continuous_const).inter
@@ -829,7 +821,7 @@ def boundaryLift (z : kleinTop) : range f :=
 theorem isQuotientCoveringMap_boundaryLift :
     IsQuotientCoveringMap (boundaryLift f hrange) torusTranslations where
   toIsQuotientMap := by
-    have hc (j : Fin 3) : Continuous (fun q : E3 => q j) := (contDiff_coord j).continuous
+    have hc (j : Fin 3) : Continuous (fun q : E3 => q j) := (Decomposition.SolidTorusSTR.contDiff_coord j).continuous
     let K : Set E3 := {x | x 2 = 1 ∧ 0 ≤ x 0 ∧ x 0 ≤ 1 ∧ 0 ≤ x 1 ∧ x 1 ≤ 1}
     have hK : IsCompact K := by
       refine isCompact_kleinBox.of_isClosed_subset ?_ ?_
@@ -1070,8 +1062,8 @@ theorem kleinOpen_eq_iff {x y : E3} :
 
 theorem contMDiff_kleinOpen : ContMDiff (𝓡 3) (𝓡 3) ∞ kleinOpen.{u} :=
   contMDiff_lensUp.comp (mobiusLensGroup.projection_isLocalDiffeomorph.contMDiff.comp
-    (contMDiff_kleinPoint_comp (contDiff_coord 0) (contDiff_coord 1)
-      (contDiff_kleinSqueeze.comp (contDiff_coord 2))))
+    (contMDiff_kleinPoint_comp (Decomposition.SolidTorusSTR.contDiff_coord 0) (Decomposition.SolidTorusSTR.contDiff_coord 1)
+      (contDiff_kleinSqueeze.comp (Decomposition.SolidTorusSTR.contDiff_coord 2))))
 
 theorem mobiusBundleFunction_kleinOpen (x : E3) : mobiusBundleFunction (kleinOpen.{u} x) < 0 := by
   have h := (bundleQuartic_kleinPoint_nonpos_iff (x 0) (x 1) (kleinSqueeze (x 2))).mpr
@@ -1186,7 +1178,7 @@ theorem contDiffAt_kleinChartAt (x₀ : E3) {v : ℝ} (hv : v ^ 2 < 1) :
       modelAnnulusPoint (lensPair (kleinPoint (x₀ 0) (x₀ 1) v : E4)) ∈ Complex.slitPlane := by
     rw [modelAnnulusPoint_kleinPoint, exp_two_mul_kleinArg_eq]
     exact mem_slitPlane_circleExp_neg_mul (Real.exp_pos _) h1'
-  have hUne := modelAnnulusPoint_ne_zero hab
+  have hUne := Collapse.ZeroModel.Klein.modelAnnulusPoint_ne_zero hab
   have hLA := (contDiffAt_liftAngle hslitA).comp (f := fun q => -modelFibrePoint q) _ hF.neg
   have hLB := (contDiffAt_liftAngle hslitB).comp _ hU
   have hnorm : ContDiffAt ℝ ∞ (norm : ℂ → ℝ)
@@ -1214,8 +1206,8 @@ def kleinSpherePoint (x : E3) : Metric.sphere (0 : E4) 1 :=
   kleinPoint (x 0) (x 1) (kleinSqueeze (x 2))
 
 theorem contMDiff_kleinSpherePoint : ContMDiff (𝓡 3) (𝓡 3) ∞ kleinSpherePoint :=
-  contMDiff_kleinPoint_comp (contDiff_coord 0) (contDiff_coord 1)
-    (contDiff_kleinSqueeze.comp (contDiff_coord 2))
+  contMDiff_kleinPoint_comp (Decomposition.SolidTorusSTR.contDiff_coord 0) (Decomposition.SolidTorusSTR.contDiff_coord 1)
+    (contDiff_kleinSqueeze.comp (Decomposition.SolidTorusSTR.contDiff_coord 2))
 
 private theorem isInvertible_of_bijective_E3 {f : E3 →L[ℝ] E3} (hf : Bijective f) :
     f.IsInvertible :=
@@ -1224,7 +1216,7 @@ private theorem isInvertible_of_bijective_E3 {f : E3 →L[ℝ] E3} (hf : Bijecti
 
 private theorem eventually_abs_lt (x₀ : E3) (j : Fin 3) :
     ∀ᶠ x in 𝓝 x₀, |2 * Real.pi * (x j - x₀ j)| < Real.pi :=
-  ((continuous_const.mul ((contDiff_coord j).continuous.sub continuous_const)).abs.continuousAt
+  ((continuous_const.mul ((Decomposition.SolidTorusSTR.contDiff_coord j).continuous.sub continuous_const)).abs.continuousAt
     ).eventually_lt continuousAt_const (by simp [Real.pi_pos])
 
 theorem mfderiv_kleinSpherePoint_bijective (x₀ : E3) :

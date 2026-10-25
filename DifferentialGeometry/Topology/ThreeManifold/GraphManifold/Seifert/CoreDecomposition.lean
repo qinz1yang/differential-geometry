@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Filling
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
 set_option autoImplicit false
 
@@ -1540,14 +1541,6 @@ variable {f : B.Carrier → ℝ} {a b : ℝ}
     B.Carrier ∞)
   (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) (ε : ℝ)
 
-theorem halfSpaceOneLift_val_zero (h : EuclideanHalfSpace 1) :
-    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (h.val 0) = h := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  change max (h.val 0) 0 = h.val 0
-  exact max_eq_left h.2
-
 def collarClamp (q : Circle × EuclideanHalfSpace 1) : ℝ := if q.2.val 0 < 1 then q.2.val 0 else 0
 
 theorem collarClamp_nonneg (q : Circle × EuclideanHalfSpace 1) : 0 ≤ collarClamp q := by
@@ -1634,7 +1627,7 @@ def halfCollar (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hε : ε = 1 ∨ �
         DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
           (ε * (c.symm (opensVal _ (halfCollarFun hf hab hreg x₀ c σ ε hin q).val)).2)) = q
       rw [hval q hq, hl]
-      simp only [Diffeomorph.symm_apply_apply, eps_mul_eps hε, halfSpaceOneLift_val_zero]
+      simp only [Diffeomorph.symm_apply_apply, eps_mul_eps hε, Geometry.Collapse.halfSpaceOneLift_val_zero_self]
     right_inv' := fun y hy => by
       have hs := hside y hy
       have hr : c (c.symm (opensVal _ y.val)) = opensVal _ y.val := c.right_inv hy

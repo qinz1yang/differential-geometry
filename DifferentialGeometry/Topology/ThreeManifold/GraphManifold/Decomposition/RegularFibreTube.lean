@@ -151,7 +151,7 @@ private theorem scaledPlane_dist (a : EuclideanSpace ℝ (Fin 2)) (r : ℝ)
   rw [dist_eq_norm, add_sub_cancel_right, norm_smul, Real.norm_eq_abs,
     abs_of_pos hr, Complex.orthonormalBasisOneI.repr.norm_map]
 
-private theorem exists_baseTubeChart (F : CircleFibration C U) :
+theorem exists_baseTubeChart (F : CircleFibration C U) :
     ∃ b : F.base.Carrier,
     ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
         PlaneLift.{u} F.base.Carrier ∞,

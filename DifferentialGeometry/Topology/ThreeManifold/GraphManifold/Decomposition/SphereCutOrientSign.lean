@@ -38,7 +38,7 @@ theorem exists_orientation_map_comp {f : M → N} {g : N → P} {x : M}
   obtain ⟨L₂, hL₂, ho₂⟩ := h₂
   refine ⟨L₁.trans L₂, fun v => ?_, ?_⟩
   · rw [mfderiv_comp_apply x hg hf, LinearEquiv.trans_apply, hL₂, hL₁]
-  · rw [orientation_map_trans_fin_three, ho₁, ho₂]
+  · rw [orientation_map_trans, ho₁, ho₂]
 
 theorem exists_orientation_map_of_preservesOrientation
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold I ∞ M] [IsManifold J ∞ N]
@@ -120,7 +120,7 @@ theorem connectedSumFoldDiffeomorph_right_orientation
     exact congrArg (fun h => mfderiv (𝓡 3) (𝓡 3) h y v) hcomp
   change Orientation.map (Fin 3) C (N.orientation.orientation y.val) = _
   rw [← hlin]
-  exact (orientation_map_trans_fin_three A B _).trans
+  exact (orientation_map_trans A B _).trans
     ((congrArg (Orientation.map (Fin 3) B) hIRo).trans (hF (IR y)))
 
 include hcross hiL hiR hcover hsC in

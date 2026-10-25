@@ -32,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_gradChartCoeffOnE_at_critical_of_hessFun_eq_smul_metric
+lemma partialDeriv_gradChartCoeffOnE_at_critical_of_hessFun_eq_smul_metric
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (p : M)
     (hcrit : IsCriticalPointAt I f p) {c : ℝ}
     (hhess : ∀ v w : TangentSpace I p,
@@ -182,7 +182,6 @@ private lemma gradientCoordinates_hasFDerivAt
     (c • (coord : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) y₀
   rw [← hfd]
   exact hdiff.hasFDerivAt
-
 
 private noncomputable def frameMatrix
     (g : SmoothRiemannianMetric I M) (p : M) (z : E) :
@@ -564,7 +563,6 @@ private lemma normalCoordinatesAux_contDiffAt
     ContDiffAt.sum (s := Finset.univ) fun j _ =>
       (hcoeffSmooth j).mul (hframeSmooth i j)
   simpa only [normalCoordinatesAux, WithLp.ofLp_toLp] using hsum
-
 
 theorem exists_openPartialHomeomorph_norm_sq_eq_normGradSq
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (p : M)

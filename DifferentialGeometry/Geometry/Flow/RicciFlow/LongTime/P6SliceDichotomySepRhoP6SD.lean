@@ -342,7 +342,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho {eps C1' C2' : ℝ} {Ctime' 
       (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans
         (div_le_div_of_nonneg_left (le_max_right _ _) (Real.sqrt_pos.2 hRn)
           (Real.sqrt_le_sqrt hRw))
-    have hz' := riemannianBallOf_mono _ _ hrr hz
+    have hz' := DifferentialGeometry.riemannianBallOf_mono _ _ hrr hz
     have hQ1 : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) (Q n) := le_max_left _ _
     have hQ0 : 0 < max ((n : ℝ) + 1) (Q n) := lt_of_lt_of_le (Nat.cast_add_one_pos n) hQ1
     subst hKh
@@ -455,7 +455,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho {eps C1' C2' : ℝ} {Ctime' 
               ((K n).toHistory.activeStage_mono (has n))
               ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) := by
-      have hs := point_heq_of_eq (seedTrace n) hactJ ((K n).toHistory.activeStage_mono hvJa)
+      have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq (seedTrace n) hactJ ((K n).toHistory.activeStage_mono hvJa)
         ((K n).toHistory.activeStage_mono hvJT) h1 h2
       exact (edist_stage_eq j' hactJ v _ w' _ w hs hww).trans_le hwseed
     have hc' : 0 ≤ L n / 2 / Real.sqrt (R n) :=

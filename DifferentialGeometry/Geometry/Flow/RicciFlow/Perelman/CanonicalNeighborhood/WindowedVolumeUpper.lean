@@ -94,11 +94,11 @@ theorem WindowedModelWitness.normalized_ball_volume_le
           (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) := by
       intro y hy v
       have h := (W.comparison.inner_image_bounds ht0 (hVU (hKV hy)) v).1
-      have hg := inner_self_nonneg gm y v
+      have hg := HasCurvDerivBound.inner_self_nonneg gm y v
       change (1 - δ) * gm.inner y v v ≤ gs.inner (W.embedding y)
         (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) at h
       nlinarith
-    have hc := ball_subset_image_of_metric_lower_crossModel gm gs W.embedding W.model.basepoint
+    have hc := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower gm gs W.embedding W.model.basepoint
       (L := 2) (by positivity : 0 < 2 * r) (by norm_num) hK (hKV.trans hVsrc) hlow
     rw [W.base_map] at hc
     simpa only [mul_div_cancel_left₀ r (by norm_num : (2 : ℝ) ≠ 0)] using hc

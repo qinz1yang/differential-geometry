@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Geodesic.EquationGerm
 import DifferentialGeometry.Geometry.Metric.Ray
 import DifferentialGeometry.Geometry.Metric.Segment
 import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
@@ -54,7 +55,7 @@ theorem exists_unitSpeed_minimizing_riemannian_geodesic
     have hvv : g.inner p v v = L ^ 2 := by
       rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hvnorm']
     dsimp only [w]
-    rw [gInner_smul_self (I := I), hvv, ← mul_pow, inv_mul_cancel₀ hLpos.ne', one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I), hvv, ← mul_pow, inv_mul_cancel₀ hLpos.ne', one_pow]
   let γ := intrinsicGeodesic (I := I) g hEnorm p w
   have hzero : γ 0 = p := intrinsicGeodesic_zero (I := I) g hEnorm p w
   have hend : γ L = q := by

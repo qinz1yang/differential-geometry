@@ -152,11 +152,6 @@ theorem Icc_subset_source {a b : ℝ} (ha : -1 < a) (hb : b < 1) :
   rintro ⟨t, s⟩ ⟨-, h1, h2⟩
   exact ⟨by linarith [h1], by linarith [h2]⟩
 
-theorem Ioo_subset_source {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1) :
-    (univ ×ˢ Ioo a b : Set (Torus × ℝ)) ⊆ signedCollarSource := by
-  rintro ⟨t, s⟩ ⟨-, h1, h2⟩
-  exact ⟨by linarith [h1], by linarith [h2]⟩
-
 theorem isClosed_slab (i : Fin F.count) : IsClosed (slab F i) := by
   have hc : IsCompact (univ ×ˢ Icc (-7/8 : ℝ) (7/8) : Set (Torus × ℝ)) :=
     isCompact_univ.prod isCompact_Icc
@@ -170,7 +165,7 @@ theorem isOpen_collarImage (i : Fin F.count) {a b : ℝ} (ha : -1 ≤ a) (hb : b
   refine (F.collar i).toOpenPartialHomeomorph.isOpen_image_of_subset_source
     (isOpen_univ.prod isOpen_Ioo) ?_
   change _ ⊆ (F.collar i).source
-  rw [F.source_eq]; exact Ioo_subset_source ha hb
+  rw [F.source_eq]; exact Seifert.TorusPresentation.prod_Ioo_subset ha hb
 
 theorem rho_gt_neg_one {s : ℝ} (hs : 0 ≤ s) : -1 < collarStretchSymm s := by
   have := strictMono_rho.monotone hs

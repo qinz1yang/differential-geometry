@@ -51,7 +51,7 @@ theorem MetricComparisonOn.scalar_sub_le_of_ricci_bound
     constructor
     · simpa only [witnessLambda, inv_inv] using hh.1
     · exact hh.2.trans (mul_le_mul_of_nonneg_right (one_add_le_witnessLambda heps heps1)
-        (inner_self_nonneg (h s) (z : N) v))
+        (HasCurvDerivBound.inner_self_nonneg (h s) (z : N) v))
   have hJet (a : ℕ) (ha0 : 1 ≤ a) (ha : a ≤ 2) :
       MetricCovDerivOrderBoundOn (univ : Set U) a gp G eps := by
     intro z _hz

@@ -128,7 +128,7 @@ theorem rfs_ramp_uniform_bounds_of_rampUniformBoundsData
           (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * (b - a)) := by
         rw [mul_comm (Real.exp ((B.C + B.B₀) * (t - a))) (Theta₀ + L₀)]
         exact mul_le_mul_of_nonneg_left hexp hTnn
-      have hlen_nn := productCurve_length_nonneg B.family.metric lambda t c
+      have hlen_nn := ProductCurve.length_nonneg B.family.metric lambda t c
       exact (le_add_of_nonneg_right hlen_nn).trans (hcurv_evol.trans hstep)
     exact ⟨hlen_le, hcurv_le, (hrange t ht).1, (hrange t ht).2⟩
   · have hb := (hkeys b ⟨B.lt.le, le_rfl⟩).2.2.1

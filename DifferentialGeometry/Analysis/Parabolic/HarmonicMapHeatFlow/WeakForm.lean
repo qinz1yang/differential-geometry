@@ -202,59 +202,6 @@ theorem harmonicMapFlowFlux_apply
   rw [hmodel, ContinuousMultilinearMap.map_update_add, Function.update_eq_self]
   abel
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [SigmaCompactSpace M] [BoundarylessManifold I M] in
-omit [I.Boundaryless] in
-private theorem harmonicMapFlowRaised_split
-    (q h : SmoothRiemannianMetric I M) :
-    metricComparisonEndomorphismField (I := I) (M := M) q h =
-      metricComparisonDifferenceEndomorphismField (I := I) q h +
-        metricComparisonEndomorphismField (I := I) (M := M) q q := by
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((metricComparisonDifferenceEndomorphismField (I := I) q h +
-      metricComparisonEndomorphismField (I := I) (M := M) q q) x) =
-      metricComparisonDifferenceEndomorphismField (I := I) q h x +
-        metricComparisonEndomorphismField (I := I) (M := M) q q x from by
-          rw [ContMDiffSection.coe_add]
-          rfl]
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphismField_apply, add_apply]
-  rw [show metricComparisonDifferenceEndomorphismField (I := I) q h x =
-      metricComparisonDifferenceEndomorphism (I := I) q h x from rfl]
-  rw [metricComparisonEndomorphismField_apply,
-    metricComparisonEndomorphism_eq_diff_add_id (I := I) q h x v]
-  rw [show metricComparisonEndomorphism (I := I) q q x v = v from by
-    rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [BoundarylessManifold I M] in
-private theorem harmonicMapFlowSlot_add
-    (q : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) q s (A + B) =
-      endoSlotZeroCcTensor (I := I) (M := M) q s A +
-        endoSlotZeroCcTensor (I := I) (M := M) q s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((endoSlotZeroCcTensor (I := I) (M := M) q s A +
-      endoSlotZeroCcTensor (I := I) (M := M) q s B).toSection x) =
-      (endoSlotZeroCcTensor (I := I) (M := M) q s A).toSection x +
-        (endoSlotZeroCcTensor (I := I) (M := M) q s B).toSection x from by
-          rw [SmoothCcTensor.toSection_add]
-          rfl]
-  rw [add_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A + B) x) = A x + B x from by
-    rw [ContMDiffSection.coe_add]
-    rfl]
-  rw [slotInsertEndoFib_add_left, add_apply]
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
@@ -287,8 +234,8 @@ theorem harmonicMapFlowFlux_eq_operatorFieldApply
         (endoSlotZeroCcTensor (I := I) (M := M) q 1
           (metricComparisonEndomorphismField (I := I) (M := M) q h))
         (covGrad (I := I) (M := M) q 0 1 S) := by
-  rw [harmonicMapFlowFlux, harmonicMapFlowDiff, harmonicMapFlowRaised_split (I := I) (M := M) q h,
-    harmonicMapFlowSlot_add (I := I) (M := M) q 1, operatorFieldApplication_add_left,
+  rw [harmonicMapFlowFlux, harmonicMapFlowDiff, CurvatureCoefficientDifferenceJetTower.metricComparisonEndomorphismField_diff_split (I := I) (M := M) q h,
+    slotInsertEndoCc_add_local (I := I) (M := M) q 1, operatorFieldApplication_add_left,
     harmonicMapFlowSlot_self_app]
   abel
 
@@ -1497,7 +1444,7 @@ theorem harmonicMapFlowEdge_coercive
       (metricDifferenceCcTensor (I := I) (M := M) q (g t))
     let htie : ∀ (y : M) (v w : TangentSpace I y),
         (g t).inner y v w = q.inner y v w + k y v w := fun y v w => by
-      rw [metricDifference_symVal]
+      rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal]
       ring
     (1 - (1 / 4 : ℝ) / (1 - (1 / 4 : ℝ))) * ‖u‖ ^ 2 ≤
       C.toReal *
@@ -1510,7 +1457,7 @@ theorem harmonicMapFlowEdge_coercive
     q (g t) C hC0 hCtop (hvol t ht)
     (ccTensorBilinSymm (I := I) q
       (metricDifferenceCcTensor (I := I) (M := M) q (g t)))
-    (fun y v w => by rw [metricDifference_symVal]; ring)
+    (fun y v w => by rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal]; ring)
     (δ := (1 / 4 : ℝ)) (by norm_num) (by norm_num) (hop t ht) u
 
 end DifferentialGeometry.RicciFlow.Pullback

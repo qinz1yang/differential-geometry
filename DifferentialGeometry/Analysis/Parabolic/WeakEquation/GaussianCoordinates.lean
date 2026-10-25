@@ -24,7 +24,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "V" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private theorem chartGradientBilin_fderiv_toEuclidean
+theorem chartGradientBilin_fderiv_toEuclidean
     (g : SmoothRiemannianMetric I M) (α : M) (f : E → ℝ) (φ : V → ℝ) (y : E) :
     chartGradientBilin g α ((extChartAt I α).symm y)
       (fderiv ℝ f y) (fderiv ℝ (φ ∘ toEuclidean (E := E)) y) =

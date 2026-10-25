@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WBNLevel
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
 
 set_option autoImplicit false
 
@@ -139,10 +140,6 @@ theorem defect_gStage
   rw [h1, h2]
   exact hdef _
 
-theorem backwardSurvivorMap_contMDiff (j : Fin (K.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) :
-    ContMDiff (𝓡 3) (𝓡 3) ∞ (K.backwardSurvivorMap first last ordered j hj hl) :=
-  (K.backwardSurvivorMap_isSmoothEmbedding first last ordered j hj hl).contMDiff
-
 theorem ckErr_gStage (H : FiniteVolumeHyperbolicModel.{u})
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered))
     {s : ℝ} (hs : s ∈ Ico a b) (hs0 : s ∈ Icc (0 : ℝ) K.horizon)
@@ -154,7 +151,7 @@ theorem ckErr_gStage (H : FiniteVolumeHyperbolicModel.{u})
           (stages ⟨s, hs0⟩ hs).1 (stages ⟨s, hs0⟩ hs).2 (φ q)) j p := by
   rw [gStage_apply K first last ordered a b stages g0 hs hs0]
   exact ckErr_localPull H _ _ _
-    (backwardSurvivorMap_contMDiff K first last ordered _ _ _) φ W hφ c j p hp
+    (contMDiff_survivorMap K first last ordered _ _ _) φ W hφ c j p hp
 
 end Generic
 
@@ -206,7 +203,7 @@ theorem injective_mfderiv_phi (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (hinj : ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) :
     ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) :=
   injective_mfderiv_of_heq H (postStage_eq_stage_active F.observation n ⟨t, ht0, hth⟩) W φ
-    _ (backwardSurvivorMap_contMDiff (F.tower.history n).toHistory first last ordered _
+    _ (contMDiff_survivorMap (F.tower.history n).toHistory first last ordered _
       (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).1 (stages ⟨t, ht0, hth⟩ ⟨hat, htb⟩).2) hφ f hheq hinj
 
 end Post

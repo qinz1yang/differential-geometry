@@ -14,10 +14,6 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Sphere" => Metric.sphere (0 : E3) 1
 
-private theorem eq_of_eqvGen_of_no_relation {X : Type*} {r : X → X → Prop} {x y : X}
-    (hl : ∀ z, ¬ r x z) (hr : ∀ z, ¬ r z x) (h : Relation.EqvGen r x y) : x = y :=
-  DifferentialGeometry.Topology.eq_of_eqvGen_of_no_relation hl hr h
-
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 

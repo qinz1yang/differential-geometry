@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorSecondP6AN2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
 
 set_option autoImplicit false
 
@@ -212,23 +213,18 @@ theorem ObservedHistory.depthExt_reindex (Kh : ℕ → ObservedHistory.{u})
       (fun i => R (ψ i)) id T :=
   fun A hA => h A hA
 
-theorem succ_le_succ_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) (i : ℕ) :
-    (i : ℝ) + 1 ≤ (ψ i : ℝ) + 1 := by
-  have := ObservedHistory.natCast_le_strictMono hψ i
-  linarith
-
 theorem succ_lt_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {R : ℕ → ℝ}
     (h : ∀ n : ℕ, (n : ℝ) + 1 < R n) : ∀ i : ℕ, (i : ℝ) + 1 < R (ψ i) := fun i =>
-  (succ_le_succ_comp hψ i).trans_lt (h (ψ i))
+  (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ i).trans_lt (h (ψ i))
 
 theorem le_one_div_succ_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {a : ℕ → ℝ}
     (h : ∀ n : ℕ, a n ≤ 1 / ((n : ℝ) + 1)) : ∀ i : ℕ, a (ψ i) ≤ 1 / ((i : ℝ) + 1) := fun i =>
   (h (ψ i)).trans (one_div_le_one_div_of_le (by positivity)
-    (succ_le_succ_comp hψ i))
+    (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ i))
 
 theorem succ_le_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {a : ℕ → ℝ}
     (h : ∀ n : ℕ, (n : ℝ) + 1 ≤ a n) : ∀ i : ℕ, (i : ℝ) + 1 ≤ a (ψ i) := fun i =>
-  (succ_le_succ_comp hψ i).trans (h (ψ i))
+  (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ i).trans (h (ψ i))
 
 theorem add_two_le_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {m : ℕ → ℕ}
     (h : ∀ n : ℕ, n + 2 ≤ m n) : ∀ i : ℕ, i + 2 ≤ m (ψ i) := fun i =>
@@ -236,7 +232,7 @@ theorem add_two_le_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {m : ℕ → �
 
 theorem succ_mul_max_le_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) (i : ℕ) (q : ℝ) :
     ((i : ℝ) + 1) * max ((i : ℝ) + 1) q ≤ ((ψ i : ℝ) + 1) * max ((ψ i : ℝ) + 1) q := by
-  have h1 : (i : ℝ) + 1 ≤ (ψ i : ℝ) + 1 := succ_le_succ_comp hψ i
+  have h1 : (i : ℝ) + 1 ≤ (ψ i : ℝ) + 1 := DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ i
   have h0 : (0 : ℝ) ≤ (i : ℝ) + 1 := by positivity
   exact mul_le_mul h1 (max_le_max h1 le_rfl) (h0.trans (le_max_left _ _)) (h0.trans h1)
 
@@ -244,10 +240,6 @@ theorem scaleK_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {Q s : ℕ → ℝ}
     (h : ∀ n : ℕ, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤ s n) :
     ∀ i : ℕ, ((i : ℝ) + 1) * max ((i : ℝ) + 1) (Q (ψ i)) ≤ s (ψ i) := fun i =>
   (succ_mul_max_le_comp hψ i (Q (ψ i))).trans (h (ψ i))
-
-theorem eventually_comp_P6DP4B {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {P : ℕ → Prop}
-    (h : ∀ᶠ n in atTop, P n) : ∀ᶠ i in atTop, P (ψ i) :=
-  hψ.tendsto_atTop.eventually h
 
 theorem tendsto_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {f : ℕ → ℝ}
     (h : Tendsto f atTop atTop) : Tendsto (fun i => f (ψ i)) atTop atTop :=

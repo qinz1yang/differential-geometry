@@ -88,7 +88,7 @@ theorem one_sub_le_norm_gradFun_and_le_one_add (g : SmoothRiemannianMetric I M)
       have htri := abs_dist_sub_le y z p
       rw [abs_le]
       constructor <;> nlinarith [abs_le.mp htri]
-    exact grad_norm_le_lip g hu hF
+    exact grad_norm_le_lip_ne g hu hF
 
 theorem one_sub_le_norm_gradFun_and_le_one_add_on (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (p : M) {ε : ℝ} (hε : 0 ≤ ε) {F : M → ℝ}

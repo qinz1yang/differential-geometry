@@ -659,80 +659,6 @@ theorem strict_barrier_on_compact_set
       (fun _ _ => BoundarylessManifold.isInteriorPoint)
       w hw_cont hw0 hw_boundary hw_time hw_mdiff hw_grad hnegative
 
-theorem scalar_hopf_boundary_point_of_barrier_of_isInteriorPoint
-    [T2Space M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (T : Real) (hT : 0 ≤ T)
-    (X : Real → (x : M) → TangentSpace I x)
-    {K : Set M} (hK : IsCompact K) (hKne : K.Nonempty)
-    (hKinterior : interior K ⊆ I.interior M)
-    (u v : Real → M → Real)
-    (hcont : ContinuousOn (fun p : Real × M => u p.1 p.2 - v p.1 p.2)
-      (Set.Icc 0 T ×ˢ K))
-    (hinit : ∀ x ∈ K, 0 ≤ u 0 x - v 0 x)
-    (hboundary : ∀ t ∈ Set.Icc 0 T, ∀ x ∈ frontier K,
-      0 ≤ u t x - v t x)
-    (htime : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ interior K,
-      DifferentiableWithinAt Real (fun s => u s x - v s x) (Set.Icc 0 T) t)
-    (hmdiff : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ interior K,
-      MDifferentiableAt I 𝓘(Real, Real) (fun y => u t y - v t y) x)
-    (hgrad : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ interior K,
-      MDiffAt (T% fun y : M => gradientFun (I := I) (G.metric t)
-        (fun z => u t z - v t z) y) x)
-    (hoperator : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ interior K,
-      u t x - v t x < 0 → 0 ≤
-        parabolicOperatorWithDrift (I := I) G T X
-          (fun s y => u s y - v s y) t x)
-    {p : M} (hp : p ∈ frontier K)
-    (gamma : Real → M) {a du dv : Real} (ha : 0 < a)
-    (hgamma0 : gamma 0 = p)
-    (hgamma : Set.MapsTo gamma (Set.Icc 0 a) K)
-    (heq : u T p = v T p)
-    (hu_deriv : HasDerivAt (fun s => u T (gamma s)) du 0)
-    (hv_deriv : HasDerivAt (fun s => v T (gamma s)) dv 0)
-    (hdv : 0 < dv) :
-    0 < du := by
-  exact hopf_boundary_point_of_isInteriorPoint (I := I)
-    G T hT X hK hKne hKinterior u v hcont hinit hboundary htime hmdiff hgrad
-    hoperator hp gamma ha hgamma0 hgamma heq hu_deriv hv_deriv hdv
-
-theorem scalar_hopf_boundary_point_of_barrier
-    [I.Boundaryless]
-    [T2Space M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (T : Real) (hT : 0 ≤ T)
-    (X : Real → (x : M) → TangentSpace I x)
-    {K : Set M} (hK : IsCompact K) (hKne : K.Nonempty)
-    (u v : Real → M → Real)
-    (hcont : ContinuousOn (fun p : Real × M => u p.1 p.2 - v p.1 p.2)
-      (Set.Icc 0 T ×ˢ K))
-    (hinit : ∀ x ∈ K, 0 ≤ u 0 x - v 0 x)
-    (hboundary : ∀ t ∈ Set.Icc 0 T, ∀ x ∈ frontier K,
-      0 ≤ u t x - v t x)
-    (htime : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ interior K,
-      DifferentiableWithinAt Real (fun s => u s x - v s x) (Set.Icc 0 T) t)
-    (hmdiff : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ interior K,
-      MDifferentiableAt I 𝓘(Real, Real) (fun y => u t y - v t y) x)
-    (hgrad : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ interior K,
-      MDiffAt (T% fun y : M => gradientFun (I := I) (G.metric t)
-        (fun z => u t z - v t z) y) x)
-    (hoperator : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ interior K,
-      u t x - v t x < 0 → 0 ≤
-        parabolicOperatorWithDrift (I := I) G T X
-          (fun s y => u s y - v s y) t x)
-    {p : M} (hp : p ∈ frontier K)
-    (gamma : Real → M) {a du dv : Real} (ha : 0 < a)
-    (hgamma0 : gamma 0 = p)
-    (hgamma : Set.MapsTo gamma (Set.Icc 0 a) K)
-    (heq : u T p = v T p)
-    (hu_deriv : HasDerivAt (fun s => u T (gamma s)) du 0)
-    (hv_deriv : HasDerivAt (fun s => v T (gamma s)) dv 0)
-    (hdv : 0 < dv) :
-    0 < du := by
-  exact hopf_boundary_point (I := I)
-    G T hT X hK hKne u v hcont hinit hboundary htime hmdiff hgrad
-    hoperator hp gamma ha hgamma0 hgamma heq hu_deriv hv_deriv hdv
-
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem hasDerivAt_comp_mfderiv
     (f : M → Real) (gamma : Real → M) (t : Real)
@@ -1019,7 +945,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
     dsimp [dv]
     have hneg : 0 < -alpha * drho := mul_pos_of_neg_of_neg (neg_neg_of_pos halpha) hdrho
     exact mul_pos hepsilon (mul_pos (Real.exp_pos _) hneg)
-  have hdu := scalar_hopf_boundary_point_of_barrier (I := I)
+  have hdu := hopf_boundary_point (I := I)
     G T hT.le X hK hKne u v hw_cont hw0 hw_boundary hw_time hw_mdiff
       hw_grad hnegative hp gamma ha hgamma0 hgamma heq hu_deriv hv_deriv hdv
   have hgradient :

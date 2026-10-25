@@ -105,6 +105,7 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreAmbi
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FullRetainedUnchangedLocus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 
 set_option autoImplicit false
 noncomputable section
@@ -117,23 +118,18 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveFillingCo
 
 variable {C C' : CompactCarrier.{u}}
 
-private theorem exists_piece (D : C.Components) (x : C.Carrier) :
-    ∃ i, x ∈ D.piece i := by
-  have hx : x ∈ ⋃ i, (D.piece i : Set C.Carrier) := by rw [D.covers]; exact mem_univ x
-  exact mem_iUnion.mp hx
-
 def index (D : C.Components) (x : C.Carrier) : Fin D.count :=
-  Classical.choose (exists_piece D x)
+  Classical.choose (exists_mem_componentsPiece D x)
 
 theorem index_mem (D : C.Components) (x : C.Carrier) : x ∈ D.piece (index D x) :=
-  Classical.choose_spec (exists_piece D x)
+  Classical.choose_spec (exists_mem_componentsPiece D x)
 
 theorem index_eq (D : C.Components) {i : Fin D.count} {x : C.Carrier}
     (hx : x ∈ D.piece i) : index D x = i := by
   by_contra h
   exact disjoint_left.mp (D.disjoint h) (index_mem D x) hx
 
-private theorem piece_point_eq {I : Type*}
+theorem piece_point_eq {I : Type*}
     (S : I → TopologicalSpace.Opens C.Carrier) (x : C.Carrier) (i j : I)
     (hij : i = j) (hi : x ∈ S i) (hj : x ∈ S j) :
     (⟨i, ⟨x, hi⟩⟩ : (a : I) × S a) = ⟨j, ⟨x, hj⟩⟩ := by

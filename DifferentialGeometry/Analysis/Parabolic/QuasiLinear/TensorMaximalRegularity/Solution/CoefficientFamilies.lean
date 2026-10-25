@@ -48,7 +48,6 @@ variable {n : ℕ}
 
 variable {ι : Type*} [Fintype ι]
 
-
 def circleSymmetricCoefficientFacts
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -85,7 +84,6 @@ def circlePrincipalNormBounds
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
     ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (E₁ (alpha f t z))‖ ≤ (1 / 4 : ℝ) ∧
     ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (E₁ (alpha f t z))‖ ≤ (1 / 4 : ℝ)
-
 
 private theorem reference_shifted_coefficients_continuousOn
     {n : ℕ}
@@ -417,7 +415,6 @@ theorem exists_continuousOn_principal_coefficient
     fun x => (hbound x).mono fun _ h => h.1,
     fun x => (hbound x).mono fun _ h => h.2⟩
 
-
 private def circleDerivativeH1
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     TensorHs g 0 0 (1 + 1) →L[ℝ] TensorHs g 0 0 1 :=
@@ -485,7 +482,7 @@ private theorem circle_firstJetHs_normalized
     rfl
   rw [circleFirstJet_eq_normalized_firstJetHs, hc]
 
-private theorem reference_firstJet_tendstoUniformlyOn
+theorem reference_firstJet_tendstoUniformlyOn
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
     (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ]
@@ -535,7 +532,6 @@ private theorem reference_firstJet_tendstoUniformlyOn
     change TendstoUniformlyOn (fun x t => A (t, P (f x) + J (w x t)))
       (fun t => A (t, P f₀ + J (w₀ t))) l (Icc 0 T)
     exact h
-
 
 private theorem reference_scalarHsTimeFirstJet_projection
     {n : ℕ}
@@ -602,15 +598,7 @@ private theorem reference_scalarHsTimeFirstJet_projection
   rw [AddCircle.tensorHsInclusion_scalarHsTimeCoordinate]
   exact congrArg (fun u => scalarH1TimeCoordinate g₀ (t, u)) hj
 
-
-
-
-
-
-
-
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
 
 private theorem reference_shifted_timeFirstJet_h2
     {n : ℕ}
@@ -679,13 +667,6 @@ private theorem reference_shifted_timeFirstJet_h2
     apply TensorHs.ext
     rfl
   exact ⟨hmemHigh, hproject⟩
-
-
-
-
-
-
-
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
@@ -812,13 +793,6 @@ private theorem reference_exists_h2_coefficients_of_timeFirstJet
   rw [hj]
   exact hc j
 
-
-
-
-
-
-
-
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_exists_h2_coefficients_timeShift
@@ -867,12 +841,6 @@ private theorem reference_exists_h2_coefficients_timeShift
   obtain ⟨hmemHigh, hproject⟩ := reference_shifted_timeFirstJet_h2 g₀ T σ f.val V W hWV
   exact reference_exists_h2_coefficients_of_timeFirstJet g₀ T σ fref f W hW
     F G hF hG hS alpha reaction qHigh hmemHigh hcoeff hproject hσlo hσhi hbound
-
-
-
-
-
-
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
@@ -989,13 +957,6 @@ private theorem reference_shifted_successor_timeFirstJet
     apply TensorHs.ext
     rfl
   exact ⟨hqHigh, hHighLow, hqLow, hLowPhys, hHighPhys⟩
-
-
-
-
-
-
-
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
@@ -1210,13 +1171,6 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
     rw [hinc, ht]
     exact hbt
 
-
-
-
-
-
-
-
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_exists_successor_coefficients_timeShift
@@ -1296,10 +1250,6 @@ private theorem reference_exists_successor_coefficients_timeShift
     (fun t => L (W t)) F G hF hG hS alpha reaction a₂ b₂ ha₂ hb₂
     qHigh qLow hqHigh hqLow hcoeff hHighLow hLowPhys hσlo hσhi hbound hae hbe
 
-
-
-
-
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_seed_state_projection
@@ -1343,17 +1293,9 @@ private theorem reference_seed_state_projection
   change V₃ t = R (V t) at ht
   rw [map_add, hf, ht]
 
-
-
-
-
-
-
-
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-
-private theorem reference_shifted_firstJet_exists_compact_range
+theorem reference_shifted_firstJet_exists_compact_range
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
     (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ]
@@ -1407,13 +1349,6 @@ private theorem reference_shifted_firstJet_exists_compact_range
     change ContinuousOn (fun t => A (σ₀ + t, P f₀ + J (w₀ t))) (Icc 0 T)
     exact h
   exact hq.exists_isCompact_eventually_forall_eval_mem isCompact_Icc hq₀ hS hmap₀
-
-
-
-
-
-
-
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
@@ -1793,13 +1728,6 @@ private theorem reference_high_coefficients_eval_timeShift_ae
     rw [hbj, hjt, hcoords]
     exact hcoeff.2.2 f (σ + t) htime (L (W t)) (hbound t htt) z j
 
-
-
-
-
-
-
-
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_selected_coefficients_tendsto_timeShift
@@ -2148,7 +2076,5 @@ open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-
 
 end DifferentialGeometry.Analysis.Parabolic

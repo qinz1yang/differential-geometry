@@ -211,15 +211,6 @@ theorem abs_endCoord_sub_iccEnd (b : Bool) (x : ℝ) :
   · simp [endCoord, iccEnd]
   · simp [endCoord, iccEnd, abs_neg]
 
-theorem endCoord_mem_Icc_of_mem (b : Bool) {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) :
-    endCoord b x ∈ Icc (0 : ℝ) 1 := by
-  obtain ⟨h0, h1⟩ := hx
-  cases b
-  · simp only [endCoord, Bool.false_eq_true, ite_false]
-    exact ⟨h0, h1⟩
-  · simp only [endCoord, ite_true]
-    constructor <;> linarith
-
 theorem endCoord_mem_Ioo_of_mem (b : Bool) {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) :
     endCoord b x ∈ Ioo (0 : ℝ) 1 := by
   obtain ⟨h0, h1⟩ := hx
@@ -523,7 +514,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
   have hT : ∀ s, 0 ≤ s → s < η₁ → (T s : ℝ) = endCoord b (σ s) := by
     intro s hs0 hs1
     have hmem : endCoord b (σ s) ∈ Icc (0 : ℝ) 1 :=
-      endCoord_mem_Icc_of_mem b ⟨(hσsmall s hs0 hs1).1, by linarith only [(hσsmall s hs0 hs1).2.2]⟩
+      Decomposition.endCoord_mem_Icc b ⟨(hσsmall s hs0 hs1).1, by linarith only [(hσsmall s hs0 hs1).2.2]⟩
     change ((Set.projIcc 0 1 zero_le_one (endCoord b (σ s)) : Icc (0 : ℝ) 1) : ℝ) = _
     rw [Set.projIcc_of_mem _ hmem]
   have hT0 : T 0 = iccEnd b := by

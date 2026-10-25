@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 
 set_option autoImplicit false
 
@@ -27,14 +28,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem riemannianEDist_toReal_eq_dist (x y : M) :
-    (riemannianEDist I x y).toReal = dist x y := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-
-private theorem deriv_le_of_eventually_sub_le {k : ℝ → ℝ} {D c : ℝ} (hk : HasDerivAt k D 0)
+theorem deriv_le_of_eventually_sub_le {k : ℝ → ℝ} {D c : ℝ} (hk : HasDerivAt k D 0)
     (hle : ∀ᶠ t in 𝓝[>] (0 : ℝ), k t - k 0 ≤ c * t) : D ≤ c := by
   by_contra hDc
   push Not at hDc
@@ -80,7 +74,7 @@ theorem mvfderiv_sub_le_of_upper_lipschitz (g : SmoothRiemannianMetric I M)
     change riemannianEDist I (γ 0) (γ t) ≤ _ at h
     rw [hγ0, sub_zero] at h
     have h' := ENNReal.toReal_mono ENNReal.ofReal_ne_top h
-    rw [riemannianEDist_toReal_eq_dist (I := I),
+    rw [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I),
       ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (le_of_lt htpos))] at h'
     rwa [dist_comm]
   rw [hγ0]

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Correctio
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
@@ -29,14 +30,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem chartRep_restrict
-    (gamma : ℝ → M) (X : ∀ y : M, TangentSpace I y) (t : ℝ) :
-    chartRepAt (I := I) gamma (fun r => X (gamma r)) t =
-      chartESectionRepr (I := I) (gamma t) X ∘ gamma := by
-  funext s
-  rfl
 
 omit [CompleteSpace E] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -130,7 +123,7 @@ private theorem covAlong_restrict_at
   rw [LeviCivita_chart_apply (I := I) g a hgood hYmd v]
   rw [chartLeviCivita_apply (I := I) g a (fun x : M => Y x) hgood v]
   rw [covDerivAlong_def, chartCovDerivAlong_def]
-  rw [chartRep_restrict (I := I) gamma (fun x : M => Y x) t]
+  rw [chartRepAt_restrict_eq_comp (I := I) gamma (fun x : M => Y x) t]
   rw [show (trivializationAt E (TangentSpace I) a).symmL ℝ a =
     trivFromE (I := I) a a from rfl]
   congr 1

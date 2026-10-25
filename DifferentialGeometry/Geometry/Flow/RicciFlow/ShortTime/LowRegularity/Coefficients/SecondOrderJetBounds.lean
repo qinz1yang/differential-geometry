@@ -35,15 +35,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem termConst
-    (g : SmoothRiemannianMetric I M) {r : ℕ}
-    (A : SmoothCcTensor g r 2) {δ δ' : ℝ} :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r
-      (fun _ => A) (δ := δ) (δ' := δ') :=
-  (A.toSection.contMDiff.comp_contMDiffOn contMDiffOn_fst).mono (Set.subset_univ _)
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem path_sub_eq
     (g : SmoothRiemannianMetric I M) (r : ℕ)
@@ -186,7 +177,7 @@ theorem path_add_sub_jet
       (fun t => Φ t + Ψ t - C) (δ := δ) (δ' := δ') :=
     covariantJetJoint_sub (I := I) (M := M) g _ _
       (covariantJetJoint_add (I := I) (M := M) g _ _ hΦ hΨ)
-      (termConst (I := I) (M := M) g C)
+      (covariantJetJoint_const (I := I) (M := M) g C)
   have heq := path_add_sub_eq (I := I) (M := M) g r hSI Φ Ψ C hΦ hΨ hK
   have hsq : Real.sqrt Λ ^ 2 = Λ := Real.sq_sqrt hΛ
   have hcap' : ∀ t ∈ Set.Icc (0 : ℝ) 1,
@@ -243,7 +234,7 @@ theorem topKerJetSharp
       (I := I) (M := M) g h30 T hδ_le hδ0 hδg x
     change riemannianFiberNormSq (I := I) (M := M) g 0 2 x
       ((ccTensor02Symm (I := I) (M := M) g T).toSection x) ≤ _ at h
-    rwa [ccTensor02Symm_eq_self (I := I) (M := M) g T hT] at h
+    rwa [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hT] at h
   have hpert := metricPerturbationPath_isControlledMetricPerturbation (I := I) (M := M) g T hδ0 hδ_le hδ_lt hδg hδZ hTsup hs
   have hLw := hL T hTsup hδ0 hδ_le hδ_lt hδg hδZ hs
   have hPw := hP T (metricPerturbationPath (I := I) g T 0 hδg hδZ s)

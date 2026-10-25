@@ -26,7 +26,7 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I âˆ
   [T2Space M] [TopologicalSpace N] [ChartedSpace H N] [IsManifold I âˆž N] [T2Space N]
 
 omit [CompleteSpace E] in
-private theorem continuous_riemannianEDistOf (g : SmoothRiemannianMetric I M) (p : M) :
+theorem continuous_riemannianEDistOf (g : SmoothRiemannianMetric I M) (p : M) :
     Continuous (fun y => riemannianEDistOf (I := I) g p y) := by
   exact continuous_riemannianEDist (I := I) g p
 

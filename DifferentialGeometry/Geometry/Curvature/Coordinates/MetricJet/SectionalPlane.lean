@@ -81,18 +81,6 @@ theorem fderiv_fderiv_eq_of_koszul {E : Type*} [NormedAddCommGroup E] [NormedSpa
   rw [hsx u (fderiv ℝ Γ x m w v), hdsx m u (Γ x w v)]
   linarith [hd2 m w v u]
 
-private theorem lower_connectionFormCurvature_fst {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) (Γ : E → E →L[ℝ] E →L[ℝ] E) (x a c d t : E) :
-    B (Geometry.Connection.connectionFormCurvature Γ x a c d) t =
-      B (fderiv ℝ Γ x a c d) t - B (fderiv ℝ Γ x c a d) t + B (Γ x a (Γ x c d)) t -
-        B (Γ x c (Γ x a d)) t := by
-  unfold Geometry.Connection.connectionFormCurvature
-  rw [map_sub B, map_add B, map_sub B,
-    _root_.sub_apply (B (fderiv ℝ Γ x a c d) - B (fderiv ℝ Γ x c a d) + B (Γ x a (Γ x c d)))
-      (B (Γ x c (Γ x a d))) t,
-    _root_.add_apply (B (fderiv ℝ Γ x a c d) - B (fderiv ℝ Γ x c a d)) (B (Γ x a (Γ x c d))) t,
-    _root_.sub_apply (B (fderiv ℝ Γ x a c d)) (B (fderiv ℝ Γ x c a d)) t]
-
 private theorem lower_connectionFormCurvature_snd {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) (Γ : E → E →L[ℝ] E →L[ℝ] E) (x a c d t : E) :
     B t (Geometry.Connection.connectionFormCurvature Γ x a c d) =
@@ -122,7 +110,7 @@ theorem apply_connectionFormCurvature_add_of_koszul {E : Type*} [NormedAddCommGr
     (fderiv_fderiv_symm hbd hb2 hsymm)
   have hS : fderiv ℝ (fderiv ℝ b) x X Y Z W = fderiv ℝ (fderiv ℝ b) x Y X Z W :=
     DFunLike.congr_fun (DFunLike.congr_fun ((hb.isSymmSndFDerivAt (by norm_num)).eq X Y) Z) W
-  rw [lower_connectionFormCurvature_fst, lower_connectionFormCurvature_snd]
+  rw [lower_connectionFormCurvature, lower_connectionFormCurvature_snd]
   linarith [hdc X Y Z W, hdc Y X Z W, hS, hc X (Γ x Y Z) W, hc X Z (Γ x Y W),
     hc Y (Γ x X Z) W, hc Y Z (Γ x X W)]
 

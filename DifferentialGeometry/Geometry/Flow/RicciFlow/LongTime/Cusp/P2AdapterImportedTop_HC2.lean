@@ -35,7 +35,7 @@ theorem PrescribedCuspMeridianTop.transported_subset_frontier_eventually
       ∀ (t : ℝ) (ht : T₀ ≤ t),
         Set.range (M.transported t (h₀.trans ht)) ⊆ frontier (M.exterior.region t) := by
   obtain ⟨a, ha, T₀, h₀, htmin, htime, hprofiles⟩ :=
-    PersistentCuspExterior.exists_eventual_convex_profiles_P2A_HC2 cores M.exterior tmin
+    PersistentCuspExterior.exists_eventual_convex_profiles cores M.exterior tmin
   refine ⟨T₀, h₀, htmin, htime, fun t ht => ?_⟩
   obtain ⟨ρ, hρ, hregion, _, hzero, hpos⟩ := hprofiles t ht
   rintro _ ⟨θ, rfl⟩
@@ -197,7 +197,7 @@ theorem PrescribedCuspMeridianTop.exists_eventual_profile_disk_confinement
                 barrier a (ρ (y : (postStage F.observation t).Carrier)) =
                   ρ (y : (postStage F.observation t).Carrier) := by
   obtain ⟨a, ha, T₀, h₀, htmin, htime, hprofiles⟩ :=
-    PersistentCuspExterior.exists_eventual_convex_profiles_P2A_HC2 cores M.exterior tmin
+    PersistentCuspExterior.exists_eventual_convex_profiles cores M.exterior tmin
   refine ⟨a, ha, T₀, h₀, htmin, htime, ?_⟩
   intro T h t ht
   obtain ⟨ρ, hρ, hregion, hcompact, hzero, hpositive⟩ := hprofiles t (h.trans ht)

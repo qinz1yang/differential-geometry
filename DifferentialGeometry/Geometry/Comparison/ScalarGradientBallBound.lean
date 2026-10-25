@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.PathLength
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Analysis.Calculus.NoCrossing
+import DifferentialGeometry.Geometry.Metric.GradientPropagation
 
 set_option autoImplicit false
 
@@ -28,87 +30,6 @@ private theorem mul_localPropagationRadius_lt {C : ℝ} (h : 0 ≤ C) :
   unfold localPropagationRadius
   rw [mul_one_div, div_lt_div_iff₀ (by linarith) (by norm_num)]
   linarith
-
-private theorem one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three :
-    (1 : ℝ) / 10 < (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by
-  have h2p : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.2 (by norm_num)
-  have h2 : Real.sqrt 2 ≤ 1.415 := by
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Real.sqrt_nonneg (2 : ℝ)]
-  have h3 : (1.732 : ℝ) ≤ Real.sqrt 3 := by
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg (3 : ℝ)]
-  have hA : (1 : ℝ) / 1.415 ≤ 1 / Real.sqrt 2 := one_div_le_one_div_of_le h2p h2
-  have hB : (1 : ℝ) / Real.sqrt 3 ≤ 1 / 1.732 := one_div_le_one_div_of_le (by norm_num) h3
-  have hnum : (1 : ℝ) / 10 < 1 / 1.415 - 1 / 1.732 := by norm_num
-  rw [inv_eq_one_div, inv_eq_one_div]
-  linarith
-
-private theorem forall_le_of_no_crossing {a b B C : ℝ} {f : ℝ → ℝ}
-    (hBC : B < C) (hcont : ContinuousOn f (Icc a b))
-    (hno : ∀ u v : ℝ, a ≤ u → u ≤ v → v ≤ b →
-      (∀ w ∈ Icc u v, B ≤ f w) → f u ≤ max B (f a) → C ≤ f v → False) :
-    ∀ t ∈ Icc a b, f t ≤ C := by
-  intro t ht
-  by_contra hcon
-  push Not at hcon
-  have hat : a ≤ t := ht.1
-  have htb : t ≤ b := ht.2
-  have hsubT : Icc a t ⊆ Icc a b := Icc_subset_Icc le_rfl htb
-  have hTclosed : IsClosed (Icc a t ∩ f ⁻¹' Ici C) :=
-    (hcont.mono hsubT).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
-  have hTcompact : IsCompact (Icc a t ∩ f ⁻¹' Ici C) :=
-    IsCompact.of_isClosed_subset isCompact_Icc hTclosed inter_subset_left
-  have hTne : (Icc a t ∩ f ⁻¹' Ici C).Nonempty := ⟨t, ⟨hat, le_rfl⟩, hcon.le⟩
-  obtain ⟨t0, ht0mem, ht0min⟩ := hTcompact.exists_isMinOn hTne continuousOn_id
-  have ht0a : a ≤ t0 := ht0mem.1.1
-  have ht0t : t0 ≤ t := ht0mem.1.2
-  have ht0b : t0 ≤ b := le_trans ht0t htb
-  have ht0C : C ≤ f t0 := ht0mem.2
-  have hUclosed : IsClosed (Icc a t0 ∩ f ⁻¹' Iic B) :=
-    (hcont.mono (Icc_subset_Icc le_rfl ht0b)).preimage_isClosed_of_isClosed
-      isClosed_Icc isClosed_Iic
-  have hUcompact : IsCompact (Icc a t0 ∩ f ⁻¹' Iic B) :=
-    IsCompact.of_isClosed_subset isCompact_Icc hUclosed inter_subset_left
-  rcases eq_empty_or_nonempty (Icc a t0 ∩ f ⁻¹' Iic B) with hUe | hUne
-  · refine hno a t0 le_rfl ht0a ht0b ?_ (le_max_right _ _) ht0C
-    intro w hw
-    by_contra hlt
-    push Not at hlt
-    have hmem : w ∈ Icc a t0 ∩ f ⁻¹' Iic B := ⟨hw, hlt.le⟩
-    rw [hUe] at hmem
-    exact hmem.elim
-  · obtain ⟨t1, ht1mem, ht1max⟩ := hUcompact.exists_isMaxOn hUne continuousOn_id
-    have ht1a : a ≤ t1 := ht1mem.1.1
-    have ht1t0 : t1 ≤ t0 := ht1mem.1.2
-    have ht1B : f t1 ≤ B := ht1mem.2
-    have ht1lt : t1 < t0 := by
-      rcases lt_or_eq_of_le ht1t0 with h | h
-      · exact h
-      · rw [h] at ht1B
-        linarith
-    have habove : ∀ w : ℝ, t1 < w → w ≤ t0 → B < f w := by
-      intro w h1 h2
-      by_contra hw
-      push Not at hw
-      have hle : w ≤ t1 :=
-        isMaxOn_iff.mp ht1max w ⟨⟨le_trans ht1a h1.le, h2⟩, hw⟩
-      linarith
-    have hBt1 : B ≤ f t1 := by
-      have hsubIoc : Ioc t1 t0 ⊆ Icc a b := by
-        intro w hw
-        exact ⟨le_trans ht1a hw.1.le, le_trans hw.2 ht0b⟩
-      have hcw : Tendsto f (nhdsWithin t1 (Ioc t1 t0)) (nhds (f t1)) :=
-        (hcont t1 ⟨ht1a, le_trans ht1t0 ht0b⟩).mono hsubIoc
-      have hmem : Ioc t1 t0 ∈ nhdsWithin t1 (Ioi t1) := Ioc_mem_nhdsGT ht1lt
-      have htend : Tendsto f (nhdsWithin t1 (Ioi t1)) (nhds (f t1)) :=
-        hcw.mono_left (nhdsWithin_le_of_mem hmem)
-      refine ge_of_tendsto htend ?_
-      filter_upwards [hmem] with w hw using (habove w hw.1 hw.2).le
-    refine hno t1 t0 ht1a ht1t0 ht0b ?_ (le_trans ht1B (le_max_left _ _)) ht0C
-    intro w hw
-    rcases eq_or_lt_of_le hw.1 with h | h
-    · rw [← h]
-      exact hBt1
-    · exact (habove w h hw.2).le
 
 private theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
     (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
@@ -245,7 +166,7 @@ theorem scalar_le_on_ball_of_gradient_bound
   have hcont : ContinuousOn (fun sig : ℝ => f (gamma sig)) (Icc 0 1) :=
     (hf.continuous.comp hgamma.continuous).continuousOn
   have hkey : ∀ t ∈ Icc (0 : ℝ) 1, f (gamma t) ≤ 3 * Q := by
-    refine forall_le_of_no_crossing (B := 2 * Q) (C := 3 * Q) (by linarith) hcont ?_
+    refine Analysis.le_of_no_crossing (B := 2 * Q) (C := 3 * Q) (by linarith) hcont ?_
     intro uu vv h0u huv hv1 hge hstart hend
     have hsub : Icc uu vv ⊆ Icc (0 : ℝ) 1 := Icc_subset_Icc h0u hv1
     have hpos : ∀ w ∈ Icc uu vv, 0 < f (gamma w) := by
@@ -321,7 +242,7 @@ theorem scalar_le_on_ball_of_gradient_bound
       ring
     have hnum : 2 * (C * localPropagationRadius C) <
         (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by
-      linarith [one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three, hcsmall]
+      linarith [Metric.one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three, hcsmall]
     have hfin : C * (2 * (localPropagationRadius C / Real.sqrt Q)) <
         (Real.sqrt (2 * Q))⁻¹ - (Real.sqrt (3 * Q))⁻¹ := by
       rw [hgapEq, hbudEq]

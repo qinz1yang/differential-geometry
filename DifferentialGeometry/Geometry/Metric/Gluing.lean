@@ -11,7 +11,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
-private theorem contMDiffAt_of_inclusion {U V : TopologicalSpace.Opens M}
+theorem contMDiffAt_of_inclusion {U V : TopologicalSpace.Opens M}
     (hUV : U ≤ V) (f : V → ℝ) (x : U)
     (hf : ContMDiffAt I 𝓘(ℝ) ∞ (fun y : U => f (TopologicalSpace.Opens.inclusion hUV y)) x) :
     ContMDiffAt I 𝓘(ℝ) ∞ f (TopologicalSpace.Opens.inclusion hUV x) := by
@@ -32,7 +32,7 @@ private theorem contMDiffAt_of_inclusion {U V : TopologicalSpace.Opens M}
   exact contMDiffAt_subtype_iff.mpr hF
 
 omit [T2Space M] in
-private theorem contMDiff_tangent_inclusion {U V : TopologicalSpace.Opens M}
+theorem contMDiff_tangent_inclusion {U V : TopologicalSpace.Opens M}
     (hUV : U ≤ V)
     (Y : ContMDiffSection I E ∞ (TangentSpace I : V → Type _)) :
     ContMDiff I I.tangent ∞

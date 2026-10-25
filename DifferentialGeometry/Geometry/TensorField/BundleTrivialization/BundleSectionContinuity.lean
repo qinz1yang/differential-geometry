@@ -9,6 +9,7 @@ import Mathlib.Topology.VectorBundle.Hom
 import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
 noncomputable section
 
@@ -25,31 +26,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [Module.Finite ℝ E] in
-private lemma tangent_baseSet_eq (α : M) :
-    (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
-  TangentBundle.trivializationAt_baseSet (𝕜 := ℝ) (I := I) α
-
-omit [Module.Finite ℝ E] in
-private lemma tangent_clmAt_self_eq_id (α : M) :
-    (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ α =
-      (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := α) (b := α) (mem_chart_source H α)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H α) α
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H α) v
-
-omit [Module.Finite ℝ E] in
-private lemma tangent_symmL_self_eq_id (α : M) :
-    (trivializationAt E (TangentSpace I) α).symmL ℝ α =
-      (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.symmL_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := α) (b := α) (mem_chart_source H α)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H α) α
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H α) v
-
-omit [Module.Finite ℝ E] in
 private lemma continuousOn_coordChangeL_apply
     (α β : M) (v : E) :
     ContinuousOn (fun b : M =>
@@ -61,7 +37,7 @@ private lemma continuousOn_coordChangeL_apply
     (trivializationAt E (TangentSpace I) β)
     (trivializationAt E (TangentSpace I) α)
   have hcont := hcLM.continuousOn
-  rw [tangent_baseSet_eq, tangent_baseSet_eq] at hcont
+  rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source, Coordinates.trivializationAt_baseSet_eq_chartAt_source] at hcont
   exact hcont.clm_apply continuousOn_const
 
 omit [Module.Finite ℝ E] in
@@ -76,7 +52,7 @@ private lemma continuousOn_symm_coordChangeL_apply
     (trivializationAt E (TangentSpace I) β)
     (trivializationAt E (TangentSpace I) α)
   have hcont := hcLM.continuousOn
-  rw [tangent_baseSet_eq, tangent_baseSet_eq] at hcont
+  rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source, Coordinates.trivializationAt_baseSet_eq_chartAt_source] at hcont
   exact hcont.clm_apply continuousOn_const
 
 omit [Module.Finite ℝ E] in
@@ -89,10 +65,10 @@ private lemma triv_alpha_clmAt_at_symmL_beta_eq_coordChangeL
         (trivializationAt E (TangentSpace I) α) b) v := by
   have hbβ' :
       b ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
-    rw [tangent_baseSet_eq]; exact hbβ
+    rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source]; exact hbβ
   have hbα' :
       b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [tangent_baseSet_eq]; exact hbα
+    rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source]; exact hbα
   rw [Trivialization.coordChangeL_apply _ _ ⟨hbβ', hbα'⟩]
   have hsymm : (trivializationAt E (TangentSpace I) β).symmL ℝ b v =
       (trivializationAt E (TangentSpace I) β).symm b v := by

@@ -225,10 +225,5 @@ theorem nonempty_contMDiffRiemannianMetric_of_sigmaCompact
   exact posDef_isVonNBounded (E := E) ((s x : E →L[ℝ] E →L[ℝ] ℝ))
     (fun v hv => (hs x).2 v hv)
 
-theorem nonempty_smoothRiemannianMetric
-    [SigmaCompactSpace M] [T2Space M] :
-    Nonempty (Bundle.ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)) :=
-  nonempty_contMDiffRiemannianMetric_of_sigmaCompact
-
 end Geometry
 end DifferentialGeometry

@@ -53,10 +53,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 open Decomposition Decomposition.Configuration Decomposition.LoopCycle
 
-theorem row_sphere_raw : Nonempty (RawGraphPresentation sphereW) :=
-  nonempty_rawGraphPresentation_of_fc41_row_SFR.{0} sphereW sphereStrongCertificate.1
-    sphereStrongCertificate_vertex_ne_closedZero sphereStrongCertificate.2
-
 theorem row_configuration_closedGeometric (b : Bool) :
     Nonempty (RawGraphPresentation (configurationW b)) ∨
       ((configurationW b).model.boundary (configurationW b).Carrier = ∅ ∧

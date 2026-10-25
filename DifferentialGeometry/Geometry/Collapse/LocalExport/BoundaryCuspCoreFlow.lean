@@ -313,7 +313,7 @@ theorem exists_coreLevel_flow_interior (hε : ε ≤ 1 / 1000) {u : W.Carrier �
     have hGs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
         (P.coreLevelT b u (Real.smoothTransition q.1)) :=
       (P.contMDiff_level b).add (contMDiff_const.mul hQ)
-    exact surjective_of_ne_zero (mfderiv_comp_val_ne_zero hGs q.2
+    exact surjective_scalar_of_ne_zero (mfderiv_comp_val_ne_zero hGs q.2
       (P.mfderiv_coreLevelT_ne_zero_of_mem_closedStrip hε hu hc₃ hR hBIu hBD
         (Real.smoothTransition.nonneg q.1) (Real.smoothTransition.le_one q.1) hq))
   have hfree : ∀ q : ℝ × W.pieceInterior ⊤,

@@ -214,7 +214,7 @@ theorem riemannianDiskArea_branch_slit_filling
       (isCompact_closedBall (0 : ℂ) 1).measure_lt_top).ne
   obtain ⟨ι, hι, cell, target, br, hs, ht, hsP, htP, himage, hsdisj, htdisj,
     hscover, htcover, ⟨kb, lb, hkb, hlb⟩, heq⟩ :=
-    DifferentialGeometry.Topology.Planar.exists_finite_biLipschitz_partition_scaledSlitMap R hR
+    DifferentialGeometry.Topology.Planar.SlitRegluing.scaledSlit_partition R hR
   have hV : ∀ i, ∀ z ∈ cell i,
       diskExtension d (F z) = diskExtension old (F (br i z)) := by
     intro i z hz

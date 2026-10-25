@@ -39,7 +39,7 @@ private theorem boundaryPairing_physicalCollars (A : CompactCarrier.{u}) (P : To
   · intro p
     exact boundaryPortRightCollar_apply C D hC hD E2 0 (p.1, halfSpaceScale hδ p.2)
 
-private theorem physicalDepth_halfPoint {s : ℝ} (hs : 0 ≤ s) :
+theorem physicalDepth_halfPoint {s : ℝ} (hs : 0 ≤ s) :
     halfSpaceScale hδ (halfSpacePoint (s / δ) (div_nonneg hs hδ.le)) = halfSpacePoint s hs := by
   apply Subtype.ext
   ext i

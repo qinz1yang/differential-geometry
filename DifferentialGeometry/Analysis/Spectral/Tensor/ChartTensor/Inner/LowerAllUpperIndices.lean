@@ -123,61 +123,6 @@ private def chartLowerAllUpperIndices_modelFn
       (fun i : Fin r => v (Fin.castAdd s i)))
     (fun j : Fin s => v (Fin.natAdd r j))
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma upd_castAdd_first {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
-    (fun k : Fin r => Function.update v (Fin.castAdd s i) c (Fin.castAdd s k)) =
-      Function.update (fun k : Fin r => v (Fin.castAdd s k)) i c := by
-  classical
-  funext k
-  rw [Function.update_apply, Function.update_apply]
-  by_cases hk : k = i
-  · subst hk; simp
-  · rw [ite_eq_right hk, ite_eq_right]
-    intro h
-    exact hk (Fin.castAdd_injective r s h.symm).symm
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma upd_castAdd_first_noop_last
-    {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
-    (fun j : Fin s => Function.update v (Fin.castAdd s i) c (Fin.natAdd r j)) =
-      (fun j : Fin s => v (Fin.natAdd r j)) := by
-  classical
-  funext j
-  rw [Function.update_apply]
-  rw [ite_eq_right]
-  intro h
-  have hcoe := Fin.val_eq_of_eq h
-  simp [Fin.castAdd, Fin.natAdd] at hcoe
-  omega
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma upd_natAdd_last_noop_first
-    {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
-    (fun k : Fin r => Function.update v (Fin.natAdd r j) c (Fin.castAdd s k)) =
-      (fun k : Fin r => v (Fin.castAdd s k)) := by
-  classical
-  funext k
-  rw [Function.update_apply]
-  rw [ite_eq_right]
-  intro h
-  have hcoe := Fin.val_eq_of_eq h
-  simp [Fin.castAdd, Fin.natAdd] at hcoe
-  omega
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma upd_natAdd_last
-    {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
-    (fun k : Fin s => Function.update v (Fin.natAdd r j) c (Fin.natAdd r k)) =
-      Function.update (fun k : Fin s => v (Fin.natAdd r k)) j c := by
-  classical
-  funext k
-  rw [Function.update_apply, Function.update_apply]
-  by_cases hk : k = j
-  · subst hk; simp
-  · rw [ite_eq_right hk, ite_eq_right]
-    intro h
-    exact hk (Fin.natAdd_injective s r h.symm).symm
-
 private noncomputable def chartLowerAllUpperIndices_modelML
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) :
@@ -189,40 +134,40 @@ private noncomputable def chartLowerAllUpperIndices_modelML
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [upd_castAdd_first_noop_last,
-          upd_castAdd_first_noop_last,
-          upd_castAdd_first_noop_last,
-          upd_castAdd_first,
-          upd_castAdd_first,
-          upd_castAdd_first]
+      rw [update_castAdd_first_noop_last,
+          update_castAdd_first_noop_last,
+          update_castAdd_first_noop_last,
+          update_castAdd_first,
+          update_castAdd_first,
+          update_castAdd_first]
       rw [chartSeparableFormAt_update_add,
           ContinuousLinearMap.map_add,
           add_apply]
     · intro j'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [upd_natAdd_last_noop_first,
-          upd_natAdd_last_noop_first,
-          upd_natAdd_last_noop_first,
-          upd_natAdd_last,
-          upd_natAdd_last,
-          upd_natAdd_last]
+      rw [update_natAdd_last_noop_first,
+          update_natAdd_last_noop_first,
+          update_natAdd_last_noop_first,
+          update_natAdd_last,
+          update_natAdd_last,
+          update_natAdd_last]
       rw [ContinuousMultilinearMap.map_update_add]
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [upd_castAdd_first_noop_last,
-          upd_castAdd_first_noop_last,
-          upd_castAdd_first,
-          upd_castAdd_first]
+      rw [update_castAdd_first_noop_last,
+          update_castAdd_first_noop_last,
+          update_castAdd_first,
+          update_castAdd_first]
       rw [chartSeparableFormAt_update_smul,
           ContinuousLinearMap.map_smul,
           smul_apply]
     · intro j'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [upd_natAdd_last_noop_first,
-          upd_natAdd_last_noop_first,
-          upd_natAdd_last,
-          upd_natAdd_last]
+      rw [update_natAdd_last_noop_first,
+          update_natAdd_last_noop_first,
+          update_natAdd_last,
+          update_natAdd_last]
       rw [ContinuousMultilinearMap.map_update_smul]
 
 @[simp]
@@ -387,7 +332,7 @@ lemma chartLowerAllUpperIndices_model_smul
 section Smoothness
 
 omit [IsManifold I ∞ M] in
-private lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
+lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
     {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
     (h : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PlanarJordan.ArcExtension
 import DifferentialGeometry.Topology.PlanarJordan.Transport
+import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
 open Set
 
@@ -48,7 +49,7 @@ theorem crosscut_regions {C P A₁ A₂ : Set Plane} {p q : Plane}
     refine ⟨isJordanCurve_image e hC, isArcBetween_image e hP, heP,
       mem_image_of_mem e hp, mem_image_of_mem e hq, ?_⟩
     rintro y ⟨⟨x, hxP, rfl⟩, hxends⟩
-    rw [← image_inside]
+    rw [← image_inside_homeomorph]
     refine ⟨x, hPC ⟨hxP, ?_⟩, rfl⟩
     intro hx
     rcases hx with rfl | rfl
@@ -63,15 +64,15 @@ theorem crosscut_regions {C P A₁ A₂ : Set Plane} {p q : Plane}
     Schoenflies.crosscut_theorem hcross hcut'
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply e.injective.image_injective
-    simpa only [image_sdiff e.injective, image_union, image_inside] using hcover
+    simpa only [image_sdiff e.injective, image_union, image_inside_homeomorph] using hcover
   · rw [disjoint_iff_inter_eq_empty]
     apply e.injective.image_injective
-    simpa only [image_inter e.injective, image_inside, image_union, image_empty] using
+    simpa only [image_inter e.injective, image_inside_homeomorph, image_union, image_empty] using
       disjoint_iff_inter_eq_empty.mp hdis
   · apply e.injective.image_injective
-    simpa only [image_inter e.injective, e.image_closure, image_inside, image_union] using htrace₁
+    simpa only [image_inter e.injective, e.image_closure, image_inside_homeomorph, image_union] using htrace₁
   · apply e.injective.image_injective
-    simpa only [image_inter e.injective, e.image_closure, image_inside, image_union] using htrace₂
+    simpa only [image_inter e.injective, e.image_closure, image_inside_homeomorph, image_union] using htrace₂
 
 theorem closed_crosscut_regions {C P A₁ A₂ : Set Plane} {p q : Plane}
     (hC : IsJordanCurve C) (hP : IsArcBetween P p q)

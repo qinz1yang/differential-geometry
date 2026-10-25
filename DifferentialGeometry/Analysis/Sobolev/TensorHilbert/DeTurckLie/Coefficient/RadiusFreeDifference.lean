@@ -256,7 +256,7 @@ theorem deTurckLieCoeffField_perOrder_l2_radiusFree
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w := by
     intro y v w
     rw [hP_def,
-      DifferentialGeometry.Analysis.Spectral.ccTensorBilinSymm_ccTensor02Symm_apply
+      DifferentialGeometry.Analysis.Spectral.ccTensorBilinSymm_ccTensor02Symm_app
         (I := I) (M := M) g₀ T y v w]
     exact htie y v w
   have hδ' : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ := by

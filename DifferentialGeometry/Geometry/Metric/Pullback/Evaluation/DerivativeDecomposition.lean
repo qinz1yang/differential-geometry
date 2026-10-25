@@ -76,21 +76,4 @@ theorem combine_pullback_derivative_pieces
       (G' + L') t :=
   pullbackMetric_inner_hasDerivAt_of_eval g_fam Φ_fam x v w h_chain_eval
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] in
-theorem pullback_time_derivative_chain_rule
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M)
-    (t : ℝ) (x : M) (v w : TangentSpace I x)
-    (G' L' : ℝ)
-    (h_chain_eval : HasDerivAt
-      (fun s : ℝ => (g_fam s).inner (Φ_fam s x)
-        (mfderiv I I (Φ_fam s : M → M) x v)
-        (mfderiv I I (Φ_fam s : M → M) x w))
-      (G' + L') t) :
-    HasDerivAt
-      (fun s : ℝ => (Diffeomorph.pullbackMetric (g_fam s) (Φ_fam s)).inner x v w)
-      (G' + L') t :=
-  combine_pullback_derivative_pieces g_fam Φ_fam t x v w G' L' h_chain_eval
-
 end DifferentialGeometry.RicciFlow.Pullback

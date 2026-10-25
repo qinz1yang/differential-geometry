@@ -21,22 +21,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem block_kernel {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [FiniteDimensional ℝ H] [NormedAddCommGroup F] [InnerProductSpace ℝ F] {k K : ℕ} {ε cw : ℝ}
-    {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P)
-    (J : H →L[ℝ] F) (hST : S ⊆ T)
-    (hmcb : ∀ x ∈ T, ∀ y ∈ T, dist y x ≤ 128 * ε⁻¹ * max (r y) (r x) → r y ≤ 5 / 3 * r x)
-    {τ : ℝ} (hvanish : ∀ i ∈ S, τ < r i → J i = 0 ∧ P i ≤ LinearMap.ker (J : H →ₗ[ℝ] F))
-    {y : H} (hy : y ∈ O.I) (hry : 5 / 3 * τ < r y) {w : H} (hw : w ∈ O.Z)
-    (hwy : w ∈ ball y (20 * ε⁻¹ * r y)) : J w = 0 := by
-  have h := marker_eq_zero_on_zeroSet O ((innerSL ℝ (J w)).comp J) hST hmcb (τ := τ) (fun i hi hri => by
-    obtain ⟨h0, hP⟩ := hvanish i hi hri
-    refine ⟨by simp [h0], fun v hv => ?_⟩
-    have hJv : J v = 0 := hP hv
-    simp [hJv]) hy hry hw hwy
-  simp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply] at h
-  exact inner_self_eq_zero.mp h
-
 theorem withLp_prod_eq_zero {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     {z : WithLp 2 (A × B)} (h1 : z.fst = 0) (h2 : z.snd = 0) : z = 0 := by
   have h : WithLp.ofLp z = 0 := Prod.ext h1 h2

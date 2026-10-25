@@ -108,7 +108,7 @@ private theorem det_coefficientGram_ne_zero {b : E → E →L[ℝ] E →L[ℝ] �
     exact hall i
   exact absurd hinner (ne_of_gt (hpos v hvne))
 
-private theorem contDiffAt_jetRm04 {p₀ : MatJet E (Module.finrank ℝ E)}
+theorem contDiffAt_jetRm04 {p₀ : MatJet E (Module.finrank ℝ E)}
     (hp₀ : (Matrix.of p₀.1).det ≠ 0) (X Y Z W : E) :
     ContDiffAt ℝ ∞ (fun p : MatJet E (Module.finrank ℝ E) => jetRm04 p X Y Z W) p₀ := by
   unfold jetRm04
@@ -133,7 +133,7 @@ section
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-private theorem mapCPConvergenceOn_comp_clm {U D : Set E} (hU : IsOpen U) (hDU : D ⊆ U) {p : ℕ}
+theorem mapCPConvergenceOn_comp_clm {U D : Set E} (hU : IsOpen U) (hDU : D ⊆ U) {p : ℕ}
     {f : ℕ → E → F} {f₀ : E → F} (hf : ∀ i, ContDiffOn ℝ p (f i) U)
     (hf₀ : ContDiffOn ℝ p f₀ U) (L : F →L[ℝ] G) (h : MapCPConvergenceOn D p f f₀) :
     MapCPConvergenceOn D p (fun i y => L (f i y)) (fun y => L (f₀ y)) := by

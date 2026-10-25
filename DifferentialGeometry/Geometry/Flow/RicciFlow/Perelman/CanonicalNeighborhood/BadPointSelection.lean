@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+import DifferentialGeometry.Analysis.Calculus.Descent
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -12,30 +13,6 @@ noncomputable section
 universe u uE uH
 
 open scoped _root_.Manifold ContDiff
-
-theorem floor_div_lt_floor_div_of_two_mul_le {K R R' : Real}
-    (hR : 0 < R) (hRR : 2 * R ≤ R') (hRK : R' ≤ K) :
-    ⌊K / R'⌋₊ < ⌊K / R⌋₊ := by
-  have hR2 : (0 : Real) < 2 * R := by linarith
-  have hR' : (0 : Real) < R' := lt_of_lt_of_le hR2 hRR
-  have hK : (0 : Real) ≤ K := le_trans hR'.le hRK
-  have hKR : (2 : Real) ≤ K / R := by
-    rw [le_div_iff₀ hR]
-    linarith
-  have hstep : K / R' ≤ K / R / 2 := by
-    have h1 : K / R' ≤ K / (2 * R) := div_le_div_of_nonneg_left hK hR2 hRR
-    have h2 : K / R / 2 = K / (2 * R) := by
-      rw [div_div, mul_comm]
-    rw [h2]
-    exact h1
-  have hhalf : (0 : Real) ≤ K / R / 2 := by linarith
-  have hfloor1 : ⌊K / R'⌋₊ ≤ ⌊K / R / 2⌋₊ := Nat.floor_le_floor hstep
-  have hfloor2 : ⌊K / R / 2⌋₊ + 1 ≤ ⌊K / R⌋₊ := by
-    refine Nat.le_floor ?_
-    have hle : ((⌊K / R / 2⌋₊ : ℕ) : Real) ≤ K / R / 2 := Nat.floor_le hhalf
-    push_cast
-    linarith
-  omega
 
 section PerFlow
 
@@ -102,7 +79,7 @@ theorem exists_isBadPoint_of_floor_weight
     have hs'T : s' ≤ T := le_trans hs'mem.2 hsT
     have hKbound : S.scalar s' y' ≤ K := hK y' s' ⟨by linarith, hs'T⟩
     have hlt : ⌊K / S.scalar s' y'⌋₊ < ⌊K / S.scalar s y⌋₊ :=
-      floor_div_lt_floor_div_of_two_mul_le hR hR2 hKbound
+      Analysis.Calculus.floor_div_lt_floor_div_of_two_mul_le hR hR2 hKbound
     rw [hn] at hlt
     obtain ⟨x, t, hbadx, hRx, hRle, htle, hwin, hgood⟩ :=
       ih _ hlt y' s' rfl hbad' hR' hs'T hs'0

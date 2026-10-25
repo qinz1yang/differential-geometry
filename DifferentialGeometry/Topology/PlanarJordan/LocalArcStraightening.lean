@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.PlanarJordan
 
 open Schoenflies
 
-private theorem exists_homeomorph_polygonal_subarcs_at_interior_aux
+theorem exists_homeomorph_polygonal_subarcs_at_interior_aux
     {f : ℝ → Plane} (hf : ContinuousOn f unitInterval) (hi : InjOn f unitInterval)
     {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) {N : Set Plane} (hN : N ∈ 𝓝 (f t)) :
     ∃ (r a b : ℝ) (e : Plane ≃ₜ Plane), 0 < r ∧ Plane.closedSquare (f t) r ⊆ N ∧
@@ -170,42 +170,6 @@ theorem exists_homeomorph_polygonal_subarcs_of_isDiscrete
   · intro i x hx
     rw [he i hx]
     exact hdist i x
-
-theorem exists_homeomorph_polygonal_subarcs_at_interior
-    {f : ℝ → Plane} (hf : ContinuousOn f unitInterval) (hi : InjOn f unitInterval)
-    {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) {N : Set Plane} (hN : N ∈ 𝓝 (f t)) :
-    ∃ (r a b : ℝ) (e : Plane ≃ₜ Plane), 0 < r ∧ Plane.closedSquare (f t) r ⊆ N ∧
-      0 < a ∧ a < t ∧ t < b ∧ b < 1 ∧
-      f '' Icc a b ⊆ Plane.closedSquare (f t) r ∧
-      IsPolygonal (e '' (f '' Icc a t)) ∧ IsPolygonal (e '' (f '' Icc t b)) ∧
-      e (f t) = f t ∧ EqOn e id (Plane.openSquare (f t) r)ᶜ ∧
-      ∀ x, dist (e x) x ≤ Metric.diam (Plane.closedSquare (f t) r) := by
-  have hdiscrete : IsDiscrete (range fun _ : Unit => f t) :=
-    Set.Subsingleton.isDiscrete (Set.subsingleton_range fun _ : Unit => f t)
-  have hδlim : Filter.Tendsto (fun _ : Unit => (1 : ℝ)) Filter.cofinite (𝓝 0) := by
-    rw [Filter.cofinite_eq_bot]
-    exact Filter.tendsto_bot
-  obtain ⟨r, a, b, e, hdata, -, -, hfix, hdist⟩ :=
-    exists_homeomorph_polygonal_subarcs_of_isDiscrete (ι := Unit) (t := fun _ => t)
-      (N := fun _ => N) (δ := fun _ : Unit => (1 : ℝ)) hf hi
-      (fun _ => ht) (fun _ _ _ => rfl) hdiscrete (fun _ => hN)
-      (fun _ => one_pos) hδlim
-  obtain ⟨hr, hsub, ha, hat, htb, hb, hAB, hpolyA, hpolyB, he⟩ := hdata ()
-  have hmem (x : Plane) (hx : x ∉ (f t).openSquare (r ())) :
-      x ∈ (⋃ i : Unit, (f t).openSquare (r i))ᶜ := by
-    rw [mem_compl_iff, mem_iUnion]
-    rintro ⟨i, hi⟩
-    exact hx (by simpa using hi)
-  have hfix' (x : Plane) (hx : x ∉ (f t).openSquare (r ())) : e x = x :=
-    hfix (hmem x hx)
-  refine ⟨r (), a (), b (), e, hr, hsub, ha, hat, htb, hb, hAB, hpolyA, hpolyB, he, ?_, ?_⟩
-  · intro x hx
-    exact hfix' x hx
-  · intro x
-    by_cases hx : x ∈ (f t).closedSquare (r ())
-    · exact hdist () x hx
-    · rw [hfix' x (fun h => hx (Plane.openSquare_subset_closedSquare _ _ h))]
-      simpa using Metric.diam_nonneg
 
 theorem exists_homeomorph_polygonal_subarcs_of_strictAnti
     {f : ℝ → Plane} (hf : ContinuousOn f unitInterval) (hi : InjOn f unitInterval)

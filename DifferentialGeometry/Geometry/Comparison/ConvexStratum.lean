@@ -89,7 +89,7 @@ private theorem riemannian_toReal_eq_dist (p q : M) :
   rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-private theorem branch_source_tube
+theorem branch_source_tube
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
     ∃ A ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧ ∀ y ∈ A, ∀ v : TangentSpace I y,
@@ -131,7 +131,7 @@ private theorem branch_source_tube
   have hzv := e.toOpenPartialHomeomorph.injOn hz.1 hvsource (hez.trans hev.symm)
   exact hzv ▸ hz.2
 
-private theorem branch_minimizing_pair
+theorem branch_minimizing_pair
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
     ∀ᶠ yz : M × M in 𝓝 (p, p),
@@ -477,7 +477,7 @@ theorem minJoin_intrinsicGeodesic_near
   have hwlen : Real.sqrt (g.inner q w w) = |st.1 - st.2| * Real.sqrt (g.inner p v v) := by
     have hspeed := intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v st.2
     dsimp only [q, w]
-    rw [gInner_smul_self, hspeed, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hspeed, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
   have hwsource : (⟨q, w⟩ : TangentBundle I M) ∈ B.hom.source :=
     hsource q hbase w (by rwa [hwlen])
   have hwexp : expMapIntrinsic (I := I) g hEnorm q w = γ st.1 := by

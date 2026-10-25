@@ -125,7 +125,7 @@ theorem exists_smooth_outward_field_two_targets
           rw [hWq]
           exact (hw₀v u (Or.inr ⟨hu, hup⟩)).trans (by norm_num))
       have hnorm : ∀ᶠ y in 𝓝 q, g.inner y (W y) (W y) < 4 :=
-        ((continuousOn_metric_inner (I := I) (b := id) g W.contMDiff.continuous.continuousOn
+        ((Metric.continuousOn_metric_inner (I := I) (b := id) g W.contMDiff.continuous.continuousOn
           W.contMDiff.continuous.continuousOn).continuousAt univ_mem).eventually
           (gt_mem_nhds (by simp only [id_eq]; rw [hWq, hw₀]; norm_num))
       have houter : ∀ᶠ y in 𝓝 q, A₀ < dist p y :=

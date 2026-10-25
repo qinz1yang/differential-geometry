@@ -105,7 +105,7 @@ private noncomputable def coordGrad (w : E) :
     ⟨fun x => DifferentialGeometry.Geometry.Operator.gradFun
         (I := 𝓡 n) (roundMetric (E := E) (n := n))
       (innerCoordFun (E := E) (n := n) w) x,
-      DifferentialGeometry.Geometry.Connection.gradFun_contMDiff_total_section
+      DifferentialGeometry.Geometry.Operator.gradFun_contMDiff_total
         (I := 𝓡 n) (roundMetric (E := E) (n := n))
         (innerCoordFun (E := E) (n := n) w).contMDiff⟩
 

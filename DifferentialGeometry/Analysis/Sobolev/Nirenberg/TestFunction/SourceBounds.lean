@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
 import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakDerivative
 
 noncomputable section
 
@@ -176,21 +177,6 @@ private theorem abs_integral_mul_nirenbergTestFunction_le
   dsimp only [v] at h
   nlinarith only [h, hm]
 
-private theorem memLp_cutoff_product_local
-    {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
-    {u χ : EuclideanSpace ℝ (Fin d) → ℝ} (hu : MemLp u 2 (volume.restrict Ω))
-    (hχ : Continuous χ) (hχc : HasCompactSupport χ) (hχs : tsupport χ ⊆ Ω) :
-    MemLp (fun x => χ x * u x) 2 volume := by
-  have hm : MemLp (fun x => χ x * u x) 2 (volume.restrict Ω) :=
-    ((hχ.memLp_of_hasCompactSupport hχc : MemLp χ ∞ volume).restrict Ω).fun_mul hu
-  have hi := (memLp_indicator_iff_restrict hΩ.measurableSet).mpr hm
-  have heq : Ω.indicator (fun x => χ x * u x) = fun x => χ x * u x := by
-    funext x
-    by_cases hx : x ∈ Ω
-    · rw [indicator_of_mem hx]
-    · rw [indicator_of_notMem hx, image_eq_zero_of_notMem_tsupport (fun hs => hx (hχs hs)), zero_mul]
-  rwa [heq] at hi
-
 private theorem exists_lp_weak_partial_extension
     {d : ℕ} {Ω K : Set (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
@@ -203,12 +189,12 @@ private theorem exists_lp_weak_partial_extension
     Euclidean.exists_smooth_cutoff_with_neighborhood hK hΩ hKΩ
   let v := fun x => χ x * u x
   let w := fun x => χ x * g x + fderiv ℝ χ x (EuclideanSpace.single k 1) * u x
-  have hv : MemLp v 2 volume := memLp_cutoff_product_local hΩ hu hχ.continuous hχc hχs
+  have hv : MemLp v 2 volume := memLp_cutoff_mul hΩ hu hχ.continuous hχc hχs
   have hDχ := (hχ.continuous_fderiv (by simp)).clm_apply
     (continuous_const : Continuous (fun _ : EuclideanSpace ℝ (Fin d) => EuclideanSpace.single k (1 : ℝ)))
   have hw : MemLp w 2 volume :=
-    (memLp_cutoff_product_local hΩ hg hχ.continuous hχc hχs).add
-      (memLp_cutoff_product_local hΩ hu hDχ (hχc.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single k 1))
+    (memLp_cutoff_mul hΩ hg hχ.continuous hχc hχs).add
+      (memLp_cutoff_mul hΩ hu hDχ (hχc.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single k 1))
         ((tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single k 1)).trans hχs))
   refine ⟨v, w, hv, hw, hasWeakPartialDeriv_mul_cutoff_univ hΩ hu hg k hweak hχ hχc hχs, ?_, ?_⟩
   · intro x hx

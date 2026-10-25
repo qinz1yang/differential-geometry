@@ -60,7 +60,7 @@ theorem rm04SymmOfSolution
           (S.base.rm13 (τ : Real) y) (S.base.rm04 (τ : Real) y) :=
     fun τ y => solution_rm04LowersRm13At (I := I) S (τ : Real) y
   have hskew :=
-    rm04InputSkew_regular (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
+    rm04InputSkew_regular_first_two (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hpair :=
     rm04PairSymm_regular (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hbi :=

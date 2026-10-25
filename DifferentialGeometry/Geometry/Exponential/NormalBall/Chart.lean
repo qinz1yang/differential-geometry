@@ -634,7 +634,7 @@ theorem koszul_vec_pair_le (g : SmoothRiemannianMetric I M) {p : M}
           ‖z - y‖ * ‖v‖ * ‖w‖ := by ring
 
 omit [FiniteDimensional ℝ E] in
-private theorem fderiv_eval3
+theorem fderiv_eval3
     {G : E → E →L[Real] E →L[Real] Real} {q : E}
     (hG : DifferentiableAt Real (fderiv Real G) q)
     (d u v w : E) :

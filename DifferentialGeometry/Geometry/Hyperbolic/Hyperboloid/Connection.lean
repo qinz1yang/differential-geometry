@@ -104,7 +104,7 @@ private theorem mpullback_constantModelVectorField (v : E) :
 
 variable [FiniteDimensional ℝ E]
 
-private theorem bracket_spaceVectorField (x : Hyperboloid E) (v w : E) :
+theorem bracket_spaceVectorField (x : Hyperboloid E) (v w : E) :
     VectorField.mlieBracket 𝓘(ℝ, E) (spaceVectorField v) (spaceVectorField w) x = 0 := by
   have hc (u : E) : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
       (fun y : E => (⟨y, constantModelVectorField u y⟩ : TangentBundle 𝓘(ℝ, E) E))

@@ -43,13 +43,13 @@ variable [ConnectedSpace W.Carrier] (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pie
 theorem completion_isometric_cut {a : ℝ}
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal a ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) :
-    have := connectedSpace_pieceInterior_top W
+    have := Seifert.connectedSpace_pieceInterior_top W
     ((regionCut W g a : Set W.Carrier) ⊆ (interiorInclusion W).symm.source) ∧
     ∀ x ∈ (regionCut W g a : Set W.Carrier), ∀ v w : TangentSpace W.model x,
       g.inner x v w = ĝ.inner ((interiorInclusion W).symm x)
         (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x v)
         (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x w) := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   have hint : ∀ x ∈ (regionCut W g a : Set W.Carrier), x ∈ W.model.interior W.Carrier :=
     fun x hx => mem_interior_of_distanceToBoundary_pos W g
       (lt_of_le_of_lt zero_le (show ENNReal.ofReal a < distanceToBoundary W g x from hx))
@@ -68,7 +68,7 @@ theorem image_val_riemannianBallOf_cut {a : ℝ} (ha : 0 ≤ a)
     (q : W.pieceInterior ⊤) {r : ℝ} (hr : 0 ≤ r)
     (hq : ENNReal.ofReal (r + a) ≤ distanceToBoundary W g q) :
     Subtype.val '' riemannianBallOf ĝ q r = riemannianBallOf g q.val r := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   obtain ⟨hsrc, hiso⟩ := completion_isometric_cut W g ĝ heq
   have hball : riemannianBallOf g q.val r ⊆ (regionCut W g a : Set W.Carrier) :=
     riemannianBallOf_subset_lt_distanceToBoundary W g hr ha hq
@@ -87,7 +87,7 @@ theorem riemannianEDistOf_cut_eq {a : ℝ} (ha : 0 ≤ a)
     (hq : ENNReal.ofReal (r + a) ≤ distanceToBoundary W g q) {x y : W.pieceInterior ⊤}
     (hx : x ∈ riemannianBallOf ĝ q (r / 4)) (hy : y ∈ riemannianBallOf ĝ q (r / 4)) :
     riemannianEDistOf ĝ x y = riemannianEDistOf g x.val y.val := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   obtain ⟨hsrc, hiso⟩ := completion_isometric_cut W g ĝ heq
   have hball : riemannianBallOf g q.val r ⊆ (regionCut W g a : Set W.Carrier) :=
     riemannianBallOf_subset_lt_distanceToBoundary W g hr ha hq
@@ -106,11 +106,11 @@ theorem scaledSplittingRank_cut_eq {a : ℝ} (ha : 0 ≤ a)
     (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (β : ℕ → ℝ) {R : ℝ} (hR : 0 < R)
     (hβR : ∀ k ≤ 3, (β k)⁻¹ ≤ R) (q : W.pieceInterior ⊤)
     (hq : ENNReal.ofReal (4 * (R * ρ q) + a) ≤ distanceToBoundary W g q) :
-    have := connectedSpace_pieceInterior_top W
+    have := Seifert.connectedSpace_pieceInterior_top W
     @scaledSplittingRank.{u, v} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
         (fun x => ρ x) (fun x => hρ x) β q =
       @scaledSplittingRank.{u, v} W.Carrier (inducedMetricSpace g) ρ hρ β q.val := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   have hRρ : 0 ≤ R * ρ q := (mul_pos hR (hρ q)).le
   have hq1 : ENNReal.ofReal (R * ρ q + a) ≤ distanceToBoundary W g q :=
     (ENNReal.ofReal_le_ofReal (by linarith)).trans hq
@@ -178,7 +178,7 @@ theorem completion_cut_local_data {a : ℝ} (ha : 0 ≤ a)
       ballVolume ĝ q (r * ρ) = ballVolume g q.val (r * ρ) ∧
         ballVolume (normalizedCenterMetric ĝ ρ hρ) q r =
           ballVolume (normalizedCenterMetric g ρ hρ) q.val r := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   obtain ⟨hsrc, hiso⟩ := completion_isometric_cut W g ĝ heq
   have hisoN := scaleMetric_isometric g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))
   have h := completion_cut_metric_transfer_BDRY1 W g ĝ (regionCut W g a) hsrc hiso
@@ -196,7 +196,7 @@ theorem completion_cut_local_data {a : ℝ} (ha : 0 ≤ a)
 
 theorem exists_interior_completion_four_ranks (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x)
     (β : ℕ → ℝ) {R : ℝ} (hR : 0 < R) (hβR : ∀ k ≤ 3, (β k)⁻¹ ≤ R) :
-    have := connectedSpace_pieceInterior_top W
+    have := Seifert.connectedSpace_pieceInterior_top W
     ∃ ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤),
       (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
         ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
@@ -206,7 +206,7 @@ theorem exists_interior_completion_four_ranks (ρ : W.Carrier → ℝ) (hρ : �
         @scaledSplittingRank.{u, v} (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
             (fun x => ρ x) (fun x => hρ x) β q =
           @scaledSplittingRank.{u, v} W.Carrier (inducedMetricSpace g) ρ hρ β q.val := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   obtain ⟨ĝ, O, hcomplete, -, hKO, heqO, -⟩ :=
     exists_interior_completion_cut W g (by norm_num : (0 : ℝ) < 4)
   have heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →

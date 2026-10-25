@@ -56,12 +56,6 @@ variable (hrev :
     hρ hρ1 havρ i) g ψ) 0
       (markedRestorationMatching ψ ε p.1, p.2)))
 
-private theorem restoredPlugOrientation_point
-    (N : ConnectedClosedOrientedManifold.{u} 3) (x y : N.Carrier) (hxy : x = y) :
-    N.orientation.orientation x = N.orientation.orientation y := by
-  subst y
-  rfl
-
 private theorem restoredPlugOrientation_map
     (L K H : EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
     (o o' p q q' : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3))
@@ -131,7 +125,7 @@ theorem exists_restoredPlugOrientedBallChart :
     have ht : M.orientation.orientation (f ((Pᵢ).chart x)) =
         M.orientation.orientation (c.chart x) := by
       have hpoint : f ((Pᵢ).chart x) = c.chart x := (hcx x).symm
-      exact restoredPlugOrientation_point M _ _ hpoint
+      exact markedOrientation_point M _ _ hpoint
     exact restoredPlugOrientation_map _ _ _ _ _ _ _ _ hchain hstd hP hH'O ht
   let c' : OrientedBallChart M.toClosedOrientedManifold :=
     { toBallChart := c

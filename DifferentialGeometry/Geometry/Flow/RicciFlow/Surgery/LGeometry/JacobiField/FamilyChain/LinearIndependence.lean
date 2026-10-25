@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 
 set_option autoImplicit false
 
@@ -177,7 +178,7 @@ private theorem covDerivField_jacobiFieldOf_sum (a : Fin (Module.finrank ℝ Thr
   rw [hfun, covDerivAlong_sum (I := ThreeModel) _ _ Finset.univ
     (fun i u => a i • ch.jacobiField i k u) s (fun i _ =>
       differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hsm i).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty 2)) s)]
+        ((hsm i).of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) s)]
   refine Finset.sum_congr rfl fun i _ => ?_
   exact covDerivAlong_smul (I := ThreeModel) _ _ (a i) _ s
 

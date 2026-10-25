@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalJacobi
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 
 set_option autoImplicit false
 
@@ -91,26 +93,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem shave_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-
-omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-private theorem shave_dist_intrinsicGeodesic_le (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) (p : M) (v : TangentSpace I p) {s t : ℝ}
-    (hst : s ≤ t) :
-    dist (intrinsicGeodesic (I := I) g hEnorm p v s)
-        (intrinsicGeodesic (I := I) g hEnorm p v t)
-      ≤ Real.sqrt (g.inner p v v) * (t - s) := by
-  have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
-  rw [← shave_toReal_eq_dist (I := I)]
-  refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans ?_
-  rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (by linarith))]
-
 theorem boundaryDistanceMax_pos (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {C : Set M}
     (hconv : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C) (hCne : C.Nonempty)
@@ -138,7 +120,7 @@ theorem exists_mem_isOpen_infDist_lt (g : SmoothRiemannianMetric I M)
   have hτ1 : intrinsicGeodesic (I := I) g hEnorm x v 1 = z := by
     rw [← expMapIntrinsic_smul_eq_intrinsicGeodesic g hEnorm x v 1, one_smul, hv]
   have hspeed : Real.sqrt (g.inner x v v) = Metric.infDist x (relBoundary I C) := by
-    rw [hvlen, shave_toReal_eq_dist (I := I) x z, hzdist]
+    rw [hvlen, Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I) x z, hzdist]
   have hmaps : MapsTo (intrinsicGeodesic (I := I) g hEnorm x v) (Icc (0 : ℝ) 1) C :=
     hconv zero_le_one
       ((intrinsicGeodesic_isGeodesic (I := I) g hEnorm x v).isGeodesicOn _)
@@ -160,7 +142,7 @@ theorem exists_mem_isOpen_infDist_lt (g : SmoothRiemannianMetric I M)
     exact hball hmemball
   refine ⟨intrinsicGeodesic (I := I) g hEnorm x v (min (δ / 2) 1),
     ⟨hsU, hmaps ⟨hs0.le, hs1⟩⟩, ?_⟩
-  have hd := shave_dist_intrinsicGeodesic_le g hEnorm x v hs1
+  have hd := Collapse.dist_intrinsicGeodesic_le_mul g hEnorm x v hs1
   rw [hτ1, hspeed] at hd
   have h1 : Metric.infDist (intrinsicGeodesic (I := I) g hEnorm x v (min (δ / 2) 1))
       (relBoundary I C)

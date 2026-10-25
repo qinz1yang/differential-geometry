@@ -174,7 +174,7 @@ theorem rfs_family_deformation_of_input
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace Q] hCompact hConnected
   hBoundary hT2 in
-private theorem productCurve_not_isRampOn_zero_of_nonempty
+theorem productCurve_not_isRampOn_zero_of_nonempty
     (c : ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q) {J : Set ℝ}
     (hJ : J.Nonempty) : ¬ c.IsRampOn g 0 J := by
   rintro ⟨-, hangle⟩

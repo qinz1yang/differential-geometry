@@ -17,18 +17,9 @@ namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
 
-theorem surjective_of_ne_zero_real {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {L : E →L[ℝ] ℝ} (h : L ≠ 0) : Surjective L := by
-  obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
-    by_contra hcon
-    exact h (ContinuousLinearMap.ext fun v => not_not.mp fun hv => hcon ⟨v, hv⟩)
-  intro t
-  refine ⟨(t / L v) • v, ?_⟩
-  rw [map_smul, smul_eq_mul, div_mul_cancel₀ t hv]
-
 theorem rounding_mfderiv_surjective (b : R.Base) (h : R.rounding b = 0) :
     Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) R.rounding b) :=
-  surjective_of_ne_zero_real (R.rounding_regular b h)
+  DifferentialGeometry.Analysis.surjective_scalar_of_ne_zero (R.rounding_regular b h)
 
 abbrev BaseLevelModel : Type :=
   Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) - Module.finrank ℝ ℝ) → ℝ

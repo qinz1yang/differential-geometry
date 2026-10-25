@@ -41,11 +41,6 @@ def polarPD : PartialDiffeomorph 𝓘(ℝ, ℂ) (𝓘(ℝ, ℝ).prod (𝓡 1)) �
       contMDiff_circle_coe.comp contMDiff_snd
     exact (contMDiff_fst.smul h2).contMDiffOn
 
-theorem contMDiff_circle_zpow' (k : ℤ) : ContMDiff (𝓡 1) (𝓡 1) ∞ (fun u : Circle => u ^ k) := by
-  rcases k with n | n
-  · simpa using contMDiff_pow (I := 𝓡 1) (G := Circle) n
-  · simpa [zpow_negSucc] using (contMDiff_pow (I := 𝓡 1) (G := Circle) (n + 1)).inv
-
 theorem contMDiff_real_comp' {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f :=
   hf.contMDiff
 
@@ -55,20 +50,20 @@ def circleShear (k e : ℤ) (he : e = 1 ∨ e = -1) :
   toFun q := (q.1, q.1.1 ^ k * q.2 ^ e)
   invFun q := (q.1, (q.2 * (q.1.1 ^ k)⁻¹) ^ e)
   left_inv q := by
-    simp only [mul_inv_cancel_comm, zpow_zpow_unit he]
+    simp only [mul_inv_cancel_comm, DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he]
   right_inv q := by
-    simp only [zpow_zpow_unit he]
+    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he]
     rw [mul_comm, inv_mul_cancel_right]
   contMDiff_toFun := by
     have hk : ContMDiff (((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)) (𝓡 1) ∞
         (fun q : (Circle × ℝ) × Circle => q.1.1 ^ k) :=
-      (contMDiff_circle_zpow' k).comp (contMDiff_fst.comp contMDiff_fst)
-    exact contMDiff_fst.prodMk (hk.mul ((contMDiff_circle_zpow he).comp contMDiff_snd))
+      (contMDiff_circle_zpow k).comp (contMDiff_fst.comp contMDiff_fst)
+    exact contMDiff_fst.prodMk (hk.mul ((AnnulusStraightening.contMDiff_zpow_sign he).comp contMDiff_snd))
   contMDiff_invFun := by
     have hk : ContMDiff (((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)) (𝓡 1) ∞
         (fun q : (Circle × ℝ) × Circle => q.1.1 ^ k) :=
-      (contMDiff_circle_zpow' k).comp (contMDiff_fst.comp contMDiff_fst)
-    exact contMDiff_fst.prodMk ((contMDiff_circle_zpow he).comp (contMDiff_snd.mul hk.inv))
+      (contMDiff_circle_zpow k).comp (contMDiff_fst.comp contMDiff_fst)
+    exact contMDiff_fst.prodMk ((AnnulusStraightening.contMDiff_zpow_sign he).comp (contMDiff_snd.mul hk.inv))
 
 def polarSwap :
     ((ℝ × Circle) × Circle) ≃ₘ⟮((𝓘(ℝ, ℝ)).prod (𝓡 1)).prod (𝓡 1),
@@ -85,10 +80,10 @@ def polarSwap :
 def circleZpowDiffeo (e : ℤ) (he : e = 1 ∨ e = -1) : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle where
   toFun u := u ^ e
   invFun u := u ^ e
-  left_inv u := zpow_zpow_unit he u
-  right_inv u := zpow_zpow_unit he u
-  contMDiff_toFun := contMDiff_circle_zpow he
-  contMDiff_invFun := contMDiff_circle_zpow he
+  left_inv u := DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he u
+  right_inv u := DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he u
+  contMDiff_toFun := AnnulusStraightening.contMDiff_zpow_sign he
+  contMDiff_invFun := AnnulusStraightening.contMDiff_zpow_sign he
 
 def seamPolar (e : ℤ) (he : e = 1 ∨ e = -1) :
     ((ℝ × Circle) × Circle) ≃ₘ⟮((𝓘(ℝ, ℝ)).prod (𝓡 1)).prod (𝓡 1),
@@ -96,21 +91,21 @@ def seamPolar (e : ℤ) (he : e = 1 ∨ e = -1) :
   toFun q := ((q.1.2, q.2 ^ e), (4 * q.1.1 - 6) / 3)
   invFun q := (((3 * q.2 + 6) / 4, q.1.1), q.1.2 ^ e)
   left_inv q := by
-    simp only [zpow_zpow_unit he]
+    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he]
     congr 2
     ring
   right_inv q := by
-    simp only [zpow_zpow_unit he]
+    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he]
     congr 1
     ring
   contMDiff_toFun := by
     refine ((contMDiff_snd.comp contMDiff_fst).prodMk
-      ((contMDiff_circle_zpow he).comp contMDiff_snd)).prodMk ?_
+      ((AnnulusStraightening.contMDiff_zpow_sign he).comp contMDiff_snd)).prodMk ?_
     exact (contMDiff_real_comp' ((contDiff_const.mul contDiff_id).sub contDiff_const |>.div_const
       3)).comp (contMDiff_fst.comp contMDiff_fst)
   contMDiff_invFun := by
     refine ContMDiff.prodMk (ContMDiff.prodMk ?_ (contMDiff_fst.comp contMDiff_fst))
-      ((contMDiff_circle_zpow he).comp (contMDiff_snd.comp contMDiff_fst))
+      ((AnnulusStraightening.contMDiff_zpow_sign he).comp (contMDiff_snd.comp contMDiff_fst))
     exact (((contDiff_const.mul contDiff_id).add contDiff_const).div_const 4).contMDiff.comp
       contMDiff_snd
 
@@ -166,7 +161,7 @@ theorem liftS_eq_liftH (t : Bool) {q : ℂ × Circle} (h : 3 / 2 < ‖q.1‖)
     (hδ : (4 * ‖q.1‖ - 6) / 3 < C.δ) (h2 : ‖q.1‖ ≤ 2) : C.liftS q = C.liftH t q := by
   unfold liftS liftH
   rw [C.seam_pos _ _ (by linarith) hδ, C.hostChart_point_of_le t (by linarith) h2,
-    zpow_zpow_unit C.he₀, ← zpow_mul, mul_comm (unitOf q.1 ^ C.e₁)]
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign C.he₀, ← zpow_mul, mul_comm (unitOf q.1 ^ C.e₁)]
 
 theorem isLocalDiffeomorphAt_liftV {q : ℂ × Circle} (h : ‖q.1‖ < 3 / 2) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ C.liftV q := by

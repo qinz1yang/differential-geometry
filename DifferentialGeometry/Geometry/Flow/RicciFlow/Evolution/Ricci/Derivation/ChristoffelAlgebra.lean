@@ -442,28 +442,6 @@ end RaisedContractAlgebra
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-private theorem ricci_mdiffAt_finset_sum
-    {ι : Type*} (t : Finset ι) (f : ι -> M -> Real) {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f i) x) :
-    MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      change MDifferentiableAt I 𝓘(Real, Real) (fun _ : M => (0 : Real)) x
-      exact mdifferentiableAt_const
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(Real, Real) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := ih hft
-      have hadd : MDifferentiableAt I 𝓘(Real, Real) (f i + t.sum f) x := hfi.add hsum
-      simpa [Finset.sum_insert, hit] using hadd
-
-
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
 theorem ricci_mvfderiv_add
     {f g : M -> Real} {x : M} (v : TangentSpace I x)
     (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
@@ -485,8 +463,6 @@ theorem ricci_mvfderiv_neg
   have hneg := congrArg (fun L => L v) (mvfderiv_neg (I := I) (g := f) (x := x))
   exact hneg
 
-
-
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
 private theorem metricTrace_deriv_eq_sum
@@ -507,7 +483,7 @@ private theorem metricTrace_deriv_eq_sum
     ext y
     simp
   rw [hsumfun]
-  rw [metric_mvfderiv_finset_sum (I := I)
+  rw [mvfderiv_finset_sum_real (I := I)
     (t := (Finset.univ : Finset ι))
     (f := fun k y => ∑ l : ι, G y k l * B y k l)
     (x := x) (v := v)]
@@ -519,14 +495,14 @@ private theorem metricTrace_deriv_eq_sum
       ext y
       simp
     rw [hsumfun_l]
-    rw [metric_mvfderiv_finset_sum (I := I)
+    rw [mvfderiv_finset_sum_real (I := I)
       (t := (Finset.univ : Finset ι))
       (f := fun l y => G y k l * B y k l)
       (x := x) (v := v)]
     · refine Finset.sum_congr rfl fun l _ => ?_
-      rw [mvfderiv_mul_real (I := I) (v := v)
+      rw [Geometry.Operator.mvfderiv_mul (I := I) (v := v)
         (f := fun y : M => G y k l)
-        (g := fun y : M => B y k l)
+        (h := fun y : M => B y k l)
         (hG k l) (hB k l)]
       ring
     · intro l _hl
@@ -539,7 +515,7 @@ private theorem metricTrace_deriv_eq_sum
       ext y
       simp
     rw [hsumfun_l]
-    exact ricci_mdiffAt_finset_sum (I := I)
+    exact mdiffAt_finset_sum_real (I := I)
       (t := (Finset.univ : Finset ι))
       (f := fun l y => G y k l * B y k l)
       (fun l _hl => (hG k l).mul (hB k l))
@@ -761,7 +737,7 @@ theorem contractedTrace23_mdiffAt
     ext y
     simp
   rw [hsumfun]
-  refine ricci_mdiffAt_finset_sum (I := I)
+  refine mdiffAt_finset_sum_real (I := I)
     (t := (Finset.univ : Finset Idx))
     (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y j k l) ?_
   intro k _hk
@@ -772,7 +748,7 @@ theorem contractedTrace23_mdiffAt
     ext y
     simp
   rw [hsumfun_l]
-  exact ricci_mdiffAt_finset_sum (I := I)
+  exact mdiffAt_finset_sum_real (I := I)
     (t := (Finset.univ : Finset Idx))
     (f := fun l y => gInv t y k l * nablaRic t y j k l)
     (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff j k l))

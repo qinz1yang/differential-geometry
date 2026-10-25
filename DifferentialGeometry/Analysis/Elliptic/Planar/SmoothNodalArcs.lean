@@ -9,6 +9,7 @@ import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorJets
 import DifferentialGeometry.Analysis.Elliptic.Planar.HarmonicAngularMonomial
 import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
 import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
+import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
 
 set_option autoImplicit false
 noncomputable section
@@ -16,36 +17,6 @@ open Set Filter Metric
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-private theorem exists_polar_angle_in_Icc (z : ℂ) :
-    ∃ θ ∈ Icc 0 (2 * Real.pi),
-      (‖z‖ : ℂ) * Complex.exp ((θ : ℂ) * Complex.I) = z := by
-  by_cases harg : 0 ≤ z.arg
-  · refine ⟨z.arg, ⟨harg, ?_⟩, Complex.norm_mul_exp_arg_mul_I z⟩
-    linarith [Complex.arg_le_pi z, Real.pi_pos]
-  · have hn : z.arg < 0 := lt_of_not_ge harg
-    refine ⟨z.arg + 2 * Real.pi, ⟨?_, ?_⟩, ?_⟩
-    · linarith [Complex.neg_pi_lt_arg z, Real.pi_pos]
-    · linarith
-    · have hp : Complex.exp (((z.arg + 2 * Real.pi : ℝ) : ℂ) * Complex.I) =
-          Complex.exp ((z.arg : ℂ) * Complex.I) := by
-        simpa only [Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat]
-          using Complex.exp_mul_I_periodic (z.arg : ℂ)
-      rw [hp]
-      exact Complex.norm_mul_exp_arg_mul_I z
-
-private theorem exists_common_positive_radius
-    {ι : Type*} [Finite ι] {ε : ι → ℝ} (hε : ∀ i, 0 < ε i) :
-    ∃ ρ : ℝ, 0 < ρ ∧ ∀ i, ρ ≤ ε i := by
-  have hevent : ∀ᶠ r : ℝ in 𝓝 0, ∀ i, r < ε i :=
-    Filter.eventually_all.mpr (fun i => gt_mem_nhds (hε i))
-  obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.mp hevent
-  refine ⟨r / 2, half_pos hr, ?_⟩
-  intro i
-  have hmem : r / 2 ∈ Metric.ball (0 : ℝ) r := by
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hr)]
-    exact half_lt_self hr
-  exact (hsub hmem i).le
 
 private theorem exists_open_simple_zero_graph_neighborhood
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) {t₀ : ℝ} (hp : (0, t₀) ∈ Ω)

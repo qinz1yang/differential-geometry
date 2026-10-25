@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
 
 set_option autoImplicit false
 noncomputable section
@@ -9,13 +10,6 @@ namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private theorem castAdd_ne_natAdd {s q : ℕ} (a : Fin s) (b : Fin q) :
-    Fin.castAdd q a ≠ Fin.natAdd s b := by
-  intro h
-  have hh := Fin.val_eq_of_eq h
-  simp only [Fin.val_castAdd, Fin.val_natAdd] at hh
-  omega
 
 omit [FiniteDimensional ℝ E] in
 private theorem product_eval {s q : ℕ} {x : M}

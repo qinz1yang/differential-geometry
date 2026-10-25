@@ -216,7 +216,7 @@ theorem HasStageJetConvergenceOn.hloc_tail
               (stageComparisonMap inp P Lphi r hr k l
                 (chiK.hom u) (chart := chart))) w‖ < 1 :=
       hneu.trans_lt (by norm_num)
-    have hout := Coordinates.isInvertible_of_norm_id_sub_lt hlt
+    have hout := ContinuousLinearMap.invertible_of_id_sub hlt
     simpa only [F, hc_symm, hd_apply] using hout
   exact Coordinates.isLocalDiffeomorphAt_of_coordinates c d hVloc hxc hcxV hmap hG hinv
 

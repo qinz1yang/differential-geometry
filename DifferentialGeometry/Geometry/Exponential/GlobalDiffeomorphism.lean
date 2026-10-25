@@ -32,12 +32,6 @@ theorem scaledExp_zero_field (X : ∀ y : M, TangentSpace I y) (t : ℝ) {p : M}
   simp only [scaledExp, hp, smul_zero]
   exact expMapIntrinsic_zero g hEnorm p
 
-omit [LocallyCompactSpace M] in
-theorem contMDiff_scaledExp_slice (X : ∀ y : M, TangentSpace I y)
-    (hX : ContMDiff I I.tangent ∞ (secBundle X)) (t : ℝ) :
-    ContMDiff I I ∞ (scaledExp g hEnorm X t) :=
-  contMDiff_scaledExp (J := I) g hEnorm (secBundle X) (fun _ => t) hX contMDiff_const
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space M]
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -83,7 +77,7 @@ theorem scaledExp_global [ConnectedSpace M] (A : CkAtlas I M) {D2 : Set M}
   have hsmall1 : CkSmall g A X 1 ε₁ := CkSmall_mono g hsmall le_rfl (min_le_left _ _)
   have hgt := hgood X hX hsmall1 t ht
   set Et := scaledExp g hEnorm X t with hEt
-  have hsm : ContMDiff I I ∞ Et := contMDiff_scaledExp_slice g hEnorm X hX t
+  have hsm : ContMDiff I I ∞ Et := contMDiff_scaledExp_fam g hEnorm X hX t
   have hid : ∀ p, p ∉ D2 → Et p = p := fun p hp =>
     scaledExp_zero_field g hEnorm X t (hX0 p hp)
   have hdist : ∀ p, Manifold.riemannianEDist I p (Et p) < δ := by

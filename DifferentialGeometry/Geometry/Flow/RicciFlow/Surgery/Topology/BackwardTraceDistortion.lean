@@ -52,7 +52,7 @@ private theorem activeStage_eq_of_time_mem (v : Icc (0 : ℝ) K.horizon)
   have hle := (K.time_strictMono.monotone hs).trans (K.activeStage_time_le v)
   exact absurd (hnext i rfl) (not_lt.mpr hle)
 
-private theorem time_lt_succ_of_activeStage_eq_castSucc (v : Icc (0 : ℝ) K.horizon)
+theorem time_lt_succ_of_activeStage_eq_castSucc (v : Icc (0 : ℝ) K.horizon)
     (i : Fin K.eventCount) (hi : K.activeStage v = i.castSucc) :
     (v : ℝ) < K.time i.succ := by
   have hval : (K.activeStage v).val < K.eventCount := by
@@ -186,14 +186,6 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem normSq_le_of_sqrt_le_two_mul {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
-    (hsqrt : Real.sqrt N ≤ C * max R 1) (hR : R ≤ 2 * M) (hM : 1 ≤ M) :
-    N ≤ (2 * C * M) ^ 2 := by
-  have hmax : max R 1 ≤ 2 * M := max_le hR (by linarith)
-  have h1 : Real.sqrt N ≤ 2 * C * M := hsqrt.trans (by nlinarith)
-  calc N = Real.sqrt N ^ 2 := (Real.sq_sqrt hN).symm
-    _ ≤ (2 * C * M) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
-
 private theorem normSq_stageMetric_le_of_backwardPointTrace
     {Ctime : ℝ≥0} {qcan M : ℝ} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
@@ -226,7 +218,7 @@ private theorem normSq_stageMetric_le_of_backwardPointTrace
     (fun h => absurd (le_antisymm (Fin.le_last _) (h ▸ H.toHistory.activeStage_mono hvt)) hne)
     (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvt))
-  have hN := normSq_le_of_sqrt_le_two_mul (normSq0S_nonneg _ _ _ _) hC hs hscal hM
+  have hN := normSq_le_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs hscal hM
   calc _ ≤ (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 := hN
     _ = (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring
 

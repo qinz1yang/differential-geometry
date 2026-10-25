@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -197,17 +198,6 @@ theorem deTurckChartGramOnE_iteratedFDeriv_jointContinuousOn_of_jointChartGram
   rintro ⟨t, x⟩ _
   simp only [Function.comp, hslice_eq]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma symm_of_interior_target_mem_baseSet (α : M) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    (extChartAt I α).symm y ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-  have hsource : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
-    (extChartAt I α).map_target (interior_subset hy)
-  rw [extChartAt_source (I := I)] at hsource
-  rw [Integral.Measure.trivializationAt_baseSet_eq_chartAt_source (I := I)]
-  exact hsource
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma jointGramEntry_euclidean_contDiffOn
@@ -247,9 +237,6 @@ private lemma fderivWithin_spatial_slice_eq
       (hVopen.uniqueDiffOn y hy)]
   simp [hι_hfd.hasFDerivWithinAt.fderivWithin (hVopen.uniqueDiffOn y hy),
         ContinuousLinearMap.comp_apply]
-
-private lemma infty_ne_zero_withTop : (∞ : WithTop ℕ∞) ≠ 0 :=
-  WithTop.coe_ne_zero.mpr ENat.top_ne_zero
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -323,7 +310,7 @@ private lemma jointGramAdjugate_contDiffOn
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma gramOnE_partialDeriv_joint_contDiffOn
+lemma gramOnE_partialDeriv_joint_contDiffOn
     (T : ℝ) (g_DT : ℝ → SmoothRiemannianMetric I M)
     (hJ : JointChartGramSmooth (I := I) T g_DT) (α : M)
     (m l j : Fin (Module.finrank ℝ E)) :
@@ -366,7 +353,7 @@ private lemma gramOnE_partialDeriv_joint_contDiffOn
         rw [← fderivWithin_of_isOpen (𝕜 := ℝ) hVopen hy]
         exact fderivWithin_spatial_slice_eq G t y hVopen hy
           (fun y' hy' => Set.mk_mem_prod ht hy')
-          (hGV.differentiableOn infty_ne_zero_withTop (t, y) ⟨ht, hy⟩) _)
+          (hGV.differentiableOn Analysis.inftyW_ne_zero (t, y) ⟨ht, hy⟩) _)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -395,7 +382,7 @@ private lemma invGramOnE_joint_contDiffOn
       ((extChartAt I α).symm q.2)).det ≠ 0 := by
     rintro ⟨t, y⟩ ⟨_, hy⟩
     exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g_DT t) α
-      (symm_of_interior_target_mem_baseSet α hy))
+      (symm_mem_baseSet_of_mem_interior_target α hy))
   exact (hdet_smooth.inv hdet_ne).mul (jointGramAdjugate_contDiffOn T g_DT hJ α a b)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
@@ -676,7 +663,7 @@ private lemma param_spatial_partialDeriv_contDiffOn
         rw [← fderivWithin_of_isOpen (𝕜 := ℝ) hVopen hy]
         exact fderivWithin_spatial_slice_eq G t y hVopen hy
           (fun y' hy' => Set.mk_mem_prod ht hy')
-          (hG.differentiableOn infty_ne_zero_withTop (t, y) ⟨ht, hy⟩) _)
+          (hG.differentiableOn Analysis.inftyW_ne_zero (t, y) ⟨ht, hy⟩) _)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -777,18 +764,6 @@ private lemma jointChartDeTurckVFComp_partialDeriv_contDiffOn
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma jointChartGramOnE_partialDeriv_contDiffOn
-    (T : ℝ) (g_DT : ℝ → SmoothRiemannianMetric I M)
-    (hJ : JointChartGramSmooth (I := I) T g_DT) (α : M)
-    (m i j : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (fun q : ℝ × E =>
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α i j) q.2)
-      (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) :=
-  gramOnE_partialDeriv_joint_contDiffOn T g_DT hJ α m i j
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
 private lemma jointChartLieDeTurckComp_contDiffOn
     (g_bg : SmoothRiemannianMetric I M) (T : ℝ)
     (g_DT : ℝ → SmoothRiemannianMetric I M)
@@ -823,7 +798,7 @@ private lemma jointChartLieDeTurckComp_contDiffOn
   refine ((ContDiffOn.sum (fun k _ => ?_)).add (ContDiffOn.sum (fun k _ => ?_))).add
     (ContDiffOn.sum (fun k _ => ?_))
   · exact (jointDeTurckVFComp_contDiffOn g_bg T g_DT hJ α k).mul
-      (jointChartGramOnE_partialDeriv_contDiffOn T g_DT hJ α k i j)
+      (gramOnE_partialDeriv_joint_contDiffOn T g_DT hJ α k i j)
   · exact (jointChartGramOnE_contDiffOn T g_DT hJ α k j).mul
       (jointChartDeTurckVFComp_partialDeriv_contDiffOn g_bg T g_DT hJ α i k)
   · exact (jointChartGramOnE_contDiffOn T g_DT hJ α i k).mul

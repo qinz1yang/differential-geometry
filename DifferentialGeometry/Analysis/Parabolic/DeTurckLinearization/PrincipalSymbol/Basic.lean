@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Formula
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -23,28 +24,6 @@ variable [hSigma : SigmaCompactSpace M] [hT2 : T2Space M]
   [hBoundaryless : BoundarylessManifold I M]
 
 section Output
-
-omit [NeZero (Module.finrank ℝ E)] hSigma hT2 hBoundaryless in
-private lemma centeredChartTangentBasis_repr_apply_add (x : M)
-    (v₁ v₂ : TangentSpace I x)
-    (i : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) i =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₁ i +
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₂ i := by
-  exact congrArg
-    (fun p : Fin (Module.finrank ℝ E) →₀ ℝ => p i)
-    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr.map_add v₁ v₂)
-
-omit [NeZero (Module.finrank ℝ E)] hSigma hT2 hBoundaryless in
-private lemma centeredChartTangentBasis_repr_apply_smul (x : M)
-    (a : ℝ) (v : TangentSpace I x)
-    (i : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (a • v) i =
-      a * (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v i := by
-  have h := congrArg
-    (fun p : Fin (Module.finrank ℝ E) →₀ ℝ => p i)
-    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr.map_smul a v)
-  simpa only [Finsupp.smul_apply, smul_eq_mul] using h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in

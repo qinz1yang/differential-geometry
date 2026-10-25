@@ -34,13 +34,13 @@ theorem chartCurve_contDiffOn [I.Boundaryless]
   have hcontAt : ∀ s ∈ O, ContinuousAt γ s := fun s hs =>
     (hγ_cont s hs).continuousAt (hO.mem_nhds hs)
   have hy₁ : ∀ s ∈ O, HasDerivAt u (deriv u s) s := fun s hs =>
-    (hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt (I := I) g q
+    (hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq (I := I) g q
       (hcontAt s hs) (hsrc s hs) (hgeo s hs)).self_of_nhds
   have hy₂ : ∀ s ∈ O, HasDerivAt (deriv u)
       ((fun z : E × E =>
           - chartChristoffelContraction (I := I) g q z.2 z.2 z.1)
         (u s, deriv u s)) s := fun s hs =>
-    hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity (I := I) g q
+    hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g q
       (hcontAt s hs) (hsrc s hs) (hgeo s hs)
   have hmem : ∀ s ∈ O, (u s, deriv u s) ∈
       (interior (extChartAt I q).target) ×ˢ (Set.univ : Set E) := by
@@ -56,7 +56,7 @@ theorem chartCurve_contDiffOn [I.Boundaryless]
   have hF : ContDiffOn ℝ ∞
       (fun z : E × E => - chartChristoffelContraction (I := I) g q z.2 z.2 z.1)
       ((interior (extChartAt I q).target) ×ˢ (Set.univ : Set E)) :=
-    (chartChristoffelContraction_contDiffOn (I := I) g q).neg
+    (uniqChartChristoffelContraction_contDiffOn (I := I) g q).neg
   exact contDiffOn_infty_of_secondOrderODE hO hF hmem hy₁ hy₂
 
 omit [NeZero (Module.finrank ℝ E)] in

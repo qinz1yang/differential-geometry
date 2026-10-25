@@ -23,7 +23,7 @@ theorem loopBallChart_ball (x : ClosedCell 3) : loopBallChart x.val =
     (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map x :=
   modelBallChart_apply (ε := (1 / 16)) (by norm_num) (by norm_num) (by norm_num) (0 : Fin 1) x.val
 
-private theorem capInv_norm (b : Bool) (q : ModelSpace) (hτ : -1 < q.2) :
+theorem capInv_norm (b : Bool) (q : ModelSpace) (hτ : -1 < q.2) :
     ‖capInv b q‖ = 1 + q.2 := by
   have hp : 0 ≤ 1 + q.2 := by linarith
   cases b
@@ -33,7 +33,7 @@ private theorem capInv_norm (b : Bool) (q : ModelSpace) (hτ : -1 < q.2) :
     rw [norm_reflectThree, southCapInv, norm_smul,
       Real.norm_of_nonneg hp, norm_eq_of_mem_sphere, mul_one]
 
-private theorem capInv_height (b : Bool) (q : ModelSpace) :
+theorem capInv_height (b : Bool) (q : ModelSpace) :
     (ballCoord (capInv b q)).2 =
       if b then (1 + q.2) * capCos ‖q.1‖ else -(1 + q.2) * capCos ‖q.1‖ := by
   have hh : (ballCoord (southCapInv q)).2 = -(1 + q.2) * capCos ‖q.1‖ := by

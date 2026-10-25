@@ -156,18 +156,6 @@ theorem _root_.DifferentialGeometry.Geometry.Comparison.firstVolumeScale_sub_le_
   have := le_of_mul_le_mul_right key hP
   linarith
 
-theorem firstVolumeScale_sub_le_of_buffer (hdim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M)
-    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
-    {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (p q : M)
-    (hsec : ∀ y ∈ riemannianBallOf g p (4 * (1 + 2 * Λ⁻¹) * firstVolumeScale g p w),
-      SectionalBoundedBelowAt g y
-        (-((4 * (1 + 2 * Λ⁻¹) * firstVolumeScale g p w) ^ 2)⁻¹)) :
-    firstVolumeScale g p w - Λ / 2 * dist p q ≤
-      firstVolumeScale g q (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) :=
-  DifferentialGeometry.Geometry.Comparison.firstVolumeScale_sub_le_of_sectional_lower_bound
-    hdim g hmetric hΛ hw hwc p q hsec
-
 end Single
 
 section Sequence

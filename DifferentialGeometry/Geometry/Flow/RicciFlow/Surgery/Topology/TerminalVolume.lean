@@ -102,7 +102,7 @@ private local instance : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private theorem TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
+theorem TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
     (L : G.TerminalLimitMetric) (p : G.terminalRegularOpen) {ρ R : ℝ}
     (hρ : 0 < ρ) (hρR : ρ < R)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric p R)) :

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 
@@ -23,14 +24,6 @@ theorem scaleMetric_mul_inv {X : Type u} [TopologicalSpace X] [ChartedSpace Thre
   simp only [scaleMetric_inner]
   rw [show c * Ro * (c⁻¹ * g.inner x a b) = (c * c⁻¹) * (Ro * g.inner x a b) by ring,
     mul_inv_cancel₀ hc.ne', one_mul]
-
-theorem point_heq {Hh : ObservedHistory.{u}} {f l : Fin (Hh.eventCount + 1)} {hle : f ≤ l}
-    {x : (Hh.stage l).Carrier} (A : BackwardPointTrace Hh f l hle x)
-    {j j' : Fin (Hh.eventCount + 1)}
-    (hj : j = j') (h1 : f ≤ j) (h2 : j ≤ l) (h1' : f ≤ j') (h2' : j' ≤ l) :
-    HEq (A.point j h1 h2) (A.point j' h1' h2') := by
-  subst hj
-  rfl
 
 namespace RetainedCoreHistory
 
@@ -151,7 +144,7 @@ theorem isRmControlled_of_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat
       heq_of_opens_val ((K.toHistory.event i).incoming.rescale_terminalRegularOpen c hc)
         _ _ (K.traceOfRescaleAt_point hc hat B _ _ _ hf'
           (i.castSucc_lt_succ.le.trans hl')).symm
-    rw [← terminal_weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc
+    rw [← OrientedThreeStage.IncomingSlab.TerminalLimitMetric.weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc
       (b * Real.sqrt c) _ xO hx, hb]
     exact hB.2 i hf' hl'
 
@@ -277,7 +270,7 @@ theorem volume_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
         (tr.point ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v)) le_rfl
           ((K.rescale c hc).toHistory.activeStage_mono hvt')) := by
       rw [K.traceOfRescaleAt_point hc hvt tr _ _ _ h1' h2']
-      exact point_heq tr (K.activeStage_rescaleTime hc v).symm _ _ _ _
+      exact DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq tr (K.activeStage_rescaleTime hc v).symm _ _ _ _
     exact eq_of_heq (h1.symm.trans (K.heq_castRescale hc v _).symm)
   rw [hpt] at hball ⊢
   have hctrl := K.ctrl_of_rescale hc v _ hball

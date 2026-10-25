@@ -385,7 +385,7 @@ theorem native_trace_window_of_CC_CE_PB_C11SP (P : OrientedThreeStage.{u}) (g : 
     · intro _A v huv hvt
       exact hline1 u hau hut B' v huv hvt
     · exact (heq_of_eq hpoint.symm).trans
-        (point_heq_of_eq Bj hact.symm le_rfl hl _ _)
+        (DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq Bj hact.symm le_rfl hl _ _)
     · have hRb := B'.scalar_at_stage_time_le_two_mul (s := (u : ℝ)) hut hMpos hqM
         (fun w huw hwt _huwl _hwtl hR =>
           hGood n t p r hTGt htime hsmall hvol' aSeed haT hclock seedTrace w

@@ -247,7 +247,7 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
   rw [heq]
   exact ht.trans (halfLineExp_mixed_curvature g κ (p.2, p.1) u z v w)
 
-private theorem sectional_zero_four {S : Type*} [AddCommGroup S] [Module ℝ S]
+theorem sectional_zero_four {S : Type*} [AddCommGroup S] [Module ℝ S]
     {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R) (a b c : S) :
     R a b c 0 = 0 := by
   have hz : R 0 c a b = 0 := by
@@ -270,7 +270,7 @@ private theorem halfLineExp_grad_norm (κ : ℝ) (p : EuclideanHalfSpace 1) :
   rw [← halfLineExp_square κ p]
   ring
 
-private theorem exponential_sectional_scalar (κ t a b A B C Q : ℝ) :
+theorem exponential_sectional_scalar (κ t a b A B C Q : ℝ) :
     a ^ 2 * (-κ ^ 2 * t * B) - 2 * a * b * (-κ ^ 2 * t * C) +
       b ^ 2 * (-κ ^ 2 * t * A) + t * (Q - κ ^ 2 * t * (A * B - C ^ 2)) =
       t * Q - κ ^ 2 * ((a * a + t * A) * (b * b + t * B) -

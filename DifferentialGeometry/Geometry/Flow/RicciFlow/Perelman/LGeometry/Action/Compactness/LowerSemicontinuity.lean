@@ -27,7 +27,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 variable {D : RealTimeInterval}
 
-private theorem liminf_add_tendsto
+theorem liminf_add_tendsto
     {q r : ℕ → ℝ} {q₀ r₀ : ℝ}
     (hq : q₀ ≤ liminf q atTop)
     (hq_lo : IsBoundedUnder (· ≥ ·) atTop q)
@@ -42,7 +42,7 @@ private theorem liminf_add_tendsto
         exact le_liminf_add hq_lo hq_hi
           hr.isBoundedUnder_ge hr.isCoboundedUnder_ge
 
-private theorem sum_liminf_le
+theorem sum_liminf_le
     {ι : Type*} (s : Finset ι) (q : ι → ℕ → ℝ)
     (hlo : ∀ i ∈ s, IsBoundedUnder (· ≥ ·) atTop (q i))
     (hhi : ∀ i ∈ s, IsBoundedUnder (· ≤ ·) atTop (q i)) :

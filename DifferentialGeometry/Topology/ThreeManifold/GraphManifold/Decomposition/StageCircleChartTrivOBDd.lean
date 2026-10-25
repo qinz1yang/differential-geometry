@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageOfBundlesTriv74
-import DifferentialGeometry.Bundle.SmoothSubmersionTrivialization
+import DifferentialGeometry.Geometry.Bundle.SmoothSubmersionTrivialization
 
 set_option autoImplicit false
 

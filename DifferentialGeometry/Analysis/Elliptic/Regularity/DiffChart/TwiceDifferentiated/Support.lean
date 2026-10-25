@@ -77,7 +77,7 @@ private lemma chartTarget_diff_K_α_subset_target (α : M) :
       chartTargetEuclid (I := I) (M := M) α := fun _ hy => hy.1
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+lemma chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω V : Set EuclN}
     (_hΩ : IsOpen Ω) (hV : IsOpen V) (hV_sub : V ⊆ Ω)
     {u : EuclN → ℝ}
@@ -191,7 +191,7 @@ private lemma chosenWeakPartial_chartPushed_u_h_ae_zero_off_K_α
         (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) := by
   have h_w1p :=
-    Analysis.Laplacian.ChartPushedMemWkpThree.chartPushed_memW1p_two_of_laplacianDomainPow_two
+    Analysis.Laplacian.DiffChartBilinearH1Compl.chartPushed_memW1p_of_laplacianDomainPow_two
       (I := I) (M := M) g α hu_h
   exact chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
     (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
@@ -249,61 +249,6 @@ private lemma chosenSecond_ae_zero_off_K_α
     (chartTarget_diff_K_α_isOpen (I := I) (M := M) α)
     (chartTarget_diff_K_α_subset_target (I := I) (M := M) α)
     h_g_i_memW1p h_g_i_ae l
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma weakPartial_ae_zero_on_open_subset_of_ae_zero
-    {Ω U : Set EuclN} (hΩ_open : IsOpen Ω) (hU_open : IsOpen U)
-    (hU_sub : U ⊆ Ω)
-    {f w : EuclN → ℝ}
-    (i : Fin (Module.finrank ℝ E))
-    (hw_isWeak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i w f Ω)
-    (hw_li : LocallyIntegrableOn w U (volume : Measure EuclN))
-    (hf_ae_zero : ∀ᵐ y ∂((volume : Measure EuclN).restrict U), f y = 0) :
-    ∀ᵐ y ∂((volume : Measure EuclN).restrict U), w y = 0 := by
-  classical
-  have hU_meas : MeasurableSet U := hU_open.measurableSet
-  have hf_ae_zero_vol : ∀ᵐ y ∂(volume : Measure EuclN), y ∈ U → f y = 0 := by
-    rw [← ae_restrict_iff' hU_meas]; exact hf_ae_zero
-  have h_target : ∀ᵐ y ∂(volume : Measure EuclN), y ∈ U → w y = 0 := by
-    apply hU_open.ae_eq_zero_of_integral_contDiff_smul_eq_zero hw_li
-    intro ψ hψ_smooth hψ_cs hψ_support
-    have hψ_support_Ω : tsupport ψ ⊆ Ω := hψ_support.trans hU_sub
-    have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-    have h_weak := hw_isWeak ψ hψ_smooth hψ_cs hψ_support_Ω
-    have h_f_support_ae : ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
-        f y * (fderiv ℝ ψ y) (EuclideanSpace.single i 1) = 0 := by
-      refine (ae_restrict_iff' hΩ_meas).mpr ?_
-      filter_upwards [hf_ae_zero_vol] with y hy _hyΩ
-      by_cases hy_U : y ∈ U
-      · rw [hy hy_U]; ring
-      · have h_compl_open : IsOpen ((tsupport ψ)ᶜ) :=
-          (isClosed_tsupport _).isOpen_compl
-        have h_y_not_support : y ∉ tsupport ψ := fun h => hy_U (hψ_support h)
-        have h_zero_neighborhood : ∀ᶠ z in 𝓝 y, ψ z = 0 := by
-          filter_upwards [h_compl_open.mem_nhds h_y_not_support] with z hz
-          exact image_eq_zero_of_notMem_tsupport hz
-        have h_fderiv_zero : fderiv ℝ ψ y = 0 := by
-          have h_ev_const : ψ =ᶠ[𝓝 y] (fun _ : EuclN => (0 : ℝ)) := h_zero_neighborhood
-          rw [Filter.EventuallyEq.fderiv_eq h_ev_const]; simp
-        rw [h_fderiv_zero]; simp
-    have h_zero_lhs :
-        ∫ y in Ω, f y * (fderiv ℝ ψ y) (EuclideanSpace.single i 1)
-          ∂(volume : Measure EuclN) = 0 := by
-      rw [MeasureTheory.integral_congr_ae h_f_support_ae]; simp
-    rw [h_zero_lhs] at h_weak
-    have h_rhs_zero :
-        ∫ y in Ω, w y * ψ y ∂(volume : Measure EuclN) = 0 := by linarith
-    have h_vanish_off_Ω : ∀ x ∉ Ω, ψ x • w x = 0 := fun x hx => by
-      have hx_support : x ∉ tsupport ψ := fun h => hx (hψ_support_Ω h)
-      have hψ_x : ψ x = 0 := image_eq_zero_of_notMem_tsupport hx_support
-      rw [hψ_x]; simp
-    rw [← MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero
-      h_vanish_off_Ω]
-    refine (MeasureTheory.setIntegral_congr_fun hΩ_meas ?_).trans h_rhs_zero
-    intro x _hxΩ; simp [smul_eq_mul, mul_comm]
-  refine (ae_restrict_iff' hU_meas).mpr ?_
-  filter_upwards [h_target] with y hy hy_U
-  exact hy hy_U
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma locallyIntegrableOn_of_locally_memLp_two_chart
@@ -367,7 +312,7 @@ private lemma chosenThird_ae_zero_off_K_α
       (fun K hK hK_in =>
         chosenThirdMixedPartialChartPushedU_locally_memLp
           (I := I) (M := M) g α hu_h i l j hK hK_in)
-  refine weakPartial_ae_zero_on_open_subset_of_ae_zero
+  refine CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_on_open_of_ae_zero_on_open
     hΩ_open hU_open hU_sub (i := j) h_isWeak hw_li ?_
   exact hf_ae
 
@@ -404,24 +349,6 @@ private lemma vol_restrict_chart_target_absCont_weighted (α : M)
     densityOnEuclid_pos (I := I) g α hy_chart
   exact (ENNReal.ofReal_pos.mpr h_pos).ne'
 
-private lemma base_u_chart_ae_eq_chartPushed_on_vol
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
-    (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-        hu_h).uChart =ᵐ[
-        (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed (I := I) (M := M)
-        (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) := by
-  have h_coeFn :=
-    Analysis.Laplacian.LaplacianDomainVariationalIdentityIntegralForm.chartPushedLpFromLp_coeFn
-      (I := I) (M := M) g α (H1ComplToLp (I := I) (M := M) g u_h)
-  have h_v_abs_w := vol_restrict_chart_target_absCont_weighted (I := I) (M := M)
-    (α := α) g
-  exact h_v_abs_w.ae_le h_coeFn
-
 private lemma base_u_chart_ae_zero_off_K_α
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -431,7 +358,7 @@ private lemma base_u_chart_ae_zero_off_K_α
       (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
         hu_h).uChart y = 0 := by
   classical
-  have h_aeEq := base_u_chart_ae_eq_chartPushed_on_vol (I := I) (M := M) g α hu_h
+  have h_aeEq := CanonicalDerivedChartBilinearH1ComplData.base_u_chart_aeEq_chartPushed (I := I) (M := M) g α hu_h
   have h_abs : (volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) ≪
       (volume : Measure EuclN).restrict
@@ -472,21 +399,8 @@ private lemma base_weak_partial_ae_zero_off_chart_image_pou_tsupport
     locallyIntegrableOn_of_locally_memLp_two_chart (I := I) (M := M) g α
       (fun K' hK' hK'_in => D.weak_partial_locally_memLp i K' hK' hK'_in)
   have hf_ae := base_u_chart_ae_zero_off_K_α (I := I) (M := M) g α hu_h
-  exact weakPartial_ae_zero_on_open_subset_of_ae_zero
+  exact CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_on_open_of_ae_zero_on_open
     hΩ_open hU_open hU_sub (i := i) h_isWeak hw_li hf_ae
-
-omit [SigmaCompactSpace M] in
-private lemma base_f_chart_locally_memLp_helper
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp ((chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-        hu_h).fChart) 2
-      ((volume : Measure EuclN).restrict K) :=
-  base_f_chart_locally_memLp (I := I) (M := M) g α hu_h hK_compact
-    hK_compact.isClosed.measurableSet hK_in
 
 private lemma base_f_chart_ae_zero_off_chart_image_pou_tsupport
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -518,7 +432,7 @@ private lemma base_f_chart_ae_zero_off_chart_image_pou_tsupport
       intro y hy; apply hr_subset
       rw [Metric.mem_ball]; rw [Metric.mem_closedBall] at hy; linarith [hr_pos]
     have hB_subset_Ω : B ⊆ Ω := fun y hy => hU_sub (hB_subset_U hy)
-    have h_fchart_K_memLp := base_f_chart_locally_memLp_helper
+    have h_fchart_K_memLp := CanonicalDerivedChartBilinearH1ComplData.base_f_chart_locally_memLp
       (I := I) (M := M) g α hu_h hB_compact hB_subset_Ω
     have h_density_memLp_top := (h_density_contOn.mono hB_subset_Ω).memLp_top_of_isCompact (μ := volume)
       hB_compact hB_compact.measurableSet

@@ -113,7 +113,7 @@ theorem diffChartForcing_supported_in_chartImagePOUTsupport
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma exists_bound_continuousOn_compact
+lemma exists_bound_continuousOn_compact
     {f : EuclN → ℝ} {α : M}
     (hf_contOn :
       ContinuousOn f (chartTargetEuclid (I := I) (M := M) α))
@@ -135,7 +135,7 @@ private lemma exists_bound_continuousOn_compact
   exact ⟨|f y_max|, fun y hy => h_max hy⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma memLp_two_of_bounded_mul
+lemma memLp_two_of_bounded_mul
     {f h : EuclN → ℝ} {K : Set EuclN}
     (hh_meas : AEStronglyMeasurable h ((volume : Measure EuclN).restrict K))
     {C : ℝ}
@@ -204,7 +204,7 @@ private lemma memLp_two_continuousOn_mul_on_Kα
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartPulledWeightedMeasure_restrict_compact_le_volume
+lemma chartPulledWeightedMeasure_restrict_compact_le_volume
     {g : SmoothRiemannianMetric I M} (α : M)
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
@@ -241,7 +241,7 @@ private lemma chartPulledWeightedMeasure_restrict_compact_le_volume
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma memLp_chartPulledWeighted_restrict_of_volume_restrict
+lemma memLp_chartPulledWeighted_restrict_of_volume_restrict
     {g : SmoothRiemannianMetric I M} {α : M} {w : EuclN → ℝ}
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
@@ -353,7 +353,7 @@ private lemma densityDerivOnEuclid_mul_f_chart_memLp_vol_K
     (densityDerivOnEuclid_continuousOn (I := I) g α l) h_f_chart_K
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma weightedInvGramDerivOnEuclid_partial_continuousOn
+lemma weightedInvGramDerivOnEuclid_partial_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j l : Fin (Module.finrank ℝ E)) :
     ContinuousOn
@@ -469,7 +469,7 @@ private lemma diffChartForcingNumerator_memLp_vol_K
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma one_div_densityOnEuclid_continuousOn
+lemma one_div_densityOnEuclid_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M) :
     ContinuousOn (fun y => 1 / densityOnEuclid (I := I) g α y)
       (chartTargetEuclid (I := I) (M := M) α) := by

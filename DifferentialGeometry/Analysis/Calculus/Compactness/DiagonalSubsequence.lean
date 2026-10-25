@@ -72,10 +72,5 @@ theorem exists_strictMono_forall_le_of_eventually {P : ℕ → ℕ → Prop}
   intro n m hmn
   exact hN m (ψ n) ((hψN m).trans (hψ.monotone hmn))
 
-theorem exists_strictMono_forall_of_eventually {P : ℕ → ℕ → Prop}
-    (hP : ∀ n, ∀ᶠ i in atTop, P n i) :
-    ∃ f : ℕ → ℕ, StrictMono f ∧ ∀ i n : ℕ, n ≤ i → P n (f i) :=
-  exists_strictMono_forall_le_of_eventually hP
-
 end CheegerGromovCompactness
 end DifferentialGeometry

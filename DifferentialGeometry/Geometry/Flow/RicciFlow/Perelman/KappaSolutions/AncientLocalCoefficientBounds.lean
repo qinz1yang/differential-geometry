@@ -1,6 +1,7 @@
 import Mathlib.Topology.UniformSpace.UniformApproximation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalSmoothConvergence
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
+import DifferentialGeometry.Topology.Uniform.Evaluation
 
 set_option autoImplicit false
 noncomputable section
@@ -14,34 +15,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
-
-private theorem continuousOn_of_uniform_time_sequences
-    {E F : Type*} [NormedAddCommGroup E] [LocallyCompactSpace E]
-    [NormedAddCommGroup F] {U : Set E} (hU : IsOpen U) {J : Set ℝ}
-    {f : ℝ → E → F}
-    (hspace : ∀ t ∈ J, ContinuousOn (f t) U)
-    (htime : ∀ t ∈ J, ∀ τ : ℕ → ℝ, (∀ n, τ n ∈ J) → Tendsto τ atTop (𝓝 t) →
-      ∀ K : Set E, IsCompact K → K ⊆ U →
-        TendstoUniformlyOn (fun n => f (τ n)) (f t) atTop K) :
-    ContinuousOn (fun q : ℝ × E => f q.1 q.2) (J ×ˢ U) := by
-  rintro ⟨t, y⟩ ⟨ht, hy⟩
-  rw [continuousWithinAt_iff_continuousAt_domRestrict _ (s := J ×ˢ U)
-    (x := (t, y)) ⟨ht, hy⟩]
-  apply tendsto_iff_seq_tendsto.mpr
-  intro q hq
-  have hval := continuous_subtype_val.continuousAt.tendsto.comp hq
-  have hτ : Tendsto (fun n => (q n).val.1) atTop (𝓝 t) :=
-    continuous_fst.continuousAt.tendsto.comp hval
-  have hyseq : Tendsto (fun n => (q n).val.2) atTop (𝓝 y) :=
-    continuous_snd.continuousAt.tendsto.comp hval
-  obtain ⟨K, hK, hyK, hKU⟩ := exists_compact_between isCompact_singleton hU
-    (singleton_subset_iff.mpr hy)
-  have hKnhds : K ∈ 𝓝 y := mem_of_superset
-    (isOpen_interior.mem_nhds (hyK (mem_singleton y))) interior_subset
-  have hunif := htime t ht (fun n => (q n).val.1)
-    (fun n => (q n).property.1) hτ K hK hKU
-  exact hunif.tendsto_comp ((hspace t ht y hy).mono hKU)
-    (tendsto_nhdsWithin_iff.mpr ⟨hyseq, hyseq.eventually hKnhds⟩)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -61,7 +34,7 @@ theorem solution_chartChristoffel_jets_continuousOn_carrier
       (chartChristoffel (I := I) (S.base.metric t) p i j k) (extChartAt I p).target := by
     simpa only [hW.interior_eq] using
       chartChristoffel_contDiffOn_interior (I := I) (S.base.metric t) p i j k
-  apply continuousOn_of_uniform_time_sequences hW (J := Iic b)
+  apply Topology.continuousOn_prod_of_uniform_time_sequence_convergence hW (J := Iic b)
     (f := fun t y => iteratedFDeriv ℝ r
       (chartChristoffel (I := I) (S.base.metric t) p i j k) y)
   · intro t _ y hy
@@ -116,7 +89,7 @@ theorem solution_chartInvGram_jets_continuousOn_carrier
       (chartInvGramOnE (I := I) (S.base.metric t) p i j) (extChartAt I p).target :=
     DifferentialGeometry.Geometry.Operator.chartInvGramOnE_contDiffOn
       (I := I) (S.base.metric t) p i j
-  apply continuousOn_of_uniform_time_sequences hW (J := Iic b)
+  apply Topology.continuousOn_prod_of_uniform_time_sequence_convergence hW (J := Iic b)
     (f := fun t y => iteratedFDeriv ℝ r
       (chartInvGramOnE (I := I) (S.base.metric t) p i j) y)
   · intro t _ y hy

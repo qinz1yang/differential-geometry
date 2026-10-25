@@ -36,34 +36,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem toRS0_sub {x : M} (A B : Tensor0SSpace 0 I x) :
-    Tensor0SSpace.toRS0 (A - B) =
-      Tensor0SSpace.toRS0 A - Tensor0SSpace.toRS0 B := by
-  apply ContinuousLinearMap.ext
-  intro c
-  change (tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • (A - B) =
-    (tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • A -
-      (tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • B
-  exact smul_sub _ _ _
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem normSq0S_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
-    (A : Tensor0SSpace s I x) :
-    0 <= normSq0S (I := I) g x s A := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv A]
-  exact Finset.sum_nonneg fun _ _ => sq_nonneg _
-
 theorem lapDiffCore_pair_sq
     (q h k : SmoothRiemannianMetric I M)
     (v : ScalarH2Core (I := I) (M := M) q) :

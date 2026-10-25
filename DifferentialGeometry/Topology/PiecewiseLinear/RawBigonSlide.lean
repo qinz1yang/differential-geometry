@@ -30,9 +30,9 @@ private theorem exists_side_disk_of_unordered_charts
       A ∩ (L ∪ frontier N) ⊆ frontier A ∧
       γ 0 ∈ frontier A ∧ γ 1 ∈ frontier A ∧ γ 0 ∉ L ∧ γ 1 ∉ L := by
   rcases lt_or_gt_of_ne hne with hlt | hgt
-  · exact exists_bigon_side_disk_of_two_crossing_charts hN hγ hJN hJends hδ hLN hLends
+  · exact exists_isPLBall_side_of_ordered_crossing_crosscuts hN hγ hJN hJends hδ hLN hLends
       t (ht 0).1 hlt (ht 1).2 htrace e ε hε hsource hcenter hcurve haxis
-  · exact exists_bigon_side_disk_of_two_crossing_charts hN hγ hJN hJends hδ hLN hLends
+  · exact exists_isPLBall_side_of_ordered_crossing_crosscuts hN hγ hJN hJends hδ hLN hLends
       (fun i => t i.rev) (ht 1).1 hgt (ht 0).2
       (by change J ∩ L = {γ (t 1), γ (t 0)}; simpa only [pair_comm] using htrace)
       (fun i => e i.rev) (fun i => ε i.rev)
@@ -95,7 +95,7 @@ theorem IsCombinatorialManifold.exists_raw_bigon_slide
     ((isPLBall_Icc (by norm_num : (0 : ℝ) < 1)).of_isPLHomeomorphOn hγ).isPolyhedron
   have hδpoly : IsPolyhedron (L ∩ N) :=
     ((isPLBall_Icc (by norm_num : (0 : ℝ) < 1)).of_isPLHomeomorphOn hδ).isPolyhedron
-  obtain ⟨C, σ, hC, hσ⟩ := exists_planar_coordinates_of_isPLBall_two ⟨r, hr⟩
+  obtain ⟨C, σ, hC, hσ⟩ := exists_planar_disk_coordinates ⟨r, hr⟩
   let D := closure (Schoenflies.inside C)
   have hD : IsPLBall 2 D := isPLBall_closure_inside_of_isPLSphere_one hC
   let Γ := σ ∘ γ

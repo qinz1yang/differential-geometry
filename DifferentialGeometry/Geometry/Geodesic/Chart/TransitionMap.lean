@@ -179,13 +179,6 @@ lemma chartTransitionMap_self_apply
   change extChartAt I α ((extChartAt I α).symm x) = x
   exact (extChartAt I α).right_inv hx
 
-omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-lemma chartTransitionMap_value_on_overlap
-    (α β : M) {x : M}
-    (hx_α : x ∈ (chartAt H α).source) :
-    chartTransitionMap (I := I) α β ((extChartAt I α) x) = extChartAt I β x :=
-  chartTransitionMap_apply_extChartAt (I := I) α β hx_α
-
 omit [Module.Finite ℝ E] in
 theorem chartTransitionMap_continuousOn (α β : M) :
     ContinuousOn (chartTransitionMap (I := I) α β)

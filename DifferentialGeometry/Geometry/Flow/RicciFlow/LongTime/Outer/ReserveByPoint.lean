@@ -86,7 +86,7 @@ theorem exists_blockSteps_byPoint (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ
     exact prepareClass
   exact ⟨pBase, prepared, rfl, extension,
     ⟨hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩,
-    blockSteps_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
+    blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
 theorem pBase_bounds_of_reserve {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {prepared : ClosedBirthPreparedClass pBase C P g 1}

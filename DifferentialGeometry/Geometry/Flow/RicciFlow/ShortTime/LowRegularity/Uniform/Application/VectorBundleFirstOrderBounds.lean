@@ -259,7 +259,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
       (norm_nonneg
         (⟨ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4 Hf Ip⟩ :
           SmoothCcTensorH1 g₀ 2 4)) hnorm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 2 4
+    rw [h1_norm_sq_jet (I := I) (M := M) g₀ 2 4
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4 Hf Ip)] at hsquare
     simpa only [Inn, Nb, Finset.sum_range_succ, Finset.sum_range_zero,
       zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add] using hsquare
@@ -288,7 +288,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
       (norm_nonneg
         (⟨ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2 Inn⟩ :
           SmoothCcTensorH1 g₀ 2 2)) hnorm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 2 2
+    rw [h1_norm_sq_jet (I := I) (M := M) g₀ 2 2
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2 Inn)] at hsquare
     simpa only [Out, Ob, Finset.sum_range_succ, Finset.sum_range_zero,
       zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add] using hsquare

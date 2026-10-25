@@ -30,17 +30,6 @@ section PartialCovNaturality
 
 open TopologicalSpace
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem srm_ext {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
-    [IsManifold I ∞ M'] {g g' : SmoothRiemannianMetric I M'}
-    (h : ∀ (x : M') (v w : TangentSpace I x), g.inner x v w = g'.inner x v w) : g = g' := by
-  obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g
-  obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := g'
-  have hi : i₁ = i₂ :=
-    funext fun x => ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => h x v w
-  subst hi
-  rfl
-
 omit [SigmaCompactSpace M] in
 theorem tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph
     [T2Space N]
@@ -121,7 +110,7 @@ theorem tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph
     rfl
   have hswap : G.restrictOpen (I := I) V
       = Diffeomorph.pullbackMetric (I := I) (g'.restrictOpen (I := I) W) F := by
-    apply srm_ext
+    apply SmoothRiemannianMetric.ext_inner
     intro p v w
     have hL : (G.restrictOpen (I := I) V).inner p v w = G.inner (p : M) v w := rfl
     have hR : (Diffeomorph.pullbackMetric (I := I) (g'.restrictOpen (I := I) W) F).inner p v w

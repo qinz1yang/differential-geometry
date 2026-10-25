@@ -116,6 +116,7 @@ import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 
 set_option autoImplicit false
 
@@ -175,7 +176,7 @@ private theorem truncationHeight_injective_derivative (r : unitInterval) :
 def cuspTruncationMap : (productSet.{u} 2) → CuspHalfSpace :=
   Prod.map id truncationHeight ∘ torusMonodromyPolarDiffeomorph.{u}
 
-private theorem cuspTruncationMap_smooth :
+theorem cuspTruncationMap_smooth :
     ContMDiff (𝓡∂ 3) halfCollarModel ∞ cuspTruncationMap.{u} :=
   (contMDiff_id.prodMap truncationHeight_smooth).comp
     torusMonodromyPolarDiffeomorph.{u}.contMDiff
@@ -257,22 +258,19 @@ private theorem cuspTruncationMap_collar {p : CuspHalfSpace} (hp : p ∈ cuspDom
     rw [truncationHeight_coordinate, truncationInterval_val hp]
     ring
 
-private theorem truncationDomain_open : IsOpen cuspDomain :=
-  isOpen_lt (contMDiff_halfSpaceOneCoordinate.continuous.comp continuous_snd) continuous_const
-
 private theorem cuspTruncationCollar_derivative {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (v : TangentSpace halfCollarModel p) :
     mfderiv (𝓡∂ 3) halfCollarModel cuspTruncationMap.{u}
       (cuspTruncationCollar.{u} p)
       (mfderiv halfCollarModel (𝓡∂ 3) cuspTruncationCollar.{u} p v) = v := by
   have he : cuspTruncationMap.{u} ∘ cuspTruncationCollar.{u} =ᶠ[𝓝 p] id := by
-    filter_upwards [truncationDomain_open.mem_nhds hp] with q hq
+    filter_upwards [isOpen_cuspDomain.mem_nhds hp] with q hq
     exact cuspTruncationMap_collar.{u} hq
   have hd := he.mfderiv_eq (I := halfCollarModel) (I' := halfCollarModel)
   have hc := mfderiv_comp p
     (cuspTruncationMap_smooth.{u}.mdifferentiableAt (by simp))
     ((cuspTruncationCollar_smooth.{u}.contMDiffAt
-      (truncationDomain_open.mem_nhds hp)).mdifferentiableAt (by simp))
+      (isOpen_cuspDomain.mem_nhds hp)).mdifferentiableAt (by simp))
   rw [mfderiv_id] at hd
   have hh := congrArg (fun L => L v) (hc.symm.trans hd)
   change _ = v at hh

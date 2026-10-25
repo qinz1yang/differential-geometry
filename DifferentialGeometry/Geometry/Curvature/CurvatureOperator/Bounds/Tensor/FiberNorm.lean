@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
 import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
 
 open DifferentialGeometry.TensorMetric
   (dualTensorFrameRS
@@ -71,34 +72,6 @@ private local instance clm2_mod (r s : ℕ) (x : M) :
       Tensor0SBundle.TensorRSSpace r s I x) :=
   ContinuousLinearMap.module
 
-private lemma clmFinsetSum {X Y : Type*}
-    [TopologicalSpace X] [AddCommMonoid X] [Module ℝ X]
-    [TopologicalSpace Y] [AddCommMonoid Y] [Module ℝ Y]
-    {ι : Type*} (f : X →L[ℝ] Y) (t : Finset ι) (u : ι → X) :
-    f (∑ i ∈ t, u i) = ∑ i ∈ t, f (u i) := by
-  classical
-  induction t using Finset.induction with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, ContinuousLinearMap.map_zero]
-  | insert i A hi ih =>
-      rw [Finset.sum_insert hi, Finset.sum_insert hi, ContinuousLinearMap.map_add, ih]
-
-
-private lemma sum_sum_sum_sum_comm
-    {α β γ δ : Type*} [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]
-    (F : α → β → γ → δ → ℝ) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-  have hL : (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ q : α × β, ∑ p : γ × δ, F q.1 q.2 p.1 p.2 := by
-    rw [← Fintype.sum_prod_type' (f := fun (a : α) (b : β) => ∑ c, ∑ d, F a b c d)]
-    exact Finset.sum_congr rfl (fun q _ =>
-      (Fintype.sum_prod_type' (f := fun c d => F q.1 q.2 c d)).symm)
-  have hR : (∑ c, ∑ d, ∑ a, ∑ b, F a b c d) =
-      ∑ p : γ × δ, ∑ q : α × β, F q.1 q.2 p.1 p.2 := by
-    rw [← Fintype.sum_prod_type' (f := fun (c : γ) (d : δ) => ∑ a, ∑ b, F a b c d)]
-    exact Finset.sum_congr rfl (fun p _ =>
-      (Fintype.sum_prod_type' (f := fun a b => F a b p.1 p.2)).symm)
-  rw [hL, hR, Finset.sum_comm]
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma riemannOp_tensorCov_frame_expand_rs
     (g : SmoothRiemannianMetric I M) (x : M) (r s : ℕ)
@@ -115,7 +88,7 @@ lemma riemannOp_tensorCov_frame_expand_rs
   have hw : w = ∑ j : Fin n, g.inner x (e j) w • e j := hv_expand w
   have hRv : R v = ∑ i : Fin n, g.inner x (e i) v • R (e i) := by
     conv_lhs => rw [hv]
-    rw [clmFinsetSum R]
+    rw [TensorMetric.clmFinsetSum R]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [ContinuousLinearMap.map_smul]
   have hRvw : R v w = ∑ i : Fin n, g.inner x (e i) v • R (e i) w := by
@@ -126,7 +99,7 @@ lemma riemannOp_tensorCov_frame_expand_rs
       ∑ j : Fin n, g.inner x (e j) w • R (e i) (e j) := by
     intro i
     conv_lhs => rw [hw]
-    rw [clmFinsetSum (R (e i))]
+    rw [TensorMetric.clmFinsetSum (R (e i))]
     refine Finset.sum_congr rfl (fun j _ => ?_)
     rw [ContinuousLinearMap.map_smul]
   have hRvwT : R v w T = ∑ i : Fin n, g.inner x (e i) v • (R (e i) w) T := by
@@ -303,35 +276,6 @@ theorem riemannianFiberNormSq_riemannOp_tensorCovS_vw_factor_le
   exact ⟨n, e, horth, hrepr,
     riemannianFiberNormSq_riemannOp_tensorCov_le_mul_sum_of_frame_rs
       (I := I) (M := M) g x 0 t e hpars hexpand hrepr v w T⟩
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma riemannOp_tensorCovRS_frame_expand
-    (g : SmoothRiemannianMetric I M) (x : M) (r s : ℕ)
-    {n : ℕ} (e : Fin n → TangentSpace I x)
-    (hv_expand : ∀ u : TangentSpace I x, u = ∑ i : Fin n, g.inner x (e i) u • e i)
-    (v w : TangentSpace I x) (T : TensorRSSpace r s I x) :
-    riemannOp (tensorCov (I := I) g r s) x v w T =
-      ∑ i : Fin n, ∑ j : Fin n,
-        (g.inner x (e i) v * g.inner x (e j) w) •
-          riemannOp (tensorCov (I := I) g r s) x (e i) (e j) T :=
-  riemannOp_tensorCov_frame_expand_rs (I := I) (M := M) g x r s e hv_expand v w T
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma fiberNormSqSummand_riemannOp_tensorCovRS_vw_le
-    (g : SmoothRiemannianMetric I M) (x : M) (r s : ℕ)
-    {n : ℕ} (e : Fin n → TangentSpace I x)
-    (hpars : ∀ u : TangentSpace I x, ∑ i : Fin n, g.inner x (e i) u ^ 2 = g.inner x u u)
-    (hexpand : ∀ u : TangentSpace I x, u = ∑ i : Fin n, g.inner x (e i) u • e i)
-    (v w : TangentSpace I x) (T : TensorRSSpace r s I x)
-    (K : Fin r → Fin n) (J : Fin s → Fin n) :
-    fiberNormSqSummand (I := I) (M := M) g x r s
-        (riemannOp (tensorCov (I := I) g r s) x v w T) n e K J ≤
-      g.inner x v v * g.inner x w w *
-        ∑ i : Fin n, ∑ j : Fin n,
-          fiberNormSqSummand (I := I) (M := M) g x r s
-            (riemannOp (tensorCov (I := I) g r s) x (e i) (e j) T) n e K J :=
-  fiberNormSqSummand_riemannOp_tensorCov_vw_le_rs
-    (I := I) (M := M) g x r s e hpars hexpand v w T K J
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma sum_riemannianFiberNormSq_riemannOpS_le_Cx

@@ -221,12 +221,12 @@ theorem g_lt_hd_of_outer {z : ℂ} (hz : ‖z‖ < (hypLayout σ).g₃) :
   have e1 : hd σ 0 z = ‖mob (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
     have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
     have := mob_mul_mul hu (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)
-    rw [← mul_assoc, exp_mul_exp_neg, one_mul, mul_comm (exp _)] at this
+    rw [← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul, mul_comm (exp _)] at this
     change ‖mob σ.vertexOne z‖ = _
     rw [vertexOne_eq, this, norm_mul, hu, one_mul]
   have e0 : hd σ 1 z = ‖mob (sideTwoThree σ : ℂ) z‖ := rfl
   have n1 : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
-    rw [norm_mul, norm_exp_neg_ofReal_mul_I, one_mul]
+    rw [norm_mul, norm_exp_neg_mul_I, one_mul]
   have b1 := sub_le_norm_mob (sideOneThree_pos h).le (sideOneThree_lt_one h) (n1 ▸ hz1)
   have b2 := sub_le_norm_mob (sideTwoThree_pos h).le (sideTwoThree_lt_one h) hz1
   rw [n1] at b1
@@ -594,7 +594,7 @@ theorem good_apexTwo {z : ℂ} (hz : ‖z‖ < 1) :
   apply normSq_pos.2
   have hr : σ.rotTwo z ≠ 0 := by
     intro h0
-    exact hv (rotTwo_injOn h hz (norm_vertexTwo_lt_one h) (by rw [h0, rotTwo_vertexTwo h]))
+    exact hv (rotTwo_injOn h hz (norm_vertexTwo_lt_one h) (by rw [h0, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h]))
   have hp : (σ.p₂ : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by have := σ.two_le_p₂; omega)
   have hD : (1 - conj σ.vertexTwo * σ.vertexTwo) / (1 - conj σ.vertexTwo * z) ^ 2 ≠ 0 :=
     div_ne_zero (one_sub_conj_mul_self_ne_zero (normSq_vertexTwo_ne_one h))

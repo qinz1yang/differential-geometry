@@ -61,44 +61,6 @@ theorem chosenFChartDeriv_memW1p_of_base_memWkp22
     at h_step
   exact h_step
 
-omit [SigmaCompactSpace M] in
-theorem chosenFChartDeriv_memW1p
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
-    (l₁ : Fin (Module.finrank ℝ E))
-    (h_base_f_chart_memWkp22 :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) 2 2
-        (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
-            (I := I) (M := M) g 1 hu_h)).fChart
-        (chartTargetEuclid (I := I) (M := M) α)) :
-    DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-      (chosenFChartDeriv (I := I) (M := M) g α hu_h l₁)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  chosenFChartDeriv_memW1p_of_base_memWkp22 (I := I) (M := M) g α hu_h l₁
-    h_base_f_chart_memWkp22
-
-omit [SigmaCompactSpace M] in
-theorem chosenFChartDeriv_memW1p_of_base_f_chart_memWkp22
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
-    (l₁ : Fin (Module.finrank ℝ E))
-    (h_base_f_chart_memWkp22 :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) 2 2
-        (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
-            (I := I) (M := M) g 1 hu_h)).fChart
-        (chartTargetEuclid (I := I) (M := M) α)) :
-    DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-      (chosenFChartDeriv (I := I) (M := M) g α hu_h l₁)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  chosenFChartDeriv_memW1p (I := I) (M := M) g α hu_h l₁
-    h_base_f_chart_memWkp22
-
 end ChosenFChartDerivMemW1p
 end Laplacian
 end Analysis

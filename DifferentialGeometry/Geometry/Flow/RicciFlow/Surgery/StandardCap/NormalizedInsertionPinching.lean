@@ -73,13 +73,6 @@ private theorem controlled_HamiltonIvey (d : normalizedDatum g x₀ δ k)
   exact (mem_fixedHamiltonIveyRegion_scale_iff d.scalar_pos a _ _).mpr hin
 end Incoming
 
-private theorem old_subset {A B : ℝ} (hAB : 2 * A < B) :
-    insertionCylinder A B ≤ openCylinder B := by
-  intro q hq
-  change -2 * A < q.2 ∧ q.2 < B at hq
-  change -B < q.2 ∧ q.2 < B
-  exact ⟨by linarith [hq.1], hq.2⟩
-
 private theorem outer_point {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (x : insertionBall B) (hx : conformalRadius (-A) < ‖(x : E3)‖) :
     ∃ q : insertionCylinder A B, insertionMap hA hAB q = x ∧ -A < q.val.2 := by
@@ -160,10 +153,10 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
       d.controlledMetric_error_lt).trans
       ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hδ.le).mpr (by linarith))
   have hmono (q : insertionCylinder A δ⁻¹) (hq : -A < q.val.2) :
-      metricScalarAt d.controlledMetric (Opens.inclusion (old_subset hAB) q) ≤
+      metricScalarAt d.controlledMetric (Opens.inclusion (insertionCylinder_le_original hAB) q) ≤
           metricScalarAt normOut (insertionMap hA hAB q) ∧
-        2 * leastCurvatureOperatorEigenvalueAt d.controlledMetric (Opens.inclusion (old_subset hAB) q)
-            (metricAlgebraicCurvatureTensorAt d.controlledMetric (Opens.inclusion (old_subset hAB) q)) ≤
+        2 * leastCurvatureOperatorEigenvalueAt d.controlledMetric (Opens.inclusion (insertionCylinder_le_original hAB) q)
+            (metricAlgebraicCurvatureTensorAt d.controlledMetric (Opens.inclusion (insertionCylinder_le_original hAB) q)) ≤
           2 * leastCurvatureOperatorEigenvalueAt normOut (insertionMap hA hAB q)
             (metricAlgebraicCurvatureTensorAt normOut (insertionMap hA hAB q)) := by
     by_cases hz : q.val.2 ≤ 0

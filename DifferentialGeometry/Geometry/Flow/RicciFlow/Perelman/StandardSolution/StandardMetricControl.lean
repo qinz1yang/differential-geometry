@@ -123,7 +123,7 @@ theorem standard_metric_bounds_on_shorter_windows
     intro s hs
     exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, (ENNReal.ofReal_le_ofReal hs.2.le).trans_lt hθl⟩
-  have hgram := chartGram_contMDiffOn_of_cartesian S.metric (Icc 0 θ)
+  have hgram := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric (Icc 0 θ)
     (S.smooth.mono (prod_mono hslab subset_rfl))
   have he := initial_comparison S.toSolutionOn θ T K hθ hθα hK
     (fun t ht => S.equation t (hslab ht))

@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.SobolevBound
 import DifferentialGeometry.Analysis.Multilinear.Norm.HilbertSchmidt
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.UniformChartBounds
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -557,7 +558,7 @@ theorem rawTensorConnLap_chartα_raw_eq_invGram_naiveSecondCovDeriv_proj_on_good
                   ((toEuclidean (E := E)) ((extChartAt I α) b))) := by
   classical
   obtain ⟨B_1, B_0, hB1cd, hB0cd, hBform⟩ :=
-    rawTensorConnLap_chartα_proj_eq_invGramPrincipalSum_on_goodSet
+    exists_connLaplacian_chartComponent_sub_invGramPrincipal_eq_smoothCoeff
       (I := I) (M := M) g r s α Idx Jdx
   refine ⟨B_1, B_0, hB1cd, hB0cd, ?_⟩
   intro T₀ b hb
@@ -1343,7 +1344,7 @@ theorem exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsContent
     exact hx_support
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-private lemma rawConnLapPouPull_eq_zero_off_kernel (α : M) (y : EuclN)
+lemma rawConnLapPouPull_eq_zero_off_kernel (α : M) (y : EuclN)
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
     (hy_off : y ∉ chartImagePOUTsupport (I := I) (M := M) α) :
     (chartAtlasPOU I M α : M → ℝ)
@@ -1361,26 +1362,6 @@ private lemma rawConnLapPouPull_eq_zero_off_kernel (α : M) (y : EuclN)
   apply hy_off
   refine ⟨(extChartAt I α) b, ⟨b, hb_support, rfl⟩, ?_⟩
   rw [h_round]; simp
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-private lemma rawConnLapPouPullCont (α : M) :
-    ContinuousOn
-      (fun y : EuclN =>
-        (chartAtlasPOU I M α : M → ℝ)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have hPOU_cont : Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
-    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff).continuous
-  have hSymmCont : ContinuousOn ((extChartAt I α).symm) (extChartAt I α).target :=
-    continuousOn_extChartAt_symm α
-  have h_inner : ContinuousOn
-      (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    refine hSymmCont.comp (toEuclidean (E := E)).symm.continuous.continuousOn ?_
-    intro y hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  exact hPOU_cont.comp_continuousOn h_inner
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -1419,7 +1400,7 @@ private lemma rawConnLapPullIntegrand_aemeasurable
               (fun i => EuclideanSpace.basisFun
                 (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    (rawConnLapPouPullCont (I := I) (M := M) α).mul (h_eval.abs.pow 2)
+    (HebeyBlock.pouPull_contOn (I := I) (M := M) α).mul (h_eval.abs.pow 2)
   exact ENNReal.measurable_ofReal.comp_aemeasurable
     (h_real.aestronglyMeasurable h_open.measurableSet).aemeasurable
 
@@ -1989,23 +1970,6 @@ theorem exists_rawConnLapIter_toHs_le_toHs
               (k + (i + 1)) T‖) := mul_le_mul_of_nonneg_left hih hC1_nn
         _ = C1 * Ci * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g) (r := 0) (s := 2)
               (k + (i + 1)) T‖ := (mul_assoc _ _ _).symm
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem toHs_norm_mono (g : SmoothRiemannianMetric I M) {r s : ℕ} {m n : ℕ} (hmn : m ≤ n)
-    (T : Integral.L2.SmoothCcTensor g r s) :
-    ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g) (r := r) (s := s) m T‖ ≤
-      ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g) (r := r) (s := s) n T‖ := by
-  rw [tensorPouSobolevHilbert_norm_eq, tensorPouSobolevHilbert_norm_eq]
-  refine ENNReal.toReal_mono (tensorPouSobolevHsNorm_lt_top (I := I) (M := M) g n T).ne ?_
-  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hmn
-  clear hmn
-  induction d with
-  | zero => simp
-  | succ d ihd =>
-      refine le_trans ihd ?_
-      have : m + d + 1 = m + (d + 1) := Nat.add_assoc m d 1
-      rw [← this]
-      exact tensorPouSobolevHsNorm_le_succ (I := I) (M := M) g (m + d) T
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem SmoothCcTensor.toHs_add {g : SmoothRiemannianMetric I M} {r s : ℕ} (k : ℕ)

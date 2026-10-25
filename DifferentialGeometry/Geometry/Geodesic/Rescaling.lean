@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
@@ -54,7 +55,7 @@ theorem exists_unit_speed_geodesic (g : SmoothRiemannianMetric I M)
     rw [← IsRiemannianManifold.out (I := I), edist_dist]
     exact ENNReal.ofReal_ne_top
   obtain ⟨v, hv, hlen⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm x y hfin
+    minExp_of_ne_top g hEnorm x y hfin
   have hdlen : (riemannianEDist I x y).toReal = @dist M m.toDist x y := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist,
       ENNReal.toReal_ofReal dist_nonneg]
@@ -64,13 +65,12 @@ theorem exists_unit_speed_geodesic (g : SmoothRiemannianMetric I M)
     rw [← hlen, Real.sq_sqrt (gInner_self_nonneg g x v)]
   let w : TangentSpace I x := (@dist M m.toDist x y)⁻¹ • v
   have hw : g.inner x w w = 1 := by
-    rw [gInner_smul_self, hvv]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]
     field_simp
   have hgeo : intrinsicGeodesic g hEnorm x w (@dist M m.toDist x y) = y := by
     rw [← intrinsicGeodesic_smul g hEnorm x w (@dist M m.toDist x y), smul_smul,
       mul_inv_cancel₀ hdpos.ne', one_smul]
     exact hv
   exact ⟨w, hw, hgeo⟩
-
 
 end DifferentialGeometry.Geometry

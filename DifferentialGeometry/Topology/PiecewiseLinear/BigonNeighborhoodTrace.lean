@@ -170,7 +170,7 @@ theorem IsCombinatorialManifold.exists_disk_neighborhood_with_crosscuts
     · have hcentroidB : s.centroid ℝ id ∈ B :=
         hAB.subset (A.convexHull_subset_space hs
           (s.centroid_mem_convexHull (A.nonempty_of_mem_faces hs)))
-      exact (hi' (mem_closedStar_self _ hc) hcentroidB).elim
+      exact (hi' (mem_closedStar_of_singleton_mem _ hc) hcentroidB).elim
   let N := derivedNeighborhood R A
   have hNW : N.space ⊆ W := by
     change (derivedNeighborhood R A).space ⊆ W

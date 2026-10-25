@@ -41,7 +41,7 @@ private theorem pathTransportClass_unique {n : ℕ} {p : Path x y} {c : GenLoop 
     d = pathTransportClass p c :=
   (Classical.choose_spec (exists_unique_pathTransportClass p c)).2 d hd
 
-private theorem pathTransportClass_transport (n : ℕ) (p : Path x y)
+theorem pathTransportClass_transport (n : ℕ) (p : Path x y)
     (c : GenLoop (Fin (n + 1)) X x) :
     pathTransportClass p c = Quotient.mk _ (Topology.genLoopTransport n p c) :=
   (pathTransportClass_unique ⟨Topology.genLoopTransport n p c, rfl,
@@ -65,7 +65,7 @@ def pathTransport (p : Path x y) : HomotopyGroup (Fin k) X x → HomotopyGroup (
 theorem pathTransport_pathTransportClass (p : Path x y) (c : GenLoop (Fin k) X x) :
     pathTransport p (Quotient.mk _ c) = pathTransportClass p c := rfl
 
-private theorem pathTransport_class_eq (n : ℕ) (p : Path x y)
+theorem pathTransport_class_eq (n : ℕ) (p : Path x y)
     (a : HomotopyGroup (Fin (n + 1)) X x) :
     pathTransport (k := n + 1) p a = Topology.homotopyGroupTransport n p a := by
   induction a using Quotient.inductionOn with
@@ -177,28 +177,6 @@ private theorem collapsedCubeFactor_class (c : GenLoop (Fin 3) X x) :
     hurewiczCubeClass (genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) =
       hurewiczCubeClass c := rfl
 
-private theorem cubeClass_natural' {Y : Type u} [TopologicalSpace Y] (f : C(X, Y))
-    (c : GenLoop (Fin 3) X x) :
-    hurewiczCubeClass (genLoopPostcompose f c) =
-      integralHomologyMap 3 f (hurewiczCubeClass c) := by
-  let F : IntegralChains X ⟶ IntegralChains Y := integralChainsFunctor.map (TopCat.ofHom f)
-  have he :
-      (IntegralChains X).liftCycles (hurewiczCubeChain c) 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) (hurewiczCubeChain_boundary c) ≫
-        (IntegralChains X).homologyπ 3 ≫ HomologicalComplex.homologyMap F 3 =
-      (IntegralChains Y).liftCycles (hurewiczCubeChain (genLoopPostcompose f c)) 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) (hurewiczCubeChain_boundary _) ≫
-        (IntegralChains Y).homologyπ 3 := by
-    rw [HomologicalComplex.homologyπ_naturality, ← CategoryTheory.Category.assoc,
-      HomologicalComplex.liftCycles_comp_cyclesMap]
-    apply congrArg (fun k : integralCoefficients ⟶ (IntegralChains Y).cycles 3 =>
-      k ≫ (IntegralChains Y).homologyπ 3)
-    apply (CategoryTheory.cancel_mono ((IntegralChains Y).iCycles 3)).1
-    simp only [HomologicalComplex.liftCycles_i]
-    exact hurewiczCubeChain_natural f c
-  exact (congrArg (fun k : integralCoefficients ⟶ IntegralHomology Y 3 =>
-    k (ULift.up 1)) he).symm
-
 private def collapsedCubeHomotopy {c : GenLoop (Fin 3) X x} {d : GenLoop (Fin 3) X y}
     (H : ContinuousMap.Homotopy c.val d.val) (p : Path x y)
     (hH : ∀ t w, w ∈ Cube.boundary (Fin 3) → H (t, w) = p t) :
@@ -246,12 +224,12 @@ private theorem hurewiczCubeClass_transport (p : Path x y) (c : GenLoop (Fin 3) 
         (collapsedCubeFactor_class (Topology.genLoopTransport 2 p c)).symm
     _ = integralHomologyMap 3 (collapsedCubeFactor (Topology.genLoopTransport 2 p c))
           (hurewiczCubeClass universalCollapsedLoop) :=
-        cubeClass_natural' _ _
+        cubeClass_natural _ _
     _ = integralHomologyMap 3 (collapsedCubeFactor c)
           (hurewiczCubeClass universalCollapsedLoop) :=
         congrArg (fun k => k (hurewiczCubeClass universalCollapsedLoop)) hm.symm
     _ = hurewiczCubeClass (genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) :=
-        (cubeClass_natural' _ _).symm
+        (cubeClass_natural _ _).symm
     _ = hurewiczCubeClass c := collapsedCubeFactor_class c
 
 end

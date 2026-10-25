@@ -29,11 +29,6 @@ private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier 
 
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-private theorem setLIntegral_le_mul_of_forall_mem_le {X : Type*} [MeasurableSpace X]
-    (μ : Measure X) {s : Set X} {f : X → ℝ≥0∞} {c : ℝ≥0∞} (hf : ∀ x ∈ s, f x ≤ c) :
-    ∫⁻ x in s, f x ∂μ ≤ c * μ s := by
-  exact DifferentialGeometry.Analysis.Measure.setLIntegral_le_mul_measure_of_forall_le μ hf
-
 variable {H : ObservedHistory.{u}}
 
 private theorem regularizedDensity_historyLExp_le_of_scalar_lower
@@ -369,7 +364,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
             (H.historyMinDomain hle t B v (pU : (H.stageAt t).Carrier) ∩
               {Z | Real.sqrt ((H.stageMetric last t).inner (pU : (H.stageAt t).Carrier) Z Z) ≤
                 R}))) :=
-        setLIntegral_le_mul_of_forall_mem_le _ fun q hq => (hpt q hq).1
+        Analysis.Measure.setLIntegral_le_mul_measure_of_forall_le _ fun q hq => (hpt q hq).1
     _ ≤ c * riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
           (H.stageMetric first ((t : ℝ) - v ^ 2)) (f' ⟨first, le_rfl, hle⟩ '' univ) :=
         mul_le_mul' le_rfl (measure_mono fun q hq => (hpt q hq).2)

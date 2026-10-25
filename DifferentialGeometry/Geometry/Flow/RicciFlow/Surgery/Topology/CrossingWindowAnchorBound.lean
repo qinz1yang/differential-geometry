@@ -12,6 +12,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionNeckAlternativesCompact
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -24,9 +25,7 @@ open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.scaleMetric_restrictOpen
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpen from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 universe u
 
@@ -49,7 +48,7 @@ private theorem closedBall_one_subset_of_ball_eq_window {M : Type*} [Topological
     _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
 
-private theorem lt_ofReal_div_of_ofReal_mul_lt {a b : ℝ} (ha : 0 < a) {d : ENNReal}
+theorem lt_ofReal_div_of_ofReal_mul_lt {a b : ℝ} (ha : 0 < a) {d : ENNReal}
     (h : ENNReal.ofReal a * d < ENNReal.ofReal b) : d < ENNReal.ofReal (b / a) := by
   have hd : d ≠ ⊤ := by
     rintro rfl
@@ -62,7 +61,7 @@ private theorem lt_ofReal_div_of_ofReal_mul_lt {a b : ℝ} (ha : 0 < a) {d : ENN
   rw [lt_div_iff₀ ha]
   linarith
 
-private theorem depth_schedule_facts {T : ℝ} (hT : 0 < T) :
+theorem depth_schedule_facts {T : ℝ} (hT : 0 < T) :
     (∀ k : ℕ, 0 < T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) ∧
     (∀ k : ℕ, T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) < T) ∧
     (∀ k : ℕ, 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
@@ -203,7 +202,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks :
       simpa using (Hs n).activeStage_mem (ts n)
     rw [hcn 0 ⟨neg_nonpos.mpr (hτ k).le, le_rfl⟩ hdom, zero_div, add_zero,
       ObservedHistory.scaleMetric_restrictOpen]
-    exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _
+    exact FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset _ _ _ _
       (closedBall_one_subset_of_ball_eq_window _ _ _ k hWn _ hz)
   have hsmall : Real.exp 1 * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) *
       Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k n s) z) := by

@@ -36,15 +36,8 @@ private def rampDownLM (L : Real) (hL : 0 < L) :
   timeH1.rampDownLM L hL
 
 omit [NeZero (Module.finrank Real E)] in
-omit [FiniteDimensional ℝ E] in
-private theorem toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
-    ((h.symm ▸ v : timeH1 E a).toFun) = v.toFun := by
-  subst b
-  rfl
-
-omit [NeZero (Module.finrank Real E)] in
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-private theorem tendsto_cast {a b : Real} (h : a = b)
+theorem tendsto_cast {a b : Real} (h : a = b)
     (v : Nat → timeH1 E b) (u : timeH1 E b)
     (hv : Tendsto v atTop (nhds u)) :
     Tendsto (fun n ↦ h.symm ▸ v n) atTop (nhds (h.symm ▸ u)) := by
@@ -57,35 +50,6 @@ private theorem rampDown_tendsto {L : Real} (hL : 0 < L)
     Tendsto (fun n ↦ timeH1.rampDown L (z n)) atTop
       (nhds (timeH1.rampDown L z₀)) :=
   timeH1.rampDown_tendsto hL hz
-
-omit [NeZero (Module.finrank Real E)] in
-omit [FiniteDimensional ℝ E] in
-private theorem h1_uniform
-    {L : Real} (v : Nat → timeH1 E L) (u : timeH1 E L)
-    (hv : Tendsto v atTop (nhds u)) :
-    TendstoUniformly
-      (fun n (r : Icc (0 : Real) L) ↦ (v n).toFun r.1)
-      (fun r ↦ u.toFun r.1) atTop :=
-  DifferentialGeometry.Analysis.timeH1_tendstoUniformly v u hv
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] in
-private theorem eventually_mem_buf
-    {A : Type*} (f : A → E) (v : Nat → A → E) (K : Set E)
-    (hfc : IsCompact (range f)) (hfK : ∀ r, f r ∈ interior K)
-    (hv : TendstoUniformly v f atTop) :
-    ∀ᶠ n in atTop, ∀ r, v n r ∈ K := by
-  obtain ⟨δ, hδ, hthick⟩ :=
-    hfc.exists_thickening_subset_open isOpen_interior (by
-      rintro _ ⟨r, rfl⟩
-      exact hfK r)
-  have hclose := (Metric.tendstoUniformly_iff.mp hv) δ hδ
-  filter_upwards [hclose] with n hn
-  intro r
-  apply interior_subset
-  apply hthick
-  exact Metric.mem_thickening_iff.mpr
-    ⟨f r, mem_range_self r, by simpa only [dist_comm] using hn r⟩
 
 private theorem monotone_pair {a c : Real} (hac : a < c) {f : Fin 2 → Real}
     (h0 : f 0 = a) (h1 : f 1 = c) : Monotone f := by
@@ -128,7 +92,7 @@ theorem chart_head_act_lim
       simpa only [zero_smul] using
         timeH1.rampDown_smul hL (0 : Real) (0 : E)
     simpa only [v, hr₀, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := h1_uniform v u₀ hv
+  have hcoord := timeH1_uniform v u₀ hv
   have hsymm : UniformContinuousOn (extChartAt I p).symm K :=
     hKc.uniformContinuousOn_of_continuous <|
       (continuousOn_extChartAt_symm p).mono (hKchart.trans interior_subset)
@@ -467,7 +431,7 @@ theorem lCost_lt_x_event
     have hr₀ : timeH1.rampDown c (0 : E) = 0 := by
       simpa only [zero_smul] using timeH1.rampDown_smul hc (0 : Real) (0 : E)
     simpa only [v, hr₀, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := h1_uniform v u₀ hv
+  have hcoord := timeH1_uniform v u₀ hv
   have hu₀Range : IsCompact
       (range fun r : Icc (0 : Real) c ↦ u₀.toFun r.1) := by
     rw [← image_univ]

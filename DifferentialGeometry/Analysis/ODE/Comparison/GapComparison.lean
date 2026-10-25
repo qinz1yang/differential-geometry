@@ -74,12 +74,12 @@ private theorem upperDini_of_increment_bound {f : ℝ → ℝ} {a b x Cup : ℝ}
     simpa only [add_sub_cancel_left] using hbound
   linarith
 
-private theorem rho_int {rho : ℝ → ℝ} {a b s t : ℝ}
+theorem rho_int {rho : ℝ → ℝ} {a b s t : ℝ}
     (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     IntervalIntegrable rho volume s t :=
   (hc.mono (uIcc_subset_Icc hs ht)).intervalIntegrable
 
-private theorem primitive_deriv {rho : ℝ → ℝ} {a b s t : ℝ}
+theorem primitive_deriv {rho : ℝ → ℝ} {a b s t : ℝ}
     (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     HasDerivWithinAt (fun v => ∫ w in s..v, rho w) (rho t) (Icc a b) t := by
   let : Fact (t ∈ Icc a b) := ⟨ht⟩

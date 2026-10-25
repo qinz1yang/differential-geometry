@@ -73,7 +73,7 @@ theorem roundSphere_antipodal_distance_ge_pi
   let w : TangentSpace (𝓡 2) p := r⁻¹ • v
   have hinner_w : g.inner p w w = 1 := by
     dsimp only [w]
-    rw [gInner_smul_self, hinner_v, ← mul_pow, inv_mul_cancel₀ hrpos.ne', one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hinner_v, ← mul_pow, inv_mul_cancel₀ hrpos.ne', one_pow]
   have hw : ‖dIncl (n := 2) p w‖ = 1 := by
     have hsq : ‖dIncl (n := 2) p w‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, ← roundMetric_inner]

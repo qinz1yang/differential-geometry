@@ -93,20 +93,6 @@ theorem exists_edge_functional (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
 
 end Gaf02ChainE
 
-private theorem rim_tube_neighborhood_JN74
-    {Y B W : Type*} [TopologicalSpace Y] [TopologicalSpace B] [TopologicalSpace W]
-    [T2Space W] [LocallyCompactSpace B] (S : Set Y) (p : S → B) (i : B → W)
-    (q : Y → W) (h : Y → ℝ) (t : ℝ) (O : Set Y)
-    (hO : IsOpen O) (hi : Continuous i) (hq : Continuous q) (hh : Continuous h)
-    (hiq : ∀ y : S, i (p y) = q y.1) (hinj : Function.Injective i)
-    (hproper : ∀ K : Set B, IsCompact K →
-      IsCompact (Subtype.val '' {y : S | p y ∈ K ∧ h y.1 ≤ t}))
-    (x : S) (hfibre : ∀ y : S, p y = p x → h y.1 = t → (y : Y) ∈ O) :
-    ∃ U : Set B, IsOpen U ∧ p x ∈ U ∧
-      ∀ y : S, p y ∈ U → h y.1 = t → (y : Y) ∈ O := by
-  exact exists_open_neighborhood_of_isProperOn_level S p i q h t O hO hi hq hh hiq hinj
-    hproper x hfibre
-
 namespace Gaf02ChainEJA
 
 section RimChart
@@ -209,7 +195,7 @@ theorem rim_local_chart
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 1)) C.edgeBaseOpens
   have hinj : Function.Injective C.edgeValB :=
     fun _ _ h => Subtype.ext (Subtype.ext h)
-  obtain ⟨U₀, hU₀, hx₀U, hlocalO⟩ := rim_tube_neighborhood_JN74
+  obtain ⟨U₀, hU₀, hx₀U, hlocalO⟩ := exists_open_neighborhood_of_isProperOn_level
     (C.edgeSource : Set X) C.edgeProj C.edgeValB C.edgeBlockProj
     C.edgeHeightGlobal (4 * Δ) O₁ hO₁ (C.contMDiff_edgeValB A).continuous
     C.toGaf02ChainE.continuous_edgeBlockProj

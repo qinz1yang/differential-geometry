@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.OperatorField
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -96,29 +97,6 @@ private theorem iteratedCovGrad_covGrad_comm_heq_tw (g : SmoothRiemannianMetric 
       rw [iteratedCovGrad_succ (g := g) (r := 0) (s := s) (j := k + 1) X]
       exact covGrad_heq_congr_tw g (by omega : (s + 1) + k = s + (k + 1)) ih
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] in
-private theorem riemannianFiberNormSq_toSection_heq_congr_tw (g : SmoothRiemannianMetric I M)
-    {a b : ℕ} (h : a = b) {Y : SmoothCcTensor g 0 a} {Z : SmoothCcTensor g 0 b}
-    (hYZ : HEq Y Z) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 a x (Y.toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g 0 b x (Z.toSection x) := by
-  subst h
-  rw [eq_of_heq hYZ]
-
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem riemannianFiberNormSq_toSection_iteratedCovGrad_covGrad_comm
-    (g : SmoothRiemannianMetric I M)
-    (s q : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 ((s + 1) + q) x
-        ((iteratedCovGrad g 0 (s + 1) q (covGrad (I := I) (M := M) g 0 s S)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g 0 (s + (q + 1)) x
-        ((iteratedCovGrad g 0 s (q + 1) S).toSection x) :=
-  riemannianFiberNormSq_toSection_heq_congr_tw g (by omega : (s + 1) + q = s + (q + 1))
-    (iteratedCovGrad_covGrad_comm_heq_tw (I := I) (M := M) g s q S) x
-
 lemma pureRGenuineDiffOp0_eq_GcurvSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T : SmoothCcTensor g 0 s) :
     pureRGenuineDiffOp (I := I) (M := M) g 0 (s + 1)
@@ -171,7 +149,7 @@ theorem exists_GcurvSection_iteratedCovGrad_grid_bound (g : SmoothRiemannianMetr
   rw [pureRGenuineDiffOp0_eq_GcurvSection (I := I) (M := M) g s S] at hgrid
   have hsum := Finset.sum_congr
     (congrArg Finset.range (Nat.add_comm k 1))
-    (fun q _ => riemannianFiberNormSq_toSection_iteratedCovGrad_covGrad_comm
+    (fun q _ => riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop
       (I := I) (M := M) g s q S x)
   exact hgrid.trans (le_of_eq
     (congrArg₂ (fun (a b : ℝ) => a * b) hcsq.symm hsum))

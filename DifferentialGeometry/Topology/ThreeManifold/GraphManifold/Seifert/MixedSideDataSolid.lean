@@ -65,7 +65,6 @@ theorem symm_mem_V_of_level {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
 
 def fakeMap (q : ℂ × Circle) : N.Carrier := S.Φ ((2 : ℝ) • S.G.symm (torusPD q))
 
-
 theorem isLocalDiffeomorphAt_fakeMap {q : ℂ × Circle} (h4 : ‖q.1‖ < 4)
     (h5 : ‖(2 : ℝ) • S.G.symm (torusPD q)‖ < 5 / 2) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ S.fakeMap q := by
@@ -166,7 +165,7 @@ theorem sideLevel_eq_of_liftPt_eq {t t' : Bool} {q q' : ℂ × Circle} (hq : σ.
     obtain ⟨e1, e2⟩ := σ.solidPt_inj h SD (hn _ h1) (hn _ h1') he
     have hqq : q = q' := by
       refine Prod.ext (smul_right_injective ℂ (by norm_num : (2 : ℝ) ≠ 0) e1) ?_
-      rw [← zpow_zpow_unit he₀ q.2, e2, zpow_zpow_unit he₀]
+      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
     subst hqq
     exact σ.sideLevel_eq_of_le h t t' (by linarith)
   · simp only [h1, h1', ↓reduceIte] at he
@@ -202,7 +201,7 @@ theorem liftMap_cross {t t' : Bool} {q q' : ℂ × Circle} (hq : σ.sideDom h t 
     have e2 : q.2 ^ (σ.splitCharts SD hlin).e₀ = q'.2 ^ (σ.splitCharts SD hlin).e₀ := e.2
     have hqq : q = q' := by
       refine Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e.1) ?_
-      rw [← zpow_zpow_unit he₀ q.2, e2, zpow_zpow_unit he₀]
+      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
     subst hqq
     exact σ.sideLevel_eq_of_le h t t' (by linarith)
   · rw [σ.liftPt_of_three_halves h SD hlin t h1, σ.liftPt_of_three h SD hlin t' h1'] at he

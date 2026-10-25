@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteHIFinalP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionCoeffP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardFinalAlignedG9S
 
 set_option autoImplicit false
 
@@ -84,70 +85,6 @@ private theorem witness_final_fs_P6HFP (K : RetainedCoreHistory.{u})
 end RetainedCoreHistory
 
 namespace ObservedHistory
-
-theorem hW_final_Cg_P6HF {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    {K : ℕ → RetainedCoreHistory.{u}}
-    (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
-    {G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
-      ((K n).time (Fin.last (K n).eventCount)) (K n).horizon}
-    (hG : ∀ n, G n = ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
-    {t : ℕ → ℝ}
-    (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
-    (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
-    (hσ : ∀ n, (σ n : ℝ) = t n) (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
-    (yG : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).Carrier) (hyG : ∀ n, HEq (y n) (yG n))
-    (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n))
-    (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
-    (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
-    (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
-      ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
-    (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
-    (hgood : ∀ n, ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
-      (σ n : ℝ) - L n ^ 2 / R n ≤ (v : ℝ) →
-      ∀ z : ((K n).toHistory.stageAt v).Carrier,
-        riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
-            ((seedTrace n).point ((K n).toHistory.activeStage v)
-              ((K n).toHistory.activeStage_mono hav)
-              ((K n).toHistory.activeStage_mono (hvs.trans (hsT n)))) z ≤
-          riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
-              (σ n))
-              ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
-                ((K n).toHistory.activeStage_mono (has n))
-                ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) →
-        Cg * R n ≤ metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
-          z →
-        (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z) :
-    ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
-          (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
-      Cg * R n < (G n).flow.scalar (t n) x →
-        ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric (t n)) eps C1' C2' x,
-          W.capTubeHasNeckChart eps := by
-  intro Rad
-  filter_upwards [hL.eventually_ge_atTop (max Rad 1)] with n hLn
-  intro x hx hq
-  have hσact : (K n).toHistory.activeStage (σ n) = Fin.last (K n).eventCount :=
-    (K n).activeStage_eq_last_fs_P6HFP (σ n) (by rw [hσ n]; exact (htl n).le)
-  let x' : ((K n).toHistory.stageAt (σ n)).Carrier :=
-    cast (congrArg (fun m => ((K n).stage m).Carrier) hσact.symm) x
-  have hxx : HEq x' x := cast_heq _ _
-  have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
-  have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_final_fs_P6HFP (hfin n) (G n) (hG n) hσact.symm (σ n) _ x (yG n) x'
-      (y n) hxx (hyG n) ?_
-    rw [hσ n, ← hRn n] at *
-    exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg
-    (haT n) (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hLn
-  have hsc := (K n).scalar_final_fs_P6HFP (hfin n) (G n) (hG n) hσact.symm (σ n) x x' hxx
-  have hgoodx := hL11 x' hx' (by rw [hsc, hσ n]; exact hq.le)
-  have hw := (K n).witness_final_fs_P6HFP (hfin n) (G n) (hG n) hσact.symm (σ n) x x' hxx hgoodx.1
-  rw [hσ n] at hw
-  exact hw
 
 theorem hgrad_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -236,7 +173,7 @@ theorem hgrad_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ 
     refine (K n).mem_ball_final_fs_P6HFP (hfin n) (G n) (hG n) hσact.symm (σ n) _ x (yG n) x'
       (y n) hxx (hyG n) ?_
     rw [hσ n, ← hRn n] at *
-    exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
+    exact DifferentialGeometry.riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
   obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq_fs_P6HFP (K n).toHistory
     (hvact.trans hσact.symm) ((K n).toHistory.activeStage_mono hvt) x'
   have hBv' : (σ n : ℝ) - max B 1 / R n ≤ v' := by
@@ -604,7 +541,7 @@ theorem hcloseF_plus :
   have hnc := hnc_window hfin hG htl σ hσ y yG hyG R hRpos hRn d.kappa_pos ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]
-  have hW := hW_final_Cg_P6HF hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
+  have hW := hW_Cg hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
   have hgrad := hgrad_Cg hC20 hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT
     has pT seedTrace L hL hgood hwin hdist

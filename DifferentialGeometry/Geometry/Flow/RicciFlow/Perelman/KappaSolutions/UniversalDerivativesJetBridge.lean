@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Univ
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 set_option autoImplicit false
 noncomputable section
@@ -107,7 +108,7 @@ variable [T2Space M] [BoundarylessManifold I M]
 theorem ricciEndAt_metricRicciAt_eq_ricciSharp
     (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
     ricciEndAt (I := I) g (metricRicciAt (I := I) g x) w = ricciSharp (I := I) g x w := by
-  refine SmoothRiemannianMetric.eq_of_inner_eq_gen g (fun z => ?_)
+  refine Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g (fun z => ?_)
   rw [ricciEnd_inner (I := I) g (metricRicciAt (I := I) g x) w z,
     metricRicciAt_apply_eq_ricciTensor (I := I) g x w z,
     inner_ricciSharp (I := I) g x w z]
@@ -119,11 +120,8 @@ section Bridge
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem bridgeThreeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 private local instance bridgeThreeSpaceNeZero : NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by rw [bridgeThreeSpaceFinrank]; norm_num⟩
+  ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 private local instance bridgeC1 : IsManifold I3 1 M :=
   IsManifold.of_le (I := I3) (M := M) (n := ∞) (by decide)
@@ -272,11 +270,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-private theorem slotThreeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 private local instance slotThreeSpaceNeZero : NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by rw [slotThreeSpaceFinrank]; norm_num⟩
+  ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 private local instance slotC1 {D : RealTimeInterval}
     (P : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 P.M :=
@@ -293,9 +288,9 @@ theorem ancientKappa_mixedCurvatureTensor_differentiableWithinAt
     DifferentiableWithinAt ℝ
       (fun s : ℝ => mixedCurvatureTensor P.S p q s P.basepoint) (Iic 0) t := by
   obtain ⟨_, _, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := I3)
-    slotThreeSpaceFinrank kappa 0 le_rfl p q
+    finrank_threeSpace_eq_three kappa 0 le_rfl p q
   exact (hbound ancientTimeInterval P
-    (ancientKappaThree_toKLim P hP slotThreeSpaceFinrank) hbase t ht P.basepoint
+    (ancientKappaThree_toKLim P hP finrank_threeSpace_eq_three) hbase t ht P.basepoint
     (by simp [riemannianEDistOf_self])).1
 
 theorem ancientKappa_universal_derivatives_jet (a b : ℕ) {C : ℝ}

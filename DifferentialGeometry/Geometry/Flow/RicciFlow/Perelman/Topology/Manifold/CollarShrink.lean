@@ -13,14 +13,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Manifold
 
-private theorem fibreCollarHalfLift_continuous : Continuous halfSpaceOneLift := by
-  have he : halfSpaceOneLift = fun t : ℝ =>
-      halfSpaceOneHomeomorph.symm ⟨max 0 t, le_max_left 0 t⟩ :=
-    funext halfSpaceOneLift_eq
-  rw [he]
-  exact halfSpaceOneHomeomorph.symm.continuous.comp
-    ((continuous_const.max continuous_id).subtype_mk (fun t => le_max_left 0 t))
-
 private theorem fibreCollar_avoid_width {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -38,7 +30,7 @@ private theorem fibreCollar_avoid_width {E : Type*} [NormedAddCommGroup E] [Norm
   let f : Torus × ℝ → Torus × EuclideanHalfSpace 1 :=
     fun p => (p.1, halfSpaceOneLift p.2)
   have hf : Continuous f := continuous_fst.prodMk
-    (fibreCollarHalfLift_continuous.comp continuous_snd)
+    (continuous_lift.comp continuous_snd)
   have hz : (univ : Set Torus) ×ˢ ({0} : Set ℝ) ⊆ f ⁻¹' A := by
     rintro ⟨t, s⟩ ⟨ht, hs⟩
     have hs0 : s = 0 := hs

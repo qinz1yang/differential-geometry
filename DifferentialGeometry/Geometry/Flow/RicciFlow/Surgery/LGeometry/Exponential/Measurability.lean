@@ -15,11 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open private mem_regularizedStage_Ioo LWindow.mem_range_of_mem_Icc from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-
-open private stageRegularizedLagrangian_congr_of_eventuallyEq from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
+open private mem_regularizedStage_Ioo from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 
 universe u
 
@@ -92,7 +88,7 @@ private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
   have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (fun s => β (Z, s)) r :=
     ((((hβ (Z, r) ⟨hZ, hrK⟩).contMDiffAt (hopen.mem_nhds ⟨hZ, hrK⟩)).comp r
       (contMDiffAt_const.prodMk contMDiffAt_id)).mdifferentiableAt (by decide))
-  rw [pieceLagrangian_of_mem j (hVdom Z hZ) r, stageRegularizedLagrangian_congr_of_eventuallyEq
+  rw [pieceLagrangian_of_mem j (hVdom Z hZ) r, _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageRegularizedLagrangian_congr_nhds
     j.val T hev, H.stageRegularizedLagrangian_comp_eq_of_localPullMetric j.val W.S
     (W.f ⟨j.val, hjW⟩) (W.localDiffeomorph _) T hmd
     (W.metric ⟨j.val, hjW⟩ r (mem_regularizedStage_Ioo W.nonneg (hKW hrK) hIoo))]

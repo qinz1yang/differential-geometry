@@ -47,7 +47,7 @@ variable [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M] [I.Boundaryless]
 
 omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M]
   [I.Boundaryless] in
-private theorem smoothOn_singleton (c : ProductCurve M) {J : Set ℝ}
+theorem smoothOn_singleton (c : ProductCurve M) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) {t : ℝ} (ht : t ∈ J) :
     c.SmoothOn (I := I) {t} :=
   ⟨hc.1.mono (Set.prod_mono Subset.rfl (singleton_subset_iff.mpr ht)),

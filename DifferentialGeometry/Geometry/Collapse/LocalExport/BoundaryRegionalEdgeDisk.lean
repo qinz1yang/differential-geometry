@@ -42,7 +42,7 @@ theorem normalized_volume_and_derivatives {X : Type} [mX : MetricSpace X] [Chart
     (hder0 : ∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g r hr) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g r hr) k y ≤ Acurv R) :
-    have hmetric' := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    have hmetric' := simultaneousMetricAlignment g hEnorm
     letI := mX.rescale r⁻¹ (inv_pos.mpr hr)
     letI := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
     letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=

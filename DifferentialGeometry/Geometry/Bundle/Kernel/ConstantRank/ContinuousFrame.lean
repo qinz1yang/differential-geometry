@@ -6,132 +6,13 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
 
 open Set
 
 noncomputable section
 
 namespace DifferentialGeometry.Bundle
-
-private theorem exists_frame_of_projections {d N r : ℕ} {K : Set (Fin d → ℝ)} (hK : IsCompact K)
-    (hKc : Convex ℝ K) (P : (Fin d → ℝ) → (Fin N → ℝ) →L[ℝ] (Fin N → ℝ)) (hP : ContinuousOn P K)
-    (hidem : ∀ y ∈ K, (P y).comp (P y) = P y)
-    (hrank : ∀ y ∈ K,
-      Module.finrank ℝ (LinearMap.range (P y : (Fin N → ℝ) →ₗ[ℝ] (Fin N → ℝ))) = r) :
-    ∃ F : (Fin d → ℝ) → Fin r → (Fin N → ℝ), ContinuousOn F K ∧
-      ∀ y ∈ K, LinearIndependent ℝ (F y) ∧
-        ∀ i, F y i ∈ LinearMap.range (P y : (Fin N → ℝ) →ₗ[ℝ] (Fin N → ℝ)) := by
-  classical
-  rcases K.eq_empty_or_nonempty with rfl | ⟨y₀, hy₀⟩
-  · exact ⟨fun _ _ => 0, continuousOn_empty _, fun y hy => absurd hy (Set.notMem_empty y)⟩
-  have huc : UniformContinuousOn P K := hK.uniformContinuousOn_of_continuous hP
-  obtain ⟨δ, hδ, hδP⟩ := Metric.uniformContinuousOn_iff.1 huc (1 / 2) (by norm_num)
-  obtain ⟨R, hR⟩ : ∃ R : ℝ, ∀ y ∈ K, ‖y - y₀‖ ≤ R :=
-    hK.exists_bound_of_continuousOn (continuous_id.sub continuous_const).continuousOn
-  obtain ⟨L, hL⟩ := exists_nat_gt (max R 0 / δ)
-  have hLpos : (0 : ℝ) < L := lt_of_le_of_lt (div_nonneg (le_max_right _ _) hδ.le) hL
-  let pt : ℕ → (Fin d → ℝ) → (Fin d → ℝ) := fun j y => y₀ + ((j : ℝ) / L) • (y - y₀)
-  have hptK : ∀ j ≤ L, ∀ y ∈ K, pt j y ∈ K := by
-    intro j hj y hy
-    exact hKc.add_smul_sub_mem hy₀ hy
-      ⟨div_nonneg (Nat.cast_nonneg _) hLpos.le, (div_le_one hLpos).2 (by exact_mod_cast hj)⟩
-  have hpt0 : ∀ y, pt 0 y = y₀ := by intro y; simp [pt]
-  have hptL : ∀ y, pt L y = y := by intro y; simp [pt, div_self hLpos.ne']
-  have hptd : ∀ j, ∀ y ∈ K, dist (pt (j + 1) y) (pt j y) < δ := by
-    intro j y hy
-    have hdiff : pt (j + 1) y - pt j y = (1 / (L : ℝ)) • (y - y₀) := by
-      simp only [pt]
-      rw [add_sub_add_left_eq_sub, ← sub_smul]
-      congr 1
-      push_cast
-      ring
-    rw [dist_eq_norm, hdiff, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity)]
-    calc 1 / (L : ℝ) * ‖y - y₀‖ ≤ 1 / L * max R 0 := by
-          gcongr
-          exact (hR y hy).trans (le_max_left _ _)
-      _ = max R 0 / L := by ring
-      _ < δ := by
-          rw [div_lt_iff₀ hLpos]
-          rw [div_lt_iff₀ hδ] at hL
-          linarith
-  obtain ⟨Q, hQ0, hQs⟩ : ∃ Q : ℕ → (Fin d → ℝ) → ((Fin N → ℝ) →L[ℝ] (Fin N → ℝ)),
-      (∀ y, Q 0 y = P y₀) ∧ ∀ j y, Q (j + 1) y = (P (pt (j + 1) y)).comp (Q j y) :=
-    ⟨fun j y => Nat.rec (motive := fun _ => (Fin N → ℝ) →L[ℝ] (Fin N → ℝ)) (P y₀)
-      (fun j q => (P (pt (j + 1) y)).comp q) j, fun _ => rfl, fun _ _ => rfl⟩
-  have hQc : ∀ j ≤ L, ContinuousOn (Q j) K := by
-    intro j
-    induction j with
-    | zero =>
-      intro _
-      have h0 : Q 0 = fun _ => P y₀ := funext hQ0
-      rw [h0]
-      exact continuousOn_const
-    | succ j ih =>
-      intro hj
-      have h1 : ContinuousOn (fun y => P (pt (j + 1) y)) K :=
-        hP.comp (show Continuous (pt (j + 1)) by simp only [pt]; fun_prop).continuousOn
-          (fun y hy => hptK _ hj y hy)
-      have h2 : Q (j + 1) = fun y => (P (pt (j + 1) y)).comp (Q j y) := funext (hQs j)
-      rw [h2]
-      exact h1.clm_comp (ih (by omega))
-  let W := LinearMap.range (P y₀ : (Fin N → ℝ) →ₗ[ℝ] (Fin N → ℝ))
-  let bW : Module.Basis (Fin r) ℝ W := Module.finBasisOfFinrankEq ℝ W (hrank y₀ hy₀)
-  let b : Fin r → (Fin N → ℝ) := fun i => (bW i : Fin N → ℝ)
-  have hb : LinearIndependent ℝ b := bW.linearIndependent.map' W.subtype W.ker_subtype
-  have hfix : ∀ z x, x ∈ LinearMap.range (P z : (Fin N → ℝ) →ₗ[ℝ] (Fin N → ℝ)) → z ∈ K →
-      P z x = x := by
-    rintro z x ⟨w, rfl⟩ hz
-    have h := congrArg (fun T => T w) (hidem z hz)
-    simpa using h
-  have hinv : ∀ j ≤ L, ∀ y ∈ K, LinearIndependent ℝ (fun i => Q j y (b i)) ∧
-      ∀ i, Q j y (b i) ∈ LinearMap.range (P (pt j y) : (Fin N → ℝ) →ₗ[ℝ] (Fin N → ℝ)) := by
-    intro j
-    induction j with
-    | zero =>
-      intro _ y hy
-      have hbi : ∀ i, b i ∈ W := fun i => (bW i).2
-      have hQb : ∀ i, Q 0 y (b i) = b i := fun i => by
-        rw [hQ0]
-        exact hfix y₀ _ (hbi i) hy₀
-      refine ⟨?_, fun i => ?_⟩
-      · simp_rw [hQb]
-        exact hb
-      · rw [hQb, hpt0]
-        exact hbi i
-    | succ j ih =>
-      intro hj y hy
-      obtain ⟨hli, hmem⟩ := ih (by omega) y hy
-      have hzK : pt j y ∈ K := hptK j (by omega) y hy
-      have hz'K : pt (j + 1) y ∈ K := hptK (j + 1) hj y hy
-      have hclose : ‖P (pt (j + 1) y) - P (pt j y)‖ < 1 / 2 := by
-        rw [← dist_eq_norm]
-        exact hδP _ hz'K _ hzK (hptd j y hy)
-      refine ⟨?_, fun i => ?_⟩
-      · simp_rw [hQs]
-        have hdisj : Disjoint (Submodule.span ℝ (Set.range fun i => Q j y (b i)))
-            (LinearMap.ker (P (pt (j + 1) y) : (Fin N → ℝ) →ₗ[ℝ] (Fin N → ℝ))) := by
-          rw [Submodule.disjoint_def]
-          intro x hx hxk
-          have hxW : x ∈ LinearMap.range (P (pt j y) : (Fin N → ℝ) →ₗ[ℝ] (Fin N → ℝ)) :=
-            (Submodule.span_le.2 (by rintro _ ⟨i, rfl⟩; exact hmem i)) hx
-          have hPx : P (pt j y) x = x := hfix _ _ hxW hzK
-          have hk : P (pt (j + 1) y) x = 0 := hxk
-          have h1 : ‖x‖ ≤ 1 / 2 * ‖x‖ := by
-            calc ‖x‖ = ‖(P (pt (j + 1) y) - P (pt j y)) x‖ := by
-                    rw [sub_apply, hk, hPx, zero_sub, norm_neg]
-              _ ≤ ‖P (pt (j + 1) y) - P (pt j y)‖ * ‖x‖ := ContinuousLinearMap.le_opNorm _ _
-              _ ≤ 1 / 2 * ‖x‖ := by gcongr
-          have h2 : ‖x‖ = 0 := by linarith [norm_nonneg x]
-          exact norm_eq_zero.1 h2
-        exact hli.map hdisj
-      · rw [hQs]
-        exact ⟨_, rfl⟩
-  refine ⟨fun y i => Q L y (b i), ?_, fun y hy => ?_⟩
-  · exact continuousOn_pi.2 fun i => (hQc L le_rfl).clm_apply continuousOn_const
-  · obtain ⟨h1, h2⟩ := hinv L le_rfl y hy
-    refine ⟨h1, fun i => ?_⟩
-    have h3 := h2 i
-    rwa [hptL] at h3
 
 theorem exists_continuous_kernel_frame {d N r s : ℕ} {K : Set (Fin d → ℝ)}
     (hK : IsCompact K) (hKc : Convex ℝ K)
@@ -221,7 +102,7 @@ theorem exists_continuous_kernel_frame {d N r s : ℕ} {K : Set (Fin d → ℝ)}
       exact hsurj y hy
     rw [htop, finrank_top, Module.finrank_fin_fun, Module.finrank_fin_fun] at h
     omega
-  obtain ⟨F, hFc, hF⟩ := exists_frame_of_projections hK hKc P hPc hPidem hrank
+  obtain ⟨F, hFc, hF⟩ := Topology.exists_frame_of_projections hK hKc P hPc hPidem hrank
   refine ⟨F, hFc, fun y hy => ⟨(hF y hy).1, fun i => ?_⟩⟩
   have h := (hF y hy).2 i
   rw [hrange y hy, LinearMap.mem_ker, Matrix.mulVecLin_apply] at h

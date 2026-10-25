@@ -524,7 +524,7 @@ theorem fineLocal_support
     tsupport (fineLocalComp (I := I) (M := M) r s φ S α P) ⊆
       Chart.chartTargetEuclid (I := I) (M := M) α := by
   unfold fineLocalComp
-  exact Chart.ChartTower.tsupport_chartPushedRaw_pou_mul_subset_target
+  exact Sobolev.Chart.tsupport_chartPushedRaw_pou_mul_subset_target
     (I := I) (M := M) α
       (fun x => (φ : M → ℝ) x *
         secCompRaw (I := I) (M := M) r s S α P.1 P.2 x)
@@ -537,7 +537,7 @@ theorem fineLocal_compact
     HasCompactSupport
       (fineLocalComp (I := I) (M := M) r s φ S α P) := by
   unfold fineLocalComp
-  exact Chart.ChartTower.hasCompactSupport_chartPushedRaw_pou_mul
+  exact Sobolev.Chart.hasCompactSupport_chartPushedRaw_pou_mul
     (I := I) (M := M) α
       (fun x => (φ : M → ℝ) x *
         secCompRaw (I := I) (M := M) r s S α P.1 P.2 x)

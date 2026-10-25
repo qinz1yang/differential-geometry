@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLower
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Affine
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.WeakGradient
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
 
 noncomputable section
 
@@ -44,27 +45,6 @@ private theorem gradLpOfWitness_eq (hΩ : IsOpen Ω)
   change h₁.weakGrad_memLp.toLp h₁.weakGrad x = h₂.weakGrad_memLp.toLp h₂.weakGrad x
   rw [h₁x, h₂x]
   exact PiLp.ext hx
-
-omit [NeZero d] in
-private theorem gradient_coordinate_sum_le {u : E → ℝ}
-    (hu : DeGiorgi.MemW1pWitness 2 u Ω) :
-    (∑ j : Fin d, eLpNorm (fun x => hu.weakGrad x j) 2 (volume.restrict Ω)) ≤
-      ENNReal.ofReal ((d : ℝ) * ‖DeGiorgi.gradLpOfWitness hu‖) := by
-  have hnorm : eLpNorm hu.weakGrad 2 (volume.restrict Ω) =
-      ENNReal.ofReal ‖DeGiorgi.gradLpOfWitness hu‖ := by
-    rw [DeGiorgi.gradLpOfWitness, Lp.norm_toLp,
-      ENNReal.ofReal_toReal hu.weakGrad_memLp.eLpNorm_lt_top.ne]
-  have hcoord (j : Fin d) : eLpNorm (fun x => hu.weakGrad x j) 2 (volume.restrict Ω) ≤
-      ENNReal.ofReal ‖DeGiorgi.gradLpOfWitness hu‖ := by
-    rw [← hnorm]
-    exact eLpNorm_mono_ae (hu.weakGrad_component_memLp j).aestronglyMeasurable
-      (Eventually.of_forall fun x => PiLp.norm_apply_le _ j)
-  calc
-    _ ≤ ∑ _j : Fin d, ENNReal.ofReal ‖DeGiorgi.gradLpOfWitness hu‖ :=
-      Finset.sum_le_sum fun j _ => hcoord j
-    _ = ENNReal.ofReal (∑ _j : Fin d, ‖DeGiorgi.gradLpOfWitness hu‖) :=
-      (ENNReal.ofReal_sum_of_nonneg fun _ _ => norm_nonneg _).symm
-    _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
 private theorem affine_energy_compactness
     {ι : Type*} [Fintype ι] (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)

@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Topology.Manifold.Small
 import DifferentialGeometry.Analysis.Calculus.FiniteLevels
 import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
+import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
 
 set_option autoImplicit false
 
@@ -174,29 +175,6 @@ end Thin
 
 section Levels
 
-private theorem exists_pos_lt_of_finset {ι : Type*} (s : Finset ι) (g : ι → ℝ)
-    (hg : ∀ i ∈ s, 0 < g i) : ∃ δ : ℝ, 0 < δ ∧ ∀ i ∈ s, δ < g i := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨1, one_pos, by simp⟩
-  | insert a s ha ih =>
-    obtain ⟨δ, hδ, hδs⟩ := ih (fun i hi => hg i (Finset.mem_insert_of_mem hi))
-    have ha' := hg a (Finset.mem_insert_self a s)
-    refine ⟨min δ (g a / 2), lt_min hδ (half_pos ha'), fun i hi => ?_⟩
-    rcases Finset.mem_insert.mp hi with rfl | hi
-    · exact (min_le_right _ _).trans_lt (half_lt_self ha')
-    · exact (min_le_left _ _).trans_lt (hδs i hi)
-
-private theorem exists_levels (C : Finset ℝ) {ε : ℝ} (hε : 0 < ε)
-    (hεC : ∀ c ∈ C, ε < c) (hgap : ∀ c ∈ C, ∀ c' ∈ C, c ≠ c' → 2 * ε < |c - c'|) :
-    ∃ (m : ℕ) (level : Fin (m + 1) → ℝ), StrictMono level ∧ 0 < level 0 ∧
-      (∀ c ∈ C, c + ε ≤ level (Fin.last m)) ∧
-      (∀ j c, c ∈ C → ε ≤ |level j - c|) ∧
-      (∀ c ∈ C, ∃ i : Fin m, level i.castSucc = c - ε ∧ level i.succ = c + ε) ∧
-      (∀ c ∈ C, ∀ i : Fin m, c ∈ Ioo (level i.castSucc) (level i.succ) →
-        level i.castSucc = c - ε ∧ level i.succ = c + ε) := by
-  exact DifferentialGeometry.exists_strictMono_levels_separating_finset C hε hεC hgap
-
 end Levels
 
 section Assembly
@@ -238,13 +216,13 @@ private theorem exists_baseMorseData_of_morse {B : CompactSurface.{0}} {r : B.Ca
     · obtain ⟨R, hR, χ, h⟩ := exists_quadratic_chart_of_isInteriorPoint hr hc.1 hc.2 hidx
       exact ⟨R, hR, fun _ => ⟨χ, h⟩⟩
   choose! R hRpos hRchart using hext
-  obtain ⟨δ₁, hδ₁, hδ₁C⟩ := exists_pos_lt_of_finset Cv id hCvpos
-  obtain ⟨δ₂, hδ₂, hδ₂C⟩ := exists_pos_lt_of_finset ((Cv ×ˢ Cv).filter fun q => q.1 ≠ q.2)
+  obtain ⟨δ₁, hδ₁, hδ₁C⟩ := Finset.exists_pos_lt_bounds Cv id hCvpos
+  obtain ⟨δ₂, hδ₂, hδ₂C⟩ := Finset.exists_pos_lt_bounds ((Cv ×ˢ Cv).filter fun q => q.1 ≠ q.2)
     (fun q => |q.1 - q.2| / 2) (by
       intro q hq
       have hne := (Finset.mem_filter.mp hq).2
       exact half_pos (abs_pos.mpr (sub_ne_zero.mpr hne)))
-  obtain ⟨δ₃, hδ₃, hδ₃C⟩ := exists_pos_lt_of_finset Cs (fun p => R p ^ 2 / 2)
+  obtain ⟨δ₃, hδ₃, hδ₃C⟩ := Finset.exists_pos_lt_bounds Cs (fun p => R p ^ 2 / 2)
     (fun p hp => half_pos (pow_pos (hRpos p hp) 2))
   set ε := min δ₁ (min δ₂ δ₃)
   have hε : 0 < ε := lt_min hδ₁ (lt_min hδ₂ hδ₃)
@@ -258,7 +236,7 @@ private theorem exists_baseMorseData_of_morse {B : CompactSurface.{0}} {r : B.Ca
     change δ₂ < |c - c'| / 2 at h
     linarith
   obtain ⟨m, level, hmono, hlevel0, hlast, hdist, hslab1, hslab2⟩ :=
-    exists_levels Cv hε hεC hgap
+    exists_strictMono_levels_separating_finset Cv hε hεC hgap
   set κ := min ε (level 0) / 4
   have hκ : 0 < κ := by positivity
   have hκε : 2 * κ < ε := by

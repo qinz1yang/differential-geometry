@@ -208,7 +208,7 @@ theorem negHalfArg_deriv_on {S R J R' I' : ℝ} (hS : 0 < S) (hI : J = 0) (hR : 
 
 theorem det_mul_cross (A : ℂ →ₗ[ℝ] ℂ) (N V : ℂ) :
     (A N).re * (A V).im - (A V).re * (A N).im = A.det * (N.re * V.im - V.re * N.im) := by
-  rw [LinearMap.det_complex]
+  rw [Geometry.complex_linearMap_det]
   have hN : A N = N.re • A 1 + N.im • A I := by
     conv_lhs => rw [← Complex.re_add_im N]
     rw [map_add, show (N.im : ℂ) * I = N.im • I by simp [Complex.real_smul],

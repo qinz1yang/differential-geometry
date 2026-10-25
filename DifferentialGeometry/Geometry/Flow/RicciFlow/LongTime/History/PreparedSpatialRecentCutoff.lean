@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffArith
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPrefixChain
 
 set_option autoImplicit false
 noncomputable section
@@ -32,65 +34,11 @@ private theorem horizon_lt_half_activation (n : ℕ) :
     simp only [preparedSpatialHorizon, activation, pow_succ]
     nlinarith
 
-private theorem nominal_bound_of_samePresentation
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
-    {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
-    (R : E.SamePresentation F)
-    (f : Nonempty E.transition.trace.tubes.Index → ℝ)
-    (f' : Nonempty F.transition.trace.tubes.Index → ℝ)
-    (hf : HEq f f') (hbound : ∀ h, f' h ≤ bound) :
-    ∀ h, f h ≤ bound := by
-  cases R.incomingStage_eq
-  cases R.outgoingStage_eq
-  cases R.leftTime_eq
-  cases R.eventTime_eq
-  cases E
-  cases F
-  cases R.discarded_eq
-  cases R.capped_eq
-  cases eq_of_heq R.transition_heq
-  cases eq_of_heq hf
-  exact hbound
-
-private theorem record_bound_of_prefix
-    {H J : ObservedHistory.{u}} {pH pJ : CutoffParameters}
-    (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i pH)
-    (records : ∀ i : Fin J.eventCount, GeometricCutoffRecord J i pJ)
-    (hp : H.IsPrefixOf J) (hn : H.eventCount ≤ J.eventCount)
-    (hrecords : ∀ i : Fin H.eventCount,
-      HEq (records (i.castLE hn)).nominalRadius (old i).nominalRadius)
-    {cut bound : ℝ}
-    (hbound : ∀ i : Fin H.eventCount, cut < H.time i.succ →
-      ∀ h, (old i).nominalRadius h ≤ bound)
-    (i : Fin J.eventCount) (hpast : J.time i.succ ≤ H.horizon)
-    (hafter : cut < J.time i.succ) :
-    ∀ h, (records i).nominalRadius h ≤ bound := by
-  let a : Icc (0 : ℝ) J.horizon := ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩
-  have hi : i.val < (J.restrict a).eventCount :=
-    (J.event_reached_iff a i).mp hpast
-  let iR : Fin (J.restrict a).eventCount := ⟨i.val, hi⟩
-  let j : Fin H.eventCount := Fin.cast hp.presentation.count_eq iR
-  have hj : j.castLE hn = i := Fin.ext rfl
-  have hE : (J.event i).SamePresentation (H.event j) :=
-    hp.presentation.event_eq iR
-  have hnom : HEq (records i).nominalRadius (old j).nominalRadius := by
-    have h := hrecords j
-    rw [hj] at h
-    exact h
-  exact nominal_bound_of_samePresentation hE _ _ hnom
-    (hbound j (by rw [← hE.eventTime_eq]; exact hafter))
-
-private theorem cutoff_factor_antitone :
-    Antitone (fun n : ℕ => 1 / ((n : ℝ) + 2)) := by
-  intro m n hmn
-  have hmn' : (m : ℝ) ≤ n := Nat.cast_le.mpr hmn
-  exact one_div_le_one_div_of_le (by positivity) (by linarith)
-
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
   (S : PreparedSpatialChain pBase C P g)
 
-private theorem state_radius_antitone : Antitone (fun n => (S.state n).radius) :=
+theorem state_radius_antitone : Antitone (fun n => (S.state n).radius) :=
   antitone_nat_of_succ_le fun n => (S.successor n).radius_le
 
 private theorem tail_records_bound (k m : ℕ) (hkm : k + 1 ≤ m) :
@@ -103,14 +51,14 @@ private theorem tail_records_bound (k m : ℕ) (hkm : k + 1 ≤ m) :
   | succ m hkm ih =>
     intro i hafter
     by_cases hpast : (S.state (m + 1)).history.time i.succ ≤ (S.state m).history.horizon
-    · exact record_bound_of_prefix (S.state m).records (S.state (m + 1)).records
+    · exact PDE.RicciFlow.Surgery.Topology.nominalRadius_le_of_prefix (S.state m).records (S.state (m + 1)).records
         (S.successor m).initial_prefix.1 (S.successor m).count_le
         (fun j => ((S.successor m).records_preserved j).1) ih i hpast hafter
     · intro h
       have hnew := (S.successor m).recent_records i
         (by simpa only [(S.state m).horizon_eq] using lt_of_not_ge hpast) h
       have hkm' : k ≤ m := (Nat.le_succ k).trans hkm
-      exact hnew.trans (mul_le_mul (cutoff_factor_antitone hkm')
+      exact hnew.trans (mul_le_mul (LongTime.cutoffFactor_antitone hkm')
         (S.state_radius_antitone (Nat.succ_le_succ hkm'))
         (S.state (m + 1)).radius_pos.le (by positivity))
 
@@ -189,6 +137,6 @@ theorem recent_cutoff_decay :
   intro h
   rw [hq]
   exact (hrecord h).trans (mul_le_mul_of_nonneg_right
-    ((cutoff_factor_antitone hNk).trans hfactor) (S.state (k + 1)).radius_pos.le)
+    ((LongTime.cutoffFactor_antitone hNk).trans hfactor) (S.state (k + 1)).radius_pos.le)
 
 end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain

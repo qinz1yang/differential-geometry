@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.OrderZero.Identities
+import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 
 open DifferentialGeometry.TensorMetric
   (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
@@ -52,7 +53,7 @@ theorem abs_g1_inner_le_two_sqrt (g₀ g₁ : SmoothRiemannianMetric I M)
       2 * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w)) := by
   rw [htie x u w]
   refine le_trans (abs_add_le _ _) ?_
-  have h1 := abs_metric_inner_le (I := I) (M := M) g₀ x u w
+  have h1 := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x u w
   have h2 := hb x u w
   have hnn : 0 ≤ Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w) :=
     mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
@@ -66,23 +67,6 @@ theorem abs_g1_inner_le_two_sqrt (g₀ g₁ : SmoothRiemannianMetric I M)
           mul_le_mul_of_nonneg_right hδs1 hnn
         _ = Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w) := one_mul _)
   linarith only [h1, h2']
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem coframeS_one_eq_g0FlatCLM_local
-    (g₀ : SmoothRiemannianMetric I M) (x : M)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin 1 → Fin n) :
-    coframeS (I := I) (M := M) g₀ x 1 e K = g0FlatCLM (I := I) g₀ x (e (K 0)) := by
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply, cotangentToDual_apply,
-    cotangentToDual_apply]
-  rw [show coframeS (I := I) (M := M) g₀ x 1 e K (fun _ : Fin 1 => w) =
-      ∏ k : Fin 1, g₀.inner x (e (K k)) w from coframeS_apply (I := I) (M := M) g₀ x 1 e K _]
-  rw [Fin.prod_univ_one]
-  rw [g0FlatCLM_apply, dualToCotangent_apply]
-  rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -130,7 +114,7 @@ private theorem abs_tensor12_flat_eval_le_fibreNorm_mul_sqrt_local
           ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
             (coframeS (I := I) (M := M) g₀ x 1 e K))
           (fun i : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J i))) from rfl]
-    rw [coframeS_one_eq_g0FlatCLM_local (I := I) (M := M) g₀ x e K]
+    rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
   have hWd : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
         (g0FlatCLM (I := I) g₀ x d) =
       ∑ k : Fin n, g₀.inner x (e k) d •
@@ -374,62 +358,6 @@ theorem exists_fixed_connectionDifference_sqrt_bound (g₀ g_bg : SmoothRiemanni
         have hprod_nn : 0 ≤ Sv * Sw := mul_nonneg hSv_nn hSw_nn
         nlinarith only [hWnorm, hprod_nn, hSv_nn, hSw_nn, hNW_nn]
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private theorem covGrad_connectionDifferenceSection_flat_eval_eq_inner_local
-    (g₀ g_c : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g_c g₀)).toSection x)
-          (g0FlatCLM (I := I) g₀ x
-            (covDerivConnectionDifference (I := I) g₀ g_c
-              (smoothExtensionTangent (I := I) x v)
-              (smoothExtensionTangent (I := I) x w)
-              (smoothExtensionTangent (I := I) x u) x)))
-        (Fin.cons v (Fin.cons u ![w])) =
-      g₀.inner x
-        (covDerivConnectionDifference (I := I) g₀ g_c
-          (smoothExtensionTangent (I := I) x v)
-          (smoothExtensionTangent (I := I) x w)
-          (smoothExtensionTangent (I := I) x u) x)
-        (covDerivConnectionDifference (I := I) g₀ g_c
-          (smoothExtensionTangent (I := I) x v)
-          (smoothExtensionTangent (I := I) x w)
-          (smoothExtensionTangent (I := I) x u) x) := by
-  classical
-  set A : TangentSpace I x :=
-    covDerivConnectionDifference (I := I) g₀ g_c
-      (smoothExtensionTangent (I := I) x v)
-      (smoothExtensionTangent (I := I) x w)
-      (smoothExtensionTangent (I := I) x u) x with hA_def
-  set Xsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x v)
-      (smoothExtensionTangent_contMDiff (I := I) x v) with hXsec_def
-  set Ysec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x u)
-      (smoothExtensionTangent_contMDiff (I := I) x u) with hYsec_def
-  set Zsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x w)
-      (smoothExtensionTangent_contMDiff (I := I) x w) with hZsec_def
-  have hXx : Xsec x = v := smoothExtensionTangent_eq (I := I) x v
-  have hYx : Ysec x = u := smoothExtensionTangent_eq (I := I) x u
-  have hZx : Zsec x = w := smoothExtensionTangent_eq (I := I) x w
-  have hA_bridge : covDerivConnectionDifference (I := I) g₀ g_c Xsec Zsec Ysec x = A := by
-    rw [hA_def]; rfl
-  obtain ⟨om, hom⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := Tensor0SModel 1 ℝ E) (V := fun y : M => Tensor0SSpace 1 I y) x
-    (g0FlatCLM (I := I) g₀ x A)
-  have hbridge := connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) g_c g₀ om Xsec Ysec Zsec x
-  rw [hom, hXx, hYx, hZx, hA_bridge] at hbridge
-  have hflatA : (g0FlatCLM (I := I) g₀ x A) (fun _ : Fin 1 => A) = g₀.inner x A A := by
-    rw [show (g0FlatCLM (I := I) g₀ x A) (fun _ : Fin 1 => A) =
-        cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x A) A from
-      (cotangentToDual_apply (I := I) (x := x) _ _).symm]
-    rw [cotangentToDual_g0FlatCLM (I := I) g₀ x A A]
-  rw [hflatA] at hbridge
-  rw [hA_def]
-  exact hbridge
-
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -466,7 +394,7 @@ theorem exists_fixed_covDerivConnectionDifference_sqrt_bound
   have hAA_nn : 0 ≤ g₀.inner x A A := metric_inner_self_nonneg (I := I) (M := M) g₀ x A
   set NA : ℝ := Real.sqrt (g₀.inner x A A) with hNA_def
   have hNA_nn : 0 ≤ NA := Real.sqrt_nonneg _
-  have hbridge := covGrad_connectionDifferenceSection_flat_eval_eq_inner_local (I := I) (M := M)
+  have hbridge := covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M)
     g₀ g_bg x v w u
   rw [← hA_def, ← hW_def] at hbridge
   have hprim := abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt (I := I) (M := M) g₀ x W A v u

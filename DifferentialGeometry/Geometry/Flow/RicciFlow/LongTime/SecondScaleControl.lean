@@ -86,12 +86,6 @@ theorem secondScaleCg_eight_of_four (hR : ∀ n, 0 < R n) (hL : Tendsto L atTop 
     SecondScaleCg 8 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
   secondScaleCg_eight hR hL (hgoodCg_eight_of_four (fun n => (hR n).le) h)
 
-theorem secondScaleCg_eight_of_four_mono (hR : ∀ n, 0 < R n) (hL : Tendsto L atTop atTop)
-    (h : HgoodCg 4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime) :
-    SecondScaleCg 8 Kh Tn aSeed σ haT hsT has pT seedTrace y R L eps C1 C2 Ctime :=
-  SecondScaleCg.mono (by norm_num) (fun n => (hR n).le)
-    (secondScaleCg_four hR hL h)
-
 end CgSlot
 
 section Cg8Literal
@@ -209,12 +203,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metri
 open DifferentialGeometry.CheegerGromovCompactness
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
-theorem ennreal_margin {dO dp dw dσ : ℝ≥0∞} {Lp Dd Ls s : ℝ} (hLp : 0 ≤ Lp) (hDd : 0 ≤ Dd)
-    (hs : 0 ≤ s) (hgap : Lp + Dd ≤ Ls) (htri : dO ≤ dp + dw)
-    (hp : dp ≤ dσ + ENNReal.ofReal (Lp / s)) (hw : dw ≤ ENNReal.ofReal (Dd / s)) :
-    dO ≤ dσ + ENNReal.ofReal (Ls / s) :=
-  DifferentialGeometry.Analysis.Order.forall_of_forall_two_mul_scale hLp hDd hs hgap htri hp hw
-
 theorem hhalf_of_room {Tn σ R r L : ℕ → ℝ} (hR : ∀ n, 0 < R n)
     (hroom : ∀ n, Tn n - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) :
     ∀ n, Tn n - r n ^ 2 / 2 ≤ σ n := fun n => by
@@ -265,7 +253,7 @@ theorem sliceLocalization_of_hdistC {Lp Ls : ℕ → ℝ} (hR : ∀ᶠ n in atTo
     have h2 : -σ' / R n = -(σ' / R n) := neg_div _ _
     rw [hv]
     linarith
-  exact ennreal_margin hLpn hDd.le (Real.sqrt_nonneg _) hgapn
+  exact Analysis.Order.forall_of_forall_two_mul_scale hLpn hDd.le (Real.sqrt_nonneg _) hgapn
     (riemannianEDistOf_triangle _ _ _ _) (hn x₁ hx₁ v hav hvt hvT tr₁) hw.le
 
 theorem sliceLocalization_of_hdistC_half (hR : ∀ᶠ n in atTop, 0 < R n)

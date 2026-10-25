@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPoin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -21,14 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-open private ObservedHistory.isScaledSurvivor ObservedHistory.riemannianBallOf_scaleMetric_eq
-  ObservedHistory.mem_Icc_of_mem_window
-  ObservedHistory.exists_isScaledSurvivor_of_isTracedRegion
-  ObservedHistory.exists_curvDerivNorm_bound_of_window
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.comp_inclusion_eq_of_backward_maps
-  ObservedHistory.scaleMetric_restrictOpenOfSubset
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.isScaledSurvivor ObservedHistory.riemannianBallOf_scaleMetric_eq ObservedHistory.mem_Icc_of_mem_window ObservedHistory.exists_isScaledSurvivor_of_isTracedRegion ObservedHistory.exists_curvDerivNorm_bound_of_window ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.scaleMetric_restrictOpenOfSubset from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -210,7 +204,7 @@ theorem blowup_core
       (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) x 1) := by
       rw [hn.2.2.1]
-      apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
+      apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
       refine (riemannianClosedBallOf_subset_of_add_radius_le _ (Nat.cast_nonneg _) zero_le_one
         ?_ hx).trans (hsubW k n hn)
       push_cast

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryProducerBase
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
 
 set_option autoImplicit false
 
@@ -25,14 +26,6 @@ theorem cuspMap_not_mem_range_inclusion {H : FiniteVolumeHyperbolicModel.{u}}
   rw [← hxp] at hp
   exact lt_irrefl _ hp
 
-theorem cuspMap_inj {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
-    {q q' : Fin T.count} {p p' : CuspHalfSpace} (h : T.cuspMap q p = T.cuspMap q' p') :
-    q = q' ∧ p = p' := by
-  by_cases hq : q = q'
-  · subst hq
-    exact ⟨rfl, (T.cuspEmbedding q).isEmbedding.injective h⟩
-  · exact absurd h (fun h' => Set.disjoint_left.mp (T.cusp_disjoint hq) ⟨p, rfl⟩ ⟨p', h'.symm⟩)
-
 section Out
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
@@ -55,7 +48,7 @@ theorem stageCusp_ne_collar (x y : SliceIdx D) {p : CuspHalfSpace} (hp : p ∈ c
     · subst hc
       have heq : (⟨_, hpd⟩ : cores.domain c t) = ⟨_, hpd'⟩ :=
         (cores.embedding c t ht).isEmbedding.injective (a₁ := ⟨_, hpd⟩) (a₂ := ⟨_, hpd'⟩) h
-      have h2 := (cuspMap_inj (D.truncation c) (congrArg Subtype.val heq)).2
+      have h2 := (cuspMap_eq (D.truncation c) (congrArg Subtype.val heq)).2
       have h3 : p.2.val 0 = (halfSpacePoint s hs0).val 0 := congrArg (fun z : CuspHalfSpace => z.2.val 0) h2
       rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero] at h3
       linarith
@@ -68,7 +61,7 @@ theorem stageCusp_ne_collar (x y : SliceIdx D) {p : CuspHalfSpace} (hp : p ∈ c
       rw [TruncatedCutData.truncation, truncationAtLevel_core_image]
       refine Or.inr (mem_iUnion.mpr ⟨q', ⟨(t'', halfSpaceOneLift (s + D.level)), ⟨trivial, ?_⟩, ?_⟩⟩)
       · change (halfSpaceOneLift (s + D.level)).val 0 ≤ D.level
-        rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg (by linarith [D.two_le])]; linarith
+        rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith [D.two_le])]; linarith
       · exact (levelSignedCollar_apply (D.base c') D.level q' (t'', s)).symm
     by_cases hc : c = c'
     · subst hc

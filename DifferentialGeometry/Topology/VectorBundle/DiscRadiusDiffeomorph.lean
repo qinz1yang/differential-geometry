@@ -89,7 +89,7 @@ abbrev bundleRadiusBoundaryModel {m : ℕ} (hd : Module.finrank ℝ (EB × F) = 
   (IB.prod 𝓘(ℝ, F)).transContinuousLinearEquiv (bundleRadiusBoundaryEquiv hd)
 
 omit [IB.Boundaryless] [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-private theorem radiusSquared_smooth {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1) :
+theorem radiusSquared_smooth {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1) :
     ContMDiff (bundleRadiusBoundaryModel (IB := IB) hd) 𝓘(ℝ, ℝ) ∞
       (fiberRadiusSquared (F := F) (V := V)) :=
   (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_left.mpr
@@ -294,7 +294,7 @@ theorem normDiscRadiusDiffeomorph_apply {m : ℕ} (hd : Module.finrank ℝ (EB �
     (normDiscRadiusDiffeomorph (IB := IB) hd S T hS hT z).val =
       (⟨z.val.proj, (T / S) • z.val.2⟩ : TotalSpace F V) := rfl
 
-private theorem circleLineBundle_total_dimension :
+theorem circleLineBundle_total_dimension :
     Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1)) × ℝ) = 1 + 1 := by simp
 
 def circleLineDiscRadiusTwo :

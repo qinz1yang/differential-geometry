@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import Mathlib.Topology.UniformSpace.Dini
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 
 set_option autoImplicit false
 
@@ -32,13 +33,7 @@ private local instance bundleReadingsBilinNormedGroup :
   ContinuousLinearMap.toNormedAddCommGroup
 
 omit [FiniteDimensional ℝ E] in
-private theorem bundleReadings_two_le {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
-  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast hr
-  calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
-    _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
-
-omit [FiniteDimensional ℝ E] in
-private theorem tendsto_bilin_apply₂ {X : Type*} {l : Filter X}
+theorem tendsto_bilin_apply₂ {X : Type*} {l : Filter X}
     {B : X → E →L[ℝ] E →L[ℝ] ℝ} {B₀ : E →L[ℝ] E →L[ℝ] ℝ} {u v : X → E} {u₀ v₀ : E}
     (hB : Tendsto B l (𝓝 B₀)) (hu : Tendsto u l (𝓝 u₀)) (hv : Tendsto v l (𝓝 v₀)) :
     Tendsto (fun i => B i (u i) (v i)) l (𝓝 (B₀ u₀ v₀)) := by
@@ -163,7 +158,7 @@ theorem tendsto_inner_of_tendsto_tangentBundle {r : ℕ∞} (hr : 1 ≤ r)
   have hz : Tendsto (fun k => ψ (x k)) l (𝓝 (ψ x₀)) :=
     (continuousAt_extChartAt x₀).tendsto.comp hx
   have hc : ContinuousAt (chartCoeff G x₀) (ψ x₀) :=
-    ((contDiffOn_chartCoeff G (bundleReadings_two_le hr) x₀).continuousOn).continuousAt
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt
       ((isOpen_extChartAt_target x₀).mem_nhds (mem_extChartAt_target x₀))
   have hlim := tendsto_bilin_apply₂ (hc.tendsto.comp hz) hra hrb
   have h0 : chartCoeff G x₀ (ψ x₀) α β = G.inner x₀ α β := by
@@ -248,7 +243,7 @@ theorem tendsto_pullback_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     filter_upwards [hσ.eventually (hexh _ hx.isCompact_insert_range)] with k hk
     exact hk (mem_insert_of_mem _ (mem_range_self k))
   have hccont : ContinuousAt c z₀ :=
-    ((contDiffOn_chartCoeff G (bundleReadings_two_le hr) x₀).continuousOn).continuousAt htgt
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt htgt
   have hBlim : Tendsto (fun k => B (σ k) (ψ (x k))) atTop (𝓝 (c z₀)) := by
     refine (hccont.tendsto.comp hzlim).congr_dist ?_
     rw [Metric.tendsto_nhds]
@@ -288,10 +283,10 @@ theorem exists_subseq_tendsto_tangentBundle_of_inner_le {r : ℕ∞} (hr : 1 ≤
   have hzlim : Tendsto (fun k => ψ (x k)) atTop (𝓝 z₀) :=
     (continuousAt_extChartAt x₀).tendsto.comp hx
   have hccont : ContinuousAt c z₀ :=
-    ((contDiffOn_chartCoeff G (bundleReadings_two_le hr) x₀).continuousOn).continuousAt htgt
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt htgt
   have hClim : Tendsto (fun k => c (ψ (x k))) atTop (𝓝 (c z₀)) := hccont.tendsto.comp hzlim
   have hco : IsCoercive (c z₀) :=
-    DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun _ hv =>
+    ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
       chartCoeff_pos G x₀ hz₀t hv
   obtain ⟨κ, hκ, hκu⟩ := hco
   have hnear : ∀ᶠ k in atTop, ‖c (ψ (x k)) - c z₀‖ < κ / 2 := by

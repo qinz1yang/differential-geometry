@@ -26,7 +26,7 @@ variable {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
   [IsManifold I ∞ M] [IsManifold J ∞ N]
 
 omit [FiniteDimensional ℝ E] in
-private theorem smooth_frame_section
+theorem smooth_frame_section
     (e : Trivialization E (Bundle.TotalSpace.proj : TangentBundle I M → M))
     [MemTrivializationAtlas e] {U : Set M} (hU : U ⊆ e.baseSet)
     {g : M → E} (hg : ContMDiffOn I 𝓘(ℝ, E) ∞ g U) :

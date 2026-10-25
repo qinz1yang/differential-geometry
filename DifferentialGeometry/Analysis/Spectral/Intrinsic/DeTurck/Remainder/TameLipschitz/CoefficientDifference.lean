@@ -38,20 +38,8 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
 open DifferentialGeometry.Integral.DivergenceTheorem
   (extChartAt_target_subset_interior_of_boundaryless)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField
-  pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness
-  linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero
-  exists_linearizedRicci_covariantJet_coeffFields ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply
-  linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz
-  linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff
-  linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff
-  linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth
-  linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff
-  exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand
-  unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
-  ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
-  riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero exists_linearizedRicciOrder1DivCoeff ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection) open DifferentialGeometry.Analysis.Spectral (operatorFieldApplication_zero_left)
+
 open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
@@ -193,7 +181,7 @@ private theorem lieTerm_covariantJet_coeffFields_perOrder_data
       refine ⟨?_, ?_, ?_⟩
       · refine le_trans (symmAbsorbedCoeff_riemannianFiberNormSq_le (I := I) (M := M) g₀ 0 _ σ'₀ x)
           ?_
-        have hadd := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+        have hadd := ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
           (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieCoeffField (I := I)
             (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
@@ -418,7 +406,7 @@ private theorem lieTerm_covariantJet_coeffFields_C0_engine_data
     exact hkey 4 Φ₂ s (fun i hi =>
       (hL2 i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) s hs).2.2)
 
-private theorem lieTerm_covariantJet_coeffFields_C0_engine
+theorem lieTerm_covariantJet_coeffFields_C0_engine
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -487,63 +475,7 @@ private theorem lieTerm_covariantJet_coeffFields_C0_engine
   · exact jointContMDiff_toModel_continuous_slice (I := I) g₀ 4 2 Φ₂
       (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hj2
 
-private theorem exists_lieTerm_covariantJet_coeffFields_ballUniform
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
-    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
-    ∃ ΛL B : ℝ, 0 ≤ ΛL ∧ 0 ≤ B ∧
-      ∀ (T T' : SmoothCcTensor g₀ 0 2)
-        {δ : ℝ} (hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-        {δ' : ℝ} (hδ'_le : δ' ≤ δ₀)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ'),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
-        ∃ (Φ₀ : ℝ → SmoothCcTensor g₀ 2 2) (Φ₁ : ℝ → SmoothCcTensor g₀ 3 2)
-          (Φ₂ : ℝ → SmoothCcTensor g₀ 4 2),
-          linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 Φ₀
-            (δ := δ) (δ' := δ') ∧
-          linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 3 Φ₁
-            (δ := δ) (δ' := δ') ∧
-          linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 4 Φ₂
-            (δ := δ) (δ' := δ') ∧
-          linearizedRicciCovariantJetJointContinuity (I := I) (M := M) g₀ 2 Φ₀
-            (δ := δ) (δ' := δ') ∧
-          linearizedRicciCovariantJetJointContinuity (I := I) (M := M) g₀ 3 Φ₁
-            (δ := δ) (δ' := δ') ∧
-          linearizedRicciCovariantJetJointContinuity (I := I) (M := M) g₀ 4 Φ₂
-            (δ := δ) (δ' := δ') ∧
-          (∀ (s : ℝ), s ∈ Set.Ioo (0 : ℝ) 1 →
-            ∀ (x : M) (v : Fin 2 → E),
-              linearizedDeTurckLieAt (I := I) g₀ g_bg T T'
-                  (lt_of_le_of_lt hδ_le hδ₀) hδ (lt_of_le_of_lt hδ'_le hδ₀) hδ'
-                  x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
-                    ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) s =
-                unitModel (I := I) (M := M) g₀ 2
-                  (operatorFieldApply (I := I) (M := M) g₀ 2 2 (Φ₀ s)
-                      (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))
-                    + operatorFieldApply (I := I) (M := M) g₀ 3 2 (Φ₁ s)
-                      (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
-                    + operatorFieldApply (I := I) (M := M) g₀ 4 2 (Φ₂ s)
-                      (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x v) ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
-            Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x ((Φ₀ s).toSection x)) ≤ ΛL)
-              ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
-            Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x ((Φ₁ s).toSection x)) ≤ ΛL)
-              ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
-            Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x ((Φ₂ s).toSection x)) ≤ ΛL)
-              ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1,
-            (∑ i ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 2 2 i (Φ₀ s)‖ ^ 2) ≤ B ^ 2) ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1,
-            (∑ i ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 3 2 i (Φ₁ s)‖ ^ 2) ≤ B ^ 2) ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1,
-            (∑ i ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 4 2 i (Φ₂ s)‖ ^ 2) ≤ B ^ 2) :=
-  lieTerm_covariantJet_coeffFields_C0_engine (I := I) g₀ g_bg a ha_super hR hδ₀
-
-private theorem exists_lieTermCoeff_ballUniform_C0_sup
+theorem exists_lieTermCoeff_ballUniform_C0_sup
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -586,7 +518,7 @@ private theorem exists_lieTermCoeff_ballUniform_C0_sup
             2) := by
   classical
   obtain ⟨ΛL, B, hΛL_nn, hB_nn, hbrick⟩ :=
-    exists_lieTerm_covariantJet_coeffFields_ballUniform (I := I) g₀ g_bg a ha_super hR hδ₀
+    lieTerm_covariantJet_coeffFields_C0_engine (I := I) g₀ g_bg a ha_super hR hδ₀
   refine ⟨ΛL, hΛL_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball
   obtain ⟨Φ₀, Φ₁, Φ₂, hj0, hj1, hj2, hc0, hc1, hc2, hid, hb0, hb1, hb2, _, _, _⟩ :=
@@ -686,56 +618,6 @@ private theorem exists_lieTermCoeff_ballUniform_C0_sup
       ((hc2 x).mono (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt))
       (fun t ht => hb2 t ht x)
 
-private theorem deTurckLieTerm_operatorFieldApplication_graded_ballUniform
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
-    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
-    ∃ ΛL : ℝ, 0 ≤ ΛL ∧
-      ∀ (T T' : SmoothCcTensor g₀ 0 2)
-        {δ : ℝ} (hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-        {δ' : ℝ} (hδ'_le : δ' ≤ δ₀)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ'),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
-        ∃ (L₀ : SmoothCcTensor g₀ 2 2) (L₁ : SmoothCcTensor g₀ 3 2) (L₂ : SmoothCcTensor g₀ 4 2),
-          (∀ (x : M) (v : Fin 2 → E),
-            lieDerivMetricClm (I := I)
-                  (tensorSectionRealizeMetric (I := I) g₀ T (lt_of_le_of_lt hδ_le hδ₀) hδ)
-                  (deTurckVF (I := I)
-                    (smoothRiemannianMetricToInfty (I := I)
-                      (tensorSectionRealizeMetric (I := I) g₀ T (lt_of_le_of_lt hδ_le hδ₀) hδ))
-                    (smoothRiemannianMetricToInfty (I := I) g_bg)) x
-                  ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
-                  ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) -
-                lieDerivMetricClm (I := I)
-                  (tensorSectionRealizeMetric (I := I) g₀ T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')
-                  (deTurckVF (I := I)
-                    (smoothRiemannianMetricToInfty (I := I)
-                      (tensorSectionRealizeMetric (I := I) g₀ T' (lt_of_le_of_lt hδ'_le hδ₀) hδ'))
-                    (smoothRiemannianMetricToInfty (I := I) g_bg)) x
-                  ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
-                  ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) =
-            unitModel (I := I) (M := M) g₀ 2
-              (operatorFieldApply (I := I) (M := M) g₀ 2 2 L₀
-                (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
-                operatorFieldApply (I := I) (M := M) g₀ 3 2 L₁
-                  (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T')) +
-                operatorFieldApply (I := I) (M := M) g₀ 4 2 L₂
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x v) ∧
-          (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (L₀.toSection x) ≤ ΛL ^ 2) ∧
-          (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x (L₁.toSection x) ≤ ΛL ^ 2) ∧
-          (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (L₂.toSection x) ≤ ΛL ^
-            2) := by
-  classical
-  obtain ⟨ΛL, hΛL_nn, hsup⟩ :=
-    exists_lieTermCoeff_ballUniform_C0_sup (I := I) g₀ g_bg a ha_super hR hδ₀
-  refine ⟨ΛL, hΛL_nn, ?_⟩
-  intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball
-  obtain ⟨L₀, L₁, L₂, hval, hL₀, hL₁, hL₂⟩ :=
-    hsup T T' hδ_le hδ hδ'_le hδ' hTball hT'ball
-  exact ⟨L₀, L₁, L₂, hval, hL₀, hL₁, hL₂⟩
-
 private theorem deTurckRHSCovariantTermDifference_covariantJet_unitModel_ballUniform
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -773,7 +655,7 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_unitModel_ballUni
   obtain ⟨ΛR, hΛR_nn, hRicci⟩ :=
     deTurckRicciCovariantTerm_operatorFieldApplication_graded_ballUniform (I := I) g₀ a ha_super hR hδ₀
   obtain ⟨ΛL, hΛL_nn, hLie⟩ :=
-    deTurckLieTerm_operatorFieldApplication_graded_ballUniform (I := I) g₀ g_bg a ha_super hR hδ₀
+    exists_lieTermCoeff_ballUniform_C0_sup (I := I) g₀ g_bg a ha_super hR hδ₀
   refine ⟨Real.sqrt (2 * ΛR ^ 2 + 2 * ΛL ^ 2), Real.sqrt_nonneg _, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTsymm hT'symm hTball hT'ball
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
@@ -1066,7 +948,7 @@ private theorem deTurckRicciCovariantTerm_operatorFieldApplication_graded_jetL2_
           (∑ i ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 4 2 i R₂‖ ^ 2) ≤ ΓR ^ 2 := by
   classical
   obtain ⟨ΛR, B, hΛR_nn, hB_nn, hbrick⟩ :=
-    exists_ricciCovariantTerm_covariantJet_coeffFields_ballUniform (I := I) g₀ a ha_super hR hδ₀
+    uniform_riemannianFiberNormSq_bound_lichnerowicz_coeffFields (I := I) g₀ a ha_super hR hδ₀
   refine ⟨2 * ΛR, 2 * B, by positivity, by positivity, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTsymm hT'symm hTball hT'ball
   obtain ⟨Φ₀, Φ₁, Φ₂, hj0, hj1, hj2, hc0, hc1, hc2, hid, hb0, hb1, hb2, hjet0, hjet1, hjet2⟩ :=
@@ -1159,7 +1041,7 @@ private theorem deTurckRicciCovariantTerm_operatorFieldApplication_graded_jetL2_
   · intro x
     have hsmul : ((-2 : ℝ) • P₀).toSection x = (-2 : ℝ) • P₀.toSection x := by
       rw [SmoothCcTensor.toSection_smul]; rfl
-    rw [hsmul, riemannianFiberNormSq_smul_value_tame]
+    rw [hsmul, Parabolic.TensorSpectral.riemannianFiberNormSq_smul_local]
     have hPbound : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (P₀.toSection x) ≤ ΛR ^ 2 := by
       rw [hP₀]
       exact riemannianFiberNormSq_pathIntegralCoeffField_le_sq (I := I) (M := M) g₀ 2 2 Φ₀
@@ -1170,7 +1052,7 @@ private theorem deTurckRicciCovariantTerm_operatorFieldApplication_graded_jetL2_
   · intro x
     have hsmul : ((-2 : ℝ) • P₁).toSection x = (-2 : ℝ) • P₁.toSection x := by
       rw [SmoothCcTensor.toSection_smul]; rfl
-    rw [hsmul, riemannianFiberNormSq_smul_value_tame]
+    rw [hsmul, Parabolic.TensorSpectral.riemannianFiberNormSq_smul_local]
     have hPbound : riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x (P₁.toSection x) ≤ ΛR ^ 2 := by
       rw [hP₁]
       exact riemannianFiberNormSq_pathIntegralCoeffField_le_sq (I := I) (M := M) g₀ 3 2 Φ₁
@@ -1181,7 +1063,7 @@ private theorem deTurckRicciCovariantTerm_operatorFieldApplication_graded_jetL2_
   · intro x
     have hsmul : ((-2 : ℝ) • P₂).toSection x = (-2 : ℝ) • P₂.toSection x := by
       rw [SmoothCcTensor.toSection_smul]; rfl
-    rw [hsmul, riemannianFiberNormSq_smul_value_tame]
+    rw [hsmul, Parabolic.TensorSpectral.riemannianFiberNormSq_smul_local]
     have hPbound : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (P₂.toSection x) ≤ ΛR ^ 2 := by
       rw [hP₂]
       exact riemannianFiberNormSq_pathIntegralCoeffField_le_sq (I := I) (M := M) g₀ 4 2 Φ₂
@@ -1277,7 +1159,7 @@ private theorem deTurckLieTerm_operatorFieldApplication_graded_jetL2_ballUniform
           (∑ i ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 4 2 i L₂‖ ^ 2) ≤ ΓL ^ 2 := by
   classical
   obtain ⟨ΛL, B, hΛL_nn, hB_nn, hbrick⟩ :=
-    exists_lieTerm_covariantJet_coeffFields_ballUniform (I := I) g₀ g_bg a ha_super hR hδ₀
+    lieTerm_covariantJet_coeffFields_C0_engine (I := I) g₀ g_bg a ha_super hR hδ₀
   refine ⟨ΛL, B, hΛL_nn, hB_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball
   obtain ⟨Φ₀, Φ₁, Φ₂, hj0, hj1, hj2, hc0, hc1, hc2, hid, hb0, hb1, hb2, hjet0, hjet1, hjet2⟩ :=
@@ -1561,11 +1443,11 @@ private theorem deTurckRHSCovariantTermDifference_topOrder_l2_intrinsic_ballUnif
   classical
   obtain ⟨ΛC, Γ, hΛC_nn, hΓ_nn, hcoeff⟩ :=
     deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_ballUniform (I := I) g₀ g_bg a ha_super hR hδ₀
-  obtain ⟨K₀, hK₀_nn, hK₀⟩ := ccTensorContract_topOrder_l2_twoTerm_mixed_ballUniform (I := I) g₀ 2 2
+  obtain ⟨K₀, hK₀_nn, hK₀⟩ := ccTensorContract_topOrder_l2_twoTerm_mixed_le (I := I) g₀ 2 2
     a
-  obtain ⟨K₁, hK₁_nn, hK₁⟩ := ccTensorContract_topOrder_l2_twoTerm_mixed_ballUniform (I := I) g₀ 3 2
+  obtain ⟨K₁, hK₁_nn, hK₁⟩ := ccTensorContract_topOrder_l2_twoTerm_mixed_le (I := I) g₀ 3 2
     a
-  obtain ⟨K₂, hK₂_nn, hK₂⟩ := ccTensorContract_topOrder_l2_twoTerm_mixed_ballUniform (I := I) g₀ 4 2
+  obtain ⟨K₂, hK₂_nn, hK₂⟩ := ccTensorContract_topOrder_l2_twoTerm_mixed_le (I := I) g₀ 4 2
     a
   obtain ⟨Cemb, hCemb_nn, hemb⟩ :=
     deTurckTermDiff_supercritical_pointwise_jet_le (I := I) g₀ a ha_super
@@ -1934,10 +1816,10 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
       DifferentialGeometry.Analysis.Spectral.gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) g₀ T' hδ'
     have hTballS : ∀ j : ℕ, j ≤ a + 2 →
         ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) g₀ T)‖ ≤ R := fun j hj =>
-      (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ T j).trans (hTball j hj)
+      (DifferentialGeometry.Geometry.Connection.norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ T j).trans (hTball j hj)
     have hT'ballS : ∀ j : ℕ, j ≤ a + 2 →
         ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) g₀ T')‖ ≤ R := fun j hj =>
-      (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ T' j).trans (hT'ball j hj)
+      (DifferentialGeometry.Geometry.Connection.norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ T' j).trans (hT'ball j hj)
     have hSle : ∑ i ∈ Finset.range (a + 2 + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 2 i
             (ccTensor02Symm (I := I) g₀ T - ccTensor02Symm (I := I) g₀ T')‖ ^ 2 ≤
@@ -1947,7 +1829,7 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
       have hsymeq : ccTensor02Symm (I := I) g₀ T - ccTensor02Symm (I := I) g₀ T' =
           ccTensor02Symm (I := I) g₀ (T - T') := (ccTensor02Symm_sub (I := I) g₀ T T').symm
       rw [hsymeq]
-      have hle := DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ (T - T') i
+      have hle := DifferentialGeometry.Geometry.Connection.norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ (T - T') i
       have hnn : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 i (ccTensor02Symm (I := I) g₀ (T - T'))‖ :=
         norm_nonneg _
       exact pow_le_pow_left₀ hnn hle 2
@@ -2062,7 +1944,7 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
         refine mul_le_mul_of_nonneg_right ?_ hsqrtS_nn
         nlinarith [hCgn_nn, hΛ₀_nn]
 
-private theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_tame_ballUniform
+theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_tame_ballUniform
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -2128,172 +2010,6 @@ private theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_tame_ballUniform
     _ ≤ Cn * Real.sqrt S + Cl * Real.sqrt S := add_le_add hNarm hLarm
     _ = (Cn + Cl) * Real.sqrt S := by ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [BoundarylessManifold I M] in
-theorem deTurckTermDiff_supercritical_pointwise_jet_le_lowerWindow
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) :
-    ∃ Cemb : ℝ, 0 ≤ Cemb ∧
-      ∀ (W : SmoothCcTensor g₀ 0 2) (x : M),
-        (∑ q ∈ Finset.range 3,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x)) ≤
-          Cemb ^ 2 * ∑ i ∈ Finset.range (a + 1 + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 := by
-  classical
-  obtain ⟨C0, hC0_nn, hC0⟩ :=
-    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
-      (I := I) (M := M) g₀ 0 (2 + 0)
-  obtain ⟨C1, hC1_nn, hC1⟩ :=
-    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
-      (I := I) (M := M) g₀ 0 (2 + 1)
-  obtain ⟨C2, hC2_nn, hC2⟩ :=
-    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
-      (I := I) (M := M) g₀ 0 (2 + 2)
-  set J : ℕ := Module.finrank ℝ E / 2 + 2 with hJ_def
-  set D : ℝ := max C0 (max C1 C2) with hD_def
-  have hD_nn : 0 ≤ D := by
-    rw [hD_def]
-    exact le_trans hC0_nn (le_max_left _ _)
-  have hC0D : C0 ≤ D := by
-    rw [hD_def]
-    exact le_max_left _ _
-  have hC1D : C1 ≤ D := by
-    rw [hD_def]
-    exact le_trans (le_max_left _ _) (le_max_right _ _)
-  have hC2D : C2 ≤ D := by
-    rw [hD_def]
-    exact le_trans (le_max_right _ _) (le_max_right _ _)
-  refine ⟨Real.sqrt (3 * D ^ 2), Real.sqrt_nonneg _, fun W x => ?_⟩
-  set F : ℕ → ℝ := fun i => ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 with hF_def
-  have hF_nn : ∀ i, 0 ≤ F i := fun i => by rw [hF_def]; exact sq_nonneg _
-  set S : ℝ := ∑ i ∈ Finset.range (a + 1 + 1), F i with hS_def
-  have hS_nn : 0 ≤ S := by
-    rw [hS_def]
-    exact Finset.sum_nonneg (fun i _ => hF_nn i)
-  have hcomp_sum : ∀ q : ℕ,
-      (∑ j ∈ Finset.range J,
-        ‖iteratedCovGrad (I := I) g₀ 0 (2 + q) j
-          (iteratedCovGrad (I := I) g₀ 0 2 q W)‖ ^ 2) =
-        ∑ j ∈ Finset.range J, F (q + j) := by
-    intro q
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [hF_def]
-    rw [iteratedCovGrad_comp_norm (I := I) (M := M) g₀ 2 q j W]
-  have hsub : ∀ q ≤ 2, (∑ j ∈ Finset.range J, F (q + j)) ≤ S := by
-    intro q hq
-    rw [hS_def]
-    have himg : (Finset.range J).image (fun j => q + j) ⊆
-        Finset.range (a + 1 + 1) := by
-      intro i hi
-      rw [Finset.mem_image] at hi
-      obtain ⟨j, hj, rfl⟩ := hi
-      rw [Finset.mem_range] at hj ⊢
-      rw [hJ_def] at hj
-      omega
-    have hinj : ∀ j₁ ∈ Finset.range J, ∀ j₂ ∈ Finset.range J,
-        q + j₁ = q + j₂ → j₁ = j₂ := by
-      intro j₁ _ j₂ _ h
-      omega
-    calc (∑ j ∈ Finset.range J, F (q + j))
-        = ∑ i ∈ (Finset.range J).image (fun j => q + j), F i :=
-          (Finset.sum_image hinj).symm
-      _ ≤ ∑ i ∈ Finset.range (a + 1 + 1), F i :=
-          Finset.sum_le_sum_of_subset_of_nonneg himg (fun i _ _ => hF_nn i)
-  have hterm : ∀ q ≤ 2,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x) ≤ D ^ 2 * S := by
-    intro q hq
-    interval_cases q
-    · have h := hC0 (iteratedCovGrad (I := I) g₀ 0 2 0 W) x
-      rw [hcomp_sum 0] at h
-      calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 0) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 0 W).toSection x)
-          ≤ C0 ^ 2 * ∑ j ∈ Finset.range J, F (0 + j) := h
-        _ ≤ D ^ 2 * ∑ j ∈ Finset.range J, F (0 + j) :=
-            mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC0_nn hC0D 2)
-              (Finset.sum_nonneg (fun j _ => hF_nn (0 + j)))
-        _ ≤ D ^ 2 * S := mul_le_mul_of_nonneg_left (hsub 0 (by norm_num)) (sq_nonneg D)
-    · have h := hC1 (iteratedCovGrad (I := I) g₀ 0 2 1 W) x
-      rw [hcomp_sum 1] at h
-      calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 1 W).toSection x)
-          ≤ C1 ^ 2 * ∑ j ∈ Finset.range J, F (1 + j) := h
-        _ ≤ D ^ 2 * ∑ j ∈ Finset.range J, F (1 + j) :=
-            mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC1_nn hC1D 2)
-              (Finset.sum_nonneg (fun j _ => hF_nn (1 + j)))
-        _ ≤ D ^ 2 * S := mul_le_mul_of_nonneg_left (hsub 1 (by norm_num)) (sq_nonneg D)
-    · have h := hC2 (iteratedCovGrad (I := I) g₀ 0 2 2 W) x
-      rw [hcomp_sum 2] at h
-      calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 2) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 2 W).toSection x)
-          ≤ C2 ^ 2 * ∑ j ∈ Finset.range J, F (2 + j) := h
-        _ ≤ D ^ 2 * ∑ j ∈ Finset.range J, F (2 + j) :=
-            mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC2_nn hC2D 2)
-              (Finset.sum_nonneg (fun j _ => hF_nn (2 + j)))
-        _ ≤ D ^ 2 * S := mul_le_mul_of_nonneg_left (hsub 2 (by norm_num)) (sq_nonneg D)
-  have hcol : (∑ q ∈ Finset.range 3,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x)) ≤ 3 * D ^ 2 * S := by
-    have h := Finset.sum_le_sum (fun q hq =>
-      hterm q (Nat.le_of_lt_succ (Finset.mem_range.mp hq)))
-    calc (∑ q ∈ Finset.range 3,
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x))
-        ≤ ∑ q ∈ Finset.range 3, D ^ 2 * S := h
-      _ = 3 * D ^ 2 * S := by
-          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-          ring
-  rw [Real.sq_sqrt (by positivity)]
-  exact hcol
-
-private theorem operatorFieldApplication_topOrder_l2_twoTerm_mixed_ballUniform_qUniform
-    (g₀ : SmoothRiemannianMetric I M) (b₀ s₀ a : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (q : ℕ), q ≤ a →
-      ∀ (Φ : SmoothCcTensor g₀ b₀ s₀) (W : SmoothCcTensor g₀ 0 b₀) (ΛΦ ΛW : ℝ),
-        0 ≤ ΛΦ → 0 ≤ ΛW →
-        (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ b₀ s₀ x (Φ.toSection x) ≤ ΛΦ ^ 2) →
-        (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 b₀ x (W.toSection x) ≤ ΛW ^ 2) →
-        ‖iteratedCovGrad (I := I) g₀ 0 s₀ q
-            (operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W)‖ ^ 2 ≤
-          C * (ΛW ^ 2 * ∑ i ∈ Finset.range (q + 1),
-                ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
-              + ΛΦ ^ 2 * ∑ l ∈ Finset.range (q + 1),
-                ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2) := by
-  classical
-  set Kf : ℕ → ℝ := fun k => (ccTensorContract_topOrder_l2_twoTerm_mixed_ballUniform (I := I) g₀ b₀
-    s₀ k).choose
-    with hKf_def
-  have hKf_nn : ∀ k, 0 ≤ Kf k := fun k =>
-    (ccTensorContract_topOrder_l2_twoTerm_mixed_ballUniform (I := I) g₀ b₀ s₀ k).choose_spec.1
-  have hKf_spec : ∀ k, ∀ (Φ : SmoothCcTensor g₀ b₀ s₀) (W : SmoothCcTensor g₀ 0 b₀) (ΛΦ ΛW : ℝ),
-        0 ≤ ΛΦ → 0 ≤ ΛW →
-        (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ b₀ s₀ x (Φ.toSection x) ≤ ΛΦ ^ 2) →
-        (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 b₀ x (W.toSection x) ≤ ΛW ^ 2) →
-        ‖iteratedCovGrad (I := I) g₀ 0 s₀ k
-            (operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W)‖ ^ 2 ≤
-          Kf k * (ΛW ^ 2 * ∑ i ∈ Finset.range (k + 1),
-                ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
-              + ΛΦ ^ 2 * ∑ l ∈ Finset.range (k + 1),
-                ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2) := fun k =>
-    (ccTensorContract_topOrder_l2_twoTerm_mixed_ballUniform (I := I) g₀ b₀ s₀ k).choose_spec.2
-  refine ⟨(Finset.range (a + 1)).sup' (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero a)) Kf,
-    le_trans (hKf_nn 0) (Finset.le_sup' Kf (Finset.mem_range.mpr (Nat.succ_pos a))), ?_⟩
-  intro q hq Φ W ΛΦ ΛW hΛΦ hΛW hΦsup hWsup
-  have hqmem : q ∈ Finset.range (a + 1) := Finset.mem_range.mpr (by omega)
-  have hKq_le : Kf q ≤
-      (Finset.range (a + 1)).sup' (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero a)) Kf :=
-    Finset.le_sup' Kf hqmem
-  refine le_trans (hKf_spec q Φ W ΛΦ ΛW hΛΦ hΛW hΦsup hWsup) ?_
-  refine mul_le_mul_of_nonneg_right hKq_le ?_
-  have h1 : 0 ≤ ΛW ^ 2 * ∑ i ∈ Finset.range (q + 1),
-      ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2 := by positivity
-  have h2 : 0 ≤ ΛΦ ^ 2 * ∑ l ∈ Finset.range (q + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2 := by positivity
-  linarith
-
 private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_crude_ballUniform
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -2335,8 +2051,8 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_cru
   obtain ⟨C₀, C₁, C₂, hid, h0s, h1s, h2s, h0j, h1j, h2j⟩ :=
     hsymm (ccTensor02Symm (I := I) g₀ T) (ccTensor02Symm (I := I) g₀ T') hδ_le hδ_s hδ'_le hδ'_s
       (DifferentialGeometry.Analysis.Spectral.smoothCcTensorBilinForm_ccTensor02Symm_symm g₀ T) (DifferentialGeometry.Analysis.Spectral.smoothCcTensorBilinForm_ccTensor02Symm_symm g₀ T')
-      (fun j hj => le_trans (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le g₀ T j) (hTball j hj))
-      (fun j hj => le_trans (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le g₀ T' j) (hT'ball j hj))
+      (fun j hj => le_trans (DifferentialGeometry.Geometry.Connection.norm_iteratedCovGrad_ccTensor02Symm_le g₀ T j) (hTball j hj))
+      (fun j hj => le_trans (DifferentialGeometry.Geometry.Connection.norm_iteratedCovGrad_ccTensor02Symm_le g₀ T' j) (hT'ball j hj))
   obtain ⟨σ'₀, hσ'₀⟩ :=
     exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 2) 1) (T - T') 0
@@ -2577,27 +2293,6 @@ private theorem deTurckSmoothRemainderDiff_intrinsicPalatini_coeffC0_jetL2_crude
     fun x => le_trans (hC₁sup x) hΛCsq, fun x => le_trans (hC₂'sup x) hΛwsq,
     le_trans hC₀jet hΓsq, le_trans hC₁jet hΓsq, le_trans hC₂'jet hΓwsq⟩
 
-private theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_tame_intrinsic_ballUniform
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
-    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T T' : SmoothCcTensor g₀ 0 2)
-        {δ : ℝ} (hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-        {δ' : ℝ} (hδ'_le : δ' ≤ δ₀)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ'),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
-        ∀ q : ℕ, q ≤ a →
-          ‖iteratedCovGrad (I := I) g₀ 0 2 q
-              (deTurckSmoothRemainder (I := I) g₀ g_bg T (lt_of_le_of_lt hδ_le hδ₀) hδ -
-                deTurckSmoothRemainder (I := I) g₀ g_bg T' (lt_of_le_of_lt hδ'_le hδ₀) hδ')‖ ≤
-            C * Real.sqrt (∑ i ∈ Finset.range (a + 2 + 1),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2) := by
-  exact deTurckSmoothRemainderDiff_iteratedCovGrad_l2_tame_ballUniform
-    (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
-
 theorem deTurckRemainderDiff_iteratedCovGradSum_ballLipschitz
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -2618,7 +2313,7 @@ theorem deTurckRemainderDiff_iteratedCovGradSum_ballLipschitz
             ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2 := by
   classical
   obtain ⟨C, hC_nn, hC⟩ :=
-    deTurckSmoothRemainderDiff_iteratedCovGrad_l2_tame_intrinsic_ballUniform (I := I) (M := M) g₀
+    deTurckSmoothRemainderDiff_iteratedCovGrad_l2_tame_ballUniform (I := I) (M := M) g₀
       g_bg a
       ha_super hR hδ₀
   refine ⟨(a + 1 : ℕ) * C ^ 2, by positivity, ?_⟩

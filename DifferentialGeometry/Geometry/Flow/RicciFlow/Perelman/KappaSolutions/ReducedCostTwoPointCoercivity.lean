@@ -58,30 +58,6 @@ theorem collapsedVolumeChi_mul_two_point_denominator :
     collapsedVolumeChi * 9216 = 1 := by
   norm_num [collapsedVolumeChi]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem intervalIntegrable_changingDistanceIntegrand {Lm LM : ℝ} :
-    IntervalIntegrable (fun s : ℝ =>
-      ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
-        Real.sqrt (Lm + 1) +
-      Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) volume 0 1 := by
-  have h1 : IntervalIntegrable
-      (fun s : ℝ => s ^ (-(3 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))
-  have h2 : IntervalIntegrable
-      (fun s : ℝ => s ^ (-(1 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 4))
-  have h3 : IntervalIntegrable
-      (fun s : ℝ => s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))
-  have hsum : IntervalIntegrable (fun s : ℝ =>
-      (4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    ((h1.const_mul (4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3)).add
-        (h2.const_mul (4 * Real.sqrt 3))).add (h3.const_mul 3)
-  exact (hsum.mul_const (Real.sqrt (Lm + 1))).add
-    ((h1.const_mul (Real.sqrt 3)).mul_const (Real.sqrt (LM + 1)))
-
 theorem exists_endpoint_integral_data_not_dini_bound :
     ∃ D : ℝ → ℝ, ContinuousOn D (Icc (0 : ℝ) 1) ∧ D 0 = 0 ∧ D 1 = 1 ∧
       D 1 - D 0 ≤ ∫ _ in (0 : ℝ)..1, (1 : ℝ) ∧
@@ -133,7 +109,7 @@ theorem reducedCostDistanceEikonal_of_changingDistance
       Real.sqrt (redLength F.S 0 x b tau + 1) +
     Real.sqrt 3 * t ^ (-(3 / 4) : ℝ) * Real.sqrt (redLength F.S 0 x a tau + 1)
   have hGint : IntervalIntegrable G volume 0 1 :=
-    intervalIntegrable_changingDistanceIntegrand (E := E)
+    intervalIntegrable_growthIntegrand (E := E)
       (Lm := redLength F.S 0 x b tau) (LM := redLength F.S 0 x a tau)
   have hstep := ContinuousOn.sub_le_integral_of_dini_le (f := D) (g := G) (a := 0) (b := 1)
     (by norm_num) hcont hac hGint hdini
@@ -181,17 +157,6 @@ theorem reducedCostChangingDistanceBound_of_growth
     ReducedCostChangingDistanceBound (I := I) F :=
   reducedCostChangingDistanceBound_of_slope (I := I) F
     (reducedCostDistanceSlope_of_growth (I := I) F h)
-
-theorem ancientKappaThree_reducedCost_two_point_of_slope_reduction
-    (h : ReducedCostDistanceSlope (I := I) F)
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
-    (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
-    collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
-      lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
-        lCost F.S 0 p q tau / (2 * Real.sqrt tau) :=
-  ancientKappaThree_reducedCost_two_point_of_changingDistance (I := I) F
-    (reducedCostChangingDistanceBound_of_slope (I := I) F h) hF hdim p q htau
 
 theorem ancientKappaThree_reducedCost_two_point_self {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (p : F.M) {tau : ℝ} (htau : 0 < tau) :

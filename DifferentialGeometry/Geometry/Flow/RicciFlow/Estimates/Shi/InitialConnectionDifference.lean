@@ -27,13 +27,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M]
 
-private theorem sqrt_le_of_le_mul_sqrt {a B : Real} (ha : 0 ≤ a) (hB : 0 ≤ B)
-    (h : a ≤ B * Real.sqrt a) : Real.sqrt a ≤ B := by
-  rcases (Real.sqrt_nonneg a).eq_or_lt with h0 | h0
-  · rw [← h0]
-    exact hB
-  · nlinarith [Real.mul_self_sqrt ha]
-
 private theorem sqrt_le_exp_mul_sqrt {a b c : Real}
     (h : a ≤ Real.exp (2 * c) * b) :
     Real.sqrt a ≤ Real.exp c * Real.sqrt b := by
@@ -214,7 +207,7 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
       calc |(S.base.metric 0).inner x (Z s x u w) v|
           ≤ Real.sqrt ((S.base.metric 0).inner x (Z s x u w) (Z s x u w)) *
               Real.sqrt ((S.base.metric 0).inner x v v) :=
-            DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
+            _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
               (I := I) (M := M)
               (S.base.metric 0) x (Z s x u w) v
         _ ≤ (Cc * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s x) *
@@ -240,7 +233,7 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
           rw [intervalIntegral.integral_const_mul]
           rfl
       _ = _ := by ring
-  refine sqrt_le_of_le_mul_sqrt
+  refine Analysis.Normed.Tensor.sqrt_le_of_le_mul_sqrt
     (DifferentialGeometry.metric_inner_self_nonneg
       (I := I) (M := M) (S.base.metric 0) x _)
     (mul_nonneg (mul_nonneg (mul_nonneg hCc0 hThetann) (Real.sqrt_nonneg _))

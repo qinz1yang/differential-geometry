@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
 import Mathlib.Analysis.Complex.Trigonometric
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ theorem discAngle_sector {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ Rea
       (0 < -(exp (-((θ : ℂ) * I)) * w).im → discAngle w < θ) ∧
       (w.im = 0 → discAngle w = 0) ∧
       (-(exp (-((θ : ℂ) * I)) * w).im = 0 → discAngle w = θ) := by
-  have hw0 := EuclidShape.ne_zero_of_norm_add_re_pos hpos
+  have hw0 := Seifert.ne_zero_of_pos_norm_add_re_sph hpos
   have hS : 0 < ‖w‖ := norm_pos_iff.2 hw0
   have hm : discAngle w ∈ Set.Ioo (-Real.pi) Real.pi := halfArg_mem _ _ _
   have hp := halfArg_polar_self hw0 hpos
@@ -310,11 +311,11 @@ theorem foldBlend_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
   have h2 : ‖z - σ.vertexTwo‖ = Real.sin σ.θ₁ - z.re := by
     rw [← pow_left_inj₀ (norm_nonneg _) (by linarith) two_ne_zero,
-      EuclidShape.normSq_eq_sq_norm, sub_re, sub_im, vertexTwo_re', vertexTwo_im', hy]
+      Geometry.sq_norm_complex, sub_re, sub_im, vertexTwo_re', vertexTwo_im', hy]
     ring
   have h1 : ‖z - σ.vertexOne‖ ^ 2 - (Real.sin σ.θ₂ - z.re) ^ 2 =
       2 * z.re * Real.sin σ.θ₂ * (1 - Real.cos σ.θ₃) := by
-    rw [EuclidShape.normSq_eq_sq_norm, sub_re, sub_im, vertexOne_re', vertexOne_im', hy]
+    rw [Geometry.sq_norm_complex, sub_re, sub_im, vertexOne_re', vertexOne_im', hy]
     linear_combination Real.sin σ.θ₂ ^ 2 * hcs
   have hpos : 0 < 2 * z.re * Real.sin σ.θ₂ * (1 - Real.cos σ.θ₃) := by
     have : 0 < 1 - Real.cos σ.θ₃ := by linarith
@@ -365,11 +366,11 @@ theorem foldBlend_gt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0
   have hs1 := σ.sin_θ₁_pos
   have h1 : ‖z - σ.vertexOne‖ = Real.sin σ.θ₂ - t := by
     rw [← pow_left_inj₀ (norm_nonneg _) (by linarith) two_ne_zero,
-      EuclidShape.normSq_eq_sq_norm, sub_re, sub_im, vertexOne_re', vertexOne_im', hxr, hyr]
+      Geometry.sq_norm_complex, sub_re, sub_im, vertexOne_re', vertexOne_im', hxr, hyr]
     linear_combination (t - Real.sin σ.θ₂) ^ 2 * hcs
   have h2 : ‖z - σ.vertexTwo‖ ^ 2 - (Real.sin σ.θ₁ - t) ^ 2 =
       2 * t * Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) := by
-    rw [EuclidShape.normSq_eq_sq_norm, sub_re, sub_im, vertexTwo_re', vertexTwo_im', hxr, hyr]
+    rw [Geometry.sq_norm_complex, sub_re, sub_im, vertexTwo_re', vertexTwo_im', hxr, hyr]
     linear_combination t ^ 2 * hcs
   have hpos : 0 < 2 * t * Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) := by
     have : 0 < 1 - Real.cos σ.θ₃ := by linarith

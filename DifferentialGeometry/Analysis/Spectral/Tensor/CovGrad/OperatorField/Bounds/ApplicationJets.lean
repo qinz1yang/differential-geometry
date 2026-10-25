@@ -30,7 +30,7 @@ variable [CompleteSpace E]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-private theorem riemannianFiberNormSq_toSection_heq_congr_leibnizTower
+theorem riemannianFiberNormSq_toSection_heq_congr_leibnizTower
     (g : SmoothRiemannianMetric I M)
     {a b : ℕ} (h : a = b) {Y : SmoothCcTensor g 0 a} {Z : SmoothCcTensor g 0 b}
     (hYZ : HEq Y Z) (x : M) :
@@ -40,7 +40,7 @@ private theorem riemannianFiberNormSq_toSection_heq_congr_leibnizTower
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop (g : SmoothRiemannianMetric I M)
+theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop (g : SmoothRiemannianMetric I M)
     (s m : ℕ) (W : SmoothCcTensor g 0 s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 ((s + 1) + m) x
         ((iteratedCovGrad g 0 (s + 1) m (covGrad g 0 s W)).toSection x) =
@@ -48,11 +48,6 @@ private theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop (g : Smo
         ((iteratedCovGrad g 0 s (m + 1) W).toSection x) :=
   riemannianFiberNormSq_toSection_heq_congr_leibnizTower g (by omega : (s + 1) + m = s + (m + 1))
     (iteratedCovGrad_covGrad_comm_heq g 0 s m W) x
-
-private lemma sum_range_shift_le_drop (n : ℕ) (f : ℕ → ℝ) (hf : ∀ i, 0 ≤ f i) :
-    ∑ i ∈ Finset.range n, f (i + 1) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
-  rw [Finset.sum_range_succ' f n]
-  exact le_add_of_nonneg_right (hf 0)
 
 private lemma two_mul_pow_four_add_le_drop (j : ℕ) {a b t : ℝ}
     (ha : a ≤ t) (hb : b ≤ t) :
@@ -64,16 +59,6 @@ private lemma two_mul_pow_four_add_le_drop (j : ℕ) {a b t : ℝ}
         (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ha hpow) (by norm_num))
         (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hb hpow) (by norm_num))
     _ = _ := by rw [pow_succ]; ring
-
-omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm (g : SmoothRiemannianMetric I M)
-    (s m : ℕ) (W : SmoothCcTensor g 0 s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 ((s + 1) + m) x
-        ((iteratedCovGrad g 0 (s + 1) m (covGrad g 0 s W)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g 0 (s + (m + 1)) x
-        ((iteratedCovGrad g 0 s (m + 1) W).toSection x) :=
-  riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop g s m W x
 
 def slotExtendIter (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ) :
     ∀ (w : ℕ), SmoothCcTensor g b₀ s₀ → SmoothCcTensor g (b₀ + w) (s₀ + w)
@@ -282,7 +267,7 @@ theorem dropNormalForm_succ (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
           (covGrad (I := I) (M := M) g ((b₀ + w) + (k + 1)) ((s₀ + w) + p) (Ψr (k + 1)))
           (iteratedCovGrad g 0 (b₀ + w) (k + 1) W) from by
     rw [Finset.sum_range_succ]
-    rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), operatorFieldComposition_zero_left, add_zero]
+    rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_zero_left, add_zero]
     refine Finset.sum_congr rfl (fun k hk => ?_)
     rw [ite_eq_left (by simp only [Finset.mem_range] at hk; omega : k + 1 < p + 1)]]
   rw [Finset.sum_range_succ' (fun k =>
@@ -446,7 +431,7 @@ theorem dropTowerPsi_spec (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
                 (dropTowerPsi (I := I) (M := M) g b₀ s₀ C p w (k + 1)))
               (iteratedCovGrad g 0 (b₀ + w) (k + 1) W) from by
         rw [Finset.sum_range_succ]
-        rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), operatorFieldComposition_zero_left, add_zero]
+        rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_zero_left, add_zero]
         refine Finset.sum_congr rfl (fun k hk => ?_)
         rw [ite_eq_left (by simp only [Finset.mem_range] at hk; omega : k + 1 < p + 1)]]
       rw [Finset.sum_range_succ' (fun k =>
@@ -693,7 +678,7 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
           (fun _ _ => rfl))
       have hsB_le : sB ≤ S := by
         rw [hsB_def, hS_def]
-        refine le_trans (sum_range_shift_le_drop (p + j + 1)
+        refine le_trans (sum_range_shift_le_db (p + j + 1)
           (fun q => riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
             ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x))
           (fun q => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 ((b₀ + w) + q) x _)) ?_

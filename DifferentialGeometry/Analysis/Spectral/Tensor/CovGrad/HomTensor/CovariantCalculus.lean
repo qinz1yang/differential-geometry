@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Application
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TensorSlotSwap
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature
@@ -26,25 +27,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [IsManifold I ∞ M] in
-private theorem homTensorTangentSpaceFiniteDimensional {x : M} :
-    FiniteDimensional ℝ (TangentSpace I x) :=
-  Tensor0SBundle.tangentSpace_finiteDimensional x
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] in
-private theorem homTensorRSSpaceFiniteDimensional {r t : ℕ} {x : M} :
-    FiniteDimensional ℝ (TensorRSSpace r t I x) :=
-  Tensor0SBundle.tensorRSSpace_finiteDimensional r t x
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] in
-private theorem homTensorRSSpaceT2 {r t : ℕ} {x : M} :
-    T2Space (TensorRSSpace r t I x) := by
-  unfold TensorRSSpace
-  exact ContinuousLinearMap.instT2Space
 
 def homTensorRSDirCovDeriv (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) (x : M)
@@ -86,9 +68,9 @@ noncomputable def homTensorRSCovGradDirCLM (g : SmoothRiemannianMetric I M) (r a
     (d : TensorRSSpace r a I x) :
     TangentSpace I x →L[ℝ] TensorRSSpace r c I x :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) :=
-    homTensorTangentSpaceFiniteDimensional (I := I) (M := M)
+    tangentSpaceFiniteDimensional (I := I) (M := M)
   haveI : T2Space (TensorRSSpace r c I x) :=
-    homTensorRSSpaceT2 (I := I) (M := M)
+    tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun v : TangentSpace I x => homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x v d
       map_add' := fun v v' => by rw [homTensorRSCovDirHom_add, add_apply]
@@ -109,9 +91,9 @@ noncomputable def homTensorRSCovGradFib (g : SmoothRiemannianMetric I M) (r a c 
     (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) (x : M) :
     TensorRSSpace r a I x →L[ℝ] TensorRSSpace r (c + 1) I x :=
   haveI : FiniteDimensional ℝ (TensorRSSpace r a I x) :=
-    homTensorRSSpaceFiniteDimensional (I := I) (M := M)
+    tensorRSSpaceFiniteDimensional (I := I) (M := M)
   haveI : T2Space (TensorRSSpace r a I x) :=
-    homTensorRSSpaceT2 (I := I) (M := M)
+    tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun d =>
         covGradBundleEquiv (I := I) (M := M) r c x
@@ -142,9 +124,9 @@ lemma homTensorRSCovGradFieldFib_apply_eval (g : SmoothRiemannianMetric I M) (r 
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace c I x from
           homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x v0 d) Dlow) vs := by
   let : FiniteDimensional ℝ (TensorRSSpace r a I x) :=
-    homTensorRSSpaceFiniteDimensional (I := I) (M := M)
+    tensorRSSpaceFiniteDimensional (I := I) (M := M)
   let : T2Space (TensorRSSpace r a I x) :=
-    homTensorRSSpaceT2 (I := I) (M := M)
+    tensorRSSpaceT2 (I := I) (M := M)
   have hval : (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
         homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x d) =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
@@ -174,9 +156,9 @@ lemma homTensorRSCovGradFieldFib_apply_toModel (g : SmoothRiemannianMetric I M) 
           homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0) d) Dlow) vs := by
   let : FiniteDimensional ℝ (TensorRSSpace r a I x) :=
-    homTensorRSSpaceFiniteDimensional (I := I) (M := M)
+    tensorRSSpaceFiniteDimensional (I := I) (M := M)
   let : T2Space (TensorRSSpace r a I x) :=
-    homTensorRSSpaceT2 (I := I) (M := M)
+    tensorRSSpaceT2 (I := I) (M := M)
   have hval : (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
         homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x d) =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from

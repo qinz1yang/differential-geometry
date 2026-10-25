@@ -56,7 +56,7 @@ theorem kochLammTailKernel_int {u p : ℝ} (hu : 0 < u) (hp : 0 < p) (x : V) :
           (heatScale u) ^ Module.finrank ℝ V * kochLammTailMass V p := by ring
     _ = u ^ ((Module.finrank ℝ V : ℝ) * (1 - p) / 2) *
         kochLammTailMass V p := by
-      rw [heatPow_scale (V := V) hu]
+      rw [SpecialFunctions.heatScale_factor (V := V) hu]
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 theorem kochLammHeatPow_tail {u p k : ℝ} (hu : 0 < u) (hp : 0 < p)
@@ -103,7 +103,7 @@ theorem kochLammHeatPow_tail {u p k : ℝ} (hu : 0 < u) (hp : 0 < p)
     rw [← Real.rpow_add hbasePos]
     congr 1
     ring
-  rw [heatKernel_pow (V := V) hu]
+  rw [SpecialFunctions.heatKernel_pow_eq (V := V) hu]
   change
     ((((heatScale u) ^ Module.finrank ℝ V)⁻¹) ^ p) *
         (baseHeat z) ^ p ≤ _

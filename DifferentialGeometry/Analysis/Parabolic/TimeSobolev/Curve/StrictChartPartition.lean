@@ -22,7 +22,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [CompleteSpace E] in
-private theorem toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
+theorem toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
     ((h.symm ▸ v : timeH1 E a).toFun) = v.toFun := by
   subst b
   rfl

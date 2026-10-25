@@ -142,22 +142,18 @@ theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_self_eq_one :
   have h1 := h Complex.I (1 : ℂ) (2 * Complex.I) (0 : ℝ) (by simp)
   simp at h1
 
-theorem diskMapPartial_id_self (z v : ℂ) : diskMapPartial (E := ℂ) id z v = v := by
-  rw [diskMapPartial, mfderiv_id]
-  exact ContinuousLinearMap.id_apply v
-
 theorem euclideanMetric_diskMapConformalCoefficient_id (z : ℂ) :
     diskMapConformalCoefficient (euclideanMetric ℂ) id z = 1 := by
-  have h1 : diskMapPartial (E := ℂ) id z (1 : ℂ) = (1 : ℂ) := diskMapPartial_id_self z 1
+  have h1 : diskMapPartial (E := ℂ) id z (1 : ℂ) = (1 : ℂ) := RicciFlow.Extinction.Width.diskMapPartial_self z 1
   rw [diskMapConformalCoefficient, h1]
   change Inner.inner ℝ (1 : ℂ) (1 : ℂ) = 1
   simp
 
 theorem euclideanMetric_diskMapConformalAt_id (z : ℂ) :
     DiskMapConformalAt (euclideanMetric ℂ) id z := by
-  have h1 : diskMapPartial (E := ℂ) id z (1 : ℂ) = (1 : ℂ) := diskMapPartial_id_self z 1
+  have h1 : diskMapPartial (E := ℂ) id z (1 : ℂ) = (1 : ℂ) := RicciFlow.Extinction.Width.diskMapPartial_self z 1
   have hI : diskMapPartial (E := ℂ) id z Complex.I = Complex.I :=
-    diskMapPartial_id_self z Complex.I
+    RicciFlow.Extinction.Width.diskMapPartial_self z Complex.I
   constructor
   · rw [h1, hI]
     change Inner.inner ℝ (1 : ℂ) Complex.I = 0

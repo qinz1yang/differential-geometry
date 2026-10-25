@@ -301,8 +301,8 @@ theorem cuspOnly_localData {Bs : Bases C.toChain}
       have hpM1 : p ∈ C.toChain.M₁_BIFc :=
         (hUM.symm.subset ⟨show 40 * chainBoundaryV C.toChain.E i p ≤
           chainBoundaryU C.toChain.E i p by linarith, hpU⟩).1
-      have hpM2 : p ∈ Kc.M₂ := ⟨hpM1, fun hrel => hpS (relInterior_BIF_subset _ _ hrel)⟩
-      exact ⟨hpM2, fun hrel => hpP (relInterior_BIF_subset _ _ hrel)⟩
+      have hpM2 : p ∈ Kc.M₂ := ⟨hpM1, fun hrel => hpS (relInterior_subset_BIF _ _ hrel)⟩
+      exact ⟨hpM2, fun hrel => hpP (relInterior_subset_BIF _ _ hrel)⟩
   · rintro f hf p ⟨-, hpU⟩
     rw [hL f hf]
     have hv1 : chainBoundaryV C.toChain.E i p = 1 :=

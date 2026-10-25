@@ -28,16 +28,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private lemma hasDerivAt_of_shift {f : ℝ → ℝ} {f' s₀ : ℝ}
-    (hshift : HasDerivAt (fun u => f (s₀ + u)) f' 0) : HasDerivAt f f' s₀ := by
-  have hz : (s₀ : ℝ) - s₀ = 0 := by ring
-  have hshift' : HasDerivAt (fun u => f (s₀ + u)) f' (s₀ - s₀) := by rw [hz]; exact hshift
-  have hcomp := HasDerivAt.comp_sub_const s₀ s₀ hshift'
-  have heq : (fun s : ℝ => f (s₀ + (s - s₀))) = f := by funext s; congr 1; ring
-  rwa [heq] at hcomp
-
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma hasDerivAt_partialDeriv_comm_at
+lemma hasDerivAt_partialDeriv_comm_at
     (Φ : ℝ × E → ℝ) (p : Fin (Module.finrank ℝ E)) (s₀ : ℝ) (y₀ : E)
     (hΦ : ContDiffAt ℝ ∞ Φ (s₀, y₀)) :
     HasDerivAt

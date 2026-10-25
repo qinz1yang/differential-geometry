@@ -20,7 +20,7 @@ theorem CarriesFundamentalGroupOnto.mono_of_isPathConnected
     obtain ⟨w, hw⟩ := hJ.2 (hJC.trans hCT') ⟨a, ha⟩ z
     refine ⟨FundamentalGroup.map iJC ⟨a, ha⟩ w, ?_⟩
     exact (DFunLike.congr_fun
-      (fundamentalGroup_map_continuousMap_comp iJC iCT ⟨a, ha⟩) w).symm.trans hw
+      (fundamentalGroup_map_comp iJC iCT ⟨a, ha⟩) w).symm.trans hw
   let p := PathConnectedSpace.somePath b (iJC ⟨a, ha⟩)
   let eC := FundamentalGroup.fundamentalGroupMulEquivOfPath p
   let eT := FundamentalGroup.fundamentalGroupMulEquivOfPath (p.map iCT.continuous)

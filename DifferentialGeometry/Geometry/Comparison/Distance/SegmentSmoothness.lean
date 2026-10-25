@@ -110,7 +110,7 @@ theorem exists_open_smooth_dist_of_minimizing_intrinsic_segment
   let w0 : TangentSpace I (gamma s) := (-s) • curveVelocity (I := I) gamma s
   have hw0sq : g.inner (gamma s) w0 w0 = s ^ 2 := by
     dsimp only [w0]
-    rw [gInner_smul_self (I := I) g (gamma s), hspeed, mul_one, neg_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (gamma s), hspeed, mul_one, neg_sq]
   have hw0pos : 0 < g.inner (gamma s) w0 w0 := hw0sq.symm ▸ sq_pos_of_pos hs
   have hreverse : intrinsicGeodesic (I := I) g hEnorm (gamma s) w0 =
       fun t => gamma ((-s) * t + s) := by
@@ -154,7 +154,7 @@ theorem exists_open_smooth_dist_of_minimizing_intrinsic_segment
     simp only [mul_one, add_zero]
   have hshortVel : (curveVelocity (I := I) short 1 : E) =
       s • (curveVelocity (I := I) gamma s : E) := by
-    have h := curveVelocity_affine (I := I) gamma s 0 1
+    have h := curveVelocity_comp_affine (I := I) gamma s 0 1
       (hgammaSmooth.contMDiffAt.mdifferentiableAt (by simp))
     have ht : s * 1 + 0 = s := by ring
     rw [ht] at h
@@ -184,7 +184,7 @@ theorem exists_open_smooth_dist_of_minimizing_intrinsic_segment
       rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g (gamma s) w), hwlen]
     have hzUnit : g.inner (gamma s) z z = 1 := by
       dsimp only [z]
-      rw [gInner_smul_self (I := I) g (gamma s), hwSq, ← mul_pow,
+      rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (gamma s), hwSq, ← mul_pow,
         inv_mul_cancel₀ hs.ne', one_pow]
     have hsz : s • z = w := by
       dsimp only [z]
@@ -205,13 +205,13 @@ theorem exists_open_smooth_dist_of_minimizing_intrinsic_segment
       hgammaSmooth.comp ((contMDiff_const.mul contMDiff_id).add contMDiff_const)
     have hetaVel (t : ℝ) : (curveVelocity (I := I) eta t : E) =
         (-1 : ℝ) • (curveVelocity (I := I) gamma ((-1) * t + 2 * s) : E) :=
-      curveVelocity_affine (I := I) gamma (-1) (2 * s) t
+      curveVelocity_comp_affine (I := I) gamma (-1) (2 * s) t
         (hgammaSmooth.contMDiffAt.mdifferentiableAt (by simp))
     have hetaUnit (t : ℝ) : g.inner (eta t)
         (curveVelocity (I := I) eta t) (curveVelocity (I := I) eta t) = 1 := by
       change g.inner (gamma ((-1) * t + 2 * s))
         (curveVelocity (I := I) eta t) (curveVelocity (I := I) eta t) = 1
-      rw [hetaVel, gInner_smul_self (I := I) g, hspeed]
+      rw [hetaVel, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g, hspeed]
       norm_num
     have heta0 : eta 0 = gamma (2 * s) := by simp only [eta, mul_zero, zero_add]
     have hetaS : eta s = gamma s := by

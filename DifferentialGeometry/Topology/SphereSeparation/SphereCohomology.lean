@@ -371,7 +371,7 @@ noncomputable def singularCochainComplexPUnitIsoDualAlternatingConst :
       ChainComplex.alternatingConst.mapIso
         (coproductUniqueIso (fun _ : PUnit ↦ ModuleCat.of ℤ ℤ)))).symm
 
-private theorem dualAlternatingConst_d_one_two :
+theorem dualAlternatingConst_d_one_two :
     (dualCochainComplex
       (ChainComplex.alternatingConst.obj (ModuleCat.of ℤ ℤ))).d 1 2 =
         𝟙 (ModuleCat.of ℤ (integerDual (ModuleCat.of ℤ ℤ))) := by

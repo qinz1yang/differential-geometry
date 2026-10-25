@@ -84,11 +84,6 @@ theorem exists_terminalLocalPropagationBound_of_harnackCollapseBound {kappa : �
   intro s hs z
   exact ⟨(hi s hs z).1, fun y v hv => ((hi s hs z).2 y v hv).2.1⟩
 
-theorem terminal_local_propagation_of_harnackCollapseBound {kappa : ℝ}
-    (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := I3) kappa) :
-    ∃ c : ℝ, 0 < c ∧ TerminalLocalPropagationBound.{u} kappa c :=
-  exists_terminalLocalPropagationBound_of_harnackCollapseBound h
-
 theorem exists_terminalLocalPropagationBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
     {kappa : ℝ} (hseed : KappaSolutions.KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := I3) kappa)
     (hcollapse : KappaSolutions.KLimThreeCollapseRadius.{u, 0, 0} (I := I3) kappa) :

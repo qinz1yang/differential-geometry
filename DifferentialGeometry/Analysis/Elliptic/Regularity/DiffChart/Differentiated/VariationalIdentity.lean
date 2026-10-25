@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
 import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.ResidualMemW1p
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -43,78 +44,8 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma contDiff_fderiv_apply_single
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (l : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) := by
-  have h_fderiv : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN => fderiv ℝ ψ y) :=
-    (contDiff_infty_iff_fderiv.1 hψ).2
-  have h_eval : ContDiff ℝ (⊤ : ℕ∞)
-      (fun (L : EuclN →L[ℝ] ℝ) => L (EuclideanSpace.single l 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single l (1 : ℝ))).contDiff
-  exact h_eval.comp h_fderiv
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasCompactSupport_fderiv_apply_single
-    {ψ : EuclN → ℝ} (hψ_cs : HasCompactSupport ψ)
-    (l : Fin (Module.finrank ℝ E)) :
-    HasCompactSupport (fun y : EuclN =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) :=
-  hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma tsupport_fderiv_apply_single_subset
-    (ψ : EuclN → ℝ) (l : Fin (Module.finrank ℝ E)) :
-    tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) ⊆
-      tsupport ψ :=
-  tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single l 1)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma fderiv_apply_single_swap
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (y : EuclN)
-    (j l : Fin (Module.finrank ℝ E)) :
-    (fderiv ℝ
-      (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single l 1)) y)
-        (EuclideanSpace.single j 1) =
-    (fderiv ℝ
-      (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single j 1)) y)
-        (EuclideanSpace.single l 1) := by
-  classical
-  have h_diff_fderiv : Differentiable ℝ (fderiv ℝ ψ) :=
-    ((contDiff_infty_iff_fderiv.1 hψ).2).differentiable (by simp)
-  have h_flip_eq : ∀ k : Fin (Module.finrank ℝ E),
-      fderiv ℝ
-        (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single k 1)) y =
-        (fderiv ℝ (fderiv ℝ ψ) y).flip (EuclideanSpace.single k 1) := by
-    intro k
-    have h_const_diff :
-        DifferentiableAt ℝ
-          (fun _ : EuclN => (EuclideanSpace.single k (1 : ℝ))) y :=
-      differentiableAt_const _
-    have h_step :=
-      fderiv_clm_apply (𝕜 := ℝ)
-        (c := fderiv ℝ ψ) (u := fun _ : EuclN => EuclideanSpace.single k (1 : ℝ))
-        (x := y) (h_diff_fderiv y) h_const_diff
-    have h_const_fderiv :
-        fderiv ℝ (fun _ : EuclN => EuclideanSpace.single k (1 : ℝ)) y = 0 :=
-      fderiv_const_apply (EuclideanSpace.single k (1 : ℝ))
-    rw [h_step, h_const_fderiv]; simp
-  rw [h_flip_eq l, h_flip_eq j]
-  have h_symm : IsSymmSndFDerivAt ℝ ψ y := by
-    have h_ge : minSmoothness ℝ 2 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-      rw [minSmoothness_of_isRCLikeNormedField]; decide
-    exact hψ.contDiffAt.isSymmSndFDerivAt (𝕜 := ℝ) h_ge
-  change ((fderiv ℝ (fderiv ℝ ψ) y).flip (EuclideanSpace.single l 1))
-        (EuclideanSpace.single j 1) =
-      ((fderiv ℝ (fderiv ℝ ψ) y).flip (EuclideanSpace.single j 1))
-        (EuclideanSpace.single l 1)
-  rw [ContinuousLinearMap.flip_apply, ContinuousLinearMap.flip_apply]
-  exact h_symm (EuclideanSpace.single j 1) (EuclideanSpace.single l 1)
-
 omit [SigmaCompactSpace M] in
-private lemma base_weak_partial_locally_memLp
+lemma base_weak_partial_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
@@ -128,7 +59,7 @@ private lemma base_weak_partial_locally_memLp
     hu_h).weak_partial_locally_memLp i K hK_compact hK_in
 
 omit [SigmaCompactSpace M] in
-private lemma base_u_chart_locally_memLp
+lemma base_u_chart_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
@@ -231,7 +162,7 @@ private lemma weightedInvGram_ibp_per_pair
       DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) l' (w l') v Ω := by
     intro l'
     rw [hv_eq]
-    exact chosenSecondPartialChartPushedU_isWeakPartial_of_chartPushedWeakPartialLp
+    exact hasWeakPartialDeriv_chosenSecond_of_chartPushedWeakPartialLp
       (I := I) (M := M) g α hu_h i l'
   have hv_localMemLp : ∀ K' : Set EuclN, IsCompact K' → K' ⊆ Ω →
       MemLp v 2 ((volume : Measure EuclN).restrict K') := fun K' hK' hK'_in =>
@@ -253,11 +184,11 @@ private lemma weightedInvGram_ibp_per_pair
   set ψ_test : EuclN → ℝ := fun y => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
     with hψ_test_def
   have hψ_test_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_test :=
-    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
+    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth j
   have hψ_test_cs : HasCompactSupport ψ_test :=
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs j
   have hψ_test_support : tsupport ψ_test ⊆ Ω :=
-    (tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_partial_subset ψ j).trans hψ_support
   have h_ibp_ext :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_smul_weak_partial_eq
       (d := Module.finrank ℝ E) (Ω := Ω) hΩ_open
@@ -304,7 +235,7 @@ private lemma weightedInvGram_ibp_per_pair
         change (fderiv ℝ (fun z : EuclN =>
             (fderiv ℝ ψ z) (EuclideanSpace.single j 1)) y)
             (EuclideanSpace.single l 1) = _
-        exact (fderiv_apply_single_swap (ψ := ψ) hψ_smooth y j l).symm
+        exact (Parabolic.TensorSpectral.partial_swap (ψ := ψ) hψ_smooth y j l).symm
       rw [h_swap]
     · have h1 : (fderiv ℝ ψ_test y) (EuclideanSpace.single l 1) = 0 := by
         rw [h_fderiv_zero_outside_K_ψ_test y hy_K]; simp
@@ -312,7 +243,7 @@ private lemma weightedInvGram_ibp_per_pair
           (fderiv ℝ
             (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single l 1)) y)
             (EuclideanSpace.single j 1) = 0 := by
-        rw [← fderiv_apply_single_swap (ψ := ψ) hψ_smooth y l j]
+        rw [← Parabolic.TensorSpectral.partial_swap (ψ := ψ) hψ_smooth y l j]
         change (fderiv ℝ ψ_test y) (EuclideanSpace.single l 1) = 0
         exact h1
       rw [h1, h2]; ring
@@ -425,7 +356,7 @@ private lemma weightedInvGram_ibp_double_sum
     exact hvolK_finite
   have : IsFiniteMeasure ((volume : Measure EuclN).restrict K) := ⟨hvolK_finite'⟩
   have hψl_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl :=
-    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
+    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth l
   have hψ_fderiv_j_cont : ∀ j : Fin (Module.finrank ℝ E),
       Continuous (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
     fun j => (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
@@ -845,11 +776,11 @@ theorem differentiated_variational_identity_holds
   set ψl : EuclN → ℝ := fun y =>
     (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψl_def
   have hψl_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl :=
-    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
+    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth l
   have hψl_cs : HasCompactSupport ψl :=
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
+    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs l
   have hψl_support : tsupport ψl ⊆ Ω :=
-    (tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_partial_subset ψ l).trans hψ_support
   have h_base_id := D_base.variational_identity ψl hψl_smooth hψl_cs hψl_support
   have hT1 := weightedInvGram_ibp_double_sum (I := I) (M := M) g α hu_h l
     hψ_smooth hψ_cs hψ_support

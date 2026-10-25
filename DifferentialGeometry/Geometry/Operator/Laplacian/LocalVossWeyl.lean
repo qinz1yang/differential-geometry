@@ -51,7 +51,7 @@ theorem laplacian_eq_chartVossWeyl_of_contMDiffOn
         (hf.contMDiffAt (hU.mem_nhds hxU)) hF.contMDiffAt hFf.symm
     _ = ΔG g ⟨F, hF⟩ x := laplacian_levi_eq g hF x
     _ = chartVossWeylLaplacian g a F x :=
-      voss_weyl_laplacian_formula_pointwise g a hF hx
+      voss_weyl_laplacian_formula_of_closed g a hF hx
     _ = chartVossWeylLaplacian g a f x :=
       chartVossWeylLaplacian_congr_of_eventuallyEq g a
         (by rwa [extChartAt_source (I := I) a]) hFf

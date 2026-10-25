@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 
 set_option autoImplicit false
 
@@ -83,12 +84,9 @@ theorem sphereCircleEquiv_symm_mem {a b : ℝ} (ha : a ∈ sphereCircleWide)
   rw [ContinuousLinearEquiv.apply_symm_apply]
   exact ⟨ha, hb⟩
 
-theorem planeOfCircle_norm (t : Circle) : ‖planeOfCircle t‖ = 1 := by
-  rw [planeOfCircle, LinearIsometryEquiv.norm_map, Circle.norm_coe]
-
 theorem norm_smul_planeOfCircle {a : ℝ} (ha : 0 < a) (t : Circle) :
     ‖a • planeOfCircle t‖ = a := by
-  rw [norm_smul, Real.norm_of_nonneg ha.le, planeOfCircle_norm, mul_one]
+  rw [norm_smul, Real.norm_of_nonneg ha.le, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one, mul_one]
 
 theorem sphereCircleWide_pos {a : ℝ} (ha : a ∈ sphereCircleWide) : 0 < a := by
   have h := ha.1

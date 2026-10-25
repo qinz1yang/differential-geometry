@@ -21,8 +21,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem disk_energy_nonneg (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : C(closedDisk, M)) (z : ℂ) : 0 ≤ diskMapEnergyDensity g (diskExtension u) z :=
-  div_nonneg (add_nonneg (metric_inner_self_nonneg g _ _)
-    (metric_inner_self_nonneg g _ _)) (by norm_num)
+  div_nonneg (add_nonneg (DifferentialGeometry.metric_inner_self_nonneg g _ _)
+    (DifferentialGeometry.metric_inner_self_nonneg g _ _)) (by norm_num)
 
 private theorem integral_disk_energy_le_total
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M} {u : C(closedDisk, M)}
@@ -48,7 +48,7 @@ private theorem limsup_disk_energy_mono
     (isBoundedUnder_of_eventually_le (Eventually.of_forall fun n =>
       (integral_disk_energy_le_total g (hu n) hT).trans (hB n)))
 
-private theorem dist_normalize_of_norm_le_one {x : ℂ} (hx : x ≠ 0) (hx1 : ‖x‖ ≤ 1) :
+theorem dist_normalize_of_norm_le_one {x : ℂ} (hx : x ≠ 0) (hx1 : ‖x‖ ≤ 1) :
     dist x (NormedSpace.normalize x) = 1 - ‖x‖ := by
   have he : x - NormedSpace.normalize x = (‖x‖ - 1) • NormedSpace.normalize x := by
     rw [sub_smul, one_smul, NormedSpace.norm_smul_normalize]
@@ -242,8 +242,8 @@ theorem exists_uniform_intrinsic_truncated_ball_power_bound
   have htotal (n : ℕ) : riemannianDiskEnergy g (u n) ≤ B := hB (mem_range_self n)
   have h0 (n : ℕ) (z : ℂ) : 0 ≤ e n z := by
     unfold e diskMapEnergyDensity
-    exact div_nonneg (add_nonneg (metric_inner_self_nonneg g _ _)
-      (metric_inner_self_nonneg g _ _)) (by norm_num)
+    exact div_nonneg (add_nonneg (DifferentialGeometry.metric_inner_self_nonneg g _ _)
+      (DifferentialGeometry.metric_inner_self_nonneg g _ _)) (by norm_num)
   have hi (n : ℕ) := weaklyMonotoneDiskCompetitor_integrable_energy g (hu n)
   have hsubsetBound {S : Set ℂ} (hS : S ⊆ closedBall (0 : ℂ) 1) (n : ℕ) :
       (∫ z in S, e n z) ≤ B :=

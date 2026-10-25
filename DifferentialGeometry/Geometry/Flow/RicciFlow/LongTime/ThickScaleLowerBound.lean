@@ -217,30 +217,6 @@ section Geometry
 
 variable (Q : OrientedThreeStage.{u}) (ĝ : Q.Metric)
 
-theorem closedBall_subset_closure_ball (p : Q.Carrier) {r : ℝ} (hr : 0 < r) :
-    riemannianClosedBallOf ĝ p r ⊆ closure (riemannianBallOf ĝ p r) := by
-  intro x hx
-  by_cases hxr : x ∈ riemannianBallOf ĝ p r
-  · exact subset_closure hxr
-  have he : riemannianEDistOf ĝ p x = ENNReal.ofReal r := le_antisymm hx (le_of_not_gt hxr)
-  have hR : riemannianEDistOf ĝ p x < ENNReal.ofReal (r + 1) := by
-    rw [he]
-    exact ENNReal.ofReal_lt_ofReal_iff (by linarith) |>.mpr (by linarith)
-  obtain ⟨γ, hzero, hend, hγ, hd⟩ :=
-    Geometry.Riemannian.exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
-      ĝ p x hR (Geometry.Metric.isClosed_riemannianClosedBallOf ĝ p (r + 1)).isCompact
-  have hdist : (riemannianEDistOf ĝ p x).toReal = r := by rw [he, ENNReal.toReal_ofReal hr.le]
-  rw [hdist] at hend hγ hd
-  have hc : ContinuousWithinAt γ (Ico 0 r) r :=
-    (hγ.continuousOn r ⟨hr.le, le_rfl⟩).mono Ico_subset_Icc_self
-  rw [← hend]
-  apply hc.mem_closure (by rw [closure_Ico hr.ne]; exact ⟨hr.le, le_rfl⟩)
-  intro s hs
-  change riemannianEDistOf ĝ p (γ s) < ENNReal.ofReal r
-  rw [← hzero, hd 0 ⟨le_rfl, hr.le⟩ s ⟨hs.1, hs.2.le⟩]
-  simpa only [zero_sub, abs_neg, abs_of_nonneg hs.1] using
-    (ENNReal.ofReal_lt_ofReal_iff hr).mpr hs.2
-
 theorem exists_gt_ball_subset_of_closedBall_subset (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     {U : Set Q.Carrier} (hU : IsOpen U) (hsub : riemannianClosedBallOf ĝ p ρ ⊆ U) :
     ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf ĝ p r' ⊆ U :=

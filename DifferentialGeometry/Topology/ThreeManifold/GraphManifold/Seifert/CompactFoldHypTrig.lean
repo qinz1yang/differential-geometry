@@ -46,16 +46,10 @@ theorem cos_sub_pos (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β) (h
   apply Real.cos_pos_of_mem_Ioo
   constructor <;> linarith
 
-theorem cos_nonneg_of_le (hγ : 0 < γ) (hγ' : γ ≤ Real.pi / 2) : 0 ≤ Real.cos γ :=
-  Real.cos_nonneg_of_mem_Icc ⟨by linarith, hγ'⟩
-
-theorem sin_pos_of_le (hγ : 0 < γ) (hγ' : γ ≤ Real.pi / 2) : 0 < Real.sin γ :=
-  Real.sin_pos_of_pos_of_lt_pi hγ (by linarith [Real.pi_pos])
-
 theorem hTan_den_pos (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β) (hβ' : β ≤ Real.pi / 2)
     (hγ : 0 < γ) (hγ' : γ ≤ Real.pi / 2) : 0 < Real.cos γ + Real.cos (α - β) := by
   have := cos_sub_pos hα hα' hβ hβ'
-  have := cos_nonneg_of_le hγ hγ'
+  have := EuclidShape.cos_nonneg_aux hγ hγ'
   linarith
 
 theorem cos_add_cos_add_pos (hα : 0 < α) (hβ : 0 < β) (hγ : 0 < γ)
@@ -87,8 +81,8 @@ theorem hTan_lt_one (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β) (h
   have hD := hTan_den_pos hα hα' hβ hβ' hγ hγ'
   have hp := hTan_pos hα hα' hβ hβ' hγ hγ' hs
   have h2 := hTan_sq hα hα' hβ hβ' hγ hγ' hs
-  have hsa := sin_pos_of_le hα hα'
-  have hsb := sin_pos_of_le hβ hβ'
+  have hsa := EuclidShape.sin_pos_aux hα hα'
+  have hsb := EuclidShape.sin_pos_aux hβ hβ'
   have hlt : Real.cos (α + β) < Real.cos (α - β) := by
     rw [Real.cos_add, Real.cos_sub]
     nlinarith
@@ -101,8 +95,8 @@ theorem sqrt_sideCos_eq (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β
     (hβ' : β ≤ Real.pi / 2) (hγ : 0 < γ) (hγ' : γ ≤ Real.pi / 2) (hs : α + β + γ < Real.pi) :
     Real.sqrt ((CompactShape.sideCos α β γ - 1) / (CompactShape.sideCos α β γ + 1)) =
       hTan α β γ := by
-  have hsa := sin_pos_of_le hα hα'
-  have hsb := sin_pos_of_le hβ hβ'
+  have hsa := EuclidShape.sin_pos_aux hα hα'
+  have hsb := EuclidShape.sin_pos_aux hβ hβ'
   have hD := hTan_den_pos hα hα' hβ hβ' hγ hγ'
   have e : (CompactShape.sideCos α β γ - 1) / (CompactShape.sideCos α β γ + 1) =
       hTan α β γ ^ 2 := by
@@ -245,7 +239,7 @@ theorem hTan_lt_oplus (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β)
     (hTan_pos hβ hβ' hγ hγ' hα hα' (by linarith))
     (hTan_lt_one hα hα' hγ hγ' hβ hβ' (by linarith))
     (hTan_lt_one hβ hβ' hγ hγ' hα hα' (by linarith))
-    (hTan_pos hα hα' hβ hβ' hγ hγ' hs).le (cos_nonneg_of_le hγ hγ') (Real.cos_le_one γ)
+    (hTan_pos hα hα' hβ hβ' hγ hγ' hs).le (EuclidShape.cos_nonneg_aux hγ hγ') (Real.cos_le_one γ)
     (key_of_placement (hTan_placement hα hα' hβ hβ' hγ hγ' hs))
 
 end Angles

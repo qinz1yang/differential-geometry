@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem chartBasisVec_open
+theorem chartBasisVec_open
     (U : Opens M) (a x : U)
     (hx : (x : M) ∈ (chartAt H (a : M)).source)
     (i : Fin (Module.finrank ℝ E)) :

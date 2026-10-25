@@ -23,7 +23,7 @@ variable {d : ℕ} [NeZero d]
 local notation "EE" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private theorem tsupport_finsetSum_subset_of_forall
+theorem tsupport_finsetSum_subset_of_forall
     {ι : Type*} (S : Finset ι) (F : ι → EE → ℝ) {B : Set EE}
     (hB_closed : IsClosed B) (hF : ∀ a ∈ S, tsupport (F a) ⊆ B) :
     tsupport (fun x => ∑ a ∈ S, F a x) ⊆ B := by
@@ -36,7 +36,7 @@ private theorem tsupport_finsetSum_subset_of_forall
     have hax : x ∉ tsupport (F a) := fun h => hxB (hF a ha h)
     exact image_eq_zero_of_notMem_tsupport hax))
 
-private theorem tsupport_perturbedSource_subset
+theorem tsupport_perturbedSource_subset
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     {u f : EE → ℝ} {S : Set EE} (hS_closed : IsClosed S)
     (hu_S : tsupport u ⊆ S) (hf_S : tsupport f ⊆ S) (l : Fin d) :

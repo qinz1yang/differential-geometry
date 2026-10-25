@@ -39,26 +39,8 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (i : TensorEigenIdx (I := I) (M := M) g r s)
 
-private lemma ae_eq_of_ae_eq_restrict_of_eqOn_compl
-    {X : Type*} [MeasurableSpace X] {μ : Measure X}
-    {f h : X → ℝ} {t : Set X} (ht : MeasurableSet t)
-    (h_restrict : f =ᵐ[μ.restrict t] h)
-    (h_compl : ∀ x, x ∉ t → f x = h x) :
-    f =ᵐ[μ] h := by
-  rw [Filter.EventuallyEq, MeasureTheory.ae_iff]
-  have h_diff_subset : {x | ¬ f x = h x} ⊆ t := by
-    intro x hx
-    by_contra hxt
-    exact hx (h_compl x hxt)
-  have h_inter : {x | ¬ f x = h x} = {x | ¬ f x = h x} ∩ t :=
-    (Set.inter_eq_left.mpr h_diff_subset).symm
-  rw [Filter.EventuallyEq, MeasureTheory.ae_iff] at h_restrict
-  rw [MeasureTheory.Measure.restrict_apply₀'] at h_restrict
-  · rwa [h_inter]
-  · exact ht.nullMeasurableSet
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma transportChartCenters_subset_chartAtlasPOU_finset (β : M) :
+lemma transportChartCenters_subset_chartAtlasPOU_finset (β : M) :
     transportChartCenters (I := I) (M := M) β ⊆
       chartAtlasPOUFinset (I := I) (M := M) := by
   intro γ hγ
@@ -66,7 +48,7 @@ private lemma transportChartCenters_subset_chartAtlasPOU_finset (β : M) :
   rw [chartAtlasPOU_finset_mem]
   exact hγ.mono (Set.inter_subset_left)
 
-private lemma ite_finsetSum_eq_finsetSum_ite
+lemma ite_finsetSum_eq_finsetSum_ite
     {ι : Type*} (t : Finset ι) (p : Prop) [Decidable p] (f : ι → ℝ) :
     (if p then ∑ a ∈ t, f a else 0) = ∑ a ∈ t, (if p then f a else 0) := by
   by_cases hp : p
@@ -74,7 +56,7 @@ private lemma ite_finsetSum_eq_finsetSum_ite
   · simp only [ite_eq_right hp, Finset.sum_const_zero]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartPushedPouWeight_toEuclidean_extChartAt
+lemma chartPushedPouWeight_toEuclidean_extChartAt
     (α : M) {z : M} (hz : z ∈ (chartAt H α).source) :
     chartPushedPouWeight (I := I) (M := M) α
         ((toEuclidean (E := E)) (extChartAt I α z)) =
@@ -371,7 +353,7 @@ private lemma chartTransitionTransportCLM_eigenvector_ae_zero_of_notMem
       rw [h_coeff_zero, zero_mul]
     · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target,
         zero_mul]
-  exact ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩ_meas h_on_overlap h_off_overlap
+  exact Integration.Measure.ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩ_meas h_on_overlap h_off_overlap
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in

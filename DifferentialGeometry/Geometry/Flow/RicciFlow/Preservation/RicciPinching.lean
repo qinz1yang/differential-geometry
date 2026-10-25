@@ -931,7 +931,7 @@ def ofShiftN
     (shiftNRaw (I := I) (M := M) delta) hbar hparabolic
     (shiftNRaw_symmInputOn (I := I) (M := M)
       (fun t : Real => S.base.metric t) (Set.Icc 0 T) delta)
-    (shiftNRaw_null_symm (I := I) (M := M)
+    (shiftNRaw_null_symm_of_lt (I := I) (M := M)
       (G := fun t : Real => S.base.metric t) (U := Set.Icc 0 T)
       hdelta13 hdim)
 
@@ -1230,32 +1230,6 @@ theorem pinch_solution_closed
     hdelta13 hdim hTsub hTreg).preserve
       (I := I) (M := M) hT hinit
 
-theorem pinch_solution_closed_nonneg
-    [I.Boundaryless] [T2Space M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
-    {T delta : Real}
-    (hT : 0 ≤ T)
-    (hdelta13 : delta < (1 : Real) / 3)
-    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
-    (hTsub : Set.Icc 0 T ⊆ D.carrier)
-    (hTreg : Set.Ioc 0 T ⊆ D.regular)
-    (hinit : TwoTensorFamilyNonnegativeAtTime (I := I) (M := M)
-      (pinchTensor (I := I) (M := M) (fun t : Real => S.base.metric t)
-        (twoTensorSecToFamily (I := I) (M := M) S.ricci) S.scalar delta) 0) :
-    PinchPres (I := I) (M := M) (fun t : Real => S.base.metric t)
-      (twoTensorSecToFamily (I := I) (M := M) S.ricci) S.scalar T delta := by
-  exact (RicciPinchingFlowWeakMaximumPrincipleAssumptions.ofShiftNLt (I := I) (M := M) hS.isSolution
-    hdelta13 hdim hTsub (fun _t x => (0 : TangentSpace I x))
-    (pinchBarrierRegularity (I := I) (M := M) S hS.isSolution
-      hdelta13 hdim hTsub hTreg)
-    (pinchParabolic (I := I) (M := M) S hS hdelta13 hdim hTsub hTreg)).preserve
-      (I := I) (M := M) hT hinit
-
 theorem ricci_nonnegative_of_closed_solution
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -1281,7 +1255,7 @@ theorem ricci_nonnegative_of_closed_solution
   have hpinch : PinchPres (I := I) (M := M)
       (fun t : Real => S.base.metric t)
       (twoTensorSecToFamily (I := I) (M := M) S.ricci) S.scalar T 0 :=
-    pinch_solution_closed_nonneg (I := I) (M := M) hS hT
+    pinch_solution_closed (I := I) (M := M) hS hT
       (by norm_num) hdim hTsub hTreg hinit0
   intro t ht x v
   exact (by

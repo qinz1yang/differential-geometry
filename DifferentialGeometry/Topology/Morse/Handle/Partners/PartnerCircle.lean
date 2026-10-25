@@ -121,7 +121,7 @@ theorem exists_good_gradientLike [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hle : ∀ p hp, ρ ≤ (D.chart p hp).r₀ := fun p hp =>
     hρρ₀.trans (hρ₀T ⟨p, hp⟩ (Finset.mem_attach _ _))
   obtain ⟨E, hE1, hE2, hE3, -, φ, hφc, ⟨mφ, Mφ, hmφ, hφb⟩, hEV⟩ :=
-    exists_shrinkAll_factor hfs D hρpos hle
+    Morse.exists_shrinkAll_factor hfs D hρpos hle
   have hbotDE : ∀ x ∈ D.bottom, x ∈ E.bottom := by
     rintro x ⟨t, ht, hlt⟩
     obtain ⟨σ, hσ, hσ0, hσs, hσf⟩ :=
@@ -206,7 +206,7 @@ theorem exists_ascending_rightPt [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
     have h1 : 2 * ε < D.rm p hp ^ 2 := by linarith only [hε, hεp.2]
     exact h1.le.trans (pow_le_pow_left₀ hrmpos.le hrmR 2)
   obtain ⟨ι, hι, U, g, hU, hg, hTsub⟩ :=
-    isThin_nonReaching_below hf D hcrit hc hcU (kdn := 2) hdn
+    Morse.isThin_forall_flow_ne_level hf D hcrit hc hcU (kdn := 2) hdn
   by_contra hne
   push Not at hne
   have hsub : ∀ y₀ ∈ (D.chart p hp).rightModelSphere ε,
@@ -341,8 +341,8 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
     exact zero_ne_one he1
   set E : Fin n → ℝ := DifferentialGeometry.Topology.Morse.CellAttachment.recombine d.hk e 0
     with hE
-  have hnE : negPart d.hk E = e := ModelField.negPart_recombine d.hk e 0
-  have hpE : posPart d.hk E = 0 := ModelField.posPart_recombine d.hk e 0
+  have hnE : negPart d.hk E = e := Morse.CellAttachment.negPart_recombine d.hk e 0
+  have hpE : posPart d.hk E = 0 := Morse.CellAttachment.posPart_recombine d.hk e 0
   set r := Real.sqrt (2 * ε) with hr
   have hr0 : 0 < r := Real.sqrt_pos.2 (by positivity)
   have hr2 : r ^ 2 = 2 * ε := Real.sq_sqrt (by positivity)
@@ -1009,7 +1009,7 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
     rintro z ⟨k, hk⟩
     exact ⟨k, h32_16 hk⟩
   obtain ⟨h', hh'sm, hh'per, hh'lev, hh'P, hh'O, hemb⟩ :=
-    exists_embedded_slices h5 hfs hreg hsm₁ (fun θ _ => hγ₁per θ) (fun θ _ => hγ₁lev θ) hU₂
+    Morse.exists_embedded_level_slices h5 hfs hreg hsm₁ (fun θ _ => hγ₁per θ) (fun θ _ => hγ₁lev θ) hU₂
       (fun θ _ => hpermem (Ioo (-(1 / 16) : ℝ) (1 / 16)) θ) hP₂
       (fun θ _ => hpermem (Icc (-(1 / 32) : ℝ) (1 / 32)) θ) hP₂U₂
       (fun z ⟨k, hk⟩ => himm z.1 k hk)

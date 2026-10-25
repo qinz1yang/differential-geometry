@@ -77,7 +77,7 @@ private lemma christoffelCorrection_eq_chartChristoffelContraction
   rw [hLHS, hRHS]
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma chartRepAt_restrict_eq_comp
+lemma chartRepAt_restrict_eq_comp
     (γ : ℝ → M) (X : ∀ y : M, TangentSpace I y) (r₀ : ℝ) :
     chartRepAt (I := I) γ (fun r => X (γ r)) r₀ =
       chartESectionRepr (I := I) (γ r₀) X ∘ γ := by

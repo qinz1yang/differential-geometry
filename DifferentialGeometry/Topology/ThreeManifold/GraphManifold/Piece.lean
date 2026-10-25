@@ -220,11 +220,11 @@ theorem cutMap_rightCollar (G : RawGraphPresentation W) (k : Fin G.pairing.count
     halfPoint_eq_self p.2 _ rfl]
   rfl
 
-private theorem neg_mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
+theorem neg_mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
     (t, -a) ∈ signedCollarSource :=
   ⟨neg_lt_neg h1, lt_of_le_of_lt (neg_nonpos.mpr h0) one_pos⟩
 
-private theorem mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
+theorem mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
     (t, a) ∈ signedCollarSource :=
   ⟨lt_of_lt_of_le (neg_lt_zero.mpr one_pos) h0, h1⟩
 

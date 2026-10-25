@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBijective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCore
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -35,7 +36,7 @@ include hs
 theorem wallSide_two_segment_sph (a b : ℂ) (s : ℝ) :
     σ.wallSide 2 (a + (s : ℂ) * (b - a)) = (1 - s) * σ.wallSide 2 a + s * σ.wallSide 2 b +
       Real.sin σ.θ₂ * σ.sphTTwoThree * (s * (1 - s)) * ‖b - a‖ ^ 2 := by
-  simp only [wallSide_two_apply_sph hs, sq_norm_eq_sph, add_re, add_im, mul_re, mul_im, ofReal_re,
+  simp only [wallSide_two_apply_sph hs, Geometry.sq_norm_complex, add_re, add_im, mul_re, mul_im, ofReal_re,
     ofReal_im, sub_re, sub_im, zero_mul, sub_zero, add_zero]
   ring
 

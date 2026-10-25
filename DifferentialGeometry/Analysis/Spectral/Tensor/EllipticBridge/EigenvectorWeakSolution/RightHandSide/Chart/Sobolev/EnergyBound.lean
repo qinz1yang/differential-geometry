@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.Bound
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartialLpLimitBounds
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
@@ -40,33 +41,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 section MainResults
 
-omit [CompleteSpace E] in
-private lemma vec_norm_eq_one
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    ‖tensorResolventEigenbasisVec (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i‖ = 1 :=
-  (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
-    (g := g) (r := r) (s := s)
-    (tensorResolventL2_isCompactOperator (I := I) (M := M)
-      g r s)).norm_eq_one i
-
-omit [CompleteSpace E] in
-private lemma eigenvalue_pos
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val :=
-  (tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
-    (by
-      intro h_zero
-      have h_norm := vec_norm_eq_one (I := I) (M := M) g r s i
-      rw [h_zero, norm_zero] at h_norm
-      exact one_ne_zero h_norm.symm)).1
-
-private lemma energy_sum_const_bound {ι : Type*}
+lemma energy_sum_const_bound {ι : Type*}
     (S : Finset ι) (f : ι → ℝ≥0∞) (c : ℝ) (Rhs : ℝ≥0∞)
     (hc : 0 ≤ c) (hf : ∀ x ∈ S, f x ≤ ENNReal.ofReal c * Rhs) :
     (∑ x ∈ S, f x) ≤ ENNReal.ofReal ((S.card : ℝ) * c) * Rhs := by

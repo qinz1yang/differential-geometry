@@ -340,9 +340,9 @@ private lemma lintegral_enorm_sqrt_grad_v_sq_eq
   have h_inner_nn : ∀ x, 0 ≤ g.inner x (gradFun (I := I) g v.toFun x)
       (gradFun (I := I) g v.toFun x) := by
     intro x
-    exact SmoothRiemannianMetric_inner_self_nonneg g x _
+    exact metric_inner_self_nonneg g x _
   rw [MeasureTheory.integral_eq_lintegral_of_nonneg_ae
-    (Filter.Eventually.of_forall (fun x => SmoothRiemannianMetric_inner_self_nonneg g x _))
+    (Filter.Eventually.of_forall (fun x => metric_inner_self_nonneg g x _))
     (v.continuous_inner_grad v).aestronglyMeasurable]
   rw [ENNReal.ofReal_toReal]
   · refine MeasureTheory.lintegral_congr ?_

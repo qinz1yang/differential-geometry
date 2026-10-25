@@ -20,7 +20,7 @@ variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
   (S : PreparedSpatialChain pBase C P g)
 
-private theorem quality_state_prefix (m n : ℕ) (hmn : m ≤ n) :
+theorem quality_state_prefix (m n : ℕ) (hmn : m ≤ n) :
     (S.state m).history.toHistory.IsPrefixOf (S.state n).history.toHistory := by
   induction n, hmn using Nat.le_induction with
   | base => exact ObservedHistory.IsPrefixOf.refl _

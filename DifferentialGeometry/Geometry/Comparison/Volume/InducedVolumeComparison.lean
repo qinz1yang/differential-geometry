@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup in
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem sectionalBoundedBelowAt_restrictOpen_iff
+theorem sectionalBoundedBelowAt_restrictOpen_iff
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (p : U) (K : ℝ) :
     SectionalBoundedBelowAt (g.restrictOpen U) p K ↔

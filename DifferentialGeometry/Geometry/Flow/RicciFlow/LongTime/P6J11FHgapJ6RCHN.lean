@@ -380,7 +380,7 @@ theorem event_slab_kappa_lower_bound_of_cutoff_records_of_scalar_curvature_ge_ei
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
   have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc Tf).mono fun n hn =>
+  have hprep : ∀ᶠ n : ℕ in atTop, _ := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
     DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
       (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)

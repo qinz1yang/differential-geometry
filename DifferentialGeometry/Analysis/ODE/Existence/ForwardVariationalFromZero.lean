@@ -54,14 +54,6 @@ theorem forward_picard_solution_from_zero
     have htIcc : t ∈ Icc (0 : ℝ) δ := ⟨ht.1, le_of_lt ht.2⟩
     exact hasDerivWithinAt_Ici_zero_of_Icc (hγd t htIcc) ht
 
-theorem forward_field_ftc_from_zero
-    {γ : ℝ → E} {f : ℝ → E → E} {δ : ℝ}
-    (hγcont : ContinuousOn γ (Icc 0 δ))
-    (hγderiv : ∀ t ∈ Ico (0 : ℝ) δ, HasDerivWithinAt γ (f t (γ t)) (Ici (0 : ℝ)) t)
-    (hfcont : ContinuousOn (fun r : ℝ => f r (γ r)) (Icc 0 δ)) :
-    ∀ s ∈ Icc (0 : ℝ) δ, γ s = γ 0 + ∫ r in (0 : ℝ)..s, f r (γ r) :=
-  ode_field_ftc_integral hγcont hγderiv hfcont
-
 theorem forward_variational_solution_from_zero
     {A : ℝ → (E →L[ℝ] E)} {M : ℝ} {δ : ℝ} (hδ : 0 < δ) (hM : 0 ≤ M) (hMδ : M * δ < 1)
     (hAcont : ContinuousOn A (Icc (0 : ℝ) δ))

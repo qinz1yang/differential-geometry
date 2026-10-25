@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Thir
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.RemainderConvexBounds
 import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.FirstOrderPathBounds
 
 set_option autoImplicit false
 
@@ -35,18 +36,6 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-private lemma two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
-    2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-  have hsqrt : Real.sqrt eta ≠ 0 := by positivity
-  have h := two_mul_le_add_sq (Real.sqrt eta * x) (y / Real.sqrt eta)
-  have hleft : 2 * (Real.sqrt eta * x) * (y / Real.sqrt eta) = 2 * x * y := by
-    field_simp [hsqrt]
-  have hright : (Real.sqrt eta * x) ^ 2 + (y / Real.sqrt eta) ^ 2 =
-      eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-    rw [mul_pow, div_pow, Real.sq_sqrt heta.le]
-    field_simp [ne_of_gt heta]
-  rwa [hleft, hright] at h
 
 private lemma shifted_three_sq_le (a : ℕ → ℝ) :
     ∑ j ∈ Finset.range 3, a (1 + j) ^ 2 ≤
@@ -483,8 +472,8 @@ theorem low1_pair_h5_uniform
       _ = 2 * z * (C * q + D * P) := by ring
   have hsplit : 2 * z * (C * q + D * P) =
       2 * z * (C * q) + 2 * z * (D * P) := by ring
-  have hY1 := two_mul_le_eps (eta := e) (x := z) (y := C * q) he
-  have hY2 := two_mul_le_eps (eta := e) (x := z) (y := D * P) he
+  have hY1 := two_mul_le_eps (η := e) (x := z) (y := C * q) he
+  have hY2 := two_mul_le_eps (η := e) (x := z) (y := D * P) he
   have heinv : e⁻¹ = 2 * eta⁻¹ := by
     dsimp only [e]
     field_simp [ne_of_gt heta]

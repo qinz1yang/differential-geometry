@@ -158,7 +158,7 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
   have hbco : ∀ y ∈ F.source, IsCoercive (b y) := by
     intro y hy
     obtain ⟨e, he⟩ := (F.isLocalDiffeomorphAt 𝓘(ℝ, E) I (K : ℕ∞ω) hy).isInvertible_mfderiv hK0
-    refine DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun v hv => ?_
+    refine ContinuousLinearMap.isCoercive_of_posDef _ fun v hv => ?_
     have hne : mfderiv 𝓘(ℝ, E) I (F : E → M) y v ≠ 0 := by
       rw [← he]
       exact e.map_ne_zero_iff.mpr hv

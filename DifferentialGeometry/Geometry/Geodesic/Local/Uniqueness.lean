@@ -317,8 +317,6 @@ theorem hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq
   filter_upwards [hu_hasDerivAt_ev] with s hs
   rw [hs.deriv]; exact hs
 
-
-
 end FixedChartUniqueness
 
 section ChartPhaseSmoothness
@@ -346,7 +344,7 @@ variable [I.Boundaryless]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma uniqChartChristoffelContraction_scalarCoeff_contDiffOn
+lemma uniqChartChristoffelContraction_scalarCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (k : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
@@ -388,7 +386,7 @@ private lemma uniqChartChristoffelContraction_scalarCoeff_contDiffOn
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma uniqChartChristoffelContraction_contDiffOn
+lemma uniqChartChristoffelContraction_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M) :
     ContDiffOn ℝ ∞
       (fun z : E × E => chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
@@ -419,10 +417,7 @@ private theorem uniqChartPhaseVF_contDiffOn
     uniqChartChristoffelContraction_contDiffOn (I := I) g α
   exact hfst.prodMk hΓ.neg
 
-
-
 end ChartPhaseSmoothness
-
 
 section ChartPhaseODE
 
@@ -670,7 +665,6 @@ private theorem geodesic_eventuallyEq_of_chartPhase_eq_uniq
   exact (extChartAt I q).injOn hγ₁_es hγ₂_es hfst
 
 end ChartPhaseODE
-
 
 section GlobalUniqueness
 

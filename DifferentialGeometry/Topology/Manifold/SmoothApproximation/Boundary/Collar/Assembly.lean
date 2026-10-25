@@ -2,6 +2,7 @@ import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.OfHomeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Helpers
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
 
 set_option autoImplicit false
 
@@ -12,21 +13,6 @@ open scoped Manifold Topology ContDiff
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
-
-private theorem eventually_forall_of_isCompact' {X : Type*} [TopologicalSpace X] {S : Set X}
-    (hS : IsCompact S) {P : ℕ → X → Prop}
-    (hP : ∀ x ∈ S, ∃ N ∈ 𝓝 x, ∀ᶠ j in atTop, ∀ z ∈ N, P j z) :
-    ∀ᶠ j in atTop, ∀ z ∈ S, P j z := by
-  refine hS.induction_on (p := fun T => ∀ᶠ j in atTop, ∀ z ∈ T, P j z) ?_ ?_ ?_ ?_
-  · exact Eventually.of_forall fun _ _ hz => hz.elim
-  · intro s t hst ht
-    exact ht.mono fun j hj z hz => hj z (hst hz)
-  · intro s t hs ht
-    filter_upwards [hs, ht] with j hj1 hj2 z hz
-    exact hz.elim (hj1 z) (hj2 z)
-  · intro x hx
-    obtain ⟨N, hN, hev⟩ := hP x hx
-    exact ⟨N, mem_nhdsWithin_of_mem_nhds hN, hev⟩
 
 variable {n : ℕ}
   {A : Type*} [TopologicalSpace A] [ChartedSpace (EuclideanHalfSpace (n + 1)) A]
@@ -65,7 +51,7 @@ theorem eventually_exists_diffeomorph_of_collar_pieces (h : A ≃ₜ B) {f : ℕ
   have hZ : IsCompact Z :=
     isCompact_univ.diff (isOpen_biUnion fun a _ => (hNo a).prod (hNo a))
   have hsep : ∀ᶠ j in atTop, ∀ z ∈ Z, f j z.1 ≠ f j z.2 := by
-    apply eventually_forall_of_isCompact' hZ
+    apply eventually_forall_of_isCompact hZ
     rintro ⟨x, x'⟩ hz
     have hne : x ≠ x' := by
       rintro rfl

@@ -36,7 +36,7 @@ theorem exists_nonvanishing_collar_pullback_strip
         {q : B × Icc (0 : ℝ) ε | q.2.val < δ} ⊆ S ∧
         ∀ q : S, q.val.2.val < δ → W q ≠ 0 := by
   intro W
-  have hVr := contMDiff_tangentSection_restrict_opens Y hV
+  have hVr := contMDiff_restrict Y hV
   have hW : ContMDiff (J.prod (𝓡∂ 1)) (J.prod (𝓡∂ 1)).tangent ∞
       (fun q => (⟨q, W q⟩ : TangentBundle (J.prod (𝓡∂ 1)) S)) := by
     intro q

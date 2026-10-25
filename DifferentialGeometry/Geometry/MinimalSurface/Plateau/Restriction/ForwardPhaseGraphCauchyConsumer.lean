@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
 import DifferentialGeometry.Geometry.HarmonicMap.RegularLeadingPlane
 import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphCauchy
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseConormalCancellationConsumer
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 
 noncomputable section
 
@@ -18,24 +19,6 @@ open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
-
-private theorem graph_cauchy_halfdisk_uniqueMDiff :
-    UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
-  apply UniqueDiffOn.uniqueMDiffOn
-  apply uniqueDiffOn_convex
-    ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) (1 / 4)))
-  have hinside : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆
-      interior (closedHalfDisk 0 (1 / 4)) := by
-    intro z hz
-    apply mem_interior_iff_mem_nhds.mpr
-    exact mem_of_superset ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds hz)
-      (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
-  refine ⟨(1 / 8 : ℂ) * Complex.I, hinside ?_⟩
-  constructor
-  · change 0 < ((1 / 8 : ℂ) * Complex.I).im
-    norm_num
-  · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
-    norm_num [norm_mul, norm_div]
 
 private theorem original_projection_after_regular_source_map
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -245,7 +228,7 @@ theorem morrey_forward_phase_graph_cauchy_data
     (Metric.isOpen_ball.mem_nhds h0ball)).mdifferentiableAt (by simp)
   have hiUOuter : Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UOuter 0) := by
     have h := hiOuter 0 h0half
-    rwa [mfderivWithin_eq_mfderiv (graph_cauchy_halfdisk_uniqueMDiff _ h0half) hdUOuter] at h
+    rwa [mfderivWithin_eq_mfderiv (seam_uniqueMDiff _ h0half) hdUOuter] at h
   let κ := Complex.conjCLE.toDiffeomorph.toPartialDiffeomorph.trans χ
   have h0κ : (0 : ℂ) ∈ κ.source := by
     refine ⟨mem_univ _, ?_⟩

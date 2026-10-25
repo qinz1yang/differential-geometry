@@ -303,7 +303,7 @@ private theorem actualPullback_barrier_data
       (congrArg (fun x : ℝ => Real.exp (-p.val.2) / 2 * (x + v.2 * w.2))
         (hpoint v w).symm)
   · have hgrad : gradFun h f p = gradFun g f p := by
-      apply DifferentialGeometry.Geometry.Curvature.SmoothRiemannianMetric.eq_of_inner_eq_gen g
+      apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g
       intro v
       calc
         g.inner p (gradFun h f p) v = h.inner p (gradFun h f p) v := (hpoint _ _).symm

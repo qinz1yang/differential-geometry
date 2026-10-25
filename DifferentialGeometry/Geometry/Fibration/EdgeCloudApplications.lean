@@ -142,7 +142,7 @@ theorem units
         mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) q v := by
   have hri := (hρ i).ne'
   refine ⟨?_, ?_⟩
-  · rw [gInner_smul_self, hv, mul_one, ← mul_pow, inv_mul_cancel₀ hri, one_pow]
+  · rw [SmoothRiemannianMetric.metric_inner_smul_self, hv, mul_one, ← mul_pow, inv_mul_cancel₀ hri, one_pow]
   · rw [map_smul, smul_smul, inv_mul_cancel₀ hri, one_smul]
 
 end Point

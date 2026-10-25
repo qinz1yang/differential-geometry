@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryFold
 
 set_option autoImplicit false
 
@@ -142,7 +143,7 @@ theorem surjective_sphFoldMap (q : W.pieceInterior ⊤) :
         rintro rfl; exact hy1 (hfz.symm.trans ((𝒦).D.f_vertexOne))
       have hz2 : z ≠ (𝒦).σ.vertexTwo := by
         rintro rfl; exact hy2 (hfz.symm.trans ((𝒦).D.f_vertexTwo))
-      obtain ⟨s, hs⟩ := exists_eC_eq (y.2 * ((𝒦).psiC z)⁻¹)
+      obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq (y.2 * ((𝒦).psiC z)⁻¹)
       set x := ofPlane z ((𝒦).ℓ * s) with hx
       have hpx : planeOf x = z := planeOf_ofPlane _ _
       obtain ⟨hF, hdom⟩ := sphFoldMap_of_triangle C hc h3 hχ D L (x := x) (hpx ▸ hzT)
@@ -166,7 +167,7 @@ theorem surjective_sphFoldMap (q : W.pieceInterior ⊤) :
         apply hy2
         have := congrArg conj (hfz.symm.trans ((𝒦).D.f_vertexTwo))
         rwa [Complex.conj_conj, map_neg, map_div₀, map_ofNat, map_ofNat] at this
-      obtain ⟨s, hs⟩ := exists_eC_eq (y.2⁻¹ * ((𝒦).psiC z)⁻¹)
+      obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq (y.2⁻¹ * ((𝒦).psiC z)⁻¹)
       set x := ofPlane (conj z) ((𝒦).c₀ - (𝒦).ℓ * s) with hx
       have hpx : conj (planeOf x) = z := by rw [hx, planeOf_ofPlane, Complex.conj_conj]
       obtain ⟨hF, hdom⟩ := sphFoldMap_of_conjTriangle C hc h3 hχ D L (x := x) (hpx ▸ hzT)
@@ -179,7 +180,7 @@ theorem surjective_sphFoldMap (q : W.pieceInterior ⊤) :
         sub_sub_cancel, mul_div_cancel_left₀ _ hℓ, hs, inv_mul_cancel_right, inv_inv]
   · obtain ⟨j, rfl⟩ := (C.closedHoleEquiv hc h3).surjective m
     fin_cases j
-    · obtain ⟨s, hs⟩ := exists_eC_eq w
+    · obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq w
       set x := ofPlane 0 ((𝒦).ℓ * (s / (𝒦).σ.p₃ - (𝒦).betaThree)) with hx
       have hpx : planeOf x = 0 := planeOf_ofPlane _ _
       have hd : planeOf x ∈ L.discThree := by rw [hpx]; exact zero_mem_discThree C hc h3 hχ D L
@@ -191,7 +192,7 @@ theorem surjective_sphFoldMap (q : W.pieceInterior ⊤) :
         unfold SphDatum.tubeThree SphDatum.sThree
         rw [hpx, mul_zero, zero_mul, hx, ofPlane_apply_two, mul_div_cancel_left₀ _ hℓ,
           sub_add_cancel, mul_div_cancel₀ _ (by exact_mod_cast (𝒦).p₃_pos.ne'), hs]
-    · obtain ⟨s, hs⟩ := exists_eC_eq w
+    · obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq w
       set x := ofPlane (𝒦).σ.vertexOne
         ((𝒦).ℓ * (s / (𝒦).σ.p₁ - (𝒦).betaOne (𝒦).σ.vertexOne)) with hx
       have hpx : planeOf x = (𝒦).σ.vertexOne := planeOf_ofPlane _ _
@@ -206,7 +207,7 @@ theorem surjective_sphFoldMap (q : W.pieceInterior ⊤) :
         rw [hpx, rotOne_vertexOne C hc h3 hχ D, zero_mul, hx, ofPlane_apply_two,
           mul_div_cancel_left₀ _ hℓ, sub_add_cancel,
           mul_div_cancel₀ _ (by exact_mod_cast (𝒦).p₁_pos.ne'), hs]
-    · obtain ⟨s, hs⟩ := exists_eC_eq w
+    · obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq w
       set x := ofPlane (𝒦).σ.vertexTwo
         ((𝒦).ℓ * (s / (𝒦).σ.p₂ - (𝒦).betaTwo (𝒦).σ.vertexTwo)) with hx
       have hpx : planeOf x = (𝒦).σ.vertexTwo := planeOf_ofPlane _ _

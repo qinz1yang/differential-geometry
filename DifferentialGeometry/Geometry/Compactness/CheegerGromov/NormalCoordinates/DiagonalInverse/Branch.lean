@@ -390,11 +390,11 @@ theorem chart_mem_norm_le
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   obtain ⟨v, hvTarget, _hvDomain, hvLength, hyExp⟩ :=
-    metricBall_subset_normalBall (I := I) (X.obj k).metric c
+    metricBall_subset_normalBall_of_exp (I := I) (X.obj k).metric c
       (normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
   have hyRawSource :
       y ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric c).source :=
-    mem_normalChartAt_source_of_dist (I := I) (X.obj k).metric c
+    mem_normalChartAt_source_of_dist_engine (I := I) (X.obj k).metric c
       (normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
   have hySource :
       y ∈ (NormalCoordinates.framedChartAt (I := I) (X.obj k).metric c).source := by
@@ -485,11 +485,11 @@ theorem raw_chart_mem_norm_le
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   obtain ⟨v, hvTarget, _hvDomain, hvLength, hyExp⟩ :=
-    metricBall_subset_normalBall (I := I) (X.obj k).metric c
+    metricBall_subset_normalBall_of_exp (I := I) (X.obj k).metric c
       (normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
   have hySource :
       y ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric c).source :=
-    mem_normalChartAt_source_of_dist (I := I) (X.obj k).metric c
+    mem_normalChartAt_source_of_dist_engine (I := I) (X.obj k).metric c
       (normal_enorm (I := I) (X.obj k)) hdist.1 hdist.2
   have hchart :
       NormalCoordinates.normalChartAt (I := I) (X.obj k).metric c y = v := by

@@ -10,11 +10,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Metric
 
-theorem isOpen_image_of_isLocalHomeomorphOn {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] {f : X → Y} {s : Set X} (hf : IsLocalHomeomorphOn f s) (hs : IsOpen s) :
-    IsOpen (f '' s) :=
-  DifferentialGeometry.Topology.IsLocalHomeomorphOn.isOpen_image hf hs
-
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -35,7 +30,7 @@ theorem eventually_riemannian_ball_subset_image_of_distortion
     {r : ℝ} (hr : r < R) : ∀ᶠ i in atTop, ball (q i) r ⊆ f i '' ball p R :=
   DifferentialGeometry.MetricGeometry.eventually_ball_subset_image_of_distortion f p q hp
     (hloc.mono fun _ h => h.continuousOn)
-    (hloc.mono fun _ h => isOpen_image_of_isLocalHomeomorphOn h isOpen_ball) hdist
+    (hloc.mono fun _ h => Topology.IsLocalHomeomorphOn.isOpen_image h isOpen_ball) hdist
     (fun i a b _ hη => exists_arbitrarily_short_riemannian_curve (g i) (hmetric i) a b hη) hr
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

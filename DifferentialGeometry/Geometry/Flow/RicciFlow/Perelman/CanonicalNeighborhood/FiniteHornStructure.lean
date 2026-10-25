@@ -333,7 +333,7 @@ theorem EndChart.section_diameter_le {g : SmoothRiemannianMetric I3 W} {H : Fini
     exact h1
   exact (le_div_iff₀ (Real.sqrt_pos.mpr E.Q_pos)).mpr (by rw [H.intrinsic]; linarith)
 
-private theorem sqrt_ratio_bound {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
+theorem sqrt_ratio_bound {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
     (h : (2 * L / eta) ^ 2 < s * e) :
     L / Real.sqrt (s * e) < eta / 2 := by
   have hpos : 0 < 2 * L / eta := by positivity
@@ -345,7 +345,7 @@ private theorem sqrt_ratio_bound {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
     field_simp
   simpa only [heq] using hdiv
 
-private theorem div_sqrt_lt_mul {L eta s d : ℝ} (hs : 0 < s) (hd : 0 < d)
+theorem div_sqrt_lt_mul {L eta s d : ℝ} (hs : 0 < s) (hd : 0 < d)
     (h : L / Real.sqrt (s * d ^ 2) < eta) : L / Real.sqrt s < d * eta := by
   have hsqrt : Real.sqrt (s * d ^ 2) = Real.sqrt s * d := by
     rw [Real.sqrt_mul hs.le, Real.sqrt_sq hd.le]
@@ -1673,24 +1673,6 @@ private theorem scalar_le_of_pointedFlowRmNormSqBounded {eps kappa sigma : ℝ} 
   exact le_trans (le_abs_self _) (le_trans hscal
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
 
-private theorem exists_scalar_bound_at_zero {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (X : NormalizedSequence.{u} eps kappa sigma Phi) (N : ℕ) :
-    ∃ C : ℝ, ∀ i, i < N → ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ C := by
-  induction N with
-  | zero => exact ⟨0, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
-  | succ N ih =>
-    obtain ⟨C, hC⟩ := ih
-    obtain ⟨C', hC'⟩ := X.source_bound N
-    have h0 : (0 : ℝ) ∈ (X.interval N).carrier := by
-      rw [X.carrier_eq N]
-      exact ⟨by linarith [X.depth_pos N], le_rfl⟩
-    refine ⟨max C ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C' 0)),
-      fun i hi y => ?_⟩
-    rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hlt | heq
-    · exact le_trans (hC i hlt y) (le_max_left _ _)
-    · subst i
-      exact le_trans (scalar_le_of_pointedFlowRmNormSqBounded X N hC' h0 y) (le_max_right _ _)
-
 theorem boundedAtDistance_of_recentered_scalar_bound {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (h : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A D : ℝ, 0 ≤ D → ∃ C : ℝ,
@@ -1712,7 +1694,7 @@ theorem boundedAtDistance_of_recentered_scalar_bound {kappa sigma : ℝ} {Phi : 
     refine hi 0 ⟨by linarith [X.depth_pos i], le_rfl⟩ (X.term i).basepoint y ?_ hy
     rw [X.base_one i]
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hmain
-  obtain ⟨Cexc, hCexc⟩ := exists_scalar_bound_at_zero X N
+  obtain ⟨Cexc, hCexc⟩ := exists_scalar_le_prefix X N
   refine ⟨max C Cexc, fun i y hy => ?_⟩
   by_cases hlt : i < N
   · exact le_trans (hCexc i hlt y) (le_max_right _ _)

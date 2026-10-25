@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 import DifferentialGeometry.Topology.Embedding.Lift
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.AddCircle.CircleSimpHGI
 
 set_option autoImplicit false
 
@@ -391,15 +392,8 @@ theorem exists_affineStripChart [Nonempty F]
 
 end Fibre
 
-theorem diffeomorphCircle_coe (t : ℝ) :
-    AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ)) = Circle.exp (2 * Real.pi * t) := by
-  change AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ)) = _
-  rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
-  congr 1
-  ring
-
 theorem diffeomorphCircle_zero : AddCircle.diffeomorphCircle (0 : AddCircle (1 : ℝ)) = 1 := by
-  have h := diffeomorphCircle_coe 0
+  have h := AddCircle.diffeomorphCircle_apply_coe 0
   rw [mul_zero, Circle.exp_zero] at h
   exact h
 
@@ -452,7 +446,7 @@ theorem exists_circleCut (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p)
   obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ := exists_addCircle_flow p' hp' hsub'
   have hpΨ : ∀ q, p (cutMap Φ f q) = Circle.exp (2 * Real.pi * q.2) := by
     intro q
-    rw [← diffeomorphCircle_coe, ← p_cutMap hΦp hr' q]
+    rw [← AddCircle.diffeomorphCircle_apply_coe, ← p_cutMap hΦp hr' q]
     exact (e.apply_symm_apply _).symm
   refine ⟨cutMap Φ f, monodromy hf hΦ0 hΦadd hΦp hr',
     contMDiff_cutMap hΦ hf.isImmersion.contMDiff, fun z => ?_, hpΨ,

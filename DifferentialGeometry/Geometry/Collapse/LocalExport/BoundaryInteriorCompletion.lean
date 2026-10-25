@@ -38,20 +38,6 @@ theorem coe_pieceInterior_top :
   ext x
   simp [CompactCarrier.pieceInterior, CompactCarrier.interior, Manifold.intrinsicInterior]
 
-theorem connectedSpace_pieceInterior_top [ConnectedSpace W.Carrier] :
-    ConnectedSpace (W.pieceInterior ⊤) := by
-  have : IsManifold W.model 1 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
-  have hpre := DifferentialGeometry.Topology.Manifold.isPreconnected_manifold_interior
-    (I := W.model) (M := W.Carrier)
-  have hne : (W.model.interior W.Carrier).Nonempty :=
-    (DifferentialGeometry.Topology.Manifold.dense_manifold_interior (I := W.model)
-      (M := W.Carrier)).nonempty
-  have hconn : IsConnected ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) :
-      Set W.Carrier) := by
-    rw [coe_pieceInterior_top]
-    exact ⟨hne, hpre⟩
-  exact isConnected_iff_connectedSpace.mp hconn
-
 variable (g : SmoothRiemannianMetric W.model W.Carrier)
 
 theorem upperSemicontinuous_distanceToBoundary :
@@ -263,7 +249,7 @@ private theorem riemannianEDistOf_val_le_of_local_BDRY1
 theorem riemannianEDistOf_val_le_pieceInterior [ConnectedSpace W.Carrier]
     (a b : W.pieceInterior ⊤) :
     riemannianEDistOf g a.val b.val ≤ riemannianEDistOf (pieceInteriorMetric W g ⊤) a b := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   refine riemannianEDistOf_val_le_of_local_BDRY1 W g (pieceInteriorMetric W g ⊤) ?_ a b
   intro x
   obtain ⟨s, hs, hsd⟩ := exists_pos_ofReal_le_distanceToBoundary W g x
@@ -309,12 +295,12 @@ theorem exists_interior_completion_metric [ConnectedSpace W.Carrier] :
     ∃ ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤),
       (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
         ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
-      have := connectedSpace_pieceInterior_top W
+      have := Seifert.connectedSpace_pieceInterior_top W
       letI := inducedMetricSpace ĝ
       CompleteSpace (W.pieceInterior ⊤) ∧
         (∀ a b : W.pieceInterior ⊤, riemannianEDistOf ĝ a b = ENNReal.ofReal (dist a b)) ∧
         ∀ a b : W.pieceInterior ⊤, riemannianEDistOf g a.val b.val ≤ ENNReal.ofReal (dist a b) := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   obtain ⟨ĝ, hcomplete, heq, hle⟩ := exists_interior_completion W g
   refine ⟨ĝ, heq, ?_⟩
   let := inducedMetricSpace ĝ

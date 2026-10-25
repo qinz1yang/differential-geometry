@@ -73,7 +73,7 @@ noncomputable def modelModifiedStretchMap {n k : ℕ} (hk : k ≤ n) (ε r δ : 
 theorem modelModifiedStretchMap_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
     negPart hk (modelModifiedStretchMap hk ε r δ y) = negPart hk y := by
   dsimp [modelModifiedStretchMap]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelModifiedStretchMap_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
     posPart hk (modelModifiedStretchMap hk ε r δ y) =
@@ -315,7 +315,7 @@ theorem modelModifiedUnstretchMap_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : 
     (hε : 0 < ε) (hδ : 0 < δ) (hr : r ≠ 0) (y : MorseModel n) :
     negPart hk (modelModifiedUnstretchMap hk ε r δ hε hδ hr y) = negPart hk y := by
   dsimp [modelModifiedUnstretchMap]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelModifiedUnstretchMap_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) (hr : r ≠ 0) (y : MorseModel n) :
@@ -344,7 +344,7 @@ theorem modifiedSublevel_norm_sq_le {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
       morseNorm n z ^ 2 = morseNorm n (recombine hk (negPart hk z) (posPart hk z)) ^ 2 := by
         rw [recombine_decompose hk z]
       _ = ‖negPart hk z‖ ^ 2 + ‖posPart hk z‖ ^ 2 :=
-        morseNorm_recombine_sq hk (negPart hk z) (posPart hk z)
+        morseNorm_sq_recombine hk (negPart hk z) (posPart hk z)
   nlinarith only [hpos, hdip, hnorm]
 
 theorem modelModifiedFiberDenom_root_nonneg {ε δ r s w2 : ℝ} (hε : 0 < ε) (hδ : 0 < δ)
@@ -1706,7 +1706,7 @@ theorem modelLowerSublevel_norm_sq_lt_of_negPart_lt {n k : ℕ} (hk : k ≤ n) (
       morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
         rw [recombine_decompose hk y]
       _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-        morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+        morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
   nlinarith only [hneg, hpos, hnorm]
 
 theorem modelAttached_norm_sq_lt_of_negPart_lt {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
@@ -1722,7 +1722,7 @@ theorem modelAttached_norm_sq_lt_of_negPart_lt {n k : ℕ} (hk : k ≤ n) (ε r 
       morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
         rw [recombine_decompose hk y]
       _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-        morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+        morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
   have hle : ‖negPart hk y‖ ^ 2 + max (r ^ 2) (‖negPart hk y‖ ^ 2) < 2 * (r ^ 2 + 2 * ε + δ) := by
     by_cases hle' : ‖negPart hk y‖ ^ 2 ≤ r ^ 2
     · have hmax : max (r ^ 2) (‖negPart hk y‖ ^ 2) = r ^ 2 := max_eq_left hle'
@@ -1782,7 +1782,7 @@ theorem modelCapRoundedLowerFunction_gt_c_of_norm_gt_negPart_lt {n k : ℕ} (hk 
         morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
           rw [recombine_decompose hk y]
         _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-          morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+          morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
     have hsq : R₁ ^ 2 ≤ morseNorm n y ^ 2 := by
       have hnon : 0 ≤ morseNorm n y := by
         dsimp [morseNorm]
@@ -1811,7 +1811,7 @@ theorem modelCapRoundedLowerFunction_gt_c_of_norm_gt_negPart_lt {n k : ℕ} (hk 
           morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
             rw [recombine_decompose hk y]
           _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-            morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+            morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
       have hb : ‖negPart hk y‖ ^ 2 + max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) < R₀ ^ 2 := by
         have h1 : max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) ≤ r ^ 2 + 2 * ε + δ := by
           exact max_le (by nlinarith only [hε, hδ])
@@ -1831,7 +1831,7 @@ theorem modelCapRoundedLowerFunction_gt_c_of_norm_gt_negPart_lt {n k : ℕ} (hk 
           morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
             rw [recombine_decompose hk y]
           _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-            morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+            morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
       have hb : ‖negPart hk y‖ ^ 2 - 2 * ε < ‖posPart hk y‖ ^ 2 := by
         nlinarith only [hpos2,
           le_max_right (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε)]
@@ -1881,7 +1881,7 @@ theorem modelRoundedFunction_gt_c_of_norm_gt_negPart_lt {n k : ℕ} (hk : k ≤ 
         morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
           rw [recombine_decompose hk y]
         _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-          morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+          morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
     have hsq : R₁ ^ 2 ≤ morseNorm n y ^ 2 := by
       have hnon : 0 ≤ morseNorm n y := by
         dsimp [morseNorm]
@@ -1910,7 +1910,7 @@ theorem modelRoundedFunction_gt_c_of_norm_gt_negPart_lt {n k : ℕ} (hk : k ≤ 
           morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
             rw [recombine_decompose hk y]
           _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-            morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+            morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
       have hb : ‖negPart hk y‖ ^ 2 + max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) < R₀ ^ 2 := by
         have h1 : max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) ≤ r ^ 2 + 2 * ε + δ := by
           exact max_le (by nlinarith only [hε, hδ])
@@ -1929,7 +1929,7 @@ theorem modelRoundedFunction_gt_c_of_norm_gt_negPart_lt {n k : ℕ} (hk : k ≤ 
           morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
             rw [recombine_decompose hk y]
           _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-            morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+            morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
       have hb : ‖negPart hk y‖ ^ 2 - 2 * ε < ‖posPart hk y‖ ^ 2 := by
         nlinarith only [hpos2,
           le_max_right (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε)]
@@ -2110,7 +2110,7 @@ theorem modelCapRoundedLowerFunction_le_c_iff_inner_le_c {n k : ℕ} (hk : k ≤
               morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
                 rw [recombine_decompose hk y]
               _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-                morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+                morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
           have hle1 : ‖negPart hk y‖ ^ 2 + max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) <
               R₀ ^ 2 := by
             have h1 : max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) ≤ r ^ 2 + 2 * ε + δ := by
@@ -2226,7 +2226,7 @@ theorem modelRoundedFunction_gt_c_of_norm_ge_negPart_lt {n k : ℕ} (hk : k ≤ 
         morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
           rw [recombine_decompose hk y]
         _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-          morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+          morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
     have hbig' : 2 * (r ^ 2 + 2 * ε + δ) < R₁ ^ 2 := by
       have h01 : R₀ ^ 2 < R₁ ^ 2 := by
         have h0 : 0 ≤ R₁ := by nlinarith only [hR0, hR]
@@ -2257,7 +2257,7 @@ theorem modelRoundedFunction_gt_c_of_norm_ge_negPart_lt {n k : ℕ} (hk : k ≤ 
           morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
             rw [recombine_decompose hk y]
           _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-            morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+            morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
       have hb : ‖negPart hk y‖ ^ 2 + max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) < R₀ ^ 2 := by
         have h1 : max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) ≤ r ^ 2 + 2 * ε + δ := by
           exact max_le (by nlinarith only [hε, hδ])
@@ -2276,7 +2276,7 @@ theorem modelRoundedFunction_gt_c_of_norm_ge_negPart_lt {n k : ℕ} (hk : k ≤ 
           morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
             rw [recombine_decompose hk y]
           _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-            morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+            morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
       have hb : ‖negPart hk y‖ ^ 2 - 2 * ε < ‖posPart hk y‖ ^ 2 := by
         nlinarith only [hpos2,
           le_max_right (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε)]
@@ -2478,7 +2478,7 @@ theorem fderiv_modelRoundedFunction_ne_zero {n k : ℕ} (hk : k ≤ n)
           morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
             rw [recombine_decompose hk y]
           _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 :=
-            morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+            morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
       have hsmall : morseNorm n y ^ 2 < R₀ ^ 2 := by
         nlinarith only [hle, hpos, hnormSq, hε, hbig]
       have hltR : morseNorm n y < R₀ := by
@@ -2603,7 +2603,7 @@ theorem morseNorm_sq_split {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
       rw [recombine_decompose hk y]
     _ = ‖posPart hk y‖ ^ 2 + ‖negPart hk y‖ ^ 2 := by
-      rw [morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)]
+      rw [morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)]
       ring
 
 theorem fderiv_morseNormalForm_direction_pos {n k : ℕ} (hk : k ≤ n) (c : ℝ) (y : MorseModel n) :
@@ -3478,7 +3478,7 @@ theorem modelSublevelFamily_notCritical_of_strip {n k : ℕ} (hk : k ≤ n)
   let Aval : ℝ := modelAttachedFunction hk c ε r δ y - c
   have hτSlope_nonneg : 0 ≤ τSlope := by
     dsimp [τSlope]
-    exact div_nonneg (smoothTransition_deriv_nonneg _) (le_of_lt hden_pos)
+    exact div_nonneg (DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg _) (le_of_lt hden_pos)
   have hτSlope_le : τSlope ≤ 40 / (R₁ ^ 2 - R₀ ^ 2) := by
     dsimp [τSlope]
     have hd : deriv Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)) ≤ 40 :=
@@ -4335,7 +4335,7 @@ theorem cutoffTransition_deriv_lt_one {a ε' w t : ℝ} (ha0 : 0 ≤ a) (hε' : 
   have hσ : Real.smoothTransition ((t / ε') ^ w) ≤ 1 := Real.smoothTransition.le_one _
   have hσ' : deriv Real.smoothTransition ((t / ε') ^ w) ≤ 40 :=
     Real.smoothTransition_deriv_le_forty _
-  have hσ'0 : 0 ≤ deriv Real.smoothTransition ((t / ε') ^ w) := smoothTransition_deriv_nonneg _
+  have hσ'0 : 0 ≤ deriv Real.smoothTransition ((t / ε') ^ w) := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg _
   have hv : (t / ε') ^ w ≤ 1 := by
     have htdiv : t / ε' ≤ 1 := div_le_one_of_le₀ (le_of_lt htε) (le_of_lt hε')
     have htd : 0 ≤ t / ε' := div_nonneg (le_of_lt ht0) (le_of_lt hε')
@@ -4383,7 +4383,7 @@ theorem cutoffTransition_deriv_le {a ε' w t : ℝ} (ha0 : 0 ≤ a) (hε' : 0 < 
   have hσ : Real.smoothTransition ((t / ε') ^ w) ≤ 1 := Real.smoothTransition.le_one _
   have hσ' : deriv Real.smoothTransition ((t / ε') ^ w) ≤ 40 :=
     Real.smoothTransition_deriv_le_forty _
-  have hσ'0 : 0 ≤ deriv Real.smoothTransition ((t / ε') ^ w) := smoothTransition_deriv_nonneg _
+  have hσ'0 : 0 ≤ deriv Real.smoothTransition ((t / ε') ^ w) := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg _
   have hv : (t / ε') ^ w ≤ 1 := by
     have htdiv : t / ε' ≤ 1 := div_le_one_of_le₀ (le_of_lt htε) (le_of_lt hε')
     have htd : 0 ≤ t / ε' := div_nonneg (le_of_lt ht0) (le_of_lt hε')
@@ -4422,7 +4422,7 @@ theorem cutoffTransition_junction_bound {a ε' w t : ℝ} (ha0 : 0 ≤ a) (hε' 
       have h1 : 0 ≤ Real.smoothTransition ((t / ε') ^ w) := Real.smoothTransition.nonneg _
       have h2 : 0 ≤ w * (t / ε') ^ w * deriv Real.smoothTransition ((t / ε') ^ w) := by
         have h3 : 0 ≤ (t / ε') ^ w := Real.rpow_nonneg (div_nonneg (le_of_lt ht0) (le_of_lt hε')) w
-        have h4 : 0 ≤ deriv Real.smoothTransition ((t / ε') ^ w) := smoothTransition_deriv_nonneg _
+        have h4 : 0 ≤ deriv Real.smoothTransition ((t / ε') ^ w) := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg _
         have hw0 : 0 ≤ w := le_of_lt hw
         positivity
       have hsum : 0 ≤ Real.smoothTransition ((t / ε') ^ w) +
@@ -4818,7 +4818,7 @@ theorem modelSublevelFamilyCutoff_notCritical_of_affine_ratio {n k : ℕ} (hk : 
       exact sub_pos.mpr hsq
     have hτSlope_nonneg : 0 ≤ τSlope := by
       dsimp [τSlope]
-      exact div_nonneg (smoothTransition_deriv_nonneg _) (le_of_lt hden_pos)
+      exact div_nonneg (DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg _) (le_of_lt hden_pos)
     have hτSlope_le : τSlope ≤ 40 / (R₁ ^ 2 - R₀ ^ 2) := by
       dsimp [τSlope]
       have hd : deriv Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)) ≤ 40 :=
@@ -5483,7 +5483,7 @@ theorem fderiv_morseNormalForm_modelFlowField {n k : ℕ} (hk : k ≤ n) (c : �
         (a • recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) =
         a • posPart hk (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) :=
       (posPartCLM hk).map_smul a _
-    rw [hneg, hpos', negPart_recombine, posPart_recombine, smul_zero]
+    rw [hneg, hpos', DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine, smul_zero]
     rfl
   rw [hfield, map_smul, fderiv_morseNormalForm_direction_pos hk c y]
   change -(‖posPart hk y‖ ^ 2)⁻¹ * ‖posPart hk y‖ ^ 2 = -1

@@ -17,6 +17,7 @@ import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
 
 set_option autoImplicit false
 noncomputable section
@@ -47,20 +48,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem slimCentre_coord_center {β₁ : ℝ} {j : X}
-    (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : c.coord j = 0 := by
-  let P := c.packet
-  let iZ := c.instZ
-  let hMc : CompleteSpace X := complete_of_compact
-  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  exact P.toSlimChart.coord_center
-
 theorem slimCentre_cutoff_center {β₁ : ℝ} {j : X} (hΔ : 0 < Δ)
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) : c.cutoff j = 1 := by
   let P := c.packet
@@ -81,7 +68,7 @@ theorem slimCentre_mem_core
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.slim.centres) (hΔ : 0 < Δ) : j ∈ fc27SlimSet L 7 := by
   refine ⟨⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩, mem_ball_self (by have := hρ j; positivity), ?_⟩
-  rw [slimCentre_coord_center, abs_zero]
+  rw [_root_.DifferentialGeometry.Geometry.Collapse.SlimCentre.coord_self, abs_zero]
   positivity
 
 theorem gafCloud_two_nonempty

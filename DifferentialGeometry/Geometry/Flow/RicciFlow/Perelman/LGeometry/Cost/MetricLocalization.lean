@@ -19,21 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem exists_contMDiff_curve_energy_eq_and_radius_bound
-    (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
-    (C b r : ℝ) (hb : 0 < b) (hr : 0 < r)
-    (x y : M) (hdist : riemannianEDistOf g x y ≤ ENNReal.ofReal (r / 4))
-    (htime : 2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2 ≤ Real.log 2)
-    (hsmall : 32 * b ^ 4 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C ≤ r ^ 2) :
-    ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧ α 0 = x ∧ α b = y ∧
-      curveEnergy g α 0 b = (riemannianEDistOf g x y).toReal ^ 2 / b ∧
-      Real.sqrt b * Real.sqrt
-        (Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2) *
-          (Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2) *
-            curveEnergy g α 0 b + 8 * b ^ 3 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C)) < r := by
-  exact DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_curve_energy_eq_and_radius_bound
-    g hg C b r hb hr x y hdist htime hsmall
-
 end ComparisonCurve
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

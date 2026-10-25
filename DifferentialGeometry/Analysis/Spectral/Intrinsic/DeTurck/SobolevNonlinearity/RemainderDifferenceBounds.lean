@@ -49,11 +49,11 @@ theorem ccTensorContract_l2_twoTerm_mixed_orderUniform_le
               + ΛΦ ^ 2 * ∑ l ∈ Finset.range (q + 1),
                 ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2) := by
   classical
-  set Kf : ℕ → ℝ := fun k => (ccTensorContract_topOrder_l2_twoTerm_mixed_ballUniform (I := I) g₀ b₀
+  set Kf : ℕ → ℝ := fun k => (ccTensorContract_topOrder_l2_twoTerm_mixed_le (I := I) g₀ b₀
     s₀ k).choose
     with hKf_def
   have hKf_nn : ∀ k, 0 ≤ Kf k := fun k =>
-    (ccTensorContract_topOrder_l2_twoTerm_mixed_ballUniform (I := I) g₀ b₀ s₀ k).choose_spec.1
+    (ccTensorContract_topOrder_l2_twoTerm_mixed_le (I := I) g₀ b₀ s₀ k).choose_spec.1
   have hKf_spec : ∀ k, ∀ (Φ : SmoothCcTensor g₀ b₀ s₀) (W : SmoothCcTensor g₀ 0 b₀) (ΛΦ ΛW : ℝ),
         0 ≤ ΛΦ → 0 ≤ ΛW →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ b₀ s₀ x (Φ.toSection x) ≤ ΛΦ ^ 2) →
@@ -64,7 +64,7 @@ theorem ccTensorContract_l2_twoTerm_mixed_orderUniform_le
                 ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
               + ΛΦ ^ 2 * ∑ l ∈ Finset.range (k + 1),
                 ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2) := fun k =>
-    (ccTensorContract_topOrder_l2_twoTerm_mixed_ballUniform (I := I) g₀ b₀ s₀ k).choose_spec.2
+    (ccTensorContract_topOrder_l2_twoTerm_mixed_le (I := I) g₀ b₀ s₀ k).choose_spec.2
   refine ⟨(Finset.range (a + 1)).sup' (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero a)) Kf,
     le_trans (hKf_nn 0) (Finset.le_sup' Kf (Finset.mem_range.mpr (Nat.succ_pos a))), ?_⟩
   intro q hq Φ W ΛΦ ΛW hΛΦ hΛW hΦsup hWsup
@@ -554,7 +554,7 @@ theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_dataWeighted_ballUniform_o
     obtain ⟨K₁, hK₁_nn, hK₁⟩ := ccTensorContract_l2_twoTerm_mixed_orderUniform_le (I := I) g₀ 3 2 a
     obtain ⟨K₂, hK₂_nn, hK₂⟩ := ccTensorContract_l2_twoTerm_mixed_orderUniform_le (I := I) g₀ 4 2 a
     obtain ⟨Cemb1, hCemb1_nn, hemb1⟩ :=
-      deTurckTermDiff_supercritical_pointwise_jet_le_lowerWindow (I := I) g₀ a ha_super
+      deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow (I := I) g₀ a ha_super
     set Kmax : ℝ := max K₀ (max K₁ K₂) with hKmax_def
     have hKmax_nn : 0 ≤ Kmax := le_trans hK₀_nn (le_max_left _ _)
     have hK₀_le : K₀ ≤ Kmax := le_max_left _ _

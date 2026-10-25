@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import DifferentialGeometry.Tensor.Alternating.Fin3Components
+import DifferentialGeometry.Analysis.Multilinear.Alternating.Fin3Components
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Multilinear.Basic
 import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
@@ -102,15 +102,6 @@ private theorem displayedRiemannFromRicciRhs3_eq_neg_standardRhs
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [displayedRiemannFromRicciRhs3, standardRiemannFromRicciRhs3, standardScalar3,
       delta3, hRic_symm] <;> ring
-
-theorem tensor04_fin3_eq_zero_of_ordered_pair_components
-    (T : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)
-    (h_anti_first : forall i j k l, T j i k l = -T i j k l)
-    (h_anti_last : forall i j k l, T i j l k = -T i j k l)
-    (h_components : forall i j k l, i < j -> k < l -> T i j k l = 0) :
-    forall i j k l, T i j k l = 0 :=
-  DifferentialGeometry.eq_zero_of_ordered_pair_components_fin3
-    T h_anti_first h_anti_last h_components
 
 theorem tensor04_fin3_eq_zero_of_ordered_block_components
     (T : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)

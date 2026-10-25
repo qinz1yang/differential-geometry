@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private theorem exists_ambient_spherical_region {P : OrientedThreeStage.{u}}
+theorem exists_ambient_spherical_region {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) (C : Set U)
     [ChartedSpace (EuclideanHalfSpace 3) C] [IsManifold (𝓡∂ 3) ∞ C]
     (hcompact : IsCompact C) (hconnected : IsConnected C)

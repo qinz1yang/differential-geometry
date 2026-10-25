@@ -8,7 +8,7 @@ open Set
 
 namespace DifferentialGeometry.Analysis
 
-private theorem intervalIntegral_abs_deriv_le_sub_of_monotoneOn {f : ℝ → ℝ} {a b : ℝ}
+theorem intervalIntegral_abs_deriv_le_sub_of_monotoneOn {f : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b) (hf : MonotoneOn f (Icc a b)) :
     (∫ x in a..b, |deriv f x|) ≤ f b - f a := by
   have hf' : MonotoneOn f (uIcc a b) := by rwa [uIcc_of_le hab]
@@ -28,7 +28,7 @@ private theorem intervalIntegral_abs_deriv_le_sub_of_monotoneOn {f : ℝ → ℝ
   rw [uIcc_of_le (sub_nonneg.mpr hle), mem_Icc] at hmem
   exact hmem.2
 
-private theorem intervalIntegral_abs_deriv_le_sub_of_antitoneOn {f : ℝ → ℝ} {a b : ℝ}
+theorem intervalIntegral_abs_deriv_le_sub_of_antitoneOn {f : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b) (hf : AntitoneOn f (Icc a b)) :
     (∫ x in a..b, |deriv f x|) ≤ f a - f b := by
   have hmono : MonotoneOn (-f) (Icc a b) := fun x hx y hy hxy => by

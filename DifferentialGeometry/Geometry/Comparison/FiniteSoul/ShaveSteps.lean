@@ -38,15 +38,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-theorem shave_hinge_start_aux {D a b t : ℝ} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t) (hge : b ≤ D)
-    (hab : a ≤ b * t) (hhinge : D ^ 2 ≤ a ^ 2 + b ^ 2 - 2 * a * b * t) : False := by
-  nlinarith [mul_pos (mul_pos ha hb) ht, mul_self_le_mul_self hb.le hge,
-    mul_le_mul_of_nonneg_left hab ha.le]
-
-theorem shave_hinge_foot_aux {a h c b : ℝ} (ha : 0 < a)
-    (h1 : b ^ 2 ≤ a ^ 2 + h ^ 2 - 2 * a * h * c) (h2 : h ^ 2 ≤ a ^ 2 + b ^ 2) : h * c ≤ a := by
-  nlinarith [ha]
-
 theorem exists_unit_foot_frontier [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -237,7 +228,7 @@ theorem infDist_frontier_step_of_inner_pos
         hmin _ ⟨hspos.le, hsl⟩
       have hge : h ≤ dist (g.expMap (⟨x, min l (h * c) • u⟩ : TangentBundle I M)) z := by
         rw [dist_comm]; linarith
-      exact shave_hinge_start_aux hspos hh0 hc hge hshc hhinge
+      exact Topology.hinge_foot_start_aux hspos hh0 hc hge hshc hhinge
     · exact hposi
   have ht₀l : t₀ < l := by linarith
   rcases eq_or_lt_of_le hrrnn with hr0 | hrrpos
@@ -303,7 +294,7 @@ theorem infDist_frontier_step_of_inner_pos
     have hinge1 : dist τ₀ z ^ 2 ≤ t₀ ^ 2 + h ^ 2 - 2 * t₀ * h * c :=
       dist_sq_le_hinge_finite g hr2 hnorm hsec x ht₀pos hh0 hu he hxt₀ hxz
     rw [hτ₀z] at hinge1
-    have ht₀ge : h * c ≤ t₀ := shave_hinge_foot_aux ht₀pos hinge1 hpyth
+    have ht₀ge : h * c ≤ t₀ := Topology.hinge_foot_lower_aux ht₀pos hinge1 hpyth
     have hfoot₀ : g.expMap (⟨τ₀, infDist τ₀ (frontier C) • V⟩ : TangentBundle I M) ∈ frontier C := by
       rw [hψt₀, hfwd (l - t₀), show t₀ + (l - t₀) = l by ring]
       exact hfoot

@@ -82,9 +82,4 @@ theorem orientationChange_locallyConstant (Z : VectorBundleCore ℝ B F J)
     hA).comp (continuous_id.prodMk (continuous_const (y := o))) using 1
   rfl
 
-theorem orientationChange_isLocallyConstant (Z : VectorBundleCore ℝ B F J)
-    (hdim : Module.finrank ℝ F = n) (i j : J) (o : Orientation ℝ F (Fin n)) :
-    IsLocallyConstant (fun x : ↥(Z.baseSet i ∩ Z.baseSet j) => orientationChange Z i j x o) :=
-  orientationChange_locallyConstant Z hdim i j o
-
 end DifferentialGeometry.VectorBundle

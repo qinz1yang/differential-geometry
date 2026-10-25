@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.SecondOrderTraceCoefficient
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredTrilinear
 import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
-import DifferentialGeometry.Tensor.Bundle.ProductSection
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ProductSection
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature

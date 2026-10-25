@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProducerDPCircleOfPort
 
 set_option autoImplicit false
 
@@ -24,23 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
-
-private theorem boundaryEdge_beta_cube_bound_BAUGC {x Δ : ℝ}
-    (hx : 0 < x) (hΔ : 1200 ≤ Δ) (hbound : x ≤ 1 / (2 * (1000000 * Δ))) :
-    x ^ 3 * (1000000 * Δ) < 1 := by
-  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1200) hΔ
-  have hx1 : x ≤ 1 := hbound.trans (by
-    rw [div_le_one (by positivity)]
-    linarith only [hΔ])
-  have hx3 : x ^ 3 ≤ x := by
-    simpa only [pow_one] using
-      (pow_le_pow_of_le_one hx.le hx1 (by norm_num : 1 ≤ 3))
-  have hprod : x * (2 * (1000000 * Δ)) ≤ 1 :=
-    (le_div_iff₀ (by positivity)).mp hbound
-  have hhalf : x * (1000000 * Δ) ≤ 1 / 2 := by
-    nlinarith only [hprod]
-  exact lt_of_le_of_lt
-    ((mul_le_mul_of_nonneg_right hx3 (by positivity)).trans hhalf) (by norm_num)
 
 private theorem boundaryEdge_sigma_bound_BAUGC {eg σc : ℝ}
     (heg : 0 < eg) (heg1 : eg < 1 / 100)
@@ -95,7 +79,7 @@ theorem exists_boundaryEdgeTable {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
     hΔ0' hΔΛ hV hβ1 hb he hθ h16 hsep
   have hβ1' : β 1 ≤ 1 / (2 * (1000000 * Δ)) := hβ1η.trans (min_le_right _ _)
   have hreq : β 1 ^ 3 * (1000000 * Δ) < 1 :=
-    boundaryEdge_beta_cube_bound_BAUGC hβ1 hΔ hβ1'
+    beta_cube_cap hβ1 hΔ hβ1'
   have hΛΔ' : 1000000 * Δ * Λ < 1 / 100000 := by
     norm_num only at hΛΔ
     exact hΛΔ

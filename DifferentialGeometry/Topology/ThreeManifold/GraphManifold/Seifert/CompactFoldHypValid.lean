@@ -31,8 +31,8 @@ theorem re_rot_nonneg {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w :
     (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) : 0 ≤ (exp (-((θ : ℂ) * I)) * w).re := by
   rw [exp_neg_ofReal_mul_I_eq] at h2 ⊢
   simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im] at h2 ⊢
-  have hs := sin_pos_of_le hθ hθ'
-  have hc := cos_nonneg_of_le hθ hθ'
+  have hs := EuclidShape.sin_pos_aux hθ hθ'
+  have hc := EuclidShape.cos_nonneg_aux hθ hθ'
   have hx : 0 ≤ w.re := by nlinarith
   nlinarith
 
@@ -169,7 +169,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
   have hΘd : DifferentiableAt ℝ (angleOneAtThree σ) z :=
     (contDiffAt_angleOneAtThree h hz (hpos_one_at_three h hz1)).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
-    Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp]
+    Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp_I_sph]
   have hm0 : mob 0 z ≠ 0 := by rwa [mob_zero_left]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
@@ -231,7 +231,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
   have hΘd : DifferentiableAt ℝ (angleZeroAtThree σ) z :=
     (contDiffAt_angleZeroAtThree h hz (hpos_zero_at_three h hz1)).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
-    Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp]
+    Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp_I_sph]
   have hm0 : mob 0 z ≠ 0 := by rwa [mob_zero_left]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
@@ -287,7 +287,7 @@ theorem valid_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
   have hs := sector_two h hz
   have hne : σ.rotTwo z ≠ 0 := by
     intro h0
-    exact h2 (rotTwo_injOn h hz1 (norm_vertexTwo_lt_one h) (by rw [h0, rotTwo_vertexTwo h]))
+    exact h2 (rotTwo_injOn h hz1 (norm_vertexTwo_lt_one h) (by rw [h0, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h]))
   have hr := re_nonneg_of_sector (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   have hr' := re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   refine ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hne hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re ?_ hr', hr⟩

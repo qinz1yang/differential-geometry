@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FreeSlotFirstOrderBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
 
 set_option autoImplicit false
 
@@ -34,31 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma riemRiemannianFiberNormSq_neg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [show (-v) = (-1 : ℝ) • v from by rw [neg_one_smul]]
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-  norm_num
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private lemma riemRiemannianFiberNormSq_iteratedCovGrad_neg
-    (g : SmoothRiemannianMetric I M) (r s i : ℕ)
-    (Φ : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-        ((iteratedCovGrad (I := I) g r s i (-Φ)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-        ((iteratedCovGrad (I := I) g r s i Φ).toSection x) := by
-  rw [iteratedCovGrad_neg]
-  change riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-      (-((iteratedCovGrad (I := I) g r s i Φ).toSection x)) = _
-  exact riemRiemannianFiberNormSq_neg (I := I) (M := M) g r (s + i) x _
 
 omit [SigmaCompactSpace M] in
 private lemma riemPass_riemannianFiberNormSq
@@ -123,7 +99,7 @@ private lemma riemPass_riemannianFiberNormSq
     _ = riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
           ((iteratedCovGrad (I := I) g 2 4 i Y).toSection x) := by
         rw [hpass]
-        exact riemRiemannianFiberNormSq_iteratedCovGrad_neg (I := I) (M := M) g 2 4 i Y x
+        exact riemannianFiberNormSq_iter_neg (I := I) (M := M) g 2 4 i Y x
     _ = riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
           ((iteratedCovGrad (I := I) g 2 4 i X).toSection x) := hperm
     _ = riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
@@ -247,7 +223,7 @@ theorem lieCorrectionZeroRiemann_h1_uniform_bound
         (Capp * Bt R * Ap) ^ 2 := by
     have hsquare := pow_le_pow_left₀
       (norm_nonneg (⟨Out⟩ : SmoothCcTensorH1 g₀ 2 2)) hOutNorm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 2 2 Out] at hsquare
+    rw [h1_norm_sq_jet (I := I) (M := M) g₀ 2 2 Out] at hsquare
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
       iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add] using hsquare
   calc

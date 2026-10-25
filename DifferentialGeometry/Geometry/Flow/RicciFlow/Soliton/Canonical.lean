@@ -90,22 +90,13 @@ theorem canonicalFlowParameter_deriv {sigma t : Real}
     have hfinal := hlog.const_mul (-1 / sigma)
     simpa [Function.comp_def, div_eq_mul_inv, hσ, mul_comm, mul_left_comm, mul_assoc] using hfinal
 
-private theorem potentialIntegralCurves
-    (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
-    (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
-    (hsol : gradientRicciSoliton (I := I) g f sigma) :
-    ∀ x : M, ∃ gamma : Real → M,
-      gamma 0 = x ∧ IsMIntegralCurve gamma (fun y => gradFun (I := I) g f y) :=
-  gradientRicciSoliton_exists_globalIntegralCurve_potential
-    (I := I) g f sigma hcomplete hsol
-
 noncomputable def canonicalFlowMap
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     (t : Real) : M → M :=
   fun x : M => curveAt (fun y => gradFun (I := I) g f y)
-    (potentialIntegralCurves (I := I) g f sigma hcomplete hsol) x t
+    (gradientRicciSoliton_exists_globalIntegralCurve_potential (I := I) g f sigma hcomplete hsol) x t
 
 theorem canonicalFlowMap_zero
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
@@ -123,11 +114,11 @@ theorem canonicalFlowMap_diffeomorph
     ∃ d : Diffeomorph I I M M ∞,
       (∀ x, d x = canonicalFlowMap (I := I) g f sigma hcomplete hsol s x) ∧
       (∀ x, d.symm x = canonicalFlowMap (I := I) g f sigma hcomplete hsol (-s) x) := by
-  let hcurves := potentialIntegralCurves (I := I) g f sigma hcomplete hsol
+  let hcurves := gradientRicciSoliton_exists_globalIntegralCurve_potential (I := I) g f sigma hcomplete hsol
   let v : (x : M) → TangentSpace I x := fun y => gradFun (I := I) g f y
   have hv : ContMDiff I (I.prod 𝓘(Real, E)) ∞
       (fun x : M => (⟨x, v x⟩ : TangentBundle I M)) := by
-    exact gradFun_contMDiff_total_section (I := I) g f.contMDiff
+    exact gradFun_contMDiff_total (I := I) g f.contMDiff
   have hd := globalFlow_diffeomorph_of_complete (I := I) v hv hcurves s
   obtain ⟨d, hd, hdsym⟩ := hd
   refine ⟨d, ?_, ?_⟩
@@ -218,11 +209,11 @@ theorem canonicalFlowMap_contMDiffAt
     ContMDiffAt (𝓘(Real, Real).prod I) I ∞
       (fun p : Real × M => canonicalFlowMap (I := I) g f sigma hcomplete hsol
         (canonicalFlowParameter sigma p.1) p.2) (t, x) := by
-  let hcurves := potentialIntegralCurves (I := I) g f sigma hcomplete hsol
+  let hcurves := gradientRicciSoliton_exists_globalIntegralCurve_potential (I := I) g f sigma hcomplete hsol
   let v : (y : M) → TangentSpace I y := fun y => gradFun (I := I) g f y
   have hv : ContMDiff I (I.prod 𝓘(Real, E)) ∞
       (fun y : M => (⟨y, v y⟩ : TangentBundle I M)) := by
-    exact gradFun_contMDiff_total_section (I := I) g f.contMDiff
+    exact gradFun_contMDiff_total (I := I) g f.contMDiff
   have hflow := contMDiffAt_globalFlow_joint_of_complete
     (I := I) v hv hcurves (canonicalFlowParameter sigma t) x
   have hparam := canonicalFlowParameter_contDiffAt ht
@@ -252,7 +243,7 @@ theorem canonicalFlowMap_hasMFDerivAt
           gradFun (I := I) g f
             (canonicalFlowMap (I := I) g f sigma hcomplete hsol
               (canonicalFlowParameter sigma t) x))) := by
-  let hcurves := potentialIntegralCurves (I := I) g f sigma hcomplete hsol
+  let hcurves := gradientRicciSoliton_exists_globalIntegralCurve_potential (I := I) g f sigma hcomplete hsol
   let gamma : Real → M := curveAt (fun y : M => gradFun (I := I) g f y) hcurves x
   have hgamma := curveAt_integralCurve
     (fun y : M => gradFun (I := I) g f y) hcurves x
@@ -345,7 +336,7 @@ theorem canonicalPotential_hasDerivAt
           (gradFun (I := I) g f
             (canonicalFlowMap (I := I) g f sigma hcomplete hsol
               (canonicalFlowParameter sigma t) x))) t := by
-  let hcurves := potentialIntegralCurves (I := I) g f sigma hcomplete hsol
+  let hcurves := gradientRicciSoliton_exists_globalIntegralCurve_potential (I := I) g f sigma hcomplete hsol
   let gamma : Real → M := curveAt (fun y : M => gradFun (I := I) g f y) hcurves x
   have hgamma := hasDerivAt_df_comp_integralCurve (I := I) (f := (f : M → Real))
     f.contMDiff (fun y : M => gradFun (I := I) g f y)
@@ -443,12 +434,12 @@ private theorem lieDerivMetric_gradFun
     (x : M) (v w : TangentSpace I x) :
     lieDerivMetric (I := I) g
         (⟨fun y => gradFun (I := I) g f y,
-          gradFun_contMDiff_total_section (I := I) g f.contMDiff⟩ :
+          gradFun_contMDiff_total (I := I) g f.contMDiff⟩ :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x v w =
       2 * hessFun (I := I) g f x v w := by
   let W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨fun y => gradFun (I := I) g f y,
-      gradFun_contMDiff_total_section (I := I) g f.contMDiff⟩
+      gradFun_contMDiff_total (I := I) g f.contMDiff⟩
   change lieDerivMetric (I := I) g W x v w = _
   rw [cartan_formula_for_lie_deriv_metric]
   change g.inner x
@@ -510,7 +501,7 @@ private theorem canonicalPullbackMetric_hasDerivAt
     mem_nhds_iff_exists_Ioo_subset.mp (hopen.mem_nhds ht)
   let gradSection : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨fun y => gradFun (I := I) g f y,
-      gradFun_contMDiff_total_section (I := I) g f.contMDiff⟩
+      gradFun_contMDiff_total (I := I) g f.contMDiff⟩
   let Phi : Real → M ≃ₘ⟮I, I⟯ M := fun r =>
     canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
       (canonicalFlowParameter sigma (a + r))
@@ -588,7 +579,7 @@ private theorem canonicalPullbackMetric_hasDerivAt
     exact hcomp'.contMDiffWithinAt
   have hr : t - a ∈ Ioo (0 : Real) (b - a) := by
     constructor <;> linarith [htab.1, htab.2]
-  have hslot := flow_slot_pos (I := I) g Y (b - a) Phi hPhiOde hPhiJoint
+  have hslot := Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt (I := I) g Y (b - a) Phi hPhiOde hPhiJoint
     (t - a) hr x v w
   have hslotAt := hslot.hasDerivAt (Ici_mem_nhds hr.1)
   have hback := hslotAt.comp t ((hasDerivAt_id t).sub_const a)
@@ -1230,7 +1221,7 @@ private theorem pullbackMetric_family_hasDerivAt
     exact hcomp.contMDiffWithinAt
   have hr : t - a ∈ Ioo (0 : Real) (b - a) := by
     constructor <;> linarith [htab.1, htab.2]
-  have hslot := flow_slot_pos (I := I) gbar Y (b - a) PhiShift
+  have hslot := Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt (I := I) gbar Y (b - a) PhiShift
     hPhiOde hPhiShiftJoint (t - a) hr x v w
   have hslotAt := hslot.hasDerivAt (Ici_mem_nhds hr.1)
   have hback := hslotAt.comp t ((hasDerivAt_id t).sub_const a)
@@ -1380,7 +1371,7 @@ theorem selfSimilarRicciFlow_slice_gradientRicciSoliton
     {t : Real} (ht : t ∈ J) (F : C^∞⟮I, M; Real⟯)
     (hV : V t =
       ⟨fun y => gradFun (I := I) (g t) F y,
-        gradFun_contMDiff_total_section (I := I) (g t) F.contMDiff⟩) :
+        gradFun_contMDiff_total (I := I) (g t) F.contMDiff⟩) :
     gradientRicciSoliton (I := I) (g t) F (-deriv c t / c t) := by
   intro x v w
   have hs := selfSimilarRicciFlow_slice_equation

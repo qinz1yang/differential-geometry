@@ -147,67 +147,6 @@ private lemma chosenMthMixed_zero_elim0_eq_chartPushed
       chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
         ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) := rfl
 
-private lemma base_u_chart_ae_eq_chartPushed
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
-    (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-        hu_h).uChart =ᵐ[
-      (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
-      chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) := by
-  classical
-  have h_coeFn :=
-    Analysis.Laplacian.LaplacianDomainVariationalIdentityIntegralForm.chartPushedLpFromLp_coeFn
-      (I := I) (M := M) g α (H1ComplToLp (I := I) (M := M) g u_h)
-  have h_meas : MeasurableSet
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-  have h_v_abs_w :
-      (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α) ≪
-      (chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α) := by
-    intro A hA
-    unfold chartPulledWeightedMeasure at hA
-    rw [show ((volume : Measure EuclN).withDensity
-        (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y))).restrict
-        (chartTargetEuclid (I := I) (M := M) α) =
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)).withDensity
-          (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y))
-      from MeasureTheory.restrict_withDensity h_meas _] at hA
-    rw [MeasureTheory.withDensity_apply_eq_zero'
-      (μ := (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α))
-      (f := fun y : EuclN => ENNReal.ofReal (densityOnEuclid (I := I) g α y))
-      (ENNReal.measurable_ofReal.comp_aemeasurable
-        ((densityOnEuclid_continuousOn (I := I) g α).aemeasurable h_meas))] at hA
-    rw [Measure.restrict_apply' h_meas]
-    rw [Measure.restrict_apply' h_meas] at hA
-    refine MeasureTheory.measure_mono_null ?_ hA
-    intro y ⟨hy_A, hy_chart⟩
-    refine ⟨⟨?_, hy_A⟩, hy_chart⟩
-    have h_pos : 0 < densityOnEuclid (I := I) g α y :=
-      densityOnEuclid_pos (I := I) g α hy_chart
-    exact (ENNReal.ofReal_pos.mpr h_pos).ne'
-  exact h_v_abs_w.ae_le h_coeFn
-
-private lemma base_weak_partial_ae_eq_chartPushedChosenFirstPartial_aux
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
-    (i : Fin (Module.finrank ℝ E)) :
-    (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-        (laplacianDomainPow_succ_subset_laplacianDomain
-          (I := I) (M := M) g 1 hu_h)).weakPartial i =ᵐ[
-      (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
-      chartPushedChosenFirstPartial (I := I) (M := M) g α u_h i :=
-  chartPushedWeakPartialLp_ae_eq_chosenFirstPartial_on_chartTarget
-    (I := I) (M := M) g α hu_h i
-
 def ofBase
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -231,9 +170,9 @@ def ofBase
     set D := chartBilinearH1ComplDataOfLaplacianDomain
       (I := I) (M := M) g α hu_h_lap with hD_def
     have h_base := D.variational_identity ψ hψ_smooth hψ_cs hψ_support
-    have h_wp_ae := base_weak_partial_ae_eq_chartPushedChosenFirstPartial_aux
+    have h_wp_ae := base_weak_partial_ae_eq_chartPushedChosenFirstPartial
       (I := I) (M := M) g α hu_h
-    have h_u_ae := base_u_chart_ae_eq_chartPushed
+    have h_u_ae := base_u_chart_aeEq_chartPushed
       (I := I) (M := M) g α hu_h_lap
     have h_principal_eq :
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
@@ -257,7 +196,7 @@ def ofBase
             (volume : Measure EuclN).restrict
               (chartTargetEuclid (I := I) (M := M) α)]
           chartPushedChosenFirstPartial (I := I) (M := M) g α u_h i :=
-        fun i => base_weak_partial_ae_eq_chartPushedChosenFirstPartial_aux
+        fun i => base_weak_partial_ae_eq_chartPushedChosenFirstPartial
           (I := I) (M := M) g α hu_h i
       have h_ae_eqs : ∀ i,
           ∀ᵐ y ∂((volume : Measure EuclN).restrict
@@ -371,7 +310,7 @@ def ofDiff
       rw [chosenMthMixed_two_cons_const_eq_chosenSecond
         (I := I) (M := M) g α u_h i l]
     have h_wp_ae :=
-      base_weak_partial_ae_eq_chartPushedChosenFirstPartial_aux
+      base_weak_partial_ae_eq_chartPushedChosenFirstPartial
         (I := I) (M := M) g α hu_h l
     have h_mass_eq :
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
@@ -442,7 +381,7 @@ def ofDiffTwice
       base_f_chart_memWkp_two_two
         (I := I) (M := M) g α hu_h
     have h_chosenFChartDeriv_memW1p :=
-      chosenFChartDeriv_memW1p
+      chosenFChartDeriv_memW1p_of_base_memWkp22
         (I := I) (M := M) g α hu_h l₁ h_base_f_chart_memWkp22
     have h_twice := twice_differentiated_variational_identity_holds
       (I := I) (M := M) g α hu_h l₁ l₂ h_chosenFChartDeriv_memW1p

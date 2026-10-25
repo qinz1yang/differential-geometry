@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 
 set_option autoImplicit false
 
@@ -121,48 +123,6 @@ theorem chartGramPartialOnE_contDiffOn_of_contMDiffOn
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-omit [FiniteDimensional Real E] [CompleteSpace E] in
-private theorem matrixDet_contDiffOn {s : Set (Real × E)}
-    {A : Real × E → Matrix n n Real}
-    (hA : ∀ i j, ContDiffOn Real ∞ (fun p : Real × E => A p i j) s) :
-    ContDiffOn Real ∞ (fun p : Real × E => (A p).det) s := by
-  classical
-  simp_rw [Matrix.det_apply']
-  refine ContDiffOn.sum fun σ _ => ?_
-  exact contDiffOn_const.mul (contDiffOn_prod fun i _ => hA (σ i) i)
-
-omit [FiniteDimensional Real E] [CompleteSpace E] in
-private theorem matrixAdjugate_contDiffOn {s : Set (Real × E)}
-    {A : Real × E → Matrix n n Real}
-    (hA : ∀ i j, ContDiffOn Real ∞ (fun p : Real × E => A p i j) s)
-    (a b : n) :
-    ContDiffOn Real ∞ (fun p : Real × E => (A p).adjugate a b) s := by
-  classical
-  simp_rw [Matrix.adjugate_apply]
-  refine matrixDet_contDiffOn (A := fun p => (A p).updateRow b (Pi.single a 1)) ?_
-  intro i j
-  by_cases hij : i = b
-  · subst hij
-    simp only [Matrix.updateRow_self]
-    exact contDiffOn_const
-  · simpa only [Matrix.updateRow_ne hij] using hA i j
-
-omit [FiniteDimensional Real E] [CompleteSpace E] in
-private theorem matrixInv_entry_contDiffOn {s : Set (Real × E)}
-    {A : Real × E → Matrix n n Real}
-    (hA : ∀ i j, ContDiffOn Real ∞ (fun p : Real × E => A p i j) s)
-    (hdet : ∀ p ∈ s, (A p).det ≠ 0) (a b : n) :
-    ContDiffOn Real ∞ (fun p : Real × E => (A p)⁻¹ a b) s := by
-  classical
-  have hrewrite : (fun p : Real × E => (A p)⁻¹ a b) =
-      fun p : Real × E => (A p).det⁻¹ * (A p).adjugate a b := by
-    funext p
-    rw [Matrix.inv_def]
-    simp [Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
-  rw [hrewrite]
-  exact ((matrixDet_contDiffOn hA).inv hdet).mul
-    (matrixAdjugate_contDiffOn hA a b)
-
 omit [CompleteSpace E] in
 theorem chartInvGramOnE_contDiffOn_of_contMDiffOn
     (g : Real → SmoothRiemannianMetric I M) {J : Set Real}
@@ -197,7 +157,7 @@ theorem chartInvGramOnE_contDiffOn_of_contMDiffOn
         rfl]
       exact chartGramMatrix_det_pos (I := I) (g p.1) α hbase
     exact ne_of_gt hpos
-  have hinv := matrixInv_entry_contDiffOn (A := A) hA hdet a b
+  have hinv := MetricFamilySmoothOn.matrixInv_entry_contDiffOn (A := A) hA hdet a b
   refine hinv.congr ?_
   intro p _
   simp only [A, chartInvGramOnE_def]
@@ -262,16 +222,7 @@ theorem chartChristoffelOnE_continuousOn_of_contMDiffOn
   (chartChristoffelOnE_contDiffOn_of_contMDiffOn (I := I) g hg hJ α i j k).continuousOn
 
 omit [CompleteSpace E] in
-private theorem partialDeriv_contDiffOn
-    {f : E → Real} {V : Set E} (hV : IsOpen V)
-    (hf : ContDiffOn Real ∞ f V) (i : Fin (Module.finrank Real E)) :
-    ContDiffOn Real ∞ (partialDeriv (E := E) i f) V := by
-  have hfd : ContDiffOn Real ∞ (fderiv Real f) V :=
-    hf.fderiv_of_isOpen hV (by rw [ENat.coe_top_add_one])
-  exact hfd.clm_apply contDiffOn_const
-
-omit [CompleteSpace E] in
-private theorem scalarPartialOnE_continuousOn
+theorem scalarPartialOnE_continuousOn
     (α : M) {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
     (J : Set Real) (i : Fin (Module.finrank Real E)) :
     ContinuousOn
@@ -281,11 +232,11 @@ private theorem scalarPartialOnE_continuousOn
   have hρE : ContDiffOn Real ∞ (scalarOnE (I := I) α ρ)
       (interior (extChartAt I α).target) :=
     (scalarOnE_contDiffOn (I := I) α hρ).mono interior_subset
-  have hpartial := partialDeriv_contDiffOn isOpen_interior hρE i
+  have hpartial := Analysis.Calculus.partialDeriv_contDiffOn_of_isOpen isOpen_interior hρE i
   exact hpartial.continuousOn.comp continuousOn_snd fun p hp => hp.2
 
 omit [CompleteSpace E] in
-private theorem scalarSecondPartialOnE_continuousOn
+theorem scalarSecondPartialOnE_continuousOn
     (α : M) {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
     (J : Set Real) (i j : Fin (Module.finrank Real E)) :
     ContinuousOn
@@ -296,8 +247,8 @@ private theorem scalarSecondPartialOnE_continuousOn
   have hρE : ContDiffOn Real ∞ (scalarOnE (I := I) α ρ)
       (interior (extChartAt I α).target) :=
     (scalarOnE_contDiffOn (I := I) α hρ).mono interior_subset
-  have hfirst := partialDeriv_contDiffOn isOpen_interior hρE j
-  have hsecond := partialDeriv_contDiffOn isOpen_interior hfirst i
+  have hfirst := Analysis.Calculus.partialDeriv_contDiffOn_of_isOpen isOpen_interior hρE j
+  have hsecond := Analysis.Calculus.partialDeriv_contDiffOn_of_isOpen isOpen_interior hfirst i
   exact hsecond.continuousOn.comp continuousOn_snd fun p hp => hp.2
 
 omit [CompleteSpace E] in

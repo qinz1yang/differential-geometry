@@ -42,7 +42,7 @@ def torusMap {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) (i : Fin 
 def image {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) : Set C.Carrier :=
   ⋃ i, Set.range (T.torusMap i)
 
-private theorem zero_mem_source {C : CompactCarrier.{u}} {n : ℕ}
+theorem zero_mem_source {C : CompactCarrier.{u}} {n : ℕ}
     (T : BoundaryTori C n) (i : Fin n) (t : Torus) :
     (t, halfZero) ∈ (T.collar i).source := by
   rw [T.source_eq]

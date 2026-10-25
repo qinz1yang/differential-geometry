@@ -78,8 +78,8 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
       (show (0 : ℝ) ∈ Icc (-modelDepth eps) 0 from
         ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩) y hyfull v
     rw [W.comparison.pullback_eq 0 y hyfull (fun _ => v)] at hc
-    have ha := inner_self_nonneg g y v
-    have hb := inner_self_nonneg h (W.embedding y) (mfderiv I3 I3 W.embedding y v)
+    have ha := HasCurvDerivBound.inner_self_nonneg g y v
+    have hb := HasCurvDerivBound.inner_self_nonneg h (W.embedding y) (mfderiv I3 I3 W.embedding y v)
     constructor
     · exact hc.2.trans (mul_le_mul_of_nonneg_right
         ((add_le_add (le_refl (1 : ℝ)) heps_delta).trans hLsq) ha)

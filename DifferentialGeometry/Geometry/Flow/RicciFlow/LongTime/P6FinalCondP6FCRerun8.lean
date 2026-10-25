@@ -6,6 +6,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardFinalAlignedG9S
 
 set_option autoImplicit false
 
@@ -27,15 +29,6 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 
 namespace ObservedHistory
 
-private theorem scalar_congr_P6FCD (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
-    (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
-    (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
-    metricScalarAt g p = metricScalarAt (H.stageMetric m' v) p' := by
-  subst hg
-  subst hm
-  obtain rfl := eq_of_heq hp
-  rfl
-
 private theorem scalar_eq_final_P6FCD (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
@@ -52,7 +45,7 @@ private theorem scalar_eq_final_P6FCD (K : RetainedCoreHistory.{u})
   have hmet : E.stageMetric (E.activeStage τ) τ' =
       K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric hfin hT hTs _ _
   rw [hττ]
-  exact scalar_congr_P6FCD K.toHistory hidx τ' _ hmet p p' hp
+  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
 theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
@@ -654,7 +647,7 @@ theorem hcloseF_plus_kappaOnly_cond_dec {η₁ : ℝ}
   have hnc := hnc_window hfin hG htl σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
   have hρ := hradii.congr fun n =>
     congrArg (fun s : ℝ => ρnc n * Real.sqrt s) (hRn n)
-  have hW := hW_final_Cg_P6HF hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
+  have hW := hW_Cg hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
   have hgrad := hgrad_sameSlab_Cg (K := K) (G := G) (t := t)
     (eps := ε) (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Cg := Cg)

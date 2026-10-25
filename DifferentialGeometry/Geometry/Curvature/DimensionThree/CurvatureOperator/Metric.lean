@@ -65,7 +65,7 @@ theorem tensor04CurvatureOperatorMatrixAt_sub {x : M}
     (vec4 (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
       (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1))
 
-private lemma sum_fin3 {α : Type*} [AddCommMonoid α] (f : Fin 3 → α) :
+lemma sum_fin3 {α : Type*} [AddCommMonoid α] (f : Fin 3 → α) :
     (∑ k : Fin 3, f k) = f 0 + f 1 + f 2 := by
   classical
   rw [Fin.sum_univ_succ]
@@ -102,7 +102,7 @@ private lemma sum_tuple_eq_sum_slots
       exact slots4Equiv.left_inv I0
     rw [hslot]
 
-private lemma sum_four_by_pairs
+lemma sum_four_by_pairs
     (X : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (hij : ∀ i j k l : Fin 3, X i j k l = X j i k l)
     (hkl : ∀ i j k l : Fin 3, X i j k l = X i j l k)
@@ -387,7 +387,7 @@ theorem inner0S_algebraic_eq_four_mul_operatorInner
           (fun m : Fin 3 => basis m) (slots4 i j k l) =
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
           (basis i) (basis j) (basis k) (basis l) from by
-        simp only [tensor0SComponent_apply, tensor04StandardAt_apply]
+        simp only [tensor0SComponent_apply, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
         congr 1
         funext a
         fin_cases a <;> simp [slots4, vec4]]
@@ -395,7 +395,7 @@ theorem inner0S_algebraic_eq_four_mul_operatorInner
           (fun m : Fin 3 => basis m) (slots4 i j k l) =
         tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
           (basis i) (basis j) (basis k) (basis l) from by
-        simp only [tensor0SComponent_apply, tensor04StandardAt_apply]
+        simp only [tensor0SComponent_apply, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
         congr 1
         funext a
         fin_cases a <;> simp [slots4, vec4]]

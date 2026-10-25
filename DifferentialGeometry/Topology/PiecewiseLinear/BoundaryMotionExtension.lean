@@ -24,7 +24,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_boundary_extension_of_pseudoi
   have hr : IsPLHomeomorphOn r (B.space ×ˢ Icc (0 : ℝ) 1)
       (B.space ×ˢ Icc (0 : ℝ) 1) :=
     ((isPolyhedron_space B).isPLHomeomorphOn_id.prodMap
-      isPLHomeomorphOn_one_sub_Icc).congr (fun _ _ => rfl)
+      isPLHomeomorphOn_one_sub).congr (fun _ _ => rfl)
   let Ψ := r ∘ Φ ∘ r
   have hΨ : IsPLHomeomorphOn Ψ (B.space ×ˢ Icc (0 : ℝ) 1)
       (B.space ×ˢ Icc (0 : ℝ) 1) := (hr.trans hΦ).trans hr

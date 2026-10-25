@@ -11,12 +11,12 @@ open Set DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem eventCount_le_of_isPrefixOf {H J : ObservedHistory.{u}}
+theorem eventCount_le_of_isPrefixOf {H J : ObservedHistory.{u}}
     (hp : H.IsPrefixOf J) : H.eventCount ≤ J.eventCount := by
   rw [← hp.presentation.count_eq]
   exact Nat.le_of_lt_succ (J.activeStage _).isLt
 
-private theorem nominal_bound_of_samePresentation
+theorem nominal_bound_of_samePresentation
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' bound : ℝ}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F)
@@ -36,7 +36,7 @@ private theorem nominal_bound_of_samePresentation
   cases eq_of_heq hf
   exact hbound
 
-private theorem nominalRadius_le_of_prefix
+theorem nominalRadius_le_of_prefix
     {H J : ObservedHistory.{u}} {pH pJ : CutoffParameters}
     (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i pH)
     (records : ∀ i : Fin J.eventCount, GeometricCutoffRecord J i pJ)

@@ -20,15 +20,6 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
 
-private theorem distance_drop_le_sqrt_of_interval_bound
-    {a t b C : ℝ} (hat : a < t) (htb : t ≤ b) (hC : 0 ≤ C)
-    (d : ℝ → ℝ)
-    (hstep : ∀ u ∈ Icc t b, ∀ v ∈ Icc t b, u ≤ v →
-      0 ≤ d u - d v ∧ d u - d v ≤ C / Real.sqrt (u - a) * (v - u)) :
-    0 ≤ d t - d b ∧
-      d t - d b ≤ 2 * C * (Real.sqrt (b - a) - Real.sqrt (t - a)) :=
-  DifferentialGeometry.Analysis.sub_le_two_mul_sqrt_sub_sqrt_of_slope_bound hat htb hC d hstep
-
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -107,7 +98,7 @@ theorem ricciFlow_additive_distance_bound_of_finite_left_endpoint
       rw [← mul_assoc]
       ring
     rwa [hfactor] at h
-  have h := distance_drop_le_sqrt_of_interval_bound ht.1 ht.2 hC
+  have h := Analysis.sub_le_two_mul_sqrt_sub_sqrt_of_slope_bound ht.1 ht.2 hC
     (fun r => (riemannianEDistOf (S.base.metric r) x y).toReal) hstep
   have hconst : (20 / 3 : ℝ) *
       Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * (b - a) * Q) = 2 * C := by

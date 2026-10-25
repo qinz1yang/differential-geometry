@@ -203,13 +203,13 @@ def regionFive : TopologicalSpace.Opens W.Carrier :=
 theorem completion_isometric_region
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) :
-    have := connectedSpace_pieceInterior_top W
+    have := Seifert.connectedSpace_pieceInterior_top W
     ((regionFive W g : Set W.Carrier) ⊆ (interiorInclusion W).symm.source) ∧
     ∀ x ∈ (regionFive W g : Set W.Carrier), ∀ v w : TangentSpace W.model x,
       g.inner x v w = ĝ.inner ((interiorInclusion W).symm x)
         (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x v)
         (mfderiv W.model (𝓡 3) (interiorInclusion W).symm x w) := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   refine ⟨fun x hx => mem_interiorInclusion_target W
     (mem_interior_of_distanceToBoundary_pos W g (lt_of_le_of_lt zero_le hx)),
     fun x hx v w => (interiorInclusion_symm_isometric_of_eq W g ĝ heq hx v w).symm⟩
@@ -222,7 +222,7 @@ theorem sectionalBoundedBelowAt_completion_iff_BDRY1
     (SectionalBoundedBelowAt ĝ x κ ↔ SectionalBoundedBelowAt g x.val κ) ∧
       (SectionalBoundedBelowAt (normalizedCenterMetric ĝ ρ hρ) x κ ↔
         SectionalBoundedBelowAt (normalizedCenterMetric g ρ hρ) x.val κ) := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   obtain ⟨hsrc, hiso⟩ := completion_isometric_region W g ĝ heq
   have hx' : x.val ∈ (regionFive W g : Set W.Carrier) := hx
   have hΦx := interiorInclusion_symm_val W x
@@ -243,7 +243,7 @@ theorem curvatureDerivativeNorm_completion_eq
     curvatureDerivativeNorm ĝ k x = curvatureDerivativeNorm g k x.val ∧
       curvatureDerivativeNorm (normalizedCenterMetric ĝ ρ hρ) k x =
         curvatureDerivativeNorm (normalizedCenterMetric g ρ hρ) k x.val := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   obtain ⟨hsrc, hiso⟩ := completion_isometric_region W g ĝ heq
   have hx' : x.val ∈ (regionFive W g : Set W.Carrier) := hx
   have hΦx := interiorInclusion_symm_val W x
@@ -263,7 +263,7 @@ theorem ballVolume_completion_eq
     ballVolume ĝ q (r * ρ) = ballVolume g q.val (r * ρ) ∧
       ballVolume (normalizedCenterMetric ĝ ρ hρ) q r =
         ballVolume (normalizedCenterMetric g ρ hρ) q.val r := by
-  have := connectedSpace_pieceInterior_top W
+  have := Seifert.connectedSpace_pieceInterior_top W
   obtain ⟨hsrc, hiso⟩ := completion_isometric_region W g ĝ heq
   have hΦx := interiorInclusion_symm_val W q
   have hball : riemannianBallOf g q.val (r * ρ) ⊆ (regionFive W g : Set W.Carrier) :=

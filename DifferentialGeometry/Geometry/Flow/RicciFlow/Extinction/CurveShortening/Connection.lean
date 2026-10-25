@@ -1429,15 +1429,6 @@ theorem chartRep_field_contDiffWithinAt
     contMDiffWithinAt_iff_contDiffWithinAt.mp hiff.2
   exact hcd.congr_of_eventuallyEq heq.symm (heq.symm.eq_of_nhdsWithin hzS)
 
-omit [CompleteSpace E] [SigmaCompactSpace M] hBoundary in
-theorem connectionForm_leviCivita_apply_chart
-    (g : SmoothRiemannianMetric I M) (α : M) {x : M}
-    (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
-    (X : TangentSpace I x) (v : E) :
-    (LeviCivita g).connectionForm (trivializationAt E (TangentSpace I) α) x X v =
-      chartChristoffelContraction g α (trivToE (I := I) α x X) v (extChartAt I α x) := by
-  exact DifferentialGeometry.Geometry.Connection.connectionForm_leviCivita_apply g α hx X v
-
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem Dt_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M)
     (J : Set ℝ) (V : c.Field (I := I)) (x t : ℝ)
@@ -1464,7 +1455,7 @@ theorem Dt_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
       = chartRepAt (I := I) γ (V x) t := rfl
   rw [Dt_eq_symmL_chart (c := c) (g := g) (J := J) (V := V) (x := x) (t := t)]
   simp only [CovariantDerivative.derivAlongWithin]
-  rw [hZ, connectionForm_leviCivita_apply_chart (g t) (γ t) hgood
+  rw [hZ, connectionForm_leviCivita_apply (g t) (γ t) hgood
     (mfderivWithin 𝓘(ℝ, ℝ) I γ J t ((NormedSpace.fromTangentSpace t).symm 1))
     (e.continuousLinearMapAt ℝ (γ t) (V x t)), hvel]
   rfl
@@ -1481,7 +1472,7 @@ theorem Dx_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
   simp only [CovariantDerivative.derivAlongWithin, chartCovDerivAlong_def, derivWithin_univ,
     mfderivWithin_univ]
   congr 1
-  rw [connectionForm_leviCivita_apply_chart (g t) (c.lift x t)
+  rw [connectionForm_leviCivita_apply (g t) (c.lift x t)
       (self_mem_chartLeviCivitaGoodSet (I := I) (c.lift x t))
       (mfderiv 𝓘(ℝ, ℝ) I (fun u => c.lift u t) x ((NormedSpace.fromTangentSpace x).symm 1))
       ((trivializationAt E (TangentSpace I) (c.lift x t)).continuousLinearMapAt ℝ
@@ -1531,7 +1522,7 @@ theorem trivToE_Dx_eq_chart
     (e := trivializationAt E (TangentSpace I) β) (γ := fun y : ℝ => c.lift y s)
     (Z := fun y : ℝ => V y s) (J := univ) (t := u) hbase hVtot]
   simp only [derivWithin_univ, mfderivWithin_univ]
-  rw [connectionForm_leviCivita_apply_chart (I := I) (M := M) (g s) β hgood, hvel]
+  rw [connectionForm_leviCivita_apply (I := I) (M := M) (g s) β hgood, hvel]
   rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
@@ -1562,7 +1553,7 @@ theorem trivToE_Dt_eq_chart
   rw [CovariantDerivative.derivAlongWithin_coord (I := I) (cov := LeviCivita (g s))
     (e := trivializationAt E (TangentSpace I) β) (γ := fun y => c.lift u y)
     (Z := fun y => V u y) (J := J) (t := s) hbase hVtot]
-  rw [connectionForm_leviCivita_apply_chart (g s) β hgood]
+  rw [connectionForm_leviCivita_apply (g s) β hgood]
   change _ + chartChristoffelContraction (g s) β
     (trivToE (I := I) β (c.lift u s) (mfderivWithin 𝓘(ℝ, ℝ) I (c.lift u) J s 1)) _ _ = _
   change trivToE (I := I) β (c.lift u s) (mfderivWithin 𝓘(ℝ, ℝ) I (c.lift u) J s 1) =

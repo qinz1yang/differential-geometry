@@ -43,7 +43,7 @@ def nablaKRm04Field
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (4 + k) (S.family.connection t) (nablaKRm04Field S t k)
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          (4 + k) (S.family.connection t) (connSmoothInf (I := I) S t)
+          (4 + k) (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
           (nablaKRm04Field S t k))
 
 omit [I.Boundaryless] in
@@ -60,7 +60,7 @@ theorem nablaKRm04Field_succ
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (4 + k) (S.family.connection t) (nablaKRm04Field (I := I) S t k)
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          (4 + k) (S.family.connection t) (connSmoothInf (I := I) S t)
+          (4 + k) (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
           (nablaKRm04Field (I := I) S t k)) := rfl
 
 omit [I.Boundaryless] in
@@ -74,7 +74,7 @@ theorem nablaKRm04Field_realizes
   exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (4 + k) (S.family.connection t) (nablaKRm04Field (I := I) S t k)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      (4 + k) (S.family.connection t) (connSmoothInf (I := I) S t)
+      (4 + k) (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
       (nablaKRm04Field (I := I) S t k))
 
 end Field
@@ -126,7 +126,7 @@ theorem iteratedRmComp_eq_nablaKRm04Field
               (frameComp0S (I := I) (nablaKRm04Field (I := I) S t k) frame) x := by
         funext m d
         simp only [frameDirectionalDerivatives]
-        refine mvfderiv_eventuallyEq_congr (I := I) _ ?_
+        refine deriv_congr_nhds (I := I) _ ?_
         exact hlevelk.mono fun y hy => congrFun hy m
       have hbase :
           iteratedRmComp (I := I) frame
@@ -200,7 +200,7 @@ theorem iterRmLF_eq_nabla
               (frameComp0S (I := I) (nablaKRm04Field (I := I) S t k) frame) x := by
         funext m d
         simp only [frameDirectionalDerivatives]
-        refine mvfderiv_eventuallyEq_congr (I := I) _ ?_
+        refine deriv_congr_nhds (I := I) _ ?_
         exact hlevelk.mono fun y hy => congrFun hy m
       have hbase :
           iteratedRmComp (I := I) frame

@@ -7,25 +7,6 @@ open Set
 
 namespace DifferentialGeometry.Geometry.Fibration
 
-theorem image_interior_of_subset_source {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) {A : Set X} (hA : A ⊆ e.source) :
-    e '' interior A = interior (e '' A) := by
-  apply Set.Subset.antisymm
-  · exact interior_maximal (image_mono interior_subset)
-      (e.isOpen_image_of_subset_source isOpen_interior (interior_subset.trans hA))
-  · intro y hy
-    have hyT : interior (e '' A) ⊆ e.target := fun z hz => by
-      obtain ⟨x, hx, rfl⟩ := interior_subset hz
-      exact e.map_source (hA hx)
-    have hopen : IsOpen (e.symm '' interior (e '' A)) :=
-      e.symm.isOpen_image_of_subset_source isOpen_interior hyT
-    have hsub : e.symm '' interior (e '' A) ⊆ A := by
-      rintro _ ⟨z, hz, rfl⟩
-      obtain ⟨x, hx, rfl⟩ := interior_subset hz
-      rw [e.left_inv (hA hx)]
-      exact hx
-    refine ⟨e.symm y, interior_maximal hsub hopen ⟨y, hy, rfl⟩, e.right_inv (hyT hy)⟩
-
 theorem isConnected_compl_openTube {X : Type*} [TopologicalSpace X] [ConnectedSpace X]
     {T : Set X} (hfront : IsConnected (frontier T)) :
     IsConnected (interior T)ᶜ := by

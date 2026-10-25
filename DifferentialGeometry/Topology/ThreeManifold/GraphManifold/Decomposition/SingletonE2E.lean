@@ -53,13 +53,6 @@ theorem configurationCounts (b : Bool) :
       (configurationStrong b).1.circ.cornerCount = 0 := by
   cases b <;> exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem configurationRawOrAux (b : Bool) :
-    Nonempty (RawGraphPresentation (configurationW b)) ∨
-      (configurationW b).model.boundary (configurationW b).Carrier = ∅ ∧
-        ∃ g : SmoothRiemannianMetric (configurationW b).model (configurationW b).Carrier,
-          Geometry.Riemannian.SectionalBoundedBelow g 0 :=
-  StrongCertificate.raw_or_aux_nonneg (configurationW b) (configurationStrong b)
-
 theorem configuration (b : Bool) :
     Nonempty (RawGraphPresentation (configurationW b)) ∨
       (configurationW b).model.boundary (configurationW b).Carrier = ∅ ∧

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -251,7 +252,7 @@ theorem grad_halfSqDist_min
     have hLne : L ≠ 0 := ne_of_gt hLpos
     set u : TangentSpace I q := L⁻¹ • v with hu
     have hu_unit : g.inner q u u = 1 := by
-      rw [hu, gInner_smul_self (I := I) g q L⁻¹ v, ← hLsq, inv_pow]
+      rw [hu, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g q L⁻¹ v, ← hLsq, inv_pow]
       exact inv_mul_cancel₀ (pow_ne_zero 2 hLne)
     have hLu : (L • u : TangentSpace I q) = v := by
       rw [hu, smul_smul, mul_inv_cancel₀ hLne, one_smul]

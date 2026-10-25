@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
 
 set_option autoImplicit false
 
@@ -69,17 +70,6 @@ theorem sphereCutSideCore_connected (b : Bool) : IsConnected (sphereCutSideCore 
       (sphereCutAmbientPartialDiffeomorph_source c hs hd).symm.subset
         (sphereCutSide_subset c A hcover b hy))
 
-private theorem sphereCutComponentsHalfCoordinate_continuous : Continuous halfSpaceOneLift := by
-  change Continuous (fun s : ℝ => halfSpaceOneLift s)
-  simp_rw [halfSpaceOneLift_eq]
-  exact halfSpaceOneHomeomorph.symm.continuous.comp
-    ((continuous_const.max continuous_id).subtype_mk fun s => le_max_left 0 s)
-
-private theorem sphereCutHalfLift_zero : halfSpaceOneLift 0 = halfZero := by
-  exact (halfPoint_eq_self (halfSpaceOneLift 0) le_rfl (by
-    change (0 : ℝ) = max 0 0
-    exact (max_self 0).symm)).symm
-
 include hs hd hgerm in
 set_option backward.isDefEq.respectTransparency false in
 theorem sphereCutZero_mem_closure_sideCore (b : Bool) (z : ClosureSphere.{u}) :
@@ -88,18 +78,18 @@ theorem sphereCutZero_mem_closure_sideCore (b : Bool) (z : ClosureSphere.{u}) :
   let e := sphereCutFullCollar c hs hd 0 b
   let f : ℝ → SphereCutSpace c := fun s => e (z, halfSpaceOneLift s)
   have hp0 : (z, halfSpaceOneLift 0) ∈ e.source := by
-    rw [sphereCutFullCollar_source, sphereCutHalfLift_zero]
+    rw [sphereCutFullCollar_source, Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero]
     change (0 : ℝ) < 1
     norm_num
   have hparam : ContinuousAt (fun s : ℝ => (z, halfSpaceOneLift s)) 0 :=
-    (continuous_const.prodMk sphereCutComponentsHalfCoordinate_continuous).continuousAt
+    (continuous_const.prodMk continuous_lift).continuousAt
   have he : ContinuousAt (fun p => e p) (z, halfSpaceOneLift 0) :=
     e.toOpenPartialHomeomorph.continuousOn.continuousAt (e.open_source.mem_nhds hp0)
   have hf : ContinuousAt f 0 :=
     ContinuousAt.comp (f := fun s : ℝ => (z, halfSpaceOneLift s)) (x := 0) he hparam
   have hzero : f 0 = sphereCutZero c 0 b z := by
     change e (z, halfSpaceOneLift 0) = _
-    rw [sphereCutHalfLift_zero, sphereCutFullCollar_zero]
+    rw [Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, sphereCutFullCollar_zero]
   rw [← hzero]
   apply hf.continuousWithinAt.mem_closure
     (s := Ioo (0 : ℝ) η) ?_ ?_
@@ -355,7 +345,7 @@ private theorem sphereCutHalfSource_connected {X : Type*} [TopologicalSpace X]
   have hH : IsConnected H := by
     rw [he]
     exact (isConnected_Ico (by norm_num : (0 : ℝ) < 1)).image _
-      sphereCutComponentsHalfCoordinate_continuous.continuousOn
+      continuous_lift.continuousOn
   have hp := (isConnected_univ : IsConnected (univ : Set X)).prod hH
   convert hp using 1
   ext p

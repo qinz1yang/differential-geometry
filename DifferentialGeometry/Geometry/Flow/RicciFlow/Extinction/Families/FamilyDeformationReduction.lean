@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampFamilySatisfiability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.FamilyDependenceFrontier
 
 noncomputable section
 
@@ -77,16 +78,6 @@ theorem rampFamilyWindowExtension_zero
     RampFamilyWindowExtension (I := I) (Q := Q) (D := D) (a := a) (b := b) B e 0 omega :=
   rampFamilyWindowExtension_of_forall_not_isRampOn (I := I) (Q := Q) (D := D) (a := a) (b := b)
     B e 0 omega homega fun c hc => ProductCurve.not_isRampOn_zero c B.family.metric hc.2
-
-private theorem min_add_window_min {w x d : ℝ} (hw : 0 ≤ w) :
-    min d (min d x + w) = min d (x + w) := by
-  rcases le_total x d with h | h
-  · rw [min_eq_right h]
-  · rw [min_eq_left h]
-    rcases le_total (x + w) d with h2 | h2
-    · rw [min_eq_left (le_add_of_nonneg_right hw), min_eq_right h2]
-      linarith
-    · rw [min_eq_left (le_add_of_nonneg_right hw), min_eq_left h2]
 
 private theorem continuousAt_of_eq_subtype_val {X α : Type*} [tX : TopologicalSpace X]
     [tα : TopologicalSpace α] {s : Set α} (hs : IsOpen s) (sol : s → X)

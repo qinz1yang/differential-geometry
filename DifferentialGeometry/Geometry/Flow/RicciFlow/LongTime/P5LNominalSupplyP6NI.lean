@@ -20,65 +20,6 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-private theorem p5l_recenter_transport_P6NI
-    {P P' Q Q' D₀ N₀ D₁ N₁ : OrientedThreeStage.{u}}
-    (hP : P = P') (hQ : Q = Q') (hD : D₀ = D₁) (hN : N₀ = N₁)
-    {X : SmoothCutCapTransition P Q D₀ N₀} {X' : SmoothCutCapTransition P' Q' D₁ N₁}
-    (hX : HEq X X')
-    {U : TopologicalSpace.Opens P.Carrier} {U' : TopologicalSpace.Opens P'.Carrier}
-    (hU : HEq U U') {h : SmoothRiemannianMetric ThreeModel U}
-    {h' : SmoothRiemannianMetric ThreeModel U'} (hh : HEq h h')
-    {δ : X.trace.tubes.Index → ℝ} {δ' : X'.trace.tubes.Index → ℝ} (hδ : HEq δ' δ)
-    {o : X.trace.tubes.Index → ℕ} {o' : X'.trace.tubes.Index → ℕ} (ho : HEq o' o)
-    {N : ∀ α, NormalizedNeck h (δ α) (o α)} {N' : ∀ α, NormalizedNeck h' (δ' α) (o' α)}
-    (hNk : HEq N' N)
-    (b : {β : X.trace.tubes.Boundary //
-      ∀ y, X.trace.tubes.coreBoundarySphere β y ∈ X.trace.retainedCore})
-    (b' : {β : X'.trace.tubes.Boundary //
-      ∀ y, X'.trace.tubes.coreBoundarySphere β y ∈ X'.trace.retainedCore})
-    (hb : HEq b b')
-    {sδ sδ' : ℝ} {sk sk' : ℕ} (hsδ : sδ' = sδ) (hsk : sk' = sk)
-    {SN : NormalizedNeck h sδ sk} {SN' : NormalizedNeck h' sδ' sk'} (hSN : HEq SN' SN)
-    (rc : ℝ) :
-    SN'.scale = SN.scale ∧
-    (SN.sphereMark = (N b.1.1).sphereMark → SN'.sphereMark = (N' b'.1.1).sphereMark) ∧
-    (sδ = rc * δ b.1.1 → sδ' = rc * δ' b'.1.1) ∧
-    (|SN.scale / (N b.1.1).scale - 1| ≤ rc * δ b.1.1 →
-      |SN'.scale / (N' b'.1.1).scale - 1| ≤ rc * δ' b'.1.1) ∧
-    ((∀ x : neckBuffer sδ,
-        ∀ hx : (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (δ b.1.1),
-        SN.chart x = (N b.1.1).chart ⟨(x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)), hx⟩) →
-      ∀ x : neckBuffer sδ',
-        ∀ hx : (x.1.1, (if b'.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (δ' b'.1.1),
-        SN'.chart x =
-          (N' b'.1.1).chart ⟨(x.1.1, (if b'.1.2 then 1 else -1) * (1 + x.1.2)), hx⟩) ∧
-    ((∀ x : neckBuffer sδ,
-        (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (δ b.1.1)) →
-      ∀ x : neckBuffer sδ',
-        (x.1.1, (if b'.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (δ' b'.1.1)) := by
-  subst hP hQ hD hN
-  cases hX
-  cases hU
-  cases hh
-  cases hδ
-  cases ho
-  cases hNk
-  cases hb
-  subst hsδ hsk
-  cases hSN
-  exact ⟨rfl, id, id, id, id, id⟩
-
-private theorem p5l_order_transport_P6NI
-    {P P' Q Q' D₀ N₀ D₁ N₁ : OrientedThreeStage.{u}}
-    (hP : P = P') (hQ : Q = Q') (hD : D₀ = D₁) (hN : N₀ = N₁)
-    {X : SmoothCutCapTransition P Q D₀ N₀} {X' : SmoothCutCapTransition P' Q' D₁ N₁}
-    (hX : HEq X X') {o : X.trace.tubes.Index → ℕ} {o' : X'.trace.tubes.Index → ℕ}
-    (ho : HEq o' o) (c : ℕ) (hc : ∀ α, c ≤ o α) : ∀ α, c ≤ o' α := by
-  subst hP hQ hD hN
-  cases hX
-  cases ho
-  exact hc
-
 theorem exists_rewindowed_linked_record_nominal {H K : RetainedCoreHistory.{u}}
     {j : Fin H.eventCount} {i : Fin K.eventCount} {c : ℝ} {q fp : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory j q) (FR : GeometricCutoffRecord K.toHistory i fp)
@@ -119,10 +60,10 @@ theorem exists_rewindowed_linked_record_nominal {H K : RetainedCoreHistory.{u}}
               ((R.static b).witness.cap z) := by
   obtain ⟨hP, hQ, hD₀, hN₀, hX, hU, hh⟩ := native_tower_components hsame
   choose bf raw hb hcan hrd hro hrn hrw hrs hri using hraw
-  have ht := fun b' => p5l_recenter_transport_P6NI hP hQ hD₀ hN₀ hX hU hh hδ ho hN (bf b') b'
+  have ht := fun b' => p5l_recenter_transport hP hQ hD₀ hN₀ hX hU hh hδ ho hN (bf b') b'
     (hb b') (hrd b') (hro b') (hrn b') q.recenterConstant
   have horder : ∀ α, m + 6 ≤ R.order α :=
-    p5l_order_transport_P6NI hP hQ hD₀ hN₀ hX ho (m + 6) fun α =>
+    p5l_order_transport hP hQ hD₀ hN₀ hX ho (m + 6) fun α =>
       (Nat.add_le_add_right hm 6).trans ((le_max_left _ _).trans (FR.order_lower α))
   let S' : ∀ b', (H.toHistory.event j).PresentedStaticCap q.fixed D m ζ b' := fun b' =>
     (raw b').restrictCanonicalWindow (hcan b') hD hDfp hm hζ

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreLevel
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
 
 set_option autoImplicit false
 
@@ -108,15 +109,6 @@ theorem coreCutoff_mem_strip {t : ℝ} (h : coreCutoff t ≠ 0) :
   · by_contra h'
     exact h (coreCutoff_eq_zero_of_ge (not_lt.mp h'))
 
-theorem deriv_smoothTransition_nonneg (x : ℝ) : 0 ≤ deriv Real.smoothTransition x := by
-  rcases le_or_gt x 0 with h0 | h0
-  · rw [DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_zero_of_nonpos
-      x h0]
-  rcases le_or_gt 1 x with h1 | h1
-  · rw [DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_zero_of_one_le
-      x h1]
-  exact (DifferentialGeometry.Topology.smoothTransition_deriv_pos h0 h1).le
-
 theorem hasDerivAt_smoothTransition (x : ℝ) :
     HasDerivAt Real.smoothTransition (deriv Real.smoothTransition x) x :=
   ((Real.smoothTransition.contDiff (n := 1)).differentiable one_ne_zero).differentiableAt.hasDerivAt
@@ -132,8 +124,8 @@ theorem abs_deriv_coreCutoff_le (t : ℝ) : |deriv coreCutoff t| ≤ 80 := by
       Real.smoothTransition (83 / 2 - t) + Real.smoothTransition (t - 77 / 2) *
         (-deriv Real.smoothTransition (83 / 2 - t)) := (h1.mul h2).deriv
   rw [hd]
-  have a1 := deriv_smoothTransition_nonneg (t - 77 / 2)
-  have a2 := deriv_smoothTransition_nonneg (83 / 2 - t)
+  have a1 := Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (t - 77 / 2)
+  have a2 := Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (83 / 2 - t)
   have b1 := DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_le_forty
     (t - 77 / 2)
   have b2 := DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_le_forty
@@ -297,7 +289,7 @@ theorem coreLevel_cases {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : �
         (x ∈ P.cuspFront b u v ↔ u b x = 40)) := by
   have hε1 := P.tolerance_le_one
   have hεd0 : 0 ≤ εd := (abs_nonneg _).trans (hBI x).1.le
-  have hloc := loc_constant_lt hεd
+  have hloc := BoundaryCloud.height_frontier_bound hεd
   have hmarked : ∀ y, (9 / 10 : ℝ) ≤ v b y → u b y ≤ 40 * v b y →
       y ∈ P.collarBand b ∧ P.height b y < 40 + 1 / 1000 := fun y h9 hle =>
     ⟨(P.mem_collarBand_of_marker b (by linarith) (hBI y).2 h9).2.1,
@@ -468,7 +460,7 @@ theorem coreLevel_eq_levelBase (u : W.Carrier → ℝ) {x : W.Carrier}
     have hqd : q ∈ cuspDomain :=
       cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hq.2.le
     have h := P.collar_bands_disjoint b hqd (mem_cuspDomain_halfZero t) hqx
-    have h0 : q.2.val 0 = 0 := by rw [h]; exact halfZero_val_zero
+    have h0 : q.2.val 0 = 0 := by rw [h]; exact Seifert.halfZero_coord
     linarith [hq.1]
   rw [coreLevel, coreCorrection, indicator_of_notMem hnot, add_zero,
     P.level_eq_levelBase_of_mem_component b hx]

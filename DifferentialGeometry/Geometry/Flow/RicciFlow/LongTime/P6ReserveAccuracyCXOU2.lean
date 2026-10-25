@@ -101,7 +101,7 @@ theorem exists_blockSteps_byPointCollarAcc (Dstar : ℝ) (hDstar : 0 < Dstar) (c
       ⟨A, hA, hfix, collarAdmitsAllOrders_of_staticCollarAdmits hcol⟩
   exact ⟨pBase, prepared, rfl, extension,
     ⟨hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩, hcollar,
-    blockSteps_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
+    blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
 theorem hpbase_accuracy (P : OrientedThreeStage.{u}) (g : P.Metric) (εcap : ℝ)
     (hεcap : 0 < εcap) :

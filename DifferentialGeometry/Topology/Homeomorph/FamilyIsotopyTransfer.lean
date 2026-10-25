@@ -38,9 +38,4 @@ theorem continuous_extendAlong [T2Space Y] {ι : X → Y} (hι : IsOpenEmbedding
   exact DifferentialGeometry.Topology.Homeomorph.continuous_extend_of_isOpenEmbedding
     hι hC he hsupp
 
-theorem exists_homeo_extension [T2Space Y] {ι : X → Y} (hι : IsOpenEmbedding ι) {C : Set X}
-    (hC : IsCompact C) (e : X ≃ₜ X) (hsupp : ∀ x, x ∉ C → e x = x) :
-    ∃ e' : Y ≃ₜ Y, (∀ x, e' (ι x) = ι (e x)) ∧ ∀ y, y ∉ ι '' C → e' y = y := by
-  exact DifferentialGeometry.Topology.Homeomorph.exists_extension_of_isOpenEmbedding hι hC e hsupp
-
 end DifferentialGeometry.RicciFlow.LongTime

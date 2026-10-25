@@ -16,7 +16,7 @@ section MatrixDet
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-private lemma eigenvalues_le_of_rayleigh
+lemma eigenvalues_le_of_rayleigh
     {A : Matrix ι ι Real} {a : Real} (hA : A.IsHermitian)
     (hray : ∀ v : EuclideanSpace Real ι, ‖v‖ = 1 →
       RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ a) :
@@ -25,7 +25,7 @@ private lemma eigenvalues_le_of_rayleigh
   rw [hA.eigenvalues_eq i]
   exact hray (hA.eigenvectorBasis i) (hA.eigenvectorBasis.norm_eq_one i)
 
-private lemma det_le_one_of_rayleigh
+lemma det_le_one_of_rayleigh
     {A : Matrix ι ι Real} (hA : A.PosSemidef)
     (hray : ∀ v : EuclideanSpace Real ι, ‖v‖ = 1 →
       RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ 1) :
@@ -170,7 +170,7 @@ theorem paramDensity_le_of_inner_mfderiv_le
       (paramGramMatrix_isHermitian_of_map h v x) ?_
     intro c
     rw [star_trivial, paramGramMatrix_quad_of_map]
-    exact metric_inner_self_nonneg h _ _
+    exact DifferentialGeometry.metric_inner_self_nonneg h _ _
   have hB : (paramGramMatrix g u x).PosDef := by
     refine Matrix.PosDef.of_dotProduct_mulVec_pos
       (paramGramMatrix_isHermitian_of_map g u x) ?_

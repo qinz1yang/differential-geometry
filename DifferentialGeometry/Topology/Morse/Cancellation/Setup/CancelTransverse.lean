@@ -10,9 +10,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
-  recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose
-  morseNorm_recombine_sq)
+open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose morseNorm_sq_recombine)
 
 noncomputable section
 
@@ -352,11 +350,11 @@ theorem negPart_lev (r : ℝ) (y : Fin n → ℝ) :
     negPart c.d.hk (c.lev r y) =
       (Real.sqrt (Real.exp (-2 * r) * ‖posPart c.d.hk y‖ ^ 2 + 2 * c.ε₂) /
         Real.sqrt (‖posPart c.d.hk y‖ ^ 2 + 2 * c.ε₂)) • negPart c.d.hk y :=
-  ModelField.negPart_recombine _ _ _
+  Morse.CellAttachment.negPart_recombine _ _ _
 
 theorem posPart_lev (r : ℝ) (y : Fin n → ℝ) :
     posPart c.d.hk (c.lev r y) = Real.exp (-r) • posPart c.d.hk y :=
-  ModelField.posPart_recombine _ _ _
+  Morse.CellAttachment.posPart_recombine _ _ _
 
 theorem lev_zero (y : Fin n → ℝ) : c.lev 0 y = y := by
   unfold lev
@@ -1017,7 +1015,7 @@ theorem posPart_transverseField_chart_q {y : Fin n → ℝ} (hy : morseNorm n y 
       (-c.κ (c.d.χ y) *
         (‖negPart c.d.hk y‖ ^ 2 / (‖negPart c.d.hk y‖ ^ 2 + ‖posPart c.d.hk y‖ ^ 2))) •
           posPart c.d.hk y := by
-  rw [c.transverseField_chart_q hy hx hstay, ModelField.posPart_recombine]
+  rw [c.transverseField_chart_q hy hx hstay, Morse.CellAttachment.posPart_recombine]
 
 theorem negPart_transverseField_chart_q {y : Fin n → ℝ} (hy : morseNorm n y < c.D.rm q c.hq)
     (hx : c.d.χ y ∈ c.openChartTube)
@@ -1026,7 +1024,7 @@ theorem negPart_transverseField_chart_q {y : Fin n → ℝ} (hy : morseNorm n y 
       (-c.κ (c.d.χ y) *
         (‖posPart c.d.hk y‖ ^ 2 / (‖negPart c.d.hk y‖ ^ 2 + ‖posPart c.d.hk y‖ ^ 2))) •
           negPart c.d.hk y := by
-  rw [c.transverseField_chart_q hy hx hstay, ModelField.negPart_recombine]
+  rw [c.transverseField_chart_q hy hx hstay, Morse.CellAttachment.negPart_recombine]
 
 theorem posPart_transverseField_chart_q_coeff_neg {y : Fin n → ℝ} (hyR : morseNorm n y ≤ c.d.R)
     (hx : c.d.χ y ∈ c.openChartTube) :

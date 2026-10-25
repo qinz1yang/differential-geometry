@@ -38,7 +38,7 @@ private lemma tensor04StandardAt_compU_apply
   fin_cases i <;> simp [vec4]
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-private lemma uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule
+lemma uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule
     {x : M}
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) (t : Real)

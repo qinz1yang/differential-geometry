@@ -44,19 +44,9 @@ def restrictOrder (P : BoundaryCollapsePremises W g K A w₀) {K' : ℕ} (hK : K
 
 end BoundaryCollapsePremises
 
-theorem eq_halfZero_of_val_zero {z : EuclideanHalfSpace 1} (hz : z.val 0 = 0) : z = halfZero := by
-  apply Subtype.ext
-  ext i
-  have hi : i = 0 := Subsingleton.elim i 0
-  subst hi
-  simpa [halfZero, halfSpacePoint] using hz
-
-theorem halfZero_val_zero : (halfZero : EuclideanHalfSpace 1).val 0 = 0 := by
-  simp [halfZero, halfSpacePoint]
-
 theorem mem_cuspDomain_halfZero (t : Topology.Torus) : ((t, halfZero) : CuspHalfSpace) ∈ cuspDomain := by
   change (halfZero : EuclideanHalfSpace 1).val 0 < cuspDepth
-  rw [halfZero_val_zero, cuspDepth]
+  rw [Seifert.halfZero_coord, cuspDepth]
   norm_num
 
 section PairCollar
@@ -69,7 +59,7 @@ theorem CuspEmbedding.subset_boundary (e : CuspEmbedding W g K δ X) :
   intro x hx
   rw [← e.boundary_image] at hx
   obtain ⟨t, rfl⟩ := hx
-  exact (e.boundary_preimage (mem_cuspDomain_halfZero t)).mpr halfZero_val_zero
+  exact (e.boundary_preimage (mem_cuspDomain_halfZero t)).mpr Seifert.halfZero_coord
 
 theorem CuspEmbedding.image_face_eq (e : CuspEmbedding W g K δ X) :
     e.toFun '' {p | p ∈ cuspDomain ∧ p.2.val 0 = 0} = X := by
@@ -78,9 +68,9 @@ theorem CuspEmbedding.image_face_eq (e : CuspEmbedding W g K δ X) :
   constructor
   · rintro ⟨p, ⟨-, hz⟩, rfl⟩
     refine ⟨p.1, ?_⟩
-    rw [← eq_halfZero_of_val_zero hz]
+    rw [← Seifert.TorusPresentation.eq_halfZero_of_coord hz]
   · rintro ⟨t, rfl⟩
-    exact ⟨(t, halfZero), ⟨mem_cuspDomain_halfZero t, halfZero_val_zero⟩, rfl⟩
+    exact ⟨(t, halfZero), ⟨mem_cuspDomain_halfZero t, Seifert.halfZero_coord⟩, rfl⟩
 
 theorem CuspEmbedding.preimage_boundary_eq (e : CuspEmbedding W g K δ X) :
     {p | p ∈ cuspDomain ∧ e.toFun p ∈ W.model.boundary W.Carrier} =
@@ -156,7 +146,7 @@ theorem CuspEmbedding.firstVolumeScale_spec_face {X : Set W.Carrier}
       ∀ r : ℝ, 0 < r → r < firstVolumeScale g (e.toFun (t, halfZero)) w →
         w * r ^ 3 < (ballVolume g (e.toFun (t, halfZero)) r).toReal :=
   firstVolumeScale_spec_of_boundary W g _
-    ((e.boundary_preimage (mem_cuspDomain_halfZero t)).mpr halfZero_val_zero) hw hwc
+    ((e.boundary_preimage (mem_cuspDomain_halfZero t)).mpr Seifert.halfZero_coord) hw hwc
 
 theorem CuspEmbedding.firstVolumeScale_spec_of_depth_pos {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)

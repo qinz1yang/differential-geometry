@@ -5,6 +5,9 @@ import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
 import DifferentialGeometry.Geometry.Exponential.Cartan.Local
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
+import DifferentialGeometry.Geometry.Curvature.Algebraic.Sectional
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 
@@ -175,10 +178,10 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hγ2' : ContMDiff 𝓘(ℝ, ℝ) I' (2 : ℕ∞) γ' :=
     hγ'.of_le (by norm_num)
   obtain ⟨frame, hframe0, hframeDiff, hframePar, hframeON⟩ :=
-    exists_parallel_frame (I := I) g γ (N := 2) (by norm_num) hγ2
+    exists_parallel_frame_of_contMDiff (I := I) g γ (N := 2) (by norm_num) hγ2
       (by norm_num : (0 : ℝ) < 1) basis hseed
   obtain ⟨frame', hframe0', hframeDiff', hframePar', hframeON'⟩ :=
-    exists_parallel_frame (I := I') g' γ' (N := 2) (by norm_num) hγ2'
+    exists_parallel_frame_of_contMDiff (I := I') g' γ' (N := 2) (by norm_num) hγ2'
       (by norm_num : (0 : ℝ) < 1) (fun a => i (basis a)) hseed'
   have hVdiff : ∀ t ∈ Icc (0 : ℝ) 1,
       DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t := by
@@ -959,50 +962,6 @@ private theorem lineExp_mixed_curvature
   rw [← he]
   ring
 
-private theorem sectional_split {S : Type*} [AddCommGroup S] [Module ℝ S]
-    {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R)
-    (e U V : S) (a b : ℝ)
-    (hUVU : R U V U e = 0) (hUVV : R U V V e = 0) :
-    R (a • e + U) (b • e + V) (b • e + V) (a • e + U) =
-      a ^ 2 * R e V V e - 2 * a * b * R e U V e +
-        b ^ 2 * R e U U e + R U V V U := by
-  have hs₂ (c : ℝ) (x y z w : S) : R x (c • y) z w = c * R x y z w := by
-    rw [hR.anti_first, hR.smul_left, hR.anti_first y x]
-    ring
-  have hs₃ (c : ℝ) (x y z w : S) : R x y (c • z) w = c * R x y z w := by
-    rw [hR.pair_swap, hR.smul_left, hR.pair_swap z w]
-  have hs₄ (c : ℝ) (x y z w : S) : R x y z (c • w) = c * R x y z w := by
-    rw [hR.anti_last, hs₃, hR.anti_last x y w]
-    ring
-  have hfirst (x y z : S) : R x x y z = 0 := by
-    have hh := hR.anti_first x x y z
-    linarith
-  have hlast (x y z : S) : R x y z z = 0 := by
-    have hh := hR.anti_last x y z z
-    linarith
-  have hmix : R e V U e = R e U V e := by
-    have hh := hR.bianchi e V U e
-    have hh' := hR.anti_first U e V e
-    rw [hlast] at hh
-    linarith
-  have h₁ : R e V V U = 0 := by rw [hR.pair_swap, hR.anti_first, hR.anti_last, hUVV]; ring
-  have h₂ : R U e V U = 0 := by rw [hR.pair_swap, hR.anti_first, hUVU]; ring
-  have h₃ : R U V e U = 0 := by rw [hR.anti_last, hUVU]; ring
-  have h₄ : R e V e U = -R e U V e := by rw [hR.anti_last, hmix]
-  have h₅ : R U e V e = -R e U V e := hR.anti_first _ _ _ _
-  have h₆ : R U e e U = R e U U e := by rw [hR.anti_first, hR.anti_last e U]; ring
-  simp only [hR.add_left, hR.add_two, hR.add_three, hR.add_four,
-    hR.smul_left, hs₂, hs₃, hs₄, hfirst, hlast,
-    hUVV, h₁, h₂, h₃, h₄, h₅, h₆]
-  ring
-
-private theorem sectional_zero_four {S : Type*} [AddCommGroup S] [Module ℝ S]
-    {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R) (a b c : S) :
-    R a b c 0 = 0 := by
-  have hz : R 0 c a b = 0 := by
-    simpa only [zero_smul, zero_mul] using hR.smul_left 0 c c a b
-  rw [hR.pair_swap, hR.anti_first, hz, neg_zero]
-
 private theorem lineExp_square (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1)) :
     lineExp κ p ^ 2 = Real.exp (-2 * κ * p 0) := by
   change Real.exp (-κ * p 0) ^ 2 = Real.exp (-2 * κ * p 0)
@@ -1018,12 +977,6 @@ private theorem lineExp_grad_norm (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1)) :
   change ((-κ * lineExp κ p) * 1) * ((-κ * lineExp κ p) * 1) = _
   rw [← lineExp_square κ p]
   ring
-
-private theorem exponential_sectional_scalar (κ t a b A B C Q : ℝ) :
-    a ^ 2 * (-κ ^ 2 * t * B) - 2 * a * b * (-κ ^ 2 * t * C) +
-      b ^ 2 * (-κ ^ 2 * t * A) + t * (Q - κ ^ 2 * t * (A * B - C ^ 2)) =
-      t * Q - κ ^ 2 * ((a * a + t * A) * (b * b + t * B) -
-        (a * b + t * C) ^ 2) := by ring
 
 variable {F K N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
@@ -1111,7 +1064,7 @@ private theorem lineWarped_sectional_expansion
   have hR : IsAlgCurvForm R :=
     mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule (lineWarped h κ) p)
-  have hs := sectional_split hR (lineUnit p.1, (0 : F)) (0, v.2) (0, w.2)
+  have hs := IsAlgCurvForm.sectional_expansion hR (lineUnit p.1, (0 : F)) (0, v.2) (0, w.2)
     (v.1 0) (w.1 0) (lineWarped_triple h κ p v.2 w.2 v.2)
     (lineWarped_triple h κ p v.2 w.2 w.2)
   erw [line_vector_split p.1 v, line_vector_split p.1 w] at hs

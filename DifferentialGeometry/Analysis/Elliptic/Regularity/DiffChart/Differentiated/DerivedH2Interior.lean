@@ -34,22 +34,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private lemma thickening_mono_of_lt
-    {α : Type*} [PseudoEMetricSpace α]
-    {r r' : ℝ} (hr_lt : r < r') (K : Set α) :
-    Metric.thickening r K ⊆ Metric.thickening r' K := by
-  intro y hy
-  refine Metric.mem_thickening_iff_infEDist_lt.mpr ?_
-  have h := Metric.mem_thickening_iff_infEDist_lt.mp hy
-  exact lt_of_lt_of_le h
-    (ENNReal.ofReal_le_ofReal hr_lt.le)
-
-private lemma self_subset_thickening_of_pos
-    {α : Type*} [PseudoEMetricSpace α]
-    {r : ℝ} (hr_pos : 0 < r) (K : Set α) :
-    K ⊆ Metric.thickening r K :=
-  Metric.self_subset_thickening hr_pos K
-
 theorem derivedChartBilinear_memWkp_two_two_interior
     [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)

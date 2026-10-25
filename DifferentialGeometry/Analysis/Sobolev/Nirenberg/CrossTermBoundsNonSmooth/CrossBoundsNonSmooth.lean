@@ -356,31 +356,7 @@ lemma integrable_const_indicator_diffQuot_u_sq
     refine mul_nonneg (abs_nonneg _) h_dq_sq_nn
 
 omit [NeZero d] in
-lemma integral_const_indicator_eq
-    {u : E → ℝ} (k : Fin d) (h : ℝ) (η : E → ℝ) (c : ℝ) :
-    ∫ x, c * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-        (diffQuot k h u x)^2 ∂(volume : Measure E) =
-      c * ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) := by
-  have h_eq : (fun x : E => c *
-      (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-      (diffQuot k h u x)^2) =
-      (fun x : E => c * ((Set.indicator (tsupport η)
-        (fun _ : E => (1 : ℝ)) x) * (diffQuot k h u x)^2)) := by
-    funext x; ring
-  rw [h_eq, integral_const_mul]
-  congr 1
-  rw [show (fun x : E => (Set.indicator (tsupport η)
-        (fun _ : E => (1 : ℝ)) x) * (diffQuot k h u x)^2) =
-      (fun x : E => Set.indicator (tsupport η)
-        (fun y : E => (diffQuot k h u y)^2) x) from by
-    funext x
-    by_cases hx : x ∈ tsupport η
-    · rw [Set.indicator_of_mem hx, Set.indicator_of_mem hx]; ring
-    · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx]; ring]
-  rw [MeasureTheory.integral_indicator (isClosed_tsupport η).measurableSet]
-
-omit [NeZero d] in
-private lemma integrable_eta_sq_diffQuot_g_sq
+lemma integrable_eta_sq_diffQuot_g_sq
     {g : Fin d → E → ℝ}
     (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)

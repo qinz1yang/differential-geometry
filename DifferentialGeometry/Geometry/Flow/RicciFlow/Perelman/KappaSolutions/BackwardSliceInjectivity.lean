@@ -51,7 +51,7 @@ theorem exists_backwardSliceSequence_injRadius_bound
   have hrho1 : rho ≤ 1 := min_le_left _ _
   have hrhoK : rho ≤ 1 / Real.sqrt K := min_le_right _ _
   obtain ⟨rJ, hrJ, hrJrho, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E) hrho hK.le
+    Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E) hrho hK.le
   let R := min rJ (Real.pi / Real.sqrt K)
   have hR : 0 < R := lt_min hrJ (div_pos Real.pi_pos (Real.sqrt_pos.mpr hK))
   have hRj : R ≤ rJ := min_le_left _ _

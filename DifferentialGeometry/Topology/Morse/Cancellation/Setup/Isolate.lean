@@ -930,7 +930,7 @@ theorem armPt_negPart_coord {q : M} (d : MorseNormalChart I f q) (hk : d.k = 1) 
     negPart d.hk (d.armPt hk ε i) ⟨0, by omega⟩ =
       (if i = 0 then 1 else -1) * Real.sqrt (2 * ε) := by
   unfold MorseNormalChart.armPt
-  rw [ModelField.negPart_recombine, PiLp.smul_apply, PiLp.single_apply,
+  rw [Morse.CellAttachment.negPart_recombine, PiLp.smul_apply, PiLp.single_apply,
     ite_eq_left rfl, smul_eq_mul, mul_one]
 
 end MorseNormalChart

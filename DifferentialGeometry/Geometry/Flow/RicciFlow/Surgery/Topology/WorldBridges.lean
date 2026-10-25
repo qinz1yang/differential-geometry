@@ -185,10 +185,6 @@ private noncomputable def threeSpaceSmoothOrientation :
     (Orientation.reindex ℝ ThreeSpace (finCongr finrank_threeSpace_eq_three).symm
       ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
 
-theorem nonempty_tangentOrientationSection_threeSpace :
-    Nonempty (TangentOrientationSection ThreeSpace) :=
-  ⟨TangentOrientationSection.ofSmoothOrientation threeSpaceSmoothOrientation⟩
-
 private noncomputable def sphereThreeSmoothOrientation :
     DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel (Sphere 3) :=
   DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation ThreeModel

@@ -17,15 +17,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
-private theorem finrank_ker_eq_homology_add_range
-    {k : Type} [Field k] (S : CategoryTheory.ShortComplex (ModuleCat k))
-    [FiniteDimensional k S.X₂] :
-    Module.finrank k (LinearMap.ker S.g.hom) = Module.finrank k S.homology +
-      Module.finrank k (LinearMap.range S.f.hom) := by
-  have h := DifferentialGeometry.ShortComplex.finrank_eq_homology_add_range S
-  have hr := S.g.hom.finrank_range_add_finrank_ker
-  omega
-
 private noncomputable def surfaceModTwoFundamentalChain
     (K : Geometry.SimplicialComplex ℝ E) :
     {s : Finset E // s ∈ K.faces ∧ s.card = 3} → ZMod 2 :=
@@ -118,7 +109,7 @@ theorem IsCombinatorialManifold.bettiNumber_two_pos_mod_two
     ext x
     rw [show x = 0 from Subsingleton.elim _ _, map_zero]
     rfl
-  have hker := finrank_ker_eq_homology_add_range (C.sc' 3 2 1)
+  have hker := ShortComplex.finrank_ker_eq_homology_add_range (C.sc' 3 2 1)
   have hhomPos : 0 < Module.finrank (ZMod 2) (C.homology 2) := by
     change Module.finrank (ZMod 2) (LinearMap.ker (C.d 2 1).hom) =
       Module.finrank (ZMod 2) (C.sc' 3 2 1).homology +

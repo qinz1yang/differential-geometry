@@ -114,7 +114,7 @@ namespace DifferentialGeometry.Analysis
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem iteratedFDeriv_two_iteratedFDeriv_apply
+theorem iteratedFDeriv_two_iteratedFDeriv_apply
     {f : E → F} {x : E} (n : ℕ) (a b : E) (v : Fin n → E) :
     iteratedFDeriv ℝ 2 (iteratedFDeriv ℝ n f) x ![a, b] v =
       iteratedFDeriv ℝ (n + 2) f x (Fin.cons a (Fin.cons b v)) := by

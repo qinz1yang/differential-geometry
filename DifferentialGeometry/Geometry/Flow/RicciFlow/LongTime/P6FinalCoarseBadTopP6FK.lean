@@ -922,7 +922,7 @@ theorem hrestP_of_jointPrefix_bad_coarse :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  refine Exists.elim hrerunE8'_of_hgapJ8.{u} fun c₀ hh0 => ?_
+  refine Exists.elim false_of_jointPrefix_eventRerun8.{u} fun c₀ hh0 => ?_
   have hc₀ := hh0.1
   refine Exists.elim hh0.2 fun Cb hh1 => ?_
   refine Exists.elim hh1 fun Rn hh2 => ?_
@@ -956,7 +956,7 @@ theorem hrestP_of_jointPrefix_bad_coarse :
     hasSpatialCanonicalTimeControl_mono_all le_rfl hηs hcb hcb le_rfl hg
   have hE8 := hh5.2.2.2.2.2 (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q) ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_P6HP (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+  have hF8 := false_of_jointPrefix_finalRerun8_P6R8B (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q) hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
   exact hrestP_of_slots_P6HP3 (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (kk := kk)

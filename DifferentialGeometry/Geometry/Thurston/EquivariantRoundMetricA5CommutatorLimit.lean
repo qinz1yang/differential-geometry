@@ -245,7 +245,7 @@ private theorem velField_norm_zero (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} 
       = _
     ring
   rw [hV, nMetric_eq S ht, normSq0S_scale, Tensor0SBundle.normSq0S_smul]
-  obtain ⟨e, horth⟩ := exists_orthonormalBasis_of_finrank_two g x hdim
+  obtain ⟨e, horth⟩ := exists_metric_orthonormal_basis_two g x hdim
   rw [normSq0S_metricTensor0S_eq_card g e _ (metricInverseInBasis_of_orthonormal g e horth)]
   simp only [Fintype.card_fin, Nat.cast_ofNat, one_div, inv_inv]
   field_simp

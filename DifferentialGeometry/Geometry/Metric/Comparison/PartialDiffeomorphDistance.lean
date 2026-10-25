@@ -119,19 +119,6 @@ theorem edistOf_map_le_of_metric_upper_on_ball
         ENNReal.ofReal_mul hL.le, hdeq]
       simp
 
-private theorem edistOf_triangle
-    (h : SmoothRiemannianMetric I N) (x y z : N) :
-    riemannianEDistOf (I := I) h x z ≤
-      riemannianEDistOf (I := I) h x y + riemannianEDistOf (I := I) h y z := by
-  let : RiemannianBundle (fun q : N => TangentSpace I q) := ⟨h.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle
-
-private theorem edistOf_comm
-    (h : SmoothRiemannianMetric I N) (x y : N) :
-    riemannianEDistOf (I := I) h x y = riemannianEDistOf (I := I) h y x := by
-  let : RiemannianBundle (fun q : N => TangentSpace I q) := ⟨h.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm
-
 theorem edistOf_map_le_of_metric_upper_on_buffered_ball
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric J M)
     (F : PartialDiffeomorph I J N M (∞ : WithTop ℕ∞)) (p x y : N)
@@ -152,7 +139,7 @@ theorem edistOf_map_le_of_metric_upper_on_buffered_ball
     calc
       riemannianEDistOf (I := I) h p z ≤
           riemannianEDistOf (I := I) h p x + riemannianEDistOf (I := I) h x z :=
-        edistOf_triangle h p x z
+        riemannianEDistOf_triangle h p x z
       _ ≤ ENNReal.ofReal r + ENNReal.ofReal (R - r) := add_le_add hx hz
       _ = ENNReal.ofReal R := by
         rw [← ENNReal.ofReal_add hr hmargin.le]
@@ -160,11 +147,11 @@ theorem edistOf_map_le_of_metric_upper_on_buffered_ball
         ring
   have hxy : riemannianEDistOf (I := I) h x y < ENNReal.ofReal (R - r) := by
     have hxp : riemannianEDistOf (I := I) h x p ≤ ENNReal.ofReal r := by
-      rw [edistOf_comm h x p]
+      rw [riemannianEDistOf_comm h x p]
       exact hx
     calc
       _ ≤ riemannianEDistOf (I := I) h x p + riemannianEDistOf (I := I) h p y :=
-        edistOf_triangle h x p y
+        riemannianEDistOf_triangle h x p y
       _ ≤ ENNReal.ofReal r + ENNReal.ofReal r := add_le_add hxp hy
       _ = ENNReal.ofReal (2 * r) := by rw [← ENNReal.ofReal_add hr hr, two_mul]
       _ < ENNReal.ofReal (R - r) :=

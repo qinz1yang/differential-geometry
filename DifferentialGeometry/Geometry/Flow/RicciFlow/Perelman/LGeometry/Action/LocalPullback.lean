@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.Covering.SmoothLift.Regularity
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Naturality
 
 noncomputable section
 
@@ -30,17 +31,6 @@ variable [T2Space N] [I.Boundaryless] [J.Boundaryless]
 
 namespace Perelman
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M]
-  [T2Space M] [IsManifold J ∞ N] [T2Space N] [I.Boundaryless] [J.Boundaryless] in
-private theorem lVelocity_comp_of_mdifferentiableAt
-    {p : M → N} (hp : IsLocalDiffeomorph I J ∞ p)
-    {alpha : ℝ → M} {s : ℝ} (ha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha s) :
-    lVelocity (I := J) (p ∘ alpha) s =
-      mfderiv I J p (alpha s) (lVelocity (I := I) alpha s) := by
-  unfold lVelocity
-  rw [mfderiv_comp s ((hp (alpha s)).mdifferentiableAt (by simp)) ha]
-  rfl
-
 theorem unweighted_action_localPullback
     (g : ℝ → SmoothRiemannianMetric J N) (p : M → N)
     (hp : IsLocalDiffeomorph I J ∞ p) (alpha : ℝ → M) (b s : ℝ)
@@ -55,7 +45,7 @@ theorem unweighted_action_localPullback
             (lVelocity (I := J) (p ∘ alpha) t) (lVelocity (I := J) (p ∘ alpha) t)) := by
   apply lintegral_congr_ae
   filter_upwards [ha] with t ht
-  have hv := lVelocity_comp_of_mdifferentiableAt hp ht
+  have hv := lVelocity_comp_of_isLocalDiffeomorph hp ht
   rw [metricScalarAt_localPull, localPullMetric_inner, hv]
   rfl
 
@@ -99,7 +89,7 @@ theorem lDensity_localPullback
     lDensity (S.localPullback p hp) T alpha s = lDensity S T (p ∘ alpha) s := by
   simp only [lDensity, lSpeedSq, SolutionOn.localPullback_scalar,
     SolutionOn.localPullback_metric, localPullMetric_inner,
-    lVelocity_comp_of_mdifferentiableAt hp ha, Function.comp_apply]
+    lVelocity_comp_of_isLocalDiffeomorph hp ha, Function.comp_apply]
 
 theorem lRegularizedLagrangian_localPullback
     (S : SolutionOn (I := J) (M := N) D) (p : M → N)
@@ -109,7 +99,7 @@ theorem lRegularizedLagrangian_localPullback
       lRegularizedLagrangian S T (p ∘ alpha) s := by
   simp only [lRegularizedLagrangian, SolutionOn.localPullback_scalar,
     SolutionOn.localPullback_metric, localPullMetric_inner,
-    lVelocity_comp_of_mdifferentiableAt hp ha, Function.comp_apply]
+    lVelocity_comp_of_isLocalDiffeomorph hp ha, Function.comp_apply]
 
 theorem lRegularizedAction_localPullback
     (S : SolutionOn (I := J) (M := N) D) (p : M → N)

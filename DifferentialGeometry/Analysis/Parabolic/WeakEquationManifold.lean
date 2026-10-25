@@ -310,38 +310,6 @@ theorem chart_weak_test_localization
       hsp.2.trans (integral_congr_ae (.of_forall hflux))
   · exact htm.2.trans (integral_congr_ae (.of_forall hmass))
 
-theorem integral_tensor_test_eq_in_chart
-    {J : Set ℝ} (hJ : IsOpen J) (g : ℝ → SmoothRiemannianMetric I M)
-    (α : M) (u : ℝ → C(M, ℝ))
-    (hu : LocallyLipschitzOn (J ×ˢ (extChartAt I α).target)
-      (fun z : ℝ × E => u z.1 ((extChartAt I α).symm z.2)))
-    (hρ : ContinuousOn (fun z : ℝ × E => chartDensityOnE (g z.1) α z.2)
-      (J ×ˢ (extChartAt I α).target))
-    (hA : ∀ i j : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun z : ℝ × E => chartInvGramOnE (g z.1) α i j z.2)
-        (J ×ˢ (extChartAt I α).target))
-    (h : C(M, ℝ)) (hc : HasCompactSupport (h : M → ℝ))
-    (hs : tsupport (h : M → ℝ) ⊆ (chartAt H α).source)
-    {C : ℝ≥0} (hLip : LipschitzWith C (chartPullZero (I := I) α h))
-    {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
-    (hψs : tsupport ψ ⊆ J) :
-    Integrable (fun t => ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) h x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
-    Integrable (fun t => deriv ψ t * ∫ x, u t x * h x
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
-    (∑ i, ∑ j, ∫ z, (chartInvGramOnE (g z.1) α i j z.2 * chartDensityOnE (g z.1) α z.2) *
-      lineDeriv ℝ (fun w : ℝ × E => u w.1 ((extChartAt I α).symm w.2)) z (0, chartModelBasis E j) *
-      fderiv ℝ (fun w : ℝ × E => ψ w.1 * chartPullZero (I := I) α h w.2) z (0, chartModelBasis E i)
-        ∂volume.prod (modelHaar (E := E))) =
-      (∫ t, ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) h x)
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) ∧
-    (∫ z, chartDensityOnE (g z.1) α z.2 * u z.1 ((extChartAt I α).symm z.2) *
-      fderiv ℝ (fun w : ℝ × E => ψ w.1 * chartPullZero (I := I) α h w.2) z (1, 0)
-        ∂volume.prod (modelHaar (E := E))) =
-      ∫ t, deriv ψ t * ∫ x, u t x * h x
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t) :=
-  chart_weak_test_localization hJ g α u hu hρ hA h hc hs hLip hψ hψc hψs
-
 private theorem tensor_weak_le_in_chart
     {J : Set ℝ} (hJ : IsOpen J) (g : ℝ → SmoothRiemannianMetric I M)
     (α : M) (u : ℝ → C(M, ℝ))

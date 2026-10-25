@@ -6,14 +6,6 @@ open Set Real
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-private theorem cos_add_cos_nonneg_of_sum_le_pi {θ φ : ℝ}
-    (hθ : θ ∈ Icc 0 Real.pi) (hφ : φ ∈ Icc 0 Real.pi)
-    (hsum : θ + φ ≤ Real.pi) : 0 ≤ cos θ + cos φ := by
-  have h := cos_le_cos_of_nonneg_of_le_pi hφ.1
-    (by linarith [hθ.1] : Real.pi - θ ≤ Real.pi) (by linarith : φ ≤ Real.pi - θ)
-  rw [cos_pi_sub] at h
-  linarith
-
 private theorem sinh_weighted_cosh_le_of_cosine_sum {a b l S C : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hl : 0 < l)
     (hsum : 0 ≤ (cosh a * cosh l - cosh S) / (sinh a * sinh l) +

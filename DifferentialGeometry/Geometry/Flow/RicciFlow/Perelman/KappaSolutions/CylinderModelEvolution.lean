@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
 import DifferentialGeometry.Geometry.Curvature.AffinePullback
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
 import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 section
 set_option autoImplicit false

@@ -15,58 +15,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem sum_mul_self_eq_sum_sq_eigenvalues
-    {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A.IsHermitian) :
-    ∑ i : Fin 3, ∑ j : Fin 3, A i j * A i j =
-      ∑ i : Fin 3, hA.eigenvalues i ^ 2 := by
-  classical
-  let U : Matrix (Fin 3) (Fin 3) ℝ := hA.eigenvectorUnitary
-  let D : Matrix (Fin 3) (Fin 3) ℝ := Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues)
-  have hU : star U * U = 1 := Unitary.coe_star_mul_self hA.eigenvectorUnitary
-  have hspec : A = U * D * star U := by
-    conv_lhs => rw [hA.spectral_theorem]
-    simp [U, D]
-  have hsymm (i j : Fin 3) : A j i = A i j := by
-    have h := congrFun (congrFun hA j) i
-    simpa [Matrix.conjTranspose_apply] using h.symm
-  have htrace : Matrix.trace (A * A) = ∑ i : Fin 3, ∑ j : Fin 3, A i j * A i j := by
-    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
-    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [hsymm i j]
-  rw [← htrace]
-  calc
-    Matrix.trace (A * A) = Matrix.trace ((U * D * star U) * (U * D * star U)) := by
-      rw [← hspec]
-    _ = Matrix.trace (U * (D * D) * star U) := by
-      congr 1
-      simp only [mul_assoc]
-      rw [← mul_assoc (star U) U, hU, one_mul]
-    _ = Matrix.trace (D * D * (star U * U)) := by
-      rw [mul_assoc, Matrix.trace_mul_comm, mul_assoc]
-    _ = Matrix.trace (D * D) := by rw [hU, mul_one]
-    _ = ∑ i : Fin 3, hA.eigenvalues i ^ 2 := by
-      dsimp only [D]
-      rw [Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      simp [sq]
-
-omit [T2Space M] in
-private theorem normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
-    (horth : OrthonormalBasisAt g x basis)
-    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
-    normSq0S g x 4 (A : Tensor04At (I := I) (M := M) x) =
-      4 * ∑ i : Fin 3, orderedSectionalCurvaturesAt x basis A i ^ 2 := by
-  classical
-  have hA := curvatureOperatorMatrixAt_isHermitian x basis A
-  have hperm : ∑ i : Fin 3, hA.eigenvalues i ^ 2 =
-      ∑ i : Fin 3, orderedSectionalCurvaturesAt x basis A i ^ 2 := by
-    unfold orderedSectionalCurvaturesAt Matrix.IsHermitian.eigenvalues
-    exact (Fintype.equivOfCardEq (Fintype.card_fin 3)).symm.sum_comp
-      (fun j => hA.eigenvalues₀ j ^ 2)
-  rw [normSq0S, inner0S_algebraic_eq_four_mul_operatorInner g x basis horth A A,
-    sum_mul_self_eq_sum_sq_eigenvalues hA, hperm]
-
 private theorem metricScalarAt_eq_two_mul_sum_orderedSectionalCurvaturesAt
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))

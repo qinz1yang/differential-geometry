@@ -40,6 +40,7 @@ import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
 import DifferentialGeometry.Topology.SigmaCompactOpen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckAppend
 
 noncomputable section
 
@@ -71,19 +72,6 @@ private theorem stage_index_eq_of_backward_window
 private abbrev cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
   shrinkingCylinderTimeJet δ q v
-
-private theorem background_eq_surgery_metric (δ v : ℝ) :
-    strongNeckBackgroundMetric δ v =
-      (shrinkingCylinderMetric ⟨min v 0, (min_le_right v 0).trans_lt zero_lt_one⟩).restrictOpen
-        (neckBuffer δ) := by
-  unfold strongNeckBackgroundMetric
-  rw [shrinkingCylinderMetric_eq_flow]
-  apply SmoothRiemannianMetric.ext_inner
-  intro z V W
-  refine (scalarOneShrinkingCylinderMetric_inner (min v 0)
-    ((min_le_right v 0).trans_lt zero_lt_one) z.1.1 z.1.2 V.1 W.1 V.2 W.2).trans ?_
-  exact (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner (E := ThreeSpace)
-    ((min_le_right v 0).trans_lt zero_lt_one) z.1 V W).symm
 
 theorem eventually_nonempty_incomingBackwardNeck
     {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] H.time i.succ))
@@ -172,7 +160,7 @@ theorem eventually_nonempty_incomingBackwardNeck
   · refine ⟨η, hη, ?_⟩
     intro a b hab v z hz
     have hh := hn a b hab v.1 v.2 z hz
-    have hbg := background_eq_surgery_metric δ v.1
+    have hbg := OrientedThreeStage.IncomingSlab.background_eq_surgery_metric δ v.1
     have hbg' : strongNeckBackgroundMetric δ v.1 =
         (shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
           (neckBuffer δ) := by
@@ -284,17 +272,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
   {i : Fin H.eventCount} {hle : first ≤ i.castSucc}
-
-private theorem first_le_stage_of_time_lt {a : ℝ}
-    (hstart : H.time first ≤ a) (j : Fin H.eventCount)
-    (ha : a < H.time j.succ) : first ≤ j.castSucc := by
-  by_contra hn
-  have hj : j.succ ≤ first := by
-    apply Fin.le_iff_val_le_val.mpr
-    have hh := Fin.lt_def.mp (lt_of_not_ge hn)
-    change j.val + 1 ≤ first.val
-    exact hh
-  exact (not_lt_of_ge ((H.time_strictMono.monotone hj).trans hstart)) ha
 
 private theorem footprint_lift_isSmoothEmbedding
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)

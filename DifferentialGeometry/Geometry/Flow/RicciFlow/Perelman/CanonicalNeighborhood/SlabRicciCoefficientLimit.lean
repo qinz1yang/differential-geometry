@@ -179,13 +179,6 @@ theorem slabComparison_ricciQuadratic_tendstoUniformlyOn
   rw [dist_comm, Real.dist_eq]
   exact hb.trans_lt (hscale.trans_lt hAe)
 
-private theorem slabRicci_polarization {V : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] (B : V →L[ℝ] V →L[ℝ] ℝ)
-    (hB : ∀ v w, B v w = B w v) (v w : V) :
-    B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by
-  simp only [map_add, add_apply, hB w v]
-  ring
-
 private theorem mappedRicciCoefficient_polarization
     (L : StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
     (x : L.space.M) (v w : TangentSpace I3 x) (i : ℕ) (t : ℝ) :
@@ -198,7 +191,7 @@ private theorem mappedRicciCoefficient_polarization
   change B (F v) (F w) = (B (F (v + w)) (F (v + w)) - B (F v) (F v) -
     B (F w) (F w)) / 2
   rw [F.map_add]
-  exact slabRicci_polarization B (ricciTensor_symm _ _) (F v) (F w)
+  exact symmetricBilin_polarization B (ricciTensor_symm _ _) (F v) (F w)
 
 theorem slabComparison_ricciCoeff_tendstoUniformlyOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
@@ -222,7 +215,7 @@ theorem slabComparison_ricciCoeff_tendstoUniformlyOn
   have hw' := hw t ht
   rw [Real.dist_eq] at hsum' hv' hw' ⊢
   rw [mappedRicciCoefficient_polarization,
-    slabRicci_polarization (ricciTensor (I := I3) (g t) x) (ricciTensor_symm _ _) v w]
+    symmetricBilin_polarization (ricciTensor (I := I3) (g t) x) (ricciTensor_symm _ _) v w]
   obtain ⟨hsl, hsu⟩ := abs_lt.mp hsum'
   obtain ⟨hvl, hvu⟩ := abs_lt.mp hv'
   obtain ⟨hwl, hwu⟩ := abs_lt.mp hw'

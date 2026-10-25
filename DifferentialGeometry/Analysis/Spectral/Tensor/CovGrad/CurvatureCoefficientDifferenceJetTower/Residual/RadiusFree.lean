@@ -58,7 +58,7 @@ private theorem gFibreOpBound_ccTensor02Symm_rf
   rw [ccTensorBilinSymm_ccTensor02Symm_app_rf (I := I) (M := M) g₀ T x v w]
   exact hδ x v w
 
-private lemma sum_shift_le_rf (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
+lemma sum_shift_le_rf (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
     ∑ i ∈ Finset.range m, g (i + c) ≤ ∑ j ∈ Finset.range (m + c), g j := by
   classical
   have hsub :

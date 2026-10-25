@@ -91,7 +91,7 @@ theorem jacobi_jet_bound_step_le
   exact le_max_right _ _
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem launch_speed_le
+theorem launch_speed_le
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (p : P.M) (u a : E) {r R U D : Real} :
     letI : TopologicalSpace P.M := P.topology

@@ -510,7 +510,7 @@ private theorem ricciTensor_grad_grad_contMDiff
         (gradFun (I := I) g f b) (gradFun (I := I) g f b)) := by
   classical
   have hRic := ricciTensor_contMDiff (I := I) g
-  have hG := gradFun_contMDiff_total_section (I := I) g hf
+  have hG := gradFun_contMDiff_total (I := I) g hf
   have happ :
       ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
         (fun m : M => (⟨m,

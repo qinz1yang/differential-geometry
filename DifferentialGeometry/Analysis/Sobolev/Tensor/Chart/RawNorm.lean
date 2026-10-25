@@ -195,7 +195,7 @@ theorem wkpNorm_tensorChartComp_eq_zero_of_notMem_chartAtlasPOU_finset
     iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
         (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
         (chartTargetEuclid (I := I) (M := M) α) = 0 := by
-  rw [tensorChartComp_eq_zero_of_notMem_chartAtlasPOU_finset
+  rw [DifferentialGeometry.Analysis.Sobolev.Tensor.tensorChartComp_eq_zero_of_notMem_chartAtlasPOU_finset
     (I := I) (M := M) g r s T hα Idx Jdx]
   exact wkpNorm_zero_fun_zero (d := Module.finrank ℝ E)
     (by norm_num : (1 : ℝ≥0∞) ≤ 2)
@@ -224,14 +224,6 @@ theorem wtwokTwoNorm_eq_finsum_chartAtlasPOU
     (I := I) (M := M) g r s k T hα Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chartSmoothExt_chartAtlasPOU_contDiff (α : M) :
-    ContDiff ℝ (⊤ : ℕ∞)
-      (chartSmoothExt (I := I) (M := M) α
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-  contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
-
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_iteratedFDeriv_bound_chartSmoothExt_chartAtlasPOU
     (α : M) (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -241,7 +233,7 @@ theorem exists_iteratedFDeriv_bound_chartSmoothExt_chartAtlasPOU
             (chartSmoothExt (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ C :=
   DifferentialGeometry.Analysis.Calculus.exists_uniform_iteratedFDeriv_bound_of_hasCompactSupport
-    (chartSmoothExt_chartAtlasPOU_contDiff (I := I) (M := M) α)
+    (contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α)
     (hasCompactSupport_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α) m
 
 theorem exists_per_chart_leibniz_multiplier_bound
@@ -263,7 +255,7 @@ theorem exists_per_chart_leibniz_multiplier_bound
     chartSmoothExt (I := I) (M := M) α
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hη_def
   have hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η :=
-    chartSmoothExt_chartAtlasPOU_contDiff (I := I) (M := M) α
+    contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
   have hη_compact : HasCompactSupport η :=
     hasCompactSupport_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
   obtain ⟨C, hC_nn, hC_bound⟩ :=

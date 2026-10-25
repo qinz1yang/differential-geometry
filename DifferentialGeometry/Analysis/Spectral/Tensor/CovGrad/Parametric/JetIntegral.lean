@@ -33,6 +33,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Weitzenbock.Integr
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameComponentBound
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
@@ -139,7 +140,7 @@ theorem joint_rs_add {r s : ℕ} {S : Set ℝ}
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem riemannianFiberNormSq_joint_cont
+theorem riemannianFiberNormSq_joint_cont
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
     (hSI : Set.Icc (0 : ℝ) 1 ⊆ S)
@@ -199,7 +200,7 @@ private theorem riemannianFiberNormSq_joint_cont
     DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem path_field_congr
+theorem path_field_congr
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ₁ Φ₂ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
@@ -222,26 +223,6 @@ private theorem path_field_congr
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_joint_smooth
-    (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
-    (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r (s + i) ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r (s + i) ℝ E)
-        (E := fun z : M => TensorRSSpace r (s + i) I z) q.1
-        ((iteratedCovGrad (I := I) g₀ r s i (Φ q.2)).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S) := by
-  induction i with
-  | zero => exact hjoint
-  | succ j ih =>
-    exact covGrad_step_jointContMDiffOn (I := I) (M := M) g₀ r (s + j)
-      (fun t => iteratedCovGrad (I := I) g₀ r s j (Φ t)) S ih
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
 private theorem iteratedCovGrad_riemannianFiberNormSq_cont
     (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
@@ -257,7 +238,7 @@ private theorem iteratedCovGrad_riemannianFiberNormSq_cont
   riemannianFiberNormSq_joint_cont (I := I) g₀ r (s + i)
     (fun t => iteratedCovGrad (I := I) g₀ r s i (Φ t)) S
     (by rw [Set.uIcc_of_le (zero_le_one (α := ℝ))] at hSI; exact hSI)
-    (iteratedCovGrad_joint_smooth (I := I) g₀ r s i Φ S hjoint)
+    (covGrad_iter_joint (I := I) g₀ r s i Φ S hjoint)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem iteratedCovGrad_norm_sq_int
@@ -330,7 +311,7 @@ theorem iteratedCovGrad_path_comm
       (fun t => iteratedCovGrad (I := I) g₀ r s 0 (Φ t)) S hS hSI hjoint hji
       (by funext t; rw [iteratedCovGrad_zero])
   | succ j ih =>
-    have hjg_j := iteratedCovGrad_joint_smooth (I := I) g₀ r s j Φ S hjoint
+    have hjg_j := covGrad_iter_joint (I := I) g₀ r s j Φ S hjoint
     have hjgsucc := covGrad_step_jointContMDiffOn (I := I) (M := M) g₀ r (s + j)
       (fun t => iteratedCovGrad (I := I) g₀ r s j (Φ t)) S hjg_j
     rw [iteratedCovGrad_succ, ih hjg_j]
@@ -364,7 +345,7 @@ theorem path_jetL2_le
           (E := fun z : M => TensorRSSpace r (s + i) I z) q.1
           ((iteratedCovGrad (I := I) g₀ r s i (Φ q.2)).toSection q.1))
         ((Set.univ : Set M) ×ˢ S) :=
-    fun i _ => iteratedCovGrad_joint_smooth (I := I) g₀ r s i Φ S hjoint
+    fun i _ => covGrad_iter_joint (I := I) g₀ r s i Φ S hjoint
   have hci : ∀ i ∈ Finset.range (a + 1), ∀ x : M,
       ContinuousOn (fun t : ℝ =>
         TensorRSSpace.toModel ((iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x))

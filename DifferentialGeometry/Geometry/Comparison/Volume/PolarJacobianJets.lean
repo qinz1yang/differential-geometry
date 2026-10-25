@@ -13,7 +13,7 @@ open scoped Topology Manifold ContDiff BigOperators Matrix.Norms.Elementwise
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-private theorem iteratedDeriv_two_eq_of_hasDerivAt
+theorem iteratedDeriv_two_eq_of_hasDerivAt
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {G B : ℝ → V} {C : V} {x : ℝ}
     (hG : ∀ t, HasDerivAt G (B t) t) (hB : HasDerivAt B C x) :

@@ -236,7 +236,7 @@ theorem tg_scalar_tag {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W
   have hdV : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
       mvfderiv 𝓘(ℝ, E3) (fun y => sj * ηs y) x w = sj * mvfderiv 𝓘(ℝ, E3) ηs x w := by
     intro w
-    rw [mvfderiv_mul_apply mdifferentiableAt_const hηd, mvfderiv_const]
+    rw [Connection.mvfderiv_mul_apply mdifferentiableAt_const hηd, mvfderiv_const]
     simp
   refine tg_block_pointwise (I := 𝓘(ℝ, E3)) (G := fun z => blockLift (W z))
     (blockLift.contDiff.comp hW) (fun y => (hb y).1) (fun y => (hb y).2) hR hf hV ηi A₁ c ν

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -10,31 +12,9 @@ open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.scaleMetric_restrictOpen
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.riemannianBallOf_scaleMetric_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpen ObservedHistory.riemannianBallOf_scaleMetric_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 universe u
-
-private theorem closedBall_one_subset_of_ball_eq_window_P6L2 {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
-    (hW : (W : Set M) = riemannianBallOf g b ((k + 3 : ℕ) : ℝ)) (z : M)
-    (hz : z ∈ riemannianClosedBallOf g b ((k + 1 : ℕ) : ℝ)) :
-    riemannianClosedBallOf g z 1 ⊆ W := by
-  intro w hw
-  rw [hW]
-  have hz' : riemannianEDistOf g b z ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) := hz
-  have hw' : riemannianEDistOf g z w ≤ ENNReal.ofReal 1 := hw
-  change riemannianEDistOf g b w < ENNReal.ofReal ((k + 3 : ℕ) : ℝ)
-  calc riemannianEDistOf g b w ≤ riemannianEDistOf g b z + riemannianEDistOf g z w :=
-        riemannianEDistOf_triangle _ _ _ _
-    _ ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) + ENNReal.ofReal 1 := add_le_add hz' hw'
-    _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) + 1) :=
-        (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
-    _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
-        (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -128,8 +108,8 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L2 
       simpa using (Hs n).activeStage_mem (ts n)
     rw [hcn 0 ⟨neg_nonpos.mpr (hτ k).le, le_rfl⟩ hdom, zero_div, add_zero,
       ObservedHistory.scaleMetric_restrictOpen]
-    exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _
-      (closedBall_one_subset_of_ball_eq_window_P6L2 _ _ _ k hWn _ hz)
+    exact FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset _ _ _ _
+      (closedBall_one_subset_of_ball_eq _ _ _ k hWn _ hz)
   have hsmall : Real.exp 1 * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) *
       Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k n s) z) := by
     refine lt_of_le_of_lt ?_ ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))

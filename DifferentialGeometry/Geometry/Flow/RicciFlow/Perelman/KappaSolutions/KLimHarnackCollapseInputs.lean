@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Kapp
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundSphereShrinkFlow
 
 set_option autoImplicit false
 
@@ -229,14 +230,6 @@ private instance roundSphereThreeConnected :
   rw [← Module.finrank_eq_rank]
   simp
 
-private theorem roundShrinkingSphereFlow_domain :
-    ancientTimeInterval.carrier ⊆ Soliton.canonicalTimeDomain 1 := by
-  intro t ht
-  rw [Soliton.mem_canonicalTimeDomain_iff]
-  simp only [one_mul]
-  simp only [ancientTimeInterval_carrier, Set.mem_Iic] at ht
-  linarith
-
 abbrev roundShrinkingSphereFlow :
     PointedFlowData.{0, 0, 0} (I := 𝓡 3) ancientTimeInterval where
   M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
@@ -256,7 +249,7 @@ abbrev roundShrinkingSphereFlow :
       (by decide))
     (Geometry.gradientRicciSoliton_roundSphere (A := EuclideanSpace ℝ (Fin 4)) (n := 3)
       (by decide))
-    ancientTimeInterval roundShrinkingSphereFlow_domain
+    ancientTimeInterval roundSphereShrinkFlow_domain
 
 theorem roundShrinkingSphereFlow_metric_zero :
     roundShrinkingSphereFlow.S.base.metric 0 =

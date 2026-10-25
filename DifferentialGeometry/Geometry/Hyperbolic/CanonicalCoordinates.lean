@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
 
 noncomputable section
 
@@ -14,40 +16,18 @@ def canonForm (τ ϖ : ℝ) : ℝ := (ϖ - τ) / (1 - ϖ * τ)
 
 def mob (a z : ℂ) : ℂ := (z - a) / (1 - conj a * z)
 
-private theorem normSq_lt_one_of_norm_lt {z : ℂ} (hz : ‖z‖ < 1) : normSq z < 1 := by
-  rw [← Complex.sq_norm]
-  nlinarith [norm_nonneg z]
-
-private theorem norm_conj_mul_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
-    ‖conj a * z‖ < 1 := by
-  rw [norm_mul, Complex.norm_conj]
-  nlinarith [norm_nonneg a, norm_nonneg z]
-
-private theorem one_sub_conj_mul_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
-    1 - conj a * z ≠ 0 := by
-  intro h
-  have h1 : conj a * z = 1 := (sub_eq_zero.1 h).symm
-  have := norm_conj_mul_lt_one ha hz
-  rw [h1, norm_one] at this
-  exact lt_irrefl _ this
-
-private theorem normSq_one_sub_conj_mul_sub (a z : ℂ) :
-    normSq (1 - conj a * z) - normSq (z - a) = (1 - normSq a) * (1 - normSq z) := by
-  simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, conj_re, conj_im, one_re, one_im]
-  ring
-
 private theorem one_sub_normSq_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
     1 - normSq (mob a z) = (1 - normSq a) * (1 - normSq z) / normSq (1 - conj a * z) := by
   have hp : normSq (1 - conj a * z) ≠ 0 := normSq_eq_zero.not.2 h
   rw [mob, map_div₀, eq_div_iff hp, sub_mul, div_mul_cancel₀ _ hp, one_mul,
-    ← normSq_one_sub_conj_mul_sub]
+    ← normSq_diskMoebius_identity]
 
 private theorem normSq_mob_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
     normSq (mob a z) < 1 := by
-  have h := one_sub_normSq_mob (one_sub_conj_mul_ne_zero ha hz)
-  have h1 := normSq_lt_one_of_norm_lt ha
-  have h2 := normSq_lt_one_of_norm_lt hz
-  have hp : 0 < normSq (1 - conj a * z) := normSq_pos.2 (one_sub_conj_mul_ne_zero ha hz)
+  have h := one_sub_normSq_mob (Topology.ThreeManifold.Seifert.HypFold.one_sub_conj_mul_ne_zero ha hz)
+  have h1 := Topology.ThreeManifold.Seifert.HypFold.normSq_lt_one_of_norm_lt ha
+  have h2 := Topology.ThreeManifold.Seifert.HypFold.normSq_lt_one_of_norm_lt hz
+  have hp : 0 < normSq (1 - conj a * z) := normSq_pos.2 (Topology.ThreeManifold.Seifert.HypFold.one_sub_conj_mul_ne_zero ha hz)
   have : 0 < (1 - normSq a) * (1 - normSq z) / normSq (1 - conj a * z) := by
     apply div_pos _ hp
     nlinarith
@@ -63,7 +43,7 @@ private theorem normSq_mob_eq (p W : ℂ) :
     normSq (mob p W) = normSq (W - p) / normSq (1 - conj p * W) := by
   rw [mob, map_div₀]
 
-private theorem normSq_one_sub_ofReal_mul (t : ℝ) (W : ℂ) :
+theorem normSq_one_sub_ofReal_mul (t : ℝ) (W : ℂ) :
     normSq (1 - (t : ℂ) * W) = (1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2 := by
   rw [normSq_apply]
   simp only [sub_re, sub_im, one_re, one_im, mul_re, mul_im, ofReal_re, ofReal_im, zero_mul,
@@ -85,9 +65,9 @@ private theorem norm_mob_ofReal_lt_one {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W 
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]
   exact ht1
 
-private theorem one_sub_ofReal_mul_ne_zero {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ}
+theorem one_sub_ofReal_mul_ne_zero {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ}
     (hW : ‖W‖ < 1) : 1 - (t : ℂ) * W ≠ 0 := by
-  have := one_sub_conj_mul_ne_zero (a := (t : ℂ))
+  have := Topology.ThreeManifold.Seifert.HypFold.one_sub_conj_mul_ne_zero (a := (t : ℂ))
     (by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]; exact ht1) hW
   rwa [Complex.conj_ofReal] at this
 

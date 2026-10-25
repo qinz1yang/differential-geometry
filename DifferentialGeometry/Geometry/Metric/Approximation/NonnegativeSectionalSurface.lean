@@ -113,7 +113,7 @@ theorem exists_smooth_flat_or_scalar_pos_of_metric2_euclidean_two
 theorem exists_smooth_curvature_nonneg_roundTwoSphere_via_metric2 :
     ∃ h : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
       SectionalBoundedBelow h 0 :=
-  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.connectedSpace_sphereThree
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
   exists_smooth_curvature_nonneg_of_metric2_dim_two finrank_euclideanSpace_fin
     (SmoothRiemannianMetric.toMetric2 roundTwoSphereShrinkerMetric) fun x v w =>
       (sectionalCurvature_toMetric2 roundTwoSphereShrinkerMetric x v w).symm ▸

@@ -15,6 +15,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPrefixChain
 
 set_option autoImplicit false
 noncomputable section
@@ -49,12 +50,6 @@ theorem quality_prefix_stage
   · intro t ht
     exact (R.metric_heq j t ht).trans (K.restrict_stageMetric a k t (hdom t ht))
 
-private theorem quality_prefix_count
-    {H K : ObservedHistory.{u}} (hp : H.IsPrefixOf K) : H.eventCount ≤ K.eventCount := by
-  rw [← hp.presentation.count_eq]
-  exact Nat.le_of_lt_succ
-    (K.activeStage ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩).isLt
-
 private theorem quality_common_prefix_open_stage
     {H J K : ObservedHistory.{u}} (hH : H.IsPrefixOf K) (hJ : J.IsPrefixOf K)
     (j : Fin (H.eventCount + 1)) (s : ℝ)
@@ -68,8 +63,8 @@ private theorem quality_common_prefix_open_stage
   let tJ : Icc (0 : ℝ) J.horizon := ⟨s, hs0, hsJ.le⟩
   let tK : Icc (0 : ℝ) K.horizon := ⟨s, hs0, hsH.trans hH.horizon_le⟩
   let k := J.activeStage tJ
-  let hn := quality_prefix_count hH
-  let hm := quality_prefix_count hJ
+  let hn := PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf hH
+  let hm := PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf hJ
   have hHD := quality_prefix_stage hH hn j
   have hJD := quality_prefix_stage hJ hm k
   have hHactive : K.activeStage tK = j.castLE (Nat.succ_le_succ hn) :=

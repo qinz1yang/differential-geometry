@@ -120,27 +120,6 @@ theorem eq_or_eq_of_isArcBetween_subset_isCutPair {J A B C : Set Schoenflies.Pla
     by_contra hzB
     exact hmeet ⟨z, hz, hzB⟩
 
-theorem eq_of_isJordanCurve_of_subset {C J : Set Schoenflies.Plane}
-    (hC : Schoenflies.IsJordanCurve C) (hJ : Schoenflies.IsJordanCurve J) (hCJ : C ⊆ J) : C =
-      J := by
-  obtain ⟨γ, hγ, hγC⟩ := hC
-  have hp : γ 0 ∈ C := hγC.subset ⟨0, Schoenflies.zero_mem_I, rfl⟩
-  have hq : γ (1 / 2) ∈ C := hγC.subset ⟨1 / 2, by norm_num, rfl⟩
-  have hpq : γ 0 ≠ γ (1 / 2) := by
-    intro h
-    have heq := hγ.injOn (by norm_num) (by norm_num) h
-    norm_num at heq
-  obtain ⟨A, B, hcut⟩ := Schoenflies.exists_isCutPair ⟨γ, hγ, hγC⟩ hp hq hpq
-  obtain ⟨A', B', hcut'⟩ := Schoenflies.exists_isCutPair hJ (hCJ hp) (hCJ hq) hpq
-  rcases eq_or_eq_of_isArcBetween_subset_isCutPair hcut' hcut.fst
-    (hcut.fst_subset.trans hCJ) with hA | hA <;>
-    rcases eq_or_eq_of_isArcBetween_subset_isCutPair hcut' hcut.snd
-      (hcut.snd_subset.trans hCJ) with hB | hB
-  · exact (hcut.ne (hA.trans hB.symm)).elim
-  · rw [← hcut.union_eq, hA, hB, hcut'.union_eq]
-  · rw [← hcut.union_eq, hA, hB, union_comm, hcut'.union_eq]
-  · exact (hcut.ne (hA.trans hB.symm)).elim
-
 theorem frontier_closure_inside {J : Set Schoenflies.Plane} (hJ : Schoenflies.IsJordanCurve J) :
     frontier (closure (Schoenflies.inside J)) = J :=
   (Schoenflies.jordan_curve_theorem hJ).frontier_closure_inside

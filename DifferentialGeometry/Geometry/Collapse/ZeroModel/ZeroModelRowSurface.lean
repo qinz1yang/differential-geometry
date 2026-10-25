@@ -81,7 +81,7 @@ theorem rankOneParam_package (h1 : finrank ℝ F = 1)
   refine ⟨fun b => ?_, fun p p' => ⟨eq_or_eq_of_proj_eq ν τ h1 hνS hνinj hνneg, ?_⟩, ?_,
     rankOneParam_surjective ν h1 hνsurj, fun q q' => ⟨rankOneParam_eq_iff ν τ h1 hνS hνinj hνneg,
       ?_⟩, norm_rankOneParam ν hνS⟩
-  · obtain ⟨u, hu⟩ := exists_norm_eq_one_of_finrank_eq_one ((finrank_fiber (F := F) (V := V) b).trans h1)
+  · obtain ⟨u, hu⟩ := exists_norm_eq_one_of_finrank_eq_one ((finrank_fiber_eq (F := F) (V := V) b).trans h1)
     obtain ⟨p, hp⟩ := hνsurj ⟨b, u⟩ hu
     exact ⟨p, congrArg TotalSpace.proj hp⟩
   · rintro (rfl | rfl)
@@ -145,7 +145,7 @@ theorem exists_sphereAntipodalQuotient_diffeomorph_of_antipodal_unit_map
   have hps : Surjective p := by
     intro b
     obtain ⟨u, hu⟩ :=
-      exists_norm_eq_one_of_finrank_eq_one ((finrank_fiber (F := F) (V := V) b).trans h1)
+      exists_norm_eq_one_of_finrank_eq_one ((finrank_fiber_eq (F := F) (V := V) b).trans h1)
     obtain ⟨x, hx⟩ := hνsurj ⟨b, u⟩ hu
     exact ⟨x, by simp only [p, hx]⟩
   have hrel : ∀ x y, p x = p y ↔ q x = q y := by

@@ -88,7 +88,7 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
       (I := I) X hcomplete hconn hinj hjets A hA
   have hA2 : 0 < A / 2 := by linarith only [hA]
   obtain ⟨rCtrl, hrCtrl, hrCtrlLe, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E) (R := A / 2) (K := C₀) hA2 hC₀
+    Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E) (R := A / 2) (K := C₀) hA2 hC₀
   let ρ : ℝ := min rCtrl ρ₁ / 2
   have hρmin : 0 < min rCtrl ρ₁ := lt_min hrCtrl hρ₁
   have hρ : 0 < ρ := by
@@ -157,13 +157,13 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
     intro z hz v
     have hzr : ‖z‖ < rCtrl := by
       simpa only [Metric.mem_ball, dist_zero_right] using hz
-    exact intrinsicFrameMetric_bounds_of_local_curvature (I := I) (X.obj i).metric
+    exact Geometry.Comparison.Jacobi.intrinsicFrameMetric_bounds_of_gronwall (I := I) (X.obj i).metric
       hEnorm x hC₀ hRmBall (hzr.trans_le hrCtrlLe)
       (herror ‖z‖ (norm_nonneg _) hzr.le) v
   have hlocal : IsLocalDiffeomorphOn (modelWithCornersSelf ℝ E) I ∞
       (intrinsicFramedExp (I := I) (X.obj i).metric hEnorm x)
       (Metric.ball (0 : E) rCtrl) :=
-    intrinsicFrame_localOn_of_local_curvature (I := I) (X.obj i).metric hEnorm x
+    Geometry.Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall (I := I) (X.obj i).metric hEnorm x
       hC₀ hrCtrlLe hRmBall (fun t ht htr => herror t ht htr)
   have hlocρ : IsLocalDiffeomorphOn (modelWithCornersSelf ℝ E) I ∞
       (intrinsicFramedExp (I := I) (X.obj i).metric hEnorm x)

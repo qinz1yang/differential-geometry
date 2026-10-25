@@ -44,20 +44,6 @@ local instance instMetricC_CH13CLOSE2_BAUGP
     (a : X) : MetricSpace (L.C a) :=
   L.instMetricC a
 
-theorem dist_lt_of_norm_coord_le_BAUGP
-    (L : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        ζ Λz U₁ U₂ Ue₁ Ue₂)
-    {j : X} (hj : j ∈ L.circle.centres) {x : X} (hx : dist x j < 200 * ρ j)
-    (h8 : let c := L.circle.chart j hj
-      letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-      ‖c.coord x‖ ≤ 8) :
-    dist x j < 10 * ρ j := by
-  have hres := L.circle_residual j hj
-  have hx' : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball (hρ j) hx
-  have h10 : (ρ j)⁻¹ * dist x j < 10 := hres x hx' h8
-  have h := (inv_mul_lt_iff₀ (hρ j)).mp h10
-  linarith
-
 theorem zero_ratio_of_meets
     (L : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)

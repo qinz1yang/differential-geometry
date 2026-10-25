@@ -196,7 +196,7 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
         F.S.scalar t x * (F.S.base.metric t).inner z v v :=
       scaleMetric_inner (I := I3) (F.S.scalar t x) hQ (F.S.base.metric t) z v v
     have hnn : 0 ≤ (F.S.base.metric t).inner z v v :=
-      inner_self_nonneg (F.S.base.metric t) z v
+      HasCurvDerivBound.inner_self_nonneg (F.S.base.metric t) z v
     have hnonneg : 0 ≤ F.S.scalar t x * (F.S.base.metric t).inner z v v := mul_nonneg hQ.le hnn
     rw [hmap]
     simp only [mfderiv_id, ContinuousLinearMap.id_apply, id_eq]

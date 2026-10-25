@@ -454,22 +454,6 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
     exact h
   linarith [h_diff_eq]
 
-theorem gradInnerLaplacianRhs_smooth_eq_of_hessPairing
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_hess :
-      hessPairingLpOnLapDom (I := I) (M := M) g φ
-          (laplacianDomainPow_succ_subset_laplacianDomain
-            (I := I) (M := M) g 1
-            (smoothToH1Compl_mem_laplacianDomainPow_two
-              (I := I) (M := M) g v)) =
-        hessPairingSmoothLp (I := I) (M := M) g φ v) :
-    gradInnerLaplacianRhs (I := I) (M := M) g φ
-        (smoothToH1Compl_mem_laplacianDomainPow_two (I := I) (M := M) g v) =
-      smoothToLp (I := I) (M := M) g
-        (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical := by
-  exact gradInnerLaplacianRhs_smooth_of_hessPairing
-    (I := I) (M := M) g φ v h_hess
-
 end BochnerPolarisedLp
 end Laplacian
 end Analysis

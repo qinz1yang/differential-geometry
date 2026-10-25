@@ -78,7 +78,7 @@ theorem IsPseudoCell.exists_disk_neighborhood {Ec Eint Ebd D Ω : Set E3} {P : E
           (s.centroid_mem_convexHull (A.nonempty_of_mem_faces hs))
       have hcentroidD : s.centroid ℝ id ∈ D := hAD ▸ hcentroidA
       have hcentroidNot : s.centroid ℝ id ∉ D := by
-        simpa only [V, mem_compl_iff] using hi' (mem_closedStar_self _ hc)
+        simpa only [V, mem_compl_iff] using hi' (mem_closedStar_of_singleton_mem _ hc)
       exact (hcentroidNot hcentroidD).elim
   let N := PiecewiseLinear.derivedNeighborhood R A
   have : Finite N.faces := (derivedNeighborhood_faces_finite R A).to_subtype

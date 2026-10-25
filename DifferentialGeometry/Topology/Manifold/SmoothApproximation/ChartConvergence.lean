@@ -72,7 +72,7 @@ theorem eventually_injOn_isInvertible_fderiv_of_mapCPConvergenceOn
       (G := fun z => L.symm (G i z)) (ε := 1 / 2) (by norm_num) hdiff'
       (fun y hy => by rw [hfd' y hy]; exact hT y hy)
     exact InjOn.of_comp (f := G i) (g := L.symm) hinj
-  · have hTinv := DifferentialGeometry.Coordinates.isInvertible_of_norm_id_sub_lt
+  · have hTinv := ContinuousLinearMap.invertible_of_id_sub
       ((hT y hy).trans_lt (by norm_num))
     exact (ContinuousLinearMap.isInvertible_equiv_comp (e := L.symm)).mp hTinv
 

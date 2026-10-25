@@ -22,34 +22,6 @@ open DifferentialGeometry.RicciFlow.Perelman
 
 variable {H : ObservedHistory.{u}}
 
-private theorem mem_stageDomain_of_le_of_lt' {j : Fin (H.eventCount + 1)} {t : ℝ}
-    (h₁ : H.time j ≤ t) (h₂ : t < H.stageEndTime j) : t ∈ H.stageDomain j := by
-  cases j using Fin.lastCases with
-  | last =>
-    rw [stageEndTime_last] at h₂
-    simp only [stageDomain, Fin.lastCases_last, mem_Icc]
-    exact ⟨h₁, h₂.le⟩
-  | cast m =>
-    rw [stageEndTime_castSucc] at h₂
-    simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico]
-    exact ⟨h₁, h₂⟩
-
-private theorem bounds_of_regularizedCost_eq' {first last : Fin (H.eventCount + 1)}
-    {hle : first ≤ last} {T B v : ℝ}
-    {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
-    (hmin : H.regularizedExtendedAction first last T B 0 v α =
-      H.regularizedCost first last hle T B 0 v (α ⟨last, hle, le_rfl⟩ 0)
-        (α ⟨first, le_rfl, hle⟩ v))
-    (hfin : H.regularizedExtendedAction first last T B 0 v α ≠ ⊤) :
-    T - 0 ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) ∧ T - v ^ 2 ∈ H.stageDomain first := by
-  have hne : (H.regularizedActionValues first last hle T B 0 v (α ⟨last, hle, le_rfl⟩ 0)
-      (α ⟨first, le_rfl, hle⟩ v)).Nonempty := by
-    by_contra h
-    exact hfin (hmin.trans (H.regularizedCost_eq_top_of_no_competitor first last hle T B 0 v _ _
-      (not_nonempty_iff_eq_empty.1 h)))
-  obtain ⟨A, -, -, hupper, hlower, -⟩ := hne
-  exact ⟨hupper, hlower⟩
-
 section SeamBase
 
 variable {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) {T B v : ℝ}
@@ -75,7 +47,7 @@ private theorem exists_hasHistoryLInitialVector_of_eq_time (hv : 0 < v)
     ∃ Z : TangentSpace ThreeModel (α ⟨last, hle, le_rfl⟩ 0),
       H.HasHistoryLInitialVector T α (α ⟨last, hle, le_rfl⟩ 0) Z := by
   classical
-  obtain ⟨hupper, hlower⟩ := bounds_of_regularizedCost_eq' hmin hfin
+  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hmin hfin
   have hfl : first < last := by
     refine lt_of_le_of_ne hle fun h => ?_
     subst h
@@ -148,7 +120,7 @@ private theorem exists_hasHistoryLInitialVector_of_eq_time (hv : 0 < v)
     pow_lt_pow_left₀ hbv' hb0.le two_ne_zero
   have hse : H.time i.succ < H.stageEndTime i.succ := hT ▸ hTe
   have hup : T - (0 : ℝ) ^ 2 ∈ H.stageDomain i.succ :=
-    mem_stageDomain_of_le_of_lt' (by rw [hT]; norm_num) (by simpa using hTe)
+    mem_stageDomain_of_le_of_lt (by rw [hT]; norm_num) (by simpa using hTe)
   have hdown₀ : H.time i.castSucc < T - b ^ 2 := by
     have := le_max_right (T - v ^ 2) (H.time i.castSucc)
     linarith
@@ -229,13 +201,6 @@ section MinDomain
 
 variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {T B v : ℝ}
   {p : (H.stage last).Carrier}
-
-private theorem setLIntegral_eq_zero_of_forall_mem' {X : Type*} [MeasurableSpace X]
-    (μ : Measure X) {s : Set X} {f : X → ℝ≥0∞} (hf : ∀ x ∈ s, f x = 0) :
-    ∫⁻ x in s, f x ∂μ = 0 := by
-  have h := MeasureTheory.setLIntegral_eq_of_subset_of_eq_zero_on_sdiff μ
-    (s := ∅) (t := s) (f := f) (empty_subset s) (fun x hx => hf x hx.1)
-  simpa using h
 
 variable (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
   -B ≤ metricScalarAt (H.stageMetric j t) x)
@@ -424,15 +389,6 @@ section Injective
 variable {first last k : Fin (H.eventCount + 1)} {hle : first ≤ last} {T B v₁ v₂ : ℝ}
   {p : (H.stage last).Carrier}
 
-private theorem lt_stageEndTime_of_lt'' {j k : Fin (H.eventCount + 1)} {t : ℝ}
-    (ht : t ∈ H.stageDomain j) (hjk : j < k) : t < H.stageEndTime j := by
-  cases j using Fin.lastCases with
-  | last => exact absurd hjk (not_lt.2 (Fin.le_last k))
-  | cast i =>
-    simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht
-    rw [stageEndTime_castSucc]
-    exact ht.2
-
 private theorem eqOn_of_truncate_eq (hkl : k ≤ last)
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
@@ -459,7 +415,7 @@ private theorem eqOn_of_truncate_eq (hkl : k ≤ last)
     (hr : r ∈ Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v₂ j.val))
     (hrv : r ≤ v₁) : α j r = β j r := by
   classical
-  obtain ⟨hupper, hlower⟩ := bounds_of_regularizedCost_eq' hαmin hαfin
+  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hαmin hαfin
   have hv₂ : 0 < v₂ := hv₁.trans h12
   have hkI : T - v₁ ^ 2 ∈ Icc (H.time k) (H.stageEndTime k) :=
     ⟨H.time_le_of_mem_stageDomain hk, H.le_stageEndTime_of_mem_stageDomain hk⟩
@@ -544,7 +500,7 @@ private theorem eqOn_of_truncate_eq (hkl : k ≤ last)
     rcases le_or_gt k i.castSucc with hki | hik
     · have hks := hki.trans_lt i.castSucc_lt_succ
       have hw : Real.sqrt (T - H.time i.succ) ≤ v₁ := by
-        have h1 := lt_stageEndTime_of_lt'' hk hks
+        have h1 := lt_stageEndTime_of_lt' hk hks
         have h2 := stageEndTime_le_time_of_lt hks
         exact ((Real.sqrt_lt' hv₁).2 (by linarith)).le
       rw [hγle ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ _ hki hw,
@@ -617,7 +573,7 @@ theorem injOn_historyLExp_of_lt_of_mem_Ico (hkl : k ≤ last)
   obtain ⟨β, hβg, hβi, hβac, hβp, hβmin, hβfin⟩ := hZ₂
   rw [← hαp] at hαmin
   rw [← hβp] at hβmin
-  obtain ⟨hupper, hlower⟩ := bounds_of_regularizedCost_eq' hαmin hαfin
+  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hαmin hαfin
   have hv₂ : 0 < v₂ := hv₁.trans h12
   have hfk := first_le_of_mem_stageDomain hv₁.le h12.le hlower hk
   have hxα : H.historyLExp hkl T v₁ p Z₁ = α ⟨k, hfk, hkl⟩ v₁ :=

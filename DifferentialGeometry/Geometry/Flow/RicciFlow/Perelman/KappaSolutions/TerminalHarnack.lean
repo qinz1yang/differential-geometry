@@ -135,41 +135,6 @@ private theorem curve_harnack_nonneg (hS : IsSolutionOn S)
       (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))
   linarith
 
-private theorem curve_compensated_monotone {a b : ℝ}
-    {scalar energy derivative : ℝ → ℝ} (hab : a ≤ b)
-    (hs : ContinuousOn scalar (Set.Icc a b)) (he : ContinuousOn energy (Set.Icc a b))
-    (hd : ∀ t ∈ Set.Ioo a b, HasDerivAt scalar (derivative t) t)
-    (hnonneg : ∀ t ∈ Set.Ioo a b, 0 ≤ derivative t + (1 / 2 : ℝ) * energy t) :
-    MonotoneOn (fun t => scalar t + (1 / 2 : ℝ) * ∫ s in a..t, energy s)
-      (Set.Icc a b) := by
-  have hi : ContinuousOn (fun t => ∫ s in a..t, energy s) (Set.Icc a b) := by
-    have hint : IntervalIntegrable energy volume a b := he.intervalIntegrable_of_Icc hab
-    have h := intervalIntegral.continuousOn_primitive_interval' hint
-      (a := a) left_mem_uIcc
-    simpa only [uIcc_of_le hab] using h
-  have htotal (t : ℝ) (ht : t ∈ Set.Ioo a b) :
-      HasDerivAt (fun q => scalar q + (1 / 2 : ℝ) * ∫ s in a..q, energy s)
-        (derivative t + (1 / 2 : ℝ) * energy t) t := by
-    have htcc : t ∈ Set.Icc a b := ⟨ht.1.le, ht.2.le⟩
-    let _ : Fact (t ∈ Set.Icc a b) := ⟨htcc⟩
-    have hint : IntervalIntegrable energy volume a t :=
-      (he.mono (uIcc_subset_Icc ⟨le_rfl, hab⟩ htcc)).intervalIntegrable
-    have hFTC : HasDerivWithinAt (fun q => ∫ s in a..q, energy s)
-        (energy t) (Set.Icc a b) t :=
-      intervalIntegral.integral_hasDerivWithinAt_right hint
-        (he.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc t) (he t htcc)
-    exact (hd t ht).add ((hFTC.hasDerivAt (Icc_mem_nhds ht.1 ht.2)).const_mul (1 / 2 : ℝ))
-  apply monotoneOn_of_deriv_nonneg (convex_Icc a b)
-    (hs.add (hi.const_mul (1 / 2 : ℝ)))
-  · intro t ht
-    have ht' : t ∈ Set.Ioo a b := by simpa only [interior_Icc] using ht
-    exact (htotal t ht').differentiableAt.differentiableWithinAt
-  · intro t ht
-    have ht' : t ∈ Set.Ioo a b := by simpa only [interior_Icc] using ht
-    change 0 ≤ deriv (fun q => scalar q + (1 / 2 : ℝ) * ∫ s in a..q, energy s) t
-    rw [(htotal t ht').deriv]
-    exact hnonneg t ht'
-
 private theorem curve_scalar_le_add_ricci_integral (hS : IsSolutionOn S)
     (hcarrier : D.carrier = Set.Iic 0) (hregular : D.regular = Set.Iio 0)
     (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (I := I) (S.base.metric t))
@@ -197,7 +162,7 @@ private theorem curve_scalar_le_add_ricci_integral (hS : IsSolutionOn S)
         (D.carrier ×ˢ (Set.univ : Set M)) :=
       fun t ht => ⟨hcar ⟨ht.1, ht.2⟩, mem_univ _⟩
     simpa only [Function.comp_def] using hS.scalarCont.comp hmap hmaps
-  have hmono := curve_compensated_monotone (a := a) (b := 0) ha hs he
+  have hmono := local_curve_compensated_monotone (a := a) (b := 0) ha hs he
     (derivative := fun t => deriv (fun s : ℝ => S.scalar s (gamma t)) t +
       (S.base.metric t).inner (gamma t)
         (gradientFun (I := I) (S.base.metric t) (S.scalar t) (gamma t))

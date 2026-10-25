@@ -53,7 +53,7 @@ theorem compact_nonneg_cone_radial_witnesses {N : Type*} [mN : MetricSpace N] [C
   have hHb : Tendsto (fun i : ℕ => (i : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
   obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_cone_radial_witnesses (M := fun _ : ℕ => N)
-    (fun _ => g) (fun _ => hmetric) (pointedGHConverges_const n) RadialConeData.punit
+    (fun _ => g) (fun _ => hmetric) (PointedGHConverges.const n) RadialConeData.punit
     (fun τ hτ hτ1 => exists_kleinerLottApprox_rescale_point_of_compactSpace n hτ hτ1)
     (fun i : ℕ => (i : ℝ) + 1) hHb
     (fun _ y _ => (hsec y).mono (neg_nonpos.mpr (sq_nonneg _)))

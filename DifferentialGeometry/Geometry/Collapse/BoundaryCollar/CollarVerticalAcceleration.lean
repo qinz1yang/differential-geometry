@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Connection.Stability
 
 set_option autoImplicit false
 
@@ -27,24 +28,6 @@ private theorem vertT2Half_BCP23 : T2Space (EuclideanHalfSpace 1) := by
 attribute [local instance] vertT2Half_BCP23
 
 def cuspUnitVertical : Ec := ((0 : Et), EuclideanSpace.single 0 1)
-
-private theorem vert_koszul {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (G : SmoothRiemannianMetric I M) {X Y Z : (x : M) → TangentSpace I x} {x : M}
-    (hX : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (fun y => (⟨y, X y⟩ : TotalSpace E (TangentSpace I))) x)
-    (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (fun y => (⟨y, Y y⟩ : TotalSpace E (TangentSpace I))) x)
-    (hZ : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (fun y => (⟨y, Z y⟩ : TotalSpace E (TangentSpace I))) x)
-    (hXY : VectorField.mlieBracket I X Y x = 0) (hYZ : VectorField.mlieBracket I Y Z x = 0)
-    (hZX : VectorField.mlieBracket I Z X x = 0) :
-    G.inner x ((leviCivitaConnectionOfMetric G Y x) (X x)) (Z x) =
-      (1 / 2 : ℝ) * (mvfderiv I (fun y => G.inner y (Y y) (Z y)) x (X x) +
-        mvfderiv I (fun y => G.inner y (Z y) (X y)) x (Y x) -
-        mvfderiv I (fun y => G.inner y (X y) (Y y)) x (Z x)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have h := leviCivitaConnectionOfMetric_inner_eq_koszulScalar G X Y Z x hX hY hZ
-  rw [h]
-  simp only [koszulScalar, directionalDerivAlong, hXY, hYZ, hZX, map_zero, sub_zero, add_zero]
 
 private theorem vert_V_vertical (q : CuspHalfSpace)
     (V : Ec → ContMDiffSection halfCollarModel Ec ∞
@@ -113,7 +96,7 @@ theorem cusp_leviCivita_vertical_vertical (Hc : HyperbolicCusp) (q : CuspHalfSpa
     cuspUnitVertical with hΓ
   by_contra hne
   have hpos := Hc.metric.pos q Γ hne
-  have hk := vert_koszul Hc.metric (hd cuspUnitVertical) (hd cuspUnitVertical) (hd Γ)
+  have hk := cuspHess_koszul Hc.metric (hd cuspUnitVertical) (hd cuspUnitVertical) (hd Γ)
     (hbr _ _) (hbr _ _) (hbr _ _)
   have e1 : mvfderiv halfCollarModel (fun y => Hc.metric.inner y (V cuspUnitVertical y) (V Γ y)) q
       (V cuspUnitVertical q) = 0 := hz _ _ (hconst1 Γ) _
@@ -132,15 +115,6 @@ theorem cusp_leviCivita_vertical_vertical (Hc : HyperbolicCusp) (q : CuspHalfSpa
     ring
   rw [hk'] at hpos
   exact lt_irrefl 0 hpos
-
-private theorem vert_alg {δ na nb nD : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) (hna : 0 ≤ na)
-    (hnb : 0 ≤ nb) (hnD : 0 ≤ nD)
-    (hquad : (1 - δ) * nD ^ 2 ≤ (3 / 2 : ℝ) * (δ * na * nb * nD)) : nD ≤ 2 * δ * na * nb := by
-  have hP : 0 ≤ δ * na * nb := by positivity
-  by_contra hcon
-  have hcon' : 2 * δ * na * nb < nD := lt_of_not_ge hcon
-  have h1 : 2 * δ * na * nb * nD ≤ nD * nD := mul_le_mul_of_nonneg_right hcon'.le hnD
-  nlinarith
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {δ : ℝ} {X : Set W.Carrier}
@@ -196,7 +170,7 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
     exact h
   have hKH : ∀ c : Ec, Hp (Γ a b) c = (1 / 2 : ℝ) * (dH a b c + dH b c a - dH c a b) :=
     fun c => by
-    have h := vert_koszul e.cusp.metric (hd a) (hd b) (hd c) (hbr a b) (hbr b c) (hbr c a)
+    have h := cuspHess_koszul e.cusp.metric (hd a) (hd b) (hd c) (hbr a b) (hbr b c) (hbr c a)
     rw [hVp a, hVp b, hVp c] at h
     exact h
   have hG1 : ∀ x y z : Ec, nT x y z = dG x y z - dH x y z -
@@ -260,7 +234,7 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
   have hna0 : 0 ≤ na := Real.sqrt_nonneg _
   have hnb0 : 0 ≤ nb := Real.sqrt_nonneg _
   have hnD0 : 0 ≤ nD := Real.sqrt_nonneg _
-  have hDsq : Hp Dv Dv = nD ^ 2 := (Real.sq_sqrt (metric_inner_self_nonneg _ _ _)).symm
+  have hDsq : Hp Dv Dv = nD ^ 2 := (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg _ _ _)).symm
   have b1 := abs_le.mp (hnT a b Dv)
   have b2 := abs_le.mp (hnT b Dv a)
   have b3 := abs_le.mp (hnT Dv a b)
@@ -270,7 +244,7 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
   have hquad : (1 - δ) * nD ^ 2 ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
     rw [← hDsq]
     exact hlow.trans hup
-  exact vert_alg hδ0 hδ hna0 hnb0 hnD0 hquad
+  exact norm_le_two_mul_of_metric_quadratic_bound hδ0 hδ hna0 hnb0 hnD0 hquad
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

@@ -32,16 +32,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
-theorem controlledImage_controlledChart_symm_edist (d : normalizedDatum g x₀ δ k)
-    (p q : d.controlledImage) :
-    riemannianEDistOf d.controlledMetric (d.controlledChart.symm p) (d.controlledChart.symm q) =
-      ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)) *
-        riemannianEDistOf (g.restrictOpen d.controlledImage) p q := by
-  rw [← edistOf_pullbackMetricCross d.controlledMetric d.controlledChart.symm p q,
-    pullback_controlledMetric_controlledChart_symm,
-    DifferentialGeometry.edistOf_scale (metricScalarAt g x₀) d.scalar_pos
-      (g.restrictOpen d.controlledImage) p q]
-
 theorem positiveSideCollapseMap_riemannianEDistOf_le (d : normalizedDatum g x₀ δ k) {A : ℝ}
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (p q : d.controlledImage) :
     riemannianEDistOf (d.positiveSideCollapseMetric hA hAB)
@@ -76,7 +66,7 @@ theorem positiveSideCollapseMap_riemannianEDistOf_le (d : normalizedDatum g x₀
     _ = ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)⁻¹) *
           (ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)) *
             riemannianEDistOf (g.restrictOpen d.controlledImage) p q) := by
-        rw [controlledImage_controlledChart_symm_edist]
+        rw [controlledChart_symm_edist]
     _ = riemannianEDistOf (g.restrictOpen d.controlledImage) p q := by
         rw [← mul_assoc, hscale, one_mul]
 

@@ -144,41 +144,6 @@ theorem calabiDist_hess_support_of_sectional_lower_bound_of_complete_metric
   exact calabiDist_hess_support_of_sectional_lower_bound
     (I := I) (M := M) g hEnorm hK hsec hOx hfin'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem calabiDist_hess_support_on_of_sectional_lower_bound_zero
-    [RiemannianBundle (fun y : M => TangentSpace I y)]
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
-      tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {O x : M} (hOx : O ≠ x)
-    (hfin : riemannianEDist I O x ≠ (⊤ : ENNReal)) :
-    let r := (riemannianEDist I O x).toReal
-    ∃ rho : M → Real, ∃ U : Set M,
-      IsOpen U ∧
-      x ∈ U ∧
-      ContMDiffOn I 𝓘(Real, Real) ∞ rho U ∧
-      rho x = r ∧
-      (∀ᶠ y in nhds x, (riemannianEDist I O y).toReal ≤ rho y) ∧
-      g.inner x
-          (gradientFun (I := I) g rho x)
-          (gradientFun (I := I) g rho x) = 1 ∧
-      ∀ Y : TangentSpace I x,
-        hessFun (I := I) g rho x Y Y ≤ 2 * g.inner x Y Y / r := by
-  dsimp only
-  obtain ⟨rho, U, hUopen, hxU, hrho, hvalue, hupper, hgrad, hhess⟩ :=
-    calabiDist_hess_support_on_of_sectional_lower_bound
-      (I := I) (M := M) g hEnorm (K := 0) le_rfl
-      (fun y => (Geometry.Riemannian.sectionalBoundedBelowAt_zero_iff
-        (I := I) g y).2 (hsec y)) hOx hfin
-  refine ⟨rho, U, hUopen, hxU, hrho, hvalue, hupper, hgrad, ?_⟩
-  intro Y
-  have h := hhess Y
-  rwa [neg_zero, Real.sqrt_zero, add_zero, div_mul_eq_mul_div] at h
-
 end DifferentialGeometry
 
 end

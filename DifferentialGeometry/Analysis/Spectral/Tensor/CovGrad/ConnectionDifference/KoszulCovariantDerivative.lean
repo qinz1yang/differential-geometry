@@ -32,28 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensorSectionMDiffAt_curriedSection_apply_local
-    (s : ℕ) (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
-    (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    TensorSectionMDiffAt (I := I) s
-      (fun y : M => Tensor0SNabla.curriedSection I M W y (Y y)) x := by
-  classical
-  unfold TensorSectionMDiffAt
-  have hCurried := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) s W hW
-  have hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  exact MDifferentiableAt.clm_bundle_apply (𝕜 := ℝ)
-    (F₁ := E) (F₂ := Tensor0SModel s ℝ E)
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => Tensor0SSpace s I x)
-    (IM := I) (IB := I)
-    (b := id) (ϕ := fun y : M => Tensor0SNabla.curriedSection I M W y)
-    (v := fun y : M => Y y) hCurried hY
-
 private def bilinEvalFn (V : Π b : M, Tensor0SSpace 2 I b)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : M → ℝ :=
   fun b => Tensor0SSpace.eval (V b) (Fin.cons (Y b) ![Z b])
@@ -104,7 +82,7 @@ private theorem tensor0SCovariantDerivative02_consEval_leibnizDefect
   set W₁ : Π b : M, Tensor0SSpace 1 I b :=
     fun b => Tensor0SNabla.curriedSection I M V b (Y b) with hW₁
   have hW₁_mdiff : TensorSectionMDiffAt (I := I) 1 W₁ x :=
-    tensorSectionMDiffAt_curriedSection_apply_local (I := I) (M := M) 1 V hV Y
+    tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 1 V hV Y
   have hpeel1 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 1 V hV Y v ![Z x]
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel_natural

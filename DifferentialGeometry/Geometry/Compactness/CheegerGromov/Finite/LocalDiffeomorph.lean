@@ -24,7 +24,7 @@ theorem isLocalDiffeomorphAt_of_norm_fderiv_sub_id_lt {K : ℕ} (hK : 1 ≤ K) {
   have hsub : fderiv ℝ (fun y => c y - y) x = fderiv ℝ c x - ContinuousLinearMap.id ℝ E :=
     (hdiff.hasFDerivAt.sub (hasFDerivAt_id x)).fderiv
   have hinv : (fderiv ℝ c x).IsInvertible := by
-    apply DifferentialGeometry.Coordinates.isInvertible_of_norm_id_sub_lt
+    apply ContinuousLinearMap.invertible_of_id_sub
     rw [norm_sub_rev, ← hsub]
     exact hnorm
   have hm : (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c x).IsInvertible := by

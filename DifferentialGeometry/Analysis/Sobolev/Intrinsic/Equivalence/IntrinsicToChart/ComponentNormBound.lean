@@ -409,7 +409,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
             ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
             ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)))
-      (continuous_sqrt_g_inner_gradFun_self (I := I) (M := M) g ρ.contMDiff)
+      (Equivalence.continuous_g_norm_gradFun (I := I) (M := M) g ρ.contMDiff)
       (fun _ => Real.sqrt_nonneg _)
   set K_grad := max (1 : ℝ) K_grad_ρ
   have hK_grad_nn : 0 ≤ K_grad := le_trans zero_le_one (le_max_left _ _)
@@ -910,7 +910,7 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
       (g.inner x
         (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)
         (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x))) :=
-      (continuous_sqrt_g_inner_gradFun_self (I := I) (M := M) g hu).measurable
+      (Equivalence.continuous_g_norm_gradFun (I := I) (M := M) g hu).measurable
     exact h_abs_meas.add h_grad_meas
   have hv_α_meas : Measurable v_α :=
     Measurable.indicator hv_meas (isClosed_tsupport _).measurableSet
@@ -1014,7 +1014,7 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)))
         (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) :=
-      (continuous_sqrt_g_inner_gradFun_self (I := I) (M := M) g hu).aestronglyMeasurable
+      (Equivalence.continuous_g_norm_gradFun (I := I) (M := M) g hu).aestronglyMeasurable
     refine (eLpNorm_add_le hp_one).trans ?_
     have h_eLp_u_eq : eLpNorm (fun x : M => |u x|) p
         (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) =

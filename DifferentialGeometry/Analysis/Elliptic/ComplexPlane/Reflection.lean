@@ -371,7 +371,7 @@ theorem hasCompactSupport_evenReflection {F : Type*} [Zero F] {f : ℂ → F}
   · rw [evenReflection_of_im_nonneg f hp, image_eq_zero_of_notMem_tsupport hz1]
   · rw [evenReflection_of_im_nonpos f hn, image_eq_zero_of_notMem_tsupport hz2]
 
-private theorem ae_im_ne_zero : ∀ᵐ z : ℂ ∂volume, z.im ≠ 0 := by
+theorem ae_im_ne_zero : ∀ᵐ z : ℂ ∂volume, z.im ≠ 0 := by
   have h : ∀ᵐ p : ℝ × ℝ ∂(volume.prod volume), p.2 ≠ 0 := by
     apply (Measure.ae_prod_iff_ae_ae (measurable_snd (measurableSet_singleton 0).compl)).mpr
     filter_upwards with x

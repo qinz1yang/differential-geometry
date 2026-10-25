@@ -42,7 +42,7 @@ def realFrameMetric :
 def realFrameSplitting : ℝ ≃ᵢ WithLp 2 (ℝ × PUnit) :=
   (IsometryEquiv.withLpProdUnique 2 ℝ PUnit).symm
 
-private theorem realFrame_enorm : ∀ (x : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) x),
+theorem realFrame_enorm : ∀ (x : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) x),
     ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (realFrameMetric.inner x w w)) := by
   intro x w
   change ‖(w : ℝ)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (w : ℝ) w))

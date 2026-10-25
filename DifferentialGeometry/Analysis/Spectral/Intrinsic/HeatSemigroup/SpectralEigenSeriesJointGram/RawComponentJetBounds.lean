@@ -95,55 +95,6 @@ lemma ccTensorBilinSymm_eq_half_rawComponent
     rfl
   rw [hrawAB, hrawBA, hbilin a b, hbilin b a]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma norm_iteratedFDerivWithin_rawCompOnE_le_rawPullR
-    (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) (α : M)
-    (Jdx : Fin 2 → Fin (Module.finrank ℝ E)) (m : ℕ) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    ‖iteratedFDerivWithin ℝ m (tensorChartComponentOnModel (I := I) (M := M) g S α Jdx)
-        (interior (extChartAt I α).target) y‖ ≤
-      ‖(toEuclidean (E := E) : E →L[ℝ] EuclN)‖ ^ m *
-        ‖iteratedFDeriv ℝ m (tensorComponentEuclideanChart (I := I) (M := M) g 0 2 S α
-          (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx)
-          (toEuclidean (E := E) y)‖ := by
-  classical
-  set e : E ≃L[ℝ] EuclN := toEuclidean (E := E) with he_def
-  set O : Set E := interior (extChartAt I α).target with hO_def
-  have hO_open : IsOpen O := isOpen_interior
-  have hcompose : tensorChartComponentOnModel (I := I) (M := M) g S α Jdx =
-      (tensorComponentEuclideanChart (I := I) (M := M) g 0 2 S α
-        (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx) ∘ ⇑e := by
-    have h := rawPullR_eq_rawCompOnE_comp (I := I) (M := M) g S α Jdx
-    funext z
-    have := congrFun h (e z)
-    simp only [Function.comp_apply, he_def] at this ⊢
-    rw [this, ContinuousLinearEquiv.symm_apply_apply]
-  rw [hcompose]
-  set Oe : Set EuclN := e '' O with hOe_def
-  have hOe_open : IsOpen Oe := e.isOpenMap O hO_open
-  have hUDe : UniqueDiffOn ℝ Oe := hOe_open.uniqueDiffOn
-  have hpre : (⇑e) ⁻¹' Oe = O := by rw [hOe_def, Set.preimage_image_eq _ e.injective]
-  have hey : e y ∈ Oe := ⟨y, hy, rfl⟩
-  have hOe_sub : Oe ⊆ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I)
-    (M := M) α := by
-    rw [hOe_def]
-    rintro z ⟨x, hx, rfl⟩
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_eq_preimage_symm (I := I)
-      (M := M)]
-    simp only [Set.mem_preimage, he_def, ContinuousLinearEquiv.symm_apply_apply]
-    exact interior_subset hx
-  have hcr := e.iteratedFDerivWithin_comp_right
-    (f := tensorComponentEuclideanChart (I := I) (M := M) g 0 2 S α
-      (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx)
-    hUDe (x := y) hey m
-  rw [hpre] at hcr
-  rw [hcr]
-  rw [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) m hOe_open hey]
-  refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
-  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-  rw [mul_comm]
-
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in

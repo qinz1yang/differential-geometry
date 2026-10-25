@@ -944,7 +944,7 @@ theorem false_of_local_coarse_canonical_neighborhood_gate :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
   intro hkerJ hkerFx hkerF8
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ :=
-      hrerunE8'_of_hgapJ8_loc_P6KT2c.{u} hkerJ
+      false_of_truncatedKernel.{u} hkerJ
   obtain ⟨hepsW, hF⟩ := false_of_jointPrefix_coarse_T.{u} hkerFx
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
@@ -972,7 +972,7 @@ theorem false_of_local_coarse_canonical_neighborhood_gate :
   have hE8 := hE ε hε hsmall hεA hεX hεN hεcone
     (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2'
     (P := P) (g := g) (F := F) (q := q) Ctime₀ T₀ Qt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_loc hkerF8 (ε := ε) hε hsmall hεA hεX hεN hεcone
+  have hF8 := false_of_jointPrefix_finalRerun8_loc hkerF8 (ε := ε) hε hsmall hεA hεX hεN hεcone
     (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2'
     (P := P) (g := g) (F := F) (q := q) T₀ Qt hgapJF8
   exact hrestP_of_slots_gate_P6F4 (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)

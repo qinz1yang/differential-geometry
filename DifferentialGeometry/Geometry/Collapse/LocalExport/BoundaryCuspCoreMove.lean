@@ -249,16 +249,6 @@ theorem mfderiv_comp_val_ne_zero {f : W.Carrier → ℝ}
     exact h0
   exact e3
 
-theorem surjective_of_ne_zero {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {L : V →L[ℝ] ℝ} (hL : L ≠ 0) : Surjective L := by
-  obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
-    by_contra h
-    simp only [not_exists, not_not] at h
-    exact hL (ContinuousLinearMap.ext h)
-  intro c
-  refine ⟨(c / L v) • v, ?_⟩
-  rw [map_smul, smul_eq_mul, div_mul_cancel₀ c hv]
-
 namespace BoundaryCollarPacket
 
 variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
@@ -326,7 +316,7 @@ theorem exists_level_isotopy (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ}
       simp only [hΨdef]
       ring
     rw [hfun]
-    exact surjective_of_ne_zero hne
+    exact surjective_scalar_of_ne_zero hne
   have htransb : ∀ q : ℝ × W.pieceInterior ⊤, Ψ q = 0 → B q = 0 →
       Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ × ℝ) (fun y => (Ψ (q.1, y), B (q.1, y))) q.2) := by
     intro q _ hB0
@@ -386,7 +376,7 @@ theorem not_isInteriorPoint_of_mem_component {y : W.Carrier}
   obtain ⟨t, rfl⟩ := (Set.ext_iff.mp (P.cusp.collar b).boundary_image y).mpr hy
   intro hint
   have hb : (P.cusp.collar b).toFun (t, halfZero) ∈ W.model.boundary W.Carrier :=
-    ((P.cusp.collar b).boundary_preimage (mem_cuspDomain_halfZero t)).mpr halfZero_val_zero
+    ((P.cusp.collar b).boundary_preimage (mem_cuspDomain_halfZero t)).mpr Seifert.halfZero_coord
   exact (W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hint hb
 
 variable (P b) in

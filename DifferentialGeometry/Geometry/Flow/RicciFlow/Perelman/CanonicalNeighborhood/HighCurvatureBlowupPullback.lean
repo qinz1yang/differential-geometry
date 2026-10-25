@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapMainFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaReducedVolumeBound
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 set_option autoImplicit false
 
@@ -37,15 +38,12 @@ private local instance manifoldThreeOfInfty {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold I3 ∞ X] : IsManifold I3 3 X :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private theorem threeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
-  rw [finrank_euclideanSpace_fin]
-
 theorem ancientModelClassificationDichotomy_of_reducedVolumeBound
     (h : AncientKappaReducedVolumeBound.{u, 0, 0} (I := I3)) :
     AncientModelClassificationDichotomy.{u} := by
   intro kappa _ P hP
   exact ancientKappaUniversalKappaGap_of_reducedVolumeBound (I := I3)
-    threeSpaceFinrank h kappa P hP
+    finrank_threeSpace_eq_three h kappa P hP
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]

@@ -310,15 +310,4 @@ theorem defectJet0_apply {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M
       (2 * r) * nablaRicReal (I := 𝓡 3) (fun _ s => S.base.metric s) h 0 0 r x slots := rfl
   rw [e3, e1, e2]
 
-theorem abs_basis_le_of_quad {V : Type*} [AddCommGroup V] [Module ℝ V] (B hh : V → V → ℝ)
-    (hBs : ∀ v w, B v w = B w v) (hhs : ∀ v w, hh v w = hh w v)
-    (hBa : ∀ u v w, B (u + v) w = B u w + B v w) (hBa' : ∀ u v w, B u (v + w) = B u v + B u w)
-    (hBn : ∀ u v w, B (u - v) w = B u w - B v w) (hBn' : ∀ u v w, B u (v - w) = B u v - B u w)
-    (hha : ∀ u v w, hh (u + v) w = hh u w + hh v w) (hha' : ∀ u v w, hh u (v + w) = hh u v + hh u w)
-    (hhn : ∀ u v w, hh (u - v) w = hh u w - hh v w) (hhn' : ∀ u v w, hh u (v - w) = hh u v - hh u w)
-    {c : ℝ} (hq : ∀ w, |B w w| ≤ c * hh w w) (a b : V) (haa : hh a a = 1) (hbb : hh b b = 1)
-    (hab : hh a b = 0) : |B a b| ≤ c := by
-  exact LinearMap.BilinForm.abs_apply_le_of_quadratic_bound_of_add
-    B hh hBs hhs hBa hBa' hBn hBn' hha hha' hhn hhn' hq a b haa hbb hab
-
 end DifferentialGeometry.RicciFlow.LongTime

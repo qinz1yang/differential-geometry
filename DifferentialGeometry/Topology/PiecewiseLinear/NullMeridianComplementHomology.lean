@@ -65,7 +65,7 @@ private theorem firstHomologyInclusion_comp {X : Type*} [TopologicalSpace X]
   rw [← integralSingularHomologyMap_comp]
   rfl
 
-private theorem nonempty_solidTorus_homology_equiv_int {S : Set E3}
+theorem nonempty_solidTorus_homology_equiv_int {S : Set E3}
     (hS : IsTopologicalSolidTorus S) : Nonempty (integralSingularHomology 1 S ≃+ ℤ) := by
   obtain ⟨φ⟩ := hS
   let D := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1

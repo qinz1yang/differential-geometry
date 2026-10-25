@@ -451,7 +451,7 @@ theorem exists_endpoint_action_branch_of_minimal
     rw [hp2, show head = lRegularizedAction S T η 0 a from hheadEta]
   have hfull : lRegularizedAction S T gamma 0 b = lRegularizedAction S T (η) 0 b := hZaction
   have hheadTail : head + fixed y = lRegularizedAction S T gamma 0 b := by
-    have hheadInt := lRayLag_int S hS T x Z hb hbdom
+    have hheadInt := intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve S hS T x Z hb hbdom
     have hheadInt' : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume 0 a :=
       hheadInt.mono_set (by
         simpa only [uIcc_of_le hb.le, uIcc_of_le ha0.le] using

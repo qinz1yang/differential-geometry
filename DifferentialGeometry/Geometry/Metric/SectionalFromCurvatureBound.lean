@@ -10,6 +10,7 @@ import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -34,45 +35,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 section Algebra
 
-private theorem isAlgCurvForm_sub_smul_self {V : Type*} [AddCommGroup V]
-    [Module Real V] {B : V → V → V → V → Real} (hB : IsAlgCurvForm B)
-    (v w : V) (c : Real) :
-    B v (w - c • v) (w - c • v) v = B v w w v := by
-  have hsmul2 : ∀ (a : Real) (X Y Z W : V), B X (a • Y) Z W = a * B X Y Z W := by
-    intro a X Y Z W
-    rw [hB.anti_first X (a • Y), hB.smul_left, hB.anti_first Y X]
-    ring
-  have hsmul3 : ∀ (a : Real) (X Y Z W : V), B X Y (a • Z) W = a * B X Y Z W := by
-    intro a X Y Z W
-    rw [hB.pair_swap X Y (a • Z) W, hB.smul_left, hB.pair_swap Z W X Y]
-  have hd1 : ∀ X Z W : V, B X X Z W = 0 := by
-    intro X Z W
-    have h := hB.anti_first X X Z W
-    linarith
-  have hd2 : ∀ X Y Z : V, B X Y Z Z = 0 := by
-    intro X Y Z
-    have h := hB.anti_last X Y Z Z
-    linarith
-  have hrw : w - c • v = w + (-c) • v := by
-    rw [neg_smul, ← sub_eq_add_neg]
-  calc B v (w - c • v) (w - c • v) v
-      = B v (w + (-c) • v) (w + (-c) • v) v := by rw [hrw]
-    _ = B v w (w + (-c) • v) v + B v ((-c) • v) (w + (-c) • v) v :=
-        hB.add_two v w ((-c) • v) (w + (-c) • v) v
-    _ = B v w (w + (-c) • v) v + (-c) * B v v (w + (-c) • v) v := by
-        rw [hsmul2]
-    _ = B v w (w + (-c) • v) v := by rw [hd1]; ring
-    _ = B v w w v + B v w ((-c) • v) v :=
-        hB.add_three v w w ((-c) • v) v
-    _ = B v w w v + (-c) * B v w v v := by rw [hsmul3]
-    _ = B v w w v := by rw [hd2]; ring
-
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricRm04StandardAt_sub_smul_self
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) (c : Real) :
     metricRm04StandardAt (I := I) (M := M) g x v (w - c • v) (w - c • v) v =
       metricRm04StandardAt (I := I) (M := M) g x v w w v :=
-  isAlgCurvForm_sub_smul_self
+  IsAlgCurvForm.sectional_sub_smul
     (mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) g x))
     v w c

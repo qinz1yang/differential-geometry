@@ -52,7 +52,7 @@ private lemma abs_prod_kronecker_le_one
       · rw [ite_eq_left hf, abs_one, one_mul]; exact ih
       · rw [ite_eq_right hf, abs_zero, zero_mul]; exact zero_le_one
 
-private lemma abs_kronecker_le_one {P : Prop} [Decidable P] :
+lemma abs_kronecker_le_one {P : Prop} [Decidable P] :
     |if P then (1 : ℝ) else 0| ≤ 1 := by
   by_cases h : P
   · rw [ite_eq_left h, abs_one]
@@ -212,15 +212,6 @@ private lemma chartPushedRaw_pou_mul_lowerOrderTerm_eq
     chartPushedRaw_pou_mul_raw_eq_component (I := I) (M := M) g r s S α
       p.1 p.2 hy]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma tensorChartComponent_continuous'
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    Continuous (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) :=
-  (tensorChartComponent_contMDiff (I := I) (M := M) g r s S α Idx Jdx).continuous
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma mem_pouTsupport_of_tensorChartComponent_ne_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -296,7 +287,7 @@ private lemma eLpNorm_coeff_mul_component_le
     refine ContinuousOn.aestronglyMeasurable ?_ hμ_meas
     exact (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M)
       g r s α m Idx Idx' Jdx Jdx').continuousOn.mul
-      (tensorChartComponent_continuous' (I := I) (M := M)
+      (tensorChartComponent_continuous (I := I) (M := M)
         g r s S α Idx' Jdx').continuousOn
   have hb : ∀ᵐ y ∂μ, comp y ≠ 0 → ‖coeff y‖ ≤ Ccoeff := by
     rw [hμ_def, ae_restrict_iff' hμ_meas]

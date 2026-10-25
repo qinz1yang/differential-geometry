@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 set_option autoImplicit false
 
@@ -662,15 +663,6 @@ theorem roundThreeCylinderShrinkerPotential_mixed_hessian
     roundThreeCylinderShrinkerPotential x u v = 0 := by
   simpa [hu] using
     (roundThreeCylinderShrinkerPotential_hessian x u v)
-
-set_option backward.isDefEq.respectTransparency false in
-theorem roundThreeCylinderShrinkerPotential_line_hessian
-    (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
-    (u v : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
-    hessFun (I := (𝓡 2).prod 𝓘(Real, Real)) roundThreeCylinderShrinkerMetric
-      roundThreeCylinderShrinkerPotential x u v =
-      (1 / 2 : Real) * inner Real u.2 v.2 :=
-  roundThreeCylinderShrinkerPotential_hessian x u v
 
 theorem roundThreeCylinderShrinkerPotential_line_restriction
     (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) :

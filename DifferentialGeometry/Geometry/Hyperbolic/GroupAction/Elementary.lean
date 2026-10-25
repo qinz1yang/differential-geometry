@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.Isometry.TranslationLength
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFixedPoint
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Busemann
 import DifferentialGeometry.Geometry.Metric.Isometry.Conjugation
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Nilpotent
 
 noncomputable section
 
@@ -10,13 +11,6 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-private theorem boundaryHomeomorph_mul_apply (f g : Hyperboloid E ≃ᵢ Hyperboloid E)
-    (ξ : Metric.sphere (0 : E) 1) :
-    boundaryHomeomorph (f * g) ξ = boundaryHomeomorph f (boundaryHomeomorph g ξ) := by
-  change boundaryHomeomorph (g.trans f) ξ = _
-  rw [boundaryHomeomorph_trans]
-  rfl
 
 private theorem boundaryHomeomorph_pow_fixed
     (f : Hyperboloid E ≃ᵢ Hyperboloid E) (ξ : Metric.sphere (0 : E) 1)
@@ -134,6 +128,5 @@ theorem boundaryMap_eq_self_of_discrete_of_scale_ne_one
     exact (one_lt_inv₀ ha0).mpr hlt
   · exact boundary_fixed_of_discrete_of_lorentzExtension_time_gt_one
       Γ f g ξ η hne hfξ hfη hgξ hgt
-
 
 end DifferentialGeometry.Geometry.Hyperbolic

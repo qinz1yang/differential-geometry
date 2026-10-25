@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -89,7 +90,7 @@ theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
       rw [hp, hr] at h
       linarith
     refine ⟨10 * D + 1, by positivity, fun R hR => ?_⟩
-    refine eventually_atTop_of_eventually_add_nat i₀ (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
+    refine DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat i₀ (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ) ?_
     filter_upwards [hupk] with k hk
@@ -102,8 +103,8 @@ theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
     intro y
     obtain ⟨x, rfl⟩ : ∃ x, j (k + i₀) x = y := ⟨d.symm y, by rw [← hd, d.apply_symm_apply]⟩
     have hmap := riemannianEDistOf_map_le_two_mul g (gSeq (k + i₀)) (j (k + i₀)) (hsrc k) hk n x
-    rw [riemannianEDistOf_eq_ofReal_dist (gSeq (k + i₀)) (hSeqNorm (k + i₀)),
-      riemannianEDistOf_eq_ofReal_dist g hNorm] at hmap
+    rw [DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment (gSeq (k + i₀)) (hSeqNorm (k + i₀)),
+      DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hNorm] at hmap
     have hle : dist (j (k + i₀) n) (j (k + i₀) x) ≤ 2 * D := by
       have h3 : ENNReal.ofReal (dist (j (k + i₀) n) (j (k + i₀) x)) ≤ ENNReal.ofReal (2 * D) := by
         calc ENNReal.ofReal (dist (j (k + i₀) n) (j (k + i₀) x))

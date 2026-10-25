@@ -35,7 +35,7 @@ private theorem window_inclusion_isSmoothEmbedding {D D' : ℝ} (hDD : D ≤ D')
   intro x y h
   exact Subtype.ext (congrArg (fun z : standardCapWindow D' => z.val) h)
 
-private theorem prepared_window_restriction_bounds
+theorem prepared_window_restriction_bounds
     {D Dbig : ℝ} (hD : 0 < D) (hmargin : D + 1 ≤ Dbig)
     {E : Type uE} {H : Type uH} {M : Type uM} {N : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

@@ -12,6 +12,7 @@ import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
 import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
 
 noncomputable section
 
@@ -19,14 +20,6 @@ open Set Filter Metric MeasureTheory
 open scoped Topology ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis
-
-private theorem ae_im_ne_zero : ∀ᵐ z : ℂ ∂volume, z.im ≠ 0 := by
-  have h : ∀ᵐ p : ℝ × ℝ ∂(volume.prod volume), p.2 ≠ 0 := by
-    apply (Measure.ae_prod_iff_ae_ae
-      (measurable_snd (measurableSet_singleton 0).compl)).mpr
-    filter_upwards with x
-    simp [ae_iff, measure_singleton]
-  exact Complex.volume_preserving_equiv_real_prod.quasiMeasurePreserving.ae h
 
 private theorem eq_zero_on_upperHalfBall_of_contDiffOn
     {R : ℝ} (hR : 0 < R) {f : ℂ → ℂ}

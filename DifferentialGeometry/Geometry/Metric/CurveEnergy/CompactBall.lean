@@ -109,7 +109,7 @@ theorem exists_contMDiff_curve_energy_eq_of_isCompact_riemannianClosedBall
   have hconstant (t : ℝ) (ht : t ∈ Icc a b) :
       g.inner (α t) (mfderiv 𝓘(ℝ, ℝ) I α t 1) (mfderiv 𝓘(ℝ, ℝ) I α t 1) =
         (riemannianEDistOf g p q).toReal ^ 2 / (b - a) ^ 2 := by
-    rw [hvel, Exponential.gInner_smul_self]
+    rw [hvel, SmoothRiemannianMetric.metric_inner_smul_self]
     change (b - a)⁻¹ ^ 2 * g.inner (γ (τ t))
       (mfderiv 𝓘(ℝ, ℝ) I γ (τ t) 1) (mfderiv 𝓘(ℝ, ℝ) I γ (τ t) 1) = _
     rw [hspeed (τ t) (hτmap ht)]

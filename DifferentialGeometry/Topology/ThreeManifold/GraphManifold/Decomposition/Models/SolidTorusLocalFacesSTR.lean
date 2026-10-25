@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusFibreTestsSTR
+import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
 
 set_option autoImplicit false
 
@@ -89,12 +90,9 @@ theorem mfderiv_phiBall (c : rows.circle.Base) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) phiBall c = reL :=
   mfderiv_planar c (hasFDerivAt_gBall _)
 
-theorem inner_two (v w : EuclideanSpace ℝ (Fin 2)) : inner ℝ v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [PiLp.inner_apply, Fin.sum_univ_two, mul_comm]
-
 theorem eval2 (v w : EuclideanSpace ℝ (Fin 2)) :
     ((2 : ℕ) • innerSL ℝ v) w = 2 * (v 0 * w 0 + v 1 * w 1) := by
-  rw [two_nsmul, add_apply, innerSL_apply_apply, inner_two]
+  rw [two_nsmul, add_apply, innerSL_apply_apply, DifferentialGeometry.MetricGeometry.inner_fin_two]
   ring
 
 theorem mfderiv_phiCusp_ne (c : rows.circle.Base) :
@@ -106,7 +104,7 @@ theorem mfderiv_phiCusp_ne (c : rows.circle.Base) :
   rw [neg_apply, zero_apply, eval2] at h1
   have := norm_v_pos c
   have hn : ‖vOf c‖ ^ 2 = vOf c 0 * vOf c 0 + vOf c 1 * vOf c 1 := by
-    rw [← real_inner_self_eq_norm_sq, inner_two]
+    rw [← real_inner_self_eq_norm_sq, DifferentialGeometry.MetricGeometry.inner_fin_two]
   nlinarith
 
 theorem mfderiv_phiVert_ne (c : rows.circle.Base) :
@@ -118,7 +116,7 @@ theorem mfderiv_phiVert_ne (c : rows.circle.Base) :
   rw [zero_apply, eval2] at h1
   have := norm_v_pos c
   have hn : ‖vOf c‖ ^ 2 = vOf c 0 * vOf c 0 + vOf c 1 * vOf c 1 := by
-    rw [← real_inner_self_eq_norm_sq, inner_two]
+    rw [← real_inner_self_eq_norm_sq, DifferentialGeometry.MetricGeometry.inner_fin_two]
   nlinarith
 
 theorem mfderiv_phiBall_ne (c : rows.circle.Base) :

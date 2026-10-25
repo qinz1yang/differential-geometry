@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-private theorem contMDiffOn_isotopyDisk
+theorem contMDiffOn_isotopyDisk
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
       (fun p : ℝ × M => Φ p.1 p.2) (T ×ˢ univ))
@@ -229,20 +229,6 @@ open DifferentialGeometry.Analysis
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-private theorem contMDiffOn_isotopyDisk_local
-    {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
-    (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
-      (fun p : ℝ × M => Φ p.1 p.2) (T ×ˢ univ))
-    {U : ℂ → M} {s : Set ℂ} (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) :
-    ContMDiffOn 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) ∞
-      (fun p : ℝ × ℂ => Φ p.1 (U p.2)) (T ×ˢ s) := by
-  have hmap : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-      (fun p : ℝ × ℂ => (p.1, U p.2)) (T ×ˢ s) :=
-    contMDiffOn_fst.prodMk (hU.comp contMDiffOn_snd (fun _ hp => hp.2))
-  have h := hΦ.comp hmap (fun p hp => ⟨hp.1, mem_univ _⟩)
-  rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
-
 set_option backward.isDefEq.respectTransparency false in
 theorem hasDerivWithinAt_isotopyPartialPairing_of_chart
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -264,7 +250,7 @@ theorem hasDerivWithinAt_isotopyPartialPairing_of_chart
   let γ : ℝ → M := fun r => A (r, z)
   let V := fun r => mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q => A (r, q)) z v
   let W : ∀ q, TangentSpace 𝓘(ℝ, E) (U q) := fun q => mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => A (r, q)) T t 1
-  have hA := contMDiffOn_isotopyDisk_local hΦ hU
+  have hA := contMDiffOn_isotopyDisk hΦ hU
   have hAt : ∀ q, A (t, q) = U q := by intro q; simp [A, hΦt]
   have hγt : γ t = U z := hAt z
   have hF : ContDiffOn ℝ ∞ (Function.uncurry F) (T ×ˢ s) := by
@@ -371,7 +357,7 @@ theorem hasDerivWithinAt_isotopyPartialPairing
       (2 * g.inner (U z) (sourceSectionCovariantDerivative g U W z v)
         (diskMapPartial U z v)) (Icc a b) t := by
   have htcc : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
-  have hA := contMDiffOn_isotopyDisk_local hΦ hU
+  have hA := contMDiffOn_isotopyDisk hΦ hU
   have hchart : (chartAt E (U z)).source ∈ 𝓝 (Φ t (U z)) := by
     rw [hΦt]
     exact (chartAt E (U z)).open_source.mem_nhds (mem_chart_source E (U z))

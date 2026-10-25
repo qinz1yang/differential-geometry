@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortionG
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistLargeWinGateHCTDCHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistLargeWinGateHCTD
 
 set_option autoImplicit false
 
@@ -237,7 +238,7 @@ theorem hdistLA_win_of_TRs_gate_hcol :
                     ((seedTrace k).point (i k).castSucc h1 h2) z ≤
                   riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
                     ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1 := by
-  obtain ⟨ε₀, hε₀, hG1⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.hdistL_large_win_gate_HCTD_CHN.{u}
+  obtain ⟨ε₀, hε₀, hG1⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.hdistL_large_win_gate.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g εP6 hle hTRs
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol ε C1 C2 Ctime

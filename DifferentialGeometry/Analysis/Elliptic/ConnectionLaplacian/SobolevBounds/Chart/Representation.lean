@@ -54,7 +54,7 @@ theorem reprNormSq_le_sum_components_sq
   classical
   set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
   have hBnorm_nn : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
-  have h_lin := reprNorm_le_sum_components (I := I) (M := M) g r s T α b
+  have h_lin := DifferentialGeometry.Analysis.Elliptic.reprNorm_le_sum_components (I := I) (M := M) g r s T α b
   set V : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E))) := Finset.univ with hV_def
   have hprod : V = (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))) ×ˢ
@@ -136,7 +136,7 @@ theorem reprNormSq_le_sum_components_sq
   rw [h_sumSq_eq] at h_combined
   exact h_combined
 
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
+lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
     {α : Type*} {_ : MeasurableSpace α} (f : α → ℝ) (μ : Measure α)
     (hf : AEStronglyMeasurable f μ) :
     (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by

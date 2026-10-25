@@ -283,15 +283,6 @@ theorem normalChartAt_metric_pullback_at_origin
   rw [mfderiv_normalChartAt_symm_zero (I := I) g p]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem normalChartAt_metric_at_origin
-    (g : SmoothRiemannianMetric I M) (p : M) (v w : E) :
-    g.inner p
-        (mfderiv 𝓘(ℝ, E) I (normalChartAt (I := I) g p).symm (0 : E) v)
-        (mfderiv 𝓘(ℝ, E) I (normalChartAt (I := I) g p).symm (0 : E) w) =
-      g.inner p v w :=
-  normalChartAt_metric_pullback_at_origin (I := I) g p v w
-
 section MapCoordinateRepresentation
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
@@ -498,13 +489,6 @@ theorem radialChartCurve_secondDeriv_zero
       rw [h_deriv]; exact hlin.deriv
   have h_const : HasDerivAt (fun _ : ℝ => v) (0 : E) (0 : ℝ) := hasDerivAt_const 0 v
   exact h_const.congr_of_eventuallyEq h_deriv_eq
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem normalChartAt_radial_secondDeriv_zero
-    (g : SmoothRiemannianMetric I M) (p : M) (v : E) :
-    HasDerivAt (fun s : ℝ => deriv (radialChartCurve (I := I) g p v) s)
-      (0 : E) (0 : ℝ) :=
-  radialChartCurve_secondDeriv_zero (I := I) g p v
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem polarization_of_symm_quadratic_eventually_zero

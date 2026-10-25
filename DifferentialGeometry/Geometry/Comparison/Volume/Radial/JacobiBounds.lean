@@ -37,15 +37,6 @@ private noncomputable def coeffModelCLM :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] E :=
   (toEuclidean (E := E)).symm.toContinuousLinearMap
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma metric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  by_cases hv : v = 0
-  · simp [hv]
-  · exact (g.pos x v hv).le
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma coeffModelCLM_eq_sum
     (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :

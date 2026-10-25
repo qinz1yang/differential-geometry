@@ -34,7 +34,7 @@ theorem exists_interior_morse_chart (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, 
   have hclosed (y : MorseModel n) (hy : morseNorm n y ≤ R) : y ∈ χ.source := by
     apply hball
     rw [Metric.mem_ball, dist_zero_right]
-    exact (supNorm_le_morseNorm y).trans hy |>.trans_lt hRr
+    exact (morseNorm_piNorm_le y).trans hy |>.trans_lt hRr
   have hsmall : Metric.ball (0 : MorseModel n) R ⊆ χ.source :=
     (Metric.ball_subset_ball hRr.le).trans hball
   let ε := R ^ 2 / 4

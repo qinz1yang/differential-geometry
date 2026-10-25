@@ -127,65 +127,6 @@ theorem PointedRiemannianManifold.riemannianEDistOf_eq_edist
   rw [IsRiemannianManifold.out (I := I)]
   rfl
 
-omit [CompleteSpace E] [I.Boundaryless] in
-private lemma hyperbolicRadialVolume_add_shift_le
-    (d : ℕ) {q s D : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hD : 0 ≤ D) :
-    hyperbolicRadialVolume q d (D + s) ≤
-      (2 ^ (d + 1) * Real.exp (q * (d : ℝ) * s)) *
-        Real.exp ((q * (d : ℝ) + (d + 1 : ℕ) / s) * D) *
-          hyperbolicRadialVolume q d s := by
-  have hsR : s ≤ D + s := by linarith
-  have hratio := hyperbolicRadialVolume_ratio_le d hq hs hsR
-  have hsdiv : 0 ≤ D / s := div_nonneg hD hs.le
-  have hone : 1 + D / s ≤ Real.exp (D / s) := by
-    simpa only [add_comm] using Real.add_one_le_exp (D / s)
-  have hfrac : (D + s) / (s / 2) = 2 * (1 + D / s) := by
-    field_simp
-    ring
-  have hbase : 0 ≤ 2 * (1 + D / s) := by positivity
-  have hpow :
-      ((D + s) / (s / 2)) ^ (d + 1) ≤ (2 * Real.exp (D / s)) ^ (d + 1) := by
-    rw [hfrac]
-    exact pow_le_pow_left₀ hbase (mul_le_mul_of_nonneg_left hone (by norm_num)) _
-  calc
-    hyperbolicRadialVolume q d (D + s)
-        ≤ Real.exp (q * (d : ℝ) * (D + s)) *
-            ((D + s) / (s / 2)) ^ (d + 1) *
-              hyperbolicRadialVolume q d s := hratio
-    _ ≤ Real.exp (q * (d : ℝ) * (D + s)) *
-            (2 * Real.exp (D / s)) ^ (d + 1) *
-              hyperbolicRadialVolume q d s := by
-          exact mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left hpow (Real.exp_pos _).le)
-            ((pow_nonneg (by positivity : 0 ≤ s / 2) _).trans
-              (hyperbolicRadialVolume_ge d hq hs))
-    _ = (2 ^ (d + 1) * Real.exp (q * (d : ℝ) * s)) *
-          Real.exp ((q * (d : ℝ) + (d + 1 : ℕ) / s) * D) *
-            hyperbolicRadialVolume q d s := by
-          rw [mul_pow, ← Real.exp_nat_mul (D / s) (d + 1)]
-          calc
-            Real.exp (q * (d : ℝ) * (D + s)) *
-                  (2 ^ (d + 1) * Real.exp ((d + 1 : ℕ) * (D / s))) *
-                  hyperbolicRadialVolume q d s =
-                2 ^ (d + 1) *
-                  (Real.exp (q * (d : ℝ) * (D + s)) *
-                    Real.exp ((d + 1 : ℕ) * (D / s))) *
-                  hyperbolicRadialVolume q d s := by ring
-            _ = 2 ^ (d + 1) *
-                  Real.exp (q * (d : ℝ) * (D + s) + (d + 1 : ℕ) * (D / s)) *
-                  hyperbolicRadialVolume q d s := by rw [Real.exp_add]
-            _ = 2 ^ (d + 1) *
-                  Real.exp (q * (d : ℝ) * s +
-                      (q * (d : ℝ) + (d + 1 : ℕ) / s) * D) *
-                  hyperbolicRadialVolume q d s := by
-                congr 3
-                ring
-            _ = (2 ^ (d + 1) * Real.exp (q * (d : ℝ) * s)) *
-                  Real.exp ((q * (d : ℝ) + (d + 1 : ℕ) / s) * D) *
-                  hyperbolicRadialVolume q d s := by
-                rw [Real.exp_add]
-                ring
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] in
 theorem bonnet_myers_ricciTensor_at_le
@@ -234,27 +175,6 @@ theorem bonnet_myers_ricciTensor_at_le
       ((Module.finrank ℝ E : ℝ) ^ 2 * Rm) * g.inner y v v :=
     hquad.trans (mul_le_mul_of_nonneg_right hcoef hinner)
   simpa only [neg_mul] using (abs_le.mp habs).1
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma shift_exp_mul_decay
-    {shift lower s C D : ℝ} (hshift : shift ≠ 0) :
-    (shift * Real.exp (C * D)) *
-        ((lower / shift) * s * Real.exp (-C * D)) = lower * s := by
-  field_simp
-  calc
-    Real.exp (C * D) * lower * s * Real.exp (-(C * D)) =
-        lower * s * (Real.exp (C * D) * Real.exp (-(C * D))) := by ring
-    _ = lower * s := by
-      rw [← Real.exp_add]
-      ring_nf
-      norm_num
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma ofReal_add_mul {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    ENNReal.ofReal a * ENNReal.ofReal c + ENNReal.ofReal b * ENNReal.ofReal c =
-      ENNReal.ofReal ((a + b) * c) := by
-  rw [← add_mul, ← ENNReal.ofReal_add ha hb,
-    ← ENNReal.ofReal_mul (add_nonneg ha hb)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] in
@@ -345,7 +265,7 @@ theorem exists_ball_injectivity_radius_decay
   let q : ℝ := (n : ℝ) * Real.sqrt K'
   have hq : 0 ≤ q := mul_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)
   obtain ⟨rCtrl, hrCtrl, hrCtrlLe, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E) (R := 3) (K := K')
+    Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E) (R := 3) (K := K')
       (by norm_num) hK'nonneg
   let b : ℝ := min base.ρ 1
   have hb : 0 < b := lt_min base.pos one_pos
@@ -477,7 +397,7 @@ theorem exists_ball_injectivity_radius_decay
     intro p hp z hz v
     have hzr : ‖z‖ < rCtrl := by
       simpa only [Metric.mem_ball, dist_zero_right] using hz
-    exact intrinsicFrameMetric_bounds_of_local_curvature (I := I) (X.obj k).metric
+    exact Geometry.Comparison.Jacobi.intrinsicFrameMetric_bounds_of_gronwall (I := I) (X.obj k).metric
       hEnorm p hK'nonneg (hRmBallOf p hp) (hzr.trans_le hrCtrlLe)
       (herror ‖z‖ (norm_nonneg _) hzr.le) v
   have hlocalOf : ∀ p : (X.obj k).M, edist (X.obj k).basepoint p ≤ ENNReal.ofReal A →
@@ -485,7 +405,7 @@ theorem exists_ball_injectivity_radius_decay
         (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm p)
         (Metric.ball (0 : E) rCtrl) := by
     intro p hp
-    exact intrinsicFrame_localOn_of_local_curvature (I := I) (X.obj k).metric hEnorm p
+    exact Geometry.Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall (I := I) (X.obj k).metric hEnorm p
       hK'nonneg hrCtrlLe (hRmBallOf p hp) (fun t ht htr => herror t ht htr)
   have hbple : edist (X.obj k).basepoint (X.obj k).basepoint ≤ ENNReal.ofReal A := by
     simp
@@ -623,7 +543,7 @@ theorem exists_ball_injectivity_radius_decay
   have hmodelShift : hyperbolicRadialVolume q d (D + s) ≤
       (shiftC * Real.exp (C * D)) * hyperbolicRadialVolume q d s := by
     simpa only [shiftC, C, hdSucc, mul_assoc] using
-      (hyperbolicRadialVolume_add_shift_le d hq hs hD)
+      (InjectivityRadius.hyperbolic_shift_le d hq hs hD)
   have hshiftExpPos : 0 < shiftC * Real.exp (C * D) :=
     mul_pos hshift (Real.exp_pos _)
   have hmodelSPos : 0 < hyperbolicRadialVolume q d s :=
@@ -660,7 +580,7 @@ theorem exists_ball_injectivity_radius_decay
       (Real.exp_pos _)
   have hlowMul : (shiftC * Real.exp (C * D)) * low = lowerC * s ^ n := by
     dsimp only [low]
-    exact shift_exp_mul_decay hshift.ne'
+    exact InjectivityRadius.shift_exp_mul_decay hshift.ne'
   have hVxLow : ENNReal.ofReal low ≤ Vx := by
     apply (ENNReal.mul_le_mul_iff_right
       (ENNReal.ofReal_ne_zero_iff.mpr hshiftExpPos) ENNReal.ofReal_ne_top).mp
@@ -759,7 +679,7 @@ theorem exists_ball_injectivity_radius_decay
             ENNReal.ofReal sphereP * ENNReal.ofReal (upperC * s ^ n) :=
         add_le_add hVxUpper hPUpper
       _ = ENNReal.ofReal ((sphereB + sphereP) * (upperC * s ^ n)) :=
-        ofReal_add_mul hsphereB.le hsphereP
+        InjectivityRadius.ofReal_add_mul hsphereB.le hsphereP
   have hlocalFive : IsLocalDiffeomorphOn (modelWithCornersSelf ℝ E) I ∞
       (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
       (Metric.ball (0 : E) (5 * s)) := by

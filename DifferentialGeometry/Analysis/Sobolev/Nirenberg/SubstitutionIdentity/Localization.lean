@@ -16,7 +16,7 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private theorem memLp_mul_cpt
+theorem memLp_mul_cpt
     {f g : E → ℝ} (hf : Continuous f) (hf_cpt : HasCompactSupport f)
     (hg : MemLp g 2 (volume : Measure E)) :
     MemLp (fun x => f x * g x) 2 (volume : Measure E) := by

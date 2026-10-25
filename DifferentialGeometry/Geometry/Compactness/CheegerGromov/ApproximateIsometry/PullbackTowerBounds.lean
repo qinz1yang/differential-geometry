@@ -68,39 +68,9 @@ end PartialTrans
 
 section TowerZero
 
-omit [SigmaCompactSpace M] in
-theorem t02Norm_eq_iterCov {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (gRef : SmoothRiemannianMetric I M) (a : ℕ) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gRef x basis
-      (Tensor0SBundle.identityInvMetric (Idx := Idx))) :
-    tensor02CovDerivNormWith (I := I) a A gRef gRef x
-      = Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (2 + a)
-          (iterCov (I := I) gRef 2 A a x)) := by
-  unfold tensor02CovDerivNormWith
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_eq_iterCov]
-  change Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (a + 2)
-      ((iterCov (I := I) gRef 2 A a x).domDomCongr (acEquiv a)))
-    = Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (2 + a)
-        (iterCov (I := I) gRef 2 A a x))
-  rw [Tensor0SBundle.normSq0S_domDomCongr (I := I) gRef x basis hinv (acEquiv a)
-      (iterCov (I := I) gRef 2 A a x)]
-
 end TowerZero
 
 section C0Equiv
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem inner_le_of_c0
-    (Gm g : SmoothRiemannianMetric I M) {K : Set M} {ε : ℝ}
-    (hc0 : ∀ x ∈ K, metricTensorErrorNorm (I := I)
-      (Tensor0SBundle.metricTensorField (I := I) Gm) g x ≤ ε) :
-    ∀ x ∈ K, ∀ v : TangentSpace I x,
-      (1 - ε) * g.inner x v v ≤ Gm.inner x v v ∧
-        Gm.inner x v v ≤ (1 + ε) * g.inner x v v :=
-  inner_bounds_of_metricTensorErrorNorm_le (I := I) Gm g hc0
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem sqrt_normSq_two_le

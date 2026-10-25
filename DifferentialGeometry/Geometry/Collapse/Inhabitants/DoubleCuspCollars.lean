@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 import DifferentialGeometry.Geometry.Connection.CovariantDerivative.ZeroOnOpen
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 
 set_option autoImplicit false
 
@@ -148,9 +149,6 @@ theorem doubleCuspEndCoordinate_derivative (i : Fin 2) (p : CuspHalfSpace)
     change (0 - v.2 0, v.1) = (-v.2 0, v.1)
     simp only [zero_sub]
 
-private theorem doubleCuspDomain_open : IsOpen cuspDomain :=
-  isOpen_lt (contMDiff_halfSpaceOneCoordinate.continuous.comp continuous_snd) continuous_const
-
 theorem doubleCuspCoordinate_collar_derivative (i : Fin 2) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (v : TangentSpace halfCollarModel p) :
     mfderiv (𝓡∂ 3) (𝓘(ℝ, ℝ).prod torusModel) doubleCuspCoordinate.{u}
@@ -159,12 +157,12 @@ theorem doubleCuspCoordinate_collar_derivative (i : Fin 2) {p : CuspHalfSpace}
         (if i = 0 then v.2 0 else -v.2 0, v.1) := by
   have he : doubleCuspCoordinate.{u} ∘ doubleCuspCollar.{u} i =ᶠ[𝓝 p]
       doubleCuspEndCoordinate i := by
-    filter_upwards [doubleCuspDomain_open.mem_nhds hp] with q hq
+    filter_upwards [isOpen_cuspDomain.mem_nhds hp] with q hq
     exact doubleCuspCoordinate_collar i hq
   have h := he.mfderiv_eq (I := halfCollarModel) (I' := 𝓘(ℝ, ℝ).prod torusModel)
   rw [mfderiv_comp p (doubleCuspCoordinate_smooth.{u}.mdifferentiableAt (by simp))
     (((doubleCuspCollar_smooth.{u} i).contMDiffAt
-      (doubleCuspDomain_open.mem_nhds hp)).mdifferentiableAt (by simp))] at h
+      (isOpen_cuspDomain.mem_nhds hp)).mdifferentiableAt (by simp))] at h
   exact (congrArg (fun L => L v) h).trans (doubleCuspEndCoordinate_derivative i p v)
 
 theorem doubleCuspCollar_immersion (i : Fin 2) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
@@ -327,7 +325,7 @@ theorem doubleCuspMetricError_iterated_zero (a : ℝ) (ha : 0 < a) (i : Fin 2)
   DifferentialGeometry.Geometry.Connection.iteratedMetricCovariantDerivative_eq_zero_of_eq_zero_on_open
     (doubleCuspReference a ha).metric 2
     (cuspMetricError (W := annulusCircleCarrier.{u}) (doubleCuspMetric.{u} a ha)
-      (doubleCuspReference a ha) (doubleCuspCollar.{u} i)) doubleCuspDomain_open
+      (doubleCuspReference a ha) (doubleCuspCollar.{u} i)) isOpen_cuspDomain
     (fun _ hq => doubleCuspMetricError_zero a ha i hq) k p hp
 
 def doubleCuspEmbedding (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :

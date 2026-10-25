@@ -38,6 +38,7 @@ import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -54,19 +55,17 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M]
 
-private theorem interiorChartMap_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 omit ambientFinite in
 theorem boundaryInteriorChart_localDiffeomorph (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      interiorChartMap_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let F := fun x : U => extChartAt I p (x : M)
     let S := {x : U | (x : M) ∈ (DifferentialGeometry.Manifold.interiorChart I ∞ p).source}
     IsOpen S ∧ IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ F S := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    interiorChartMap_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
   have hvalOld := DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := I) U
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalRawRefinement
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationPorts
 
 set_option autoImplicit false
 
@@ -11,17 +12,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-private theorem rawFaces_disjoint {C : CompactCarrier.{u}} {n : ℕ} (A : BoundaryTori C n) :
-    Pairwise fun j k => Disjoint (range (A.torusMap j)) (range (A.torusMap k)) := by
-  intro j k hjk
-  rw [Set.disjoint_left]
-  rintro x ⟨t, rfl⟩ ⟨s, hs⟩
-  have ha : A.torusMap j t ∈ (A.collar j).target :=
-    (A.collar j).map_source' ((A.source_eq j).symm ▸ zero_mem_halfCollarSource t)
-  have hb : A.torusMap k s ∈ (A.collar k).target :=
-    (A.collar k).map_source' ((A.source_eq k).symm ▸ zero_mem_halfCollarSource s)
-  exact (A.disjoint hjk).le_bot ⟨ha, hs ▸ hb⟩
 
 private theorem rawFaces_matching {X : Type u} [TopologicalSpace X] {n m : ℕ}
     (E : Fin n → Set X) (F : Fin m → Set X)
@@ -110,8 +100,8 @@ theorem exists_boundaryTori_faces {C : CompactCarrier.{u}} {n m : ℕ}
     fun j => (isCompact_range (A.torusMap_smooth j).continuous).isClosed
   have hFc : ∀ r, IsClosed (F r) :=
     fun r => (isCompact_range (B.torusMap_smooth r).continuous).isClosed
-  have hEd : Pairwise fun j k => Disjoint (E j) (E k) := rawFaces_disjoint A
-  have hFd : Pairwise fun r s => Disjoint (F r) (F s) := rawFaces_disjoint B
+  have hEd : Pairwise fun j k => Disjoint (E j) (E k) := RelativeNormalization.pairwise_disjoint_range A
+  have hFd : Pairwise fun r s => Disjoint (F r) (F s) := RelativeNormalization.pairwise_disjoint_range B
   have hEF : ∀ j, E j ⊆ ⋃ r, F r := by
     intro j x hx
     have hb : x ∈ C.model.boundary C.Carrier := by

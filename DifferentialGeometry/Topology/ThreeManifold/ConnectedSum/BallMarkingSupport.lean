@@ -151,7 +151,6 @@ theorem BallMarking.transport_of_supportDiffeomorphFamily (B B' : BallMarking M 
     (fun i t x hx ↦ hfix i x hx) _ (Finset.nodup_toList _) hmem hy]
   exact hF1 i x hx
 
-
 theorem connectedBallMarkingIsotopy_of_supportFamily
     (h : ∀ (M : ClosedOrientedManifold.{u} 3) [ConnectedSpace M.Carrier] (I : Type u) [Fintype I]
       (B B' : BallMarking M I),
@@ -172,12 +171,5 @@ theorem connectedBallMarkingIsotopy_of_supportFamily
   intro M _ I _ B B'
   obtain ⟨J, U, hJ, hJi, hJ0, hdisj, hfix, hU, hJ1⟩ := h M I B B'
   exact B.isotopic_of_supportFamily B' J U hJ hJi hJ0 hdisj hfix hU hJ1
-
-theorem BallMarking.isotopic_of_supportFamily_refl (B : BallMarking M I) : B.Isotopic B :=
-  B.isotopic_of_supportFamily B (fun _ _ ↦ Diffeomorph.refl (𝓡 3) M.Carrier ∞)
-    (fun _ ↦ ∅)
-    (fun _ ↦ contMDiff_snd) (fun _ ↦ contMDiff_snd) (fun _ ↦ rfl)
-    (fun _ _ _ ↦ by simp) (fun _ _ _ _ ↦ ⟨rfl, rfl⟩) (fun _ _ _ _ _ ↦ by simp)
-    (fun _ _ _ ↦ rfl)
 
 end DifferentialGeometry.Topology

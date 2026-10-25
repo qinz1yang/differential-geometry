@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparisonC11X
 
 set_option autoImplicit false
 
@@ -14,25 +15,6 @@ namespace DifferentialGeometry.Integral.Measure
 section MatrixDet
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-private lemma eigenvalues_le_of_rayleigh
-    {A : Matrix ι ι Real} {a : Real} (hA : A.IsHermitian)
-    (hray : ∀ v : EuclideanSpace Real ι, ‖v‖ = 1 →
-      RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ a) :
-    ∀ i, hA.eigenvalues i ≤ a := by
-  intro i
-  rw [hA.eigenvalues_eq i]
-  exact hray (hA.eigenvectorBasis i) (hA.eigenvectorBasis.norm_eq_one i)
-
-private lemma det_le_one_of_rayleigh
-    {A : Matrix ι ι Real} (hA : A.PosSemidef)
-    (hray : ∀ v : EuclideanSpace Real ι, ‖v‖ = 1 →
-      RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ 1) :
-    A.det ≤ 1 := by
-  rw [hA.isHermitian.det_eq_prod_eigenvalues]
-  refine Finset.prod_le_one₀ (fun i _ ↦ ?_) (fun i _ ↦ ?_)
-  · exact_mod_cast hA.eigenvalues_nonneg i
-  · exact_mod_cast eigenvalues_le_of_rayleigh hA.isHermitian hray i
 
 private lemma det_le_one_of_dotProduct
     {A : Matrix ι ι Real} (hA : A.PosSemidef)

@@ -321,7 +321,7 @@ theorem exists_blockSteps (Dstar : ℝ) (hDstar : 0 < Dstar) (cMax : ℝ)
   exact ⟨pBase, prepared, rfl, extension,
     ⟨(le_max_left _ _).trans hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩,
     ⟨(le_max_right _ _).trans hDReserve, hmRequest⟩, hcollar,
-    blockSteps_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
+    blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
 theorem exists_baseParameters_of_accuracy (P : OrientedThreeStage.{u}) (g : P.Metric) (εcap : ℝ)
     (hεcap : 0 < εcap) :

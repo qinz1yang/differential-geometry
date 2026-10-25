@@ -161,31 +161,6 @@ theorem exists_connection_difference_component_bound_in_frame {u : Set M} (hu : 
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in
-theorem mixed_oneStep_rev {r : ℕ} {u : Set M} (hu : IsOpen u)
-    (frame : Idx → (x : M) → TangentSpace I x)
-    (chrG chrH : M → Idx → Idx → Idx → Real)
-    (hframe : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
-    (hchrG : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrG y d i j) u)
-    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrH y d i j) u)
-    (X : M → (Fin r → Idx) → Real)
-    (hX : ∀ k : Fin r → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => X y k) u)
-    (B : ℕ → Real) (hB : ∀ i : ℕ, 0 ≤ B i) (eps : Real) (heps0 : 0 ≤ eps)
-    (k : ℕ)
-    (hDbound : ∀ c : ℕ, c ≤ k → ∀ z ∈ u,
-      compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) c z) ≤ B c * eps)
-    {x : M} (hx : x ∈ u) :
-    compL2 (iterCovComp (I := I) frame chrH X (k + 1) x) ≤
-      compL2 (iterCovComp (I := I) frame chrH
-          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
-        eps * oneStepConst B k r *
-          ∑ j ∈ Finset.range (k + 1),
-            compL2 (iterCovComp (I := I) frame chrH X j x) := by
-  exact DifferentialGeometry.Geometry.Connection.iterCov_succ_le_of_connection_change_tower_le
-    hu frame chrG chrH hframe hchrG hchrH X hX B hB eps heps0 k hDbound hx
-
-omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
-    [DecidableEq Idx] in
 theorem mixed_oneStep_top {r : ℕ} {u : Set M} (hu : IsOpen u)
     (frame : Idx → (x : M) → TangentSpace I x)
     (chrG chrH : M → Idx → Idx → Idx → Real)
@@ -239,25 +214,15 @@ theorem mixed_oneStep_top {r : ℕ} {u : Set M} (hu : IsOpen u)
       (Finset.sum_nonneg fun j _ => compL2_nonneg _)
   linarith [h', hmono]
 
-theorem exists_joint_uniform_bound_of_two_index_recurrence (L : ℕ) (A : ℕ → Real) (hA : ∀ n : ℕ, 0 ≤ A n)
-    (K : Real) (hK0 : 0 ≤ K) :
-    ∃ C : Real, 0 ≤ C ∧
-      ∀ W : ℕ → ℕ → Real, (∀ i k, 0 ≤ W i k) →
-        (∀ i, i ≤ L → W i 0 ≤ K) →
-        (∀ i k, i + k + 1 ≤ L →
-          W i (k + 1) ≤ W (i + 1) k + A k * ∑ j ∈ Finset.range (k + 1), W i j) →
-        ∀ i k, i + k ≤ L → W i k ≤ C := by
-  exact DifferentialGeometry.Analysis.exists_uniform_bound_of_two_index_recurrence L A hA K hK0
-
 noncomputable def twoIndexRecurrenceUniformBound (L : ℕ) (A : ℕ → Real) (K : Real) : Real :=
   Classical.choose <|
-    exists_joint_uniform_bound_of_two_index_recurrence L (fun n => max (A n) 0) (fun n => le_max_right (A n) 0)
+    Analysis.exists_uniform_bound_of_two_index_recurrence L (fun n => max (A n) 0) (fun n => le_max_right (A n) 0)
       (max K 0) (le_max_right K 0)
 
 theorem two_index_recurrence_uniform_bound_nonneg (L : ℕ) (A : ℕ → Real) (K : Real) :
     0 ≤ twoIndexRecurrenceUniformBound L A K :=
   (Classical.choose_spec <|
-    exists_joint_uniform_bound_of_two_index_recurrence L (fun n => max (A n) 0) (fun n => le_max_right (A n) 0)
+    Analysis.exists_uniform_bound_of_two_index_recurrence L (fun n => max (A n) 0) (fun n => le_max_right (A n) 0)
       (max K 0) (le_max_right K 0)).1
 
 theorem two_index_recurrence_uniform_bound_spec (L : ℕ) (A : ℕ → Real) (hA : ∀ n : ℕ, 0 ≤ A n)
@@ -279,7 +244,7 @@ theorem two_index_recurrence_uniform_bound_spec (L : ℕ) (A : ℕ → Real) (hA
     simpa only [hAmax] using hOne i k hik
   simpa only [twoIndexRecurrenceUniformBound] using
     (Classical.choose_spec <|
-      exists_joint_uniform_bound_of_two_index_recurrence L (fun n => max (A n) 0) (fun n => le_max_right (A n) 0)
+      Analysis.exists_uniform_bound_of_two_index_recurrence L (fun n => max (A n) 0) (fun n => le_max_right (A n) 0)
         (max K 0) (le_max_right K 0)).2 W hW0 hBase' hOne'
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]

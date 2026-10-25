@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -446,7 +447,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
     rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g x v), hv_len]
   have hinner_w : g.inner x w w = 1 := by
     dsimp only [w]
-    rw [gInner_smul_self (I := I) g x ell⁻¹ v, hinner_v,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x ell⁻¹ v, hinner_v,
       ← mul_pow, inv_mul_cancel₀ hell0, one_pow]
   have hell_smul : ell • w = v := by
     dsimp only [w]

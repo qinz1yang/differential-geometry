@@ -100,16 +100,6 @@ private theorem fixed_jet_bdd
   refine ⟨B, hB, fun i x => ?_⟩
   simpa only [P] using hjet i 0 (Set.mem_singleton 0) x
 
-private lemma grid_mono {a b : ℕ → ℝ}
-    (ha : ∀ j, 0 ≤ a j) (hab : ∀ j, a j ≤ b j) (i : ℕ) :
-    DifferentialGeometry.Combinatorics.antidiagonalTupleGrid a i ≤
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid b i := by
-  classical
-  rw [DifferentialGeometry.Combinatorics.antidiagonalTupleGrid,
-    DifferentialGeometry.Combinatorics.antidiagonalTupleGrid]
-  refine Finset.sum_le_sum (fun n _ => Finset.sum_le_sum (fun e _ => ?_))
-  exact Finset.prod_le_prod₀ (fun m _ => ha (e m)) (fun m _ => hab (e m))
-
 omit [SigmaCompactSpace M] in
 private theorem flux_jet_of_bdd
     (q : SmoothRiemannianMetric I M) {alpha : Type*}
@@ -180,7 +170,7 @@ theorem fluxDiv_jet_bdd
         ((iteratedCovGrad (I := I) q 1 2 i (W t)).toSection x) ≤ B (i + 1) := by
     intro i t ht x
     simp only [W]
-    rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M)]
+    rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M)]
     exact hB (i + 1) t ht x
   obtain ⟨D, hD_nn, hD⟩ := appRS_jet_bdd (I := I) (M := M) q Q W A F
     (fun i => B (i + 1)) hF_nn (fun i => hB_nn (i + 1)) hQ hW
@@ -407,7 +397,7 @@ theorem lapCoeff_slab
         ccTensorBilinSymm (I := I) q (P s) y v w := by
     intro s hs y v w
     simp only [P]
-    rw [metricDifference_symVal (I := I) (M := M)]
+    rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal (I := I) (M := M)]
     ring
   have hsmall : ∀ s, s ∈ A →
       metricCauchySchwarzBound (I := I) q
@@ -579,7 +569,7 @@ theorem cc_lap_uniform
   have htie : ∀ y v w, h.inner y v w = q.inner y v w + k y v w := by
     intro y v w
     simp only [k, K]
-    rw [metricDifference_symVal (I := I) (M := M)]
+    rw [DifferentialGeometry.Analysis.Spectral.metricDifference_symVal (I := I) (M := M)]
     ring
   have hsmall : metricCauchySchwarzBound (I := I) q k (1 / 4 : ℝ) := by
     simpa only [q, h, K, k] using (hm s hsm).2.1

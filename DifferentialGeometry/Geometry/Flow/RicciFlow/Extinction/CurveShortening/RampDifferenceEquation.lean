@@ -153,46 +153,6 @@ variable (c : ProductCurve M)
 section ScalarMaximumPrinciple
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
-private theorem velocity_contMDiff (γ : ℝ → M)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) :
-    ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun x => TotalSpace.mk' E (γ x) (mfderiv 𝓘(ℝ, ℝ) I γ x (1 : ℝ))) := by
-  have hunit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
-      (fun x : ℝ => TotalSpace.mk' ℝ
-        (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ)) := by
-    intro x
-    rw [contMDiffAt_totalSpace]
-    refine ⟨contMDiffAt_id, ?_⟩
-    simpa only [trivializationAt_model_space_apply] using
-      (contMDiffAt_const (c := (1 : ℝ)))
-  change ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-    (tangentMap 𝓘(ℝ, ℝ) I γ ∘ fun x : ℝ =>
-      TotalSpace.mk' ℝ (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ))
-  exact (hγ.contMDiff_tangentMap (le_refl _)).comp hunit
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
-private theorem inner_contDiff (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (V W : ∀ x, TangentSpace I (γ x))
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
-    (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun x => TotalSpace.mk' E (γ x) (V x)))
-    (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun x => TotalSpace.mk' E (γ x) (W x))) :
-    ContDiff ℝ ∞ (fun x => g.inner (γ x) (V x) (W x)) := by
-  have htotal : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun x => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ)
-        (γ x) (g.inner (γ x) (V x) (W x))) := by
-    apply ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E)
-    · exact g.contMDiff.comp hγ
-    · exact hV
-    · exact hW
-  apply contMDiff_iff_contDiff.mp
-  intro x
-  have hx := htotal x
-  simp only [contMDiffAt_totalSpace] at hx
-  exact hx.2
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 private theorem speed_contDiff (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (hlambda : 0 < lambda) (t : ℝ) (ht : t ∈ J) :
@@ -203,10 +163,10 @@ private theorem speed_contDiff (g : ℝ → SmoothRiemannianMetric I M) (lambda 
   have hX : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (c.projection.lift x t)
         (c.projection.X (I := I) x t)) := by
-    have h := velocity_contMDiff (E := E) (H := H) (I := I) (M := M)
+    have h := slice_velocity_contMDiff (E := E) (H := H) (I := I) (M := M)
       (fun x : ℝ => c.projection.lift x t) hγ
     simpa only [CurveMap.X] using h
-  have hinner := inner_contDiff (E := E) (H := H) (I := I) (M := M) (g t)
+  have hinner := slice_inner_contDiff (E := E) (H := H) (I := I) (M := M) (g t)
     (fun x : ℝ => c.projection.lift x t)
     (fun x => c.projection.X x t) (fun x => c.projection.X x t) hγ hX hX
   have hslice : ContDiff ℝ ∞ (fun x : ℝ => c.y x t) := by
@@ -242,81 +202,6 @@ private theorem speed_contDiff (g : ℝ → SmoothRiemannianMetric I M) (lambda 
       (le_add_of_nonneg_right (mul_nonneg (by positivity) (mul_self_nonneg _)))
   · exact add_pos_of_nonneg_of_pos (metric_inner_self_nonneg (g t) _ _)
       (mul_pos (pow_pos hlambda 2) (mul_self_pos.mpr h2))
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
-private theorem deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : ℝ}
-    (hmax : IsLocalMax G x₀) (hG : ContDiffAt ℝ 2 G x₀) :
-    deriv (deriv G) x₀ ≤ 0 := by
-  by_contra hcon
-  rw [not_le] at hcon
-  have hd0 : deriv G x₀ = 0 := hmax.deriv_eq_zero
-  have h2 : HasDerivAt (deriv G) (deriv (deriv G) x₀) x₀ :=
-    ((hG.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num)).hasDerivAt
-  have hEv : ∀ᶠ y in 𝓝 x₀, y ≠ x₀ → deriv (deriv G) x₀ / 2 < slope (deriv G) x₀ y :=
-    eventually_nhdsWithin_iff.mp
-      (h2.tendsto_slope.eventually (eventually_gt_nhds (by linarith only [hcon])))
-  obtain ⟨δ, hδpos, hδ⟩ := Metric.eventually_nhds_iff.mp hEv
-  obtain ⟨ε, hεpos, hε⟩ := Metric.eventually_nhds_iff.mp hmax
-  obtain ⟨v, hvopen, hvmem, hvCD⟩ :=
-    (hG.contDiffWithinAt (s := univ)).contDiffOn' (m := 2) le_rfl (by simp)
-  have hvmem' : v ∈ 𝓝 x₀ := hvopen.mem_nhds hvmem
-  have hvCD' : ContDiffOn ℝ 2 G v := by simpa using hvCD
-  obtain ⟨ρ, hρpos, hρ⟩ := Metric.mem_nhds_iff.mp hvmem'
-  have hm : 0 < min δ (min ε ρ) := lt_min hδpos (lt_min hεpos hρpos)
-  have hhδ : min δ (min ε ρ) / 2 < δ := by
-    have := min_le_left δ (min ε ρ); linarith only [this, hδpos]
-  have hhε : min δ (min ε ρ) / 2 < ε := by
-    have h1 := min_le_right δ (min ε ρ); have h2 := min_le_left ε ρ; linarith only [h1, h2, hεpos]
-  have hhρ : min δ (min ε ρ) / 2 < ρ := by
-    have h1 := min_le_right δ (min ε ρ); have h2 := min_le_right ε ρ; linarith only [h1, h2, hρpos]
-  have hderivpos : ∀ y ∈ Ioo x₀ (x₀ + min δ (min ε ρ) / 2), 0 < deriv G y := by
-    intro y hy
-    have hdist : dist y x₀ < δ := by
-      rw [Real.dist_eq, abs_of_pos (by linarith only [hy.1])]
-      linarith only [hy.2, hhδ]
-    have hne : y ≠ x₀ := by linarith only [hy.1]
-    have hb := hδ hdist hne
-    have hsl : slope (deriv G) x₀ y = deriv G y / (y - x₀) := by
-      rw [slope_def_field, hd0, sub_zero]
-    rw [hsl] at hb
-    have hyx : 0 < y - x₀ := by linarith only [hy.1]
-    have : 0 < deriv G y / (y - x₀) := by linarith only [hb, hcon]
-    exact (div_pos_iff_of_pos_right hyx).mp this
-  have hcont : ContinuousOn G (Icc x₀ (x₀ + min δ (min ε ρ) / 2)) := by
-    refine hvCD'.continuousOn.mono ?_
-    intro y hy
-    refine hρ ?_
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    exact ⟨by linarith only [hy.1, hm, hρpos], by linarith only [hy.2, hhρ]⟩
-  have hmono := strictMonoOn_of_deriv_pos (convex_Icc _ _) hcont
-    (fun y hy => by
-      rw [interior_Icc] at hy
-      exact hderivpos y hy)
-  have hlt : G x₀ < G (x₀ + min δ (min ε ρ) / 2) :=
-    hmono (left_mem_Icc.mpr (by linarith only [hm]))
-      (right_mem_Icc.mpr (by linarith only [hm])) (by linarith only [hm])
-  have hle : G (x₀ + min δ (min ε ρ) / 2) ≤ G x₀ :=
-    hε (by rw [Real.dist_eq, abs_lt]; exact ⟨by linarith only [hm, hεpos], by linarith only [hhε]⟩)
-  linarith only [hlt, hle]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
-private theorem deriv_inv_mul_nonpos {σ φ : ℝ → ℝ} {x₀ L : ℝ}
-    (hσ : ContinuousAt σ x₀) (hσpos : 0 < σ x₀)
-    (hφ0 : φ x₀ = 0) (hφ : HasDerivAt φ L x₀) (hL : L ≤ 0) :
-    deriv (fun y => (σ y)⁻¹ * φ y) x₀ ≤ 0 := by
-  have hderiv : HasDerivAt (fun y => (σ y)⁻¹ * φ y) ((σ x₀)⁻¹ * L) x₀ := by
-    rw [hasDerivAt_iff_tendsto_slope]
-    have h1 : Tendsto (fun y => (σ y)⁻¹) (𝓝[≠] x₀) (𝓝 ((σ x₀)⁻¹)) :=
-      (hσ.inv₀ (ne_of_gt hσpos)).tendsto.mono_left inf_le_left
-    have h2 : Tendsto (fun y => (φ y - φ x₀) / (y - x₀)) (𝓝[≠] x₀) (𝓝 L) := by
-      simpa only [slope_fun_def_field] using hφ.tendsto_slope
-    refine Tendsto.congr' ?_ (h1.mul h2)
-    filter_upwards [self_mem_nhdsWithin] with y hy
-    simp only [slope_def_field]
-    rw [hφ0]
-    ring
-  rw [hderiv.deriv]
-  exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr hσpos.le) hL
 
 end ScalarMaximumPrinciple
 
@@ -498,7 +383,7 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
       (WithTop.coe_le_coe.mpr le_top))
   have hderiv0 : deriv (fun x => f x p₀.2) p₀.1 = 0 := hlocmaxf.deriv_eq_zero
   have hsecond : deriv (deriv (fun x => f x p₀.2)) p₀.1 ≤ 0 :=
-    deriv_deriv_nonpos_of_isLocalMax hlocmaxf hslice2
+    mp_deriv_deriv_nonpos_of_isLocalMax hlocmaxf hslice2
   have hds0 : c.ds g lambda f p₀.1 p₀.2 = 0 := by
     simp only [ProductCurve.ds, hderiv0, mul_zero]
   have hdsds : c.ds g lambda (c.ds g lambda f) p₀.1 p₀.2 ≤ 0 := by
@@ -544,7 +429,7 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
         (deriv (deriv (fun z => f z p₀.2)) p₀.1) p₀.1 :=
       ((hslice2.derivWithin (m := 1) (by norm_num)).differentiableAt
         (by norm_num)).hasDerivAt
-    have hkey := deriv_inv_mul_nonpos hσcont hσpos hderiv0 hφderiv hsecond
+    have hkey := mp_deriv_inv_mul_nonpos hσcont hσpos hderiv0 hφderiv hsecond
     have hfund : c.ds g lambda (c.ds g lambda f) p₀.1 p₀.2 =
         (c.speed g lambda p₀.1 p₀.2)⁻¹ *
           deriv (fun y => (c.speed g lambda y p₀.2)⁻¹ * deriv (fun z => f z p₀.2) y) p₀.1 :=
@@ -579,14 +464,6 @@ private theorem inner_add_left (g : ℝ → SmoothRiemannianMetric I M) (lambda 
   simp only [ProductCurve.inner, Prod.fst_add, Prod.snd_add, map_add,
     add_apply]
   ring
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
-private theorem normSq_nonneg (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
-    (V : c.Field (I := I)) (x t : ℝ) :
-    0 ≤ c.normSq g lambda V x t := by
-  have hsq : 0 ≤ (lambda * (V x t).2) * (lambda * (V x t).2) := mul_self_nonneg _
-  simp only [ProductCurve.normSq, ProductCurve.inner]
-  nlinarith only [hsq, metric_inner_self_nonneg (g t) (c.projection.lift x t) (V x t).1]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 private theorem normSq_eq_zero_of_apply_eq_zero (g : ℝ → SmoothRiemannianMetric I M)
@@ -657,11 +534,11 @@ def differenceSubsolutionOfDifferenceEquation
   periodic := hperiodic
   initial := fun x =>
     normSq_eq_zero_of_apply_eq_zero (I := I) c₁ g lambda h.field x s (h.initial x)
-  nonneg := fun x t _ => normSq_nonneg (I := I) c₁ g lambda h.field x t
+  nonneg := fun x t _ => productCurve_normSq_nonneg (I := I) c₁ g lambda h.field x t
   inequality := by
     intro x t ht
     have hsigma : 0 ≤ c₁.normSq g lambda (c₁.Ds g lambda h.field) x t :=
-      normSq_nonneg (I := I) c₁ g lambda _ x t
+      productCurve_normSq_nonneg (I := I) c₁ g lambda _ x t
     have hsplit : 2 * c₁.inner g lambda x t
         (c₁.Dt g (Icc s T) h.field x t) (h.field x t) =
         c₁.ds g lambda (c₁.ds g lambda

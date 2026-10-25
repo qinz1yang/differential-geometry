@@ -12,12 +12,9 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private castPoint castPoint_heq normSq_eq_of_metric_heq ball_mem_iff_of_metric_heq
-  trace_point_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular
-  crossing_iff_of_translated_event from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
-open private event_samePresentation_of_prefix from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
+open private castPoint castPoint_heq ball_mem_iff_of_metric_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular crossing_iff_of_translated_event from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
+open DifferentialGeometry.RicciFlow.Surgery (normSq_eq_of_metric_heq)
+open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
 open private own_threshold_native_tail_stageMetric from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 open private regularCrossing_iff_of_samePresentation_heq controlled_ball_iff_of_prefix from
@@ -178,7 +175,7 @@ theorem pushTracePoint_heq {first last : Fin (K.eventCount + 1)} {hle : first â‰
     HEq (A.pushTracePoint B (A.stageIndex j) hf' hl') (B.point j hf hl) := by
   unfold pushTracePoint
   exact (castPoint_heq _ _).trans
-    (trace_point_heq B (A.sourceStage_stageIndex j) _ _ hf hl)
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq B (A.sourceStage_stageIndex j) _ _ hf hl)
 
 private def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first â‰¤ last)
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K first last hle p) :

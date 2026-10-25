@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 
 set_option autoImplicit false
 
@@ -16,9 +17,6 @@ def hcirc (v z : ℂ) (t : ℝ) : ℂ := mobInv v (mob v z * exp ((t : ℂ) * I)
 
 def hrad (v z : ℂ) : ℂ := mob v z * (1 - conj v * z) ^ 2 / (1 - (normSq v : ℂ))
 
-theorem norm_mul_exp (m : ℂ) (t : ℝ) : ‖m * exp ((t : ℂ) * I)‖ = ‖m‖ := by
-  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-
 section Disc
 
 variable {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1)
@@ -29,7 +27,7 @@ theorem hcirc_zero : hcirc v z 0 = z := by
     mobInv_mob (normSq_lt_one_of_norm_lt hv).ne (one_sub_conj_mul_ne_zero hv hz)]
 
 theorem norm_mob_mul_exp_lt (t : ℝ) : ‖mob v z * exp ((t : ℂ) * I)‖ < 1 := by
-  rw [norm_mul_exp]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
   exact norm_mob_lt_one hv hz
 
 theorem norm_hcirc_lt_one (t : ℝ) : ‖hcirc v z t‖ < 1 :=
@@ -40,7 +38,7 @@ theorem mob_hcirc (t : ℝ) : mob v (hcirc v z t) = mob v z * exp ((t : ℂ) * I
     (one_add_conj_mul_ne_zero hv (norm_mob_mul_exp_lt hv hz t))
 
 theorem norm_mob_hcirc (t : ℝ) : ‖mob v (hcirc v z t)‖ = ‖mob v z‖ := by
-  rw [mob_hcirc hv hz, norm_mul_exp]
+  rw [mob_hcirc hv hz, DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
 
 theorem norm_mob_hcirc_other {a : ℂ} (ha : ‖a‖ < 1) (t : ℝ) :
     ‖mob a (hcirc v z t)‖ = ‖mob (mob v a) (mob v z * exp ((t : ℂ) * I))‖ := by

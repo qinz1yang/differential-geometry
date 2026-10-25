@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.I
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampContinuation
+import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
 
 noncomputable section
 
@@ -234,14 +235,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional ℝ E] in
-private theorem inner_congr_of_base_eq (g : SmoothRiemannianMetric I M) {a b : M}
-    {v w : TangentSpace I a} {v' w' : TangentSpace I b}
-    (hab : a = b) (hv : v = v') (hw : w = w') :
-    g.inner a v w = g.inner b v' w' := by
-  subst hab
-  rw [hv, hw]
-
 theorem normalVelocityError_congr {c d : CurveMap M}
     {g : ℝ → SmoothRiemannianMetric I M} {J : Set ℝ}
     (h : ∀ z t, t ∈ J → c z t = d z t) (x t : ℝ) (ht : t ∈ J) :
@@ -255,13 +248,13 @@ theorem normalVelocityError_congr {c d : CurveMap M}
     curvatureVector_congr hslice x
   have hX : c.X (I := I) x t = d.X (I := I) x t := X_congr hslice x
   have hspeed : c.speed g x t = d.speed g x t :=
-    congrArg Real.sqrt (inner_congr_of_base_eq (g t) hbase hX hX)
+    congrArg Real.sqrt (Toponogov.inner_congr_of_base_eq (g t) hbase hX hX)
   have hT : c.unitTangent g x t = d.unitTangent g x t := by
     simp only [unitTangent, hspeed, hX]
     rfl
   have hW : c.velocity (I := I) J x t - c.curvatureVector g x t =
       d.velocity (I := I) J x t - d.curvatureVector g x t := congrArg₂ (· - ·) hv hcv
-  have hi := inner_congr_of_base_eq (g t) hbase hW hT
+  have hi := Toponogov.inner_congr_of_base_eq (g t) hbase hW hT
   dsimp only [normalVelocityError]
   rw [hi, hW, hT]
   rfl
@@ -277,8 +270,8 @@ theorem areaError_congr {c d : CurveMap M}
   have hX : c.X (I := I) x t = d.X (I := I) x t :=
     X_congr (fun y => h (y : Surgery.Topology.Circle) t ht) x
   have he := normalVelocityError_congr (g := g) h x t ht
-  have hnorm := inner_congr_of_base_eq (g t) hbase he he
-  have hinnerX := inner_congr_of_base_eq (g t) hbase hX hX
+  have hnorm := Toponogov.inner_congr_of_base_eq (g t) hbase he he
+  have hinnerX := Toponogov.inner_congr_of_base_eq (g t) hbase hX hX
   simp only [normSq, speed, hnorm, hinnerX]
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap

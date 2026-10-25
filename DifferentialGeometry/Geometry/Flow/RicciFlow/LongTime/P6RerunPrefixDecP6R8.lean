@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceHistoryBridg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedDepthHIP6LT
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
 
 set_option autoImplicit false
 
@@ -24,15 +25,6 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq one_le_p6Co
 
 namespace ObservedHistory
 
-private theorem scalar_congr_P6R8H (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
-    (hm : m = m') (v : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m v)
-    (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier) (hp : HEq p p') :
-    metricScalarAt g p = metricScalarAt (H.stageMetric m' v) p' := by
-  subst hg
-  subst hm
-  obtain rfl := eq_of_heq hp
-  rfl
-
 private theorem scalar_eq_of_eventPrefix_P6R8H (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
@@ -49,7 +41,7 @@ private theorem scalar_eq_of_eventPrefix_P6R8H (K : RetainedCoreHistory.{u}) (j 
     ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ
   rw [hττ] at hmet
   rw [hττ]
-  exact scalar_congr_P6R8H K.toHistory hidx τ' _ hmet p p' hp
+  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
 private theorem scalar_eq_final_P6R8H (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
@@ -67,7 +59,7 @@ private theorem scalar_eq_final_P6R8H (K : RetainedCoreHistory.{u})
   have hmet : E.stageMetric (E.activeStage τ) τ' =
       K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric hfin hT hTs _ _
   rw [hττ]
-  exact scalar_congr_P6R8H K.toHistory hidx τ' _ hmet p p' hp
+  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
 theorem false_of_selection_eventSlab_lateHI_prefix_dec {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)

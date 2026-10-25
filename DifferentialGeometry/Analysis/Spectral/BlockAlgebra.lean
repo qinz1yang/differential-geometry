@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.HamiltonGram
+import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 
 set_option autoImplicit false
 
@@ -54,30 +55,6 @@ theorem hamiltonBlockPolarized_diag
   simp only [mul_add, Finset.sum_add_distrib]
   ring_nf
 
-private theorem hamiltonBlock_sum_swap_four
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-  calc
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-        ∑ b, ∑ a, ∑ c, ∑ d, F a b c d := by rw [Finset.sum_comm]
-    _ = ∑ b, ∑ c, ∑ a, ∑ d, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => ?_
-      rw [Finset.sum_comm]
-    _ = ∑ b, ∑ c, ∑ d, ∑ a, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => ?_
-      refine Finset.sum_congr rfl fun c _ => ?_
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ b, ∑ d, ∑ a, F a b c d := by
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ d, ∑ b, ∑ a, F a b c d := by
-      refine Finset.sum_congr rfl fun c _ => ?_
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-      refine Finset.sum_congr rfl fun c _ => ?_
-      refine Finset.sum_congr rfl fun d _ => ?_
-      rw [Finset.sum_comm]
-
 theorem hamiltonBlockPolarized_comm
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
@@ -94,7 +71,7 @@ theorem hamiltonBlockPolarized_comm
     calc
       (∑ a, ∑ b, ∑ c, ∑ d, K a b c d * U a b * V c d) =
           ∑ c, ∑ d, ∑ a, ∑ b, K a b c d * U a b * V c d :=
-        hamiltonBlock_sum_swap_four _
+        sum4Swap _
       _ = ∑ c, ∑ d, ∑ a, ∑ b, K c d a b * V c d * U a b := by
         refine Finset.sum_congr rfl fun c _ => ?_
         refine Finset.sum_congr rfl fun d _ => ?_
@@ -103,7 +80,7 @@ theorem hamiltonBlockPolarized_comm
         rw [hK c d a b]
         ring
       _ = ∑ a, ∑ b, ∑ c, ∑ d, K a b c d * V a b * U c d := by
-        rw [hamiltonBlock_sum_swap_four]
+        rw [sum4Swap]
   have hMsum :
       (∑ a, ∑ b, M a b * W a * Z b) =
         ∑ a, ∑ b, M a b * Z a * W b := by

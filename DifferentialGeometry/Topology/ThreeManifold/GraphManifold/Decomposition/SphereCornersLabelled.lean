@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersDry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersJunction
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcFaces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 
 set_option autoImplicit false
 
@@ -195,18 +196,18 @@ theorem fibre_subset_wholeVertical_iff {b : Bool} {c : sphereCircleBaseOpens}
       · change circleAntipode (unitOf (Complex.orthonormalBasisOneI.repr.symm
           (planeOfCircle (circleAntipode s)))) = s
         rw [unitOf_planeOfCircle, circleAntipode_antipode]
-    let w : ClosedCell 2 := ⟨planeOfCircle θ₀, (planeOfCircle_norm θ₀).le⟩
+    let w : ClosedCell 2 := ⟨planeOfCircle θ₀, (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one θ₀).le⟩
     let t : Icc (0 : ℝ) 1 := ⟨handleRadiusParam b t₀, handleRadiusParam_mem_Icc b ht₀⟩
     have hc' : c.val = sphereCircleEquiv.symm
         (circEndVal b, cycleHandleRadius (handleRadiusParam b (handleRadiusParam b t₀))) := by
-      rw [handleRadiusParam_involutive, htr', ← hψ]
+      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.handleRadiusParam_involutive, htr', ← hψ]
       exact (sphereCircleEquiv.symm_apply_apply c.val).symm
     have hx : sphereCircleChart (c.val, s) = (cycleS3Handle b).map (w, t) := by
-      rw [handle_eq_circle b w (planeOfCircle_norm θ₀) t]
+      rw [handle_eq_circle b w (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one θ₀) t]
       congr 1
       exact Prod.ext hc' hθ.symm
     rw [hx]
-    exact handle_mem_wholeVertical b w (planeOfCircle_norm θ₀) t
+    exact handle_mem_wholeVertical b w (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.norm_planeOfCircle_eq_one θ₀) t
 
 theorem circDefining_face_eq (f : Fin 4) :
     {c | c ∈ sphereCircleCbase ∧ circDefining f c = 0} =

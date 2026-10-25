@@ -181,74 +181,6 @@ private theorem palQuad_smooth
   · exact X.contMDiff
   · simpa [htop] using hinner
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem covDConnectionDifference_smooth
-    (gB g₀ : SmoothRiemannianMetric I M)
-    (D X Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M → Type _)) :
-    ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (fun p => covDerivConnectionDifference (I := I) gB g₀
-        (fun b => D b) (fun b => X b) (fun b => Y b) p)) := by
-  let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (LeviCivita (I := I) gB) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) gB
-  let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (LeviCivita (I := I) g₀) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₀
-  have hcast : ∀ (S : ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M → Type _)),
-      ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
-        (T% (fun b => S b)) := by
-    intro S
-    rw [show ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) from by
-      rw [ENat.coe_top_add_one]]
-    exact S.contMDiff
-  have hDXY : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
-        (fun b => X b) (fun b => Y b))) :=
-    diffSec_contMDiff (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
-      X.contMDiff (hcast Y)
-  have hDXYc : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
-      (T% (diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
-        (fun b => X b) (fun b => Y b))) := by
-    rw [show ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) from by
-      rw [ENat.coe_top_add_one]]
-    exact hDXY
-  have hA : ContMDiffOn I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (covApply (LeviCivita (I := I) gB) (fun b => D b)
-        (diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
-          (fun b => X b) (fun b => Y b)))) Set.univ :=
-    covApply_contMDiffOn (cov := LeviCivita (I := I) gB) D.contMDiff hDXYc
-  have hDX : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (covApply (LeviCivita (I := I) gB) (fun b => D b) (fun b => X b))) :=
-    contMDiffOn_univ.mp
-      (covApply_contMDiffOn (cov := LeviCivita (I := I) gB) D.contMDiff (hcast X))
-  have hDY : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (covApply (LeviCivita (I := I) gB) (fun b => D b) (fun b => Y b))) :=
-    contMDiffOn_univ.mp
-      (covApply_contMDiffOn (cov := LeviCivita (I := I) gB) D.contMDiff (hcast Y))
-  have hDYc : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
-      (T% (covApply (LeviCivita (I := I) gB) (fun b => D b) (fun b => Y b))) := by
-    rw [show ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) from by
-      rw [ENat.coe_top_add_one]]
-    exact hDY
-  have hB : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
-        (covApply (LeviCivita (I := I) gB) (fun b => D b) (fun b => X b))
-        (fun b => Y b))) :=
-    diffSec_contMDiff (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
-      hDX (hcast Y)
-  have hC : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
-        (fun b => X b)
-        (covApply (LeviCivita (I := I) gB) (fun b => D b) (fun b => Y b)))) :=
-    diffSec_contMDiff (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
-      X.contMDiff hDYc
-  rw [← contMDiffOn_univ]
-  refine ((hA.sub_section hB.contMDiffOn).sub_section hC.contMDiffOn).congr
-    (fun p _hp => ?_)
-  rfl
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem cov_sub_apply
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -453,8 +385,8 @@ theorem covDerivPal_eq
     apply covApply_contMDiffOn
     · exact D.contMDiff
     · simpa [htop] using Z.contMDiff
-  have hCXY := covDConnectionDifference_smooth (I := I) gB g₀ X Y Z
-  have hCYX := covDConnectionDifference_smooth (I := I) gB g₀ Y X Z
+  have hCXY := covDerivConnectionDifference_contMDiff (I := I) gB g₀ X Y Z
+  have hCYX := covDerivConnectionDifference_contMDiff (I := I) gB g₀ Y X Z
   have hQXY := palQuad_smooth (I := I) gB g₀ X Y Z
   have hQYX := palQuad_smooth (I := I) gB g₀ Y X Z
   have hCsub : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)

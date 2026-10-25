@@ -1,31 +1,9 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionRelative
+import DifferentialGeometry.Topology.Compactness.Tube
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-theorem exists_short_product_image_subset_of_compact
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    {S : Set X} (hS : IsCompact S) {T V O : Set Y} {a b : ℝ} (hab : a < b)
-    {f : X × ℝ → Y} (hf : ContinuousOn f (S ×ˢ Icc a b))
-    (hV : MapsTo f (S ×ˢ Icc a b) V) (ha : ∀ x ∈ S, f (x, a) ∈ T)
-    (hO : O ∈ 𝓝ˢ[V] T) :
-    ∃ c : ℝ, a < c ∧ c ≤ b ∧ f '' (S ×ˢ Icc a c) ⊆ O := by
-  have hpre := hf.preimage_mem_nhdsSetWithin hO
-  rw [show (S ×ˢ Icc a b) ∩ f ⁻¹' V = S ×ˢ Icc a b from
-    inter_eq_left.mpr hV] at hpre
-  have hcenter : S ×ˢ {a} ⊆ (S ×ˢ Icc a b) ∩ f ⁻¹' T := by
-    rintro ⟨x, t⟩ ⟨hx, ht⟩
-    change t = a at ht
-    subst t
-    exact ⟨⟨hx, le_rfl, hab.le⟩, ha x hx⟩
-  obtain ⟨U, hU, hSU⟩ := generalized_tube_lemma_right hS isCompact_singleton
-    ((nhdsSetWithin_mono_left hcenter) hpre)
-  rw [nhdsSetWithin_singleton, nhdsWithin_Icc_eq_nhdsGE hab] at hU
-  obtain ⟨c, hac, hcU⟩ := mem_nhdsGE_iff_exists_Icc_subset.mp hU
-  refine ⟨min c b, lt_min hac hab, min_le_right _ _, ?_⟩
-  rintro _ ⟨⟨x, t⟩, ⟨hx, ht⟩, rfl⟩
-  exact hSU ⟨hx, hcU ⟨ht.1, ht.2.trans (min_le_left _ _)⟩⟩
 
 open Classical in
 theorem exists_relative_annular_collar_extension_with_support
@@ -55,7 +33,7 @@ theorem exists_relative_annular_collar_extension_with_support
   obtain ⟨L, W, ρ, _, hLfin, hL, hLP, hLnhds, _, hWK, hρ, hfix, hbottom, htrace,
     hpositive, -⟩ :=
     exists_relative_annular_collar_extension K H hK hH hHK hP hab hρ₀ hW₀K hbottom₀ htrace₀
-  obtain ⟨c, hac, hcb, hcO⟩ := exists_short_product_image_subset_of_compact
+  obtain ⟨c, hac, hcb, hcO⟩ := IsCompact.exists_image_prod_Icc_subset
     (isPolyhedron_space H).isCompact hab hρ.isPiecewiseAffineOn.continuousOn
     (hρ.bijOn.mapsTo.mono_right hWK) (fun x hx => by rw [hbottom x hx]; exact hx) hO
   let W' := ρ '' (H.space ×ˢ Icc a c)

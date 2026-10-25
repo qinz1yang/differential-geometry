@@ -25,7 +25,7 @@ private theorem inclusionTangentEquiv_apply (U : TopologicalSpace.Opens M) (x : 
   rfl
 
 omit [BoundarylessManifold I M] in
-private theorem restrict_inner (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
+theorem restrict_inner (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (v w : TangentSpace I x) :
     (g.restrictOpen U).inner x v w = g.inner (x : M)
       (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by

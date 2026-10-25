@@ -20,6 +20,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Weitzenbock.IntegratedSecondOrder
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameComponentBound
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Spectral
@@ -56,16 +57,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem iteratedCovGrad_smul (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -446,18 +437,6 @@ theorem oTerm_leg_eq_connectionDifference (g₀ g₁ g₁' : SmoothRiemannianMet
   simp only [LinearMap.neg_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.flip_apply, ContinuousLinearMap.coe_coe]
   exact hbridge
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem connectionDifference_bilinear_diff_split (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (x : M)
-    (a a' dir : TangentSpace I x) :
-    RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a dir
-        - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x a' dir =
-      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (a - a') dir
-        + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x a' dir := by
-  rw [← connectionDifference_endpoint_cocycle (I := I) g₀ g₁ g₁' x a' dir]
-  rw [map_sub, sub_apply]
-  abel
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -1027,7 +1006,7 @@ def lowerFlatCLM (g₁' : SmoothRiemannianMetric I M) (x : M) :
         have h : ((g₁'.inner x (v + v')).toLinearMap : Module.Dual ℝ (TangentSpace I x))
             = (g₁'.inner x v).toLinearMap + (g₁'.inner x v').toLinearMap := by
           ext w; simp [map_add]
-        rw [h, dualToCotangent_addC]
+        rw [h, dualToCotangent_add']
       map_smul' := fun c v => by
         have h : ((g₁'.inner x (c • v)).toLinearMap : Module.Dual ℝ (TangentSpace I x))
             = c • (g₁'.inner x v).toLinearMap := by
@@ -1134,32 +1113,6 @@ lemma combinedLowerRaisedEndo0_eq_metricSharp_flatDiff
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-theorem metricFlat_chartComponent_contMDiffOn_local (g : SmoothRiemannianMetric I M)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (γ : M) (j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => (g.inner b (Y b)).toLinearMap
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) γ j b))
-      (chartAt H γ).source := by
-  have h_total : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun b : M => (⟨b, g.inner b (Y b)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) γ j b)⟩ :
-        TotalSpace ℝ (Bundle.Trivial M ℝ)))
-      (trivializationAt E (TangentSpace I) γ).baseSet :=
-    ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id)
-      g.contMDiff.contMDiffOn Y.contMDiff.contMDiffOn
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) γ j)
-  have hbase_eq :
-      (trivializationAt E (TangentSpace I) γ).baseSet = (chartAt H γ).source :=
-    DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source (I := I) γ
-  rw [hbase_eq] at h_total
-  intro b hb
-  have hpb := h_total b hb
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
-  exact hpb.2
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 theorem metricFlatDiff_chartComponent_contMDiffOn_local (g₁ g₁' : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (γ : M) (j : Fin (Module.finrank ℝ E)) :
@@ -1167,8 +1120,8 @@ theorem metricFlatDiff_chartComponent_contMDiffOn_local (g₁ g₁' : SmoothRiem
       (fun b : M => ((g₁'.inner b (Y b)).toLinearMap - (g₁.inner b (Y b)).toLinearMap)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) γ j b))
       (chartAt H γ).source := by
-  have h0 := metricFlat_chartComponent_contMDiffOn_local (I := I) g₁' Y γ j
-  have h1 := metricFlat_chartComponent_contMDiffOn_local (I := I) g₁ Y γ j
+  have h0 := DifferentialGeometry.Analysis.Sobolev.TensorHilbert.metricFlat_chartComponent_contMDiffOn (I := I) g₁' Y γ j
+  have h1 := DifferentialGeometry.Analysis.Sobolev.TensorHilbert.metricFlat_chartComponent_contMDiffOn (I := I) g₁ Y γ j
   refine (h0.sub h1).congr ?_
   intro b hb
   rw [LinearMap.sub_apply]

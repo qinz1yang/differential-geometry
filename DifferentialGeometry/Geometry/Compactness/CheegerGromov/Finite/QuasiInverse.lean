@@ -17,17 +17,6 @@ open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 
 universe u v w
 
-theorem exists_pointedBallApprox_of_injOn_of_distortion
-    {N Y : Type*} [MetricSpace N] [MetricSpace Y] {q : N} {p : Y} {f : N → Y} (hfq : f q = p)
-    {R ε b : ℝ} (hε : 0 < ε) (hεR : ε < R) (hRb : R + ε ≤ b)
-    (hinj : InjOn f (ball q b))
-    (hdist : ∀ x ∈ ball q b, ∀ y ∈ ball q b, |dist (f x) (f y) - dist x y| < ε)
-    (hcov : closedBall p R ⊆ f '' ball q b) :
-    ∃ h : PointedBallApprox p q R ε,
-      ∀ x ∈ ball q b, ∀ hx : dist (f x) p ≤ R, h.toFun ⟨f x, hx⟩ = x := by
-  exact DifferentialGeometry.MetricGeometry.PointedBallApprox.exists_of_injOn_of_distortion
-    hfq hε hεR hRb hinj hdist hcov
-
 theorem exists_quasiInverse_of_comparison_maps
     {N : Type*} [MetricSpace N] {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)]
     (q : N) (p : ∀ i, Y i) (j : ∀ i, N → Y i) (hpt : ∀ i, j i q = p i)

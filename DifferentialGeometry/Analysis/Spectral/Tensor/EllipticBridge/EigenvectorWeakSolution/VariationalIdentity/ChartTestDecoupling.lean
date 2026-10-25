@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightLimit
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.CovariantComponentBound
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -38,18 +40,9 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma mvfderiv_apply_scalar (f : M → ℝ) (x : M) (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v := by
-  simp only [mvfderiv, ContinuousLinearMap.comp_apply,
-    ContinuousLinearEquiv.coe_coe]
-  simp only [NormedSpace.fromTangentSpace]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma covGradBundle_trivFibre_eq
+lemma covGradBundle_trivFibre_eq
     (r s : ℕ) (α : M) (b : M)
     (Φ : TangentSpace I b →L[ℝ] TensorRSSpace r s I b) :
     (trivializationAt (E →L[ℝ] TensorRSModel r s ℝ E)
@@ -123,40 +116,6 @@ theorem tensorChartComponentRaw_prependCovGradSlot
     smul_apply, smul_eq_mul]
   congr 1
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma partialDeriv_scalarOnE_eq_euclidPartial
-    (f : M → ℝ) (α : M) (m : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α f)
-        (extChartAt I α ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      euclidPartial (E := E) m (chartPushedRaw I α f) y := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  rw [euclidPartial_def]
-  have hpushed_eq :
-      chartPushedRaw I α f =ᶠ[𝓝 y]
-        ((scalarOnE (I := I) α f) ∘ (toEuclidean (E := E)).symm) := by
-    have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      chartTargetEuclid_isOpen (I := I) (M := M) α
-    filter_upwards [hopen.mem_nhds hy] with z hz
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α f hz]
-    rfl
-  rw [Filter.EventuallyEq.fderiv_eq hpushed_eq]
-  rw [(toEuclidean (E := E)).symm.comp_right_fderiv
-    (f := scalarOnE (I := I) α f) (x := y)]
-  rw [ContinuousLinearMap.comp_apply]
-  rw [show (toEuclidean (E := E)).symm.toContinuousLinearMap
-      (EuclideanSpace.single m (1 : ℝ)) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m from by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]; rfl]
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
-  rw [show (toEuclidean (E := E)).symm y = extChartAt I α b from hphi_b.symm]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial
     (ζ : C^∞⟮I, M; ℝ⟯) (α : M)
@@ -185,7 +144,7 @@ private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial
   rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt (I := I) α
     (ζ.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt
     hb_chart hb_int m]
-  exact partialDeriv_scalarOnE_eq_euclidPartial (I := I) (M := M)
+  exact partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw (I := I) (M := M)
     (ζ : M → ℝ) α m hy
 
 omit [CompactSpace M] in
@@ -200,27 +159,6 @@ private lemma tensorCovDerivAt_sum_smul_dir
         c m • tensorCovDerivAt (I := I) (M := M) g r s S b (v m) := by
   classical
   simp only [tensorCovDerivAt_def, map_sum, map_smul]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma symm_mem_chartLeviCivitaGoodSet
-    (α : M) {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-      chartLeviCivitaGoodSet (I := I) α := by
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  have hb_chart : b ∈ (chartAt H α).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
-  have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  have hb_int :
-      extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) := by
-    rw [hphi_b, (isOpen_extChartAt_target (I := I) α).interior_eq]
-    exact hy_pre
-  refine ⟨⟨?_, ?_⟩, hb_int⟩
-  · rw [extChartAt_source]; exact hb_chart
-  · rw [TangentBundle.trivializationAt_baseSet]; exact hb_chart
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -274,7 +212,7 @@ theorem tensorChartComponentRaw_covDerivAlongGrad
   have hb_chart : b ∈ (chartAt H α).source :=
     symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α :=
-    symm_mem_chartLeviCivitaGoodSet (I := I) (M := M) α hy
+    chartBasePoint_mem_goodSet (I := I) (M := M) α hy
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]; exact hb_chart
   have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
@@ -318,7 +256,7 @@ theorem tensorChartComponentRaw_covDerivAlongGrad
   congr 1
   rw [tensorCovDerivAt_eq_chartTensorRSCovariantDerivative (I := I) (M := M)
     g r s S α m hb_good]
-  exact covDerivComponent_eq_euclidPartial_add_lowerOrder (I := I) (M := M)
+  exact DifferentialGeometry.Analysis.Laplacian.TensorRegularity.covDerivComponent_eq_euclidPartial_add_lowerOrder (I := I) (M := M)
     g r s S α m Idx Jdx hy
 
 noncomputable def crossLeftTestCoeff
@@ -428,7 +366,7 @@ theorem gradChartCoeff_eq_gradChartCoeffEuclid
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) m j =
       chartInvGramEuclid (I := I) g α m j y from by
     rw [chartInvGramEuclid_def, chartInvGramOnE_def]]
-  rw [partialDeriv_scalarOnE_eq_euclidPartial (I := I) (M := M) ζ α j hy]
+  rw [partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw (I := I) (M := M) ζ α j hy]
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -445,26 +383,6 @@ theorem gradChartCoeffEuclid_contDiffOn
   refine ContDiffOn.sum (fun j _ => ?_)
   exact (chartInvGramEuclid_contDiffOn (I := I) (M := M) g α m j).mul
     (euclidPartial_contDiffOn_target (I := I) (M := M) α j hbump)
-
-omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma covDerivLowerOrderTerm_rotatedTestSection_eqOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
-    {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
-    (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (m : Fin (Module.finrank ℝ E)) (Q : CompIdx E r s)
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    covDerivLowerOrderTerm (I := I) (M := M) g r s
-        (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)
-        α m Q.1 Q.2 y =
-      lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ m Q y *
-        chartPushedRaw I α χ y := by
-  classical
-  rw [covDerivLowerOrderTerm_def, lowerOrderRotationLOCoeff, Finset.sum_mul]
-  refine Finset.sum_congr rfl (fun p _ => ?_)
-  rw [rotatedTestSection_chartComp (I := I) (M := M) g r s α P₀ hχs hχt p hy]
-  ring
 
 noncomputable def crossRightTestGradCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -607,7 +525,7 @@ theorem tensorComponentEuclid_covDerivAlongGrad_rotatedTestSection_eqOn
           Q.1 Q.2 from rfl]
     rw [euclidPartial_chartPushedRaw_rotatedTestSection_eqOn (I := I) (M := M)
       g r s α P₀ hχs hχt Q m hy]
-    rw [covDerivLowerOrderTerm_rotatedTestSection_eqOn (I := I) (M := M)
+    rw [covDerivLowerOrderTerm_rotatedTestSection_eq (I := I) (M := M)
       g r s α P₀ hχs hχt m Q hy]
     ring
   rw [Finset.sum_congr rfl (fun m _ => hterm m)]

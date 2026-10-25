@@ -238,45 +238,4 @@ theorem exists_sign_raw_alignment {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
   rw [hfy] at h
   exact h
 
-theorem edge_value_inherited {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
-    (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
-    ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
-    ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
-      (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-      (P : BoundaryCollarPacket W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
-      {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {Kf : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n : ℝ}
-      (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
-      1 ≤ K → 0 ≤ Λ →
-      (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y) →
-      (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
-        ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) →
-      (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
-        ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
-      (∀ p, 0 < distanceToBoundary W g p →
-        n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
-          (distanceToBoundary W g p).toReal / ρ p) →
-      32 * η⁻¹ ≤ n → 0 < β 1 → 2 * β 1 ≤ η → w₀ ≤ β 1 ^ 2 / 1000 → εB ≤ β 1 ^ 2 / 1000 →
-      20 * Δ * Λ ≤ 1 / 2 → 22 * Δ * β 1 ^ 3 < 1 → σ⁻¹ ≤ Lmax → 3 * b ≤ σ →
-      b * (2 * (20 * Δ + 1)) ≤ 1 → b < 1 / 1000000 → s < 1 / 1000000 → μ * Δ ≤ θ / 4 →
-      letI := inducedMetricSpace ĝ
-      ∀ (_ : CompleteSpace (W.pieceInterior ⊤)) (U₁ U₂ : Set (W.pieceInterior ⊤)),
-      (∀ x ∈ U₁, ENNReal.ofReal 5 < distanceToBoundary W g x) →
-      ∀ (F : LocalPacketsOn (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x)
-          (fun x => hρ x) Λ β Δ σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁ U₂)
-        (j : W.pieceInterior ⊤) (hj : j ∈ F.edge.centres) (bb : Fin P.cusp.count),
-        (∃ x ∈ tsupport (P.block bb),
-          riemannianEDistOf g j.val x < ENNReal.ofReal (20 * Δ * ρ j)) →
-      ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
-        ∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
-          |(P.height bb y - P.height bb j) / ρ j -
-            a * (F.edge.coord_BCG1 j hj y - F.edge.coord_BCG1 j hj j)| < θ := by
-  obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := exists_sign_raw_alignment hθ hν hν1 hΔ
-  refine ⟨σ, hσ, hσ1, η, hη, hη2, ?_⟩
-  intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n ĝ hK hΛ
-    hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ20 hβΔ hσL h3b hbH hb6 hs6 hμ hcN U₁ U₂ hU₁ F j hj bb
-    hmeet
-  let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
-  exact h W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ20 hβΔ hσL h3b hbH hb6 hs6 hμ
-    hcN U₁ U₂ U₁ U₂ hU₁ F F.edge F.edge.centres_subset j hj bb hmeet
-
 end DifferentialGeometry.Geometry.Collapse

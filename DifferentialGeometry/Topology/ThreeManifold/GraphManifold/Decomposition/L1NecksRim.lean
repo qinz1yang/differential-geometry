@@ -237,7 +237,7 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
     have hσs : σ (g (8 * q.2)) ∈ Icc (0 : ℝ) 1 :=
       ⟨hσnn _ (by linarith), (hσ1 _ hs).le⟩
     refine ⟨diskClamp (handleDiskMap A P q.1),
-      ⟨endCoord b (σ (g (8 * q.2))), endCoord_mem_Icc_of_mem b hσs⟩,
+      ⟨endCoord b (σ (g (8 * q.2))), Decomposition.endCoord_mem_Icc b hσs⟩,
       ⟨_, ⟨_, hs, rfl⟩, rfl⟩, ?_⟩
     rw [hN]
     exact hprodM _ (hmem hq) (hgnn _ (by linarith)) h1 _ _

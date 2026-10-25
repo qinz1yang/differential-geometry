@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Homology.Reduced.MayerVietoris
 import DifferentialGeometry.Topology.Homology.Relative.Map
+import DifferentialGeometry.Topology.Homology.MayerVietoris
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
@@ -141,25 +142,11 @@ theorem augmentedTwoCoverMap_homology_inclusion (n : ℕ) :
     HomologicalComplex.homologyMap_comp]
   rfl
 
-private theorem twoCover_open (X : TopCat.{u}) (s t : Set X)
-    (hs : IsOpen s) (ht : IsOpen t) : ∀ b, IsOpen (twoSetFamily X s t b) := by
-  intro b
-  cases b
-  · exact ht
-  · exact hs
-
-private theorem twoCover_covers (X : TopCat.{u}) (s t : Set X)
-    (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) : ∀ x : X, ∃ b, x ∈ twoSetFamily X s t b := by
-  intro x
-  rcases hcover x with h | h
-  · exact ⟨true, h⟩
-  · exact ⟨false, h⟩
-
 def reducedMayerVietorisConnectingMap (X : TopCat.{u}) (s t : Set X)
     (hs : IsOpen s) (ht : IsOpen t) (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) (n : ℕ) :
     reducedSingularHomology R X (n + 1) ⟶ reducedSingularHomology R (TopCat.of ↥(s ∩ t)) n :=
   (augmentedSmallChainHomologyIso R X (twoSetFamily X s t)
-    (twoCover_open X s t hs ht) (twoCover_covers X s t hcover) (n + 1)).inv ≫
+    (twoSetFamily_open X s t hs ht) (twoSetFamily_cover X s t hcover) (n + 1)).inv ≫
       augmentedSmallConnectingMap R X s t n
 
 @[reassoc (attr := simp)]
@@ -170,9 +157,9 @@ theorem small_inclusion_reducedMayerVietorisConnectingMap (X : TopCat.{u}) (s t 
       reducedMayerVietorisConnectingMap R X s t hs ht hcover n =
         augmentedSmallConnectingMap R X s t n := by
   change (augmentedSmallChainHomologyIso R X (twoSetFamily X s t)
-    (twoCover_open X s t hs ht) (twoCover_covers X s t hcover) (n + 1)).hom ≫
+    (twoSetFamily_open X s t hs ht) (twoSetFamily_cover X s t hcover) (n + 1)).hom ≫
       ((augmentedSmallChainHomologyIso R X (twoSetFamily X s t)
-        (twoCover_open X s t hs ht) (twoCover_covers X s t hcover) (n + 1)).inv ≫ _) = _
+        (twoSetFamily_open X s t hs ht) (twoSetFamily_cover X s t hcover) (n + 1)).inv ≫ _) = _
   rw [Iso.hom_inv_id_assoc]
 
 @[simp]
@@ -191,7 +178,7 @@ theorem reducedMayerVietorisConnectingMap_naturality
       reducedMayerVietorisConnectingMap R X s t hsO htO hcover n ≫
         reducedSingularHomologyMap R (relativeSubspaceMap f (hs.inter_inter ht)) n := by
   have := quasiIso_augmentedSmallChainMap R X (twoSetFamily X s t)
-    (twoCover_open X s t hsO htO) (twoCover_covers X s t hcover)
+    (twoSetFamily_open X s t hsO htO) (twoSetFamily_cover X s t hcover)
   apply (cancel_epi (HomologicalComplex.homologyMap
     (augmentedSmallChainMap R X (twoSetFamily X s t)) (n + 2))).mp
   simp only [← Category.assoc]
@@ -312,7 +299,7 @@ theorem reducedMayerVietorisConnectingMap_swap (X : TopCat.{u}) (s t : Set X)
       -(reducedMayerVietorisConnectingMap R X s t hs ht hcover n ≫
         reducedSingularHomologyMap R (twoCoverIntersectionSwap X s t) n) := by
   have := quasiIso_augmentedSmallChainMap R X (twoSetFamily X s t)
-    (twoCover_open X s t hs ht) (twoCover_covers X s t hcover)
+    (twoSetFamily_open X s t hs ht) (twoSetFamily_cover X s t hcover)
   have hi := congrArg (fun φ ↦ HomologicalComplex.homologyMap φ (n + 2))
     (augmentedTwoCoverSwap_inclusion R X s t)
   simp only [HomologicalComplex.homologyMap_comp] at hi

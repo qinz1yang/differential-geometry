@@ -13,18 +13,6 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-theorem convolution_fderiv_eq_convolution_weakPartial_of_support
-    {u g : E → ℝ} {i : Fin d} {Ω : Set E}
-    (hweak : DeGiorgi.HasWeakPartialDeriv i g u Ω)
-    {φ : E → ℝ} (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ)
-    (hφ_compact : HasCompactSupport φ) (x : E)
-    (hsupport : ∀ y, x - y ∈ tsupport φ → y ∈ Ω) :
-    ((fun y => (fderiv ℝ φ y) (EuclideanSpace.single i 1))
-        ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] u) x =
-      (φ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) x := by
-  exact convolution_fderiv_eq_convolution_weak_partial_of_support
-    hweak hφ_smooth hφ_compact x hsupport
-
 theorem mollifyEps_partial_eq_mollifyEps_weakPartial_of_closedBall_subset
     {ε : ℝ} (hε : 0 < ε)
     {u g : E → ℝ} {j : Fin d} {Ω : Set E}
@@ -83,7 +71,7 @@ theorem mollifyEps_partial_eq_mollifyEps_weakPartial_of_closedBall_subset
   have hη_smooth' : ContDiff ℝ (⊤ : ℕ∞) (mollifierEps (d := d) hε) :=
     mollifierEps_smooth hε
   have h_ibp :=
-    convolution_fderiv_eq_convolution_weakPartial_of_support
+    convolution_fderiv_eq_convolution_weak_partial_of_support
       (d := d) (i := j) (g := g) (u := u) hweak hη_smooth' hη_compact x (fun y hy => by
       apply hball
       rw [mem_closedBall, dist_eq_norm]

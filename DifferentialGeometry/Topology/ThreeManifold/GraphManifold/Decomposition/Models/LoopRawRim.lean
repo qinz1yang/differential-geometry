@@ -12,7 +12,7 @@ def loopRawPieces : Set SphereCarrier.{0} :=
   (⋃ k, Set.range (standardLoopBallHandleCycle.ball k).map) ∪
     ⋃ k, Set.range (standardLoopBallHandleCycle.handle k).map
 
-private theorem rawRim_single (k : Fin standardLoopBallHandleCycle.len) :
+theorem rawRim_single (k : Fin standardLoopBallHandleCycle.len) :
     k = ⟨0, standardLoopBallHandleCycle.len_pos⟩ := by
   apply Fin.ext
   have hbound : standardLoopBallHandleCycle.len ≤ 1 := by

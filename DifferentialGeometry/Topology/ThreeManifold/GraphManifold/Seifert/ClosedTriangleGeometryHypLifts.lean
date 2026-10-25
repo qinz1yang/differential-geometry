@@ -382,7 +382,7 @@ theorem liftM_eq_liftP {x : ModelCoordinates} (hV : hb x ∈ K.D.V 0)
 theorem apexTwo_conj (z : ℂ) : hypApexTwo K.σ (conj z) = conj (hypApexTwo K.σ z) := by
   have hr : K.σ.rotTwo (conj z) = exp (2 * (K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo z) :=
     HypFold.rotTwo_refl_zero K.hσ z
-  simp only [hypApexTwo, hr, mul_pow, EuclidShape.exp_pow_eq_one (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ), one_mul,
+  simp only [hypApexTwo, hr, mul_pow, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_pow_eq_one (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ), one_mul,
     map_add, map_div₀, map_pow, map_ofNat, map_neg]
 
 theorem apexOne_refl_one (z : ℂ) :
@@ -865,11 +865,11 @@ theorem hb_screwThree (x : ModelCoordinates) :
 
 theorem planeOf_screwThree (x : ModelCoordinates) :
     planeOf (K.screwThree x) = (Circle.exp (-2 * Real.pi / K.σ.p₃) : ℂ) * planeOf x := by
-  rw [K.screwThree_apply, DifferentialGeometry.Geometry.screwDiffeomorph_apply', planeOf_add_fibreShift, planeOf_planeRotation,
+  rw [K.screwThree_apply, DifferentialGeometry.Geometry.screwDiffeomorph_apply, planeOf_add_fibreShift, planeOf_planeRotation,
     coe_pThree]
 
 theorem two_screwThree (x : ModelCoordinates) : K.screwThree x 2 = x 2 - K.ℓ * K.k₃ := by
-  rw [K.screwThree_apply, DifferentialGeometry.Geometry.screwDiffeomorph_apply']
+  rw [K.screwThree_apply, DifferentialGeometry.Geometry.screwDiffeomorph_apply]
   simp only [PiLp.add_apply, planeRotation_apply_two, fibreShift_apply_two, coe_pThree, k₃]
   ring
 

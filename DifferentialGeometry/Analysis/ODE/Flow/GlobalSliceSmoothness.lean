@@ -333,7 +333,7 @@ theorem exists_flow_on
           ((hετ p hp).trans (min_le_left _ _ |>.trans (half_le_self (hδ p).le)))
     exact hLΩ (interior_subset (hball p hpair))
 
-private theorem flow_slice_right_on_core
+theorem flow_slice_right_on_core
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Ω : Set E} (hΩ : IsOpen Ω)
     {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
@@ -465,7 +465,7 @@ private theorem flow_slice_right_on_core
   rw [hgrid_N] at htargetSmooth
   exact htargetSmooth.contDiffWithinAt
 
-private theorem flow_joint_right_on_core
+theorem flow_joint_right_on_core
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Ω : Set E} (hΩ : IsOpen Ω)
     {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
@@ -600,50 +600,6 @@ theorem contDiffOn_solutionFamily_of_stays
   let h : ContDiffOn ℝ ∞ (uncurry γ) (A ×ˢ Icc a b) := haug.snd
   exact h
 
-theorem flow_joint_right_on
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    {Ω : Set E} (hΩ : IsOpen Ω)
-    {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
-    {A : Set P} (hA : IsOpen A)
-    {a b : ℝ}
-    {a₀ : P → E} (ha₀ : ContDiffOn ℝ ∞ a₀ A)
-    {γ : P → ℝ → E}
-    (hγ : ∀ p ∈ A,
-      γ p a = a₀ p ∧
-      IsIntegralCurveOn (γ p) (fun _ => v) (Icc a b))
-    (hstay : ∀ p ∈ A, MapsTo (γ p) (Icc a b) Ω) :
-    ContDiffOn ℝ ∞ (uncurry γ) (A ×ˢ Icc a b) := by
-  have hvtd : ContDiffOn ℝ ∞ (Function.uncurry (fun _ : ℝ => v))
-      ((univ : Set ℝ) ×ˢ Ω) := by
-    change ContDiffOn ℝ ∞ (fun p : ℝ × E => v p.2) ((univ : Set ℝ) ×ˢ Ω)
-    exact hv.comp contDiffOn_snd (fun p hp => hp.2)
-  exact contDiffOn_solutionFamily_of_stays isOpen_univ hΩ hvtd hA
-    (subset_univ _) ha₀ hγ hstay
-
-theorem flow_slice_right_on
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    {Ω : Set E} (hΩ : IsOpen Ω)
-    {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
-    {A : Set P} (hA : IsOpen A)
-    {a b : ℝ}
-    {a₀ : P → E} (ha₀ : ContDiffOn ℝ ∞ a₀ A)
-    {γ : P → ℝ → E}
-    (hγ : ∀ p ∈ A,
-      γ p a = a₀ p ∧
-      IsIntegralCurveOn (γ p) (fun _ => v) (Icc a b))
-    (hstay : ∀ p ∈ A, MapsTo (γ p) (Icc a b) Ω) :
-    ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (fun p => γ p t) A := by
-  have hvtd : ContDiffOn ℝ ∞ (Function.uncurry (fun _ : ℝ => v))
-      ((univ : Set ℝ) ×ˢ Ω) := by
-    change ContDiffOn ℝ ∞ (fun p : ℝ × E => v p.2) ((univ : Set ℝ) ×ˢ Ω)
-    exact hv.comp contDiffOn_snd (fun p hp => hp.2)
-  have hjoint := contDiffOn_solutionFamily_of_stays isOpen_univ hΩ hvtd hA
-    (subset_univ _) ha₀ hγ hstay
-  intro t ht
-  have hpair : ContDiffOn ℝ ∞ (fun p : P => (p, t)) A :=
-    contDiffOn_id.prodMk contDiffOn_const
-  exact hjoint.comp hpair (fun p hp => ⟨hp, ht⟩)
-
 theorem flow_slice_right
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {v : E → E} (hv : ContDiff ℝ ∞ v)
@@ -655,7 +611,7 @@ theorem flow_slice_right
       γ p a = a₀ p ∧
       IsIntegralCurveOn (γ p) (fun _ => v) (Icc a b)) :
     ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (fun p => γ p t) A := by
-  exact flow_slice_right_on isOpen_univ hv.contDiffOn hA ha₀ hγ
+  exact flow_slice_right_on_core isOpen_univ hv.contDiffOn hA ha₀ hγ
     (fun _ _ _ _ => mem_univ _)
 
 theorem ode_slice_right_on
@@ -717,7 +673,7 @@ theorem flow_slice_smooth
       linarith
     let G : E → ℝ → E := fun x s => F x (t₀ - s)
     have hGsmooth : ContDiffOn ℝ ∞ (fun x => G x sEnd) D :=
-      flow_slice_right_on (Ω := univ) (v := fun y => -v y)
+      flow_slice_right_on_core (Ω := univ) (v := fun y => -v y)
         isOpen_univ hv.neg.contDiffOn hD (a := 0) (b := sEnd)
         (a₀ := fun x => x) contDiffOn_id
         (by
@@ -732,7 +688,7 @@ theorem flow_slice_smooth
         (fun y hy s hs => mem_univ _) sEnd ⟨hsEnd.le, le_rfl⟩
     simpa only [G, sEnd, sub_sub_cancel] using hGsmooth x hx
   · have hFsmooth : ContDiffOn ℝ ∞ (fun x => F x target) D :=
-      flow_slice_right_on (Ω := univ) (v := v)
+      flow_slice_right_on_core (Ω := univ) (v := v)
         isOpen_univ hv.contDiffOn hD (a := t₀) (b := target)
         (a₀ := fun x => x) contDiffOn_id
         (by

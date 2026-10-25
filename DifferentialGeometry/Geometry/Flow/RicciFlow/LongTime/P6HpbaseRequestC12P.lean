@@ -97,7 +97,7 @@ theorem exists_blockSteps_request (cMax : ℝ) (hcMax : 0 < cMax) (εcap : ℝ)
   exact ⟨pBase, prepared, rfl, extension,
     ⟨(le_max_left _ _).trans hDReserve, hεReserveBound, hmReserve, hscaleReserve⟩,
     (le_max_right _ _).trans hDReserve, hmReq, hcollar,
-    blockSteps_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
+    blockStep_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax hprep analytic⟩
 
 def HpbaseTwoLevel_v8_C11G2 (εW Dstar : ℝ) (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf.{u} Γf Γ ∧

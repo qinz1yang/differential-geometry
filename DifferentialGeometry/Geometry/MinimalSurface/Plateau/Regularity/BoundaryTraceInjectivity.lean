@@ -13,14 +13,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-private theorem injective_circleMap_of_strictMono_lift
-    {σ : C(loopCircle, loopCircle)} {a : ℝ → ℝ}
-    (ha : Continuous a) (hmono : StrictMono a)
-    (hperiod : ∀ t, a (t + 1) = a t + 1)
-    (hlift : ∀ t : ℝ, (a t : loopCircle) = σ (t : loopCircle)) :
-    Function.Injective σ :=
-  DifferentialGeometry.Topology.injective_circleMap_of_strictMono_lift ha hmono hperiod hlift
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 

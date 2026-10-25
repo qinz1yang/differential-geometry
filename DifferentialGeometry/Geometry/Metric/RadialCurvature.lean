@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import DifferentialGeometry.Geometry.Metric.RadialConnection
+import DifferentialGeometry.Analysis.Calculus.NormDerivative
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
@@ -72,18 +73,6 @@ private theorem riemann_model
   change _ + coeff g x u (coeff g x v z) -
     (_ + coeff g x v (coeff g x u z)) = _
   abel
-omit [FiniteDimensional ℝ E] in
-private theorem norm_deriv {x : E} (hx : x ≠ 0) :
-    HasFDerivAt (fun y : E => ‖y‖) (‖x‖⁻¹ • innerSL ℝ x) x := by
-  have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
-  have h := (hasStrictFDerivAt_norm_sq x).hasFDerivAt.sqrt (pow_ne_zero 2 hn)
-  convert h using 1
-  · funext y
-    simp only [Real.sqrt_sq (norm_nonneg y)]
-  · ext u
-    simp only [smul_apply, smul_eq_mul, Real.sqrt_sq (norm_nonneg x)]
-    field_simp
-    simp [mul_comm]
 
 private def expr (A B C : ℝ → ℝ) (y u v : E) : E :=
   A ‖y‖ • (⟪y, u⟫_ℝ • v + ⟪y, v⟫_ℝ • u) +
@@ -100,7 +89,7 @@ private theorem expr_fderiv {A B C : ℝ → ℝ} {A' B' C' : ℝ} {x : E}
         C' / ‖x‖ * ⟪x, t⟫_ℝ * ⟪x, u⟫_ℝ * ⟪x, v⟫_ℝ +
         C ‖x‖ * (⟪t, u⟫_ℝ * ⟪x, v⟫_ℝ + ⟪x, u⟫_ℝ * ⟪t, v⟫_ℝ)) • x +
       (B ‖x‖ * ⟪u, v⟫_ℝ + C ‖x‖ * ⟪x, u⟫_ℝ * ⟪x, v⟫_ℝ) • t := by
-  have hnorm := norm_deriv hx
+  have hnorm := Analysis.hasFDerivAt_norm hx
   have hAN := hA.comp_hasFDerivAt x hnorm
   have hBN := hB.comp_hasFDerivAt x hnorm
   have hCN := hC.comp_hasFDerivAt x hnorm

@@ -57,7 +57,7 @@ def sphereArcs : ArcLayer sphereW sphereAdapted.edges sphereAdapted.circ
   sphereFaces
     (sphereAdapted.handleEndLayer sphereVertexLink sphereSeamFacesLink)
       sphereAdapted.rims :=
-  (stub_exists_arcLayer spherePrepared sphereSafe sphereAdapted
+  (exists_arcLayer spherePrepared sphereSafe sphereAdapted
     sphereVertices sphereVertexLink spherePorts sphereSeams sphereFaces
     sphereSeamFacesLink (sphereAdapted.handleEndLayer sphereVertexLink
     sphereSeamFacesLink)).some

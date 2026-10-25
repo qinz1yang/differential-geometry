@@ -119,6 +119,6 @@ theorem exists_high_curvature_rescaled_curvature_bounds :
   refine ⟨(hbound x t ht hQ).1, ?_⟩
   intro a ha s hs y hy
   have h := (hbound x t ht hQ).2 a ha s hs y hy 0
-  exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) h
+  exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) h
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

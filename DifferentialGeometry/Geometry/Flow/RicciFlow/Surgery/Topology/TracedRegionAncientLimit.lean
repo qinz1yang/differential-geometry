@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.AncientPo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Measure.BallComparison
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -142,19 +143,6 @@ private theorem exists_isScaledSurvivor_of_isTracedRegion (H : ObservedHistory.{
   · intro s hs j hdom
     change scaleMetric R hR (S.base.metric ((t : ℝ) + s / R)) = _
     rw [hmetric j _ (mem_Icc_of_mem_window hR ha hs) hdom]
-
-private theorem isCompact_riemannianClosedBallOf_restrictOpen {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Opens M) (p : U) (r : ℝ)
-    (hsub : riemannianClosedBallOf g (p : M) r ⊆ U) :
-    IsCompact (riemannianClosedBallOf (g.restrictOpen U) p r) := by
-  have hK : IsCompact (Subtype.val ⁻¹' riemannianClosedBallOf g (p : M) r : Set U) :=
-    U.isOpenEmbedding'.isEmbedding.isInducing.isCompact_preimage'
-      (Geometry.Metric.isClosed_riemannianClosedBallOf g _ r).isCompact
-      (by rw [Subtype.range_coe]; exact hsub)
-  refine hK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ p r) ?_
-  intro x hx
-  exact (riemannianEDistOf_le_restrictOpen g U p x).trans hx
 
 private theorem exists_curvDerivNorm_bound_of_window {θ K : ℝ} (hθ : 0 < θ) :
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
@@ -429,7 +417,7 @@ theorem exists_ancient_pointed_flow_limit_of_isTracedRegion
       (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) x 1) := by
       rw [hn.2.2.1]
-      apply isCompact_riemannianClosedBallOf_restrictOpen
+      apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
       refine (riemannianClosedBallOf_subset_of_add_radius_le _ (Nat.cast_nonneg _) zero_le_one
         ?_ hx).trans (hsubW k n hn)
       push_cast

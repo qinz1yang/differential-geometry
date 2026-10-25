@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
 
 section
 
@@ -37,7 +38,7 @@ theorem curvatureVector_postcomposeDiffeomorph_of_mem [I.Boundaryless] [T2Space 
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (c.lift x t) (c.curvatureVector g x t) := by
   have hV : DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t)
       (fun y => c.unitTangent g y t) x) x :=
-    Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
+    CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((c.unitTangent_contMDiff g J hc hi t ht).contMDiffAt.of_le
         (by decide : (2 : WithTop ℕ∞) ≤ ∞))
   have hVT : (fun y => (c.postcomposeDiffeomorph Φ).unitTangent
@@ -141,7 +142,7 @@ theorem CurveMap.ImmersedOn.postcomposeDiffeomorph {c : CurveMap M} {J : Set ℝ
   have hX := c.X_postcomposeDiffeomorph Φ x t ((c.smooth_slice hc ht).mdifferentiableAt (by simp))
   have hv : mfderiv I 𝓘(ℝ, E) (Φ : M → A) (c.lift x t) (c.X x t) = 0 := hX.symm.trans hz
   have hinv := congrArg (fun v => mfderiv 𝓘(ℝ, E) I (Φ.symm : A → M) (Φ (c.lift x t)) v) hv
-  rw [Diffeomorph.mfderiv_symm_apply_mfderiv_apply, map_zero] at hinv
+  rw [Geometry.mfderiv_symm_apply_mfderiv_apply, map_zero] at hinv
   exact hi x t ht hinv
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

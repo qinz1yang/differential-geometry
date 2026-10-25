@@ -126,12 +126,6 @@ theorem intervalBase_range :
     fin_cases i
     simp
 
-theorem eq_single (v : EuclideanSpace ℝ (Fin 1)) :
-    v = EuclideanSpace.single (0 : Fin 1) (v 0) := by
-  ext i
-  fin_cases i
-  simp
-
 theorem endpoint_mem_frontier_STR (b : Bool) :
     intervalBase (iccEnd b) ∈ frontier (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
   rw [frontier_cbase]
@@ -159,9 +153,9 @@ def endpointEquiv : (Fin 1 × Bool) ≃
     · have hne : ¬ (c.val : EuclideanSpace ℝ (Fin 1)) 0 = 1 := by
         rw [h0]
         exact zero_ne_one
-      rw [decide_eq_false hne, eq_single c.val, h0]
+      rw [decide_eq_false hne, Manifold.OneManifold.val_eq_single c.val, h0]
       simp [iccEnd]
-    · rw [decide_eq_true h1, eq_single c.val, h1]
+    · rw [decide_eq_true h1, Manifold.OneManifold.val_eq_single c.val, h1]
       simp [iccEnd]
 
 theorem wholeComponent_eq :

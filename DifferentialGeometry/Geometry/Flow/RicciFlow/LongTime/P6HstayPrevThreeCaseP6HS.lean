@@ -35,13 +35,6 @@ theorem exists_trace_transport2 {H : ObservedHistory.{u}} {f f' l l' : Fin (H.ev
   obtain rfl := eq_of_heq hx
   exact ⟨A, fun _ _ _ _ _ => rfl⟩
 
-theorem trace_point_heq {H : ObservedHistory.{u}} {f l : Fin (H.eventCount + 1)}
-    {hle : f ≤ l} {x : (H.stage l).Carrier} (A : BackwardPointTrace H f l hle x)
-    {m m' : Fin (H.eventCount + 1)} (hm : m = m') (h1 : f ≤ m) (h2 : m ≤ l) (h1' : f ≤ m')
-    (h2' : m' ≤ l) : HEq (A.point m h1 h2) (A.point m' h1' h2') := by
-  subst hm
-  rfl
-
 theorem edist_transport {H : ObservedHistory.{u}} {τ : Icc (0 : ℝ) H.horizon}
     {k : Fin (H.eventCount + 1)} (hk : H.activeStage τ = k) {s : ℝ} (hs : (τ : ℝ) = s)
     (a b : (H.stageAt τ).Carrier) (a' b' : (H.stage k).Carrier) (ha : HEq a a') (hb : HEq b b') :
@@ -233,7 +226,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     have e1 := hA (H.activeStage vI) (hact_v ▸ le_rfl) (hact_v ▸ hij.le)
       (H.activeStage_mono le_rfl) (H.activeStage_mono hvtI)
     rw [e1]
-    exact trace_point_heq B hmeq _ _ hf hij.le
+    exact DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq B hmeq _ _ hf hij.le
   have hRz : metricScalarAt (H.stageMetric (H.activeStage tI) tI) z'' =
       (H.event i₀).incoming.flow.scalar t z := by
     rw [ObservedHistory.scalar_transport hact_t (rfl : (tI : ℝ) = t) z'' z hz'',
@@ -291,7 +284,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     exact le_top
   have hseedt : HEq (seedTrace.point (H.activeStage tI) (H.activeStage_mono hast)
       (H.activeStage_mono htT)) (seedTrace.point i₀.castSucc h1 h2) :=
-    trace_point_heq seedTrace hact_t _ _ h1 h2
+    DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact_t _ _ h1 h2
   have hdt_eq : riemannianEDistOf (H.stageMetric (H.activeStage tI) tI)
       (seedTrace.point (H.activeStage tI) (H.activeStage_mono hast) (H.activeStage_mono htT))
       y'' = riemannianEDistOf ((H.event i₀).incoming.flow.base.metric t)

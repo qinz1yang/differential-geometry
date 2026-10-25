@@ -83,66 +83,6 @@ variable [I.Boundaryless]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma chartChristoffelContraction_scalarCoeff_contDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (k : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞
-      (fun z : E × E =>
-        ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k z.1 *
-            chartCoord (E := E) i z.2 *
-            chartCoord (E := E) j z.2)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
-  classical
-  refine ContDiffOn.sum (fun i _ => ?_)
-  refine ContDiffOn.sum (fun j _ => ?_)
-  have hΓ : ContDiffOn ℝ ∞
-      (fun z : E × E => chartChristoffel (I := I) g α i j k z.1)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
-    have hbase : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
-        (interior (extChartAt I α).target) :=
-      chartChristoffel_contDiffOn_interior (I := I) g α i j k
-    have hfst : ContDiff ℝ ∞ (Prod.fst : E × E → E) := contDiff_fst
-    have hmapsto : MapsTo (Prod.fst : E × E → E)
-        ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E))
-        (interior (extChartAt I α).target) :=
-      fun _ hp => hp.1
-    exact hbase.comp hfst.contDiffOn hmapsto
-  have hCLM_i : ContDiff ℝ ∞ (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff
-  have hCLM_j : ContDiff ℝ ∞ (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff
-  have hsnd : ContDiff ℝ ∞ (Prod.snd : E × E → E) := contDiff_snd
-  have hci : ContDiffOn ℝ ∞
-      (fun z : E × E => chartCoord (E := E) i z.2)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    (hCLM_i.comp hsnd).contDiffOn
-  have hcj : ContDiffOn ℝ ∞
-      (fun z : E × E => chartCoord (E := E) j z.2)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    (hCLM_j.comp hsnd).contDiffOn
-  exact (hΓ.mul hci).mul hcj
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartChristoffelContraction_contDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ContDiffOn ℝ ∞
-      (fun z : E × E => chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
-  classical
-  unfold chartChristoffelContraction
-  refine ContDiffOn.sum (fun k _ => ?_)
-  have hscalar :=
-    chartChristoffelContraction_scalarCoeff_contDiffOn (I := I) g α k
-  have hconst : ContDiffOn ℝ ∞
-      (fun _ : E × E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    contDiffOn_const
-  exact hscalar.smul hconst
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
 theorem chartPhaseVF_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M) :
     ContDiffOn ℝ ∞ (chartPhaseVF (I := I) g α)
@@ -153,7 +93,7 @@ theorem chartPhaseVF_contDiffOn
   have hΓ : ContDiffOn ℝ ∞
       (fun z : E × E => chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    chartChristoffelContraction_contDiffOn (I := I) g α
+    uniqChartChristoffelContraction_contDiffOn (I := I) g α
   exact hfst.prodMk hΓ.neg
 
 def chartPhaseVFCutoff (g : SmoothRiemannianMetric I M) (α : M)

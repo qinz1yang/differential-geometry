@@ -254,7 +254,7 @@ theorem closedBall_subset_normalChartAt_source_of_radius
   have hsmall : (riemannianEDist I c y).toReal < metricCoerciveExpRadius (I := I) Y.metric c := by
     rw [hed, ENNReal.toReal_ofReal (dist_nonneg : 0 ≤ dist c y)]
     exact lt_of_le_of_lt hdist_le hR
-  exact mem_normalChartAt_source_of_dist (I := I) Y.metric c hEnorm hfin hsmall
+  exact mem_normalChartAt_source_of_dist_engine (I := I) Y.metric c hEnorm hfin hsmall
 
 omit [Module.Finite ℝ E] in
 theorem properBallNormal
@@ -309,7 +309,7 @@ theorem properBallNormal
     rw [hed, ENNReal.toReal_ofReal dist_nonneg]
     exact hdist_lt.trans hR
   obtain ⟨v, hvtgt, hvdom, hvlen, hyeq⟩ :=
-    metricBall_subset_normalBall (I := I) Y.metric c hEnorm hfin hsmall
+    metricBall_subset_normalBall_of_exp (I := I) Y.metric c hEnorm hfin hsmall
   refine ⟨v, hvtgt, hvdom, ?_, hyeq⟩
   calc
     Real.sqrt (Y.metric.inner c v v) = (riemannianEDist I c y).toReal := hvlen

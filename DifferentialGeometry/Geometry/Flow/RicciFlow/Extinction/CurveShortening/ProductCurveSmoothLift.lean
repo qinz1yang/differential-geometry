@@ -13,7 +13,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem isInvertible_of_injective_realLine (f : ℝ →L[ℝ] ℝ)
+theorem isInvertible_of_injective_realLine (f : ℝ →L[ℝ] ℝ)
     (hf : Function.Injective f) : f.IsInvertible := by
   have hf1 : f 1 ≠ 0 := by
     intro h
@@ -37,7 +37,7 @@ private theorem isInvertible_of_injective_realLine (f : ℝ →L[ℝ] ℝ)
     rw [ContinuousLinearMap.comp_apply, hx x, hgy, ContinuousLinearMap.id_apply]
     field_simp
 
-private theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
+theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
       (fun s : ℝ => (s : AddCircle (1 : ℝ))) t := by
   have hinv : ∀ y ∈ (univ : Set ℝ),
@@ -76,7 +76,7 @@ theorem contDiffOn_of_contMDiffOn_addCircle_lift {U : Set (ℝ × ℝ)}
   simpa only [hy] using hf
 
 omit [CompleteSpace E] in
-private theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
+theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
     letI := A.charts
     letI := A.smoothManifold
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) I ∞
@@ -103,7 +103,7 @@ private theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M
   exact hsmooth.contMDiffAt (Φ.open_target.mem_nhds hzΦ)
 
 omit [CompleteSpace E] in
-private theorem contMDiff_snd_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
+theorem contMDiff_snd_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
     letI := A.charts
     letI := A.smoothManifold
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞

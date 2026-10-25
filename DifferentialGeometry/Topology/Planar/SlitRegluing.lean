@@ -880,13 +880,12 @@ theorem targetCell_ae_cover :
 
 def scaledSquare (r : ℝ) : Set ℂ := {z | z / (r : ℂ) ∈ square}
 
-
-private theorem scaledSquare_mem_iff {r : ℝ} (hr : 0 < r) (z : ℂ) :
+theorem scaledSquare_mem_iff {r : ℝ} (hr : 0 < r) (z : ℂ) :
     z ∈ scaledSquare r ↔ |z.re| ≤ r ∧ |z.im| ≤ r := by
   simp only [scaledSquare, square, mem_ofPred_eq, Complex.div_ofReal_re,
     Complex.div_ofReal_im, abs_div, abs_of_pos hr, div_le_iff₀ hr, one_mul]
 
-private theorem scaledSquare_norm_le {r : ℝ} (hr : 0 < r) {z : ℂ}
+theorem scaledSquare_norm_le {r : ℝ} (hr : 0 < r) {z : ℂ}
     (hz : z ∈ scaledSquare r) : ‖z‖ ≤ 2 * r := by
   have h := (scaledSquare_mem_iff hr z).mp hz
   exact (Complex.norm_le_abs_re_add_abs_im z).trans (by linarith [h.1, h.2])
@@ -1042,7 +1041,7 @@ private theorem scale_image_div (c : ℂ) (hc : c ≠ 0) (s : Set ℂ) :
       change c * (z / c) = z
       rw [← mul_div_assoc, mul_div_cancel_left₀ _ hc]⟩
 
-private theorem scaledSlit_partition (R : ℝ) (hR : 0 < R) :
+theorem scaledSlit_partition (R : ℝ) (hR : 0 < R) :
     ∃ (ι : Type) (_ : Finite ι) (cell target : ι → Set ℂ) (branch : ι → ℂ → ℂ),
       (∀ i, IsOpen (cell i)) ∧
       (∀ i, IsOpen (target i)) ∧
@@ -1235,25 +1234,6 @@ private theorem scaledSlit_partition (R : ℝ) (hR : 0 < R) :
     apply scaledSlitMap_eq_scaledBranch
     change z ∈ m '' sourceCell p.1 p.2 at hz
     rwa [scale_image_div _ hc] at hz
-
-theorem _root_.DifferentialGeometry.Topology.Planar.exists_finite_biLipschitz_partition_scaledSlitMap
-    (R : ℝ) (hR : 0 < R) :
-    ∃ (ι : Type) (_ : Finite ι) (cell target : ι → Set ℂ) (branch : ι → ℂ → ℂ),
-      (∀ i, IsOpen (cell i)) ∧
-      (∀ i, IsOpen (target i)) ∧
-      (∀ i, cell i ⊆ Metric.ball 0 R) ∧
-      (∀ i, target i ⊆ Metric.ball 0 R) ∧
-      (∀ i, branch i '' cell i = target i) ∧
-      Pairwise (fun i j => Disjoint (cell i) (cell j)) ∧
-      Pairwise (fun i j => Disjoint (target i) (target j)) ∧
-      (⋃ i, cell i) =ᵐ[volume] Metric.ball 0 R ∧
-      (⋃ i, target i) =ᵐ[volume] Metric.ball 0 R ∧
-      (∃ K L : ι → ℝ≥0,
-        (∀ i, LipschitzOnWith (K i) (branch i) (cell i)) ∧
-        ∀ i, ∀ x ∈ cell i, ∀ y ∈ cell i,
-          edist x y ≤ (L i : ℝ≥0∞) * edist (branch i x) (branch i y)) ∧
-      (∀ i, EqOn (scaledSlitMap (R / 4)) (branch i) (cell i)) :=
-  scaledSlit_partition R hR
 
 theorem _root_.DifferentialGeometry.Topology.Planar.lipschitzOnWith_comp_scaledSlitMap_closedBall
     {Y : Type*} [PseudoEMetricSpace Y] {f : ℂ → Y} {R : ℝ} (hR : 0 < R)

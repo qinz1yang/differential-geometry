@@ -6,6 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
+import DifferentialGeometry.Analysis.Calculus.EscapeRadius
 
 noncomputable section
 
@@ -14,7 +15,7 @@ open scoped Topology ENNReal
 
 namespace DifferentialGeometry.Analysis
 
-private theorem exists_radius_of_not_eventually_bounded
+theorem exists_radius_of_not_eventually_bounded
     {M : ℕ → Type*} (d : ∀ n, M n → ℝ≥0∞) (f : ∀ n, M n → ℝ)
     {r₀ : ℝ}
     (hsmall : ∃ C : ℝ, ∀ᶠ n in atTop, ∀ y, d n y < ENNReal.ofReal r₀ → f n y ≤ C)
@@ -45,25 +46,6 @@ private theorem exists_radius_of_not_eventually_bounded
     by_contra! h
     have hrS : r ∈ S := ⟨C, eventually_atTop.mpr ⟨N, h⟩⟩
     exact (not_le_of_gt hr) (le_csSup hSbdd hrS)
-
-private theorem abs_sub_lt_div_of_escape_radii {R d : ℝ} {k : ℕ} (hR : 0 < R)
-    (hlo : R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) ≤ d)
-    (hhi : d < R * (((k : ℝ) + 2) / ((k : ℝ) + 1))) :
-    |d - R| < R / ((k : ℝ) + 1) := by
-  have hk1 : (0 : ℝ) < (k : ℝ) + 1 := by positivity
-  have hk2 : ((k : ℝ) + 2) ≠ 0 := by positivity
-  have hkey1 : R - R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) = R / ((k : ℝ) + 2) := by
-    field_simp [hk2]
-    ring
-  have hkey2 : R * (((k : ℝ) + 2) / ((k : ℝ) + 1)) - R = R / ((k : ℝ) + 1) := by
-    field_simp
-    ring
-  have h1 : R - d ≤ R / ((k : ℝ) + 2) := by linarith
-  have h2 : d - R < R / ((k : ℝ) + 1) := by linarith
-  have h3 : R / ((k : ℝ) + 2) < R / ((k : ℝ) + 1) :=
-    div_lt_div_of_pos_left hR (by positivity) (by linarith)
-  rw [abs_lt]
-  constructor <;> linarith
 
 theorem exists_subsequence_radius_escape
     {M : ℕ → Type*} (d : ∀ n, M n → ℝ≥0∞) (f : ∀ n, M n → ℝ)
@@ -118,7 +100,7 @@ theorem exists_subsequence_radius_escape
   choose y hy using hpoint
   have hfinite (k) : d (ind k) (y k) ≠ ⊤ := ne_top_of_lt (hy k).2.1
   have habs (k) : |(d (ind k) (y k)).toReal - R| < R / ((k : ℝ) + 1) := by
-    apply abs_sub_lt_div_of_escape_radii hR
+    apply abs_sub_lt_div_of_escapeRadii hR
     · exact (ENNReal.ofReal_le_iff_le_toReal (hfinite k)).mp (hy k).1
     · exact ENNReal.toReal_lt_of_lt_ofReal (hy k).2.1
   have hlim : Tendsto (fun k : ℕ => R / ((k : ℝ) + 1)) atTop (𝓝 0) := by

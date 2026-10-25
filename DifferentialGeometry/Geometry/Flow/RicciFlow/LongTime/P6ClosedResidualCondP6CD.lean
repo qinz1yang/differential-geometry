@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowExclusion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RoomDistSigmaP6R2
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 set_option autoImplicit false
 
@@ -27,7 +28,7 @@ theorem eventually_map_shift {P : ℕ → Prop} (N : ℕ) {φ : ℕ → ℕ} (h�
   rw [Filter.eventually_map, Filter.eventually_map]
   simp only [he]
   exact ⟨fun h => (tendsto_add_atTop_nat N).eventually h,
-    fun h => eventually_of_add_P6R2 (P := fun n => P (φ n)) N h⟩
+    fun h => Geometry.Collapse.eventually_atTop_of_eventually_add_nat (P := fun n => P (φ n)) N h⟩
 
 theorem hdistC_of_sep {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}

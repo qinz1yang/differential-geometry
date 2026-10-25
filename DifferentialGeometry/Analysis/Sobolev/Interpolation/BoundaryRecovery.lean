@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.RadialEnergy
 import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
 import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneBoundary
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
 
 section
 
@@ -272,20 +273,6 @@ open scoped NNReal Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem lipschitzWith_unit_circle_parameter :
-    LipschitzWith ⟨2 * Real.pi, by positivity⟩
-      (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) := by
-  have hd (t : ℝ) : HasDerivAt (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi))
-      ((2 * Real.pi) • (circleMap 0 1 (2 * Real.pi * t - Real.pi) * Complex.I)) t := by
-    have hθ : HasDerivAt (fun t : ℝ => 2 * Real.pi * t - Real.pi) (2 * Real.pi) t := by
-      simpa using ((hasDerivAt_id t).const_mul (2 * Real.pi)).sub_const Real.pi
-    exact (hasDerivAt_circleMap 0 1 (2 * Real.pi * t - Real.pi)).scomp t hθ
-  apply lipschitzWith_of_nnnorm_deriv_le (fun t => (hd t).differentiableAt)
-  intro t
-  change ‖deriv (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) t‖ ≤ _
-  rw [(hd t).deriv]
-  simp [abs_of_pos Real.pi_pos]
-
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
 theorem tendsto_annulus_energy_attachThinAnnulus_of_scaled_boundary_rates
@@ -309,9 +296,9 @@ theorem tendsto_annulus_energy_attachThinAnnulus_of_scaled_boundary_rates
   let a (n : ℕ) (t : ℝ) := v n (circleMap 0 1 (2 * Real.pi * t - Real.pi))
   let b (n : ℕ) (t : ℝ) := u n (circleMap 0 1 (2 * Real.pi * t - Real.pi))
   have ha (n : ℕ) : LipschitzWith (Kv n * ⟨2 * Real.pi, by positivity⟩) (a n) :=
-    (hv n).comp lipschitzWith_unit_circle_parameter
+    (hv n).comp lipschitz_circle_parameter
   have hb (n : ℕ) : LipschitzWith (Ku n * ⟨2 * Real.pi, by positivity⟩) (b n) :=
-    (hu n).comp lipschitzWith_unit_circle_parameter
+    (hu n).comp lipschitz_circle_parameter
   let D (n : ℕ) := ∫ t in Icc (0 : ℝ) 1, ‖a n t - b n t‖ ^ 2
   let J (n : ℕ) := ∫ t in Icc (0 : ℝ) 1, ‖deriv (a n) t‖ ^ 2 + ‖deriv (b n) t‖ ^ 2
   let E (n : ℕ) := ∫ p in Icc (0 : ℝ) (h n) ×ˢ Icc (0 : ℝ) 1,
@@ -444,8 +431,6 @@ private theorem integrable_quadratic_of_compact_image_energy
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) 1)]
     with z hz hzc
   exact lt_of_le_of_ne hzc hz
-
-
 
 end DifferentialGeometry.Analysis
 

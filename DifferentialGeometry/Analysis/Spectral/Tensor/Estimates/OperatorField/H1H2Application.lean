@@ -26,20 +26,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem h1_norm_sq_jet
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    ‖(⟨S⟩ : SmoothCcTensorH1 g r s)‖ ^ 2 =
-      ‖S‖ ^ 2 + ‖covGrad (I := I) (M := M) g r s S‖ ^ 2 := by
-  rw [SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
-    tensorH1Inner_def,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) S,
-    ← tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
-      (I := I) (M := M) g r s S S,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
-      (covGrad (I := I) (M := M) g r s S)]
-
 theorem operator_field_application_h1_h2_to_h1_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (r c : ℕ) :
@@ -54,7 +40,7 @@ theorem operator_field_application_h1_h2_to_h1_bound
             ‖ccTensorToHs (I := I) (M := M) g r (2 : ℝ) U‖  := by
   classical
   obtain ⟨K, hK, hKle⟩ :=
-    exists_sobolev_norm_comp_le_of_h1_h2 (I := I) (M := M) hDim g 0 r c
+    DifferentialGeometry.Analysis.Sobolev.exists_sobolev_norm_comp_le_of_h1_h2 (I := I) (M := M) hDim g 0 r c
   obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 1
   obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g r 2
   refine ⟨Csp * Real.sqrt 2 * K * Cin, by positivity, ?_⟩

@@ -39,20 +39,8 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
 open DifferentialGeometry.Integral.DivergenceTheorem
   (extChartAt_target_subset_interior_of_boundaryless)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField
-  pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness
-  linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero
-  exists_linearizedRicci_covariantJet_coeffFields ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply
-  linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz
-  linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff
-  linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff
-  linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth
-  linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff
-  exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand
-  unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
-  ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
-  riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero exists_linearizedRicciOrder1DivCoeff ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection) open DifferentialGeometry.Analysis.Spectral (operatorFieldApplication_zero_left)
+
 open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
@@ -76,22 +64,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
-
-
-omit [SigmaCompactSpace M] in
-private theorem pointwiseTensorCurv_iteratedCovGrad_fiberNormSq_jet_le
-    (g₀ : SmoothRiemannianMetric I M) (s : ℕ) :
-    ∃ K : ℕ → ℝ, (∀ p, 0 ≤ K p) ∧
-      ∀ (p : ℕ) (S : SmoothCcTensor g₀ 0 s) (x : M),
-        riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((s + 1) + p) x
-            ((iteratedCovGrad (I := I) g₀ 0 (s + 1) p
-              (pointwiseTensorCurv (I := I) (M := M) g₀ s S)).toSection x) ≤
-          K p * ∑ a ∈ Finset.range (p + 2),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + a) x
-              ((iteratedCovGrad (I := I) g₀ 0 s a S).toSection x) := by
-  choose K hK_nn hK using fun p =>
-    iteratedCovGrad_pointwiseTensorCurv_fiberNormSq_le (I := I) (M := M) g₀ s p
-  exact ⟨K, hK_nn, fun p S x => hK p S x⟩
 
 omit [SigmaCompactSpace M] in
 private theorem iteratedRoughLapGrad_commutator_fiberNormSq_jet_le
@@ -463,7 +435,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local3
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem ccTensorBilinSymm_ccTensor02Symm_app
+theorem ccTensorBilinSymm_ccTensor02Symm_app
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (x : M) (v w : TangentSpace I x) :
     ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) x v w =
@@ -527,7 +499,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local4
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem tensorL2Norm_iteratedCovGrad_domDomCongrSection_eq
+theorem tensorL2Norm_iteratedCovGrad_domDomCongrSection_eq
     (g₀ : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 2))
     (T : SmoothCcTensor g₀ 0 2) (k : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 2 k (domDomCongrSection (I := I) g₀ σ T)‖ =
@@ -557,27 +529,6 @@ private theorem tensorL2Norm_iteratedCovGrad_domDomCongrSection_eq
     norm_nonneg _
   have hnnB : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ := norm_nonneg _
   exact (sq_eq_sq₀ hnnA hnnB).mp hsq
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le
-    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) (k : ℕ) :
-    ‖iteratedCovGrad (I := I) g₀ 0 2 k (ccTensor02Symm (I := I) g₀ T)‖ ≤
-      ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ := by
-  classical
-  set Tsw : SmoothCcTensor g₀ 0 2 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T with hTsw_def
-  have hiter_eq : iteratedCovGrad (I := I) g₀ 0 2 k (ccTensor02Symm (I := I) g₀ T) =
-      (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 k T +
-        (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 k Tsw := by
-    rw [hTsw_def]; exact iteratedCovGrad_ccTensor02Symm_eq (I := I) g₀ T k
-  rw [hiter_eq]
-  refine le_trans (norm_add_le _ _) ?_
-  rw [norm_smul, norm_smul]
-  have habs : ‖(1 / 2 : ℝ)‖ = 1 / 2 := by rw [Real.norm_eq_abs]; norm_num
-  rw [habs, hTsw_def,
-    tensorL2Norm_iteratedCovGrad_domDomCongrSection_eq (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T k]
-  have hnn : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ := norm_nonneg _
-  linarith
 
 end NormedSpaceModel
 

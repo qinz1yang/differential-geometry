@@ -64,7 +64,7 @@ def collarField (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     Cₛ^∞⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : N → Type _)⟯ :=
   ⟨fun x => (-β (ρ x) / normGradSqFun G ρ x) • gradFun G ρ x,
     (contMDiff_collarCoeff G hρ hβ hsupp).smul_section
-      (Connection.gradFun_contMDiff_total_section G hρ)⟩
+      (Operator.gradFun_contMDiff_total G hρ)⟩
 
 section Field
 

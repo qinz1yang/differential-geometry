@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.VectorField.CollarIndex
 import DifferentialGeometry.Topology.VectorField.IndexModel
+import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZeroGerm
 
 set_option autoImplicit false
 open scoped Manifold
@@ -18,8 +19,8 @@ theorem HasContinuousIsolatedZero.euclideanCollarExtension
     HasContinuousIsolatedZero 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 2)))
       (VectorField.euclideanCollarExtension T b collarTransition)
       (DifferentialGeometry.LocalDegree.euclideanProductPoint d x t) :=
-  hasContinuousIsolatedZero_model_iff.mpr
-    (isolatedZero_euclideanCollarExtension (hasContinuousIsolatedZero_model_iff.mp hT) hb hb0 hz)
+  hasContinuousIsolatedZero_modelSpace_iff.mpr
+    (isolatedZero_euclideanCollarExtension (hasContinuousIsolatedZero_modelSpace_iff.mp hT) hb hb0 hz)
 
 theorem index_euclideanCollarExtension
     {T : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
@@ -35,6 +36,6 @@ theorem index_euclideanCollarExtension
         (hT.euclideanCollarExtension hb hb0 hz) =
       index 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) T x hT := by
   rw [index_model_eq_localDegree, index_model_eq_localDegree]
-  exact euclideanLocalDegree_collarExtension (hasContinuousIsolatedZero_model_iff.mp hT) hb hb0 hz
+  exact euclideanLocalDegree_collarExtension (hasContinuousIsolatedZero_modelSpace_iff.mp hT) hb hb0 hz
 
 end DifferentialGeometry.VectorField

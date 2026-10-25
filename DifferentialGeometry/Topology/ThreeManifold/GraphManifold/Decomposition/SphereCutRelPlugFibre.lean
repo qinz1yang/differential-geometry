@@ -28,23 +28,6 @@ theorem capBallAmbientExtension_involutive {C : CompactCarrier.{u}}
     change -(-x) = x
     exact neg_neg x
 
-theorem capBallAmbientExtension_smul {C : CompactCarrier.{u}}
-    (B : MixedBoundaryCertificate C) (i : Fin B.sphereCount) (r : ℝ) (x : E3) :
-    B.capBallAmbientExtension i (r • x) = r • B.capBallAmbientExtension i x := by
-  rcases B.capBallAmbientExtension_choices i with h | h
-  · rw [h]
-    rfl
-  · rw [h]
-    change -(r • x) = r • -x
-    exact (smul_neg r x).symm
-
-theorem capBallAmbientExtension_sphere {C : CompactCarrier.{u}}
-    (B : MixedBoundaryCertificate C) (i : Fin B.sphereCount) (z : ClosureSphere.{u}) :
-    B.capBallAmbientExtension i z.down.val = (B.sphereCapOrientationData.attaching i z).down.val := by
-  have hv := B.capBallAmbientExtension_cell i (closureSphereToBall z)
-  rw [B.sphereCapOrientationData.boundary] at hv
-  exact hv
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
@@ -149,7 +132,7 @@ theorem fibrePlugCapChart_germ {η : ℝ} (hη : η ≤ 1 / 4)
   have hatt : B.sphereCapOrientationData.attaching i z' = ULift.up z := by
     apply ULift.ext
     apply Subtype.ext
-    rw [← capBallAmbientExtension_sphere B i z']
+    rw [← MixedBoundaryCertificate.capExtension_sphere B i z']
     exact capBallAmbientExtension_involutive B i (z : E3)
   have hball : r • z'.down.val ∈ Metric.ball (0 : E3) (5 / 2) := by
     rw [mem_ball_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith),
@@ -165,7 +148,7 @@ theorem fibrePlugCapChart_germ {η : ℝ} (hη : η ≤ 1 / 4)
   change (E.plugComponentCapChart h hlin d hs hI heq hc hn hρ hρ1 havρ i (r • z'.down.val)).val = _
     at h1
   rw [E.plugComponentCapChart_apply h hlin d hs hI heq hc hn hρ hρ1 havρ i _ hball, hatt] at h1
-  have hR : R (r • (z : E3)) = r • z'.down.val := capBallAmbientExtension_smul B i r (z : E3)
+  have hR : R (r • (z : E3)) = r • z'.down.val := MixedBoundaryCertificate.capExtension_smul B i r (z : E3)
   have h2 : E.fibrePlugCapChart h hlin d hs hI heq hρ hρ1 havρ i (r • (z : E3)) =
       E.plugCapAmbientChart h hlin d hs hI heq hρ hρ1 havρ i (r • z'.down.val) := by
     change E.plugCapAmbientChart h hlin d hs hI heq hρ hρ1 havρ i (R (r • (z : E3))) = _

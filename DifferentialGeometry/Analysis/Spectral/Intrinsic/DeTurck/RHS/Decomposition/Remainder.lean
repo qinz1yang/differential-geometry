@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.SymmetricRaiseEndomorphism
 
 noncomputable section
 
@@ -74,42 +75,6 @@ private theorem rawConnLap_ccTensor02Symm
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem bilinSymm_add
-    (g : SmoothRiemannianMetric I M)
-    (S T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g (S + T) x v w =
-      ccTensorBilinSymm (I := I) g S x v w +
-        ccTensorBilinSymm (I := I) g T x v w := by
-  rw [ccTensorBilinSymm_apply, ccTensorBilinSymm_apply,
-    ccTensorBilinSymm_apply]
-  have hbilin : ∀ (a b : TangentSpace I x),
-      ccTensorBilin (I := I) g (S + T) x a b =
-        ccTensorBilin (I := I) g S x a b +
-          ccTensorBilin (I := I) g T x a b := by
-    intro a b
-    rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply]
-    show ccTensorModel (I := I) g (S + T) x ![a, b] =
-      ccTensorModel (I := I) g S x ![a, b] +
-        ccTensorModel (I := I) g T x ![a, b]
-    have hmodel : ccTensorModel (I := I) g (S + T) x =
-        ccTensorModel (I := I) g S x + ccTensorModel (I := I) g T x := by
-      rw [ccTensorModel, ccTensorModel, ccTensorModel]
-      have hmul : (ccTensorMultilinear (I := I) g (S + T) x :
-            Tensor0SBundle.Tensor0SSpace 2 I x) =
-          (ccTensorMultilinear (I := I) g S x :
-              Tensor0SBundle.Tensor0SSpace 2 I x) +
-            (ccTensorMultilinear (I := I) g T x :
-              Tensor0SBundle.Tensor0SSpace 2 I x) := by
-        rw [ccTensorMultilinear_apply, ccTensorMultilinear_apply,
-          ccTensorMultilinear_apply, SmoothCcTensor.toSection_add]
-        exact add_apply _ _ _
-      rw [hmul, Tensor0SBundle.Tensor0SSpace.toModel_add]
-    rw [hmodel, add_apply]
-  rw [hbilin v w, hbilin w v]
-  ring
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem bilinSymm_sec_congr
     {g₁ g₂ : SmoothRiemannianMetric I M}
     (S₁ : SmoothCcTensor g₁ 0 2) (S₂ : SmoothCcTensor g₂ 0 2)
@@ -148,15 +113,15 @@ theorem deTurck_rem_repr
         (rawTensorConnLapSmooth (I := I) g₀ 0 2
           (ccTensor02Symm (I := I) (M := M) g₀ S)) x v w := by
     rw [rawConnLap_ccTensor02Symm (I := I) (M := M) g₀ S,
-      ccTensorBilinSymm_ccTensor02Symm_apply (I := I) (M := M) g₀
+      ccTensorBilinSymm_ccTensor02Symm_app (I := I) (M := M) g₀
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w]
-  rw [bilinSymm_add (I := I) (M := M) g₀
+  rw [ccBilinSymm_add (I := I) (M := M) g₀
       (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
         (ccTensor02Symm (I := I) (M := M) g₀ S) hδ_lt
         (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g₀ S hδ))
       (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w,
     hlap,
-    ← bilinSymm_add (I := I) (M := M) g₀
+    ← ccBilinSymm_add (I := I) (M := M) g₀
       (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
         (ccTensor02Symm (I := I) (M := M) g₀ S) hδ_lt
         (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g₀ S hδ))

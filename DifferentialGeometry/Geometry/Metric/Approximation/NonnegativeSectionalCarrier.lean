@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Curvature.Surface.GeodesicParallelCoordinates
 
 set_option autoImplicit false
 
@@ -18,14 +19,6 @@ open DifferentialGeometry.Analysis (coefficientSectional coefficientRm04 coeffic
 section Germ
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
-theorem coefficientSectional_congr_of_eventuallyEq {b c : E → E →L[ℝ] E →L[ℝ] ℝ} {y : E}
-    (h : b =ᶠ[𝓝 y] c) (v w : E) :
-    coefficientSectional b y v w = coefficientSectional c y v w := by
-  have hG : coefficientGram b =ᶠ[𝓝 y] coefficientGram c :=
-    h.mono fun z hz => by simp only [coefficientGram, hz]
-  unfold coefficientSectional coefficientRm04
-  rw [jet2_congr_of_eventuallyEq hG, h.eq_of_nhds]
 
 end Germ
 
@@ -80,7 +73,7 @@ theorem sectionalCurvature_finitePullback_interiorAtlas {n m : ℕ∞ω}
       (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p (mfderiv 𝓘(ℝ, E) I Ψ p v))
       (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p (mfderiv 𝓘(ℝ, E) I Ψ p w))
   rw [hvec v, hvec w]
-  apply coefficientSectional_congr_of_eventuallyEq
+  apply DifferentialGeometry.Analysis.coefficientSectional_congr_of_eventuallyEq'
   filter_upwards [hO] with y hy
   ext a b
   change g'.inner ((extChartAt 𝓘(ℝ, E) p).symm y)

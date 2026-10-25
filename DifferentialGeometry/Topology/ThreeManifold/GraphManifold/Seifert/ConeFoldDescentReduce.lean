@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPairs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 
 set_option autoImplicit false
 noncomputable section
@@ -44,7 +45,7 @@ theorem mem_triangle_of_disc_sector {z : ℂ} (hz : z ∈ D.patchDisc c hθ) {r 
   fin_cases i
   · exact (D.re_pos_of_mem_patchDisc c hθ hz).le
   · have h := σ.im_coneDisc_vertexOne_mul z
-    rw [hω, im_ofReal_mul_cexp_ofReal_mul_I] at h
+    rw [hω, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.hyp_im_polar] at h
     have hs : 0 ≤ Real.sin ψ := Real.sin_nonneg_of_nonneg_of_le_pi h0 (by linarith)
     have : 2 * σ.vertexOne.im * 0 ≤ 2 * σ.vertexOne.im * σ.wallSide 1 z := by
       rw [mul_zero, ← h]
@@ -57,7 +58,7 @@ theorem mem_triangle_of_disc_sector {z : ℂ} (hz : z ∈ D.patchDisc c hθ) {r 
       congr 2
       push_cast
       ring
-    rw [hω, he, im_ofReal_mul_cexp_ofReal_mul_I] at h
+    rw [hω, he, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.hyp_im_polar] at h
     have hs : Real.sin (ψ - σ.θ₁) ≤ 0 :=
       Real.sin_nonpos_of_nonpos_of_neg_pi_le (by linarith) (by linarith)
     have hsθ := σ.sin_θ₁_pos
@@ -258,7 +259,7 @@ theorem exists_wallSide_eq_zero (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.tr
     exact hne 1 σ.wallSide_one_vertexOne_eq_zero
   have hv2 : z ≠ σ.vertexTwo := by
     rw [σ.cusp_vertexTwo hσ]
-    exact ConeShape.ne_zero_of_im_pos hz.1
+    exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.ne_zero_of_im_pos hz.1
   have hU := D.triangle_subset_U hz
   have hdet := (D.det_fderiv_pos z hU hv hv2).ne'
   have hcd : ContDiffAt ℝ ∞ D.f z := D.contDiffOn_f.contDiffAt (D.isOpen_U.mem_nhds hU)

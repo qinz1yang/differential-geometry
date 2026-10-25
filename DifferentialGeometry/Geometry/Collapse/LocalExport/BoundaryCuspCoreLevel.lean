@@ -59,7 +59,7 @@ theorem level_eq_levelBase_of_mem_component {x : W.Carrier}
   change (P.cusp.collar b).toFun (t, halfZero) ∈ P.cusp.component b at hx
   change P.level b ((P.cusp.collar b).toFun (t, halfZero)) = P.levelBase b
   have hle := P.level_le_ninety_of_height_le_two b (mem_cuspDomain_halfZero t)
-    (by rw [halfZero_val_zero]; norm_num)
+    (by rw [Seifert.halfZero_coord]; norm_num)
   have : Fact (P.levelBase b < 90) := ⟨P.levelBase_lt b⟩
   obtain ⟨cs, -, -, -, D, hDF, hDX⟩ := P.retained b
   let := cs
@@ -176,7 +176,7 @@ theorem levelBase_lt_thirtyNine : P.levelBase b < 39 := by
     (Set.ext_iff.mp (P.cusp.collar b).boundary_image _).mp ⟨θ₀, rfl⟩
   rw [← P.level_eq_levelBase_of_mem_component b hX]
   exact P.level_lt_of_height_le_two b (mem_cuspDomain_halfZero θ₀)
-    (by rw [halfZero_val_zero]; norm_num)
+    (by rw [Seifert.halfZero_coord]; norm_num)
 
 theorem mfderiv_level_ne_zero {x : W.Carrier} (hx : P.level b x ≤ 90) :
     mfderiv W.model 𝓘(ℝ, ℝ) (P.level b) x ≠ 0 := by

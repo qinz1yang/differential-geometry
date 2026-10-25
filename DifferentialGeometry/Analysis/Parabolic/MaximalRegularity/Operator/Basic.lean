@@ -178,7 +178,7 @@ theorem norm_derivModeCoeff_le (hT : 0 ≤ T)
     (timeModeCoeff (I := I) (M := M) f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem tensorSobolevWeight_add_two
+theorem tensorSobolevWeight_add_two
     (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i (σ + 2) =
       tensorSobolevWeight (I := I) (M := M) i σ *
@@ -226,7 +226,7 @@ theorem weighted_solutionModeCoeff_le (hT : 0 ≤ T)
           ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem tensorSobolevWeight_add_one
+theorem tensorSobolevWeight_add_one
     (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i (σ + 1) =
       tensorSobolevWeight (I := I) (M := M) i σ *
@@ -451,15 +451,6 @@ def maximalRegularityOp (a : ℝ) {T : ℝ} (hT : 0 < T)
     (maximalRegularityDerivField (I := I) (M := M) a hT.le f)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem maximalRegularityOp_trace0_eq
-    (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    TimeSobolev.timeH1.trace0 _ T
-        (maximalRegularityOp (I := I) (M := M) a hT f) =
-      0 :=
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_timeDeriv
     (hT : 0 < T)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
@@ -474,16 +465,6 @@ theorem maximalRegularityOp_trace0 (hT : 0 < T)
     TimeSobolev.timeH1.trace0 _ T
         (maximalRegularityOp (I := I) (M := M) a hT f) = 0 :=
   rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem summable_solutionModeCoeff_of_compact
-    (hT : 0 ≤ T)
-    (h_compact : IsCompactOperator (tensorResolventL2
-      (I := I) (M := M) g r s))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    Summable (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 2) *
-      ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2) :=
-  summable_solutionModeCoeff (I := I) (M := M) (a := a) hT h_compact f
 
 noncomputable def tensorSpectralFrame (a : ℝ) {T : ℝ}
     (h_compact : IsCompactOperator (tensorResolventL2

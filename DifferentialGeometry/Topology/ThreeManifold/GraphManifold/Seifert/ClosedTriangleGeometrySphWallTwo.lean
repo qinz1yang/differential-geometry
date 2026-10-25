@@ -110,21 +110,6 @@ theorem psiS_wallTwo_angle {a : ℝ} {b κ z : ℂ} (hw₁ : κ * conj (discA a 
     arg (1 + (a : ℂ) * b) + arg (1 + (a : ℂ) * b) by ring, Real.Angle.coe_add]
   abel
 
-theorem eq_of_coe_angle_eq {x y : ℝ} (h : (x : Real.Angle) = y) (hxy : |x - y| < 2 * Real.pi) :
-    x = y := by
-  obtain ⟨k, hk⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 h
-  rw [hk] at hxy
-  have hpi := Real.pi_pos
-  have hk0 : k = 0 := by
-    by_contra hk0
-    have h1 : (1 : ℝ) ≤ |(k : ℝ)| := by
-      rw [← Int.cast_abs]
-      exact_mod_cast Int.one_le_abs hk0
-    rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * Real.pi)] at hxy
-    nlinarith
-  rw [hk0, Int.cast_zero, mul_zero, sub_eq_zero] at hk
-  exact hk
-
 theorem psiS_sub_psiS_of_wall {a : ℝ} {b z : ℂ} (hz : 0 < (1 + a * z).re)
     (hB : 0 < (1 + a * b).re) (hY : 0 < (1 + conj (discA a b) * discA a z).re)
     (hY' : (1 + conj (discA a b) * discA a z).im = 0) :

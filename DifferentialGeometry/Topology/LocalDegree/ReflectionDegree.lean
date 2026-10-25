@@ -98,16 +98,6 @@ theorem poleOverlapReflection_reducedHomologyMap (v : sphere (0 : E) 1) (n : ℕ
   simp only [reducedSingularHomologyMap_comp] at h
   exact h.trans (Category.comp_id e.inv).symm
 
-private theorem reflection_poleCover (v : sphere (0 : E) 1) :
-    ∀ x : sphere (0 : E) 1,
-      x ∈ (poleComplement v : Set (sphere (0 : E) 1)) ∨
-      x ∈ (poleComplement (-v) : Set (sphere (0 : E) 1)) := by
-  intro x
-  have h : x ∈ (poleComplement v ⊔ poleComplement (-v)) := by
-    rw [poleComplement_sup]
-    trivial
-  exact h
-
 theorem sphereEquatorReducedHomologyIso_reflection (v : sphere (0 : E) 1) (n : ℕ) :
     reducedSingularHomologyMap R (TopCat.ofHom (unitSphereReflection (v : E))) (n + 1) ≫
         (sphereEquatorReducedHomologyIso R v n).hom =
@@ -117,7 +107,7 @@ theorem sphereEquatorReducedHomologyIso_reflection (v : sphere (0 : E) 1) (n : �
   have h := reducedConnectingMap_of_coverExchange R
     (TopCat.ofHom (unitSphereReflection (v : E)))
     (reflection_maps_first v) (reflection_maps_second v)
-    (poleComplement v).isOpen (poleComplement (-v)).isOpen (reflection_poleCover v) n
+    (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleComplement_cover v) n
   rw [reducedMayerVietorisConnectingMap_eq_iso] at h
   change _ ≫ (_ ≫ _) = -(_ ≫ _)
   rw [← Category.assoc, h, Preadditive.neg_comp, Category.assoc]
@@ -128,7 +118,7 @@ theorem sphereEquatorReducedHomologyIso_reflection (v : sphere (0 : E) 1) (n : �
     (reducedMayerVietorisConnectingIso R (TopCat.of (sphere (0 : E) 1))
       (poleComplement v : Set (sphere (0 : E) 1))
       (poleComplement (-v) : Set (sphere (0 : E) 1))
-      (poleComplement v).isOpen (poleComplement (-v)).isOpen (reflection_poleCover v) n).hom ≫
+      (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleComplement_cover v) n).hom ≫
       (f ≫ e.hom))
     (poleOverlapReflection_reducedHomologyMap R v n)
   simpa only [Category.id_comp] using! congrArg Neg.neg hh

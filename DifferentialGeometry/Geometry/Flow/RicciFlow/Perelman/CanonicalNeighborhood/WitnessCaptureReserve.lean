@@ -86,7 +86,7 @@ theorem WindowedModelWitness.exists_source_capture_reserve
         rw [← mul_assoc, hfactor, one_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_left hc (sq_nonneg L)
   refine ⟨eta, heta, ?_⟩
-  have hcapture := closedBall_subset_image_of_metric_lower_crossModel
+  have hcapture := PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
     (W.model.S.base.metric 0) (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
     W.embedding W.model.basepoint hR hL hr
     (RiemannianMetricComplete.closedEBall_isCompact hcomplete W.model.basepoint R)

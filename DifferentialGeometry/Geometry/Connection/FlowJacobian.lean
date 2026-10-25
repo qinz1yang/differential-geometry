@@ -22,7 +22,7 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private theorem covDerivAlong_mfderiv_curveAt_leviCivita
+theorem covDerivAlong_mfderiv_curveAt_leviCivita
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hcomplete : ∀ x : M, ∃ γ : ℝ → M,

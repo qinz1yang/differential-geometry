@@ -272,22 +272,6 @@ private lemma palatiniInner_sharpKoszul_right (g₀ g₁ : SmoothRiemannianMetri
   exact DifferentialGeometry.Geometry.Operator.inner_metricSharp_right (I := I) g₁ x
     (linearizedKoszulCovec (I := I) g₀ S x a b) z
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma palatiniKoszulCc_unitModel_eq_g1_inner (g₀ g₁ : SmoothRiemannianMetric I M)
-    (P : SmoothCcTensor g₀ 0 2)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
-    (x : M) (a b c : TangentSpace I x) :
-    unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x a,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
-      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) c := by
-  rw [koszulCovecCc_unitModel (I := I) g₀ P x a b c]
-  rw [connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm (I := I) g₀ g₁ P htie x a b c]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 private lemma palatiniSlotExtendIter_three_toModel (g₀ : SmoothRiemannianMetric I M)
@@ -573,14 +557,14 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
           unitModel (I := I) (M := M) g₀ 3 (koszulCovGradRaw (I := I) (M := M) g₀ S) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x (smoothOrthoFrame (I := I) g₁ x e x),
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x v0] := by
-    conv_lhs => rw [palatiniOrthoFrame_center_repr (I := I) (M := M) g₁ x
+    conv_lhs => rw [smoothOrthoFrame_parseval_expand (I := I) (M := M) g₁ x
       (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0)]
     rw [map_sum, map_sum, sum_apply]
     refine Finset.sum_congr rfl fun e _ => ?_
     rw [map_smul, map_smul, smul_apply, smul_eq_mul]
     rw [palatiniInner_sharpKoszul_right (I := I) (M := M) g₀ g₁ S x q v0
       (smoothOrthoFrame (I := I) g₁ x e x)]
-    rw [palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x p
+    rw [koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x p
       (smoothOrthoFrame (I := I) g₁ x e x) v1]
     rw [palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q v0
       (smoothOrthoFrame (I := I) g₁ x e x)]
@@ -594,7 +578,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
           unitModel (I := I) (M := M) g₀ 3 (koszulCovGradRaw (I := I) (M := M) g₀ S) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x (smoothOrthoFrame (I := I) g₁ x e x),
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x v0] := by
-    conv_lhs => rw [palatiniOrthoFrame_center_repr (I := I) (M := M) g₁ x
+    conv_lhs => rw [smoothOrthoFrame_parseval_expand (I := I) (M := M) g₁ x
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
     rw [map_sum]
     refine Finset.sum_congr rfl fun e _ => ?_
@@ -603,7 +587,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x e x)
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
-    rw [← palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x p v1
+    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x p v1
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [← palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q v0
       (smoothOrthoFrame (I := I) g₁ x e x)]
@@ -616,14 +600,14 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
           unitModel (I := I) (M := M) g₀ 3 (koszulCovGradRaw (I := I) (M := M) g₀ S) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x (smoothOrthoFrame (I := I) g₁ x e x),
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x p] := by
-    conv_lhs => rw [palatiniOrthoFrame_center_repr (I := I) (M := M) g₁ x
+    conv_lhs => rw [smoothOrthoFrame_parseval_expand (I := I) (M := M) g₁ x
       (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p)]
     rw [map_sum, map_sum, sum_apply]
     refine Finset.sum_congr rfl fun e _ => ?_
     rw [map_smul, map_smul, smul_apply, smul_eq_mul]
     rw [palatiniInner_sharpKoszul_right (I := I) (M := M) g₀ g₁ S x q p
       (smoothOrthoFrame (I := I) g₁ x e x)]
-    rw [palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0
+    rw [koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0
       (smoothOrthoFrame (I := I) g₁ x e x) v1]
     rw [palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q p
       (smoothOrthoFrame (I := I) g₁ x e x)]
@@ -637,7 +621,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
           unitModel (I := I) (M := M) g₀ 3 (koszulCovGradRaw (I := I) (M := M) g₀ S) x
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x (smoothOrthoFrame (I := I) g₁ x e x),
               tangentSpaceModelContinuousLinearEquiv (I := I) x q, tangentSpaceModelContinuousLinearEquiv (I := I) x p] := by
-    conv_lhs => rw [palatiniOrthoFrame_center_repr (I := I) (M := M) g₁ x
+    conv_lhs => rw [smoothOrthoFrame_parseval_expand (I := I) (M := M) g₁ x
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
     rw [map_sum]
     refine Finset.sum_congr rfl fun e _ => ?_
@@ -646,13 +630,13 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x e x)
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
-    rw [← palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0 v1
+    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0 v1
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [← palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q p
       (smoothOrthoFrame (I := I) g₁ x e x)]
-  rw [palatiniUnitModel_sub (I := I) (M := M) g₀ 4 _ _ x,
-    palatiniUnitModel_add (I := I) (M := M) g₀ 4 _ _ x,
-    palatiniUnitModel_add (I := I) (M := M) g₀ 4 _ _ x,
+  rw [unitModel_sub (I := I) (M := M) g₀ 4 _ _ x,
+    unitModel_add (I := I) (M := M) g₀ 4 _ _ x,
+    unitModel_add (I := I) (M := M) g₀ 4 _ _ x,
     sub_apply, add_apply, add_apply]
   rw [hM1, hM2, hM3, hM4]
   rw [sharpGradKoszulKernelBilin_apply (I := I) g₀ g₁ S x p q v0 v1]
@@ -775,7 +759,7 @@ private lemma palatiniCovGrad_unitModel_smul (g₀ : SmoothRiemannianMetric I M)
     unitModel (I := I) (M := M) g₀ 3 (covGrad (I := I) (M := M) g₀ 0 2 (c • T)) x v =
       c * unitModel (I := I) (M := M) g₀ 3 (covGrad (I := I) (M := M) g₀ 0 2 T) x v := by
   rw [covGrad_smul (I := I) (M := M)]
-  rw [palatiniUnitModel_smul (I := I) (M := M) g₀ 3 c (covGrad (I := I) (M := M) g₀ 0 2 T) x]
+  rw [unitModel_smul (I := I) (M := M) g₀ 3 c (covGrad (I := I) (M := M) g₀ 0 2 T) x]
   rw [smul_apply, smul_eq_mul]
 
 omit [BoundarylessManifold I M] in
@@ -842,7 +826,7 @@ private lemma palatiniSGKMvWeight_smul (g₀ g₁ : SmoothRiemannianMetric I M)
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  have hdecomp := DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t
+  have hdecomp := DifferentialGeometry.Analysis.Sobolev.tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t
   rw [hdecomp, map_smul, map_smul]
   beta_reduce
   rw [Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_smul,
@@ -852,7 +836,7 @@ private lemma palatiniSGKMvWeight_smul (g₀ g₁ : SmoothRiemannianMetric I M)
       (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ σ (c • T) (c • T)) x m =
     unitModel (I := I) (M := M) g₀ 4
       ((c * c) • sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ σ T T) x m
-  rw [palatiniUnitModel_smul (I := I) (M := M) g₀ 4 (c * c)
+  rw [unitModel_smul (I := I) (M := M) g₀ 4 (c * c)
     (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ σ T T) x]
   rw [smul_apply, smul_eq_mul]
   rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ σ (c • T) (c • T) =
@@ -919,7 +903,7 @@ private lemma palatiniXiChain_toModel (g₀ : SmoothRiemannianMetric I M)
   rw [toModel_rsDomDomCongr_apply (I := I) (M := M) termPairTraceSlotPerm6
     ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D]
   rw [ContinuousMultilinearMap.domDomCongr_apply]
-  exact palatiniSlotExtendIter_two_toModel (I := I) (M := M) g₀ X x D
+  exact DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtendIter_two_toModel (I := I) (M := M) g₀ X x D
     (fun i => w (termPairTraceSlotPerm6 i))
 
 omit [SigmaCompactSpace M] in
@@ -991,7 +975,7 @@ lemma sharpGradKoszulDecomposition_smul (g₀ g₁ : SmoothRiemannianMetric I M)
           sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
         (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationThree T T +
           sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationFour T T)) x D w]
-  rw [palatiniUnitModel_smul (I := I) (M := M) g₀ 4 (c * c)
+  rw [unitModel_smul (I := I) (M := M) g₀ 4 (c * c)
     ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne T T +
         sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
       (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationThree T T +
@@ -1048,76 +1032,6 @@ private lemma palatiniSGKProd_toSection (g₀ : SmoothRiemannianMetric I M)
     refine congrArg _ ?_
     funext k
     fin_cases k <;> rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem palatiniJointTotalSpace0S_add_local {d : ℕ} {S : Set ℝ}
-    (A B : ∀ p : M × ℝ, Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p))
-      ((Set.univ : Set M) ×ˢ S))
-    (hB : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (B p))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p + B p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.add hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_add (A p) (B p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_add
-      (A p₀) (B p₀)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem palatiniJointTotalSpace0S_sub_local {d : ℕ} {S : Set ℝ}
-    (A B : ∀ p : M × ℝ, Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p))
-      ((Set.univ : Set M) ×ˢ S))
-    (hB : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (B p))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p - B p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.sub hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_sub (A p) (B p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_sub
-      (A p₀) (B p₀)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -1286,13 +1200,13 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_co
     exact cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 4)
       g₀ T 0 hδ hδZ
       (fun q : M × ℝ => unitEvalSection (I := I) (M := M) g₀ 6 (Z τ) q.1) hZ
-  have hX12 := palatiniJointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
+  have hX12 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _
     (hV sharpGradKoszulPermutationOne) (hV sharpGradKoszulPermutationTwo)
-  have hX34 := palatiniJointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
+  have hX34 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _
     (hV sharpGradKoszulPermutationThree) (hV sharpGradKoszulPermutationFour)
-  have hX := palatiniJointTotalSpace0S_sub_local (I := I) (M := M) (d := 4)
+  have hX := jointTotalSpace0S_sub_local (I := I) (M := M) (d := 4)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hX12 hX34
   have hperY : ∀ (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
@@ -1320,7 +1234,7 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_co
       g₀ T 0 hδ hδZ RX hRX
     have hDT2 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 2)
       g₀ T 0 hδ hδZ DT4 hDT4
-    have hsmul := palatiniJointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hsmul := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun s : ℝ => (2 : ℝ) * (s * s))
       ((contDiff_const.mul (contDiff_id.mul contDiff_id) :
@@ -1423,7 +1337,7 @@ theorem ricciContractionRemainderField_metricPerturbationPath_covariantJetJointS
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection q.1) (Y q.1))) hcdtf4
-    have hsmul := palatiniJointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hsmul := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun s : ℝ => (-(1 / 2) : ℝ) * s)
       ((contDiff_const.mul contDiff_id :

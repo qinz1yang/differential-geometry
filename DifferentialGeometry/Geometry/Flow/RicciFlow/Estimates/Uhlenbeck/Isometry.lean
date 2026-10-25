@@ -174,7 +174,7 @@ private theorem uhlenbeckFrameODE_solution
     rw [dist_eq_norm, dist_eq_norm, hf0, sub_zero, sub_zero] at h
     linarith
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound (E := E₀) (f := f) hT
+    forward_solution_of_lipschitzWith_affine_bound (E := E₀) (f := f) hT
       (by norm_num : 0 ≤ (0 : ℝ)) hf_lip hf_cont hf_aff A₀
   let iota : ℝ → Idx → Idx → ℝ := fun t a k => γ t a k
   refine ⟨iota, ?_, ?_, ?_⟩
@@ -1152,7 +1152,7 @@ theorem uhlenbeckPulledRm04At_apply_basis
       (fun s x a b c d => tensor04StandardAt (S.base.rm04 s x) (basisAt x a) (basisAt x b) (basisAt
         x c) (basisAt x d))
       t x a b c d
-  simp only [uhlenbeckPullbackRmInFrame, tensor04StandardAt_apply]
+  simp only [uhlenbeckPullbackRmInFrame, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
   let g : Fin 4 → TangentSpace I x := fun _ => 0
   have harg : (fun i : Fin 4 =>
       uhlenbeckEndomorphismAt (basisAt x) iota t

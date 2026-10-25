@@ -23,6 +23,7 @@ import DifferentialGeometry.Analysis.Calculus.Rademacher
 import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
 import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 import DifferentialGeometry.External.TauCeti.Analysis.Calculus.Sard.EqualDimension
+import DifferentialGeometry.Analysis.Normed.Operator.Surjective
 
 section
 
@@ -297,28 +298,6 @@ private theorem holderOnWith_of_norm_sub_le_pow {f : E → F} {s : Set E} {C : �
     ENNReal.ofReal_mul C.coe_nonneg, ENNReal.ofReal_coe_nnreal,
     ENNReal.ofReal_pow (norm_nonneg _)] using ENNReal.ofReal_le_ofReal (h x hx y hy)
 
-private theorem isOpen_surjective [FiniteDimensional ℝ F] :
-    IsOpen {L : E →L[ℝ] F | Function.Surjective L} := by
-  rw [isOpen_iff_mem_nhds]
-  intro L hL
-  obtain ⟨R, hR⟩ :=
-    ContinuousLinearMap.HasRightInverse.of_surjective_of_finiteDimensional hL
-  have hLR : L.comp R = ContinuousLinearMap.id ℝ F := by
-    ext x
-    exact hR x
-  have hnh : Set.range (fun A : F ≃L[ℝ] F => (A : F →L[ℝ] F)) ∈ 𝓝 (L.comp R) := by
-    rw [hLR]
-    exact (ContinuousLinearEquiv.refl ℝ F).nhds
-  have hc : Continuous (fun S : E →L[ℝ] F => S.comp R) :=
-    continuous_id.clm_comp continuous_const
-  apply Filter.mem_of_superset (hc.continuousAt.preimage_mem_nhds hnh)
-  rintro S ⟨A, hA⟩
-  change (A : F →L[ℝ] F) = S.comp R at hA
-  have hs : Function.Surjective (S.comp R) := by
-    rw [← hA]
-    exact A.surjective
-  exact Function.Surjective.of_comp hs
-
 private theorem exists_scalar_jet_detector {f : E → F} {U : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) {x : E} (hx : x ∈ U) {k : ℕ}
     (hnext : iteratedFDeriv ℝ (k + 1) f x ≠ 0) :
@@ -454,7 +433,7 @@ private theorem critical_image_isSigmaCompact [FiniteDimensional ℝ E] [FiniteD
   have hd : Continuous (fun x : U => fderiv ℝ f x) :=
     (hf.continuousOn_fderiv_of_isOpen hU (by norm_num)).domRestrict
   have hc : IsClosed {x : U | ¬ Function.Surjective (fderiv ℝ f x)} :=
-    (isOpen_surjective (E := E) (F := F)).isClosed_compl.preimage hd
+    (ContinuousLinearMap.isOpen_setOf_surjective (A := E) (B := F)).isClosed_compl.preimage hd
   have hs : IsSigmaCompact {x : U | ¬ Function.Surjective (fderiv ℝ f x)} :=
     isSigmaCompact_univ.of_isClosed_subset hc (subset_univ _)
   have hi := hs.image_of_continuousOn hf.continuousOn.domRestrict.continuousOn
@@ -623,7 +602,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem surjective_scalar_of_ne_zero {L : E →L[ℝ] ℝ} (hL : L ≠ 0) :
+theorem surjective_scalar_of_ne_zero {L : E →L[ℝ] ℝ} (hL : L ≠ 0) :
     Function.Surjective L := by
   apply LinearMap.surjective_iff_ne_zero.mpr
   intro h

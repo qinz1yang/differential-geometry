@@ -121,7 +121,7 @@ def sphereOneDiffeomorphCircle :
     (planeComplex.symm.contDiff.contMDiff.comp contMDiff_coe_sphere).codRestrict_sphere
       planeComplex_symm_mem_sphere
 
-private theorem connectedSpace_sphereTwo :
+theorem connectedSpace_sphereTwo :
     ConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
   isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))

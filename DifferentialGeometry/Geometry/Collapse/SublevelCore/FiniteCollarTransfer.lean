@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
 
 set_option autoImplicit false
 
@@ -29,23 +31,6 @@ private local instance collarTransferDual : DifferentialGeometry.ContinuousDualE
 private local instance collarTransferBilinNormedGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
-
-omit [FiniteDimensional ℝ E] in
-private theorem collarTransfer_two_le {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
-  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast hr
-  calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
-    _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
-
-omit [FiniteDimensional ℝ E] in
-private theorem collarTransfer_bilin {X : Type*} {l : Filter X}
-    {B : X → E →L[ℝ] E →L[ℝ] ℝ} {B₀ : E →L[ℝ] E →L[ℝ] ℝ} {u w : X → E} {u₀ w₀ : E}
-    (hB : Tendsto B l (𝓝 B₀)) (hu : Tendsto u l (𝓝 u₀)) (hw : Tendsto w l (𝓝 w₀)) :
-    Tendsto (fun i => B i (u i) (w i)) l (𝓝 (B₀ u₀ w₀)) := by
-  have h1 : Tendsto (fun i => B i (u i)) l (𝓝 (B₀ u₀)) :=
-    ((isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E) (F := E →L[ℝ] ℝ)).continuous.tendsto
-      (B₀, u₀)).comp (hB.prodMk_nhds hu)
-  exact ((isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E) (F := ℝ)).continuous.tendsto
-    (B₀ u₀, w₀)).comp (h1.prodMk_nhds hw)
 
 section Approximant
 
@@ -130,7 +115,7 @@ theorem tendsto_pushforward_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
   have hzball : ∀ᶠ k in atTop, extChartAt I x₀ (x k) ∈ closedBall (extChartAt I x₀ x₀) ρ :=
     hzlim (closedBall_mem_nhds _ hρ)
   have hccont : ContinuousAt (chartCoeff G x₀) (extChartAt I x₀ x₀) :=
-    ((contDiffOn_chartCoeff G (collarTransfer_two_le hr) x₀).continuousOn).continuousAt htgt
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt htgt
   have hBlim : Tendsto (fun k => pullbackMetricCoefficients (g k)
       ((j k : N → M k) ∘ (extChartAt I x₀).symm) (extChartAt I x₀ (x k))) atTop
       (𝓝 (chartCoeff G x₀ (extChartAt I x₀ x₀))) := by
@@ -143,7 +128,7 @@ theorem tendsto_pushforward_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     rw [mapDerivNorm, norm_iteratedFDeriv_zero] at h0
     rw [Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg, dist_eq_norm, norm_sub_rev]
     exact h0.trans_lt (half_lt_self hε)
-  have hlim := collarTransfer_bilin hBlim (hread ξ₀ ξ hξ) (hread ζ₀ ζ hζ)
+  have hlim := tendsto_bilin_apply₂ hBlim (hread ξ₀ ξ hξ) (hread ζ₀ ζ hζ)
   rw [chartCoeff_mfderiv G x₀ (mem_extChartAt_source x₀) ξ₀ ζ₀] at hlim
   refine hlim.congr' ?_
   filter_upwards [hxsrc, hjsrc] with k hk hkj

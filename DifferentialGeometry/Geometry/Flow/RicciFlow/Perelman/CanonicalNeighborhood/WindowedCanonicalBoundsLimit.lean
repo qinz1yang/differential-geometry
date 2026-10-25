@@ -90,7 +90,7 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
   have hrm : normSq0S (L.S.base.metric 0) y 4 (metricRm04At (L.S.base.metric 0) y) ≤ C2 ^ 2 := by
     have hh := K.rm_bound y hy
     rw [hscalar, mul_one] at hh
-    exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
+    exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
   have hric := ricciSq_le_rm04 (L.S.base.metric 0) (L.S.base.metric 0) y
   change normSq0S (L.S.base.metric 0) y 2 (metricRicciAt (L.S.base.metric 0) y) ≤
     (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
@@ -261,7 +261,7 @@ theorem CanonicalWitness.eventually_curvature_bound_of_windowed_models
   have hrm : normSq0S (L.S.base.metric 0) y 4 (metricRm04At (L.S.base.metric 0) y) ≤ C2 ^ 2 := by
     have hh := K.rm_bound y hy
     rw [hscalar, mul_one] at hh
-    exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
+    exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
   have hnorm := MetricComparisonOn.rmNormSq_le_on_closedBall
     (N := L.M) (M := M (phi i)) (L.S.base.metric 0) hc L.basepoint hR
     (h := L.S.base.metric) (g := g i) (F := Psi i) cmp (by norm_num) le_rfl le_rfl hC2.le

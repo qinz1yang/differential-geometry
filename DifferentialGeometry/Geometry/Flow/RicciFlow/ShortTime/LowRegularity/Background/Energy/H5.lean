@@ -155,7 +155,7 @@ theorem lowerScaleActions_covariantDerivative_four_tame_bound_background (hDim :
       Finset.sum_insert (show (0 : ℕ) ∉ ({1, 2, 3} : Finset ℕ) by norm_num),
       Finset.sum_insert (show (1 : ℕ) ∉ ({2, 3} : Finset ℕ) by norm_num),
       Finset.sum_pair (show (2 : ℕ) ≠ 3 by norm_num)] using
-        (iteratedCovGrad_l2_window_mono (I := I) (M := M) (m := 4) (n := 5) g (by norm_num) T)
+        (Spectral.iteratedCovGrad_l2_window_mono (I := I) (M := M) (m := 4) (n := 5) g (by norm_num) T)
   have hJ4V : J4 ≤ V := le_trans hJ45 hJ5V
   let A : ℝ := (1 + V) ^ 3
   let B : ℝ := 1 + Z

@@ -78,23 +78,6 @@ theorem gradInnerLaplacianPreimage_eq_resolvent
         (gradInnerLaplacianRhs
           (I := I) (M := M) g φ hu_h) := rfl
 
-theorem variational_identity_implies_mem_image
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
-    (hvar_id :
-      gradInnerCLM (I := I) (M := M) g φ u_h =
-        H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g
-            (gradInnerLaplacianRhs
-              (I := I) (M := M) g φ hu_h))) :
-    gradInnerCLM (I := I) (M := M) g φ u_h ∈
-      Set.image (H1ComplToLp (I := I) (M := M) g)
-        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
-  gradInnerCLM_eq_H1ComplToLp_resolvent_of_variational
-    (I := I) (M := M) g φ hu_h hvar_id
-
-
 theorem gradInnerCLM_smoothToH1Compl_mem_image_laplacianDomain_of_rhs_identification
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
     (h_identify : gradInnerLaplacianRhs (I := I) (M := M) g φ
@@ -105,11 +88,10 @@ theorem gradInnerCLM_smoothToH1Compl_mem_image_laplacianDomain_of_rhs_identifica
         (smoothToH1Compl (I := I) (M := M) g v) ∈
       Set.image (H1ComplToLp (I := I) (M := M) g)
         (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
-  variational_identity_implies_mem_image (I := I) (M := M) g φ
+  gradInnerCLM_eq_H1ComplToLp_resolvent_of_variational (I := I) (M := M) g φ
     (smoothToH1Compl_mem_laplacianDomainPow_two (I := I) (M := M) g v)
     (gradInnerCLM_smoothToH1Compl_eq_resolvent_of_rhs_identification
       (I := I) (M := M) g φ v h_identify)
-
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -125,8 +107,6 @@ theorem mem_image_laplacianDomain_iff_smoothMulH1Compl_mem_pow_two
   rw [← smoothMulH1Compl_mem_pow_two_iff_gradInnerCLM_mem_image
     (I := I) (M := M) g φ hu_h]
 
-
-
 theorem smoothMulH1Compl_mem_pow_two_of_variational_identity
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -139,7 +119,7 @@ theorem smoothMulH1Compl_mem_pow_two_of_variational_identity
               (I := I) (M := M) g φ hu_h))) :
     smoothMulH1Compl (I := I) (M := M) g φ u_h ∈
       laplacianDomainPow (I := I) (M := M) g 2 := by
-  have h_image := variational_identity_implies_mem_image
+  have h_image := gradInnerCLM_eq_H1ComplToLp_resolvent_of_variational
     (I := I) (M := M) g φ hu_h hvar_id
   exact (smoothMulH1Compl_mem_pow_two_iff_gradInnerCLM_mem_image
     (I := I) (M := M) g φ hu_h).mpr h_image

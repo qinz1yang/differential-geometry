@@ -166,7 +166,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem crossModelBall_edist_le_of_pullback_inner
+theorem crossModelBall_edist_le_of_pullback_inner
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → N) (hf : ContMDiff I J ∞ f)
     (hmetric : ∀ (x : M) (v w : TangentSpace I x),

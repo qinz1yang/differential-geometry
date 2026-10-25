@@ -46,78 +46,6 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem lrJoint0S_add_local {d : ℕ} {S : Set ℝ}
-    (A B : ∀ p : M × ℝ, Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p))
-      ((Set.univ : Set M) ×ˢ S))
-    (hB : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (B p))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p + B p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.add hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_add (A p) (B p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_add
-      (A p₀) (B p₀)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem lrJoint0S_smulFun_local {d : ℕ} {S : Set ℝ}
-    {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
-    (A : ∀ p : M × ℝ, Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (A p))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SSpace d I z) p.1 (f p.2 • A p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hfm : ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun p : M × ℝ => f p.2) :=
-    hf.contMDiff.comp contMDiff_snd
-  have hfj : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-      (fun p : M × ℝ => f p.2) ((Set.univ : Set M) ×ˢ S) p₀ :=
-    (hfm.contMDiffAt).contMDiffWithinAt
-  refine (hfj.smul hA'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_smul (f p.2) (A p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_smul
-      (f p₀.2) (A p₀)
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -292,35 +220,35 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
               (Equiv.swap (0 : Fin 4) 1)).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
           (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hA0 := lrJoint0S_add_local (I := I) (M := M) (d := 2)
+    have hA0 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hP00 hP01
-    have hH0 := lrJoint0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hH0 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (1 / 2 : ℝ)) contDiff_const _ hA0
-    have hE0 := lrJoint0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hE0 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (-1 : ℝ)) contDiff_const _ hH0
-    have hA1 := lrJoint0S_add_local (I := I) (M := M) (d := 2)
+    have hA1 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hP10 hP11
-    have hH1 := lrJoint0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hH1 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (1 / 2 : ℝ)) contDiff_const _ hA1
-    have hE1 := lrJoint0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hE1 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (-1 : ℝ)) contDiff_const _ hH1
-    have hA2 := lrJoint0S_add_local (I := I) (M := M) (d := 2)
+    have hA2 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hP20 hP21
-    have hH2 := lrJoint0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hH2 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (1 / 2 : ℝ)) contDiff_const _ hA2
-    have hE2 := lrJoint0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hE2 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (1 : ℝ)) contDiff_const _ hH2
-    have hZ01 := lrJoint0S_add_local (I := I) (M := M) (d := 2)
+    have hZ01 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hE0 hE1
-    have hZ := lrJoint0S_add_local (I := I) (M := M) (d := 2)
+    have hZ := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hZ01 hE2
-    have hsmul := lrJoint0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hsmul := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun s : ℝ => s) contDiff_id _ hZ
     refine hsmul.congr (fun q _ => ?_)
@@ -377,7 +305,7 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
   refine hCLM.congr (fun p _ => ?_)
   rfl
 
-private lemma lrWindowOneThree_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {B : ℝ}
+lemma lrWindowOneThree_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {B : ℝ}
     (hB1 : b 1 ≤ B) :
     Combinatorics.boundedFactorGridWindow b 1 3 ≤ 1 + B + B ^ 2 := by
   classical

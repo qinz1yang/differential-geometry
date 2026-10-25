@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
+import DifferentialGeometry.Analysis.Integration.Measure.AEEq
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -31,24 +32,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private lemma ae_eq_of_ae_eq_restrict_of_eqOn_compl
-    {X : Type*} [MeasurableSpace X] {μ : Measure X}
-    {f h : X → ℝ} {s : Set X} (hs : MeasurableSet s)
-    (h_restrict : f =ᵐ[μ.restrict s] h)
-    (h_compl : ∀ x, x ∉ s → f x = h x) :
-    f =ᵐ[μ] h := by
-  rw [Filter.EventuallyEq, MeasureTheory.ae_iff]
-  have h_diff_subset : {x | ¬ f x = h x} ⊆ s := by
-    intro x hx
-    by_contra hxs
-    exact hx (h_compl x hxs)
-  have h_inter : {x | ¬ f x = h x} = {x | ¬ f x = h x} ∩ s :=
-    (Set.inter_eq_left.mpr h_diff_subset).symm
-  rw [Filter.EventuallyEq, MeasureTheory.ae_iff] at h_restrict
-  rw [MeasureTheory.Measure.restrict_apply₀'] at h_restrict
-  · rwa [h_inter]
-  · exact hs.nullMeasurableSet
 
 def transportCoeffManifold
     (r s : ℕ) (β α : M)
@@ -583,7 +566,7 @@ private lemma transportFun_aux_ae_eq
     have hΦ : chartTransitionEuclid (I := I) (M := M) α β y = D.Φ.toFun y :=
       (D.hΦ_eq y hy_mem).symm
     rw [hΦ, hy_eq]
-  refine ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩαβ_meas h_restrict ?_
+  refine Integration.Measure.ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩαβ_meas h_restrict ?_
   intro y hy
   have hcoeff : transportCoeffPushed (I := I) (M := M) r s β α P₀ Q y = 0 := by
     by_contra hne

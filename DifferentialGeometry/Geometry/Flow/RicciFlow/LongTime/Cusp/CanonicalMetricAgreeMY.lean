@@ -39,20 +39,6 @@ theorem canonicalPositiveDomainMetric_inner_eq_of_le_half_MY
   change Real.exp (2 * -Real.log (δ (x : M))) * (g.restrictOpen U).inner x v w = _
   rw [h1, Real.log_one, neg_zero, mul_zero, Real.exp_zero, one_mul]
 
-theorem canonicalPositiveDomainMetric_inner_eq_of_nonpos_MY
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
-    {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
-    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => cutoff_P2A a (ρ x)
-    let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
-    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
-    ∀ x : U, ρ (x : M) ≤ 0 →
-      (canonicalPositiveDomainMetric g hδ U hU).inner x =
-        (g.restrictOpen U).inner x := by
-  intro U δ hδ hU x hx
-  exact canonicalPositiveDomainMetric_inner_eq_of_le_half_MY g ha hρ x
-    (hx.trans (by positivity))
-
 theorem canonicalPositiveDomainMetric_inner_eventuallyEq_MY
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
     {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :

@@ -580,15 +580,6 @@ end
 section
 open Set Filter Topology
 
-private theorem eventually_exists_lift_nhdsWithin
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    {f : X → Y} {x : X} {S : Set X} {T : Set Y} {P : X → Prop}
-    (hopen : 𝓝 (f x) ≤ Filter.map f (𝓝 x))
-    (hpre : f ⁻¹' T ⊆ S) (hP : ∀ᶠ z in 𝓝[S] x, P z) :
-    ∀ᶠ w in 𝓝[T] (f x), ∃ z, f z = w ∧ z ∈ S ∧ P z := by
-  exact DifferentialGeometry.Topology.eventually_exists_preimage_of_nhds_le_map
-    hopen hpre hP
-
 private theorem eventually_exists_lift_before_of_nhds_le
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} {x : X} (hf : 𝓝 (f x) ≤ Filter.map f (𝓝 x))

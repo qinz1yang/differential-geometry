@@ -171,16 +171,6 @@ theorem exists_openBand_levelChart [T2Space M] [SigmaCompactSpace M] {m : ℕ}
   exact openBandChart_aux hdim hf (fun x hx => hreg x (by rw [hx]; exact ⟨ha1, h1b⟩)) hη hW hηW
     ha1 h1b hKW hfη hΦc hΦadd hΦ0 hval hL (fun _ hx => hx) x₀ hx₀
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-private theorem mfderiv_ne_zero_of_mvfderiv_pos' {η : M → ℝ} {x : M}
-    {v : TangentSpace I x} (h : 0 < mvfderiv (I := I) η x v) : mfderiv I 𝓘(ℝ, ℝ) η x ≠ 0 := by
-  intro h0
-  have hz : mvfderiv (I := I) η x v = 0 := by
-    change NormedSpace.fromTangentSpace (η x) (mfderiv I 𝓘(ℝ, ℝ) η x v) = 0
-    rw [h0]
-    rfl
-  linarith
-
 end Chart
 
 theorem interior_setOf_le_of_band_flow {X : Type*} [TopologicalSpace X] {η : X → ℝ}
@@ -307,7 +297,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     hCW x (hKann hx).1.le (hKann hx).2.le
   have hregη : ∀ x ∈ η ⁻¹' Icc (1 / 8 : ℝ) 3, mfderiv I 𝓘(ℝ, ℝ) η x ≠ 0 := by
     intro x hx
-    apply mfderiv_ne_zero_of_mvfderiv_pos' (v := gradientFun (I := I) g η x)
+    apply mfderiv_ne_zero_of_mvfderiv_pos (v := gradientFun (I := I) g η x)
     rw [← inner_gradientFun (I := I) g η x]
     exact lt_of_lt_of_le (sq_pos_of_pos hm) (hgrad x (hKann hx).1.le (hKann hx).2.le)
   set c := ρ - 2 * e with hcdef

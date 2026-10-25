@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointRim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointShell
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersTube
 
 set_option autoImplicit false
 
@@ -62,10 +63,6 @@ def sphereVerticalBase (σ : Bool) : Set sphereCircleBaseOpens :=
 theorem circEndVal_eq_cond (σ : Bool) : circEndVal σ = bif σ then 4 else 1 := by
   cases σ <;> rfl
 
-theorem handleRadiusParam_involutive_JOINT (σ : Bool) (s : ℝ) :
-    handleRadiusParam σ (handleRadiusParam σ s) = s := by
-  cases σ <;> simp [handleRadiusParam]
-
 theorem sphere_wholeVertical_eq (σ : Bool) :
     sphereEdgeBundle.wholeVertical (edgeComponent (finTwoEquiv.symm σ)) =
       sphereCircleBundle.tube (sphereVerticalBase σ) := by
@@ -97,7 +94,7 @@ theorem sphere_wholeVertical_eq (σ : Bool) :
       refine Prod.ext ?_ ?_
       · rw [hψ, circEndVal_eq_cond]
       · change _ = cycleHandleRadius (handleRadiusParam σ (handleRadiusParam σ s))
-        rw [handleRadiusParam_involutive_JOINT, hsr]
+        rw [handleRadiusParam_involutive, hsr]
     have hfib : y.val ∈ sphereCircleBundle.fibre (sphereRimBase (edgeInterval σ t)) :=
       ⟨y, hc, rfl⟩
     rw [← sphereRim_fibre _ (range_edgeInterval_subset σ ⟨t, rfl⟩)] at hfib

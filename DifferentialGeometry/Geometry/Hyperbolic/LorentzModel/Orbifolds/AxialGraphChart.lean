@@ -21,14 +21,7 @@ variable (m : ℕ) (Γ : Subgroup (PO (m + 1) 1)) [DiscreteTopology Γ]
 local notation "hn" => Nat.succ_le_succ (Nat.zero_le m)
 local notation "P" => endStabilizer hn Γ (Set.insert ξ (Set.singleton η))
 
-omit [DiscreteTopology Γ] in
-private theorem graphStabilizer_pair (γ : P) :
-    (poBoundaryMulAction hn).smul (γ : PO (m + 1) 1) ξ ∈ ({ξ, η} : Set (BoundaryH (m + 1))) ∧
-      (poBoundaryMulAction hn).smul (γ : PO (m + 1) 1) η ∈ ({ξ, η} : Set (BoundaryH (m + 1))) := by
-  have he := (ElementaryEnds.mem_setStabilizer hn {ξ, η} γ).mp γ.property.2
-  exact ⟨he ▸ Set.mem_image_of_mem _ (by simp), he ▸ Set.mem_image_of_mem _ (by simp)⟩
-
-local notation "hP" => graphStabilizer_pair m Γ ξ η
+local notation "hP" => axialStabilizer_pair m Γ ξ η
 
 private local instance : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction hn Γ
 private local instance : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction hn P

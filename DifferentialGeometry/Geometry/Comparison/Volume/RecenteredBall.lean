@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
 
 set_option autoImplicit false
 
@@ -30,28 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem sectionalBoundedBelowAt_restrictOpen_iff
-    (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
-    (p : U) (K : ℝ) :
-    SectionalBoundedBelowAt (g.restrictOpen U) p K ↔
-      SectionalBoundedBelowAt g p.val K := by
-  have hRm (v w : TangentSpace I p) :
-      metricRm04StandardAt (g.restrictOpen U) p v w w v =
-        metricRm04StandardAt g p.val v w w v := by
-    simpa only [mfderiv_subtype_val_apply] using
-      metricRm04StandardAt_restrictOpen g U p v w w v
-  have hGram (v w : TangentSpace I p) :
-      K * ((g.restrictOpen U).inner p v v * (g.restrictOpen U).inner p w w -
-        (g.restrictOpen U).inner p v w ^ 2) =
-      K * (g.inner p.val v v * g.inner p.val w w - g.inner p.val v w ^ 2) := by
-    simp only [SmoothRiemannianMetric.restrictOpen_inner]
-  constructor
-  · intro h v w
-    exact (hGram v w).symm.trans_le ((h v w).trans_eq (hRm v w))
-  · intro h v w
-    exact (hGram v w).trans_le ((h v w).trans_eq (hRm v w).symm)
 
 omit [I.Boundaryless] in
 private theorem isOpen_riemannianBallOf
@@ -180,7 +159,7 @@ theorem ballVolume_recenter_of_sectionalBoundedBelow
     intro z hz
     simpa only [inv_pow] using hsec z hz
   have hquarter : riemannianBallOf g p (r / 4) ⊆ riemannianBallOf g p r :=
-    riemannianBallOf_mono g p (by linarith)
+    DifferentialGeometry.riemannianBallOf_mono g p (by linarith)
   have hv1 : ENNReal.ofReal ((w / 10) * (r / 4) ^ 3) ≤ ballVolume g p (r / 4) := by
     have he : (w / 10) * (r / 4) ^ 3 = w * (r / 4) ^ 3 / 10 := by ring
     rw [he]

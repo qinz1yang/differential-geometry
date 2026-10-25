@@ -241,53 +241,6 @@ theorem riemannianVolumeMeasure_roundMetric_equator_eq_zero (base : sphere (0 : 
     simp
   exact le_antisymm (hbound.trans_eq hzero) zero_le
 
-theorem sphereGraphParametrization_image_eq_openHemisphere {v : E3} (hv : ‖v‖ = 1)
-    (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) :
-    sphereGraphParametrization hv R '' ball (0 : E2) 1 =
-      {x : sphere (0 : E3) 1 | 0 < ⟪(x : E3), v⟫} := by
-  refine Set.Subset.antisymm ?_ ?_
-  · rintro x ⟨y, hy, rfl⟩
-    change 0 < ⟪(sphereGraphParametrization hv R y : E3), v⟫
-    rw [coe_sphereGraphParametrization hv R hy, sphereGraphMap_inner_base hv R y]
-    exact Real.sqrt_pos.mpr (by
-      have := mem_ball_zero_iff.mp hy
-      nlinarith [norm_nonneg y])
-  · intro x hx
-    have hxnorm : ‖(x : E3)‖ = 1 := mem_sphere_zero_iff_norm.mp x.property
-    set p : E3 := (x : E3) - ⟪(x : E3), v⟫ • v with hp
-    have hpv : ⟪p, v⟫ = 0 := by
-      rw [hp, inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_mul_norm, hv, mul_one]
-      ring
-    have hpmem : p ∈ (ℝ ∙ v)ᗮ := Submodule.mem_orthogonal_singleton_iff_inner_left.mpr hpv
-    set y : E2 := R.symm ⟨p, hpmem⟩ with hy
-    have hRy : (R y : E3) = p := by
-      have h1 : R y = (⟨p, hpmem⟩ : (ℝ ∙ v)ᗮ) := R.apply_symm_apply ⟨p, hpmem⟩
-      exact congrArg Subtype.val h1
-    have hynorm : ‖y‖ = ‖p‖ := by
-      rw [← R.norm_map y]
-      exact congrArg (fun z : E3 => ‖z‖) hRy
-    have hdecomp : (x : E3) = p + ⟪(x : E3), v⟫ • v := by
-      rw [hp]; abel
-    have hinner : ⟪p, ⟪(x : E3), v⟫ • v⟫ = 0 := by
-      rw [real_inner_smul_right, hpv, mul_zero]
-    have hsq : 1 = ‖y‖ ^ 2 + ⟪(x : E3), v⟫ ^ 2 := by
-      have h := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
-        p (⟪(x : E3), v⟫ • v) hinner
-      rw [← hdecomp] at h
-      rw [← hynorm] at h
-      rw [norm_smul, Real.norm_eq_abs, hv, mul_one, abs_of_pos hx] at h
-      nlinarith [h, hxnorm]
-    have hlt : ‖y‖ < 1 := by
-      have hpos : 0 < ⟪(x : E3), v⟫ ^ 2 := pow_pos hx 2
-      nlinarith [norm_nonneg y]
-    have hsqrt : Real.sqrt (1 - ‖y‖ ^ 2) = ⟪(x : E3), v⟫ := by
-      have h1 : 1 - ‖y‖ ^ 2 = ⟪(x : E3), v⟫ ^ 2 := by linarith [hsq]
-      rw [h1, Real.sqrt_sq hx.le]
-    refine ⟨y, mem_ball_zero_iff.mpr hlt, ?_⟩
-    refine Subtype.ext ?_
-    rw [coe_sphereGraphParametrization hv R (mem_ball_zero_iff.mpr hlt), sphereGraphMap, hRy, hsqrt]
-    exact hdecomp.symm
-
 private noncomputable def roundSphereBasis : OrthonormalBasis (Fin 3) ℝ E3 :=
   (stdOrthonormalBasis ℝ E3).reindex
     (finCongr (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3)))
@@ -306,11 +259,11 @@ private theorem riemannianVolumeMeasure_roundMetric_sphere_univ_eq_of_frame {v :
     sphereVolume (univ : Set (sphere (0 : E3) 1)) = ENNReal.ofReal (4 * Real.pi) := by
   have hAeq : sphereVolume {x : sphere (0 : E3) 1 | 0 < ⟪(x : E3), v⟫} =
       ENNReal.ofReal (2 * Real.pi) := by
-    rw [← sphereGraphParametrization_image_eq_openHemisphere hv R]
+    rw [← sphereGraphParametrization_image_eq hv R]
     exact riemannianVolumeMeasure_roundMetric_sphereGraphParametrization_image_eq_two_pi hv R
   have hBeq : sphereVolume {x : sphere (0 : E3) 1 | 0 < ⟪(x : E3), (-v : E3)⟫} =
       ENNReal.ofReal (2 * Real.pi) := by
-    rw [← sphereGraphParametrization_image_eq_openHemisphere hv' R']
+    rw [← sphereGraphParametrization_image_eq hv' R']
     exact riemannianVolumeMeasure_roundMetric_sphereGraphParametrization_image_neg_eq_two_pi hv' R'
   have hCeq : sphereVolume {x : sphere (0 : E3) 1 | ⟪(x : E3), v⟫ = 0} = 0 :=
     riemannianVolumeMeasure_roundMetric_equator_eq_zero

@@ -77,7 +77,7 @@ theorem diagonal_delta_halfActivation (S : DifferentialGeometry.RicciFlow.Surger
       linarith
   change (S.state (Nat.ceil ((5 / 12 : ℝ) * 3 ^ j) + 1)).parameters.delta ((5 / 12 : ℝ) * 3 ^ j) =
     S.accuracy j
-  rw [state_delta_compat S (j + 1) _ hidx _ hle]
+  rw [PreparedSpatialChain.state_delta_compat S (j + 1) _ hidx _ hle]
   exact (S.successor j).delta_after _ hafter
 
 theorem paramCompat_two_of_chain (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)

@@ -100,7 +100,7 @@ private theorem quasi_geodesic_endpoints_ne [FiniteDimensional ℝ E]
   have hline : geodesicLine (q 0) v hv ho (dist (q 0) (q t)) =
       geodesicLine (q 0) w hw how' (dist (q 0) (q t)) :=
     dist_eq_zero.mp (le_antisymm
-      ((dist_geodesicLine_le_of_forward_endpoint_eq (q 0) (q 0) v w hv ho hw how' he
+      ((dist_geodesicLine_le_of_common_future_endpoint (q 0) (q 0) v w hv ho hw how' he
         dist_nonneg).trans_eq (dist_self _)) dist_nonneg)
   have hclose : dist (q t) (qn s) ≤ 2 * K := by
     have hn := hnearN s hs

@@ -726,7 +726,7 @@ private theorem model_fundamental_solution
     simpa [Y, hZ₀] using h
   exact ⟨hinj, (LinearMap.injective_iff_surjective (f := (Z t).toLinearMap)).mp hinj⟩
 
-private theorem fiberwise_linear_ode_contMDiffOn_closed_interval
+theorem fiberwise_linear_ode_contMDiffOn_closed_interval
     {a b t₀ : ℝ} (ht₀ : t₀ ∈ Icc a b)
     (A Φ : ℝ → ∀ x : M, V x →L[ℝ] V x)
     (hA : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
@@ -921,26 +921,6 @@ theorem fiberwise_linear_ode_solution_contMDiffOn_interval
     continuousWithinAt_fst.tendsto_nhdsWithin hmaps
   filter_upwards [htime hCnhds] with q hq
   exact ⟨hq, mem_univ _⟩
-
-theorem fiberwise_linear_ode_solution_contMDiffOn_Icc
-    {a b t₀ : ℝ} (ht₀ : t₀ ∈ Icc a b)
-    (A Φ : ℝ → ∀ x : M, V x →L[ℝ] V x)
-    (hA : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
-      (fun p : ℝ × M =>
-        (⟨p.2, A p.1 p.2⟩ : TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x)))
-      (Icc a b ×ˢ (univ : Set M)))
-    (B : ∀ x : M, V x →L[ℝ] V x)
-    (hB : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
-      (fun x : M =>
-        (⟨x, B x⟩ : TotalSpace (F →L[ℝ] F) (fun y => V y →L[ℝ] V y))))
-    (hΦ₀ : ∀ x : M, Φ t₀ x = B x)
-    (hΦ : ∀ x : M, ∀ v : V x, ∀ t ∈ Icc a b,
-      HasDerivWithinAt (fun s : ℝ => Φ s x v) (A t x (Φ t x v)) (Icc a b) t) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
-      (fun p : ℝ × M =>
-        (⟨p.2, Φ p.1 p.2⟩ : TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x)))
-      (Icc a b ×ˢ (univ : Set M)) :=
-  fiberwise_linear_ode_solution_contMDiffOn_interval ordConnected_Icc ht₀ A Φ hA B hB hΦ₀ hΦ
 
 private theorem model_fundamental_solution_on_interval
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

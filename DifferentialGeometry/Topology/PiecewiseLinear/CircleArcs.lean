@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
 
 open Set
 
@@ -35,24 +36,12 @@ theorem IsPLHomeomorphOn.closure_sdiff_endpoints {a b : ℝ} (hab : a < b)
   rw [← hγ.image_Ioo_eq_sdiff_endpoints hab,
     ← hγ.image_closure isCompact_Icc Ioo_subset_Icc_self, closure_Ioo hab.ne, hγ.image_eq]
 
-private theorem exists_planar_circle_coordinates [FiniteDimensional ℝ E]
-    {S : Set E} (hS : IsPLSphere 1 S) :
-    ∃ (C : Set (EuclideanSpace ℝ (Fin 2))) (f : E → EuclideanSpace ℝ (Fin 2)),
-      IsPLSphere 1 C ∧ IsPLHomeomorphOn f S C := by
-  obtain ⟨T, hT, hcard, -, -, -⟩ := exists_affineIndependent_openSimplex_subset
-    (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1)
-    (0 : EuclideanSpace ℝ (Fin 2)) (Filter.univ_mem : univ ∈ nhds (0 : EuclideanSpace ℝ (Fin 2)))
-  have hC := (isPLBall_convexHull_of_affineIndependent T hT hcard).isPLSphere_frontier
-  obtain ⟨u, hu⟩ := hS
-  obtain ⟨v, hv⟩ := hC
-  exact ⟨_, _, ⟨v, hv⟩, hu.symm.trans hv⟩
-
 theorem exists_arc_decomposition_of_isPLSphere_one [FiniteDimensional ℝ E]
     {S : Set E} (hS : IsPLSphere 1 S) {p q : E} (hp : p ∈ S) (hq : q ∈ S) (hpq : p ≠ q) :
     ∃ (A B : Set E) (γ δ : ℝ → E),
       IsPLHomeomorphOn γ (Icc 0 1) A ∧ IsPLHomeomorphOn δ (Icc 0 1) B ∧
         γ 0 = p ∧ γ 1 = q ∧ δ 0 = p ∧ δ 1 = q ∧ A ∪ B = S ∧ A ∩ B = {p, q} := by
-  obtain ⟨C, f, hC, hf⟩ := exists_planar_circle_coordinates hS
+  obtain ⟨C, f, hC, hf⟩ := exists_planar_isPLHomeomorphOn_of_isPLSphere_one hS
   let g := Function.invFunOn f S
   have hg : IsPLHomeomorphOn g C S := hf.symm
   obtain ⟨A, B, hcut, hA, hB⟩ := exists_isCutPair_isPLBall_of_isPLSphere_one hC

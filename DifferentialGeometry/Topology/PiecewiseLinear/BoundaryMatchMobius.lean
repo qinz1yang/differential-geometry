@@ -323,7 +323,7 @@ theorem IsHandleDecompositionOfTube.false_of_reversed_rim
         norm_num
         rw [hS₁0 t ht', h1 (1 - t) ht'', sub_sub_cancel]
       have hend := (hcyl.endMap_endpoints_of_isOrientable TN hTN hTNor hsubN
-        isPLHomeomorphOn_one_sub_Icc hfu).1
+        isPLHomeomorphOn_one_sub hfu).1
       norm_num at hend
   have hfwa : ∀ t ∈ Icc (0 : ℝ) 1, fw (a t) = f (a (1 - t)) := fun t ht' => by
     rw [hfwe (a t) (hac ⟨t, ht', rfl⟩), hra t ht']
@@ -408,7 +408,7 @@ theorem IsHandleDecompositionOfTube.false_of_reversed_rim
     norm_num
     rw [hS₁0 t ht', hσ1' (1 - t) ht'', hfwa (1 - t) ht'', sub_sub_cancel]
   have hend := (hcyl₂.endMap_endpoints_of_isOrientable TX hTX hTXor hsubX
-    isPLHomeomorphOn_one_sub_Icc hfu₂).1
+    isPLHomeomorphOn_one_sub hfu₂).1
   norm_num at hend
 
 end DifferentialGeometry.Topology.PiecewiseLinear

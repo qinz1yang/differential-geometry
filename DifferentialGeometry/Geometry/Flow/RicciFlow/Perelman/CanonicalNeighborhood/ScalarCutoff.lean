@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.PositiveApproximation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Cutoff.Functional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -162,51 +163,9 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private theorem cutoff_grad_le
-    {r C : ℝ} {V H : ℝ≥0∞} (hr : 0 < r)
-    (hHr : 0 < H.toReal)
-    (hVH : V.toReal < C * H.toReal) :
-    4 * r ^ 2 *
-        ((ENNReal.ofReal (5 / r) * V ^ (1 / 2 : ℝ)).toReal /
-          ((H ^ (1 / 2 : ℝ) / 2).toReal)) ^ 2 ≤ 400 * C := by
-  have hrootV : (V ^ (1 / 2 : ℝ)).toReal = Real.sqrt V.toReal := by
-    rw [← ENNReal.toReal_rpow, ← Real.sqrt_eq_rpow]
-  have hrootH : (H ^ (1 / 2 : ℝ)).toReal = Real.sqrt H.toReal := by
-    rw [← ENNReal.toReal_rpow, ← Real.sqrt_eq_rpow]
-  have hsqrtH : 0 < Real.sqrt H.toReal := Real.sqrt_pos.2 hHr
-  have hnum : (ENNReal.ofReal (5 / r) * V ^ (1 / 2 : ℝ)).toReal =
-      (5 / r) * Real.sqrt V.toReal := by
-    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), hrootV]
-  have hden : (H ^ (1 / 2 : ℝ) / 2).toReal =
-      Real.sqrt H.toReal / 2 := by
-    rw [ENNReal.toReal_div, hrootH]
-    norm_num
-  have heq :
-      4 * r ^ 2 * (((5 / r) * Real.sqrt V.toReal) /
-          (Real.sqrt H.toReal / 2)) ^ 2 = 400 * (V.toReal / H.toReal) := by
-    field_simp [hr.ne', hsqrtH.ne']
-    rw [Real.sq_sqrt ENNReal.toReal_nonneg, Real.sq_sqrt hHr.le]
-    ring
-  rw [hnum, hden, heq]
-  exact mul_le_mul_of_nonneg_left
-    ((div_le_iff₀ hHr).2 hVH.le) (by norm_num)
-
 private theorem scale_scalar_eq {r : ℝ} (hr : 0 < r) :
     r ^ 2 * (1 / r ^ 2) = 1 := by
   field_simp [hr.ne']
-
-private theorem log_scale_eq (n : ℕ) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) :
-    Real.log v +
-        (Real.log (perelmanDensityPrefactor n (r ^ 2)) - (n : ℝ)) =
-      Real.log (v / r ^ n) +
-        (-(n : ℝ) / 2) * Real.log (4 * Real.pi) - (n : ℝ) := by
-  rw [log_prefactor n (sq_pos_of_pos hr)]
-  rw [Real.log_div hv.ne' (pow_ne_zero n hr.ne')]
-  rw [Real.log_mul (mul_ne_zero (by norm_num) Real.pi_ne_zero)
-    (pow_ne_zero 2 hr.ne')]
-  rw [Real.log_pow, Real.log_pow]
-  push_cast
-  ring
 
 theorem flowball_wform_of_scalar_controlled
     {S : SolutionOn (I := I) (M := M) D}

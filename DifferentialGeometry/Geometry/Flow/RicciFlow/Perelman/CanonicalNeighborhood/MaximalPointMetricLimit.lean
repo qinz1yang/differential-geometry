@@ -98,7 +98,7 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
     refine ⟨(hN i hi).1, ?_⟩
     intro y hy v
     have h := (abs_le.mp ((hN i hi).2 y hy v)).1
-    have hnn := inner_self_nonneg P.limit.metric y v
+    have hnn := HasCurvDerivBound.inner_self_nonneg P.limit.metric y v
     change P.limit.metric.inner y v v ≤ 2 ^ 2 *
       ((X.atTime 0).obj (P.subseq i)).metric.inner
         (P.maps.map i y) (mfderiv I3 I3 (P.maps.map i) y v)

@@ -157,7 +157,7 @@ private theorem exists_flow_of_tsupport_interior {E : Type*} [NormedAddCommGroup
       rw [hc]
       exact isMIntegralCurve_const (image_eq_zero_of_notMem_tsupport (hzero x hx))
 
-private theorem exists_circle_of_level {H : Type*} [TopologicalSpace H]
+theorem exists_circle_of_level {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 2)) H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ℓ : ℝ} (hcompact : IsCompact (f ⁻¹' {ℓ}))
@@ -313,8 +313,6 @@ private theorem exists_circle_of_level {H : Type*} [TopologicalSpace H]
     exact hG _
   exact ((contMDiffAt_subtype_iff (U := T') (f := fun x => invFun γ (F x))).mp h
     ).contMDiffWithinAt
-
-
 
 theorem exists_level_bicollar {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 2)) H}
@@ -499,6 +497,5 @@ theorem exists_level_bicollar {H : Type*} [TopologicalSpace H]
         nlinarith [abs_nonneg s]), mul_one]
     rw [hY1] at h
     exact h.hasMFDerivWithinAt
-
 
 end DifferentialGeometry.Topology.Morse

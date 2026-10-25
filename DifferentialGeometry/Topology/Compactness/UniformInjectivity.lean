@@ -1,46 +1,11 @@
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import DifferentialGeometry.Topology.Embedding.Compact
 
 open Set Filter Topology
 
 namespace DifferentialGeometry.Topology.Compactness
-
-theorem exists_injOn_prod_nhds
-    {X Y Z : Type*} [TopologicalSpace X] [CompactSpace X]
-    [TopologicalSpace Y] [TopologicalSpace Z] [T2Space Z]
-    {f : X × Y → Z} {y₀ : Y}
-    (hf : Continuous f) (hzero : Function.Injective (fun x ↦ f (x, y₀)))
-    (hlocal : ∀ x, ∃ U ∈ 𝓝 (x, y₀), InjOn f U) :
-    ∃ V ∈ 𝓝 y₀, InjOn f (univ ×ˢ V) := by
-  let S : Set ((X × X) × (Y × Y)) :=
-    {q | f (q.1.1, q.2.1) = f (q.1.2, q.2.2) → (q.1.1, q.2.1) = (q.1.2, q.2.2)}
-  have hS : S ∈ (𝓝ˢ (univ : Set (X × X))) ×ˢ 𝓝 (y₀, y₀) := by
-    apply isCompact_univ.mem_nhdsSet_prod_of_forall
-    intro p _
-    rw [← nhds_prod_eq]
-    by_cases hpp : p.1 = p.2
-    · obtain ⟨U, hU, hinj⟩ := hlocal p.1
-      have hleft : ∀ᶠ q in 𝓝 (p, (y₀, y₀)), (q.1.1, q.2.1) ∈ U :=
-        ((continuousAt_fst.fst).prodMk (continuousAt_snd.fst)).preimage_mem_nhds hU
-      have hright : ∀ᶠ q in 𝓝 (p, (y₀, y₀)), (q.1.2, q.2.2) ∈ U :=
-        ((continuousAt_fst.snd).prodMk (continuousAt_snd.snd)).preimage_mem_nhds
-          (by simpa only [hpp] using hU)
-      filter_upwards [hleft, hright] with q hql hqr
-      exact fun heq ↦ hinj hql hqr heq
-    · have hne : f (p.1, y₀) ≠ f (p.2, y₀) := fun h ↦ hpp (hzero h)
-      have hopen : IsOpen {q : (X × X) × (Y × Y) |
-          f (q.1.1, q.2.1) ≠ f (q.1.2, q.2.2)} :=
-        (isClosed_eq (hf.comp ((continuous_fst.fst).prodMk (continuous_snd.fst)))
-          (hf.comp ((continuous_fst.snd).prodMk (continuous_snd.snd)))).isOpen_compl
-      exact Filter.mem_of_superset (hopen.mem_nhds hne) (fun q hq heq ↦ (hq heq).elim)
-  obtain ⟨A, hA, B, hB, hAB⟩ := mem_prod_iff.mp hS
-  rw [nhds_prod_eq] at hB
-  obtain ⟨V₁, hV₁, V₂, hV₂, hV⟩ := mem_prod_iff.mp hB
-  refine ⟨V₁ ∩ V₂, inter_mem hV₁ hV₂, ?_⟩
-  intro z hz w hw heq
-  exact hAB (show ((z.1, w.1), (z.2, w.2)) ∈ A ×ˢ B from
-    ⟨subset_of_mem_nhdsSet hA (mem_univ _), hV ⟨hz.2.1, hw.2.2⟩⟩) heq
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_isClosedEmbedding_on_Icc
@@ -54,7 +19,7 @@ theorem exists_isClosedEmbedding_on_Icc
       IsClosedEmbedding (fun z : X × Icc (0 : ℝ) ε ↦
         f (z.1, ⟨z.2.1, z.2.2.1, z.2.2.2.trans hερ.le⟩)) := by
   let t₀ : Icc (0 : ℝ) ρ := ⟨0, le_rfl, hρ.le⟩
-  obtain ⟨V, hV, hinj⟩ := exists_injOn_prod_nhds hf hzero hlocal
+  obtain ⟨V, hV, hinj⟩ := DifferentialGeometry.Topology.exists_injOn_prod_nhds_of_compact hf hzero hlocal
   have hV' : V ∈ comap (Subtype.val : Icc (0 : ℝ) ρ → ℝ) (𝓝 0) := by
     simpa only [t₀, nhds_subtype_eq_comap] using hV
   obtain ⟨A, hA, hAV⟩ := mem_comap.mp hV'

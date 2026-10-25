@@ -18,24 +18,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_scalarOnE_contDiffOn_interior
-    (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (j : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f))
-      (interior (extChartAt I α).target) := by
-  classical
-  have hf_target : ContDiffOn ℝ ∞ (scalarOnE (I := I) α f) (extChartAt I α).target :=
-    scalarOnE_contDiffOn (I := I) α hf
-  have hf_int : ContDiffOn ℝ ∞ (scalarOnE (I := I) α f)
-      (interior (extChartAt I α).target) := hf_target.mono interior_subset
-  have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ (scalarOnE (I := I) α f))
-      (interior (extChartAt I α).target) :=
-    hf_int.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  exact hfderiv.clm_apply contDiffOn_const
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma chartInvGramOnE_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :

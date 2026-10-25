@@ -27,21 +27,6 @@ private theorem graph_gram_eq_inner
   simpa only [chartGramBilin_apply, chartCoord, Module.Basis.equivFun_apply] using
     (inner_eq_chartGramOnE_bilinear_on_baseSet g p v w).symm
 
-private theorem graph_gram_pos
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
-    (hx : x ∈ (chartAt E p).source) {v : E} (hv : v ≠ 0) :
-    0 < chartGramBilin g p x v v := by
-  let T := trivializationAt E (TangentSpace 𝓘(ℝ, E)) p
-  have hb : x ∈ T.baseSet := by
-    simpa only [T, TangentBundle.trivializationAt_baseSet] using hx
-  have hne : T.symmL ℝ x v ≠ 0 := by
-    intro h
-    have hh := congrArg (T.continuousLinearMapAt ℝ x) h
-    rw [T.continuousLinearMapAt_symmL hb, map_zero] at hh
-    exact hv hh
-  rw [graph_gram_eq_inner]
-  exact g.pos x _ hne
-
 omit [FiniteDimensional ℝ E] in
 private theorem graph_chart_partial
     {U : ℂ → M} {z : ℂ}
@@ -299,7 +284,7 @@ theorem chartLeadingPlaneProjection_graph_equation
         exact g.symm _ _ _
       have hGp : G.toQuadraticMap.PosDef := by
         intro v hv
-        apply graph_gram_pos g (hchart _ (hesource (e.map_target hy)))
+        apply chartGramBilin_pos g (hchart _ (hesource (e.map_target hy)))
         intro hz
         have hz' : fderiv ℝ Y y v = 0 := hz
         have hc := hprojDY y hy v
@@ -374,7 +359,7 @@ theorem chartLeadingPlaneProjection_graph_equation
     (LinearMap.injective_iff_surjective (f := (fderiv ℝ F z).toLinearMap)).mpr hsurj
   let t := chartGramBilin g p (U z) (fderiv ℝ X z 1) (fderiv ℝ X z 1)
   have ht : 0 < t := by
-    apply graph_gram_pos g (hchart z hzs)
+    apply chartGramBilin_pos g (hchart z hzs)
     intro hzero
     have hproj := congrArg (fun T : ℂ →L[ℝ] ℂ => T 1) (hDF z hzs)
     change fderiv ℝ F z 1 = proj (fderiv ℝ X z 1) at hproj

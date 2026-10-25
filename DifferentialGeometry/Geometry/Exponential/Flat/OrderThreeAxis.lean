@@ -16,26 +16,6 @@ namespace DifferentialGeometry.Geometry.FlatSurface
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem orderThree_fixedVector_uniqueLine (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
-    (hne : L ≠ 1) (hpos : 0 < LinearMap.det L.toLinearMap) (q v : E3)
-    (hq : q ≠ 0) (hfixq : L q = q) (hfixv : L v = v) : ∃ a : ℝ, v = a • q := by
-  have horder : orderOf L = 3 := by
-    rcases (Nat.dvd_prime Nat.prime_three).mp (orderOf_dvd_of_pow_eq_one hp) with h | h
-    · exact False.elim (hne (orderOf_eq_one_iff.mp h))
-    · exact h
-  have hrank :=
-    DifferentialGeometry.Geometry.Affine.finrank_fixedSpace_eq_one_of_order_mem
-      L (Or.inr (Or.inl horder)) hpos
-  have hqmem : q ∈ LinearMap.ker (L.toLinearMap - LinearMap.id) :=
-    LinearMap.mem_ker.mpr (by simp [hfixq])
-  have hvmem : v ∈ LinearMap.ker (L.toLinearMap - LinearMap.id) :=
-    LinearMap.mem_ker.mpr (by simp [hfixv])
-  have hspan : LinearMap.ker (L.toLinearMap - LinearMap.id) = Submodule.span ℝ {q} :=
-    eq_span_singleton_of_mem_of_finrank_eq_one hrank hqmem hq
-  rw [hspan] at hvmem
-  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hvmem
-  exact ⟨a, ha.symm⟩
-
 theorem orderThree_normalizer_preserves_axis (L K : E3 ≃ₗᵢ[ℝ] E3)
     (hp : L ^ 3 = 1) (hne : L ≠ 1) (hpos : 0 < LinearMap.det L.toLinearMap)
     (hconj : K * L * K⁻¹ = L ∨ K * L * K⁻¹ = L⁻¹)
@@ -52,7 +32,7 @@ theorem orderThree_normalizer_preserves_axis (L K : E3 ≃ₗᵢ[ℝ] E3)
       change L (L.symm (K q)) = L (K q) at he
       rw [L.apply_symm_apply] at he
       exact he.symm
-  obtain ⟨a, ha⟩ := orderThree_fixedVector_uniqueLine L hp hne hpos q (K q) hq hfixq hf
+  obtain ⟨a, ha⟩ := Affine.fixedVector_uniqueLine_of_cube L hp hne hpos q (K q) hq hfixq hf
   have hm : |a| * ‖q‖ = 1 * ‖q‖ := by
     have hn := K.norm_map q
     rw [ha, norm_smul, Real.norm_eq_abs] at hn

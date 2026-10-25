@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFilling
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
+import DifferentialGeometry.Geometry.Measure.Area.AreaBridge
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
 
 noncomputable section
 
@@ -110,48 +112,6 @@ theorem leastArea_le_add_of_disk_attachment (g : SmoothRiemannianMetric I Q)
   have hvle := leastArea_le_competitor g γ₁ hctr₁ hlip₁ v
   rw [hv] at hvle
   linarith
-
-omit finiteDimensionalE boundarylessI t2Q compactQ in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-set_option backward.isDefEq.respectTransparency false in
-private theorem parametricJacobian_eq_riemannianAreaDensity (g : SmoothRiemannianMetric I Q)
-    (U : ℂ → Q) (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
-    parametricJacobian g U (Metric.closedBall (0 : ℂ) 1) z =
-      Geometry.riemannianAreaDensity g U z := by
-  have hs : Metric.closedBall (0 : ℂ) 1 ∈ 𝓝 z :=
-    Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall
-  by_cases hd : MDifferentiableAt 𝓘(ℝ, ℂ) I U z
-  · have hw : MDifferentiableWithinAt 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) z :=
-      hd.mdifferentiableWithinAt
-    rw [parametricJacobian, ite_eq_left hw, mfderivWithin_of_mem_nhds (f := U) hs]
-    have h0 : diskBasis (0 : Fin 2) = (1 : ℂ) := by simp [diskBasis]
-    have h1 : diskBasis (1 : Fin 2) = Complex.I := by simp [diskBasis]
-    rw [Matrix.det_fin_two, Geometry.riemannianAreaDensity, Geometry.tangentTwoJacobian]
-    simp only [h0, h1]
-    rw [g.symm (U z) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I)
-      (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ))]
-    ring_nf
-  · have hw : ¬ MDifferentiableWithinAt 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) z :=
-      fun h => hd (h.mdifferentiableAt hs)
-    rw [parametricJacobian, ite_eq_right hw,
-      Geometry.riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt g hd]
-
-omit finiteDimensionalE boundarylessI t2Q compactQ in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-set_option backward.isDefEq.respectTransparency false in
-private theorem diskArea_eq_riemannianDiskArea (g : SmoothRiemannianMetric I Q) (u : Disk → Q) :
-    diskArea g u = Geometry.riemannianDiskArea g u := by
-  simp only [diskArea, diskJacobian, Geometry.riemannianDiskArea, Geometry.riemannianArea]
-  refine integral_congr_ae ?_
-  filter_upwards [Geometry.ae_disk_interior] with z hz
-  refine (parametricJacobian_congr_on (s := Metric.closedBall (0 : ℂ) 1) g ?_
-    (Metric.ball_subset_closedBall hz)).trans
-    (parametricJacobian_eq_riemannianAreaDensity g (Geometry.diskExtension u) z hz)
-  intro w hw
-  simp only [diskExtension, dite_eq_left hw, Geometry.diskExtension, Function.comp_apply]
-  rw [Geometry.diskRetraction_coe ⟨w, hw⟩]
 
 section Pullback
 
@@ -319,11 +279,6 @@ theorem leastArea_nearby_abs_bound (g : SmoothRiemannianMetric I Q) :
   rw [loopUniformDistance_comm, add_comm (loopLength g γ₁)] at h₀
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-theorem edist_proj_le (x y : ℝ) :
-    edist ((x : Surgery.Topology.Circle)) ((y : Surgery.Topology.Circle)) ≤ edist x y := by
-  rw [edist_dist, edist_dist, dist_eq_norm, dist_eq_norm, ← AddCircle.coe_sub]
-  exact ENNReal.ofReal_le_ofReal QuotientAddGroup.norm_mk_le_norm
-
 theorem riemannianCurveLength_pullbackMetricCross
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -336,22 +291,6 @@ theorem riemannianCurveLength_pullbackMetricCross
   refine congrArg sSup (congrArg Set.range (funext fun p => ?_))
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [DifferentialGeometry.riemannianEDistOf_pullbackMetricCross]
-
-theorem loopLength_eq_riemannianCurveLength_real
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
-    [T2Space Q] [CompactSpace Q]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (γ : ContinuousFreeLoop Q)
-    (hlip : IsLipschitzLoop g γ) :
-    loopLength g γ = Geometry.riemannianCurveLength g (loopLift γ) 0 1 := by
-  have hb : ∀ x y : ℝ, riemannianEDistOf g (loopLift γ x) (loopLift γ y) ≤
-      ((hlip.choose : ℝ≥0) : ℝ≥0∞) * edist x y := by
-    intro x y
-    have h := hlip.choose_spec (x : Surgery.Topology.Circle) (y : Surgery.Topology.Circle)
-    simp only [loopLift] at h ⊢
-    exact h.trans (mul_le_mul' le_rfl (edist_proj_le x y))
-  rw [Geometry.riemannianCurveLength_eq_integral g hb 0 1]
-  simp only [loopLength, Geometry.riemannianCurveSpeed, loopVelocity, loopLift]
 
 theorem loopLength_pullbackMetricCross
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -371,37 +310,7 @@ theorem loopLength_pullbackMetricCross
   exact ENNReal.ofReal_eq_ofReal_iff (loopLength_nonneg _ _) (loopLength_nonneg _ _) |>.mp
     (h₁.trans h₂.symm)
 
-private theorem areaDensity_pullbackDiffeo
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-    {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
-    (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (U : ℂ → A) (z : ℂ) :
-    Geometry.riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ) U z =
-      Geometry.riemannianAreaDensity g (fun w => Ψ (U w)) z := by
-  by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
-  · have hd : mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z =
-        (mfderiv 𝓘(ℝ, E) I (Ψ : A → Q) (U z)).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) :=
-      mfderiv_comp z (Ψ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) hU
-    have hv (c : ℂ) : (mfderiv 𝓘(ℝ, E) I (Ψ : A → Q) (U z))
-        ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) c) =
-        (mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z) c := by
-      rw [hd]
-      rfl
-    simp only [Geometry.riemannianAreaDensity, Geometry.tangentTwoJacobian,
-      Diffeomorph.pullbackMetricCross_inner, hv]
-  · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z := by
-      intro h
-      refine hU ?_
-      have hcomp : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun w => Ψ.symm (Ψ (U w))) z :=
-        (Ψ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)).comp z h
-      have heq : (fun w => Ψ.symm (Ψ (U w))) = U :=
-        funext fun w => Ψ.symm_apply_apply (U w)
-      rwa [heq] at hcomp
-    rw [Geometry.riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU,
-      Geometry.riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU']
-
-private theorem riemannianDiskArea_pullbackDiffeo
+theorem riemannianDiskArea_pullbackDiffeo
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
@@ -412,7 +321,7 @@ private theorem riemannianDiskArea_pullbackDiffeo
   rw [Geometry.riemannianDiskArea, Geometry.riemannianDiskArea]
   refine integral_congr_ae ?_
   filter_upwards [Geometry.ae_disk_interior] with z hz
-  rw [areaDensity_pullbackDiffeo]
+  rw [Geometry.riemannianAreaDensity_pullbackMetricCross]
   refine Geometry.riemannianAreaDensity_congr g ?_
   filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
   simp only [Geometry.diskExtension, Function.comp_apply]
@@ -467,7 +376,7 @@ theorem short_loop_disk_bridge
   have hlen : loopLength g' γ' = loopLength g γ := by
     rw [loopLength_pullbackMetricCross g Ψ γ' hlip' (hγeq ▸ hlip), hγeq]
   have hlen' : Geometry.riemannianCurveLength g' (loopLift γ') 0 1 = loopLength g γ := by
-    rw [← loopLength_eq_riemannianCurveLength_real g' γ' hlip', hlen]
+    rw [← loopLength_eq_riemannianCurveLength_real' g' γ' hlip', hlen]
   have hshort' : Geometry.riemannianCurveLength g' (loopLift γ') 0 1 < (σ₀ : ℝ) := by
     rw [hlen']; exact hshort
   obtain ⟨u, hu, huarea⟩ := hfill γ' hlip.choose hLip' hshort'

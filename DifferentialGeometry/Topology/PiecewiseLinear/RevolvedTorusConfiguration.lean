@@ -58,48 +58,11 @@ theorem mem_revolutionOf_self {X : Set (EuclideanSpace ℝ (Fin 3))} {q : Euclid
     (hq : q ∈ X) (h2 : q 2 = 0) (h0 : 0 ≤ q 0) : q ∈ revolutionOf X :=
   ⟨q, hq, h2, h0, rfl, by rw [h2]; ring⟩
 
-theorem isCompact_revolutionOf {X : Set (EuclideanSpace ℝ (Fin 3))} (hX : IsCompact X) :
-    IsCompact (revolutionOf X) := by
-  obtain ⟨R, hR⟩ := hX.isBounded.subset_closedBall 0
-  have hC : IsCompact ({z : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) | z.1 ∈ X} ∩
-      ({z | z.1 2 = 0} ∩ ({z | 0 ≤ z.1 0} ∩
-        ({z | z.1 1 = z.2 1} ∩ {z | z.1 0 ^ 2 = z.2 0 ^ 2 + z.2 2 ^ 2})))) := by
-    refine (hX.prod (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 3)) R)).of_isClosed_subset
-      ((hX.isClosed.preimage continuous_fst).inter
-        ((isClosed_eq (by fun_prop) continuous_const).inter
-          ((isClosed_le continuous_const (by fun_prop)).inter
-            ((isClosed_eq (by fun_prop) (by fun_prop)).inter
-              (isClosed_eq (by fun_prop) (by fun_prop)))))) ?_
-    rintro ⟨q, p⟩ ⟨hqX, hq2, -, hq1, hqsq⟩
-    have hq2' : q 2 = 0 := hq2
-    have hq1' : q 1 = p 1 := hq1
-    have hqsq' : q 0 ^ 2 = p 0 ^ 2 + p 2 ^ 2 := hqsq
-    have hqR : ‖q‖ ≤ R := mem_closedBall_zero_iff.mp (hR hqX)
-    refine ⟨hqX, mem_closedBall_zero_iff.mpr (le_trans ?_ hqR)⟩
-    refine (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp ?_
-    change ‖p‖ ^ 2 ≤ ‖q‖ ^ 2
-    have h1 := EuclideanSpace.real_norm_sq_eq p
-    have h2 := EuclideanSpace.real_norm_sq_eq q
-    rw [Fin.sum_univ_three] at h1 h2
-    rw [hq2', hq1', hqsq', zero_pow two_ne_zero, add_zero] at h2
-    linarith
-  convert hC.image continuous_snd using 1
-  ext p
-  constructor
-  · rintro ⟨q, hq, h2, h0, h1, hsq⟩
-    exact ⟨(q, p), ⟨hq, h2, h0, h1, hsq⟩, rfl⟩
-  · rintro ⟨⟨q, p'⟩, ⟨hq, h2, h0, h1, hsq⟩, rfl⟩
-    exact ⟨q, hq, h2, h0, h1, hsq⟩
-
 end Revolution
 
 section Transport
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
-theorem isEmbedding_domRestrict_mono {f : X → Y} {N S : Set X}
-    (hf : IsEmbedding (N.domRestrict f)) (hS : S ⊆ N) : IsEmbedding (S.domRestrict f) :=
-  hf.comp (IsEmbedding.inclusion hS)
 
 private noncomputable def domRestrictImageHomeomorph {f : X → Y} {S : Set X}
     (hf : IsEmbedding (S.domRestrict f)) : S ≃ₜ f '' S :=
@@ -165,7 +128,7 @@ theorem fundamentalGroup_map_inclusion_bijective_of_isSpine_of_subset_interior
   have hJS' : Function.Bijective (FundamentalGroup.map iJS x) :=
     fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSolidTorus hS hT hST hJ
       hJS x
-  rw [fundamentalGroup_map_continuousMap_comp, MonoidHom.coe_comp] at hJT
+  rw [fundamentalGroup_map_comp, MonoidHom.coe_comp] at hJT
   exact (Function.Bijective.of_comp_iff _ hJS').mp hJT
 
 theorem fundamentalGroup_map_inclusion_transfer {G S U : Set (EuclideanSpace ℝ (Fin 3))}
@@ -185,7 +148,7 @@ theorem fundamentalGroup_map_inclusion_transfer {G S U : Set (EuclideanSpace ℝ
   let iSU : C(S, U) := ⟨Set.inclusion hSU, continuous_inclusion hSU⟩
   have heq : (⟨Set.inclusion (hGS.trans hSU), continuous_inclusion (hGS.trans hSU)⟩ :
       C(G, U)) = iSU.comp iGS := ContinuousMap.ext fun _ => rfl
-  rw [heq, fundamentalGroup_map_continuousMap_comp]
+  rw [heq, fundamentalGroup_map_comp]
   refine ⟨?_, ?_⟩
   · rw [MonoidHom.coe_comp]
     exact (Function.Surjective.of_comp_iff' hbij _).symm
@@ -242,7 +205,7 @@ theorem exists_generalPosition_solidTorus_triple
   have hA : ∀ j, IsCompact (h '' A j) := fun j => by
     have hseg : IsCompact (A j) := by
       rw [hc.annulusEq j, segment_eq_image ℝ]
-      exact isCompact_revolutionOf (isCompact_Icc.image (by fun_prop))
+      exact isCompact_revolutionOf_of_isCompact (isCompact_Icc.image (by fun_prop))
     refine hseg.image_of_continuousOn ?_
     exact (continuousOn_iff_continuous_domRestrict.mpr hh.continuous).mono
       ((hc.annulusSubset j).trans (interior_subset.trans (hSN j)))
@@ -318,7 +281,7 @@ theorem moise312 : Moise312 := by
   have hSN : S j ⊆ N := by
     rw [hc.unionEq]
     exact subset_iUnion S j
-  have hemb : IsEmbedding ((S j).domRestrict h) := isEmbedding_domRestrict_mono hc.isEmbedding hSN
+  have hemb : IsEmbedding ((S j).domRestrict h) := isEmbedding_domRestrict_of_subset hc.isEmbedding hSN
   have hPk : P k ∈ Dint j := by
     rcases hk with rfl | rfl
     · exact hc.base.chain.segmentSubset j (left_mem_segment ℝ _ _)
@@ -339,7 +302,7 @@ theorem moise311 (h307 : Moise307) : Moise311 := by
     rw [hN]
     exact subset_iUnion S j
   have hT : ∀ j, IsTopologicalSolidTorus (h '' S j) := fun j =>
-    isTopologicalSolidTorus_image_of_isEmbedding (isEmbedding_domRestrict_mono hh (hSN j))
+    isTopologicalSolidTorus_image_of_isEmbedding (isEmbedding_domRestrict_of_subset hh (hSN j))
       (hc.isSolidTorus j)
   have hstep : ∀ j, ∃ S' : Set (EuclideanSpace ℝ (Fin 3)), IsCombinatorialSolidTorus S' ∧
       h '' A j ⊆ interior S' ∧ S' ⊆ interior (h '' S j) := by
@@ -453,11 +416,11 @@ theorem moise314_pair {P : Fin 4 → EuclideanSpace ℝ (Fin 3)}
     · exact hc.base.chain.segmentSubset j (right_mem_segment ℝ _ _)
   have hT : ∀ j, IsTopologicalSolidTorus (h '' S j) := fun j =>
     isTopologicalSolidTorus_image_of_isEmbedding
-      (isEmbedding_domRestrict_mono hc.isEmbedding (hSN j)) (hc.base.isSolidTorus j)
+      (isEmbedding_domRestrict_of_subset hc.isEmbedding (hSN j)) (hc.base.isSolidTorus j)
   have hspine : ∀ (j : Fin 3) (k : Fin 4), (k = j.castSucc ∨ k = j.succ) →
       IsSpine (h '' S j) (h '' J k) := by
     intro j k hk
-    refine isSpine_image_of_isEmbedding (isEmbedding_domRestrict_mono hc.isEmbedding (hSN j)) ?_
+    refine isSpine_image_of_isEmbedding (isEmbedding_domRestrict_of_subset hc.isEmbedding (hSN j)) ?_
     rw [hc.base.solidEq j, hc.base.circleEq k]
     exact isSpine_revolutionOf_of_mem_cellInterior (hc.base.chain.cell j)
       (hc.base.chain.halfPlane j) (hPmem j k hk)
@@ -503,7 +466,7 @@ theorem moise314_pair {P : Fin 4 → EuclideanSpace ℝ (Fin 3)}
     rw [revolutionOf_union, ← hc.base.solidEq a, ← hc.base.solidEq b, ← hc.base.circleEq m]
       at hrev
     exact isSpine_image_of_isEmbedding
-      (isEmbedding_domRestrict_mono hc.isEmbedding (union_subset (hSN a) (hSN b))) hrev
+      (isEmbedding_domRestrict_of_subset hc.isEmbedding (union_subset (hSN a) (hSN b))) hrev
   have hUtorus : IsTopologicalSolidTorus (h '' (S a ∪ S b)) := by
     obtain ⟨φ, -, -, -⟩ := hUspine
     exact ⟨φ.symm⟩

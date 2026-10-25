@@ -11,6 +11,8 @@ import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredNotTransverse
 
 set_option autoImplicit false
 noncomputable section
@@ -55,24 +57,6 @@ private theorem forward_bijective_neighborhood
   obtain ⟨B, hB⟩ := (hNsub hz).2
   rw [← hB]
   exact B.bijective
-
-private theorem forward_halfdisk_uniqueMDiff :
-    UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
-  apply UniqueDiffOn.uniqueMDiffOn
-  apply uniqueDiffOn_convex
-    ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) (1 / 4)))
-  have hinside : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆
-      interior (closedHalfDisk 0 (1 / 4)) := by
-    intro z hz
-    apply mem_interior_iff_mem_nhds.mpr
-    exact mem_of_superset ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds hz)
-      (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
-  refine ⟨(1 / 8 : ℂ) * Complex.I, hinside ?_⟩
-  constructor
-  · change 0 < ((1 / 8 : ℂ) * Complex.I).im
-    norm_num
-  · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
-    norm_num [norm_mul, norm_div]
 
 section RankHelpers
 
@@ -170,18 +154,6 @@ private theorem exists_open_rank_neighborhood
 
 end RankHelpers
 
-private theorem forward_chart_bijective_fderiv
-    (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞)
-    {z : ℂ} (hz : z ∈ e.source) : Bijective (fderiv ℝ e z) := by
-  have hbij : Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e z) :=
-    ((e.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ hz).mfderivToContinuousLinearEquiv
-      (by simp)).bijective
-  rw [mfderiv_eq_fderiv] at hbij
-  change Bijective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (e z)).symm ∘
-    (fderiv ℝ e z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z)) at hbij
-  exact (Bijective.of_comp_iff _ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).bijective).mp
-    (((NormedSpace.fromTangentSpace (𝕜 := ℝ) (e z)).symm.bijective.of_comp_iff' _).mp hbij)
-
 private theorem forward_sheet_injective_mfderivWithin
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -192,7 +164,7 @@ private theorem forward_sheet_injective_mfderivWithin
     (hrank : Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q (ψ z)))
     (hbij : Bijective (fderiv ℝ ψ z)) : Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Q ∘ ψ) (closedHalfDisk 0 (1 / 4)) z) := by
-  rw [mfderivWithin_eq_mfderiv (forward_halfdisk_uniqueMDiff z hz) (hdQ.comp z hdψ),
+  rw [mfderivWithin_eq_mfderiv (seam_uniqueMDiff z hz) (hdQ.comp z hdψ),
     mfderiv_comp z hdQ hdψ]
   apply hrank.comp
   rw [mfderiv_eq_fderiv]
@@ -410,7 +382,7 @@ theorem exists_regular_forward_phase_seam_chart
   have hAltBij (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
       Bijective (fderiv ℝ ψAlt z) := by
     rw [hAltEq]
-    exact forward_chart_bijective_fderiv η (hηsource (hunitTwo hz))
+    exact bijective_fderiv_partialDiffeomorph η (hηsource (hunitTwo hz))
   have hOuterBij (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
       Bijective (fderiv ℝ ψOuter z) := by
     have hdH : DifferentiableAt ℝ H (χr z) :=
@@ -420,7 +392,7 @@ theorem exists_regular_forward_phase_seam_chart
       (hχrSmooth.contDiffAt (Metric.isOpen_ball.mem_nhds hz)).differentiableAt (by simp)
     rw [hOuterEq, fderiv_comp z hdH hdχr]
     apply (hVHrank _ (hχrVH z hz)).comp
-    exact forward_chart_bijective_fderiv χr (hχrsource (hunitTwo hz))
+    exact bijective_fderiv_partialDiffeomorph χr (hχrsource (hunitTwo hz))
   have hAltClosed : MapsTo ψAlt (closedHalfDisk 0 (1 / 4))
       (Metric.closedBall (0 : ℂ) 1) := by
     intro z hz

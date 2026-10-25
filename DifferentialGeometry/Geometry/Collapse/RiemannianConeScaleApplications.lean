@@ -13,12 +13,6 @@ open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem pointedGHConverges_const {Y : Type*} [MetricSpace Y] [CompleteSpace Y] (q : Y) :
-    PointedGHConverges (fun _ : ℕ => q) q :=
-  ⟨inferInstance, fun _ _ hε hεR =>
-    Eventually.of_forall fun _ =>
-      ⟨PointedBallApprox.ofIsometryEquiv (IsometryEquiv.refl _) q hε hεR⟩⟩
-
 theorem pointedGHConverges_punit_of_rescale {X : Type*} [m : MetricSpace X]
     (hb : Bornology.IsBounded (univ : Set X)) (c : ℕ → ℝ) (hc : ∀ j, 0 < c j)
     (hc0 : Tendsto c atTop (𝓝 0)) (z : ℕ → X) :
@@ -85,7 +79,7 @@ theorem compactManifold_rescaled_transfer_to_point (g : SmoothRiemannianMetric I
   obtain ⟨_, hG⟩ := hR₀ R hR (le_max_left _ _)
   obtain ⟨G⟩ := hG
   exact ⟨R, hR, eventually_riemannian_rescaled_approx_fixed_target (X := fun _ : ℕ => M)
-    (fun _ => g) (fun _ => inducedMetricSpace_hmetric g) (pointedGHConverges_const p) R hR hδ
+    (fun _ => g) (fun _ => inducedMetricSpace_hmetric g) (PointedGHConverges.const p) R hR hδ
     hδone G⟩
 
 theorem compactManifold_bounded_cone_scale (g : SmoothRiemannianMetric I M) {δ T : ℝ}

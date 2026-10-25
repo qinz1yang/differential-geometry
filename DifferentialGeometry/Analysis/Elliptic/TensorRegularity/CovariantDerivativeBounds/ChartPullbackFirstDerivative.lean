@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.FirstDerivative
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.Smoothness
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.IntrinsicFirstDerivative
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -28,32 +29,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma reprT_contDiffOn_goodSet
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (T : SmoothCcTensor g r s) :
-    ContDiffOn ℝ ∞
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-  R_contDiffOn_goodSet (I := I) (M := M) g r s α T
-
-omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma uB_contDiffOn_goodSet
-    (α : M) (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ContDiffOn ℝ ∞
-      (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
-  classical
-  have hB_total : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E
-        (E := fun y : M => TangentSpace I y) x (B.toFun x)) := B.contMDiff
-  have hB_on : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (B.toFun : Π x : M, TangentSpace I x))
-      (chartLeviCivitaGoodSet (I := I) α) := hB_total.contMDiffOn
-  exact chartE_pullback_contDiffOn_goodSet (I := I) α hB_on
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -86,7 +61,7 @@ private lemma intrinsicPiece_differentiableAt
   have hu_cd : ContDiffOn ℝ ∞
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    uB_contDiffOn_goodSet (I := I) α B
+    u_contDiffOn_goodSet (I := I) α B
   have hu_diff : DifferentiableAt ℝ
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
       (extChartAt I α b) := by
@@ -125,7 +100,7 @@ private lemma inputSlotPiece_differentiableAt
       (tensorRSChartESectionRepr (I := I) r s α
           (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    reprT_contDiffOn_goodSet (I := I) (M := M) g r s α T
+    R_contDiffOn_goodSet (I := I) (M := M) g r s α T
   have hR_diff : DifferentiableAt ℝ
       (fun y : E => tensorRSChartESectionRepr (I := I) r s α
         (fun y' : M => T.toSection y') ((extChartAt I α).symm y))
@@ -209,7 +184,7 @@ private lemma outputSlotPiece_differentiableAt
       (tensorRSChartESectionRepr (I := I) r s α
           (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    reprT_contDiffOn_goodSet (I := I) (M := M) g r s α T
+    R_contDiffOn_goodSet (I := I) (M := M) g r s α T
   have hR_diff : DifferentiableAt ℝ
       (fun y : E => tensorRSChartESectionRepr (I := I) r s α
         (fun y' : M => T.toSection y') ((extChartAt I α).symm y))

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
 set_option autoImplicit false
 noncomputable section
@@ -1096,15 +1097,6 @@ theorem pantsOuterHoleBoundaryParameter_isotopic (j : Fin 3) :
 
 open DifferentialGeometry.Topology.Manifold ElementaryPresentation
 
-private theorem permutationHalfLift_coordinate (s : EuclideanHalfSpace 1) :
-    halfSpaceOneLift (s.val 0) = s := by
-  apply Subtype.ext
-  ext i
-  have hi : i = 0 := Subsingleton.elim i 0
-  subst hi
-  change max (s.val 0) 0 = s.val 0
-  exact max_eq_left s.property
-
 theorem exists_boundaryMultiExtension_of_isotopic_identity {C : CompactCarrier} {k : ℕ}
     (b : BoundaryTori C k) (f : Fin k → Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hf : ∀ j, IsotopicDiffeomorph (f j) (Diffeomorph.refl torusModel Torus ∞)) :
@@ -1140,7 +1132,7 @@ theorem exists_boundaryMultiExtension_of_isotopic_identity {C : CompactCarrier} 
       by_contra h
       apply hz
       exact ⟨mem_univ z.1, z.2.val 0,
-        ⟨z.2.property, (not_le.mp h).le⟩, permutationHalfLift_coordinate z.2⟩
+        ⟨z.2.property, (not_le.mp h).le⟩, Geometry.Collapse.halfSpaceOneLift_val_zero_self z.2⟩
     change (F j (seamCut (z.2.val 0)) z.1, z.2) = z
     rw [seamCut_of_ge hle, hF1 j]
     rfl

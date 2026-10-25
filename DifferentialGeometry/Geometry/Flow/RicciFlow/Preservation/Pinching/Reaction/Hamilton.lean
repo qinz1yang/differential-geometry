@@ -113,7 +113,7 @@ theorem pinch_quotient_evolution_of_heat_equations
           (fun w : M => scalar (t : Real) w ^ (-(2 - epsilon))) z) y) :
     PinchEvolutionOn (I := I) (D := D) G
       scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q epsilon := by
-  refine quotient_evolution_of_nonnegative_numerator_and_laplacian_identities (I := I) (D := D) G
+  refine quotHeat1_of_nonneg (I := I) (D := D) G
     (traceFreeRicciNormSq scalar ricciNormSq) scalar
     tfNormLap scalarLap
     (traceFreeRicciNormSqHeatTerm scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q)

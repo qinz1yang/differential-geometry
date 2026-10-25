@@ -37,7 +37,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem amix_jet_two
+theorem amix_jet_two
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range n,
@@ -54,7 +54,7 @@ private theorem amix_jet_two
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem amix_jet_sum2
+theorem amix_jet_sum2
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W Z : SmoothCcTensor g r s) (A B : ℝ)
     (hW : (∑ j ∈ Finset.range n,
@@ -315,7 +315,7 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
       (norm_nonneg
         (⟨ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 6 KBs Q⟩ :
           SmoothCcTensorH1 g₀ 2 6)) hnorm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 2 6
+    rw [h1_norm_sq_jet (I := I) (M := M) g₀ 2 6
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 6 KBs Q)] at hsquare
     simpa only [N, Nb, Finset.sum_range_succ, Finset.sum_range_zero,
       zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ,
@@ -332,7 +332,7 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
       (norm_nonneg
         (⟨ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 T4 N⟩ :
           SmoothCcTensorH1 g₀ 2 4)) hnorm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 2 4
+    rw [h1_norm_sq_jet (I := I) (M := M) g₀ 2 4
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 T4 N)] at hsquare
     simpa only [Mid, Mb, Finset.sum_range_succ, Finset.sum_range_zero,
       zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ,
@@ -349,7 +349,7 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
       (norm_nonneg
         (⟨ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2a Mid⟩ :
           SmoothCcTensorH1 g₀ 2 2)) hnorm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 2 2
+    rw [h1_norm_sq_jet (I := I) (M := M) g₀ 2 2
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2a Mid)] at hsquare
     simpa only [Oa, Ob, Finset.sum_range_succ, Finset.sum_range_zero,
       zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ,
@@ -366,7 +366,7 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
       (norm_nonneg
         (⟨ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2b Mid⟩ :
           SmoothCcTensorH1 g₀ 2 2)) hnorm 2
-    rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g₀ 2 2
+    rw [h1_norm_sq_jet (I := I) (M := M) g₀ 2 2
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2b Mid)] at hsquare
     simpa only [Ob', Ob, Finset.sum_range_succ, Finset.sum_range_zero,
       zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ,

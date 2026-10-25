@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+import DifferentialGeometry.Analysis.ODE.DiniComparison
 
 noncomputable section
 
@@ -48,7 +49,7 @@ theorem le_exp_mul_of_right_slope_bound (F : ℝ → ℝ) {s t k : ℝ} (hst : s
     obtain ⟨δ, hδpos, hδ⟩ := hslope v hv ε hε
     exact ⟨δ, hδpos, fun h hh hb => by
       simpa only [neg_neg, add_zero] using hδ h hh hb⟩
-  have hmain := rfs_csf_area_comparison_ode F (fun _ : ℝ => -k) (fun _ : ℝ => 0) s t hst
+  have hmain := Analysis.ODE.area_comparison_ode F (fun _ : ℝ => -k) (fun _ : ℝ => 0) s t hst
     hcont continuousOn_const continuousOn_const ∅ hDini
   have hInt : (∫ w in s..t, (-k : ℝ)) = -k * (t - s) := by
     rw [intervalIntegral.integral_const, smul_eq_mul]
@@ -225,7 +226,7 @@ theorem totalCurvature_add_length_le_of_curvature_zero
     rw [RicciBackground.C]
     nlinarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hLnn : ∀ t, 0 ≤ c.length B.family.metric lambda t :=
-    fun t => ProductCurve.length_nonneg B.family.metric lambda t c
+    fun t => _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve.length_nonneg B.family.metric lambda t c
   intro t ht
   have hexp : Real.exp (B.B₀ * (t - a)) ≤ Real.exp ((B.C + B.B₀) * (t - a)) := by
     rw [Real.exp_le_exp]

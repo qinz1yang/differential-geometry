@@ -236,7 +236,7 @@ lemma fiberNormSqSummand_riemannOp_tensorCov_vw_le
   rw [hc] at hCS
   exact hCS
 
-private lemma sum_sum_sum_sum_comm
+lemma sum_sum_sum_sum_comm
     {α β γ δ : Type*} [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]
     (F : α → β → γ → δ → ℝ) :
     (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
@@ -320,7 +320,6 @@ lemma riemannianFiberNormSq_riemannOp_tensorCov_le_mul_sum_of_frame
               (i : Fin n) (j : Fin n) =>
               fiberNormSqSummand (I := I) (M := M) g x 0 2
                 (riemannOp (tensorCov (I := I) g 0 2) x (e i) (e j) T) n e K J)]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem riemannianFiberNormSq_riemannOp_tensorCov_vw_factor_le

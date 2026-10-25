@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierSum
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryReversalFoldTransport
 
 set_option autoImplicit false
 
@@ -27,32 +28,8 @@ theorem doubleBoundaryFold_comp_positive {A B C : CompactCarrier.{u}}
     rw [hR, hL]
     exact (mfderiv_comp_apply x (hsf.mdifferentiable (by simp) _)
       (hsg.mdifferentiable (by simp) _) v).symm
-  · exact (orientation_map_trans_fin_three L R _).trans
+  · exact (DifferentialGeometry.Topology.orientation_map_trans L R _).trans
       ((congrArg (Orientation.map (Fin 3) R) hoL).trans hoR)
-
-private theorem doubleFoldInl_smooth (C D : CompactCarrier.{u})
-    (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary) :
-    ContMDiff C.model (C.withBoundarySum D hC hD).model ∞
-      (Sum.inl : C.Carrier → (C.withBoundarySum D hC hD).Carrier) := by
-  cases C with
-  | mk k A O =>
-    cases D with
-    | mk l B O' =>
-      cases hC
-      cases hD
-      exact ContMDiff.inl
-
-private theorem doubleFoldInr_smooth (C D : CompactCarrier.{u})
-    (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary) :
-    ContMDiff D.model (C.withBoundarySum D hC hD).model ∞
-      (Sum.inr : D.Carrier → (C.withBoundarySum D hC hD).Carrier) := by
-  cases C with
-  | mk k A O =>
-    cases D with
-    | mk l B O' =>
-      cases hC
-      cases hD
-      exact ContMDiff.inr
 
 private theorem doubleFoldCut_smooth {A Q : CompactCarrier.{u}}
     (T : TorusPresentation Q) (he : A = T.cutCarrier) :
@@ -70,20 +47,20 @@ private theorem doubleFoldLeft_smooth (C D N : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     (T : TorusPresentation N) (hcut : T.cutCarrier = C.withBoundarySum D hC hD) :
     ContMDiff C.model N.model ∞ (fun x : C.Carrier => T.cutMap (hcut.symm ▸ Sum.inl x)) :=
-  (doubleFoldCut_smooth T hcut.symm).comp (doubleFoldInl_smooth C D hC hD)
+  (doubleFoldCut_smooth T hcut.symm).comp (sumInl_smooth C D hC hD)
 
 private theorem doubleFoldRight_smooth (C D N : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     (T : TorusPresentation N) (hcut : T.cutCarrier = C.withBoundarySum D hC hD) :
     ContMDiff D.model N.model ∞ (fun x : D.Carrier => T.cutMap (hcut.symm ▸ Sum.inr x)) :=
-  (doubleFoldCut_smooth T hcut.symm).comp (doubleFoldInr_smooth C D hC hD)
+  (doubleFoldCut_smooth T hcut.symm).comp (sumInr_smooth C D hC hD)
 
 private theorem doubleFoldLeft_positive (C D N : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     (T : TorusPresentation N) (hcut : T.cutCarrier = C.withBoundarySum D hC hD) :
     IsOrientedFold (fun x : C.Carrier => T.cutMap (hcut.symm ▸ Sum.inl x)) :=
   doubleBoundaryFold_comp_positive (doubleFoldCut_smooth T hcut.symm)
-    (doubleFoldInl_smooth C D hC hD) (doubleFoldCut_positive T hcut.symm)
+    (sumInl_smooth C D hC hD) (doubleFoldCut_positive T hcut.symm)
     (fun x => ⟨(C.withBoundarySumInlTangentEquiv D hC hD x).toLinearEquiv,
       fun v => C.withBoundarySumInlTangentEquiv_apply D hC hD x v,
       C.withBoundarySumInl_positive D hC hD x⟩)
@@ -93,7 +70,7 @@ private theorem doubleFoldRight_positive (C D N : CompactCarrier.{u})
     (T : TorusPresentation N) (hcut : T.cutCarrier = C.withBoundarySum D hC hD) :
     IsOrientedFold (fun x : D.Carrier => T.cutMap (hcut.symm ▸ Sum.inr x)) :=
   doubleBoundaryFold_comp_positive (doubleFoldCut_smooth T hcut.symm)
-    (doubleFoldInr_smooth C D hC hD) (doubleFoldCut_positive T hcut.symm)
+    (sumInr_smooth C D hC hD) (doubleFoldCut_positive T hcut.symm)
     (fun x => ⟨(C.withBoundarySumInrTangentEquiv D hC hD x).toLinearEquiv,
       fun v => C.withBoundarySumInrTangentEquiv_apply D hC hD x v,
       C.withBoundarySumInr_positive D hC hD x⟩)

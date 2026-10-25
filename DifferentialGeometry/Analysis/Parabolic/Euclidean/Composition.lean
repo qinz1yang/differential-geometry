@@ -13,19 +13,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem parabolic_comp_eq
-    {u : ℝ → ℝ → E} {Φ : E → F} {x t a : ℝ}
-    (hΦ : ContDiffAt ℝ 2 Φ (u x t))
-    (hx : ContDiffAt ℝ 2 (fun y => u y t) x)
-    (ht : DifferentiableAt ℝ (fun s => u x s) t) :
-    deriv (fun s => Φ (u x s)) t - a • deriv (deriv (fun y => Φ (u y t))) x =
-      fderiv ℝ Φ (u x t)
-        (deriv (fun s => u x s) t - a • deriv (deriv (fun y => u y t)) x) -
-      a • fderiv ℝ (fderiv ℝ Φ) (u x t)
-        (deriv (fun y => u y t) x) (deriv (fun y => u y t) x) :=
-  _root_.DifferentialGeometry.Analysis.Calculus.deriv_comp_sub_second_deriv_eq
-    hΦ hx ht
-
 end DifferentialGeometry.Analysis.Parabolic
 
 open scoped ContDiff

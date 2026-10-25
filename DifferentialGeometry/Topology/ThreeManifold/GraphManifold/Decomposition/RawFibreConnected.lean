@@ -115,6 +115,7 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import DifferentialGeometry.Geometry.Fibration.PuncturedTotalSpace
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 set_option autoImplicit false
 
@@ -171,7 +172,7 @@ theorem fibreRetainedQuotient_connected :
     rcases p with ⟨⟨z⟩, t⟩
     simp [Metric.mem_ball, dist_zero_right, Homeomorph.ulift]
   have hTint : interior T = ψ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1} := by
-    have h := DifferentialGeometry.Geometry.Fibration.image_interior_of_subset_source ψ.toOpenPartialHomeomorph hsource
+    have h := OpenPartialHomeomorph.image_interior_of_subset_source ψ.toOpenPartialHomeomorph hsource
     change ψ '' interior {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} =
       interior (ψ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1}) at h
     rw [hdiscInterior] at h

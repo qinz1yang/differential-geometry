@@ -116,6 +116,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RegularFibreTube
 
 set_option autoImplicit false
 
@@ -151,40 +152,6 @@ private theorem saturatedScaledPlane_dist (a : EuclideanSpace ℝ (Fin 2)) (r : 
   rw [dist_eq_norm, add_sub_cancel_right, norm_smul, Real.norm_eq_abs,
     abs_of_pos hr, Complex.orthonormalBasisOneI.repr.norm_map]
 
-private theorem exists_saturatedBaseChart (F : CircleFibration C U) :
-    ∃ b : F.base.Carrier,
-    ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
-        PlaneLift.{u} F.base.Carrier ∞,
-      {z | ‖z.down‖ ≤ 3} ⊆ β.source ∧
-      β.target ⊆ F.neighborhood b ∧
-      β.target ⊆ (SurfaceModel.model F.base.kind).interior F.base.Carrier := by
-  obtain ⟨b, hb⟩ :=
-    (DifferentialGeometry.Topology.Manifold.dense_manifold_interior
-      (I := SurfaceModel.model F.base.kind) (M := F.base.Carrier)).nonempty
-  let c := DifferentialGeometry.Manifold.interiorChart (SurfaceModel.model F.base.kind) ∞ b
-  obtain ⟨R, hR, ht, hV⟩ :=
-    DifferentialGeometry.Manifold.exists_interiorChart_closedBall_subset
-      (SurfaceModel.model F.base.kind) hb
-      ((F.neighborhood b).isOpen.mem_nhds (F.mem_neighborhood b))
-  let d := DifferentialGeometry.Topology.PartialDiffeomorph.restrict c
-    (F.neighborhood b) (F.neighborhood b).isOpen
-  let A := saturatedScaledPlane (c b) (R / 4) (by positivity)
-  let β := A.toPartialDiffeomorph.trans d.symm
-  refine ⟨b, β, ?_, ?_, ?_⟩
-  · intro z hz
-    have hdist : dist (A z) (c b) ≤ R := by
-      rw [saturatedScaledPlane_dist]
-      have h := mul_le_mul_of_nonneg_left hz (by positivity : 0 ≤ R / 4)
-      linarith
-    have hball : A z ∈ closedBall (c b) R := hdist
-    change z ∈ Set.univ ∧ A z ∈ c.target ∩ c.symm ⁻¹' (F.neighborhood b)
-    exact ⟨mem_univ z, ht hball, hV ⟨A z, hball, rfl⟩⟩
-  · intro y hy
-    exact hy.1.2
-  · intro y hy
-    exact DifferentialGeometry.Manifold.isInteriorPoint_of_mem_interiorChart_source
-      (SurfaceModel.model F.base.kind) ∞ (by simp) hy.1.1
-
 theorem exists_saturatedRegularFibreTube (F : CircleFibration C ⊤) :
     ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
         PlaneLift.{u} F.base.Carrier ∞,
@@ -202,7 +169,7 @@ theorem exists_saturatedRegularFibreTube (F : CircleFibration C ⊤) :
       φ '' {p | ‖p.1.down‖ < 1} =
         {x | F.projection ⟨x, trivial⟩ ∈ β '' {z | ‖z.down‖ < 1}} := by
   let U : TopologicalSpace.Opens C.Carrier := ⊤
-  obtain ⟨b, β, hβ, hV, hI⟩ := exists_saturatedBaseChart F
+  obtain ⟨b, β, hβ, hV, hI⟩ := exists_baseTubeChart F
   let V := F.neighborhood b
   have hVne : Nonempty V := ⟨⟨b, F.mem_neighborhood b⟩⟩
   let incV := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal

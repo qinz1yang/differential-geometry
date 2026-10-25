@@ -935,7 +935,7 @@ theorem false_of_terminal_alternative_of_joint_prefix_gaps_of_seed_volume_and_ne
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hseed⟩ := hrerunE8'_of_hgapJ8.{u}
+  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hseed⟩ := false_of_jointPrefix_eventRerun8.{u}
   have hepsW := false_of_jointPrefix_final_coarse_P6FK.{u}.1
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hseed.1, hseed.2.1, hseed.2.2.1,
     hseed.2.2.2.1, hseed.2.2.2.2.1, hepsW, ?_⟩
@@ -963,7 +963,7 @@ theorem false_of_terminal_alternative_of_joint_prefix_gaps_of_seed_volume_and_ne
     hasSpatialCanonicalTimeControl_mono_all le_rfl hηs hcb hcb le_rfl hg
   have hE8 := hseed.2.2.2.2.2 (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q) ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_P6HP (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+  have hF8 := false_of_jointPrefix_finalRerun8_P6R8B (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q) hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
   exact hrestP_of_slots_gate_P6F4 (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (kk := kk)

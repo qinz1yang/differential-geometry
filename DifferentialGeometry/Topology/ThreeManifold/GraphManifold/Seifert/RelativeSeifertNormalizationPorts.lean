@@ -21,20 +21,15 @@ def reindexBoundaryTori {C : CompactCarrier.{u}} {n m : ℕ} (B : BoundaryTori C
 theorem reindexBoundaryTori_collar {C : CompactCarrier.{u}} {n m : ℕ} (B : BoundaryTori C m)
     (σ : Fin n ≃ Fin m) (l : Fin n) : (reindexBoundaryTori B σ).collar l = B.collar (σ l) := rfl
 
-private theorem zero_mem_source' {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C n)
-    (i : Fin n) (t : Torus) : (t, halfZero) ∈ (B.collar i).source := by
-  rw [B.source_eq]
-  exact zero_mem_halfCollarSource t
-
-private theorem pairwise_disjoint_range {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C n) :
+theorem pairwise_disjoint_range {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C n) :
     Pairwise fun i j => Disjoint (range (B.torusMap i)) (range (B.torusMap j)) := by
   intro i j h
   rw [Set.disjoint_left]
   rintro _ ⟨t, rfl⟩ ⟨t', ht'⟩
   have h2 : B.torusMap j t' ∈ (B.collar j).target :=
-    (B.collar j).map_source' (zero_mem_source' B j t')
+    (B.collar j).map_source' (BoundaryTori.zero_mem_source B j t')
   rw [ht'] at h2
-  exact (B.disjoint h).le_bot ⟨(B.collar i).map_source' (zero_mem_source' B i t), h2⟩
+  exact (B.disjoint h).le_bot ⟨(B.collar i).map_source' (BoundaryTori.zero_mem_source B i t), h2⟩
 
 private theorem range_subset_iUnion {C : CompactCarrier.{u}} {n m : ℕ} (B₀ : BoundaryTori C n)
     (B₁ : BoundaryTori C m) (h₁ : C.model.boundary C.Carrier = B₁.image) (i : Fin n) :
@@ -93,33 +88,33 @@ theorem exists_boundaryTori_match {C : CompactCarrier.{u}} {n m : ℕ} (B₀ : B
     have hf (t : Torus) : c.symm (d (t, halfZero)) = (f t, halfZero) := by
       obtain ⟨t', ht'⟩ := K1 t
       change c.symm (d (t, halfZero)) = ((c.symm (d (t, halfZero))).1, halfZero)
-      rw [ht', c.symm_apply_apply (zero_mem_source' B₁ _ t')]
+      rw [ht', c.symm_apply_apply (BoundaryTori.zero_mem_source B₁ _ t')]
     have hg (t' : Torus) : d.symm (c (t', halfZero)) = (g t', halfZero) := by
       obtain ⟨t, ht⟩ := K2 t'
       change d.symm (c (t', halfZero)) = ((d.symm (c (t', halfZero))).1, halfZero)
-      rw [ht, d.symm_apply_apply (zero_mem_source' B₀ _ t)]
+      rw [ht, d.symm_apply_apply (BoundaryTori.zero_mem_source B₀ _ t)]
     have hfe (t : Torus) : d (t, halfZero) = c (f t, halfZero) := by
       obtain ⟨t', ht'⟩ := K1 t
-      rw [← hf t, ht', c.symm_apply_apply (zero_mem_source' B₁ _ t')]
+      rw [← hf t, ht', c.symm_apply_apply (BoundaryTori.zero_mem_source B₁ _ t')]
     have hge (t' : Torus) : c (t', halfZero) = d (g t', halfZero) := by
       obtain ⟨t, ht⟩ := K2 t'
-      rw [← hg t', ht, d.symm_apply_apply (zero_mem_source' B₀ _ t)]
+      rw [← hg t', ht, d.symm_apply_apply (BoundaryTori.zero_mem_source B₀ _ t)]
     have hleft (t : Torus) : g (f t) = t := by
       have h1 : d.symm (c (f t, halfZero)) = (t, halfZero) := by
-        rw [← hfe t, d.symm_apply_apply (zero_mem_source' B₀ _ t)]
+        rw [← hfe t, d.symm_apply_apply (BoundaryTori.zero_mem_source B₀ _ t)]
       change (d.symm (c (f t, halfZero))).1 = t
       rw [h1]
     have hright (t' : Torus) : f (g t') = t' := by
       have h1 : c.symm (d (g t', halfZero)) = (t', halfZero) := by
-        rw [← hge t', c.symm_apply_apply (zero_mem_source' B₁ _ t')]
+        rw [← hge t', c.symm_apply_apply (BoundaryTori.zero_mem_source B₁ _ t')]
       change (c.symm (d (g t', halfZero))).1 = t'
       rw [h1]
     have hfs : ContMDiff torusModel torusModel ∞ f :=
       contMDiff_fst.comp (c.symm.contMDiffOn.comp_contMDiff (B₀.torusMap_smooth i)
-        fun t => (hfe t) ▸ c.map_source' (zero_mem_source' B₁ _ _))
+        fun t => (hfe t) ▸ c.map_source' (BoundaryTori.zero_mem_source B₁ _ _))
     have hgs : ContMDiff torusModel torusModel ∞ g :=
       contMDiff_fst.comp (d.symm.contMDiffOn.comp_contMDiff (B₁.torusMap_smooth (r i))
-        fun t' => (hge t') ▸ d.map_source' (zero_mem_source' B₀ _ _))
+        fun t' => (hge t') ▸ d.map_source' (BoundaryTori.zero_mem_source B₀ _ _))
     refine ⟨
       { toFun := f
         invFun := g

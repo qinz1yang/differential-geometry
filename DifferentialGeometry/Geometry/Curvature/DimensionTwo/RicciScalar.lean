@@ -35,7 +35,7 @@ private def metricPairing0213 : Equiv.Perm (Fin 4) where
   right_inv i := by fin_cases i <;> rfl
 
 omit [I.Boundaryless] [T2Space M] in
-private theorem exists_metric_orthonormal_basis_two
+theorem exists_metric_orthonormal_basis_two
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank Real E = 2) :
     ∃ basis : Module.Basis (Fin 2) Real (TangentSpace I x),

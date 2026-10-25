@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Thurston.ScrewLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 
 set_option autoImplicit false
 
@@ -12,15 +14,6 @@ open scoped ComplexConjugate ContDiff Manifold
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-private theorem unitOf_mul' {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    unitOf (x * y) = unitOf x * unitOf y := by
-  have h : x * y = (‖x‖ * ‖y‖) • ((unitOf x * unitOf y : Circle) : ℂ) := by
-    rw [Circle.coe_mul, ← smul_mul_smul_comm, norm_smul_unitOf, norm_smul_unitOf]
-  rw [h, unitOf_smul (mul_pos (norm_pos_iff.mpr hx) (norm_pos_iff.mpr hy))]
-
-private theorem unitOf_circle' (μ : Circle) : unitOf (μ : ℂ) = μ := by
-  simpa using unitOf_smul one_pos μ
 
 private theorem unitOf_three : unitOf (3 : ℂ) = 1 := by
   have h := unitOf_smul (by norm_num : (0 : ℝ) < 3) (1 : Circle)
@@ -305,8 +298,8 @@ theorem tubeOf_fst_ne_zero {w : ℂ} (hw : w ≠ 0) (s : ℝ) : (c.tubeOf.{u} w 
 
 theorem unitOf_tubeOf {w : ℂ} (hw : w ≠ 0) (s : ℝ) :
     unitOf (c.tubeOf.{u} w s).1.down = unitOf w * Circle.exp (2 * Real.pi * c.a * s) := by
-  rw [tubeOf_fst_down, unitOf_mul' (mul_ne_zero three_ne_zero hw) (Circle.coe_ne_zero _),
-    unitOf_mul' three_ne_zero hw, unitOf_three, one_mul, unitOf_circle']
+  rw [tubeOf_fst_down, unitOf_mul (mul_ne_zero three_ne_zero hw) (Circle.coe_ne_zero _),
+    unitOf_mul three_ne_zero hw, unitOf_three, one_mul, unitOf_circle]
 
 theorem coneChart_tubeOf {w : ℂ} (hw : w ≠ 0) (s : ℝ) :
     c.coneChart (c.tubeOf.{u} w s) =
@@ -428,10 +421,6 @@ theorem tubeModel_screwBase (x : ModelCoordinates) :
   rw [e1, e2] at h
   exact h
 
-theorem discMap_circle_mul (μ : Circle) (w : ℂ) : discMap ((μ : ℂ) * w) = (μ : ℂ) * discMap w := by
-  simp only [discMap, norm_mul, Circle.norm_coe, one_mul]
-  rw [mul_smul_comm]
-
 theorem tubeOf_discMap_eq [Fact ((0 : ℝ) < 1)] (x : ModelCoordinates) :
     c.tubeOf.{u} (discMap (planeOf x)) (x 2) =
       tubeLift (((scaledScrewTubeDiffeomorph c.pnat c.a 1 (Quotient.mk'' x)).1 : ℂ),
@@ -441,7 +430,7 @@ theorem tubeOf_discMap_eq [Fact ((0 : ℝ) < 1)] (x : ModelCoordinates) :
   refine Prod.ext (ULift.ext ?_) rfl
   change 3 * discMap (planeOf x) * (Circle.exp (2 * Real.pi * c.a * x 2) : ℂ) =
     3 * discMap ((Circle.exp (2 * Real.pi * c.a * x 2) : ℂ) * planeOf x)
-  rw [discMap_circle_mul]
+  rw [screwLiftDisc_phase]
   ring
 
 end ConeFilling

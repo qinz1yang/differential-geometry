@@ -206,10 +206,10 @@ lemma curvatureCommutatorRemainderSection_value_local
         (unitZeroSec (I := I) (M := M) x)) (Fin.cons w m)
   rw [tensor0S_uncurry_cons_eval_orthonormal_natural (I := I) g _
     (fun a => smoothOrthoFrame (I := I) g x a x)
-    (fun u => smoothOrthoFrame_parsevalExpand (I := I) (M := M) g x u) w m,
+    (fun u => DifferentialGeometry.Geometry.Curvature.smoothOrthoFrame_parseval_expand (I := I) (M := M) g x u) w m,
     tensor0S_uncurry_cons_eval_orthonormal_natural (I := I) g _
     (fun a => smoothOrthoFrame (I := I) g x a x)
-    (fun u => smoothOrthoFrame_parsevalExpand (I := I) (M := M) g x u) w m]
+    (fun u => DifferentialGeometry.Geometry.Curvature.smoothOrthoFrame_parseval_expand (I := I) (M := M) g x u) w m]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   apply congrArg (fun z : ℝ =>
     g.inner x (smoothOrthoFrame (I := I) g x a x) w • z)

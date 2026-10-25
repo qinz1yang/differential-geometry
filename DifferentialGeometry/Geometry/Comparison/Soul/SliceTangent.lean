@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private theorem mem_of_hasDerivAt_of_eventually {F : Type*} [NormedAddCommGroup F]
+theorem mem_of_hasDerivAt_of_eventually {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {p : Submodule ℝ F} (hp : IsClosed (p : Set F)) {γ : ℝ → F}
     {c : F} (hγ : HasDerivAt γ c 0)
     (h : ∀ᶠ t in 𝓝[>] (0 : ℝ), γ t - γ 0 ∈ p) : c ∈ p := by

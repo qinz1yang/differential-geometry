@@ -128,7 +128,7 @@ theorem deTurckVectorFieldCovector_sub_eq_reindexedPureTrace_ccOperatorFieldComp
         (cometricCastG0 (I := I) g₀ g₁)
         (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gA -
           metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB) :=
-      (operatorFieldComposition_sub_right (I := I) (M := M) g₀ 0 3 1
+      (ccOperatorFieldComp_sub_right (I := I) (M := M) g₀ 0 3 1
         (cometricCastG0 (I := I) g₀ g₁)
         (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gA)
         (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB)).symm

@@ -20,23 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {X : Type*} [TopologicalSpace X] [ChartedSpace G X]
 
-theorem contMDiffAt_inner_along {n m : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hmn : m ≤ n)
-    {β : X → M} {v w : ∀ x, TangentSpace I (β x)} {x₀ : X}
-    (hv : ContMDiffAt J I.tangent m (fun x => (⟨β x, v x⟩ : TangentBundle I M)) x₀)
-    (hw : ContMDiffAt J I.tangent m (fun x => (⟨β x, w x⟩ : TangentBundle I M)) x₀) :
-    ContMDiffAt J 𝓘(ℝ, ℝ) m (fun x => g.inner (β x) (v x) (w x)) x₀ := by
-  have hb : ContMDiffAt J I m β x₀ :=
-    (Bundle.contMDiff_proj (TangentSpace I)).contMDiffAt.comp x₀ hv
-  have hG : ContMDiffAt J (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) m
-      (fun x => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
-        (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] Bundle.Trivial M ℝ y)
-        (β x) (g.inner (β x))) x₀ :=
-    (g.contMDiff.of_le hmn).contMDiffAt.comp x₀ hb
-  have h := ContMDiffAt.clm_bundle_apply₂ (E₁ := TangentSpace I) (E₂ := TangentSpace I)
-    (E₃ := Bundle.Trivial M ℝ) (b := β) (ψ := fun x => g.inner (β x)) (v := v) (w := w) hG hv hw
-  exact (contMDiffAt_totalSpace.mp h).2
-
 end InnerAlong
 
 section NormalSub

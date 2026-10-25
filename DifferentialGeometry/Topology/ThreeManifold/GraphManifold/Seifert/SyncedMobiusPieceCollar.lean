@@ -179,13 +179,6 @@ theorem externalCollar_tc {x : mobiusBundleSet.{u}} (hx : x ∈ D.collarTarget L
   unfold tc
   rw [h1, ht]
 
-
-theorem halfSpace_ext {a b : EuclideanHalfSpace 1} (h : a.1 0 = b.1 0) : a = b := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  exact h
-
 theorem contMDiff_externalCollar_zero :
     ContMDiff torusModel (𝓡∂ 3) ∞ (fun t : Torus => mobiusExternalCollar.{u} (t, halfZero)) := by
   intro t
@@ -253,7 +246,7 @@ def flowCollar :
         rw [mobiusExternalCollar_source]
         exact zero_mem_halfCollarSource p.1
       rw [mobiusExternalCollar.symm_apply_apply hsrc]
-    · apply halfSpace_ext
+    · apply Manifold.OneManifold.coord_injective
       change max (D.sg (D.sc _)) 0 = p.2.1 0
       rw [h1, sg_sg, max_eq_left p.2.2]
   right_inv' x hx := by

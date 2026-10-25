@@ -75,7 +75,7 @@ private theorem ball_subset_image_closedBall_of_spatialNeck {M : Type u} [Topolo
     intro y hy
     exact ⟨hy.1, by
       constructor <;> linarith [hy.2.1, hy.2.2, neg_abs_le z.2, le_abs_self z.2]⟩
-  have hcapture := ball_subset_image_of_metric_lower_crossModel (nk.cylinder.metric 0)
+  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
     (scaleMetric (metricScalarAt g v) nk.Q_pos g) nk.map z
     (L := (Real.sqrt (1 - eps))⁻¹) hR (inv_pos.mpr hsqrt)
     (nk.cylinder.isCompact_closedBall z hR.le)
@@ -116,7 +116,7 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
     exact DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen
       (I := I3) g x L
   have hdomain : W.domain.carrier ⊆ riemannianBallOf g x L := by
-    refine W.inside_ball.trans (riemannianBallOf_mono g x ?_)
+    refine W.inside_ball.trans (DifferentialGeometry.riemannianBallOf_mono g x ?_)
     have hrad : W.radius ≤ A / Real.sqrt Q :=
       W.radius_upper.trans (div_le_div_of_nonneg_right (le_max_left _ _) hsQ.le)
     have hApos : 0 ≤ A / Real.sqrt Q := by positivity

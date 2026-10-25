@@ -137,7 +137,7 @@ private lemma pureDeTurckTrace_eq_metricComparisonTrace (g₀ g₁ : SmoothRiema
             tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g₁ x c x) := by
     intro a
-    have h1 := smoothOrthoFrame_center_repr (I := I) (M := M) g₁ x
+    have h1 := smoothOrthoFrame_parseval_expand (I := I) (M := M) g₁ x
       (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))
     have h1model := congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) x) h1
     simp only [map_sum, map_smul] at h1model
@@ -191,7 +191,7 @@ private lemma pureDeTurckTrace_eq_metricComparisonTrace (g₀ g₁ : SmoothRiema
               (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₁ x c x)) mm)) := by
         refine Finset.sum_congr rfl fun c _ => ?_
-        have hsum := toModel_cons_cons_sum_smul_deTurckLieConnectionDifferenceDerivative (E := E)
+        have hsum := DifferentialGeometry.Analysis.Sobolev.toModel_cons_cons_sum_smul_deTurckLieConnectionDifferenceDerivative (E := E)
           (Tensor0SSpace.toModel Z)
           (tangentSpaceModelContinuousLinearEquiv (I := I) x
             (smoothOrthoFrame (I := I) g₁ x c x))
@@ -205,7 +205,7 @@ private lemma pureDeTurckTrace_eq_metricComparisonTrace (g₀ g₁ : SmoothRiema
           Tensor0SSpace.toModel Z
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g₁ x c x)) (Fin.cons z mm)))
-        have hrep0 := smoothOrthoFrame_center_repr (I := I) (M := M) g₀ x
+        have hrep0 := smoothOrthoFrame_parseval_expand (I := I) (M := M) g₀ x
           (smoothOrthoFrame (I := I) g₁ x c x)
         have hrep0model := congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) x) hrep0.symm
         simpa only [map_sum, map_smul] using hrep0model
@@ -365,7 +365,7 @@ private lemma deTurckLieConnectionDifferenceDerivativeSymCc_unitModel_apply (g�
     show (Equiv.swap (0 : Fin 4) 1) 3 = 3 from by decide]
 
 omit [SigmaCompactSpace M] in
-private lemma iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenceDerivative (g₀ : SmoothRiemannianMetric I M) (s m : ℕ) :
+lemma iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenceDerivative (g₀ : SmoothRiemannianMetric I M) (s m : ℕ) :
     iteratedCovGrad (I := I) g₀ (s + 2) s (m + 1)
       (cometricDoubleTraceField (I := I) g₀ s) = 0 := by
   induction m with
@@ -394,7 +394,7 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
   classical
   obtain ⟨S, hS_nn, hS⟩ := sharpFlatEndoCc_covariant_antidiagonal_bound
     (I := I) (M := M) g₀ hδ₀
-  obtain ⟨c0, hc0_nn, hc0⟩ := exists_fixedField_riemannianFiberNormSq_jet_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ (s + 2) s
+  obtain ⟨c0, hc0_nn, hc0⟩ := DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound (I := I) (M := M) g₀ (s + 2) s
     (cometricDoubleTraceField (I := I) g₀ s)
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _

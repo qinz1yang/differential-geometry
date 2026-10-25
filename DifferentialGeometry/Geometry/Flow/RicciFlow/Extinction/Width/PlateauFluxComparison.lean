@@ -96,8 +96,8 @@ theorem MetricFamilySmoothOn.parameterPullback
         (mfderiv I 𝓘(ℝ, E) (φ : Q → c.Q) x w))
     (DifferentialGeometry.RicciFlow.Extinction.Width.pullbackMetric_comp_conj φ (G t) (Φ t))
   rw [hinner, Diffeomorph.pullbackMetricCross_inner]
-  rw [Diffeomorph.mfderiv_symm_apply_mfderiv_apply φ x v,
-    Diffeomorph.mfderiv_symm_apply_mfderiv_apply φ x w, φ.symm_apply_apply]
+  rw [Geometry.mfderiv_symm_apply_mfderiv_apply φ x v,
+    Geometry.mfderiv_symm_apply_mfderiv_apply φ x w, φ.symm_apply_apply]
 
 theorem exists_metricFamilySmoothOn_parameterPullback :
     ∃ (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, ℂ) ℂ)

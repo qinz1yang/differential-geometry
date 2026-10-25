@@ -43,7 +43,7 @@ theorem observationTail_of_fullTail {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hhor : ∀ m, (Hs m).horizon = fullHorizon m)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
-      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
+      HEq (recs (m + 1) (i.castLE (PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
         (recs m i).nominalRadius)
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →
@@ -69,7 +69,7 @@ theorem observationTail_of_fullTail {P : OrientedThreeStage.{u}} {g : P.Metric}
     omega
   have hfull := tail_records_bound recs r hr_nonneg hr_anti hpref hpres hrecent k (n + 1)
     (Nat.succ_le_succ hkn) j (by rw [hhor k, ← htime]; exact hafter)
-  exact nominal_bound_of_samePresentation R _ _ hnom hfull
+  exact PDE.RicciFlow.Surgery.Topology.nominal_bound_of_samePresentation R _ _ hnom hfull
 
 theorem restrict_event_samePresentation (K : ObservedHistory.{u})
     (a : Icc (0 : ℝ) K.horizon) (i : Fin (K.restrict a).eventCount) :
@@ -102,7 +102,7 @@ theorem recentCutoffSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hhor : ∀ m, (Hs m).horizon = fullHorizon m)
     (hpref : ∀ m, (Hs m).IsPrefixOf (Hs (m + 1)))
     (hpres : ∀ m (i : Fin (Hs m).eventCount),
-      HEq (recs (m + 1) (i.castLE (eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
+      HEq (recs (m + 1) (i.castLE (PDE.RicciFlow.Surgery.Topology.eventCount_le_of_isPrefixOf (hpref m)))).nominalRadius
         (recs m i).nominalRadius)
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →

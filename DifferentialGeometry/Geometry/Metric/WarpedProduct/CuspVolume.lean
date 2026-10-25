@@ -23,14 +23,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace (EuclideanHalfSpace 1) := borel (EuclideanHalfSpace 1)
 private local instance : BorelSpace (EuclideanHalfSpace 1) := ⟨rfl⟩
 
-private theorem withDensity_prod_snd_apply_prod {A B : Type*}
-    [MeasurableSpace A] [MeasurableSpace B] (μ : Measure A) (ν : Measure B)
-    [SFinite ν] (f : B → ℝ≥0∞) (hf : Measurable f)
-    (s : Set A) (t : Set B) (ht : MeasurableSet t) :
-    (μ.prod ν).withDensity (fun p => f p.2) (s ×ˢ t) =
-      μ s * ∫⁻ y in t, f y ∂ν := by
-  rw [← prod_withDensity_right hf, Measure.prod_prod, withDensity_apply f ht]
-
 private theorem cast_withDensity_apply {A : Type*} {m₁ m₂ : MeasurableSpace A}
     (hm : m₁ = m₂) (μ : @Measure A m₁) (f : A → ℝ≥0∞) (s : Set A) :
     (@Measure.withDensity A m₂

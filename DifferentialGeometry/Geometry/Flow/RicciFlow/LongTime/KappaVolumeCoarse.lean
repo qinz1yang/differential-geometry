@@ -144,14 +144,14 @@ theorem hJ15_8_loc_of_fresh_P6HA_CH2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro A' hA'
     obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh A' hA'
     refine ⟨κ, hκ, fun n => Tf / c n, ?_, ?_⟩
-    · filter_upwards [eventually_le_natSucc Tf] with n hn
+    · filter_upwards [RetainedCoreHistory.eventually_nat_add_one_ge Tf] with n hn
       have hTf : Tf ≤ (Tno n : ℝ) := hn.trans (hk n)
       change Tf / c n ≤ ((Tno n : ℝ) / c n)
       exact div_le_div_of_nonneg_right hTf (hc n).le
     · intro n
       exact DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc n
   obtain ⟨-, -, Tf, -⟩ := hfresh (A + 3) (by linarith)
-  have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc Tf).mono fun n hn =>
+  have hprep : ∀ᶠ n : ℕ in atTop, _ := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
     DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
       (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
@@ -297,7 +297,7 @@ theorem hJ15F8_loc_of_fresh_P6HA_CH2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
   have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc Tf).mono fun n hn =>
+  have hprep : ∀ᶠ n : ℕ in atTop, _ := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
     DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
       (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)

@@ -120,7 +120,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isSubdivision_disk_pair_with_
           (s.centroid_mem_convexHull (A.nonempty_of_mem_faces hs))
       have hcentroidΔ : s.centroid ℝ id ∈ Δ := hAΔ ▸ hcentroidA
       have hcentroidNot : s.centroid ℝ id ∉ Δ := by
-        simpa only [V, mem_compl_iff] using hi' (mem_closedStar_self _ hc)
+        simpa only [V, mem_compl_iff] using hi' (mem_closedStar_of_singleton_mem _ hc)
       exact (hcentroidNot hcentroidΔ).elim
   have hNO : (PiecewiseLinear.derivedNeighborhood R A).space ⊆ O := by
     rw [← iUnion_derivedNeighborhoodCell_space R A hAR]

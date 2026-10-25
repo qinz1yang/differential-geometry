@@ -33,7 +33,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-private theorem localPullMetric_restrict_inner {M N : Type*} [TopologicalSpace M]
+theorem localPullMetric_restrict_inner {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
     (g : SmoothRiemannianMetric ThreeModel N) (Φ : PartialDiffeomorph ThreeModel ThreeModel M N ∞)
@@ -64,7 +64,7 @@ private theorem isCompact_riemannianClosedBallOf_endpoint {P : OrientedThreeStag
   exact (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p)
     continuous_const).isCompact
 
-private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
     scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
@@ -74,7 +74,7 @@ private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpac
   rw [habc]
   ring
 
-private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
+theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
     {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
     (hcover : Metric.closedBall q d ⊆
       insert q (range (fun z : W => (z : UniformSpace.Completion W))))
@@ -674,7 +674,7 @@ theorem RetainedCoreHistory.slab_scalar_buffer_of_spatialCanonicalWitness
         rw [← hQ₂y, div_lt_iff₀ hsq, inv_mul_cancel₀ hsq.ne']
         exact hRr
       have hb := (Wm.scalar_bounds _ (Wm.ball_inside
-        (riemannianBallOf_mono _ _ Wm.radius_lower hball))).2
+        (DifferentialGeometry.riemannianBallOf_mono _ _ Wm.radius_lower hball))).2
       have hLz : metricScalarAt
           ((A m).endpointTerminalLimitMetric ((H m).stage (Fin.last (H m).eventCount))).metric z =
           (A m).flow.scalar (time m) z.val :=

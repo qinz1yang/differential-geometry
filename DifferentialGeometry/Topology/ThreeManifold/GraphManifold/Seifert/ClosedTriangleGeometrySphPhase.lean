@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 
 set_option autoImplicit false
 
@@ -223,20 +224,6 @@ section Excess
 
 variable (σ : CompactShape)
 
-theorem sum_θ_gt_of_sph (hσ : σ.curv = .spherical) : Real.pi < σ.θ₁ + σ.θ₂ + σ.θ₃ := by
-  have hs : 1 < (1 / σ.p₁ + 1 / σ.p₂ + 1 / σ.p₃ : ℝ) := by
-    rcases σ.angle_cond with ⟨h', -⟩ | ⟨h', -⟩ | ⟨-, hs⟩
-    · rw [hσ] at h'
-      exact absurd h' (by decide)
-    · rw [hσ] at h'
-      exact absurd h' (by decide)
-    · exact hs
-  have e : σ.θ₁ + σ.θ₂ + σ.θ₃ = Real.pi * (1 / σ.p₁ + 1 / σ.p₂ + 1 / σ.p₃) := by
-    simp only [CompactShape.θ₁, CompactShape.θ₂, CompactShape.θ₃]
-    ring
-  rw [e]
-  nlinarith [Real.pi_pos]
-
 theorem sideTan_sq_sph (hσ : σ.curv = .spherical) (a b c : ℝ) (ha : 0 < a)
     (ha' : a ≤ Real.pi / 2) (hb : 0 < b) (hb' : b ≤ Real.pi / 2) (hc : 0 < c)
     (hc' : c ≤ Real.pi / 2) :
@@ -296,7 +283,7 @@ theorem two_mul_arg_one_add_vertexTwo_mul_vertexOne (hσ : σ.curv = .spherical)
   change σ.θ₂ ≤ Real.pi / 2 at h2'
   change 0 < σ.θ₃ at h3
   change σ.θ₃ ≤ Real.pi / 2 at h3'
-  have hsum := sum_θ_gt_of_sph σ hσ
+  have hsum := CompactShape.θ_sum_of_sph σ hσ
   set S := (σ.θ₁ + σ.θ₂ + σ.θ₃) / 2 with hS
   have hcS : Real.cos S < 0 :=
     Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith) (by linarith [Real.pi_pos])

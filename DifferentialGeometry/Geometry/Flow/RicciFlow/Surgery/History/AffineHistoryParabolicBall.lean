@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +25,7 @@ private theorem castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
   cases h
   exact HEq.rfl
 
-private theorem normSq_eq_of_metric_heq {P Q : OrientedThreeStage.{u}}
+theorem normSq_eq_of_metric_heq {P Q : OrientedThreeStage.{u}}
     (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
     {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) :
     normSq0S g x 4 (metricRm04At g x) =
@@ -72,15 +73,6 @@ private theorem crossing_iff_of_translated_event
   cases eq_of_heq hx
   cases eq_of_heq hy
   rfl
-
-private theorem trace_point_heq {H : ObservedHistory.{u}}
-    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
-    {p : (H.stage last).Carrier} (B : BackwardPointTrace H first last hle p)
-    {j k : Fin (H.eventCount + 1)} (hjk : j = k)
-    (hf : first ≤ j) (hl : j ≤ last) (hf' : first ≤ k) (hl' : k ≤ last) :
-    HEq (B.point j hf hl) (B.point k hf' hl') := by
-  cases hjk
-  exact HEq.rfl
 
 namespace AffineEventPrefix
 
@@ -252,7 +244,7 @@ private theorem pushTracePoint_heq {first last : Fin (K.eventCount + 1)} {hle : 
     HEq (A.pushTracePoint B (A.stageIndex j) hf' hl') (B.point j hf hl) := by
   unfold pushTracePoint
   exact (castPoint_heq _ _).trans
-    (trace_point_heq B (A.sourceStage_stageIndex j) _ _ hf hl)
+    (trace_point_heq_of_index_eq B (A.sourceStage_stageIndex j) _ _ hf hl)
 
 private def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K.toHistory first last hle p) :
@@ -399,7 +391,7 @@ private theorem controlled_of_regular {H : ObservedHistory.{u}}
           (B.point i.succ (hf.trans i.castSucc_lt_succ.le) hl)) :=
     normSq_eq_of_metric_heq (congrArg H.stage hav)
       (congr_arg_heq (fun j => H.stageMetric j (v : ℝ)) hav)
-      (trace_point_heq B hav _ _ _ _)
+      (trace_point_heq_of_index_eq B hav _ _ _ _)
   rw [heq] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
     (p := ⟨B.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),

@@ -20,7 +20,7 @@ theorem CarriesFundamentalGroupOnto.image_of_compact {X Y : Type*} [TopologicalS
     (hf : ContinuousOn f T) (hinj : InjOn f T) :
     CarriesFundamentalGroupOnto (f '' J) (f '' T) := by
   obtain ⟨φ, hφ⟩ := exists_homeomorph_image_of_compact hT hf hinj
-  refine carriesFundamentalGroupOnto_of_homeomorph (image_mono hcarry.1) hcarry.1
+  refine carriesFundamentalGroupOnto_of_homeomorph_aux (image_mono hcarry.1) hcarry.1
     φ.symm ?_ hcarry
   intro y
   have hy : f (φ.symm y) = y := (hφ _).symm.trans
@@ -62,11 +62,11 @@ theorem IsTopologicalSolidTorus.not_carriesFundamentalGroupOnto_of_subset_isPLCe
   let _ := hD.simplyConnectedSpace
   let _ : PathConnectedSpace S := isPathConnected_iff_pathConnectedSpace.mp hS.isPathConnected
   apply hS.not_simplyConnectedSpace
-  refine (simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hKS hb⟩ : S)).mpr fun g => ?_
+  refine (DifferentialGeometry.Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hKS hb⟩ : S)).mpr fun g => ?_
   obtain ⟨a, rfl⟩ := hsurj g
   let iKD : C(K, D) := ⟨inclusion hKD, continuous_inclusion hKD⟩
   let iDS : C(D, S) := ⟨inclusion hDS, continuous_inclusion hDS⟩
-  have hcomp := DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp iKD iDS ⟨b, hb⟩) a
+  have hcomp := DFunLike.congr_fun (fundamentalGroup_map_comp iKD iDS ⟨b, hb⟩) a
   rw [MonoidHom.comp_apply, Subsingleton.elim (FundamentalGroup.map iKD _ a) 1, map_one] at hcomp
   exact hcomp
 

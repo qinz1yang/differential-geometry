@@ -15,11 +15,11 @@ namespace CheegerGromovCompactness
 open Bundle
 open scoped Manifold ContDiff
 
-private theorem add_sub_add_sub_eq_sub_sub {A : Type*} [AddCommGroup A] (a b c d : A) :
+theorem add_sub_add_sub_eq_sub_sub {A : Type*} [AddCommGroup A] (a b c d : A) :
     (a - d) + (b - c) = (b - d) - (c - a) := by
   abel
 
-private theorem sub_eq_sub_add_sub {A : Type*} [AddCommGroup A] (a b c : A) :
+theorem sub_eq_sub_add_sub {A : Type*} [AddCommGroup A] (a b c : A) :
     a - c = (b - c) + (a - b) := by
   exact (sub_add_sub_cancel a b c).symm.trans (add_comm (a - b) (b - c))
 
@@ -267,7 +267,7 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transForward
         g.inner x v v ≤ (1 + q) * G₁.inner x v v := by
     intro x hxV v
     exact metric_equiv_of_div_one_sub_le hc0_half hq0 hq_c0
-      (metric_inner_self_nonneg (I := I) g x v) (hEqG₁ x (hVKG hxV) v)
+      (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v) (hEqG₁ x (hVKG hxV) v)
   have hδ₀F5 : ∀ x ∈ (V : Set M), ∀ r : ℕ, 0 < r → r ≤ p →
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x (2 + r)
         (iterCov (I := I) g 2 δ₀ r x)) ≤ q := by

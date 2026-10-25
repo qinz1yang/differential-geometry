@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10FinalSlabCeili
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SLTLocalStaySeqP6SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceLateCgLocalP6SD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceScalarLowerP6SB2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10TopCeilingCXJF2
 
 set_option autoImplicit false
 
@@ -226,7 +227,7 @@ theorem derivative_bound_at_traced_event_point {eps C1' C2' : ℝ} {Ctime' : ℝ
       (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) := by
     have e1 := hA' (K.toHistory.activeStage vI) le_rfl hnl (K.toHistory.activeStage_mono hvIJ)
     rw [e1]
-    exact point_heq_of_eq Btr hactI _ _ _ _
+    exact DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq Btr hactI _ _ _ _
   have hscJ : metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ) z' =
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z :=
     K.scalar_stage_eq_last hfin hactJ (vJ : ℝ) z' z hz'
@@ -315,7 +316,7 @@ theorem derivative_bound_at_traced_event_point {eps C1' C2' : ℝ} {Ctime' : ℝ
   let w' : (K.toHistory.stageAt vJ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hactJ.symm) w
   have hww : HEq w' w := cast_heq _ _
-  have hsJ := point_heq_of_eq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
+  have hsJ := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
     (K.toHistory.activeStage_mono hvJT) h1 h2
   have hwJ : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ)
         (seedTrace.point (K.toHistory.activeStage vJ)
@@ -371,7 +372,7 @@ theorem derivative_bound_at_traced_event_point {eps C1' C2' : ℝ} {Ctime' : ℝ
     fun e he => hOldX e (hT₀Xv.trans he)
   have hcan' : ∀ (e : Fin K.eventCount) (he : (vI : ℝ) ≤ K.toHistory.time e.succ) b,
       ((rec' e he).static b).hasCanonicalWindow := fun e he b => hcanK e (hT₀v.trans he) b
-  have hprot := ObservedHistory.hprotC_gen_of_ceiling K haT hsmall hclock seedTrace hvJT hvJa
+  have hprot := ObservedHistory.hprotC_top_of_ceiling K haT hsmall hclock seedTrace hvJT hvJa
     w' (L / 2) hR (by linarith only [hL0]) hgood' hQb hstep hvIa hvIJ haL hdepth hzc A rec' hDm
     (fun e he w'' hw'' => hncK e (hT₀v.trans he) w'' hw'')
     (fun e he b hve => hscale' e (hT₀v.trans he) b hve)
@@ -381,7 +382,7 @@ theorem derivative_bound_at_traced_event_point {eps C1' C2' : ℝ} {Ctime' : ℝ
   have h1I : K.toHistory.activeStage aSeed ≤ i.castSucc :=
     hactI ▸ K.toHistory.activeStage_mono hvIa
   have h2I : i.castSucc ≤ K.toHistory.activeStage Tn := (Fin.castSucc_lt_last i).le.trans h2
-  have hseedI := point_heq_of_eq seedTrace hactI (K.toHistory.activeStage_mono hvIa)
+  have hseedI := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hactI (K.toHistory.activeStage_mono hvIa)
     (K.toHistory.activeStage_mono (hvIJ.trans hvJT)) h1I h2I
   have e := edist_stage_eq (H := K.toHistory) i hactI (vI : ℝ)
     (seedTrace.point (K.toHistory.activeStage vI) (K.toHistory.activeStage_mono hvIa)

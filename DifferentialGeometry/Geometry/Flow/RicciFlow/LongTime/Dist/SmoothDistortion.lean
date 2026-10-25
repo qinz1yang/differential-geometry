@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPicking
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPort
 
 set_option autoImplicit false
 
@@ -65,57 +66,11 @@ theorem smooth_distance_distortion (H : ObservedHistory.{u})
       (H.event e).incoming.equation h12 hℓ (fun t ht => ⟨hk.trans ht.1, lt_of_le_of_lt ht.2 hlt⟩)
       (fun t ht => ⟨lt_of_le_of_lt hk ht.1, ht.2.trans hlt⟩) p q hRic
 
-private theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_C11D
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
-    |ricciTensor g x w w| ≤
-      (Module.finrank ℝ E : ℝ) *
-        Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x w w := by
-  classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  have hinv := metricInverseInBasis_of_orthonormal g b hb
-  let A := ricciEndo g x w w
-  have htrace : ricciTensor g x w w = ∑ i, b.repr (A (b i)) i := by
-    rw [ricciTensor_apply, LinearMap.trace_eq_matrix_trace ℝ b]
-    simp only [Matrix.trace, Matrix.diag, LinearMap.toMatrix_apply]
-    rfl
-  rw [htrace]
-  calc
-    _ ≤ ∑ i, |b.repr (A (b i)) i| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _i : Fin (Module.finrank ℝ (TangentSpace I x)),
-        Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x w w := by
-      apply Finset.sum_le_sum
-      intro i _
-      have hu : g.inner x (b i) (b i) = 1 := by simpa only [ite_true] using hb i i
-      have hrepr : b.repr (A (b i)) i = g.inner x (A (b i)) (b i) := by
-        rw [basis_repr_eq_sum_inv_inner g x b _ hinv]
-        simp [identityInvMetric, diagonalInvMetric]
-      have heval : b.repr (A (b i)) i =
-          metricRm04At g x (vec4 (b i) w w (b i)) := by
-        rw [hrepr]
-        change g.inner x (riemannOp (LeviCivita g) x (b i) w w) (b i) = _
-        rw [g.symm, ← eq_inner, metricRm04StandardAt_apply]
-      rw [heval]
-      have h := abs_apply_le_norm0S g x 4 (metricRm04At g x) (vec4 (b i) w w (b i))
-      have hprod : (∏ a : Fin 4,
-          Real.sqrt (g.inner x ((vec4 (b i) w w (b i)) a)
-            ((vec4 (b i) w w (b i)) a))) = g.inner x w w := by
-        simp [vec4, Fin.prod_univ_succ, hu, ← pow_two,
-          Real.sq_sqrt (metric_inner_self_nonneg g x w)]
-      simpa only [hprod] using h
-    _ = _ := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
-      ring
-
 theorem ricciTensor_le_of_sqrt_rmNormSq_le {P : OrientedThreeStage.{u}} (g : P.Metric)
     (x : P.Carrier) {K : ℝ} (hK : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ K)
     (w : TangentSpace ThreeModel x) :
     ricciTensor g x w w ≤ 3 * K * g.inner x w w := by
-  have h := ricciTensor_abs_le_dim_mul_sqrt_rmNormSq_C11D g x w
+  have h := ricciTensor_abs_le_dim_mul_sqrt_rmNormSq g x w
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hdim] at h
   have hg : 0 ≤ g.inner x w w := metric_inner_self_nonneg g x w

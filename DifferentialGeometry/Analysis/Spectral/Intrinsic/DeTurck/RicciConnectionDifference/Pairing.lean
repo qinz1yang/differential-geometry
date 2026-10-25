@@ -75,33 +75,10 @@ private def ricciQuadraticPermutationRotateInputs : Equiv.Perm (Fin 3) :=
 
 omit [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] in
-private lemma ricUpdate2Zero (a b c : E) :
+lemma ricUpdate2Zero (a b c : E) :
     Function.update ![a, b] (0 : Fin 2) c = ![c, b] := by
   funext i
   fin_cases i <;> simp [Function.update]
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem permCoeff_smooth (_g : SmoothRiemannianMetric I M) {d : Nat}
-    (rho : Equiv.Perm (Fin d)) :
-    ContMDiff I (I.prod 𝓘(Real, Tensor0SBundle.TensorRSModel d d Real E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SBundle.TensorRSModel d d Real E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace d d I z) x
-        (show Tensor0SBundle.TensorRSSpace d d I x from
-          slotPermCLM (I := I) rho x)) := by
-  apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
-    (F₁ := Tensor0SBundle.Tensor0SModel d Real E)
-    (V₁ := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)
-    (F₂ := Tensor0SBundle.Tensor0SModel d Real E)
-    (V₂ := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)
-    (φ := fun x : M => slotPermCLM (I := I) rho x)
-  intro Y
-  have h := slotPermCLM_field_contMDiff (I := I) rho
-    (fun x => Y x) Y.contMDiff
-  refine h.congr (fun x => ?_)
-  exact congrArg (fun t => TotalSpace.mk'
-    (Tensor0SBundle.Tensor0SModel d Real E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x t) rfl
 
 def permCoeff (g : SmoothRiemannianMetric I M) {d : Nat}
     (rho : Equiv.Perm (Fin d)) : SmoothCcTensor g d d where
@@ -109,7 +86,7 @@ def permCoeff (g : SmoothRiemannianMetric I M) {d : Nat}
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace d d I x from
           slotPermCLM (I := I) rho x)
-      contMDiff_toFun := permCoeff_smooth (I := I) (M := M) g rho }
+      contMDiff_toFun := slotPermCcFib_contMDiff (I := I) (M := M) g rho }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless]
@@ -119,19 +96,6 @@ private theorem permCoeff_toSection (g : SmoothRiemannianMetric I M) {d : Nat}
     (permCoeff (I := I) (M := M) g rho).toSection x =
       (show Tensor0SSpace d I x →L[Real] Tensor0SSpace d I x from
         slotPermCLM (I := I) rho x) := rfl
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-  [FiniteDimensional Real E] in
-private theorem reindexCoefficientInputSlotsFiber_innerContractionSwapPerm_eq_comp
-    {s : ℕ} (x : M)
-    (A : Tensor0SSpace 2 I x →L[Real] Tensor0SSpace s I x) :
-    reindexCoefficientInputSlotsFiber (I := I) 2 s innerContractionSwapPerm x A =
-      A.comp (slotPermCLM (I := I) perm210 x) := by
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [reindexCoefficientInputSlotsFiber_apply, ContinuousLinearMap.comp_apply, slotPermCLM_apply]
-  rfl
 
 private def ricQuad0 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
@@ -384,8 +348,8 @@ theorem ricTrace_eval (g gm : SmoothRiemannianMetric I M)
   classical
   rw [show cometricDoubleTraceCoefficient (I := I) (M := M) g gm =
       secondMetricCometricDoubleTraceField (I := I) (M := M) g gm 2 from rfl]
-  rw [pairTrace_decomposition (I := I) (M := M) g gm 2]
-  rw [← operatorFieldApplication_assoc (I := I) (M := M) g 4 4 2]
+  rw [DifferentialGeometry.Analysis.Spectral.pairTrace_decomposition (I := I) (M := M) g gm 2]
+  rw [← operatorFieldApply_assoc (I := I) (M := M) g 4 4 2]
   rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply]
   rw [show ((show Tensor0SSpace 4 I x →L[Real] Tensor0SSpace 2 I x from
         (cometricDoubleTraceField (I := I) g 2).toSection x)
@@ -411,44 +375,6 @@ theorem ricTrace_eval (g gm : SmoothRiemannianMetric I M)
   congr 1
   funext k
   fin_cases k <;> rfl
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma ricUnit_sub (g : SmoothRiemannianMetric I M) (s : Nat)
-    (A B : SmoothCcTensor g 0 s) (x : M) :
-    unitModel (I := I) (M := M) g s (A - B) x =
-      unitModel (I := I) (M := M) g s A x -
-        unitModel (I := I) (M := M) g s B x := by
-  have h :
-      ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
-          (A - B).toSection x) (unitTensor (I := I) (M := M) x)) =
-        (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
-          A.toSection x) (unitTensor (I := I) (M := M) x) -
-        (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
-          B.toSection x) (unitTensor (I := I) (M := M) x) := by
-    rw [show ((A - B).toSection x) = A.toSection x - B.toSection x from by
-      rw [SmoothCcTensor.toSection_sub]
-      rfl]
-    rfl
-  rw [unitModel, unitModel, unitModel, h, Tensor0SSpace.toModel_sub]
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma ricUnit_add (g : SmoothRiemannianMetric I M) (s : Nat)
-    (A B : SmoothCcTensor g 0 s) (x : M) :
-    unitModel (I := I) (M := M) g s (A + B) x =
-      unitModel (I := I) (M := M) g s A x +
-        unitModel (I := I) (M := M) g s B x := by
-  rw [unitModel, unitModel, unitModel,
-    show (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
-        (A + B).toSection x) =
-      (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
-        A.toSection x) +
-      (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
-        B.toSection x) from by
-          rw [SmoothCcTensor.toSection_add]
-          rfl]
-  rw [add_apply, Tensor0SSpace.toModel_add]
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -498,7 +424,7 @@ theorem ricciCovariantDerivativeConnectionDifferenceFlux_unitModel (g gm : Smoot
       (metricComparisonEndomorphismField (I := I) (M := M) g gm) 0 W
   let P : SmoothCcTensor g 0 4 :=
     pairProd4 (I := I) (M := M) g W WR
-  rw [ricciCovariantDerivativeConnectionDifferenceFlux, ricUnit_sub]
+  rw [ricciCovariantDerivativeConnectionDifferenceFlux, unitModel_sub]
   change unitModel (I := I) (M := M) g 4 P x v -
       unitModel (I := I) (M := M) g 4
         (domDomCongrSection (I := I) g ricciQuadraticPermutationCycleZeroOneTwo P) x v = _
@@ -598,37 +524,6 @@ theorem ricciConnectionDifferenceCovariantDerivativeTensor_unitModel (g gm : Smo
   funext i
   fin_cases i <;> rfl
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [SigmaCompactSpace M] in
-private lemma ricLow_unitModel (g gm : SmoothRiemannianMetric I M)
-    (x : M) :
-    unitModel (I := I) (M := M) g 3
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) x =
-      Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceCovector (I := I) g gm x) := by
-  rw [unitModel]
-  rw [show (metricLoweredConnectionDifferenceCoefficient (I := I) g gm).toSection x
-        (unitTensor (I := I) (M := M) x) =
-      (MixedSection.eval₀ (F := E)
-          (E := (TangentSpace I : M → Type _)) x).smulRight
-        (DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceField (I := I) g gm x)
-        (ContinuousMultilinearMap.constOfIsEmpty Real
-          (fun _ : Fin 0 => TangentSpace I x) (1 : Real)) from rfl]
-  rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-    ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rfl
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [SigmaCompactSpace M] in
-private lemma ricLow_eval (g gm : SmoothRiemannianMetric I M)
-    (x : M) (m : Fin 3 → TangentSpace I x) :
-    unitModel (I := I) (M := M) g 3
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) x
-          (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) =
-      g.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (m 0) (m 1))
-        (m 2) := by
-  rw [ricLow_unitModel]
-  rfl
-
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma ricInterior_eval (s : Nat) (x : M)
@@ -647,198 +542,13 @@ private lemma ricInterior_eval (s : Nat) (x : M)
   rw [h]
   rfl
 
-omit [NeZero (Module.finrank Real E)] in
-private lemma ricCDual_coord
-    (B : Module.Basis (Fin (Module.finrank Real E)) Real E)
-    (k : Fin (Module.finrank Real E)) :
-    B.cDualBasis k = LinearMap.toContinuousLinearMap (B.coord k) := by
-  rw [Module.Basis.cDualBasis, Module.Basis.map_apply]
-  exact congrArg (fun L : E →ₗ[Real] Real => LinearMap.toContinuousLinearMap L)
-    (congrFun (Module.Basis.coe_dualBasis B) k)
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private lemma ricRS13_pair (x : M) (B : TensorRSSpace 1 3 I x)
-    (beta : Tensor0SSpace 1 I x) (v : Fin 3 → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 3 I x from B)
-          beta) v =
-      Tensor0SSpace.toModel beta
-        (fun _ : Fin 1 => rs13ContrVec (I := I) (M := M) x B v) := by
-  classical
-  have hci : ∀ i : Fin (Module.finrank Real E),
-      ((Module.finBasis Real E).cDualBasis i)
-          (rs13ContrVec (I := I) (M := M) x B v) =
-        (TensorRSSpace.toModel B
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := Real) (E := E)
-            ((Module.finBasis Real E).cDualBasis i))) v := by
-    intro i
-    rw [rs13ContrVec, ricCDual_coord (Module.finBasis Real E) i]
-    rw [map_sum]
-    rw [show (∑ j : Fin (Module.finrank Real E),
-        LinearMap.toContinuousLinearMap ((Module.finBasis Real E).coord i)
-          (((TensorRSSpace.toModel B
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := Real) (E := E)
-                ((Module.finBasis Real E).cDualBasis j))) v) •
-            (Module.finBasis Real E) j)) =
-        ∑ j : Fin (Module.finrank Real E),
-          ((TensorRSSpace.toModel B
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := Real) (E := E)
-                ((Module.finBasis Real E).cDualBasis j))) v) *
-            ((Module.finBasis Real E).repr
-              ((Module.finBasis Real E) j) i) from
-      Finset.sum_congr rfl (fun j _ => by
-        rw [map_smul]
-        rfl)]
-    rw [Finset.sum_congr rfl (fun j _ => by
-      rw [Module.Basis.repr_self,
-        show (Finsupp.single j (1 : Real)) i =
-            if j = i then (1 : Real) else 0 from Finsupp.single_apply,
-        mul_ite, mul_one, mul_zero])]
-    rw [Finset.sum_ite_eq' Finset.univ i]
-    simp only [Finset.mem_univ, ↓reduceIte]
-    rw [ricCDual_coord (Module.finBasis Real E) i]
-  have hexp : Tensor0SSpace.toModel beta =
-      ∑ i : Fin (Module.finrank Real E),
-        (Tensor0SSpace.toModel beta
-          (Fin.cons ((Module.finBasis Real E) i) ![])) •
-          Tensor0SBundle.modelCovectorOfCLM (𝕜 := Real) (E := E)
-            ((Module.finBasis Real E).cDualBasis i) := by
-    refine ContinuousMultilinearMap.ext (fun w => ?_)
-    rw [sum_apply]
-    rw [Finset.sum_congr rfl (fun i _ => by
-      rw [smul_apply, smul_eq_mul,
-        Tensor0SBundle.model_covectorOfCLM_apply])]
-    rw [sum_cons_cDual_collapse (I := I) (M := M) beta ![] (w 0)]
-    congr 1
-    funext j
-    fin_cases j
-    rfl
-  have hL : Tensor0SSpace.toModel
-      ((show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 3 I x from B)
-        beta) =
-      TensorRSSpace.toModel B (Tensor0SSpace.toModel beta) :=
-    toModel_tensorRS_apply (I := I) 1 3 x B beta
-  have hR : Tensor0SSpace.toModel beta
-      (fun _ : Fin 1 => rs13ContrVec (I := I) (M := M) x B v) =
-      ∑ i : Fin (Module.finrank Real E),
-        Tensor0SSpace.toModel beta
-            (Fin.cons ((Module.finBasis Real E) i) ![]) *
-          (TensorRSSpace.toModel B
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := Real) (E := E)
-              ((Module.finBasis Real E).cDualBasis i))) v := by
-    rw [show Tensor0SSpace.toModel beta
-        (fun _ : Fin 1 => rs13ContrVec (I := I) (M := M) x B v) =
-      Tensor0SSpace.toModel beta
-        (Fin.cons (rs13ContrVec (I := I) (M := M) x B v) ![]) from
-      congrArg (fun w => Tensor0SSpace.toModel beta w)
-        (funext (fun j => by fin_cases j; rfl))]
-    rw [← sum_cons_cDual_collapse (I := I) (M := M) beta ![]
-      (rs13ContrVec (I := I) (M := M) x B v)]
-    exact Finset.sum_congr rfl (fun i _ => by rw [hci i])
-  rw [hL, hR]
-  conv_lhs => rw [hexp]
-  rw [map_sum, sum_apply]
-  exact Finset.sum_congr rfl (fun i _ => by
-    rw [map_smul, smul_apply, smul_eq_mul])
-
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem connRaise_eq (g gm : SmoothRiemannianMetric I M) :
-    connectionDifferenceSection (I := I) gm g =
-      cometricRaiseSlot0Field (I := I) (M := M) g 1
-        (domDomCongrSection (I := I) g (finRotate 3)
-          (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)) := by
-  apply Integral.L2.SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [connectionDifferenceSection_toSection, cometricRaiseSlot0Field_toSection]
-  apply tensorRSSpace_ext 1 2 x
-  intro om
-  apply ContinuousMultilinearMap.ext
-  intro YZ
-  set u : TangentSpace I x := inverseMetricSharpFib (I := I) g x om with hu
-  set D : Tensor0SSpace 3 I x :=
-    (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 3 I x from
-      (domDomCongrSection (I := I) g (finRotate 3)
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)).toSection x)
-      (unitTensor (I := I) (M := M) x) with hDdef
-  have hLHS :
-      (show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 2 I x from
-        connectionDifferenceFib (I := I) gm g x) om YZ =
-      g.inner x u (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) := by
-    rw [connectionDifferenceFib_apply_eval]
-    rw [show om
-          (fun _ : Fin 1 =>
-            RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
-        cotangentToDual (I := I) (x := x) om
-          (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from
-      (cotangentToDual_apply (I := I) om _).symm]
-    rw [show cotangentToDual (I := I) (x := x) om
-          (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
-        cotangentToDualLinear (I := I) (x := x) om
-          (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from rfl]
-    rw [← inverseMetricSharpFib_inner (I := I) g x om
-      (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)), ← hu]
-  have hRHS :
-      (show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 2 I x from
-        cometricRaiseSlot0Fib (I := I) g 1 x D) om YZ =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) := by
-    rw [cometricRaiseSlot0Fib_clm_apply (I := I) g 1 x D om]
-    rw [show (Tensor0SBundle.interiorProduct (𝕜 := Real) (I := I)
-            (1 + 1) x (inverseMetricSharpFib (I := I) g x om) D YZ :
-          Real) =
-        Tensor0SSpace.toModel
-          (Tensor0SBundle.interiorProduct (𝕜 := Real) (I := I)
-            (1 + 1) x (inverseMetricSharpFib (I := I) g x om) D) YZ from
-      rfl]
-    rw [ricInterior_eval (I := I) (M := M) (1 + 1) x
-      (inverseMetricSharpFib (I := I) g x om) D YZ, ← hu]
-  refine hLHS.trans (Eq.trans ?_ hRHS.symm)
-  have hum : unitModel (I := I) (M := M) g 3
-      (domDomCongrSection (I := I) g (finRotate 3)
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)) x =
-      Tensor0SSpace.toModel D := rfl
-  rw [show Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) =
-      unitModel (I := I) (M := M) g 3
-        (domDomCongrSection (I := I) g (finRotate 3)
-          (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)) x
-            ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
-              tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
-              tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1)] from by
-    rw [hum]
-    congr 1
-    funext k
-    fin_cases k <;> rfl]
-  rw [domDomCongrSection_unitModel,
-    ContinuousMultilinearMap.domDomCongr_apply]
-  rw [show (fun i =>
-      (![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
-          tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1)] : Fin 3 → E)
-        ((finRotate 3) i)) =
-      ![tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
-        tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1),
-        tangentSpaceModelContinuousLinearEquiv (I := I) x u] from by
-    funext i
-    fin_cases i <;> rfl]
-  rw [g.symm x u
-    (RicciFlow.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1))]
-  refine (ricLow_eval (I := I) (M := M) g gm x ![YZ 0, YZ 1, u]).symm.trans ?_
-  congr 1
-
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
 theorem covConnRaise_eq (g gm : SmoothRiemannianMetric I M) :
     covGrad (I := I) (M := M) g 1 2 (connectionDifferenceSection (I := I) gm g) =
       cometricRaiseSlot0Field (I := I) (M := M) g 2
         (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) := by
-  rw [connRaise_eq,
+  rw [connectionDifferenceSection_eq_cometricRaiseSlot0Field,
     covGrad_cometricRaiseSlot0Field_eq (I := I) (M := M)]
   rfl
 
@@ -887,7 +597,7 @@ theorem ricciConnectionDifferenceCovariantDerivativeTensor_pairing (g gm : Smoot
         tangentSpaceModelContinuousLinearEquiv (I := I) x p,
         tangentSpaceModelContinuousLinearEquiv (I := I) x u,
         tangentSpaceModelContinuousLinearEquiv (I := I) x v]
-  have hp := ricRS13_pair (I := I) (M := M) x B
+  have hp := rs13ContrVec_pairing (I := I) (M := M) x B
     (g0FlatCLM (I := I) g x r) q
   have hleft :
       Tensor0SSpace.toModel
@@ -1086,7 +796,7 @@ private lemma ricW_expand (g : SmoothRiemannianMetric I M)
   rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul,
     ← hunit]
 
-private lemma ricSum_succ {A R : Type*} [Fintype A] [AddCommMonoid R]
+lemma ricSum_succ {A R : Type*} [Fintype A] [AddCommMonoid R]
     (s : Nat) (F : (Fin (s + 1) → A) → R) :
     (∑ J : Fin (s + 1) → A, F J) =
       ∑ a : A, ∑ J : Fin s → A, F (Fin.cons a J) := by
@@ -1100,7 +810,7 @@ private lemma ricSum_succ {A R : Type*} [Fintype A] [AddCommMonoid R]
       rw [Fintype.sum_prod_type]
       rfl
 
-private lemma ricSum2 {A : Type*} [Fintype A]
+lemma ricSum2 {A : Type*} [Fintype A]
     (F : (Fin 2 → A) → Real) :
     (∑ J : Fin 2 → A, F J) = ∑ a : A, ∑ b : A, F ![a, b] := by
   classical
@@ -1114,7 +824,7 @@ private lemma ricSum2 {A : Type*} [Fintype A]
       refine Finset.sum_congr rfl fun b _ => ?_
       congr 1
 
-private lemma ricSum4 {A : Type*} [Fintype A]
+lemma ricSum4 {A : Type*} [Fintype A]
     (F : (Fin 4 → A) → Real) :
     (∑ J : Fin 4 → A, F J) =
       ∑ a : A, ∑ b : A, ∑ c : A, ∑ d : A,
@@ -1135,22 +845,7 @@ private lemma ricSum4 {A : Type*} [Fintype A]
   · intro h
     exact absurd (Finset.mem_univ _) h
 
-private lemma ricSum4_comm
-    {A B C D : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype D]
-    (F : A → B → C → D → Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-  classical
-  calc
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-        ∑ p : A × B, ∑ q : C × D, F p.1 p.2 q.1 q.2 := by
-      simp only [Fintype.sum_prod_type]
-    _ = ∑ q : C × D, ∑ p : A × B, F p.1 p.2 q.1 q.2 :=
-      Finset.sum_comm
-    _ = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-      simp only [Fintype.sum_prod_type]
-
-private lemma ricSum3_cycle {A : Type*} [Fintype A]
+lemma ricSum3_cycle {A : Type*} [Fintype A]
     (F : A → A → A → Real) :
     (∑ a, ∑ b, ∑ c, F a b c) =
       ∑ a, ∑ b, ∑ c, F b c a := by
@@ -1193,7 +888,7 @@ private lemma ricPair_alg {A : Type*} [Fintype A]
         rw [Finset.mul_sum]
       _ = ∑ r, ∑ p, ∑ u, ∑ v,
           w u v * (h p r * (d r u v p - d r p u v)) :=
-        ricSum4_comm (fun u v r p =>
+        sum_sum_sum_sum_comm (fun u v r p =>
           w u v * (h p r * (d r u v p - d r p u v)))
       _ = P - N := by
         dsimp only [P, N]
@@ -1276,7 +971,7 @@ private lemma ricInner0 (g : SmoothRiemannianMetric I M) (s : Nat)
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma ricSmooth_basis (g : SmoothRiemannianMetric I M) (x : M) :
+lemma ricSmooth_basis (g : SmoothRiemannianMetric I M) (x : M) :
     ∃ bse : Module.Basis (Fin (Module.finrank Real E)) Real
         (TangentSpace I x),
       ∀ i, bse i = smoothOrthoFrame (I := I) g x i x := by
@@ -1400,7 +1095,7 @@ theorem ricFour_eval (g gm : SmoothRiemannianMetric I M)
       fourTraceDoubleTranspositionPerm Z y) x
   rw [ricciCometricFourTraceCastG0_eq_reindex_combination]
   simp only [operatorFieldApplication_smul_left, operatorFieldApplication_add_left, operatorFieldApplication_sub_left]
-  rw [ricUnit_smul, ricUnit_sub, ricUnit_sub, ricUnit_add]
+  rw [ricUnit_smul, unitModel_sub, unitModel_sub, unitModel_add]
   simp only [smul_apply,
     sub_apply, add_apply,
     smul_eq_mul]
@@ -1468,7 +1163,7 @@ theorem ricciCovariantDerivativeConnectionDifference_raw_expansion (g gm : Smoot
                 toModel (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
                   (toTangent (v 0)) (toTangent (v 1)) (e i))]) := by
   dsimp only
-  rw [ricciCovariantDerivativeConnectionDifferenceTerm, ← operatorFieldApplication_assoc (I := I) (M := M) g 2 4 2]
+  rw [ricciCovariantDerivativeConnectionDifferenceTerm, ← operatorFieldApply_assoc (I := I) (M := M) g 2 4 2]
   rw [ricFour_eval]
   simp_rw [ricTrace_eval]
   simp_rw [domDomCongrSection_unitModel,

@@ -105,7 +105,7 @@ private theorem rpow_neg_three_halves {r : ℝ} (hr : 0 ≤ r) :
     show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add (lt_of_le_of_ne hr (Ne.symm h)),
     Real.rpow_one]
 
-private theorem inverse_sub_holder {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
+theorem inverse_sub_holder {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
     ‖x⁻¹ - y⁻¹‖ ≤ Real.sqrt (2 * ‖x - y‖) *
       (‖x‖ ^ (-(3 / 2 : ℝ)) + ‖y‖ ^ (-(3 / 2 : ℝ))) := by
   have hsmall {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (huv : ‖u‖ ≤ ‖v‖) :
@@ -148,7 +148,7 @@ private theorem inverse_sub_holder {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
     exact hh.trans (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_left (Real.rpow_nonneg (norm_nonneg _) _)) (Real.sqrt_nonneg _))
 
-private theorem kernel_one_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
+theorem kernel_one_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖⁻¹)
         (volume.comap ((↑) : closedBall a R → ℂ)) ∧
@@ -163,7 +163,7 @@ private theorem kernel_one_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
     exact hb
   exact hb'.trans_eq (by ring)
 
-private theorem kernel_three_halves_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
+theorem kernel_three_halves_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖ ^ (-(3 / 2 : ℝ)))
         (volume.comap ((↑) : closedBall a R → ℂ)) ∧
@@ -341,27 +341,5 @@ theorem diskCauchyTransform_sub_le (a : ℂ) (R : ℝ) (hR : 0 < R)
     ‖diskCauchyTransform a R hR f z - diskCauchyTransform a R hR f w‖ ≤
       16 * Real.sqrt R * ‖f‖ * Real.sqrt ‖(z : ℂ) - (w : ℂ)‖ :=
   norm_cauchyIntegral_sub_le hR f z w
-
-theorem integrable_disk_inverse_kernel_and_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
-    (z : closedBall a R) :
-    Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖⁻¹)
-        (volume.comap ((↑) : closedBall a R → ℂ)) ∧
-      (∫ w : closedBall a R, ‖(z : ℂ) - w‖⁻¹
-        ∂(volume.comap ((↑) : closedBall a R → ℂ))) ≤ 4 * Real.pi * R :=
-  kernel_one_integrable_bound hR z
-
-theorem integrable_disk_three_halves_kernel_and_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
-    (z : closedBall a R) :
-    Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖ ^ (-(3 / 2 : ℝ)))
-        (volume.comap ((↑) : closedBall a R → ℂ)) ∧
-      (∫ w : closedBall a R, ‖(z : ℂ) - w‖ ^ (-(3 / 2 : ℝ))
-        ∂(volume.comap ((↑) : closedBall a R → ℂ))) ≤
-        4 * Real.pi * Real.sqrt (2 * R) :=
-  kernel_three_halves_integrable_bound hR z
-
-theorem norm_inv_sub_le_sqrt {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    ‖x⁻¹ - y⁻¹‖ ≤ Real.sqrt (2 * ‖x - y‖) *
-      (‖x‖ ^ (-(3 / 2 : ℝ)) + ‖y‖ ^ (-(3 / 2 : ℝ))) :=
-  inverse_sub_holder hx hy
 
 end DifferentialGeometry.Analysis

@@ -230,7 +230,7 @@ private theorem deTurckLieFirstOrderCoreFib_metricPerturbationPath_apply_jointCo
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1 (Y p.1))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
     Y.contMDiff.comp_contMDiffOn contMDiffOn_fst
-  have hκA := metricConnectionDifferenceLowered_selfFam_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
+  have hκA := metricConnectionDifferenceLowered_selfFam_aux (I := I) g₀ T T' hδ hδ'
   have hκB := metricConnectionDifferenceLowered_bgFam_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g_bg
   have hS2 := deTurckLiePairTrace_metricPerturbationPath_apply_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
     deTurckLieFirstOrderPairPermInnerTwo
@@ -611,28 +611,6 @@ private def dLieTriEvalFn (V : Π b : M, Tensor0SBundle.Tensor0SSpace 3 I b)
   fun b => Tensor0SBundle.Tensor0SSpace.eval (V b) (Fin.cons (A b) (Fin.cons (B b) ![C b]))
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma dLieTriMDiffAt_curried
-    (s : ℕ) (W : Π x : M, Tensor0SBundle.Tensor0SSpace (s + 1) I x) {x : M}
-    (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    TensorSectionMDiffAt (I := I) s
-      (fun y : M => Tensor0SNabla.curriedSection I M W y (Y y)) x := by
-  classical
-  unfold TensorSectionMDiffAt
-  have hCurried := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) s W hW
-  have hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  exact MDifferentiableAt.clm_bundle_apply (𝕜 := ℝ)
-    (F₁ := E) (F₂ := Tensor0SBundle.Tensor0SModel s ℝ E)
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => Tensor0SBundle.Tensor0SSpace s I x)
-    (IM := I) (IB := I)
-    (b := id) (ϕ := fun y : M => Tensor0SNabla.curriedSection I M W y)
-    (v := fun y : M => Y y) hCurried hY
-
-omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem dLieNabla3_consEval_leibnizDefect
     (g₀ : SmoothRiemannianMetric I M) (V : Π b : M, Tensor0SBundle.Tensor0SSpace 3 I b) {x : M}
@@ -653,11 +631,11 @@ private theorem dLieNabla3_consEval_leibnizDefect
   set W₂ : Π b : M, Tensor0SBundle.Tensor0SSpace 2 I b :=
     fun b => Tensor0SNabla.curriedSection I M V b (A b) with hW₂
   have hW₂_mdiff : TensorSectionMDiffAt (I := I) 2 W₂ x :=
-    dLieTriMDiffAt_curried (I := I) (M := M) 2 V hV A
+    tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 2 V hV A
   set W₁ : Π b : M, Tensor0SBundle.Tensor0SSpace 1 I b :=
     fun b => Tensor0SNabla.curriedSection I M W₂ b (B b) with hW₁
   have hW₁_mdiff : TensorSectionMDiffAt (I := I) 1 W₁ x :=
-    dLieTriMDiffAt_curried (I := I) (M := M) 1 W₂ hW₂_mdiff B
+    tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 1 W₂ hW₂_mdiff B
   have hpeel1 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 2 V hV A v (Fin.cons (B x) ![C x])
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel_natural
@@ -1612,7 +1590,7 @@ private theorem dLieWEndoB_apply_jointContMDiffOn (g₀ : SmoothRiemannianMetric
               Π b : M, TangentSpace I b) p.1) (Z p.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   classical
-  have hM := metricConnectionDifferenceLowered_selfFam_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
+  have hM := metricConnectionDifferenceLowered_selfFam_aux (I := I) g₀ T T' hδ hδ'
   have hW := deTurckVF_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g_bg
   have hι1 := interiorProductField_jointContMDiffOn_vecJoint (I := I) (s := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
@@ -1852,7 +1830,7 @@ private theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_metricPerturb
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   classical
   have hLraw := metricConnectionDifferenceLowered_bgFam_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g_bg
-  have hMraw := metricConnectionDifferenceLowered_selfFam_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
+  have hMraw := metricConnectionDifferenceLowered_selfFam_aux (I := I) g₀ T T' hδ hδ'
   have hprodLM := jointTensor0SProd_local (I := I) (p := 3) (q := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I)
@@ -1918,7 +1896,7 @@ private theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_metricPerturb
     g₀ T T' hδ hδ' _ hperm
   have htr2 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 2)
     g₀ T T' hδ hδ' _ htr4
-  have hneg := jointTotalSpace0S_smulFun_local (I := I) (d := 2)
+  have hneg := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.jointTotalSpace0S_smulFun_local (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (f := fun _ : ℝ => (-1 : ℝ)) contDiff_const _ htr2
   refine hneg.congr (fun p hp => ?_)

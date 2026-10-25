@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
 import DifferentialGeometry.Geometry.Fibration.StageChainPieces
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimPieces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainPieces
+import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
 
 set_option autoImplicit false
 noncomputable section
@@ -68,7 +69,7 @@ theorem slim_pieces_nonempty
   have hjS : j ∈ zsp04SlimSlabs P.toLocalChartPackets := by
     refine mem_iUnion.mpr ⟨⟨j, (Set.Finite.mem_toFinset _).mpr hjc⟩, ?_, ?_⟩
     · exact mem_ball_self (by have := hρ j; positivity)
-    · rw [slimCentre_coord_center, abs_zero]
+    · rw [_root_.DifferentialGeometry.Geometry.Collapse.SlimCentre.coord_self, abs_zero]
       positivity
   have hE : C.zeroUnion = ∅ := by
     refine eq_empty_iff_forall_notMem.mpr fun x hx => ?_

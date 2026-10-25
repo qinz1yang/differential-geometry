@@ -31,22 +31,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-theorem chartPushed_memW1p_two_of_laplacianDomainPow_two
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
-    DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h :
-          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α) := by
-  have h_memWkp22 :=
-    laplacianDomainPow_two_chartPushed_memWkp_two_two
-      (I := I) (M := M) g α hu_h
-  exact h_memWkp22.memW1p
-
 theorem chosenFirstPartial_memWkp_one_two
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -129,7 +113,7 @@ theorem chartPushed_memWkp_three_two_of_chosen_partials_memWkp_two_two
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) := by
   rw [chartPushed_memWkp_three_two_iff (I := I) (M := M) g α u_h]
-  exact ⟨chartPushed_memW1p_two_of_laplacianDomainPow_two
+  exact ⟨chartPushed_memW1p_of_laplacianDomainPow_two
     (I := I) (M := M) g α hu_h, h_chosen_partials_memWkp_two_two⟩
 
 omit [NeZero (Module.finrank ℝ E)] in

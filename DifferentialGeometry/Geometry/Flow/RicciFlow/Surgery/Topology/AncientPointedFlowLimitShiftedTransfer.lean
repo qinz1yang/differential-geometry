@@ -5,6 +5,7 @@ import DifferentialGeometry.Topology.Sequences.ExceptionalSetApproximation
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
 
 set_option autoImplicit false
 
@@ -179,7 +180,7 @@ theorem abs_derivWithin_scalar_le_of_local_flow_limit_of_shrinking_sliver
         ring
       have h4 : 1 / (2 * (2 * a)) = 1 / (4 * a) := by ring
       linarith
-    exact abs_sub_le_of_abs_deriv_le_mul_sq_of_finite (u := fun v => F i v) (A := a / 2)
+    exact Analysis.abs_sub_le_of_abs_deriv_le_mul_sq_of_finite (u := fun v => F i v) (A := a / 2)
       (B := 2 * a) (hE (f (ψ i))) (by positivity) (by linarith) hK hdiff hder
       ⟨by linarith, by linarith⟩ hlow hup hlen
   have hlip : ∀ s ∈ J, ∀ s' ∈ J, |metricScalarAt (G s) x - metricScalarAt (G s') x| ≤

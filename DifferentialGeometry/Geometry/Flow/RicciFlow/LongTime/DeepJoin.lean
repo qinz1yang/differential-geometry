@@ -21,18 +21,6 @@ theorem GeometricCutoffRecord.deepNecks_restrictModelWindow {H : ObservedHistory
     (R.restrictModelWindow hR hD hDp hm hε).DeepNecks θ :=
   h
 
-private theorem metric_event_heq_C12X
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}
-    (hE : HEq E E') : HEq E.toMetricCutCapEvent E'.toMetricCutCapEvent := by
-  cases hP
-  cases hQ
-  cases ha
-  cases hs
-  cases eq_of_heq hE
-  exact HEq.rfl
-
 private theorem deep_join_family_aux_C12X
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
@@ -69,7 +57,7 @@ theorem GeometricCutoffRecord.deepNecks_rawInitialPrefix {H J : RetainedCoreHist
     (h : old.DeepNecks θ) : R.DeepNecks θ := by
   have hevent (j : Fin H.eventCount) :
       HEq (J.toHistory.event (j.castLE I.count_le)) (H.toHistory.event j) :=
-    metric_event_heq_C12X (I.stage_eq j.castSucc) (I.stage_eq j.succ)
+    metric_event_heq_of_retained_event_heq (I.stage_eq j.castSucc) (I.stage_eq j.succ)
       (I.time_eq j.castSucc) (I.time_eq j.succ) (I.event_heq j)
   exact deep_join_family_aux_C12X (I.stage_eq i.castSucc) (I.stage_eq i.succ)
     (I.time_eq i.castSucc) (I.time_eq i.succ) (hevent i)
@@ -90,7 +78,7 @@ theorem GeometricCutoffRecord.deepNecks_affineEventPrefix {K J : RetainedCoreHis
     (h : tail.DeepNecks θ) : R.DeepNecks θ := by
   have hE : HEq (J.toHistory.event (A.eventIndex i))
       (translate_retained_event (K.coreEvent i) c).toMetricCutCapEvent :=
-    metric_event_heq_C12X (A.stage_eq i.castSucc) (A.stage_eq i.succ)
+    metric_event_heq_of_retained_event_heq (A.stage_eq i.castSucc) (A.stage_eq i.succ)
       (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i)
   let F : ∀ α, NormalizedNeck (translate_retained_event (K.coreEvent i) c).terminal.metric
       (tail.delta α) (tail.order α) :=

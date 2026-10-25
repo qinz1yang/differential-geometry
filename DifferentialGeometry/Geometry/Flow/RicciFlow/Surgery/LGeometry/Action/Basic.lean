@@ -283,7 +283,7 @@ universe u v
 
 variable (H : ObservedHistory.{u})
 
-private theorem sum_stageInterval_split {A : Type v} [AddCommMonoid A]
+theorem sum_stageInterval_split {A : Type v} [AddCommMonoid A]
     {first last : Fin (H.eventCount + 1)} (i : Fin H.eventCount)
     (hf : first ≤ i.succ) (hl : i.castSucc ≤ last)
     (F : H.StageInterval first last → A) :

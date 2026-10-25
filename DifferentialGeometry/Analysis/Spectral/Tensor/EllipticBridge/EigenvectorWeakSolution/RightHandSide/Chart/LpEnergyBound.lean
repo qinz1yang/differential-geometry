@@ -154,7 +154,7 @@ private lemma eLpNorm_chartPulledWeighted_le_of_ae_zero_off_compact
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma tensorL2ChartComponent_aeEq_zero_off_chartPouKernel
+lemma tensorL2ChartComponent_aeEq_zero_off_chartPouKernel
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) (α : M) (P₀ : TensorCompIdx (E := E) r s) :
     (fun y => (tensorL2ChartComponent (I := I) (M := M) g r s u α P₀ :

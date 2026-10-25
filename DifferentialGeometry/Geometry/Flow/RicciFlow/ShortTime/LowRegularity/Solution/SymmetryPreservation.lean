@@ -300,23 +300,6 @@ theorem symmTimeL2_eq_self_iff {σ T : ℝ} (hσ : 0 ≤ σ)
     filter_upwards [symmTimeL2_coeFn (I := I) (M := M) g hσ F, h] with t ht hh
     rw [ht, hh]
 
-omit [BoundarylessManifold I M] in
-private lemma coeFn_smul_sum {ι : Type*} {T : ℝ} (s : Finset ι) (c : ι → ℝ)
-    (f : ι → timeL2 ℝ T) :
-    ⇑(∑ k ∈ s, c k • f k) =ᵐ[timeMeasure T]
-      fun t => ∑ k ∈ s, c k * (f k) t := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-      filter_upwards [MeasureTheory.Lp.coeFn_zero ℝ 2 (timeMeasure T)] with t ht
-      simpa using ht
-  | @insert a s ha ih =>
-      rw [Finset.sum_insert ha]
-      filter_upwards [MeasureTheory.Lp.coeFn_add (c a • f a) (∑ k ∈ s, c k • f k),
-        MeasureTheory.Lp.coeFn_smul (c a) (f a), ih] with t ht1 ht2 ht3
-      rw [ht1, Pi.add_apply, ht2, Pi.smul_apply, ht3, Finset.sum_insert ha,
-        smul_eq_mul]
-
 theorem timeModeCoeff_symmTimeL2 {σ T : ℝ} (hσ : 0 ≤ σ)
     (F : timeL2 (TensorHs (I := I) (M := M) g 0 2 σ) T)
     (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
@@ -345,21 +328,6 @@ theorem timeModeCoeff_symmTimeL2 {σ T : ℝ} (hσ : 0 ≤ σ)
     fun σ hσ u i => symmHs_coeff (I := I) (M := M) g hσ u i
   simpa only [symmTimeL2, timeL2Map] using
     timeModeCoeff_timeL2Map (I := I) (M := M) (g := g) S block A hS hσ F i
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private lemma homModeCoeff_coeFn {a T : ℝ}
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
-    (j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g 0 2) :
-    ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ j) =ᵐ[timeMeasure T]
-      fun t => Real.exp (-(Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) j) * t) *
-        u₀.coeff j :=
-  coeFn_ofContinuousOn _
-
-private lemma perModeConvolution_congr {lam lam' T : ℝ} (h : lam = lam')
-    (hlam : 0 ≤ lam) (hlam' : 0 ≤ lam') (hT : 0 ≤ T) (f : timeL2 ℝ T) :
-    perModeConvolutionL2 lam hlam hT f = perModeConvolutionL2 lam' hlam' hT f := by
-  subst h
-  rfl
 
 theorem symmHs_homModeCoeff {a T : ℝ} (h2 : (0 : ℝ) ≤ a + 2)
     (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))

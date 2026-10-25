@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderLipschitzBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseSecondOrderBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.AlgebraicThirdOrderBounds
 
 set_option autoImplicit false
 
@@ -76,90 +77,6 @@ private theorem permICG (g : SmoothRiemannianMetric I M) {s : ℕ}
           (I := I) (M := M) g σ T k x))
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem symmICG (g : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g 0 2) (k : ℕ) :
-    ‖iteratedCovGrad (I := I) g 0 2 k
-        (ccTensor02Symm (I := I) (M := M) g T)‖ ≤
-      ‖iteratedCovGrad (I := I) g 0 2 k T‖ := by
-  classical
-  have hiter :
-      iteratedCovGrad (I := I) g 0 2 k
-          (ccTensor02Symm (I := I) (M := M) g T) =
-        (1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k T +
-          (1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k
-            (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) :=
-    iteratedCovGrad_ccTensor02Symm_eq (I := I) (M := M) g T k
-  rw [hiter]
-  refine (norm_add_le _ _).trans ?_
-  rw [norm_smul, norm_smul,
-    permICG (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1) T k]
-  have habs : ‖(1 / 2 : ℝ)‖ = 1 / 2 := by
-    rw [Real.norm_eq_abs]; norm_num
-  rw [habs]
-  linarith [norm_nonneg (iteratedCovGrad (I := I) g 0 2 k T)]
-
-private theorem insOneICG
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (i : ℕ)
-    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    ‖iteratedCovGrad (I := I) g 2 2 i
-        (slotInsertEndoCc (I := I) (M := M) g 1 Λ)‖ ≤
-      3 * ‖iteratedCovGrad (I := I) g 1 1 i
-        (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ := by
-  classical
-  set F : M → ℝ := fun x => 3 *
-    riemannianFiberNormSq (I := I) (M := M) g 1 (1 + i) x
-      ((iteratedCovGrad (I := I) g 1 1 i
-        (slotInsertEndoCc (I := I) (M := M) g 0 Λ)).toSection x) with hF
-  have hFint : MeasureTheory.Integrable F
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hF]
-    exact (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g 1 (1 + i)
-        (iteratedCovGrad (I := I) g 1 1 i
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ))).const_mul _
-  have hpt : ∀ x,
-      riemannianFiberNormSq (I := I) (M := M) g 2 (2 + i) x
-          ((iteratedCovGrad (I := I) g 2 2 i
-            (slotInsertEndoCc (I := I) (M := M) g 1 Λ)).toSection x) ≤
-        F x := by
-    intro x
-    have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
-      (I := I) (M := M) g 1 Λ i x
-    rw [hDim] at h
-    norm_num at h
-    simpa only [hF, Nat.reduceAdd] using h
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-    (I := I) (M := M) g 2 (2 + i)
-      (iteratedCovGrad (I := I) g 2 2 i
-        (slotInsertEndoCc (I := I) (M := M) g 1 Λ)) F hFint hpt
-  have hint :
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g 1 (1 + i) x
-          ((iteratedCovGrad (I := I) g 1 1 i
-            (slotInsertEndoCc (I := I) (M := M) g 0 Λ)).toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ‖iteratedCovGrad (I := I) g 1 1 i
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
-    rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-        (I := I) (M := M) g 1 (1 + i)]
-  rw [hF] at hsq
-  rw [MeasureTheory.integral_const_mul, hint] at hsq
-  refine le_of_sq_le_sq ?_
-    (mul_nonneg (by norm_num) (norm_nonneg _))
-  calc
-    ‖iteratedCovGrad (I := I) g 2 2 i
-        (slotInsertEndoCc (I := I) (M := M) g 1 Λ)‖ ^ 2
-        ≤ 3 * ‖iteratedCovGrad (I := I) g 1 1 i
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ^ 2 := hsq
-    _ ≤ (3 * ‖iteratedCovGrad (I := I) g 1 1 i
-        (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖) ^ 2 := by
-      nlinarith [sq_nonneg
-        ‖iteratedCovGrad (I := I) g 1 1 i
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖]
-
 private theorem perturbICG
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (i : ℕ) :
@@ -191,43 +108,8 @@ private theorem perturbICG
         permICG (I := I) (M := M) g
           (Equiv.swap (0 : Fin 2) 1)
           (ccTensor02Symm (I := I) (M := M) g T) i
-      _ ≤ _ := symmICG (I := I) (M := M) g T i
+      _ ≤ _ := symm_iteratedCovGrad_norm (I := I) (M := M) g T i
   exact hslot.trans (mul_le_mul_of_nonneg_left hbase (by norm_num))
-
-omit [SigmaCompactSpace M] in
-private theorem idSlotPt
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 2 2 x
-        ((slotInsertEndoCc (I := I) (M := M) g 1
-          (metricComparisonEndomorphismField (I := I) (M := M) g g)).toSection x) ≤ 27 := by
-  have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
-    (I := I) (M := M) g 1 (metricComparisonEndomorphismField (I := I) (M := M) g g) 0 x
-  rw [hDim] at h
-  simp only [iteratedCovGrad_zero, Nat.add_zero, Nat.reduceAdd, pow_one] at h
-  push_cast at h
-  refine h.trans ?_
-  have hid : riemannianFiberNormSq (I := I) (M := M) g 1 1 x
-      ((slotInsertEndoCc (I := I) (M := M) g 0
-        (metricComparisonEndomorphismField (I := I) (M := M) g g)).toSection x) ≤ 9 := by
-    have hb := riemannianFiberNormSq_idEndo_le (I := I) (M := M) g x
-    rw [hDim] at hb
-    rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised (I := I) (M := M) g g]
-    norm_num at hb
-    exact hb
-  linarith
-
-private theorem idSlotSucc
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (m : ℕ) :
-    ‖iteratedCovGrad (I := I) g 2 2 (m + 1)
-        (slotInsertEndoCc (I := I) (M := M) g 1
-          (metricComparisonEndomorphismField (I := I) (M := M) g g))‖ = 0 := by
-  have h := insOneICG (I := I) (M := M) hDim g (m + 1)
-    (metricComparisonEndomorphismField (I := I) (M := M) g g)
-  rw [iteratedCovGrad_slotInsert_fullRaised_id_succ_eq_zero
-    (I := I) (M := M) g m, norm_zero, mul_zero] at h
-  exact le_antisymm h (norm_nonneg _)
 
 private theorem idSlotJet
     (hDim : Module.finrank ℝ E = 3)
@@ -270,18 +152,6 @@ private theorem idSlotJet
     norm_num [Finset.sum_range_succ]
   rw [hexp, h1, h2]
   simpa using h0
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem fullSlotSplit (g gm : SmoothRiemannianMetric I M) :
-    slotInsertEndoCc (I := I) (M := M) g 1
-        (metricComparisonEndomorphismField (I := I) (M := M) g gm) =
-      inverseMetricDifferenceSlotCoefficient (I := I) g gm +
-        slotInsertEndoCc (I := I) (M := M) g 1
-          (metricComparisonEndomorphismField (I := I) (M := M) g g) := by
-  rw [metricComparisonEndomorphismField_diff_split (I := I) (M := M) g gm,
-    slotInsertEndoCc_add,
-    inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gm]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in

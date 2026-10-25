@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import Mathlib.Geometry.Manifold.LocalInvariantProperties
 import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 
 open Set Topology
 
@@ -348,7 +349,7 @@ theorem centroid_mem_splittingDisk_space (K : Geometry.SimplicialComplex ℝ E) 
     (he : e ∈ K.faces) : e.centroid ℝ id ∈ (splittingDisk K e he).space := by
   classical
   rw [splittingDisk_space]
-  exact mem_closedStar_self _ ((barycentricSubdivision_isSubdivision (dualCell K e
+  exact mem_closedStar_of_singleton_mem _ ((barycentricSubdivision_isSubdivision (dualCell K e
       he)).singleton_mem
     (singleton_centroid_mem_dualCell K he))
 
@@ -507,7 +508,7 @@ theorem mem_graphDualCell_space_of_singleton_mem (K L : Geometry.SimplicialCompl
       (singleton_centroid_mem_derivedNeighborhood_iff K L hvK').mpr
         ⟨{v}, hv, by simp only [Finset.centroid_singleton, id_eq, Finset.mem_singleton]⟩
   refine (graphDualCell K L v).convexHull_subset_space ⟨hvN, ?_⟩ (by simp)
-  simpa using mem_closedStar_self (barycentricSubdivision K) hvK'
+  simpa using mem_closedStar_of_singleton_mem (barycentricSubdivision K) hvK'
 
 open Classical in
 theorem mem_graphDualCell_space_iff_of_singleton_mem (K L : Geometry.SimplicialComplex ℝ E)

@@ -21,15 +21,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
-    [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [IsManifold I ∞ M] in
-private theorem contMDiff_rpow_of_pos
-    {u : C^∞⟮I, M; Real⟯} {p : Real} (hpos : ∀ y : M, 0 < u y) :
-    ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => u y ^ p) := by
-  intro y
-  exact (Real.contDiffAt_rpow_const_of_ne (p := p) (hpos y).ne').comp_contMDiffAt
-    u.contMDiff.contMDiffAt
-
 noncomputable def ricciNormSqScalarRatio
     (g : SmoothRiemannianMetric I M)
     (hscalar : ∀ y : M, 0 < metricScalarAt (I := I) g y) :
@@ -40,7 +31,7 @@ noncomputable def ricciNormSqScalarRatio
       metricScalar_smooth (I := I) (M := M) g⟩
   ⟨fun y : M => normSq0S (I := I) g y 2 (Ric y) * R y ^ (-2 : Real),
     (normSq0S_smooth (I := I) g Ric).mul
-      (contMDiff_rpow_of_pos (I := I) hscalar)⟩
+      (contMDiff_rpow_const_of_pos (I := I) hscalar)⟩
 
 noncomputable def ricciAnisotropy
     (g : SmoothRiemannianMetric I M)
@@ -171,7 +162,7 @@ theorem gradientRicciSoliton_ricci_norm_sq_scalar_ratio_identity
       normSq0S_smooth (I := I) g Ric⟩
   let RInvSq : C^∞⟮I, M; Real⟯ :=
     ⟨fun y : M => R y ^ (-2 : Real),
-      contMDiff_rpow_of_pos (I := I) hscalar⟩
+      contMDiff_rpow_const_of_pos (I := I) hscalar⟩
   let Q : C^∞⟮I, M; Real⟯ := S * RInvSq
   have hRpos : 0 < R x := by
     simpa [R] using hscalar x

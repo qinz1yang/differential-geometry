@@ -57,7 +57,7 @@ theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D
   have hcont : ContinuousOn (fun sig : ℝ => S.scalar t (gam sig)) (Icc 0 1) :=
     (((scalarSmoothOfSolution (I := I) S t).continuous).comp hgam.continuous).continuousOn
   have hkey : ∀ τ ∈ Icc (0 : ℝ) 1, (fun sig : ℝ => S.scalar t (gam sig)) τ ≤ 4 * N := by
-    refine forall_le_of_no_crossing (B := 9 / 4 * N) (by linarith) hcont ?_
+    refine Analysis.le_of_no_crossing (B := 9 / 4 * N) (by linarith) hcont ?_
     intro uu vv h0u huv hv1 hge hstart hend
     have hsub : Icc uu vv ⊆ Icc (0 : ℝ) 1 := Icc_subset_Icc h0u hv1
     have hpos : ∀ w ∈ Icc uu vv, 0 < S.scalar t (gam w) := fun w hw =>
@@ -84,7 +84,7 @@ theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D
       have hgd := hgrad (gam w) (hqw w hw) (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))
       refine hgd.trans_eq ?_
       ring
-    have hbud := abs_sub_le_of_hasDerivAt_of_lintegral_le
+    have hbud := Analysis.abs_sub_le_of_abs_deriv_le_mul_of_lintegral_le
       (f := fun sig : ℝ => (Real.sqrt (S.scalar t (gam sig)))⁻¹)
       (a := uu) (b := vv)
       (v := fun w : ℝ => Real.sqrt ((S.base.metric t).inner (gam w)

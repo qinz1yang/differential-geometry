@@ -63,11 +63,11 @@ theorem lieDerivMetric_gradFun_eq_two_hessFun
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (x : M) (v w : TangentSpace I x) :
     lieDerivMetric (I := I) g
         (⟨fun y => gradFun (I := I) g f y,
-          gradFun_contMDiff_total_section (I := I) g f.contMDiff⟩ :
+          gradFun_contMDiff_total (I := I) g f.contMDiff⟩ :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x v w =
       2 * hessFun (I := I) g f x v w := by
   let W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨fun y => gradFun (I := I) g f y, gradFun_contMDiff_total_section (I := I) g f.contMDiff⟩
+    ⟨fun y => gradFun (I := I) g f y, gradFun_contMDiff_total (I := I) g f.contMDiff⟩
   change lieDerivMetric (I := I) g W x v w = _
   rw [cartan_formula_for_lie_deriv_metric]
   change g.inner x

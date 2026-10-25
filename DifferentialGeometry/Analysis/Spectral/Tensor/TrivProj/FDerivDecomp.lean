@@ -30,36 +30,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma tensorTrivProj_eq_tensorRSChartE_section_repr
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M) :
-    tensorTrivProj (I := I) (M := M) g r s S α =
-      tensorRSChartESectionRepr (I := I) r s α (fun b => S.toSection b) := by
-  funext x
-  rfl
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem fderiv_tensorTrivProj_pullback_apply_eq_triv_intrinsic
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s) {b : M}
-    (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) (w : E) :
-    fderiv ℝ
-        (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
-        (extChartAt I α b) w =
-      (trivializationAt (TensorRSModel r s ℝ E)
-          (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        (tensorRSIntrinsicChartCLM (I := I) r s α (fun b' => S.toSection b') b
-          (trivFromE (I := I) α b w)) := by
-  classical
-  rw [fderiv_trivialization_eq_covariantDerivative_add_correction
-    (I := I) (M := M) g r s α S hb (fun _ => trivFromE (I := I) α b w) w rfl]
-  congr 1
-  exact (tensorRSIntrinsicChartCLM_apply_eq_covariantDerivative_sub_corrections
-    (I := I) r s g α (fun b' => S.toSection b')
-    (fun _ => trivFromE (I := I) α b w) b).symm
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem fderiv_tensorTrivProj_pullback_apply_eq_chart_pushforward_cov
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -174,7 +144,6 @@ theorem mfderiv_tensorTrivProj_apply_eq_chart_pushforward_cov
   exact fderiv_trivialization_eq_covariantDerivative_add_correction
     (I := I) (M := M) g r s α S hb X (trivToE (I := I) α b (X b))
     (trivFromE_trivToE (I := I) α hb_base (X b)).symm
-
 
 end TensorSpectral
 end Parabolic

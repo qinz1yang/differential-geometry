@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
 import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainCharts
+import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
 
 set_option autoImplicit false
 noncomputable section
@@ -15,26 +16,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] in
-private theorem contMDiff_neg_log_on_positive_domain {δ : M → ℝ}
-    (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
-    (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x) :
-    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : U => -Real.log (δ (x : M))) := by
-  have hd : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : U => δ (x : M)) :=
-    hδ.comp contMDiff_subtype_val
-  have hlog : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : U => Real.log (δ (x : M))) := by
-    intro x
-    exact (Real.contDiffAt_log.mpr ((hU x).1 x.property).ne').contMDiffAt.comp x
-      hd.contMDiffAt
-  exact hlog.neg
-
 def canonicalPositiveDomainMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {δ : M → ℝ} (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
     (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x) :
     SmoothRiemannianMetric 𝓘(ℝ, E) U :=
   DifferentialGeometry.Geometry.Metric.conformalMetricOfContDiff (g.restrictOpen U)
     (fun x : U => -Real.log (δ (x : M)))
-    (contMDiff_neg_log_on_positive_domain hδ U hU)
+    (RicciFlow.LongTime.contMDiff_neg_log_on_positive_domain hδ U hU)
 
 theorem canonicalPositiveDomainMetric_inner
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}

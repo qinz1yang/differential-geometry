@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Princi
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CometricCoefficientFibreSupremum
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.PathIntegralJetL2
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent riemannianFiberNormSq riemannianFiberNormSq_add_le
@@ -511,7 +512,7 @@ lemma DeTurckRemainderPrincipalTerm.cometricDoubleTraceField_jet_bound (g₀ : S
       have hcomp : ‖iteratedCovGrad (I := I) g₀ (2 + 2) (2 + 0) t
           (iteratedCovGrad (I := I) g₀ (2 + 2) 2 0 DT₂)‖ =
           ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 (0 + t) DT₂‖ :=
-        norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g₀ (2 + 2) 2 0 t DT₂
+        iteratedCovGrad_norm_comp (I := I) (M := M) g₀ (2 + 2) 2 0 t DT₂
       rw [hcomp, show (0 + t : ℕ) = t from by omega]
     | (k + 1) =>
       rw [ite_eq_right (Nat.succ_ne_zero k)]
@@ -524,7 +525,7 @@ lemma DeTurckRemainderPrincipalTerm.cometricDoubleTraceField_jet_bound (g₀ : S
         have hcomp : ‖iteratedCovGrad (I := I) g₀ (2 + 2) (2 + (k + 1)) t
             (iteratedCovGrad (I := I) g₀ (2 + 2) 2 (k + 1) DT₂)‖ =
             ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 ((k + 1) + t) DT₂‖ :=
-          norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g₀ (2 + 2) 2 (k + 1) t DT₂
+          iteratedCovGrad_norm_comp (I := I) (M := M) g₀ (2 + 2) 2 (k + 1) t DT₂
         rw [hcomp, hvanish ((k + 1) + t) (by omega)]
         norm_num
       rw [hz, mul_zero]
@@ -956,7 +957,7 @@ section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
 
-private lemma two_mul_add_one_natCast_high_order (p : ℕ) :
+lemma two_mul_add_one_natCast_high_order (p : ℕ) :
     (((2 * p + 1 : ℕ) : ℝ) + 1) = ((2 * p + 2 : ℕ) : ℝ) := by
   push_cast
   ring
@@ -1047,7 +1048,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_sobo
       rw [hBh_def, zero_add, congrFun hfT_def (n / 2 + 1)]
       exact hd
   have hX : ‖operatorFieldApply (I := I) (M := M) g₀ 2 2 Φp T₀‖ ≤ ‖Φp‖ * Bm :=
-    operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right (I := I) (M := M) g₀ 2 2
+    operatorFieldApplication_l2_right (I := I) (M := M) g₀ 2 2
       Φp T₀ Bm hBm_nn hBm_pt
   have hΦcore := (hc22 p C₀).1
   rw [← hΦp_def] at hΦcore
@@ -1288,11 +1289,6 @@ lemma DeTurckRemainderPrincipalTerm.slotExtend_norm_bound (g₀ : SmoothRiemanni
       slotExtend (I := I) (M := M) g₀ r s Φ from iteratedCovGrad_zero _ _ _ _] at h
     rw [show iteratedCovGrad (I := I) g₀ r s 0 Φ = Φ from iteratedCovGrad_zero _ _ _ _] at h
     exact h
-
-private lemma two_mul_add_one_natCast (p : ℕ) :
-    (((2 * p + 1 : ℕ) : ℝ) + 1) = ((2 * p + 2 : ℕ) : ℝ) := by
-  push_cast
-  ring
 
 lemma exists_connLapIterate_operatorFieldApplication_sobolevHs_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
@@ -2088,7 +2084,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
             εa * CJ (b + 2)) * (1 + f₂) := by ring
   have hXb : ‖Xp‖ ≤ Bm * εa * u₂ + Bm * (KE1 p * (1 + f₂)) := by
     have hX : ‖Xp‖ ≤ ‖Φp‖ * Bm :=
-      operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right (I := I) (M := M) g₀ 2 2
+      operatorFieldApplication_l2_right (I := I) (M := M) g₀ 2 2
         Φp T₀ Bm hBm_nn hBm_pt
     have hΦcore := (hc22 p C₀).1
     have htopC : ‖iteratedCovGrad (I := I) g₀ 2 2 (2 * p) C₀‖ ≤
@@ -2142,7 +2138,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
     have hp1 : ‖operatorFieldApply (I := I) (M := M) g₀ 2 (2 + 1)
         (covGrad (I := I) (M := M) g₀ 2 2 Φp) T₀‖ ≤
         Bm * εa * u₃ + Bm * (KE2 p * (1 + f₂)) := by
-      have hX := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right (I := I) (M := M) g₀
+      have hX := operatorFieldApplication_l2_right (I := I) (M := M) g₀
         2 (2 + 1) (covGrad (I := I) (M := M) g₀ 2 2 Φp) T₀ Bm hBm_nn hBm_pt
       have hΦcore := (hc22 p C₀).2
       have htopC : ‖iteratedCovGrad (I := I) g₀ 2 2 (2 * p + 1) C₀‖ ≤
@@ -2206,7 +2202,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
           covGrad (I := I) (M := M) g₀ 0 2 T₀ from
             (covGrad_eq_iteratedCovGrad_one (I := I) (M := M) g₀ 0 2 T₀).symm] at hd
         exact hd
-      have hX := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right (I := I) (M := M) g₀
+      have hX := operatorFieldApplication_l2_right (I := I) (M := M) g₀
         (2 + 1) (2 + 1) (slotExtend (I := I) (M := M) g₀ 2 2 Φp)
         (covGrad (I := I) (M := M) g₀ 0 2 T₀) (CDS0 1 * fT (1 + (n / 2 + 1)))
         (mul_nonneg (hCDS0_nn 1) (hfT_nn _)) hdsup
@@ -2828,13 +2824,6 @@ private lemma six_twelve_mul_le {A B C D S : ℝ}
     (hA : A ≤ C * S) (hB : B ≤ D * S) :
     6 * A + 12 * B ≤ (6 * C + 12 * D) * S := by
   linear_combination 6 * hA + 12 * hB
-
-private lemma norm_add_sq_le_two {V : Type*} [SeminormedAddCommGroup V] (x y : V) :
-    ‖x + y‖ ^ 2 ≤ 2 * ‖x‖ ^ 2 + 2 * ‖y‖ ^ 2 := by
-  have hn := norm_add_le x y
-  have hxy : 0 ≤ ‖x + y‖ := norm_nonneg _
-  nlinarith [sq_nonneg (‖x‖ - ‖y‖), mul_le_mul hn hn hxy (by positivity),
-    norm_nonneg x, norm_nonneg y]
 
 private lemma sq_le_two_bounds_of_le_add {x y z Y Z : ℝ}
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hxyz : x ≤ y + z)
@@ -3994,16 +3983,8 @@ private lemma phiTot_norm_sub_add_self_le {V : Type*} [SeminormedAddCommGroup V]
       add_le_add (norm_add_le _ _) (norm_add_le _ _)
     _ = ‖x‖ + ‖y‖ + 2 * ‖z‖ := by ring
 
-private lemma phiTot_norm_sub_sq_le_two {V : Type*} [SeminormedAddCommGroup V]
-    (x y : V) : ‖x - y‖ ^ 2 ≤ 2 * ‖x‖ ^ 2 + 2 * ‖y‖ ^ 2 := by
-  exact sq_le_two_bounds_of_le_add (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
-    (norm_sub_le x y) (le_refl _) (le_refl _)
-
 private lemma phiTot_three_add_three (A B : ℝ) :
     3 * A + 3 * A + 12 * B = 6 * A + 12 * B := by ring
-
-private lemma phiTot_two_mul_add_factor (K C S : ℝ) :
-    2 * (K * S) + 2 * (C * S) = (2 * K + 2 * C) * S := by ring
 
 private lemma phiTot_envelope_finish {D P K C S : ℝ}
     (hsplit : D ≤ 2 * P + 2 * C) (htower : P ≤ (2 * K + 2 * C) * S)
@@ -4112,7 +4093,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
       rw [Set.uIcc_of_le zero_le_one]
       exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
     have hSopen : IsOpen (metricPerturbationPathDomain (δ := δ) (δ' := δ)) := metricPerturbationPathDomain_isOpen
-    have hj2 := deTurckMetricPrincipalDefectTotal_jointSmooth_along_metricPerturbationPath (I := I) (M := M) g₀ T₀
+    have hj2 := deTurckMetricPrincipalDefectTotal_metricPerturbationPath_jointSmooth (I := I) (M := M) g₀ T₀
       (0 : SmoothCcTensor g₀ 0 2) (hδ_fibre T₀ hball) (hδ_fibre 0 hZn)
     have hTball : ∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ≤ B := by
       intro j hj
@@ -4487,7 +4468,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
       calc ‖iteratedCovGrad (I := I) g₀ 4 2 i (Φ s)‖ ^ 2
           ≤ 2 * (KdevF i * (1 + S)) +
             2 * (cB i * (1 + S)) := hsq
-        _ = (2 * KdevF i + 2 * cB i) * (1 + S) := phiTot_two_mul_add_factor _ _ _
+        _ = (2 * KdevF i + 2 * cB i) * (1 + S) := ts_two_mul_add_mul_factor _ _ _
     have hprod2_nn : (0 : ℝ) ≤ (2 * KdevF i + 2 * cB i) * (1 + S) :=
       mul_nonneg (add_nonneg (mul_nonneg (by norm_num) (hKdevF_nn i))
         (mul_nonneg (by norm_num) (hcB_nn i))) h1S_nn
@@ -4520,7 +4501,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
         (Ψ - deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
         2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i Ψ‖ ^ 2 + 2 * cB i := by
       rw [iteratedCovGrad_sub]
-      exact phiTot_norm_sub_sq_le_two _ _
+      exact norm_sq_sub_le _ _
     have hcmul : cB i * 1 ≤ cB i * (1 + S) :=
       mul_le_mul_of_nonneg_left h1S_ge (hcB_nn i)
     exact phiTot_envelope_finish hsplit htower' hcmul
@@ -5025,7 +5006,7 @@ theorem exists_deTurckSmoothRemainderDiff_sub_principalCometricTerm_endpointResi
           iteratedCovGrad (I := I) g₀ (2 + 0) 2 i K₀‖ ^ 2 ≤
         2 * ‖iteratedCovGrad (I := I) g₀ (2 + 0) 2 i C₀k‖ ^ 2 +
           2 * ‖iteratedCovGrad (I := I) g₀ (2 + 0) 2 i K₀‖ ^ 2 :=
-      norm_add_sq_le_two _ _
+      norm_sq_add_le _ _
     refine le_trans htri ?_
     have hD := hC₀env i
     have hSig_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
@@ -5284,7 +5265,7 @@ theorem
             (hδ_fibre T₀ hball)))
       C₂r
     rw [hdist]
-    refine le_trans (norm_add_sq_le_two _ _) ?_
+    refine le_trans (norm_sq_add_le _ _) ?_
     have hD := hDenv i
     have hr := hC₂r_env i
     have hSig_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
@@ -5581,65 +5562,6 @@ theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le_
     · rw [h]; have := hD_nn 0 q; linarith
   exact mul_le_mul_of_nonneg_right hDle (Real.sqrt_nonneg _)
 
-open DifferentialGeometry.Integral.Measure in
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_comp_l2_sq_eq
-    (g₀ : SmoothRiemannianMetric I M) (m l : ℕ) (W : SmoothCcTensor g₀ 0 2) :
-    ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 := by
-  have hbridgeL : ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
-        (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((2 + m) + l) x
-        ((iteratedCovGrad (I := I) g₀ 0 (2 + m) l
-          (iteratedCovGrad (I := I) g₀ 0 2 m W)).toSection x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-    rw [SmoothCcTensor.norm_def]
-    exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ ((2 + m) + l)
-      (iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W))
-  have hbridgeR : ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (m + l)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (m + l) W).toSection x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-    rw [SmoothCcTensor.norm_def]
-    exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ (2 + (m + l))
-      (iteratedCovGrad (I := I) g₀ 0 2 (m + l) W)
-  rw [hbridgeL, hbridgeR]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  have hrw := riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 m l W x
-  simpa only [Nat.add_assoc] using hrw
-
-open DifferentialGeometry.Integral.Measure in
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_comp_jetSum_le
-    (g₀ : SmoothRiemannianMetric I M) (p m : ℕ) (W : SmoothCcTensor g₀ 0 2) :
-    (∑ l ∈ Finset.range (p + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2) ≤
-      ∑ i ∈ Finset.range (p + m + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 := by
-  rw [show (∑ l ∈ Finset.range (p + 1),
-        ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2) =
-      ∑ l ∈ Finset.range (p + 1),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 from
-    Finset.sum_congr rfl (fun l _ => iteratedCovGrad_comp_l2_sq_eq (I := I) g₀ m l W)]
-  set f : ℕ → ℝ := fun i => ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 with hf_def
-  have hf_nn : ∀ i, 0 ≤ f i := fun i => sq_nonneg _
-  have himg : (Finset.range (p + 1)).image (fun l => m + l) ⊆ Finset.range (p + m + 1) := by
-    intro i hi
-    rw [Finset.mem_image] at hi
-    obtain ⟨l, hl, rfl⟩ := hi
-    rw [Finset.mem_range] at hl ⊢
-    omega
-  have hinj : ∀ l₁ ∈ Finset.range (p + 1), ∀ l₂ ∈ Finset.range (p + 1),
-      m + l₁ = m + l₂ → l₁ = l₂ := fun l₁ _ l₂ _ h => by omega
-  calc (∑ l ∈ Finset.range (p + 1), f (m + l))
-      = ∑ i ∈ (Finset.range (p + 1)).image (fun l => m + l), f i :=
-        (Finset.sum_image hinj).symm
-    _ ≤ ∑ i ∈ Finset.range (p + m + 1), f i :=
-        Finset.sum_le_sum_of_subset_of_nonneg himg (fun i _ _ => hf_nn i)
-
 theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le_of_highOrder
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha : Module.finrank ℝ E / 2 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
@@ -5714,7 +5636,7 @@ theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le_
   have hMain := hCE m q C W Λ ΛW hΛ_nn hΛW_nn hsup hWsup
   have hSW_case : SW ≤ ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 1 + m + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖ ^ 2 := by
-    have h := iteratedCovGrad_comp_jetSum_le (I := I) g₀ (Module.finrank ℝ E / 2 + 1) m T₀
+    have h := iteratedCovGrad_compWindow_jetSum_le (I := I) g₀ (Module.finrank ℝ E / 2 + 1) m T₀
     rw [hSW_def, hW_def]
     exact h
   have hSW_le_S : SW ≤ S := by
@@ -5781,7 +5703,7 @@ theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le_
     rw [← Finset.sum_mul]
   have hSigW : ∑ l ∈ Finset.range (q + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l W‖ ^ 2 ≤ S := by
-    have := iteratedCovGrad_comp_jetSum_le (I := I) g₀ q m T₀
+    have := iteratedCovGrad_compWindow_jetSum_le (I := I) g₀ q m T₀
     rw [← hW_def] at this
     refine le_trans this ?_
     rw [hS_def]

@@ -49,12 +49,12 @@ theorem IsPLSphere.not_isPLBall_between_derivedNeighborhood
   have hc := carriesFundamentalGroupOnto_derivedNeighborhood hLK
   obtain ⟨b, hb⟩ := hL.isConnected.nonempty
   have hNsc : SimplyConnectedSpace N := by
-    refine (simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hc.1 hb⟩ : N)).mpr ?_
+    refine (DifferentialGeometry.Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hc.1 hb⟩ : N)).mpr ?_
     intro g
     obtain ⟨a, rfl⟩ := hc.2 hc.1 ⟨b, hb⟩ g
     let iLD : C(L.space, D) := ⟨inclusion hLD, continuous_inclusion hLD⟩
     let iDN : C(D, N) := ⟨inclusion hDN, continuous_inclusion hDN⟩
-    have he := DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp
+    have he := DFunLike.congr_fun (fundamentalGroup_map_comp
       iLD iDN ⟨b, hb⟩) a
     rw [MonoidHom.comp_apply, Subsingleton.elim (FundamentalGroup.map iLD _ a) 1,
       map_one] at he

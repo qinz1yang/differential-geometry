@@ -48,7 +48,7 @@ theorem exists_boundary_interval_trivialization_by_flow
             D (a - u y) (intervalCompletionInclusion u a b y)) ∧
           ∀ y, (Θ.symm y).2.1 = u y := by
   let _ : Fact (a < b) := ⟨hab⟩
-  obtain ⟨metric⟩ := DifferentialGeometry.Geometry.nonempty_smoothRiemannianMetric (I := I) (M := M)
+  obtain ⟨metric⟩ := DifferentialGeometry.Geometry.nonempty_contMDiffRiemannianMetric_of_sigmaCompact (I := I) (M := M)
   obtain ⟨C, hm, hi, hj, hf, hr⟩ :=
     exists_smooth_intervalCompletion metric hab hu hreg hboundary ha hb
   let := C

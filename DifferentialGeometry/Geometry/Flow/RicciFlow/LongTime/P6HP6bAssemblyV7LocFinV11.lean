@@ -20,6 +20,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SmallDeltaRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelCtimeSelA6K
 
 set_option autoImplicit false
 
@@ -394,7 +395,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_v11p
   have hbwRec : ∀ n, LRec n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbw n)))
   have hCtt : Γf.Ctime ≤ extendedTimeCeiling.{u} Γ :=
-    (DifferentialGeometry.RicciFlow.LongTime.ctime_le_p6Ctime_of_fine hfine).trans
+    (DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime hfine).trans
       (DifferentialGeometry.RicciFlow.LongTime.p6Ctime_le_p6CtimeHN_CHN.{u} Γ)
   have hC2pos : (0 : ℝ) ≤ C2P6.{u} extendedSecondCeilingTerm.{u} Γ := by
     have h1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadCHN.{u} Γ

@@ -118,7 +118,7 @@ theorem boundaryPhysicalBound_pos {L c₃ H : ℝ} {ϑ : Fin 3 → ℝ} (hL : 0 
   exact lt_min (by positivity) (lt_min (by norm_num) (lt_min (by positivity)
     (lt_min (by positivity) (by positivity))))
 
-private theorem natCast_gt_of_ceil_add_one_le {M : ℝ} {n : ℕ} (h : ⌈M⌉₊ + 1 ≤ n) : M < n := by
+theorem natCast_gt_of_ceil_add_one_le {M : ℝ} {n : ℕ} (h : ⌈M⌉₊ + 1 ≤ n) : M < n := by
   have h1 : M ≤ (⌈M⌉₊ : ℝ) := Nat.le_ceil M
   have h2 : ((⌈M⌉₊ + 1 : ℕ) : ℝ) ≤ n := by exact_mod_cast h
   push_cast at h2

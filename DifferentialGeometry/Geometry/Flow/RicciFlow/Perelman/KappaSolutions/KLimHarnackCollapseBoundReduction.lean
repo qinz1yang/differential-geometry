@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLim
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 set_option autoImplicit false
 
@@ -422,7 +423,7 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
       rw [hcomm]
       dsimp only [B]
       linarith only [hw]
-    exact riemannianBallOf_mono (I := I) g w hrad hzin
+    exact DifferentialGeometry.riemannianBallOf_mono (I := I) g w hrad hzin
   have hbig : ENNReal.ofReal v ≤ riemannianVolumeMeasure (I := I) (M := F.M) g
       (riemannianBallOf (I := I) g w B) := hanchor.trans (measure_mono hunit_subset)
   have hRic : RicciBoundedBelow (I := I) g 0 := by
@@ -559,16 +560,13 @@ theorem one_le_of_anchoredScalarBound {kappa : ℝ}
   exact ⟨max C 1, lt_max_of_lt_left hC, le_max_right C 1,
     fun T F hK p hp q hq => (hbound T F hK p hp q hq).trans (le_max_left C 1)⟩
 
-private theorem productionThreeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 theorem
     kLimLocalCurvatureBound_threeSpace_of_normalizedSeedVolumeBound_and_threeCollapseRadius
     (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := I3) universalKappaConstant)
     (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := I3) universalKappaConstant) :
     KLimLocalCurvatureBound.{u, 0, 0} (I := I3) universalKappaConstant :=
   kLimLocalCurvatureBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-    (I := I3) productionThreeSpaceFinrank hseed hcollapse
+    (I := I3) finrank_threeSpace_eq_three hseed hcollapse
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

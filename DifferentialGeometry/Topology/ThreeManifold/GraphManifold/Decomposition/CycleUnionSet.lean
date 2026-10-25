@@ -157,7 +157,7 @@ theorem nonpos_of_mem_unionSet_rim (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool
   · obtain ⟨k', hk'⟩ := mem_iUnion.mp hF
     obtain ⟨b', q, hq, hqp⟩ := mem_iUnion.mp hk'
     have hqs : q ∈ (P.cycleRimChart j k' b').source :=
-      (D.rim_source _ _).mpr (rimBox_mono (by norm_num) hq.2.2.1)
+      (D.rim_source _ _).mpr (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.rimBox_mono (by norm_num) hq.2.2.1)
     by_cases he : (P.handle j k', xor b' (P.orientation j k')) = (P.handle j k, b)
     · simp only [Prod.mk.injEq] at he
       have hq' : q ∈ (D.rimChart (P.handle j k) b).source := by
@@ -183,7 +183,7 @@ theorem fillet_subset_rimTargets (j : Fin P.cnt) :
   refine iUnion₂_subset fun k b => ?_
   rintro _ ⟨p, hp, rfl⟩
   refine mem_iUnion₂.mpr ⟨k, b, (P.cycleRimChart j k b).map_source ?_⟩
-  exact (D.rim_source _ _).mpr (rimBox_mono (by norm_num) hp.2.2.1)
+  exact (D.rim_source _ _).mpr (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.rimBox_mono (by norm_num) hp.2.2.1)
 
 theorem unionSet_diff_rimTargets (j : Fin P.cnt) :
     P.unionSet j \ P.rimTargets j = P.coreSet j \ P.rimTargets j := by
@@ -239,7 +239,7 @@ theorem unionSet_eq_closed (j : Fin P.cnt) :
     · exact Or.inl hx
     · obtain ⟨k, b, p, hp, rfl⟩ := mem_iUnion₂.mp hx
       have hs : p ∈ (D.rimChart (P.handle j k) (xor b (P.orientation j k))).source :=
-        (D.rim_source _ _).mpr (rimBox_mono (by norm_num) (filletBand_subset_rimBox hp))
+        (D.rim_source _ _).mpr (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.rimBox_mono (by norm_num) (filletBand_subset_rimBox hp))
       exact P.mem_unionSet_of_rim j k _ hs hp.2.2.2
 
 theorem isClosed_coreSet (j : Fin P.cnt) : IsClosed (P.coreSet j) :=
@@ -257,7 +257,7 @@ theorem isClosed_unionSet (j : Fin P.cnt) : IsClosed (P.unionSet j) := by
     simp
   refine (hK.image_of_continuousOn ((P.cycleRimChart j k b).contMDiffOn.continuousOn.mono ?_)).isClosed
   intro p hp
-  exact (D.rim_source _ _).mpr (rimBox_mono (by norm_num) (filletBand_subset_rimBox hp))
+  exact (D.rim_source _ _).mpr (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.rimBox_mono (by norm_num) (filletBand_subset_rimBox hp))
 
 theorem cycleHandle_inter_ball_nonempty (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
     (range (P.cycleHandle j k).map ∩
@@ -303,7 +303,7 @@ theorem isPreconnected_coreSet (j : Fin P.cnt) : IsPreconnected (P.coreSet j) :=
       refine (ih (by omega)).tail ?_
       have hrot : finRotate (P.len j) ⟨t, by omega⟩ = ⟨t + 1, ht⟩ := by
         ext
-        rw [val_finRotate_of_pos (P.len_pos j), Nat.mod_eq_of_lt ht]
+        rw [Combinatorics.val_finRotate_of_pos (P.len_pos j), Nat.mod_eq_of_lt ht]
       have := hR ⟨t, by omega⟩
       rwa [hrot] at this
   intro i i'
@@ -338,7 +338,7 @@ theorem exists_isPreconnected_fillet (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bo
     rw [hψt]
     linarith
   have hsrc : ∀ t ∈ Icc (0 : ℝ) m, γ t ∈ (P.cycleRimChart j k b).source := fun t ht =>
-    (D.rim_source _ _).mpr (rimBox_mono (by norm_num) (filletBand_subset_rimBox (hband t ht)))
+    (D.rim_source _ _).mpr (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.rimBox_mono (by norm_num) (filletBand_subset_rimBox (hband t ht)))
   let seg := (fun t => P.cycleRimChart j k b (γ t)) '' Icc (0 : ℝ) m
   have hm0 : 0 ≤ m := le_min hx.le hy.le
   refine ⟨seg, ?_, ⟨0, ⟨le_rfl, hm0⟩, by simp [γ]⟩, ?_, ?_⟩
@@ -388,7 +388,7 @@ theorem coreSet_subset_roundedComplement (j : Fin P.cnt) :
 
 theorem fillet_source (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ filletParam) : p ∈ (P.cycleRimChart j k b).source :=
-  (D.rim_source _ _).mpr (rimBox_mono (by norm_num) hp.2.2.1)
+  (D.rim_source _ _).mpr (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.rimBox_mono (by norm_num) hp.2.2.1)
 
 theorem unionSet_subset_roundedComplement (j : Fin P.cnt) :
     P.unionSet j ⊆ D.roundedComplement := by

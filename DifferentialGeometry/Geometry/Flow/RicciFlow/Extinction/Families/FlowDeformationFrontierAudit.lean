@@ -251,19 +251,6 @@ theorem rfs_family_deformation_of_projected_frontier
       hprojected)
     halt
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace Q] hCompact hConnected
-  hBoundary hT2 in
-theorem not_isRampOn_zero_of_nonempty (c : ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q)
-    {J : Set ℝ} (hJ : J.Nonempty) : ¬ c.IsRampOn g 0 J := by
-  rintro ⟨-, hangle⟩
-  obtain ⟨t, ht⟩ := hJ
-  have hzero : c.angle g 0 0 t = 0 := by
-    simp [ProductCurve.angle, ProductCurve.inner, ProductCurve.unitTangent,
-      ProductCurve.verticalUnit]
-  have hpos := hangle 0 t ht
-  rw [hzero] at hpos
-  exact lt_irrefl 0 hpos
-
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rampFamilyProjectedDeformation_zero
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
@@ -275,6 +262,6 @@ theorem rampFamilyProjectedDeformation_zero
     ⟨PiLp.single 2 (0 : Fin 3) (1 : ℝ), by
       rw [mem_sphere_zero_iff_norm, PiLp.norm_single, norm_one]⟩
   exact absurd (hdata p).2.1
-    (not_isRampOn_zero_of_nonempty (solutions p) B.family.metric ⟨a, le_rfl, B.lt.le⟩)
+    (productCurve_not_isRampOn_zero_of_nonempty (solutions p) B.family.metric ⟨a, le_rfl, B.lt.le⟩)
 
 end DifferentialGeometry.RicciFlow.Extinction.Families

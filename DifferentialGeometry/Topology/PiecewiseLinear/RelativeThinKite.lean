@@ -4,40 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalSchoenflies
+import DifferentialGeometry.Topology.Compactness.FiniteSeparation
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise
 open LeanEval.Topology.ClassificationOfSurfaces.Moise.PolygonalCircle
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-private theorem exists_pos_uniform_fintype {ι : Type*} [Finite ι]
-    (P : ι → ℝ → Prop)
-    (hP : ∀ i, ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε → P i δ) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ i, ∀ δ : ℝ, 0 < δ → δ < ε → P i δ := by
-  classical
-  let _ := Fintype.ofFinite ι
-  cases isEmpty_or_nonempty ι with
-  | inl hι =>
-      let _ := hι
-      exact ⟨1, by norm_num, fun i => isEmptyElim i⟩
-  | inr hι =>
-      let values : Finset ℝ := Finset.univ.image fun i => Classical.choose (hP i)
-      have hvalues : values.Nonempty := by
-        let i : ι := Classical.choice hι
-        exact ⟨Classical.choose (hP i),
-          Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩⟩
-      let ε := values.min' hvalues
-      have hε : 0 < ε := by
-        have hmem : ε ∈ values := Finset.min'_mem values hvalues
-        obtain ⟨i, -, hi⟩ := Finset.mem_image.mp hmem
-        rw [← hi]
-        exact (Classical.choose_spec (hP i)).1
-      refine ⟨ε, hε, ?_⟩
-      intro i δ hδ hδε
-      apply (Classical.choose_spec (hP i)).2 δ hδ
-      exact hδε.trans_le (Finset.min'_le values
-        (Classical.choose (hP i)) (Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩))
 
 private theorem exists_pos_uniform_finset {α : Type*}
     (s : Finset α) (P : α → ℝ → Prop)
@@ -267,7 +240,7 @@ theorem TriangleMesh.exists_supported_triangle_push_fixing_boundaryCarrier_and_f
     exact M.exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
       T k htrace e (M.mem_allBoundaryEdges_iff.mp heData.2) heData.1
   obtain ⟨εB, hεB, hpatchB⟩ := exists_pos_uniform_finset movingEdges P hlocal
-  obtain ⟨εA, hεA, hpatchA⟩ := exists_pos_uniform_fintype
+  obtain ⟨εA, hεA, hpatchA⟩ := Compactness.exists_pos_uniform_finite
     (fun i δ => transportedThinKitePatch E δ ∩ A i ⊆
       {M.freeTriangleOrder T k 0, M.freeTriangleOrder T k 1}) hA
   let δ := min εU (min εB εA) / 2
@@ -419,10 +392,10 @@ theorem PolygonalCircle.exists_thinKite_fixing_outside_triangle_and_family
       exists_thinKitePatch_inter_segment_subset_baseEndpoints
         (K.adjacent_ne i) hinter hleftEndpoint hrightEndpoint hnotBoth
     exact ⟨ε, hε, fun δ hδ hδε _ => havoid δ hδ hδε⟩
-  obtain ⟨εK, hεK, havoid⟩ := exists_pos_uniform_fintype P hlocal
+  obtain ⟨εK, hεK, havoid⟩ := Compactness.exists_pos_uniform_finite P hlocal
   obtain ⟨εW, hεW, hpatchW⟩ :=
     exists_thinKitePatch_subset_open_normalized W hW htriangleW
-  obtain ⟨εA, hεA, hpatchA⟩ := exists_pos_uniform_fintype
+  obtain ⟨εA, hεA, hpatchA⟩ := Compactness.exists_pos_uniform_finite
     (fun i δ => thinKitePatch δ ∩ A i ⊆ endpoints) hA
   let δ := min εK (min εW εA) / 2
   have hδ : 0 < δ := by dsimp [δ]; positivity

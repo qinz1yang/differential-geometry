@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
 
 set_option autoImplicit false
 noncomputable section
@@ -35,18 +36,11 @@ instance instIsManifoldRealUnitAddCircle : IsManifold 𝓘(ℝ, ℝ) ∞ (AddCir
     euclideanSpaceFinOneHomeomorphReal euclideanSpaceFinOneContinuousLinearEquivReal
     (fun _ => rfl)
 
-private lemma homeomorphCircle_coe (t : ℝ) :
-    homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ))
-      = Circle.exp (2 * Real.pi * t) := by
-  rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
-  congr 1
-  ring
-
 theorem contMDiff_coe :
     ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun t : ℝ => (t : AddCircle (1 : ℝ))) := by
   have hGt : ∀ t : ℝ,
       homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ))
-        = Circle.exp (2 * Real.pi * t) := fun t => homeomorphCircle_coe t
+        = Circle.exp (2 * Real.pi * t) := fun t => DifferentialGeometry.RicciFlow.LongTime.coe_mk_eq_exp t
   have hf : ContMDiff (𝓡 1) (𝓡 1) ∞
       ((homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm : Circle → AddCircle (1 : ℝ)) :=
     DifferentialGeometry.Manifold.contMDiff_homeomorphChartedSpace (𝓡 1)
@@ -135,7 +129,7 @@ theorem bijective_mfderiv_coe (t : ℝ) :
   let _ := (Complex.finrank_real_complex_fact : Fact (Module.finrank ℝ ℂ = 1 + 1))
   let G : AddCircle (1 : ℝ) ≃ₜ Circle := homeomorphCircle (T := (1 : ℝ)) one_ne_zero
   have hGt : ∀ s : ℝ, G (s : AddCircle (1 : ℝ)) = Circle.exp (2 * Real.pi * s) :=
-    fun s => homeomorphCircle_coe s
+    fun s => DifferentialGeometry.RicciFlow.LongTime.coe_mk_eq_exp s
   have hB : Function.Bijective (mfderiv 𝓘(ℝ, ℝ) (𝓡 1)
       (fun s : ℝ => (Circle.exp (2 * Real.pi * s) : Metric.sphere (0 : ℂ) 1)) t) :=
     bijective_mfderiv_circleExp t

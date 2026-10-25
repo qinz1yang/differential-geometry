@@ -14,29 +14,9 @@ open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.scaleMetric_restrictOpen
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.riemannianBallOf_scaleMetric_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpen ObservedHistory.riemannianBallOf_scaleMetric_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 universe u
-
-private theorem closedBall_one_subset_of_ball_eq_P6L {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
-    (hW : (W : Set M) = riemannianBallOf g b ((k + 3 : ℕ) : ℝ)) (z : M)
-    (hz : z ∈ riemannianClosedBallOf g b ((k + 1 : ℕ) : ℝ)) :
-    riemannianClosedBallOf g z 1 ⊆ W := by
-  intro w hw
-  rw [hW]
-  have hw' : w ∈ riemannianClosedBallOf g b ((k + 2 : ℕ) : ℝ) :=
-    riemannianClosedBallOf_subset_of_add_radius_le (I := ThreeModel) g
-      (p := b) (x := z) (r := ((k + 1 : ℕ) : ℝ)) (ρ := 1)
-      (R := ((k + 2 : ℕ) : ℝ)) (by positivity) (by norm_num)
-      (by push_cast; linarith) hz hw
-  change riemannianEDistOf g b w ≤ ENNReal.ofReal ((k + 2 : ℕ) : ℝ) at hw'
-  exact lt_of_le_of_lt hw'
-    ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith))
 
 section LimitPullback
 
@@ -45,37 +25,6 @@ open TopologicalSpace CheegerGromovCompactness
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
-
-private theorem eventually_scalar_le_on_ball_of_limit_scalar_le_P6L
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
-    (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    (hPc : MetricComplete P) {C' : ℝ} (hC' : ∀ w : P.M, metricScalarAt P.metric w ≤ C')
-    {A : ℝ} (hA : 0 < A) :
-    ∀ᶠ i in atTop, ∀ x ∈ riemannianBallOf (X.obj (f i)).metric (X.obj (f i)).basepoint A,
-      metricScalarAt (X.obj (f i)).metric x ≤ C' + 1 := by
-  have href : ∀ i, (Cd.domain i).referenceMetric = (Cd.domain i).limitMetric := by
-    intro i
-    rw [hcan i]
-    rfl
-  have hcompl : RiemannianMetricComplete P.metric := ⟨MetricComplete.complete P hPc⟩
-  have hKc : IsCompact (riemannianClosedBallOf P.metric P.basepoint (2 * A)) :=
-    hcompl.closedEBall_isCompact P.basepoint (2 * A)
-  have hballI := F.eventually_ball_subset_image_closed_ball Cd href hPc P.basepoint (A := A)
-    (R := 2 * A) (L := 3 / 2) (by norm_num) (by linarith only [hA])
-  obtain ⟨k0, hk0⟩ :=
-    Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains Cd hcan _ hKc 1
-      one_pos
-  filter_upwards [hballI, eventually_ge_atTop k0] with i hi hik
-  intro x hx
-  have hx' : x ∈ riemannianBallOf (X.obj (f i)).metric (F.map i P.basepoint) A := by
-    convert hx using 2
-    exact F.basepoint_map i
-  obtain ⟨w, hw, hwx⟩ := hi.2 hx'
-  have hsc := (hk0 i hik).2 w hw
-  rw [hwx] at hsc
-  linarith only [(abs_lt.mp hsc).2, hC' w]
 
 end LimitPullback
 
@@ -274,8 +223,8 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L
         simpa using (H m).activeStage_mem (t m)
       rw [h0eq 0 ⟨neg_nonpos.mpr (hτ k).le, le_rfl⟩ hdom, zero_div, add_zero,
         ObservedHistory.scaleMetric_restrictOpen]
-      exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _
-        (closedBall_one_subset_of_ball_eq_P6L _ _ _ k hWset _ hz)
+      exact FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset _ _ _ _
+        (closedBall_one_subset_of_ball_eq _ _ _ k hWset _ hz)
     have hsmall := lt_of_le_of_lt
       (mul_le_mul_of_nonneg_left
         (add_le_add hC0
@@ -324,7 +273,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L
     · exact Or.inr (Or.inr fun y' hy => (h5 y' hy).trans
         (mul_le_mul_of_nonneg_right hC0 hzpos.le)))
   refine ⟨f, hf, max (C' + 1) 1, le_max_right _ _, fun A hA => ?_⟩
-  filter_upwards [eventually_scalar_le_on_ball_of_limit_scalar_le_P6L F Cd hcan hPc hC' hA]
+  filter_upwards [eventually_scalar_le_on_ball_of_limit_scalar_le F Cd hcan hPc hC' hA]
     with i hi
   intro x hx
   have hR0 := hR (f i)

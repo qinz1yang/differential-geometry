@@ -25,6 +25,7 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
 import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivative.SobolevNorm
 
 noncomputable section
 
@@ -67,7 +68,7 @@ private lemma chartSmoothExt_apply_of_mem_target
   rw [ite_eq_left hy]
 
 omit [IsManifold I_hs ∞ M] in
-private lemma chartSmoothExt_apply_of_notMem_target
+lemma chartSmoothExt_apply_of_notMem_target
     (α : M) (f : M → ℝ) {y : EuN}
     (hy : y ∉ (extChartAt I_hs α).target) :
     chartSmoothExt (n := n) (M := M) α f y = 0 := by
@@ -165,7 +166,7 @@ private lemma tsupport_chartSmoothExt_subset
   rw [tsupport]
   exact hK_closed.closure_subset_iff.mpr h_support_sub
 
-private lemma contDiffOn_chartSmoothExt_formula
+lemma contDiffOn_chartSmoothExt_formula
     (α : M) {f : M → ℝ} (hf : ContMDiff I_hs 𝓘(ℝ, ℝ) ∞ f) :
     ContDiffOn ℝ ∞
         (fun y : EuN => f ((extChartAt I_hs α).symm y))
@@ -517,13 +518,6 @@ private lemma chartSmoothExt_morrey_sup_uniform
       apply mul_nonneg hC_nn
       linarith
     exact h_RHS_nn
-
-omit [IsManifold (𝓡∂ n) ∞ M] [T2Space M] [CompactSpace M] in
-private lemma chartSmoothExt_eq_zero_off_target
-    (α : M) (f : M → ℝ) {y : EuN}
-    (hy : y ∉ (extChartAt I_hs α).target) :
-    chartSmoothExt (n := n) (M := M) α f y = 0 :=
-  chartSmoothExt_apply_of_notMem_target (n := n) (M := M) α f hy
 
 omit [NeZero n] in
 private lemma fderiv_eq_zero_off_tsupport_subset_closed
@@ -902,157 +896,6 @@ private lemma eLpNorm_chartSmoothExt_ball_le_wkpNormChart
   exact ENNReal.le_tsum α
 
 omit [NeZero n] in
-private lemma euN_norm_le_sum_components_norms (w : EuN) :
-    ‖w‖ ≤ ∑ i : Fin n, ‖w i‖ := by
-  classical
-  have h_w_sum :
-      w = ∑ i : Fin n, EuclideanSpace.single i (w i) := by
-    ext j
-    simp [Finset.sum_apply]
-  conv_lhs => rw [h_w_sum]
-  refine (norm_sum_le _ _).trans ?_
-  apply Finset.sum_le_sum
-  intro i _
-  simp
-
-omit [NeZero n] in
-private lemma norm_fderiv_eq_norm_partials_local
-    {ψ : EuN → ℝ} (y : EuN) :
-    ‖fderiv ℝ ψ y‖ =
-      ‖(WithLp.toLp 2
-        (fun i : Fin n =>
-          (fderiv ℝ ψ y) (EuclideanSpace.single i 1)) : EuN)‖ := by
-  classical
-  set v : EuN :=
-    (InnerProductSpace.toDual ℝ EuN).symm (fderiv ℝ ψ y) with hv_def
-  have hv_map : (InnerProductSpace.toDual ℝ EuN) v = fderiv ℝ ψ y := by simp [v]
-  have h_fderiv_norm_eq_v : ‖fderiv ℝ ψ y‖ = ‖v‖ := by simp [v]
-  have h_v_eq_components : v =
-      WithLp.toLp 2
-        (fun i : Fin n =>
-          (fderiv ℝ ψ y) (EuclideanSpace.single i 1)) := by
-    ext i
-    calc
-      v i = inner ℝ v (EuclideanSpace.single i (1 : ℝ)) := by
-        simpa using
-          (EuclideanSpace.inner_single_right (i := i) (a := (1 : ℝ)) v).symm
-      _ = ((InnerProductSpace.toDual ℝ EuN) v) (EuclideanSpace.single i (1 : ℝ)) := by
-        rw [InnerProductSpace.toDual_apply_apply]
-      _ = (fderiv ℝ ψ y) (EuclideanSpace.single i (1 : ℝ)) := by rw [hv_map]
-      _ = (WithLp.toLp 2
-            (fun j : Fin n =>
-              (fderiv ℝ ψ y) (EuclideanSpace.single j 1))) i := by simp
-  rw [h_fderiv_norm_eq_v, h_v_eq_components]
-
-omit [NeZero n] in
-private lemma norm_fderiv_le_sum_partials_local
-    (ψ : EuN → ℝ) (y : EuN) :
-    ‖fderiv ℝ ψ y‖ ≤
-      ∑ i : Fin n, ‖(fderiv ℝ ψ y) (EuclideanSpace.single i 1)‖ := by
-  rw [norm_fderiv_eq_norm_partials_local (n := n) y]
-  refine (euN_norm_le_sum_components_norms _).trans ?_
-  apply le_of_eq
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  simp
-
-omit [NeZero n] in
-private lemma eLpNorm_norm_fderiv_le_sum_eLpNorm_partials
-    {q : ℝ≥0∞} (hq_one : 1 ≤ q) {μ : Measure EuN}
-    {f : EuN → ℝ} (hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f) :
-    eLpNorm (fun z : EuN => ‖fderiv ℝ f z‖) q μ ≤
-      ∑ i : Fin n,
-        eLpNorm (fun z : EuN => (fderiv ℝ f z) (EuclideanSpace.single i 1)) q μ := by
-  classical
-  have h_aesm_comp : ∀ i : Fin n,
-      AEStronglyMeasurable
-        (fun z : EuN => (fderiv ℝ f z) (EuclideanSpace.single i 1)) μ := by
-    intro i
-    have h_cont : Continuous
-        (fun z : EuN => (fderiv ℝ f z) (EuclideanSpace.single i 1)) :=
-      ((hf_smooth.continuous_fderiv (by simp)).clm_apply continuous_const)
-    exact h_cont.aestronglyMeasurable
-  have h_pt : ∀ z : EuN,
-      ‖fderiv ℝ f z‖ ≤ ∑ i : Fin n,
-        ‖(fderiv ℝ f z) (EuclideanSpace.single i 1)‖ :=
-    fun z => norm_fderiv_le_sum_partials_local f z
-  have h_aesm_norm : AEStronglyMeasurable
-      (fun z : EuN => ‖fderiv ℝ f z‖) μ := by
-    have h_cont : Continuous (fun z : EuN => ‖fderiv ℝ f z‖) :=
-      (hf_smooth.continuous_fderiv (by simp)).norm
-    exact h_cont.aestronglyMeasurable
-  have h_step1 : eLpNorm (fun z : EuN => ‖fderiv ℝ f z‖) q μ ≤
-      eLpNorm (fun z : EuN =>
-        ∑ i : Fin n,
-          ‖(fderiv ℝ f z) (EuclideanSpace.single i 1)‖) q μ := by
-    apply eLpNorm_mono_real h_aesm_norm
-    intro z
-    have hh := h_pt z
-    have h_norm : ‖‖fderiv ℝ f z‖‖ = ‖fderiv ℝ f z‖ :=
-      Real.norm_of_nonneg (norm_nonneg _)
-    rw [h_norm]
-    exact hh
-  refine h_step1.trans ?_
-  have h_sum_le := eLpNorm_sum_le (μ := μ) (p := q)
-    (s := (Finset.univ : Finset (Fin n)))
-    (f := fun i => fun z : EuN => ‖(fderiv ℝ f z) (EuclideanSpace.single i 1)‖)
-    hq_one
-  have h_lhs_eq :
-      (fun z : EuN =>
-        ∑ i : Fin n,
-          ‖(fderiv ℝ f z) (EuclideanSpace.single i 1)‖) =
-        ∑ i : Fin n,
-          fun z : EuN => ‖(fderiv ℝ f z) (EuclideanSpace.single i 1)‖ := by
-    funext z
-    simp [Finset.sum_apply]
-  rw [h_lhs_eq]
-  refine h_sum_le.trans ?_
-  apply Finset.sum_le_sum
-  intro i _
-  rw [eLpNorm_norm _ (h_aesm_comp i)]
-
-omit [NeZero n] in
-private lemma classical_partial_ae_eq_chosenWeakPartial_local
-    {q : ℝ≥0∞} (hq_one : 1 ≤ q) {Ω : Set EuN} (hΩ_open : IsOpen Ω)
-    {f : EuN → ℝ} (hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f)
-    (hf_compact : HasCompactSupport f) (hf_support : tsupport f ⊆ Ω)
-    (i : Fin n) :
-    (fun z : EuN => (fderiv ℝ f z) (EuclideanSpace.single i 1))
-      =ᵐ[volume.restrict Ω]
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero q i f Ω := by
-  classical
-  have hf_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := n) 1 q f Ω :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_of_smooth_compactSupport
-      (d := n) hΩ_open hf_smooth hf_compact hf_support hq_one 1
-  have hf_W1p : DeGiorgi.MemW1p (d := n) q f Ω :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p.mp hf_mem
-  have h_classical_isWeak :
-      DeGiorgi.HasWeakPartialDeriv (d := n) i
-        (fun z : EuN => (fderiv ℝ f z) (EuclideanSpace.single i 1)) f Ω :=
-    DeGiorgi.HasWeakPartialDeriv.of_contDiff (Ω := Ω) (i := i) (f := f)
-      hΩ_open (hf_smooth.of_le (by norm_cast))
-  have h_chosen_isWeak :
-      DeGiorgi.HasWeakPartialDeriv (d := n) i
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero q i f Ω) f Ω :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
-      hf_W1p i
-  have h_classical_local : LocallyIntegrable
-      (fun z : EuN => (fderiv ℝ f z) (EuclideanSpace.single i 1))
-      (volume.restrict Ω) := by
-    have h_cont : Continuous
-        (fun z : EuN => (fderiv ℝ f z) (EuclideanSpace.single i 1)) :=
-      ((hf_smooth.continuous_fderiv (by simp)).clm_apply continuous_const)
-    exact h_cont.locallyIntegrable.mono_measure Measure.restrict_le_self
-  have h_chosen_local : LocallyIntegrable
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero q i f Ω)
-      (volume.restrict Ω) :=
-    (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
-      hf_W1p i).locallyIntegrable hq_one
-  exact DeGiorgi.HasWeakPartialDeriv.ae_eq (Ω := Ω) hΩ_open
-    h_classical_isWeak h_chosen_isWeak h_classical_local h_chosen_local
-
-omit [NeZero n] in
 private lemma sum_eLpNorm_fderiv_apply_le_wkpNorm
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) {Ω : Set EuN} (hΩ_open : IsOpen Ω)
     {f : EuN → ℝ} (hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -1070,7 +913,7 @@ private lemma sum_eLpNorm_fderiv_apply_le_wkpNorm
       eLpNorm
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero q i f Ω)
         q (volume.restrict Ω) := fun i =>
-    eLpNorm_congr_ae (classical_partial_ae_eq_chosenWeakPartial_local
+    eLpNorm_congr_ae (Euclidean.classical_partial_ae_eq_chosenWeakPartial
       hq_one hΩ_open hf_smooth hf_compact hf_support i)
   have h_step1 :
       ∑ i : Fin n,
@@ -1155,7 +998,7 @@ private lemma eLpNorm_norm_fderiv_le_n_mul_wkpNorm
       ((n : ℕ) : ℝ≥0∞) *
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := n) 1 q f Ω := by
-  have h_grad_le := eLpNorm_norm_fderiv_le_sum_eLpNorm_partials
+  have h_grad_le := Euclidean.eLpNorm_norm_fderiv_le_sum_eLpNorm_partials
     (q := q) hq_one (μ := volume.restrict Ω) hf_smooth
   refine h_grad_le.trans ((sum_eLpNorm_fderiv_apply_le_wkpNorm
     (n := n) hq_one hΩ_open hf_smooth hf_compact hf_supp).trans ?_)
@@ -1960,7 +1803,7 @@ theorem wkpNormHalfSpace_chartPushed_eq_smooth_extension
         (d := n) q i f Ω) Ω)]
   rw [Finset.sum_congr rfl (fun i _ =>
     eLpNorm_congr_ae
-      (classical_partial_ae_eq_chosenWeakPartial_local
+      (Euclidean.classical_partial_ae_eq_chosenWeakPartial
         hq_one hΩ_open hf_smooth hf_compact hf_supp i).symm)]
 
 end WithBoundary

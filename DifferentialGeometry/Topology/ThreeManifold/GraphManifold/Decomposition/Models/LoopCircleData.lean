@@ -7,15 +7,6 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem regionData_boolPairwise : Pairwise fun b b' : Bool =>
-    Disjoint (loopBaseCorner b).target (loopBaseCorner b').target := by
-  intro b b' h
-  cases b <;> cases b'
-  · exact False.elim (h rfl)
-  · exact loopBaseCorner_disjoint
-  · exact loopBaseCorner_disjoint.symm
-  · exact False.elim (h rfl)
-
 private theorem regionData_unitUnion :
     (⋃ k : Fin 2, loopBaseCorner (finTwoEquiv k) '' rimBox 1) =
     ⋃ b : Bool, loopBaseCorner b '' rimBox 1 :=
@@ -46,7 +37,7 @@ def loopCircleRegionData : CircleRegion (NoCuts.carrier standardThreeSphereLift.
   cornerChart_source := fun k => loopBaseCorner_source (finTwoEquiv k)
   cornerChart_disjoint := by
     intro k k' h
-    exact regionData_boolPairwise (finTwoEquiv.injective.ne h)
+    exact baseCorners_pairwise (finTwoEquiv.injective.ne h)
   cornerFirst := fun _ => 0
   cornerSecond := fun _ => 1
   corner_ne := fun _ => by decide

@@ -840,7 +840,7 @@ theorem hamilton_trace_harnack_distance
     rw [hgammaVel]
     have huSq : g.inner x u u = (d / delta) ^ 2 := by
       rw [show g.inner x u u = delta⁻¹ ^ 2 * g.inner x v v by
-      exact DifferentialGeometry.Geometry.Riemannian.Exponential.gInner_smul_self
+      exact DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self
         (I := I) g x delta⁻¹ v]
       rw [hvSq]
       field_simp [hdelta.ne']

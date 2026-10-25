@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-private theorem sectionalBoundedBelowAt_restrictOpen_iff
+theorem sectionalBoundedBelowAt_restrictOpen_iff
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (p : U) (K : ℝ) :
     SectionalBoundedBelowAt (g.restrictOpen U) p K ↔

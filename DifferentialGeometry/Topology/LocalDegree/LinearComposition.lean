@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.LocalDegree.Euclidean
 import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
 
 set_option autoImplicit false
 open Metric Set
@@ -22,11 +23,6 @@ theorem isolatedZero_linear_postcomp {E F G : Type*} [PseudoMetricSpace E]
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
-
-private theorem normalize_pos_smul (z : G) {a : ℝ} (ha : 0 < a) :
-    ‖a • z‖⁻¹ • (a • z) = ‖z‖⁻¹ • z := by
-  rw [norm_smul, Real.norm_of_nonneg ha.le, mul_inv_rev, smul_smul,
-    mul_assoc, inv_mul_cancel₀ ha.ne', mul_one]
 
 theorem sphereMap_linear_postcomp (A : F ≃L[ℝ] G)
     {f : E → F} {x : E} {R : ℝ} (h : IsolatingRadius f x R) (r : Ioc (0 : ℝ) R) :

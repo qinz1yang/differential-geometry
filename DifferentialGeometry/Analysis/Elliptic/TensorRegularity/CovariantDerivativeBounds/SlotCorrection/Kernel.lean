@@ -478,12 +478,6 @@ private lemma chartLCConj_contMDiffOn_chartSource
   intro b hb
   exact chartLCConj_eq_christoffelCorrectionCLM (I := I) (M := M) g α B.toFun hb
 
-omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma goodSet_image_isOpen (α : M) :
-    IsOpen ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-  chartLeviCivitaGoodSet_image_isOpen (I := I) α
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma goodSet_subset_chartSource (α : M) :
@@ -566,7 +560,7 @@ private lemma chartLCConj_chart_pulled_contDiffAt
             (chartTrivializationLinearMapSymm (I := I) (M := M) α ((extChartAt I α).symm y))))
       (extChartAt I α b) := by
   classical
-  have hOpen := goodSet_image_isOpen (I := I) (M := M) α
+  have hOpen := chartLeviCivitaGoodSet_image_isOpen (I := I) (M := M) α
   have hmem : extChartAt I α b ∈
       (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
     extChartAt_mem_goodSet_image (I := I) (M := M) α hb
@@ -986,7 +980,7 @@ private lemma inputSlotChartKernel_fderiv_continuousOn
   classical
   have hcd := inputSlotChartKernel_chart_pulled_contDiffOn (I := I) (M := M)
     g r s α B k
-  have hOpen := goodSet_image_isOpen (I := I) (M := M) α
+  have hOpen := chartLeviCivitaGoodSet_image_isOpen (I := I) (M := M) α
   have hfd_cd : ContDiffOn ℝ ∞
       (fderiv ℝ (fun y' : E => inputSlotChartKernel (I := I) g r s α B.toFun k
                         ((extChartAt I α).symm y')))
@@ -1008,7 +1002,7 @@ private lemma outputSlotChartKernel_fderiv_continuousOn
   classical
   have hcd := outputSlotChartKernel_chart_pulled_contDiffOn (I := I) (M := M)
     g r s α B l
-  have hOpen := goodSet_image_isOpen (I := I) (M := M) α
+  have hOpen := chartLeviCivitaGoodSet_image_isOpen (I := I) (M := M) α
   have hfd_cd : ContDiffOn ℝ ∞
       (fderiv ℝ (fun y' : E => outputSlotChartKernel (I := I) g r s α B.toFun l
                         ((extChartAt I α).symm y')))

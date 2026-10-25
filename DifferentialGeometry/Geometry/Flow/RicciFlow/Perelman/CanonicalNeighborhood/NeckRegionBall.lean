@@ -273,7 +273,7 @@ theorem SpatialNeck.ball_subset_image_slab
       univ ×ˢ Icc (-r : ℝ) r := by
     simpa only [zero_sub, zero_add] using
       nk.cylinder.closedBall_subset_slab (nk.center, 0) hr.le
-  have hcapture := ball_subset_image_of_metric_lower_crossModel (nk.cylinder.metric 0)
+  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
     (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g) nk.map (nk.center, 0)
     (L := (Real.sqrt (1 - eps))⁻¹) hr (inv_pos.mpr hsqrt)
     (nk.cylinder.isCompact_closedBall (nk.center, 0) hr.le)
@@ -307,7 +307,7 @@ theorem StrongNeck.ball_subset_region {eps : ℝ} {x : M} {t : ℝ}
       univ ×ˢ Icc (-10 : ℝ) 10 := by
     simpa only [zero_sub, zero_add] using
       nk.cylinder.closedBall_subset_slab (nk.center, 0) (by norm_num : (0 : ℝ) ≤ 10)
-  have hcapture := ball_subset_image_of_metric_lower_crossModel (nk.cylinder.metric 0)
+  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
     (rescaledMetric S t (S.scalar t x) nk.Q_pos 0) nk.map (nk.center, 0)
     (L := (Real.sqrt (1 - eps))⁻¹) (by norm_num : (0 : ℝ) < 10) (inv_pos.mpr hsqrt)
     (nk.cylinder.isCompact_closedBall (nk.center, 0) (by norm_num : (0 : ℝ) ≤ 10))

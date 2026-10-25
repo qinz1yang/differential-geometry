@@ -22,6 +22,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 
 set_option autoImplicit false
 
@@ -295,14 +296,6 @@ theorem splittingCarrierFrame_eq_mfderiv_product
         (mfderiv_splittingProductDiffeomorph_zero g hr hnorm e (φ s)
           (mfderiv IS IZ φ s v)).symm)
 
-private theorem natCast_add_two_eq (k : ℕ) : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω) := by
-  push_cast
-  rfl
-
-private theorem natCast_add_one_eq (k : ℕ) : (((k : ℕ∞) : ℕ∞ω) + 1) = ((k + 1 : ℕ) : ℕ∞ω) := by
-  push_cast
-  rfl
-
 theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M] {k : ℕ}
     (g : ContMDiffRiemannianMetric I (((k : ℕ∞) : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hk : 2 ≤ (k : ℕ∞))
@@ -328,13 +321,13 @@ theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M
   let Z := {x : M // (e x).fst = 0}
   have hk2 : 2 ≤ k := ENat.coe_le_coe.mp hk
   let _ : IsManifold IZ ((k + 2 : ℕ) : ℕ∞ω) Z :=
-    natCast_add_two_eq k ▸ splittingFactor_isManifold g hk hnorm e
+    Collapse.withTop_natCast_add_two k ▸ splittingFactor_isManifold g hk hnorm e
   let ZV := LinearModelChange Z L
   let _ : IsManifold 𝓘(ℝ, V) ((k + 2 : ℕ) : ℕ∞ω) ZV := LinearModelChange.isManifold L
   let φ₀ : Diffeomorph 𝓘(ℝ, V) IZ ZV Z ((k + 2 : ℕ) : ℕ∞ω) := LinearModelChange.diffeomorph L
   let h' : ContMDiffRiemannianMetric IZ ((k + 1 : ℕ) : ℕ∞ω) P (TangentSpace IZ : Z → Type _) :=
     { inducedMetric g hk hnorm e with
-      contMDiff := natCast_add_one_eq k ▸ (inducedMetric g hk hnorm e).contMDiff }
+      contMDiff := Collapse.withTop_natCast_add_one k ▸ (inducedMetric g hk hnorm e).contMDiff }
   obtain ⟨hV, -⟩ := exists_finite_order_pullback_metric_of_diffeomorph (k + 1) (k + 2)
     (k + 1) le_rfl le_rfl h' φ₀
   let _ : LocallyCompactSpace ZV := ChartedSpace.locallyCompactSpace V ZV
@@ -346,7 +339,7 @@ theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M
       (by omega) hV
   let Φ : Diffeomorph 𝓘(ℝ, V) IZ (SmoothCarrier A) Z ((k + 2 : ℕ) : ℕ∞ω) := f.trans φ₀
   have h1 : (1 : ℕ∞ω) ≤ ((k + 2 : ℕ) : ℕ∞ω) := by
-    rw [← natCast_add_two_eq k]
+    rw [← Collapse.withTop_natCast_add_two k]
     exact le_add_left (by norm_num)
   have hφ : ContMDiff 𝓘(ℝ, V) IZ 1 Φ.toHomeomorph := Φ.contMDiff.of_le h1
   have hs0 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)

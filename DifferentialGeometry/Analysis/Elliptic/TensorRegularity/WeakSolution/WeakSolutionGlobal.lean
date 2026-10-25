@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.SourcePairing
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartIntegrationByParts
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -133,7 +134,7 @@ lemma covLowerOrderRotationValueCoeff_def
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma covDerivLowerOrderTerm_rotatedTestSection_eq
+lemma covDerivLowerOrderTerm_rotatedTestSection_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : CompIdx E r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
@@ -658,22 +659,6 @@ lemma tensorComponentWeakRHS_apply_of_notMem
   rw [ite_eq_right hy]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma contDiff_of_contDiffOn_zero_off_closed_local
-    {P : EuclN → ℝ} {U C : Set EuclN}
-    (hU : IsOpen U) (hC : IsClosed C) (hCU : C ⊆ U)
-    (hP : ContDiffOn ℝ ∞ P U) (hzero : ∀ y, y ∉ C → P y = 0) :
-    ContDiff ℝ ∞ P := by
-  classical
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy : y ∈ U
-  · exact hP.contDiffAt (hU.mem_nhds hy)
-  · have hyC : y ∉ C := fun hyC => hy (hCU hyC)
-    have hy_nhds : Cᶜ ∈ 𝓝 y := hC.isOpen_compl.mem_nhds hyC
-    refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
-    filter_upwards [hy_nhds] with z hz using hzero z hz
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma euclidPartial_eq_zero_off_closed
     {u : EuclN → ℝ} {C : Set EuclN} (hC : IsClosed C)
     (hu : ∀ z, z ∉ C → u z = 0)
@@ -915,7 +900,7 @@ theorem tensorComponentWeakRHS_contDiff
       exact Finset.sum_eq_zero (fun l _ => hGrad0 l)
     · exact tensorComponentWeakRHS_apply_of_notMem (I := I) (M := M)
         g r s T F α P₀ hyT
-  exact contDiff_of_contDiffOn_zero_off_closed_local (E := E) hopen
+  exact contDiff_of_contDiffOn_zero_off_closed (E := E) hopen
     hK'_compact.isClosed hK'_target hcontDiffOn hzero
 
 end TensorRegularity

@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpa
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Calculus.UniformThreshold
 import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NRPrimeSupFnP6XS
 
 set_option autoImplicit false
 
@@ -21,76 +22,6 @@ open scoped Manifold ContDiff NNReal ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem sepRhoNR_of_sepRhoPlus {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q params : CutoffParameters}
-    {records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
-      GeometricCutoffRecord (F.tower.history n).toHistory e params}
-    (hseq : ∀ (ν : ℕ → ℕ) (t : ℕ → ℝ), Tendsto t atTop atTop → ∀ m : ℕ,
-      ∀ᶠ k in atTop, ∀ (i : Fin (F.tower.history (ν k)).eventCount)
-          (b : ((F.tower.history (ν k)).toHistory.event i).RetainedBoundaryIndex),
-        (F.tower.history (ν k)).time i.succ ≤ t k →
-        t k - (F.tower.history (ν k)).time i.succ ≤
-          1 / 4 * (((records (ν k) i).static b).neck.scale)⁻¹ →
-        ((m : ℝ) + 1) * max ((m : ℝ) + 1) (q.neckRadius (t k) ^ 2)⁻¹ ≤
-          ((records (ν k) i).static b).neck.scale)
-    (Cbirth : ℝ) (hC : 0 < Cbirth) :
-    ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ (n : ℕ) (t : ℝ), T₀ ≤ t →
-      ∀ (e : Fin (F.tower.history n).eventCount)
-        (b : ((F.tower.history n).toHistory.event e).RetainedBoundaryIndex),
-        (F.tower.history n).time e.succ ≤ t →
-        t - (F.tower.history n).time e.succ ≤ 1 / 4 * (((records n e).static b).neck.scale)⁻¹ →
-        (q.neckRadius t ^ 2)⁻¹ ≤ Cbirth * ((records n e).static b).neck.scale := by
-  let P : ℕ → ℝ → Prop := fun n t =>
-    ∀ (e : Fin (F.tower.history n).eventCount)
-      (b : ((F.tower.history n).toHistory.event e).RetainedBoundaryIndex),
-      (F.tower.history n).time e.succ ≤ t →
-      t - (F.tower.history n).time e.succ ≤ 1 / 4 * (((records n e).static b).neck.scale)⁻¹ →
-      (q.neckRadius t ^ 2)⁻¹ ≤ Cbirth * ((records n e).static b).neck.scale
-  have hseq' : ∀ (ν : ℕ → ℕ) (t : ℕ → ℝ), Tendsto t atTop atTop →
-      ∀ᶠ k in atTop, P (ν k) (t k) := by
-    intro ν t ht
-    by_contra hnot
-    rw [not_eventually] at hnot
-    rw [frequently_atTop] at hnot
-    choose k hkge hkbad using hnot
-    have hk : Tendsto k atTop atTop := tendsto_atTop_mono hkge tendsto_id
-    have ht' : Tendsto (fun i => t (k i)) atTop atTop := ht.comp hk
-    have hex : ∀ i : ℕ,
-        ∃ (e : Fin (F.tower.history (ν (k i))).eventCount)
-          (b : ((F.tower.history (ν (k i))).toHistory.event e).RetainedBoundaryIndex),
-          (F.tower.history (ν (k i))).time e.succ ≤ t (k i) ∧
-          t (k i) - (F.tower.history (ν (k i))).time e.succ ≤
-            1 / 4 * (((records (ν (k i)) e).static b).neck.scale)⁻¹ ∧
-          Cbirth * ((records (ν (k i)) e).static b).neck.scale <
-            (q.neckRadius (t (k i)) ^ 2)⁻¹ := by
-      intro i
-      have h := hkbad i
-      dsimp only [P] at h
-      push Not at h
-      obtain ⟨e, b, h1, h2, h3⟩ := h
-      exact ⟨e, b, h1, h2, h3⟩
-    choose e b h1 h2 hbadineq using hex
-    have hg : ∀ m : ℕ, ∀ᶠ i in atTop,
-        ((m : ℝ) + 1) * (q.neckRadius (t (k i)) ^ 2)⁻¹ ≤
-          ((records (ν (k i)) (e i)).static (b i)).neck.scale := by
-      intro m
-      filter_upwards [hseq (fun i => ν (k i)) (fun i => t (k i)) ht' m] with i hi
-      exact (mul_le_mul_of_nonneg_left (le_max_right _ _) (by positivity)).trans
-        (hi (e i) (b i) (h1 i) (h2 i))
-    have hfin := DifferentialGeometry.Analysis.eventually_le_mul_of_forall_nat_mul_le
-      (l := atTop)
-      (f := fun i => (q.neckRadius (t (k i)) ^ 2)⁻¹)
-      (g := fun i => ((records (ν (k i)) (e i)).static (b i)).neck.scale)
-      (fun i => inv_nonneg.mpr (sq_nonneg _)) hg hC
-    obtain ⟨i, hi⟩ := hfin.exists
-    exact (not_lt_of_ge hi) (hbadineq i)
-  obtain ⟨T₀, hT₀, hP⟩ :=
-    DifferentialGeometry.Analysis.Calculus.exists_uniform_threshold_of_seq_eventually
-      (P := P) hseq'
-  refine ⟨T₀, hT₀, ?_⟩
-  intro n t ht e b h1 h2
-  exact hP n t ht e b h1 h2
 
 theorem hNRprime_of_recent_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
@@ -166,7 +97,7 @@ theorem hNRprime_of_recent_supply (P : OrientedThreeStage.{u}) (g : P.Metric) :
     rw [(h4 s hs).2, (h4 t ht).2]
     exact hanti hs ht hst
   have hseq := sepSeq_of_recent F params records h5 hhalf hparamsAnti h7 h8
-  obtain ⟨TX, hTX, hsepX⟩ := sepRhoNR_of_sepRhoPlus (q := q)
+  obtain ⟨TX, hTX, hsepX⟩ := DifferentialGeometry.RicciFlow.LongTime.eventually_inv_sq_le_scale_of_forall_seq (q := q)
     (fun ν t ht m => by
       filter_upwards [hseq ν t ht m, ht.eventually_ge_atTop 0] with k hk htk
       simpa only [(h4 (t k) htk).2] using hk) Cbirth hCbirth

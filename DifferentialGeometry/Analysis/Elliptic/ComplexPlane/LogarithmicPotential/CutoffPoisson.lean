@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.TruncatedGradient
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
 import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +22,7 @@ private theorem contDiff_laplacian {χ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ
     (hχ.fderiv_right (m := ∞) (by simp)).fderiv_right (m := ∞) (by simp)
   have he : Laplacian.laplacian χ = fun z => fderiv ℝ (fderiv ℝ χ) z 1 1 +
       fderiv ℝ (fderiv ℝ χ) z Complex.I Complex.I :=
-    funext (laplacian_complex_eq_fderiv χ)
+    funext (DifferentialGeometry.Analysis.laplacian_complex_eq_fderiv χ)
   rw [he]
   exact ((hdd.clm_apply contDiff_const).clm_apply contDiff_const).add
     ((hdd.clm_apply contDiff_const).clm_apply contDiff_const)
@@ -40,7 +41,7 @@ private theorem derivatives_zero_near_zero {χ : ℂ → ℝ}
   filter_upwards [hD, hDD] with z hz hzz
   rw [fderiv_const_apply] at hzz
   refine ⟨hz, ?_⟩
-  simp only [laplacian_complex_eq_fderiv, hzz, _root_.zero_apply, add_zero]
+  simp only [DifferentialGeometry.Analysis.laplacian_complex_eq_fderiv, hzz, _root_.zero_apply, add_zero]
 
 theorem cutoffLogError_eq_zero_near_zero {χ : ℂ → ℝ}
     (hχ : χ =ᶠ[𝓝 (0 : ℂ)] fun _ => (1 : ℝ)) :
@@ -79,13 +80,6 @@ private theorem hasCompactSupport_truncatedLogKernel {χ : ℂ → ℝ}
   have h : HasCompactSupport (fun z : ℂ => χ z * Real.log ‖z‖) := hcχ.mul_right
   exact h.mul_left
 
-private theorem realLinear_apply (L : ℂ →L[ℝ] ℝ) (z : ℂ) :
-    L z = z.re * L 1 + z.im * L Complex.I := by
-  have hz : z = z.re • (1 : ℂ) + z.im • Complex.I := by
-    simpa only [Complex.real_smul, mul_one] using (Complex.re_add_im z).symm
-  conv_lhs => rw [hz, map_add, map_smul, map_smul]
-  rfl
-
 private theorem fderiv_partial {χ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ) (z v w : ℂ) :
     fderiv ℝ (fun y => fderiv ℝ χ y v) z w = fderiv ℝ (fderiv ℝ χ) z w v := by
   rw [fderiv_clm_apply ((hχ.fderiv_right (m := ∞) (by simp)).differentiable
@@ -123,8 +117,8 @@ private theorem cutoffLogError_as_partials {χ : ℂ → ℝ}
       (Real.log ‖z‖ * fderiv ℝ (fun y => fderiv ℝ χ y Complex.I) z Complex.I +
         fderiv ℝ χ z Complex.I * ((‖z‖ ^ 2)⁻¹ * ⟪z, Complex.I⟫_ℝ))) -
       -(2 * Real.pi)⁻¹ * (Laplacian.laplacian χ z * Real.log ‖z‖)
-  rw [fderiv_partial hχ, fderiv_partial hχ, laplacian_complex_eq_fderiv,
-    realLinear_apply (fderiv ℝ χ z) z]
+  rw [fderiv_partial hχ, fderiv_partial hχ, DifferentialGeometry.Analysis.laplacian_complex_eq_fderiv,
+    Geometry.clm1_expand (fderiv ℝ χ z) z]
   simp [real_inner_eq_re_inner]
   ring
 

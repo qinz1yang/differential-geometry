@@ -72,6 +72,7 @@ import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 noncomputable section
@@ -101,10 +102,8 @@ private def halfMetric_OX124 : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalf
       rw [(𝓡∂ 3).hasMFDerivAt.mfderiv]
       exact Function.injective_id)
 
-private theorem halfInfinity_OX124 : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 private abbrev halfInterior_OX124 : Opens (EuclideanHalfSpace 3) :=
-  Manifold.intrinsicInterior (𝓡∂ 3) ∞ halfInfinity_OX124
+  Manifold.intrinsicInterior (𝓡∂ 3) ∞ Analysis.inftyW_ne_zero
 
 private abbrev halfY_OX124 : EuclideanSpace ℝ (Fin 3) :=
   extChartAt (𝓡∂ 3) (0 : EuclideanHalfSpace 3) 0
@@ -162,7 +161,7 @@ theorem halfSpace_corner_ray_pole_frame :
     ⟨0, c, hc, by simp [v, halfV_OX124]⟩
   have hunit : G.inner halfY_OX124 v v = 1 := by
     have hm : G.inner halfY_OX124 v v = c * c * q := by
-      have hs := DifferentialGeometry.Geometry.Riemannian.Exponential.gInner_smul_self
+      have hs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self
         G halfY_OX124 c halfV_OX124
       exact hs.trans (congrArg (fun r : ℝ => r * q) (pow_two c))
     have hsqrt : q = Real.sqrt q * Real.sqrt q := by

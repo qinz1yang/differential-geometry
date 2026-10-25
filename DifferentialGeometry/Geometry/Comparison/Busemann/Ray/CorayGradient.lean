@@ -77,7 +77,7 @@ theorem gradient_intrinsic_ray_distance_support
   let v : TangentSpace I (gamma s) := (-s) • curveVelocity (I := I) gamma s
   have hvsq : g.inner (gamma s) v v = s ^ 2 := by
     dsimp only [v]
-    rw [gInner_smul_self (I := I) g (gamma s), hspeed, mul_one, neg_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (gamma s), hspeed, mul_one, neg_sq]
   have hvpos : 0 < g.inner (gamma s) v v := hvsq.symm ▸ sq_pos_of_pos hs
   have hvlen : Real.sqrt (g.inner (gamma s) v v) = s := by
     rw [hvsq, Real.sqrt_sq hs.le]
@@ -97,7 +97,7 @@ theorem gradient_intrinsic_ray_distance_support
     change gamma ((-s) * 1 + s) = p
     rw [htime, hgamma0]
   have hvel : (curveVelocity (I := I) delta 1 : E) = (-s) • (u : E) := by
-    have h := curveVelocity_affine (I := I) gamma (-s) s 1
+    have h := curveVelocity_comp_affine (I := I) gamma (-s) s 1
       (hgammaSmooth.contMDiffAt.mdifferentiableAt (by simp))
     rw [htime] at h
     have hz : (curveVelocity (I := I) gamma 0 : E) = (u : E) :=

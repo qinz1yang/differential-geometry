@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
 noncomputable section
 
@@ -50,11 +51,6 @@ private lemma tangent_trivb₀_clmAt_eq_id_of_chartAt_eq
   rw [tangentBundleCore_baseSet, coe_achart]
   exact hb
 
-omit [FiniteDimensional ℝ E] in
-private lemma tangent_trivializationAt_baseSet (b₀ : M) :
-    (trivializationAt E (TangentSpace I) b₀).baseSet = (chartAt H b₀).source :=
-  TangentBundle.trivializationAt_baseSet (𝕜 := ℝ) (I := I) b₀
-
 theorem triv_continuousLinearMapAt_eq_compContinuousLinearMap
     {s : ℕ} (b₀ b : M)
     (hb : b ∈ (trivializationAt E (TangentSpace I) b₀).baseSet)
@@ -90,7 +86,7 @@ theorem multilinear_trivAt_symmL_apply_eq_self_on_locality
         (Bundle.continuousMultilinearMap ℝ s E (TangentSpace I)) b₀).symmL ℝ b T :
         ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) = T := by
   have h_base : b ∈ (trivializationAt E (TangentSpace I) b₀).baseSet := by
-    rw [tangent_trivializationAt_baseSet (I := I) b₀]
+    rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source (I := I) b₀]
     exact h_source
   have h_clmAt_id := tangent_trivb₀_clmAt_eq_id_of_chartAt_eq (I := I) (M := M)
     h_chart h_source
@@ -113,7 +109,7 @@ theorem multilinear_trivAt_continuousLinearMapAt_apply_eq_self_on_locality
         ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) =
       (T : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) := by
   have h_base : b ∈ (trivializationAt E (TangentSpace I) b₀).baseSet := by
-    rw [tangent_trivializationAt_baseSet (I := I) b₀]
+    rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source (I := I) b₀]
     exact h_source
   have h_symmL_id := tangent_trivb₀_symmL_eq_id_of_chartAt_eq (I := I) (M := M)
     h_chart h_source

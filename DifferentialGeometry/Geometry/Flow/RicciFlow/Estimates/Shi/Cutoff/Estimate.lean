@@ -26,44 +26,6 @@ variable [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M
 variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
-omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] [I.Boundaryless]
-  [VectorBundle Real E (TangentSpace I : M → Type _)] in
-private theorem sum_regularity_nhds
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
-    {κ : Type*} (s : Finset κ)
-    (u : κ → Real → M → Real) (T t : Real) (x : M)
-    (htime : ∀ i ∈ s, DifferentiableWithinAt Real
-      (fun a : Real => u i a x) (Set.Icc 0 T) t)
-    (hspace : ∀ i ∈ s, ∀ᶠ y in 𝓝 x,
-      MDifferentiableAt I 𝓘(Real, Real) (u i t) y)
-    (hgrad : ∀ i ∈ s,
-      MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun y : M =>
-        gradientFun (I := I) (G.metric t) (u i t) y) x) :
-    DifferentiableWithinAt Real
-        (fun a : Real => ∑ i ∈ s, u i a x) (Set.Icc 0 T) t ∧
-      (∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(Real, Real)
-        (fun z : M => ∑ i ∈ s, u i t z) y) ∧
-      MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun y : M =>
-        gradientFun (I := I) (G.metric t)
-          (fun z : M => ∑ i ∈ s, u i t z) y) x := by
-  classical
-  refine ⟨DifferentiableWithinAt.fun_sum htime, ?_,
-    mdifferentiableAt_gradientFun_finset_sum (G.metric t) s
-      (fun i => u i t) x hspace hgrad⟩
-  filter_upwards [(Filter.eventually_all_finset s).mpr hspace] with y hy
-  clear htime hgrad hspace
-  induction s using Finset.induction_on with
-  | empty => simpa only [Finset.sum_empty] using mdifferentiableAt_const
-  | @insert i s hi ih =>
-      have hhead := hy i (Finset.mem_insert_self i s)
-      have htail := ih (fun j hj => hy j (Finset.mem_insert_of_mem hj))
-      rw [show (fun z => ∑ j ∈ insert i s, u j t z) =
-          u i t + (fun z => ∑ j ∈ s, u j t z) by
-        funext z
-        simp only [Finset.sum_insert hi, Pi.add_apply]]
-      exact hhead.add htail
-
 def TowerNormGradUpTo
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     (B : BernsteinTower (I := I) G) (m : Nat) : Prop :=

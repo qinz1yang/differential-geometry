@@ -285,7 +285,7 @@ variable [ConnectedSpace M]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-private theorem avr_mem_ball_iff (g : SmoothRiemannianMetric I M) (p x : M) (r : ℝ) :
+theorem avr_mem_ball_iff (g : SmoothRiemannianMetric I M) (p x : M) (r : ℝ) :
     x ∈ riemannianBallOf g p r ↔ (riemannianEDistOf g p x).toReal < r := by
   let _ : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
@@ -300,7 +300,7 @@ private theorem avr_mem_ball_iff (g : SmoothRiemannianMetric I M) (p x : M) (r :
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-private theorem avr_real_distance_triangle (g : SmoothRiemannianMetric I M) (p q x : M) :
+theorem avr_real_distance_triangle (g : SmoothRiemannianMetric I M) (p q x : M) :
     (riemannianEDistOf g p x).toReal ≤
       (riemannianEDistOf g p q).toReal + (riemannianEDistOf g q x).toReal := by
   let _ : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
@@ -318,7 +318,7 @@ private theorem avr_real_distance_triangle (g : SmoothRiemannianMetric I M) (p q
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-private theorem avr_real_distance_comm (g : SmoothRiemannianMetric I M) (p q : M) :
+theorem avr_real_distance_comm (g : SmoothRiemannianMetric I M) (p q : M) :
     (riemannianEDistOf g p q).toReal = (riemannianEDistOf g q p).toReal := by
   let _ : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
   exact congrArg ENNReal.toReal (Manifold.riemannianEDist_comm (I := I) (x := p) (y := q))
@@ -349,7 +349,7 @@ theorem riemannianBallOf_basepoint_sandwich (g : SmoothRiemannianMetric I M)
 
 end IntrinsicBalls
 
-private theorem avr_radius_denominator_change (g : SmoothRiemannianMetric I M)
+theorem avr_radius_denominator_change (g : SmoothRiemannianMetric I M)
     (p : M) (r a : ℝ) (ha : 0 < a) :
     riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p (a * r)) /
         (euclideanUnitBallVolume (Module.finrank ℝ E) *
@@ -410,7 +410,7 @@ theorem asymptoticVolumeRatio_basepoint_le_mul
       have hscale : R ≤ (1 + delta) * R := by nlinarith
       have hball : riemannianBallOf g q R ⊆ riemannianBallOf g p ((1 + delta) * R) :=
         (riemannianBallOf_subset_add_distance g p q R).trans
-          (riemannianBallOf_mono g p hRlarge)
+          (DifferentialGeometry.riemannianBallOf_mono g p hRlarge)
       have hvolume := measure_mono (μ := riemannianVolumeMeasure (I := I) (M := M) g) hball
       calc
         asymptoticVolumeRatio g q ≤ normalizedBallVolumeRatio g q R :=

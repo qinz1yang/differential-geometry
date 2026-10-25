@@ -65,26 +65,20 @@ section RealLine
 local instance nezero_finrank_real_row_F7LFR11b : NeZero (Module.finrank ℝ ℝ) :=
   ⟨by rw [Module.finrank_self]; decide⟩
 
-private theorem realFrame_enorm_row_F7LFR11b : ∀ (x : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) x),
-    ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (realFrameMetric.inner x w w)) := by
-  intro x w
-  change ‖(w : ℝ)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (w : ℝ) w))
-  rw [← norm_eq_sqrt_real_inner, ← ofReal_norm]
-
 theorem realFrame_exactSplitting_regularity :
     letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
-      realFrame_enorm_row_F7LFR11b realFrameSplitting.{0}
+      realFrame_enorm realFrameSplitting.{0}
     letI := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-      realFrame_enorm_row_F7LFR11b realFrameSplitting.{0}
+      realFrame_enorm realFrameSplitting.{0}
     CompleteSpace {x : ℝ // (realFrameSplitting.{0} x).fst = 0} ∧
       ∀ p : ℝ × {x : ℝ // (realFrameSplitting.{0} x).fst = 0},
-        splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrame_enorm_row_F7LFR11b
+        splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrame_enorm
             realFrameSplitting.{0} p =
           realFrameSplitting.{0}.symm (toLp 2 (p.1, (realFrameSplitting.{0} p.2.val).snd)) := by
   let _ := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
-    realFrame_enorm_row_F7LFR11b realFrameSplitting.{0}
+    realFrame_enorm realFrameSplitting.{0}
   let _ := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-    realFrame_enorm_row_F7LFR11b realFrameSplitting.{0}
+    realFrame_enorm realFrameSplitting.{0}
   exact ⟨completeSpace_splittingFactor realFrameSplitting.{0}, fun p => rfl⟩
 
 end RealLine

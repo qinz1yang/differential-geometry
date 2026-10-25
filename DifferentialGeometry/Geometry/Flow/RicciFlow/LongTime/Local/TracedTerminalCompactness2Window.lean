@@ -20,37 +20,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem centered_ball_in_scaled_buffer_window_P6WA (g : SmoothRiemannianMetric I M)
-    {Q R r : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hr : 0 < r) {x z : M}
-    (hK : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)))
-    (hz : riemannianEDistOf (scaleMetric Q hQ g) x z < ENNReal.ofReal R) :
-    IsCompact (riemannianClosedBallOf g z (r / Real.sqrt Q)) ∧
-      riemannianBallOf g z (r / Real.sqrt Q) ⊆
-        interior (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)) := by
-  have h := isCompact_closedBall_of_mem_ball
-    (edist := fun y z => riemannianEDistOf (scaleMetric Q hQ g) z y)
-    (fun x y z =>
-      (riemannianEDistOf_triangle (scaleMetric Q hQ g) z y x).trans_eq (add_comm _ _))
-    (fun x r => isClosed_riemannianClosedBallOf (scaleMetric Q hQ g) x r)
-    (fun x r => isOpen_lt (Riemannian.continuous_riemannianEDist (scaleMetric Q hQ g) x)
-      continuous_const)
-    hR.le hr.le hK hz
-  have heq : riemannianClosedBallOf (scaleMetric Q hQ g) z r =
-      riemannianClosedBallOf g z (r / Real.sqrt Q) := by
-    conv_lhs => rw [show r = Real.sqrt Q * (r / Real.sqrt Q) by field_simp]
-    exact riemannianClosedBallOf_scaleMetric Q hQ g z _
-  have heqball : riemannianBallOf (scaleMetric Q hQ g) z r =
-      riemannianBallOf g z (r / Real.sqrt Q) := by
-    conv_lhs => rw [show r = Real.sqrt Q * (r / Real.sqrt Q) by field_simp]
-    exact riemannianBallOf_scaleMetric Q hQ g z _
-  have hcomp : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ g) z r) := h.2.1
-  rw [heq] at hcomp
-  refine ⟨hcomp, ?_⟩
-  have hball : riemannianBallOf (scaleMetric Q hQ g) z r ⊆
-      interior (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)) := h.2.2
-  rw [heqball] at hball
-  exact hball
-
 end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
@@ -203,7 +172,7 @@ theorem
     (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
     (x (phi i)) (R + r)
   have hKU : ∀ y ∈ K, y.val ∈ U (phi i) := fun y hy =>
-    hU (phi i) y (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr hrho hy)
+    hU (phi i) y (DifferentialGeometry.riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr hrho hy)
   let Fv : V → (G (phi i)).terminalRegularOpen := fun z => F.map i z.val
   have hFv : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Fv := by
     apply DifferentialGeometry.isLocalDiffeomorph_restrict_open V
@@ -233,7 +202,7 @@ theorem
     hmetric, hslabs, hlast, hterminal, ?_⟩
   intro m t ht z
   obtain ⟨hcompactZ, hballZ⟩ :=
-    Geometry.Metric.centered_ball_in_scaled_buffer_window_P6WA (L (phi i)).metric
+    Geometry.Metric.centered_ball_in_scaled_buffer (L (phi i)).metric
     (zero_lt_one.trans_le (hQ (phi i))) hR hr hK (hnear z)
   have hpoint : (H (phi i)).backwardSurvivorIncomingFootprintMap first (last (phi i)) hle
       (G (phi i)) K (Ψ z) = Fv z := congrFun hmap z

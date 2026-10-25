@@ -368,68 +368,6 @@ private lemma centredOrthoFrameCoordMatrix_mdiffAt
     (h_contMDiffOn b hb_base).contMDiffAt (h_open.mem_nhds hb_base)
   exact h_contMDiffAt.mdifferentiableAt (by simp)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma centred_chartBasisVecFiber_mdiffAt
-    (α : M) (k : Fin (Module.finrank ℝ E)) {b : M}
-    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun z : M => TotalSpace.mk' E (E := TangentSpace I) z
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)) b := by
-  classical
-  have h_contMDiffOn := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α k
-  have h_open : IsOpen (trivializationAt E (TangentSpace I) α).baseSet :=
-    (trivializationAt E (TangentSpace I) α).open_baseSet
-  have h_contMDiffAt : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α k) b :=
-    (h_contMDiffOn b hb).contMDiffAt (h_open.mem_nhds hb)
-  exact h_contMDiffAt.mdifferentiableAt (by simp)
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma centred_covApply_chartBasisVecFiber_T₀_mdiffAt
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (T₀ : Integral.L2.SmoothCcTensor g r s)
-    (k : Fin (Module.finrank ℝ E)) {b : M}
-    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g))
-          (fun w : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k w)
-          (fun w : M => T₀.toSection w) z)) b := by
-  classical
-  have hcov_RS_smooth :
-      CovariantDerivative.ContMDiffCovariantDerivative
-        (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)) ∞ := inferInstance
-  have hT₀_smooth :
-      ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z (T₀.toSection z)) :=
-    T₀.toSection.contMDiff
-  have hX_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun z : M => TotalSpace.mk' E (E := TangentSpace I) z
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)) b :=
-    centred_chartBasisVecFiber_mdiffAt (I := I) (M := M) α k (b := b) hb
-  have hHomSec_on :
-      ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r s ℝ E)) ∞
-        (fun z : M => TotalSpace.mk' (E →L[ℝ] TensorRSModel r s ℝ E)
-          (E := fun w : M => TangentSpace I w →L[ℝ] TensorRSSpace r s I w) z
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun (fun w : M => T₀.toSection w) z))
-        Set.univ :=
-    hcov_RS_smooth.contMDiff.contMDiff hT₀_smooth.contMDiffOn
-  have hHomSec_at :
-      MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (E →L[ℝ] TensorRSModel r s ℝ E)
-          (E := fun w : M => TangentSpace I w →L[ℝ] TensorRSSpace r s I w) z
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun (fun w : M => T₀.toSection w) z)) b :=
-    ((hHomSec_on.contMDiffAt (Filter.univ_mem))).mdifferentiableAt (by simp)
-  exact MDifferentiableAt.clm_bundle_apply (b := id) hHomSec_at hX_at
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma centred_covApply_frameVec_eq_coord_sum
@@ -466,153 +404,6 @@ private lemma centred_covApply_frameVec_eq_coord_sum
   refine Finset.sum_congr rfl ?_
   intro k _
   rw [L.map_smul]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma centred_finsum_smul_section_mdiffAt
-    {ι : Type*} (s_finset : Finset ι)
-    (r s : ℕ) (f : ι → M → ℝ)
-    (σ : ι → Π z : M, TensorRSSpace r s I z) {b : M}
-    (hf : ∀ i ∈ s_finset, MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) b)
-    (hσ : ∀ i ∈ s_finset, MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z (σ i z)) b) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z
-        (∑ i ∈ s_finset, f i z • σ i z)) b := by
-  classical
-  induction s_finset using Finset.induction_on with
-  | empty =>
-    have h0 : (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z
-        (∑ i ∈ (∅ : Finset ι), f i z • σ i z)) =
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z (0 : TensorRSSpace r s I z)) := by
-      funext z; simp
-    rw [h0]
-    exact mdifferentiableAt_zeroSection (𝕜 := ℝ)
-      (E := fun z : M => TensorRSSpace r s I z) (F := TensorRSModel r s ℝ E)
-  | @insert k₀ t hk₀t ih =>
-    have hf_k₀ : MDifferentiableAt I 𝓘(ℝ, ℝ) (f k₀) b :=
-      hf k₀ (Finset.mem_insert_self k₀ t)
-    have hσ_k₀ : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z (σ k₀ z)) b :=
-      hσ k₀ (Finset.mem_insert_self k₀ t)
-    have hf_rest : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) b := fun i hi =>
-      hf i (Finset.mem_insert_of_mem hi)
-    have hσ_rest : ∀ i ∈ t, MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z (σ i z)) b :=
-      fun i hi => hσ i (Finset.mem_insert_of_mem hi)
-    have hrest := ih hf_rest hσ_rest
-    have hsplit : (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z
-        (∑ i ∈ insert k₀ t, f i z • σ i z)) =
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z
-        ((fun w : M => f k₀ w • σ k₀ w) z + (fun w : M => ∑ i ∈ t, f i w • σ i w) z)) := by
-      funext z
-      congr 1
-      rw [Finset.sum_insert hk₀t]
-    rw [hsplit]
-    have hf_k₀_σ : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z
-          ((fun w : M => f k₀ w • σ k₀ w) z)) b := by
-      have := MDifferentiableAt.smul_section (𝕜 := ℝ)
-        (E := fun z : M => TensorRSSpace r s I z) (F := TensorRSModel r s ℝ E)
-        (f := f k₀) (s := σ k₀) (x₀ := b) hf_k₀ hσ_k₀
-      exact this
-    exact mdifferentiableAt_add_section hf_k₀_σ hrest
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma centred_cov_RS_finsum_smul_section_leibniz_apply
-    {ι : Type*} (s_finset : Finset ι)
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (f : ι → M → ℝ) (σ : ι → Π z : M, TensorRSSpace r s I z) {b : M}
-    (hf : ∀ i ∈ s_finset, MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) b)
-    (hσ : ∀ i ∈ s_finset, MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z (σ i z)) b)
-    (v : TangentSpace I b) :
-    (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun
-        (fun z : M => ∑ i ∈ s_finset, f i z • σ i z) b v =
-      ∑ i ∈ s_finset,
-        (f i b • (TensorRSNabla.tensorRSCovariantDerivative I M r s
-            (LeviCivita (I := I) g)).toFun (σ i) b v +
-          mvfderiv (I := I) (f i) b v • σ i b) := by
-  classical
-  induction s_finset using Finset.induction_on with
-  | empty =>
-    have h0 : (fun z : M => (∑ i ∈ (∅ : Finset ι), f i z • σ i z :
-        TensorRSSpace r s I z)) = (fun _ : M => 0) := by
-      funext z; simp
-    rw [h0]
-    have hZero : (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun
-        (fun _ : M => (0 : TensorRSSpace r s I _)) b = 0 :=
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).isCovariantDerivativeOn.zero (hx := Set.mem_univ b)
-    rw [hZero]
-    simp
-  | @insert k t hkt ih =>
-    have hf_k : MDifferentiableAt I 𝓘(ℝ, ℝ) (f k) b :=
-      hf k (Finset.mem_insert_self k t)
-    have hσ_k : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z (σ k z)) b :=
-      hσ k (Finset.mem_insert_self k t)
-    have hf_rest : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) b := fun i hi =>
-      hf i (Finset.mem_insert_of_mem hi)
-    have hσ_rest : ∀ i ∈ t, MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z (σ i z)) b :=
-      fun i hi => hσ i (Finset.mem_insert_of_mem hi)
-    have hsum_apply : ∀ z : M, (∑ i ∈ insert k t, f i z • σ i z :
-        TensorRSSpace r s I z) =
-        f k z • σ k z + ∑ i ∈ t, f i z • σ i z := by
-      intro z; rw [Finset.sum_insert hkt]
-    have h_fkσk_mdiff : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z (f k z • σ k z)) b :=
-      MDifferentiableAt.smul_section (𝕜 := ℝ)
-        (E := fun z : M => TensorRSSpace r s I z) (F := TensorRSModel r s ℝ E)
-        (f := f k) (s := σ k) (x₀ := b) hf_k hσ_k
-    have h_sum_mdiff : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z (∑ i ∈ t, f i z • σ i z)) b :=
-      centred_finsum_smul_section_mdiffAt (I := I) (M := M)
-        (s_finset := t) r s f σ (b := b) hf_rest hσ_rest
-    have hfun_eq :
-        (fun z : M => ∑ i ∈ insert k t, f i z • σ i z) =
-        ((fun z : M => f k z • σ k z) + (fun z : M => ∑ i ∈ t, f i z • σ i z)) := by
-      funext z
-      change ∑ i ∈ insert k t, f i z • σ i z =
-        (fun z : M => f k z • σ k z) z + (fun z : M => ∑ i ∈ t, f i z • σ i z) z
-      rw [hsum_apply z]
-    rw [hfun_eq]
-    rw [(TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).isCovariantDerivativeOn.add
-      (σ := fun z : M => f k z • σ k z)
-      (σ' := fun z : M => ∑ i ∈ t, f i z • σ i z)
-      (x := b) h_fkσk_mdiff h_sum_mdiff]
-    have h_leib_k := (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).isCovariantDerivativeOn.leibniz
-      (σ := σ k) (g := f k) (x := b) hσ_k hf_k
-    have h_smul_form : (fun z : M => f k z • σ k z) = (f k • σ k :
-        Π z : M, TensorRSSpace r s I z) := rfl
-    rw [h_smul_form]
-    rw [h_leib_k]
-    have h_ih := ih hf_rest hσ_rest
-    rw [add_apply]
-    rw [h_ih]
-    rw [Finset.sum_insert hkt]
-    rw [add_apply, smul_apply,
-        ContinuousLinearMap.smulRight_apply]
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma centred_cov_RS_covApply_frameVec_eq_coord_expansion
@@ -666,12 +457,12 @@ private lemma centred_cov_RS_covApply_frameVec_eq_coord_expansion
   have hσ : ∀ k, MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun z => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun w : M => TensorRSSpace r s I w) z (σ k z)) b :=
-    fun k => centred_covApply_chartBasisVecFiber_T₀_mdiffAt
+    fun k => covApply_chartBasisVecFiber_T₀_mdiffAt
       (I := I) (M := M) g r s α T₀ k hb_base
   have hS : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun z => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun w : M => TensorRSSpace r s I w) z (S z)) b :=
-    centred_finsum_smul_section_mdiffAt (I := I) (M := M)
+    finsum_smul_section_mdiffAt (I := I) (M := M)
       (s_finset := Finset.univ) r s C σ (fun k _ => hC k) (fun k _ => hσ k)
   have hEvent : ∀ᶠ z in 𝓝 b, τ z = S z := by
     filter_upwards [(chartLeviCivitaGoodSet_isOpen (I := I) α).mem_nhds hb] with z hz
@@ -687,7 +478,7 @@ private lemma centred_cov_RS_covApply_frameVec_eq_coord_expansion
       hz
   have hReplace : cov_RS.toFun τ b = cov_RS.toFun S b :=
     cov_RS.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hτ hS (Filter.univ_mem) hEvent
-  have hLeibniz := centred_cov_RS_finsum_smul_section_leibniz_apply
+  have hLeibniz := cov_RS_finsum_smul_section_leibniz_apply
     (I := I) (M := M) (s_finset := Finset.univ) (g := g) (r := r) (s := s)
     (f := C) (σ := σ) (b := b) (hf := fun k _ => hC k) (hσ := fun k _ => hσ k) (v := v)
   change cov_RS.toFun τ b v =
@@ -813,7 +604,7 @@ private lemma chartProjCLM_covApply_chartBasis_eq_euclidPartial_add_lowerOrder
       (I := I) (M := M) g r s T₀ α m (b := b) hb
   rw [hAbstract]
   have hComp :=
-    covDerivComponent_eq_euclidPartial_add_lowerOrder
+    DifferentialGeometry.Analysis.Laplacian.TensorRegularity.covDerivComponent_eq_euclidPartial_add_lowerOrder
     (I := I) (M := M) g r s T₀ α m Idx Jdx (y := y) hy_mem
   rw [chartProjCLM_apply]
   rw [hroundtrip] at hComp

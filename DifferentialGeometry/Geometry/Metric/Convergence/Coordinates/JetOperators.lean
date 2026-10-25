@@ -37,7 +37,7 @@ private theorem chartGram_jet2_smooth (g : SmoothRiemannianMetric I M) (p : M)
   have h1 := h.fderiv_of_isOpen hW (m := ∞) (by simp)
   exact h.prodMk (h1.prodMk (h1.fderiv_of_isOpen hW (m := ∞) (by simp)))
 
-private theorem chartGram_jet2_det_ne (g : SmoothRiemannianMetric I M) (p : M)
+theorem chartGram_jet2_det_ne (g : SmoothRiemannianMetric I M) (p : M)
     {y : E} (hy : y ∈ (extChartAt I p).target) :
     (Matrix.of (jet2 (chartGramPi (I := I) g p) y).1).det ≠ 0 := by
   have hbase : (extChartAt I p).symm y ∈

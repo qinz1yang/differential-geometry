@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -13,16 +14,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.scaleMetric_restrictOpen
-  ObservedHistory.scaleMetric_restrictOpenOfSubset
-  ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.exists_curvDerivNorm_bound_of_window
-  ObservedHistory.scaled_volume_ball_ge_of_isTracedRegion
-  ObservedHistory.riemannianBallOf_scaleMetric_eq
-  ObservedHistory.riemannianClosedBallOf_scaleMetric_eq
-  ObservedHistory.exists_small_volume_radius from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpen ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.exists_curvDerivNorm_bound_of_window ObservedHistory.scaled_volume_ball_ge_of_isTracedRegion ObservedHistory.riemannianBallOf_scaleMetric_eq ObservedHistory.riemannianClosedBallOf_scaleMetric_eq ObservedHistory.exists_small_volume_radius from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
 namespace ObservedHistory
 
@@ -104,17 +96,6 @@ private theorem exists_isScaledSurvivorData_of_isTracedRegion (H : ObservedHisto
   · intro s hs j hdom
     change scaleMetric R hR (S.base.metric ((t : ℝ) + s / R)) = _
     rw [hmetric j _ (ObservedHistory.mem_Icc_of_mem_window hR ha hs) hdom]
-
-private theorem trace_normSq_eq_of_index_eq {K : ObservedHistory.{u}}
-    {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
-    (A : BackwardPointTrace K first last hle x) {j k : Fin (K.eventCount + 1)} (hjk : j = k)
-    (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last) (v : ℝ) :
-    normSq0S (K.stageMetric j v) (A.point j hj hjl) 4
-      (metricRm04At (K.stageMetric j v) (A.point j hj hjl)) =
-    normSq0S (K.stageMetric k v) (A.point k hk hkl) 4
-      (metricRm04At (K.stageMetric k v) (A.point k hk hkl)) := by
-  subst hjk
-  rfl
 
 private theorem pow_four_mul_le_one_of_scaled {r r'' R N : ℝ} (hR : 0 < R) (hr'' : 0 ≤ r'')
     (hle : r'' ≤ r / Real.sqrt R) (hN : 0 ≤ N) (h : r ^ 4 * (R⁻¹ ^ (0 + 2) * N) ≤ 1) :
@@ -212,7 +193,7 @@ private theorem isParabolicallyRmControlledBall_of_isScaledSurvivorData
   have hbT : b ≤ vT := hIoc.1.le
   have hTv : vT ≤ vI := hIoc.2
   have hb := hslab vT hbT hTv
-  rw [trace_normSq_eq_of_index_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
+  rw [RetainedCoreHistory.trace_normSq_eq_of_stage_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
     (hf'.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
     (p := ⟨A.point i.castSucc hf' (i.castSucc_lt_succ.le.trans hl),
@@ -292,14 +273,14 @@ private theorem volume_ball_ge_of_isScaledSurvivorData (H : ObservedHistory.{u})
       exact H.isParabolicallyRmControlledBall_of_isScaledSurvivorData t hR a ha f hf hc hp hr''.1
         hr''.2.le hwin hσ vI rfl hav hvt b hbv rfl w (fun s hs => hcurv s hs w (by
           rw [hball']
-          exact riemannianBallOf_mono _ _ hr''.2.le hw))
+          exact DifferentialGeometry.riemannianBallOf_mono _ _ hr''.2.le hw))
     have hv := hnc vI (f j z) r'' hvt (hr''.2.le.trans (by
       rw [hr', div_le_iff₀ hsR]
       exact hrρ)) hpc
     rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hr''.1.le]
     refine hv.trans ?_
     rw [← hveq]
-    exact MeasureTheory.measure_mono (riemannianBallOf_mono _ _ hr''.2.le)
+    exact MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ hr''.2.le)
   have hlim : ENNReal.ofReal (κ * r' ^ 3) ≤
       Integral.Measure.riemannianVolumeMeasure ThreeModel W (localPullMetric G (f j) (hf j))
         (riemannianBallOf (localPullMetric G (f j) (hf j)) z r') := by
@@ -512,7 +493,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_isTracedRegion
       (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) x 1) := by
       rw [hn.2.2.1]
-      apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
+      apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
       refine (riemannianClosedBallOf_subset_of_add_radius_le _ (Nat.cast_nonneg _) zero_le_one
         ?_ hx).trans (hsubW k n hn)
       exact_mod_cast (le_rfl : k + 1 + 1 ≤ k + 2)

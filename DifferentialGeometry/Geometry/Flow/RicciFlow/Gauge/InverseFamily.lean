@@ -29,15 +29,6 @@ theorem Diffeomorph.pbMetric_symm
   rw [Diffeomorph.pullbackMetric_trans, Φ.symm_trans_self,
     Diffeomorph.pullbackMetric_refl]
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-  [SigmaCompactSpace M] in
-theorem Diffeomorph.pbMetric_self
-    (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M) :
-    Diffeomorph.pullbackMetric
-        (Diffeomorph.pullbackMetric g Φ.symm) Φ = g := by
-  rw [Diffeomorph.pullbackMetric_trans, Φ.self_trans_symm,
-    Diffeomorph.pullbackMetric_refl]
-
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
   [IsManifold I ∞ M]
@@ -227,7 +218,7 @@ theorem ricci_pullback
   have h_metric := hRF_deriv t ht_Ico ((Φ_fam t : M → M) x)
     (mfderiv I I (Φ_fam t : M → M) x v)
     (mfderiv I I (Φ_fam t : M → M) x w)
-  have h_push := flow_slot_pos (I := I) (g_RF t) Y T Φ_fam hYode hjoint
+  have h_push := Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt (I := I) (g_RF t) Y T Φ_fam hYode hjoint
     t ht x v w
   obtain ⟨Q', hQ'⟩ := evalForm_joint (I := I) g_RF T Φ_fam hjoint hgram_RF
     t ht x v w

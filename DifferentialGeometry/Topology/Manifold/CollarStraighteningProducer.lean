@@ -191,13 +191,13 @@ private theorem halfSpaceOneLift_zero : halfSpaceOneLift (0 : ℝ) = 0 := by
   rw [show (0 : ℝ) = ((0 : EuclideanHalfSpace 1).1 0) from rfl]
   exact halfSpaceOneLift_eq_self 0
 
-private theorem zero_mem_boundary_halfSpaceOne :
+theorem zero_mem_boundary_halfSpaceOne :
     (0 : EuclideanHalfSpace 1) ∈ (𝓡∂ 1).boundary (EuclideanHalfSpace 1) := by
   change (Subtype.val (0 : EuclideanHalfSpace 1)) ∈ frontier (range Subtype.val)
   rw [range_euclideanHalfSpace, frontier_halfSpace]
   rfl
 
-private theorem sphereTwoBasePoint_mem :
+theorem sphereTwoBasePoint_mem :
     EuclideanSpace.single (0 : Fin 3) (1 : ℝ) ∈
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
   rw [Metric.mem_sphere, dist_eq_norm, sub_zero]

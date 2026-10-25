@@ -35,21 +35,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-private lemma thickening_mono_of_lt
-    {β : Type*} [PseudoEMetricSpace β]
-    {r r' : ℝ} (hr_lt : r < r') (K : Set β) :
-    Metric.thickening r K ⊆ Metric.thickening r' K := by
-  intro y hy
-  refine Metric.mem_thickening_iff_infEDist_lt.mpr ?_
-  have h := Metric.mem_thickening_iff_infEDist_lt.mp hy
-  exact lt_of_lt_of_le h (ENNReal.ofReal_le_ofReal hr_lt.le)
-
-private lemma self_subset_thickening_of_pos
-    {β : Type*} [PseudoEMetricSpace β]
-    {r : ℝ} (hr_pos : 0 < r) (K : Set β) :
-    K ⊆ Metric.thickening r K :=
-  Metric.self_subset_thickening hr_pos K
-
 omit [CompleteSpace E] in
 private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -119,7 +104,7 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
   have hη_in_Ω' : tsupport η ⊆ Ω' := by
     refine hη_tsupp_in_Ω_η.trans ?_
     rw [hΩ_η_def, hΩ'_def]
-    exact thickening_mono_of_lt (by linarith) K_α
+    exact Laplacian.thickening_mono_of_lt (by linarith) K_α
   have hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ ε →
       Metric.cthickening |h| (tsupport η) ⊆ Ω' := by
     intro h hh

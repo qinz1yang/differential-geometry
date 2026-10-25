@@ -128,7 +128,7 @@ theorem isSolution
     simpa only [hD, RealTimeInterval.openInterval] using
       (DifferentialGeometry.RicciFlow.rm04Cont_interior_of_chartGram
         (I := I) co.gInf a b hgram)
-  exact DifferentialGeometry.RicciFlow.isSolutionOn_of_regularity (I := I)
+  exact DifferentialGeometry.RicciFlow.isSolutionOn_of_reg (I := I)
     co.gInf hsmooth hpde hscalarCont hscalarTime hricciCont hrm04Cont
 
 end OpenMetricConvergenceData

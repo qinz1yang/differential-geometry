@@ -53,7 +53,7 @@ theorem trace_bounds_of_fixed_vector (L : E3 ≃ₗᵢ[ℝ] E3) (q : E3) (hq : q
   rw [hfirst]
   constructor <;> linarith [hlow 1, hlow 2, hhigh 1, hhigh 2]
 
-private theorem det_eq_one_of_pos (L : E3 ≃ₗᵢ[ℝ] E3)
+theorem det_eq_one_of_pos (L : E3 ≃ₗᵢ[ℝ] E3)
     (hpos : 0 < LinearMap.det L.toLinearMap) : LinearMap.det L.toLinearMap = 1 := by
   classical
   let e := EuclideanSpace.basisFun (Fin 3) ℝ
@@ -125,7 +125,7 @@ theorem trace_cases_of_lattice
     intro hz0
     rw [hz0, norm_zero] at hqnorm
     norm_num at hqnorm
-  have hbounds := trace_bounds_of_fixed_vector L q hq hfixq
+  have hbounds := DifferentialGeometry.Geometry.EuclideanAffine.trace_bounds_of_fixed_vector L q hq hfixq
   rw [hz] at hbounds
   have hlo : (-1 : ℤ) ≤ z := by exact_mod_cast hbounds.1
   have hhi : z ≤ (3 : ℤ) := by exact_mod_cast hbounds.2

@@ -27,7 +27,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
-private theorem cylinder_metric_zero_eq_round (C : CylinderReference) :
+theorem cylinder_metric_zero_eq_round (C : CylinderReference) :
     C.metric 0 = Geometry.Metric.roundCylinderMetric := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w

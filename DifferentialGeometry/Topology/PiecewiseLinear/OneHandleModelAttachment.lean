@@ -392,7 +392,7 @@ theorem isSmoothHandleStage_adjunction_of_oneHandleCollar
     fun b => hExtr ▸ mem_range_self b
   have hWeq : range Ext ∪ oneHandleCollar a = Metric.closedBall 0 1 ∪ oneHandleCollar a := by
     rw [hExtr]
-  refine isSmoothHandleStage_adjunction_of_modelCharts hi hψ hExt ?_ ?_ ?_ hV hθV hΘO hΘθ hθΘ
+  refine isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding hi hψ hExt ?_ ?_ ?_ hV hθV hΘO hΘθ hθΘ
     hΘi hθs hΘs (oneHandleChartSource a) (isOpen_oneHandleChartSource a)
     (oneHandleChartTarget a) (isOpen_oneHandleChartTarget a) oneHandleChartVec oneHandleChartInv
     ?_ ?_ ?_ (oneHandleChart_right a) ?_ (continuousOn_oneHandleChartInv a) (Rim := twoHandleRim)

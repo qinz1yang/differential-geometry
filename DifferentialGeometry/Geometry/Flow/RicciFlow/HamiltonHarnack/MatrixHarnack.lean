@@ -15,6 +15,7 @@ import DifferentialGeometry.Geometry.Metric.Restriction
 import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
 import DifferentialGeometry.Geometry.Metric.MatrixHarnack
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
 
 set_option autoImplicit false
 
@@ -1512,48 +1513,6 @@ private theorem hamiltonMFamilyField_hasDerivAt
   exact hAt.congr_deriv hAt.deriv.symm
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem hamiltonRmReact_add_ricci_slot_actions_matrix
-    {Idx : Type*} [Fintype Idx]
-    (R : Idx -> Idx -> Idx -> Idx -> Real)
-    (Ric : Idx -> Idx -> Real)
-    (hRm : Rm04Symm R)
-    (hTrace : curvatureRicciTraceComponents R Ric)
-    (a b c d : Idx) :
-    DifferentialGeometry.Geometry.Connection.hamiltonRmReact
-        (fun q => R (q 0) (q 1) (q 2) (q 3)) ![a, b, c, d] +
-        (∑ p : Idx, Ric a p * R p b c d) +
-        (∑ p : Idx, Ric b p * R a p c d) +
-        (∑ p : Idx, Ric c p * R a b p d) +
-        (∑ p : Idx, Ric d p * R a b c p) =
-      hamiltonRmReactionComponent R a b c d := by
-  classical
-  have htrace' (i j : Idx) : (∑ e : Idx, R i e j e) = -Ric i j := by
-    calc
-      (∑ e : Idx, R i e j e) = ∑ e : Idx, -R e i j e := by
-        refine Finset.sum_congr rfl fun e _ => ?_
-        rw [hRm.swap12]
-      _ = -(∑ e : Idx, R e i j e) := by rw [Finset.sum_neg_distrib]
-      _ = -Ric i j := by rw [hTrace]
-  have hslot (i : Idx) (F : Idx -> Real) :
-      (∑ e : Idx, ∑ f : Idx, R i e f e * F f) =
-        -(∑ f : Idx, Ric i f * F f) := by
-    calc
-      (∑ e : Idx, ∑ f : Idx, R i e f e * F f) =
-          ∑ f : Idx, ∑ e : Idx, R i e f e * F f := Finset.sum_comm
-      _ = ∑ f : Idx, (∑ e : Idx, R i e f e) * F f := by
-        refine Finset.sum_congr rfl fun f _ => ?_
-        rw [Finset.sum_mul]
-      _ = -(∑ f : Idx, Ric i f * F f) := by
-        simp only [htrace', neg_mul, Finset.sum_neg_distrib]
-  unfold DifferentialGeometry.Geometry.Connection.hamiltonRmReact
-    hamiltonRmReactionComponent hamiltonBComponent
-  simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val, neg_mul, sub_neg_eq_add]
-  rw [hslot a (fun f => R f b c d), hslot b (fun f => R a f c d),
-    hslot c (fun f => R a b f d), hslot d (fun f => R a b c f)]
-  ring
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem ricciEnd_repr_orthonormal_matrix
     {x : M} {Idx : Type*} [Finite Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M)
@@ -1737,7 +1696,7 @@ private theorem hamiltonK_fixedHeat_component
     hamiltonTensor0SOfComponents_apply, hrough, haction]
   rw [hswapSlots, hRfun]
   change _ = hamiltonRmReactionComponent R a b d c
-  have hreaction := hamiltonRmReact_add_ricci_slot_actions_matrix
+  have hreaction := hamiltonRmReact_add_ricci_slot_actions
     R RicComp hRm hTrace a b d c
   change _ = hamiltonRmReactionComponent R a b d c at hreaction
   linear_combination hreaction
@@ -2073,7 +2032,7 @@ private theorem hamilton_rm_components_symm
   have hLower := fun
       (tau : RealTimeInterval.RegularTime D) (y : M) =>
     solution_rm04LowersRm13At (I := I) S (tau : Real) y
-  have hInput := rm04InputSkew_regular
+  have hInput := rm04InputSkew_regular_first_two
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hOutput := rm04OutputSkew_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
@@ -2379,16 +2338,6 @@ noncomputable def inner0SProductFixedHeatAt
           (tensor0SCurry (I := I) (M := M) q x nablaB (basis e)))
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem tensor0SFieldProduct_apply_eq_product
-    {p q : Nat}
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
-    (x : M) :
-    tensor0SFieldProduct ∞ A B x = (A x).product (B x) := by
-  ext v
-  rw [tensor0SField_product_apply, Tensor0SSpace.product_apply]
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem inner0S_product_contMDiff
     {p q : Nat}
     (g : SmoothRiemannianMetric I M)
@@ -2403,7 +2352,7 @@ theorem inner0S_product_contMDiff
         fun y : M => inner0S (I := I) g y (p + q) (T y)
           (tensor0SFieldProduct ∞ A B y) := by
     funext y
-    rw [tensor0SFieldProduct_apply_eq_product (I := I)]
+    rw [tensor0SFieldProduct_apply_local (I := I)]
   rw [heq]
   exact inner0S_contMDiff (I := I) g T (tensor0SFieldProduct ∞ A B)
 
@@ -4249,37 +4198,6 @@ private noncomputable def hamiltonSkewProjection
   fun a b => (U a b - U b a) / 2
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem hamilton_sum_swap_four
-    {A : Type*} [Fintype A]
-    (F : A -> A -> A -> A -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-  calc
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-        ∑ b, ∑ a, ∑ c, ∑ d, F a b c d := by rw [Finset.sum_comm]
-    _ = ∑ b, ∑ c, ∑ a, ∑ d, F a b c d := by
-      apply Finset.sum_congr rfl
-      intro b _
-      rw [Finset.sum_comm]
-    _ = ∑ b, ∑ c, ∑ d, ∑ a, F a b c d := by
-      apply Finset.sum_congr rfl
-      intro b _
-      apply Finset.sum_congr rfl
-      intro c _
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ b, ∑ d, ∑ a, F a b c d := by rw [Finset.sum_comm]
-    _ = ∑ c, ∑ d, ∑ b, ∑ a, F a b c d := by
-      apply Finset.sum_congr rfl
-      intro c _
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-      apply Finset.sum_congr rfl
-      intro c _
-      apply Finset.sum_congr rfl
-      intro d _
-      rw [Finset.sum_comm]
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamilton_sum_four_mul_skew_projection_first
     {A : Type*} [Fintype A]
     (F : A -> A -> A -> A -> Real)
@@ -4345,7 +4263,7 @@ private theorem hamilton_sum_four_mul_skew_projection_second
   calc
     (∑ a, ∑ b, ∑ c, ∑ d, F a b c d * U a b * V c d) =
         ∑ c, ∑ d, ∑ a, ∑ b, F a b c d * U a b * V c d :=
-      hamilton_sum_swap_four _
+      sum4Swap _
     _ = ∑ c, ∑ d, ∑ a, ∑ b,
         F a b c d * U a b * hamiltonSkewProjection V c d := by
       simpa only [mul_assoc, mul_left_comm, mul_comm] using
@@ -4353,7 +4271,7 @@ private theorem hamilton_sum_four_mul_skew_projection_second
           (fun c d a b => F a b c d) V U (fun c d a b => hF a b c d)
     _ = ∑ a, ∑ b, ∑ c, ∑ d,
         F a b c d * U a b * hamiltonSkewProjection V c d :=
-      (hamilton_sum_swap_four _).symm
+      (sum4Swap _).symm
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamiltonBlockQuadratic_skew_projection
@@ -4994,7 +4912,7 @@ theorem hamilton_perturbed_harnack_exact_rhs_pos_of_null
           (S.base.metric clock.time) x
             (vec2 (I := I) (basis a) (basis b))) phi) Uc Wc := by
     rw [hPAtcomp, hMAtcomp] at hJ
-    simpa only [Uc, Wc, tensor04StandardAt_apply, hamiltonPField_apply] using hJ
+    simpa only [Uc, Wc, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply, hamiltonPField_apply] using hJ
   have hSigma : 0 ≤ hamiltonBlockSigmaSquare
       (hamiltonPerturbedCurvatureBlock
         (fun a b c d => S.base.rm04 clock.time x

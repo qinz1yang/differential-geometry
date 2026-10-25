@@ -15,17 +15,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem boundaryTori_torusMap_mem_target {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
-    (i : Fin n) (t : Torus) : T.torusMap i t ∈ (T.collar i).target :=
-  (T.collar i).map_source (by
-    rw [T.source_eq]
-    change (0 : ℝ) < 1
-    norm_num)
-
 theorem boundaryTori_range_disjoint {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
     {i j : Fin n} (hij : i ≠ j) : Disjoint (range (T.torusMap i)) (range (T.torusMap j)) :=
-  (T.disjoint hij).mono (range_subset_iff.2 (boundaryTori_torusMap_mem_target T i))
-    (range_subset_iff.2 (boundaryTori_torusMap_mem_target T j))
+  (T.disjoint hij).mono (range_subset_iff.2 (PortRestriction.torusMap_mem_target T i))
+    (range_subset_iff.2 (PortRestriction.torusMap_mem_target T j))
 
 def boundaryToriReindex {C : CompactCarrier.{u}} {m n : ℕ} (T : BoundaryTori C n)
     (τ : Fin m ≃ Fin n) : BoundaryTori C m where

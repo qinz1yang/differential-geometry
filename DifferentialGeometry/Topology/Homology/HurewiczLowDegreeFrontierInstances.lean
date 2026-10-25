@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
+import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
 
 noncomputable section
 
@@ -30,11 +31,6 @@ theorem hurewiczThreeSphereNullhomotopic_of_subsingleton_homotopyGroup [PathConn
   refine (zerothHomotopy_mk_eq_const_iff_nullhomotopic 2 x f).mp ?_
   rw [← ha, Subsingleton.elim a 1, homotopyGroupToFreeSphere_one]
 
-theorem hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator
-    (h : IsSphereHomologyGenerator 1 squareSphereFundamentalClass.{u}) :
-    HurewiczTwoMultiplicative X :=
-  fun x c hc a b => hurewicz_two_mul x h c hc a b
-
 theorem hurewicz_two_isomorphism_of_squareSphereFundamentalClass_sphereCriterion
     [SimplyConnectedSpace X] (x₀ : X)
     (hsq : IsSphereHomologyGenerator 1 squareSphereFundamentalClass.{u})
@@ -45,7 +41,7 @@ theorem hurewicz_two_isomorphism_of_squareSphereFundamentalClass_sphereCriterion
       ∀ a b : HomotopyGroup (Fin 2) X x,
         sphereHurewicz 1 x c (a * b) = sphereHurewicz 1 x c a + sphereHurewicz 1 x c b :=
   hurewicz_two_isomorphism_of_sphereCriterion x₀
-    (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator hsq) hgen hnull x c hc
+    (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass hsq) hgen hnull x c hc
 
 theorem hurewicz_two_isomorphism_of_subsingleton_homotopyGroup_of_sphereGeneration
     [SimplyConnectedSpace X] (hπ : ∀ x : X, Subsingleton (HomotopyGroup (Fin 2) X x))

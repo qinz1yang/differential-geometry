@@ -3,6 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Geometry.Metric.CylinderRotation
 
 set_option autoImplicit false
 noncomputable section
@@ -104,12 +105,6 @@ theorem orientation_map_orientedNormalRotation {n : ℕ} (g : SmoothRiemannianMe
     rw [hQ, hneg, Orientation.map_neg, hother]
     exact neg_neg _
 
-private theorem det_reflection_orthogonal_span_singleton {v : E} (hv : v ≠ 0) :
-    LinearMap.det ((Submodule.reflection (ℝ ∙ v)ᗮ).toLinearEquiv : E →ₗ[ℝ] E) = -1 := by
-  have h := Submodule.det_reflection (ℝ ∙ v)ᗮ
-  rw [Submodule.orthogonal_orthogonal, finrank_span_singleton hv, pow_one] at h
-  exact h
-
 end
 
 def stdEuclideanOrientation (n : ℕ) : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n) :=
@@ -122,7 +117,7 @@ def firstCoordinateReflection {n : ℕ} (hn : 0 < n) :
 theorem det_firstCoordinateReflection_neg {n : ℕ} (hn : 0 < n) :
     LinearMap.det ((firstCoordinateReflection hn).toLinearEquiv :
       EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n)) < 0 := by
-  rw [firstCoordinateReflection, det_reflection_orthogonal_span_singleton
+  rw [firstCoordinateReflection, Metric.det_hyperplane_reflection
     ((EuclideanSpace.basisFun (Fin n) ℝ).orthonormal.ne_zero ⟨0, hn⟩)]
   norm_num
 

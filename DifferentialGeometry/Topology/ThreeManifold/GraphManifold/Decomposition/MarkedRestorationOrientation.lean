@@ -64,7 +64,7 @@ theorem markedRestorationFill_mfderiv_bijective
   exact (regularFibreRestorationFill_bijective_mfderiv M φ h3 _).comp
     ((markedRestorationSolidMap S g ε).symm.mfderivToContinuousLinearEquiv (by simp) y).bijective
 
-private theorem markedOrientation_point (M : ConnectedClosedOrientedManifold.{u} 3)
+theorem markedOrientation_point (M : ConnectedClosedOrientedManifold.{u} 3)
     (x y : M.Carrier) (hxy : x = y) :
     M.orientation.orientation x = M.orientation.orientation y := by
   subst y
@@ -80,61 +80,6 @@ private theorem markedOrientation_comp_inverse {E F H : Type*}
   rw [LinearEquiv.trans_symm, DifferentialGeometry.orientation_map_trans, ← ho]
   congr 1
   exact (Orientation.map (Fin 3) R).symm_apply_apply o
-
-private theorem markedSigned_inverse_negative {E F : Type*}
-    [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
-    (B : E ≃ₗ[ℝ] ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ))
-    (A : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) ≃ₗ[ℝ] F)
-    (o : Orientation ℝ F (Fin 3)) :
-    Orientation.map (Fin 3) ((B.trans surgerySignedNormalReflection).trans A).symm o =
-      -Orientation.map (Fin 3) (B.trans A).symm o := by
-  have hi : surgerySignedNormalReflection.symm = surgerySignedNormalReflection := by
-    ext v <;> simp [surgerySignedNormalReflection]
-  rw [LinearEquiv.trans_symm, LinearEquiv.trans_symm,
-    DifferentialGeometry.orientation_map_trans, DifferentialGeometry.orientation_map_trans, hi,
-    surgerySignedNormalReflection_map, Orientation.map_neg,
-    LinearEquiv.trans_symm, DifferentialGeometry.orientation_map_trans]
-
-private theorem markedCollar_derivative
-    (M : ConnectedClosedOrientedManifold.{u} 3)
-    (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
-      (PlaneLift.{u} × Circle) M.Carrier ∞)
-    (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
-    {C : CompactCarrier.{u}}
-    (c : PartialDiffeomorph halfCollarModel C.model
-      (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
-    (hc : c.source = halfCollarSource) (f : C.Carrier → M.Carrier)
-    (hf : ContMDiff C.model (𝓡 3) ∞ f) (σ : ℝ)
-    (he : ∀ p ∈ halfCollarSource,
-      f (c p) = regularFibreRestorationSignedTube M φ (surgeryHalfSignedCoordinate σ p))
-    (t : Torus) :
-    (mfderiv C.model (𝓡 3) f (c (t, halfZero))).comp
-      (mfderiv halfCollarModel C.model c (t, halfZero)) =
-    (mfderiv signedCollarModel (𝓡 3) (regularFibreRestorationSignedTube M φ) (t, 0)).comp
-      (mfderiv halfCollarModel signedCollarModel (surgeryHalfSignedCoordinate σ)
-        (t, halfZero)) := by
-  have hp : (t, halfZero) ∈ c.source := hc.symm ▸ zero_mem_halfCollarSource t
-  have ha : surgeryHalfSignedCoordinate σ (t, halfZero) ∈
-      (regularFibreRestorationSignedTube M φ).source := by
-    rw [regularFibreRestorationSignedTube_source M φ h3]
-    change -1 < σ * halfZero.val 0 ∧ σ * halfZero.val 0 < 1
-    change -1 < σ * (0 : ℝ) ∧ σ * (0 : ℝ) < 1
-    simp
-  have hg : f ∘ c =ᶠ[𝓝 (t, halfZero)]
-      regularFibreRestorationSignedTube M φ ∘ surgeryHalfSignedCoordinate σ := by
-    filter_upwards [surgeryHalfDomain.isOpen.mem_nhds (zero_mem_halfCollarSource t)] with p hp
-    exact he p hp
-  have hd := hg.mfderiv_eq (I := halfCollarModel) (I' := 𝓡 3)
-  have hzero : surgeryHalfSignedCoordinate σ (t, halfZero) = (t, 0) := by
-    change (t, σ * (0 : ℝ)) = (t, 0)
-    simp
-  have hl := mfderiv_comp (t, halfZero) (hf.mdifferentiableAt (by simp))
-    (c.mdifferentiableAt (by simp) hp)
-  have hr := mfderiv_comp (t, halfZero)
-    ((regularFibreRestorationSignedTube M φ).mdifferentiableAt (by simp) ha)
-    ((surgeryHalfSignedCoordinate_contMDiff σ).mdifferentiableAt (by simp))
-  rw [hl, hr, hzero] at hd
-  exact hd
 
 private theorem markedNative_reversing
     (K S : CompactCarrier.{u}) (hK : K.kind = .withBoundary) (hS : S.kind = .withBoundary)
@@ -270,7 +215,7 @@ theorem markedRestorationFill_positive
       φ (ULift.up ((1 + (1 * q.2.val 0) / 2) • (q.1.1 : ℂ)), q.1.2)
     rw [one_mul]
   have hL : L.trans H.toLinearEquiv = B.trans A := by
-    have hd := markedCollar_derivative M φ h3 (Γ.collar 0) (Γ.source_eq 0) ι
+    have hd := restorationCollar_derivative M φ h3 (Γ.collar 0) (Γ.source_eq 0) ι
       hι 1 hKcollar torusBase
     apply LinearEquiv.ext
     intro v
@@ -279,7 +224,7 @@ theorem markedRestorationFill_positive
     exact congrArg (fun E => E v) hd
   have hR : R.trans J.toLinearEquiv =
       (B.trans surgerySignedNormalReflection).trans A := by
-    have hd := markedCollar_derivative M φ h3 c hc F hFs (-1) hFcollar torusBase
+    have hd := restorationCollar_derivative M φ h3 c hc F hFs (-1) hFcollar torusBase
     have heR : R.trans J.toLinearEquiv =
         (surgeryHalfSignedTangent (-1) (by norm_num) p).trans A := by
       apply LinearEquiv.ext
@@ -310,7 +255,7 @@ theorem markedRestorationFill_positive
     markedNative_reversing K S hK hS (Γ.collar 0) c (Γ.source_eq 0) hc hrev torusBase
   have hsamePoint : OF.orientation (c p) = S.orientation.orientation (c p) := by
     apply (Orientation.map (Fin 3) R.symm).injective
-    have hh := markedSigned_inverse_negative B A (M.orientation.orientation (ι (Γ.collar 0 p)))
+    have hh := restorationSigned_inverse_negative B A (M.orientation.orientation (ι (Γ.collar 0 p)))
     have heO := hright.symm.trans (hh.trans (congrArg Neg.neg hleft))
     exact heO.trans (by simpa only [neg_neg] using congrArg Neg.neg hn)
   let : ConnectedSpace S.Carrier := g.surjective.connectedSpace g.continuous

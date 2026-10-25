@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDe
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.ParallelRaise
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.RadiusFree
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_add_le
@@ -136,20 +137,6 @@ private theorem pureSelf_grid
   rw [pureSelf_eq (I := I) (M := M) g]
   exact doubleTrace_grid (I := I) (M := M) g i x
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_smul
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (c : ℝ) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (c • v) =
-      c ^ 2 * riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x (c • v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_smul, tensorInnerPointwise_smul_left,
-    tensorInnerPointwise_smul_right]
-  ring
-
 omit [SigmaCompactSpace M] in
 private theorem ricciSelf_riemannianFiberNormSq_le
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
@@ -215,7 +202,7 @@ private theorem ricciSelf_riemannianFiberNormSq_le
   have hnegC :
       riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x (-PC) =
         riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x PC := by
-    rw [← neg_one_smul ℝ PC, riemannianFiberNormSq_smul (I := I) (M := M)]
+    rw [← neg_one_smul ℝ PC, riemannianFiberNormSqSmul (I := I) (M := M)]
     norm_num
   have hsum :
       riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
@@ -237,7 +224,7 @@ private theorem ricciSelf_riemannianFiberNormSq_le
       riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x (PA0 + PA0) =
         4 * riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x PA0 := by
     rw [show PA0 + PA0 = (2 : ℝ) • PA0 from (two_smul ℝ PA0).symm,
-      riemannianFiberNormSq_smul (I := I) (M := M)]
+      riemannianFiberNormSqSmul (I := I) (M := M)]
     norm_num
   have hkey :
       4 * riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x PA0 ≤

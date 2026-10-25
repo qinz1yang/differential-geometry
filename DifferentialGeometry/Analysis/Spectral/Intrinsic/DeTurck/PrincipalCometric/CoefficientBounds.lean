@@ -506,7 +506,7 @@ theorem exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
       mul_nonneg hCl2sum
         (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N))]
 
-private theorem convexPerturbation_hsNorm_le
+theorem convexPerturbation_hsNorm_le
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {s R : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (hT : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ R)

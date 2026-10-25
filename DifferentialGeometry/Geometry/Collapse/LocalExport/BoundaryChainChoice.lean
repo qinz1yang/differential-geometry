@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainRow
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 
 set_option autoImplicit false
 
@@ -44,7 +45,7 @@ theorem boundaryChain_choice (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcadj : 0 < c
     fin_cases j
     · exact lt_of_lt_of_le one_pos one_le_tcpGraphConst
     · exact edgeGraphBound_pos
-    · exact slim_graph_bound_pos
+    · exact sgpGraphBound_pos
   obtain ⟨c, Γ, S, eg, h⟩ := exists_three_stage_adjustment_choice_below Ξf θ hθ hpos
     (fun st => (hΞf st).1) _ hcadj hb hκ hL (le_refl (1 : ℝ)) hCg
   obtain ⟨hA, hB, hC, hj⟩ := h

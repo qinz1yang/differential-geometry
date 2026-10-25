@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpExtension
 import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
 import DifferentialGeometry.Geometry.TensorField.Evaluation
-import DifferentialGeometry.Bundle.Section.BumpTimeExtension
+import DifferentialGeometry.Geometry.Bundle.Section.BumpTimeExtension
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
 
 set_option autoImplicit false

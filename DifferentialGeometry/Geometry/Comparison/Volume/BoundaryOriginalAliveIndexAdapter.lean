@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimi
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShiftedJacobiIndex
 import DifferentialGeometry.Analysis.ODE.IndexForm.ConjugatePoint
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -17,53 +18,6 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Analysis.ODE
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-
-private theorem x124_adapter_deriv_affine
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {f : ℝ → F} (hf : ContDiff ℝ ∞ f) (a ℓ t : ℝ) :
-    deriv (fun q => f (a + ℓ * q)) t = ℓ • deriv f (a + ℓ * t) := by
-  have houter : HasDerivAt f (deriv f (a + ℓ * t)) (a + ℓ * t) :=
-    (hf.differentiable (by simp) (a + ℓ * t)).hasDerivAt
-  have hinner : HasDerivAt (fun q : ℝ => a + ℓ * q) ℓ t := by
-    convert (hasDerivAt_const t a).add ((hasDerivAt_id t).const_mul ℓ) using 1
-    · funext q
-      simp only [Pi.add_apply, id_eq]
-    · ring
-  simpa [Function.comp_def] using (houter.scomp t hinner).deriv
-
-private theorem x124_adapter_affine_indexForm
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {R : ℝ → F →L[ℝ] F} {W V : ℝ → F} (a ℓ s t : ℝ) :
-    DifferentialGeometry.Analysis.ODE.indexForm
-        (fun q => ℓ ^ 2 • R (a + ℓ * q)) s t
-        (fun q => W (a + ℓ * q)) (fun q => ℓ • V (a + ℓ * q))
-        (fun q => W (a + ℓ * q)) (fun q => ℓ • V (a + ℓ * q)) =
-      ℓ * DifferentialGeometry.Analysis.ODE.indexForm
-        R (a + ℓ * s) (a + ℓ * t) W V W V := by
-  have hpoint (q : ℝ) :
-      DifferentialGeometry.Analysis.ODE.indexIntegrand
-          (fun q => ℓ ^ 2 • R (a + ℓ * q))
-          (fun q => W (a + ℓ * q)) (fun q => ℓ • V (a + ℓ * q))
-          (fun q => W (a + ℓ * q)) (fun q => ℓ • V (a + ℓ * q)) q =
-        ℓ ^ 2 * DifferentialGeometry.Analysis.ODE.indexIntegrand
-          R W V W V (a + ℓ * q) := by
-    simp only [DifferentialGeometry.Analysis.ODE.indexIntegrand, smul_apply,
-      real_inner_smul_left, real_inner_smul_right]
-    ring
-  unfold DifferentialGeometry.Analysis.ODE.indexForm
-  simp_rw [hpoint]
-  rw [intervalIntegral.integral_const_mul]
-  calc
-    ℓ ^ 2 * (∫ q in s..t, DifferentialGeometry.Analysis.ODE.indexIntegrand
-        R W V W V (a + ℓ * q)) =
-        ℓ * (ℓ * ∫ q in s..t, DifferentialGeometry.Analysis.ODE.indexIntegrand
-          R W V W V (a + ℓ * q)) := by ring
-    _ = ℓ * ∫ q in a + ℓ * s..a + ℓ * t,
-        DifferentialGeometry.Analysis.ODE.indexIntegrand R W V W V q := by
-      have hchange := intervalIntegral.smul_integral_comp_add_mul
-        (a := s) (b := t)
-        (fun q => DifferentialGeometry.Analysis.ODE.indexIntegrand R W V W V q) ℓ a
-      simpa only [smul_eq_mul] using congrArg (fun x : ℝ => ℓ * x) hchange
 
 private theorem general_indexForm_nonneg_of_perpFrame_indexForm_nonneg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -216,7 +170,7 @@ theorem boundaryOriginal_shifted_index_nonneg
     (sub_nonneg.mpr ha.2.le) hΓ hgeo hmin hUnit F hFbundle hFdiff hFpar hFON hFperp
     W hW hW0 hWL
   have hderiv (t : ℝ) : deriv W t = deriv Z (a + t) := by
-    have h := x124_adapter_deriv_affine hZ a 1 t
+    have h := deriv_affine_comp hZ a 1 t
     simpa only [W, one_smul, one_mul] using h
   have hframeCurveIndex :
       DifferentialGeometry.Analysis.ODE.indexForm
@@ -232,7 +186,7 @@ theorem boundaryOriginal_shifted_index_nonneg
       rwa [uIcc_of_le (sub_nonneg.mpr ha.2.le)] at ht
     simp only [DifferentialGeometry.Analysis.ODE.indexIntegrand]
     rw [hRmatch t ht']
-  have htranslate := x124_adapter_affine_indexForm
+  have htranslate := indexForm_affine_comp
     (a := a) (ℓ := 1) (s := 0) (t := 1 - a) (R := R) (W := Z) (V := deriv Z)
   have htranslate' :
       DifferentialGeometry.Analysis.ODE.indexForm
@@ -364,9 +318,6 @@ theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
   exact DifferentialGeometry.Analysis.ODE.IsJacobiFieldOn.not_conjugate_of_indexForm_nonneg_shifted
     hsol hRcont hRsym hy hya hne hnonneg c hc hyc
 
-private theorem boundaryOriginalAdapter_infty_ne_zero :
-    (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryOriginal_cornerPole_noConj_of_index
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -375,7 +326,7 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
     [IsManifold I ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      boundaryOriginalAdapter_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -406,7 +357,7 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
             (perpFrameLift (I := 𝓘(ℝ, E)) F Z)
             (perpFrameLift (I := 𝓘(ℝ, E)) F Z)) → False := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    boundaryOriginalAdapter_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

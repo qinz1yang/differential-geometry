@@ -344,7 +344,7 @@ theorem hasPLNormalDoubleCrossingAt_chart_of_isStableCrossingBlock [T2Space M]
         simp only [hGBdef]
         rw [← A.symm_apply_apply z, ← hq]⟩⟩
   obtain ⟨Hn, hHpl, hHt, hHa, hHb⟩ :=
-    exists_pl_homeomorph_two_graphs_to_coordinate_planes_of_lipschitz hpa hpb hη hLa hLb hmar
+    exists_isPLHomeomorphOn_two_graphs_to_coordinate_planes_of_lipschitz hpa hpb hη hLa hLb hmar
       hLipa hLipb
   have hya : A (ec y) ∈ range (fun q : ℝ × ℝ => (a q, q.1, q.2)) := by
     rw [← hrA, ← hfxa, ← hgraphA xa hxaA]

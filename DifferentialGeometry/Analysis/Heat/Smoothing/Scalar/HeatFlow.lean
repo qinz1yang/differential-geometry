@@ -14,6 +14,7 @@ import DifferentialGeometry.Analysis.ODE.Linear
 import DifferentialGeometry.Analysis.Spectral.HilbertScale.Coefficients
 import DifferentialGeometry.Geometry.Metric.EDistance
 import DifferentialGeometry.Topology.Order.Interval
+import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
@@ -2912,29 +2913,6 @@ theorem scalarHeatFlowTensor_smoothInitial_mass_invariant
             (μ := riemannianVolumeMeasure (I := I) (M := M) g) u₀.memLp_two] with x hx
           exact hx
 
-private theorem mildSolution_slice_classical_equation_of_smooth_forcing
-    (g : SmoothRiemannianMetric I M)
-    (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ 1 f) {t : ℝ} (ht : 0 < t)
-    (hmass : ∀ k : ℕ,
-      Summable (forcingSpectralMass (I := I) (M := M) g f t k))
-    (hmass_deriv : ∀ k : ℕ,
-      Summable (forcingSpectralMass (I := I) (M := M) g (deriv f) t k))
-    (f_smooth : SmoothScalar g)
-    (hf_smooth : smoothToLp (I := I) (M := M) g f_smooth = f t) :
-    ∃ u_smooth du_smooth : SmoothScalar g,
-      smoothToLp (I := I) (M := M) g u_smooth =
-          mildSolution (I := I) (M := M) g u_0 f t ∧
-        smoothToLp (I := I) (M := M) g du_smooth =
-          -(heatPower (I := I) (M := M) g 1 t u_0) +
-            mildSolution (I := I) (M := M) g (f 0) (deriv f) t ∧
-        du_smooth = u_smooth.laplacian + f_smooth :=
-  let ⟨u_smooth, du_smooth, hu, hdu, heq⟩ :=
-    mildSolution_has_classical_representatives_of_forcingSpectralMass
-      (I := I) (M := M) g u_0 hf ht hmass hmass_deriv f_smooth hf_smooth
-  ⟨u_smooth, du_smooth, hu, hdu, heq⟩
-
 noncomputable def scalarForcingCoeff
     (g : SmoothRiemannianMetric I M)
     (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
@@ -3089,24 +3067,6 @@ theorem mildSolution_inner_tensorBasis
     rw [Set.uIcc_of_le ht] at hs
     exact h_pointwise s hs
 
-private lemma scalarDuhamel_inner_factor
-    (lam : ℝ) {t : ℝ} (h : ℝ → ℝ)
-    (_h_int : IntervalIntegrable (fun s => Real.exp (lam * s) * h s)
-      MeasureTheory.volume 0 t) :
-    ∫ s in (0 : ℝ)..t, Real.exp (-lam * (t - s)) * h s =
-      Real.exp (-lam * t) * ∫ s in (0 : ℝ)..t, Real.exp (lam * s) * h s := by
-  have h_eq : (fun s : ℝ => Real.exp (-lam * (t - s)) * h s) =
-      (fun s : ℝ => Real.exp (-lam * t) * (Real.exp (lam * s) * h s)) := by
-    funext s
-    have hf : Real.exp (-lam * (t - s)) = Real.exp (-lam * t) * Real.exp (lam * s) := by
-      rw [← Real.exp_add]
-      congr 1
-      ring
-    rw [hf]
-    ring
-  rw [h_eq]
-  rw [intervalIntegral.integral_const_mul]
-
 theorem scalarForcedCoeff_hasDerivAt
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
@@ -3144,7 +3104,7 @@ theorem scalarForcedCoeff_hasDerivAt
         ((Real.continuous_exp.comp
           (continuous_const.mul continuous_id)).mul hf_scalar_cont)
       exact h_cont_factor.intervalIntegrable _ _
-    have h_factored := scalarDuhamel_inner_factor (t := s) lam_i hf_scalar h_int_factor
+    have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := s) lam_i hf_scalar h_int_factor
     change Real.exp (-lam_i * s) * c_u +
       ∫ r in (0 : ℝ)..s, Real.exp (-lam_i * (s - r)) * hf_scalar r =
       c1 s + c2 s
@@ -3275,7 +3235,7 @@ theorem scalarForcedCoeff_eq_exp_integral
             (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
             (scalarEigenFunctionLp g i)).continuous.comp hf))
     exact h_cont_factor.intervalIntegrable _ _
-  have h_factored := scalarDuhamel_inner_factor (t := t) lam_i
+  have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := t) lam_i
     (scalarForcingCoeff (I := I) (M := M) g f i) h_int_factor
   rw [h_factored]
 
@@ -4477,7 +4437,7 @@ private lemma scalarForcedCoeff_eq_exp_integral_on
         ((Real.continuous_exp.comp (continuous_const.mul continuous_id))).continuousOn
       exact hE.mul hL
     exact ContinuousOn.intervalIntegrable_of_Icc ht (h_cont_factor.mono hU0t)
-  have h_factored := scalarDuhamel_inner_factor (t := t) lam_i
+  have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := t) lam_i
     (scalarForcingCoeff (I := I) (M := M) g f i) h_int_factor
   rw [h_factored]
 
@@ -4543,7 +4503,7 @@ private lemma scalarForcedCoeff_hasDerivAt_on
         (fun r => Real.exp (lam_i * r) * hf_scalar r)
         MeasureTheory.volume 0 s := by
       exact ContinuousOn.intervalIntegrable_of_Icc hs (h_cont_integrand_on.mono hsub)
-    have h_factored := scalarDuhamel_inner_factor (t := s) lam_i hf_scalar h_int_factor
+    have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := s) lam_i hf_scalar h_int_factor
     change Real.exp (-lam_i * s) * c_u +
       ∫ r in (0 : ℝ)..s, Real.exp (-lam_i * (s - r)) * hf_scalar r =
       c1 s + c2 s
@@ -7728,7 +7688,7 @@ theorem scalarForcedFlow_isHeatForcedOnStationary_of_weightedCoeffBounds
       _ = laplacianAt (I := I) (stationaryMetricFamily g) t (scalarForcedFlow g u₀ f t) x +
             (F t).toFun x := rfl
 
-private theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing_aux
+theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing_aux
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (F : ℝ → SmoothScalar g)
@@ -7773,7 +7733,7 @@ private theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing_
   exact scalarForcedFlow_isHeatForcedOnStationary_of_suppliedForcingOn
     (I := I) (M := M) g u₀ hU hf F hfF hε hεT hIcc hcf hderiv hspace
 
-private theorem scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing_aux
+theorem scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing_aux
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (F : ℝ → SmoothScalar g)
@@ -7847,36 +7807,6 @@ theorem exists_classical_mildSolution_of_jointSmoothForcing
       exact (hslice x).symm
     exact (Filter.EventuallyEq.of_eq hfun).trans hcoe.symm
 
-theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (F : ℝ → SmoothScalar g)
-    {U : Set ℝ} (hU : IsOpen U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ)) :
-    DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOnStationary
-      (RealTimeInterval.closed ε T hεT.le) g
-      (fun t x => (F t).toFun x)
-      (scalarForcedFlow g u₀ (fun t => smoothToLp (I := I) (M := M) g (F t))) := by
-  exact scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing_aux (I := I) (M := M) g u₀ F hU hε hεT hIcc hF
-
-theorem scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (F : ℝ → SmoothScalar g)
-    {U : Set ℝ} (hU : IsOpen U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) :
-    ∃ slice : SmoothScalar g,
-      (∀ x : M, slice.toFun x = scalarForcedFlow g u₀
-        (fun s => smoothToLp (I := I) (M := M) g (F s)) t x) ∧
-      smoothToLp (I := I) (M := M) g slice = mildSolution (I := I) (M := M) g u₀
-        (fun s => smoothToLp (I := I) (M := M) g (F s)) t := by
-  exact scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing_aux (I := I) (M := M) g u₀ F hU hε hεT hIcc hF ht
-
 private lemma summable_tensorSobolevWeight_mul_coeff_sq_of_smooth
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g) (σ : ℝ) :
     Summable (fun i : TensorEigenIdx00 g =>
@@ -7896,7 +7826,7 @@ private lemma summable_tensorSobolevWeight_mul_coeff_sq_of_smooth
   exact Summable.congr V.weighted_summable (fun i => by
     rw [hcoeff i])
 
-private theorem scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed_aux
+theorem scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed_aux
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
     (htail : EigenvalueTailSummable g 0 0)
     {T : ℝ} (hT : 0 < T) :
@@ -8037,25 +7967,6 @@ theorem exists_contMDiffOn_heatSemigroup_of_smooth
       rfl
     exact (Filter.EventuallyEq.of_eq hfun).trans hcoe.symm
 
-theorem scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed
-    (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
-    (htail : EigenvalueTailSummable g 0 0)
-    {T : ℝ} (hT : 0 < T) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M =>
-        scalarHeatFlowTensor g (SmoothCcTensor.toL2 (scalarCcLift g u₀)) q.1 q.2)
-      (Set.Icc 0 T ×ˢ Set.univ) := by
-  obtain ⟨u, hu, hu0, huheat, -⟩ :=
-    exists_contMDiffOn_heatSemigroup_of_smooth
-      (I := I) (M := M) (g := g) (u₀ := u₀) (T := T) hT
-  have hEq := scalarHeatFlowTensor_smoothInitial_unique
-    (I := I) (M := M) g u₀ htail hT.le u huheat
-    (fun x => congrFun hu0 x)
-  refine hu.congr ?_
-  intro p hp
-  exact (hEq p.1 hp.1 p.2).symm
-
-
 theorem scalarHeatFlowTensor_smoothInitial_strict_pos
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
     (htail : EigenvalueTailSummable g 0 0)
@@ -8164,7 +8075,7 @@ private theorem scalarHeatFlowTensor_smoothInitial_one_point_harnack_of_nonnegat
   have hb1pos : 0 < b + 1 := by linarith
   have hu := scalarHeatFlowTensor_isHeatOnStationary_smoothInitial
     (I := I) (M := M) g u₀ htail hb1
-  have huClosed := scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed
+  have huClosed := scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed_aux
     (I := I) (M := M) g u₀ htail hb1pos
   have hpos := scalarHeatFlowTensor_smoothInitial_strict_pos
     (I := I) (M := M) g u₀ htail hb1 hpos0
@@ -8203,7 +8114,7 @@ private theorem scalarHeatFlowTensor_smoothInitial_harnack_of_nonnegative_ricci
   have hb1pos : 0 < b + 1 := by linarith
   have hu := scalarHeatFlowTensor_isHeatOnStationary_smoothInitial
     (I := I) (M := M) g u₀ htail hb1
-  have huClosed := scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed
+  have huClosed := scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed_aux
     (I := I) (M := M) g u₀ htail hb1pos
   have hpos := scalarHeatFlowTensor_smoothInitial_strict_pos
     (I := I) (M := M) g u₀ htail hb1 hpos0
@@ -8401,7 +8312,7 @@ theorem scalarHeatFlow_smoothInitial_contMDiffOn_closed
       (smoothToLp (I := I) (M := M) g u₀)) q.1 q.2)
     (Set.Icc 0 T ×ˢ Set.univ)
   rw [hU]
-  exact scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed
+  exact scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed_aux
     (I := I) (M := M) g u₀ (scalar_eigen_tail (I := I) (M := M) g) hT
 
 theorem scalarHeatFlow_smoothInitial_strict_pos

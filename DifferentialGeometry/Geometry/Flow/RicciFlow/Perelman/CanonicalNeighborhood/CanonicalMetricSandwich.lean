@@ -78,7 +78,7 @@ theorem CompactDomain.map_strict_ball_sandwich
     U.compact.of_isClosed_subset
       (isClosed_le (continuous_riemannianEDist h p) continuous_const) hinner
   have hcapture : riemannianBallOf g (F p) (a / A) ⊆ (U.map F hU).carrier :=
-    (ball_subset_image_of_metric_lower_crossModel h g F p ha hA hc
+    (PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h g F p ha hA hc
       (hinner.trans hU) hlower).trans (image_mono hinner)
   have hmap : (U.map F hU).carrier ⊆ riemannianBallOf g (F p) (L * b) :=
     (image_mono houter).trans (image_ball_subset_ball_of_metric_upper h g F p hL hsource hupper)
@@ -116,7 +116,7 @@ theorem MetricComparisonOn.map_strict_ball_sandwich
     calc
       _ = 1 * (h s).inner y v v := by ring
       _ ≤ ((1 - eps) * A ^ 2) * (h s).inner y v v :=
-        mul_le_mul_of_nonneg_right hAcomp (inner_self_nonneg (h s) y v)
+        mul_le_mul_of_nonneg_right hAcomp (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (h s) y v)
       _ = A ^ 2 * ((1 - eps) * (h s).inner y v v) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left he (sq_nonneg A)
   have hupp : ∀ y ∈ riemannianBallOf (h s) p b, ∀ v : TangentSpace I3 y,
@@ -125,7 +125,7 @@ theorem MetricComparisonOn.map_strict_ball_sandwich
     intro y hy v
     have he := (cmp.equivalence s hs y (hcompare hy) v).2
     rw [cmp.pullback_eq s y (hcompare hy) (fun _ => v)] at he
-    exact he.trans (mul_le_mul_of_nonneg_right hLcomp (inner_self_nonneg (h s) y v))
+    exact he.trans (mul_le_mul_of_nonneg_right hLcomp (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (h s) y v))
   exact U.map_strict_ball_sandwich (h s) (g s) F p (houter.trans hsource)
     ha hA hL hinner houter hsource hlow hupp hreserve
 

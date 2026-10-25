@@ -38,14 +38,6 @@ theorem rm04LowersRm13At_convention
         (vec3 X Y Z) :=
   h X Y Z W
 
-omit [FiniteDimensional ℝ E] in
-theorem tensor04StandardAt_convention
-    (Rm04 : Tensor04At (I := I) (M := M) x)
-    (X Y Z W : TangentSpace I x) :
-    tensor04StandardAt (I := I) (M := M) Rm04 X Y Z W =
-      Rm04 (vec4 X Y Z W) := by
-  rfl
-
 theorem ricciFromRm13At_rm04_first_trace_convention
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -103,15 +95,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
-
-omit [FiniteDimensional ℝ E] in
-theorem standardRmCompAt_slot_convention
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (Rm04 : Tensor04At (I := I) (M := M) x)
-    (i j k l : Fin 3) :
-    standardRmCompAt (I := I) basis Rm04 i j k l =
-      rm04CompAt (I := I) basis Rm04 i j k l := by
-  rfl
 
 end DimensionThree
 

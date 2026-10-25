@@ -51,7 +51,7 @@ private lemma tensorResolventL2_eigenbasisVec_eq
         g r s) i)
 
 open DifferentialGeometry.Analysis.Spectral in
-private lemma norm_tensorResolventEigenbasisVec_eq_one
+lemma norm_tensorResolventEigenbasisVec_eq_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ‖tensorResolventEigenbasisVec (I := I) (M := M)

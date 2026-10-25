@@ -171,17 +171,11 @@ def splittingProductInitialDiffeomorph
           contMDiff_toFun := contMDiff_splittingProductMap g hr hnorm e
           contMDiff_invFun := contMDiff_splittingProductEquiv_symm g hr hnorm e }
 
-private theorem realProduct_enorm : ∀ (x : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) x),
-    ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (realFrameMetric.inner x w w)) := by
-  intro x w
-  change ‖(w : ℝ)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (w : ℝ) w))
-  rw [← norm_eq_sqrt_real_inner, ← ofReal_norm]
-
 local instance realProductDimension : NeZero (Module.finrank ℝ ℝ) :=
   ⟨by rw [Module.finrank_self]; decide⟩
 
 def realProductInitialDiffeomorph :=
-  splittingProductInitialDiffeomorph (r := 2) realFrameMetric le_rfl realProduct_enorm
+  splittingProductInitialDiffeomorph (r := 2) realFrameMetric le_rfl realFrame_enorm
     realFrameSplitting
 
 end DifferentialGeometry.Geometry.ExactSplitting

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Topology.FirstExit
+import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
 
 set_option autoImplicit false
 
@@ -24,11 +25,6 @@ section Static
 
 variable {M : Type u} {N : Type v} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-
-omit [CompleteSpace E] in
-private theorem continuous_riemannianEDistOf (g : SmoothRiemannianMetric I M) (p : M) :
-    Continuous (fun y => riemannianEDistOf (I := I) g p y) := by
-  exact continuous_riemannianEDist (I := I) g p
 
 omit [CompleteSpace E] in
 theorem closedBall_subset_image_of_metric_lower_HGI

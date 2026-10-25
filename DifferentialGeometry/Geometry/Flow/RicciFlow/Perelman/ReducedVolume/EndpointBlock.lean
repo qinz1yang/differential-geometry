@@ -18,7 +18,7 @@ private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier 
 
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-private theorem exp_density_mul_clock_volume_eq {v C κ₀ : ℝ} (hv : 0 < v) :
+theorem exp_density_mul_clock_volume_eq {v C κ₀ : ℝ} (hv : 0 < v) :
     Real.exp (-C - (3 / 2 : ℝ) * Real.log (v ^ 2) -
         (3 / 2 : ℝ) * Real.log (4 * Real.pi)) * (κ₀ * v ^ 3) =
       κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ)) := by
@@ -149,6 +149,6 @@ theorem exists_ball_volume_lower_of_regular_endpoint_block
     _ = V := by
       rw [mul_comm (ENNReal.ofReal (C₀ / (θ * (ρ / 2)) ^ 3)) V, mul_assoc,
         ← ENNReal.ofReal_mul (div_pos hC₀ hθρ3).le, hone, _root_.ENNReal.ofReal_one, mul_one]
-    _ ≤ _ := measure_mono (riemannianBallOf_mono _ _ (by linarith : ρ / 2 ≤ ρ))
+    _ ≤ _ := measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith : ρ / 2 ≤ ρ))
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.ReducedVolume

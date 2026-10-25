@@ -58,64 +58,6 @@ end ProductCurve
 
 variable [SigmaCompactSpace M] [t2M : T2Space M]
 
-private theorem intervalIntegral_mul_le_sqrt_mul_sqrt {f g : ℝ → ℝ} {p q : ℝ} (hpq : p ≤ q)
-    (hf2 : IntervalIntegrable (fun x => f x ^ 2) volume p q)
-    (hg2 : IntervalIntegrable (fun x => g x ^ 2) volume p q)
-    (hfg : IntervalIntegrable (fun x => f x * g x) volume p q) :
-    (∫ x in p..q, f x * g x) ≤ Real.sqrt ((∫ x in p..q, f x ^ 2) * (∫ x in p..q, g x ^ 2)) := by
-  let μ : Measure ℝ := volume.restrict (Ioc p q)
-  let F : ℝ → ℝ := fun x => Real.sqrt (f x ^ 2)
-  let G : ℝ → ℝ := fun x => Real.sqrt (g x ^ 2)
-  have hf2' : Integrable (fun x => f x ^ 2) μ := hf2.1
-  have hg2' : Integrable (fun x => g x ^ 2) μ := hg2.1
-  have hfg' : Integrable (fun x => f x * g x) μ := hfg.1
-  have hF_meas : AEStronglyMeasurable F μ :=
-    hf2'.aestronglyMeasurable.aemeasurable.sqrt.aestronglyMeasurable
-  have hG_meas : AEStronglyMeasurable G μ :=
-    hg2'.aestronglyMeasurable.aemeasurable.sqrt.aestronglyMeasurable
-  have hF_sq : Integrable (fun x => F x ^ 2) μ :=
-    hf2'.congr (Filter.Eventually.of_forall fun x => by
-      simp only [F, Real.sq_sqrt (sq_nonneg (f x))])
-  have hG_sq : Integrable (fun x => G x ^ 2) μ :=
-    hg2'.congr (Filter.Eventually.of_forall fun x => by
-      simp only [G, Real.sq_sqrt (sq_nonneg (g x))])
-  have hF_mem : MemLp F 2 μ := (memLp_two_iff_integrable_sq hF_meas).2 hF_sq
-  have hG_mem : MemLp G 2 μ := (memLp_two_iff_integrable_sq hG_meas).2 hG_sq
-  have hholder := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := μ) Real.HolderConjugate.two_two
-    (Filter.Eventually.of_forall fun x => Real.sqrt_nonneg (f x ^ 2))
-    (Filter.Eventually.of_forall fun x => Real.sqrt_nonneg (g x ^ 2))
-    (by simpa using hF_mem) (by simpa using hG_mem)
-  have hF2eq : (∫ x, F x ^ (2 : ℝ) ∂μ) = ∫ x, f x ^ 2 ∂μ := by
-    congr 1
-    funext x
-    rw [Real.rpow_two]
-    simp only [F, Real.sq_sqrt (sq_nonneg (f x))]
-  have hG2eq : (∫ x, G x ^ (2 : ℝ) ∂μ) = ∫ x, g x ^ 2 ∂μ := by
-    congr 1
-    funext x
-    rw [Real.rpow_two]
-    simp only [G, Real.sq_sqrt (sq_nonneg (g x))]
-  rw [hF2eq, hG2eq, ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow] at hholder
-  have hA : 0 ≤ ∫ x, f x ^ 2 ∂μ := integral_nonneg fun x => sq_nonneg (f x)
-  have hFG_int : Integrable (fun x => F x * G x) μ := by
-    refine hfg'.norm.congr (Filter.Eventually.of_forall fun x => ?_)
-    change ‖f x * g x‖ = F x * G x
-    rw [Real.norm_eq_abs, abs_mul, ← Real.sqrt_sq_eq_abs, ← Real.sqrt_sq_eq_abs]
-  have hmono : ∫ x, f x * g x ∂μ ≤ ∫ x, F x * G x ∂μ := by
-    refine integral_mono hfg' hFG_int fun x => ?_
-    change f x * g x ≤ Real.sqrt (f x ^ 2) * Real.sqrt (g x ^ 2)
-    rw [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, ← abs_mul]
-    exact le_abs_self _
-  calc
-    (∫ x in p..q, f x * g x) = ∫ x, f x * g x ∂μ :=
-      intervalIntegral.integral_of_le hpq
-    _ ≤ ∫ x, F x * G x ∂μ := hmono
-    _ ≤ Real.sqrt (∫ x, f x ^ 2 ∂μ) * Real.sqrt (∫ x, g x ^ 2 ∂μ) := hholder
-    _ = Real.sqrt ((∫ x, f x ^ 2 ∂μ) * (∫ x, g x ^ 2 ∂μ)) :=
-      (Real.sqrt_mul hA _).symm
-    _ = Real.sqrt ((∫ x in p..q, f x ^ 2) * (∫ x in p..q, g x ^ 2)) := by
-      rw [intervalIntegral.integral_of_le hpq, intervalIntegral.integral_of_le hpq]
-
 private theorem intervalIntegral_le_integral_zero_one {f : ℝ → ℝ} {p q : ℝ}
     (hper : Function.Periodic f 1) (hint : IntervalIntegrable f volume 0 1)
     (hnn : ∀ x, 0 ≤ f x) (hqp : q ≤ p + 1) :
@@ -177,11 +119,11 @@ private theorem zpow_neg_le_of_le {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) (n : 
     (pow_le_pow_left₀ hx.le hxy n)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem productCurve_normSq_nonneg (c : ProductCurve M)
+theorem productCurve_normSq_nonneg (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (V : c.Field (I := I)) (x t : ℝ) :
     0 ≤ c.normSq g lambda V x t := by
   rw [ProductCurve.normSq, ProductCurve.inner]
-  refine add_nonneg (metric_inner_self_nonneg (g t) (c.projection.lift x t) (V x t).1) ?_
+  refine add_nonneg (DifferentialGeometry.metric_inner_self_nonneg (g t) (c.projection.lift x t) (V x t).1) ?_
   nlinarith [sq_nonneg (V x t).2, sq_nonneg lambda]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M in

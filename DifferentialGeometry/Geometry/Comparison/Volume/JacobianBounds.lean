@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiScaling
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -92,121 +93,6 @@ section NormalChart
 variable [I.Boundaryless] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_add_left
-    (g : SmoothRiemannianMetric I M) (x : M) (v w y : TangentSpace I x) :
-    g.inner x (v + w) y = g.inner x v y + g.inner x w y := by
-  rw [map_add (g.inner x), add_apply]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_add_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v y w : TangentSpace I x) :
-    g.inner x v (y + w) = g.inner x v y + g.inner x v w :=
-  ContinuousLinearMap.map_add (g.inner x v) y w
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_smul_left
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v y : TangentSpace I x) :
-    g.inner x (c • v) y = c * g.inner x v y := by
-  rw [map_smul (g.inner x), smul_apply, smul_eq_mul]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_smul_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) (c : ℝ)
-    (y : TangentSpace I x) :
-    g.inner x v (c • y) = c * g.inner x v y := by
-  rw [ContinuousLinearMap.map_smul, smul_eq_mul]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_zero_left
-    (g : SmoothRiemannianMetric I M) (x : M) (y : TangentSpace I x) :
-    g.inner x (0 : TangentSpace I x) y = 0 := by
-  rw [map_zero, zero_apply]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_smul_add_diag
-    (g : SmoothRiemannianMetric I M) (x : M) (t : ℝ) (v w : TangentSpace I x) :
-    g.inner x (t • v + w) (t • v + w) =
-      t * t * g.inner x v v + 2 * t * g.inner x v w + g.inner x w w := by
-  rw [g_inner_add_left g x (t • v) w (t • v + w),
-    g_inner_add_right g x (t • v) (t • v) w,
-    g_inner_add_right g x w (t • v) w]
-  rw [g_inner_smul_left g x t v (t • v), g_inner_smul_right g x v t v,
-    g_inner_smul_left g x t v w, g_inner_smul_right g x w t v]
-  have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
-  rw [hsymm]
-  ring
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma riemannian_inner_cauchy_schwarz
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (v w : TangentSpace I x) :
-    |g.inner x v w| ≤
-      Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
-  set a := g.inner x v v
-  set b := g.inner x w w
-  set c := g.inner x v w
-  have ha_nn : 0 ≤ a := by
-    rcases eq_or_ne v 0 with hv0 | hv0
-    · simp [a, hv0]
-    · exact (g.pos x v hv0).le
-  have hb_nn : 0 ≤ b := by
-    rcases eq_or_ne w 0 with hw0 | hw0
-    · simp [b, hw0]
-    · exact (g.pos x w hw0).le
-  have hsdiag : ∀ t : ℝ,
-      g.inner x (t • v + w) (t • v + w) =
-        t * t * a + 2 * t * c + b := by
-    intro t
-    rw [g_inner_smul_add_diag g x t v w]
-  have hquad : ∀ t : ℝ, 0 ≤ t * t * a + 2 * t * c + b := by
-    intro t
-    have hpos : 0 ≤ g.inner x (t • v + w) (t • v + w) := by
-      rcases eq_or_ne (t • v + w) 0 with hz | hnz
-      · rw [hz, g_inner_zero_left g x (0 : TangentSpace I x)]
-      · exact (g.pos x _ hnz).le
-    rw [hsdiag t] at hpos
-    exact hpos
-  have hCS_sq : c ^ 2 ≤ a * b := by
-    rcases lt_or_eq_of_le ha_nn with ha_pos | ha_zero
-    · have hroot := hquad (-c / a)
-      have hsimp : -c / a * (-c / a) * a + 2 * (-c / a) * c + b =
-          b - c ^ 2 / a := by
-        field_simp [ne_of_gt ha_pos]
-        ring
-      rw [hsimp] at hroot
-      have hcsa : c ^ 2 / a ≤ b := by linarith
-      have h1 : c ^ 2 = a * (c ^ 2 / a) := by
-        field_simp [ne_of_gt ha_pos]
-      rw [h1]
-      exact mul_le_mul_of_nonneg_left hcsa ha_nn
-    · have ha_eq : a = 0 := ha_zero.symm
-      have hv_zero : v = 0 := by
-        by_contra hne
-        have hpos : 0 < g.inner x v v := g.pos x v hne
-        rw [show g.inner x v v = a from rfl, ha_eq] at hpos
-        exact lt_irrefl 0 hpos
-      have hc_eq : c = 0 := by
-        change g.inner x v w = 0
-        rw [hv_zero]
-        exact g_inner_zero_left g x w
-      rw [hc_eq, ha_eq]
-      simp
-  have hC : |c| ≤ Real.sqrt (a * b) := by
-    rw [← Real.sqrt_sq_eq_abs]
-    exact Real.sqrt_le_sqrt hCS_sq
-  have hsqrt_mul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b :=
-    Real.sqrt_mul ha_nn b
-  rw [hsqrt_mul] at hC
-  exact hC
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
 lemma radialEntry_le_of_length_bound
@@ -219,7 +105,7 @@ lemma radialEntry_le_of_length_bound
     ∀ i j : Fin (Module.finrank ℝ E),
       |radialJacobiGram (I := I) g p x i j| ≤ B * B := by
   intro i j
-  have hcs := riemannian_inner_cauchy_schwarz (I := I) g
+  have hcs := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) g
     (expMap (I := I) g p (show TangentSpace I p from x))
     (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
     (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1)

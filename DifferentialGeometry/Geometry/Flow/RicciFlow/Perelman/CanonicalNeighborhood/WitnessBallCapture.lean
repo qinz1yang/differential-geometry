@@ -72,7 +72,7 @@ theorem witnessSourceBallCapture_on_window
     rw [W.comparison.pullback_apply s y (W.comparison.buffered_ball_subset
       (riemannianClosedBallOf_mono (I := I) _ _ (by linarith) hywin))]
       at hlower
-    have hnonneg := inner_self_nonneg (I := I) (witnessGhat (I := I) W s)
+    have hnonneg := HasCurvDerivBound.inner_self_nonneg (I := I) (witnessGhat (I := I) W s)
       (W.embedding y) (mfderiv I I (W.embedding : W.model.M → M) y v)
     change (1 - (1 / 4 : ℝ)) * (W.model.S.base.metric s).inner y v v ≤
       (witnessGhat (I := I) W s).inner (W.embedding y)

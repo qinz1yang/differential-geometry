@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.FirstOrderCoefficient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.TopOrderH3Bounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH4Bounds
 
 set_option autoImplicit false
 
@@ -24,11 +25,8 @@ open DifferentialGeometry.Analysis.Sobolev
    normSq_le_integral_of_pointwise_fiberNormSq_le_rs
    riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq rsDomDomCongrSection
    rsDomDomCongrSection_toSection tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
-open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs ccTensorToHs_smul cc_h1_jet_sq deTurckMetricPrincipalDefectTotal smooth_cc_tensor_h1_norm_sq_eq_covariant_jet
-   hsJet_le norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound pureTrace pureTrace_toSection
-   riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_iteratedCovGrad_comp
-   slotExtend smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
+open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs ccTensorToHs_smul cc_h1_jet_sq deTurckMetricPrincipalDefectTotal hsJet_le norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound pureTrace pureTrace_toSection riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_iteratedCovGrad_comp slotExtend smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap) open DifferentialGeometry.Analysis.Sobolev (h1_norm_sq_jet)
+
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
   (covGrad_slotExtend_toSection_rsDomDomCongr_b)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
@@ -44,24 +42,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iterated_covgrad_comp_l2_sq_h5
-    (g : SmoothRiemannianMetric I M) (r s l m : ℕ)
-    (S : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g r (s + l) m
-        (iteratedCovGrad (I := I) g r s l S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s (l + m) S‖ ^ 2 := by
-  simp only [SmoothCcTensor.norm_def]
-  rw [tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g r ((s + l) + m),
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g r (s + (l + m))]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  simpa only [Nat.add_assoc] using
-    riemannianFiberNormSq_iteratedCovGrad_comp
-      (I := I) (M := M) g r s l m S x
 
 omit [BoundarylessManifold I M] in
 private theorem slot_extend_sq_h5
@@ -113,7 +93,7 @@ private theorem iter_two_jet_two_le_four_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 2) 1
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 2 1 S]
   nlinarith [sq_nonneg ‖S‖,
     sq_nonneg ‖iteratedCovGrad (I := I) g r s 1 S‖]
@@ -133,12 +113,12 @@ private theorem iter_two_jet_three_le_five_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 2) 1
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 2 1 S,
     show ‖iteratedCovGrad (I := I) g r (s + 2) 2
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 4 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 2 2 S]
   nlinarith [norm_nonneg S,
     norm_nonneg (iteratedCovGrad (I := I) g r s 1 S),
@@ -161,7 +141,7 @@ private theorem iter_three_jet_two_le_five_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 3) 1
       (iteratedCovGrad (I := I) g r s 3 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 4 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 3 1 S]
   nlinarith [norm_nonneg S,
     norm_nonneg (iteratedCovGrad (I := I) g r s 1 S),
@@ -242,12 +222,12 @@ private theorem slot_covgrad_jet_three_le_four_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 1
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 2 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 1 1 S] at h1
   rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 2
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 1 2 S] at h2
   simp only [iteratedCovGrad_zero] at h0
   have h0' :
@@ -494,7 +474,7 @@ private theorem trace_three_app_h1_h5
           simpa only [Finset.sum_range_succ, Finset.sum_range_zero,
             zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ,
             Nat.zero_add, Nat.add_zero] using
-              (smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 4 Q).symm
+              (Analysis.Sobolev.h1_norm_sq_jet (I := I) (M := M) g 0 4 Q).symm
         _ ≤ _ := le_rfl
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
       happ g hEq hjet1 hjet2 Tr Q Cj
@@ -526,7 +506,7 @@ private theorem three_corner_pair_h5_le
       ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) P‖ =
         ‖(⟨P⟩ : SmoothCcTensorH1 g 0 2)‖ := by
     have hspectral := cc_h1_jet_sq (I := I) (M := M) g P
-    have hintrinsic := smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 2 P
+    have hintrinsic := Analysis.Sobolev.h1_norm_sq_jet (I := I) (M := M) g 0 2 P
     nlinarith [norm_nonneg
       (ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) P),
       norm_nonneg (⟨P⟩ : SmoothCcTensorH1 g 0 2)]

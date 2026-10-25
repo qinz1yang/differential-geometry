@@ -24,13 +24,6 @@ theorem inner_sub_smul_self (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
   ring
 
 omit [FiniteDimensional ℝ E] in
-theorem inner_smul_self_sq (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
-    (T : TangentSpace 𝓘(ℝ, E) p) (a : ℝ) :
-    g.inner p (a • T) (a • T) = a ^ 2 * g.inner p T T := by
-  rw [map_smul (g.inner p), smul_apply, smul_eq_mul, map_smul (g.inner p T), smul_eq_mul]
-  ring
-
-omit [FiniteDimensional ℝ E] in
 theorem inner_sub_smul_self_eq_orthogonalProjection_add
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
     (W T : TangentSpace 𝓘(ℝ, E) p) (hT : 0 < g.inner p T T) :
@@ -194,8 +187,8 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_curve
     have hs2 : (c.speed G (sigma.lift x) t) ^ 2 =
         (G t).inner (c.lift (sigma.lift x) t) (c.X (sigma.lift x) t) (c.X (sigma.lift x) t) :=
       Real.sq_sqrt
-        (metric_inner_self_nonneg (G t) (c.lift (sigma.lift x) t) (c.X (sigma.lift x) t))
-    rw [h1, ← hpointx, hT, inner_smul_self_sq, ← hs2, Real.sqrt_mul (sq_nonneg a),
+        (DifferentialGeometry.metric_inner_self_nonneg (G t) (c.lift (sigma.lift x) t) (c.X (sigma.lift x) t))
+    rw [h1, ← hpointx, hT, inner_smul_sq, ← hs2, Real.sqrt_mul (sq_nonneg a),
       Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, abs_of_nonneg ha_nonneg,
       abs_of_nonneg (c.speed_nonneg G (sigma.lift x) t)]
   by_cases ha0 : a = 0

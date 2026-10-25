@@ -13,9 +13,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 def circleCurve (v ω₀ : ℂ) (t : ℝ) : ℂ :=
   (v - conj v * (ω₀ * exp ((t : ℂ) * I))) / (1 - ω₀ * exp ((t : ℂ) * I))
 
-theorem norm_mul_exp_mul_I' (ω₀ : ℂ) (t : ℝ) : ‖ω₀ * exp ((t : ℂ) * I)‖ = ‖ω₀‖ := by
-  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-
 theorem one_sub_ne_of_norm_lt {w : ℂ} (h : ‖w‖ < 1) : 1 - w ≠ 0 := by
   intro h0
   have : w = 1 := by linear_combination -h0
@@ -31,7 +28,7 @@ theorem sub_conj_self_ne {v : ℂ} (hv : 0 < v.im) : v - conj v ≠ 0 := by
 theorem coneDisc_circleCurve {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ < 1) (t : ℝ) :
     coneDisc v (circleCurve v ω₀ t) = ω₀ * exp ((t : ℂ) * I) := by
   set w := ω₀ * exp ((t : ℂ) * I) with hwdef
-  have h1 : 1 - w ≠ 0 := one_sub_ne_of_norm_lt (by rw [hwdef, norm_mul_exp_mul_I']; exact hω)
+  have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, norm_mul_exp_I_sph]; exact hω)
   have hvv := sub_conj_self_ne hv
   have e1 : circleCurve v ω₀ t - v = (v - conj v) * w / (1 - w) := by
     rw [circleCurve, ← hwdef]
@@ -46,7 +43,7 @@ theorem coneDisc_circleCurve {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ 
 
 theorem circleCurve_zero {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     circleCurve v (coneDisc v z) 0 = z := by
-  have h1 : 1 - coneDisc v z ≠ 0 := one_sub_ne_of_norm_lt (norm_coneDisc_lt_one hv hz)
+  have h1 : 1 - coneDisc v z ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (norm_coneDisc_lt_one hv hz)
   have e := mul_one_sub_coneDisc hv hz
   simp only [circleCurve, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
   rw [div_eq_iff h1]
@@ -56,7 +53,7 @@ theorem circleCurve_im_mul {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) (t : ℝ) :
     (circleCurve v ω₀ t).im * normSq (1 - ω₀ * exp ((t : ℂ) * I)) =
       v.im * (1 - normSq (ω₀ * exp ((t : ℂ) * I))) := by
   set w := ω₀ * exp ((t : ℂ) * I) with hwdef
-  have h1 : 1 - w ≠ 0 := one_sub_ne_of_norm_lt (by rw [hwdef, norm_mul_exp_mul_I']; exact hω)
+  have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, norm_mul_exp_I_sph]; exact hω)
   have hn : normSq (1 - w) ≠ 0 := normSq_eq_zero.not.2 h1
   rw [circleCurve, ← hwdef, div_im]
   field_simp
@@ -67,32 +64,24 @@ theorem circleCurve_im_pos {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ < 
     0 < (circleCurve v ω₀ t).im := by
   have h := circleCurve_im_mul (v := v) hω t
   have hn : 0 < normSq (1 - ω₀ * exp ((t : ℂ) * I)) :=
-    normSq_pos.2 (one_sub_ne_of_norm_lt (by rw [norm_mul_exp_mul_I']; exact hω))
+    normSq_pos.2 (DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [norm_mul_exp_I_sph]; exact hω))
   have hlt : normSq (ω₀ * exp ((t : ℂ) * I)) < 1 := by
-    rw [← Complex.sq_norm, norm_mul_exp_mul_I']
+    rw [← Complex.sq_norm, norm_mul_exp_I_sph]
     nlinarith [norm_nonneg ω₀]
   have : 0 < v.im * (1 - normSq (ω₀ * exp ((t : ℂ) * I))) := mul_pos hv (by linarith)
   rw [← h] at this
   exact pos_of_mul_pos_left this hn.le
 
-theorem hasDerivAt_rot (ω₀ : ℂ) :
-    HasDerivAt (fun t : ℝ => ω₀ * exp ((t : ℂ) * I)) (ω₀ * I) 0 := by
-  have h1 : HasDerivAt (fun t : ℝ => (t : ℂ) * I) I 0 := by
-    simpa using (Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const I
-  have h2 := (h1.cexp).const_mul ω₀
-  refine h2.congr_deriv ?_
-  simp
-
 theorem hasDerivAt_circleCurve {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) :
     HasDerivAt (circleCurve v ω₀) ((v - conj v) * (ω₀ * I) / (1 - ω₀) ^ 2) 0 := by
-  have hr := hasDerivAt_rot ω₀
+  have hr := DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph ω₀
   have hn := (hr.const_mul (conj v)).const_sub v
   have hd := hr.const_sub 1
   have hne : (fun t : ℝ => 1 - ω₀ * exp ((t : ℂ) * I)) 0 ≠ 0 := by
-    simpa using one_sub_ne_of_norm_lt hω
+    simpa using DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt hω
   have h := hn.div hd hne
   refine h.congr_deriv ?_
-  have h1 : 1 - ω₀ ≠ 0 := one_sub_ne_of_norm_lt hω
+  have h1 : 1 - ω₀ ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt hω
   simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
   field_simp
   ring
@@ -138,7 +127,7 @@ theorem continuous_circleCurve {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) : Continu
     continuous_const.mul (Complex.continuous_exp.comp
       (Complex.continuous_ofReal.mul continuous_const))
   exact (continuous_const.sub (continuous_const.mul hc)).div (continuous_const.sub hc)
-    (fun t => one_sub_ne_of_norm_lt (by rw [norm_mul_exp_mul_I']; exact hω))
+    (fun t => DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [norm_mul_exp_I_sph]; exact hω))
 
 namespace ConeShape
 
@@ -172,7 +161,7 @@ theorem etaOne_circleCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
   have hv := σ.vertexOne_im_pos
   have hω := norm_coneDisc_lt_one hv hz
   simp only [etaOne, coneHeight]
-  rw [coneDisc_circleCurve hv hω, norm_mul_exp_mul_I']
+  rw [coneDisc_circleCurve hv hω, norm_mul_exp_I_sph]
 
 theorem wallOne_circleCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
     σ.wallOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t) =
@@ -258,7 +247,7 @@ theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
   have hw : HasDerivAt (fun t => σ.wallOne (γ t)) ω₀.re 0 := by
     have e : (fun t => σ.wallOne (γ t)) = fun t : ℝ => (ω₀ * exp ((t : ℂ) * I)).im := funext hwc
     rw [e]
-    have := imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) (hasDerivAt_rot ω₀)
+    have := imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph ω₀)
     refine this.congr_deriv ?_
     simp
   have hPc : ContDiffAt ℝ ∞ (fun u : ℂ => outerCofactor K (-(3 / 2)) u.im η₁ (σ.cofOne u)) z := by
@@ -437,7 +426,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     have e2 : (fun t => σ.wallTwo (γ t)) =
         fun t : ℝ => -(c * (ω₀ * exp ((t : ℂ) * I))).im := funext hwc
     rw [e2]
-    have := (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) ((hasDerivAt_rot ω₀).const_mul c)).neg
+    have := (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) ((DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph ω₀).const_mul c)).neg
     refine this.congr_deriv ?_
     simp
     ring

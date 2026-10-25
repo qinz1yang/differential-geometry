@@ -27,40 +27,6 @@ local instance distanceSlopeSmooth : IsManifold I ∞ F.M := F.smooth
 local instance distanceSlopeT2 : T2Space F.M := F.t2
 local instance distanceSlopeSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem intervalIntegrable_reducedCostSlopeIntegrand {Lm LM : ℝ} :
-    IntervalIntegrable (fun s : ℝ =>
-      ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
-        Real.sqrt (Lm + 1) +
-      Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) volume 0 1 := by
-  have h1 : IntervalIntegrable
-      (fun s : ℝ => s ^ (-(3 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))
-  have h2 : IntervalIntegrable
-      (fun s : ℝ => s ^ (-(1 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 4))
-  have h3 : IntervalIntegrable
-      (fun s : ℝ => s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))
-  have hsum : IntervalIntegrable (fun s : ℝ =>
-      (4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    ((h1.const_mul _).add (h2.const_mul _)).add (h3.const_mul _)
-  exact (hsum.mul_const _).add ((h1.const_mul (Real.sqrt 3)).mul_const _)
-
-private theorem redLength_nonneg_of_ancient_data {kappa : ℝ}
-    (hF : IsAncientKappaSolution kappa F) (x y : F.M) {tau : ℝ} (htau : 0 < tau) :
-    0 ≤ redLength F.S 0 x y tau := by
-  rw [redLength]
-  refine div_nonneg (lCost_nonneg_of_scalar_nonneg F.S 0 htau.le ?_ x y) (by positivity)
-  obtain ⟨C, hC⟩ := hF.globalScalarBound
-  intro s hs y'
-  have hmem : -s ∈ ancientTimeInterval.carrier := by
-    rw [ancientTimeInterval_carrier]
-    exact Set.mem_Iic.mpr (by linarith [hs.1])
-  simpa only [zero_sub] using (hC (-s) hmem y').1
-
 def ReducedCostDistanceSlope
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
   ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (hdim : Module.finrank ℝ E = 3),
@@ -106,7 +72,7 @@ theorem reducedCostDistanceEikonal_of_slope
       Real.sqrt (redLength F.S 0 x b tau + 1) +
     Real.sqrt 3 * t ^ (-(3 / 4) : ℝ) * Real.sqrt (redLength F.S 0 x a tau + 1)
   have hGint : IntervalIntegrable G volume 0 1 :=
-    intervalIntegrable_reducedCostSlopeIntegrand (E := E)
+    intervalIntegrable_growthIntegrand (E := E)
       (Lm := redLength F.S 0 x b tau) (LM := redLength F.S 0 x a tau)
   have hcontU : ContinuousOn U (Icc 0 1) := hcont
   have hacU : ∀ c ∈ Ioc (0 : ℝ) 1, AbsolutelyContinuousOnInterval U c 1 := hac
@@ -203,7 +169,7 @@ theorem reducedCostAdditiveBound_of_distanceBound
   have hsym : (riemannianEDistOf (F.S.base.metric (-tau)) b a).toReal =
       (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal := by
     rw [riemannianEDistOf_comm]
-  have hnonneg_b := redLength_nonneg_of_ancient_data F hF x b htau
+  have hnonneg_b := redLength_nonneg_of_ancient F hF x b htau
   have hkey : collapsedVolumeChi *
       ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau ≤
       redLength F.S 0 x a tau + 1 + redLength F.S 0 x b tau := by

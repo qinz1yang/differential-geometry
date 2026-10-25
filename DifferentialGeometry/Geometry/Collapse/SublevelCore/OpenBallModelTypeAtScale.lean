@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowOpenCo
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -79,9 +80,9 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     radialSmoothingConeError_pos (by norm_num)
   have hrs1 : radialSmoothingConeError ((1 / 64 : ℝ) / 4) ≤ 1 / 600 := min_le_left _ _
   obtain ⟨R₁, hR₁⟩ := hcone τ (by positivity) (by linarith)
-  have hmetricN := riemannianEDistOf_eq_ofReal_dist g hNorm
+  have hmetricN := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hNorm
   have hmetricM : ∀ i a b, riemannianEDistOf (gSeq i) a b = ENNReal.ofReal (dist a b) :=
-    fun i => riemannianEDistOf_eq_ofReal_dist (gSeq i) (hSeqNorm i)
+    fun i => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment (gSeq i) (hSeqNorm i)
   obtain ⟨R₂, -, hG1⟩ := exists_scale_eventually_cone_radial_witnesses (M := M) gSeq hmetricM
     hGH Hc hcone Hb hHb hsecM (δ := 1 / 2) (ε := ((1 / 64 : ℝ≥0) : ℝ)) (e := 1 / 80)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -198,7 +199,7 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     exact hk
   obtain ⟨T₁, hT₁, hfin⟩ := hstep
   obtain ⟨Ψb, hΨbs, hΨbt⟩ := hcore ((T₀ + T₁) / 2) (by linarith)
-  refine eventually_atTop_of_eventually_add_nat i₀ (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
+  refine DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat i₀ (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
     ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
       Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ) ?_
   filter_upwards [hfin] with k hk

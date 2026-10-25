@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayoutFacts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphMoves
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 
 set_option autoImplicit false
 
@@ -232,7 +233,7 @@ theorem tubeOne_eq_liftM {x : ModelCoordinates} (hd : conj (planeOf x) ∈ L.dis
     rw [planeOf_reflectMap]; exact hs
   have hne : ((𝒦).tubeOne ((𝒦).rotThreeInv x)).1 ≠ 0 := by
     refine mul_ne_zero ?_ (Circle.coe_ne_zero _)
-    rw [planeOf_rotThreeInv, rotOne_refl_one_sph (𝒦).hσ, map_ne_zero]
+    rw [planeOf_rotThreeInv, CompactShape.rotOne_refl_one_sph (𝒦).hσ, map_ne_zero]
     exact hs.1
   unfold SphDatum.liftM
   rw [(𝒦).liftP_eq_seamFwd_tubeOne (L.f_of_mem_discOne hd').2 (L.norm_rotOne_pow_le hd') hs',

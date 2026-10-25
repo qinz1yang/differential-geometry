@@ -1,6 +1,7 @@
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.UrysohnsLemma
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquationOBD
 
 set_option autoImplicit false
 
@@ -9,59 +10,6 @@ noncomputable section
 open Set Function Metric Topology Filter
 
 namespace DifferentialGeometry.Topology
-
-private theorem isClosed_relImage_of_proper {W H : Type*} [TopologicalSpace W] [MetricSpace H]
-    {f : W → H} {X : Set W} {B : Set H} (hcont : ContinuousOn f X) (himg : f '' X = B)
-    (hproper : ∀ K ⊆ B, IsCompact K → IsCompact (X ∩ f ⁻¹' K)) {M : Set W}
-    (hM : IsClosed M) : IsClosed (Subtype.val ⁻¹' (f '' (M ∩ X)) : Set B) := by
-  have hmaps : ∀ p ∈ X, f p ∈ B := fun p hp => himg ▸ mem_image_of_mem f hp
-  let g : X → B := fun p => ⟨f p, hmaps p.1 p.2⟩
-  have hgc : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hcont).subtype_mk _
-  have hgp : IsProperMap g := by
-    refine _root_.isProperMap_iff_isCompact_preimage.mpr ⟨hgc, fun K hK => ?_⟩
-    have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
-    have hc := hproper _ (Subtype.coe_image_subset _ _) hK'
-    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
-    convert hc using 1
-    ext q
-    constructor
-    · rintro ⟨q', hq', rfl⟩
-      exact ⟨q'.2, g q', hq', rfl⟩
-    · rintro ⟨hqX, z, hzK, hz⟩
-      refine ⟨⟨q, hqX⟩, ?_, rfl⟩
-      have : g ⟨q, hqX⟩ = z := Subtype.ext hz.symm
-      change g ⟨q, hqX⟩ ∈ K
-      rw [this]
-      exact hzK
-  have hclosed : IsClosed (g '' {x : X | x.1 ∈ M}) :=
-    hgp.isClosedMap _ (hM.preimage continuous_subtype_val)
-  convert hclosed using 1
-  ext y
-  constructor
-  · rintro ⟨q, ⟨hqM, hqX⟩, hq⟩
-    exact ⟨⟨q, hqX⟩, hqM, Subtype.ext hq⟩
-  · rintro ⟨x, hxM, rfl⟩
-    exact ⟨x.1, ⟨hxM, x.2⟩, rfl⟩
-
-private theorem exists_open_fibre_subset_of_proper {W H : Type*} [TopologicalSpace W]
-    [MetricSpace H] {f : W → H} {X : Set W} {B : Set H} (hcont : ContinuousOn f X)
-    (himg : f '' X = B) (hproper : ∀ K ⊆ B, IsCompact K → IsCompact (X ∩ f ⁻¹' K))
-    {N : Set W} (hN : IsOpen N) {y₀ : H} (hy₀ : y₀ ∈ B)
-    (hfib : X ∩ f ⁻¹' {y₀} ⊆ N) :
-    ∃ O : Set H, IsOpen O ∧ y₀ ∈ O ∧ ∀ q ∈ X, f q ∈ O → q ∈ N := by
-  have hcl := isClosed_relImage_of_proper hcont himg hproper hN.isClosed_compl
-  obtain ⟨t, ht, hteq⟩ := isClosed_induced_iff.mp hcl
-  have hmaps : ∀ q ∈ X, f q ∈ B := fun q hq => himg ▸ mem_image_of_mem f hq
-  refine ⟨tᶜ, ht.isOpen_compl, fun hy => ?_, fun q hq hqO => ?_⟩
-  · have hmem : (⟨y₀, hy₀⟩ : B) ∈ Subtype.val ⁻¹' t := hy
-    rw [hteq] at hmem
-    obtain ⟨q, ⟨hqN, hqX⟩, hqy⟩ := hmem
-    exact hqN (hfib ⟨hqX, hqy⟩)
-  · by_contra hqN
-    have hmem : (⟨f q, hmaps q hq⟩ : B) ∈ Subtype.val ⁻¹' (f '' (Nᶜ ∩ X)) :=
-      ⟨q, ⟨hqN, hq⟩, rfl⟩
-    rw [← hteq] at hmem
-    exact hqO hmem
 
 variable {W H : Type*} [TopologicalSpace W] [MetricSpace H]
 
@@ -88,19 +36,19 @@ theorem exists_continuous_signed_function_of_proper {X : Set W} {f : W → H} {B
   have hNeg : ∀ y₀ ∈ B, X ∩ f ⁻¹' {y₀} ⊆ R → ∃ V : Set H, IsOpen V ∧ y₀ ∈ V ∧
       ∀ y ∈ B, y ∈ V → X ∩ f ⁻¹' {y} ⊆ R := by
     intro y₀ hy₀ hfib
-    obtain ⟨V, hV, hyV, hVsub⟩ := exists_open_fibre_subset_of_proper hcont himg hproper hR hy₀
+    obtain ⟨V, hV, hyV, hVsub⟩ := Geometry.Collapse.exists_open_fibre_subset_of_proper hcont himg hproper hR hy₀
       hfib
     exact ⟨V, hV, hyV, fun y _ hy q hq => hVsub q hq.1 (by rw [show f q = y from hq.2]; exact hy)⟩
   have hPos : ∀ y₀ ∈ B, X ∩ f ⁻¹' {y₀} ⊆ (R ∪ P)ᶜ → ∃ V : Set H, IsOpen V ∧ y₀ ∈ V ∧
       ∀ y ∈ B, y ∈ V → X ∩ f ⁻¹' {y} ⊆ (R ∪ P)ᶜ := by
     intro y₀ hy₀ hfib
-    obtain ⟨V, hV, hyV, hVsub⟩ := exists_open_fibre_subset_of_proper hcont himg hproper hRP'
+    obtain ⟨V, hV, hyV, hVsub⟩ := Geometry.Collapse.exists_open_fibre_subset_of_proper hcont himg hproper hRP'
       hy₀ hfib
     exact ⟨V, hV, hyV, fun y _ hy q hq => hVsub q hq.1 (by rw [show f q = y from hq.2]; exact hy)⟩
   have hPhi : ∀ y₀ ∈ B, X ∩ f ⁻¹' {y₀} ⊆ P → ∃ V : Set H, IsOpen V ∧ y₀ ∈ V ∧
       ∀ q ∈ X, f q ∈ V → q ∈ O := by
     intro y₀ hy₀ hfib
-    exact exists_open_fibre_subset_of_proper hcont himg hproper hO hy₀
+    exact Geometry.Collapse.exists_open_fibre_subset_of_proper hcont himg hproper hO hy₀
       (fun q hq => hPO ⟨hfib hq, hq.1⟩)
   have hexc1 : ∀ y ∈ B, X ∩ f ⁻¹' {y} ⊆ R → ¬ X ∩ f ⁻¹' {y} ⊆ P := by
     intro y hy h1 h2

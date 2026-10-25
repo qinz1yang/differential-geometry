@@ -19,7 +19,7 @@ theorem hcobordism_strip (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boundar
     (hV₀ : SimplyConnectedSpace (f ⁻¹' {a})) (hV₁ : SimplyConnectedSpace (f ⁻¹' {b}))
     (hH : relHomologyVanishes (f ⁻¹' Icc a b) (Subtype.val ⁻¹' (f ⁻¹' {a}))) :
     ∃ Φ : M ≃ₘ⟮I, I⟯ M, Φ '' (f ⁻¹' Iic a) = f ⁻¹' Iic b ∧ Φ '' (f ⁻¹' {a}) = f ⁻¹' {b} := by
-  obtain ⟨g₁, hg₁, hM₁⟩ := exists_morseStrip I f hf hab hcompact hreg
+  obtain ⟨g₁, hg₁, hM₁⟩ := exists_morseStrip_proof I f hf hab hcompact hreg
   obtain ⟨g₂, hg₂, hM₂, hsi₂, -, -⟩ := exists_selfIndexing I hM₁
   have hf₂ : ModifiedWithin f a b g₂ := hg₁.trans hg₂
   have hconn₂ : ConnectedSpace (g₂ ⁻¹' Icc a b) := by

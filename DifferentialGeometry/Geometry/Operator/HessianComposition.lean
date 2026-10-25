@@ -13,7 +13,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : ℝ → ℝ} {u : M → ℝ}
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private theorem differential_scalar_comp (x : M)
+theorem differential_scalar_comp (x : M)
     (hf : DifferentiableAt ℝ f (u x)) (hu : MDifferentiableAt I 𝓘(ℝ) u x)
     (v : TangentSpace I x) :
     mvfderiv I (fun y => f (u y)) x v = deriv f (u x) * mvfderiv I u x v := by

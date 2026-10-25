@@ -15,12 +15,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-private theorem exists_radius_sequence {R m : ℕ → ℝ} {K C : ℝ} (hK : 1 ≤ K) (hC : 0 ≤ C)
-    (hm : ∀ n, 0 < m n) (hRm : Tendsto (fun n => R n / m n) atTop atTop) :
-    ∃ D : ℕ → ℝ, (∀ n, 0 ≤ D n) ∧ Tendsto D atTop atTop ∧
-      ∀ᶠ n in atTop, 8 * K * m n * (1 + C * D n) ^ 2 < R n :=
-  DifferentialGeometry.Analysis.exists_nonneg_tendsto_atTop_of_quadratic_budget hK hC hm hRm
-
 theorem exists_eventually_terminal_scalar_bound_at_distance_of_mem_hornHalfRange :
     ∃ eta : ℝ, 0 < eta ∧
     ∀ {ε ε₁ κ C1 C2 qcan ρ : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ},
@@ -76,7 +70,7 @@ theorem exists_eventually_terminal_scalar_bound_at_distance_of_mem_hornHalfRange
   have hεc : ε ≤ coneAccuracy := hεη.trans (min_le_right _ _)
   set m : ℕ → ℝ := fun n => max (Λ n * ((P n).coreRadius ^ 2)⁻¹) qcan with hmdef
   have hm : ∀ n, 0 < m n := fun n => hq.trans_le (le_max_right _ _)
-  obtain ⟨D, hD0, hD, hDev⟩ := exists_radius_sequence (K := max (4 * C2) 1) (C := Cgrad)
+  obtain ⟨D, hD0, hD, hDev⟩ := Analysis.exists_nonneg_tendsto_atTop_of_quadratic_budget (K := max (4 * C2) 1) (C := Cgrad)
     (le_max_right _ _) Cgrad.coe_nonneg hm hgrow
   have hRm : ∀ n, metricScalarAt (L n).metric (x n) =
       metricScalarAt (L n).metric (x n) / m n * m n := fun n =>

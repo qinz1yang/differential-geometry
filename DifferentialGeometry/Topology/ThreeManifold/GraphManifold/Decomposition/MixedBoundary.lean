@@ -108,6 +108,7 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FullRetaine
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
 
 set_option autoImplicit false
 
@@ -121,11 +122,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem closureSphere_dimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
-
-attribute [local instance] closureSphere_dimension
+attribute [local instance] fact_finrank_euclideanSpace_three
 
 abbrev ClosureSphere : Type u := ULift.{u} SphereTwo
 

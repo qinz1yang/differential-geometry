@@ -211,7 +211,7 @@ theorem hasMarkedGridWindow_covariantDerivative_base (g₀ : SmoothRiemannianMet
   intro i x
   set b : ℕ → ℝ := covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x with hb_def
   have hb : ∀ j, 0 ≤ b j := covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x
-  rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 0 2 i P x, one_mul]
+  rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 0 2 i P x, one_mul]
   have h := Combinatorics.markOne_of_term b hb (j := i) (c := i) (k := 0) (by omega)
   rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
 

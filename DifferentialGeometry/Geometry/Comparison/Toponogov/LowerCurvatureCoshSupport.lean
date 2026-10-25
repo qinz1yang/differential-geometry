@@ -81,7 +81,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-private theorem unit_intrinsic_dist_le_abs
+theorem unit_intrinsic_dist_le_abs
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (q : M) (u : TangentSpace I q) (hu : g.inner q u u = 1) (s t : ℝ) :
     (riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm q u s)

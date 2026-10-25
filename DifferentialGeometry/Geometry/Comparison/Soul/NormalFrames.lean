@@ -323,7 +323,7 @@ theorem normalGramOperator_contMDiff [I.Boundaryless]
       (normalGramOperator (I := I) g F) := by
   have hgrad : ∀ i, ContMDiff I I.tangent ∞
       (T% fun x => gradFun (I := I) g (F i) x) :=
-    fun i => gradFun_contMDiff_total_section (I := I) g (hF i)
+    fun i => gradFun_contMDiff_total (I := I) g (hF i)
   have hG : ContMDiff I 𝓘(ℝ, Fin m → Fin m → ℝ) ∞
       (fun x i j => sliceGram (I := I) g F x i j) := by
     apply contMDiff_pi_space.2
@@ -359,7 +359,7 @@ theorem IsSliceDefiningFamilyOn.normalCoordinates_contMDiffAt [I.Boundaryless]
     apply contMDiff_pi_space.2
     intro i
     exact inner_contMDiff_of_sections (I := I) g
-      (gradFun_contMDiff_total_section (I := I) g (hfam.contMDiff i)) hV
+      (gradFun_contMDiff_total (I := I) g (hfam.contMDiff i)) hV
   exact (hfam.normalGramInverse_contMDiffAt hxW hxN).clm_apply (hp x)
 
 end DefiningFamily
@@ -396,7 +396,7 @@ theorem exists_smooth_normal_frame
     (isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hboundary) hx] at hdim
   refine ⟨m, F, W, hxW, hfam, hdim, ?_, ?_⟩
   · intro i
-    exact gradFun_contMDiff_total_section (I := I) g (hfam.contMDiff i)
+    exact gradFun_contMDiff_total (I := I) g (hfam.contMDiff i)
   · intro y hyW hyS
     have hyN : y ∈ maxSliceLocus I S := by rwa [hN]
     have hb := hfam.normalBasis_coe hyW hyN

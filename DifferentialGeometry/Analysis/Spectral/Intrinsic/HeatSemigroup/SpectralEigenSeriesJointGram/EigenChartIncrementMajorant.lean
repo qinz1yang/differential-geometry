@@ -297,32 +297,6 @@ private lemma eigenChartIncrement_sqrt_mul_le
     Real.sqrt A * W ≤ (A + W ^ 2) / 2 := by
   nlinarith only [sq_nonneg (Real.sqrt A - W), Real.sq_sqrt hA]
 
-private lemma eigenChartIncrement_majorant_product_le
-    (k a : ℕ) (hak : a ≤ k) (F G C S U V W : ℝ)
-    (hF : 1 ≤ F) (hG : 1 ≤ G) (hC : 0 ≤ C) (hS : 0 ≤ S) (hW : 0 ≤ W)
-    (hUV : U * V = W) :
-    (k.choose a : ℝ) * (((a.factorial : ℝ) * (S * U) * F ^ a) *
-      (((k - a).factorial : ℝ) * (C * V) * G ^ (k - a))) ≤
-      ((2 : ℝ) ^ k * (k.factorial : ℝ) * (k.factorial : ℝ) * F ^ k * G ^ k * C) *
-        (S * W) := by
-  have hbinom : (k.choose a : ℝ) ≤ (2 : ℝ) ^ k := by
-    exact_mod_cast Nat.choose_le_two_pow k a
-  have hfa : (a.factorial : ℝ) ≤ (k.factorial : ℝ) := by
-    exact_mod_cast Nat.factorial_le hak
-  have hfka : ((k - a).factorial : ℝ) ≤ (k.factorial : ℝ) := by
-    exact_mod_cast Nat.factorial_le (Nat.sub_le k a)
-  have hFpow : F ^ a ≤ F ^ k := pow_le_pow_right₀ hF hak
-  have hGpow : G ^ (k - a) ≤ G ^ k := pow_le_pow_right₀ hG (Nat.sub_le k a)
-  have heq : (k.choose a : ℝ) * (((a.factorial : ℝ) * (S * U) * F ^ a) *
-      (((k - a).factorial : ℝ) * (C * V) * G ^ (k - a))) =
-      ((k.choose a : ℝ) * (a.factorial : ℝ) * ((k - a).factorial : ℝ) *
-        F ^ a * G ^ (k - a) * C) * (S * (U * V)) := by ring
-  rw [heq, hUV]
-  refine mul_le_mul_of_nonneg_right ?_ (mul_nonneg hS hW)
-  have hF_nn : 0 ≤ F := le_trans zero_le_one hF
-  have hG_nn : 0 ≤ G := le_trans zero_le_one hG
-  gcongr
-
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (eigenvectorSmooth tensorChartComponentRaw) in
 theorem eigenChartIncrementMode_iteratedFDerivWithin_summable_majorant

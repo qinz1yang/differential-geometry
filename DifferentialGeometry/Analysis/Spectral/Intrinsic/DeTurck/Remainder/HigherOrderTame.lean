@@ -42,6 +42,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.Remain
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceIntertwining
 import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
+import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.ProductTwoTerm
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -77,19 +78,8 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem mixed_continuous_riemannianFiberNormSq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Integral.L2.SmoothCcTensor g r s) :
-    Continuous (fun x => riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)) := by
-  have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M) S
-  refine hc.congr (fun x => ?_)
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (S.toSection x),
-    ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M) S x]
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem mixed_real_holder_two_nonneg
+theorem mixed_real_holder_two_nonneg
     (g : SmoothRiemannianMetric I M) (φ ψ : M → ℝ)
     (hφc : Continuous φ) (hψc : Continuous ψ)
     (hφ0 : ∀ x, 0 ≤ φ x) (hψ0 : ∀ x, 0 ≤ ψ x)
@@ -147,44 +137,8 @@ private theorem mixed_real_holder_two_nonneg
   have hrhs_nn : 0 ≤ (∫ x, φ x ^ p ∂μ) ^ (1 / p) * (∫ x, ψ x ^ q ∂μ) ^ (1 / q) := by positivity
   exact (ENNReal.ofReal_le_ofReal_iff hrhs_nn).mp hHolder
 
-private theorem mixed_young_term_split
-    (wi wl CS CT ΛS ΛT NS NT Iφp Iψq : ℝ)
-    (hwi_nn : 0 ≤ wi) (hwl_nn : 0 ≤ wl) (hwsum : wi + wl = 1)
-    (hCS : 0 ≤ CS) (hCT : 0 ≤ CT) (hΛS : 0 ≤ ΛS) (hΛT : 0 ≤ ΛT)
-    (hNS : 0 ≤ NS) (hNT : 0 ≤ NT) (_hIφp : 0 ≤ Iφp) (hIψq : 0 ≤ Iψq)
-    (hS : Iφp ^ wi ≤ CS * ΛS ^ (2 * (1 - wi)) * NS ^ (2 * wi))
-    (hT : Iψq ^ wl ≤ CT * ΛT ^ (2 * (1 - wl)) * NT ^ (2 * wl)) :
-    Iφp ^ wi * Iψq ^ wl ≤
-      CS * CT * (wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2)) := by
-  have hT_nn : 0 ≤ Iψq ^ wl := Real.rpow_nonneg hIψq _
-  have hprod : Iφp ^ wi * Iψq ^ wl ≤
-      (CS * ΛS ^ (2 * (1 - wi)) * NS ^ (2 * wi)) *
-      (CT * ΛT ^ (2 * (1 - wl)) * NT ^ (2 * wl)) :=
-    mul_le_mul hS hT hT_nn (by positivity)
-  have h1wi : (1 : ℝ) - wi = wl := by rw [← hwsum]; ring
-  have h1wl : (1 : ℝ) - wl = wi := by rw [← hwsum]; ring
-  rw [h1wi, h1wl] at hprod
-  have hsq_rpow : ∀ (b : ℝ), 0 ≤ b → ∀ w : ℝ, b ^ (2 * w) = (b ^ 2) ^ w := by
-    intro b hb w
-    rw [Real.rpow_mul hb 2 w, Real.rpow_two]
-  have hregroup :
-      (CS * ΛS ^ (2 * wl) * NS ^ (2 * wi)) * (CT * ΛT ^ (2 * wi) * NT ^ (2 * wl))
-        = CS * CT * ((ΛT ^ 2 * NS ^ 2) ^ wi * (ΛS ^ 2 * NT ^ 2) ^ wl) := by
-    rw [Real.mul_rpow (by positivity) (by positivity),
-      Real.mul_rpow (by positivity) (by positivity),
-      hsq_rpow ΛS hΛS wl, hsq_rpow NS hNS wi, hsq_rpow ΛT hΛT wi, hsq_rpow NT hNT wl]
-    ring
-  rw [hregroup] at hprod
-  have hyoung : (ΛT ^ 2 * NS ^ 2) ^ wi * (ΛS ^ 2 * NT ^ 2) ^ wl ≤
-      wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2) :=
-    Real.geom_mean_le_arith_mean2_weighted hwi_nn hwl_nn (by positivity) (by positivity) hwsum
-  calc Iφp ^ wi * Iψq ^ wl
-      ≤ CS * CT * ((ΛT ^ 2 * NS ^ 2) ^ wi * (ΛS ^ 2 * NT ^ 2) ^ wl) := hprod
-    _ ≤ CS * CT * (wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2)) :=
-        mul_le_mul_of_nonneg_left hyoung (by positivity)
-
 open DifferentialGeometry.Analysis.Sobolev.Tensor in
-private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
+theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
     (g : SmoothRiemannianMetric I M) (r s₁ s₂ k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (S : Integral.L2.SmoothCcTensor g r s₁) (T : Integral.L2.SmoothCcTensor g 0 s₂)
@@ -267,9 +221,9 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
     exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
       (I := I) (M := M) g 0 (s₂ + b) _).symm
   have hSj_cont : ∀ a, Continuous (Sj a) := fun a => by
-    rw [hSj]; exact mixed_continuous_riemannianFiberNormSq g r (s₁ + a) _
+    rw [hSj]; exact continuous_riemannianFiberNormSq_section g r (s₁ + a) _
   have hTj_cont : ∀ b, Continuous (Tj b) := fun b => by
-    rw [hTj]; exact mixed_continuous_riemannianFiberNormSq g 0 (s₂ + b) _
+    rw [hTj]; exact continuous_riemannianFiberNormSq_section g 0 (s₂ + b) _
   have hSj_nn : ∀ a x, 0 ≤ Sj a x := fun a x => by
     rw [hSj]; exact riemannianFiberNormSq_nonneg (I := I) (M := M) g r (s₁ + a) x _
   have hTj_nn : ∀ b x, 0 ≤ Tj b x := fun b x => by
@@ -426,7 +380,7 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
           rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
         have hIψq_nn : 0 ≤ Iψq := by
           rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
-        have hys := mixed_young_term_split wi wl (CSf m) (CTf m) ΛS ΛT
+        have hys := young_term_split wi wl (CSf m) (CTf m) ΛS ΛT
           ‖iteratedCovGrad (I := I) g r s₁ m S‖
           ‖iteratedCovGrad (I := I) g 0 s₂ m T‖
           Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
@@ -598,8 +552,8 @@ theorem ccTensorContract_topOrder_l2_twoTerm_mixed_le
       x
   have hgrid_cont : Continuous grid := by
     rw [hgrid]
-    refine continuous_finsetSum _ (fun i _ => (mixed_continuous_riemannianFiberNormSq g₀ b₀ (s₀ + i) _).mul ?_)
-    exact continuous_finsetSum _ (fun l _ => mixed_continuous_riemannianFiberNormSq g₀ 0 (b₀ + l) _)
+    refine continuous_finsetSum _ (fun i _ => (Tensor.continuous_riemannianFiberNormSq_section g₀ b₀ (s₀ + i) _).mul ?_)
+    exact continuous_finsetSum _ (fun l _ => Tensor.continuous_riemannianFiberNormSq_section g₀ 0 (b₀ + l) _)
   have hgrid_int : Integrable grid μ := by
     rw [hμ]; exact hgrid_cont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hmono : ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s₀ + q) x
@@ -749,7 +703,7 @@ theorem deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_compWindow_l2_eq
+theorem iteratedCovGrad_compWindow_l2_eq
     (g₀ : SmoothRiemannianMetric I M) (m l : ℕ) (W : SmoothCcTensor g₀ 0 2) :
     ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 := by
@@ -777,7 +731,7 @@ private theorem iteratedCovGrad_compWindow_l2_eq
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_compWindow_jetSum_le
+theorem iteratedCovGrad_compWindow_jetSum_le
     (g₀ : SmoothRiemannianMetric I M) (q m : ℕ) (W : SmoothCcTensor g₀ 0 2) :
     (∑ l ∈ Finset.range (q + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2) ≤

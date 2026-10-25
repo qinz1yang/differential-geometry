@@ -86,7 +86,7 @@ theorem exists_pos_sectional_pinching_of_pullback_metricDerivNorm_le
           ∀ v w : TangentSpace J (Φ x), LinearIndependent ℝ ![v, w] →
             sectionalCurvature h (Φ x) v w ≤ -(κ - η) := by
   obtain ⟨ε, hε, hpinch⟩ :=
-    exists_pos_sectional_pinching_of_metricDerivNorm_le.{uE, uH, uM} hκ hη
+    exists_negatively_pinched_metric_of_metricDerivNorm_le.{uE, uH, uM} hκ hη
   refine ⟨ε, hε, ?_⟩
   intro E _ _ _ H _ I _ M _ _ _ _ F _ _ _ H' _ J _ N _ _ _ _ Φ U hU G h x
     hΦ hsmall hsec

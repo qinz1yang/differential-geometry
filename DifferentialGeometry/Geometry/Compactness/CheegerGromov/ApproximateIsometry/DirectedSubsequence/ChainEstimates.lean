@@ -32,13 +32,13 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 section Endpoint
 
-private lemma sepNextC0_nonneg {c0 cov δ : ℝ} (hc0 : 0 ≤ c0) (hδ : 0 ≤ δ)
+lemma sepNextC0_nonneg {c0 cov δ : ℝ} (hc0 : 0 ≤ c0) (hδ : 0 ≤ δ)
     (hfeed : 0 ≤ sepEnvelope c0 cov) : 0 ≤ sepNextC0 c0 cov δ := by
   unfold sepNextC0
   have h : 0 ≤ δ * (1 + sepEnvelope c0 cov) := mul_nonneg hδ (by linarith)
   linarith
 
-private lemma sepNextCov_nonneg {c0 cov δ B : ℝ} (hfeed : 0 ≤ sepEnvelope c0 cov)
+lemma sepNextCov_nonneg {c0 cov δ B : ℝ} (hfeed : 0 ≤ sepEnvelope c0 cov)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B) : 0 ≤ sepNextCov c0 cov δ B := by
   unfold sepNextCov
   have h : 0 ≤ δ * B := mul_nonneg hδ hB

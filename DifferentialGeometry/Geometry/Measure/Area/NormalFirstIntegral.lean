@@ -157,7 +157,7 @@ theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
   let J : D → ℝ := fun q => riemannianAreaDensity g U q
   have hpoint (q : D) : Q q = -φ q * J q * H q := by
     obtain ⟨b, hb⟩ := exists_disk_orthonormal_basis gD q
-    have hdensity := hasDerivAt_riemannianAreaDensity_compactSupportFlow_of_normal_velocity
+    have hdensity := hasDerivAt_compactSupportFlow_areaDensity_of_normal_velocity
       D g U hUD hiD ν hnormalU φ X hX hXc hvelocity q b hb
     have hUz : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q :=
       DifferentialGeometry.mdifferentiableAt_subtype_iff.mp

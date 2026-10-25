@@ -6,6 +6,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HpinRescaledP6HI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedSlabDerivative
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKTSupplyP6KT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapWireEvQ0P6HGW
 
 set_option autoImplicit false
 
@@ -27,16 +29,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
 namespace ObservedHistory
-
-private theorem recenter_bound_J16 {δ : ℝ → ℝ} {a : ℝ}
-    (ha : 0 < a) (hδ : Tendsto δ atTop (𝓝 0)) :
-    ∃ T : ℝ, ∀ τ : ℝ, T ≤ τ → a * δ τ ≤ 1 / 2 := by
-  obtain ⟨T, hT⟩ := Filter.eventually_atTop.mp
-    (hδ.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * a) by positivity)))
-  refine ⟨T, fun τ hτ => ?_⟩
-  have h := hT τ hτ
-  rw [le_div_iff₀ (by positivity)] at h
-  nlinarith
 
 theorem hgapJ8_loc_of_producers_q0kTD {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -412,7 +404,7 @@ theorem hgapJ8_loc_of_producers_q0kTD {P : OrientedThreeStage.{u}} {g : P.Metric
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    obtain ⟨Tδ, hTδ⟩ := recenter_bound_J16
+    obtain ⟨Tδ, hTδ⟩ := recenter_mul_delta_eventually_le_half
       (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four) hδq
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
@@ -457,7 +449,7 @@ theorem hgapJ8_loc_of_producers_q0kTD {P : OrientedThreeStage.{u}} {g : P.Metric
   refine ⟨p, fun _ => q, fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
-    DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+    DifferentialGeometry.RicciFlow.LongTime.hslabKT_of_supply hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
       ind _ (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _),
     hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 

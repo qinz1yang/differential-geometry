@@ -27,7 +27,7 @@ variable {E F H K M N M' N' Q : Type*}
   [ChartedSpace H M] [ChartedSpace K N] [ChartedSpace H M'] [ChartedSpace K N']
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
 
-private theorem contMDiffOn_surgeryLiftedTransition
+theorem contMDiffOn_surgeryLiftedTransition
     (a : M' ≃ₘ⟮I, I⟯ M) (b : N' ≃ₘ⟮J, J⟯ N)
     (e : OpenPartialHomeomorph M Q) (f : OpenPartialHomeomorph N Q)
     (hf : ContMDiffOn I J ∞ (e.trans f.symm) (e.trans f.symm).source)

@@ -1697,8 +1697,8 @@ theorem sardMap_twisted_of_small (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       (fun s hs => hODE s (by rwa [uIcc_of_le ht0] at hs))
     rw [hyv, smul_zero, (D.chart q hq).negPart_sphereParam] at hl
     have hfe' := hfe
-    rw [hft, hl, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, ModelField.negPart_recombine,
-      ModelField.posPart_recombine, norm_zero, norm_smul, norm_smul, Real.norm_eq_abs,
+    rw [hft, hl, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, Morse.CellAttachment.negPart_recombine,
+      Morse.CellAttachment.posPart_recombine, norm_zero, norm_smul, norm_smul, Real.norm_eq_abs,
       Real.norm_eq_abs, abs_of_pos hl0] at hfe'
     have hE : ‖(D.chart q hq).toE w‖ ≠ 0 := norm_ne_zero_iff.2 ((D.chart q hq).toE_ne_zero hw0')
     have hE' : 0 < ‖(D.chart q hq).toE w‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hE)
@@ -2043,7 +2043,7 @@ theorem sardMap_twisted_zero (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hnf : morseNormalForm (D.chart q hq).hk (f q)
       (recombine (D.chart q hq).hk (l • negPart (D.chart q hq).hk y) (l⁻¹ • posPart (D.chart q hq).hk y)) = f q - η := by
     rw [← hscale, ← (D.chart q hq).f_eq_nf_symm hxle, hlevq]
-  rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, ModelField.negPart_recombine, ModelField.posPart_recombine, hyv,
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, hyv,
     smul_zero, norm_zero, norm_smul, mul_pow, hyu, Real.norm_eq_abs, sq_abs] at hnf
   have hl2 : (l * Real.sqrt (2 * ε)) ^ 2 = 2 * η := by
     rw [mul_pow, Real.sq_sqrt (by linarith)]

@@ -43,7 +43,7 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
       exact hz.le)
   rwa [hL] at h
 
-private theorem sqrt_mul_exp_mul_div_eq {M Q θ K a : ℝ} (hM : 0 ≤ M) (hQ : 0 < Q) :
+theorem sqrt_mul_exp_mul_div_eq {M Q θ K a : ℝ} (hM : 0 ≤ M) (hQ : 0 < Q) :
     Real.sqrt (8 * (M * Q)) * Real.exp (9 * (K * (M * Q)) * (θ / Q)) * (a / Real.sqrt Q) =
       Real.sqrt (8 * M) * Real.exp (9 * (K * M) * θ) * a := by
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
@@ -246,12 +246,12 @@ theorem secondLevelTraceDepth_pos {K C2 Kc θ : ℝ} (Ctime : ℝ≥0) (hθ : 0 
   unfold secondLevelTraceDepth
   exact lt_min (by positivity) (by positivity)
 
-private theorem two_mul_lt_of_mul_sub_one_lt {Q L R : ℝ} (hQ : 0 < Q) (hL : 3 ≤ L)
+theorem two_mul_lt_of_mul_sub_one_lt {Q L R : ℝ} (hQ : 0 < Q) (hL : 3 ≤ L)
     (h : Q * (L - 1) < R) : 2 * Q < R := by
   have : 2 * Q ≤ Q * (L - 1) := by nlinarith
   linarith
 
-private theorem max_le_secondLevel_mul {K C2 Kc L Q Rn K₃ : ℝ} (hK₃6 : 6 * (K + 1) ≤ K₃)
+theorem max_le_secondLevel_mul {K C2 Kc L Q Rn K₃ : ℝ} (hK₃6 : 6 * (K + 1) ≤ K₃)
     (hK₃C : 2 * C2 ≤ K₃) (hK₃K : Kc ≤ K₃) (hK₃1 : 1 ≤ K₃) (hK : 1 ≤ K) (hQ : 1 ≤ Q)
     (hL : 3 ≤ L) (hRn : Rn < Q * (L + 1)) (hC2 : 1 ≤ C2) :
     max (max (6 * ((K + 1) * L * Q)) (C2 * Rn)) (max (Kc * Q) 1) ≤ K₃ * L * Q := by
@@ -282,7 +282,7 @@ private theorem max_le_secondLevel_mul {K C2 Kc L Q Rn K₃ : ℝ} (hK₃6 : 6 *
       _ ≤ K₃ * (L * Q) := le_mul_of_one_le_left hLQ0 hK₃1
       _ = K₃ * L * Q := by ring
 
-private theorem mul_div_le_three_halves {M θ₂ Rn K₃ L Q : ℝ} (hM : M ≤ K₃ * L * Q)
+theorem mul_div_le_three_halves {M θ₂ Rn K₃ L Q : ℝ} (hM : M ≤ K₃ * L * Q)
     (hθ : 0 ≤ θ₂) (hRn : Q * (L - 1) < Rn) (hL : 3 ≤ L) (hQ : 0 < Q) (hK : 0 ≤ K₃) :
     M * (θ₂ / Rn) ≤ 3 / 2 * K₃ * θ₂ := by
   have hRnpos : 0 < Rn := lt_of_le_of_lt (mul_nonneg hQ.le (by linarith)) hRn
@@ -298,7 +298,7 @@ private theorem mul_div_le_three_halves {M θ₂ Rn K₃ L Q : ℝ} (hM : M ≤ 
     _ ≤ K₃ * θ₂ * (3 / 2 * Rn) := h3
     _ = 3 / 2 * K₃ * θ₂ * Rn := by ring
 
-private theorem ctime_mul_le_half {C M τ K₃ θ₂ : ℝ} (hC : 0 ≤ C) (hτ : M * τ ≤ 3 / 2 * K₃ * θ₂)
+theorem ctime_mul_le_half {C M τ K₃ θ₂ : ℝ} (hC : 0 ≤ C) (hτ : M * τ ≤ 3 / 2 * K₃ * θ₂)
     (hθ₂ : θ₂ ≤ 1 / (3 * (C + 1) * K₃)) (hK : 1 ≤ K₃) (hθ0 : 0 ≤ θ₂) :
     C * M * τ ≤ 1 / 2 := by
   have hpos : 0 < 3 * (C + 1) * K₃ := by positivity
@@ -310,7 +310,7 @@ private theorem ctime_mul_le_half {C M τ K₃ θ₂ : ℝ} (hC : 0 ≤ C) (hτ 
     nlinarith
   linarith
 
-private theorem four_mul_le_of_depth {M τ K₃ θ₂ θ : ℝ} (hτ : M * τ ≤ 3 / 2 * K₃ * θ₂)
+theorem four_mul_le_of_depth {M τ K₃ θ₂ θ : ℝ} (hτ : M * τ ≤ 3 / 2 * K₃ * θ₂)
     (hθ₂ : θ₂ ≤ θ / (6 * K₃)) (hK : 1 ≤ K₃) : 4 * M * τ ≤ θ := by
   have hpos : 0 < 6 * K₃ := by linarith
   rw [le_div_iff₀ hpos] at hθ₂
@@ -391,7 +391,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
   have hC2 : 1 ≤ C2 := Wy.one_le_comparison_constant
   have hlast : ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p N) (Real.sqrt Rn)⁻¹,
       A.flow.scalar T z ≤ C2 * Rn := fun z hz =>
-    (Wy.scalar_bounds z (Wy.ball_inside (riemannianBallOf_mono _ _ Wy.radius_lower hz))).2
+    (Wy.scalar_bounds z (Wy.ball_inside (DifferentialGeometry.riemannianBallOf_mono _ _ Wy.radius_lower hz))).2
   set Mb := (K + 1) * L * Q with hMbdef
   have hMb : 0 < Mb := mul_pos (mul_pos (zero_lt_one.trans_le hK1)
     (zero_lt_one.trans_le hL1)) hQpos

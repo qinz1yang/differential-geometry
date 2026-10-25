@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedPatch
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.ReducedVolume.EndpointBlock
 
 set_option autoImplicit false
 
@@ -21,29 +22,6 @@ private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier 
   borel P.Carrier
 
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
-
-private theorem exp_density_mul_clock_volume_eq_C11Q {v C κ₀ : ℝ} (hv : 0 < v) :
-    Real.exp (-C - (3 / 2 : ℝ) * Real.log (v ^ 2) -
-        (3 / 2 : ℝ) * Real.log (4 * Real.pi)) * (κ₀ * v ^ 3) =
-      κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ)) := by
-  rw [Real.exp_sub, Real.exp_sub]
-  have h4 : (0 : ℝ) < 4 * Real.pi := by positivity
-  have hpow : v ^ 3 = Real.exp ((3 / 2 : ℝ) * Real.log (v ^ 2)) := by
-    calc
-      v ^ 3 = (Real.exp (Real.log v)) ^ 3 := by rw [Real.exp_log hv]
-      _ = Real.exp ((3 : ℝ) * Real.log v) := (Real.exp_nat_mul _ 3).symm
-      _ = Real.exp ((3 / 2 : ℝ) * Real.log (v ^ 2)) := by
-        rw [Real.log_pow]
-        congr 1
-        ring
-  have hpow4 : (4 * Real.pi) ^ (-(3 / 2 : ℝ)) =
-      (Real.exp ((3 / 2 : ℝ) * Real.log (4 * Real.pi)))⁻¹ := by
-    rw [Real.rpow_def_of_pos h4, ← Real.exp_neg]
-    ring_nf
-  rw [hpow, hpow4]
-  have he1 := (Real.exp_pos ((3 / 2 : ℝ) * Real.log (v ^ 2))).ne'
-  have he2 := (Real.exp_pos ((3 / 2 : ℝ) * Real.log (4 * Real.pi))).ne'
-  field_simp
 
 theorem redVolume_ge_of_lowActionPatch (R : RetainedCoreHistory.{u}) {Bf : ℝ}
     (hBf : ScalarFloor R Bf) (t : Icc (0 : ℝ) R.toHistory.horizon)
@@ -94,7 +72,7 @@ theorem redVolume_ge_of_lowActionPatch (R : RetainedCoreHistory.{u}) {Bf : ℝ}
     ENNReal.ofReal (κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))) =
         densityLower * ENNReal.ofReal (κ₀ * w ^ 3) := by
       rw [hdensityLower, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
-        exp_density_mul_clock_volume_eq_C11Q hw]
+        PDE.RicciFlow.Perelman.ReducedVolume.exp_density_mul_clock_volume_eq hw]
     _ ≤ densityLower * riemannianVolumeMeasure ThreeModel
         (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
         (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))

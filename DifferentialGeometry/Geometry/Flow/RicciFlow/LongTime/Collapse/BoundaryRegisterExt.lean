@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyStaged
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBSTD1
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 
 set_option autoImplicit false
 
@@ -123,7 +124,7 @@ theorem nonempty_boundaryEarlyChoicesX (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   have hΔ := P.Δ_gt6
   have hΔ0 : 0 < P.Δ := by linarith only [hΔ]
   have hC1 := edgeGraphBound_pos
-  have hC2 := slim_graph_bound_pos
+  have hC2 := sgpGraphBound_pos
   have hC0 : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have he0 := χ.eg_pos 0
   have he1 := χ.eg_pos 1

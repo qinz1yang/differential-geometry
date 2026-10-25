@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -191,7 +192,7 @@ theorem hasDerivAt_norm_sphMoeb_ray {a z : ℂ} (h : 1 + conj a * z ≠ 0)
   refine hs.congr_deriv ?_
   simp only [ofReal_zero, zero_mul, add_zero]
   rw [Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
-  have hq := CompactShape.sq_norm_eq_sph (sphMoeb a z)
+  have hq := Geometry.sq_norm_complex (sphMoeb a z)
   have := norm_pos_iff.2 h0
   field_simp
   linarith

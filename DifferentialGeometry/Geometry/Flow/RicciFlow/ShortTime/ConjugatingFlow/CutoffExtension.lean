@@ -76,18 +76,6 @@ theorem cutoffEta_section_contMDiff (a b δ : ℝ) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => cutoffEta a b δ q.1) :=
   (cutoffEta_contDiff a b δ).contMDiff.comp contMDiff_fst
 
-
-
 end CutoffExtension
-
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem deturck_vf_autonomized_c1
-    (Xt : ℝ → ∀ x : M, TangentSpace I x)
-    (hXt : ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Xt q.1 q.2) : TangentBundle I M))) :
-    AutonomizedFieldJointC1 (I := I) Xt :=
-  autonomizedFieldJointC1_of_contMDiff Xt hXt
 
 end DifferentialGeometry.RicciFlow

@@ -133,7 +133,7 @@ theorem ricci_lower_of_buffer
   have hAQ : 1 ≤ A * Q n := (hQ n).trans (le_mul_of_one_le_left hQp.le hA)
   have hsqrtQ : 0 < Real.sqrt (Q n) := Real.sqrt_pos.mpr hQp
   refine ⟨hn.1.of_isClosed_subset
-      (isClosed_riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n) R)
+      (Geometry.Metric.isClosed_riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n) R)
       (riemannianClosedBallOf_mono (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n)
         (hRR'.trans (le_add_of_nonneg_right hb.le))), ?_⟩
   intro z hz w
@@ -151,7 +151,7 @@ theorem ricci_lower_of_buffer
     exact riemannianClosedBallOf_subset_of_add_radius_le (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ hR'.le hb.le le_rfl hz'
   have hcompact : IsCompact (riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z
       (b / Real.sqrt (Q n))) :=
-    hn.1.of_isClosed_subset (isClosed_riemannianClosedBallOf _ z _) hsub
+    hn.1.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ z _) hsub
   have hstart' : (H n).time first ≤ s n - θ / (A * Q n) := by
     have hh : θ / (A * Q n) ≤ θ0 / Q n := by
       have hh := div_le_div_of_nonneg_right hθA (mul_pos hAp hQp).le

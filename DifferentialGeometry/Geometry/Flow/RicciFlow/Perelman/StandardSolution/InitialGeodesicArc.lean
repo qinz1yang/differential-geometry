@@ -123,7 +123,7 @@ private theorem initialArc_exists_geodesic
   change g.inner (gamma ((b - a)⁻¹ * (s - a)))
     (lVelocity (I := I) (fun r ↦ gamma ((b - a)⁻¹ * (r - a))) s)
     (lVelocity (I := I) (fun r ↦ gamma ((b - a)⁻¹ * (r - a))) s) = _
-  rw [hvel, gInner_smul_self, hspeed, hsq]
+  rw [hvel, SmoothRiemannianMetric.metric_inner_smul_self, hspeed, hsq]
   simp only [div_eq_mul_inv, inv_pow]
   ring
 

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalPoin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitTimeControl
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 
@@ -18,17 +19,10 @@ open private ObservedHistory.isScaledSurvivorData
   ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
-open private ObservedHistory.scaleMetric_restrictOpenOfSubset
-  ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window
-  ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-  ObservedHistory.riemannianBallOf_scaleMetric_eq
-  ObservedHistory.exists_small_volume_radius from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open private ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.riemannianBallOf_scaleMetric_eq ObservedHistory.exists_small_volume_radius from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
-open private ObservedHistory.metricScalarAt_le_of_curvDerivNormSq_zero_le
-  ObservedHistory.riemannianVolumeMeasure_restrictOpen_le
-  ObservedHistory.volume_ball_ge_of_isScaledSurvivorData_of_admissible from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitTimeControl
+open private ObservedHistory.riemannianVolumeMeasure_restrictOpen_le ObservedHistory.volume_ball_ge_of_isScaledSurvivorData_of_admissible from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitTimeControl
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (metricScalarAt_le_of_curvDerivNormSq_zero_le)
 
 namespace ObservedHistory
 
@@ -203,7 +197,7 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_depth (H : ObservedHis
   rw [heq] at hvol
   exact hvol
 
-private theorem exists_curvDerivNorm_bound_of_inner_window {θ c K r₀ : ℝ} (hc : 0 < c)
+theorem exists_curvDerivNorm_bound_of_inner_window {θ c K r₀ : ℝ} (hc : 0 < c)
     (hcθ : c < θ) (hr₀ : 0 < r₀) :
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -484,7 +478,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
     rw [hn.2.2.1]
-    apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
+    apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
     exact (riemannianClosedBallOf_subset_of_add_radius_le _ hr0 hr₀ le_rfl hx).trans
       (hsubW k n hn hr)
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-τ k) 0,
@@ -644,7 +638,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
       simpa only [mul_comm] using hsq
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) ⟨x, hxW⟩ 25) := by
       rw [hn.2.2.1]
-      exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _ hsubX
+      exact FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset _ _ _ _ hsubX
     have hW := volume_ball_ge_of_isScaledSurvivorData_at_depth (H n) (t n) (y n) (hR n) hn hκ
       (A := fun v : ℝ => v < t₀ n) (hnc' n) ha0 ha1 haθ haK (hK0 k) haρ hAn ⟨x, hxW⟩ hcpt
     rw [hn.2.2.1] at hW

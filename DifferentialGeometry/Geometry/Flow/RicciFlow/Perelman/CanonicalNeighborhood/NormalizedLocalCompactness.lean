@@ -73,7 +73,7 @@ theorem NormalizedSequence.eventually_hasInjRadiusAt_on_closed_ball_of_curvature
     have hj := hbi z hz'
     have hsq : Tensor0SBundle.normSq0S ((X.term i).S.base.metric 0) z 4
         (metricRm04At ((X.term i).S.base.metric 0) z) ≤ C ^ 2 := by
-      apply le_sq_of_sqrt_le (Tensor0SBundle.normSq0S_nonneg _ _ _ _)
+      apply Analysis.le_sq_of_sqrt_le (Tensor0SBundle.normSq0S_nonneg _ _ _ _)
       change Real.sqrt (Tensor0SBundle.normSq0S ((X.term i).S.base.metric 0) z 4
         (metricRm04 ((X.term i).S.base.metric 0) z)) ≤ C at hj
       rwa [metricRm04_apply] at hj

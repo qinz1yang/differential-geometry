@@ -93,7 +93,7 @@ theorem parabolic_add_nhds
   rw [derivWithin_fun_add hu_time hv_time, hlap, hdrift]
   ring
 
-private theorem sum_regularity_nhds
+theorem sum_regularity_nhds
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     {κ : Type*} (s : Finset κ)
     (u : κ → Real → M → Real) (T t : Real) (x : M)

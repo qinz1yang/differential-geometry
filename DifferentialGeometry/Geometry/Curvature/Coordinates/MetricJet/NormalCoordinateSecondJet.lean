@@ -159,7 +159,7 @@ private theorem second_jet_diag
           (riemannOp (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p
             (b : E) (a : E) (a : E) : E) :=
     fun a b => congrArg (fun v => (v : E))
-      (intrinsicLaunchJet_two_zero_of_residual (I := I) g hEnorm p a b)
+      (intrinsicLaunchJet_two_zero (I := I) g hEnorm p a b)
   simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using
     (intrinsicMetricJet_two_zero_of_launch_jets (I := I) g hEnorm p
       (normalFrame (I := I) g p a) (normalFrame (I := I) g p c)

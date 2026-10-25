@@ -212,35 +212,6 @@ lemma oneMinusConnLapSmoothIter_sub (g : SmoothRiemannianMetric I M) (r s : ℕ)
     abel
 
 omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
-private lemma rawTensorConnLap_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (A B : SmoothCcTensor g r s) :
-    rawTensorConnLapSmooth (I := I) g r s (A + B) =
-      rawTensorConnLapSmooth (I := I) g r s A + rawTensorConnLapSmooth (I := I) g r s B := by
-  have h0 : rawTensorConnLapSmooth (I := I) g r s (0 : SmoothCcTensor g r s) = 0 := by
-    have := rawTensorConnLapSmooth_sub (I := I) (M := M) g r s A A
-    rw [sub_self, sub_self] at this
-    exact this
-  have hneg : rawTensorConnLapSmooth (I := I) g r s (-B) =
-      -rawTensorConnLapSmooth (I := I) g r s B := by
-    have := rawTensorConnLapSmooth_sub (I := I) (M := M) g r s 0 B
-    rw [zero_sub, h0, zero_sub] at this
-    exact this
-  have := rawTensorConnLapSmooth_sub (I := I) (M := M) g r s A (-B)
-  rw [sub_neg_eq_add, hneg, sub_neg_eq_add] at this
-  exact this
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
-private lemma commutatorCorrection_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (A B : SmoothCcTensor g r s) :
-    oneMinusConnLapSmooth (I := I) g r s (A + B) =
-      oneMinusConnLapSmooth (I := I) g r s A + oneMinusConnLapSmooth (I := I) g r s B := by
-  unfold oneMinusConnLapSmooth
-  rw [rawTensorConnLap_add]
-  abel
-
-omit [SigmaCompactSpace M] in
 private lemma operatorFieldApplication_connLap_commutator (Φ : SmoothCcTensor g₀ 2 2) (W : SmoothCcTensor g₀ 0 2) :
     oneMinusConnLapSmooth (I := I) g₀ 0 2 (operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ W) =
       operatorFieldApply (I := I) (M := M) g₀ 2 2 (oneMinusConnLapSmooth (I := I) g₀ 2 2 Φ) W +
@@ -321,7 +292,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_deco
         oneMinusConnLapSmooth (I := I) g₀ 0 2 (A + B) =
           oneMinusConnLapSmooth (I := I) g₀ 0 2 A +
             oneMinusConnLapSmooth (I := I) g₀ 0 2 B :=
-      fun A B => commutatorCorrection_add (I := I) (M := M) g₀ 0 2 A B
+      fun A B => oneMinusConn_add (I := I) (M := M) g₀ 0 2 A B
     have hpeelp := operatorFieldApplication_connLap_commutator (I := I) (M := M) g₀
       (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p Φ) W
     calc oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (p + 1)

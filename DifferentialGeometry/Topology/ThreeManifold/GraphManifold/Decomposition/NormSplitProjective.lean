@@ -365,7 +365,7 @@ theorem exists_splitPuncturedRP3 (D : DecompositionCertificate W E)
       (D''.badVertexSet.filter fun k => ∀ b, k ≠ D''.sphereSide c'' b).card + 1 ≤
         D.badVertexCount ∧
       (∀ k C, D''.vertex k ≠ .closedZero C) ∧ (D.RimProduct → D''.RimProduct) := by
-  obtain ⟨B, hB0, hB⟩ := exists_deriv_smoothTransition_bound
+  obtain ⟨B, hB0, hB⟩ := Analysis.exists_bound_deriv_smoothTransition
   set η : ℝ := 1 / (4 * max B 1) with hηdef
   have hM : 1 ≤ max B 1 := le_max_right _ _
   have hη : 0 < η := by positivity

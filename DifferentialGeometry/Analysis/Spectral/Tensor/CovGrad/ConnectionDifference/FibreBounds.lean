@@ -46,7 +46,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-private lemma eq_of_nonneg_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+lemma eq_of_nonneg_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : a ^ 2 = b ^ 2) : a = b := by
   nlinarith only [ha, hb, h]
 

@@ -3,6 +3,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Topology.Algebra.Support
 import DifferentialGeometry.Geometry.Bundle.OrthogonalRightInverse
 import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
 
 noncomputable section
 open scoped ContDiff Manifold Topology
@@ -20,18 +21,6 @@ variable {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I ∞ M] [IsManifold J ∞ N]
-
-omit [FiniteDimensional ℝ E] in
-private theorem smooth_frame_section
-    (e : Trivialization E (Bundle.TotalSpace.proj : TangentBundle I M → M))
-    [MemTrivializationAtlas e] {U : Set M} (hU : U ⊆ e.baseSet)
-    {g : M → E} (hg : ContMDiffOn I 𝓘(ℝ, E) ∞ g U) :
-    ContMDiffOn I I.tangent ∞
-      (fun x ↦ (⟨x, e.symmL ℝ x (g x)⟩ : TangentBundle I M)) U := by
-  rw [e.contMDiffOn_iff (fun x hx ↦ e.mem_source.mpr (hU hx))]
-  refine ⟨contMDiffOn_id, hg.congr ?_⟩
-  intro x hx
-  rw [e.symmL_apply (hU hx), e.apply_mk_symm (hU hx)]
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_local_horizontal_lift

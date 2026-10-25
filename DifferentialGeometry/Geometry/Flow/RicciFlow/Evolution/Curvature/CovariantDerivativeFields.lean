@@ -47,7 +47,7 @@ def nablaRm04Field
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     4 (S.family.connection t) (S.base.rm04 t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      4 (S.family.connection t) (connSmoothInf (I := I) S t) (S.base.rm04 t))
+      4 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t) (S.base.rm04 t))
 
 def nabla2Rm04Field
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -57,7 +57,7 @@ def nabla2Rm04Field
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     5 (S.family.connection t) (nablaRm04Field (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      5 (S.family.connection t) (connSmoothInf (I := I) S t)
+      5 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
       (nablaRm04Field (I := I) S t))
 
 def nabla3Rm04Field
@@ -68,7 +68,7 @@ def nabla3Rm04Field
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     6 (S.family.connection t) (nabla2Rm04Field (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      6 (S.family.connection t) (connSmoothInf (I := I) S t)
+      6 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
       (nabla2Rm04Field (I := I) S t))
 
 omit [I.Boundaryless] in
@@ -81,7 +81,7 @@ theorem nablaRm04Field_realizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     4 (S.family.connection t) (S.base.rm04 t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      4 (S.family.connection t) (connSmoothInf (I := I) S t) (S.base.rm04 t))
+      4 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t) (S.base.rm04 t))
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -94,7 +94,7 @@ theorem nabla2Rm04Field_realizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     5 (S.family.connection t) (nablaRm04Field (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      5 (S.family.connection t) (connSmoothInf (I := I) S t)
+      5 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
       (nablaRm04Field (I := I) S t))
 
 omit [I.Boundaryless] in
@@ -108,7 +108,7 @@ theorem nabla3Rm04Field_realizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     6 (S.family.connection t) (nabla2Rm04Field (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      6 (S.family.connection t) (connSmoothInf (I := I) S t)
+      6 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
       (nabla2Rm04Field (I := I) S t))
 
 def solutionChristoffelComponents
@@ -193,7 +193,7 @@ theorem iteratedRmComp_two_eq_nabla2Rm04Field
           (frameComp0S (I := I) (nablaRm04Field (I := I) S t) frame) x₀ := by
     funext m d
     simp only [frameDirectionalDerivatives]
-    refine mvfderiv_eventuallyEq_congr (I := I) _ ?_
+    refine deriv_congr_nhds (I := I) _ ?_
     exact hlevel1.mono fun y hy => congrFun hy m
   have hbase :
       iteratedRmComp (I := I) frame

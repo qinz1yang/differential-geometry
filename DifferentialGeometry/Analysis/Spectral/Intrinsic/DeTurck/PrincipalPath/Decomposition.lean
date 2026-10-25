@@ -387,31 +387,6 @@ theorem path_add_sub_cap
   have hsqrt := Real.sqrt_le_sqrt (hcap t ht)
   simpa only [K, Real.sqrt_sq hΛ] using hsqrt
 
-theorem convex_hs_bound
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {s R : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
-    (hT : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ R)
-    (hT' : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ ≤ R) :
-    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
-        (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
-  rw [show convexPerturbation (I := I) g₀ T T' s =
-      (1 - s) • T' + s • T from rfl,
-    ccTensorToHs_add, ccTensorToHs_smul, ccTensorToHs_smul]
-  calc
-    ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T' +
-        s • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
-        ≤ ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
-          ‖s • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := norm_add_le _ _
-    _ = (1 - s) * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
-          s * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
-        rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-          abs_of_nonneg h1ms, abs_of_nonneg hs0]
-    _ ≤ (1 - s) * R + s * R :=
-      add_le_add (mul_le_mul_of_nonneg_left hT' h1ms)
-        (mul_le_mul_of_nonneg_left hT hs0)
-    _ = R := by ring
-
 theorem phi_dev_h2
     (hDim : Module.finrank ℝ E = 3)
     (g₀ : SmoothRiemannianMetric I M) :
@@ -474,7 +449,7 @@ theorem phi_dev_h2
   let P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s
   let g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
   have hP : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) P‖ ≤ R := by
-    exact convex_hs_bound (I := I) (M := M) g₀ T T' hs0 hs1 hT hT'
+    exact convexPerturbation_hsNorm_le (I := I) (M := M) g₀ T T' hs0 hs1 hT hT'
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt ⟨hs0, hs1⟩
   have htie : ∀ (y : M) (v w : TangentSpace I y),

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -28,11 +29,8 @@ open DifferentialGeometry.Analysis.Sobolev (metricComparisonDifferenceEndomorphi
   riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
   tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp operatorFieldComposition_sub_right
-  metricComparisonEndomorphismField inverseMetricDifferenceSlotCoefficient norm_iteratedCovGrad_domDomCongrSection pureTrace pureTrace_split
-  riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
-  riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall slotExtend
-  ccTensor02Symm_eq_self)
+open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp ccOperatorFieldComp_sub_right metricComparisonEndomorphismField inverseMetricDifferenceSlotCoefficient tensorL2Norm_iteratedCovGrad_domDomCongrSection_eq pureTrace pureTrace_split riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall slotExtend ccTensor02Symm_eq_self)
+
 open DifferentialGeometry.Geometry.Connection (endoSlotZeroCcTensor slotInsertEndoCc)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
@@ -86,30 +84,6 @@ private theorem iteratedCovGrad_slotInsertEndoCc_norm_sq_le
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
-private theorem covariantJetNormSq_slotInsertEndoCc_le
-    (g : SmoothRiemannianMetric I M) (s m : ℕ)
-    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    covariantJetNormSq (I := I) (M := M) g m
-        (slotInsertEndoCc (I := I) (M := M) g s Λ) ≤
-      (Module.finrank ℝ E : ℝ) ^ s *
-        covariantJetNormSq (I := I) (M := M) g m
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ) := by
-  unfold covariantJetNormSq
-  calc
-    ∑ i ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g (s + 1) (s + 1) i
-          (slotInsertEndoCc (I := I) (M := M) g s Λ)‖ ^ 2 ≤
-      ∑ i ∈ Finset.range (m + 1), (Module.finrank ℝ E : ℝ) ^ s *
-        ‖iteratedCovGrad (I := I) g 1 1 i
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ^ 2 :=
-      Finset.sum_le_sum fun i _ => iteratedCovGrad_slotInsertEndoCc_norm_sq_le (I := I) (M := M) g s i Λ
-    _ = (Module.finrank ℝ E : ℝ) ^ s *
-        ∑ i ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g 1 1 i
-            (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ^ 2 := by
-      rw [Finset.mul_sum]
-
 theorem covariantJetNormSq_slotInsert_symmRaiseEndo_le
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (D : SmoothCcTensor g 0 2)
@@ -148,11 +122,11 @@ theorem covariantJetNormSq_slotInsert_symmRaiseEndo_le
         unfold covariantJetNormSq
         apply Finset.sum_congr rfl
         intro q _
-        rw [norm_iteratedCovGrad_domDomCongrSection
+        rw [Analysis.Spectral.tensorL2Norm_iteratedCovGrad_domDomCongrSection_eq
           (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1)
           (ccTensor02Symm (I := I) (M := M) g D) q]
       _ = covariantJetNormSq (I := I) (M := M) g m D := by rw [hD]
-  have hslot := covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g 1 m
+  have hslot := RicciDeTurckPairing.covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g 1 m
     (symmRaiseEndo (I := I) (M := M) g D)
   rw [h0] at hslot
   simpa only [pow_one] using hslot
@@ -182,7 +156,7 @@ private theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covari
   refine ⟨K, abs_nonneg _, ?_⟩
   intro gm P hP htie δ hδ_le hδ0 hδ
   have hsymm : ccTensor02Symm (I := I) (M := M) g P = P :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g P hP
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g P hP
   have hsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 2 x (P.toSection x) ≤
         ((Module.finrank ℝ E : ℝ) * δ₀) ^ 2 := by
@@ -280,8 +254,8 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_covariantJetNormSq_tame_di
   let H3 : ℝ := Kh * (1 + A ^ 2)
   have hsymm : ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
     rw [ccTensor02Symm_sub,
-      ccTensor02Symm_eq_self (I := I) (M := M) g T hT,
-      ccTensor02Symm_eq_self (I := I) (M := M) g U hU]
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hT,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g U hU]
   have hLT2 : covariantJetNormSq (I := I) (M := M) g 2 LT ≤ (Bh R) ^ 2 := by
     simpa only [LT] using hbdd gT T hT hTtie hδT_le hδT0 hδT R hR hT2
   have hLU2 : covariantJetNormSq (I := I) (M := M) g 2 LU ≤ (Bh R) ^ 2 := by
@@ -639,7 +613,7 @@ theorem exists_pureTrace_one_covariantJetNormSq_difference_bound
               (slotInsertEndoCc (I := I) (M := M) g 2
                 (metricComparisonDifferenceEndomorphismField (I := I) g gU)) := by abel
         _ = ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁ D₂ := by
-          rw [← operatorFieldComposition_sub_right]
+          rw [← Analysis.Spectral.ccOperatorFieldComp_sub_right]
           congr 1
           dsimp only [D₂, Λ]
           rw [slotInsertEndoCc_sub]

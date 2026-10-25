@@ -122,7 +122,7 @@ theorem PartialStandardSolution.curvature_derivative_bound_closed (S : PartialSt
   have hreg : ∀ t ∈ Icc 0 θ, 0 < t → t ∈ (lifetimeInterval S.lifetime S.lifetime_pos).regular := fun t ht hp =>
     (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos t).mpr
       ⟨hp, (ENNReal.ofReal_le_ofReal ht.2).trans_lt hθT⟩
-  have hg := chartGram_contMDiffOn_of_cartesian S.metric (Icc 0 θ)
+  have hg := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric (Icc 0 θ)
     (S.smooth.mono (prod_mono hslab subset_rfl))
   have hh := curvature_endpoint_bound_complete θ hθ N K hK A _ S.toSolutionOn S.isSolutionOn
     (S.complete 0 (hslab ⟨le_rfl, hθ⟩)) hslab hreg hg hRm hinit

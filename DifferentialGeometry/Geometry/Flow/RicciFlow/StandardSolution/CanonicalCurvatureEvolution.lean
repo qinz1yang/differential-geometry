@@ -23,7 +23,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem tensor_deriv_of_basis {ι : Type*} [Finite ι] {s : ℕ} {x : M}
+theorem tensor_deriv_of_basis {ι : Type*} [Finite ι] {s : ℕ} {x : M}
     (basis : Module.Basis ι ℝ (TangentSpace I x))
     (T : ℝ → Tensor0SSpace s I x) (Tdot : Tensor0SSpace s I x) (J : Set ℝ) (t : ℝ)
     (h : ∀ m : Fin s → ι, HasDerivWithinAt (fun r => component0S basis (T r) m)

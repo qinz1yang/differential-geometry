@@ -220,7 +220,7 @@ theorem false_of_selection_ext {Ko Kh : ℕ → ObservedHistory.{u}}
       (∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime (σ' n) (y' n)) → False) :
     False := by
   let σ' : ∀ n, Icc (0 : ℝ) (Kh n).horizon := fun n =>
-    ⟨σo n, (σo n).2.1, (σo n).2.2.trans (ext_horizon_le (Rext n))⟩
+    ⟨σo n, (σo n).2.1, (σo n).2.2.trans (restrict_horizon_le (Rext n))⟩
   choose y' hy' using fun n => ext_exists_point (Rext n) (σo n) (σ' n) rfl (yo n)
   exact hclose σ' y' (fun n => ext_lt_horizon (Rext n) (hext n) (σo n) (σ' n) rfl)
     (fun n => ext_not_good_ext_of_not_good (Rext n) (σo n) (σ' n) rfl (hy' n) (hselo n))
@@ -237,7 +237,7 @@ theorem false_of_selection_horizon {Ko Kh : ℕ → ObservedHistory.{u}}
       (∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime (σ' n) (y' n)) → False) :
     False := by
   let σ' : ∀ n, Icc (0 : ℝ) (Kh n).horizon := fun n =>
-    ⟨σo n, (σo n).2.1, (σo n).2.2.trans (ext_horizon_le (Rext n))⟩
+    ⟨σo n, (σo n).2.1, (σo n).2.2.trans (restrict_horizon_le (Rext n))⟩
   choose y' hy' using fun n => ext_exists_point (Rext n) (σo n) (σ' n) rfl (yo n)
   have hsp : ∀ n, ¬ ∃ W : SpatialCanonicalWitness ((Ko n).stageMetric ((Ko n).activeStage (σo n))
       (σo n)) eps C1 C2 (yo n), W.capTubeHasNeckChart eps := fun n =>

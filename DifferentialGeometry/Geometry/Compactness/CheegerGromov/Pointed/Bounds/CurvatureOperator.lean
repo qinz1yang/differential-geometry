@@ -30,18 +30,6 @@ private theorem sqrt_le_of_sq_le_mul {q A : Real}
     exact hA
   · exact le_of_mul_le_mul_right (by simpa only [pow_two] using h) hqpos
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit fdE in
-private theorem inner_self_nonneg
-    {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M)
-    (x : M) (v : TangentSpace I x) :
-    0 <= g.inner x v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · rw [hv]
-    simp
-  · exact le_of_lt (g.pos x v hv)
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompleteSpace E] in
 theorem curv_op_n_le

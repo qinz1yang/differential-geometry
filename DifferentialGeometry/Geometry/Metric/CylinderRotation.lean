@@ -26,7 +26,7 @@ namespace DifferentialGeometry.Geometry.Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
-private theorem det_hyperplane_reflection {v : E} (hv : v ≠ 0) :
+theorem det_hyperplane_reflection {v : E} (hv : v ≠ 0) :
     LinearMap.det ((ℝ ∙ v)ᗮ.reflection.toLinearMap) = -1 := by
   rw [Submodule.det_reflection, Submodule.orthogonal_orthogonal]
   rw [finrank_span_singleton hv]

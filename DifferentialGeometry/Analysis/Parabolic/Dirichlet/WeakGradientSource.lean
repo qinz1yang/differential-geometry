@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialLinearSource
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
 
 noncomputable section
 
@@ -24,19 +25,6 @@ variable {𝕜 Z E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-
-private theorem fderiv_prod_right {f : Z × E → F} {p : Z × E}
-    (hf : DifferentiableAt 𝕜 f p) :
-    fderiv 𝕜 (fun x => f (p.1, x)) p.2 =
-      (fderiv 𝕜 f p).comp (ContinuousLinearMap.inr 𝕜 Z E) := by
-  exact (hf.hasFDerivAt.comp p.2
-    ((hasFDerivAt_const p.1 p.2).prodMk (hasFDerivAt_id p.2))).fderiv
-
-private theorem fderiv_prod_right_apply {f : Z × E → F} {p : Z × E}
-    (hf : DifferentiableAt 𝕜 f p) (v : E) :
-    fderiv 𝕜 (fun x => f (p.1, x)) p.2 v = fderiv 𝕜 f p (0, v) := by
-  rw [fderiv_prod_right hf]
-  rfl
 
 end
 
@@ -324,51 +312,6 @@ private theorem weak_gradient_source_integral_arithmetic
   rw [hcomm, hsplit, hdiv, hlower, hsource]
   ring
 
-private theorem weak_gradient_source_integral_of_memLp
-    {Y ι : Type*} [MeasurableSpace Y] [Fintype ι]
-    {ν : Measure Y} [IsFiniteMeasure ν]
-    (A dA : ι → ι → Y → ℝ) (H V dφ : ι → Y → ℝ)
-    (φ corr : Y → ℝ) (Fdiv Flower : Lp ℝ 2 ν)
-    (hA : ∀ i j, MemLp (A i j) ∞ ν)
-    (hdA : ∀ i j, MemLp (dA i j) ∞ ν)
-    (hH : ∀ i, MemLp (H i) 2 ν) (hV : ∀ i, MemLp (V i) 2 ν)
-    (hdφ : ∀ j, MemLp (dφ j) ∞ ν) (hφ : MemLp φ ∞ ν)
-    (hcorr : MemLp corr 2 ν)
-    (hf : MemLp (fun p => Fdiv p + Flower p - corr p) 2 ν)
-    {l b : ℝ}
-    (hcomm : l = (∑ i, ∑ j, ∫ p, (A i j p * H i p + dA i j p * V i p) * dφ j p ∂ν) +
-      b + ∫ p, corr p * φ p ∂ν)
-    (hdiv : (∑ i, ∑ j, ∫ p, dA i j p * V i p * dφ j p ∂ν) =
-      -(∫ p, Fdiv p * φ p ∂ν))
-    (hlower : b = -(∫ p, Flower p * φ p ∂ν)) :
-    l = (∑ i, ∑ j, ∫ p, A i j p * H i p * dφ j p ∂ν) -
-      ∫ p, (hf.toLp (fun p => Fdiv p + Flower p - corr p)) p * φ p ∂ν := by
-  classical
-  have hmainI (i j) : Integrable (fun p => A i j p * H i p * dφ j p) ν :=
-    (((hA i j).fun_mul (r := 2) (hH i)).fun_mul (r := 2) (hdφ j)).integrable (by norm_num)
-  have herrorI (i j) : Integrable (fun p => dA i j p * V i p * dφ j p) ν :=
-    (((hdA i j).fun_mul (r := 2) (hV i)).fun_mul (r := 2) (hdφ j)).integrable (by norm_num)
-  have hsplit : (∑ i, ∑ j, ∫ p, (A i j p * H i p + dA i j p * V i p) * dφ j p ∂ν) =
-      (∑ i, ∑ j, ∫ p, A i j p * H i p * dφ j p ∂ν) +
-      (∑ i, ∑ j, ∫ p, dA i j p * V i p * dφ j p ∂ν) := by
-    simp_rw [add_mul, integral_add (hmainI _ _) (herrorI _ _), Finset.sum_add_distrib]
-  have hint (g : Y → ℝ) (hg : MemLp g 2 ν) : Integrable (fun p => g p * φ p) ν :=
-    (hg.fun_mul (r := 2) hφ).integrable (by norm_num)
-  have hFeq : (∫ p, (hf.toLp (fun p => Fdiv p + Flower p - corr p)) p * φ p ∂ν) =
-      (∫ p, Fdiv p * φ p ∂ν) + (∫ p, Flower p * φ p ∂ν) - ∫ p, corr p * φ p ∂ν := by
-    calc
-      _ = ∫ p, (Fdiv p + Flower p - corr p) * φ p ∂ν := by
-        apply integral_congr_ae
-        filter_upwards [hf.coeFn_toLp] with p hp
-        rw [hp]
-      _ = _ := by
-        have hsumint : Integrable (fun p => Fdiv p * φ p + Flower p * φ p) ν :=
-          (hint _ (Lp.memLp Fdiv)).add (hint _ (Lp.memLp Flower))
-        simp only [sub_mul, add_mul]
-        rw [integral_sub hsumint (hint _ hcorr),
-          integral_add (hint _ (Lp.memLp Fdiv)) (hint _ (Lp.memLp Flower))]
-  exact weak_gradient_source_integral_arithmetic hcomm hsplit hdiv hlower hFeq
-
 theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_formula
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -532,7 +475,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
         (hφc.fderiv_apply ℝ (0, EuclideanSpace.single j 1)) ν
     have hφLp : MemLp φ ∞ ν := hφ.continuous.memLp_top_of_hasCompactSupport hφc ν
     change (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) = _
-    exact weak_gradient_source_integral_of_memLp A
+    exact spatial_gradient_integral_of_memLp A
       (fun i j p => fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1))
       (fun i p => H k i p) (fun i p => V i p)
       (fun j p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)) φ (corr k) (Fdiv k) (Flower k)

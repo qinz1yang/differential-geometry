@@ -1377,16 +1377,6 @@ theorem hamiltonIveyTangentHalfspace_reaction_nonneg_of_boundary
   exact supportHalfspace_reaction_derivative_nonneg_of_boundary
     h21 h32 ha_low ha_sq hCpos hboundary'
 
-theorem diagonal_hamiltonIveyTangentHalfspace_reaction_nonneg_of_boundary
-    {K τ a l1 l2 l3 : Real}
-    (hK : 0 < K) (hτ : 0 ≤ τ)
-    (h21 : l2 ≤ l1) (h32 : l3 ≤ l2) (hl3 : l3 < 0)
-    (ha_low : -3 < a) (ha_sq : a ^ 2 ≤ 8)
-    (hboundary : hamiltonIveyTangentLine K τ a (max (-l3) 0) = sectionalSum3 l1 l2 l3) :
-    0 ≤ reactionSectionalSum3 l1 l2 l3 - a * reactionPinchHeight3 l1 l2 l3 :=
-  hamiltonIveyTangentHalfspace_reaction_nonneg_of_boundary
-    hK hτ h21 h32 hl3 ha_low ha_sq hboundary
-
 theorem hamiltonIveyBarrier_monotoneOn_of_exp_two_le
     {K τ : Real} (hK : 0 < K) (hτ : 0 ≤ τ) :
     MonotoneOn (hamiltonIveyBarrier K τ)

@@ -125,6 +125,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import DifferentialGeometry.Topology.Covering.CircleLift
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.CircleArc
 
 set_option autoImplicit false
 
@@ -1877,16 +1878,6 @@ theorem transitionLift_add_one
     _ = K t + n := ht
     _ = transitionLift τ₁ τ₂ O (b, t) + 1 := by rw [hn1]
 
-theorem add_int_of_add_one {f : ℝ → ℝ} (h : ∀ t, f (t + 1) = f t + 1) (t : ℝ) (n : ℤ) :
-    f (t + n) = f t + n := by
-  have hP : Function.Periodic (fun y => f y - y) 1 := fun y => by
-    simp only
-    rw [h]
-    ring
-  have h1 := hP.int_mul n t
-  simp only [mul_one] at h1
-  linarith
-
 theorem contMDiffOn_cexp_rep {Φ : F.base.Carrier × ℝ → ℝ} {W : Set F.base.Carrier}
     (hW : IsOpen W)
     (hΦ : ContMDiffOn ((SurfaceModel.model F.base.kind).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ Φ (W ×ˢ univ))
@@ -1953,7 +1944,7 @@ theorem glueLift_add_one {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (t : �
 include h₁ h₂ hcov hdis hsc in
 theorem glueLift_add_int {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (t : ℝ) (n : ℤ) :
     glueLift τ₁ τ₂ O ℓ (b, t + n) = glueLift τ₁ τ₂ O ℓ (b, t) + n :=
-  add_int_of_add_one (f := fun s => glueLift τ₁ τ₂ O ℓ (b, s))
+  SaddleSlabProof.add_int_of_add_one (G := fun s => glueLift τ₁ τ₂ O ℓ (b, s))
     (glueLift_add_one o h₁ h₂ hcov hdis hsc hb) t n
 
 include hcov hdis hsc hℓ in
@@ -1991,7 +1982,7 @@ theorem deriv_glueLift_pos {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (t : 
 include h₁ h₂ hcov hdis hsc hℓ0 hℓ1 in
 theorem bijective_glueLift {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) :
     Function.Bijective fun t => glueLift τ₁ τ₂ O ℓ (b, t) :=
-  bijective_of_deriv_pos_of_add_int (deriv_glueLift_pos o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb)
+  Analysis.bijective_of_deriv_pos_of_add_int (deriv_glueLift_pos o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb)
     (glueLift_add_int o h₁ h₂ hcov hdis hsc hb)
 
 include h₁ h₂ hcov hdis hsc hℓ0 hℓ1 in

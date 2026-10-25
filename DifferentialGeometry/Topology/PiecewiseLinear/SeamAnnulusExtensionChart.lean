@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
 import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.Collar
+import DifferentialGeometry.Topology.Compactness.Tube
 
 open Set Topology
 
@@ -64,7 +65,7 @@ theorem IsPLHomeomorphOn.exists_short_rim_collar_annulus_complement
   have hO : J₁ᶜ ∈ 𝓝ˢ[A] J₀ := mem_nhdsSetWithin.mpr
     ⟨J₁ᶜ, (hJ 1 (by norm_num)).isClosed.isOpen_compl,
       fun z hz => fun hz' => disjoint_left.mp hdis hz hz', inter_subset_left⟩
-  obtain ⟨e, hce, hed, he⟩ := exists_short_product_image_subset_of_compact
+  obtain ⟨e, hce, hed, he⟩ := IsCompact.exists_image_prod_Icc_subset
     (hJ 0 (by norm_num)).isCompact hcd hρ.isPiecewiseAffineOn.continuousOn
     (hρ.bijOn.mapsTo.mono_right hWA) (fun z hz => by rw [hzero z hz]; exact hz) hO
   have hsub : J₀ ×ˢ Icc c e ⊆ J₀ ×ˢ Icc c d :=

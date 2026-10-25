@@ -2,25 +2,13 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import DifferentialGeometry.Geometry.Comparison.ModelAngle
+import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
 
 set_option autoImplicit false
 
 open Set Real
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
-
-private theorem cosh_sub_le_sinh_mul_sub {u v R : ℝ}
-    (hu : 0 ≤ u) (huv : u ≤ v) (hv : v ≤ R) :
-    cosh v - cosh u ≤ sinh R * (v - u) := by
-  have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-    (fun x _ => (hasDerivAt_cosh x).hasDerivWithinAt)
-    (fun x (hx : x ∈ Icc u v) => show ‖sinh x‖ ≤ sinh R from by
-      rw [norm_eq_abs, abs_of_nonneg (sinh_nonneg_iff.mpr (hu.trans hx.1))]
-      exact sinh_le_sinh.mpr (hx.2.trans hv))
-    (convex_Icc u v) (show u ∈ Icc u v from ⟨le_rfl, huv⟩)
-    (show v ∈ Icc u v from ⟨huv, le_rfl⟩)
-  rw [norm_eq_abs, norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr huv)] at h
-  exact (le_abs_self _).trans h
 
 theorem comparisonAngles_of_small_triangle_excess
     {a A r t s η δ : ℝ} (ha : 0 < a) (har : a ≤ r) (hrA : r ≤ A)

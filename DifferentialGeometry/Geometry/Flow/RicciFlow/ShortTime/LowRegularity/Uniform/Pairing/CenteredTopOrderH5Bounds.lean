@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Acti
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CurvatureCommutatorH5Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH5Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopKernelBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.FirstOrderPathBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceSecondDerivativePairingBounds
 
 set_option autoImplicit false
 
@@ -32,35 +34,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private theorem abs_add_sub_sub_sub_sub_le
-    (a b c d e f : ℝ) :
-    |a + b - c - d - e - f| ≤ |a| + |b| + |c| + |d| + |e| + |f| := by
-  calc
-    |a + b - c - d - e - f| ≤ |a + b - c - d - e| + |f| := abs_sub _ _
-    _ ≤ (|a + b - c - d| + |e|) + |f| :=
-      add_le_add (abs_sub _ _) (le_refl |f|)
-    _ ≤ ((|a + b - c| + |d|) + |e|) + |f| :=
-      add_le_add (add_le_add (abs_sub _ _) (le_refl |e|)) (le_refl |f|)
-    _ ≤ (((|a + b| + |c|) + |d|) + |e|) + |f| :=
-      add_le_add (add_le_add (add_le_add (abs_sub _ _) (le_refl |d|))
-        (le_refl |e|)) (le_refl |f|)
-    _ ≤ (((|a| + |b| + |c|) + |d|) + |e|) + |f| :=
-      add_le_add (add_le_add (add_le_add
-        (add_le_add (abs_add_le a b) (le_refl |c|)) (le_refl |d|))
-        (le_refl |e|)) (le_refl |f|)
-
-private theorem two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
-    2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-  have hinv : 0 ≤ eta⁻¹ := inv_nonneg.mpr heta.le
-  have hs := mul_nonneg hinv (sq_nonneg (eta * x - y))
-  have hexpand :
-      eta⁻¹ * (eta * x - y) ^ 2 =
-        eta * x ^ 2 - 2 * x * y + eta⁻¹ * y ^ 2 := by
-    field_simp [ne_of_gt heta]
-    ring
-  rw [hexpand] at hs
-  linarith only [hs]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] in

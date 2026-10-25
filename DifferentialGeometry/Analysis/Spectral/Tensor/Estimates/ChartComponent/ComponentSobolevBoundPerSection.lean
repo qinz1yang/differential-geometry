@@ -28,7 +28,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private lemma le_sum_of_mem_finset_nonneg
+lemma le_sum_of_mem_finset_nonneg
     {ι : Type*} [Fintype ι]
     (f : ι → ℝ) (hf_nn : ∀ i, 0 ≤ f i) (i : ι) :
     f i ≤ ∑ j, f j := by
@@ -83,20 +83,6 @@ theorem tensorChartComponentScalar_wkpNormChart_le_per_section_improved
         ENNReal.ofReal Csum * (‖S‖₊ + 1) :=
     mul_le_mul_of_nonneg_right h_ofReal_le (by exact zero_le)
   exact (hCIJ_le (Idx, Jdx)).trans h_envelope_le
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorChartComponentScalar_wkpNormChart_le_per_section_improved_forall
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
-    ∀ S : SmoothCcTensorH1 g r s,
-      ∃ C : ℝ, 0 ≤ C ∧
-        ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
-          (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-          wkpNormChart (I := I) (M := M) 1 2
-              (tensorChartComponentScalar (I := I) (M := M)
-                g r s S.toCcTensor α Idx Jdx) ≤
-            ENNReal.ofReal C * (‖S‖₊ + 1) := fun S =>
-  tensorChartComponentScalar_wkpNormChart_le_per_section_improved
-    (I := I) (M := M) g r s α S
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem sum_tensorChartComponentScalar_wkpNormChart_le_per_section

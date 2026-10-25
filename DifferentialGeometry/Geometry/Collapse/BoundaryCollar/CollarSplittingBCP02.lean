@@ -247,12 +247,6 @@ theorem hasEuclideanSplitting_of_coordinate_bounds {Xs : Type u} [MetricSpace Xs
     rw [hy', hd]
     exact hxy
 
-private theorem collarBCP_exp_mul_le (x : ℝ) : Real.exp x * (1 - x) ≤ 1 := by
-  have h := Real.add_one_le_exp (-x)
-  have h1 : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-  have h2 : 0 < Real.exp x := Real.exp_pos x
-  nlinarith
-
 theorem collarBCP_budget {β δ ρ ρ' : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ β ^ 2 / 1000) (hρ0 : 0 < ρ) (hρ : ρ ≤ β ^ 2 / 1000) (hρ' : ρ' ≤ ρ) :
     Real.exp (4 * ρ) ≤ (1 + β ^ 2 / 40) * Real.sqrt (1 - δ) ∧
@@ -265,8 +259,8 @@ theorem collarBCP_budget {β δ ρ ρ' : ℝ} (hβ : 0 < β) (hβ1 : β < 1) (h�
     have h0 : 0 ≤ 1 - δ := by nlinarith
     calc 1 - δ = Real.sqrt ((1 - δ) ^ 2) := (Real.sqrt_sq h0).symm
       _ ≤ Real.sqrt (1 - δ) := Real.sqrt_le_sqrt (by nlinarith)
-  have hE4 := collarBCP_exp_mul_le (4 * ρ)
-  have hE1 := collarBCP_exp_mul_le ρ'
+  have hE4 := collarSplit_exp_mul_le (4 * ρ)
+  have hE1 := collarSplit_exp_mul_le ρ'
   have hE4p : 0 < Real.exp (4 * ρ) := Real.exp_pos _
   have hE1p : 0 < Real.exp ρ' := Real.exp_pos _
   refine ⟨?_, ?_, ?_⟩
@@ -544,7 +538,7 @@ theorem CuspEmbedding.coordinate_image (e : CuspEmbedding W g K δ X)
     have hle : (riemannianEDistOf g (e.toFun q) p₀).toReal ≤
         Real.sqrt ((1 + δ) * Real.exp |s| * s ^ 2) :=
       ENNReal.toReal_le_of_le_ofReal (Real.sqrt_nonneg _) hcov
-    have hE := collarBCP_exp_mul_le |s|
+    have hE := collarSplit_exp_mul_le |s|
     have hEp : 0 < Real.exp |s| := Real.exp_pos _
     have hfac : (1 + δ) * Real.exp |s| * (1 - γ / 2) ^ 2 < 1 := by
       have hsq : (1 - γ / 2) ^ 2 ≤ 1 - γ / 2 := by nlinarith

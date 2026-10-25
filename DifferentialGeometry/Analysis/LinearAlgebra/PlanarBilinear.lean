@@ -8,7 +8,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis
 
-private theorem complex_eq_real_smul_add (z : ℂ) :
+theorem complex_eq_real_smul_add (z : ℂ) :
     z = z.re • (1 : ℂ) + z.im • Complex.I := by
   apply Complex.ext <;> simp [Complex.real_smul]
 

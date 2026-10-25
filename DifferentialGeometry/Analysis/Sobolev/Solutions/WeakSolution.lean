@@ -69,7 +69,7 @@ theorem contDiff_classicalApply
   · exact B.smooth_c.mul hv
 
 omit [NeZero d] in
-private lemma ibp_smooth_against_test_inner
+lemma ibp_smooth_against_test_inner
     {f : E → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     {Ω : Set E} (hΩ : IsOpen Ω)
     {ψ : E → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -145,7 +145,7 @@ private lemma integrable_principalIntegrand_term_smooth_test
     exact hψ_partial_support.mul_left
   exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
 
-private lemma bilin_decomp_smooth
+lemma bilin_decomp_smooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {v ψ : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_support : HasCompactSupport ψ) :

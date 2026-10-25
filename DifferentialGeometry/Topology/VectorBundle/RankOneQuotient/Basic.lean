@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 
 set_option autoImplicit false
 
@@ -53,10 +54,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-theorem finrank_fiber (b : B) : finrank ℝ (V b) = finrank ℝ F :=
-  ((trivializationAt F V b).continuousLinearEquivAt ℝ b
-    (FiberBundle.mem_baseSet_trivializationAt' b)).toLinearEquiv.finrank_eq
-
 def rankOneParam {S : Type*} (ν : S → TotalSpace F V) (q : S × ℝ) : TotalSpace F V :=
   ⟨(ν q.1).proj, q.2 • (ν q.1).2⟩
 
@@ -94,7 +91,7 @@ theorem eq_or_eq_of_proj_eq (hF : finrank ℝ F = 1) (hνS : ∀ p, ‖(ν p).2�
   change b = b' at h
   subst h
   have hv : v = v' ∨ v = -v' :=
-    eq_or_eq_neg_of_finrank_eq_one ((finrank_fiber (F := F) (V := V) b).trans hF) hp hq
+    eq_or_eq_neg_of_finrank_eq_one ((finrank_fiber_eq (F := F) (V := V) b).trans hF) hp hq
   rcases hv with rfl | rfl
   · left
     apply hνinj
@@ -107,7 +104,7 @@ theorem rankOneParam_surjective (hF : finrank ℝ F = 1)
     (hνsurj : ∀ z : TotalSpace F V, ‖z.2‖ = 1 → ∃ p, ν p = z) :
     Function.Surjective (rankOneParam ν) := by
   intro z
-  have hb := (finrank_fiber (F := F) (V := V) z.proj).trans hF
+  have hb := (finrank_fiber_eq (F := F) (V := V) z.proj).trans hF
   by_cases hz : z.2 = 0
   · obtain ⟨u, hu⟩ := exists_norm_eq_one_of_finrank_eq_one hb
     obtain ⟨p, hp⟩ := hνsurj ⟨z.proj, u⟩ hu

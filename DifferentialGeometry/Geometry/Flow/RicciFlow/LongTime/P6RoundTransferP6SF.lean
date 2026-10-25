@@ -179,7 +179,7 @@ theorem SpatialRoundComponent.transport {g : SmoothRiemannianMetric I3 P}
     have hcf := hcc'.equivalence 0 rfl z (Set.mem_univ z) v
     rw [hpb] at hcf
     rw [scaleMetric_inner] at hcf
-    have hnn : 0 ≤ R.metric.inner z v v := inner_self_nonneg R.metric z v
+    have hnn : 0 ≤ R.metric.inner z v v := HasCurvDerivBound.inner_self_nonneg R.metric z v
     have h1 : (1 : ℝ) / 2 ≤ 1 - eps' := by linarith
     have h2 : 1 + eps' ≤ 2 := by linarith
     refine ⟨?_, ?_⟩

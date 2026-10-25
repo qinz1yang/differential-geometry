@@ -61,7 +61,7 @@ def metricPerturbationCoefficientH2
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private lemma perturbCoeff4_add
+lemma perturbCoeff4_add
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
       metricPerturbationCoefficientH2 (I := I) (M := M) g (T + U) =
       metricPerturbationCoefficientH2 (I := I) (M := M) g T +
@@ -71,14 +71,14 @@ private lemma perturbCoeff4_add
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private lemma perturbCoeff4_smul
+lemma perturbCoeff4_smul
     (g : SmoothRiemannianMetric I M) (a : ℝ) (T : SmoothCcTensor g 0 2) :
     metricPerturbationCoefficientH2 (I := I) (M := M) g (a • T) =
       a • metricPerturbationCoefficientH2 (I := I) (M := M) g T := by
   simp only [metricPerturbationCoefficientH2, symmRaiseEndo_smul, slotInsertEndoCc_smul]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma perm_iteratedCovGrad_norm
+lemma perm_iteratedCovGrad_norm
     (g : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 2))
     (T : SmoothCcTensor g 0 2) (k : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 2 k
@@ -114,7 +114,7 @@ private lemma perm_iteratedCovGrad_norm
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma symm_iteratedCovGrad_norm
+lemma symm_iteratedCovGrad_norm
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (k : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 2 k
         (ccTensor02Symm (I := I) (M := M) g T)‖ ≤
@@ -146,7 +146,7 @@ private lemma symm_iteratedCovGrad_norm
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma raise_iteratedCovGrad_norm
+lemma raise_iteratedCovGrad_norm
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (W : SmoothCcTensor g 0 (s + 2)) :
     ‖iteratedCovGrad (I := I) g 1 (s + 1) i
@@ -165,7 +165,7 @@ private lemma raise_iteratedCovGrad_norm
       (I := I) (M := M) g s W i x
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
-private lemma insert3_iteratedCovGrad_le
+lemma insert3_iteratedCovGrad_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞

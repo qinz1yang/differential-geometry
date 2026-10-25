@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphWallTwo
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
 
 set_option autoImplicit false
 
@@ -306,7 +307,7 @@ theorem closing_wallTwo {z : ℂ} (hp : z ∈ L.patchTwo) :
   rw [hv2] at hwin ⊢
   have hex := two_mul_arg_one_add_vertexTwo_mul_vertexOne (𝒦).σ (𝒦).hσ
   rw [hv2] at hex
-  have heq := eq_of_coe_angle_eq hang (by linarith [Real.pi_pos, abs_nonneg (psiS
+  have heq := DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Hyp.eq_of_angle_eq hang (by linarith [Real.pi_pos, abs_nonneg (psiS
     (𝒦).σ.vertexOne z + psiS (𝒦).σ.vertexOne ((𝒦).σ.refl 2 z) - psiS (↑a) z -
       psiS (↑a) ((𝒦).σ.refl 2 z) - 2 * arg (1 + ↑a * (𝒦).σ.vertexOne))])
   rw [heq, hex, (𝒦).closing_phase]

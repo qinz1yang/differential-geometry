@@ -5,8 +5,7 @@ import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 
 set_option autoImplicit false
 
-open private geodesicSegment_eqOn_intrinsic
-  from DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+open DifferentialGeometry.Geometry.Topology (geodesicSegment_eqOn_intrinsic)
 
 noncomputable section
 

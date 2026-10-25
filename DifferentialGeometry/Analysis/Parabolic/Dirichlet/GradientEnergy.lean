@@ -10,33 +10,6 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private theorem integral_mul_sum_norm_sq_le_of_timeH1_mass_dual
-    {X Y Z ι : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
-    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [Fintype ι]
-    {a b : ℝ} (hab : a ≤ b) (μ : Measure ℝ) (hμ : μ = volume.restrict (Icc a b))
-    (F : ℝ → X →L[ℝ] X →L[ℝ] ℝ)
-    (hF : ∀ x y, AEStronglyMeasurable (fun t => F t x y) μ)
-    {CF : ℝ} (hCF : ∀ᵐ t ∂μ, ‖F t‖ ≤ CF)
-    (J : X →L[ℝ] Y) (D : ι → X →L[ℝ] Z)
-    (c : ℝ) (hc : ∀ t ∈ Icc a b, ∀ x, c * ∑ i, ‖D i x‖ ^ 2 ≤ F t x x)
-    (v : Lp X 2 μ) (ℓ β : Lp (X →L[ℝ] ℝ) 2 μ)
-    (w : timeH1 (X →L[ℝ] ℝ) (b - a))
-    (hmass : ∀ᵐ s ∂timeMeasure (b - a), ∀ z,
-      w.toFun s z = inner ℝ (J (v (a + s))) (J z))
-    (hderiv : w.deriv =ᵐ[timeMeasure (b - a)] fun s => ℓ (a + s))
-    (hpair : ∀ z : Lp X 2 μ,
-      (∫ t, ℓ t (z t) ∂μ) = (∫ t, β t (z t) ∂μ) -
-        ∫ t, F t (v t) (z t) ∂μ)
-    {ζ : ℝ → ℝ} (hζsmooth : ContDiff ℝ 1 ζ)
-    (hζ : MemLp ζ ∞ volume) (hζpos : ∀ᵐ t ∂volume, 0 ≤ ζ t)
-    {K : ℝ≥0} (hζlip : LipschitzWith K ζ) (hζ0 : ζ 0 = 0) (hζb : ζ (b - a) = 0) :
-    c * (∫ s, ζ s * ∑ i, ‖D i (v (a + s))‖ ^ 2 ∂timeMeasure (b - a)) ≤
-      (3 * (K : ℝ) / 2) * ∫ s, ‖J (v (a + s))‖ ^ 2 ∂timeMeasure (b - a) +
-        ∫ s, ζ s * β (a + s) (v (a + s)) ∂timeMeasure (b - a) := by
-  exact integral_coercive_form_energy_le hab μ hμ F hF hCF J D c hc v ℓ β w hmass
-    hderiv hpair hζsmooth hζ hζpos hζlip hζ0 hζb
-
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
@@ -217,7 +190,7 @@ private theorem exists_cutoff_gradient_energy_of_timeH1
   · intro z
     simpa only [hform] using hpair z
   intro ζ K hζsmooth hζ hζpos hζlip hζ0 hζ1
-  exact integral_mul_sum_norm_sq_le_of_timeH1_mass_dual ht₀₁ μ hμ form hformm hCF
+  exact integral_coercive_form_energy_le ht₀₁ μ hμ form hformm hCF
     (H1ComplDirichletToLp q) (dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s)
     c hcoerc v ℓ (ℓ + Lm) w hw hd hpair hζsmooth hζ hζpos hζlip hζ0 hζ1
 

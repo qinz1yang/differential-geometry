@@ -132,20 +132,6 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-private theorem lt_time_succ_of_activeStage_eq_CXJT0 (H : ObservedHistory.{u})
-    (t : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount) (hi : H.activeStage t = i.castSucc) :
-    (t : ℝ) < H.time i.succ := by
-  have hval : (H.activeStage t).val < H.eventCount := by
-    rw [hi]
-    exact i.isLt
-  have h := H.activeStage_before_next t hval
-  have he : (⟨(H.activeStage t).val + 1, Nat.succ_lt_succ hval⟩ :
-      Fin (H.eventCount + 1)) = i.succ := by
-    ext
-    simp [hi]
-  rw [he] at h
-  exact h
-
 theorem timeFootprint_of_eventSlabsDerivative (K : RetainedCoreHistory.{u}) {Ccap : ℝ≥0}
     {q : ℝ} {k : Fin (K.eventCount + 1)} (hJ9 : K.EventSlabsDerivative Ccap q k)
     {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
@@ -168,7 +154,7 @@ theorem timeFootprint_of_eventSlabsDerivative (K : RetainedCoreHistory.{u}) {Cca
   have hne : K.toHistory.activeStage v ≠ Fin.last K.eventCount :=
     ne_of_lt (hvk.trans_le (Fin.le_last k))
   obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hne
-  have hvs := lt_time_succ_of_activeStage_eq_CXJT0 K.toHistory v i hi.symm
+  have hvs := ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc K.toHistory v i hi.symm
   have key : ∀ (m : Fin (K.eventCount + 1)) (hm : i.castSucc = m)
       (hfm : K.toHistory.activeStage a ≤ m) (hml : m ≤ K.toHistory.activeStage t),
       K.toHistory.time m < v →

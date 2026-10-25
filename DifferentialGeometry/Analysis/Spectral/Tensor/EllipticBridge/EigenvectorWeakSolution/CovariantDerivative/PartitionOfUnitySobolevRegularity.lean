@@ -171,7 +171,7 @@ private lemma memWkp_coef_mul_factor
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
-private lemma eigenvectorVec_pou_memWkp
+lemma eigenvectorVec_pou_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) (N : ℕ)
     (h_pou_phi : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
@@ -325,7 +325,7 @@ private lemma covGradPouLeibnizCrossLimit_memWkp
       (chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯).contMDiff hpou_support
   have hpou_pushed_cs : HasCompactSupport
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-    chartPushedRaw_smooth_hasCompactSupport_local
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
       (I := I) (M := M) hpou_support
   have hmult_smooth : ContDiff ℝ ∞
       (euclidPartial (E := E) k

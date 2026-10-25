@@ -29,6 +29,7 @@ import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 import DifferentialGeometry.Analysis.Calculus.SmoothTransition.FlatteningProfile
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
@@ -834,7 +835,7 @@ private lemma deriv_beta_affine (P : FlatteningProfile) (N : ℕ) (i : ℤ) (x :
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [IsManifold I ∞ Q]
   hT2 hCompact hConnected hBoundary in
-private lemma curveVelocity_comp (f : ℝ → Q) (φ : ℝ → ℝ) (t : ℝ)
+lemma curveVelocity_comp (f : ℝ → Q) (φ : ℝ → ℝ) (t : ℝ)
     (hf : MDifferentiableAt 𝓘(ℝ, ℝ) I f (φ t)) (hφ : DifferentiableAt ℝ φ t) :
     mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => f (φ s)) t (1 : ℝ) =
       deriv φ t • mfderiv 𝓘(ℝ, ℝ) I f (φ t) (1 : ℝ) := by
@@ -886,7 +887,7 @@ theorem shortSegment_comp_beta_speed (g : SmoothRiemannianMetric I Q) (P : Flatt
   have hnn : 0 ≤ (N : ℝ) * P.psi ((N : ℝ) * x - (i : ℝ)) :=
     mul_nonneg (Nat.cast_nonneg N) (P.nonneg _ haI)
   have hv := IsShortSegment.speed_eq g hseg hb
-  rw [hchain, hderiv, gInner_smul_self, ← hv, Real.sqrt_mul (sq_nonneg _),
+  rw [hchain, hderiv, SmoothRiemannianMetric.metric_inner_smul_self, ← hv, Real.sqrt_mul (sq_nonneg _),
     Real.sqrt_sq_eq_abs, abs_of_nonneg hnn]
 
 omit [CompleteSpace E] hCompact hConnected in

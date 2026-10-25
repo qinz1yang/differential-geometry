@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 
 set_option autoImplicit false
 
@@ -197,7 +198,7 @@ theorem refl_one_mem_discOne {z : ℂ} (hz : z ∈ L.discOne) : K.σ.refl 1 z �
       linear_combination ((K.σ.sideTan K.σ.θ₁ K.σ.θ₃ K.σ.θ₂ : ℂ) * E * conj z) * hcE
     rw [hc] at h
     exact (map_eq_zero _).1 h
-  · rw [rotOne_refl_one_sph K.hσ, norm_conj]
+  · rw [CompactShape.rotOne_refl_one_sph K.hσ, norm_conj]
     exact hz.2
 
 theorem mem_discOneMirror_iff {z : ℂ} : z ∈ L.discOneMirror ↔ conj z ∈ L.discOne := Iff.rfl

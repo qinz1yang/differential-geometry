@@ -278,22 +278,6 @@ open DifferentialGeometry.RicciFlow.Perelman
 universe u
 variable {H : ObservedHistory.{u}}
 
-private theorem mem_regularizedStage_Icc {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Icc a b)
-    {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Icc (H.time j) (H.stageEndTime j)) :
-    r ∈ Icc (H.regularizedStageStart T a j) (H.regularizedStageEnd T b j) := by
-  have hr0 : 0 ≤ r := ha.trans hr.1
-  have ha2 : a ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ ha hr.1 2
-  have hb2 : r ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ hr0 hr.2 2
-  constructor
-  · apply (Real.sqrt_le_left hr0).2
-    have := le_min (show T - r ^ 2 ≤ T - a ^ 2 by linarith) ht.2
-    linarith
-  · apply (Real.le_sqrt hr0 ?_).2
-    · have := max_le (show T - b ^ 2 ≤ T - r ^ 2 by linarith) ht.1
-      linarith
-    · have := max_le (show T - b ^ 2 ≤ T - r ^ 2 by linarith) ht.1
-      nlinarith
-
 private theorem mem_regularizedStage_Ioo {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Ioo a b)
     {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Ioo (H.time j) (H.stageEndTime j)) :
     r ∈ Ioo (H.regularizedStageStart T a j) (H.regularizedStageEnd T b j) := by
@@ -353,21 +337,6 @@ private theorem exists_stage_nhds {T c : ℝ} (hc : 0 < c) (h0 : 0 ≤ T - c ^ 2
 namespace LWindow
 
 variable {lo hi : Fin (H.eventCount + 1)} {T : ℝ}
-
-private theorem mem_range_of_mem_Icc (W : H.LWindow lo hi T) {r : ℝ} (hr : r ∈ Ioo W.a W.b)
-    {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Icc (H.time j) (H.stageEndTime j)) :
-    lo ≤ j ∧ j ≤ hi := by
-  have ha := W.nonneg
-  have h1 : W.a ^ 2 < r ^ 2 := pow_lt_pow_left₀ hr.1 ha two_ne_zero
-  have h2 : r ^ 2 < W.b ^ 2 := pow_lt_pow_left₀ hr.2 (ha.trans hr.1.le) two_ne_zero
-  constructor
-  · by_contra h
-    have := (stageEndTime_le_time_of_lt (not_le.1 h)).trans (H.time_le_of_mem_stageDomain W.lower)
-    linarith [ht.2]
-  · by_contra h
-    have := (H.le_stageEndTime_of_mem_stageDomain W.upper).trans
-      (stageEndTime_le_time_of_lt (not_le.1 h))
-    linarith [ht.1]
 
 private theorem contMDiffOn_invFun_smooth (W : H.LWindow lo hi T) (j : H.StageInterval lo hi)
     [Nonempty W.X] :

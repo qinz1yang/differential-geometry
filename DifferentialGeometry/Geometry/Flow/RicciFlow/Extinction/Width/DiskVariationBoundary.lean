@@ -111,7 +111,7 @@ private theorem diskMapPartial_smul (U : ℂ → Q) (z : ℂ) (w : ℂ) (a : ℝ
   exact map_smul (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) a w
 
 omit [FiniteDimensional ℝ E] in
-private theorem inner_smul_sq (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
+theorem inner_smul_sq (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
     (v : TangentSpace 𝓘(ℝ, E) p) (a : ℝ) :
     g.inner p (a • v) (a • v) = a ^ 2 * g.inner p v v := by
   rw [map_smul (g.inner p), smul_apply, smul_eq_mul,

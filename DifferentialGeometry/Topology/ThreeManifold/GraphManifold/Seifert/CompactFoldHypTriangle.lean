@@ -38,17 +38,12 @@ theorem refl_two_eq (z : ℂ) :
   rw [CompactShape.discInv_eq_mobInv h, reflTwoAux_eq h]
 
 omit h in
-theorem norm_exp_neg_two (x : ℝ) : ‖exp (-(2 * (x : ℂ) * I))‖ = 1 := by
-  rw [show -(2 * (x : ℂ) * I) = ((-(2 * x) : ℝ) : ℂ) * I by push_cast; ring,
-    _root_.Complex.norm_exp_ofReal_mul_I]
-
-omit h in
 theorem norm_exp_two (x : ℝ) : ‖exp (2 * (x : ℂ) * I)‖ = 1 := by
   rw [show 2 * (x : ℂ) * I = ((2 * x : ℝ) : ℂ) * I by push_cast; ring,
     _root_.Complex.norm_exp_ofReal_mul_I]
 
 theorem norm_reflTwoAux {z : ℂ} : ‖σ.reflTwoAux z‖ = ‖mob σ.vertexTwo z‖ := by
-  rw [reflTwoAux_eq h, norm_mul, norm_exp_neg_two, one_mul, Complex.norm_conj]
+  rw [reflTwoAux_eq h, norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
 
 theorem norm_refl_lt_one (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.refl i z‖ < 1 := by
   fin_cases i
@@ -59,7 +54,7 @@ theorem norm_refl_lt_one (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.refl i
   · change ‖σ.refl 2 z‖ < 1
     rw [refl_two_eq h]
     apply norm_mobInv_lt_one (norm_vertexTwo_lt_one h)
-    rw [norm_mul, norm_exp_neg_two, one_mul, Complex.norm_conj]
+    rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
     exact norm_mob_lt_one (norm_vertexTwo_lt_one h) hz
 
 theorem mem_reflChart (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : z ∈ σ.reflChart i := by
@@ -78,7 +73,7 @@ theorem mob_vertexTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     mob σ.vertexTwo (σ.refl 2 z) = exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (mob σ.vertexTwo z) := by
   rw [refl_two_eq h, mob_mobInv (normSq_vertexTwo_ne_one h)]
   apply one_add_conj_mul_ne_zero (norm_vertexTwo_lt_one h)
-  rw [norm_mul, norm_exp_neg_two, one_mul, Complex.norm_conj]
+  rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
   exact norm_mob_lt_one (norm_vertexTwo_lt_one h) hz
 
 theorem rotTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : σ.rotTwo (σ.refl 2 z) = conj (σ.rotTwo z) := by
@@ -144,7 +139,7 @@ theorem refl_eq_self (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 
           rw [← mul_assoc, ← Complex.exp_add]
           ring_nf
       _ = exp ((σ.θ₃ : ℂ) * I) * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by rw [hc]
-      _ = z := by rw [← mul_assoc, exp_mul_exp_neg, one_mul]
+      _ = z := by rw [← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   · change σ.refl 2 z = z
     have hp := normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz)
     change σ.wallSide 2 z = 0 at hw
@@ -154,7 +149,7 @@ theorem refl_eq_self (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 
     rw [rotTwo_eq_mul_mob h, map_mul, map_neg, ← Complex.exp_conj, map_mul, Complex.conj_ofReal,
       Complex.conj_I] at hc
     have hm : exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (mob σ.vertexTwo z) = mob σ.vertexTwo z := by
-      have e2 := exp_mul_exp_neg σ.θ₂
+      have e2 := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
       have : exp ((σ.θ₂ : ℂ) * I) * (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (mob σ.vertexTwo z)) =
           exp ((σ.θ₂ : ℂ) * I) * mob σ.vertexTwo z := by
         rw [← mul_assoc, ← Complex.exp_add, show (σ.θ₂ : ℂ) * I + -(2 * (σ.θ₂ : ℂ) * I) =
@@ -206,7 +201,7 @@ theorem norm_disc_refl_one_one (z : ℂ) :
 theorem norm_disc_refl_two_two {z : ℂ} (hz : ‖z‖ < 1) :
     ‖σ.disc σ.vertexTwo (σ.refl 2 z)‖ = ‖σ.disc σ.vertexTwo z‖ := by
   rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, mob_vertexTwo_refl_two h hz,
-    norm_mul, norm_exp_neg_two, one_mul, Complex.norm_conj]
+    norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
 
 theorem norm_disc_vertexOne_eq {z : ℂ} (hz : ‖z‖ < 1) :
     ‖σ.disc σ.vertexOne z‖ = ‖mob (sideOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
@@ -238,7 +233,7 @@ theorem zero_mem_triangle : (0 : ℂ) ∈ σ.triangle := by
     · exact (CompactShape.wallSide_one_zero_sph (σ := σ)).ge
     · change 0 ≤ σ.wallSide 2 0
       rw [wallSide_two_zero h]
-      exact mul_nonneg (sideTwoThree_pos h).le (sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)).le
+      exact mul_nonneg (sideTwoThree_pos h).le (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)).le
 
 theorem vertexTwo_mem_triangle : σ.vertexTwo ∈ σ.triangle := by
   refine ⟨?_, ?_⟩
@@ -249,7 +244,7 @@ theorem vertexTwo_mem_triangle : σ.vertexTwo ∈ σ.triangle := by
     · exact (CompactShape.wallSide_zero_vertexTwo_sph (σ := σ)).ge
     · change 0 ≤ σ.wallSide 1 σ.vertexTwo
       rw [CompactShape.wallSide_one_apply_sph, vertexTwo_eq, ofReal_re, ofReal_im, mul_zero, sub_zero]
-      exact mul_nonneg (sin_pos_of_le (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)).le (sideTwoThree_pos h).le
+      exact mul_nonneg (EuclidShape.sin_pos_aux (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)).le (sideTwoThree_pos h).le
     · exact (wallSide_two_vertexTwo h).ge
 
 theorem vertexOne_mem_triangle : σ.vertexOne ∈ σ.triangle := by
@@ -261,7 +256,7 @@ theorem vertexOne_mem_triangle : σ.vertexOne ∈ σ.triangle := by
     · change 0 ≤ σ.vertexOne.im
       rw [vertexOne_eq, exp_ofReal_mul_I]
       simp only [mul_im, add_re, add_im, ofReal_re, ofReal_im, mul_re, I_re, I_im]
-      have := mul_nonneg (sideOneThree_pos h).le (sin_pos_of_le (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)).le
+      have := mul_nonneg (sideOneThree_pos h).le (EuclidShape.sin_pos_aux (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)).le
       linarith
     · exact (CompactShape.wallSide_one_vertexOne_sph (σ := σ)).ge
     · exact (wallSide_two_vertexOne h).ge

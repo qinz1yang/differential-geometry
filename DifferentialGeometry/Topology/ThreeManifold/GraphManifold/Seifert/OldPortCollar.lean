@@ -200,41 +200,6 @@ theorem contMDiff_halfCollarNormal :
   exact contMDiff_equivTangentBundleProd_symm.comp ((h1.comp contMDiff_fst).prodMk
     (h2.comp contMDiff_snd))
 
-theorem hasMFDerivAt_halfSpaceOneLift {t : ℝ} (ht : 0 < t) :
-    HasMFDerivAt 𝓘(ℝ) (𝓡∂ 1) Manifold.halfSpaceOneLift t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))) := by
-  let T := PiLp.equivOfUnique 2 ℝ (fun i : Fin 1 ↦ ℝ)
-  have hd : MDifferentiableAt 𝓘(ℝ) (𝓡∂ 1) Manifold.halfSpaceOneLift t :=
-    ((Manifold.contMDiffOn_halfSpaceOneLift.contMDiffAt (Ici_mem_nhds ht)).mdifferentiableAt
-      (by simp))
-  have hc := Manifold.hasMFDerivAt_halfSpaceOneCoordinate (Manifold.halfSpaceOneLift t)
-  have hcomp := hc.comp t hd.hasMFDerivAt
-  have hid : (fun t' : ℝ => (Manifold.halfSpaceOneLift t').1 0) =ᶠ[𝓝 t] id := by
-    filter_upwards [Ioi_mem_nhds ht] with t' ht'
-    change max t' 0 = t'
-    exact max_eq_left ht'.le
-  have h1 : T.toContinuousLinearMap.comp (mfderiv 𝓘(ℝ) (𝓡∂ 1) Manifold.halfSpaceOneLift t) =
-      ContinuousLinearMap.id ℝ ℝ := by
-    have h2 := (hcomp.congr_of_eventuallyEq hid.symm).mfderiv
-    rw [mfderiv_id] at h2
-    exact h2.symm
-  have h3 : mfderiv 𝓘(ℝ) (𝓡∂ 1) Manifold.halfSpaceOneLift t = T.symm.toContinuousLinearMap := by
-    refine ContinuousLinearMap.ext fun v => ?_
-    have h4 : T (mfderiv 𝓘(ℝ) (𝓡∂ 1) Manifold.halfSpaceOneLift t v) = v :=
-      congrArg (fun L => L v) h1
-    change _ = T.symm v
-    conv_rhs => rw [← h4]
-    exact (T.symm_apply_apply _).symm
-  have h5 : T.symm.toContinuousLinearMap =
-      (1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) := by
-    refine ContinuousLinearMap.ext_ring ?_
-    change T.symm 1 = (1 : ℝ) • EuclideanSpace.single (0 : Fin 1) (1 : ℝ)
-    rw [one_smul]
-    ext i
-    fin_cases i
-    simp [T]
-  exact hd.hasMFDerivAt.congr_mfderiv (h3.trans h5)
-
 variable {E' H' M : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H' M]
 
@@ -259,7 +224,7 @@ theorem hasMFDerivAt_collarRay
     HasMFDerivAt 𝓘(ℝ) I (fun s => e (p, Manifold.halfSpaceOneLift s)) t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (collarNormalField e (e (p, Manifold.halfSpaceOneLift t)))) := by
   have hg := (hasMFDerivAt_const (I := 𝓘(ℝ)) (I' := torusModel) p t).prodMk
-    (hasMFDerivAt_halfSpaceOneLift ht)
+    (Geometry.Collapse.collarLevels_hasMFDerivAt_lift ht)
   have he := (e.mdifferentiableAt (by simp) hsrc).hasMFDerivAt
   have hcomp := he.comp t hg
   rw [collarNormalField_apply e hsrc]
@@ -1672,7 +1637,7 @@ theorem injective_mfderiv_portFlowMap (q : Torus × ℝ) :
     (hheq.mfderivToContinuousLinearEquiv (by simp)).injective
   have h0 : HasFDerivAt (fun t' : ℝ => 2 * a + t') (ContinuousLinearMap.id ℝ ℝ) 0 :=
     (hasFDerivAt_id 0).const_add (2 * a)
-  have hl := (hasMFDerivAt_halfSpaceOneLift (by linarith : 0 < 2 * a + 0)).comp 0
+  have hl := (Geometry.Collapse.collarLevels_hasMFDerivAt_lift (by linarith : 0 < 2 * a + 0)).comp 0
     (hasMFDerivAt_iff_hasFDerivAt.mpr h0)
   have hin := (hasMFDerivAt_fst (I := torusModel) (I' := 𝓘(ℝ, ℝ)) (p, (0 : ℝ))).prodMk
     (hl.comp (p, (0 : ℝ)) (hasMFDerivAt_snd (I := torusModel) (I' := 𝓘(ℝ, ℝ)) (p, (0 : ℝ))))

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
 set_option autoImplicit false
 noncomputable section
@@ -45,7 +46,7 @@ private theorem abs_mvfderiv_height_le
       1 * Real.sqrt ((g.exponentialWarpedEnd κ).inner q v v) := by
   rw [mvfderiv_height]
   rw [SmoothRiemannianMetric.exponentialWarpedEnd_inner]
-  have hn := metric_inner_self_nonneg g q.1 v.1
+  have hn := DifferentialGeometry.metric_inner_self_nonneg g q.1 v.1
   have he := mul_nonneg (Real.exp_pos (-2 * κ * q.2.val 0)).le hn
   calc
     |v.2 0| = Real.sqrt ((v.2 0) ^ 2) := (Real.sqrt_sq_eq_abs _).symm
@@ -116,14 +117,6 @@ theorem ofReal_abs_height_sub_le_edist
   · exact ofReal_abs_height_sub_le_edist_of_le g κ q₁ q₂ hle
   · rw [riemannianEDistOf_comm, abs_sub_comm]
     exact ofReal_abs_height_sub_le_edist_of_le g κ q₂ q₁ hle
-
-private theorem halfSpaceOneLift_eq_self (v : EuclideanHalfSpace 1) :
-    Topology.Manifold.halfSpaceOneLift (v.val 0) = v := by
-  rw [Topology.Manifold.halfSpaceOneLift_eq]
-  have heq : (⟨max 0 (v.val 0), le_max_left 0 (v.val 0)⟩ : Ici (0 : ℝ)) =
-      Topology.Manifold.halfSpaceOneHomeomorph v := Subtype.ext (max_eq_right v.property)
-  rw [heq]
-  exact Topology.Manifold.halfSpaceOneHomeomorph.symm_apply_apply v
 
 theorem radial_speed_eq_one (g : SmoothRiemannianMetric I M) (κ : ℝ) (p : M)
     {t : ℝ} (ht : 0 < t) :
@@ -203,8 +196,8 @@ private theorem edist_le_abs_height_sub_of_le (g : SmoothRiemannianMetric I M) (
     rw [radial_speed_eq_one g κ p ht0, Real.sqrt_one]
   have hdist := riemannianEDistOf_le_of_curve_speed_bound
     (g.exponentialWarpedEnd κ) hab hγ hspeed
-  have ha : Topology.Manifold.halfSpaceOneLift (a.val 0) = a := halfSpaceOneLift_eq_self a
-  have hb : Topology.Manifold.halfSpaceOneLift (b.val 0) = b := halfSpaceOneLift_eq_self b
+  have ha : Topology.Manifold.halfSpaceOneLift (a.val 0) = a := Collapse.halfSpaceOneLift_val_zero_self a
+  have hb : Topology.Manifold.halfSpaceOneLift (b.val 0) = b := Collapse.halfSpaceOneLift_val_zero_self b
   simpa only [ha, hb, _root_.ENNReal.ofReal_one, one_mul,
     abs_of_nonpos (sub_nonpos.mpr hab), neg_sub] using hdist
 

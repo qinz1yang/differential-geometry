@@ -42,57 +42,6 @@ def eigenvectorCutoffChartWeakPartial
       g r s i α P₀ k :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α))
 
-open DifferentialGeometry.Analysis.Spectral in
-private lemma cutoff_smoothApprox_smul_coe_tendsto
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
-    Filter.Tendsto
-      (fun n => (i.fst.val)⁻¹ •
-        (((eigenvectorSmoothApprox (I := I) (M := M)
-            g r s i n).toCcTensor) : TensorL2 r s g))
-      atTop
-      (𝓝 (tensorResolventEigenbasisVec (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
-        i)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have h_l2 :
-      Filter.Tendsto
-        (fun n => TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (smoothToTensorH1Compl (I := I) (M := M) g r s
-            (eigenvectorSmoothApprox (I := I) (M := M)
-              g r s i n)))
-        atTop
-        (𝓝 (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (eigenvectorResolvent (I := I) (M := M) g r s i))) :=
-    ((TensorH1ComplToTensorL2 (I := I) (M := M) g r s).continuous.tendsto _).comp
-      (eigenvectorSmoothApprox_tendsto (I := I) (M := M) g r s i)
-  have h_term :
-      (fun n => TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (smoothToTensorH1Compl (I := I) (M := M) g r s
-            (eigenvectorSmoothApprox (I := I) (M := M)
-              g r s i n))) =
-        fun n => (((eigenvectorSmoothApprox (I := I) (M := M)
-          g r s i n).toCcTensor) : TensorL2 r s g) := by
-    funext n
-    exact TensorH1ComplToTensorL2_smoothToTensorH1Compl_eq_coe
-      (I := I) (M := M) g r s
-      (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)
-  have hμ_ne : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  have h_shadow :
-      TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (eigenvectorResolvent (I := I) (M := M) g r s i) =
-        i.fst.val •
-          tensorResolventEigenbasisVec (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M)
-              g r s) i := by
-    have h_eq := eigenvector_eq_resolvent_smul
-      (I := I) (M := M) g r s i
-    rw [h_eq, smul_smul, mul_inv_cancel₀ hμ_ne, one_smul]
-  rw [h_term, h_shadow] at h_l2
-  have h_smul := h_l2.const_smul (i.fst.val)⁻¹
-  rwa [smul_smul, inv_mul_cancel₀ hμ_ne, one_smul] at h_smul
-
 lemma eigenvectorCutoffChartComponentL2_approx_coeFn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -239,7 +188,7 @@ private lemma eigenvectorCutoffChartComponentL2_tendsto
   have h_clm :=
     ((tensorL2ChartComponentCutoffCLM (I := I) (M := M)
         g r s α P₀).continuous.tendsto _).comp
-      (cutoff_smoothApprox_smul_coe_tendsto (I := I) (M := M) g r s i)
+      (smoothApprox_smul_coe_tendsto (I := I) (M := M) g r s i)
   simp only [Function.comp_def, tensorL2ChartComponentCutoffCLM_apply] at h_clm
   exact h_clm
 

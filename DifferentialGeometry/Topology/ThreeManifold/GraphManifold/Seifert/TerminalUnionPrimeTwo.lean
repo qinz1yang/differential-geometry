@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
+import DifferentialGeometry.Topology.VanKampen.Generation
 
 set_option autoImplicit false
 
@@ -102,7 +103,7 @@ theorem exists_bijective_retraction_of_deformation (i : Fin G.components.count)
   refine ⟨f, fun y => ?_, fun x hx => hfg x⟩
   have h : Function.Bijective (FundamentalGroup.mapOfEq f (rfl : f y = f y)) :=
     fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv E y (f y) rfl
-  rwa [mapOfEq_rfl'] at h
+  rwa [mapOfEq_rfl] at h
 
 end TorusPresentation
 
@@ -346,14 +347,14 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
       exact Or.inr ⟨B.seamCollar_subset_rightRegion hmm hc, w.2⟩
   have i1 : PathConnectedSpace (Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set (G.rightRegion (B.seam m₁))) :=
-    pathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀R₁
+    pi1PathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀R₁
   have i2 : PathConnectedSpace (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁)) : Set (G.rightRegion (B.seam m₁))) :=
-    pathConnectedSpace_preimage (B.isPathConnected_middle hmm hcov) hMR₁
+    pi1PathConnectedSpace_preimage (B.isPathConnected_middle hmm hcov) hMR₁
   have i3 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set (G.rightRegion (B.seam m₁))) ∩ Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
         G.rightRegion (B.seam m₁))) :=
-    pathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
+    pi1PathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
       (inter_subset_left.trans hL₀R₁)
   let ιV : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁)) : Set (G.rightRegion (B.seam m₁)))) :=
@@ -368,12 +369,12 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
   have hcomp : f'.comp ιV = ContinuousMap.id _ := ContinuousMap.ext fun q => hfMx q _
   have hid : Function.Bijective (FundamentalGroup.map (f'.comp ιV) p₀) := by
     rw [hcomp]
-    exact bijective_map_homeomorph (Homeomorph.refl _) p₀
+    exact bijective_fundamentalGroupMap_homeomorph (Homeomorph.refl _) p₀
   rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
   have hf' : Function.Bijective (FundamentalGroup.map f' (ιV p₀)) := by
     change Function.Bijective (FundamentalGroup.map (fM.comp ⟨eM, eM.continuous⟩) (ιV p₀))
     rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-    exact (hfMb _).comp (bijective_map_homeomorph eM _)
+    exact (hfMb _).comp (bijective_fundamentalGroupMap_homeomorph eM _)
   have hιV : Function.Bijective (FundamentalGroup.map ιV p₀) :=
     (Function.Bijective.of_comp_iff' hf' _).mp hid
   have hinner := commute_of_cover (X := G.rightRegion (B.seam m₁))
@@ -387,7 +388,7 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
     (fun u a b => by
       let e := preimageValHomeo (G.rightRegion (B.seam m₁))
         (G.leftRegion (B.seam m₀)) hL₀R₁
-      have hinj := (bijective_map_homeomorph e u).1
+      have hinj := (bijective_fundamentalGroupMap_homeomorph e u).1
       have hc := B.commute_leftRegion m₀ (e u)
       apply hinj
       rw [map_mul, map_mul]

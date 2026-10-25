@@ -27,7 +27,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
 open DifferentialGeometry.Integral.DivergenceTheorem
   (extChartAt_target_subset_interior_of_boundaryless)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero exists_linearizedRicci_covariantJet_coeffFields ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero exists_linearizedRicciOrder1DivCoeff ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection) open DifferentialGeometry.Analysis.Spectral (operatorFieldApplication_zero_left)
 open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
@@ -384,59 +384,6 @@ theorem pAO_connectionDifferenceSection_jetL2_tame (g₀ : SmoothRiemannianMetri
       (pAO_range_subset hk2) (fun _ _ _ => sq_nonneg _)
   linarith
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] in
-private lemma pAO_connectionDifference_self_zero (gA : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    RicciFlow.DeTurck.connectionDifference (I := I) gA gA x u v = 0 := by
-  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) gA gA gA x u v
-  have h2 : RicciFlow.DeTurck.connectionDifference (I := I) gA gA x u v +
-      RicciFlow.DeTurck.connectionDifference (I := I) gA gA x u v =
-      RicciFlow.DeTurck.connectionDifference (I := I) gA gA x u v + 0 := by
-    rw [add_zero]
-    exact h.symm
-  exact add_left_cancel h2
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] in
-private lemma pAO_connectionDifference_antisymm (gA gB : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    RicciFlow.DeTurck.connectionDifference (I := I) gA gB x u v =
-      -RicciFlow.DeTurck.connectionDifference (I := I) gB gA x u v := by
-  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) gB gA gA x u v
-  rw [pAO_connectionDifference_self_zero (I := I) (M := M) gA x u v] at h
-  exact eq_neg_of_add_eq_zero_left h.symm
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma pAO_lieFirstOrderKappa_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
-    (x : M) (m : Fin 3 → E) :
-    unitModel (I := I) (M := M) g₀ 3 (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) x m =
-      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
-  rw [unitModel]
-  change Tensor0SSpace.toModel
-      (((deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg).toSection x)
-        (unitTensor (I := I) (M := M) x)) m =
-    g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₁ x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
-  rw [show ((deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg).toSection x)
-      (unitTensor (I := I) (M := M) x) =
-      (MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
-          (DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceField (I := I) g₁ g_bg x)
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
-      from rfl]
-  rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-    ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rfl
-
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -456,9 +403,9 @@ private lemma pAO_lieFirstOrderKappa_eq_neg_lieCorrectionZeroKappa (g₀ g₁ g_
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) (M := M) g₀ 3 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g_bg)
       (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g_bg) x]
   rw [sub_apply, add_apply]
-  rw [pAO_lieFirstOrderKappa_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x m,
+  rw [lieFirstOrder_kappa_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x m,
     lieCorrectionZeroKappa_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x m]
-  rw [pAO_connectionDifference_antisymm (I := I) (M := M) g_bg g₁ x
+  rw [lieFirstOrder_connectionDifference_antisymm (I := I) (M := M) g_bg g₁ x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))]
   rw [map_neg (g₁.inner x), neg_apply]
@@ -487,35 +434,7 @@ private lemma pAO_riemannianFiberNormSq_lieFirstOrderKappa_eq (g₀ g₁ g_bg : 
       SmoothCcTensor.toSection_neg]
     rfl
   rw [hsec]
-  exact lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 3 x _
-
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (cometricRaiseSlot0Field riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq) in
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma pAO_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (g₀ : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 3)) (κ' : SmoothCcTensor g₀ 0 3) (n : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-        ((iteratedCovGrad (I := I) g₀ 1 2 n
-          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-            (domDomCongrSection (I := I) g₀ σ κ'))).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 n κ').toSection x) := by
-  rw [riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 1
-    (domDomCongrSection (I := I) g₀ σ κ') n x]
-  exact riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
-    σ κ' n x
-
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (cometricRaiseSlot0Field) in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma pAO_normSq_iteratedCovGrad_raiseDomDom_eq (g₀ : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 3)) (κ' : SmoothCcTensor g₀ 0 3) (n : ℕ) :
-    ‖iteratedCovGrad (I := I) g₀ 1 2 n
-        (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ σ κ'))‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g₀ 0 3 n κ'‖ ^ 2 := by
-  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  exact pAO_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ σ κ' n x
+  exact riemannianFiberNormSq_neg_fib (I := I) (M := M) g₀ 0 3 x _
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (sharpFlatEndoCc) in
 theorem pAO_sharpFlat_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -560,9 +479,9 @@ theorem pAO_sharpFlat_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
     with hDiffIns_def
   have hdecomp : sharpFlatEndoCc (I := I) g₀ g₁ = DiffIns + IdIns := by
-    rw [lieCorrectionZero_sharpFlat_eq_slotInsert_fullRaised (I := I) (M := M) g₀ g₁,
-      lieCorrectionZero_fullRaised_diff_split (I := I) (M := M) g₀ g₁,
-      lieCorrectionZero_slotInsert_add (I := I) (M := M) g₀ 0]
+    rw [sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁,
+      CurvatureCoefficientDifferenceJetTower.metricComparisonEndomorphismField_diff_split (I := I) (M := M) g₀ g₁,
+      slotInsertEndoCc_add_local (I := I) (M := M) g₀ 0]
   have hterm : ∀ q ∈ Finset.range (l + 1),
       ‖iteratedCovGrad (I := I) g₀ 1 1 q (sharpFlatEndoCc (I := I) g₀ g₁)‖ ^ 2 ≤
         (2 * (Cb q * Kt q) + 2 * ‖iteratedCovGrad (I := I) g₀ 1 1 q IdIns‖ ^ 2) * W := by
@@ -635,7 +554,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
   obtain ⟨Fcd, hFcd_nn, hFcd⟩ :=
     pAO_connectionDifferenceSection_jetL2_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Λcd, Fcdtr, hΛcd_nn, hFcdtr_nn, hcd⟩ :=
-    lieCorrectionZero_connectionDifferenceSection_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
+    lieFirstOrder_connectionDifference_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Λlow, hΛlow_nn, hΛlow⟩ :=
     exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 0 3
       (lieCorrectionZeroLowFix (I := I) (M := M) g₀ g_bg)
@@ -689,7 +608,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
       Finset.sum_nonneg fun _ _ => sq_nonneg _
     exact le_add_of_nonneg_right this
   have hW_nn : (0 : ℝ) ≤ W := le_trans zero_le_one hW1
-  obtain ⟨hWB0, _⟩ := lieCorrectionZero_WB_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδP hPball
+  obtain ⟨hWB0, _⟩ := lieFirstOrder_WB_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδP hPball
   obtain ⟨hcd0, _⟩ := hcd g₁ P htie hδ_le hδ0 hδP hPball
   have hκeq := lieCorrectionZero_kappa_decomp (I := I) (M := M) g₀ g₁ g_bg P htie
   have hΨcC : ∀ x : M, (connectionDifferenceSection (I := I) g₁ g₀).toSection x =
@@ -709,7 +628,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
           ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
       intro j _
       rw [lieFirstOrder_normSq_iteratedCovGrad_raise_eq (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ P) j]
-      exact lieCorrectionZero_normSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P j
+      exact lieFirstOrder_normSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P j
     refine le_trans (Finset.sum_le_sum hstep) ?_
     rw [hW_def]
     have hmono : ∑ j ∈ Finset.range (q + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 ≤
@@ -788,7 +707,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
       ‖iteratedCovGrad (I := I) g₀ 0 3 q (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤
       FcdS l * W := by
     refine le_trans (le_of_eq (Finset.sum_congr rfl fun q _ =>
-      lieCorrectionZero_normSq_iteratedCovGrad_lowered_eq (I := I) (M := M) g₀ g₁ q)) ?_
+      lieFirstOrder_normSq_iteratedCovGrad_lowered_eq (I := I) (M := M) g₀ g₁ q)) ?_
     exact hcdsum l le_rfl
   have hBsum : ∑ q ∈ Finset.range (l + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 3 q (lieCorrectionZeroLowFix (I := I) (M := M) g₀ g_bg)‖ ^ 2 ≤
@@ -872,7 +791,7 @@ theorem pAO_deTurckLieFirstOrderBackgroundCoefficient_jetL2_tame (g₀ g_bg : Sm
   obtain ⟨Λκ, Fκtr, hΛκ_nn, hFκtr_nn, hκ⟩ :=
     lieCorrectionZero_kappa_bounds (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
   obtain ⟨Λsf, Fsftr, hΛsf_nn, hFsftr_nn, hsf⟩ :=
-    lieCorrectionZero_sharpFlat_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
+    lieFirstOrder_sharpFlat_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Fκt, hFκt_nn, hκt⟩ :=
     pAO_kappa_jetSum_tame (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
   obtain ⟨Fsft, hFsft_nn, hsft⟩ :=
@@ -901,7 +820,7 @@ theorem pAO_deTurckLieFirstOrderBackgroundCoefficient_jetL2_tame (g₀ g_bg : Sm
         (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
           (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg))).toSection x) ≤ Λκ := by
     intro x
-    have h := pAO_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
+    have h := lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
       (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) 0 x
     simp only [iteratedCovGrad_zero] at h
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
@@ -924,7 +843,7 @@ theorem pAO_deTurckLieFirstOrderBackgroundCoefficient_jetL2_tame (g₀ g_bg : Sm
       Fκt l * (1 + ∑ q ∈ Finset.range (l + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2) := by
     refine le_trans (le_of_eq (Finset.sum_congr rfl fun n _ => ?_)) hκtW
-    rw [pAO_normSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
+    rw [lieFirstOrder_normSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) n,
       pAO_normSq_iteratedCovGrad_lieFirstOrderKappa_eq (I := I) (M := M) g₀ g₁ g_bg n]
   rw [hdef]

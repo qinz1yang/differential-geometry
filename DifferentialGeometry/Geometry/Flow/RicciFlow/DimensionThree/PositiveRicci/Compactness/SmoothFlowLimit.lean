@@ -970,7 +970,7 @@ theorem hamilton_limit_is_solution
     (I := I) co.gInf J hJ hjoint
   have hrm04Cont := DifferentialGeometry.RicciFlow.rm04Cont_of_joint
     (I := I) co.gInf J hJ hjoint
-  apply DifferentialGeometry.RicciFlow.isSolutionOn_of_regularity
+  apply DifferentialGeometry.RicciFlow.isSolutionOn_of_reg
     (I := I) co.gInf hsmooth hpde hscalarCont hscalarTime
   · simpa only [hcarrier] using hricciCont
   · simpa only [hcarrier] using hrm04Cont

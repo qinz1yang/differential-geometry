@@ -230,35 +230,6 @@ theorem integral_mul_smooth_test_eq_integral_chart
         rw [image_eq_zero_of_notMem_tsupport
           (notMem_tsupport_of_mem_chart_target_sdiff_interior α v hy), mul_zero, mul_zero, mul_zero])
 
-omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-private theorem scalarOnE_chartPullback_eq
-    (α : M) (ψ : EuStd → ℝ) {y : EuN}
-    (hy : y ∈ (extChartAt I_hs α).target) :
-    scalarOnE (I := I_hs) α
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ) y =
-      ψ (toEuclidean (E := EuN) y) := by
-  have hsrc := (extChartAt I_hs α).map_target hy
-  rw [extChartAt_source] at hsrc
-  rw [scalarOnE, DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback_apply_of_mem α ψ hsrc,
-    (extChartAt I_hs α).right_inv hy]
-
-omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-private theorem partialDeriv_scalarOnE_chartPullback
-    (α : M) (ψ : EuStd → ℝ) {y : EuN}
-    (hy : y ∈ interior (extChartAt I_hs α).target)
-    (i : Fin (Module.finrank ℝ EuN)) :
-    partialDeriv (E := EuN) i (scalarOnE (I := I_hs) α
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ)) y =
-      fderiv ℝ ψ (toEuclidean (E := EuN) y) (EuclideanSpace.single i 1) := by
-  have heq : scalarOnE (I := I_hs) α
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ) =ᶠ[𝓝 y]
-        ψ ∘ (toEuclidean (E := EuN)) := by
-    filter_upwards [isOpen_interior.mem_nhds hy] with z hz
-    exact scalarOnE_chartPullback_eq α ψ (interior_subset hz)
-  rw [partialDeriv, heq.fderiv_eq, (toEuclidean (E := EuN)).comp_right_fderiv,
-    ContinuousLinearMap.comp_apply, chartModelBasis_apply]
-  simp
-
 omit [T2Space M] [CompactSpace M] in
 private theorem chartVossWeylLaplacian_chartPullback
     (h : SmoothRiemannianMetric I_hs M) (α : M) (ψ : EuStd → ℝ) {y : EuN}

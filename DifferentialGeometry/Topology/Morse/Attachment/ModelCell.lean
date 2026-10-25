@@ -1230,7 +1230,7 @@ theorem sum_split_fin {n k : ℕ} (hk : k ≤ n) (f : Fin n → ℝ) :
     (∑ i : Fin n, f i) =
       (∑ i : Fin k, f (negIdx hk i)) + (∑ j : Fin (n - k), f (posIdx hk j)) := by
   exact EuclideanSplit.sum_split_fin hk f
-private theorem morseNorm_sq_recombine {n k : ℕ} (hk : k ≤ n)
+theorem morseNorm_sq_recombine {n k : ℕ} (hk : k ≤ n)
     (a : EuclideanSpace ℝ (Fin k)) (b : EuclideanSpace ℝ (Fin (n - k))) :
     morseNorm n (recombine hk a b) ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
   have h1 : morseNorm n (recombine hk a b) ^ 2 = ∑ i : Fin n, ((recombine hk a b) i) ^ 2 := by
@@ -1333,31 +1333,6 @@ theorem morseNorm_sq_eq_negPart_add_posPart {n k : ℕ} (hk : k ≤ n) (y : Mors
     morseNorm n y ^ 2 = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := by
   rw [morseNorm, negPart_eq_split, posPart_eq_split]
   exact EuclideanSplit.norm_sq_eq_negPart_add_posPart hk (WithLp.toLp 2 y)
-theorem norm_negPart_cellMap {n k : ℕ} (hk : k ≤ n) (r : ℝ)
-    (u : EuclideanSpace ℝ (Fin k)) :
-    ‖negPart hk (cellMap r u)‖ ^ 2 = r ^ 2 * ‖u‖ ^ 2 := by
-  have hsum : (∑ i : Fin k, (negPart hk (cellMap r u) i) ^ 2) = r ^ 2 * ∑ i : Fin k, (u i) ^ 2 := by
-    calc
-      (∑ i : Fin k, (negPart hk (cellMap r u) i) ^ 2)
-          = ∑ i : Fin k, ((cellMap r u) (negIdx hk i)) ^ 2 := by
-            apply Finset.sum_congr rfl
-            intro i hi
-            rfl
-      _ = ∑ i : Fin k, (r * u i) ^ 2 := by
-            apply Finset.sum_congr rfl
-            intro i hi
-            rw [cellMap_negIdx]
-      _ = r ^ 2 * ∑ i : Fin k, (u i) ^ 2 := by
-            rw [Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro i hi
-            rw [mul_pow]
-  calc
-    ‖negPart hk (cellMap r u)‖ ^ 2 = ∑ i : Fin k, (negPart hk (cellMap r u) i) ^ 2 := by
-      simpa using (EuclideanSpace.real_norm_sq_eq (negPart hk (cellMap r u)))
-    _ = r ^ 2 * ∑ i : Fin k, (u i) ^ 2 := hsum
-    _ = r ^ 2 * ‖u‖ ^ 2 := by
-      rw [EuclideanSpace.real_norm_sq_eq u]
 
 theorem negPart_recombine {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
     (b : EuclideanSpace ℝ (Fin (n - k))) :
@@ -1451,11 +1426,6 @@ theorem recombine_contDiff_cocore {n k : ℕ} (hk : k ≤ n) (r ε : ℝ) (hε :
     rw [hcomp]
     fun_prop
 
-theorem morseNorm_recombine_sq {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
-    (b : EuclideanSpace ℝ (Fin (n - k))) :
-    morseNorm n (recombine hk a b) ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
-  rw [morseNorm, recombine_eq_split]
-  exact EuclideanSplit.norm_recombine_sq hk a b
 theorem morseNorm_recombine_cellMap_bound {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ ε)
     (u : EuclideanSpace ℝ (Fin k)) (hu : ‖u‖ = 1)
     (v : EuclideanSpace ℝ (Fin (n - k))) (hv : ‖v‖ ≤ 1) :
@@ -1463,9 +1433,9 @@ theorem morseNorm_recombine_cellMap_bound {n k : ℕ} (hk : k ≤ n) (ε r : ℝ
       Real.sqrt (2 * ε + r ^ 2) := by
   have hsq : morseNorm n (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) ^ 2 ≤
       2 * ε + r ^ 2 := by
-    rw [morseNorm_recombine_sq hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)]
+    rw [morseNorm_sq_recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)]
     have h1 : ‖negPart hk (cellMap (Real.sqrt (2 * ε)) u)‖ ^ 2 ≤ 2 * ε := by
-      have hnorm := norm_negPart_cellMap hk (Real.sqrt (2 * ε)) u
+      have hnorm := negPart_cellMap_norm_sq hk (Real.sqrt (2 * ε)) u
       rw [hnorm, hu]
       have hsq : (Real.sqrt (2 * ε)) ^ 2 = 2 * ε := by
         rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε)]
@@ -1566,7 +1536,7 @@ theorem recombine_cellMap_cocore_injective {n k : ℕ} (hk : k ≤ n) (ε r : �
       negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (q.1 : EuclideanSpace ℝ (Fin k))) := by
     have h' := congrArg (negPart hk) h
-    simpa [negPart_recombine] using h'
+    simpa [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine] using h'
   have hpos : r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) = r • (q.2 : EuclideanSpace ℝ (Fin (n - k))) := by
     have h' := congrArg (posPart hk) h
     simpa [posPart_recombine] using h'
@@ -1708,7 +1678,7 @@ theorem modelFlow_norm_le {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n
       rw [morseNorm_sq_eq_negPart_add_posPart hk (modelFlow hk t y)]
       rw [morseNorm_sq_eq_negPart_add_posPart hk y]
       dsimp [modelFlow]
-      rw [negPart_recombine]
+      rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
       rw [posPart_recombine]
       have hnorm2' : ‖(Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) • posPart hk y)‖ ^ 2 =
           ‖posPart hk y‖ ^ 2 - 2 * t := by
@@ -1720,7 +1690,7 @@ theorem modelFlow_norm_le {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n
 theorem modelFlow_negPart {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n) :
     negPart hk (modelFlow hk t y) = negPart hk y := by
   dsimp [modelFlow]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelFlow_posPart {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n) :
     posPart hk (modelFlow hk t y) =
@@ -1838,7 +1808,7 @@ noncomputable def modelFlowField {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
 theorem negPart_modelFlowField {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     negPart hk (modelFlowField hk y) = 0 := by
   dsimp [modelFlowField]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem posPart_modelFlowField {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     posPart hk (modelFlowField hk y) = -(‖posPart hk y‖ ^ 2)⁻¹ • posPart hk y := by
@@ -2168,7 +2138,7 @@ theorem modelHandleMap_norm_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 
         (p.1 : EuclideanSpace ℝ (Fin k)))
       (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))) ^ 2 ≤
       (Real.sqrt (2 * ε + 2 * r ^ 2)) ^ 2
-    rw [morseNorm_recombine_sq hk
+    rw [morseNorm_sq_recombine hk
       ((Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) •
         (p.1 : EuclideanSpace ℝ (Fin k)))
       (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))]
@@ -2371,7 +2341,7 @@ theorem modelLowerAttachingChartPoint_negPart {n k : ℕ} (hk : k ≤ n) (ε : �
     (y : MorseModel n) :
     negPart hk (modelLowerAttachingChartPoint hk ε y) = negPart hk y := by
   dsimp [modelLowerAttachingChartPoint]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelLowerAttachingChartPoint_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     {y : MorseModel n} (hpos : posPart hk y ≠ 0)
@@ -2395,7 +2365,7 @@ theorem modelLowerAttachingChartPoint_fix {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     modelLowerAttachingChartPoint hk ε y = y := by
   dsimp [modelLowerAttachingChartPoint]
   rw [← recombine_decompose hk y]
-  simp only [negPart_recombine, posPart_recombine]
+  simp only [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
   have hsqrt : Real.sqrt (‖negPart hk y‖ ^ 2 - 2 * ε) = ‖posPart hk y‖ := by
     rw [← hfix]
     exact Real.sqrt_sq_eq_abs (‖posPart hk y‖) |>.trans (abs_of_nonneg (norm_nonneg _))
@@ -2714,7 +2684,7 @@ theorem modelAttachedUnstretch_eq_radialStretchInv {n k : ℕ} (hk : k ≤ n) (�
 theorem modelAttachedStretch_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
     negPart hk (modelAttachedStretch hk ε r δ y) = negPart hk y := by
   dsimp [modelAttachedStretch]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelAttachedStretch_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
     posPart hk (modelAttachedStretch hk ε r δ y) =
@@ -2734,7 +2704,7 @@ theorem modelAttachedStretch_negPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ
 theorem modelAttachedUnstretch_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
     negPart hk (modelAttachedUnstretch hk ε r δ y) = negPart hk y := by
   dsimp [modelAttachedUnstretch]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelAttachedUnstretch_negPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (y : MorseModel n) :
@@ -3029,7 +2999,7 @@ theorem modelRoundedUnstretchDamped_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ 
     (y : MorseModel n) :
     negPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y) = negPart hk y := by
   dsimp [modelRoundedUnstretchDamped]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelRoundedUnstretchDamped_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ R₀ R₁ : ℝ)
     (y : MorseModel n) :
@@ -3435,7 +3405,7 @@ theorem modelLevelDampedUnstretch_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : 
     (c η ε₀ : ℝ) (y : MorseModel n) :
     negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) = negPart hk y := by
   dsimp [modelLevelDampedUnstretch]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelLevelDampedUnstretch_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ : ℝ) (y : MorseModel n) :
@@ -3938,7 +3908,7 @@ theorem modelLevelRadiusDampedUnstretch_negPart {n k : ℕ} (hk : k ≤ n) (ε r
     (c η ε₀ R₀ R₁ : ℝ) (y : MorseModel n) :
     negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) = negPart hk y := by
   dsimp [modelLevelRadiusDampedUnstretch]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelLevelRadiusDampedUnstretch_eq_levelDamped_of_norm_le {n k : ℕ} (hk : k ≤ n)
     (ε r δ : ℝ) (c η ε₀ R₀ R₁ : ℝ) (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) (y : MorseModel n)
@@ -4787,7 +4757,7 @@ theorem fderiv_negPart_normSq_zero_direction {n k : ℕ} (hk : k ≤ n) (y : Mor
   rw [fderiv_negPart_normSq]
   have hw : negPart hk (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) =
       (0 : EuclideanSpace ℝ (Fin k)) :=
-    negPart_recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)
+    DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)
   rw [hw]
   simp
 
@@ -4814,7 +4784,7 @@ theorem fderiv_negPart_normSq_self {n k : ℕ} (hk : k ≤ n) (y : MorseModel n)
   rw [fderiv_negPart_normSq]
   have hw : negPart hk (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) =
       negPart hk y :=
-    negPart_recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))
+    DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))
   rw [hw]
   have hsum : ∑ i : Fin k, (negPart hk y i) * (negPart hk y i) =
       ‖negPart hk y‖ ^ 2 := by
@@ -5459,13 +5429,6 @@ def reindexHomeo {n : ℕ} (σe : Fin n ≃ Fin n) : MorseModel n ≃ₜ MorseMo
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-theorem supNorm_le_morseNorm {n : ℕ} (y : MorseModel n) : ‖y‖ ≤ morseNorm n y := by
-  rw [Pi.norm_def]
-  exact_mod_cast (Finset.sup_le (s := Finset.univ) (f := fun i : Fin n => ‖y i‖₊)
-    (a := ⟨morseNorm n y, norm_nonneg _⟩) (by
-      intro i hi
-      exact PiLp.norm_apply_le (x := (WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n))) i))
-
 noncomputable def modelSharpUnionBound (ε r : ℝ) (t : ℝ) : ℝ :=
   max (r ^ 2) (t - 2 * ε)
 
@@ -5478,7 +5441,7 @@ noncomputable def modelSharpUnionRound {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ
 theorem modelSharpUnionRound_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
     negPart hk (modelSharpUnionRound hk ε r δ y) = negPart hk y := by
   dsimp [modelSharpUnionRound]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem morseNorm_lt_of_mem_attached_negPart_lt {n k : ℕ} (hk : k ≤ n) (ε r δ R : ℝ)
     (hε : 0 ≤ ε) (hδ0 : 0 < δ) (hεr' : Real.sqrt (2 * ε + 2 * r ^ 2) < R / 2)
@@ -5509,7 +5472,7 @@ theorem morseNorm_lt_of_mem_attached_negPart_lt {n k : ℕ} (hk : k ≤ n) (ε r
     calc
       morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
         rw [recombine_decompose hk y]
-      _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+      _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)
   have hsq : morseNorm n y ^ 2 < (R / 2) ^ 2 + (R / 2) ^ 2 := by
     nlinarith only [hnorm, hpos, hsc, ht]
   have hsq' : morseNorm n y ^ 2 < R ^ 2 := by nlinarith only [hsq, hRpos]
@@ -5526,7 +5489,7 @@ noncomputable def modelSharpUnionUnround {n k : ℕ} (hk : k ≤ n) (ε r δ : �
 theorem modelSharpUnionUnround_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
     negPart hk (modelSharpUnionUnround hk ε r δ y) = negPart hk y := by
   dsimp [modelSharpUnionUnround]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelSharpUnionBound_pos {ε r t : ℝ} (hr : r ≠ 0) : 0 < modelSharpUnionBound ε r t := by
   dsimp [modelSharpUnionBound]
@@ -5575,7 +5538,7 @@ theorem modelSharpUnionRound_mem_attached {n k : ℕ} (hk : k ≤ n) (c ε r δ 
   dsimp [modelAttachedRegion]
   rw [modelSharpUnionRound_posPart_norm_sq hk ε r δ hδ0 hδr y]
   dsimp [modelSharpUnionRound]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
   have hB : ‖posPart hk y‖ ^ 2 ≤ modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
     rcases hy with hl | hh
     · have hf : morseNormalForm hk c y ≤ c - ε := by simpa [sublevel] using hl
@@ -5640,7 +5603,7 @@ theorem modelSharpUnionUnround_mem_sharpUnion {n k : ℕ} (hk : k ≤ n) (c ε r
     simpa [z] using modelSharpUnionUnround_posPart_le_bound hk ε r δ hδ0 hδr hy
   have hneg_eq : ‖negPart hk z‖ ^ 2 = ‖negPart hk y‖ ^ 2 := by
     dsimp [z, modelSharpUnionUnround]
-    rw [negPart_recombine]
+    rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
   by_cases hl : z ∈ sublevel (morseNormalForm hk c) (c - ε)
   · exact Or.inl hl
   · right
@@ -5710,7 +5673,7 @@ theorem modelSharpUnionRound_unround {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     modelSharpUnionRound hk ε r δ (modelSharpUnionUnround hk ε r δ z)
         = recombine hk (negPart hk z) (posPart hk z) := by
           dsimp [modelSharpUnionRound, modelSharpUnionUnround, sc, B, t]
-          rw [negPart_recombine, posPart_recombine]
+          rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
           congr 1
           rw [smul_smul]
           rw [sqrt_div_mul_sqrt_div sc B hsc hB]
@@ -5736,7 +5699,7 @@ theorem modelSharpUnionUnround_round {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     modelSharpUnionUnround hk ε r δ (modelSharpUnionRound hk ε r δ y)
         = recombine hk (negPart hk y) (posPart hk y) := by
           dsimp [modelSharpUnionUnround, modelSharpUnionRound, sc, B, t]
-          rw [negPart_recombine, posPart_recombine]
+          rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
           congr 1
           rw [smul_smul]
           rw [sqrt_div_mul_sqrt_div B sc hB hsc]
@@ -5812,13 +5775,13 @@ theorem modelSharpUnionRound_morseNorm_le {n k : ℕ} (hk : k ≤ n) (ε r δ : 
     morseNorm n (modelSharpUnionRound hk ε r δ y) ≤ morseNorm n y := by
   have hsq : morseNorm n (modelSharpUnionRound hk ε r δ y) ^ 2 ≤ morseNorm n y ^ 2 := by
     dsimp [modelSharpUnionRound]
-    rw [morseNorm_recombine_sq hk (negPart hk y)
+    rw [morseNorm_sq_recombine hk (negPart hk y)
       (Real.sqrt (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2)) •
         posPart hk y)]
     have hnorm_y : morseNorm n y ^ 2 = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := by
       rw [← recombine_decompose hk y]
-      rw [morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)]
-      simp [negPart_recombine, posPart_recombine]
+      rw [morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)]
+      simp [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
     rw [hnorm_y]
     have hsc_le : smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤ modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
       dsimp [modelSharpUnionBound]
@@ -5867,7 +5830,7 @@ theorem modelSharpUnionUnround_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r δ : 
     morseNorm n (modelSharpUnionUnround hk ε r δ y) ^ 2 ≤
       ‖negPart hk y‖ ^ 2 + modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
   dsimp [modelSharpUnionUnround]
-  rw [morseNorm_recombine_sq hk (negPart hk y)
+  rw [morseNorm_sq_recombine hk (negPart hk y)
     (Real.sqrt (modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) •
       posPart hk y)]
   rw [norm_smul]
@@ -5897,39 +5860,6 @@ theorem modelSharpUnionUnround_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r δ : 
         mul_le_mul_of_nonneg_left hle' (le_of_lt hB)
       _ = modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by ring
   nlinarith
-
-theorem norm_negPart_le_morseNorm {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    ‖negPart hk y‖ ≤ morseNorm n y := by
-  have hsq : ‖negPart hk y‖ ^ 2 ≤ morseNorm n y ^ 2 := by
-    rw [EuclideanSpace.real_norm_sq_eq (negPart hk y)]
-    rw [EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n))]
-    have hinj : Function.Injective (negIdx hk) := Fin.castLE_injective hk
-    have hinjOn : Set.InjOn (negIdx hk) (↑(Finset.univ : Finset (Fin k))) := by
-      intro a ha b hb hab
-      exact hinj hab
-    let image : Finset (Fin n) := Finset.image (negIdx hk) (Finset.univ : Finset (Fin k))
-    have hsum : (∑ i : Fin k, ((negPart hk y).ofLp i) ^ 2) ≤
-        ∑ j : Fin n, ((WithLp.toLp 2 y).ofLp j) ^ 2 := by
-      calc
-        (∑ i : Fin k, ((negPart hk y).ofLp i) ^ 2) = ∑ i : Fin k, (y (negIdx hk i)) ^ 2 := by
-          apply Finset.sum_congr rfl
-          intro i hi
-          simp [negPart]
-        _ = ∑ j ∈ image, (y j) ^ 2 := by
-          dsimp [image]
-          rw [Finset.sum_image hinjOn]
-        _ ≤ ∑ j : Fin n, ((WithLp.toLp 2 y).ofLp j) ^ 2 := by
-          have hrew : (∑ j : Fin n, ((WithLp.toLp 2 y).ofLp j) ^ 2) = ∑ j : Fin n, (y j) ^ 2 := by
-            apply Finset.sum_congr rfl
-            intro j hj
-            simp
-          rw [hrew]
-          exact Finset.sum_le_sum_of_subset_of_nonneg
-            (by intro x hx; exact Finset.mem_univ x)
-            (by intro x hx hx0; positivity)
-    exact hsum
-  have habs : |‖negPart hk y‖| ≤ |morseNorm n y| := sq_le_sq.mp hsq
-  rwa [abs_of_nonneg (norm_nonneg _), abs_of_nonneg (norm_nonneg _)] at habs
 
 theorem continuous_modelSharpUnionRound {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) :
@@ -6467,7 +6397,7 @@ noncomputable def modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : �
 theorem modelLowerRoundMap_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ) (y : MorseModel n) :
     negPart hk (modelLowerRoundMap hk ε r δ θ y) = negPart hk y := by
   dsimp [modelLowerRoundMap]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelLowerRoundMap_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ) (y : MorseModel n) :
     posPart hk (modelLowerRoundMap hk ε r δ θ y) =
@@ -6480,7 +6410,7 @@ theorem modelLowerRoundMap_eq_self_of_le {n k : ℕ} (hk : k ≤ n) (ε r δ θ 
     modelLowerRoundMap hk ε r δ θ y = y := by
   rw [← recombine_decompose hk y]
   dsimp [modelLowerRoundMap]
-  rw [negPart_recombine, posPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
   rw [modelRoundScale_eq_one_of_le hθ ht]
   simp
 
@@ -6489,7 +6419,7 @@ theorem modelLowerRoundMap_eq_self_of_ge {n k : ℕ} (hk : k ≤ n) (ε r δ θ 
     modelLowerRoundMap hk ε r δ θ y = y := by
   rw [← recombine_decompose hk y]
   dsimp [modelLowerRoundMap]
-  rw [negPart_recombine, posPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
   rw [modelRoundScale_eq_one_of_ge hθ hδ ht]
   simp
 
@@ -6621,7 +6551,7 @@ theorem modelLowerRoundMapGlobal_negPart {n k : ℕ} (hk : k ≤ n) (c ε r δ �
     (y : MorseModel n) :
     negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y) = negPart hk y := by
   dsimp [modelLowerRoundMapGlobal]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelLowerRoundMapGlobal_posPart {n k : ℕ} (hk : k ≤ n) (c ε r δ θ η : ℝ)
     (y : MorseModel n) :
@@ -7329,7 +7259,7 @@ theorem modelHandleRoundMap_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ
       (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) •
         (p.1 : EuclideanSpace ℝ (Fin k))) := by
   dsimp [modelHandleRoundMap]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelHandleRoundMap_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (p : StandardHandle k (n - k)) :
@@ -7639,10 +7569,10 @@ theorem modelCapRoundedLowerFunctionInner_le_c_iff {n k : ℕ} (hk : k ≤ n)
     have hround : modelLowerRoundMap hk ε r δ θ z = y := by
       have hneg : negPart hk (modelLowerRoundMap hk ε r δ θ z) = negPart hk y := by
         dsimp [modelLowerRoundMap, z]
-        rw [negPart_recombine, negPart_recombine]
+        rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
       have hpos : posPart hk (modelLowerRoundMap hk ε r δ θ z) = posPart hk y := by
         dsimp [modelLowerRoundMap, z]
-        rw [posPart_recombine, negPart_recombine, posPart_recombine]
+        rw [posPart_recombine, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
         change (modelRoundScale ε r δ θ t) • ((modelRoundScale ε r δ θ t)⁻¹ • posPart hk y) = posPart hk y
         rw [smul_smul]
         rw [mul_inv_cancel₀ hscale_ne]
@@ -7654,7 +7584,7 @@ theorem modelCapRoundedLowerFunctionInner_le_c_iff {n k : ℕ} (hk : k ≤ n)
     change morseNormalForm hk c z ≤ c - ε
     rw [morseNormalForm_split hk c z]
     dsimp [z]
-    rw [negPart_recombine, posPart_recombine]
+    rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
     have hpos' : ‖(modelRoundScale ε r δ θ t)⁻¹ • posPart hk y‖ ^ 2 =
         ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖posPart hk y‖ ^ 2 := by
       rw [norm_smul]
@@ -7883,7 +7813,7 @@ theorem modelLowerRoundMapUnround_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ
     (y : MorseModel n) :
     negPart hk (modelLowerRoundMapUnround hk ε r δ θ y) = negPart hk y := by
   dsimp [modelLowerRoundMapUnround]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
 
 theorem modelLowerRoundMapUnround_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (y : MorseModel n) :
@@ -7951,11 +7881,11 @@ theorem modelLowerRoundMapUnround_round {n k : ℕ} (hk : k ≤ n) (ε r δ θ :
   have hneg : negPart hk (modelLowerRoundMapUnround hk ε r δ θ (modelLowerRoundMap hk ε r δ θ z)) =
       negPart hk z := by
     dsimp [modelLowerRoundMapUnround, modelLowerRoundMap]
-    rw [negPart_recombine, negPart_recombine]
+    rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
   have hpos : posPart hk (modelLowerRoundMapUnround hk ε r δ θ (modelLowerRoundMap hk ε r δ θ z)) =
       posPart hk z := by
     dsimp [modelLowerRoundMapUnround, modelLowerRoundMap]
-    rw [posPart_recombine, negPart_recombine, posPart_recombine]
+    rw [posPart_recombine, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
     change (modelRoundScale ε r δ θ t)⁻¹ • (modelRoundScale ε r δ θ t • posPart hk z) = posPart hk z
     rw [smul_smul]
     rw [inv_mul_cancel₀ hscale_ne]
@@ -7984,7 +7914,7 @@ theorem modelLowerRoundMapUnround_mem_sublevel {n k : ℕ} (hk : k ≤ n) (c ε 
   change morseNormalForm hk c (modelLowerRoundMapUnround hk ε r δ θ y) ≤ c - ε
   dsimp [modelLowerRoundMapUnround]
   rw [morseNormalForm_split]
-  rw [negPart_recombine, posPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
   have hpos' : ‖(modelRoundScale ε r δ θ t)⁻¹ • posPart hk y‖ ^ 2 =
       ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖posPart hk y‖ ^ 2 := by
     rw [norm_smul]
@@ -8027,7 +7957,7 @@ theorem modelLowerRoundMapUnround_norm_sq_le {n k : ℕ} (hk : k ≤ n) (c ε r 
   have hsub := modelLowerRoundMapUnround_mem_sublevel hk c ε r δ θ hθ hδ hδr hθr hy
   have hneg : negPart hk (modelLowerRoundMapUnround hk ε r δ θ y) = negPart hk y := by
     dsimp [modelLowerRoundMapUnround]
-    rw [negPart_recombine]
+    rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine]
   rw [morseNorm_sq_eq_negPart_add_posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)]
   rw [hneg]
   have hle : ‖posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)‖ ^ 2 ≤
@@ -8064,7 +7994,7 @@ theorem modelLowerRoundMapUnround_eq_self_of_ge {n k : ℕ} (hk : k ≤ n) (ε r
     modelLowerRoundMapUnround hk ε r δ θ y = y := by
   rw [← recombine_decompose hk y]
   dsimp [modelLowerRoundMapUnround]
-  rw [negPart_recombine, posPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, posPart_recombine]
   rw [modelRoundScale_eq_one_of_ge hθ hδ ht]
   simp
 

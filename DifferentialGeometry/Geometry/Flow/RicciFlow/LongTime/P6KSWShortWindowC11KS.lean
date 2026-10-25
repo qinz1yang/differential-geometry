@@ -335,11 +335,6 @@ theorem KSW.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : KSW.{u} θ₀)
   exact ⟨h1, fun x hx v' hv' hle => h2 x hx v' hv' (by linarith),
     fun τ hτ => h3 τ (by linarith)⟩
 
-theorem window_start_le_of_buffer {Q s a θ θa : ℝ} (hQ : 0 < Q) (hθ : θ ≤ θa)
-    (ha : θa ≤ Q * (s - a)) : a ≤ s - θ / Q := by
-  have h1 : θ / Q ≤ s - a := (div_le_iff₀ hQ).mpr (by rw [mul_comm]; linarith)
-  linarith
-
 theorem tendsto_coneScale_window {qk Qb d : ℕ → ℝ} {θa : ℝ} (hθa : 0 < θa)
     (hqk : Tendsto qk atTop atTop) (hQd : ∀ m, θa ≤ Qb m * d m) :
     Tendsto (fun m => qk m * Qb m * d m) atTop atTop := by

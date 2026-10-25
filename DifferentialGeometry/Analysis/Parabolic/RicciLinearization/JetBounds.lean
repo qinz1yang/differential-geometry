@@ -43,21 +43,8 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iteratedCovGrad_smul_real
-    (g : SmoothRiemannianMetric I M) (r s j : ℕ) (c : ℝ)
-    (W : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • W) =
-      c • iteratedCovGrad (I := I) g r s j W := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-      rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem jet_two
+theorem jet_two
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range n,
@@ -67,21 +54,13 @@ private theorem jet_two
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
-  rw [iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
+  rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs, mul_pow]
   norm_num
 
 private theorem sq_sum_four_le (x y z w : ℝ) :
     (x + y + z + w) ^ 2 ≤ 4 * (x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2) := by
   nlinarith [sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (x - w),
     sq_nonneg (y - z), sq_nonneg (y - w), sq_nonneg (z - w)]
-
-private theorem sq_sum_five_le (x y z w u : ℝ) :
-    (x + y + z + w + u) ^ 2 ≤
-      5 * (x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 + u ^ 2) := by
-  nlinarith [sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (x - w),
-    sq_nonneg (x - u), sq_nonneg (y - z), sq_nonneg (y - w),
-    sq_nonneg (y - u), sq_nonneg (z - w), sq_nonneg (z - u),
-    sq_nonneg (w - u)]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem jet_sum2
@@ -152,7 +131,7 @@ private theorem jet_add4
     have hgrad : iteratedCovGrad (I := I) g r s j
         ((-2 : ℝ) • A + ((B + C) + D)) =
         (-2 : ℝ) • XA + ((XB + XC) + XD) := by
-      rw [iteratedCovGrad_add, iteratedCovGrad_smul_real,
+      rw [iteratedCovGrad_add, iteratedCovGrad_smul,
         iteratedCovGrad_add, iteratedCovGrad_add]
     rw [hgrad]
     let x : ℝ := 2 * ‖XA‖
@@ -274,7 +253,7 @@ private theorem jet_add5
               exact norm_add_le _ _
         _ = x + y + z + w + u := by simp only [x, y, z, w, u]; ring
     have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
-    exact hsq.trans ((sq_sum_five_le x y z w u).trans_eq
+    exact hsq.trans ((Analysis.sq_sum_five_le x y z w u).trans_eq
       (by simp only [x, y, z, w, u]))
   calc
     _ ≤ ∑ j ∈ Finset.range n,
@@ -315,7 +294,7 @@ private theorem jet_add2
         2 * (4 * ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
     intro j
-    rw [iteratedCovGrad_add, iteratedCovGrad_smul_real]
+    rw [iteratedCovGrad_add, iteratedCovGrad_smul]
     have htri := norm_add_le ((-2 : ℝ) • iteratedCovGrad (I := I) g r s j A)
       (iteratedCovGrad (I := I) g r s j B)
     have htri' : ‖(-2 : ℝ) • iteratedCovGrad (I := I) g r s j A +
@@ -339,7 +318,7 @@ private theorem jet_add2
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 2 * (4 * a ^ 2 + b ^ 2) := by gcongr
 
-private theorem app_h1h2_j1
+theorem app_h1h2_j1
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -353,20 +332,20 @@ private theorem app_h1h2_j1
           ‖iteratedCovGrad (I := I) g p c j
             (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
           (C * A * B) ^ 2 := by
-  obtain ⟨C, hC, happ⟩ := operator_field_composition_h1_h2_to_h1_bound (I := I) (M := M) hDim g p r c
+  obtain ⟨C, hC, happ⟩ := exists_sobolev_norm_comp_le_of_h1_h2 (I := I) (M := M) hDim g p r c
   refine ⟨C, hC, ?_⟩
   intro Φ W A B hA hB hΦ hW
   have hnorm := happ Φ W A B hA hB hΦ hW
   have hsquare := pow_le_pow_left₀
     (norm_nonneg (⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
       SmoothCcTensorH1 g p c)) hnorm 2
-  rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p c
+  rw [h1_norm_sq_jet (I := I) (M := M) g p c
     (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsquare
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
     iteratedCovGrad_zero, iteratedCovGrad_succ]
   simpa only [Nat.add_zero] using hsquare
 
-private theorem app_h2h1_j1
+theorem app_h2h1_j1
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -380,14 +359,14 @@ private theorem app_h2h1_j1
           ‖iteratedCovGrad (I := I) g p c j
             (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
           (C * A * B) ^ 2 := by
-  obtain ⟨C, hC, happ⟩ := operator_field_composition_h2_h1_to_h1_bound (I := I) (M := M) hDim g p r c
+  obtain ⟨C, hC, happ⟩ := exists_sobolev_norm_comp_le_of_h2_h1 (I := I) (M := M) hDim g p r c
   refine ⟨C, hC, ?_⟩
   intro Φ W A B hA hB hΦ hW
   have hnorm := happ Φ W A B hA hB hΦ hW
   have hsquare := pow_le_pow_left₀
     (norm_nonneg (⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
       SmoothCcTensorH1 g p c)) hnorm 2
-  rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p c
+  rw [h1_norm_sq_jet (I := I) (M := M) g p c
     (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsquare
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
     iteratedCovGrad_zero, iteratedCovGrad_succ]
@@ -887,47 +866,6 @@ theorem h2_grid_tame
       nlinarith [mul_nonneg (Real.sqrt_nonneg (Q0 R))
         (mul_nonneg (Real.sqrt_nonneg (Q1 R)) hA)]
 
-theorem slotIter_riemannianFiberNormSq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    ∀ (w : ℕ) (Φ : SmoothCcTensor g r s) (i : ℕ) (x : M),
-      riemannianFiberNormSq (I := I) (M := M) g (r + w) ((s + w) + i) x
-          ((iteratedCovGrad (I := I) g (r + w) (s + w) i
-            (slotExtendIter (I := I) (M := M) g r s w Φ)).toSection x) ≤
-        (Module.finrank ℝ E : ℝ) ^ w *
-          riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-            ((iteratedCovGrad (I := I) g r s i Φ).toSection x) := by
-  intro w
-  induction w with
-  | zero =>
-      intro Φ i x
-      simp only [slotExtendIter, Nat.add_zero, pow_zero, one_mul]
-      exact le_rfl
-  | succ w ih =>
-      intro Φ i x
-      change riemannianFiberNormSq (I := I) (M := M) g
-          ((r + w) + 1) (((s + w) + 1) + i) x
-          ((iteratedCovGrad (I := I) g ((r + w) + 1) ((s + w) + 1) i
-            (slotExtend (I := I) (M := M) g (r + w) (s + w)
-              (slotExtendIter (I := I) (M := M) g r s w Φ))).toSection x) ≤ _
-      calc
-        _ ≤ (Module.finrank ℝ E : ℝ) *
-            riemannianFiberNormSq (I := I) (M := M) g (r + w) ((s + w) + i) x
-              ((iteratedCovGrad (I := I) g (r + w) (s + w) i
-                (slotExtendIter (I := I) (M := M) g r s w Φ)).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
-            (I := I) (M := M) g (r + w) (s + w)
-              (slotExtendIter (I := I) (M := M) g r s w Φ) i x
-        _ ≤ (Module.finrank ℝ E : ℝ) *
-            ((Module.finrank ℝ E : ℝ) ^ w *
-              riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-                ((iteratedCovGrad (I := I) g r s i Φ).toSection x)) :=
-          mul_le_mul_of_nonneg_left (ih Φ i x) (Nat.cast_nonneg _)
-        _ = (Module.finrank ℝ E : ℝ) ^ (w + 1) *
-              riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-                ((iteratedCovGrad (I := I) g r s i Φ).toSection x) := by
-          rw [pow_succ]
-          ring
-
 theorem slotIter_l2
     (g : SmoothRiemannianMetric I M) (r s w i : ℕ)
     (Φ : SmoothCcTensor g r s) :
@@ -948,7 +886,7 @@ theorem slotIter_l2
     (I := I) (M := M) g (r + w) ((s + w) + i)
     (iteratedCovGrad (I := I) g (r + w) (s + w) i
       (slotExtendIter (I := I) (M := M) g r s w Φ))
-    F hF (fun x => slotIter_riemannianFiberNormSq (I := I) (M := M) g r s w Φ i x)
+    F hF (fun x => lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_slotExtendIter_le (I := I) (M := M) g r s w Φ i x)
   have hint : (∫ x,
       riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
         ((iteratedCovGrad (I := I) g r s i Φ).toSection x)
@@ -1241,34 +1179,6 @@ theorem kappaSelf_h2
     sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 2 P‖,
     sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] in
-private theorem coeffJets_domDomCongr_sub
-    (g : SmoothRiemannianMetric I M) {s : ℕ}
-    (σ : Equiv.Perm (Fin s)) (A B : SmoothCcTensor g 0 s) :
-    domDomCongrSection (I := I) g σ (A - B) =
-      domDomCongrSection (I := I) g σ A -
-        domDomCongrSection (I := I) g σ B := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
-  intro x
-  have hsub : ∀ (P Q : SmoothCcTensor g 0 s),
-      unitModel (I := I) (M := M) g s (P - Q) x =
-        unitModel (I := I) (M := M) g s P x -
-          unitModel (I := I) (M := M) g s Q x := by
-    intro P Q
-    simp only [unitModel]
-    rw [SmoothCcTensor.toSection_sub]
-    rfl
-  rw [domDomCongrSection_unitModel, hsub A B]
-  rw [hsub
-    (domDomCongrSection (I := I) g σ A)
-    (domDomCongrSection (I := I) g σ B)]
-  rw [domDomCongrSection_unitModel, domDomCongrSection_unitModel]
-  apply ContinuousMultilinearMap.ext
-  intro v
-  simp only [sub_apply,
-    ContinuousMultilinearMap.domDomCongr_apply]
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem symm_grad3_sub
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
@@ -1286,8 +1196,8 @@ theorem koszul_covec_sub
       koszulCovecCc (I := I) g T - koszulCovecCc (I := I) g U := by
   unfold koszulCovecCc
   rw [symm_grad3_sub g T U]
-  rw [coeffJets_domDomCongr_sub, coeffJets_domDomCongr_sub,
-    coeffJets_domDomCongr_sub]
+  rw [domDomCongrSection_sub, domDomCongrSection_sub,
+    domDomCongrSection_sub]
   module
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1313,7 +1223,7 @@ theorem kappa_self_pair_h2
           (koszulCovecCc (I := I) g (T - U)) := by
     rw [lieCorrectionZeroKappa_self_eq_koszulCovecCc (I := I) (M := M) g gT T hTtie,
       lieCorrectionZeroKappa_self_eq_koszulCovecCc (I := I) (M := M) g gU U hUtie,
-      ← coeffJets_domDomCongr_sub, ← koszul_covec_sub g T U]
+      ← domDomCongrSection_sub, ← koszul_covec_sub g T U]
   rw [hsub]
   have hterm : ∀ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 0 3 i
@@ -1390,7 +1300,7 @@ theorem pbLow_h2
             (I := I) (M := M) g₀ 0
             (ccTensor02Symm (I := I) (M := M) g₀ P) j x))
     rw [hraise]
-    have hs := tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le
+    have hs := Geometry.Connection.norm_iteratedCovGrad_ccTensor02Symm_le
       (I := I) (M := M) g₀ P j
     nlinarith [norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j
       (ccTensor02Symm (I := I) (M := M) g₀ P)),
@@ -1460,7 +1370,7 @@ theorem pbLow_h2_mul
             (I := I) (M := M) g₀ 0
             (ccTensor02Symm (I := I) (M := M) g₀ P) j x))
     rw [hraise]
-    have hs := tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le
+    have hs := Geometry.Connection.norm_iteratedCovGrad_ccTensor02Symm_le
       (I := I) (M := M) g₀ P j
     nlinarith [norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j
       (ccTensor02Symm (I := I) (M := M) g₀ P)),
@@ -1959,7 +1869,7 @@ theorem lieCorrectionZeroRiemann_h1_bound
       _ ≤ (Cp * Bt A * Br) ^ 2 := hApp
       _ = (B A) ^ 2 := by rfl
   rw [lieCorrectionZeroRiemann_eq_field (I := I) (M := M) g₀ g₁]
-  simpa only [lieCorrectionZeroRiemannField, iteratedCovGrad_smul_real, norm_smul,
+  simpa only [lieCorrectionZeroRiemannField, iteratedCovGrad_smul, norm_smul,
     Real.norm_eq_abs, abs_neg, abs_one, one_mul] using hAppJet
 
 theorem lieCorrectionZeroVectorBundleField_h1_bound

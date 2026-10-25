@@ -51,7 +51,7 @@ theorem crossingProductTubeScale_image_core {r : ℝ} (hr : r ≠ 0) :
     simp [crossingProductTubeScale_apply]
   rw [hfix.image_eq, image_id]
 
-private theorem crossingFigure_mem_iff {p : (ℝ × ℝ) × ℝ} :
+theorem crossingFigure_mem_iff {p : (ℝ × ℝ) × ℝ} :
     p ∈ crossingFigure ↔ p ∈ spliceCylinder ∧ (p.1.1 = 0 ∨ p.1.2 = 0) := by
   simp only [crossingFigure, crossingArcX, crossingArcY, spliceCylinder,
     mem_prod, mem_union, mem_ofPred_eq]
@@ -175,7 +175,7 @@ private theorem exists_model_radius_end_buffer {B : Set (EuclideanSpace ℝ (Fin
     (spliceEmbedding.continuous.continuousAt (x := ((0, 0), t))) ε hε
   exact ⟨δ, hδ, fun p hp hpBd => hεsub ⟨hδsub hp, hpBd⟩⟩
 
-private theorem scale_dist_core_le {r : ℝ} (hr : 0 ≤ r) {p : ℝ × ℝ}
+theorem scale_dist_core_le {r : ℝ} (hr : 0 ≤ r) {p : ℝ × ℝ}
     (hp : p ∈ spliceSquare) (t : ℝ) :
     dist ((r * p.1, r * p.2), t) ((0, 0), t) ≤ r := by
   have hx : |p.1| ≤ 1 := abs_le.mpr (mem_spliceSquare.mp hp).1

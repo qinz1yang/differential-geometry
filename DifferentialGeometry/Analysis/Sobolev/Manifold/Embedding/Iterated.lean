@@ -199,7 +199,7 @@ theorem MemWkpChart.le_one
     MemWkpChart (I := I) (M := M) 1 p u :=
   MemWkpChart.le_of_le hk h
 
-private theorem supercritical_statement
+theorem supercritical_statement
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     [NeZero (Module.finrank ℝ E)]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -574,114 +574,6 @@ namespace ChartTower
 
 variable [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
 
-omit [I.Boundaryless] in
-lemma toEuclidean_extChartAt_tsupport_pou_compact_subset
-    [CompactSpace M] (α : M) :
-    IsCompact (toEuclidean ''
-        ((extChartAt I α) ''
-          (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-            : C^∞⟮I, M; ℝ⟯) : M → ℝ)))) ∧
-      toEuclidean ''
-          ((extChartAt I α) ''
-            (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) : M → ℝ))) ⊆
-        chartTargetEuclid (I := I) (M := M) α := by
-  set Tα : Set M := tsupport
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-      : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hTα_def
-  have hTα_compact : IsCompact Tα := (isClosed_tsupport _).isCompact
-  have hTα_chart_source : Tα ⊆ (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
-  have hTα_ext_source : Tα ⊆ (extChartAt I α).source := by
-    intro x hx
-    rw [extChartAt_source]; exact hTα_chart_source hx
-  have hcont_ext : ContinuousOn (extChartAt I α) Tα :=
-    (continuousOn_extChartAt α).mono hTα_ext_source
-  have hImage_ext_compact : IsCompact ((extChartAt I α) '' Tα) :=
-    hTα_compact.image_of_continuousOn hcont_ext
-  have hImage_eucl_compact : IsCompact (toEuclidean '' ((extChartAt I α) '' Tα)) :=
-    hImage_ext_compact.image (toEuclidean (E := E)).continuous
-  refine ⟨hImage_eucl_compact, ?_⟩
-  rintro y ⟨z, ⟨x, hx_support, hxz⟩, hzy⟩
-  refine ⟨z, ?_, hzy⟩
-  rw [← hxz]
-  exact (extChartAt I α).map_source (hTα_ext_source hx_support)
-
-omit [I.Boundaryless] in
-lemma tsupport_chartPushedRaw_pou_mul_subset
-    [CompactSpace M] (α : M) (u : M → ℝ) :
-    tsupport (chartPushedRaw (I := I) (M := M) α
-      (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆
-      toEuclidean ''
-        ((extChartAt I α) ''
-          (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-            : C^∞⟮I, M; ℝ⟯) : M → ℝ))) := by
-  classical
-  set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) := toEuclidean ''
-    ((extChartAt I α) ''
-      (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ))) with hK_def
-  have hK_compact : IsCompact K :=
-    (toEuclidean_extChartAt_tsupport_pou_compact_subset (I := I) (M := M) α).1
-  have hK_closed : IsClosed K := hK_compact.isClosed
-  have h_support_sub : Function.support (chartPushedRaw (I := I) (M := M) α
-      (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆ K := by
-    intro y hy
-    by_contra hyK
-    apply hy
-    classical
-    by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α
-    · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
-      set z : M := (extChartAt I α).symm
-        ((toEuclidean : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E))).symm y)
-        with hz_def
-      have hρ_z : (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) z = 0 := by
-        by_contra hρne
-        apply hyK
-        have hz_support : z ∈ tsupport
-            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-          subset_tsupport _ (Function.mem_support.mpr hρne)
-        refine ⟨(toEuclidean : E ≃L[ℝ] EuclideanSpace ℝ
-            (Fin (Module.finrank ℝ E))).symm y,
-          ⟨z, hz_support, ?_⟩, ?_⟩
-        · rw [hz_def]
-          rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
-          exact (extChartAt I α).right_inv hy_target
-        · exact (toEuclidean (E := E)).apply_symm_apply y
-      change (((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ) z) * u z = 0
-      rw [hρ_z]; ring
-    · exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy_target
-  rw [tsupport]
-  exact hK_closed.closure_subset_iff.mpr h_support_sub
-
-omit [I.Boundaryless] in
-lemma hasCompactSupport_chartPushedRaw_pou_mul
-    [CompactSpace M] (α : M) (u : M → ℝ) :
-    HasCompactSupport (chartPushedRaw (I := I) (M := M) α
-      (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x)) := by
-  have hK_compact : IsCompact (toEuclidean '' ((extChartAt I α) ''
-      (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ)))) :=
-    (toEuclidean_extChartAt_tsupport_pou_compact_subset (I := I) (M := M) α).1
-  exact hK_compact.of_isClosed_subset (isClosed_tsupport _)
-    (tsupport_chartPushedRaw_pou_mul_subset (I := I) (M := M) α u)
-
-omit [I.Boundaryless] in
-lemma tsupport_chartPushedRaw_pou_mul_subset_target
-    [CompactSpace M] (α : M) (u : M → ℝ) :
-    tsupport (chartPushedRaw (I := I) (M := M) α
-      (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-  (tsupport_chartPushedRaw_pou_mul_subset (I := I) (M := M) α u).trans
-    (toEuclidean_extChartAt_tsupport_pou_compact_subset (I := I) (M := M) α).2
-
 lemma memWkp_chartPushedRaw_pou_mul_of_memWkpChart
     {k : ℕ} {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {u : M → ℝ} (hu : MemWkpChart (I := I) (M := M) k p u) (α : M) :
@@ -787,10 +679,10 @@ theorem wkpNormChart_succ_subcritical_step
       (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x) with hf_def
   have hf_compact : ∀ α : M, HasCompactSupport (f α) := fun α =>
-    ChartTower.hasCompactSupport_chartPushedRaw_pou_mul (I := I) (M := M) α u
+    Chart.hasCompactSupport_chartPushedRaw_pou_mul (I := I) (M := M) α u
   have hf_support : ∀ α : M,
       tsupport (f α) ⊆ chartTargetEuclid (I := I) (M := M) α := fun α =>
-    ChartTower.tsupport_chartPushedRaw_pou_mul_subset_target (I := I) (M := M) α u
+    Chart.tsupport_chartPushedRaw_pou_mul_subset_target (I := I) (M := M) α u
   have hf_memWkp : ∀ α : M,
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp (d := d)
         (k + 1) p_enn (f α) (chartTargetEuclid (I := I) (M := M) α) := fun α =>
@@ -1108,7 +1000,7 @@ private theorem statement_holds :
           rw [hp_1_def, le_div_iff₀ hd_p_pos]
           nlinarith [hp_pos]
         have hp_1_one : 1 ≤ p_1 := le_trans hp_one hp_1_ge_p
-        have h_id := IterationCalc.kp1_real_gt_d_of_kp1p_gt_d
+        have h_id := DifferentialGeometry.Analysis.Sobolev.Chart.IterationCalc.kp1_real_gt_d_of_kp1p_gt_d
           (Module.finrank ℝ E) (k + 1) p hp_pos hp_lt (by
             push_cast at hkp ⊢
             linarith)
@@ -1165,7 +1057,7 @@ private theorem statement_holds :
 
 end IteratedC0
 
-private theorem statement_of_regular_exponent
+theorem statement_of_regular_exponent
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -1452,7 +1344,7 @@ private noncomputable def carrierK (α : M) :
 omit [I.Boundaryless] in
 private lemma carrierK_isCompact [CompactSpace M] (α : M) :
     IsCompact (carrierK (I := I) (M := M) α) :=
-  (ChartTower.toEuclidean_extChartAt_tsupport_pou_compact_subset
+  (Chart.toEuclidean_extChartAt_tsupport_pou_compact_subset
     (I := I) (M := M) α).1
 
 omit [I.Boundaryless] in
@@ -1468,7 +1360,7 @@ private lemma carrierK_volume_lt_top [CompactSpace M] (α : M) :
 omit [I.Boundaryless] in
 private lemma carrierK_subset_target [CompactSpace M] (α : M) :
     carrierK (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
-  (ChartTower.toEuclidean_extChartAt_tsupport_pou_compact_subset
+  (Chart.toEuclidean_extChartAt_tsupport_pou_compact_subset
     (I := I) (M := M) α).2
 
 omit [I.Boundaryless] in
@@ -1479,7 +1371,7 @@ private lemma tsupport_chartPushedRaw_pou_mul_subset_carrier [CompactSpace M]
         : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆
       carrierK (I := I) (M := M) α := by
   unfold carrierK
-  exact ChartTower.tsupport_chartPushedRaw_pou_mul_subset (I := I) (M := M) α u
+  exact Chart.tsupport_chartPushedRaw_pou_mul_subset (I := I) (M := M) α u
 
 theorem memWkp_chartPushed_mono_exponent [CompactSpace M]
     {k : ℕ} {p p' : ℝ≥0∞} (hp'_one : 1 ≤ p') (hp'_le_p : p' ≤ p)
@@ -1738,7 +1630,7 @@ theorem iterated_sobolev_embedding_chart_C0
         rw [hp_1_eq, lt_div_iff₀ hd_minus_one_pos]; linarith
       have hp_1_ge_one : 1 ≤ p_1 := hp_1_gt_one.le
       have h_kp1_gt_n : (Module.finrank ℝ E : ℝ) < (k' : ℝ) * p_1 := by
-        have h_id := IterationCalc.kp1_real_gt_d_of_kp1p_gt_d
+        have h_id := DifferentialGeometry.Analysis.Sobolev.Chart.IterationCalc.kp1_real_gt_d_of_kp1p_gt_d
           (Module.finrank ℝ E) k' (1 : ℝ) (by norm_num) hp_lt_n (by
             push_cast at hkp_real ⊢
             linarith)
@@ -1897,65 +1789,6 @@ theorem iterated_sobolev_embedding_chart_C0
         rw [hN_p'_zero, mul_zero] at h_bnd
         exact h_bnd
 
-theorem iterated_sobolev_embedding_chart_C0_of_regular_exponent
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    [NeZero (Module.finrank ℝ E)]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp_one : 1 ≤ p)
-    (hreg : RegularExponent.IsRegular (Module.finrank ℝ E : ℝ) p k)
-    (hkp : (Module.finrank ℝ E : ℝ) < (k : ℝ) * p)
-    {u : M → ℝ} (hu_meas : Measurable u)
-    (hu : MemWkpChart (I := I) (M := M) k (ENNReal.ofReal p) u) :
-    ∃ (ũ : M → ℝ) (C : ℝ),
-      Continuous ũ ∧ 0 ≤ C ∧
-      (∀ᵐ x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)),
-        ũ x = u x) ∧
-      (∀ x : M, ‖ũ x‖ ≤ C *
-        (wkpNormChart (I := I) (M := M) k (ENNReal.ofReal p) u).toReal) := by
-  classical
-  have h_side : 2 ≤ Module.finrank ℝ E ∨ (1 : ℝ) < p := by
-    by_cases h2 : 2 ≤ Module.finrank ℝ E
-    · exact Or.inl h2
-    · right
-      have hn : Module.finrank ℝ E = 1 := by
-        have hpos : 0 < Module.finrank ℝ E := NeZero.pos _
-        omega
-      by_contra hp
-      have hp1 : p = 1 := le_antisymm (by linarith) hp_one
-      exact hreg.p_ne_n_of_one_le hk (by rw [hp1, hn]; norm_num)
-  exact iterated_sobolev_embedding_chart_C0 (I := I) (M := M) g hk hp_one hkp h_side
-    hu_meas hu
-
-theorem iterated_sobolev_embedding_chart_C0_supercritical
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    [NeZero (Module.finrank ℝ E)]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {k : ℕ} (hk : 1 ≤ k)
-    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : (Module.finrank ℝ E : ℝ) < p)
-    {u : M → ℝ} (hu_meas : Measurable u)
-    (hu : MemWkpChart (I := I) (M := M) k (ENNReal.ofReal p) u) :
-    ∃ (ũ : M → ℝ) (C : ℝ),
-      Continuous ũ ∧ 0 ≤ C ∧
-      (∀ᵐ x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)),
-        ũ x = u x) ∧
-      (∀ x : M, ‖ũ x‖ ≤ C *
-        (wkpNormChart (I := I) (M := M) k (ENNReal.ofReal p) u).toReal) := by
-  have hn_one : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by
-    exact_mod_cast NeZero.pos (Module.finrank ℝ E)
-  have hp_one' : (1 : ℝ) ≤ p := by linarith
-  have hp_pos : 0 < p := by linarith
-  have hk_one : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
-  have hkp : (Module.finrank ℝ E : ℝ) < (k : ℝ) * p := by
-    have hmul : p ≤ (k : ℝ) * p := by nlinarith
-    linarith
-  exact iterated_sobolev_embedding_chart_C0 (I := I) (M := M) g hk hp_one' hkp
-    (Or.inr (by linarith)) hu_meas hu
-
 theorem sobolev_embedding_chart_C0_Hk
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1993,7 +1826,7 @@ theorem sobolev_embedding_chart_C0_Hk
     rfl
   rw [h_two_eq] at hu
   obtain ⟨ũ, C, hũ_cont, hC_nn, hũ_ae, hũ_bound⟩ :=
-    iterated_sobolev_embedding_chart_C0_of_regular_exponent (I := I) (M := M) g hk_pos hp_one
+    statement_of_regular_exponent (I := I) (M := M) g hk_pos hp_one
       hreg hkp_real hu_meas hu
   refine ⟨ũ, C, hũ_cont, hC_nn, hũ_ae, ?_⟩
   intro x

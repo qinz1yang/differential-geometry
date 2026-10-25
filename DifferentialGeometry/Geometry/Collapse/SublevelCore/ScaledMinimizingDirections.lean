@@ -21,6 +21,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -137,14 +138,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] hM in
-theorem riemannianEDistOf_eq_ofReal_dist (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) (a b : M) :
-    riemannianEDistOf g a b = ENNReal.ofReal (dist a b) := by
-  rw [riemannianEDistOf_eq_riemannianEDist g hEnorm, ← IsRiemannianManifold.out (I := I),
-    edist_dist]
-
 theorem eq_intrinsicGeodesic_of_isGeodesic_scaleMetric
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {c : ℝ}
     (hc : 0 < c) {p : M} {v : TangentSpace I p} {Γ : ℝ → M}
@@ -161,7 +154,7 @@ theorem isGeodesic_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
     IsGeodesic (I := I) (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g)
-      (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+      (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -171,7 +164,7 @@ theorem isGeodesic_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
     have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
     intrinsicGeodesic (I := I) gR hnR p v) := by
-  have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+  have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let := m.rescale R⁻¹ (inv_pos.mpr hR)
   let := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -185,7 +178,7 @@ theorem isGeodesic_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
 theorem continuous_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
-    Continuous (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    Continuous (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -195,7 +188,7 @@ theorem continuous_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
     have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
     intrinsicGeodesic (I := I) gR hnR p v) := by
-  have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+  have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let := m.rescale R⁻¹ (inv_pos.mpr hR)
   let := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -209,7 +202,7 @@ theorem continuous_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
 theorem radialScaled_intrinsicGeodesic_zero (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
-    (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -219,7 +212,7 @@ theorem radialScaled_intrinsicGeodesic_zero (g : SmoothRiemannianMetric I M)
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
     have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
     intrinsicGeodesic (I := I) gR hnR p v) 0 = p := by
-  have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+  have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let := m.rescale R⁻¹ (inv_pos.mpr hR)
   let := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -233,7 +226,7 @@ theorem radialScaled_intrinsicGeodesic_zero (g : SmoothRiemannianMetric I M)
 theorem radialScaled_intrinsicGeodesic_mfderiv_zero (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
-    (mfderiv 𝓘(ℝ, ℝ) I (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    (mfderiv 𝓘(ℝ, ℝ) I (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -243,7 +236,7 @@ theorem radialScaled_intrinsicGeodesic_mfderiv_zero (g : SmoothRiemannianMetric 
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
     have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
     intrinsicGeodesic (I := I) gR hnR p v) 0 (1 : ℝ) : E) = (v : E) := by
-  have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+  have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let := m.rescale R⁻¹ (inv_pos.mpr hR)
   let := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -257,7 +250,7 @@ theorem radialScaled_intrinsicGeodesic_mfderiv_zero (g : SmoothRiemannianMetric 
 theorem intrinsicGeodesic_radialScaled_eq (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {R : ℝ} (hR : 0 < R) (p : M)
     (v : TangentSpace I p) :
-    (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+    (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -278,7 +271,7 @@ theorem mem_inwardMinimizingDirections_radialScaled_iff {g : SmoothRiemannianMet
     {hEnorm : IsMetricNorm (I := I) (M := M) g} {R : ℝ} (hR : 0 < R) {n q : M}
     {v : TangentSpace I q} :
     R⁻¹ • v ∈ inwardMinimizingDirections (I := I) g hEnorm n q ↔
-      (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+      (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
       letI := m.rescale R⁻¹ (inv_pos.mpr hR)
       letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
       letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=

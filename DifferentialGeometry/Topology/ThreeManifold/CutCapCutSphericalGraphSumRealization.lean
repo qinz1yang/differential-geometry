@@ -25,7 +25,7 @@ namespace SphericalCutCapTransition
 
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
-private theorem cappedCutComponents_finite' (C : ConnectedComponents M.Carrier) :
+theorem cappedCutComponents_finite' (C : ConnectedComponents M.Carrier) :
     (E.cappedCutComponents C).Finite := by
   let _ : Finite (ConnectedComponents E.capped.Carrier) :=
     ClosedOrientedManifold.finite_components E.capped

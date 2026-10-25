@@ -16,7 +16,7 @@ private theorem norm_sq_rotation (v w : F) (a b : ℝ) (h : a ^ 2 + b ^ 2 = 1) :
     real_inner_smul_left, real_inner_smul_right, neg_sq]
   linear_combination (‖v‖ ^ 2 + ‖w‖ ^ 2) * h
 
-private theorem hasFDerivAt_complex_polar (p : ℝ × ℝ) :
+theorem hasFDerivAt_complex_polar (p : ℝ × ℝ) :
     HasFDerivAt Complex.polarCoord.symm
       (Complex.equivRealProdCLM.symm.toContinuousLinearMap.comp (fderivPolarCoordSymm p)) p := by
   change HasFDerivAt (Complex.equivRealProdCLM.symm ∘ polarCoord.symm) _ p
@@ -84,7 +84,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-private theorem hasFDerivAt_affine_angle (c d : ℝ) (p : ℝ × ℝ) :
+theorem hasFDerivAt_affine_angle (c d : ℝ) (p : ℝ × ℝ) :
     HasFDerivAt (fun q : ℝ × ℝ => (q.1, c * q.2 + d))
       ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod (c • ContinuousLinearMap.snd ℝ ℝ ℝ)) p := by
   simpa only [Pi.smul_apply, smul_eq_mul] using!

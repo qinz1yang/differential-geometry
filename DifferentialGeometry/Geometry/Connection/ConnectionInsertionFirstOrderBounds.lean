@@ -106,34 +106,6 @@ private theorem jet_sub
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 2 * (a ^ 2 + b ^ 2) := by gcongr
 
-private theorem app_h2h1
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
-        0 ≤ A → 0 ≤ B →
-        (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
-        (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
-        (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g p c j
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
-          (C * A * B) ^ 2 := by
-  obtain ⟨C, hC, happ⟩ :=
-    operator_field_composition_h2_h1_to_h1_bound (I := I) (M := M) hDim g p r c
-  refine ⟨C, hC, ?_⟩
-  intro Φ W A B hA hB hΦ hW
-  have hnorm := happ Φ W A B hA hB hΦ hW
-  have hsquare := pow_le_pow_left₀
-    (norm_nonneg (⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
-      SmoothCcTensorH1 g p c)) hnorm 2
-  rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p c
-    (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsquare
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-    iteratedCovGrad_zero, iteratedCovGrad_succ]
-  simpa only [Nat.add_zero] using hsquare
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem grid_h1_low
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (P : SmoothCcTensor g 0 2)
@@ -369,7 +341,7 @@ theorem insert_h1
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g₀ 2 3 1
   obtain ⟨BC, hBC, hc⟩ := connSec_h1 (I := I) (M := M) hDim g₀ hδ₀
   obtain ⟨Ccdv, hCcdv, hcdvprod⟩ :=
-    app_h2h1 (I := I) (M := M) hDim g₀ 1 2 1
+    app_h2h1_j1 (I := I) (M := M) hDim g₀ 1 2 1
   let sf : ℕ → ℝ := fun w => Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let BV : ℝ → ℝ := fun R => Cvv * Bt R * BK R
   let BI : ℝ → ℝ := fun R => Civ * Bt R * (sf 2 * BV R)

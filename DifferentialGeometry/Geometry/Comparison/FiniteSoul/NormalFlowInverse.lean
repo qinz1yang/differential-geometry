@@ -50,6 +50,7 @@ import DifferentialGeometry.Geometry.Exponential.FiniteMetric
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
 
 set_option autoImplicit false
 
@@ -269,7 +270,7 @@ theorem contMDiffAt_of_iota_eq_tube {n m : ℕ∞ω}
       apply (hι.contMDiffAt.comp x₀ (hsec (fb i))).congr_of_eventuallyEq
       filter_upwards [hβb] with x hx
       exact (mk_snd_eq_of_proj_eq_tube _ (by rw [hιb, hx])).symm
-    exact (contMDiffAt_inner_along g hmn (β := fun x => (β x).proj) (v := fun x => (β x).snd)
+    exact (contMDiffAt_inner_field_tube g hmn (b := fun x => (β x).proj) (v := fun x => (β x).snd)
       (w := fun x => (ι ⟨σ x, e.symm (σ x) (fb i)⟩).snd) hβ hw).smul
         (contMDiffAt_const (c := fb i))
   apply (hinv.clm_apply hc).congr_of_eventuallyEq

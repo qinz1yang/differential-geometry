@@ -52,7 +52,7 @@ theorem restoredFactorPointOrientation (k : K.Carrier) :
       (hslift.mdifferentiable (by simp) k), hcomp]
     exact (hR v).symm
   change Orientation.map (Fin 3) D (M.orientation.orientation (ι k)) = _
-  erw [← hoL, ← orientation_map_trans_fin_three L.toLinearEquiv D, hlin]
+  erw [← hoL, ← DifferentialGeometry.Topology.orientation_map_trans L.toLinearEquiv D, hlin]
   erw [hsquare k]
   exact hoR
 

@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-private theorem graph_jet_gram_pos
+theorem graph_jet_gram_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hx : x ∈ (chartAt E p).source)
     (L : ℂ →L[ℝ] E) (proj : E →L[ℝ] ℂ) (N : E)
@@ -81,7 +81,7 @@ private theorem graph_jet_gram_pos
   exact (LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
     Complex.basisOneI G hGsym).mp hGpos
 
-private theorem graph_jet_gram_smooth
+theorem graph_jet_gram_smooth
     {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
     {D : Set T} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
     {Y : T → E} (hY : ContDiffOn ℝ ∞ Y D)

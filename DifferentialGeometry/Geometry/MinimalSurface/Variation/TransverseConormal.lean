@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
 
 set_option autoImplicit false
 noncomputable section
@@ -15,27 +16,6 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
-
-private theorem uniqueMDiffOn_conormal_halfdisk {r : ℝ} (hr : 0 < r) :
-    UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 r) := by
-  apply UniqueDiffOn.uniqueMDiffOn
-  apply uniqueDiffOn_convex
-    ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) r))
-  have hinside : (openHalfDisk 0 r : Set ℂ) ⊆ interior (closedHalfDisk 0 r) := by
-    intro z hz
-    apply mem_interior_iff_mem_nhds.mpr
-    exact mem_of_superset ((openHalfDisk 0 r).isOpen.mem_nhds hz)
-      (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
-  refine ⟨(r / 2 : ℂ) * Complex.I, hinside ?_⟩
-  constructor
-  · change 0 < ((r / 2 : ℂ) * Complex.I).im
-    simp only [Complex.mul_I_im, Complex.div_ofNat_re, Complex.ofReal_re]
-    positivity
-  · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
-    simp only [norm_mul, Complex.norm_I, mul_one, norm_div,
-      Complex.norm_real, Real.norm_eq_abs, Complex.norm_ofNat]
-    rw [abs_of_pos hr]
-    linarith
 
 omit [FiniteDimensional ℝ E] in
 theorem paired_halfdisk_inward_conormals_ne_zero_of_transverse
@@ -99,7 +79,7 @@ theorem paired_halfdisk_inward_conormals_ne_zero_of_transverse
     · exact (le_rfl : (0 : ℝ) ≤ 0)
     · simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_self] using hr.le
   have huniq : UniqueMDiffWithinAt 𝓘(ℝ, ℂ) H 0 :=
-    uniqueMDiffOn_conormal_halfdisk hr 0 hH0
+    uniqueMDiffOn_closed_halfdisk hr 0 hH0
   have hdψ₁ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ₁ 0 :=
     (hψ₁sm.contMDiffOn.contMDiffAt (ψ₁.open_source.mem_nhds hz₁)).mdifferentiableAt
       (by simp)

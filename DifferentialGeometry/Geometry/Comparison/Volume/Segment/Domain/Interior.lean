@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -190,11 +191,11 @@ theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
     exact hsq.symm
   have hu_unit : g.inner x u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self (I := I) g x, hvinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hvinner]
     field_simp [hLne]
   have hz_unit : g.inner x z z = 1 := by
     dsimp only [z]
-    rw [gInner_smul_self (I := I) g x, hwinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hwinner]
     field_simp [hLne]
   have hLu : L • u = v := by
     dsimp only [u]

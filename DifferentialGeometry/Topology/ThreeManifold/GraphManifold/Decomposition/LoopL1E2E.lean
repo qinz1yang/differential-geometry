@@ -76,15 +76,6 @@ theorem raw_L1 : Nonempty (RawGraphPresentation
   loopCertificate.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero
     sphereMeasure_zero vertex_ne_closedZero not_slimOverCircle loopCertificate_rimProduct
 
-theorem strong_raw_or_aux_nonneg :
-    Nonempty (RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{0})) ∨
-      ((NoCuts.carrier standardThreeSphereLift.{0}).model.boundary
-          (NoCuts.carrier standardThreeSphereLift.{0}).Carrier = ∅ ∧
-        ∃ g : SmoothRiemannianMetric (NoCuts.carrier standardThreeSphereLift.{0}).model
-            (NoCuts.carrier standardThreeSphereLift.{0}).Carrier,
-          DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :=
-  StrongCertificate.raw_or_aux_nonneg _ loopStrongCertificate
-
 theorem fc42 :
     Nonempty (RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{0})) ∨
       ((NoCuts.carrier standardThreeSphereLift.{0}).model.boundary

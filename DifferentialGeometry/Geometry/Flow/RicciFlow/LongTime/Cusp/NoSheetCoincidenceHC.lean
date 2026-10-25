@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidenceR3B
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskAttainAT
 
 set_option autoImplicit false
 noncomputable section
@@ -55,15 +56,6 @@ theorem coincidentGermPairs_eq_empty_of_HC2_R3B
   have hcgp := coincidentGermPairs_eq_empty hMor hsm hd3 hQ hrank hsep
   exact ⟨hcgp, no_open_sheet_coincidence_of_coincidentGermPairs_eq_empty hcgp⟩
 
-theorem diskBoundary_injective_R3B :
-    Function.Injective (diskBoundary : loopCircle → closedDisk) := by
-  intro θ θ' h
-  have hval : ((diskBoundary θ : closedDisk) : ℂ) = ((diskBoundary θ' : closedDisk) : ℂ) :=
-    congrArg Subtype.val h
-  apply AddCircle.injective_toCircle (T := (1 : ℝ)) one_ne_zero
-  apply Circle.ext
-  exact hval
-
 theorem no_open_sheet_coincidence_of_HC2_via_contract_R3B
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
@@ -102,7 +94,7 @@ theorem no_open_sheet_coincidence_of_HC2_via_contract_R3B
   have hboundary := hQ.boundary_fiber_eq hsm hσ htrace
     (fun z hz => hrank z (Metric.sphere_subset_closedBall hz)) hsep
   have hbdry : ∀ θ θ' : loopCircle, q (diskBoundary θ) = q (diskBoundary θ') → θ = θ' :=
-    fun θ θ' h => diskBoundary_injective_R3B (hboundary θ' (diskBoundary θ) h)
+    fun θ θ' h => diskBoundary_injective (hboundary θ' (diskBoundary θ) h)
   have hsep' : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle,
       q z ≠ q (diskBoundary θ) := by
     intro z hz θ h

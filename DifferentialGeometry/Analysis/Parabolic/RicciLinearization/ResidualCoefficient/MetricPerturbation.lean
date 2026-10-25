@@ -164,32 +164,6 @@ theorem ccTensorUnitValueSection_contMDiff (g : SmoothRiemannianMetric I M)
     (v := fun y : M => unitZeroSec (I := I) (M := M) y)
     T.toSection.contMDiff (unitZeroSec (I := I) (M := M)).contMDiff
 
-omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem metricCcTensor_ccTensorBilin (g₀ g : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g₀ (metricCcTensor (I := I) (M := M) g₀ g) x v w =
-      g.inner x v w := by
-  let _ := Tensor0SBundle.tensor0SBundleTopology
-    (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-  have hround : ccTensorMultilinear (I := I) g₀ (metricCcTensor (I := I) (M := M) g₀ g) x =
-      metricCcTensorFib (I := I) g x := by
-    unfold ccTensorMultilinear metricCcTensor
-    unfold MixedSection.toMultilinearSection MixedSection.fromMultilinearSection
-    change
-      (MixedSection.eval₀ (𝕜 := ℝ) (F := E)
-        (E := (TangentSpace I : M → Type _)) x).smulRight
-          (metricCcTensorFib (I := I) g x)
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ
-            (fun _ : Fin 0 => TangentSpace I x) 1) =
-        metricCcTensorFib (I := I) g x
-    rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-      ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rw [ccTensorBilin_apply]
-  unfold ccTensorModel
-  rw [hround]
-  rfl
-
 end NormedMetricPerturbation
 
 def gInvDiffQuadResidualField (g₀ g₁ : SmoothRiemannianMetric I M) :

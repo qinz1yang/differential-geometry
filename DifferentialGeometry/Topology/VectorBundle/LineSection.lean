@@ -80,7 +80,7 @@ private theorem continuous_unit_section_of_not_preconnected (hF : finrank ℝ F 
     change a = b at h
     subst a
     have hr : finrank ℝ (V b) = 1 :=
-      (RankOneQuotient.finrank_fiber (F := F) (V := V) b).trans hF
+      (VectorBundle.finrank_fiber_eq (F := F) (V := V) b).trans hF
     rcases RankOneQuotient.eq_or_eq_neg_of_finrank_eq_one hr hu hv with hh | hh
     · left
       change v = u at hh

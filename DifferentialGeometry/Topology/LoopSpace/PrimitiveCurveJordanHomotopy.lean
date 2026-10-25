@@ -4,6 +4,7 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Convex.Contractible
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
 set_option autoImplicit false
 noncomputable section
@@ -16,9 +17,6 @@ theorem coe_mk_eq_exp (x : ℝ) :
   rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
   simp
 
-private theorem intCast_coe_zero (n : ℤ) : (((n : ℝ)) : loopCircle) = 0 :=
-  (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mpr ⟨n, by simp⟩
-
 private theorem real_eq_add_int_of_coe_eq {x y : ℝ} (h : (x : loopCircle) = (y : loopCircle)) :
     ∃ k : ℤ, x = y + k := by
   have hz : ((x - y : ℝ) : loopCircle) = 0 := by
@@ -28,7 +26,7 @@ private theorem real_eq_add_int_of_coe_eq {x y : ℝ} (h : (x : loopCircle) = (y
   simp only [zsmul_eq_mul, mul_one] at hk
   linarith
 
-private theorem lift_eq_add_int {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continuous g)
+theorem lift_eq_add_int {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continuous g)
     (hfg : ∀ t, (f t : loopCircle) = (g t : loopCircle)) :
     ∃ k : ℤ, ∀ t, f t = g t + k := by
   obtain ⟨k, hk⟩ := real_eq_add_int_of_coe_eq (hfg 0)
@@ -38,7 +36,7 @@ private theorem lift_eq_add_int {f g : ℝ → ℝ} (hf : Continuous f) (hg : Co
     (hg.add continuous_const) (by
       funext t
       change (f t : loopCircle) = ((g t + k : ℝ) : loopCircle)
-      rw [AddCircle.coe_add, hfg t, intCast_coe_zero, add_zero]) 0 hk
+      rw [AddCircle.coe_add, hfg t, loopCircle_coe_intCast, add_zero]) 0 hk
   exact congrFun this t
 
 theorem degree_eq_of_homotopy (G : unitInterval × ℝ → Circle) (hG : Continuous G)
@@ -90,7 +88,7 @@ theorem degree_eq_of_homotopy (G : unitInterval × ℝ → Circle) (hG : Continu
       (L.continuous.add continuous_const) (by
         funext st
         change ((L (st.1, st.2 + 1) : ℝ) : loopCircle) = ((L st + n₀ : ℝ) : loopCircle)
-        rw [hLp, hĜper, AddCircle.coe_add, hLp, intCast_coe_zero, add_zero]) (0, 0) (by
+        rw [hLp, hĜper, AddCircle.coe_add, hLp, loopCircle_coe_intCast, add_zero]) (0, 0) (by
         change L (0, 0 + 1) = L (0, 0) + n₀
         have h := hs₀ 0
         rw [zero_add] at h

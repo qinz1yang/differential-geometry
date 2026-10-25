@@ -214,31 +214,6 @@ theorem minJoin_pathLen
 
 omit [T2Space (TangentBundle I M)] in
 omit [ConnectedSpace M] in
-private lemma intrinsicGeodesic_speedSq_const
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (v : TangentSpace I p) (t : ℝ) :
-    g.inner (intrinsicGeodesic (I := I) g hEnorm p v t)
-        (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p v) t 1)
-        (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p v) t 1)
-      = g.inner p v v := by
-  exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v t
-
-omit [T2Space (TangentBundle I M)] in
-omit [ConnectedSpace M] in
-private lemma intrinsicGeodesic_velocity_enorm_le'
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (v : TangentSpace I p) (t : ℝ) :
-    ‖mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p v) t (1 : ℝ)‖ₑ
-      ≤ ENNReal.ofReal (Real.sqrt (g.inner p v v)) := by
-  exact (hEnorm _
-    (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p v) t (1 : ℝ))).le.trans
-      (le_of_eq (congrArg (fun x : ℝ => ENNReal.ofReal (Real.sqrt x))
-        (intrinsicGeodesic_speedSq_const (I := I) g hEnorm p v t)))
-
-omit [T2Space (TangentBundle I M)] in
-omit [ConnectedSpace M] in
 theorem intrinsicGeodesic_riemannianEDist_le_radius
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)

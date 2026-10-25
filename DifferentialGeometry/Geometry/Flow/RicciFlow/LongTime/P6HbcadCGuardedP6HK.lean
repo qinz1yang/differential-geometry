@@ -67,12 +67,6 @@ theorem budget_mono {x e : ℝ≥0∞} {a c s : ℝ} (hac : a ≤ c)
     (hx : x ≤ e + ENNReal.ofReal (a / s)) (hs : 0 ≤ s) : x ≤ e + ENNReal.ofReal (c / s) :=
   hx.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hac hs)))
 
-theorem budget_add {x y e : ℝ≥0∞} {a b c s : ℝ} (hs : 0 ≤ s) (ha : 0 ≤ a / s)
-    (hb : 0 ≤ b / s) (habc : a + b ≤ c) (hx : x ≤ e + ENNReal.ofReal (a / s))
-    (hy : y ≤ ENNReal.ofReal (b / s)) : x + y ≤ e + ENNReal.ofReal (c / s) := by
-  exact DifferentialGeometry.Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le
-    hs ha hb habc hx hy
-
 theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -371,7 +365,7 @@ theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {ep
       linarith only [hLbig, hρg0, hDd, e1, hMC1, e2]
     have e5 : 0 ≤ L n / 4 + Dd := by linarith only [hL0, hDd]
     have e4 : 0 ≤ (L n / 4 + Dd) / Real.sqrt (R n) := div_nonneg e5 hsR.le
-    have hxG := budget_add hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
+    have hxG := Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
     exact Topology.ObservedHistory.windowSeed_pointAnchor hC2 (Kh n) (haT n) (hsT n) (has n)
       (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) (y n) hRn (hgood n) j' h1 h2 hv2
       (pa_q_ge hCg0 hRn) hCg0 (pa_CgL hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav hvσ
@@ -446,7 +440,7 @@ theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {ep
         ring
       linarith only [hvσ1, hdiv, heq, hs]
     have hrr := hrrx
-    have hz' := riemannianBallOf_mono _ _ hrr hz
+    have hz' := DifferentialGeometry.riemannianBallOf_mono _ _ hrr hz
     have hQ1 : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) (Q n) := le_max_left _ _
     have hQ0 : 0 < max ((n : ℝ) + 1) (Q n) := lt_of_lt_of_le (Nat.cast_add_one_pos n) hQ1
     subst hKh
@@ -563,7 +557,7 @@ theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {ep
               ((K n).toHistory.activeStage_mono (has n))
               ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) := by
-      have hs := point_heq_of_eq (seedTrace n) hactJ ((K n).toHistory.activeStage_mono hvJa)
+      have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq (seedTrace n) hactJ ((K n).toHistory.activeStage_mono hvJa)
         ((K n).toHistory.activeStage_mono hvJT) h1 h2
       exact (edist_stage_eq j' hactJ v _ w' _ w hs hww).trans_le hwseed2
     have hc' : 0 ≤ L n / 2 / Real.sqrt (R n) :=

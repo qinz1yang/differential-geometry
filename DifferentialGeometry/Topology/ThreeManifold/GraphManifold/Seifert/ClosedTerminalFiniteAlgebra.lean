@@ -11,11 +11,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {G : Type u} [Group G]
 
-theorem finite_commutatorSet_of_finite_centerQuotient
-    [Finite (G ⧸ Subgroup.center G)] : Finite (commutatorSet G) := by
-  exact DifferentialGeometry.Topology.Algebra.Group.finite_commutatorSet_of_finite_centerQuotient
-    (G := G)
-
 theorem finite_of_finite_centralQuotient_abelianization (H : Subgroup G)
     (hH : H ≤ Subgroup.center G) [Finite (G ⧸ H)] [Finite (Abelianization G)] : Finite G := by
   have : H.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient

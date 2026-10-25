@@ -8,6 +8,7 @@ import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmptySmooth
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallQuotientSmooth
+import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
 
 set_option autoImplicit false
 noncomputable section
@@ -150,7 +151,7 @@ private theorem nonempty_orientedDiffeomorph_smoothConnectedSum_append_replicate
     rw [List.map_append, List.replicate_add, List.append_assoc, List.append_assoc]
     exact List.Perm.append_left (L.map original)
       (List.perm_append_comm_assoc (List.replicate b Z) (K.map original) (List.replicate c Z))
-  obtain ⟨F₃⟩ := finiteConnectedSum_perm_orientedDiffeomorph hperm
+  obtain ⟨F₃⟩ := DifferentialGeometry.Topology.finiteConnectedSum_perm hperm
   exact ⟨((F₀.trans F₁).trans F₂.symm).trans F₃⟩
 
 end DifferentialGeometry.Topology

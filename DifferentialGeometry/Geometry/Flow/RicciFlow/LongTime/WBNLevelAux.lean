@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 
 set_option autoImplicit false
 
@@ -17,7 +18,7 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 def ballU (H : FiniteVolumeHyperbolicModel.{u}) (R : ℝ) : Opens H.Carrier :=
-  ⟨riemannianBallOf H.metric H.basepoint (2 * R), isOpen_ball H (2 * R)⟩
+  ⟨riemannianBallOf H.metric H.basepoint (2 * R), DifferentialGeometry.RicciFlow.LongTime.isOpen_riemannianBallOf H (2 * R)⟩
 
 theorem abs_pullback_sub_le (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]

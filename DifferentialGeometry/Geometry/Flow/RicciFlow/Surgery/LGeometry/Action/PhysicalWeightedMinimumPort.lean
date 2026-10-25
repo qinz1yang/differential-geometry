@@ -59,12 +59,12 @@ private theorem lowerSemicontinuous_positive_affine_map
       rw [le_sub_iff_add_le, le_div_iff₀ (hden x)]
       constructor <;> intro h <;> nlinarith only [h]
 
-private theorem two_lt_cutoff_inner :
+theorem two_lt_cutoff_inner :
     (2 : ℝ) < DifferentialGeometry.Analysis.SingularBarrier.value (1 / 12) := by
   change (2 : ℝ) < ((1 - (max (20 * (1 / 12 : ℝ) - 1) 0) ^ 4) ^ 4)⁻¹
   norm_num
 
-private theorem physicalWeightedCost_eq_coe
+theorem physicalWeightedCost_eq_coe
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B r A v : ℝ) (p : (H.stage last).Carrier) (O q : (H.stage first).Carrier)
     (L : ℝ)
@@ -77,7 +77,7 @@ private theorem physicalWeightedCost_eq_coe
           A * (1 - 2 * v ^ 2 / r ^ 2)) * (2 * v * L + 2 * r * v) : ℝ) : WithTop ℝ) := by
   simp only [physicalWeightedCost, if_pos hinside, hcost, WithTop.map_coe]
 
-private theorem physicalWeightedCost_eq_top_of_cost
+theorem physicalWeightedCost_eq_top_of_cost
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B r A v : ℝ) (p : (H.stage last).Carrier) (O q : (H.stage first).Carrier)
     (hcost : H.regularizedCost first last hle T B 0 v p q = ⊤) :

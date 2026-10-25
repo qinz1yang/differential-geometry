@@ -24,20 +24,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem sum_fin_two_arrow {Idx : Type*} [Fintype Idx] {α : Type*}
-    [AddCommMonoid α] (F : (Fin 2 → Idx) → α) :
-    (∑ s : Fin 2 → Idx, F s) =
-      ∑ i : Idx, ∑ j : Idx,
-        F (fun a : Fin 2 => if a = 0 then i else j) := by
-  classical
-  rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
-    (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro s
-    congr 1
-    funext a
-    fin_cases a <;> simp [finTwoArrowEquiv]
-
 private theorem norm_bound_of_three_dimensional_trace
     (g : SmoothRiemannianMetric I M) (x : M)
     (Ric : Tensor02At (I := I) (M := M) x) (scalar : ℝ)
@@ -58,7 +44,7 @@ private theorem norm_bound_of_three_dimensional_trace
       rw [he]
       exact orthonormal_invBasis3 (I := I) g basis htrace.orthonormal
     rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv Ric]
-    rw [sum_fin_two_arrow (F := fun s => (component0S (I := I) basis Ric s) ^ 2)]
+    rw [sum_fin_two_fun (F := fun s => (component0S (I := I) basis Ric s) ^ 2)]
     apply Finset.sum_congr rfl
     intro i _
     apply Finset.sum_congr rfl

@@ -24,15 +24,6 @@ theorem endComparisonAngle_eq_comparisonAngle {E : UniformSpace.Completion W} (a
     endComparisonAngle a b s t = comparisonAngle s t (dist (a.point s) (b.point t)) :=
   rfl
 
-private theorem tendsto_comparisonAngle' {A : Type*} {l : Filter A} {a b c : A → ℝ}
-    {a₀ b₀ c₀ : ℝ} (ha : Tendsto a l (𝓝 a₀)) (hb : Tendsto b l (𝓝 b₀))
-    (hc : Tendsto c l (𝓝 c₀)) (ha₀ : 0 < a₀) (hb₀ : 0 < b₀) :
-    Tendsto (fun i => comparisonAngle (a i) (b i) (c i)) l (𝓝 (comparisonAngle a₀ b₀ c₀)) := by
-  simp only [comparisonAngle, comparisonCosine]
-  exact Real.continuous_arccos.continuousAt.tendsto.comp
-    (((ha.pow 2).add (hb.pow 2)).sub (hc.pow 2) |>.div
-      ((tendsto_const_nhds.mul ha).mul hb) (by positivity))
-
 omit [SigmaCompactSpace W] in
 private theorem endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemannianMetric I3 W}
     (H : FiniteHorn g) {inner : ℕ} {d : ℝ}
@@ -156,7 +147,7 @@ private theorem endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemanni
     intro eta heta
     filter_upwards [A.uniform eta heta] with i hi
     simpa only [Real.dist_eq] using (hi.2 s₂ hs₂I t₂ ht₂I).2.2.2.2
-  have hlim₂ := tendsto_comparisonAngle' (hlimσ s₂ hs₂I) (hlimτ t₂ ht₂I) hlimΔ
+  have hlim₂ := Geometry.Comparison.Toponogov.tendsto_comparisonAngle (hlimσ s₂ hs₂I) (hlimτ t₂ ht₂I) hlimΔ
     (hs₁.trans_le hs₁₂) (ht₁.trans_le ht₁₂)
   have hlimΔ₁ : Tendsto
       (fun i => dist (A.arm 0 i (A.parameter 0 i s₁)) (A.arm 1 i (A.parameter 1 i t₁)))
@@ -165,7 +156,7 @@ private theorem endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemanni
     intro eta heta
     filter_upwards [A.uniform eta heta] with i hi
     simpa only [Real.dist_eq] using (hi.2 s₁ hs₁I t₁ ht₁I).2.2.2.2
-  have hlim₁ := tendsto_comparisonAngle' (hlimσ s₁ hs₁I) (hlimτ t₁ ht₁I) hlimΔ₁ hs₁ ht₁
+  have hlim₁ := Geometry.Comparison.Toponogov.tendsto_comparisonAngle (hlimσ s₁ hs₁I) (hlimτ t₁ ht₁I) hlimΔ₁ hs₁ ht₁
   have hfinal : comparisonAngle s₂ t₂ (dist (a.point s₂) (b.point t₂)) ≤
       comparisonAngle s₁ t₁ (dist (a.point s₁) (b.point t₁)) :=
     le_of_tendsto_of_tendsto hlim₂ hlim₁ hineq

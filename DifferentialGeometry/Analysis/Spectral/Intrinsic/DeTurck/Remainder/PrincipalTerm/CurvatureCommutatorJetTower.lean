@@ -41,31 +41,6 @@ section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma norm_iteratedCovGrad_iteratedCovGrad_eq (g : SmoothRiemannianMetric I M) (r s j i : ℕ)
-    (Ψ : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g r (s + j) i (iteratedCovGrad (I := I) g r s j Ψ)‖ =
-      ‖iteratedCovGrad (I := I) g r s (j + i) Ψ‖ := by
-  have hnn1 : 0 ≤ ‖iteratedCovGrad (I := I) g r (s + j) i
-      (iteratedCovGrad (I := I) g r s j Ψ)‖ := norm_nonneg _
-  have hnn2 : 0 ≤ ‖iteratedCovGrad (I := I) g r s (j + i) Ψ‖ := norm_nonneg _
-  have hsq : ‖iteratedCovGrad (I := I) g r (s + j) i
-        (iteratedCovGrad (I := I) g r s j Ψ)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s (j + i) Ψ‖ ^ 2 := by
-    simp only [SmoothCcTensor.norm_def]
-    rw [tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r
-        ((s + j) + i),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r
-        (s + (j + i))]
-    refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g r s j i Ψ x
-  nlinarith [hsq, hnn1, hnn2,
-    sq_nonneg (‖iteratedCovGrad (I := I) g r (s + j) i
-        (iteratedCovGrad (I := I) g r s j Ψ)‖ -
-      ‖iteratedCovGrad (I := I) g r s (j + i) Ψ‖)]
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 lemma normSq_le_sum_normSq_of_pointwise_fiberNormSq_window (g : SmoothRiemannianMetric I M)
@@ -282,7 +257,7 @@ private lemma curvature_commutator_jet_tower (g : SmoothRiemannianMetric I M) (r
       refine mul_le_mul_of_nonneg_left ?_ (hKp_nn j)
       have hcomp : ∀ b, ‖iteratedCovGrad (I := I) g r (s + m) b Y‖ =
           ‖iteratedCovGrad (I := I) g r s (m + b) S‖ := fun b =>
-        norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g r s m b S
+        iteratedCovGrad_norm_comp (I := I) (M := M) g r s m b S
       calc ∑ b ∈ Finset.range (j + 3), ‖iteratedCovGrad (I := I) g r (s + m) b Y‖
           = ∑ b ∈ Finset.range (j + 3),
               ‖iteratedCovGrad (I := I) g r s (b + m) S‖ := by
@@ -300,7 +275,7 @@ private lemma curvature_commutator_jet_tower (g : SmoothRiemannianMetric I M) (r
           (covGrad (I := I) (M := M) g r (s + m) Cm)‖ =
           ‖iteratedCovGrad (I := I) g r (s + m) (1 + j) Cm‖ := by
         rw [covGrad_eq_iteratedCovGrad_one (I := I) (M := M) g r (s + m) Cm]
-        exact norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g r (s + m) 1 j Cm
+        exact iteratedCovGrad_norm_comp (I := I) (M := M) g r (s + m) 1 j Cm
       rw [hnc, show 1 + j = j + 1 from by omega]
       refine le_trans (hKm (j + 1) S) ?_
       refine mul_le_mul_of_nonneg_left ?_ (hKm_nn (j + 1))
@@ -483,10 +458,10 @@ lemma exists_iteratedCovGrad_rawTensorConnLapSmooth_window_le (g : SmoothRiemann
     refine le_trans (hcG b (iteratedCovGrad (I := I) g r s b S)) ?_
     have h2 : ‖iteratedCovGrad (I := I) g r (s + b) 2 (iteratedCovGrad (I := I) g r s b S)‖ =
         ‖iteratedCovGrad (I := I) g r s (b + 2) S‖ :=
-      norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g r s b 2 S
+      iteratedCovGrad_norm_comp (I := I) (M := M) g r s b 2 S
     have h1 : ‖iteratedCovGrad (I := I) g r (s + b) 1 (iteratedCovGrad (I := I) g r s b S)‖ =
         ‖iteratedCovGrad (I := I) g r s (b + 1) S‖ :=
-      norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g r s b 1 S
+      iteratedCovGrad_norm_comp (I := I) (M := M) g r s b 1 S
     rw [h2, h1]
     have e2 : ‖iteratedCovGrad (I := I) g r s (b + 2) S‖ ≤ Sb := hsingle (b + 2) (by omega)
     have e1 : ‖iteratedCovGrad (I := I) g r s (b + 1) S‖ ≤ Sb := hsingle (b + 1) (by omega)
@@ -699,10 +674,10 @@ private lemma rawTensorConnLap_jets_bound (g : SmoothRiemannianMetric I M) (r s 
     refine le_trans (hcG b (iteratedCovGrad (I := I) g r s b S)) ?_
     have h2 : ‖iteratedCovGrad (I := I) g r (s + b) 2 (iteratedCovGrad (I := I) g r s b S)‖ =
         ‖iteratedCovGrad (I := I) g r s (b + 2) S‖ :=
-      norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g r s b 2 S
+      iteratedCovGrad_norm_comp (I := I) (M := M) g r s b 2 S
     have h1 : ‖iteratedCovGrad (I := I) g r (s + b) 1 (iteratedCovGrad (I := I) g r s b S)‖ =
         ‖iteratedCovGrad (I := I) g r s (b + 1) S‖ :=
-      norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g r s b 1 S
+      iteratedCovGrad_norm_comp (I := I) (M := M) g r s b 1 S
     rw [h2, h1]
     have e1 : ‖iteratedCovGrad (I := I) g r s (b + 1) S‖ ≤ Sb := hsingle (b + 1) (by omega)
     have e0 : ‖iteratedCovGrad (I := I) g r s b S‖ ≤ Sb := hsingle b (by omega)

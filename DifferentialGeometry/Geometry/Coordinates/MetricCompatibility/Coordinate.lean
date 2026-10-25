@@ -120,14 +120,14 @@ theorem invCovZeroLocal
     have hsum :
         mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (X x) =
           ∑ a : Idx, mvfderiv (I := I) (F a) x (X x) := by
-      simpa using mvfderiv_finset_sum_real
+      simpa using DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
         (I := I) (t := (Finset.univ : Finset Idx)) F (X x) hF_mdiff
     have hprod : ∀ a : Idx,
         mvfderiv (I := I) (F a) x (X x) =
           gInv x k a * DG a m + DU k a * G a m := by
       intro a
       simpa [F, DG, DU, G, mul_comm, mul_left_comm, mul_assoc] using
-        mvfderiv_mul_real (I := I) (x := x) (X x)
+        Geometry.Operator.mvfderiv_mul (I := I) (x := x) (X x)
           (hginv_mdiff k a) (hmetric_mdiff a m)
     have hzero_raw :
         mvfderiv (I := I)
@@ -163,7 +163,7 @@ theorem invCovZeroLocal
               rw [hprod a]
       _ = mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (X x) := hsum.symm
       _ = 0 := hzero
-  have hsolve := inverseMetric_derivative_solve
+  have hsolve := DifferentialGeometry.Tensor.Coordinates.inverseMetric_derivative_solve
     (metric := G)
     (ric := fun a b : Idx => (-1 / 2 : Real) * DG a b)
     (gInv := U)

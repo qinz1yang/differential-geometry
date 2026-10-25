@@ -192,24 +192,20 @@ theorem plat_mem_zeroSet (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3} {p :
       have h' : P.slim.centres = ∅ := h
       exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
 
-private theorem stage_cases_BAS {motive : Fin 3 → Prop}
-    (h0 : motive 0) (h1 : motive 1) (h2 : motive 2) (st : Fin 3) : motive st := by
-  fin_cases st <;> assumption
-
 theorem stageMap_contMDiff (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
       (C.stageMap st) := by
   have hout : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero =>
       ℝ²)) ∞ (C.stageOut st) := by
     have hs := C.stage_smooth
-    exact stage_cases_BAS (motive := fun i =>
+    exact Topology.PiecewiseLinear.forall_three_of_zero_one_two (Q := fun i =>
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
         (C.stageOut i)) hs.1 hs.2.1 hs.2.2 st
   exact (gafStageQ P.toLocalChartFamily P.zero st).starProjection.contDiff.contMDiff.comp hout
 
 theorem plateau_eq_empty_of_inactive {st : Fin 3} (h : gafStageCentres P st = ∅) :
     gafStagePlateau P st = ∅ := by
-  refine stage_cases_BAS (motive := fun i =>
+  refine Topology.PiecewiseLinear.forall_three_of_zero_one_two (Q := fun i =>
     gafStageCentres P i = ∅ → gafStagePlateau P i = ∅) ?_ ?_ ?_ st h
   · intro h
     refine Set.eq_empty_iff_forall_notMem.mpr fun p hp => ?_
@@ -234,7 +230,7 @@ theorem stageOut_eq_stageIn_of_inactive (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {s
     {h : gafStageCentres P st = ∅} (hO : C.slot st = .inactive h) (p : X) :
     C.stageOut st p = C.stageIn st p := by
   have hid := C.inactive_stage_id
-  exact stage_cases_BAS (motive := fun i =>
+  exact Topology.PiecewiseLinear.forall_three_of_zero_one_two (Q := fun i =>
     ∀ h : gafStageCentres P i = ∅, C.slot i = .inactive h →
       C.stageOut i p = C.stageIn i p)
     (fun h hO => congrFun (hid.1 h hO) _)

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedConnectionFirstOrderBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
 
 noncomputable section
 
@@ -35,7 +37,7 @@ variable
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem endoSlotZero_sub_h2
+theorem endoSlotZero_sub_h2
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A B : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -49,7 +51,7 @@ private theorem endoSlotZero_sub_h2
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [SigmaCompactSpace M] in
-private theorem lieCorrectionZeroKappa_eq_metricConnectionDifferenceLoweredCoefficient
+theorem lieCorrectionZeroKappa_eq_metricConnectionDifferenceLoweredCoefficient
     (g₀ g₁ gB : SmoothRiemannianMetric I M) :
     lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB =
       metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB := by
@@ -138,64 +140,6 @@ private theorem hs3_of_jet3
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem h2Jet_two
-    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
-    (W : SmoothCcTensor g r s) :
-    (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j ((2 : ℝ) • W)‖ ^ 2) =
-      4 * ∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 := by
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j hj
-  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
-    norm_smul, Real.norm_eq_abs]
-  norm_num
-  ring
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem h2Jet_sum2
-    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
-    (W Z : SmoothCcTensor g r s) (A B : ℝ)
-    (hW : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) ≤ A ^ 2)
-    (hZ : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) ≤ B ^ 2) :
-    (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2) ≤
-      2 * (A ^ 2 + B ^ 2) := by
-  have hterm : ∀ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2 ≤
-        2 * (‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) := by
-    intro j hj
-    rw [iteratedCovGrad_add]
-    have htri := norm_add_le
-      (iteratedCovGrad (I := I) g r s j W)
-      (iteratedCovGrad (I := I) g r s j Z)
-    have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
-    nlinarith [sq_nonneg
-      (‖iteratedCovGrad (I := I) g r s j W‖ -
-        ‖iteratedCovGrad (I := I) g r s j Z‖)]
-  calc
-    _ ≤ ∑ j ∈ Finset.range n,
-        2 * (‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) :=
-      Finset.sum_le_sum hterm
-    _ = 2 * ((∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) +
-        (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2)) := by
-      rw [mul_add, Finset.mul_sum, Finset.mul_sum,
-        ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
-      intro j hj
-      ring
-    _ ≤ 2 * (A ^ 2 + B ^ 2) := by gcongr
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem h2Jet_sub
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W Z : SmoothCcTensor g r s) (A B : ℝ)
@@ -210,7 +154,7 @@ private theorem h2Jet_sub
       ‖iteratedCovGrad (I := I) g r s j (-Z)‖ ^ 2) ≤ B ^ 2 := by
     simpa only [iteratedCovGrad_neg, norm_neg] using hZ
   simpa only [sub_eq_add_neg] using
-    h2Jet_sum2 (I := I) (M := M) g r s n W (-Z) A B hW hZneg
+    amix_jet_sum2 (I := I) (M := M) g r s n W (-Z) A B hW hZneg
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -232,11 +176,11 @@ private theorem h2Jet_sum4
   let CD : ℝ := Real.sqrt (2 * (C ^ 2 + D ^ 2))
   have hAB0 : 0 ≤ 2 * (A ^ 2 + B ^ 2) := by positivity
   have hCD0 : 0 ≤ 2 * (C ^ 2 + D ^ 2) := by positivity
-  have hAB := h2Jet_sum2 (I := I) (M := M)
+  have hAB := amix_jet_sum2 (I := I) (M := M)
     g r s n W X A B hW hX
-  have hCD := h2Jet_sum2 (I := I) (M := M)
+  have hCD := amix_jet_sum2 (I := I) (M := M)
     g r s n Y Z C D hY hZ
-  have hsum := h2Jet_sum2 (I := I) (M := M)
+  have hsum := amix_jet_sum2 (I := I) (M := M)
     g r s n (W + X) (Y + Z) AB CD
     (by simpa only [AB, Real.sq_sqrt hAB0] using hAB)
     (by simpa only [CD, Real.sq_sqrt hCD0] using hCD)
@@ -547,22 +491,6 @@ private noncomputable def bgAmixHalf
           (slotExtendIter (I := I) (M := M) g₀ 0 3 2
             (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)))))
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem slotIter_sub
-    (g₀ : SmoothRiemannianMetric I M) (r s w : ℕ)
-    (A B : SmoothCcTensor g₀ r s) :
-    slotExtendIter (I := I) (M := M) g₀ r s w (A - B) =
-      slotExtendIter (I := I) (M := M) g₀ r s w A -
-        slotExtendIter (I := I) (M := M) g₀ r s w B := by
-  induction w with
-  | zero => simp only [slotExtendIter]
-  | succ w ih =>
-      change slotExtend (I := I) (M := M) g₀ (r + w) (s + w)
-          (slotExtendIter (I := I) (M := M) g₀ r s w (A - B)) = _
-      rw [ih, slotExtend_sub]
-      rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem amixHalf_bg
     (g₀ g₁ gB : SmoothRiemannianMetric I M)
@@ -573,8 +501,8 @@ private theorem amixHalf_bg
   unfold lieCorrectionZeroMixedConnectionHalfExpansion bgAmixHalf bgKappa
   rw [lieCorrectionZeroKappa_eq_metricConnectionDifferenceLoweredCoefficient,
     lieCorrectionZeroKappa_eq_metricConnectionDifferenceLoweredCoefficient,
-    ← operatorFieldComposition_sub_right, ← operatorFieldComposition_sub_right,
-    ← operatorFieldComposition_sub_left, ← slotIter_sub]
+    ← ccOperatorFieldComp_sub_right, ← ccOperatorFieldComp_sub_right,
+    ← operatorFieldComposition_sub_left, ← Integral.Connection.slotExtendIter_sub]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem bgAmix_eq
@@ -785,12 +713,12 @@ theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJe
     lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne R A hR hA hP2 hP
   have h1 := hhalf g₁ P htie hδ_le hδ_nonneg hbound
     (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) R A hR hA hP2 hP
-  have hsum := h2Jet_sum2 (I := I) (M := M) g₀ 2 2 3
+  have hsum := amix_jet_sum2 (I := I) (M := M) g₀ 2 2 3
     (bgAmixHalf (I := I) (M := M) g₀ g₁ gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
     (bgAmixHalf (I := I) (M := M) g₀ g₁ gB
       (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
     (B R * A) (B R * A) h0 h1
-  rw [bgAmix_eq (I := I) (M := M) g₀ g₁ gB, h2Jet_two]
+  rw [bgAmix_eq (I := I) (M := M) g₀ g₁ gB, amix_jet_two]
   calc
     4 * (∑ i ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g₀ 2 2 i
@@ -1365,7 +1293,7 @@ theorem exists_lowerScaleZeroCoefficient_backgroundDifference_covariantJetNormSq
       ((lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ).zeroOrderCoefficient -
         (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient) ≤ _
   rw [hdiff]
-  have hsum := h2Jet_sum2 (I := I) (M := M) g₀ 2 2 3 Cb F V Bf
+  have hsum := amix_jet_sum2 (I := I) (M := M) g₀ 2 2 3 Cb F V Bf
     hcorr' hfixed
   have hkey : 2 * (V ^ 2 + Bf ^ 2) ≤ (2 * (V + Bf)) ^ 2 := by
     nlinarith [mul_nonneg hV hBf, sq_nonneg V, sq_nonneg Bf]

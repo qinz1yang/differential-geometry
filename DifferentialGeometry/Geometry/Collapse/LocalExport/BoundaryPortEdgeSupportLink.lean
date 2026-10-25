@@ -102,25 +102,13 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
   {γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem fc18_edge_rowE_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
-    (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {j : X} (hj : j ∈ L.edgeB.centres) :
-    tsupport (L.edgeB.cutoff j) ⊆ closedBall j (14 * Δ * ρ j) ∧
-      closedBall j (14 * Δ * ρ j) ⊆ ball j (20 * Δ * ρ j) ∧
-      tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j) := by
-  obtain ⟨Q, h0, hnn, hdist, hlow, hlink⟩ := L.exists_edgeB_link hΔ hμ (by linarith) hj
-  exact tsupport_cutoff_subset_of_link L hΛ hj hΔ hτ hΔΛ (by linarith) Q h0 hnn
-    hdist hlow hlink
-
 theorem edge_margin_rowE_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
     ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j) := fun _ hj =>
-  (fc18_edge_rowE_BAUGP L hΛ hΔ hμ hτ hΔΛ hj).2.2
+  (LocalPacketsOnB.tsupport_edgeB_cutoff_subset L hΛ hΔ hμ hτ hΔΛ hj).2.2
 
 theorem fc12_edge_rowE_BAUGP
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
@@ -134,7 +122,7 @@ theorem fc12_edge_rowE_BAUGP
       ball j ((14 * Δ + 4 * R) * ρ j) ⊆ ball j (100 * Δ * ρ j) ∧
       ∀ x ∈ ball p (R * ρ p), (ball j (100 * Δ * ρ j))ᶜ.Nonempty →
         (100 * Δ - 14 * Δ - 4 * R) * ρ j ≤ infDist x (ball j (100 * Δ * ρ j))ᶜ := by
-  have hS := (fc18_edge_rowE_BAUGP L hΛ hΔ hμ hτ hΔΛ hj).1
+  have hS := (LocalPacketsOnB.tsupport_edgeB_cutoff_subset L hΛ hΔ hμ hτ hΔΛ hj).1
   have hS' : tsupport (L.edgeB.cutoff j) ⊆ closedBall j ((14 * Δ) * ρ j) := by
     rw [show (14 * Δ) * ρ j = 14 * Δ * ρ j by ring]
     exact hS

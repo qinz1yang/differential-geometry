@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
 import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
 
 set_option autoImplicit false
 
@@ -48,7 +49,7 @@ theorem trackS145_contMDiffAt (p : PersistentModelPatch F Hold start α (sourceS
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
     {σ : ℝ} {x : Hold.Carrier} (hσ : σ ∈ Ioo p.a p.b) (hx : x ∈ p.neighborhood) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ (track p τ hτ) (σ, x) :=
-  (backwardSurvivorMap_contMDiff (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _
+  (contMDiff_survivorMap (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _
     ).contMDiffAt.comp (σ, x)
     (p.smooth.contMDiffAt ((isOpen_Ioo.prod p.neighborhood.isOpen).mem_nhds ⟨hσ, hx⟩))
 
@@ -83,7 +84,7 @@ theorem patch_inj (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mol
   have hbs : MDifferentiableAt (𝓡 3) (𝓡 3) ((F.tower.history p.n).toHistory.backwardSurvivorMap p.first p.last
       p.ordered ((F.tower.history p.n).toHistory.activeStage τ) (p.stages τ hτ).1 (p.stages τ hτ).2)
       (p.map ((τ : ℝ), x)) :=
-    (backwardSurvivorMap_contMDiff (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _
+    (contMDiff_survivorMap (F.tower.history p.n).toHistory p.first p.last p.ordered _ _ _
       ).contMDiffAt.mdifferentiableAt (by simp)
   have hcomp := mfderiv_comp x hbs hD
   have h0 : mfderiv (𝓡 3) (𝓡 3) (fun x' => track p τ hτ ((τ : ℝ), x')) x u = 0 := by

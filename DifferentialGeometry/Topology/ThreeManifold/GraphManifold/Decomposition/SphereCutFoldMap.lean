@@ -122,7 +122,7 @@ theorem core_sphere_mem_shellChart (j : Fin 2) (z : Metric.sphere (0 : Euclidean
     rw [X.shellChart_image_ball j]
     refine Or.inr ⟨_, ⟨(ULift.up z, halfSpaceOneLift h), ?_, rfl⟩, rfl⟩
     change (halfSpaceOneLift h).val 0 < X.shellBase j
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left h0]
+    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left h0]
     exact hlt
   · refine Or.inr ⟨hge, ?_⟩
     have hr1 : 1 ≤ 1 + (h - X.shellBase j) / X.shellSlope j := by
@@ -333,7 +333,7 @@ theorem foldLift_injOn :
       (X.sphere_mem_source _ _ (X.foldStretch_lt_one j ha haμ hr1' hr2')) he
     have hz : z = z' := ULift.up_injective (congrArg Prod.fst he')
     have hh := congrArg (fun q : ClosureSphere.{u} × EuclideanHalfSpace 1 => q.2.val 0) he'
-    simp only [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max] at hh
+    simp only [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero] at hh
     rw [max_eq_left (X.foldStretch_bounds j ha haμ hr1 hr2).1,
       max_eq_left (X.foldStretch_bounds j ha haμ hr1' hr2').1] at hh
     have hrr := foldStretch_injOn ha haμ (X.shellBase_pos j) (mem_Ici.mpr (by linarith))
@@ -408,7 +408,7 @@ theorem foldLift_eq_sphere_zero {x : X.Q.Carrier}
       (X.sphere_mem_source _ _ (X.foldStretch_lt_one j ha haμ hr1 hr2)) hw0 he
     have hz : ULift.up z = w := congrArg Prod.fst he'
     have hh := congrArg (fun q : ClosureSphere.{u} × EuclideanHalfSpace 1 => q.2.val 0) he'
-    simp only [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max] at hh
+    simp only [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero] at hh
     rw [max_eq_left (X.foldStretch_bounds j ha haμ hr1 hr2).1] at hh
     have h0 : foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1) =
         foldStretch a (X.shellBase j) (X.shellSlope j) 0 := by
@@ -434,7 +434,7 @@ theorem foldMap_smul (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r :
   have h1 := X.foldStretch_lt_one j ha haμ hr hr2
   unfold foldMap
   rw [X.foldLift_smul j a z hr hr2, sideSign_mul,
-    ← halfPoint_eq_self (halfSpaceOneLift _) h0 (by rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left h0])]
+    ← halfPoint_eq_self (halfSpaceOneLift _) h0 (by rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left h0])]
   exact X.spheres j (ULift.up z) _ h0 h1
 
 omit [ConnectedSpace W.Carrier] in
@@ -600,9 +600,9 @@ theorem exists_coreFold_point :
     have hμ := X.shellSlope_pos j
     have h1 := X.shellBase_add_slope_lt_one j
     apply X.isInteriorPoint_sphere
-    · rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left (by nlinarith)]
+    · rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (by nlinarith)]
       nlinarith
-    · rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_coord_eq_max, max_eq_left (by nlinarith)]
+    · rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (by nlinarith)]
       nlinarith
 
 end Fibres

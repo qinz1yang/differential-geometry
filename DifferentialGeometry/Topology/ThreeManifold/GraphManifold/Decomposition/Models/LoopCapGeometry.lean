@@ -11,40 +11,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 private local instance capGeometryRank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-theorem loopCapInverse_norm (b : Bool) (q : ModelSpace) (hτ : -1 < q.2) :
-    ‖capInv b q‖ = 1 + q.2 := by
-  have hp : 0 ≤ 1 + q.2 := by linarith only [hτ]
-  cases b
-  · change ‖southCapInv q‖ = 1 + q.2
-    rw [southCapInv, norm_smul, Real.norm_of_nonneg hp, norm_eq_of_mem_sphere, mul_one]
-  · change ‖reflectThree (southCapInv q)‖ = 1 + q.2
-    rw [norm_reflectThree, southCapInv, norm_smul,
-      Real.norm_of_nonneg hp, norm_eq_of_mem_sphere, mul_one]
-
-theorem loopCapInverse_height (b : Bool) (q : ModelSpace) :
-    (ballCoord (capInv b q)).2 =
-      if b then (1 + q.2) * capCos ‖q.1‖ else -(1 + q.2) * capCos ‖q.1‖ := by
-  have hh : (ballCoord (southCapInv q)).2 = -(1 + q.2) * capCos ‖q.1‖ := by
-    rw [ballCoord_snd, southCapInv, inner_smul_right, real_inner_comm,
-      DifferentialGeometry.Topology.Handle.inner_stereoChart_symm]
-    unfold capCos
-    rw [add_comm 4 (‖q.1‖ ^ 2)]
-    ring
-  cases b
-  · exact hh
-  · change (ballCoord (reflectThree (southCapInv q))).2 = (1 + q.2) * capCos ‖q.1‖
-    rw [ballCoord_reflectThree]
-    change -(ballCoord (southCapInv q)).2 = _
-    rw [hh]
-    ring
-
 private theorem capGhost_target {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
     (ht : -3 / 16 < q.2 ∧ q.2 < 0) : q ∈ capTarget := by
   exact ⟨by linarith only [ht.1], by linarith only [hs]⟩
 
 private theorem capGhost_source (b : Bool) {q : ModelSpace}
     (ht : -3 / 16 < q.2 ∧ q.2 < 0) : capInv b q ∈ loopBallChart.source := by
-  rw [loopBallChart_source, mem_ball_zero_iff, loopCapInverse_norm b q (by linarith only [ht.1])]
+  rw [loopBallChart_source, mem_ball_zero_iff, capInv_norm b q (by linarith only [ht.1])]
   linarith only [ht.2]
 
 private theorem capGhost_model (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
@@ -52,7 +25,7 @@ private theorem capGhost_model (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1
     loopBallChart (capInv b q) = loopHandleChart (neckFlip b q) := by
   let x := capInv b q
   have hq := capGhost_target hs ht
-  have hn : ‖x‖ = 1 + q.2 := loopCapInverse_norm b q hq.1
+  have hn : ‖x‖ = 1 + q.2 := capInv_norm b q hq.1
   have hl : 3 / 4 < ‖x‖ := by rw [hn]; linarith only [ht.1]
   have hu : ‖x‖ ≤ 4 / 3 := by rw [hn]; linarith only [ht.2]
   have hz : ‖(capMap b x).1‖ < 13 / 10 := by rw [capMap_capInv hq]; linarith only [hs]
@@ -62,7 +35,7 @@ private theorem capGhost_model (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1
     exact hh
   have hp := mul_le_mul_of_nonneg_left hcos (show 0 ≤ 1 + q.2 by linarith only [ht.1])
   have hh : if b then 1 / 4 ≤ (ballCoord x).2 else (ballCoord x).2 ≤ -1 / 4 := by
-    rw [loopCapInverse_height]
+    rw [capInv_height]
     cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> linarith only [ht.1, hp]
   rw [loopBallChart, modelBallChart_apply, loopHandleChart, modelHandleChart_apply]
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
@@ -90,7 +63,7 @@ theorem loopCapGhost_ballRange (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1
     (ht : -3 / 16 < q.2 ∧ q.2 < 0) : loopHandleChart (neckFlip b q) ∈
     Set.range (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
   let x : ClosedCell 3 := ⟨capInv b q, by
-    rw [loopCapInverse_norm b q (by linarith only [ht.1])]
+    rw [capInv_norm b q (by linarith only [ht.1])]
     linarith only [ht.2]⟩
   refine ⟨x, ?_⟩
   rw [← loopBallChart_ball x]
@@ -114,7 +87,7 @@ theorem loopCapGhost_ballDefining (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ �
     exact loopBallChart.map_source (loopBallRotation_source hxs 1)
   rw [loopBallDefining_target hct, loopBallRotation_inverse_norm hxs hdx]
   apply loopBallProfile_pos.mpr
-  rw [loopCapInverse_norm b q (by linarith only [ht.1])]
+  rw [capInv_norm b q (by linarith only [ht.1])]
   linarith only [ht.2]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

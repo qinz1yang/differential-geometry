@@ -952,7 +952,7 @@ theorem exists_canonical_cutoff_data_of_no_spatial_canonical_time_control :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ :=
-      hrerunE8'_of_hgapJ8_loc.{u}
+      false_of_jointPrefix_eventRerun8_loc.{u}
   obtain ⟨hepsW, hF⟩ := not_finalSegmentFailure.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
@@ -980,7 +980,7 @@ theorem exists_canonical_cutoff_data_of_no_spatial_canonical_time_control :
     hasSpatialCanonicalTimeControl_mono_all.{u} le_rfl hηs hcb hcb le_rfl hg
   have hE8 := hE (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
     ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hCtt hgapJ8
-  have hF8 := hrerunF8'_of_hgap.{u} (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+  have hF8 := false_of_jointPrefix_finalRerun8.{u} (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q) hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
   exact hrestP_of_slots_gate_P6F4.{u} (P := P) (g := g) (F := F) (q := q)
     (T₀ := T₀) (Qt := Qt) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)

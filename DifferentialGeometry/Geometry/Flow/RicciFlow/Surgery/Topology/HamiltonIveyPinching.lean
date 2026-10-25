@@ -198,7 +198,7 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_on_slab
   have hprop := curvatureOperatorRegionPropagationOn_of_initial_region S hS hT hK hslab hreg
     (by simp [ThreeSpace]) (fun x B hB =>
       curvatureOperatorMatrixAt_mem_initial_of_fixed_region S hA x (hfixed x) (hscalar x) B hB)
-  obtain ⟨hlo, hbar⟩ := hamilton_ivey_pinching_of_curvatureOperatorRegionPropagationOn S hprop
+  obtain ⟨hlo, hbar⟩ := scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPropagationOn S hprop
   intro t ht x
   have hτ : 0 ≤ t - u := sub_nonneg.mpr ht.1
   have hden : 0 < 1 + 4 * K * (t - u) := by positivity
@@ -543,7 +543,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 universe u
 
-private theorem curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion
+theorem curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion
     {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
     {a₀ : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)

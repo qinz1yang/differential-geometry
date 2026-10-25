@@ -12,10 +12,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_surgery_with_decaying_accuracy_enhanced (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    LongTime.A12EnhancedFullConclusion P g :=
-  ObservedHistory.a12EnhancedFull_v11fin0.{u} P g
-
 end DifferentialGeometry.RicciFlow.LongTime
 
 end

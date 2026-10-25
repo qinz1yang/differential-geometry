@@ -32,15 +32,6 @@ namespace SpatialNeckWitness
 variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
-private theorem band_point_mem_core (hepsilon : 0 < epsilon)
-    (hsmall : epsilon ≤ spatialNeckControlEpsilon)
-    (x : spatialNeckBuffer epsilon) (hx : |x.val.2| ≤ 5 * Real.pi) :
-    x ∈ spatialNeckClosedCore epsilon := by
-  have hgap := spatialNeckControlEpsilon_inverse_gap hepsilon hsmall
-  have hbounds := abs_le.mp hx
-  change -epsilon⁻¹ ≤ x.val.2 ∧ x.val.2 ≤ epsilon⁻¹
-  constructor <;> linarith [Real.pi_pos]
-
 theorem marked_antipodal_edist_lower (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (z : spatialNeckBuffer epsilon) (hz : |z.val.2| ≤ 5 * Real.pi)
     (hanti : z.val.1 = -yStar) :
@@ -85,8 +76,8 @@ theorem outward_slice_comparisonAngle_lt (hsmall : epsilon ≤ spatialNeckContro
     rw [sub_zero, hz, abs_of_pos (by positivity), hcmark] at hr
     nlinarith
   have hscale := spatialNeckScale_pos h p W.scalar_pos
-  have hpair := W.slice_edist_upper hsmall x y (band_point_mem_core W.epsilon_pos hsmall x hxb)
-    (band_point_mem_core W.epsilon_pos hsmall y hyb) (hy.trans hx.symm)
+  have hpair := W.slice_edist_upper hsmall x y (band_mem_core W.epsilon_pos hsmall x hxb)
+    (band_mem_core W.epsilon_pos hsmall y hyb) (hy.trans hx.symm)
   have hpairReal := ENNReal.toReal_le_of_le_ofReal
     (by positivity : 0 ≤ 13 / 12 * spatialNeckScale h p * Real.pi) hpair
   apply bufferedNeck_comparisonAngle_lt_pi_div_six hscale
@@ -123,8 +114,8 @@ theorem slice_ediam_le (hEnorm : IsMetricNorm (I := I) h)
   have hyb : |y.val.2| ≤ 5 * Real.pi := by rw [hy]; exact hs
   rw [IsRiemannianManifold.out (I := I),
     ← riemannianEDistOf_eq_riemannianEDist h hEnorm]
-  exact W.slice_edist_upper hsmall x y (band_point_mem_core W.epsilon_pos hsmall x hxb)
-    (band_point_mem_core W.epsilon_pos hsmall y hyb) (hy.trans hx.symm)
+  exact W.slice_edist_upper hsmall x y (band_mem_core W.epsilon_pos hsmall x hxb)
+    (band_mem_core W.epsilon_pos hsmall y hyb) (hy.trans hx.symm)
 
 end CompatibleMetric
 

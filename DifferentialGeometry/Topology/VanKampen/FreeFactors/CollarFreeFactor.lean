@@ -16,10 +16,6 @@ open DifferentialGeometry.Topology.VanKampen
 namespace DifferentialGeometry.Topology
 universe u v
 
-theorem puncturedReal_paths_thin (x y : ({0}ᶜ : Set ℝ)) :
-    Subsingleton (Path.Homotopic.Quotient x y) :=
-  subsingleton_pathHomotopicQuotient_puncturedReal x y
-
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
   {e : S → X} (c : TwoSidedCollar e)
 
@@ -49,7 +45,7 @@ theorem collar_overlap_paths_thin [SimplyConnectedSpace S]
     Subsingleton (Path.Homotopic.Quotient x y) :=
   subsingleton_pathHomotopicQuotient_of_homotopyEquiv
     (collarOverlapHomeomorph c).toHomotopyEquiv
-    (subsingleton_pathHomotopicQuotient_prod (fun _ _ => inferInstance) puncturedReal_paths_thin) x y
+    (subsingleton_pathHomotopicQuotient_prod (fun _ _ => inferInstance) subsingleton_pathHomotopicQuotient_puncturedReal) x y
 
 theorem simplyConnectedSpace_collar_range [SimplyConnectedSpace S] :
     SimplyConnectedSpace c.range := by

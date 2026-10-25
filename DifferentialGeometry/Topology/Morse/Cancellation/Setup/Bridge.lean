@@ -6,9 +6,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm
-  morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split
-  recombine recombine_decompose morseNorm_recombine_sq)
+open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine recombine_decompose morseNorm_sq_recombine)
 
 noncomputable section
 
@@ -27,8 +25,8 @@ def armPt (hk : d.k = 1) (ε : ℝ) (i : Fin 2) : Fin n → ℝ :=
 
 theorem armPt_mem_leftModelSphere (hk : d.k = 1) {ε : ℝ} (hε : 0 ≤ ε) (i : Fin 2) :
     d.armPt hk ε i ∈ d.leftModelSphere ε := by
-  refine ⟨ModelField.posPart_recombine d.hk _ _, ?_⟩
-  rw [armPt, ModelField.negPart_recombine, norm_smul, PiLp.norm_single, norm_one, mul_one,
+  refine ⟨Morse.CellAttachment.posPart_recombine d.hk _ _, ?_⟩
+  rw [armPt, Morse.CellAttachment.negPart_recombine, norm_smul, PiLp.norm_single, norm_one, mul_one,
     Real.norm_eq_abs, sq_abs, mul_pow, Real.sq_sqrt (by linarith)]
   split_ifs <;> ring
 
@@ -548,7 +546,7 @@ theorem exists_bridge (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε r' : ℝ} (hε
   push Not at hnb
   have harms := armsAgree_of_not_goodPair hf hε hεr hr' hidx harm hnb
   obtain ⟨cls, hbot, hbas, -, hloc⟩ := exists_cls hf hε hεr hinj harms
-  have hconst := constant_of_locallyConstant hconn hloc
+  have hconst := strip_constant_of_locallyConstant hconn hloc
   have hab : a < b := (D.f_mem_Ioo p₀ hp₀).1.trans (D.f_mem_Ioo p₀ hp₀).2
   obtain ⟨x, hx, t, ht, hlt⟩ := D.exists_bottom_point hf hab ha
   have h1 : cls p₀ = some p₀ := hbas p₀ hp₀ hk₀ p₀ (crit_mem_basin p₀ hp₀)

@@ -306,15 +306,6 @@ lemma SmoothScalar.integral_mul_self_nonneg {g : SmoothRiemannianMetric I M}
   intro x
   exact mul_self_nonneg _
 
-omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-lemma SmoothRiemannianMetric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  by_cases hv : v = 0
-  · subst hv
-    simp [map_zero]
-  · exact (g.pos x v hv).le
-
 lemma SmoothScalar.integral_inner_grad_self_nonneg
     {g : SmoothRiemannianMetric I M} (f : SmoothScalar g) :
     0 ≤ ∫ x, g.inner x ((gradG (I := I) g ⟨f.toFun, f.smooth⟩ :
@@ -324,7 +315,7 @@ lemma SmoothScalar.integral_inner_grad_self_nonneg
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   refine integral_nonneg ?_
   intro x
-  exact SmoothRiemannianMetric_inner_self_nonneg g x _
+  exact metric_inner_self_nonneg g x _
 
 lemma smoothScalarH1Inner_nonneg {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :

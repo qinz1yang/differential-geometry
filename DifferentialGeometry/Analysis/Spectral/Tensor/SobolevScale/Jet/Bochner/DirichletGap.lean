@@ -69,25 +69,6 @@ theorem tensorL2Inner_eq_tsum_l2Coeff_cross
   rw [show (⟪SmoothCcTensor.toL2 A, b i⟫_ℝ : ℝ) = ⟪b i, SmoothCcTensor.toL2 A⟫_ℝ from
     real_inner_comm _ _]
 
-private theorem cc_raw_coeff
-    (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g₀ 0 s))
-    (S : SmoothCcTensor g₀ 0 s)
-    (m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g₀ 0 s) (i : ℕ) :
-    tensorL2Coeff (I := I) (M := M) hc
-        (SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s i S)) m =
-      (-TensorEigenIdx.lambda (I := I) (M := M) m) ^ i *
-        tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 S) m := by
-  induction i with
-  | zero => simp
-  | succ i ih =>
-      rw [rawTensorConnLapIter_succ,
-        rawLap_coeff (I := I) (M := M) g₀ s hc
-          (rawTensorConnLapIter (I := I) g₀ 0 s i S) m,
-        ih, pow_succ]
-      ring
-
 private theorem rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (s t : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s t S)‖ ^ 2 =
@@ -103,7 +84,7 @@ private theorem rawConnLapIter_l2NormSq_eq_tsum
   rw [← tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M) h_compact
     (SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s t S))]
   refine tsum_congr (fun m => ?_)
-  rw [cc_raw_coeff (I := I) (M := M) g₀ s h_compact S m t]
+  rw [rawIter_coeff (I := I) (M := M) g₀ s h_compact S m t]
   set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m with hc_def
   set L := TensorEigenIdx.lambda (I := I) (M := M) m with hL_def
   rw [mul_pow, ← pow_mul, mul_comm t 2, (even_two_mul t).neg_pow L]
@@ -138,8 +119,8 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
     s (rawTensorConnLapIter (I := I) g₀ 0 s (i + 1) S) U, hU_def]
   rw [← tsum_neg]
   refine tsum_congr (fun m => ?_)
-  rw [cc_raw_coeff (I := I) (M := M) g₀ s h_compact S m (i + 1),
-    cc_raw_coeff (I := I) (M := M) g₀ s h_compact S m i]
+  rw [rawIter_coeff (I := I) (M := M) g₀ s h_compact S m (i + 1),
+    rawIter_coeff (I := I) (M := M) g₀ s h_compact S m i]
   set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m with hc_def
   set L := TensorEigenIdx.lambda (I := I) (M := M) m with hL_def
   have hpow : ((-L) ^ (i + 1) * c) * ((-L) ^ i * c) = (-L) ^ (2 * i + 1) * c ^ 2 := by
@@ -147,91 +128,6 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
     ring
   rw [hpow, (odd_two_mul_add_one i).neg_pow L]
   ring
-
-private theorem smoothCcToTensorHs_rawTensorConnLapSmooth_le_self
-    (g₀ : SmoothRiemannianMetric I M) (σ : ℝ) (T : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 T)‖ ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (σ + 2) T‖ := by
-  classical
-  set h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
-    with hcompact_def
-  set lam : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g₀ 0 2 → ℝ :=
-    fun i => DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-      (I := I) (M := M) i with hlam_def
-  set c : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g₀ 0 2 → ℝ :=
-    fun i => tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 T) i
-    with hc_def
-  have hnn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ (σ + 2) T‖ := norm_nonneg _
-  have hlam_nn : ∀ i, 0 ≤ lam i := fun i =>
-    DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensor_lambda_nonneg
-      (I := I) (M := M) i
-  have hLHS_term : ∀ i,
-      tensorSobolevWeight (I := I) (M := M) i σ *
-          (tensorL2Coeff (I := I) (M := M) h_compact
-            (SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g₀ 0 2 T)) i) ^ 2 =
-        tensorSobolevWeight (I := I) (M := M) i σ * (lam i) ^ 2 * (c i) ^ 2 := by
-    intro i
-    rw [tensorL2Coeff_ofCompact_rawTensorConnLapSmooth (I := I) (M := M) g₀ h_compact T i]
-    rw [show (- lam i * c i) ^ 2 = (lam i) ^ 2 * (c i) ^ 2 by ring]
-    ring
-  have hRHS_term : ∀ i,
-      tensorSobolevWeight (I := I) (M := M) i (σ + 2) * (c i) ^ 2 =
-        tensorSobolevWeight (I := I) (M := M) i σ * (1 + lam i) ^ 2 * (c i) ^ 2 := by
-    intro i
-    rw [TensorHs.tensorSobolevWeight_add (I := I) (M := M) i σ 2]
-    have hw2 : tensorSobolevWeight (I := I) (M := M) i (2 : ℝ) = (1 + lam i) ^ 2 := by
-      unfold tensorSobolevWeight
-      rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    rw [hw2]
-  have hsummable_RHS : Summable (fun i =>
-      tensorSobolevWeight (I := I) (M := M) i σ * (1 + lam i) ^ 2 * (c i) ^ 2) := by
-    have hw := (ccSpectralEmbed (I := I) (M := M) g₀ (σ + 2) T).weighted_summable
-    refine hw.congr (fun i => ?_)
-    rw [ccSpectralEmbed_coeff,
-      show tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 T) i = c i from rfl]
-    exact hRHS_term i
-  have hsummable_LHS : Summable (fun i =>
-      tensorSobolevWeight (I := I) (M := M) i σ * (lam i) ^ 2 * (c i) ^ 2) := by
-    refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hsummable_RHS
-    · have := tensorSobolevWeight_pos (I := I) (M := M) i σ
-      have := hlam_nn i
-      positivity
-    · have hwpos : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ :=
-        le_of_lt (tensorSobolevWeight_pos (I := I) (M := M) i σ)
-      have hbase : (lam i) ^ 2 ≤ (1 + lam i) ^ 2 := by
-        have := hlam_nn i; nlinarith
-      have hc2 : 0 ≤ (c i) ^ 2 := sq_nonneg _
-      nlinarith [mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left hbase hwpos) hc2]
-  have hsq : ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 T)‖ ^ 2 ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (σ + 2) T‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum, TensorHs.norm_sq_eq_tsum]
-    rw [show (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          ((smoothCcToTensorHs (I := I) (M := M) g₀ σ
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 T)).coeff i) ^ 2) =
-        fun i => tensorSobolevWeight (I := I) (M := M) i σ * (lam i) ^ 2 * (c i) ^ 2 by
-      funext i
-      rw [smoothCcToTensorHs_coeff, ← hcompact_def]
-      exact hLHS_term i]
-    rw [show (fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 2) *
-          ((smoothCcToTensorHs (I := I) (M := M) g₀ (σ + 2) T).coeff i) ^ 2) =
-        fun i => tensorSobolevWeight (I := I) (M := M) i σ * (1 + lam i) ^ 2 * (c i) ^ 2 by
-      funext i
-      rw [smoothCcToTensorHs_coeff, ← hcompact_def,
-        show tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 T) i = c i from rfl]
-      exact hRHS_term i]
-    refine Summable.tsum_le_tsum (fun i => ?_) hsummable_LHS hsummable_RHS
-    have hwpos : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ :=
-      le_of_lt (tensorSobolevWeight_pos (I := I) (M := M) i σ)
-    have hbase : (lam i) ^ 2 ≤ (1 + lam i) ^ 2 := by
-      have := hlam_nn i; nlinarith
-    have hc2 : 0 ≤ (c i) ^ 2 := sq_nonneg _
-    nlinarith [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hbase hwpos) hc2]
-  exact le_of_sq_le_sq hsq hnn
 
 private theorem spectralModeMass_succ_le_smoothCcToTensorHs_succ_normSq
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) (u : SmoothCcTensor g₀ 0 2) :
@@ -391,7 +287,7 @@ private theorem cc_mass_le
       exact mul_le_mul_of_nonneg_right
         (pow_le_pow_left₀ hlam (by linarith) (n + 1)) (sq_nonneg _)
 
-private theorem covGrad_rawConnLapIter_l2_le_ccSpectralEmbed_odd_local
+theorem covGrad_rawConnLapIter_l2_le_ccSpectralEmbed_odd_local
     (g₀ : SmoothRiemannianMetric I M) (i : ℕ) (S : SmoothCcTensor g₀ 0 2) :
     ‖covGrad (I := I) (M := M) g₀ 0 2
         (rawTensorConnLapIter (I := I) g₀ 0 2 i S)‖ ≤
@@ -442,45 +338,6 @@ private theorem covGrad_rawConnLapIter_l2_le_ccSpectralEmbed_odd_local
           (pow_le_pow_left₀ hbase_nn hbase_le (2 * i + 1)) (sq_nonneg _)
     · exact (ccSpectralEmbed (I := I) (M := M) g₀ ((2 * i + 1 : ℕ) : ℝ) S).weighted_summable
   exact le_of_sq_le_sq hsq hnn
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem norm_iteratedCovGrad_comp_local
-    (g₀ : SmoothRiemannianMetric I M) (s j i : ℕ) (S : SmoothCcTensor g₀ 0 s) :
-    ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ := by
-  have hsq :
-      ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i
-          (iteratedCovGrad (I := I) g₀ 0 s j S)‖ ^ 2 =
-        ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ ^ 2 := by
-    rw [← DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-        (I := I) (M := M) g₀
-        (iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)),
-      ← DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-        (I := I) (M := M) g₀
-        (iteratedCovGrad (I := I) g₀ 0 s (j + i) S),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-        ((s + j) + i) (iteratedCovGrad (I := I) g₀ 0 (s + j) i
-          (iteratedCovGrad (I := I) g₀ 0 s j S)),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-        (s + (j + i)) (iteratedCovGrad (I := I) g₀ 0 s (j + i) S)]
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_comp
-      (I := I) (M := M) g₀ 0 s j i S x
-  have h1 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i
-      (iteratedCovGrad (I := I) g₀ 0 s j S)‖ := norm_nonneg _
-  have h2 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ := norm_nonneg _
-  nlinarith [hsq, h1, h2]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] in
-private theorem norm_iteratedCovGrad_order_eq_local
-    (g₀ : SmoothRiemannianMetric I M) (s : ℕ) {n n' : ℕ} (h : n = n')
-    (S : SmoothCcTensor g₀ 0 s) :
-    ‖iteratedCovGrad (I := I) g₀ 0 s n S‖ = ‖iteratedCovGrad (I := I) g₀ 0 s n' S‖ := by
-  subst h
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -637,7 +494,7 @@ lemma covDivergence_l2Norm_le_covGrad_local
     rw [covDivergence_toSection_apply (I := I) (M := M) g₀ s V x]
     exact riemannianFiberNormSq_covDivergence_le_local (I := I) (M := M) g₀ s V x
 
-private theorem iteratedRoughLapGrad_commutator_l2Norm_le_local
+theorem iteratedRoughLapGrad_commutator_l2Norm_le_local
     (g₀ : SmoothRiemannianMetric I M) (m : ℕ) :
     ∀ s : ℕ, ∃ Cfun : ℕ → ℝ, (∀ p, 0 ≤ Cfun p) ∧
       ∀ (p : ℕ) (S : SmoothCcTensor g₀ 0 s),
@@ -728,7 +585,7 @@ private theorem iteratedRoughLapGrad_commutator_l2Norm_le_local
       have hreindex : ∀ a, ‖iteratedCovGrad (I := I) g₀ 0 (s + m) a gradm‖ =
           ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ := by
         intro a
-        rw [hgradm, norm_iteratedCovGrad_comp_local (I := I) (M := M) g₀ s m a S]
+        rw [hgradm, iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s m a S]
       rw [Finset.sum_congr rfl (fun a _ => hreindex a)] at hKb
       have hsub : ∑ a ∈ Finset.range (p + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ ≤ fullSum := by
@@ -760,7 +617,7 @@ private theorem iteratedRoughLapGrad_commutator_l2Norm_le_local
           ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
               (covGrad (I := I) (M := M) g₀ 0 (s + m) comm_m)‖ =
             ‖iteratedCovGrad (I := I) g₀ 0 (s + m) (p + 1) comm_m‖ := by
-        have h := norm_iteratedCovGrad_comp_local (I := I) (M := M) g₀ (s + m) 1 p comm_m
+        have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ (s + m) 1 p comm_m
         rw [Nat.add_comm 1 p] at h
         exact h
       rw [hcomp]
@@ -780,7 +637,7 @@ private theorem iteratedRoughLapGrad_commutator_l2Norm_le_local
         ≤ K p * fullSum + Cm (p + 1) * fullSum := add_le_add harm1 harm2
       _ = (K p + Cm (p + 1)) * fullSum := hfinal
 
-private theorem exists_iteratedCovGrad_rawConnLap_l2Norm_le_local
+theorem exists_iteratedCovGrad_rawConnLap_l2Norm_le_local
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) :
     ∀ s : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ S : SmoothCcTensor g₀ 0 s,
@@ -808,7 +665,7 @@ private theorem exists_iteratedCovGrad_rawConnLap_l2Norm_le_local
         ‖covGrad (I := I) (M := M) g₀ 0 (s + a + 1)
             (covGrad (I := I) (M := M) g₀ 0 (s + a) (iteratedCovGrad (I := I) g₀ 0 s a S))‖ =
           ‖iteratedCovGrad (I := I) g₀ 0 s (a + 2) S‖ := by
-      have h := norm_iteratedCovGrad_comp_local (I := I) (M := M) g₀ s a 2 S
+      have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s a 2 S
       have heq :
           iteratedCovGrad (I := I) g₀ 0 (s + a) 2 (iteratedCovGrad (I := I) g₀ 0 s a S) =
             covGrad (I := I) (M := M) g₀ 0 (s + a + 1)
@@ -931,7 +788,7 @@ private theorem sum_one_add_mul_mul_odd_local
   rw [← Finset.sum_mul, Finset.sum_add_distrib, Finset.sum_const,
     Finset.card_range, nsmul_eq_mul, mul_one, ← Finset.sum_mul]
 
-private theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local
+theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local
     (g₀ : SmoothRiemannianMetric I M) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ S : SmoothCcTensor g₀ 0 2,
@@ -1012,9 +869,9 @@ private theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local
       _ ≤ Nspec + Ccomm i * Ceven * Nspec := add_le_add hmain hcommterm
       _ = (1 + Ccomm i * Ceven) * Nspec := by rw [add_mul, one_mul]
   have hbridge : jet (2 * k + 1) = ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k) U‖ :=
-    (norm_iteratedCovGrad_order_eq_local (I := I) (M := M) g₀ 2
+    (norm_iteratedCovGrad_order_eq (I := I) (M := M) g₀ 2
       (Nat.add_comm (2 * k) 1) S).trans
-        (norm_iteratedCovGrad_comp_local (I := I) (M := M) g₀ 2 1 (2 * k) S).symm
+        (iteratedCovGrad_comp_norm (I := I) (M := M) g₀ 2 1 (2 * k) S).symm
   have hgard := hCgard (2 * k) (le_refl _) U
   have hgard' : ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k) U‖ ≤
       Cgard * ∑ i ∈ Finset.range (k + 1), ‖lap i‖ := by
@@ -1032,27 +889,6 @@ private theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local
   exact (Finset.sum_range_succ jet (2 * k + 1)).trans_le
     ((add_le_add hlowsum htop_le).trans_eq
       (add_mul Clow (Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven)) Nspec).symm)
-
-private theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_local
-    (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ S : SmoothCcTensor g₀ 0 2,
-        ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖ ≤
-          C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) S‖ := by
-  classical
-  rcases Nat.even_or_odd n with ⟨k, hk⟩ | ⟨k, hk⟩
-  · obtain ⟨C, hC_nn, hC⟩ :=
-      exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_even_local (I := I) (M := M) g₀ k
-    refine ⟨C, hC_nn, fun S => ?_⟩
-    have hn2k : n = 2 * k := by omega
-    subst hn2k
-    exact hC S
-  · obtain ⟨C, hC_nn, hC⟩ :=
-      exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local (I := I) (M := M) g₀ k
-    refine ⟨C, hC_nn, fun S => ?_⟩
-    have hn : n = 2 * k + 1 := by omega
-    subst hn
-    exact hC S
 
 private lemma add_cross_sq_le
     {a d cross c0 crc dim c1 sum : ℝ}

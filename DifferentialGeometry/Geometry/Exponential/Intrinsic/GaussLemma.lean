@@ -38,53 +38,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-omit [FiniteDimensional Real E]
-    [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-private theorem launch_inner_deriv
-    (g : SmoothRiemannianMetric I M) (p : M) (u w : E) :
-    HasDerivAt
-      (fun s : Real => g.inner p (u + s • w) (u + s • w))
-      (2 * g.inner p u w) 0 := by
-  let gp : E →L[Real] E →L[Real] Real := g.inner p
-  have hexpand :
-      (fun s : Real => g.inner p (u + s • w) (u + s • w)) =
-        (fun s : Real =>
-          gp u u + s * (gp u w + gp w u) + s ^ 2 * gp w w) := by
-    funext s
-    change gp (u + s • w) (u + s • w) = _
-    simp only [map_add, map_smul, add_apply,
-      smul_apply, smul_eq_mul]
-    ring
-  rw [hexpand]
-  have hd1 : HasDerivAt (fun _ : Real => gp u u) 0 0 :=
-    hasDerivAt_const _ _
-  have hd2 :
-      HasDerivAt (fun s : Real => s * (gp u w + gp w u))
-        (gp u w + gp w u) 0 := by
-    simpa using (hasDerivAt_id (0 : Real)).mul_const (gp u w + gp w u)
-  have hd3 : HasDerivAt (fun s : Real => s ^ 2 * gp w w) 0 0 := by
-    simpa using (hasDerivAt_pow 2 (0 : Real)).mul_const (gp w w)
-  have hd :
-      HasDerivAt
-        (fun s : Real =>
-          gp u u + s * (gp u w + gp w u) + s ^ 2 * gp w w)
-        (gp u w + gp w u) 0 := by
-    have hd' : HasDerivAt
-        (fun s : Real =>
-          gp u u + s * (gp u w + gp w u) + s ^ 2 * gp w w)
-        (0 + (gp u w + gp w u) + 0) 0 := by
-      refine ((hd1.add hd2).add hd3).congr_of_eventuallyEq ?_
-      exact Filter.Eventually.of_forall fun _ => rfl
-    simpa only [zero_add, add_zero] using hd'
-  have hsymm : gp w u = gp u w := g.symm p w u
-  have hval : (2 : Real) * gp u w = gp u w + gp w u := by
-    rw [hsymm]
-    ring
-  exact hval ▸ hd
-
 theorem intrinsic_gauss
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -165,7 +118,7 @@ theorem intrinsic_gauss
         (show TangentSpace I p from u + s • w) t
     have hS1 := speedSq_hasDerivAt (I := I) g F t hF
     rw [hspeed] at hS1
-    have hlaunch := launch_inner_deriv (I := I) g p u w
+    have hlaunch := launchSpeedSq_s_hasDerivAt (I := I) g p u w
     have hcov_pair :
         g.inner (F 0 t)
           (covDerivAlong (I := I) g (fun s : Real => F s t)

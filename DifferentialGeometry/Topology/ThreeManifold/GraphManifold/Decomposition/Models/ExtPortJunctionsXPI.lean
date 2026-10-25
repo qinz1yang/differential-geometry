@@ -163,9 +163,6 @@ theorem frontier_circleCbase {c : circleBaseOpens}
     ⟨lt_of_le_of_ne hcC.1 (Ne.symm h.1), lt_of_le_of_ne hcC.2 h.2⟩
   exact hc.2 (interior_maximal hsub hopen hmem)
 
-theorem norm_eq_of_sq_eq {t r : ℝ} (ht : 0 ≤ t) (hr : 0 ≤ r) (h : t ^ 2 = r ^ 2) : t = r :=
-  (pow_left_inj₀ ht hr two_ne_zero).mp h
-
 theorem fibre_subset_iff_XPI {c : circleBaseOpens} {ρ : ℝ} :
     extportCircle.fibre c ⊆ {x | rad x = ρ} ↔ ‖c.val‖ = ρ := by
   constructor
@@ -201,7 +198,7 @@ theorem exists_local_face_of_radial_defining_function (c : circleBaseOpens) (F :
       have h1 : σ * (‖c'.val‖ ^ 2 - ρ ^ 2) = 0 := by
         rw [baseRadialFn] at h0
         linarith
-      exact norm_eq_of_sq_eq (norm_nonneg _) hρ.le
+      exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_sq_eq (norm_nonneg _) hρ.le
         (sub_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left hσ))
     · intro h
       rw [baseRadialFn, h, hzero]

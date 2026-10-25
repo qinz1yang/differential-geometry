@@ -16,11 +16,4 @@ namespace DifferentialGeometry.Analysis
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
-theorem exists_contDiff_one_stream_function_of_continuousOn_hasWeakDiv_zero
-    (a : V) (R : ℝ) (hR : 0 < R) {F : V → V}
-    (hF : ContinuousOn F (ball a R)) (hdiv : DeGiorgi.HasWeakDiv 0 F (ball a R)) :
-    ∃ s : V → ℝ, ContDiffOn ℝ 1 s (ball a (R / 2)) ∧ s a = 0 ∧
-      ∀ x ∈ ball a (R / 2), HasFDerivAt s (planarFluxForm F x) x := by
-  exact exists_contDiff_one_streamFunction_of_continuousOn_hasWeakDiv_zero a R hR hF hdiv
-
 end DifferentialGeometry.Analysis

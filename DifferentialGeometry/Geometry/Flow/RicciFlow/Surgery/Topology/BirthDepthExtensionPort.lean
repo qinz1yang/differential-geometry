@@ -12,10 +12,8 @@ open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private RetainedCoreHistory.exists_birth_persistence_inputs_eventually
-  RetainedCoreHistory.eventually_nat_add_one_ge
-  RetainedCoreHistory.eventually_one_div_nat_add_one_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort
+open private RetainedCoreHistory.exists_birth_persistence_inputs_eventually RetainedCoreHistory.eventually_one_div_nat_add_one_le from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (eventually_nat_add_one_ge)
 
 universe u
 

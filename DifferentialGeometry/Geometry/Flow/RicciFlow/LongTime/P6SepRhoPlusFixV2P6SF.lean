@@ -29,16 +29,6 @@ theorem sepK_iff_orig {A B X S c : ℝ} (hc : 0 < c) :
     rw [mul_max_of_nonneg _ _ hc.le, mul_div_cancel₀ B hc.ne']
   rw [hmax, mul_left_comm, mul_le_mul_iff_of_pos_left hc]
 
-theorem late_of_window {c Tno Tn σ R B v : ℝ} (hc : 0 < c) (hTn : Tn = Tno / c)
-    (h2 : 2 * c < Tno) (hwin : Tn - 1 ^ 2 / 2 ≤ σ - B / R) (hv : σ - B / R ≤ v) :
-    3 * Tno / 4 < c * v := by
-  exact DifferentialGeometry.Analysis.three_quarters_mul_lt_mul_of_window hc hTn h2 hwin hv
-
-theorem late_mem_of_window {c Tno Tn σ R B v : ℝ} (hc : 0 < c) (hTn : Tn = Tno / c)
-    (h2 : 2 * c < Tno) (hwin : Tn - 1 ^ 2 / 2 ≤ σ - B / R) (hv : σ - B / R ≤ v) (hvT : v ≤ Tn) :
-    c * v ∈ Ioc (3 * Tno / 4) Tno := by
-  exact DifferentialGeometry.Analysis.mul_mem_Ioc_of_window hc hTn h2 hwin hv hvT
-
 theorem late_of_window_seq {c Tno Tn σ R : ℕ → ℝ} (hc : ∀ k, 0 < c k)
     (hTn : ∀ k, Tn k = Tno k / c k) (h2 : ∀ k, 2 * c k < Tno k)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, Tn k - 1 ^ 2 / 2 ≤ σ k - T / R k) :

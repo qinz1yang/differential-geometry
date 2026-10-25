@@ -26,19 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem homTensorRSSpaceFiniteDimensional {r t : ℕ} {x : M} :
-    FiniteDimensional ℝ (TensorRSSpace r t I x) :=
-  Tensor0SBundle.tensorRSSpace_finiteDimensional r t x
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem homTensorRSSpaceT2 {r t : ℕ} {x : M} :
-    T2Space (TensorRSSpace r t I x) := by
-  unfold TensorRSSpace
-  exact ContinuousLinearMap.instT2Space
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private noncomputable def toSmoothCcTensor

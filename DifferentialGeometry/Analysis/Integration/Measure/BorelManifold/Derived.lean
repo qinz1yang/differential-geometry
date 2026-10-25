@@ -136,7 +136,7 @@ theorem measurable_of_continuousOn_chart_source
     (fun _ _ _ => rfl) (fun n =>
       ((hf_φ n).isOpen_inter_preimage (hopen_source n) hU).measurableSet)
 
-private lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
+lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun x : M => TensorRSSpace r s I x) α).baseSet =
       (chartAt H α).source := by
@@ -150,7 +150,7 @@ private lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
   rw [Set.inter_self]
   rfl
 
-private lemma contMDiffOn_trivProj
+lemma contMDiffOn_trivProj
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) (α : M) :
     ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -176,7 +176,7 @@ private lemma contMDiffOn_trivProj
   rw [hbase] at hrewrite
   exact hrewrite
 
-private lemma continuousOn_trivProj
+lemma continuousOn_trivProj
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) (α : M) :
     ContinuousOn

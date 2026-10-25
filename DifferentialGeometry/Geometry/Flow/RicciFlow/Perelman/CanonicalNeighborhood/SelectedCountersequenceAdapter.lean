@@ -33,23 +33,6 @@ structure ClosedModelHypotheses (S : SolutionOn (I := I3) (M := M) D)
   pinching : PhiAlmostNonnegative S D.carrier Phi
   noncollapse : ParabolicallyKappaNoncollapsedBelowScale S (modelNoncollapseFactor * kappa) sigma
 
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem closed_bad_point_selection
-    (S : SolutionOn (I := I3) (M := M) D) (o : TangentOrientationSection M)
-    {eps kappa T K depth : ℝ} (hdepth : 0 ≤ depth)
-    (hwindow : Set.Icc 0 T ⊆ D.carrier)
-    (hK : ∀ y s, s ∈ Set.Icc 0 T → S.scalar s y ≤ K)
-    {xhat : M} {that : ℝ} (hthat : 1 ≤ that) (hthatT : that ≤ T)
-    (hQhat : 0 < S.scalar that xhat) (hdepthQ : depth ≤ S.scalar that xhat / 4)
-    (hbad : ¬ OrientedWitness S o eps kappa xhat that) :
-    ∃ x t, ¬ OrientedWitness S o eps kappa x t ∧
-      S.scalar that xhat ≤ S.scalar t x ∧ t ∈ Set.Icc (1 / 2) that ∧
-      depth / S.scalar t x ≤ 1 / 4 ∧
-      Set.Icc (t - depth / S.scalar t x) t ⊆ D.carrier ∧
-      ∀ y s, s ∈ Set.Icc (t - depth / S.scalar t x) t →
-        2 * S.scalar t x ≤ S.scalar s y → OrientedWitness S o eps kappa y s := by
-  exact exists_closed_window_bad_point S o hdepth hwindow hK hthat hthatT hQhat hdepthQ hbad
-
 def ModelRadiusWorksClosed (eps kappa sigma : ℝ) (Phi : ℝ → ℝ) (r : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -418,7 +401,7 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
       have h2 := hdnn n
       rw [le_div_iff₀ (by norm_num : (0:ℝ) < 4)]
       linarith
-    exact closed_bad_point_selection (CE n).S (CE n).orientation
+    exact exists_closed_window_bad_point (CE n).S (CE n).orientation
       (by linarith [hdnn n]) Set.Subset.rfl hK ((CE n).time_mem).1 ((CE n).time_mem).2
       (hQhatpos n) hdq (hbadsmall n)
   choose xsel tsel hbadsel hQle htmem hratio hwin hgood using hselect

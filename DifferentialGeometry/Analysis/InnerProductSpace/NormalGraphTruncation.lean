@@ -1,28 +1,12 @@
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+import DifferentialGeometry.Geometry.Metric.TruncatedRange
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 
 namespace DifferentialGeometry.Analysis
-
-private theorem exists_radial_shortening_for_graph
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {v : E} {R e : ℝ} (hR : 0 ≤ R) (he : 0 ≤ e) (hv : ‖v‖ ≤ R + e) :
-    ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ ‖t • v‖ ≤ R ∧ ‖v - t • v‖ ≤ e := by
-  by_cases hi : ‖v‖ ≤ R
-  · exact ⟨1, by norm_num, le_rfl, by simpa using hi, by simpa using he⟩
-  have hpos : 0 < ‖v‖ := by linarith [norm_nonneg v]
-  let t := R / ‖v‖
-  have ht : 0 ≤ t := div_nonneg hR hpos.le
-  have ht1 : t ≤ 1 := (div_le_one hpos).mpr (le_of_lt (lt_of_not_ge hi))
-  have hmul : t * ‖v‖ = R := div_mul_cancel₀ R hpos.ne'
-  refine ⟨t, ht, ht1, ?_, ?_⟩
-  · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht, hmul]
-  · have heq : v - t • v = (1 - t) • v := by rw [sub_smul, one_smul]
-    rw [heq, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr ht1)]
-    nlinarith
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -45,7 +29,7 @@ private theorem normal_graph_truncation_witnesses
     let t : L := L.orthogonalProjectionOnto (q - o)
     have ht : ‖t‖ ≤ s := (L.norm_orthogonalProjectionOnto_apply_le (q - o)).trans
       (by simpa only [mem_closedBall, dist_eq_norm] using hq.2)
-    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := exists_radial_shortening_for_graph
+    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := MetricGeometry.exists_radial_shortening
       (by linarith : 0 ≤ s - 2 * a) (by positivity : 0 ≤ 2 * a)
       (by linarith : ‖t‖ ≤ (s - 2 * a) + 2 * a)
     let v : L := c • t
@@ -96,7 +80,7 @@ private theorem normal_graph_truncation_witnesses
       rw [hproj] at hh
       exact hh.trans (by simpa only [mem_closedBall, dist_eq_norm] using hw.2)
     have htheight := hheight t htnorm
-    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := exists_radial_shortening_for_graph
+    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := MetricGeometry.exists_radial_shortening
       (by linarith : 0 ≤ s - 3 * d) (by positivity : 0 ≤ 3 * d)
       (by linarith : ‖t‖ ≤ (s - 3 * d) + 3 * d)
     let v : L := c • t

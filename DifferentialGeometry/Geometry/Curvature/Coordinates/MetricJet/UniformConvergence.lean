@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
+import DifferentialGeometry.Analysis.Analytic.GaussianTensorApproxF3B1
 
 set_option autoImplicit false
 noncomputable section
@@ -14,36 +15,6 @@ section General
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
-
-private theorem mapCPConvergenceOn_comp_clm' {U D : Set E} (hU : IsOpen U) (hDU : D ⊆ U)
-    {p : ℕ} {f : ℕ → E → F} {f₀ : E → F} (hf : ∀ i, ContDiffOn ℝ p (f i) U)
-    (hf₀ : ContDiffOn ℝ p f₀ U) (L : F →L[ℝ] G) (h : MapCPConvergenceOn D p f f₀) :
-    MapCPConvergenceOn D p (fun i y => L (f i y)) (fun y => L (f₀ y)) := by
-  intro ε hε
-  obtain ⟨k0, hk0⟩ := h (ε / (‖L‖ + 1)) (by positivity)
-  refine ⟨k0, fun k hk r hr x hx => ?_⟩
-  have hd : ContDiffAt ℝ p (fun y => f k y - f₀ y) x :=
-    ((hf k).sub hf₀).contDiffAt (hU.mem_nhds (hDU hx))
-  have hb : ‖iteratedFDeriv ℝ r (fun y => f k y - f₀ y) x‖ ≤ ε / (‖L‖ + 1) :=
-    hk0 k hk r hr x hx
-  have heq : (fun y => L (f k y) - L (f₀ y)) = L ∘ (fun y => f k y - f₀ y) := by
-    funext y
-    simp only [Function.comp_apply, map_sub]
-  have hcomp : iteratedFDeriv ℝ r (fun y => L (f k y) - L (f₀ y)) x =
-      L.compContinuousMultilinearMap (iteratedFDeriv ℝ r (fun y => f k y - f₀ y) x) := by
-    rw [heq]
-    exact L.iteratedFDeriv_comp_left hd (by exact_mod_cast hr)
-  have hbound : ‖iteratedFDeriv ℝ r (fun y => L (f k y) - L (f₀ y)) x‖ ≤ ε := by
-    rw [hcomp]
-    have hL := norm_nonneg L
-    calc ‖L.compContinuousMultilinearMap (iteratedFDeriv ℝ r (fun y => f k y - f₀ y) x)‖
-        ≤ ‖L‖ * ‖iteratedFDeriv ℝ r (fun y => f k y - f₀ y) x‖ :=
-          L.norm_compContinuousMultilinearMap_le _
-      _ ≤ ‖L‖ * (ε / (‖L‖ + 1)) := mul_le_mul_of_nonneg_left hb hL
-      _ ≤ ε := by
-          rw [mul_div_assoc', div_le_iff₀ (by positivity)]
-          nlinarith
-  exact hbound
 
 theorem tendstoUniformlyOn_jet2_of_mapCPConvergenceOn {U D : Set E} (hU : IsOpen U)
     (hDU : D ⊆ U) {f : ℕ → E → F} {f₀ : E → F} (hf : ∀ i, ContDiffOn ℝ 2 (f i) U)
@@ -98,13 +69,6 @@ end General
 section Coercive
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-
-theorem exists_uniform_coercive_of_continuousOn {L : Set E} (hL : IsCompact L)
-    {c₀ : E → E →L[ℝ] E →L[ℝ] ℝ} (hcont : ContinuousOn c₀ L)
-    (hpos : ∀ y ∈ L, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) :
-    ∃ lam : ℝ, 0 < lam ∧ ∀ y ∈ L, ∀ v : E, lam * ‖v‖ ^ 2 ≤ c₀ y v v := by
-  obtain ⟨C, hC, hb⟩ := hcont.exists_uniform_bilin_quadratic_bounds hL hpos
-  exact ⟨C⁻¹, inv_pos.mpr (zero_lt_one.trans_le hC), fun y hy v => (hb y hy v).1⟩
 
 end Coercive
 
@@ -222,14 +186,14 @@ theorem tendstoUniformlyOn_jet2_coefficientGram (hU : IsOpen U) (hLU : L ⊆ U)
       (fun y => jet2 (coefficientGram c₀) y) atTop L :=
   tendstoUniformlyOn_jet2_of_mapCPConvergenceOn hU hLU
     (fun k => contDiffOn_coefficientGram (hc k)) (contDiffOn_coefficientGram hc₀)
-    (mapCPConvergenceOn_comp_clm' hU hLU hc hc₀ (coefficientGramCLM E) hconv)
+    (mapCPConvergenceOn_comp_clm hU hLU hc hc₀ (coefficientGramCLM E) hconv)
 
 theorem exists_eventually_coercive (hL : IsCompact L) (hLU : L ⊆ U)
     (hc₀ : ContDiffOn ℝ 2 c₀ U) (hconv : MapCPConvergenceOn L 2 c c₀)
     (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) :
     ∃ lam : ℝ, 0 < lam ∧ (∀ y ∈ L, ∀ v : E, 2 * lam * ‖v‖ ^ 2 ≤ c₀ y v v) ∧
       ∀ᶠ k in atTop, ∀ y ∈ L, ∀ v : E, lam * ‖v‖ ^ 2 ≤ c k y v v := by
-  obtain ⟨m, hm, hmb⟩ := exists_uniform_coercive_of_continuousOn hL
+  obtain ⟨m, hm, hmb⟩ := Analytic.exists_pos_lower_bound hL
     (hc₀.continuousOn.mono hLU) (fun y hy => hpos y (hLU hy))
   refine ⟨m / 2, by positivity, fun y hy v => by linarith [hmb y hy v], ?_⟩
   have hu := Metric.tendstoUniformlyOn_iff.mp

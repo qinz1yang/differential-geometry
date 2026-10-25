@@ -188,7 +188,7 @@ private theorem dist0_le_core
   have hfin : riemannianEDist I B.center x ≠ (⊤ : ENNReal) := by
     simpa only [hdist_t] using hfin_t
   obtain ⟨v, hv_exp, hv_speed⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm B.center x hfin
+    minExp_of_ne_top g hEnorm B.center x hfin
   let gamma : Real → M :=
     intrinsicGeodesic (I := I) g hEnorm B.center v
   let L : Real → Real := fun s ↦
@@ -451,7 +451,7 @@ private theorem dist0_fwd_core
   have hfin : riemannianEDist I B.center x ≠ (⊤ : ENNReal) := by
     simpa only [hdist_0] using hfin_0
   obtain ⟨v, hv_exp, hv_speed⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm B.center x hfin
+    minExp_of_ne_top g hEnorm B.center x hfin
   let gamma : Real → M := intrinsicGeodesic (I := I) g hEnorm B.center v
   let L : Real → Real := fun s ↦
     Variation.arcLength (I := I) (S.base.metric s) gamma 0 1

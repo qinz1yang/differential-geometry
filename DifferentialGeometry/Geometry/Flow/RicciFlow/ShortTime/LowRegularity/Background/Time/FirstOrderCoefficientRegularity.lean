@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.LowOrderCoefficientRegularity
 
 noncomputable section
 
@@ -63,42 +64,6 @@ private theorem incl32_core
   funext i
   simp only [incl32, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
 
-private theorem firstOrderAction_difference_bounds_from_analysis
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (A B : LowerScaleActionCoefficients g) (R : ℝ), 0 ≤ R →
-        covariantJetNormSq (I := I) (M := M) g 2 (A.zeroOrderCoefficient - B.zeroOrderCoefficient) +
-            covariantJetNormSq (I := I) (M := M) g 2 (A.firstOrderCoefficient - B.firstOrderCoefficient) ≤ R ^ 2 →
-        ‖A.firstOrderActionThirdToSecondOrder (I := I) (M := M) -
-            B.firstOrderActionThirdToSecondOrder (I := I) (M := M)‖ ≤ C * R ∧
-        ‖A.firstOrderActionSecondToFirstOrder (I := I) (M := M) -
-            B.firstOrderActionSecondToFirstOrder (I := I) (M := M)‖ ≤ C * R := by
-  obtain ⟨C, hC, h⟩ :=
-    DifferentialGeometry.Analysis.Spectral.firstOrderAction_continuous_extension_and_lipschitz
-      (I := I) (M := M) hDim g
-  refine ⟨C, hC, ?_⟩
-  intro A B R hR hcoeff
-  have h' := h A.zeroOrderCoefficient B.zeroOrderCoefficient
-    A.firstOrderCoefficient B.firstOrderCoefficient R hR hcoeff
-  have hAhi :
-      DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder
-          (I := I) (M := M) g A.zeroOrderCoefficient A.firstOrderCoefficient =
-        A.firstOrderActionThirdToSecondOrder (I := I) (M := M) := rfl
-  have hBhi :
-      DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder
-          (I := I) (M := M) g B.zeroOrderCoefficient B.firstOrderCoefficient =
-        B.firstOrderActionThirdToSecondOrder (I := I) (M := M) := rfl
-  have hAlo :
-      DifferentialGeometry.Analysis.Spectral.firstOrderActionSecondToFirstOrder
-          (I := I) (M := M) g A.zeroOrderCoefficient A.firstOrderCoefficient =
-        A.firstOrderActionSecondToFirstOrder (I := I) (M := M) := rfl
-  have hBlo :
-      DifferentialGeometry.Analysis.Spectral.firstOrderActionSecondToFirstOrder
-          (I := I) (M := M) g B.zeroOrderCoefficient B.firstOrderCoefficient =
-        B.firstOrderActionSecondToFirstOrder (I := I) (M := M) := rfl
-  simpa only [hAhi, hBhi, hAlo, hBlo] using h'
-
 private noncomputable def c1Part
     {g : SmoothRiemannianMetric I M} (A : LowerScaleActionCoefficients g) :
     LowerScaleActionCoefficients g where
@@ -119,26 +84,6 @@ private theorem zeroData_a1
     (zeroData (I := I) (M := M) g).firstOrderAction (I := I) (M := M) W = 0 := by
   simp only [zeroData, LowerScaleActionCoefficients.firstOrderAction, ← operatorFieldComposition_zero_eq_operatorFieldApply,
     operatorFieldComposition_zero_left, zero_add]
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iter_zero
-    (g : SmoothRiemannianMetric I M) (r s j : ℕ) :
-    iteratedCovGrad (I := I) g r s j
-        (0 : SmoothCcTensor g r s) = 0 := by
-  have h := iteratedCovGrad_smul (I := I) (M := M) g r s j
-    (0 : ℝ) (0 : SmoothCcTensor g r s)
-  simpa only [zero_smul] using h
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem lowJet_zero
-    (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
-    covariantJetNormSq (I := I) (M := M) g m
-        (0 : SmoothCcTensor g r s) = 0 := by
-  simp only [covariantJetNormSq, iter_zero (I := I) (M := M), norm_zero,
-    ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
-    Finset.sum_const_zero]
 
 private theorem zeroData_pair
     (g : SmoothRiemannianMetric I M) :
@@ -172,22 +117,6 @@ private theorem zeroData_pair
   · exact le_antisymm (by simpa only [Real.sqrt_zero, mul_zero] using hLoNorm)
       (norm_nonneg
         ((zeroData (I := I) (M := M) g).firstOrderActionSecondToFirstOrder (I := I) (M := M)))
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem zero_fb
-    (g : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 ≤ δ) :
-    gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ := by
-  intro x u v
-  refine
-    (gFibreOpBound_ccTensorBilinSymm_zero
-      (I := I) (M := M) g x u v).trans ?_
-  simp only [zero_mul]
-  exact mul_nonneg
-    (mul_nonneg hδ (Real.sqrt_nonneg _))
-    (Real.sqrt_nonneg _)
 
 theorem firstOrderBackgroundCoefficient_affine_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -263,7 +192,7 @@ private theorem firstOrderCoefficient_core_pairing
               ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) U‖ := by
   obtain ⟨ρ0, B0, B1, hρ0, hB0, hB1, hcoeff⟩ :=
     firstOrderBackgroundCoefficient_pairing_h2_bound (I := I) (M := M) hDim g gB
-  obtain ⟨Ca, hCa, hact⟩ := firstOrderAction_difference_bounds_from_analysis (I := I) (M := M) hDim g
+  obtain ⟨Ca, hCa, hact⟩ := exists_firstOrderAction_spectralSobolev_difference_bounds (I := I) (M := M) hDim g
   obtain ⟨C3, hC3, hjet3⟩ := exists_covariantJetNormSq_le_spectralSobolevNorm_sq (I := I) (M := M) g 2 3
   refine ⟨ρ0, hρ0, ?_⟩
   intro ρ δ hρ hρρ0 hδ0 hδ_le hreal r
@@ -310,7 +239,7 @@ private theorem firstOrderCoefficient_core_pairing
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zero_fb (I := I) (M := M) g hδ0
+    zeroBound (I := I) (M := M) g hδ0
   have hStop :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖ ≤ r0 := by
     have hrad := lowRadialH3_le (I := I) (M := M) g hρ
@@ -542,7 +471,7 @@ private theorem firstOrderCoefficient_core_affine
   obtain ⟨B0, B1, hB0, hB1, hcoeff⟩ :=
     firstOrderBackgroundCoefficient_affine_bound (I := I) (M := M) hDim g gB hδ0
       (lt_of_le_of_lt hδ_le (by norm_num))
-  obtain ⟨Ca, hCa, hact⟩ := firstOrderAction_difference_bounds_from_analysis (I := I) (M := M) hDim g
+  obtain ⟨Ca, hCa, hact⟩ := exists_firstOrderAction_spectralSobolev_difference_bounds (I := I) (M := M) hDim g
   let Z : ℝ := Ca * B0 ρ
   let L : ℝ := Ca * B1 ρ
   have hZ : 0 ≤ Z := mul_nonneg hCa (hB0 ρ hρ.le)
@@ -566,7 +495,7 @@ private theorem firstOrderCoefficient_core_affine
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zero_fb (I := I) (M := M) g hδ0
+    zeroBound (I := I) (M := M) g hδ0
   have hS3 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖ ≤
         ‖ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) T‖ := by

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowCommon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryNeckSG
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSplicePostBC12X
 
 set_option autoImplicit false
 
@@ -18,21 +19,6 @@ section Window
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
-
-private theorem s16i_window_ne_cap (S : E.PresentedStaticCap fixed D m ε b)
-    (hcan : S.hasCanonicalWindow) {x : standardCapWindow D}
-    (hx : StandardCap.transitionEnd < ‖x.val‖) (z : ThreeBall) :
-    S.witness.window x ≠ S.witness.cap z := by
-  intro hz
-  obtain ⟨-, -, -, -, -, -, -, hcap⟩ := hcan
-  obtain ⟨x', hx', hw⟩ := hcap z
-  have h1 : S.window x' = S.window x := by
-    rw [hw]
-    change S.inclusion (S.witness.cap z) = S.inclusion (S.witness.window x)
-    rw [hz]
-  have h2 := S.window_smooth.isEmbedding.injective h1
-  rw [h2] at hx'
-  linarith
 
 private theorem s16i_exists_collar (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) {x : standardCapWindow D}
@@ -52,11 +38,11 @@ private theorem s16i_exists_collar (S : E.PresentedStaticCap fixed D m ε b)
         have he : (⟨(c.1.1, 0), le_rfl, inv_pos.mpr S.neck.delta_pos⟩ :
             neckRetainedCollar S.delta) = c := Subtype.ext (Prod.ext rfl h)
         rw [he, hc] at hb
-        exact s16i_window_ne_cap S hcan hx _ hb.symm
+        exact s16j_window_ne_cap S hcan hx _ hb.symm
     have hmem : c.1 ∈ neckBuffer S.delta :=
       ⟨by linarith [c.2.2], by linarith [c.2.2]⟩
     exact ⟨⟨c.1, hmem⟩, ⟨hpos, c.2.2⟩, hc.symm⟩
-  · exact absurd hz.symm (s16i_window_ne_cap S hcan hx z)
+  · exact absurd hz.symm (s16j_window_ne_cap S hcan hx z)
 
 end Window
 

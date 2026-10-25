@@ -4,6 +4,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise gramMatrixAt
   lowerAllUpperIndices lowerAllUpperIndices_apply separableFormAt tensorInnerPointwise
@@ -206,38 +207,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
   have h := prependCovGradSlot_smul (I := I) (M := M) g r s ζ (0 : ℝ) 0
   rwa [zero_smul, zero_smul] at h
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma crossLeft_tensorRSSpace_toModel_apply
-    (r s : ℕ) (x : M) (T : TensorRSSpace r s I x)
-    (Dm : Tensor0SModel r ℝ E) :
-    (show Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E from
-        TensorRSSpace.toModel T) Dm =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from T)
-          (Tensor0SSpace.ofModel Dm)) :=
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma crossLeft_covGrad_toModel_apply
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (w : SmoothCcTensor g r s) (x : M)
-    (Dm : Tensor0SModel r ℝ E) (v : Fin (s + 1) → E) :
-    (TensorRSSpace.toModel
-        ((covGrad (I := I) (M := M) g r s w).toSection x)) Dm v =
-      (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s w x (v 0)))
-        Dm (Matrix.vecTail v) := by
-  change (show Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel (s + 1) ℝ E from
-      TensorRSSpace.toModel
-        ((covGrad (I := I) (M := M) g r s w).toSection x)) Dm v = _
-  rw [crossLeft_tensorRSSpace_toModel_apply (I := I) r (s + 1) x
-        ((covGrad (I := I) (M := M) g r s w).toSection x) Dm]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g r s w x
-        (Tensor0SSpace.ofModel Dm) v]
-  rw [crossLeft_tensorRSSpace_toModel_apply (I := I) r s x
-        (tensorCovDerivAt (I := I) (M := M) g r s w x (v 0)) Dm]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private lemma crossLeft_prependCovGradSlot_toModel_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -251,7 +220,7 @@ private lemma crossLeft_prependCovGradSlot_toModel_apply
   change (show Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel (s + 1) ℝ E from
       TensorRSSpace.toModel
         ((prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x)) Dm v = _
-  rw [crossLeft_tensorRSSpace_toModel_apply (I := I) r (s + 1) x
+  rw [tensorRSSpace_toModel_apply (I := I) r (s + 1) x
         ((prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x) Dm]
   rw [prependCovGradSlot_toSection_apply_eval (I := I) (M := M) g r s ζ S x
         (Tensor0SSpace.ofModel Dm) v]
@@ -265,7 +234,7 @@ private lemma crossLeft_prependCovGradSlot_toModel_apply
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
             S.toSection x) (Tensor0SSpace.ofModel Dm)) from rfl]
   rw [Tensor0SSpace.toModel_smul]
-  rw [crossLeft_tensorRSSpace_toModel_apply (I := I) r s x (S.toSection x) Dm]
+  rw [tensorRSSpace_toModel_apply (I := I) r s x (S.toSection x) Dm]
   rfl
 
 private def crossDiffSlot (r s : ℕ) : Fin (r + (s + 1)) :=
@@ -340,7 +309,7 @@ private lemma crossLeft_lower_covGrad_insertNth_basis
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i (Fin.natAdd r a))
     rw [← crossDiffSlot_succAbove_natAdd r s a, hI',
       Fin.insertNth_apply_succAbove]
-  rw [crossLeft_covGrad_toModel_apply (I := I) (M := M) g r s w x
+  rw [covGrad_toModel_apply (I := I) (M := M) g r s w x
         (separableFormAt (I := I) (M := M) g x r
           (fun a : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.castAdd (s + 1) a))))
         (fun j : Fin (s + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.natAdd r j)))]

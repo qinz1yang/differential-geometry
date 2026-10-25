@@ -109,17 +109,6 @@ open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma chartGramOnE_diffAt_int
-    (g : SmoothRiemannianMetric I M) (α : M) (i j : Fin (Module.finrank ℝ E))
-    {y : E} (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartGramOnE (I := I) g α i j) y := by
-  have hcd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
-      (interior (extChartAt I α).target) :=
-    (chartGramOnE_contDiffOn (I := I) g α i j).mono interior_subset
-  exact (hcd.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private lemma fderiv_chartGramOnE_diffAt_int
     (g : SmoothRiemannianMetric I M) (α : M) (i j : Fin (Module.finrank ℝ E))
     {y : E} (hy : y ∈ interior (extChartAt I α).target) :
@@ -900,7 +889,7 @@ private lemma jointChristoffelPartial_continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma jointRiemann_continuousOn
+lemma jointRiemann_continuousOn
     (hgood : ∀ q ∈ Sp, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 0
@@ -941,7 +930,7 @@ private lemma jointRiemann_continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma jointRicci_continuousOn
+lemma jointRicci_continuousOn
     (hgood : ∀ q ∈ Sp, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 0
@@ -1053,7 +1042,7 @@ theorem moving_chartCoord_jointContinuousWithinAt
     rw [hF, e.apply_eq_prod_continuousLinearEquivAt ℝ _ hbase0,
       e.coe_continuousLinearEquivAt_eq (R := ℝ) hbase0]
 
-private lemma cwa_finset_sum {ι : Type*} {N : Type*} [AddCommMonoid N] [TopologicalSpace N]
+lemma cwa_finset_sum {ι : Type*} {N : Type*} [AddCommMonoid N] [TopologicalSpace N]
     [ContinuousAdd N] {f : ι → ℝ → N} (s : Finset ι) {t : Set ℝ} {x : ℝ}
     (h : ∀ i ∈ s, ContinuousWithinAt (f i) t x) :
     ContinuousWithinAt (fun a : ℝ => ∑ i ∈ s, f i a) t x := by
@@ -1412,44 +1401,6 @@ theorem ricci_continuous_in_metric_time
   exact chartRicciTensor_continuous_of_hC2 (I := I) g_DT x i k hx_int (Set.Icc 0 T)
     hx_base h0 h1 h2
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem chartRicci_jointContinuousOn
-    (g_DT : ℝ → SmoothRiemannianMetric I M) (α : M) (Sp : Set (ℝ × M))
-    (hgood : ∀ q ∈ Sp, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
-    (h0 : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 0
-        (chartGramOnE (I := I) (g_DT q.1) α a b) (extChartAt I α q.2)) Sp)
-    (h1 : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (g_DT q.1) α a b) (extChartAt I α q.2)) Sp)
-    (h2 : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 2
-        (chartGramOnE (I := I) (g_DT q.1) α a b) (extChartAt I α q.2)) Sp)
-    (i k : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun q : ℝ × M =>
-      chartRicciTensor (I := I) (g_DT q.1) α i k (extChartAt I α q.2)) Sp :=
-  JointRicciContinuity.jointRicci_continuousOn g_DT α Sp hgood h0 h1 h2 i k
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem chartRiemann_jointContinuousOn
-    (g_DT : ℝ → SmoothRiemannianMetric I M) (α : M) (Sp : Set (ℝ × M))
-    (hgood : ∀ q ∈ Sp, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
-    (h0 : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 0
-        (chartGramOnE (I := I) (g_DT q.1) α a b) (extChartAt I α q.2)) Sp)
-    (h1 : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (g_DT q.1) α a b) (extChartAt I α q.2)) Sp)
-    (h2 : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 2
-        (chartGramOnE (I := I) (g_DT q.1) α a b) (extChartAt I α q.2)) Sp)
-    (i j k r : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun q : ℝ × M =>
-      chartRiemannTensor (I := I) (g_DT q.1) α i j k r (extChartAt I α q.2)) Sp :=
-  JointRicciContinuity.jointRiemann_continuousOn g_DT α Sp hgood h0 h1 h2 i j k r
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1470,7 +1421,7 @@ theorem ricciChartFrameComp_jointContinuousOn [I.Boundaryless]
       ricciTensor (I := I) (g_DT q.1) q.2
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j q.2)) Sp :=
-  (chartRicci_jointContinuousOn g_DT α Sp hgood h0 h1 h2 i j).congr
+  (JointRicciContinuity.jointRicci_continuousOn g_DT α Sp hgood h0 h1 h2 i j).congr
     (fun q hq => ricciTensor_chartBasisVec_alpha_eq (I := I) (g_DT q.1) α i j (hgood q hq))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]

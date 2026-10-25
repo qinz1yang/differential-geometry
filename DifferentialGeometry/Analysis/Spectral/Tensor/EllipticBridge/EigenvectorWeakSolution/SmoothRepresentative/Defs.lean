@@ -63,7 +63,7 @@ def chosenComp (α : M) (P : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
       (I := I) (M := M) g r s i α P)
 
 omit [CompleteSpace E] in
-private lemma chosenComp_contDiffOn
+lemma chosenComp_contDiffOn
     (α : M) (P : TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞ (chosenComp (I := I) (M := M) g r s i α P)
       (chartTargetEuclid (I := I) (M := M) α) :=
@@ -98,13 +98,6 @@ lemma chosenComp_ae_eq (α : M) (P : TensorCompIdx (E := E) r s) :
       (I := I) (M := M) g r s i α P)).2.2.2
 
 omit [CompleteSpace E] in
-private lemma chosenComp_hu (α : M) :
-    ∀ P : TensorCompIdx (E := E) r s,
-      ContDiffOn ℝ ∞ (chosenComp (I := I) (M := M) g r s i α P)
-        (chartTargetEuclid (I := I) (M := M) α) :=
-  fun P => chosenComp_contDiffOn (I := I) (M := M) g r s i α P
-
-omit [CompleteSpace E] in
 private lemma chosenComp_hsupp (α : M) :
     ∀ P : TensorCompIdx (E := E) r s,
       HasCompactSupport (chosenComp (I := I) (M := M) g r s i α P) ∧
@@ -116,7 +109,7 @@ private lemma chosenComp_hsupp (α : M) :
 def eigenvectorSmoothChart (α : M) : SmoothCcTensor g r s :=
   tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
-    (chosenComp_hu (I := I) (M := M) g r s i α)
+    (chosenComp_contDiffOn (I := I) (M := M) g r s i α)
     (chosenComp_hsupp (I := I) (M := M) g r s i α)
 
 omit [CompleteSpace E] in
@@ -130,7 +123,7 @@ lemma tensorChartComponentRaw_eigenvectorSmoothChart_self
   tensorChartComponentRaw_tensorBundleSectionOfChartComponents
     (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
-    (chosenComp_hu (I := I) (M := M) g r s i α)
+    (chosenComp_contDiffOn (I := I) (M := M) g r s i α)
     (chosenComp_hsupp (I := I) (M := M) g r s i α) P hy
 
 noncomputable def eigenvectorSmooth : SmoothCcTensor g r s :=
@@ -151,7 +144,7 @@ private lemma eigenvectorSmoothChart_toSection_eq_zero_off_source
   tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
     (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
-    (chosenComp_hu (I := I) (M := M) g r s i α)
+    (chosenComp_contDiffOn (I := I) (M := M) g r s i α)
     (chosenComp_hsupp (I := I) (M := M) g r s i α) hx
 
 omit [CompleteSpace E] in

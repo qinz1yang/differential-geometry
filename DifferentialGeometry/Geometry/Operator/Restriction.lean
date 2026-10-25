@@ -18,7 +18,7 @@ private theorem grad_restrict_identified (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) (F : M → ℝ) (x : U)
     (hF : MDifferentiableAt I 𝓘(ℝ) F (x : M)) :
     gradFun (g.restrictOpen U) (fun y : U => F (y : M)) x = gradFun g F (x : M) := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq_gen g
+  apply SmoothRiemannianMetric.eq_of_inner_eq g
   intro v
   change (g.restrictOpen U).inner x
     (gradFun (g.restrictOpen U) (fun y : U => F (y : M)) x) v =
@@ -105,7 +105,7 @@ theorem laplacian_restrictOpen_of_contMDiffAt
       LeviCivita g (fun y => gradientFun g f y) (x : M) := by
     apply ContinuousLinearMap.ext
     intro v
-    apply SmoothRiemannianMetric.eq_of_inner_eq_gen (g.restrictOpen U)
+    apply SmoothRiemannianMetric.eq_of_inner_eq (g.restrictOpen U)
     intro w
     obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := TangentSpace I) (n := (⊤ : ℕ∞)) (x : M) w

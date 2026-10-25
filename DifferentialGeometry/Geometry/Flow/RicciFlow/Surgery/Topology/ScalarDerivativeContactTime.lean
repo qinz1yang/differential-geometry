@@ -28,13 +28,6 @@ private theorem exists_pos_le_positive_stage_time_of_initialIdentification
     exact hfirst.trans (H.time_strictMono.monotone
       (show j.succ ≤ i.succ from Nat.succ_le_succ (Nat.zero_le _)))
 
-private theorem metric_cast_start
-    {P : OrientedThreeStage.{u}} {a b finish : ℝ} (h : a = b)
-    (G : P.IncomingSlab a finish) :
-    (h ▸ G : P.IncomingSlab b finish).flow.base.metric = G.flow.base.metric := by
-  cases h
-  rfl
-
 theorem exists_pos_lt_scalar_derivative_failure_time_of_initialIdentification
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a : ℝ, 0 < a ∧ ∀ C : ℝ, 0 < C → ∃ q : ℝ, 0 < q ∧
@@ -62,7 +55,7 @@ theorem exists_pos_lt_scalar_derivative_failure_time_of_initialIdentification
   · subst last
     have hz : H.time 0 = 0 := H.time_zero
     let F : (H.stage 0).IncomingSlab 0 finish := hz ▸ G
-    have hFmetric : F.flow.base.metric = G.flow.base.metric := metric_cast_start hz G
+    have hFmetric : F.flow.base.metric = G.flow.base.metric := incoming_metric_cast_initial_time hz G
     have hFscalar : F.flow.scalar = G.flow.scalar := by
       funext r y
       change metricScalarAt (F.flow.base.metric r) y = metricScalarAt (G.flow.base.metric r) y

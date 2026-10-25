@@ -12,60 +12,6 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem scalar_le_four_mul_of_reciprocal_bound_P6L
-    {q Q R Rlast Δ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    (hscalar : Rlast ≤ 2 * Q)
-    (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ C * Δ)
-    (htime : 4 * C * Δ * Q ≤ 1) : R ≤ 4 * Q :=
-  DifferentialGeometry.Analysis.Calculus.le_four_mul_of_inv_max_sub_le
-    hq hqQ hscalar hrec htime
-
-private theorem incoming_riemannNorm_le_of_scalar_le_P6L
-    {P : OrientedThreeStage} {a s : ℝ} (G : P.IncomingSlab a s)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
-    (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
-    {Q t : ℝ} (hQ : 0 < Q) (ht : t ∈ Ico a s) (x : P.Carrier)
-    (hscalar : G.flow.scalar t x ≤ 4 * Q) :
-    G.riemannNorm t x ≤ 4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
-  have hbridge : Perelman.CanonicalNeighborhood.RmNormBoundOn G.flow (2 * Real.sqrt 3) :=
-    fun t y basis horth _ ha =>
-      Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le
-        G.flow t y basis horth ha
-  have h := Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_of_scalar_le
-    (by positivity : 0 ≤ 2 * Real.sqrt 3) hbridge hPhi hpinch
-    (by simp [ThreeSpace] : Module.finrank ℝ ThreeSpace = 3) ht x hQ hscalar
-  exact h.trans_eq (by ring)
-
-private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_P6L
-    {P : OrientedThreeStage} {a s : ℝ} (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
-    (x : G.terminalRegularOpen) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    (hfinal : ∀ t ∈ Ioo a s, q < G.flow.scalar t x.val →
-      |derivWithin (fun v => G.flow.scalar v x.val) (Iic t) t| ≤ C * G.flow.scalar t x.val ^ 2)
-    (hscalar : metricScalarAt L.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
-    (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
-    {t : ℝ} (ht : t ∈ Icc a s) (htime : 4 * C * (s - t) * Q ≤ 1) :
-    Real.sqrt (normSq0S (L.extendedMetric t) x 4 (metricRm04At (L.extendedMetric t) x)) ≤
-      4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
-  have hQ : 0 < Q := hq.trans_le hqQ
-  have hpast (u : ℝ) (hu : u ∈ Ico a s) (htimeu : 4 * C * (s - u) * Q ≤ 1) :
-      G.riemannNorm u x.val ≤ 4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
-    have hrec := L.inv_max_scalar_sub_terminal_le G hq x hfinal hu
-    exact incoming_riemannNorm_le_of_scalar_le_P6L G hPhi hpinch hQ hu x.val
-      (scalar_le_four_mul_of_reciprocal_bound_P6L hq hqQ hscalar hrec htimeu)
-  rcases lt_or_eq_of_le ht.2 with hts | hts
-  · rw [L.extendedMetric_before hts, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
-    exact hpast t ⟨ht.1, hts⟩ htime
-  · subst t
-    rw [L.extendedMetric_terminal]
-    have hnear : ∀ᶠ u in 𝓝[<] s, 4 * C * (s - u) * Q ≤ 1 := by
-      have hc : ContinuousAt (fun u : ℝ => 4 * C * (s - u) * Q) s := by fun_prop
-      have hs : 4 * C * (s - s) * Q < 1 := by simp
-      exact (hc.eventually_lt_const hs).filter_mono nhdsWithin_le_nhds |>.mono fun _ h => h.le
-    apply le_of_tendsto (L.tendsto_riemannNorm x)
-    filter_upwards [hnear, Ioo_mem_nhdsLT G.lt] with u htimeu hu
-    exact hpast u ⟨hu.1.le, hu.2⟩ htimeu
-
 namespace ObservedHistory
 
 universe u
@@ -170,7 +116,7 @@ theorem exists_survivor_footprint_flow_curvature_bound
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4
           (metricRm04At (localPullMetric _ _ _) _)) ≤ _
         rw [normSq0S_metricRm04At_localPullMetric]
-        exact incoming_extended_riemannNorm_le_of_terminal_scalar_le_P6L G L x hq hqQ
+        exact incoming_extended_riemannNorm_le_of_terminal_scalar_le G L x hq hqQ
           (hfinal x hx) (hscalar x hx) hPhi hpinchFinal ⟨hlastt, ht.2⟩ htime4
       · obtain ⟨j, hf, hl, htj⟩ :=
           H.exists_old_stage_at_time_P6L first last (hc.trans ht.1) (lt_of_not_ge hlastt)

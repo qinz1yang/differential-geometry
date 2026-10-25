@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawBoundaryGluing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillWidth
 
 set_option autoImplicit false
 
@@ -39,16 +40,6 @@ private theorem rawBoundaryAssemblyPieces {N : CompactCarrier.{u}}
     · exact ⟨GC.transport eC hposC⟩
     · exact ⟨GD.transport eD hposD⟩
   exact ⟨fun i => Classical.choice (hR i)⟩
-
-private theorem rawBoundaryAssemblyScale {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε)
-    (s : EuclideanHalfSpace 1) :
-    halfSpaceScale hδ (halfSpaceScale hε s) = halfSpaceScale (mul_pos hδ hε) s := by
-  apply Subtype.ext
-  ext i
-  fin_cases i
-  change (halfSpaceScale hδ (halfSpaceScale hε s)).val 0 =
-    (halfSpaceScale (mul_pos hδ hε) s).val 0
-  simp only [halfSpaceScale_coord, mul_assoc]
 
 variable {n : ℕ} (E1 : BoundaryTori C 1) (E2 : BoundaryTori D (n + 1))
   (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
@@ -116,7 +107,7 @@ theorem exists_rawBoundary
     have hscaled : (p.1, halfSpaceScale hε p.2) ∈ halfCollarSource :=
       halfSpaceScale_mem hε hε1 hp
     rw [hport i (p.1, halfSpaceScale hε p.2) hscaled]
-    rw [rawBoundaryAssemblyScale]
+    rw [halfSpaceScale_comp]
   · intro j
     exact (hmatch j).trans (hmatching j)
 

@@ -132,7 +132,7 @@ theorem exists_minimizing_curve_speed
     intro x v
     exact Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := ThreeModel) g x v
   obtain ⟨v, hv, hnorm⟩ :=
-    Riemannian.Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+    Riemannian.Exponential.minExp_of_ne_top
       g hEnorm p q hfin
   let γ : ℝ → Q.Carrier := Riemannian.Exponential.intrinsicGeodesic g hEnorm p v
   let c : ℝ := Real.sqrt (g.inner p v v)

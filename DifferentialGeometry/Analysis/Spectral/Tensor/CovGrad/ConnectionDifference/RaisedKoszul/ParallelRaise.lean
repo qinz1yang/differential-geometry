@@ -63,7 +63,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 theorem operatorFieldComposition_zero_right (g : SmoothRiemannianMetric I M) (a b c : ℕ)
     (Φ : SmoothCcTensor g b c) :
     ccOperatorFieldComp (I := I) (M := M) g a b c Φ (0 : SmoothCcTensor g a b) = 0 := by
-  have h := operatorFieldComposition_add_right (I := I) (M := M) g a b c Φ 0 0
+  have h := DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_add_right (I := I) (M := M) g a b c Φ 0 0
   rw [add_zero] at h
   have h0 : ccOperatorFieldComp (I := I) (M := M) g a b c Φ 0 + (0 : SmoothCcTensor g a c) =
       ccOperatorFieldComp (I := I) (M := M) g a b c Φ 0 +
@@ -85,20 +85,6 @@ theorem iteratedCovGrad_eq_zero_of_covGrad_eq_zero (g : SmoothRiemannianMetric I
   | succ k ih =>
       rw [iteratedCovGrad_succ, ih, covGrad_zero]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma operatorFieldApplicationLeibnizPsi_order_zero (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (i : ℕ) :
-    operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0 =
-      iteratedCovGrad (I := I) g b c i Φ := by
-  induction i with
-  | zero => rfl
-  | succ i ih =>
-      change covGrad (I := I) (M := M) g b (c + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0) =
-          iteratedCovGrad (I := I) g b c (i + 1) Φ
-      rw [ih, iteratedCovGrad_succ]
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem iteratedCovGrad_operatorFieldCompose_of_covGrad_right_eq_zero
     (g : SmoothRiemannianMetric I M) (a b c : ℕ)
@@ -111,7 +97,7 @@ theorem iteratedCovGrad_operatorFieldCompose_of_covGrad_right_eq_zero
   classical
   rw [iteratedCovGrad_operatorFieldComposition_eq (I := I) (M := M) g a b c Φ W i]
   rw [Finset.sum_eq_single 0]
-  · rw [iteratedCovGrad_zero, operatorFieldApplicationLeibnizPsi_order_zero]
+  · rw [iteratedCovGrad_zero, operatorFieldApplicationLeibnizPsi_zero_right_eq]
     rfl
   · intro k _ hk0
     obtain ⟨k', rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk0

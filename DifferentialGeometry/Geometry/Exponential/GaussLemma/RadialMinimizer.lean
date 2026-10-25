@@ -1209,7 +1209,7 @@ private theorem radial_minimizer_radiality
     rw [hcv₂_eq] at hradial
     exact hradial
 
-private theorem normalBall_radial_minimizer_equality_engine
+theorem normalBall_radial_minimizer_equality_engine
     (g : SmoothRiemannianMetric I M) (p : M) {v : E}
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hball : v ∈ (NormalCoordinates.normalChartAt (I := I) g p).target)
@@ -1417,26 +1417,6 @@ private theorem normalBall_radial_minimizer_equality_engine
       change ψ.symm ((ρ t / S) • v) = _
       rw [hψ_def]
       exact NormalCoordinates.normalChartAt_symm_apply (I := I) g p hwtgt
-
-
-theorem eq_radial_of_pathELength_eq_riemannianEDist
-    (g : SmoothRiemannianMetric I M) (p : M) {v : E}
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hball : v ∈ (NormalCoordinates.normalChartAt (I := I) g p).target)
-    (hsmall_g : Real.sqrt (g.inner p v v) < metricCoerciveExpRadius (I := I) g p)
-    {γ : ℝ → M} {a b : ℝ} (hab : a < b)
-    (hγ : CMDiff[Set.Icc a b] 1 γ)
-    (hγa : γ a = p)
-    (hγb : γ b = expMap (I := I) g p (show TangentSpace I p from v))
-    (hγ_inBall : ∀ t ∈ Set.Icc a b,
-      γ t ∈ (NormalCoordinates.normalChartAt (I := I) g p).source)
-    (hlen : pathELength I γ a b =
-      ENNReal.ofReal (Real.sqrt (g.inner p v v))) :
-    ∃ φ : ℝ → ℝ, MonotoneOn φ (Set.Icc a b) ∧ φ a = 0 ∧ φ b = 1 ∧
-      ∀ t ∈ Set.Icc a b,
-        γ t = expMap (I := I) g p (show TangentSpace I p from (φ t • v)) := by
-  exact normalBall_radial_minimizer_equality_engine (I := I) g p hEnorm hball
-    hsmall_g hab hγ hγa hγb hγ_inBall hlen
 
 end RadialUniqueMinimizer
 
@@ -1671,7 +1651,7 @@ private theorem exists_forward_confinement_to_smallBall
   · intro t ht; exact (hmemS t ht).1
   · intro t ht; exact (hmemS t ht).2
 
-private theorem local_radial_identification_of_minimizer_engine
+theorem local_radial_identification_of_minimizer_engine
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {γ : ℝ → M} {a b : ℝ}
@@ -1744,25 +1724,9 @@ private theorem local_radial_identification_of_minimizer_engine
     have := hφ_eq (t₀ + s) hs'
     rw [hq_def]; exact this
 
-
-theorem exists_radial_reparam_of_minimizer
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {γ : ℝ → M} {a b : ℝ}
-    (hγ : CMDiff[Icc a b] 1 γ)
-    (hmin : riemannianEDist I (γ a) (γ b) = pathELength I γ a b)
-    (hfin : pathELength I γ a b ≠ ⊤)
-    {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) :
-    ∃ δ : ℝ, 0 < δ ∧ Icc t₀ (t₀ + δ) ⊆ Icc a b ∧
-      ∃ (v : TangentSpace I (γ t₀)) (σ : ℝ → ℝ),
-        MonotoneOn σ (Icc 0 δ) ∧ σ 0 = 0 ∧
-        ∀ s : ℝ, s ∈ Icc 0 δ →
-          γ (t₀ + s) = expMap (I := I) g (γ t₀) (σ s • v) := by
-  exact local_radial_identification_of_minimizer_engine (I := I) g hEnorm hγ hmin hfin ht₀
-
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 omit [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in
-private lemma norm_le_sqrt_inner_div_sqrt_coercive
+lemma norm_le_sqrt_inner_div_sqrt_coercive
     (g : SmoothRiemannianMetric I M) (c : M) (x : E) :
     ‖x‖ ≤ Real.sqrt (g.inner c x x) / Real.sqrt (metricCoerciveConst (I := I) g c) := by
   have hc_pos : 0 < metricCoerciveConst (I := I) g c := metricCoerciveConst_pos (I := I) g c
@@ -2078,7 +2042,6 @@ theorem metricBall_subset_normalBall_of_exp
     rw [hy_eq]; exact hdist_eq
   rw [hdy, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
 
-
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 theorem metricBall_subset_normalBall_of_metric
     (g : SmoothRiemannianMetric I M) (c : M)
@@ -2098,17 +2061,17 @@ theorem metricBall_subset_normalBall_of_metric
     simpa [riemannianEDistOf] using hfin
   have hy' : (riemannianEDist I c y).toReal < metricCoerciveExpRadius (I := I) g c := by
     simpa [riemannianEDistOf] using hy
-  have h := metricBall_subset_normalBall_of_exp (I := I) (M := M) g c hEnorm hfin' hy'
+  have h := DifferentialGeometry.Geometry.Riemannian.metricBall_subset_normalBall_of_exp (I := I) (M := M) g c hEnorm hfin' hy'
   simpa [riemannianEDistOf] using h
 
-private theorem mem_normalChartAt_source_of_dist_engine
+theorem mem_normalChartAt_source_of_dist_engine
     (g : SmoothRiemannianMetric I M) (c : M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {y : M} (hfin : riemannianEDist I c y ≠ ⊤)
     (hy : (riemannianEDist I c y).toReal < metricCoerciveExpRadius (I := I) g c) :
     y ∈ (NormalCoordinates.normalChartAt (I := I) g c).source := by
   obtain ⟨v, hv_target, _hv_dom, _hv_len, hy_eq⟩ :=
-    metricBall_subset_normalBall_of_exp (I := I) g c hEnorm hfin hy
+    DifferentialGeometry.Geometry.Riemannian.metricBall_subset_normalBall_of_exp (I := I) g c hEnorm hfin hy
   set ψ := NormalCoordinates.normalChartAt (I := I) g c with hψ_def
   have hv_symm_source : v ∈ ψ.symm.source := by
     rw [hψ_def]
@@ -2132,7 +2095,7 @@ theorem NormalCoordinates.metricBall_subset_normalChartAt_source
         y = expMap (I := I) g c v ∧
         Real.sqrt (g.inner c v v) = (riemannianEDist I c y).toReal := by
   obtain ⟨v, hv_target, _hv_dom, hv_len, hy_eq⟩ :=
-    metricBall_subset_normalBall_of_exp (I := I) g c hEnorm hfin hy
+    DifferentialGeometry.Geometry.Riemannian.metricBall_subset_normalBall_of_exp (I := I) g c hEnorm hfin hy
   exact ⟨mem_normalChartAt_source_of_dist_engine (I := I) g c hEnorm hfin hy,
     v, hv_target, hy_eq, hv_len⟩
 

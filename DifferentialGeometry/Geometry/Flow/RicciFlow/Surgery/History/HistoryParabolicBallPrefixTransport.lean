@@ -14,13 +14,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open private cast_point cast_point_heq ball_mem_iff_of_metric_heq
-  curvature_sq_eq_of_metric_heq trace_point_heq_of_index_eq
-  lift_restricted_time restricted_controlled_ball from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
-open private regularCrossing_iff_of_samePresentation
-  terminal_curvature_normSq_eq_of_samePresentation from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
+open private cast_point cast_point_heq ball_mem_iff_of_metric_heq lift_restricted_time restricted_controlled_ball from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_sq_eq_of_metric_heq)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (trace_point_heq_of_index_eq)
+open private regularCrossing_iff_of_samePresentation from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
+open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_curvature_normSq_eq_of_samePresentation)
 
 private theorem regularCrossing_iff_of_samePresentation_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}

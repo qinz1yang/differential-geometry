@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
 
 set_option autoImplicit false
 
@@ -124,17 +125,13 @@ theorem zOf_mobiusLogMap (g' : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) 
     zOf (mobiusLogMap g' t p) = ((g' • logPoint p : ℍ) : ℂ) := by
   rw [zOf, mobiusLogMap, logPoint_logCoords]
 
-theorem mobiusLogMap_two' (g' : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) :
-    mobiusLogMap g' t p 2 = p 2 + t :=
-  logCoords_two _ _
-
 theorem zOf_moveTrans (t : ℝ) (p : ModelCoordinates) : zOf (moveTrans t p) = zOf p := by
   change zOf (mobiusLogMap _ t p) = _
   rw [zOf_mobiusLogMap, coe_glOfDet'_smul]
   simp [transMatrix, zOf]
 
 theorem moveTrans_two (t : ℝ) (p : ModelCoordinates) : moveTrans t p 2 = p 2 + t :=
-  mobiusLogMap_two' _ _ _
+  mobiusLogMap_two _ _ _
 
 theorem zOf_rhoZero (c : ℝ) (p : ModelCoordinates) : zOf (rhoZero c p) = σ.refl 0 (zOf p) := by
   change zOf (flipMap c p) = _
@@ -157,7 +154,7 @@ theorem zOf_rhoOne (p : ModelCoordinates) : zOf (rhoOne σ p) = σ.refl 1 (zOf p
 
 theorem rhoOne_two (p : ModelCoordinates) : rhoOne σ p 2 = -p 2 := by
   change mobiusLogMap _ 0 (flipMap 0 p) 2 = _
-  rw [mobiusLogMap_two', flipMap_two]
+  rw [mobiusLogMap_two, flipMap_two]
   ring
 
 theorem zOf_rhoTwo (c : ℝ) (p : ModelCoordinates) (hp : 0 < (zOf p).im) :
@@ -182,7 +179,7 @@ theorem zOf_rhoTwo (c : ℝ) (p : ModelCoordinates) (hp : 0 < (zOf p).im) :
 
 theorem rhoTwo_two (c : ℝ) (p : ModelCoordinates) : rhoTwo σ c p 2 = c - p 2 := by
   change mobiusLogMap _ 0 (flipMap c p) 2 = _
-  rw [mobiusLogMap_two', flipMap_two]
+  rw [mobiusLogMap_two, flipMap_two]
   ring
 
 theorem pullbackMetric_moveTrans (t : ℝ) :

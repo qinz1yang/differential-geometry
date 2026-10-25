@@ -275,7 +275,7 @@ theorem exists_flowBand_diffeomorph_of_contMDiffOn {m : ℕ} (hdim : Module.finr
 
 omit [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] in
-private theorem mfderiv_ne_zero_of_mvfderiv_pos {η : M → ℝ} {x : M}
+theorem mfderiv_ne_zero_of_mvfderiv_pos {η : M → ℝ} {x : M}
     {v : TangentSpace I x} (h : 0 < mvfderiv (I := I) η x v) : mfderiv I 𝓘(ℝ, ℝ) η x ≠ 0 := by
   intro h0
   have hz : mvfderiv (I := I) η x v = 0 := by

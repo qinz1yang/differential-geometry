@@ -444,7 +444,7 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 open DifferentialGeometry.Integral.Measure
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma covApply_sub_eventuallyEq_mlieBracket
+lemma covApply_sub_eventuallyEq_mlieBracket
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.torsion = 0)
     {A B : Π b : M, TangentSpace I b} {x : M}
     (hAnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% A) b)
@@ -455,7 +455,7 @@ private lemma covApply_sub_eventuallyEq_mlieBracket
   exact (CovariantDerivative.torsion_eq_zero_iff (cov := cov)).mp htor hAb hBb
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma cov_covApply_sub_eq_cov_mlieBracket
+lemma cov_covApply_sub_eq_cov_mlieBracket
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.torsion = 0)
     {A B : Π b : M, TangentSpace I b} {x : M}
     (hAnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% A) b)

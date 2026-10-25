@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
+import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
 
 noncomputable section
 
@@ -590,18 +591,6 @@ theorem eLpNorm_p_star_le_const_mul_wkpNorm_of_memWkp
 end EuclideanSubcritical
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private lemma tsupport_pou_mul_subset_tsupport_pou_subcrit
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M) (u : M → ℝ) :
-    tsupport (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) ⊆
-      tsupport (ρ α : M → ℝ) := by
-  have h_eq : (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) =
-      (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x • u x) := by
-    funext x; rfl
-  rw [h_eq]
-  exact tsupport_smul_subset_left
-    (f := fun x : M => ((ρ α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) (g := u)
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private lemma measurable_pou_mul_subcrit
     (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M)
     {u : M → ℝ} (hu : Measurable u) :
@@ -610,7 +599,7 @@ private lemma measurable_pou_mul_subcrit
     (ρ α).contMDiff.continuous
   exact hcont.measurable.mul hu
 
-private lemma toEuclidean_extChartAt_tsupport_pou_compact_subset
+lemma toEuclidean_extChartAt_tsupport_pou_compact_subset
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] (α : M) :
     IsCompact (toEuclidean ''
         ((extChartAt I α) ''
@@ -642,7 +631,7 @@ private lemma toEuclidean_extChartAt_tsupport_pou_compact_subset
   rw [← hxz]
   exact (extChartAt I α).map_source (hTα_ext_source hx_support)
 
-private lemma tsupport_chartPushedRaw_pou_mul_subset
+lemma tsupport_chartPushedRaw_pou_mul_subset
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (α : M) (u : M → ℝ) :
     tsupport (chartPushedRaw (I := I) (M := M) α
@@ -691,7 +680,7 @@ private lemma tsupport_chartPushedRaw_pou_mul_subset
   rw [tsupport]
   exact hK_closed.closure_subset_iff.mpr h_support_sub
 
-private lemma hasCompactSupport_chartPushedRaw_pou_mul
+lemma hasCompactSupport_chartPushedRaw_pou_mul
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] (α : M) (u : M → ℝ) :
     HasCompactSupport (chartPushedRaw (I := I) (M := M) α
       (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
@@ -703,7 +692,7 @@ private lemma hasCompactSupport_chartPushedRaw_pou_mul
   exact hK_compact.of_isClosed_subset (isClosed_tsupport _)
     (tsupport_chartPushedRaw_pou_mul_subset (I := I) (M := M) α u)
 
-private lemma tsupport_chartPushedRaw_pou_mul_subset_target
+lemma tsupport_chartPushedRaw_pou_mul_subset_target
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] (α : M) (u : M → ℝ) :
     tsupport (chartPushedRaw (I := I) (M := M) α
       (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
@@ -818,7 +807,7 @@ private theorem perChart_eLpNorm_pStar_le
   refine ⟨K_α, hK_α_ne_top, ?_⟩
   intro u hu_meas hu
   have h_support : tsupport (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) ⊆ Kα :=
-    tsupport_pou_mul_subset_tsupport_pou_subcrit (I := I) (M := M) ρ α u
+    tsupport_pou_mul_fun_subset (I := I) (M := M) ρ α u
   have h_meas : Measurable (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) :=
     measurable_pou_mul_subcrit (I := I) (M := M) ρ α hu_meas
   have h_bridge :
@@ -943,129 +932,6 @@ private lemma perChartConst_pStar_bound
         wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u :=
   (Classical.choose_spec (perChart_eLpNorm_pStar_le
     (I := I) (M := M) g hp_one hp_dim α)).2 hu_meas hu
-
-private theorem sobolev_embedding_chart_subcritical_measurable
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    [NeZero (Module.finrank ℝ E)]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (Module.finrank ℝ E : ℝ)) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ {u : M → ℝ}, Measurable u →
-        MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p) u →
-      eLpNorm u
-        (ENNReal.ofReal
-          ((Module.finrank ℝ E : ℝ) * p / ((Module.finrank ℝ E : ℝ) - p)))
-        (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M))
-      ≤ ENNReal.ofReal C *
-          wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u := by
-  classical
-  set p_real_star : ℝ := (Module.finrank ℝ E : ℝ) * p / ((Module.finrank ℝ E : ℝ) - p)
-    with hp_real_star_def
-  set p_star : ℝ≥0∞ := ENNReal.ofReal p_real_star with hp_star_def
-  set d : ℕ := Module.finrank ℝ E with hd_def
-  have hd_pos : 0 < d := NeZero.pos d
-  have hp_pos : 0 < p := by linarith
-  have hp_star_real_pos : 0 < p_real_star := by
-    rw [hp_real_star_def]
-    apply div_pos (mul_pos (by exact_mod_cast hd_pos) hp_pos)
-    linarith
-  have hp_star_real_ge_p : p ≤ p_real_star := by
-    rw [hp_real_star_def, le_div_iff₀ (by linarith : 0 < (d : ℝ) - p)]
-    nlinarith [hp_pos]
-  have hp_star_real_one : 1 ≤ p_real_star := le_trans hp_one hp_star_real_ge_p
-  have hp_star_one : (1 : ℝ≥0∞) ≤ p_star := by
-    rw [hp_star_def, ← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp_star_real_one
-  set S : Finset M := DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
-    (I := I) (M := M) with hS_def
-  set D : ℝ≥0∞ :=
-    ∑ α ∈ S, perChartConst_pStar (I := I) (M := M) g hp_one hp_dim α
-    with hD_def
-  have hD_ne_top : D ≠ ⊤ := by
-    rw [hD_def]
-    apply ENNReal.sum_ne_top.mpr
-    intro α _
-    exact perChartConst_pStar_ne_top (I := I) (M := M) g hp_one hp_dim α
-  refine ⟨max 1 D.toReal, ?_, ?_⟩
-  · exact le_trans zero_le_one (le_max_left _ _)
-  intro u hu_meas hu
-  have h_eLpNorm_eq :
-      eLpNorm u p_star (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) =
-        eLpNorm (∑ α ∈ S, fun x : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) x * u x) p_star
-          (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) := by
-    refine eLpNorm_congr_ae ?_
-    refine Filter.Eventually.of_forall (fun x => ?_)
-    rw [Finset.sum_apply]
-    change u x = ∑ α ∈ S,
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x * u x
-    exact chartAtlasPOU_pou_decomp_subcritical (I := I) (M := M) u x
-  rw [h_eLpNorm_eq]
-  have h_aesm : ∀ α ∈ S,
-      AEStronglyMeasurable
-        (fun x : M =>
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-            : C^∞⟮I, M; ℝ⟯) x * u x)
-        (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) := by
-    intro α _
-    have h_meas : Measurable (fun x : M =>
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * u x) :=
-      measurable_pou_mul_subcrit (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α hu_meas
-    exact h_meas.aestronglyMeasurable
-  have h_minkowski :
-      eLpNorm (∑ α ∈ S, fun x : M =>
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-            : C^∞⟮I, M; ℝ⟯) x * u x) p_star
-        (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) ≤
-        ∑ α ∈ S, eLpNorm
-          (fun x : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) x * u x) p_star
-          (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) :=
-    eLpNorm_sum_le hp_star_one
-  refine h_minkowski.trans ?_
-  have h_each : ∀ α ∈ S,
-      eLpNorm
-          (fun x : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) x * u x) p_star
-          (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) ≤
-        perChartConst_pStar (I := I) (M := M) g hp_one hp_dim α *
-          wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u := by
-    intro α _
-    exact perChartConst_pStar_bound (I := I) (M := M) g hp_one hp_dim α hu_meas hu
-  have h_sum_le :
-      (∑ α ∈ S, eLpNorm
-          (fun x : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) x * u x) p_star
-          (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M))) ≤
-        ∑ α ∈ S,
-          perChartConst_pStar (I := I) (M := M) g hp_one hp_dim α *
-            wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u :=
-    Finset.sum_le_sum h_each
-  refine h_sum_le.trans ?_
-  rw [← Finset.sum_mul]
-  change D * wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u ≤
-    ENNReal.ofReal (max 1 D.toReal) *
-      wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u
-  gcongr
-  have hD_eq : ENNReal.ofReal D.toReal = D := ENNReal.ofReal_toReal hD_ne_top
-  have h_max_le :
-      ENNReal.ofReal D.toReal ≤ ENNReal.ofReal (max 1 D.toReal) :=
-    ENNReal.ofReal_le_ofReal (le_max_right _ _)
-  rw [hD_eq] at h_max_le
-  exact h_max_le
 
 theorem sobolev_closed
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]

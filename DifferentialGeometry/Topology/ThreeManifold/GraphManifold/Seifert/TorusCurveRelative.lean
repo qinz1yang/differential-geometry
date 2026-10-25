@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBi
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
 
 set_option autoImplicit false
 
@@ -16,36 +17,6 @@ open AnnulusStraightening
 
 section SquareShift
 
-theorem sqCoordInv_mem_Ioo (y : ℝ) : sqCoordInv y ∈ Ioo (0 : ℝ) 1 := by
-  have h1 := Real.arctan_lt_pi_div_two y
-  have h2 := Real.neg_pi_div_two_lt_arctan y
-  have hpi := Real.pi_pos
-  constructor
-  · unfold sqCoordInv
-    have : -(1 / 2) < Real.arctan y / Real.pi := by
-      rw [lt_div_iff₀ hpi]; linarith
-    linarith
-  · unfold sqCoordInv
-    have : Real.arctan y / Real.pi < 1 / 2 := by
-      rw [div_lt_iff₀ hpi]; linarith
-    linarith
-
-theorem contDiffOn_sqCoord_Ioo : ContDiffOn ℝ ∞ sqCoord (Ioo 0 1) := by
-  intro X hX
-  apply ContDiffAt.contDiffWithinAt
-  have hpi := Real.pi_pos
-  have harg : Real.pi * (X - 1 / 2) ∈ Ioo (-(Real.pi / 2)) (Real.pi / 2) := by
-    constructor <;> nlinarith [hX.1, hX.2]
-  have h1 : ContDiff ℝ ∞ (fun X : ℝ => Real.pi * (X - 1 / 2)) :=
-    contDiff_const.mul (contDiff_id.sub contDiff_const)
-  exact (Real.contDiffAt_tan.mpr (Real.cos_pos_of_mem_Ioo harg).ne').comp X h1.contDiffAt
-
-theorem contDiff_sqCoordInv' : ContDiff ℝ ∞ sqCoordInv :=
-  contDiff_const.add (Real.contDiff_arctan.div_const _)
-
-theorem sqCoord_half' : sqCoord (1 / 2) = 0 := by
-  simp [sqCoord]
-
 theorem sqCoordInv_zero : sqCoordInv 0 = 1 / 2 := by
   simp [sqCoordInv]
 
@@ -56,18 +27,18 @@ def sqShiftInv (b c y : ℝ) : ℝ := sqCoordInv (sqCoord (y - b) - sqCoord (c -
 variable {b c : ℝ}
 
 theorem sqShift_mem (u : ℝ) : sqShift b c u ∈ Ioo b (b + 1) := by
-  have := sqCoordInv_mem_Ioo (sqCoord u + sqCoord (c - b))
+  have := sqCoordInv_mem (sqCoord u + sqCoord (c - b))
   exact ⟨by unfold sqShift; linarith [this.1], by unfold sqShift; linarith [this.2]⟩
 
 theorem sqShiftInv_mem (y : ℝ) : sqShiftInv b c y ∈ Ioo (0 : ℝ) 1 :=
-  sqCoordInv_mem_Ioo _
+  sqCoordInv_mem _
 
 theorem sub_mem_Ioo_of_mem {y : ℝ} (hy : y ∈ Ioo b (b + 1)) : y - b ∈ Ioo (0 : ℝ) 1 :=
   ⟨by linarith [hy.1], by linarith [hy.2]⟩
 
 theorem sqShift_half (hc : c ∈ Ioo b (b + 1)) : sqShift b c (1 / 2) = c := by
   unfold sqShift
-  rw [sqCoord_half', zero_add, sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hc)]
+  rw [sqCoord_half, zero_add, sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hc)]
   ring
 
 theorem sqShiftInv_self : sqShiftInv b c c = 1 / 2 := by
@@ -86,13 +57,13 @@ theorem sqShift_sqShiftInv {y : ℝ} (hy : y ∈ Ioo b (b + 1)) :
   ring
 
 theorem contDiffOn_sqShift (b c : ℝ) : ContDiffOn ℝ ∞ (sqShift b c) (Ioo 0 1) :=
-  contDiffOn_const.add (contDiff_sqCoordInv'.comp_contDiffOn
-    (contDiffOn_sqCoord_Ioo.add contDiffOn_const))
+  contDiffOn_const.add (contDiff_sqCoordInv.comp_contDiffOn
+    (contDiffOn_sqCoord.add contDiffOn_const))
 
 theorem contDiffOn_sqShiftInv (b c : ℝ) :
     ContDiffOn ℝ ∞ (sqShiftInv b c) (Ioo b (b + 1)) := by
-  refine contDiff_sqCoordInv'.comp_contDiffOn (ContDiffOn.sub ?_ contDiffOn_const)
-  exact contDiffOn_sqCoord_Ioo.comp (contDiff_id.sub contDiff_const).contDiffOn
+  refine contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.sub ?_ contDiffOn_const)
+  exact contDiffOn_sqCoord.comp (contDiff_id.sub contDiff_const).contDiffOn
     (fun y hy => sub_mem_Ioo_of_mem hy)
 
 end SquareShift
@@ -144,10 +115,6 @@ theorem exists_torusLiftDiffeomorph_band (φ : TDiff) {U : Set Torus} (hU : IsOp
   have h := lift_eq_self_of_convex Φ.continuous hlift hC
     (fun q hq => hφU _ (hεU q ((hmem q).mp hq))) ((hmem 0).mpr (by simpa using hε)) hΦ0
   exact ⟨ε, hε, hεU, Φ, hlift, hdeck, fun p hp => h p ((hmem p).mpr hp)⟩
-
-theorem betaCircle_cexp' (y : ℝ) : betaCircle (cexp y) = torusCover (0, y) := by
-  rw [torusCover_eq]
-  exact Prod.ext cexp_zero.symm rfl
 
 theorem torusCover_not_mem_image_of_int {B : Set (ℝ × ℝ)}
     (hB : ∀ q ∈ B, ∀ k : ℤ, q.2 ≠ k) {p : ℝ × ℝ} {k : ℤ} (hp : p.2 = k) :
@@ -214,7 +181,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
     have hni : ∀ y, ∀ k : ℤ, (c y).1 ≠ θ + k := by
       intro y k hk
       apply hne (cexp y)
-      rw [betaCircle_cexp', hlift, torusCover_eq]
+      rw [betaCircle_cexp, hlift, torusCover_eq]
       change cexp (c y).1 = cexp θ
       rw [hk, cexp_add_int]
     have hall := mem_Ioo_of_forall_ne (f := fun y => (c y).1) (a := θ - 1) (b := θ)
@@ -421,7 +388,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
     set t : ℝ := Int.fract (rep w) with ht
     have hw : w = cexp t := by
       rw [ht, Int.fract, sub_eq_add_neg, ← Int.cast_neg, cexp_add_int, cexp_rep]
-    rw [hw, betaCircle_cexp']
+    rw [hw, betaCircle_cexp]
     change (Q.symm (φ (torusCover (0, t)))).1 = 1
     rcases eq_or_lt_of_le (Int.fract_nonneg (rep w)) with h0 | h0
     · rw [← ht] at h0
@@ -470,7 +437,7 @@ theorem forall_betaHeight_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix
   set g : ℝ → ℝ := fun y => (Φ (0, y)).1 with hgdef
   have hg : ContDiff ℝ ∞ g := Φ.contDiff.fst.comp (contDiff_const.prodMk contDiff_id)
   have hfg (t : ℝ) : (φ (betaCircle (cexp t))).1 = cexp (g t) := by
-    rw [betaCircle_cexp', hlift, torusCover_eq]
+    rw [betaCircle_cexp, hlift, torusCover_eq]
   set θ : ℝ := Int.fract (rep s) with hθ
   have hσ : cexp θ = s := cexp_fract_rep s
   have hθ0 : θ ≠ 0 := fun h0 => hs1 (by rw [← hσ, h0, cexp_zero])

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.St
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowSpatialCanonical
 
 set_option autoImplicit false
 
@@ -27,24 +28,6 @@ universe u
 private local instance s16gWindowSigmaCompact (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
-
-private theorem s16g_nonempty_window_tangentOrientation (D : ℝ) :
-    Nonempty (TangentOrientationSection (standardCapWindow D)) := by
-  let e := (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)).symm
-  let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation
-    (EuclideanSpace ℝ (Fin 3))
-    (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin 3)) e
-      ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
-  obtain ⟨O, _⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
-      (𝓡 3) o
-  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
-  let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) 3 :=
-    cast (congrArg (fun n =>
-      DifferentialGeometry.ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) n) hdim) O
-  let oE : TangentOrientationSection (EuclideanSpace ℝ (Fin 3)) :=
-    { orientation := O₃.orientation, locally_constant := O₃.locally_constant }
-  exact ⟨oE.restrictOpen (standardCapWindow D)⟩
 
 theorem isPreconnected_frontier_of_forall_ne_neck {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -290,7 +273,7 @@ theorem exists_birth {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       rw [inv_le_iff_one_le_mul₀ hRpos, mul_comm]
       exact h1
     linarith only [h2]
-  obtain ⟨o⟩ := s16g_nonempty_window_tangentOrientation D
+  obtain ⟨o⟩ := nonempty_window_tangentOrientation D
   have hOW : OrientedWitness S' o δ0 standardModelKappa z T :=
     hwit Q T hT0 (hTθ.trans hθΘ) S' hS'sol
       (fun τ hτ' i hi v => by rw [← hSS' τ hτ']; exact (hclose τ hτ').1 i hi v) o z

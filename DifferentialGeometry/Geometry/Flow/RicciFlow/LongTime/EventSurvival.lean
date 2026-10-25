@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventProtectedBalls
 
 set_option autoImplicit false
 
@@ -26,29 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-private theorem inner_symm_S140
-    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (Φ : PartialDiffeomorph I J M N ∞)
-    (hinner : ∀ x ∈ Φ.source, ∀ v w : TangentSpace I x,
-      g.inner x v w = h.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
-    {y : N} (hy : y ∈ Φ.target) (v w : TangentSpace J y) :
-    h.inner y v w = g.inner (Φ.symm y)
-      (mfderiv J I Φ.symm y v) (mfderiv J I Φ.symm y w) := by
-  have hright : Φ (Φ.symm y) = y := Φ.right_inv' hy
-  have heq : (Φ : M → N) ∘ (Φ.symm : N → M) =ᶠ[𝓝 y] id := by
-    filter_upwards [Φ.open_target.mem_nhds hy] with z hz
-    exact Φ.right_inv' hz
-  have hd (u : TangentSpace J y) :
-      (mfderiv I J Φ (Φ.symm y) : E →L[ℝ] F) (mfderiv J I Φ.symm y u) = u := by
-    have hc := mfderiv_comp_apply y (Φ.mdifferentiableAt (by simp) (Φ.symm.map_source' hy))
-      (Φ.symm.mdifferentiableAt (by simp) hy) u
-    rw [heq.mfderiv_eq, mfderiv_id] at hc
-    exact hc.symm
-  have hh := hinner (Φ.symm y) (Φ.symm.map_source' hy)
-    (mfderiv J I Φ.symm y v) (mfderiv J I Φ.symm y w)
-  rw [hd v, hd w] at hh
-  exact (congrArg (fun z : N => h.inner z v w) hright).symm.trans hh.symm
-
 end helper
 
 theorem terminal_ball_survives {P Q : OrientedThreeStage.{u}} {a s : ℝ}
@@ -73,7 +51,7 @@ theorem terminal_ball_survives {P Q : OrientedThreeStage.{u}} {a s : ℝ}
   have hinverse (y : Q.Carrier) (hy : y ∈ F.target) (v w : TangentSpace ThreeModel y) :
       E.outputMetric.inner y v w = E.terminal.metric.inner (F.symm y)
         (mfderiv ThreeModel ThreeModel F.symm y v) (mfderiv ThreeModel ThreeModel F.symm y w) :=
-    inner_symm_S140
+    PartialDiffeomorph.inner_symm_of_partialDiffeomorph_inner
       E.terminal.metric E.outputMetric F (fun x hx v w => (hmetric x hx v w).symm) hy v w
   have hcenter : F.symm q = p := by
     rw [← hpq]

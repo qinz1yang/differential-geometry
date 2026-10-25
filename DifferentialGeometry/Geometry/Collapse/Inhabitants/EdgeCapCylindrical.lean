@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
 import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
+import DifferentialGeometry.Topology.Manifold.AddCircle.CircleSimpHGI
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +27,7 @@ theorem capAngle_coe (t : ℝ) :
       Complex.orthonormalBasisOneI.repr (Circle.exp (2 * Real.pi * t)).val := by
   change Complex.orthonormalBasisOneI.repr
     (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))).val = _
-  rw [DifferentialGeometry.Topology.Ehresmann.CircleFibre.diffeomorphCircle_coe]
+  rw [AddCircle.diffeomorphCircle_apply_coe]
 
 theorem capAngle_smooth : ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞ capAngle := capAngle.contMDiff
 

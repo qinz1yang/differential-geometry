@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlan
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredExchange
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSeamChart
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeamR4C
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 
 set_option autoImplicit false
 noncomputable section
@@ -49,15 +50,6 @@ theorem seam_tangent_eq_of_real {F₁ F₂ : ℂ → M} {S : Set ℂ} {a : ℝ} 
     (uniqueDiffOn_Icc (by linarith) 0 ⟨by linarith, ha.le⟩).uniqueMDiffWithinAt
   have h := congrArg (fun L : ℝ →L[ℝ] E => L 1) (huniq.eq h₁ h₂')
   exact h
-
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem mfderivWithin_congr_R13 {F G : ℂ → M} {H : Set ℂ} (heq : EqOn F G H) {z : ℂ}
-    (hz : z ∈ H) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
-      (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z) := by
-  have hd := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
-  ext w
-  exact congrArg (fun D : ℂ →L[ℝ] E => D w) hd
 
 theorem bijective_fderiv_partialDiffeomorph
     (χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞) {x : ℂ} (hx : x ∈ χ.source) :
@@ -263,7 +255,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies
       clear! E M
       exact fderivWithin_eq_of_hasFDerivWithinAt_cornered_R13
         hχd.hasFDerivAt.hasFDerivWithinAt (hSuniq z hz)
-    exact (mfderivWithin_congr_R13 hF₁S hz).trans
+    exact (seam_mfderivWithin_congr hF₁S hz).trans
       ((mfderivWithin_comp_eq (hSuniq z hz) (hUd _ (hχS hz))
         hχd.differentiableWithinAt).trans
         (congrArg (fun D : ℂ →L[ℝ] ℂ =>
@@ -272,7 +264,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ ∘ conj) S z) =
       (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G₂ z)).comp (fderivWithin ℝ G₂ S z) := by
     intro z hz
-    exact (mfderivWithin_congr_R13 hF₂S hz).trans
+    exact (seam_mfderivWithin_congr hF₂S hz).trans
       (mfderivWithin_comp_eq (hSuniq z hz) (hUd _ (hG₂ball hz))
         ((hG₂cd z hz).differentiableWithinAt (by simp)))
   have hi₁ : ∀ z ∈ S, Function.Injective

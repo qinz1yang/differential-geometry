@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.MultilinearIdentities
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Algebra
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg)
@@ -55,53 +56,6 @@ lemma movingMetricDoubleTraceField_self_eq (s : ℕ) :
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma slotInsertEndoCc_add_local (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ s (A + B) =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ s A +
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((endoSlotZeroCcTensor (I := I) (M := M) g₀ s A +
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x) =
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ s A).toSection x +
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x from by
-    rw [SmoothCcTensor.toSection_add]; rfl]
-  rw [add_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A + B) x) = A x + B x from by rw [ContMDiffSection.coe_add]; rfl]
-  rw [slotInsertEndoFib_add_left, add_apply]
-
-set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma metricComparisonEndomorphismField_diff_split_local :
-    metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ := by
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) x) =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ x from by
-    rw [ContMDiffSection.coe_add]; rfl]
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphismField_apply, add_apply]
-  rw [show (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x) = metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x
-    from rfl]
-  rw [metricComparisonEndomorphismField_apply]
-  rw [metricComparisonEndomorphism_eq_diff_add_id (I := I) g₀ g₁ x v]
-  rw [show metricComparisonEndomorphism (I := I) g₀ g₀ x v = v from by
-    rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]]
-
-set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private lemma operatorFieldComposition_slotInsert_id_eq (s c : ℕ) (Φ : SmoothCcTensor g₀ (s + 1) c) :
@@ -135,150 +89,6 @@ private lemma operatorFieldComposition_slotInsert_id_eq (s c : ℕ) (Φ : Smooth
 set_option backward.isDefEq.respectTransparency false in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private lemma movingMetricDoubleTraceField_eq_trace_fullRaised (s : ℕ) :
-    secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ s =
-      ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
-        (cometricDoubleTraceField (I := I) g₀ s)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
-          (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) := by
-  classical
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro Z
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro mm
-  have hLHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ s).toSection x) Z) mm =
-      ∑ c : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel Z
-          (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E) mm)) := by
-    rw [show ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ s).toSection x) Z) =
-        cometricDoubleTraceFib (I := I) g₁ s x Z from rfl]
-    rw [cometricDoubleTraceFib_toModel (I := I) g₁ s x Z]
-    rw [modelDoubleTrace_apply (E := E) s (cometricLmodel (I := I) g₁ x)]
-    rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
-      (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x) (Tensor0SSpace.toModel Z) mm]
-    with_unfolding_all rfl
-  rw [hLHS]
-  have hRHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
-          (cometricDoubleTraceField (I := I) g₀ s)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
-            (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) Z) mm =
-      ∑ a : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel Z
-          (Fin.cons (show E from metricComparisonEndomorphism (I := I) g₀ g₁ x
-              (smoothOrthoFrame (I := I) g₀ x a x))
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x a x : TangentSpace I x) : E) mm)) := by
-    rw [show ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
-          (cometricDoubleTraceField (I := I) g₀ s)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
-            (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) Z) =
-        cometricDoubleTraceFib (I := I) g₀ s x
-          (slotInsertEndoFib (I := I) (M := M) (s + 2) 0 x
-            (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ x) Z) from by
-      rw [operatorFieldComposition_toSection]
-      rfl]
-    rw [cometricDoubleTraceFib_toModel (I := I) g₀ s x]
-    rw [modelDoubleTrace_apply (E := E) s (cometricLmodel (I := I) g₀ x)]
-    rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₀ x
-      (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-      (Tensor0SSpace.toModel
-        (slotInsertEndoFib (I := I) (M := M) (s + 2) 0 x
-          (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ x) Z)) mm]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [slotInsertEndoFib_apply_eval]
-    rw [Fin.update_cons_zero]
-    rfl
-  rw [hRHS]
-  have hGrep : ∀ a : Fin (Module.finrank ℝ E),
-      (show E from metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x)) =
-        ∑ c : Fin (Module.finrank ℝ E),
-          (g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x) (smoothOrthoFrame (I := I) g₁ x c x)) •
-            (smoothOrthoFrame (I := I) g₁ x c x : E) := by
-    intro a
-    have h1 := CurvatureCoefficientDifferenceJetTower.orthoFrame_center_repr (I := I) (M := M) g₁ x
-      (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))
-    rw [show (show E from metricComparisonEndomorphism (I := I) g₀ g₁ x
-        (smoothOrthoFrame (I := I) g₀ x a x)) =
-        metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x) from rfl]
-    conv_lhs => rw [h1]
-    refine Finset.sum_congr rfl fun c _ => ?_
-    congr 1
-    rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x c x)
-      (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))]
-    rw [show g₁.inner x (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))
-        (smoothOrthoFrame (I := I) g₁ x c x) =
-        g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-          (smoothOrthoFrame (I := I) g₁ x c x) from by
-      rw [metricComparisonEndomorphism_apply]
-      rw [inverseMetricSharpFib_inner (I := I) g₁ x
-        (g0FlatCLM (I := I) g₀ x (smoothOrthoFrame (I := I) g₀ x a x))
-        (smoothOrthoFrame (I := I) g₁ x c x)]
-      rw [show cotangentToDualLinear (I := I) (x := x)
-          (g0FlatCLM (I := I) g₀ x (smoothOrthoFrame (I := I) g₀ x a x))
-          (smoothOrthoFrame (I := I) g₁ x c x) =
-          cotangentToDual (I := I) (x := x)
-            (g0FlatCLM (I := I) g₀ x (smoothOrthoFrame (I := I) g₀ x a x))
-            (smoothOrthoFrame (I := I) g₁ x c x) from rfl]
-      rw [cotangentToDual_g0FlatCLM]]
-  symm
-  calc (∑ a : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel Z
-          (Fin.cons (show E from metricComparisonEndomorphism (I := I) g₀ g₁ x
-              (smoothOrthoFrame (I := I) g₀ x a x))
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x a x : TangentSpace I x) : E) mm)))
-      = ∑ a : Fin (Module.finrank ℝ E), ∑ c : Fin (Module.finrank ℝ E),
-          (g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-            (smoothOrthoFrame (I := I) g₁ x c x)) *
-          Tensor0SSpace.toModel Z
-            (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
-              (Fin.cons ((smoothOrthoFrame (I := I) g₀ x a x : TangentSpace I x) : E) mm)) := by
-        refine Finset.sum_congr rfl fun a _ => ?_
-        rw [hGrep a]
-        exact toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
-          (Module.finrank ℝ E)
-          (fun c => g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-            (smoothOrthoFrame (I := I) g₁ x c x))
-          (fun c => (smoothOrthoFrame (I := I) g₁ x c x : E))
-          (Fin.cons ((smoothOrthoFrame (I := I) g₀ x a x : TangentSpace I x) : E) mm)
-    _ = ∑ c : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
-          (g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-            (smoothOrthoFrame (I := I) g₁ x c x)) *
-          Tensor0SSpace.toModel Z
-            (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
-              (Fin.cons ((smoothOrthoFrame (I := I) g₀ x a x : TangentSpace I x) : E) mm)) :=
-        Finset.sum_comm
-    _ = ∑ c : Fin (Module.finrank ℝ E),
-          Tensor0SSpace.toModel Z
-            (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
-              (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E) mm)) := by
-        refine Finset.sum_congr rfl fun c _ => ?_
-        have hsum := toModel_cons_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
-          ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
-          (Module.finrank ℝ E)
-          (fun a => g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-            (smoothOrthoFrame (I := I) g₁ x c x))
-          (fun a => (smoothOrthoFrame (I := I) g₀ x a x : E)) mm
-        rw [← hsum]
-        have hrep0 := CurvatureCoefficientDifferenceJetTower.orthoFrame_center_repr (I := I) (M := M) g₀ x
-          (smoothOrthoFrame (I := I) g₁ x c x)
-        with_unfolding_all exact
-          (congrArg (fun u : TangentSpace I x =>
-            Tensor0SSpace.toModel Z
-              (Fin.cons (smoothOrthoFrame (I := I) g₁ x c x) (Fin.cons u mm))) hrep0.symm)
-
-set_option backward.isDefEq.respectTransparency false in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
 private lemma movingMetricDoubleTraceField_cross_split (s : ℕ) :
     secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ s =
       ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
@@ -286,8 +96,8 @@ private lemma movingMetricDoubleTraceField_cross_split (s : ℕ) :
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) +
       cometricDoubleTraceField (I := I) g₀ s := by
-  rw [movingMetricDoubleTraceField_eq_trace_fullRaised (I := I) (M := M) g₀ g₁ s]
-  rw [metricComparisonEndomorphismField_diff_split_local (I := I) (M := M) g₀ g₁]
+  rw [pairTrace_decomposition (I := I) (M := M) g₀ g₁ s]
+  rw [CurvatureCoefficientDifferenceJetTower.metricComparisonEndomorphismField_diff_split (I := I) (M := M) g₀ g₁]
   rw [slotInsertEndoCc_add_local (I := I) (M := M) g₀ (s + 1)]
   rw [operatorFieldComposition_add_right (I := I) (M := M) g₀ (s + 2) (s + 2) s
     (cometricDoubleTraceField (I := I) g₀ s)]

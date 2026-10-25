@@ -103,14 +103,14 @@ theorem loop_cycle_decomposition :
       ∃ (vtx : (Σ c, Fin (n c)) ≃ Unit) (edg : (Σ c, Fin (n c)) ≃ Unit),
         ∀ c k, s((fun _ : Unit => ()) (edg ⟨c, k⟩), (fun _ : Unit => ()) (edg ⟨c, k⟩)) =
           s(vtx ⟨c, k⟩, vtx ⟨c, finRotate (n c) k⟩) :=
-  exists_cycle_decomposition_of_degree_two (fun _ : Unit => ()) (fun _ : Unit => ()) (by decide)
+  Combinatorics.exists_cycle_decomposition_of_degree_two (fun _ : Unit => ()) (fun _ : Unit => ()) (by decide)
 
 theorem parallel_pair_cycle_decomposition :
     ∃ (C : Type) (n : C → ℕ), Finite C ∧ (∀ c, 0 < n c) ∧
       ∃ (vtx : (Σ c, Fin (n c)) ≃ Bool) (edg : (Σ c, Fin (n c)) ≃ Bool),
         ∀ c k, s((fun _ : Bool => false) (edg ⟨c, k⟩), (fun _ : Bool => true) (edg ⟨c, k⟩)) =
           s(vtx ⟨c, k⟩, vtx ⟨c, finRotate (n c) k⟩) :=
-  exists_cycle_decomposition_of_degree_two (fun _ : Bool => false) (fun _ : Bool => true)
+  Combinatorics.exists_cycle_decomposition_of_degree_two (fun _ : Bool => false) (fun _ : Bool => true)
     (by decide)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

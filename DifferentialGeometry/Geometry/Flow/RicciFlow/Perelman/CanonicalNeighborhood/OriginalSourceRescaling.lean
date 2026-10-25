@@ -88,7 +88,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
     (metricScalarAt H.metric (ray.point (d i))) hQi hQ heps.le
     (eta := 0) (delta := eps) (by rw [div_self hQ.ne']; simp) (by simp)
   refine ⟨hj.1, ⟨scaled⟩, ?_, ?_⟩
-  · apply closedBall_subset_image_of_metric_lower_crossModel g
+  · apply PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower g
       (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
         ((X.term (H.subseq j)).S.base.metric 0))
       (H.maps j) (ray.point (d i)) (L := 2) hR (by norm_num) (by linarith) hK hj.1

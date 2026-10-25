@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
 set_option autoImplicit false
 
@@ -125,7 +126,7 @@ theorem sphInCore_of_band {z : ℂ} (hz : z ∈ σ.triangle)
   have hc2s : 8 * σ.sphScale < c₂ := by linarith
   have hlow : c₂ - σ.sphScale / 512 ≤ x := by
     have hsq : c₂ ^ 2 ≤ x ^ 2 + y ^ 2 := by
-      rw [← CompactShape.sq_norm_eq_sph ζ]
+      rw [← Geometry.sq_norm_complex ζ]
       exact pow_le_pow_left₀ (by linarith) h2 2
     have hyb : y ^ 2 ≤ (σ.sphScale / 8) ^ 2 := by
       rw [hβ'] at hy2
@@ -207,7 +208,7 @@ theorem sphInCore_of_band {z : ℂ} (hz : z ∈ σ.triangle)
       ((x - τ₂ : ℝ) : ℂ) + ((y - σ.sphScale / 2 : ℝ) : ℂ) * I := by
     apply Complex.ext <;> simp [sphCoreCenter, x, y, τ₂, ζ]
   have hn : ‖σ.rotTwo z - σ.sphCoreCenter‖ ^ 2 = (x - τ₂) ^ 2 + (y - σ.sphScale / 2) ^ 2 := by
-    rw [hcen, CompactShape.sq_norm_eq_sph]
+    rw [hcen, Geometry.sq_norm_complex]
     simp
   have hR : σ.sphCoreRadius - σ.sphCoreMargin = 59 * σ.sphScale / 128 := by
     unfold sphCoreRadius sphCoreMargin
@@ -326,7 +327,7 @@ theorem sphCore_ineqs {ζ : ℂ}
       mul_lt_mul_of_pos_left hx sn2
     have a2 : Real.cos σ.θ₂ * y ≤ y := mul_le_of_le_one_left y0.le cl2
     linarith
-  · have hn : ‖ζ‖ ^ 2 = x ^ 2 + y ^ 2 := sq_norm_eq_sph ζ
+  · have hn : ‖ζ‖ ^ 2 = x ^ 2 + y ^ 2 := Geometry.sq_norm_complex ζ
     rw [hn]
     have e : Real.sin σ.θ₁ * t * (1 - (x ^ 2 + y ^ 2)) - Real.sin σ.θ₁ * (1 - t ^ 2) * x -
         Real.cos σ.θ₁ * (1 + t ^ 2) * y =

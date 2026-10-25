@@ -18,7 +18,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.Coordinates
@@ -30,7 +30,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-private theorem sum_fin_three_fun {A : Type*} [Fintype A]
+theorem sum_fin_three_fun {A : Type*} [Fintype A]
     {B : Type*} [AddCommMonoid B] (F : (Fin 3 -> A) -> B) :
     (∑ slots : Fin 3 -> A, F slots) =
       ∑ a, ∑ b, ∑ c, F ![a, b, c] := by

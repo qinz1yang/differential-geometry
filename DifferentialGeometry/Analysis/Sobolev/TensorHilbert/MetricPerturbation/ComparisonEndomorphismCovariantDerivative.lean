@@ -79,7 +79,7 @@ theorem inverseMetricSharpFib_g0FlatY_contMDiff
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private theorem cotangent_g0FlatY_mdiffAtCotangent
+theorem cotangent_g0FlatY_mdiffAtCotangent
     (g₀ : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     MDiffAtCotangent (I := I)
@@ -192,48 +192,6 @@ theorem endoCov_gInvDiffRaisedField_apply
     rw [hβdef, metricComparisonEndomorphism_apply]]
   abel
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma sqrt_g0_inner_add_le'
-    (g₀ : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
-    Real.sqrt (g₀.inner x (a + b) (a + b)) ≤
-      Real.sqrt (g₀.inner x a a) + Real.sqrt (g₀.inner x b b) := by
-  set na := Real.sqrt (g₀.inner x a a) with hna
-  set nb := Real.sqrt (g₀.inner x b b) with hnb
-  have haa_nn : 0 ≤ g₀.inner x a a := metric_inner_self_nonneg (I := I) (M := M) g₀ x a
-  have hbb_nn : 0 ≤ g₀.inner x b b := metric_inner_self_nonneg (I := I) (M := M) g₀ x b
-  have hsum_nn : 0 ≤ g₀.inner x (a + b) (a + b) :=
-    metric_inner_self_nonneg (I := I) (M := M) g₀ x (a + b)
-  have hna_nn : 0 ≤ na := Real.sqrt_nonneg _
-  have hnb_nn : 0 ≤ nb := Real.sqrt_nonneg _
-  have hna_sq : na ^ 2 = g₀.inner x a a := by rw [hna, Real.sq_sqrt haa_nn]
-  have hnb_sq : nb ^ 2 = g₀.inner x b b := by rw [hnb, Real.sq_sqrt hbb_nn]
-  have hcross : g₀.inner x a b ≤ na * nb := by
-    have habs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x a b
-    rw [← hna, ← hnb] at habs
-    exact le_trans (le_abs_self _) habs
-  have hexpand : g₀.inner x (a + b) (a + b) =
-      g₀.inner x a a + 2 * g₀.inner x a b + g₀.inner x b b := by
-    have h1 : g₀.inner x (a + b) (a + b)
-        = g₀.inner x a (a + b) + g₀.inner x b (a + b) := by
-      rw [map_add (g₀.inner x), add_apply]
-    have h2 : g₀.inner x a (a + b) = g₀.inner x a a + g₀.inner x a b :=
-      map_add (g₀.inner x a) a b
-    have h3 : g₀.inner x b (a + b) = g₀.inner x b a + g₀.inner x b b :=
-      map_add (g₀.inner x b) a b
-    have h4 : g₀.inner x b a = g₀.inner x a b := g₀.symm x b a
-    rw [h1, h2, h3, h4]; ring
-  have hle_sq : g₀.inner x (a + b) (a + b) ≤ (na + nb) ^ 2 := by
-    rw [hexpand]
-    have hsq : (na + nb) ^ 2 = na ^ 2 + 2 * (na * nb) + nb ^ 2 := by ring
-    rw [hsq, hna_sq, hnb_sq]
-    nlinarith [hcross]
-  have hsum_pos_nn : 0 ≤ na + nb := add_nonneg hna_nn hnb_nn
-  calc Real.sqrt (g₀.inner x (a + b) (a + b))
-      ≤ Real.sqrt ((na + nb) ^ 2) := Real.sqrt_le_sqrt hle_sq
-    _ = na + nb := by rw [Real.sqrt_sq hsum_pos_nn]
-
 end NormedSpaceModel
 
 section InnerProductSpaceModel
@@ -308,7 +266,7 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
     with hT3_def
   have hEC_eq : EC = T2 + T3 := by
     rw [hEC_def, hT2_def, hT3_def, hw_def]
-    exact endoCov_gInvDiffRaisedField_apply (I := I) (M := M) g₀ g₁ Y x v
+    exact DifferentialGeometry.Analysis.Sobolev.endoCov_gInvDiffRaisedField_apply (I := I) (M := M) g₀ g₁ Y x v
   have hgir := sqrt_inner_metricComparisonEndomorphism_le (I := I) g₀ g₁
     (ccTensorBilinSymm (I := I) g₀ T) (fun y a b => h y a b)
     (by linarith : δ < 1) hδ0 hbound x w
@@ -409,7 +367,7 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
   have htri : Real.sqrt (g₀.inner x EC EC) ≤
       Real.sqrt (g₀.inner x T2 T2) + Real.sqrt (g₀.inner x T3 T3) := by
     rw [hEC_eq]
-    exact sqrt_g0_inner_add_le' (I := I) g₀ x T2 T3
+    exact SmoothRiemannianMetric.gNorm_add_le (I := I) g₀ x T2 T3
   refine htri.trans ?_
   have hsum : Real.sqrt (g₀.inner x T2 T2) + Real.sqrt (g₀.inner x T3 T3) ≤
       (2 * C₀ * G * Nv * Nw) + (2 * C₀ * G * Nv * Nw) := add_le_add hT2_bound hT3_bound

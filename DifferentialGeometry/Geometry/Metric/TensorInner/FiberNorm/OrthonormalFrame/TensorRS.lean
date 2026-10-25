@@ -325,7 +325,7 @@ lemma exists_tangent_orthonormalBasisS_with_norm_sum
   · intro S
     rfl
 
-private lemma clmFinsetSum {X Y : Type*}
+lemma clmFinsetSum {X Y : Type*}
     [TopologicalSpace X] [AddCommMonoid X] [Module ℝ X]
     [TopologicalSpace Y] [AddCommMonoid Y] [Module ℝ Y]
     {ι : Type*} (f : X →L[ℝ] Y) (t : Finset ι) (u : ι → X) :

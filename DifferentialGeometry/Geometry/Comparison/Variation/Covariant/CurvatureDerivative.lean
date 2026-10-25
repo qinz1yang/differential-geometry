@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
 
 noncomputable section
 
@@ -29,82 +30,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-
-omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem exists_smooth_exp
-    (γ : Real -> M) (V : ∀ s, TangentSpace I (γ s)) (t : Real)
-    (hγ : ContMDiff 𝓘(Real, Real) I ∞ γ)
-    (hV : ContMDiff 𝓘(Real, Real) I.tangent ∞
-      (fun s : Real =>
-        (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
-          (γ s) (V s) : TangentBundle I M)))
-    (B : Fin (Module.finrank Real E) -> ∀ x : M, TangentSpace I x)
-    (hBnear : ∀ᶠ x in 𝓝 (γ t), ∀ i,
-      B i x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (γ t) i x) :
-    ∃ c : Fin (Module.finrank Real E) -> Real -> Real,
-      (∀ i, ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) ∞ (c i)) ∧
-      (∀ i, c i t =
-        chartSectionCoord (E := E) (chartRepAt (I := I) γ V t) i t) ∧
-      V =ᶠ[𝓝 t] fun s => ∑ i, c i s • B i (γ s) := by
-  classical
-  let e := trivializationAt E (TangentSpace I) (γ t)
-  let S : Real -> TangentBundle I M := fun s =>
-    TotalSpace.mk' E (E := (TangentSpace I : M -> Type _)) (γ s) (V s)
-  let U : Set Real := γ ⁻¹' e.baseSet
-  let cLocal : Fin (Module.finrank Real E) -> Real -> Real :=
-    fun i => chartSectionCoord (E := E) (chartRepAt (I := I) γ V t) i
-  have hUopen : IsOpen U :=
-    hγ.continuous.isOpen_preimage _ e.open_baseSet
-  have htU : t ∈ U :=
-    mem_baseSet_trivializationAt E (TangentSpace I) (γ t)
-  have hSMaps : MapsTo S U e.source := by
-    intro s hs
-    exact e.mem_source.mpr hs
-  have hcoord :
-      ContMDiffOn 𝓘(Real, Real) 𝓘(Real, E) ∞
-        (fun s => (e (S s)).2) U :=
-    (e.contMDiffOn_iff hSMaps).mp hV.contMDiffOn |>.2
-  have hcLocalOn : ∀ i,
-      ContMDiffOn 𝓘(Real, Real) 𝓘(Real, Real) ∞ (cLocal i) U := by
-    intro i
-    refine ((chartCoordCLM (E := E) i).contMDiff.comp_contMDiffOn hcoord).congr ?_
-    intro s hs
-    change chartCoordCLM (E := E) i
-          (e.continuousLinearMapAt Real (γ s) (V s)) =
-        chartCoordCLM (E := E) i ((e (S s)).2)
-    congr 1
-    rw [e.continuousLinearMapAt_apply (R := Real)]
-    rw [e.coe_linearMapAt_of_mem hs]
-  have hc : ∀ i, ∃ f : Real -> Real,
-      ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) ∞ f ∧
-        f =ᶠ[𝓝 t] cLocal i :=
-    fun i => exists_smooth_germ (I := 𝓘(Real, Real))
-      hUopen htU (hcLocalOn i)
-  choose c hcsm hceq using hc
-  have hγcont : ContinuousAt γ t := hγ.continuous.continuousAt
-  have hBcurve :
-      ∀ᶠ s in 𝓝 t, ∀ i, B i (γ s) =
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (γ t) i (γ s) :=
-    hγcont hBnear
-  have hbase :
-      ∀ᶠ s in 𝓝 t,
-        γ s ∈ (trivializationAt E (TangentSpace I) (γ t)).baseSet := by
-    exact hγcont
-      ((trivializationAt E (TangentSpace I) (γ t)).open_baseSet.mem_nhds
-        (mem_baseSet_trivializationAt E (TangentSpace I) (γ t)))
-  refine ⟨c, hcsm, fun i => (hceq i).self_of_nhds, ?_⟩
-  filter_upwards [hBcurve, hbase, Filter.eventually_all.mpr hceq] with s hBs hs hcs
-  have hcancel :
-      (trivializationAt E (TangentSpace I) (γ t)).symmL Real (γ s)
-          ((trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt
-            Real (γ s) (V s)) =
-        V s :=
-    (trivializationAt E (TangentSpace I) (γ t)).symmL_continuousLinearMapAt
-      (R := Real) hs (V s)
-  rw [← hcancel, symmL_eq_sum_chartBasisVecFiber (I := I)]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [hcs i, hBs i]
-  rfl
 
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -135,9 +60,9 @@ private theorem curvDeriv_left_at
   obtain ⟨B, hBsm, hBnear⟩ :=
     exists_smooth_chartBasisExtension (I := I) (γ t)
   obtain ⟨c, hcsm, hcval, hcexp⟩ :=
-    exists_smooth_exp (I := I) γ X t hγ hX B hBnear
+    exists_frame_exp (I := I) γ X t hγ hX B hBnear
   obtain ⟨c', hcsm', hcval', hcexp'⟩ :=
-    exists_smooth_exp (I := I) γ X' t hγ hX' B hBnear
+    exists_frame_exp (I := I) γ X' t hγ hX' B hBnear
   have hBcurve :
       ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun s : Real =>
@@ -239,9 +164,9 @@ private theorem curvDeriv_mid_at
   obtain ⟨B, hBsm, hBnear⟩ :=
     exists_smooth_chartBasisExtension (I := I) (γ t)
   obtain ⟨c, hcsm, hcval, hcexp⟩ :=
-    exists_smooth_exp (I := I) γ Y t hγ hY B hBnear
+    exists_frame_exp (I := I) γ Y t hγ hY B hBnear
   obtain ⟨c', hcsm', hcval', hcexp'⟩ :=
-    exists_smooth_exp (I := I) γ Y' t hγ hY' B hBnear
+    exists_frame_exp (I := I) γ Y' t hγ hY' B hBnear
   have hBcurve :
       ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun s : Real =>
@@ -343,9 +268,9 @@ private theorem curvDeriv_right_at
   obtain ⟨B, hBsm, hBnear⟩ :=
     exists_smooth_chartBasisExtension (I := I) (γ t)
   obtain ⟨c, hcsm, hcval, hcexp⟩ :=
-    exists_smooth_exp (I := I) γ Z t hγ hZ B hBnear
+    exists_frame_exp (I := I) γ Z t hγ hZ B hBnear
   obtain ⟨c', hcsm', hcval', hcexp'⟩ :=
-    exists_smooth_exp (I := I) γ Z' t hγ hZ' B hBnear
+    exists_frame_exp (I := I) γ Z' t hγ hZ' B hBnear
   have hBcurve :
       ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun s : Real =>

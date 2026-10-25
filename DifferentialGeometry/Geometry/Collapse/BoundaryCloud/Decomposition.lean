@@ -7,12 +7,6 @@ open Set Metric
 
 namespace DifferentialGeometry.Geometry.Collapse.BoundaryCloud
 
-theorem exists_interval_cover_avoiding {Q U F : Set ℝ} (hQ : IsCompact Q) (hU : IsOpen U)
-    (hQU : Q ⊆ U) (hF : F.Finite) :
-    ∃ I : Finset (ℝ × ℝ), (∀ ab ∈ I, ab.1 < ab.2 ∧ Icc ab.1 ab.2 ⊆ U ∧ ab.1 ∉ F ∧ ab.2 ∉ F) ∧
-      Q ⊆ ⋃ ab ∈ I, Ioo ab.1 ab.2 :=
-  DifferentialGeometry.Topology.exists_finite_Icc_cover_avoiding hQ hU hQU hF
-
 theorem exists_compact_interval_union_avoiding {Q U F : Set ℝ} (hQ : IsCompact Q)
     (hU : IsOpen U) (hQU : Q ⊆ U) (hF : F.Finite) :
     ∃ I : Finset (ℝ × ℝ), (∀ ab ∈ I, ab.1 < ab.2) ∧

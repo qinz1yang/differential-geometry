@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusIntervalPiece74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleBinderECM
 
 set_option autoImplicit false
 
@@ -40,7 +41,7 @@ theorem sphereArc_bijective_comp (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (hm z).mdifferentiableAt (by simp)
   have he : MDifferentiableAt (𝓡 3) W.model e (m z) := e.mdifferentiable (by simp) _
   rw [mfderiv_comp z he hd]
-  exact (mfderiv_diffeo_bijective e (m z)).comp (sphereArc_bijective_mfderiv hmi z)
+  exact (Decomposition.mfderiv_diffeo_bijective e (m z)).comp (sphereArc_bijective_mfderiv hmi z)
 
 def sphereArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X)
@@ -102,7 +103,7 @@ theorem torusArc_bijective_comp (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (hm z).mdifferentiableAt (by simp)
   have he : MDifferentiableAt (𝓡 3) W.model e (m z) := e.mdifferentiable (by simp) _
   rw [mfderiv_comp z he hd]
-  exact (mfderiv_diffeo_bijective e (m z)).comp (torusArc_bijective_mfderiv hmi z)
+  exact (Decomposition.mfderiv_diffeo_bijective e (m z)).comp (torusArc_bijective_mfderiv hmi z)
 
 def torusArcPiece74 (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)

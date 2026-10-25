@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 import DifferentialGeometry.Analysis.Integration.Convolution
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -25,12 +26,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
-
-private theorem perModeConvolution_sq_le_time_mul_integral (lam : ℝ) (hlam : 0 ≤ lam)
-    {c : ℝ → ℝ} (hc : Continuous c) {t : ℝ} (ht : 0 ≤ t) :
-    (perModeConvolution lam c t) ^ 2 ≤ t * ∫ s in (0 : ℝ)..t, (c s) ^ 2 := by
-  rw [perModeConvolution]
-  exact DifferentialGeometry.Analysis.sq_intervalIntegral_exp_mul_le hlam ht hc
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHs_smallTime_norm_le_of_perModeConvolution
@@ -73,7 +68,7 @@ theorem tensorHs_smallTime_norm_le_of_perModeConvolution
     have hlam_nonneg : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
     have hwt_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (a + 2) :=
       tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)
-    have hCS := perModeConvolution_sq_le_time_mul_integral
+    have hCS := Spectral.per_mode_convolution_sq_le_time_mul_integral
       lam hlam_nonneg (hc_cont i) ht0
     have hstep1 : tensorSobolevWeight (I := I) (M := M) i (a + 2) *
           (perModeConvolution lam (c i) t) ^ 2 ≤

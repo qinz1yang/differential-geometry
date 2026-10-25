@@ -106,9 +106,8 @@ def tower : RetainedCoreObservationTower P g where
     simpa only [(S.observation n).horizon_eq] using hp
   initial_successor := fun n => (S.observation_successor n).initial_prefix.2.symm
 
-open private overlapCastPoint overlapCastPoint_heq overlap_scalar_eq
-  overlap_spatialWitness_transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open private overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
+open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
 
 theorem observation_canonical (n : ℕ)
     (t : Icc (0 : ℝ) (S.observation n).history.toHistory.horizon)

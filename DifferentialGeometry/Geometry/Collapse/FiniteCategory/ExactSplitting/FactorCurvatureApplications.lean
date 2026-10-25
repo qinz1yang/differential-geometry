@@ -108,12 +108,6 @@ section RealLine
 local instance nezero_finrank_real : NeZero (Module.finrank ℝ ℝ) :=
   ⟨by rw [Module.finrank_self]; decide⟩
 
-private theorem realFrame_enorm_F7LFR11b : ∀ (x : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) x),
-    ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (realFrameMetric.inner x w w)) := by
-  intro x w
-  change ‖(w : ℝ)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (w : ℝ) w))
-  rw [← norm_eq_sqrt_real_inner, ← ofReal_norm]
-
 private theorem realFrameMetric_sectionalCurvature_eq_zero (x : ℝ)
     (v w : TangentSpace 𝓘(ℝ, ℝ) x) : realFrameMetric.sectionalCurvature x v w = 0 := by
   apply ContMDiffRiemannianMetric.sectionalCurvature_eq_zero_of_not_linearIndependent
@@ -125,16 +119,16 @@ private theorem realFrameMetric_sectionalCurvature_eq_zero (x : ℝ)
   omega
 
 theorem realFrame_inducedMetric_sectionalCurvature_nonneg :
-    letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl realFrame_enorm_F7LFR11b
+    letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl realFrame_enorm
       realFrameSplitting.{0}
     letI := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-      realFrame_enorm_F7LFR11b realFrameSplitting.{0}
+      realFrame_enorm realFrameSplitting.{0}
     ∀ (z : {x : ℝ // (realFrameSplitting.{0} x).fst = 0})
       (v w : TangentSpace 𝓘(ℝ, Fin (Module.finrank ℝ ℝ - Module.finrank ℝ ℝ) → ℝ) z),
-      0 ≤ (inducedMetric (r := 2) realFrameMetric le_rfl realFrame_enorm_F7LFR11b
+      0 ≤ (inducedMetric (r := 2) realFrameMetric le_rfl realFrame_enorm
         realFrameSplitting.{0}).sectionalCurvature z v w :=
   inducedMetric_sectionalCurvature_nonneg (r := 2) realFrameMetric le_rfl
-    realFrame_enorm_F7LFR11b realFrameSplitting.{0}
+    realFrame_enorm realFrameSplitting.{0}
     (fun x v w => (realFrameMetric_sectionalCurvature_eq_zero x v w).symm.le)
 
 end RealLine

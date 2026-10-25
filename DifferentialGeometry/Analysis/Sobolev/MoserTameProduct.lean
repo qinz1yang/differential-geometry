@@ -538,7 +538,7 @@ theorem exists_moserTameProduct_pi_iteratedCovGrad_l2Norm_le
 
 section DiscreteLogConvex
 
-private lemma slope_spread (Δ : ℕ → ℝ) (d : ℝ) (N : ℕ)
+lemma slope_spread (Δ : ℕ → ℝ) (d : ℝ) (N : ℕ)
     (hstep : ∀ i, i < N → Δ i ≤ Δ (i + 1) + d) :
     ∀ i i' : ℕ, i ≤ i' → i' ≤ N → Δ i ≤ Δ i' + (i' - i : ℕ) * d := by
   intro i i' hii' hiN
@@ -559,7 +559,7 @@ private lemma slope_spread (Δ : ℕ → ℝ) (d : ℝ) (N : ℕ)
       · have hie : i = n + 1 := le_antisymm hii' hge
         subst hie; simp
 
-private lemma chord_bound (Δ : ℕ → ℝ) (d : ℝ) (hd : 0 ≤ d) (j k : ℕ)
+lemma chord_bound (Δ : ℕ → ℝ) (d : ℝ) (hd : 0 ≤ d) (j k : ℕ)
     (hstep : ∀ i, i + 1 < k → Δ i ≤ Δ (i + 1) + d) (hj : 0 < j) (hjk : j < k) :
     (k : ℝ) * (∑ i ∈ Finset.range j, Δ i)
       ≤ (j : ℝ) * (∑ i ∈ Finset.range k, Δ i) + (k ^ 3 : ℕ) * d := by

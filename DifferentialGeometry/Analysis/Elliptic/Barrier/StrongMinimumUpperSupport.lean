@@ -21,15 +21,6 @@ variable {E H M : Type*}
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private theorem norm_distance_le_transported_distance (z w : E) :
-    dist z w ≤ ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ *
-      Euclidean.dist z w := by
-  have he : Euclidean.dist z w = ‖toEuclidean (z - w)‖ := by
-    rw [Euclidean.dist, dist_eq_norm, map_sub]
-  rw [dist_eq_norm, he]
-  simpa only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply] using
-    (toEuclidean (E := E)).symm.toContinuousLinearMap.le_opNorm (toEuclidean (z - w))
-
 omit [IsManifold I ∞ M] [T2Space M] in
 private theorem coordinate_target_of_fit (a : M) (b : SmoothBumpFunction I a)
     (z : E) (R : ℝ)
@@ -37,7 +28,7 @@ private theorem coordinate_target_of_fit (a : M) (b : SmoothBumpFunction I a)
       dist z (extChartAt I a a) < b.rIn)
     {w : E} (hw : w ∈ Euclidean.closedBall z R) :
     w ∈ (extChartAt I a).target := by
-  have hnorm := norm_distance_le_transported_distance w z
+  have hnorm := norm_dist_le_euclidean w z
   have hbound := mul_le_mul_of_nonneg_left hw
     (norm_nonneg (toEuclidean (E := E)).symm.toContinuousLinearMap)
   have hcore : dist w (extChartAt I a a) < b.rIn :=
@@ -109,7 +100,7 @@ private theorem exists_fitted_positive_center
     (mul_lt_mul_of_pos_right hdδ hdenom).trans_eq hδeq
   have hfit : ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ * (2 * d) +
       dist z (extChartAt I q q) < b.rIn := by
-    have hnorm := norm_distance_le_transported_distance z (extChartAt I q q)
+    have hnorm := norm_dist_le_euclidean z (extChartAt I q q)
     change dist z (extChartAt I q q) ≤ A * d at hnorm
     change A * (2 * d) + dist z (extChartAt I q q) < b.rIn
     exact annulus_fit_arithmetic A d (dist z (extChartAt I q q)) b.rIn hA hd hsmall hnorm

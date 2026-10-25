@@ -872,7 +872,7 @@ theorem liYauQuantity_evolution_identity
     have hqid_s := hqid s hs x
     have hvw : laplacianOfSmooth (I := I) g (hlogslice s (D.regular_subset hs)) x =
         chartVossWeylLaplacian (I := I) g α (f s) x :=
-      voss_weyl_laplacian_formula_pointwise (I := I) g α
+      voss_weyl_laplacian_formula_of_closed (I := I) g α
         (hlogslice s (D.regular_subset hs)) hxsrc
     change q s x = -chartVossWeylLaplacian (I := I) g α (f s) x
     rw [← hvw]
@@ -886,7 +886,7 @@ theorem liYauQuantity_evolution_identity
   have hdq' : deriv (fun s : ℝ => q s x) t = -laplacianOfSmooth (I := I) g hftslice x := by
     have hchart_eq : chartVossWeylLaplacian (I := I) g α
         (fun w : M => deriv (fun s : ℝ => f s w) t) x = laplacianOfSmooth (I := I) g hftslice x := by
-      exact (voss_weyl_laplacian_formula_pointwise (I := I) g α hftslice hxsrc).symm
+      exact (voss_weyl_laplacian_formula_of_closed (I := I) g α hftslice hxsrc).symm
     exact hdq.trans (congrArg Neg.neg hchart_eq)
   have hdq_laplacian : laplacianOfSmooth (I := I) g (hqslice t ht) x =
       -laplacianOfSmooth (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
@@ -2148,30 +2148,6 @@ theorem liYauQuantity_mul_time_continuousOn
         p.1 * deriv (fun s : ℝ => f s p.2) p.1
     rw [hly_def p.1 p.2]
     ring)
-
-private theorem liYau_barrier_strict_neg
-    (n s a eps : ℝ) (hn : 0 < n) (hs : 0 < s) (heps : 0 < eps)
-    (hpos : 0 < s * a - n / 2 - eps * s) :
-    a - (2 * s / n) * a ^ 2 - eps < 0 := by
-  have hsa : n / 2 < s * a := by
-    linarith only [hpos, mul_pos heps hs]
-  have ha : 0 < a := by
-    rcases mul_pos_iff.mp ((div_pos hn zero_lt_two).trans hsa) with h | h
-    · exact h.2
-    · exact (not_lt_of_ge hs.le h.1).elim
-  have hmul : n < 2 * s * a := by
-    linarith only [hsa]
-  have hfactor : 1 < (2 * s / n) * a := by
-    have hdiv : 1 < (2 * s * a) / n :=
-      (lt_div_iff₀ hn).mpr (by simpa only [one_mul] using hmul)
-    calc
-      1 < (2 * s * a) / n := hdiv
-      _ = (2 * s / n) * a := by ring
-  have hneg : a * (1 - (2 * s / n) * a) < 0 :=
-    mul_neg_of_pos_of_neg ha (sub_neg.mpr hfactor)
-  calc
-    a - (2 * s / n) * a ^ 2 - eps = a * (1 - (2 * s / n) * a) - eps := by ring
-    _ < 0 := sub_neg.mpr (hneg.trans heps)
 
 private theorem liYau_barrier_limit
     (n t a : ℝ) (ht : 0 < t)

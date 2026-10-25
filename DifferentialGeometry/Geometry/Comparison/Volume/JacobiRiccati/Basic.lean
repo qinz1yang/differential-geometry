@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Shape
+import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gram
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -25,19 +26,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem clm_sum_apply
+theorem clm_sum_apply
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {κ : Type*} [Fintype κ]
   (B : F →L[ℝ] F →L[ℝ] ℝ) (v : κ → F) (w : F) :
     B (∑ i, v i) w = ∑ i, B (v i) w := by
   rw [map_sum, _root_.sum_apply]
-
-private theorem clm_smul_apply
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (B : F →L[ℝ] F →L[ℝ] ℝ) (c : ℝ) (v w : F) :
-    B (c • v) w = c * B v w := by
-  have h := congrArg (fun L : F →L[ℝ] ℝ => L w) (B.map_smul c v)
-  simpa only [_root_.smul_apply, smul_eq_mul] using h
 
 omit [FiniteDimensional ℝ E]
     [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -59,12 +53,12 @@ private theorem linIndep_of_ortho
       c j = c j * 1 := by rw [mul_one]
       _ = c j * g.inner x (e j) (e j) := by rw [hON j j, ite_eq_left rfl]
       _ = g.inner x (c j • e j) (e j) :=
-        (clm_smul_apply (g.inner x) (c j) (e j) (e j)).symm
+        (VolumeComparison.bilin_smul_left (g.inner x) (c j) (e j) (e j)).symm
       _ = 0 := hpair
   · intro i _ hij
     calc
       g.inner x (c i • e i) (e j) = c i * g.inner x (e i) (e j) :=
-        clm_smul_apply (g.inner x) (c i) (e i) (e j)
+        VolumeComparison.bilin_smul_left (g.inner x) (c i) (e i) (e j)
       _ = c i * (if i = j then 1 else 0) := by rw [hON i j]
       _ = c i * 0 := by rw [ite_eq_right (by simpa using hij)]
       _ = 0 := mul_zero _
@@ -191,7 +185,7 @@ theorem curvTrace_eq_ricci
     simp only [curveCurvGram, G, curveGram, Matrix.of_apply, Matrix.mul_apply]
     rw [huvel, hTexp i, clm_sum_apply]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [clm_smul_apply]
+    rw [VolumeComparison.bilin_smul_left]
   have hdet : IsUnit G.det :=
     isUnit_iff_ne_zero.mpr (ne_of_gt (curveGram_det_pos (I := I) g γ V t hLI))
   have hmatV : LinearMap.toMatrix bV bV T = aᵀ := by
@@ -234,13 +228,13 @@ theorem curvTrace_eq_ricci
     · rw [hbE i] at hpair
       change g.inner (γ t) (bE.repr z i • e i) (e i) =
         g.inner (γ t) (z : TangentSpace I (γ t)) (e i) at hpair
-      rw [clm_smul_apply (B := g.inner (γ t)), hON i i,
+      rw [VolumeComparison.bilin_smul_left (β := g.inner (γ t)), hON i i,
         ite_eq_left rfl, mul_one] at hpair
       exact hpair
     · intro j _ hji
       rw [hbE j]
       change g.inner (γ t) (bE.repr z j • e j) (e i) = 0
-      rw [clm_smul_apply (B := g.inner (γ t)), hON j i,
+      rw [VolumeComparison.bilin_smul_left (β := g.inner (γ t)), hON j i,
         ite_eq_right (by simpa using hji), mul_zero]
     · intro hi
       exact absurd (Finset.mem_univ i) hi
@@ -440,13 +434,13 @@ private theorem shape_trace_model
     · rw [hbE i] at hpair
       change g.inner (γ t) (bE.repr z i • e i) (e i) =
         g.inner (γ t) (z : TangentSpace I (γ t)) (e i) at hpair
-      rw [clm_smul_apply (B := g.inner (γ t)), hON i i,
+      rw [VolumeComparison.bilin_smul_left (β := g.inner (γ t)), hON i i,
         ite_eq_left rfl, mul_one] at hpair
       exact hpair
     · intro j _ hji
       rw [hbE j]
       change g.inner (γ t) (bE.repr z j • e j) (e i) = 0
-      rw [clm_smul_apply (B := g.inner (γ t)), hON j i,
+      rw [VolumeComparison.bilin_smul_left (β := g.inner (γ t)), hON j i,
         ite_eq_right (by simpa using hji), mul_zero]
     · intro hi
       exact absurd (Finset.mem_univ i) hi

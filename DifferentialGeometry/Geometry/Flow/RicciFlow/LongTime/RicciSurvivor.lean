@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDefect
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
 
 set_option autoImplicit false
 
@@ -68,15 +69,6 @@ theorem ricci_survivor_chart (K : ObservedHistory.{u}) (i : Fin K.eventCount)
   rw [hmf, e] at h3
   exact h3.symm
 
-theorem defectAllAt_of_stage (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
-    (J : X → (K.stage j0).Carrier) (B : Set X) {η r : ℝ} {j : Fin (K.eventCount + 1)}
-    (hact : actS K r = j)
-    (h : ∀ (hj : j0 ≤ j), ∀ x ∈ B, ∀ z : (K.stage j).Carrier, TrackedAt K hj J x z →
-      ∀ V : TangentSpace ThreeModel z, DefectAt K j z V η r) :
-    DefectAllAt K j0 J B η r := by
-  subst hact
-  exact h
-
 theorem ricci_restrict {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [BoundarylessManifold ThreeModel M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M) (x : U)
@@ -111,7 +103,7 @@ theorem weak_closed_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     actS_eq_castSucc K i ⟨(le_max_right _ _).trans hr.1, hr.2⟩
   have hsurvPre : ∀ x ∈ B, ∃ z : (K.stage i.castSucc).Carrier, TrackedAt K hj0 J x z :=
     survAt_stage K j0 J B (hact a' ⟨le_rfl, ha'lt⟩) hj0 (hW a' ⟨hta, ha'lt⟩).1
-  refine defectAllAt_of_stage K j0 J B (actS_time_stage K i.succ) (fun hj x hx z' hz' V => ?_)
+  refine DifferentialGeometry.RicciFlow.LongTime.defectAll_of_stage K j0 J B (actS_time_stage K i.succ) (fun hj x hx z' hz' V => ?_)
   obtain ⟨z, hz⟩ := hsurvPre x hx
   obtain ⟨h, hmem, hz2⟩ := hE x hx z hz
   have hzz : z' = E ⟨z, h⟩ := tracked_unique K hj J x hz' hz2

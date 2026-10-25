@@ -20,7 +20,7 @@ universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-private theorem hasSmallParabolicCurvature.tracedRegion
+theorem hasSmallParabolicCurvature.tracedRegion
     {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ}
     (h : hasSmallParabolicCurvature H t p r) :

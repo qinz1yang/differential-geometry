@@ -58,7 +58,7 @@ private theorem ccToHs_neg
   rw [show -T = (-1 : ℝ) • T by simp, ccTensorToHs_smul]
   simp
 
-private theorem ccToHs_sub
+theorem ccToHs_sub
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T U : SmoothCcTensor g 0 2) :
     ccTensorToHs (I := I) (M := M) g 2 σ (T - U) =
@@ -1285,7 +1285,7 @@ theorem lowRadialH3_norm
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem zeroBound
+theorem zeroBound
     (g : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 ≤ δ) :
     gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g

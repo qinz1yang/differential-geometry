@@ -18,22 +18,6 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-omit [FiniteDimensional ℝ F] in
-theorem norm_sub_one_le_of_jacobi_operator {Y Y' R : ℝ → F →L[ℝ] F} {Λ ρ : ℝ} (hρ : 0 ≤ ρ)
-    (hΛ : 0 ≤ Λ) (hΛρ : Λ * ρ ^ 2 ≤ 1 / 4)
-    (hY : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y (Y' t) (Icc 0 ρ) t)
-    (hY' : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y' (-((R t).comp (Y t))) (Icc 0 ρ) t)
-    (hY0 : Y 0 = 1) (hY'0 : Y' 0 = 0) (hRbd : ∀ t ∈ Icc 0 ρ, ‖R t‖ ≤ Λ) :
-    ∀ t ∈ Icc 0 ρ, ‖Y t - 1‖ ≤ 1 / 3 :=
-  DifferentialGeometry.Analysis.norm_sub_one_le_of_matrix_jacobi_equation
-    hρ hΛ hΛρ hY hY' hY0 hY'0 hRbd
-
-omit [FiniteDimensional ℝ F] in
-theorem hasDerivWithinAt_clm_apply_const {Y : ℝ → F →L[ℝ] F} {Y₁ : F →L[ℝ] F} {s : Set ℝ} {t : ℝ}
-    (hY : HasDerivWithinAt Y Y₁ s t) (a : F) :
-    HasDerivWithinAt (fun τ => Y τ a) (Y₁ a) s t :=
-  (ContinuousLinearMap.apply ℝ F a).hasFDerivAt.comp_hasDerivWithinAt t hY
-
 theorem inner_deriv_apply_eq_of_jacobi_operator {Y Y' R : ℝ → F →L[ℝ] F} {ρ : ℝ}
     (hY : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y (Y' t) (Icc 0 ρ) t)
     (hY' : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt Y' (-((R t).comp (Y t))) (Icc 0 ρ) t)

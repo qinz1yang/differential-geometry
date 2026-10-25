@@ -49,7 +49,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-private theorem zeroTensor_eq_smul_unitTensor (x : M)
+theorem zeroTensor_eq_smul_unitTensor (x : M)
     (D : Tensor0SSpace 0 I x) :
     D = (Tensor0SNabla.tensor0Iso I M x D) • unitTensor (I := I) (M := M) x := by
   classical

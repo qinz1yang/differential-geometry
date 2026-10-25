@@ -31,7 +31,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-private theorem tendsto_add_const_atTop_nat (N : ℕ) :
+theorem tendsto_add_const_atTop_nat (N : ℕ) :
     Filter.Tendsto (fun n : ℕ => n + N) Filter.atTop Filter.atTop := by
   refine Filter.tendsto_atTop_atTop.mpr (fun b => ⟨b, fun x hx => ?_⟩)
   exact le_trans (Nat.le_add_right b N) (Nat.add_le_add_right hx N)

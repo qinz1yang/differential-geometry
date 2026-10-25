@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryClassify
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryComplete
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentBound
 
 set_option autoImplicit false
 
@@ -20,17 +21,6 @@ open ConeShape
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
-private theorem norm_modelCoordinates_le (p : ModelCoordinates) :
-    ‖p‖ ≤ |p 0| + |p 1| + |p 2| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_three]
-  simp only [Real.norm_eq_abs, sq_abs]
-  rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ |p 0| + |p 1| + |p 2|)]
-  apply Real.sqrt_le_sqrt
-  have h0 := abs_nonneg (p 0)
-  have h1 := abs_nonneg (p 1)
-  have h2 := abs_nonneg (p 2)
-  nlinarith [sq_abs (p 0), sq_abs (p 1), sq_abs (p 2)]
 
 section Closed
 

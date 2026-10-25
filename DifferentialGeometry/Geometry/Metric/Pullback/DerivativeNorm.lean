@@ -104,36 +104,6 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_pul
   rw [hbase]
   exact hcomp slots
 
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_inversePullbackMetric_le
-    (V : Opens Eip) [T2Space V]
-    (G g : SmoothRiemannianMetric 𝓘(ℝ, Eip) V)
-    (Q B : Eip → Eip →L[ℝ] Eip →L[ℝ] ℝ) (a : ℕ) (z : V) {bnd : ℝ}
-    (hbnd : 0 ≤ bnd)
-    (hQ : ∀ w : V, G.inner w = Q (w : Eip))
-    (hB : ∀ w : V, g.inner w = B (w : Eip))
-    (hequiv : ∀ v : Eip,
-      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ g.inner z v v ∧
-        g.inner z v v ≤ 2 * ‖v‖ ^ 2)
-    (hcomp : ∀ slots : Fin (2 + a) → Fin (Module.finrank ℝ Eip),
-      |iterCovComp (I := 𝓘(ℝ, Eip)) (M := V)
-        (fun i _ => (stdOrthonormalBasis ℝ Eip).toBasis i)
-        (fun y => Tensor.Coordinates.christoffelSymbolInFrame
-          (Geometry.Connection.leviCivitaConnectionOfMetric
-            (I := 𝓘(ℝ, Eip)) g)
-          (fun i (_ : V) => (stdOrthonormalBasis ℝ Eip).toBasis i)
-          (constantBasis_isLocalFrameOn V (stdOrthonormalBasis ℝ Eip).toBasis) y)
-        (fun y (slots : Fin 2 → Fin (Module.finrank ℝ Eip)) =>
-          (Q (y : Eip) - B (y : Eip))
-            ((stdOrthonormalBasis ℝ Eip).toBasis (slots 0))
-            ((stdOrthonormalBasis ℝ Eip).toBasis (slots 1)))
-        a z slots| ≤ bnd) :
-    metricDerivNorm (I := 𝓘(ℝ, Eip)) a G g g z ≤
-      Real.sqrt (2 ^ (2 + a)) *
-        (Real.sqrt
-          (Fintype.card
-            (Fin (2 + a) → Fin (Module.finrank ℝ Eip)) : ℝ) * bnd) :=
-  metricDerivNorm_pullbackMetric_le V G g Q B a z hbnd hQ hB hequiv hcomp
-
 theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_of_basis_component_le
     (V : TopologicalSpace.Opens Eip) [T2Space V]
     (G g : SmoothRiemannianMetric 𝓘(Real, Eip) V) (a : Nat) (z : V)

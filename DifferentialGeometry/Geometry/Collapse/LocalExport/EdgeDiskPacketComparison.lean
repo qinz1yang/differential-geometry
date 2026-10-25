@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -119,7 +120,7 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
   choose hF hn31 using fun n => not_forall.mp (hn30 n)
   choose hρL hC using fun n => not_forall.mp (hn31 n)
   have hmetric : ∀ n a b, riemannianEDistOf (g n) a b = ENNReal.ofReal (dist a b) :=
-    fun n => riemannianEDistOf_eq_ofReal_dist (g n) (hEnorm n)
+    fun n => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment (g n) (hEnorm n)
   have hball : ∀ n R, riemannianBallOf (g n) ((c n).center) R = ball ((c n).center) R :=
     fun n R => DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm
       (g n) (hEnorm n) _ R

@@ -41,44 +41,6 @@ private theorem contDiff_arctan_psi_mul_div (P : FlatteningProfile) (c lambda : 
     ContDiff ℝ ∞ (fun y : ℝ => Real.arctan (c * P.psi y / lambda)) :=
   Real.contDiff_arctan.comp ((contDiff_const.mul P.smooth).div_const lambda)
 
-private theorem intervalIntegral_abs_deriv_le_sub_of_monotoneOn {f : ℝ → ℝ} {a b : ℝ}
-    (hab : a ≤ b) (hf : MonotoneOn f (Icc a b)) :
-    (∫ x in a..b, |deriv f x|) ≤ f b - f a := by
-  have hf' : MonotoneOn f (uIcc a b) := by rwa [uIcc_of_le hab]
-  have hcongr : (∫ x in a..b, |deriv f x|) = ∫ x in a..b, deriv f x := by
-    refine intervalIntegral.integral_congr_uIoo ?_
-    intro x hx
-    rw [uIoo_of_le hab] at hx
-    change |deriv f x| = deriv f x
-    have hnonneg : 0 ≤ deriv f x := by
-      rw [show deriv f x = derivWithin f (Icc a b) x from
-        (derivWithin_of_mem_nhds (Icc_mem_nhds hx.1 hx.2)).symm]
-      exact MonotoneOn.derivWithin_nonneg hf
-    rw [abs_of_nonneg hnonneg]
-  rw [hcongr]
-  have hmem := hf'.intervalIntegral_deriv_mem_uIcc
-  have hle : f a ≤ f b := hf (left_mem_Icc.mpr hab) (right_mem_Icc.mpr hab) hab
-  rw [uIcc_of_le (sub_nonneg.mpr hle), mem_Icc] at hmem
-  exact hmem.2
-
-private theorem intervalIntegral_abs_deriv_le_sub_of_antitoneOn {f : ℝ → ℝ} {a b : ℝ}
-    (hab : a ≤ b) (hf : AntitoneOn f (Icc a b)) :
-    (∫ x in a..b, |deriv f x|) ≤ f a - f b := by
-  have hmono : MonotoneOn (-f) (Icc a b) := fun x hx y hy hxy => by
-    have := hf hx hy hxy
-    simp only [Pi.neg_apply]
-    linarith
-  have h := intervalIntegral_abs_deriv_le_sub_of_monotoneOn (f := -f) hab hmono
-  have hpt : (fun x : ℝ => |deriv (-f) x|) = fun x : ℝ => |deriv f x| := by
-    funext x
-    rw [deriv.neg, abs_neg]
-  rw [hpt] at h
-  have hsub : (-f) b - (-f) a = f a - f b := by
-    simp only [Pi.neg_apply]
-    ring
-  rw [hsub] at h
-  exact h
-
 theorem FlatteningProfile.intervalIntegral_abs_deriv_arctan_mul_le_pi (P : FlatteningProfile)
     {c lambda : ℝ} (hc : 0 ≤ c) (hlambda : 0 < lambda) :
     (∫ y in (0 : ℝ)..1, |deriv (fun y : ℝ => Real.arctan (c * P.psi y / lambda)) y|)
@@ -288,32 +250,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-private theorem curve_velocity_comp (γ : ℝ → Q) (φ : ℝ → ℝ) (x : ℝ)
-    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ (φ x)) (hφ : DifferentiableAt ℝ φ x) :
-    mfderiv 𝓘(ℝ, ℝ) I (fun s => γ (φ s)) x (1 : ℝ) =
-      deriv φ x • mfderiv 𝓘(ℝ, ℝ) I γ (φ x) (1 : ℝ) := by
-  have ha : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ x := hφ.mdifferentiableAt
-  have hcomp : mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γ (φ s)) x (1 : ℝ) =
-      (mfderiv 𝓘(ℝ, ℝ) I γ (φ x)) ((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ x) (1 : ℝ)) :=
-    mfderiv_comp_apply (f := φ) (g := γ) (x := x) hγ ha (1 : ℝ)
-  have ha_one : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ x) (1 : ℝ) = deriv φ x := by
-    have hclm : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ x =
-        ContinuousLinearMap.toSpanSingleton ℝ (deriv φ x) := by
-      exact hφ.hasDerivAt.hasFDerivAt.hasMFDerivAt.mfderiv
-    have h := congrArg (fun L : ℝ →L[ℝ] ℝ => L 1) hclm
-    rw [ContinuousLinearMap.toSpanSingleton_apply, one_smul] at h
-    exact h
-  rw [hcomp, ha_one]
-  let A := mfderiv 𝓘(ℝ, ℝ) I γ (φ x)
-  have hA : A ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (φ x)).symm (deriv φ x)) =
-      deriv φ x • A ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (φ x)).symm 1) := by
-    rw [← A.map_smul]
-    congr 1
-    apply (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (φ x)).injective
-    simp
-  with_unfolding_all exact hA
-
 omit [FiniteDimensional ℝ E] in
 private theorem initialRamp_speed_of_velocity
     (g : SmoothRiemannianMetric I Q) (c : Surgery.Topology.Circle → Q)
@@ -374,7 +310,7 @@ theorem initialRamp_Dx_unitTangent_of_reparam_geodesic
         a s • (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ) : E) := by
     filter_upwards [hcev, hγev, hφ, hderiv] with s hcs hγs hφs hds
     have hm := congrArg (fun L : ℝ →L[ℝ] E => L 1) (hcs.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
-    have hchain := curve_velocity_comp γ φ s (hγs.mdifferentiableAt (by norm_num)) hφs
+    have hchain := curveVelocity_comp γ φ s (hγs.mdifferentiableAt (by norm_num)) hφs
     have hchainE : (mfderiv 𝓘(ℝ, ℝ) I (fun z => γ (φ z)) s (1 : ℝ) : E) =
         deriv φ s • (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ) : E) := hchain
     rw [hds] at hchainE
@@ -554,7 +490,7 @@ theorem initialRamp_flatPolygon_curvature_mul_speed
       (mfderiv 𝓘(ℝ, ℝ) I c (φ y) (1 : ℝ)) = d ^ 2 := by
     filter_upwards [isOpen_Ioo.mem_nhds hx] with y hy
     have hspeed := IsShortSegment.speed_eq g hseg (hβ y hy)
-    have hnn := metric_inner_self_nonneg g (c (φ y))
+    have hnn := DifferentialGeometry.metric_inner_self_nonneg g (c (φ y))
       (mfderiv 𝓘(ℝ, ℝ) I c (φ y) (1 : ℝ))
     have hsq := congrArg (fun z : ℝ => z ^ 2) hspeed
     rw [Real.sq_sqrt hnn] at hsq

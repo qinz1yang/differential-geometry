@@ -12,28 +12,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-private theorem nonempty_diffeomorph_sigma_fiber_of_connected
-    {M : ConnectedClosedOrientedManifold.{u} 3}
-    {W : Type u} (X : W → ConnectedClosedOrientedManifold.{u} 3)
-    (D : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (Σ w, (X w).Carrier)) :
-    ∃ w₀ : W, (∀ w, w = w₀) ∧
-      Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (X w₀).Carrier) := by
-  have : ConnectedSpace (Σ w, (X w).Carrier) :=
-    D.toHomeomorph.connectedSpace_iff.mp inferInstance
-  obtain ⟨p⟩ := (inferInstance : Nonempty (Σ w, (X w).Carrier))
-  have hfst : IsLocallyConstant (Sigma.fst : (Σ w, (X w).Carrier) → W) :=
-    isOpen_sigma_fst_preimage
-  have hall : ∀ w, w = p.1 := fun w => by
-    obtain ⟨x⟩ := (inferInstance : Nonempty (X w).Carrier)
-    exact hfst.apply_eq_of_preconnectedSpace ⟨w, x⟩ p
-  have hf := isLocalDiffeomorph_sigmaMk (I := 𝓡 3) (M := fun w => (X w).Carrier) (n := ∞) p.1
-  have hbij : Function.Bijective (Sigma.mk (β := fun w => (X w).Carrier) p.1) := by
-    refine ⟨sigma_mk_injective, ?_⟩
-    rintro ⟨w, x⟩
-    obtain rfl := hall w
-    exact ⟨x, rfl⟩
-  exact ⟨p.1, hall, ⟨D.trans (hf.diffeomorphOfBijective hbij).symm⟩⟩
-
 private theorem cutCapVertex_ne_aux
     {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
@@ -93,7 +71,7 @@ private theorem cutCapVertex_ne_aux
     (fun e z => hs e ⟨(z, 0), Set.mem_univ _, by
       norm_num [SelfAttachment.directSeamDomain]⟩)
   obtain ⟨w₀, hall, ⟨K⟩⟩ :=
-    nonempty_diffeomorph_sigma_fiber_of_connected N' ((U.symm.trans D).trans D')
+    nonempty_diffeomorph_sigma_fiber N' ((U.symm.trans D).trans D')
   obtain rfl := hall none
   obtain ⟨F⟩ := nonempty_orientedDiffeomorph_smoothConnectedSum_of_charts
     (ch a false) (orientedBallChart (N (ep a false))) (ch a true)
@@ -157,7 +135,7 @@ private theorem cutCapVertex_eq_aux
     (fun e z => hs e ⟨(z, 0), Set.mem_univ _, by
       norm_num [SelfAttachment.directSeamDomain]⟩)
   obtain ⟨w₀, hall, -⟩ :=
-    nonempty_diffeomorph_sigma_fiber_of_connected N' ((U.symm.trans D).trans D')
+    nonempty_diffeomorph_sigma_fiber N' ((U.symm.trans D).trans D')
   obtain rfl := hall none
   intro K'
   by_contra hK'

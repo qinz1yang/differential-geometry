@@ -55,16 +55,6 @@ private theorem scalarH1PiToContinuous_fixedAmbientSobolev
     scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc]
   rfl
 
-private theorem continuous_fixedAmbientSobolev_slice
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {a b : ℝ} (hab : a < b) {c : CurveMap M}
-    (hc : c.SmoothOn (I := I) (Icc a b)) (hi : c.ImmersedOn (I := I) (Icc a b)) :
-    Continuous (fun t : Icc a b =>
-      fixedAmbientSobolev e g₀ (slice c hc hi t.val t.property)) := by
-  exact DifferentialGeometry.Geometry.CurveShortening.continuousOn_fixedAmbientSobolev_slice
-    e g₀ hab hc hi
-
 private theorem exists_continuousOn_fixedAmbientSobolev_curve
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

@@ -226,12 +226,6 @@ theorem natCard_coreCutComponents_eq_cappedCutComponents (C : ConnectedComponent
     Nat.card (E.coreCutComponents C) = Nat.card (E.cappedCutComponents C) :=
   Nat.card_eq_of_bijective _ (E.coreToCapped_bijective C)
 
-theorem cappedCutComponents_finite (C : ConnectedComponents M.Carrier) :
-    (E.cappedCutComponents C).Finite := by
-  let _ : Finite (ConnectedComponents E.capped.Carrier) :=
-    DifferentialGeometry.Topology.ClosedOrientedManifold.finite_components E.capped
-  exact Set.toFinite _
-
 theorem ncard_associatedFactors_le_natCard_cappedCutComponents
     (C : ConnectedComponents M.Carrier) :
     (E.associatedFactors C).ncard ≤ Nat.card (E.cappedCutComponents C) := by

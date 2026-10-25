@@ -25,29 +25,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private theorem rankZero_one (x : M) (A : Tensor0SSpace 0 I x) :
-    tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x A •
-        Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
-          (I := I) (M := M) ∞ x = A := by
-  apply (tensor0SSpaceContinuousLinearEquiv 0 x).injective
-  apply ContinuousMultilinearMap.ext
-  intro v
-  change Tensor0SSpace.toModel
-      (tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x A •
-        Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
-          (I := I) (M := M) ∞ x) v = Tensor0SSpace.toModel A v
-  rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul,
-    Tensor0SSpace.evalScalar_apply]
-  have hone : Tensor0SSpace.toModel
-      (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
-        (I := I) (M := M) ∞ x) v = (1 : ℝ) :=
-    Tensor0SField.one0_apply (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := M) ∞ x v
-  rw [hone, mul_one]
-  exact congrArg (Tensor0SSpace.toModel A) (Subsingleton.elim Fin.elim0 v)
-
 private noncomputable def oneCc (g : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 0 0 :=
   scalarCc (I := I) (M := M) g
@@ -64,7 +41,7 @@ private theorem oneCc_apply (g : SmoothRiemannianMetric I M)
       (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞).toTensorRSField ∞ x) A) = A
   rw [one_smul]
-  rw [Tensor0SField.toRS0_apply, rankZero_one (I := I) (M := M)]
+  rw [Tensor0SField.toRS0_apply, rank_zero_one (I := I) (M := M)]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 private theorem operatorFieldApplication_one (g : SmoothRiemannianMetric I M) (c : ℕ)

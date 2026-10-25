@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegularRegionTail
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctEventProducer
 
 set_option autoImplicit false
 
@@ -15,19 +16,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_incomingSlab_terminalLimitMetric (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (a : ℝ) :
-    ∃ b : ℝ, a < b ∧ ∃ G : P.IncomingSlab a b,
-      Nonempty G.TerminalLimitMetric ∧ G.flow.base.metric a = g := by
-  obtain ⟨b, hab, S, hinit⟩ := exists_closedSlab_of_metric P g a
-  exact ⟨b, hab, S.restrictIncoming le_rfl hab le_rfl,
-    ⟨OrientedThreeStage.ClosedSlab.endpointTerminalLimitMetric P S⟩, hinit⟩
-
 theorem nonempty_metricCutCapEvent_of_isEmpty_output
     {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
     (g : P.Metric) (a : ℝ) :
     ∃ b : ℝ, a < b ∧ Nonempty (MetricCutCapEvent P Q a b) := by
-  obtain ⟨b, hab, G, hL, -⟩ := exists_incomingSlab_terminalLimitMetric P g a
+  obtain ⟨b, hab, G, hL, -⟩ := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g a
   exact ⟨b, hab,
     (MetricCutCapEvent.nonempty_iff_of_isEmpty_output (P := P) (Q := Q) (a := a) (s := b)).mpr
       ⟨D, N, X, G, hL, SmoothCutCapTransition.retainedCore_eq_empty_of_isEmpty X⟩⟩
@@ -36,7 +29,7 @@ theorem nonempty_retainedCoreEvent_of_isEmpty_output
     {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
     (g : P.Metric) (a : ℝ) :
     ∃ b : ℝ, a < b ∧ Nonempty (RetainedCoreEvent P Q a b) := by
-  obtain ⟨b, hab, G, hL, -⟩ := exists_incomingSlab_terminalLimitMetric P g a
+  obtain ⟨b, hab, G, hL, -⟩ := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g a
   exact ⟨b, hab,
     (RetainedCoreEvent.nonempty_iff_of_isEmpty_output (P := P) (Q := Q) (a := a) (s := b)).mpr
       ⟨D, N, X, G, hL, SmoothCutCapTransition.retainedCore_eq_empty_of_isEmpty X⟩⟩
@@ -89,7 +82,7 @@ theorem hasExtinctRetainedCoreHistory_of_hasExtinctCutCapTransition
     HasExtinctRetainedCoreHistory M g := by
   obtain ⟨Q, D, N, X, hQ, hbfr, hdisc⟩ := h
   obtain ⟨b, hab, G, hL, hinit⟩ :=
-    exists_incomingSlab_terminalLimitMetric
+    _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g 0
   let E : RetainedCoreEvent
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) Q 0 b :=
@@ -156,7 +149,7 @@ theorem hasExtinctCoreEvent_iff_hasExtinctCutCapTransition (P : OrientedThreeSta
     exact ⟨Q, E.discarded, E.capped, E.transition, hQ, hbfr, hctrl⟩
   · rintro ⟨Q, D, N, X, hQ, hbfr, hdisc⟩
     obtain ⟨s, hs, G, hL, hinit⟩ :=
-      exists_incomingSlab_terminalLimitMetric P g 0
+      _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g 0
     exact ⟨Q, s, hs, hQ,
       @RetainedCoreEvent.ofEmptyOutput P Q D N 0 s X hQ G hL.some
         (@OrientedThreeStage.metricOfIsEmpty Q hQ),

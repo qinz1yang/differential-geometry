@@ -29,7 +29,7 @@ variable {E F G H H' H'' M P N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   {Z : ModelWithCorners ℝ G H''} [IsManifold J ∞ P]
 
-private theorem boundedParameterImmersion
+theorem boundedParameterImmersion
     (e : PartialDiffeomorph I J M P ∞) (f : P → N)
     (hf : ContMDiff J Z ∞ f) (θ : H ≃ₘ⟮I, J⟯ H') (L : E ≃L[ℝ] F)
     (hθ : ∀ y, J (θ y) = L (I y)) {p : M} (hp : p ∈ e.source)

@@ -196,24 +196,6 @@ section FlowAtZeroEval
 
 variable [I.Boundaryless] [CompleteSpace E]
 
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartFlow_zero_section_apply_eventually_eq_origin
-    {g : SmoothRiemannianMetric I M} {p : M}
-    {Φ : (E × E) × ℝ → E × E} {b : ContDiffBump
-      ((extChartAt I p p, (0 : E)) : E × E)} {r : ℝ≥0} {ε : ℝ}
-    (hΦ : DifferentialGeometry.Analysis.ODE.Flow.IsLocalFlow
-        (chartPhaseVFTime (I := I) g p (extChartAt I p p, (0 : E)) b)
-        (0 : ℝ) ((extChartAt I p p, (0 : E)) : E × E) r (-ε) ε Φ)
-    (hb_sub : Metric.closedBall ((extChartAt I p p, (0 : E)) : E × E) b.rOut ⊆
-        (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E))
-    (hr : 0 < r) (hε : 0 < ε) :
-    ∀ᶠ t' in 𝓝 (0 : ℝ),
-      Φ (((extChartAt I p p, (0 : E)) : E × E), t') =
-        ((extChartAt I p p, (0 : E)) : E × E) :=
-  chartFlow_zero_section_eventually_const (I := I) (g := g) (p := p)
-    (Φ := Φ) (b := b) (r := r) (ε := ε) hΦ hb_sub hr hε
-
 end FlowAtZeroEval
 
 section GeneralTimeSliceSmoothness

@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.Homeomorph.ClosedPasting
 import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
 import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
 import DifferentialGeometry.Topology.Homeomorph.PlanarSphereExtension
+import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
 open Set Metric Filter Topology Schoenflies
 open DifferentialGeometry.Topology
@@ -51,7 +52,7 @@ theorem exists_supported_eqOn_closedBall_or_reflection (f : Plane ≃ₜ Plane) 
   have hKR : K ⊆ ball 0 R := fun x hx => hR (Or.inl hx)
   have hfKR : f '' K ⊆ ball 0 R := fun x hx => hR (Or.inr hx)
   have hfr : closure (inside (f '' J)) = f '' K := by
-    rw [← image_inside, ← f.image_closure, hregion]
+    rw [← image_inside_homeomorph, ← f.image_closure, hregion]
   obtain ⟨h, hhK, hhfix⟩ := exists_image_closed_region_eqOn_compl hJ
     (isJordanCurve_image f hJ) isOpen_ball (convex_ball (0 : Plane) R).isPreconnected
     (hregion ▸ hKR) (hfr ▸ hfKR)

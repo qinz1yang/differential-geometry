@@ -34,22 +34,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem unitModel_add_app
-    (g : SmoothRiemannianMetric I M) (A B : SmoothCcTensor g 0 2)
-    (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g 2 (A + B) x v =
-      unitModel (I := I) (M := M) g 2 A x v +
-        unitModel (I := I) (M := M) g 2 B x v := by
-  have hfun : unitModel (I := I) (M := M) g 2 (A + B) x =
-      unitModel (I := I) (M := M) g 2 A x +
-        unitModel (I := I) (M := M) g 2 B x := by
-    simp only [unitModel]
-    rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-      add_apply, Tensor0SSpace.toModel_add]
-  rw [hfun, add_apply]
-
 theorem lowerScaleActionCoefficients_sum_eq_path_integral_decomposition
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
@@ -107,7 +91,7 @@ theorem lowerScaleActionCoefficients_sum_eq_path_integral_decomposition
             hδ_lt hδZ) -
         rawTensorConnLapSmooth (I := I) g 0 2 T by abel]
   rw [de_turck_rhs_at_metric_perturbation_sub_eq_path_integrals (I := I) (M := M) g g_bg T 0
-    hTsymm (zero_metricPerturbation_symmetric (I := I) (M := M) g)
+    hTsymm (zero_tensor_bilinear_symm (I := I) (M := M) g)
     hδ_lt hδ hδ_lt hδZ]
   simp only [sub_zero, iteratedCovGrad_zero]
   have htop := principalCoefficientAction_decomposition (I := I) (M := M) g g T

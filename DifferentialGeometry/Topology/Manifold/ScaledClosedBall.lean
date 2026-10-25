@@ -163,7 +163,7 @@ theorem isSmoothEmbedding_closedBall_inclusion {L : ℝ} (hL : 0 < L) :
   change h.codChart (L⁻¹ • (L • ((h.domChart.extend (𝓡∂ 3)).symm z).val)) = h.equiv (z, 0)
   simpa only [smul_smul, inv_mul_cancel₀ hL.ne', one_smul] using hnormal
 
-private theorem contMDiff_into_boundary
+theorem contMDiff_into_boundary
     {E H M F K N : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]

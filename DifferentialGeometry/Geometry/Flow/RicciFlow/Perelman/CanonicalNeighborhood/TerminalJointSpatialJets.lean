@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalMetricTimeControl
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.TerminalJointSpatialJets
+import DifferentialGeometry.Analysis.Calculus.UniformConvergence
 
 set_option autoImplicit false
 noncomputable section
@@ -116,7 +117,7 @@ theorem solution_chartGram_jets_continuousOn_closed
       ((chartGramOnE_contDiffOn (I := I) (S.base.metric b) p i j).contDiffAt
         ((isOpen_extChartAt_target (I := I) p).mem_nhds hy)).continuousAt_iteratedFDeriv
         (by exact_mod_cast le_top)
-    have hlocal := continuousWithinAt_terminal_of_uniform (hlim r i j)
+    have hlocal := DifferentialGeometry.Analysis.continuousWithinAt_prod_of_tendstoUniformlyOn (hlim r i j)
       hspatial.continuousWithinAt
     have hfull : ContinuousWithinAt (fun q : ℝ × E => iteratedFDeriv ℝ r
         (chartGramOnE (I := I) (S.base.metric q.1) p i j) q.2)

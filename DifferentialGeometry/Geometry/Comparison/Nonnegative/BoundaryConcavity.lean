@@ -1,6 +1,7 @@
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import DifferentialGeometry.Geometry.Comparison.Busemann.Support.ApproximateSupportConvexity
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 
 set_option autoImplicit false
 
@@ -56,37 +57,37 @@ theorem concaveOn_of_linear_upper_support {D : Set ℝ} {f : ℝ → ℝ}
   have heq : (-fun y => -f y) = f := by funext y; simp
   rwa [heq] at hneg
 
-private theorem hinge_foot_start_aux {D a b t : ℝ} (ha : 0 < a) (hb : 0 < b)
+theorem hinge_foot_start_aux {D a b t : ℝ} (ha : 0 < a) (hb : 0 < b)
     (ht : 0 < t) (hge : b ≤ D) (hab : a ≤ b * t)
     (hhinge : D ^ 2 ≤ a ^ 2 + b ^ 2 - 2 * a * b * t) : False := by
   nlinarith [mul_pos (mul_pos ha hb) ht, mul_self_le_mul_self hb.le hge,
     mul_le_mul_of_nonneg_left hab ha.le]
 
-private theorem hinge_perp_aux {D a b t : ℝ} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t)
+theorem hinge_perp_aux {D a b t : ℝ} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t)
     (hge : a ≤ D) (hba : b ≤ a * t)
     (hhinge : D ^ 2 ≤ a ^ 2 + b ^ 2 - 2 * a * b * t) : False := by
   nlinarith [mul_pos (mul_pos ha hb) ht, mul_self_le_mul_self ha.le hge,
     mul_le_mul_of_nonneg_left hba hb.le]
 
-private theorem hinge_pyth_aux {h a b K : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hK : K ≤ 0)
+theorem hinge_pyth_aux {h a b K : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hK : K ≤ 0)
     (hhinge : h ^ 2 ≤ a ^ 2 + b ^ 2 - 2 * a * b * -K) : h ^ 2 ≤ a ^ 2 + b ^ 2 := by
   nlinarith [mul_nonneg ha hb]
 
-private theorem hinge_foot_lower_aux {a h c b : ℝ} (ha : 0 < a)
+theorem hinge_foot_lower_aux {a h c b : ℝ} (ha : 0 < a)
     (h1 : b ^ 2 ≤ a ^ 2 + h ^ 2 - 2 * a * h * c) (h2 : h ^ 2 ≤ a ^ 2 + b ^ 2) :
     h * c ≤ a := by
   nlinarith [ha]
 
-private theorem sub_le_sub_mul_aux {l h c : ℝ} (hh : 0 ≤ h) (hc : c ≤ 1) :
+theorem sub_le_sub_mul_aux {l h c : ℝ} (hh : 0 ≤ h) (hc : c ≤ 1) :
     l - h ≤ l - h * c := by nlinarith
 
-private theorem infDist_support_aux {A D n c y s : ℝ} (h : A ≤ D - n * (y - s) * c) :
+theorem infDist_support_aux {A D n c y s : ℝ} (h : A ≤ D - n * (y - s) * c) :
     A ≤ D + -(n * c) * (y - s) := by linarith
 
-private theorem infDist_support_aux' {A D n c y s : ℝ}
+theorem infDist_support_aux' {A D n c y s : ℝ}
     (h : A ≤ D - n * (s - y) * (-1 * c)) : A ≤ D + -(n * c) * (y - s) := by linarith
 
-private theorem superlevel_aux {t A D F α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
+theorem superlevel_aux {t A D F α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (hsum : α + β = 1) (hA : t ≤ A) (hD : t ≤ D) (hkey : α * A + β * D ≤ F) :
     t ≤ F := by
   have h1 : 0 ≤ α * (A - t) := mul_nonneg hα (sub_nonneg.2 hA)
@@ -106,14 +107,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem boundary_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
 
 def HasSupportingHalfSpaces (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (C B : Set M) : Prop :=
@@ -152,12 +145,12 @@ private theorem dist_intrinsicGeodesic_le
         (intrinsicGeodesic (I := I) g hEnorm p v t)
       ≤ Real.sqrt (g.inner p v v) * (t - s) := by
   have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
-  rw [← boundary_toReal_eq_dist (I := I)]
+  rw [← Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans ?_
   rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (by linarith))]
 
 omit [ConnectedSpace M] in
-private theorem infDist_intrinsicGeodesic_of_minimizing
+theorem infDist_intrinsicGeodesic_of_minimizing
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {B : Set M} {x : M} {u : TangentSpace I x} (hu : g.inner x u u = 1)
     (hmem : intrinsicGeodesic (I := I) g hEnorm x u (Metric.infDist x B) ∈ B)
@@ -195,7 +188,7 @@ private theorem infDist_intrinsicGeodesic_of_minimizing
     linarith
 
 omit [ConnectedSpace M] in
-private theorem exists_unit_direction_to_boundary
+theorem exists_unit_direction_to_boundary
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {B : Set M} (hB : IsClosed B) (hBne : B.Nonempty) {x : M} (hx : x ∉ B) :
     0 < Metric.infDist x B ∧ ∃ u : TangentSpace I x, g.inner x u u = 1 ∧
@@ -211,7 +204,7 @@ private theorem exists_unit_direction_to_boundary
   rw [hdist, huz]
   exact hz
 
-private theorem hinge_dist_sq
+theorem hinge_dist_sq
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
@@ -223,15 +216,15 @@ private theorem hinge_dist_sq
       ≤ a ^ 2 + b ^ 2 - 2 * a * b * g.inner o u v := by
   have hmin' : (riemannianEDist I o
       (intrinsicGeodesic (I := I) g hEnorm o u a)).toReal = a := by
-    rw [boundary_toReal_eq_dist (I := I)]; exact hmin
+    rw [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]; exact hmin
   have h := complete_hinge_sq (I := I) g hEnorm hsec o u v a b ha hb hu hv hmin'
-  rwa [boundary_toReal_eq_dist (I := I)] at h
+  rwa [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at h
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem gInner_smul_left (g : SmoothRiemannianMetric I M) (p : M)
+theorem gInner_smul_left (g : SmoothRiemannianMetric I M) (p : M)
     (r : ℝ) (a b : TangentSpace I p) : g.inner p (r • a) b = r * g.inner p a b := by
   rw [(g.inner p).map_smul r a, smul_apply, smul_eq_mul]
 
@@ -247,7 +240,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem gInner_sub_left (g : SmoothRiemannianMetric I M) (p : M)
+theorem gInner_sub_left (g : SmoothRiemannianMetric I M) (p : M)
     (a b d : TangentSpace I p) :
     g.inner p (a - b) d = g.inner p a d - g.inner p b d := by
   rw [ContinuousLinearMap.map_sub₂]
@@ -265,7 +258,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem gInner_unit_sq_le_one (g : SmoothRiemannianMetric I M) {p : M}
+theorem gInner_unit_sq_le_one (g : SmoothRiemannianMetric I M) {p : M}
     {a b : TangentSpace I p} (ha : g.inner p a a = 1) (hb : g.inner p b b = 1) :
     g.inner p a b ^ 2 ≤ 1 := by
   have hexp : g.inner p (b - g.inner p a b • a) (b - g.inner p a b • a)
@@ -278,7 +271,7 @@ private theorem gInner_unit_sq_le_one (g : SmoothRiemannianMetric I M) {p : M}
   linarith
 
 omit [ConnectedSpace M] in
-private theorem exists_radial_dist_radius
+theorem exists_radial_dist_radius
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {u : TangentSpace I p}, g.inner p u u = 1 →
@@ -289,7 +282,7 @@ private theorem exists_radial_dist_radius
   intro u hu δ hδ0 hδ
   have h := hradial hu hδ0 hδ
   rw [expMapIntrinsic_def, intrinsicGeodesic_smul] at h
-  rw [← boundary_toReal_eq_dist (I := I), h, ENNReal.toReal_ofReal hδ0]
+  rw [← Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I), h, ENNReal.toReal_ofReal hδ0]
 
 private theorem infDist_step_of_inner_nonpos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -362,7 +355,7 @@ private theorem infDist_step_of_inner_nonpos
   · have hne : n ≠ 0 := ne_of_gt hnpos
     set w : TangentSpace I x := n⁻¹ • (e - c • u) with hwdef
     have hw : g.inner x w w = 1 := by
-      rw [hwdef, gInner_smul_self (I := I) g x, hw2, ← hnsq, inv_pow,
+      rw [hwdef, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hw2, ← hnsq, inv_pow,
         inv_mul_cancel₀ (pow_ne_zero 2 hne)]
     have huw : g.inner x u w = 0 := by
       rw [hwdef, hsmulr, hsubr, hsmulr, hu, hue]
@@ -404,7 +397,7 @@ private theorem infDist_step_of_inner_nonpos
     rw [dist_comm] at hfinal
     linarith
 
-private theorem exists_perp_unit_of_local_min
+theorem exists_perp_unit_of_local_min
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
@@ -451,7 +444,7 @@ private theorem exists_perp_unit_of_local_min
     exact hsδ
   have hneg1 : g.inner y W ((-1 : ℝ) • u) ≤ 0 := by
     refine key ((-1 : ℝ) • u) ?_ fun s hs0 hsδ => ?_
-    · rw [gInner_smul_self (I := I) g y, hu]
+    · rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g y, hu]
       norm_num
     · have hgeo : intrinsicGeodesic (I := I) g hEnorm y ((-1 : ℝ) • u) s
           = intrinsicGeodesic (I := I) g hEnorm y u (-s) := by
@@ -596,7 +589,7 @@ private theorem infDist_step_of_inner_pos
       exact hinge_perp_aux hrpos hs0 hcon hge hsr hhinge
     have hnegcv : g.inner (τ t₀) ((-1 : ℝ) • curveVelocity (I := I) τ t₀)
         ((-1 : ℝ) • curveVelocity (I := I) τ t₀) = 1 := by
-      rw [gInner_smul_self (I := I) g (τ t₀), hτvel t₀]
+      rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (τ t₀), hτvel t₀]
       norm_num
     have hbackeq : intrinsicGeodesic (I := I) g hEnorm (τ t₀)
         ((-1 : ℝ) • curveVelocity (I := I) τ t₀) t₀ = x := by
@@ -666,49 +659,6 @@ private theorem infDist_step
   · exact infDist_step_of_inner_nonpos (I := I) g hEnorm hsec hshift hx hu hmem he hc
   · exact infDist_step_of_inner_pos (I := I) g hEnorm hsec hconv hBC hshift hx hu hmem he hc
 
-omit [ConnectedSpace M] in
-private theorem geodesicSegment_eqOn_intrinsic'
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    {gamma : ℝ → M} {a b : ℝ} (hab : a < b)
-    (hgeo : Geodesic.IsGeodesicOn (I := I) g gamma (Icc a b))
-    (hcont : ContinuousOn gamma (Icc a b)) :
-    ∃ (q : M) (v : TangentSpace I q) (r : ℝ),
-      EqOn gamma (fun t => intrinsicGeodesic (I := I) g hEnorm q v (t - r)) (Icc a b) := by
-  let r : ℝ := (a + b) / 2
-  let delta : ℝ → M := fun t => gamma (t + r)
-  let q : M := delta 0
-  let v : TangentSpace I q := mfderiv 𝓘(ℝ, ℝ) I delta 0 1
-  let eta := intrinsicGeodesic (I := I) g hEnorm q v
-  have hrleft : a < r := by dsimp [r]; linarith
-  have hrright : r < b := by dsimp [r]; linarith
-  have hmap : MapsTo (fun t : ℝ => t + r) (Icc (a - r) (b - r)) (Icc a b) := by
-    intro t ht
-    constructor <;> linarith [ht.1, ht.2]
-  have hdcont : ContinuousOn delta (Icc (a - r) (b - r)) :=
-    hcont.comp (continuous_id.add continuous_const).continuousOn hmap
-  have hdgeo : Geodesic.IsGeodesicOn (I := I) g delta (Ioo (a - r) (b - r)) := by
-    have h := Geodesic.isGeodesicOn_comp_affine (I := I) (c := 1) (d := r) hgeo
-    intro t ht
-    simpa only [one_mul] using h t (by
-      change 1 * t + r ∈ Icc a b
-      simpa only [one_mul] using hmap (Ioo_subset_Icc_self ht))
-  have heq : EqOn delta eta (Ioo (a - r) (b - r)) := by
-    apply geo_eqOn_of_initial (I := I) g isOpen_Ioo isPreconnected_Ioo
-      (show (0 : ℝ) ∈ Ioo (a - r) (b - r) by constructor <;> linarith)
-      hdgeo ((intrinsicGeodesic_isGeodesic (I := I) g hEnorm q v).isGeodesicOn _)
-      (hdcont.mono Ioo_subset_Icc_self)
-      (intrinsicGeodesic_continuous g hEnorm q v).continuousOn
-    · exact (intrinsicGeodesic_zero (I := I) g hEnorm q v).symm
-    · exact (intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm q v).symm
-  have heqClosed : EqOn delta eta (Icc (a - r) (b - r)) := by
-    apply heq.of_subset_closure hdcont
-      (intrinsicGeodesic_continuous g hEnorm q v).continuousOn Ioo_subset_Icc_self
-    rw [closure_Ioo (by linarith : a - r ≠ b - r)]
-  refine ⟨q, v, r, ?_⟩
-  intro t ht
-  have ht' : t - r ∈ Icc (a - r) (b - r) := by constructor <;> linarith [ht.1, ht.2]
-  simpa only [delta, sub_add_cancel] using heqClosed ht'
-
 private theorem exists_local_upper_support
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
@@ -722,7 +672,7 @@ private theorem exists_local_upper_support
     {s : ℝ} (hs : s ∈ Ioo a b) (hsB : γ s ∉ B) :
     ∃ c : ℝ, ∀ᶠ y in 𝓝 s,
       Metric.infDist (γ y) B ≤ Metric.infDist (γ s) B + c * (y - s) := by
-  obtain ⟨q, v, r, heq⟩ := geodesicSegment_eqOn_intrinsic' (I := I) g hEnorm hab hgeo hcont
+  obtain ⟨q, v, r, heq⟩ := geodesicSegment_eqOn_intrinsic (I := I) g hEnorm hab hgeo hcont
   set σ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm q v with hσdef
   have hγeq : ∀ y ∈ Icc a b, γ y = σ (y - r) := fun y hy => heq hy
   have hγs : γ s = σ (s - r) := hγeq s (Ioo_subset_Icc_self hs)
@@ -756,7 +706,7 @@ private theorem exists_local_upper_support
       exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q v (s - r)
     have he : g.inner (σ (s - r)) (n⁻¹ • curveVelocity (I := I) σ (s - r))
         (n⁻¹ • curveVelocity (I := I) σ (s - r)) = 1 := by
-      rw [gInner_smul_self (I := I) g (σ (s - r)), hcvsq, inv_pow,
+      rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (σ (s - r)), hcvsq, inv_pow,
         inv_mul_cancel₀ (pow_ne_zero 2 hnne)]
     have hgeoe : ∀ t : ℝ, intrinsicGeodesic (I := I) g hEnorm (σ (s - r))
         (n⁻¹ • curveVelocity (I := I) σ (s - r)) t = σ (n⁻¹ * t + (s - r)) := by
@@ -768,7 +718,7 @@ private theorem exists_local_upper_support
     have hnege : g.inner (σ (s - r))
         ((-1 : ℝ) • (n⁻¹ • curveVelocity (I := I) σ (s - r)))
         ((-1 : ℝ) • (n⁻¹ • curveVelocity (I := I) σ (s - r))) = 1 := by
-      rw [gInner_smul_self (I := I) g (σ (s - r)), he]
+      rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (σ (s - r)), he]
       norm_num
     have hgeone : ∀ t : ℝ, intrinsicGeodesic (I := I) g hEnorm (σ (s - r))
         ((-1 : ℝ) • (n⁻¹ • curveVelocity (I := I) σ (s - r))) t

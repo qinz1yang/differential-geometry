@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetr
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
+import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 set_option autoImplicit false
 
@@ -20,8 +21,6 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem birthCovariantPairing_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryBirthJacobi_covariant_pairing
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
@@ -29,7 +28,7 @@ theorem boundaryBirthJacobi_covariant_pairing
       G.inner y w z = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y w z) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      birthCovariantPairing_infty_ne_zero (M := M)
+      Analysis.inftyW_ne_zero (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -49,7 +48,7 @@ theorem boundaryBirthJacobi_covariant_pairing
               (fun r => boundaryPoleJacobiLinear (E := E) G (extChartAt I p p) q.1 r w) q.2)
             (boundaryPoleJacobiLinear (E := E) G (extChartAt I p p) q.1 q.2 z) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    birthCovariantPairing_infty_ne_zero (M := M)
+    Analysis.inftyW_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

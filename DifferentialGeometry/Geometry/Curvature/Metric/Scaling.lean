@@ -173,18 +173,6 @@ theorem ricciTensor_scaleMetric
   let _ : CompleteSpace E := FiniteDimensional.complete Real E
   simp [ricciTensor_apply, ricciEndo, LeviCivita, lcConn_scaleMetric]
 
-theorem ricciSharp_scaleMetric
-    (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
-    ricciSharp (I := I) (scaleMetric c hc g) x = c⁻¹ • ricciSharp (I := I) g x := by
-  ext v
-  apply DifferentialGeometry.Geometry.Operator.metricFlatLinear_injective (I := I) (scaleMetric c hc g) x
-  ext w
-  change (scaleMetric c hc g).inner x (ricciSharp (scaleMetric c hc g) x v) w =
-    (scaleMetric c hc g).inner x (c⁻¹ • ricciSharp g x v) w
-  rw [inner_ricciSharp, ricciTensor_scaleMetric, scaleMetric_inner, map_smul,
-    smul_apply, smul_eq_mul, inner_ricciSharp]
-  field_simp
-
 omit [BoundarylessManifold I M] in
 theorem metricRm04At_scaleMetric_inv_sqrt_smul
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)

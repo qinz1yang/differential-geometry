@@ -107,7 +107,7 @@ private theorem timeOp_nonneg
   rw [hu]
   exact ht (u t)
 
-private theorem timeOp_positive
+theorem timeOp_positive
     (A : ℝ → X →L[ℝ] X)
     (hA : AEStronglyMeasurable A (timeMeasure T))
     (C : NNReal)

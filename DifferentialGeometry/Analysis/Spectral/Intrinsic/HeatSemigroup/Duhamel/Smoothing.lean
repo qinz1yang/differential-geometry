@@ -49,13 +49,6 @@ theorem perModeConvolution_endpoint_sq_le (lam : ℝ) (hf : Continuous f) {t : �
       ≤ duhamelKernelSqIntegral lam t * ∫ s in (0 : ℝ)..t, f s ^ 2 :=
   DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.perModeConvolution_endpoint_sq_le lam hf ht
 
-theorem one_add_lambda_mul_perModeConvolution_endpoint_sq_le (lam : ℝ)
-    (hlam : 0 ≤ lam) (hf : Continuous f) {t : ℝ} (ht : 0 ≤ t) :
-    (1 + lam) * (perModeConvolution lam f t) ^ 2
-      ≤ (t + 1 / 2) * ∫ s in (0 : ℝ)..t, f s ^ 2 :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.one_add_lambda_mul_perModeConvolution_endpoint_sq_le
-    lam hlam hf ht
-
 end Scalar
 
 section

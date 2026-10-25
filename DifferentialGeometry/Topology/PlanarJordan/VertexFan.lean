@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PlanarJordan.BoundaryFan
 import DifferentialGeometry.Topology.PlanarJordan.VertexArcs
+import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
 open Set
 
@@ -157,7 +158,7 @@ theorem exists_homeomorph_image_vertex_fan_of_nontrivial {ι : Type*} (s : Finse
       rintro rfl
       exact hx.2 (he₀p k hk)
     have hmem : e₀ y ∈ e₀ '' inside C := ⟨y, hAI k hk ⟨hy, hyp⟩, rfl⟩
-    rwa [image_inside, he₀C] at hmem
+    rwa [image_inside_homeomorph, he₀C] at hmem
   let P := B i ∪ B j
   have hP : IsArcBetween P (p i) (p j) := (hB i hi).reverse.concatenate (hB j hj)
     (fun _ hx hy => (hBB i hi j hj hij).subset ⟨hx, hy⟩)

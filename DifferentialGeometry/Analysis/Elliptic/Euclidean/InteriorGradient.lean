@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Analysis
 
 open Parabolic.Euclidean
 
-private theorem norm_lapEval_le
+theorem norm_lapEval_le
     {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : V →L[ℝ] V →L[ℝ] F) :
@@ -22,7 +22,7 @@ private theorem norm_lapEval_le
   rw [map_zero, dist_zero_right, hd] at h
   exact h
 
-private theorem norm_laplacian_ballCutoff_le
+theorem norm_laplacian_ballCutoff_le
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {c : V} {r R : ℝ} (hr : 0 ≤ r) (hrR : r < R) (x : V) :
     ‖Laplacian.laplacian (ballCutoff c r R) x‖ ≤
@@ -39,7 +39,7 @@ private theorem norm_laplacian_ballCutoff_le
   exact hl.trans (mul_le_mul_of_nonneg_left (norm_ballCutoffFDeriv2_le hr hrR x)
     (Nat.cast_nonneg _))
 
-private theorem exists_weighted_max_ball
+theorem exists_weighted_max_ball
     {X : Type*} [PseudoMetricSpace X] [ProperSpace X]
     {u : X → ℝ} {c : X} {R : ℝ} (hR : 0 < R)
     (hu : ContinuousOn u (Metric.closedBall c R)) (hc : 0 < u c) :

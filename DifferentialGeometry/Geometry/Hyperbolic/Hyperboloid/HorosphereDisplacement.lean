@@ -159,7 +159,7 @@ private theorem northPole_plane_displacement_sq_lower
   norm_num only at hcosh
   nlinarith
 
-private theorem exists_bound_north_height_of_small_displacement
+theorem exists_bound_north_height_of_small_displacement
     (Γ : Subgroup (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)) [DiscreteTopology Γ]
     (hfree : ∀ γ : Γ, γ ≠ 1 → ∀ x, (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) x ≠ x)
     (hn : ∀ γ : Γ, boundaryHomeomorph (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)
@@ -309,23 +309,5 @@ theorem exists_bound_time_sub_inner_of_small_displacement
     simpa only [sphereNorthPole_coe, EuclideanSpace.inner_single_right,
       starRingEnd_apply, star_trivial, one_mul] using hheight
   rwa [heighteq] at hbound
-
-theorem exists_bound_time_sub_space_zero_of_small_displacement
-    (Γ : Subgroup (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)) [DiscreteTopology Γ]
-    (hfree : ∀ γ : Γ, γ ≠ 1 → ∀ x, (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) x ≠ x)
-    (hn : ∀ γ : Γ, boundaryHomeomorph (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)
-      sphereNorthPole = sphereNorthPole)
-    (hs : ∀ γ : Γ, (lorentzExtension (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)
-      (1, (sphereNorthPole : E₃))).1 = 1)
-    (ε : ℝ) :
-    ∃ C : ℝ, ∀ x : Hyperboloid E₃,
-      (∃ γ : Γ, γ ≠ 1 ∧ dist ((γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) x) x < ε) →
-      x.time - x.space 0 ≤ C := by
-  obtain ⟨C, hC⟩ := exists_bound_time_sub_inner_of_small_displacement
-    Γ hfree sphereNorthPole hn hs ε
-  refine ⟨C, ?_⟩
-  intro x hx
-  simpa only [sphereNorthPole_coe, EuclideanSpace.inner_single_right,
-    starRingEnd_apply, star_trivial, one_mul] using hC x hx
 
 end DifferentialGeometry.Hyperboloid

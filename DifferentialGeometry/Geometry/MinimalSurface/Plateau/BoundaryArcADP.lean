@@ -26,15 +26,6 @@ theorem morrey_disk_closed_extension_lipschitz
     hu.conformal hu.harmonic σ htr
   exact ⟨U, hU, hU.lipschitz g⟩
 
-theorem morrey_disk_regular_boundary_arc
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M}
-    (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
-    {U : ℂ → M} (hU : SmoothDiskExtension (E := E) u U) :
-    ∃ (z₀ : ℂ) (δ : ℝ), ‖z₀‖ = 1 ∧ 0 < δ ∧
-      ∀ z ∈ Metric.ball z₀ δ ∩ Metric.closedBall 0 1,
-        Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) := by
-  exact exists_regular_boundary_arc_of_isMorreyDisk hΓ hu hU
-
 theorem morrey_disk_closed_extension_regular_arc
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Γ : freeLoop M}
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u) :
@@ -45,6 +36,6 @@ theorem morrey_disk_closed_extension_regular_arc
         ∀ z ∈ Metric.ball z₀ δ ∩ Metric.closedBall 0 1,
           Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) := by
   obtain ⟨U, hU, hL⟩ := morrey_disk_closed_extension_lipschitz g hΓ hu
-  exact ⟨U, hU, hL, morrey_disk_regular_boundary_arc hΓ hu hU⟩
+  exact ⟨U, hU, hL, exists_regular_boundary_arc_of_isMorreyDisk hΓ hu hU⟩
 
 end DifferentialGeometry.Geometry

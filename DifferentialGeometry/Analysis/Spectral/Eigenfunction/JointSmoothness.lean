@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-private lemma norm_iteratedFDeriv_clm_le
+lemma norm_iteratedFDeriv_clm_le
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (L : F →L[ℝ] G) (i : ℕ) (hi : 1 ≤ i) (x : F) :
@@ -135,7 +135,7 @@ private lemma summable_sqrt_mul_rpow_neg
     (fun i => mul_nonneg (Real.sqrt_nonneg _) (hW_nn i)) hle
     (((hC.add hW2)).div_const 2)
 
-private lemma majorant_product_le
+lemma majorant_product_le
     (k a : ℕ) (hak : a ≤ k) (F G C S U V W : ℝ)
     (hF : 1 ≤ F) (hG : 1 ≤ G) (hC : 0 ≤ C) (hS : 0 ≤ S) (hW : 0 ≤ W)
     (hUV : U * V = W) :

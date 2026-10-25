@@ -358,25 +358,6 @@ def duhamelCross (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
   IntrinsicSpectral.duhamelCross (I := I) (M := M)
     g r s a hT u₀ f
 
-omit [NeZero (Module.finrank ℝ E)]
-  [BoundarylessManifold I M] in
-theorem crossRepr_toFun
-    (u : CrossScaleField (I := I) (M := M) g r s a T)
-    (hT : 0 < T) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a ≤ a + 1 by linarith) (u.repr t) = u.lowRegularity.toFun t :=
-  IntrinsicSpectral.crossRepr_toFun (I := I) (M := M) u hT ht
-
-omit [NeZero (Module.finrank ℝ E)]
-  [BoundarylessManifold I M] in
-theorem crossRepr_hi_ae
-    (u : CrossScaleField (I := I) (M := M) g r s a T)
-    (hT : 0 < T) :
-    (fun t => u.repr t) =ᵐ[timeMeasure T]
-      fun t => tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t) :=
-  IntrinsicSpectral.crossRepr_hi_ae (I := I) (M := M) u hT
-
 omit [BoundarylessManifold I M] in
 theorem duhamelRepr_toFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
@@ -406,17 +387,6 @@ theorem duhamelRepr_field_ae
   simpa only [duhamelCross] using
     IntrinsicSpectral.duhamelRepr_field_ae (I := I) (M := M)
       g r s a hT u₀ f
-
-omit [NeZero (Module.finrank ℝ E)]
-  [BoundarylessManifold I M] in
-theorem crossRepr_ball
-    (u : CrossScaleField (I := I) (M := M) g r s a T)
-    (hT : 0 < T) {R : ℝ} (hR : 0 ≤ R)
-    (hball : ∀ᵐ t ∂(timeMeasure T),
-      ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t)‖ ≤ R) :
-    ∀ t ∈ Set.Icc (0 : ℝ) T, ‖u.repr t‖ ≤ R :=
-  IntrinsicSpectral.crossRepr_ball (I := I) (M := M) u hT hR hball
 
 omit [BoundarylessManifold I M] in
 theorem duhamelRepr_ball

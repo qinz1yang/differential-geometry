@@ -30,7 +30,7 @@ private local instance strictNormC1 : IsManifold I 1 M :=
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
-private theorem scaled_closedBall_eq (g : SmoothRiemannianMetric I M)
+theorem scaled_closedBall_eq (g : SmoothRiemannianMetric I M)
     {c : ℝ} (hc : 0 < c) (p : M) (R : ℝ) :
     riemannianClosedBallOf (scaleMetric c hc g) p R =
       riemannianClosedBallOf g p (R / Real.sqrt c) := by
@@ -42,7 +42,7 @@ private theorem scaled_closedBall_eq (g : SmoothRiemannianMetric I M)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem scaled_closedBall_mem_of_limit (g : SmoothRiemannianMetric I M)
+theorem scaled_closedBall_mem_of_limit (g : SmoothRiemannianMetric I M)
     (center y : ℕ → M) {p y₀ : M}
     (hcenter : Tendsto center atTop (𝓝 p)) (hy : Tendsto y atTop (𝓝 y₀))
     (c : ℕ → ℝ) (hc : ∀ n, 0 < c n) {c₀ : ℝ} (hc₀ : 0 < c₀)
@@ -285,48 +285,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance strictNormC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
-private theorem scaled_closedBall_eq (g : SmoothRiemannianMetric I M)
-    {c : ℝ} (hc : 0 < c) (p : M) (R : ℝ) :
-    riemannianClosedBallOf (scaleMetric c hc g) p R =
-      riemannianClosedBallOf g p (R / Real.sqrt c) := by
-  have hh := riemannianClosedBallOf_scaleMetric c hc g p (R / Real.sqrt c)
-  have hcancel : Real.sqrt c * (R / Real.sqrt c) = R := by
-    field_simp [ne_of_gt (Real.sqrt_pos.mpr hc)]
-  rwa [hcancel] at hh
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem scaled_closedBall_mem_of_limit (g : SmoothRiemannianMetric I M)
-    (center y : ℕ → M) {p y₀ : M}
-    (hcenter : Tendsto center atTop (𝓝 p)) (hy : Tendsto y atTop (𝓝 y₀))
-    (c : ℕ → ℝ) (hc : ∀ n, 0 < c n) {c₀ : ℝ} (hc₀ : 0 < c₀)
-    (hclim : Tendsto c atTop (𝓝 c₀)) (R : ℝ)
-    (hball : ∀ n, y n ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) g) (center n) R) :
-    y₀ ∈ riemannianClosedBallOf (scaleMetric c₀ hc₀ g) p R := by
-  have hbound (n : ℕ) : riemannianEDistOf g p (y n) ≤
-      riemannianEDistOf g p (center n) + ENNReal.ofReal (R / Real.sqrt (c n)) := by
-    have hh := hball n
-    rw [scaled_closedBall_eq] at hh
-    change riemannianEDistOf g (center n) (y n) ≤ ENNReal.ofReal (R / Real.sqrt (c n)) at hh
-    let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    exact (Manifold.riemannianEDist_triangle (I := I) (x := p) (y := center n) (z := y n)).trans
-      (add_le_add le_rfl hh)
-  have hleft : Tendsto (fun n => riemannianEDistOf g p (y n)) atTop
-      (𝓝 (riemannianEDistOf g p y₀)) := (continuous_riemannianEDist g p).tendsto y₀ |>.comp hy
-  have hcenter' : Tendsto (fun n => riemannianEDistOf g p (center n)) atTop
-      (𝓝 (riemannianEDistOf g p p)) := (continuous_riemannianEDist g p).tendsto p |>.comp hcenter
-  have hradius : Tendsto (fun n => ENNReal.ofReal (R / Real.sqrt (c n))) atTop
-      (𝓝 (ENNReal.ofReal (R / Real.sqrt c₀))) := ENNReal.continuous_ofReal.continuousAt.tendsto.comp
-    (tendsto_const_nhds.div hclim.sqrt (ne_of_gt (Real.sqrt_pos.mpr hc₀)))
-  have hle := le_of_tendsto_of_tendsto hleft (hcenter'.add hradius)
-    (Filter.Eventually.of_forall hbound)
-  rw [riemannianEDistOf_self, zero_add] at hle
-  rw [scaled_closedBall_eq]
-  exact hle
 
 theorem eventually_strict_weighted_error_norm_on_scaled_ball
     (g : ℝ → SmoothRiemannianMetric I M)

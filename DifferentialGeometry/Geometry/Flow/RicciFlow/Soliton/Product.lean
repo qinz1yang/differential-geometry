@@ -68,7 +68,7 @@ theorem canonicalFlowMap_prod
         (RiemannianMetricComplete.prod hg hh) (gradientRicciSoliton_prod hsolg hsolh) r x) V := by
     unfold canonicalFlowMap
     exact curveAt_integralCurve _ _ x
-  have hregular := (DifferentialGeometry.Geometry.Connection.gradFun_contMDiff_total_section
+  have hregular := (DifferentialGeometry.Geometry.Operator.gradFun_contMDiff_total
     (g.prod h) u.contMDiff).of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)
   have hinitial : canonicalFlowMap (g.prod h) u σ
       (RiemannianMetricComplete.prod hg hh) (gradientRicciSoliton_prod hsolg hsolh) 0 x =

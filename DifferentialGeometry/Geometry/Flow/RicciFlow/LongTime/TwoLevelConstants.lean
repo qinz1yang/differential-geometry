@@ -310,7 +310,7 @@ theorem a12EnhancedFull_of_chain_cone {pBase : CutoffParameters}
   refine ⟨q.delta, F, hδ.1, hδ.2, ⟨EnhancedSurgeryProfile.toFull
     (enhancedProfileOfSupplies F q records _ C1 C2 κ (diagonalAccuracy q.delta) C.Ctime
       hρanti hconst (supply5_of_astra F q _ C1 C2 hcan)
-      (supply6_of_astra F κ _ hκ hκanti hnc) (supply7_of_astra q hδanti) hS8 hrecent
+      (supply6_of_astra F κ _ hκ hκanti hnc) (largerBallAccuracySupply_diagonal q hδanti) hS8 hrecent
       ⟨hP1, hP2, collarWindowSupply_of_static hfixed hrad hP3,
         coneEpsilonSupply_of_le_coneAccuracy hcone, hP5, hP6, hStrong, hCompat,
         modelConstraintsSupply_of_static hacc hord hrad hprof,

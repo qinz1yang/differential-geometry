@@ -69,7 +69,7 @@ theorem exists_nonvanishing_boundary_collar_pullback
     rw [hY]
     exact ⟨(⟨x, hx⟩, ⟨0, ⟨le_rfl, hε.le⟩⟩), hδ, hc0 ⟨x, hx⟩⟩
   refine ⟨ε, hε, c, hc, hcs, hc0, hci, δ, hδ, hδε, Y, hKY, hY, e, hec, ?_, ?_⟩
-  · have hVr := contMDiff_tangentSection_restrict_opens Y hV.contMDiffOn
+  · have hVr := contMDiff_restrict Y hV.contMDiffOn
     intro q
     exact contMDiffAt_mpullback_partialDiffeomorph e.toPartialDiffeomorph (by simp)
       (by trivial) (hVr (e q))

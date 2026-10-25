@@ -5,8 +5,7 @@ import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
-open private exists_ambient_spherical_region from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_ambient_spherical_region)
 
 noncomputable section
 

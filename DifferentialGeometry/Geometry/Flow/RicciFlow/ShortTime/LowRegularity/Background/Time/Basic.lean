@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.DenseExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderCommutator
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.FirstOrder.Pairing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.FirstOrder
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LowerScaleBounds
 
 noncomputable section
 
@@ -34,22 +35,6 @@ private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
 private abbrev metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem zero_fibre_bound
-    (g : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 ≤ δ) :
-    gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ := by
-  intro x u v
-  refine
-    (gFibreOpBound_ccTensorBilinSymm_zero
-      (I := I) (M := M) g x u v).trans ?_
-  simp only [zero_mul]
-  exact mul_nonneg
-    (mul_nonneg hδ (Real.sqrt_nonneg _))
-    (Real.sqrt_nonneg _)
-
 noncomputable def lowCoreActionCoefficientsBackground
     (g gB : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
@@ -62,7 +47,7 @@ noncomputable def lowCoreActionCoefficientsBackground
     (lowRadial (I := I) (M := M) g ρ T)
     (lt_of_le_of_lt hδ_le (by norm_num))
     (hreal _ (lowRadial_norm (I := I) (M := M) g hρ T))
-    (zero_fibre_bound (I := I) (M := M) g hδ0)
+    (zeroBound (I := I) (M := M) g hδ0)
 
 theorem lowCoreBackground_split
     (g gB : SmoothRiemannianMetric I M)
@@ -81,7 +66,7 @@ theorem lowCoreBackground_split
         deTurckSmoothRemainder (I := I) g gB
           (0 : SmoothCcTensor g 0 2)
           (lt_of_le_of_lt hδ_le (by norm_num))
-          (zero_fibre_bound (I := I) (M := M) g hδ0) =
+          (zeroBound (I := I) (M := M) g hδ0) =
       A.secondOrderAction (I := I) (M := M) S + A.firstOrderAction (I := I) (M := M) S := by
   obtain ⟨_, _, hsplit⟩ := lowData_split (I := I) (M := M) g gB
   let S := lowRadial (I := I) (M := M) g ρ T
@@ -89,13 +74,13 @@ theorem lowCoreBackground_split
     (lowRadial_symm (I := I) (M := M) g ρ T)
     hδ_le hδ0
     (hreal S (lowRadial_norm (I := I) (M := M) g hρ T))
-    (zero_fibre_bound (I := I) (M := M) g hδ0)
+    (zeroBound (I := I) (M := M) g hδ0)
   have hA : lowCoreActionCoefficientsBackground (I := I) (M := M)
       g gB hρ hδ0 hδ_le hreal T =
     lowerScaleActionCoefficients (I := I) (M := M) g gB S
       (lt_of_le_of_lt hδ_le (by norm_num))
       (hreal S (lowRadial_norm (I := I) (M := M) g hρ T))
-      (zero_fibre_bound (I := I) (M := M) g hδ0) := rfl
+      (zeroBound (I := I) (M := M) g hδ0) := rfl
   have hs' := hs.1
   rw [← hA] at hs'
   simpa only [S] using hs'
@@ -258,31 +243,6 @@ noncomputable def lowerScaleFirstOrderActionSecondToFirstOrderBackground
     (highBackgroundCore (I := I) (M := M) g gB hρ hδ0 hδ_le hreal
       fun A => A.firstOrderActionSecondToFirstOrder (I := I) (M := M))
 
-private theorem inclCc32_bg
-    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-        (show (2 : ℝ) ≤ (3 : ℝ) by norm_num)
-        (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T) =
-      ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff,
-    ccTensorToHs_coeff]
-
-private theorem ccToHsSub_bg
-    (g : SmoothRiemannianMetric I M) (σ : ℝ)
-    (T U : SmoothCcTensor g 0 2) :
-    ccTensorToHs (I := I) (M := M) g 2 σ (T - U) =
-      ccTensorToHs (I := I) (M := M) g 2 σ T -
-        ccTensorToHs (I := I) (M := M) g 2 σ U := by
-  simpa only [ccToHsLin_apply] using
-    map_sub (ccToHsLin (I := I) (M := M) g 2 σ) T U
-
-private theorem sqrt_scale
-    (q d : ℝ) (hq : 0 ≤ q) (hd : 0 ≤ d) :
-    Real.sqrt (q * d ^ 2) = Real.sqrt q * d := by
-  rw [Real.sqrt_mul hq, Real.sqrt_sq hd]
-
 theorem radialFirstOrderActionBackground_pairing_bound
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M) :
@@ -354,7 +314,7 @@ theorem radialFirstOrderActionBackground_pairing_bound
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zero_fibre_bound (I := I) (M := M) g hδ0
+    zeroBound (I := I) (M := M) g hδ0
   have hT₂ :
       covariantJetNormSq (I := I) (M := M) g 2 T₀ ≤ R₂ ^ 2 := by
     refine (hjet₂ T₀).trans ?_
@@ -401,12 +361,12 @@ theorem radialFirstOrderActionBackground_pairing_bound
       (show (2 : ℝ) ≤ (3 : ℝ) by norm_num)
       (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T -
         ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U)
-    rw [map_sub, inclCc32_bg (I := I) (M := M) g T,
-      inclCc32_bg (I := I) (M := M) g U] at h
+    rw [map_sub, RicciDeTurckPairing.tensorHsInclusion_ccTensorToHs_two_three (I := I) (M := M) g T,
+      RicciDeTurckPairing.tensorHsInclusion_ccTensorToHs_two_three (I := I) (M := M) g U] at h
     simpa only [D, ccToHsLin_apply] using h
   have hrad₂ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T₀ - U₀)‖ ≤ D := by
-    rw [ccToHsSub_bg]
+    rw [ccToHs_sub]
     exact (lowRadial_lip (I := I) (M := M) g hρ0 T U).trans hincl
   have hTU₂ :
       covariantJetNormSq (I := I) (M := M) g 2 (T₀ - U₀) ≤ D₂ ^ 2 := by
@@ -430,7 +390,7 @@ theorem radialFirstOrderActionBackground_pairing_bound
   have hrad₃ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T₀ - U₀)‖ ≤
         L * D := by
-    rw [ccToHsSub_bg]
+    rw [ccToHs_sub]
     refine (lowRadial_h3_sub (I := I) (M := M) g hρ T U).trans ?_
     have hscaled := mul_le_mul_of_nonneg_left hprod hρinv
     have hscaled' :
@@ -521,7 +481,7 @@ theorem radialFirstOrderActionBackground_pairing_bound
               (Z0 R₂ A₃ * D₂ + Z1 A₃ * D) ^ 2)) =
         Real.sqrt E0 * D := by
     rw [hquad]
-    exact sqrt_scale E0 D hE0 hD
+    exact RicciDeTurckPairing.sqrt_mul_sq_of_nonneg E0 D hE0 hD
   have hlin :
       O0 * D₃ + O1 * D + O1 * A₃ * D = E1 * D := by
     simp only [D₃, E1]
@@ -612,7 +572,7 @@ theorem radialFirstOrderActionThirdToSecondOrder_self
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zero_fibre_bound (I := I) (M := M) g hδ0
+    zeroBound (I := I) (M := M) g hδ0
   have hT₂ :
       covariantJetNormSq (I := I) (M := M) g 2 T₀ ≤ R₂ ^ 2 := by
     refine (hjet₂ T₀).trans ?_
@@ -659,12 +619,12 @@ theorem radialFirstOrderActionThirdToSecondOrder_self
       (show (2 : ℝ) ≤ (3 : ℝ) by norm_num)
       (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T -
         ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U)
-    rw [map_sub, inclCc32_bg (I := I) (M := M) g T,
-      inclCc32_bg (I := I) (M := M) g U] at h
+    rw [map_sub, RicciDeTurckPairing.tensorHsInclusion_ccTensorToHs_two_three (I := I) (M := M) g T,
+      RicciDeTurckPairing.tensorHsInclusion_ccTensorToHs_two_three (I := I) (M := M) g U] at h
     simpa only [D, ccToHsLin_apply] using h
   have hrad₂ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T₀ - U₀)‖ ≤ D := by
-    rw [ccToHsSub_bg]
+    rw [ccToHs_sub]
     exact (lowRadial_lip (I := I) (M := M) g hρ0 T U).trans hincl
   have hTU₂ :
       covariantJetNormSq (I := I) (M := M) g 2 (T₀ - U₀) ≤ D₂ ^ 2 := by
@@ -688,7 +648,7 @@ theorem radialFirstOrderActionThirdToSecondOrder_self
   have hrad₃ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T₀ - U₀)‖ ≤
         L * D := by
-    rw [ccToHsSub_bg]
+    rw [ccToHs_sub]
     refine (lowRadial_h3_sub (I := I) (M := M) g hρ T U).trans ?_
     have hscaled := mul_le_mul_of_nonneg_left hprod hρinv
     have hscaled' :
@@ -769,7 +729,7 @@ theorem radialFirstOrderActionThirdToSecondOrder_self
             (O0 * D₃ + O1 * D + O1 * A₃ * D) ^ 2) =
         Real.sqrt E0 * D := by
     rw [hquad]
-    exact sqrt_scale E0 D hE0 hD
+    exact RicciDeTurckPairing.sqrt_mul_sq_of_nonneg E0 D hE0 hD
   calc
     ‖(lowCoreActionCoefficientsBackground (I := I) (M := M)
           g g hρ.le hδ0 hδ_le hreal T).firstOrderActionThirdToSecondOrder (I := I) (M := M) -
@@ -857,7 +817,7 @@ theorem radialFirstOrderActionThirdToSecondOrderBackground_pairing_bound
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zero_fibre_bound (I := I) (M := M) g hδ0
+    zeroBound (I := I) (M := M) g hδ0
   have hT2 :
       covariantJetNormSq (I := I) (M := M) g 2 T0 ≤ R2 ^ 2 := by
     refine (hjet2 T0).trans ?_
@@ -904,12 +864,12 @@ theorem radialFirstOrderActionThirdToSecondOrderBackground_pairing_bound
       (show (2 : ℝ) ≤ (3 : ℝ) by norm_num)
       (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T -
         ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U)
-    rw [map_sub, inclCc32_bg (I := I) (M := M) g T,
-      inclCc32_bg (I := I) (M := M) g U] at h
+    rw [map_sub, RicciDeTurckPairing.tensorHsInclusion_ccTensorToHs_two_three (I := I) (M := M) g T,
+      RicciDeTurckPairing.tensorHsInclusion_ccTensorToHs_two_three (I := I) (M := M) g U] at h
     simpa only [D, ccToHsLin_apply] using h
   have hrad2 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T0 - U0)‖ ≤ D := by
-    rw [ccToHsSub_bg]
+    rw [ccToHs_sub]
     exact (lowRadial_lip (I := I) (M := M) g hρ0 T U).trans hincl
   have hTU2 :
       covariantJetNormSq (I := I) (M := M) g 2 (T0 - U0) ≤ D2r ^ 2 := by
@@ -933,7 +893,7 @@ theorem radialFirstOrderActionThirdToSecondOrderBackground_pairing_bound
   have hrad3 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T0 - U0)‖ ≤
         L * D := by
-    rw [ccToHsSub_bg]
+    rw [ccToHs_sub]
     refine (lowRadial_h3_sub (I := I) (M := M) g hρ T U).trans ?_
     have hscaled := mul_le_mul_of_nonneg_left hprod hρinv
     have hscaled' :
@@ -1022,7 +982,7 @@ theorem radialFirstOrderActionThirdToSecondOrderBackground_pairing_bound
             (O0 * D3r + O1 * D + O1 * A3 * D) ^ 2) =
         Real.sqrt E0 * D := by
     rw [hquad]
-    exact sqrt_scale E0 D hE0 hD
+    exact RicciDeTurckPairing.sqrt_mul_sq_of_nonneg E0 D hE0 hD
   calc
     ‖(lowCoreActionCoefficientsBackground (I := I) (M := M)
           g gB hρ.le hδ0 hδ_le hreal T).firstOrderActionThirdToSecondOrder (I := I) (M := M) -
@@ -1491,7 +1451,7 @@ theorem radialSecondOrderActionBackground_lipschitz
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zero_fibre_bound (I := I) (M := M) g hδ0
+    zeroBound (I := I) (M := M) g hδ0
   have hBoth : ∀ T U : SmoothCcTensor g 0 2,
       ‖(lowCoreActionCoefficientsBackground (I := I) (M := M)
           g gB hr0 hδ0 hδ_le hreal' T).secondOrderActionFourthToSecondOrder (I := I) (M := M) -
@@ -1527,7 +1487,7 @@ theorem radialSecondOrderActionBackground_lipschitz
     have hSV :
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (S - V)‖ ≤
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ := by
-      rw [ccToHsSub_bg, ccToHsSub_bg]
+      rw [ccToHs_sub, ccToHs_sub]
       exact lowRadial_lip (I := I) (M := M) g hr0 T U
     have hbound :
         C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (S - V)‖ ≤

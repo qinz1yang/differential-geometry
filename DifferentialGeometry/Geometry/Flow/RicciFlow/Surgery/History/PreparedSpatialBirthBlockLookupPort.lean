@@ -22,9 +22,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open private PreparedSpatialChain.quality_state_prefix PreparedSpatialChain.quality_state_count PreparedSpatialChain.quality_native_birth_block from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
-open private event_samePresentation_of_prefix from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
+open private PreparedSpatialChain.quality_state_count PreparedSpatialChain.quality_native_birth_block from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (quality_state_prefix)
+open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
 
 private theorem retained_event_samePresentation_of_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}

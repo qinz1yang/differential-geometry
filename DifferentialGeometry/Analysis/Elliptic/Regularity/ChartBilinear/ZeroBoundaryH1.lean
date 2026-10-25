@@ -30,7 +30,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma weightedInvGramOnEuclid_bounded_on_compact
+lemma weightedInvGramOnEuclid_bounded_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
     {K : Set EuclN} (hK : IsCompact K)
@@ -57,7 +57,7 @@ private lemma weightedInvGramOnEuclid_bounded_on_compact
   exact h_max_eq hy
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma densityOnEuclid_bounded_above_on_compact
+lemma densityOnEuclid_bounded_above_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :

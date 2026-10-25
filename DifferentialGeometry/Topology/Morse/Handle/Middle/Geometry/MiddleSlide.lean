@@ -742,7 +742,7 @@ private theorem exists_level_arc_segment {g : M → ℝ} {c₂ : ℝ}
     simp only [PiLp.norm_single, norm_one] at this
     exact one_ne_zero (this.trans (norm_zero (E := EuclideanSpace ℝ (Fin d))))
   have hcrit : ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g p := hregz p hp
-  obtain ⟨ψ, i₀, r, hr, hball, hψ0, hψs, hψis, hψf⟩ := IndexOnePartner.exists_levelChart hf hcrit
+  obtain ⟨ψ, i₀, r, hr, hball, hψ0, hψs, hψis, hψf⟩ := Morse.exists_levelChart hf hcrit
   clear hcrit
   have h0src : (0 : Fin n → ℝ) ∈ ψ.source := hball (Metric.mem_ball_self hr)
   have hptgt : p ∈ ψ.target := by rw [← hψ0]; exact ψ.map_source h0src
@@ -1656,7 +1656,7 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
   have hγ₁J' : ∀ t ∈ J, (fun t => γ₁ (t / 4)) t ∉ (SL ∪ SR ∪ SO) := fun t ht => hγ₁J t ht
   clear hγ₁J
   obtain ⟨h', hh'sm, hh'per, hh'lev, hh'P, hh'O, hh'emb⟩ :=
-    IndexOnePartner.exists_embedded_slices (by omega) hf (c := c₂)
+    Morse.exists_embedded_level_slices (by omega) hf (c := c₂)
       (fun x hx hcr => hregz x hx hcr) hhsm hhper hhlev (U := (Uo (1 / 4) (1 / 32) ∪ Uo (1 / 2) (1 / 32)) ×ˢ univ) (P := (Pc (1 / 4) (1 / 64) ∪ Pc (1 / 2) (1 / 64)) ×ˢ univ)
       (hUb.prod isOpen_univ)
       (fun θ s => by
@@ -2901,7 +2901,7 @@ theorem slideChart_of_frame {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
           rw [hΦp]
         rw [h2] at h1
         exact h1
-    filter_upwards [zero_set_eq_of_fderiv (G ∘ Φ) (lv t₀) hF (Finset.univ.image e) hP hinj]
+    filter_upwards [Analysis.Calculus.eventually_eq_zero_iff_coord_eq_of_fderiv_injective (G ∘ Φ) (lv t₀) hF (Finset.univ.image e) hP hinj]
       with y hy
     rw [show G (Φ y) = (G ∘ Φ) y from rfl, hy]
     simp
@@ -4968,7 +4968,7 @@ theorem slideAnnulus_det {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
   have hLinj : ∀ u, Llin u = 0 → u = 0 := by
     intro u hu
     have h1 := congrArg (negPart d₁.hk) hu
-    rw [hLlin, ModelField.negPart_recombine] at h1
+    rw [hLlin, Morse.CellAttachment.negPart_recombine] at h1
     have h2 : negPart d₁.hk (0 : Fin n → ℝ) = 0 := (ModelField.negPartL d₁.hk).map_zero
     rw [h2] at h1
     have h3 := congrArg norm h1
@@ -5576,8 +5576,8 @@ theorem slide_tubeSign_twist {g : M → ℝ} (hg : MorseStrip I g a b)
     rw [hve, ← hw, hwZ] at hs
     set Q := d.χ (recombine d.hk 0 (t • e)) with hQdef
     have hQ : recombine d.hk 0 (t • e) ∈ d.rightModelSphere ε := by
-      refine ⟨ModelField.negPart_recombine d.hk _ _, ?_⟩
-      rw [ModelField.posPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
+      refine ⟨Morse.CellAttachment.negPart_recombine d.hk _ _, ?_⟩
+      rw [Morse.CellAttachment.posPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
         abs_of_pos hsq, ht_def, Real.sq_sqrt (by linarith)]
     have hgQ : g Q = g q₂ + ε := d.f_chart_of_mem_rightModelSphere (hRq q₂ hq₂) hQ
     have hYQ : Y = D.flow (s + -(max T 0)) Q := by

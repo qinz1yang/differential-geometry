@@ -23,7 +23,7 @@ theorem not_scaleMetric_inner_self_le_standardEuclideanMetric :
       (scaleMetric 4 (by norm_num) (standardEuclideanMetric ℝ)).inner x v v ≤
         (1 : ℝ) ^ 2 * (standardEuclideanMetric ℝ).inner x v v) := by
   intro h
-  have hle := edistOf_le_of_quad (standardEuclideanMetric ℝ)
+  have hle := DifferentialGeometry.edistOf_le_of_quad (standardEuclideanMetric ℝ)
     (scaleMetric 4 (by norm_num) (standardEuclideanMetric ℝ)) one_pos
     (fun x v => by simpa using h x v) (0 : ℝ) (1 : ℝ)
   have hbase : riemannianEDistOf (standardEuclideanMetric ℝ) (0 : ℝ) 1 = 1 := by
@@ -98,22 +98,12 @@ theorem not_riemannianEDistOf_restrictOpen_le_puncturedLine :
   rw [htop, hbase] at hbad
   exact absurd hbad (by simp)
 
-theorem exists_scaling_of_uniform_quad_bound
-    {α : Type*} {P Q : ℝ → α → ℝ} {s₀ T : ℝ}
-    (hQ : ∀ s x, 0 ≤ Q s x)
-    (h : ∀ ε : ℝ, 0 < ε → ∃ d ∈ Ioo s₀ T, ∀ s ∈ Ioo d T, ∀ x,
-      |P s x - Q s x| ≤ ε * Q s x) :
-    ∃ s₁ ∈ Ioo s₀ T, ∃ ell : ℝ → ℝ, (∀ s ∈ Ioo s₁ T, 1 ≤ ell s) ∧
-      Filter.Tendsto ell (𝓝[<] T) (𝓝 1) ∧
-      ∀ s ∈ Ioo s₁ T, ∀ x, P s x ≤ (ell s) ^ 2 * Q s x := by
-  exact DifferentialGeometry.Analysis.exists_scaling_of_uniform_quad_bound hQ h
-
 theorem exists_scaling_of_uniform_quad_bound_witness {α : Type*} {Q : ℝ → α → ℝ}
     {s₀ T : ℝ} (hT : s₀ < T) (hQ : ∀ s x, 0 ≤ Q s x) :
     ∃ s₁ ∈ Ioo s₀ T, ∃ ell : ℝ → ℝ, (∀ s ∈ Ioo s₁ T, 1 ≤ ell s) ∧
       Filter.Tendsto ell (𝓝[<] T) (𝓝 1) ∧
       ∀ s ∈ Ioo s₁ T, ∀ x, Q s x ≤ (ell s) ^ 2 * Q s x :=
-  exists_scaling_of_uniform_quad_bound (P := Q) hQ fun ε hε =>
+  Analysis.exists_scaling_of_uniform_quad_bound (P := Q) hQ fun ε hε =>
     ⟨(s₀ + T) / 2, ⟨by linarith, by linarith⟩, fun s hs x => by
       rw [sub_self, abs_zero]
       exact mul_nonneg hε.le (hQ s x)⟩
@@ -181,7 +171,7 @@ theorem exists_quadFormComparison_of_uniformConvergence
       Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
       G.TerminalParentQuadFormComparison s₁ ell := by
   obtain ⟨s₁, hs₁, ell, hell, htend, hquad⟩ :=
-    DifferentialGeometry.Geometry.Metric.exists_scaling_of_uniform_quad_bound
+    DifferentialGeometry.Analysis.exists_scaling_of_uniform_quad_bound
       (α := Σ x : (H.event i).incoming.terminalRegularOpen, TangentSpace ThreeModel x)
       (P := fun s a => (H.event i).terminal.metric.inner a.1 a.2 a.2)
       (Q := fun s a => (((H.event i).incoming.flow.base.metric s).restrictOpen

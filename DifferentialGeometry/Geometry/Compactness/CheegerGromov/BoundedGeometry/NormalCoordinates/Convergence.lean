@@ -315,7 +315,7 @@ theorem exists_limit_phase
   have hzeroEnd : ΦInf 0 1 = 0 := hzeroEq (by norm_num)
   have hslice : ContDiffOn Real ∞ (fun z ↦ ΦInf z 1)
       (Metric.ball (0 : E × E) q) := by
-    exact Analysis.ODE.Flow.flow_slice_right_on
+    exact Analysis.ODE.Flow.flow_slice_right_on_core
       (P := E × E) (E := E × E) (A := Metric.ball (0 : E × E) q)
       (a := 0) (b := 1) (a₀ := id) (γ := ΦInf)
       (Metric.isOpen_ball.prod isOpen_univ) hspraySmooth Metric.isOpen_ball

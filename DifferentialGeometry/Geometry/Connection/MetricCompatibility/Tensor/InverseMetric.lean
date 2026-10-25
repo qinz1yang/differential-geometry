@@ -80,7 +80,7 @@ theorem inverseMetricSharpField_covGrad_eq_zero (g : SmoothRiemannianMetric I M)
   congr 1
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private theorem dualToCotangent_add' {x : M}
+theorem dualToCotangent_add' {x : M}
     (a b : Module.Dual ℝ (TangentSpace I x)) :
     dualToCotangent (I := I) (a + b) =
       dualToCotangent (I := I) a + dualToCotangent (I := I) b := by

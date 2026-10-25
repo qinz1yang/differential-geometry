@@ -29,7 +29,7 @@ open scoped Matrix
 variable [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-private lemma inner_sum_sum (g : SmoothRiemannianMetric I M) (x : M)
+lemma inner_sum_sum (g : SmoothRiemannianMetric I M) (x : M)
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     (c : ι → ℝ) (d : κ → ℝ) (u : ι → TangentSpace I x) (v : κ → TangentSpace I x) :
     g.inner x (∑ i, c i • u i) (∑ j, d j • v j) =
@@ -253,7 +253,7 @@ private theorem riemannianVolumeMeasure_restrict_chartAt_source_eq_chartLocalMea
     (hF.indicator (chartAt H α).open_source.measurableSet)
     (fun x hx => Set.indicator_of_notMem (fun hxs => hx hxs) F)
 
-private theorem cast_measure_restrict {X : Type*} {m₁ m₂ : MeasurableSpace X}
+theorem cast_measure_restrict {X : Type*} {m₁ m₂ : MeasurableSpace X}
     (hm : m₁ = m₂) (μ : @Measure X m₁) (s : Set X) :
     (@Measure.restrict X m₂
         (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) s)
@@ -261,7 +261,7 @@ private theorem cast_measure_restrict {X : Type*} {m₁ m₂ : MeasurableSpace X
   cases hm
   rfl
 
-private theorem cast_measure_withDensity {X : Type*} {m₁ m₂ : MeasurableSpace X}
+theorem cast_measure_withDensity {X : Type*} {m₁ m₂ : MeasurableSpace X}
     (hm : m₁ = m₂) (μ : @Measure X m₁) (f : X → ENNReal) :
     (@Measure.withDensity X m₂
         (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) f)
@@ -270,14 +270,14 @@ private theorem cast_measure_withDensity {X : Type*} {m₁ m₂ : MeasurableSpac
   cases hm
   rfl
 
-private theorem cast_measure_map {X Y : Type*} {m₁ m₂ : MeasurableSpace X} {mY : MeasurableSpace Y}
+theorem cast_measure_map {X Y : Type*} {m₁ m₂ : MeasurableSpace X} {mY : MeasurableSpace Y}
     (hm : m₁ = m₂) (μ : @Measure X m₁) (f : X → Y) :
     @Measure.map X Y m₂ mY f (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ)
       = @Measure.map X Y m₁ mY f μ := by
   cases hm
   rfl
 
-private theorem cast_map_codomain {X Y : Type*} {mX : MeasurableSpace X} {m₁ m₂ : MeasurableSpace Y}
+theorem cast_map_codomain {X Y : Type*} {mX : MeasurableSpace X} {m₁ m₂ : MeasurableSpace Y}
     (hm : m₁ = m₂) (μ : @Measure X mX) (f : X → Y) :
     cast (congrArg (fun m : MeasurableSpace Y => @Measure Y m) hm)
         (@Measure.map X Y mX m₁ f μ)

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.CollarReparametrization
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
+import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
 
 noncomputable section
 
@@ -23,13 +24,9 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
 def capShellMap (b : T.Boundary) (q : S2 × ℝ) : N.Carrier :=
   (C.capBallChart b).chart (q.2 • (q.1 : E3))
 
-private theorem norm_radial (q : S2 × ℝ) (hq : 0 < q.2) :
-    ‖q.2 • (q.1 : E3)‖ = q.2 := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos hq, norm_eq_of_mem_sphere, mul_one]
-
 private theorem radial_mem_capBallChart_source (b : T.Boundary) (q : S2 × ℝ)
     (hq : q.2 ∈ Ioo (0 : ℝ) 4) : q.2 • (q.1 : E3) ∈ (C.capBallChart b).chart.source := by
-  rw [C.capBallChart_source, mem_ball_zero_iff, norm_radial q hq.1]
+  rw [C.capBallChart_source, mem_ball_zero_iff, norm_sphere_smul q hq.1]
   exact hq.2
 
 theorem isLocalDiffeomorphAt_capShellMap (b : T.Boundary) (q : S2 × ℝ)
@@ -45,7 +42,7 @@ theorem capShellMap_injOn (b : T.Boundary) :
     (C.radial_mem_capBallChart_source b p hp.2) (C.radial_mem_capBallChart_source b q hq.2) h
   have hrad : p.2 = q.2 := by
     have hn := congrArg norm heq
-    rwa [norm_radial p hp.2.1, norm_radial q hq.2.1] at hn
+    rwa [norm_sphere_smul p hp.2.1, norm_sphere_smul q hq.2.1] at hn
   apply Prod.ext
   · apply Subtype.ext
     apply (smul_right_injective E3 (ne_of_gt hp.2.1))
@@ -55,7 +52,7 @@ theorem capShellMap_injOn (b : T.Boundary) :
 private theorem norm_cap_radial_lt_one (b : T.Boundary) (q : S2 × ℝ)
     (hq : q.2 ∈ Ioo (0 : ℝ) 4) :
     ‖(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • (q.2 • (q.1 : E3))‖ < 1 := by
-  rw [norm_smul, Real.norm_eq_abs, norm_radial q hq.1]
+  rw [norm_smul, Real.norm_eq_abs, norm_sphere_smul q hq.1]
   have h : |if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)| = 1 / 4 := by cases b.2 <;> norm_num
   rw [h]
   linarith [hq.2]

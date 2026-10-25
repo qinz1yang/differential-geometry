@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
+import DifferentialGeometry.Topology.Manifold.AddCircle.CircleSimpHGI
 
 set_option autoImplicit false
 
@@ -37,13 +38,13 @@ theorem circleTurnAngle_mem (z : Circle) : circleTurnAngle z ∈ Ico (0 : ℝ) 1
   exact h
 
 theorem exp_circleTurnAngle (z : Circle) : Circle.exp (2 * Real.pi * circleTurnAngle z) = z := by
-  rw [← Ehresmann.CircleFibre.diffeomorphCircle_coe]
+  rw [← AddCircle.diffeomorphCircle_apply_coe]
   unfold circleTurnAngle
   rw [AddCircle.coe_equivIco]
   exact AddCircle.diffeomorphCircle.apply_symm_apply z
 
 theorem circleTurnAngle_exp (t : ℝ) : circleTurnAngle (Circle.exp (2 * Real.pi * t)) = Int.fract t := by
-  rw [← Ehresmann.CircleFibre.diffeomorphCircle_coe]
+  rw [← AddCircle.diffeomorphCircle_apply_coe]
   unfold circleTurnAngle
   rw [Diffeomorph.symm_apply_apply]
   have h := AddCircle.coe_equivIco_mk_apply (p := (1 : ℝ)) t
@@ -183,7 +184,7 @@ theorem contMDiff_liftFlowTurnMap {M : Type*} [TopologicalSpace M]
         liftFlowTurnMap Φ fibre K (x.1, AddCircle.diffeomorphCircle x.2)) (by
         refine ContMDiff.contMDiffOn ?_
         convert hF using 2 with y
-        simp only [liftFlowTurnMap, Ehresmann.CircleFibre.diffeomorphCircle_coe, circleTurnAngle_exp])
+        simp only [liftFlowTurnMap, AddCircle.diffeomorphCircle_apply_coe, circleTurnAngle_exp])
     rw [univ_prod_univ] at h
     exact contMDiffOn_univ.mp h
   have hsymm : ContMDiff ((𝓡∂ 2).prod (𝓡 1)) ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) ∞
@@ -230,7 +231,7 @@ theorem contMDiff_liftFlowTurnInv {M : Type*} [TopologicalSpace M]
       (hloc.localInverse_open_source.mem_nhds (by rw [hz₀]; exact hloc.localInverse_mem_source))
   have hpσ : ∀ᶠ q in 𝓝 q₀, p q = Circle.exp (2 * Real.pi * σ q) := by
     filter_upwards [hsrc] with q hq
-    rw [← Ehresmann.CircleFibre.diffeomorphCircle_coe]
+    rw [← AddCircle.diffeomorphCircle_apply_coe]
     change p q = C (hloc.localInverse (C.symm (p q)) : AddCircle (1 : ℝ))
     rw [hloc.localInverse_right_inv hq]
     exact (C.apply_symm_apply (p q)).symm

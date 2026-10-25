@@ -191,28 +191,4 @@ theorem gradSq_joint
           hframe.toBasisAt_coe]
   exact (hrhs.congr_of_eventuallyEq heq).contMDiffWithinAt
 
-theorem normGradSq_time {x : M} {t : Real}
-    (g : Real -> SmoothRiemannianMetric I M)
-    (f : Real -> M -> Real) (ft : M -> Real)
-    (Q : Tensor0SSpace 2 I x)
-    (hg : ∀ X Y : TangentSpace I x,
-      HasDerivAt
-        (fun r : Real => (g r).inner x X Y)
-        ((-2 : Real) * Q (fun a : Fin 2 => if a = 0 then X else Y)) t)
-    (hdf : ∀ X : TangentSpace I x,
-      HasDerivAt
-        (fun r : Real => mvfderiv (I := I) (f r) x X)
-        (mvfderiv (I := I) ft x X) t) :
-    HasDerivAt
-      (fun r : Real =>
-        (g r).inner x
-          (gradientFun (I := I) (g r) (f r) x)
-          (gradientFun (I := I) (g r) (f r) x))
-      (2 * Q (fun a : Fin 2 =>
-          if a = 0 then gradientFun (I := I) (g t) (f t) x
-          else gradientFun (I := I) (g t) (f t) x) +
-        2 * (g t).inner x
-          (gradientFun (I := I) (g t) ft x)
-          (gradientFun (I := I) (g t) (f t) x)) t := hasDerivAt_normGradSq g f ft Q hg hdf
-
 end DifferentialGeometry.Geometry.Operator

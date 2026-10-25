@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannBasic
 import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
 import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 
@@ -73,7 +74,7 @@ private theorem unit_minimizing_initial
     rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hlen]
   have hu : g.inner p u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
       inv_mul_cancel₀ hd.ne', one_pow]
   have hsmul : d • u = v := by
     dsimp only [u]

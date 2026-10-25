@@ -28,18 +28,6 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Diverge
 open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-private theorem continuousOn_of_uniform_time_sequences
-    {E F : Type*} [NormedAddCommGroup E] [LocallyCompactSpace E]
-    [NormedAddCommGroup F] {U : Set E} (hU : IsOpen U) {J : Set ℝ}
-    {f : ℝ → E → F}
-    (hspace : ∀ t ∈ J, ContinuousOn (f t) U)
-    (htime : ∀ t ∈ J, ∀ τ : ℕ → ℝ, (∀ n, τ n ∈ J) → Tendsto τ atTop (𝓝 t) →
-      ∀ K : Set E, IsCompact K → K ⊆ U →
-        TendstoUniformlyOn (fun n => f (τ n)) (f t) atTop K) :
-    ContinuousOn (fun q : ℝ × E => f q.1 q.2) (J ×ˢ U) := by
-  exact DifferentialGeometry.Topology.continuousOn_prod_of_uniform_time_sequence_convergence
-    hU hspace htime
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -125,7 +113,7 @@ theorem solution_chartScalar_jets_continuousOn_carrier
   have hs (t : ℝ) : ContDiffOn ℝ ∞
       (scalarOnE (I := I) p (S.scalar t)) (extChartAt I p).target :=
     scalarOnE_contDiffOn (I := I) p (scalarSmoothOfSolution (I := I) S t)
-  apply continuousOn_of_uniform_time_sequences hW (J := Iic b)
+  apply Topology.continuousOn_prod_of_uniform_time_sequence_convergence hW (J := Iic b)
     (f := fun t y => iteratedFDeriv ℝ r (scalarOnE (I := I) p (S.scalar t)) y)
   · intro t _ y hy
     exact ((hs t).contDiffAt (hW.mem_nhds hy)).continuousAt_iteratedFDeriv

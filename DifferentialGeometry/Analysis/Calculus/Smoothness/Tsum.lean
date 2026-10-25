@@ -215,16 +215,6 @@ theorem iteratedFDerivWithin_tsum {f : α → E → F} {v : ℕ → α → ℝ} 
     exact (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => E)
       F).symm.toContinuousLinearEquiv.map_tsum
 
-theorem iteratedFDerivWithin_tsum_apply {f : α → E → F} {v : ℕ → α → ℝ} {s : Set E} {N : ℕ∞}
-    (hs : UniqueDiffOn ℝ s) (hconv : Convex ℝ s) (hf : ∀ i, ContDiffOn ℝ N (f i) s)
-    (hv : ∀ k : ℕ, (k : ℕ∞) ≤ N → Summable (v k))
-    (h'f : ∀ (k : ℕ) (i : α) (x : E), x ∈ s → (k : ℕ∞) ≤ N →
-      ‖iteratedFDerivWithin ℝ k (f i) s x‖ ≤ v k i)
-    {x₀ : E} (hx₀ : x₀ ∈ s) {k : ℕ} (hk : (k : ℕ∞) ≤ N) {x : E} (hx : x ∈ s) :
-    iteratedFDerivWithin ℝ k (fun y => ∑' n, f n y) s x
-      = ∑' n, iteratedFDerivWithin ℝ k (f n) s x :=
-  iteratedFDerivWithin_tsum hs hconv hf hv h'f hx₀ hk hx
-
 theorem contDiffOn_tsum {f : α → E → F} {v : ℕ → α → ℝ} {s : Set E} {N : ℕ∞}
     (hs : UniqueDiffOn ℝ s) (hconv : Convex ℝ s) (hf : ∀ i, ContDiffOn ℝ N (f i) s)
     (hv : ∀ k : ℕ, (k : ℕ∞) ≤ N → Summable (v k))

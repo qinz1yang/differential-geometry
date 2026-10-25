@@ -54,42 +54,6 @@ private noncomputable abbrev incl12
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
-private theorem firstOrderAction_difference_bounds_from_analysis
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (A B : LowerScaleActionCoefficients g) (R : ℝ), 0 ≤ R →
-        covariantJetNormSq (I := I) (M := M) g 2 (A.zeroOrderCoefficient - B.zeroOrderCoefficient) +
-            covariantJetNormSq (I := I) (M := M) g 2 (A.firstOrderCoefficient - B.firstOrderCoefficient) ≤ R ^ 2 →
-        ‖A.firstOrderActionThirdToSecondOrder (I := I) (M := M) -
-            B.firstOrderActionThirdToSecondOrder (I := I) (M := M)‖ ≤ C * R ∧
-        ‖A.firstOrderActionSecondToFirstOrder (I := I) (M := M) -
-            B.firstOrderActionSecondToFirstOrder (I := I) (M := M)‖ ≤ C * R := by
-  obtain ⟨C, hC, h⟩ :=
-    DifferentialGeometry.Analysis.Spectral.firstOrderAction_continuous_extension_and_lipschitz
-      (I := I) (M := M) hDim g
-  refine ⟨C, hC, ?_⟩
-  intro A B R hR hcoeff
-  have h' := h A.zeroOrderCoefficient B.zeroOrderCoefficient
-    A.firstOrderCoefficient B.firstOrderCoefficient R hR hcoeff
-  have hAhi :
-      DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder
-          (I := I) (M := M) g A.zeroOrderCoefficient A.firstOrderCoefficient =
-        A.firstOrderActionThirdToSecondOrder (I := I) (M := M) := rfl
-  have hBhi :
-      DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder
-          (I := I) (M := M) g B.zeroOrderCoefficient B.firstOrderCoefficient =
-        B.firstOrderActionThirdToSecondOrder (I := I) (M := M) := rfl
-  have hAlo :
-      DifferentialGeometry.Analysis.Spectral.firstOrderActionSecondToFirstOrder
-          (I := I) (M := M) g A.zeroOrderCoefficient A.firstOrderCoefficient =
-        A.firstOrderActionSecondToFirstOrder (I := I) (M := M) := rfl
-  have hBlo :
-      DifferentialGeometry.Analysis.Spectral.firstOrderActionSecondToFirstOrder
-          (I := I) (M := M) g B.zeroOrderCoefficient B.firstOrderCoefficient =
-        B.firstOrderActionSecondToFirstOrder (I := I) (M := M) := rfl
-  simpa only [hAhi, hBhi, hAlo, hBlo] using h'
-
 private noncomputable def zeroData
     (g : SmoothRiemannianMetric I M) : LowerScaleActionCoefficients g where
   zeroOrderCoefficient := 0
@@ -104,23 +68,13 @@ private theorem zeroData_a1
   simp only [zeroData, LowerScaleActionCoefficients.firstOrderAction, ← operatorFieldComposition_zero_eq_operatorFieldApply,
     operatorFieldComposition_zero_left, zero_add]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iter_zero
-    (g : SmoothRiemannianMetric I M) (r s j : ℕ) :
-    iteratedCovGrad (I := I) g r s j
-        (0 : SmoothCcTensor g r s) = 0 := by
-  have h := iteratedCovGrad_smul (I := I) (M := M) g r s j
-    (0 : ℝ) (0 : SmoothCcTensor g r s)
-  simpa only [zero_smul] using h
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem lowJet_zero
+theorem lowJet_zero
     (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
     covariantJetNormSq (I := I) (M := M) g m
         (0 : SmoothCcTensor g r s) = 0 := by
-  simp only [covariantJetNormSq, iter_zero (I := I) (M := M), norm_zero,
+  simp only [covariantJetNormSq, ipjb_iteratedCovGrad_zero (I := I) (M := M), norm_zero,
     ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
     Finset.sum_const_zero]
 
@@ -180,7 +134,7 @@ private theorem zeroOrderCoefficient_core_affine
       (I := I) (M := M) hDim g
   obtain ⟨C2, hC2, hjet2⟩ := exists_covariantJetNormSq_le_spectralSobolevNorm_sq (I := I) (M := M) g 2 2
   obtain ⟨C3, hC3, hjet3⟩ := exists_covariantJetNormSq_le_spectralSobolevNorm_sq (I := I) (M := M) g 2 3
-  obtain ⟨Ca, hCa, hact⟩ := firstOrderAction_difference_bounds_from_analysis (I := I) (M := M) hDim g
+  obtain ⟨Ca, hCa, hact⟩ := exists_firstOrderAction_spectralSobolev_difference_bounds (I := I) (M := M) hDim g
   refine ⟨ρ0, hρ0, ?_⟩
   intro ρ δ hρ hρρ0 hδ0 hδ_le hreal
   let R2 : ℝ := C2 * ρ

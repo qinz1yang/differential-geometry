@@ -194,9 +194,9 @@ theorem exists_tolerance_abs_metricScalarAt_sub_lt (h : ℝ → SmoothRiemannian
     intro a b c
     have hh := riemannOp_normSq_le_of_rmNormSq_le (h s) y (le_refl B) a b c
     refine (Real.sqrt_le_sqrt hh).trans (le_of_eq ?_)
-    rw [Real.sqrt_mul' _ (inner_self_nonneg (h s) y c),
-      Real.sqrt_mul' _ (inner_self_nonneg (h s) y b),
-      Real.sqrt_mul' _ (inner_self_nonneg (h s) y a)]
+    rw [Real.sqrt_mul' _ (HasCurvDerivBound.inner_self_nonneg (h s) y c),
+      Real.sqrt_mul' _ (HasCurvDerivBound.inner_self_nonneg (h s) y b),
+      Real.sqrt_mul' _ (HasCurvDerivBound.inner_self_nonneg (h s) y a)]
   have hlim := scalarComparisonC_tendsto 3 Kb
   have h0 : ∀ᶠ e in 𝓝[>] (0 : ℝ), 0 < e := self_mem_nhdsWithin
   have h1 : ∀ᶠ e in 𝓝[>] (0 : ℝ), e < 1 := nhdsWithin_le_nhds (Iio_mem_nhds zero_lt_one)

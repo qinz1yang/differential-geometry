@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
 
 set_option autoImplicit false
 noncomputable section
@@ -13,23 +14,6 @@ variable {E H V M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private theorem smoothOrientation_model_apply_eq
-    (O : SmoothOrientation 𝓘(ℝ, V) V) (z w : V) : O.val z = O.val w := by
-  have h := O.property 0
-  have hfun : (fun x : (chartAt V (0 : V)).source =>
-      Orientation.map (Fin (Module.finrank ℝ V))
-        (preferredChartTangentEquiv 𝓘(ℝ, V) 0 x.val x.property).toLinearEquiv (O.val x.val)) =
-      fun x => O.val x.val := by
-    funext x
-    rw [preferredChartTangentEquiv_model]
-    change Orientation.map _ (LinearEquiv.refl ℝ V) (O.val x.val) = O.val x.val
-    rw [Orientation.map_refl]
-    rfl
-  rw [hfun] at h
-  let ι : V → (chartAt V (0 : V)).source := fun x => ⟨x, by simp⟩
-  have hι : Continuous ι := continuous_id.subtype_mk _
-  exact (h.comp_continuous hι).apply_eq_of_preconnectedSpace z w
 
 theorem det_pos_of_orientation_of_quotient_eq
     {q : V → M} (hq : ContMDiff 𝓘(ℝ, V) I ∞ q)

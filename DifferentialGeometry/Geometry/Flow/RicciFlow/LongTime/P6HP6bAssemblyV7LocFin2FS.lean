@@ -20,6 +20,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SmallDeltaRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelCtimeSelA6K
 
 set_option autoImplicit false
 
@@ -310,7 +311,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin2_hcap_hcol_FS
     ha₀ hHI
   have hanti := hOS.1
   have hCtt : Γf.Ctime ≤ Ct :=
-    (DifferentialGeometry.RicciFlow.LongTime.ctime_le_p6Ctime_of_fine hfine).trans
+    (DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime hfine).trans
       (DifferentialGeometry.RicciFlow.LongTime.p6Ctime_le_p6CtimeHN.{u} Γ)
   have hC2pos : (0 : ℝ) ≤ C2 := by
     have h1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6Bad.{u} Γ

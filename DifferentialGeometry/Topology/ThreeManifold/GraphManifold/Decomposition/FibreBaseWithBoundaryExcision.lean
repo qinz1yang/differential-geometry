@@ -778,7 +778,7 @@ private def puncturedCollar :
   exact (punctureCircleCollarInv.toPartialDiffeomorph.trans
     (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2))).trans (puncturePD B β hβ true)
 
-private theorem puncturePlanarCollar_val (p : Circle × EuclideanHalfSpace 1)
+theorem puncturePlanarCollar_val (p : Circle × EuclideanHalfSpace 1)
     (hp : p ∈ circleCollarSource) :
     (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2)).val.down =
       (1 / 2 + p.2.val 0 / 4 : ℝ) • (p.1 : ℂ) := by

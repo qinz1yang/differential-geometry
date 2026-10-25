@@ -116,7 +116,7 @@ theorem exists_complementary_lateral_disks
   have hD : IsPLBall 2 D := ⟨d, hd⟩
   have hDboundary : d '' stdSimplexBoundary 2 =
       (r '' stdSimplexBoundary 2) ×ˢ ({b} : Set ℝ) := by
-    apply IsPLHomeomorphOn.capped_prism_boundary K hK hrK hab
+    apply IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_side_of_complex K hK hrK hab
     rwa [hKP]
   have hC : IsPLBall 2 C :=
     hP.of_isPLHomeomorphOn (hP.isPolyhedron.isPLHomeomorphOn_prod_const a)

@@ -32,6 +32,7 @@ import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
 import DifferentialGeometry.Analysis.Matrix.ThreeByThreeReaction
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 
 set_option autoImplicit false
 
@@ -182,36 +183,6 @@ theorem curvatureOperatorReactionEndomorphism3_toMatrix
   rw [LinearMap.toMatrix_comp basis basis basis, htrace, htraceSq]
   exact (curvatureOperatorReaction3_eq_trace_polynomial B).symm
 
-private lemma diagProduct_erase_curvatureReaction3
-    (l1 l2 l3 : Real) (i : Fin 3) :
-    (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase i, ![l1, l2, l3] j) =
-      (if i = 0 then l2 * l3 else if i = 1 then l1 * l3 else l1 * l2) := by
-  fin_cases i
-  · change (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase (0 : Fin 3),
-      ![l1, l2, l3] j) = l2 * l3
-    have hset : (Finset.univ : Finset (Fin 3)).erase (0 : Fin 3) =
-        ({1, 2} : Finset (Fin 3)) := by
-      ext j
-      fin_cases j <;> simp
-    rw [hset]
-    simp
-  · change (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase (1 : Fin 3),
-      ![l1, l2, l3] j) = l1 * l3
-    have hset : (Finset.univ : Finset (Fin 3)).erase (1 : Fin 3) =
-        ({0, 2} : Finset (Fin 3)) := by
-      ext j
-      fin_cases j <;> simp
-    rw [hset]
-    simp
-  · change (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase (2 : Fin 3),
-      ![l1, l2, l3] j) = l1 * l2
-    have hset : (Finset.univ : Finset (Fin 3)).erase (2 : Fin 3) =
-        ({0, 1} : Finset (Fin 3)) := by
-      ext j
-      fin_cases j <;> simp
-    rw [hset]
-    simp
-
 theorem curvatureOperatorReaction3_diagonal (l1 l2 l3 : Real) :
     curvatureOperatorReaction3 (Matrix.diagonal ![l1, l2, l3]) =
       Matrix.diagonal
@@ -221,7 +192,7 @@ theorem curvatureOperatorReaction3_diagonal (l1 l2 l3 : Real) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.diagonal, Matrix.mul_apply,
-      diagProduct_erase_curvatureReaction3] <;> ring
+      diagProduct_erase] <;> ring
 
 theorem trace_curvatureOperatorReactionEndomorphism3_eq_eigenvalues
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

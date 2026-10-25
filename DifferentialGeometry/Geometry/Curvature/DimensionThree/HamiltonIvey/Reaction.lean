@@ -28,7 +28,7 @@ def hamiltonIveyMatrixReactionEuclidean
     EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   matrixToEuclidean (hamiltonIveyMatrixReaction (euclideanToMatrix A))
 
-private lemma diagProduct_erase (l1 l2 l3 : ℝ) (i : Fin 3) :
+lemma diagProduct_erase (l1 l2 l3 : ℝ) (i : Fin 3) :
     (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase i, ![l1, l2, l3] j) =
       (if i = 0 then l2 * l3 else if i = 1 then l1 * l3 else l1 * l2) := by
   fin_cases i
@@ -1312,11 +1312,6 @@ private lemma hamiltonIveyConvexBarrier_eq_scalarLower_at_feasible_point
     simpa [hEq] using hbar_le
   rw [max_eq_left hbarsc]
 
-private lemma barrier_ge_scalar (K τ X : ℝ) :
-    scalarSectionalLowerBarrier3 K τ ≤ hamiltonIveyConvexBarrier K τ X := by
-  unfold hamiltonIveyConvexBarrier
-  exact le_max_left _ _
-
 private lemma support_formula_le_at_feasible_point
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
     {ν : Fin 3 → ℝ} (hν : Antitone ν) (hν0 : ν 0 < 0)
@@ -1329,7 +1324,7 @@ private lemma support_formula_le_at_feasible_point
     have hB0 : B (K / (1 + 4 * K * τ)) = scalarSectionalLowerBarrier3 K τ := by
       simpa [B] using hamiltonIveyConvexBarrier_eq_scalarLower_at_feasible_point hK hτ
     have hB : scalarSectionalLowerBarrier3 K τ ≤ B X := by
-      simpa [B] using barrier_ge_scalar K τ X
+      simpa [B] using scalarSectionalLowerBarrier3_le_hamiltonIveyConvexBarrier K τ X
     rw [hB0]
     exact hB
   have hc_nonneg : 0 ≤ 2 * ν 0 - ν 1 - ν 2 := by
@@ -1356,7 +1351,7 @@ private lemma diagonal_extremal_mem_region
   have hd_antitone : Antitone d := by
     have hB : -3 * X ≤ hamiltonIveyConvexBarrier K τ X := by
       have hsc : scalarSectionalLowerBarrier3 K τ ≤ hamiltonIveyConvexBarrier K τ X :=
-        barrier_ge_scalar K τ X
+        scalarSectionalLowerBarrier3_le_hamiltonIveyConvexBarrier K τ X
       have hsc_le : -3 * X ≤ scalarSectionalLowerBarrier3 K τ := by
         unfold scalarSectionalLowerBarrier3
         have hden : 0 < 1 + 4 * K * τ := by

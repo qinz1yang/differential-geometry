@@ -57,7 +57,7 @@ theorem child_freeFactor_parent {P Q D N : OrientedThreeStage.{u}}
   let : LocallyPathConnectedSpace P.Carrier :=
     ChartedSpace.locallyPathConnectedSpace ThreeSpace P.Carrier
   let : PathConnectedSpace (ComponentCarrier (E.childParent c)) :=
-    componentCarrier_pathConnected (E.childParent c)
+    pathConnectedSpace_componentCarrier_of_locallyPathConnected (E.childParent c)
   let : LocallyPathConnectedSpace (ComponentCarrier (E.childParent c)) :=
     ChartedSpace.locallyPathConnectedSpace ThreeSpace (P.component (E.childParent c)).Carrier
   let T := E.trace.tubes.component (E.childParent c)

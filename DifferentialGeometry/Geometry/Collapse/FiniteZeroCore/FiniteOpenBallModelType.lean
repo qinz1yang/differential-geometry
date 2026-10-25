@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 
 set_option autoImplicit false
 
@@ -92,7 +93,7 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ := by
   obtain ⟨B₀, hB₀⟩ := (hucpt T₀).isBounded.subset_ball n
   have hmetricM : ∀ i a b, riemannianEDistOf (gSeq i) a b = ENNReal.ofReal (dist a b) :=
-    fun i => riemannianEDistOf_eq_ofReal_dist (gSeq i) (hSeqNorm i)
+    fun i => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment (gSeq i) (hSeqNorm i)
   obtain ⟨R₂, -, hG1⟩ := exists_scale_eventually_cone_radial_witnesses (M := M) gSeq hmetricM
     hGH Hc hcone Hb hHb hsecM (δ := 1 / 2) (ε := ((1 / 64 : ℝ≥0) : ℝ)) (e := 1 / 80)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)

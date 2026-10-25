@@ -16,16 +16,7 @@ local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
- discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
- sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
- sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt
- seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq
- abs_sgnR_mul_of_pos sgnR_false sgnR_true exists_sgnR_mul_eq_abs germHol
- germHol_apply collarHol halfPoint_coord collarDepth_three_sub norm_three_sub_smul
- norm_embedding_le embedding_injective embedding_clampDisc embedding_collar
- onSolidBoundary_of_norm bijective_mfderiv_embedding contMDiff_embedding contMDiff_embeddingProd
- bijective_mfderiv_embeddingProd embedding_eq_of_mem_target norm_embedding_of_mem_target)
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq abs_sgnR_mul_of_pos sgnR_false sgnR_true exists_sgnR_mul_eq_abs germHol germHol_apply collarHol collarDepth_three_sub norm_three_sub_smul norm_embedding_le embedding_injective embedding_clampDisc embedding_collar onSolidBoundary_of_norm bijective_mfderiv_embedding contMDiff_embedding contMDiff_embeddingProd bijective_mfderiv_embeddingProd embedding_eq_of_mem_target norm_embedding_of_mem_target) open DifferentialGeometry.Topology.ThreeManifold.GraphManifold (halfPoint_coord_eq)
 
 section
 
@@ -141,15 +132,6 @@ section
 
 open SplitTube
 
-theorem bijective_mfderiv_of_localDiffeo {E' H' M' F' G' N' : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
-    [ChartedSpace H' M'] [NormedAddCommGroup F'] [NormedSpace ℝ F'] [TopologicalSpace G']
-    {J : ModelWithCorners ℝ F' G'} [TopologicalSpace N'] [ChartedSpace G' N']
-    {f : M' → N'} {x : M'} (hf : IsLocalDiffeomorphAt I J ∞ f x) :
-    Bijective (mfderiv I J f x) := by
-  rw [← hf.mfderivToContinuousLinearEquiv_coe (by simp)]
-  exact (hf.mfderivToContinuousLinearEquiv (by simp)).bijective
-
 section Chart
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
@@ -200,7 +182,7 @@ theorem liftMap_eq_collarY (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
       σ.toTorus.cutMap (σ.collarY h SD hlin t q) := by
   set ϖ := ((discPlanarBase.{u} 1).collar 0).symm q.1 with hϖ
   rw [embedding_eq_of_mem_target hq, σ.liftMap_eq_sideCollar h SD hlin t ϖ.1 q.2 ϖ.2.2
-    (lt_of_lt_of_le hε (min_le_left _ _)) (lt_of_lt_of_le hε (min_le_right _ _)), halfPoint_coord]
+    (lt_of_lt_of_le hε (min_le_left _ _)) (lt_of_lt_of_le hε (min_le_right _ _)), halfPoint_coord_eq]
   rfl
 
 end Chart
@@ -230,7 +212,7 @@ theorem isLocalDiffeomorphAt_germSolid_interior (t : Bool)
   refine ⟨hs.contMDiffAt.comp q contMDiff_embeddingProd.contMDiffAt, ?_⟩
   rw [mfderiv_comp q (hs.contMDiffAt.mdifferentiableAt (by simp))
     (contMDiff_embeddingProd.mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp]
-  exact (bijective_mfderiv_of_localDiffeo hs).comp (bijective_mfderiv_embeddingProd q)
+  exact (ConeFilling.bijective_mfderiv_of_isLocalDiffeomorphAt hs).comp (bijective_mfderiv_embeddingProd q)
 
 theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrier × Circle}
     (h3 : ‖(discPlanarBase.{u} 1).embedding q.1‖ = 3) :
@@ -305,8 +287,8 @@ theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
     (hcY.mdifferentiableAt (by simp)), mfderiv_comp q (hcut.contMDiffAt.mdifferentiableAt (by simp))
     (hY.contMDiffAt.mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp,
     ContinuousLinearMap.coe_comp]
-  exact (bijective_mfderiv_of_localDiffeo hc).comp
-    ((σ.bijective_mfderiv_cutMap' _).comp (bijective_mfderiv_of_localDiffeo hY))
+  exact (ConeFilling.bijective_mfderiv_of_isLocalDiffeomorphAt hc).comp
+    ((σ.bijective_mfderiv_cutMap' _).comp (ConeFilling.bijective_mfderiv_of_isLocalDiffeomorphAt hY))
 
 theorem germSolid_smooth_bijective (t : Bool)
     (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) :

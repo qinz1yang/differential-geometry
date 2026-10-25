@@ -13,14 +13,14 @@ namespace DifferentialGeometry.Homology
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
   (X : TopCat.{u}) (s t : Set X)
 
-private theorem twoSetFamily_open (hs : IsOpen s) (ht : IsOpen t) :
+theorem twoSetFamily_open (hs : IsOpen s) (ht : IsOpen t) :
     ∀ b, IsOpen (twoSetFamily X s t b) := by
   intro b
   cases b
   · exact ht
   · exact hs
 
-private theorem twoSetFamily_cover (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) :
+theorem twoSetFamily_cover (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) :
     ∀ x : X, ∃ b, x ∈ twoSetFamily X s t b := by
   intro x
   rcases hcover x with h | h

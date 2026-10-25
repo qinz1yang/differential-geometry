@@ -25,11 +25,8 @@ universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-open private ObservedHistory.activeStage_eq_of_time_mem
-  ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
-  ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp
-  BackwardPointTrace.apply_point_eq_of_stage_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open private ObservedHistory.activeStage_eq_of_time_mem ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp BackwardPointTrace.apply_point_eq_of_stage_eq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
 
 open private ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last
   RetainedCoreHistory.normSq_stageMetric_le_of_backwardPointTrace_of_final from
@@ -508,15 +505,6 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_O
     hcan hscale hacc hphi hpinch hut hT₀u h hlastA hfinalPinch pc δ hδ hchain z ⟨j, hj, hz⟩
     (not_nonempty_iff.mp hne) hslabs hfinal hM hqcan hspace htime hDstar hDmodel hθ hwin)
 
-private theorem sum_range_ite_add_O3L {Nc N : ℕ} (a b : ℕ → ℝ) :
-    ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then a j else b (j - Nc)) =
-      ∑ j ∈ Finset.range Nc, a j + ∑ j ∈ Finset.range (N + 1), b j := by
-  rw [show Nc + N + 1 = Nc + (N + 1) by ring, Finset.sum_range_add]
-  congr 1
-  · exact Finset.sum_congr rfl fun j hj => ite_eq_left (Finset.mem_range.mp hj)
-  · refine Finset.sum_congr rfl fun j _ => ?_
-    rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
-
 theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -641,7 +629,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
       rw [ite_eq_right hjc, ite_eq_right hjc] at hw
       exact hb _ (by omega) w hw
   have hsum : ∑ j ∈ Finset.range (Nc + N + 1), Δ j ≤ lamc + ∑ j ∈ Finset.range (N + 1), δ j := by
-    have := sum_range_ite_add_O3L (Nc := Nc) (N := N) δc δ
+    have := RetainedCoreHistory.sum_range_ite_add (Nc := Nc) (N := N) δc δ
     change ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then δc j else δ (j - Nc)) ≤ _
     rw [this]
     linarith
@@ -1224,7 +1212,7 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
       rw [ite_eq_right hjc, ite_eq_right hjc] at hw
       exact hb _ (by omega) w hw
   have hsum : ∑ j ∈ Finset.range (Nc + N + 1), Δ j ≤ lamc + ∑ j ∈ Finset.range (N + 1), δ j := by
-    have := sum_range_ite_add_O3L (Nc := Nc) (N := N) δc δ
+    have := RetainedCoreHistory.sum_range_ite_add (Nc := Nc) (N := N) δc δ
     change ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then δc j else δ (j - Nc)) ≤ _
     rw [this]
     linarith

@@ -50,10 +50,6 @@ theorem a12EnhancedFull_v11fin0
           (fun _ _ => (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_right _ _)))
           (fun _ _ => min_le_right _ _))))
 
-theorem a12_v11fin0_apply (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (a12EnhancedFull_v11fin0 P g) :=
-  a12EnhancedFull_v11fin0 P g
-
 theorem fin2_of_fin0 (P : OrientedThreeStage.{u}) (g : P.Metric) :
     type_of% (a12EnhancedFull_v11fin0 P g) → type_of% (exists_enhancedSurgeryProfile_of_twoConj2Estimates P g) :=
   fun h _ _ => h

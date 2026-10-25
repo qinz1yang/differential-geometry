@@ -83,7 +83,7 @@ theorem phi_err (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     have hb : (D.truncation x.1.1).cuspMap x.1.2 p ∈ riemannianBallOf (B.model x.1.1).metric
         (B.model x.1.1).basepoint (2 * (B.accuracy t)⁻¹) :=
       hball x.1.1 x.1.2 (p.1, halfSpaceOneLift (p.2.val 0 + D.level)) (by
-        rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.liftVal_of_nonneg h0]
+        rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg h0]
         calc
           p.2.val 0 + D.level ≤ 200 + D.level :=
             add_le_add_left (hp100.le.trans (by norm_num : (100 : ℝ) ≤ 200)) D.level

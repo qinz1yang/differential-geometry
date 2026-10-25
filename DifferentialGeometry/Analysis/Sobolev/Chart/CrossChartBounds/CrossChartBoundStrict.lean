@@ -13,7 +13,7 @@ namespace Sobolev
 
 namespace Euclidean
 
-private lemma indicator_eq_indicator_of_tsupport_subset
+lemma indicator_eq_indicator_of_tsupport_subset
     {α : Type*} [Zero α]
     {X : Type*} [TopologicalSpace X] {f : X → α}
     {Ω Ω' : Set X} (hΩΩ' : Ω' ⊆ Ω)
@@ -29,7 +29,7 @@ private lemma indicator_eq_indicator_of_tsupport_subset
       exact image_eq_zero_of_notMem_tsupport hx_off
     · simp [Set.indicator_of_notMem hxΩ]
 
-private lemma eLpNorm_restrict_eq_of_tsupport_subset
+lemma eLpNorm_restrict_eq_of_tsupport_subset
     {X : Type*} [MeasurableSpace X] [TopologicalSpace X] {μ : Measure X}
     {α : Type*} [NormedAddCommGroup α] {p : ℝ≥0∞}
     {f : X → α}
@@ -236,13 +236,13 @@ theorem chartTransition_smoothDiffeoBoundedAtOrder_strict
   set K_E_α : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' K with hKEα_def
   have hKEγ_compact : IsCompact K_E_γ :=
-    kEuclid_compact (I := I) (M := M) γ hK_compact hK_γ
+    chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hK_compact hK_γ
   have hKEγ_subset_overlap_γα : K_E_γ ⊆ chartOverlapEuclid (I := I) (M := M) γ α :=
     kEuclid_subset_overlap (I := I) (M := M) γ α hK_γ hK_α
   have hOverlap_γα_open : IsOpen (chartOverlapEuclid (I := I) (M := M) γ α) :=
     chartOverlapEuclid_isOpen (I := I) (M := M) γ α
   have hKEα_compact : IsCompact K_E_α :=
-    kEuclid_compact (I := I) (M := M) α hK_compact hK_α
+    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hK_compact hK_α
   have hKEα_subset_overlap_αγ : K_E_α ⊆ chartOverlapEuclid (I := I) (M := M) α γ :=
     kEuclid_subset_overlap (I := I) (M := M) α γ hK_α hK_γ
   have hOverlap_αγ_open : IsOpen (chartOverlapEuclid (I := I) (M := M) α γ) :=

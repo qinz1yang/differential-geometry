@@ -554,7 +554,7 @@ theorem chartAtlasPOU_mul_sqrt_g_inner_chartLeviCivitaParallelCLM_chartBasisVec_
     exact h_at'.continuousWithinAt.mono (fun x hx =>
       (pouTsupport_subset_baseSet (I := I) (M := M) α) hx)
   have hi : ContinuousOn (fun b : M => g.inner b (Φ b) (Φ b)) S :=
-    metric_inner_sections_continuousOn (I := I) (M := M) g hΦ_on hΦ_on
+    continuousOn_g_inner (I := I) (M := M) g hΦ_on hΦ_on
   have hf_restrict : AEStronglyMeasurable f
       ((riemannianVolumeMeasure (I := I) (M := M) g).restrict S) := by
     apply ContinuousOn.aestronglyMeasurable_of_isCompact

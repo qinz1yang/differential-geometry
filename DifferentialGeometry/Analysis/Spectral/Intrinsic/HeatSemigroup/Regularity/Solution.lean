@@ -11,6 +11,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.PointwiseFlowDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
 
 section
 open DifferentialGeometry.Analysis.Sobolev.CSupTensor
@@ -171,7 +172,6 @@ theorem galerkinPerMode_eq_perModeConvolution
     hgG_cont hgG_deriv h0 t ht
   simpa [lam, fForce] using h
 
-
 theorem perModeConvolution_timeL2_sub (lam : ℝ) (f₁ f₂ : timeL2 ℝ T)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     perModeConvolution lam (fun s => f₁ s) t - perModeConvolution lam (fun s => f₂ s) t =
@@ -263,191 +263,6 @@ theorem unifIntegrable_of_uniform_norm_bound {α β : Type*} {m : MeasurableSpac
     rfl
   rw [eLpNorm_congr_ae hzero, eLpNorm_zero]
   exact zero_le
-
-omit [BoundarylessManifold I M] in
-private theorem tensorHs_norm_tendsto_zero_of_coeff_tendsto_of_uniform
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {σ' σ'' : ℝ}
-    (hσ'σ'' : σ' < σ'')
-    (d : ℕ → TensorHs (I := I) (M := M) g r s σ'')
-    {C : ℝ} (hC : 0 ≤ C) (hCbd : ∀ n, ‖d n‖ ≤ C)
-    (hcoeff0 : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-      Tendsto (fun n => (d n).coeff i) atTop (𝓝 0)) :
-    Tendsto (fun n => ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        hσ'σ''.le (d n)‖) atTop (𝓝 0) := by
-  classical
-  set ι := TensorEigenIdx (I := I) (M := M) g r s
-  have hnormsq : ∀ n,
-      ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-          hσ'σ''.le (d n)‖ ^ 2 =
-        ∑' i : ι, tensorSobolevWeight (I := I) (M := M) i σ' *
-          ((d n).coeff i) ^ 2 := by
-    intro n
-    have h := TensorHs.norm_sq_eq_tsum (I := I) (M := M)
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        hσ'σ''.le (d n))
-    rwa [tensorHsInclusion_coeff] at h
-  have hsumm' : ∀ n, Summable (fun i : ι =>
-      tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2) :=
-    fun n => TensorHs.weighted_summable_of_le (I := I) (M := M) hσ'σ''.le (d n)
-  have hmass'' : ∀ n,
-      ∑' i : ι, tensorSobolevWeight (I := I) (M := M) i σ'' * ((d n).coeff i) ^ 2
-        = ‖d n‖ ^ 2 :=
-    fun n => (TensorHs.norm_sq_eq_tsum (I := I) (M := M) (d n)).symm
-  suffices hsq : Tendsto (fun n =>
-      ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        hσ'σ''.le (d n)‖ ^ 2) atTop (𝓝 0) by
-    have hnn : ∀ n,
-        0 ≤ ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-          hσ'σ''.le (d n)‖ := fun n => norm_nonneg _
-    have hsqrt :
-        Tendsto (fun n => Real.sqrt
-          (‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-            hσ'σ''.le (d n)‖ ^ 2)) atTop (𝓝 (Real.sqrt 0)) :=
-      (Real.continuous_sqrt.tendsto 0).comp hsq
-    rw [Real.sqrt_zero] at hsqrt
-    refine hsqrt.congr (fun n => ?_)
-    rw [Real.sqrt_sq (hnn n)]
-  rw [Metric.tendsto_atTop]
-  intro ε hε
-  have hexp : σ' - σ'' < 0 := by linarith
-  obtain ⟨Λ, hΛgt1, hΛtail⟩ :
-      ∃ Λ : ℝ, 1 < Λ ∧ Λ ^ (σ' - σ'') * C ^ 2 < ε / 2 := by
-    set δ : ℝ := (ε / 2) / (C ^ 2 + 1) with hδ_def
-    have hδ_pos : 0 < δ := by
-      have : (0 : ℝ) < C ^ 2 + 1 := by positivity
-      rw [hδ_def]; positivity
-    have htend : Tendsto (fun x : ℝ => x ^ (σ' - σ'')) atTop (𝓝 0) := by
-      have h := tendsto_rpow_neg_atTop (y := σ'' - σ') (by linarith)
-      rwa [show -(σ'' - σ') = σ' - σ'' by ring] at h
-    have hev : ∀ᶠ x : ℝ in atTop, x ^ (σ' - σ'') < δ :=
-      htend.eventually_lt_const hδ_pos
-    obtain ⟨Λ, hΛ1, hΛδ⟩ := ((eventually_gt_atTop 1).and hev).exists
-    refine ⟨Λ, hΛ1, ?_⟩
-    have hΛδ_nn : 0 ≤ Λ ^ (σ' - σ'') := Real.rpow_nonneg (by linarith) _
-    have hCsq_nn : 0 ≤ C ^ 2 := sq_nonneg C
-    have h1 : Λ ^ (σ' - σ'') * C ^ 2 ≤ δ * C ^ 2 :=
-      mul_le_mul_of_nonneg_right hΛδ.le hCsq_nn
-    have h2 : δ * C ^ 2 < ε / 2 := by
-      rw [hδ_def]
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity : (0 : ℝ) < C ^ 2 + 1)]
-      have hεpos : 0 < ε / 2 := by linarith
-      nlinarith [hεpos, hCsq_nn]
-    linarith
-  set F : Finset ι :=
-    (tensorEigenIdx_one_add_lambda_lt_finite (I := I) (M := M) g r s Λ).toFinset
-    with hF_def
-  have hmemF : ∀ i : ι, i ∈ F ↔
-      1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
-    intro i; rw [hF_def, Set.Finite.mem_toFinset]; rfl
-  have hcompl_bd : ∀ (n : ℕ) (i : ι), i ∉ F →
-      tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2 ≤
-        Λ ^ (σ' - σ'') *
-          (tensorSobolevWeight (I := I) (M := M) i σ'' * ((d n).coeff i) ^ 2) := by
-    intro n i hi
-    have hΛle : Λ ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
-      by_contra hcon
-      exact hi ((hmemF i).2 (lt_of_not_ge hcon))
-    have hsplit : tensorSobolevWeight (I := I) (M := M) i σ' =
-        tensorSobolevWeight (I := I) (M := M) i (σ' - σ'') *
-          tensorSobolevWeight (I := I) (M := M) i σ'' := by
-      rw [← TensorHs.tensorSobolevWeight_add (I := I) (M := M)]
-      congr 1; ring
-    have hratio : tensorSobolevWeight (I := I) (M := M) i (σ' - σ'') ≤
-        Λ ^ (σ' - σ'') := by
-      unfold tensorSobolevWeight
-      exact Real.rpow_le_rpow_of_nonpos (by linarith) hΛle hexp.le
-    have hw''_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ'' :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i σ''
-    have hcoeff_nn : 0 ≤ ((d n).coeff i) ^ 2 := sq_nonneg _
-    calc
-      tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2
-          = tensorSobolevWeight (I := I) (M := M) i (σ' - σ'') *
-              (tensorSobolevWeight (I := I) (M := M) i σ'' * ((d n).coeff i) ^ 2) := by
-            rw [hsplit]; ring
-      _ ≤ Λ ^ (σ' - σ'') *
-              (tensorSobolevWeight (I := I) (M := M) i σ'' * ((d n).coeff i) ^ 2) :=
-            mul_le_mul_of_nonneg_right hratio (by positivity)
-  have htail : ∀ n,
-      ∑' i : { i : ι // i ∉ F },
-          tensorSobolevWeight (I := I) (M := M) (i : ι) σ' * ((d n).coeff i) ^ 2 ≤
-        Λ ^ (σ' - σ'') * C ^ 2 := by
-    intro n
-    have hsub_summ' : Summable (fun i : { i : ι // i ∉ F } =>
-        tensorSobolevWeight (I := I) (M := M) (i : ι) σ' * ((d n).coeff i) ^ 2) :=
-      (hsumm' n).subtype _
-    have hsub_summ'' : Summable (fun i : { i : ι // i ∉ F } =>
-        Λ ^ (σ' - σ'') *
-          (tensorSobolevWeight (I := I) (M := M) (i : ι) σ'' * ((d n).coeff i) ^ 2)) :=
-      ((d n).weighted_summable.subtype _).mul_left _
-    calc
-      ∑' i : { i : ι // i ∉ F },
-            tensorSobolevWeight (I := I) (M := M) (i : ι) σ' * ((d n).coeff i) ^ 2
-          ≤ ∑' i : { i : ι // i ∉ F },
-              Λ ^ (σ' - σ'') *
-                (tensorSobolevWeight (I := I) (M := M) (i : ι) σ'' *
-                  ((d n).coeff i) ^ 2) :=
-            hsub_summ'.tsum_le_tsum
-              (fun i => hcompl_bd n i.1 i.2) hsub_summ''
-      _ = Λ ^ (σ' - σ'') *
-            ∑' i : { i : ι // i ∉ F },
-              tensorSobolevWeight (I := I) (M := M) (i : ι) σ'' * ((d n).coeff i) ^ 2 :=
-            (tsum_mul_left)
-      _ ≤ Λ ^ (σ' - σ'') *
-            ∑' i : ι, tensorSobolevWeight (I := I) (M := M) i σ'' *
-              ((d n).coeff i) ^ 2 := by
-            apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg (by linarith) _)
-            refine ((d n).weighted_summable.subtype _).tsum_le_tsum_of_inj
-              Subtype.val Subtype.val_injective (fun i _ => ?_) (fun i => le_refl _)
-              (d n).weighted_summable
-            have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ'' :=
-              tensorSobolevWeight_nonneg (I := I) (M := M) i σ''
-            positivity
-      _ ≤ Λ ^ (σ' - σ'') * C ^ 2 := by
-            rw [hmass'' n]
-            apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg (by linarith) _)
-            have hnn : (0 : ℝ) ≤ ‖d n‖ := norm_nonneg _
-            nlinarith [hCbd n, hnn, hC]
-  have hfin0 : Tendsto (fun n =>
-      ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2)
-      atTop (𝓝 0) := by
-    have h := tendsto_finsetSum (s := F)
-      (f := fun i n => tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2)
-      (a := fun _ : ι => (0 : ℝ))
-      (fun i _ => by
-        have hc : Tendsto (fun n => ((d n).coeff i) ^ 2) atTop (𝓝 (0 ^ 2)) :=
-          (hcoeff0 i).pow 2
-        rw [show (0 : ℝ) ^ 2 = 0 by ring] at hc
-        have := hc.const_mul (tensorSobolevWeight (I := I) (M := M) i σ')
-        simpa using this)
-    simpa using h
-  rw [Metric.tendsto_atTop] at hfin0
-  obtain ⟨N, hN⟩ := hfin0 (ε / 2) (by linarith)
-  refine ⟨N, fun n hn => ?_⟩
-  have hsplit_sum :
-      ∑' i : ι, tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2 =
-        (∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2) +
-          ∑' i : { i : ι // i ∉ F },
-            tensorSobolevWeight (I := I) (M := M) (i : ι) σ' * ((d n).coeff i) ^ 2 :=
-    ((hsumm' n).sum_add_tsum_subtype_compl F).symm
-  have hfin_lt : ∑ i ∈ F,
-      tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2 < ε / 2 := by
-    have hd := hN n hn
-    rw [Real.dist_eq, sub_zero] at hd
-    calc ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2
-        ≤ |∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2| :=
-          le_abs_self _
-      _ < ε / 2 := hd
-  have htail_lt : ∑' i : { i : ι // i ∉ F },
-      tensorSobolevWeight (I := I) (M := M) (i : ι) σ' * ((d n).coeff i) ^ 2 < ε / 2 :=
-    lt_of_le_of_lt (htail n) hΛtail
-  have hbound : ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-      hσ'σ''.le (d n)‖ ^ 2 < ε := by
-    rw [hnormsq n, hsplit_sum]
-    linarith
-  rw [Real.dist_eq, sub_zero]
-  have hnn : 0 ≤ ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-      hσ'σ''.le (d n)‖ ^ 2 := sq_nonneg _
-  rwa [abs_of_nonneg hnn]
 
 omit [BoundarylessManifold I M] in
 theorem tendsto_finiteEigenComboHs_of_coeff_tendsto_of_succWeighted_bound
@@ -550,7 +365,7 @@ theorem tendsto_finiteEigenComboHs_of_coeff_tendsto_of_succWeighted_bound
     rw [hsubcoeff (u N) Wp i, hWp_coeff i]
   have hlt : (σ : ℝ) < σ + 1 := by linarith
   have hsqrtB_nn : (0 : ℝ) ≤ 2 * Real.sqrt B := by positivity
-  have hhelper := tensorHs_norm_tendsto_zero_of_coeff_tendsto_of_uniform
+  have hhelper := tendsto_of_coeff
     (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ' := σ) (σ'' := σ + 1)
     hlt (fun N => u N - Wp) hsqrtB_nn hCbd hcoeff0
   have hincl_uN : ∀ N,
@@ -819,32 +634,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 variable {T : ℝ}
-
-theorem fatou_weighted_sq_mass_le {ι : Type*} (S : ℕ → Finset ι)
-    (hS : Tendsto S atTop atTop) (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i)
-    (v : ℕ → ι → ℝ) (vlim : ι → ℝ)
-    (hconv : ∀ i, Tendsto (fun N => v N i) atTop (𝓝 (vlim i)))
-    (B : ℝ) (hbound : ∀ N, ∑ i ∈ S N, w i * (v N i) ^ 2 ≤ B) :
-    Summable (fun i => w i * (vlim i) ^ 2) ∧
-      ∑' i, w i * (vlim i) ^ 2 ≤ B := by
-  have hnn : ∀ i, 0 ≤ w i * (vlim i) ^ 2 := fun i => mul_nonneg (hw i) (sq_nonneg _)
-  have hpartial : ∀ K : Finset ι, ∑ i ∈ K, w i * (vlim i) ^ 2 ≤ B := by
-    intro K
-    have hlim : Tendsto (fun N => ∑ i ∈ K, w i * (v N i) ^ 2) atTop
-        (𝓝 (∑ i ∈ K, w i * (vlim i) ^ 2)) := by
-      refine tendsto_finsetSum K (fun i _ => ?_)
-      exact ((hconv i).pow 2).const_mul (w i)
-    have hev : ∀ᶠ N in atTop, ∑ i ∈ K, w i * (v N i) ^ 2 ≤ B := by
-      have hsub : ∀ᶠ N in atTop, K ≤ S N := hS.eventually_ge_atTop K
-      filter_upwards [hsub] with N hKN
-      have hKsub : K ⊆ S N := hKN
-      have hmono : ∑ i ∈ K, w i * (v N i) ^ 2 ≤ ∑ i ∈ S N, w i * (v N i) ^ 2 :=
-        Finset.sum_le_sum_of_subset_of_nonneg hKsub
-          (fun i _ _ => mul_nonneg (hw i) (sq_nonneg _))
-      exact le_trans hmono (hbound N)
-    exact le_of_tendsto hlim hev
-  refine ⟨summable_of_sum_le hnn hpartial, ?_⟩
-  exact Real.tsum_le_of_sum_le hnn hpartial
 
 private theorem continuousOn_galerkinForcingSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -2090,7 +1879,7 @@ theorem deTurckGalerkin_solutionField_uniformSpatialMass_allOrderSymm
           (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t)) :=
     fun i => galerkinSolution_tendsto_solutionField_perModeConvolutionSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
       g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce U hUinit hUcont hUderiv i t ht
-  have hfatou := fatou_weighted_sq_mass_le
+  have hfatou := DifferentialGeometry.Analysis.Spectral.fatou_sq_mass
     (eigenIdxFinset (I := I) (M := M) g₀) (tendsto_eigenIdxFinset_atTop (I := I) (M := M) g₀)
     wσ hwσ_nn (fun N i => U N t i)
     (fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
@@ -2254,51 +2043,6 @@ private lemma eigenbasis_eq_toL2_eigenSmooth_local (g₀ : SmoothRiemannianMetri
     (hCompact (I := I) (M := M) g₀) i]
   exact (eigenvectorSmooth_toL2 (I := I) (M := M) g₀ 0 2 i).symm
 
-private lemma tensorL2_eq_of_coeff_eq (g₀ : SmoothRiemannianMetric I M)
-    {U V : TensorL2 0 2 g₀}
-    (h : ∀ k, tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀) U k =
-      tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀) V k) : U = V := by
-  apply (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-    (hCompact (I := I) (M := M) g₀)).repr.injective
-  ext k
-  exact h k
-
-open scoped Classical in
-private lemma tensorL2Coeff_sum_smul_basis (g₀ : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
-    (k : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
-    tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀)
-        (∑ j ∈ S, c j • tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-          (hCompact (I := I) (M := M) g₀) j) k =
-      (if k ∈ S then c k else 0) := by
-  classical
-  rw [tensorL2Coeff_eq_inner, inner_sum]
-  have h_term : ∀ j ∈ S,
-      ⟪tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-          (hCompact (I := I) (M := M) g₀) k,
-        c j • tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-          (hCompact (I := I) (M := M) g₀) j⟫_ℝ =
-      (if k = j then c j else 0) := by
-    intro j _
-    rw [inner_smul_right]
-    have horth := (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-      (hCompact (I := I) (M := M) g₀)).orthonormal
-    rw [orthonormal_iff_ite] at horth
-    rw [horth k j]
-    by_cases h : k = j <;> simp [h]
-  rw [Finset.sum_congr rfl h_term]
-  by_cases hkS : k ∈ S
-  · rw [Finset.sum_eq_single k]
-    · simp [hkS]
-    · intro j _ hjk
-      rw [ite_eq_right (fun h => hjk h.symm)]
-    · intro h
-      exact absurd hkS h
-  · rw [ite_eq_right hkS, Finset.sum_eq_zero]
-    intro j hj
-    rw [ite_eq_right (fun h => hkS (by rw [h]; exact hj))]
-
 private lemma toL2_swap_eigenSmooth_eq_blockSum (g₀ : SmoothRiemannianMetric I M)
     (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
@@ -2309,8 +2053,8 @@ private lemma toL2_swap_eigenSmooth_eq_blockSum (g₀ : SmoothRiemannianMetric I
           tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
             (hCompact (I := I) (M := M) g₀) j := by
   classical
-  refine tensorL2_eq_of_coeff_eq (I := I) (M := M) g₀ (fun k => ?_)
-  rw [tensorL2Coeff_sum_smul_basis (I := I) (M := M) g₀ _ _ k]
+  refine tensorL2_ext_of_coeff_eq (I := I) (M := M) g₀ (fun k => ?_)
+  rw [tensorL2Coeff_sum_smul_eigenbasis (I := I) (M := M) g₀ _ _ k]
   by_cases hk : k ∈ eigenBlockFinset (I := I) (M := M) g₀ i
   · rw [ite_eq_left hk]
     rfl
@@ -3155,7 +2899,7 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
         hforce_ae ht
     exact hstep1.trans hstep2
 
-private theorem deTurckForcing_smoothForcingDriverSymm
+theorem deTurckForcing_smoothForcingDriverSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
     (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
@@ -3211,7 +2955,7 @@ private theorem deTurckForcing_smoothForcingDriverSymm
       (hforce.fun_comp (fun w => w.coeff i))
   exact hforce_coeff.trans (hψ_ae i)
 
-private theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
+theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
     (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
@@ -3258,89 +3002,6 @@ private theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
     MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume) hsub
       (timeModeCoeff_coeFn (I := I) (M := M) gforce i)
   exact hbridge.trans (hf_ae i)
-
-theorem deTurckForcing_timeModeCoeff_smooth_allOrderJetSymm
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
-    (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
-    (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u -
-          deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u'‖ ≤
-        (C₁ : ℝ) * max
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖ * ‖u - u'‖ +
-          (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
-    (hTT₀ : T ≤ (nemytskiiExistenceTime C₁ C₂
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
-    (hforce : gforce =ᵐ[timeMeasure T]
-      (fun t => deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
-    (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
-    ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ g : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
-      (∀ i, ContDiff ℝ ∞ (g i)) ∧
-      (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
-          ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
-            tensorSobolevWeight (I := I) (M := M) i τ *
-                (iteratedDeriv j (g i) t) ^ 2 ≤ B i) ∧
-      (∀ i, (timeModeCoeff (I := I) (M := M) gforce i : ℝ → ℝ)
-          =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] g i) :=
-  deTurckForcing_fixedPoint_coeff_smooth_and_massSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
-    g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce
-
-theorem deTurckForcing_smoothCoordinate_aeTimeJetSymm
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
-    (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
-    (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u -
-          deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u'‖ ≤
-        (C₁ : ℝ) * max
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖ * ‖u - u'‖ +
-          (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
-    (hTT₀ : T ≤ (nemytskiiExistenceTime C₁ C₂
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
-    (hforce : gforce =ᵐ[timeMeasure T]
-      (fun t => deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
-    (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
-    ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
-      (∀ i, ContDiff ℝ ∞ (f i)) ∧
-      (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
-          ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
-            tensorSobolevWeight (I := I) (M := M) i τ *
-                (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
-      (∀ i, (fun t => (gforce t).coeff i)
-          =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] f i) := by
-  obtain ⟨d₂, hd₂_pos, hd₂_le, g, hg_smooth, hg_mass, hg_ae⟩ :=
-    deTurckForcing_timeModeCoeff_smooth_allOrderJetSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
-      g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce
-  refine ⟨d₂, hd₂_pos, hd₂_le, g, hg_smooth, hg_mass, fun i => ?_⟩
-  have htmc : (fun t => (gforce t).coeff i)
-      =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)]
-        (timeModeCoeff (I := I) (M := M) gforce i : ℝ → ℝ) := by
-    refine MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume)
-      (Set.Icc_subset_Icc le_rfl hd₂_le) ?_
-    exact (timeModeCoeff_coeFn (I := I) (M := M) gforce i).symm
-  exact htmc.trans (hg_ae i)
 
 end Spectral
 end Analysis
@@ -3418,7 +3079,7 @@ theorem deTurckForcing_smoothTimeCoordinateFieldSymm
       (∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ i, (F t).coeff i = f i t) := by
   classical
   obtain ⟨d₂, hd₂_pos, hd₂_le, f, hf_smooth, hf_mass, hf_ae⟩ :=
-    deTurckForcing_smoothCoordinate_aeTimeJetSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super hT hT1
+    deTurckForcing_smoothForcingDriverSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super hT hT1
       hTT₀ gforce hforce hgforce
   have : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)

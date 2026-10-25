@@ -17,17 +17,17 @@ def germHol (k e : ℤ) (he : e = 1 ∨ e = -1) : Torus ≃ₘ⟮torusModel, tor
   toFun p := (p.2⁻¹, p.2 ^ k * p.1 ^ e)
   invFun p := ((p.2 * (p.1⁻¹ ^ k)⁻¹) ^ e, p.1⁻¹)
   left_inv p := by
-    simp only [inv_inv, mul_inv_cancel_comm, zpow_zpow_unit he]
+    simp only [inv_inv, mul_inv_cancel_comm, AnnulusStraightening.zpow_sign_zpow_sign he]
   right_inv p := by
     refine Prod.ext (inv_inv _) ?_
     change p.1⁻¹ ^ k * ((p.2 * (p.1⁻¹ ^ k)⁻¹) ^ e) ^ e = p.2
-    rw [zpow_zpow_unit he, mul_comm p.2, mul_inv_cancel_left]
+    rw [AnnulusStraightening.zpow_sign_zpow_sign he, mul_comm p.2, mul_inv_cancel_left]
   contMDiff_toFun :=
-    (contMDiff_snd.inv).prodMk (((contMDiff_circle_zpow' k).comp contMDiff_snd).mul
-      ((contMDiff_circle_zpow' e).comp contMDiff_fst))
+    (contMDiff_snd.inv).prodMk (((contMDiff_circle_zpow k).comp contMDiff_snd).mul
+      ((contMDiff_circle_zpow e).comp contMDiff_fst))
   contMDiff_invFun :=
-    ((contMDiff_circle_zpow' e).comp (contMDiff_snd.mul
-      (((contMDiff_circle_zpow' k).comp contMDiff_fst.inv).inv))).prodMk contMDiff_fst.inv
+    ((contMDiff_circle_zpow e).comp (contMDiff_snd.mul
+      (((contMDiff_circle_zpow k).comp contMDiff_fst.inv).inv))).prodMk contMDiff_fst.inv
 
 theorem germHol_apply (k e : ℤ) (he : e = 1 ∨ e = -1) (p : Torus) :
     germHol k e he p = (p.2⁻¹, p.2 ^ k * p.1 ^ e) :=
@@ -47,12 +47,6 @@ def collarHol (k e : ℤ) (he : e = 1 ∨ e = -1) :
     (((contMDiff_fst.comp ((germHol k e he).symm.contMDiff.comp contMDiff_fst)).prodMk
       contMDiff_snd).prodMk
       (contMDiff_snd.comp ((germHol k e he).symm.contMDiff.comp contMDiff_fst)))
-
-theorem halfPoint_coord (σ : EuclideanHalfSpace 1) : halfSpacePoint (σ.val 0) σ.2 = σ := by
-  apply Subtype.ext
-  ext i
-  fin_cases i
-  rfl
 
 theorem collarDepth_three_sub (s : ℝ) : collarDepth (3 - 3 * s / 2) = s := by
   unfold collarDepth

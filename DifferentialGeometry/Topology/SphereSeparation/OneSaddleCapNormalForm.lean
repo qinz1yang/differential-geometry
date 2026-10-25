@@ -87,7 +87,7 @@ private theorem exists_open_saddle_side_of_transport_and_graph_box
     exact mem_inside_and_closure_inside_iff_of_saddleBandLevelCurve
       hC B hs hτ hσ hkone hR hcurve hout hlevel hz
   obtain ⟨V, hV, hKV, hVU, hVin, hVcl⟩ :=
-    exists_open_side_neighborhood_of_saddleBandLevelCurve hC B hs hτ hσ hkone
+    exists_open_side_neighborhood_of_saddleBandLevelCurve_local hC B hs hτ hσ hkone
       hR hcurve hout hlevel
   refine ⟨V, hV, hKV, hVU, ?_, ?_⟩
   · intro z hz

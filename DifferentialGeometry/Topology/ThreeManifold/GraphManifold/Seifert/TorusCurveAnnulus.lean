@@ -312,25 +312,24 @@ theorem exists_vertical_shear {C : ℝ → ℝ} (hC : ContDiff ℝ ∞ C)
 theorem contDiffOn_sqShift_prod (b : ℝ) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => sqShift b q.1 q.2)
       {q | q.1 ∈ Ioo b (b + 1) ∧ q.2 ∈ Ioo 0 1} := by
-  refine contDiffOn_const.add (contDiff_sqCoordInv'.comp_contDiffOn (ContDiffOn.add ?_ ?_))
-  · exact contDiffOn_sqCoord_Ioo.comp contDiff_snd.contDiffOn (fun q hq => hq.2)
-  · exact contDiffOn_sqCoord_Ioo.comp (contDiff_fst.sub contDiff_const).contDiffOn
+  refine contDiffOn_const.add (contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.add ?_ ?_))
+  · exact contDiffOn_sqCoord.comp contDiff_snd.contDiffOn (fun q hq => hq.2)
+  · exact contDiffOn_sqCoord.comp (contDiff_fst.sub contDiff_const).contDiffOn
       (fun q hq => sub_mem_Ioo_of_mem hq.1)
 
 theorem contDiffOn_sqShiftInv_prod (b : ℝ) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => sqShiftInv b q.1 q.2)
       {q | q.1 ∈ Ioo b (b + 1) ∧ q.2 ∈ Ioo b (b + 1)} := by
-  refine contDiff_sqCoordInv'.comp_contDiffOn (ContDiffOn.sub ?_ ?_)
-  · exact contDiffOn_sqCoord_Ioo.comp (contDiff_snd.sub contDiff_const).contDiffOn
+  refine contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.sub ?_ ?_)
+  · exact contDiffOn_sqCoord.comp (contDiff_snd.sub contDiff_const).contDiffOn
       (fun q hq => sub_mem_Ioo_of_mem hq.2)
-  · exact contDiffOn_sqCoord_Ioo.comp (contDiff_fst.sub contDiff_const).contDiffOn
+  · exact contDiffOn_sqCoord.comp (contDiff_fst.sub contDiff_const).contDiffOn
       (fun q hq => sub_mem_Ioo_of_mem hq.1)
 
 theorem sqShiftInv_injOn {b c : ℝ} {y y' : ℝ} (hy : y ∈ Ioo b (b + 1)) (hy' : y' ∈ Ioo b (b + 1))
     (h : sqShiftInv b c y = sqShiftInv b c y') : y = y' := by
   have := congrArg (sqShift b c) h
   rwa [sqShift_sqShiftInv hy, sqShift_sqShiftInv hy'] at this
-
 
 def crossChart (X c : ℝ → ℝ) (b : ℝ) (z : ℂ) : ℝ × ℝ := (X z.im, sqShift b (c z.im) z.re)
 

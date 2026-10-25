@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelTheorem
+import DifferentialGeometry.Analysis.Calculus.Descent
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -99,7 +100,7 @@ private theorem exists_orientedBadPoint_of_floor_weight
     have hs'T : s' ≤ T := le_trans hs'mem.2 hsT
     have hKbound : S.scalar s' y' ≤ K := hK y' s' ⟨by linarith, hs'T⟩
     have hlt : ⌊K / S.scalar s' y'⌋₊ < ⌊K / S.scalar s y⌋₊ :=
-      floor_div_lt_floor_div_of_two_mul_le hR hR2 hKbound
+      Analysis.Calculus.floor_div_lt_floor_div_of_two_mul_le hR hR2 hKbound
     rw [hn] at hlt
     obtain ⟨x, t, hbadx, hRx, hRle, htle, hwin, hgood⟩ :=
       ih _ hlt y' s' rfl hbad' hR' hs'T hs'0

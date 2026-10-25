@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.BumpFunction
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 
@@ -34,16 +35,6 @@ theorem contMDiffOn_dual_apply
     ContMDiffOn.clm_bundle_apply (b := id) hα hV
   intro y hy
   exact (contMDiffWithinAt_section (F := ℝ) (E := _root_.Bundle.Trivial M ℝ)).mp (hap y hy)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-private theorem mvfderiv_congr_nhds
-    {f g : M → ℝ} {x : M} (V : TangentSpace I x) (h : f =ᶠ[𝓝 x] g) :
-    mvfderiv (I := I) f x V = mvfderiv (I := I) g x V := by
-  rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv I f x V,
-    DifferentialGeometry.mvfderiv_real_eq_mfderiv I g x V,
-    Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(ℝ, ℝ)) h]
-  rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem contMDiffAt_mvfderiv_apply
@@ -83,7 +74,7 @@ theorem contMDiffAt_mvfderiv_apply
   obtain ⟨w, hw_one, hw_open, hxw⟩ := eventually_nhds_iff.mp b.eventuallyEq_one
   refine eventually_nhds_iff.mpr ⟨w, ?_, hw_open, hxw⟩
   intro y hyw
-  refine mvfderiv_congr_nhds (I := I) (V y) ?_
+  refine Tensor.Coordinates.deriv_congr_nhds (I := I) (V y) ?_
   refine eventually_nhds_iff.mpr ⟨w, ?_, hw_open, hyw⟩
   intro z hzw
   simp [hftil_def, hw_one z hzw]

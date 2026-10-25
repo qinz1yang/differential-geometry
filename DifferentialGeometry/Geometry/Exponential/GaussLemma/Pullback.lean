@@ -792,7 +792,7 @@ private lemma longitVelocityChartRep_differentiableAt_of_contDiffAt2
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in
-private lemma launchSpeedSq_s_hasDerivAt
+lemma launchSpeedSq_s_hasDerivAt
     (g : SmoothRiemannianMetric I M) (p : M) (v w : E) :
     HasDerivAt (fun s : ℝ => g.inner p (v + s • w) (v + s • w))
       (2 * g.inner p v w) 0 := by

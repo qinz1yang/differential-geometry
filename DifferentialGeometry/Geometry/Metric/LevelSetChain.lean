@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
+import DifferentialGeometry.Analysis.Calculus.NoCrossing
+import DifferentialGeometry.Geometry.Metric.GradientPropagation
 
 set_option autoImplicit false
 
@@ -31,132 +34,6 @@ theorem mul_propagationRadius_lt {C : ℝ} (hC : 0 ≤ C) :
   rw [mul_one_div, div_lt_div_iff₀ (by linarith) (by norm_num)]
   linarith
 
-private theorem forall_le_of_no_crossing {a b B C : ℝ} {f : ℝ → ℝ}
-    (hBC : B < C) (hcont : ContinuousOn f (Icc a b))
-    (hno : ∀ u v : ℝ, a ≤ u → u ≤ v → v ≤ b →
-      (∀ w ∈ Icc u v, B ≤ f w) → f u ≤ max B (f a) → C ≤ f v → False) :
-    ∀ t ∈ Icc a b, f t ≤ C := by
-  intro t ht
-  by_contra hcon
-  push Not at hcon
-  have hat : a ≤ t := ht.1
-  have htb : t ≤ b := ht.2
-  have hsubT : Icc a t ⊆ Icc a b := Icc_subset_Icc le_rfl htb
-  have hTclosed : IsClosed (Icc a t ∩ f ⁻¹' Ici C) :=
-    (hcont.mono hsubT).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
-  have hTcompact : IsCompact (Icc a t ∩ f ⁻¹' Ici C) :=
-    IsCompact.of_isClosed_subset isCompact_Icc hTclosed inter_subset_left
-  have hTne : (Icc a t ∩ f ⁻¹' Ici C).Nonempty := ⟨t, ⟨hat, le_rfl⟩, hcon.le⟩
-  obtain ⟨t0, ht0mem, ht0min⟩ := hTcompact.exists_isMinOn hTne continuousOn_id
-  have ht0a : a ≤ t0 := ht0mem.1.1
-  have ht0t : t0 ≤ t := ht0mem.1.2
-  have ht0b : t0 ≤ b := le_trans ht0t htb
-  have ht0C : C ≤ f t0 := ht0mem.2
-  have hUclosed : IsClosed (Icc a t0 ∩ f ⁻¹' Iic B) :=
-    (hcont.mono (Icc_subset_Icc le_rfl ht0b)).preimage_isClosed_of_isClosed
-      isClosed_Icc isClosed_Iic
-  have hUcompact : IsCompact (Icc a t0 ∩ f ⁻¹' Iic B) :=
-    IsCompact.of_isClosed_subset isCompact_Icc hUclosed inter_subset_left
-  rcases Set.eq_empty_or_nonempty (Icc a t0 ∩ f ⁻¹' Iic B) with hUe | hUne
-  · refine hno a t0 le_rfl ht0a ht0b ?_ (le_max_right _ _) ht0C
-    intro w hw
-    by_contra hlt
-    push Not at hlt
-    have hmem : w ∈ Icc a t0 ∩ f ⁻¹' Iic B := ⟨hw, hlt.le⟩
-    rw [hUe] at hmem
-    exact hmem.elim
-  · obtain ⟨t1, ht1mem, ht1max⟩ := hUcompact.exists_isMaxOn hUne continuousOn_id
-    have ht1a : a ≤ t1 := ht1mem.1.1
-    have ht1t0 : t1 ≤ t0 := ht1mem.1.2
-    have ht1B : f t1 ≤ B := ht1mem.2
-    have ht1lt : t1 < t0 := by
-      rcases lt_or_eq_of_le ht1t0 with h | h
-      · exact h
-      · rw [h] at ht1B
-        linarith
-    have habove : ∀ w : ℝ, t1 < w → w ≤ t0 → B < f w := by
-      intro w h1 h2
-      by_contra hw
-      push Not at hw
-      have hle : w ≤ t1 :=
-        isMaxOn_iff.mp ht1max w ⟨⟨le_trans ht1a h1.le, h2⟩, hw⟩
-      linarith
-    have hBt1 : B ≤ f t1 := by
-      have hsubIoc : Ioc t1 t0 ⊆ Icc a b := by
-        intro w hw
-        exact ⟨le_trans ht1a hw.1.le, le_trans hw.2 ht0b⟩
-      have hcw : Tendsto f (nhdsWithin t1 (Ioc t1 t0)) (nhds (f t1)) :=
-        (hcont t1 ⟨ht1a, le_trans ht1t0 ht0b⟩).mono hsubIoc
-      have hmem : Ioc t1 t0 ∈ nhdsWithin t1 (Ioi t1) := Ioc_mem_nhdsGT ht1lt
-      have htend : Tendsto f (nhdsWithin t1 (Ioi t1)) (nhds (f t1)) :=
-        hcw.mono_left (nhdsWithin_le_of_mem hmem)
-      refine ge_of_tendsto htend ?_
-      filter_upwards [hmem] with w hw using (habove w hw.1 hw.2).le
-    refine hno t1 t0 ht1a ht1t0 ht0b ?_ (le_trans ht1B (le_max_left _ _)) ht0C
-    intro w hw
-    rcases eq_or_lt_of_le hw.1 with h | h
-    · rw [← h]
-      exact hBt1
-    · exact (habove w h hw.2).le
-
-private theorem abs_sub_le_of_hasDerivAt_of_lintegral_le
-    {f fp v : ℝ → ℝ} {a b c d K B : ℝ}
-    (hab : a ≤ b) (hsub : Icc a b ⊆ Icc c d) (hK : 0 ≤ K) (hB : 0 ≤ B)
-    (hderiv : ∀ w ∈ Icc a b, HasDerivAt f (fp w) w)
-    (hbd : ∀ w ∈ Icc a b, |fp w| ≤ K * v w)
-    (hint : (∫⁻ w in Icc c d, ENNReal.ofReal (v w)) ≤ ENNReal.ofReal B) :
-    |f b - f a| ≤ K * B := by
-  have hderiv' : ∀ w ∈ uIcc a b, HasDerivAt f (deriv f w) w := by
-    intro w hw
-    rw [uIcc_of_le hab] at hw
-    have h := hderiv w hw
-    rw [h.deriv]
-    exact h
-  have hbd' : ∀ w ∈ Icc a b, |deriv f w| ≤ K * v w := by
-    intro w hw
-    rw [(hderiv w hw).deriv]
-    exact hbd w hw
-  have hmono : (∫⁻ w in Ioc a b, ‖deriv f w‖ₑ) ≤
-      ENNReal.ofReal K * ENNReal.ofReal B := by
-    have h1 : (∫⁻ w in Ioc a b, ‖deriv f w‖ₑ) ≤
-        ∫⁻ w in Ioc a b, ENNReal.ofReal K * ENNReal.ofReal (v w) := by
-      refine lintegral_mono_ae ?_
-      filter_upwards [self_mem_ae_restrict measurableSet_Ioc] with w hw
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hK]
-      exact ENNReal.ofReal_le_ofReal (hbd' w (Ioc_subset_Icc_self hw))
-    have h2 : (∫⁻ w in Ioc a b, ENNReal.ofReal K * ENNReal.ofReal (v w)) =
-        ENNReal.ofReal K * ∫⁻ w in Ioc a b, ENNReal.ofReal (v w) :=
-      lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-    have h3 : (∫⁻ w in Ioc a b, ENNReal.ofReal (v w)) ≤ ENNReal.ofReal B :=
-      le_trans (lintegral_mono_set (Ioc_subset_Icc_self.trans hsub)) hint
-    calc (∫⁻ w in Ioc a b, ‖deriv f w‖ₑ)
-        ≤ ∫⁻ w in Ioc a b, ENNReal.ofReal K * ENNReal.ofReal (v w) := h1
-      _ = ENNReal.ofReal K * ∫⁻ w in Ioc a b, ENNReal.ofReal (v w) := h2
-      _ ≤ ENNReal.ofReal K * ENNReal.ofReal B := mul_le_mul' le_rfl h3
-  have hfin : HasFiniteIntegral (deriv f) (volume.restrict (Ioc a b)) := by
-    rw [hasFiniteIntegral_iff_enorm]
-    exact lt_of_le_of_lt hmono (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top)
-  have hintg : IntervalIntegrable (deriv f) volume a b :=
-    (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).2
-      ⟨(stronglyMeasurable_deriv f).aestronglyMeasurable, hfin⟩
-  have hFTC : ∫ w in a..b, deriv f w = f b - f a :=
-    intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv' hintg
-  have hnorm : ‖f b - f a‖ ≤
-      (∫⁻ w in Ioc a b, ENNReal.ofReal ‖deriv f w‖).toReal := by
-    rw [← hFTC, intervalIntegral.integral_of_le hab]
-    exact norm_integral_le_lintegral_norm _
-  have heq : (∫⁻ w in Ioc a b, ENNReal.ofReal ‖deriv f w‖) =
-      ∫⁻ w in Ioc a b, ‖deriv f w‖ₑ := by
-    refine lintegral_congr fun w => ?_
-    rw [ofReal_norm]
-  rw [heq] at hnorm
-  have htoReal : (∫⁻ w in Ioc a b, ‖deriv f w‖ₑ).toReal ≤ K * B := by
-    have h := ENNReal.toReal_mono
-      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top).ne hmono
-    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal hK, ENNReal.toReal_ofReal hB] at h
-  rw [Real.norm_eq_abs] at hnorm
-  linarith
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -183,7 +60,6 @@ private theorem exists_path_lintegral_speed_lt_of_mem_closedBall
   refine lintegral_congr fun tau => ?_
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   congr 2
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
@@ -217,19 +93,6 @@ private theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
     ring
   linarith [hb, heq]
 
-private theorem one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three :
-    (1 : ℝ) / 10 < (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by
-  have h2p : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.2 (by norm_num)
-  have h2 : Real.sqrt 2 ≤ 1.415 := by
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Real.sqrt_nonneg (2 : ℝ)]
-  have h3 : (1.732 : ℝ) ≤ Real.sqrt 3 := by
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg (3 : ℝ)]
-  have hA : (1 : ℝ) / 1.415 ≤ 1 / Real.sqrt 2 := one_div_le_one_div_of_le h2p h2
-  have hB : (1 : ℝ) / Real.sqrt 3 ≤ 1 / 1.732 := one_div_le_one_div_of_le (by norm_num) h3
-  have hnum : (1 : ℝ) / 10 < 1 / 1.415 - 1 / 1.732 := by norm_num
-  rw [inv_eq_one_div, inv_eq_one_div]
-  linarith
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem scalar_le_three_mul_of_gradient_bound
@@ -255,7 +118,7 @@ private theorem scalar_le_three_mul_of_gradient_bound
   have hcont : ContinuousOn (fun sig : ℝ => f (gam sig)) (Icc 0 1) :=
     (hf.continuous.comp hgam.continuous).continuousOn
   have hkey : ∀ t ∈ Icc (0 : ℝ) 1, f (gam t) ≤ 3 * Q := by
-    refine forall_le_of_no_crossing (B := 2 * Q) (by linarith) hcont ?_
+    refine Analysis.le_of_no_crossing (B := 2 * Q) (by linarith) hcont ?_
     intro uu vv h0u huv hv1 hge hstart hend
     have hsub : Icc uu vv ⊆ Icc (0 : ℝ) 1 := Icc_subset_Icc h0u hv1
     have hpos : ∀ w ∈ Icc uu vv, 0 < f (gam w) := by
@@ -297,7 +160,7 @@ private theorem scalar_le_three_mul_of_gradient_bound
     have hbud : |(Real.sqrt (f (gam vv)))⁻¹ -
         (Real.sqrt (f (gam uu)))⁻¹| ≤
           C * (2 * (propagationRadius C / Real.sqrt Q)) :=
-      abs_sub_le_of_hasDerivAt_of_lintegral_le
+      Analysis.abs_sub_le_of_abs_deriv_le_mul_of_lintegral_le
         (f := fun sig : ℝ => (Real.sqrt (f (gam sig)))⁻¹)
         (a := uu) (b := vv)
         (v := fun w : ℝ => Real.sqrt (g.inner (gam w)
@@ -344,9 +207,7 @@ private theorem scalar_le_three_mul_of_gradient_bound
   have h1 : f (gam 1) ≤ 3 * Q := hkey 1 ⟨by norm_num, le_rfl⟩
   rwa [hgam1] at h1
 
-
-
-private theorem ceil_mul_le {l r0 : ℝ} (hl : 0 ≤ l) (hr0 : 0 < r0) :
+theorem ceil_mul_le {l r0 : ℝ} (hl : 0 ≤ l) (hr0 : 0 < r0) :
     ((⌈l / (r0 / 2)⌉₊ + 1 : ℕ) : ℝ) * r0 ≤ 2 * l + 2 * r0 := by
   have h1 : ((⌈l / (r0 / 2)⌉₊ : ℕ) : ℝ) < l / (r0 / 2) + 1 :=
     Nat.ceil_lt_add_one (div_nonneg hl (by positivity))
@@ -354,7 +215,7 @@ private theorem ceil_mul_le {l r0 : ℝ} (hl : 0 ≤ l) (hr0 : 0 < r0) :
   push_cast
   nlinarith
 
-private theorem div_ceil_lt {l r0 : ℝ} (hr0 : 0 < r0) :
+theorem div_ceil_lt {l r0 : ℝ} (hr0 : 0 < r0) :
     l / ((⌈l / (r0 / 2)⌉₊ + 1 : ℕ) : ℝ) < r0 := by
   have hN : (0 : ℝ) < ((⌈l / (r0 / 2)⌉₊ + 1 : ℕ) : ℝ) := by positivity
   rw [div_lt_iff₀ hN]
@@ -487,7 +348,6 @@ theorem exists_chain_to_level_set_of_gradient_bound
       rw [← hNdef] at hmul
       nlinarith only [hmul, hlz.le]
 
-
 theorem exists_chain_to_level_set_of_scalar_bound
     (g : SmoothRiemannianMetric I M) (_hg : RiemannianMetricComplete g)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) 1 f) {q C : ℝ} (hq : 0 < q) (hC : 0 ≤ C)
@@ -582,6 +442,5 @@ theorem exists_chain_to_level_set_of_scalar_bound
     · have hmul := ceil_mul_le hl hr0pos
       rw [← hNdef] at hmul
       nlinarith only [hmul, hlz.le]
-
 
 end DifferentialGeometry.Geometry.Metric

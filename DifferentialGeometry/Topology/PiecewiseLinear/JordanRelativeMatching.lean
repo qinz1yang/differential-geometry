@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
 import DifferentialGeometry.Topology.PiecewiseLinear.IntervalOrderExtension
+import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
 open Set Topology Schoenflies unitInterval
 
@@ -35,7 +36,7 @@ theorem exists_isArcBetween_sdiff_subset_inside {K : Set Plane} (hK : IsJordanCu
       · exact hzpq (Or.inr (mem_singleton_iff.mpr
           (by rw [mem_singleton_iff.mp h, Homeomorph.symm_apply_apply])))
     have hin := hA.sdiff_subset hz'
-    rw [hfr, ← image_inside] at hin
+    rw [hfr, ← image_inside_homeomorph] at hin
     obtain ⟨w, hw, hwz⟩ := hin
     rw [← hwz, Homeomorph.symm_apply_apply]
     exact hw

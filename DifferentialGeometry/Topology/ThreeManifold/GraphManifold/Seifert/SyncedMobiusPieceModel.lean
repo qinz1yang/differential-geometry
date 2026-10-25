@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
 
 set_option autoImplicit false
 
@@ -575,33 +577,6 @@ theorem contMDiff_chart :
   filter_upwards [hW.mem_nhds hm₀] with p hp
   exact heq p hp
 
-private theorem contDiffAt_modelFibrePoint {q : ℂ × ℂ} (hab : q.1 ^ 2 - q.2 ^ 2 ≠ 0) :
-    ContDiffAt ℝ ∞ modelFibrePoint q := by
-  have he : modelFibrePoint = (fun p : ℂ × ℂ => p.1 ^ 2 - p.2 ^ 2) *
-      (fun p : ℂ × ℂ => ((‖p.1 ^ 2 - p.2 ^ 2‖ : ℝ) : ℂ))⁻¹ :=
-    funext fun p => div_eq_mul_inv _ _
-  rw [he]
-  have hm : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => p.1 ^ 2 - p.2 ^ 2) q :=
-    (contDiffAt_fst.pow 2).sub (contDiffAt_snd.pow 2)
-  have hn' : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => ‖p.1 ^ 2 - p.2 ^ 2‖) q :=
-    (contDiffAt_norm ℝ hab).comp q hm
-  have hn : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => ((‖p.1 ^ 2 - p.2 ^ 2‖ : ℝ) : ℂ)) q :=
-    Complex.ofRealCLM.contDiff.contDiffAt.comp q hn'
-  exact hm.mul (hn.inv (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hab)))
-
-private theorem contDiffAt_modelAnnulusPoint {q : ℂ × ℂ} (h : q.1 - q.2 ≠ 0) :
-    ContDiffAt ℝ ∞ modelAnnulusPoint q := by
-  have he : modelAnnulusPoint = (fun p : ℂ × ℂ => -(p.1 + p.2)) *
-      (fun p : ℂ × ℂ => p.1 - p.2)⁻¹ :=
-    funext fun p => div_eq_mul_inv _ _
-  rw [he]
-  exact (contDiffAt_fst.add contDiffAt_snd).neg.mul ((contDiffAt_fst.sub contDiffAt_snd).inv h)
-
-private theorem contDiffAt_modelPoint {q : ℂ × ℂ} (hab : q.1 ^ 2 - q.2 ^ 2 ≠ 0) :
-    ContDiffAt ℝ ∞ modelPoint q :=
-  (contDiffAt_modelFibrePoint hab).prodMk
-    (contDiffAt_modelAnnulusPoint (sub_ne_zero_of_sq_sub_sq_ne_zero hab).1)
-
 private theorem contDiffAt_modelDeck {q : ℂ × ℂ} (h : q.2 ≠ 0) : ContDiffAt ℝ ∞ modelDeck q :=
   contDiffAt_fst.neg.prodMk (contDiffAt_snd.inv h)
 
@@ -634,18 +609,18 @@ private theorem contDiffAt_branchPoint (z₀ : ℂ) {q : ℂ × ℂ} (hab : q.1 
     (hr : ((modelPoint q).1 * conj z₀).re ≠ 0) : ContDiffAt ℝ ∞ (branchPoint z₀) q := by
   have hc : ContinuousAt (fun q : ℂ × ℂ => ((modelPoint q).1 * conj z₀).re) q :=
     Complex.continuous_re.continuousAt.comp
-      ((contDiffAt_modelFibrePoint hab).continuousAt.mul continuousAt_const)
+      ((Geometry.contDiffAt_modelFibrePoint hab).continuousAt.mul continuousAt_const)
   rcases hr.lt_or_gt with hr | hr
   · have hu : (modelPoint q).2 ≠ 0 := by
       obtain ⟨h1, h2⟩ := sub_ne_zero_of_sq_sub_sq_ne_zero hab
       exact div_ne_zero (neg_ne_zero.mpr h2) h1
     have hd : ContDiffAt ℝ ∞ (modelDeck ∘ modelPoint) q :=
-      (contDiffAt_modelDeck hu).comp q (contDiffAt_modelPoint hab)
+      (contDiffAt_modelDeck hu).comp q (Geometry.Collapse.ZeroModel.Klein.contDiffAt_modelPoint hab)
     apply hd.congr_of_eventuallyEq
     filter_upwards [hc.eventually_lt continuousAt_const hr] with q' hq'
     rw [branchPoint, ite_eq_right (not_lt.mpr hq'.le), ite_eq_left hq']
     rfl
-  · apply (contDiffAt_modelPoint hab).congr_of_eventuallyEq
+  · apply (Geometry.Collapse.ZeroModel.Klein.contDiffAt_modelPoint hab).congr_of_eventuallyEq
     filter_upwards [continuousAt_const.eventually_lt hc hr] with q' hq'
     rw [branchPoint, ite_eq_left hq']
 
@@ -661,7 +636,7 @@ private theorem sqFn_lensUnitAction (z₀ : ℂ) :
 private theorem contDiffAt_sqFn (z₀ : ℂ) {q : ℂ × ℂ} (hab : q.1 ^ 2 - q.2 ^ 2 ≠ 0) :
     ContDiffAt ℝ ∞ (sqFn z₀) q :=
   (Complex.reCLM.contDiff.contDiffAt.comp q
-    ((contDiffAt_modelFibrePoint hab).mul contDiffAt_const)).pow 2
+    ((Geometry.contDiffAt_modelFibrePoint hab).mul contDiffAt_const)).pow 2
 
 private theorem contDiffAt_annulusTime {u : ℂ} (hu : u ≠ 0) : ContDiffAt ℝ ∞ annulusTime u := by
   have hn : (‖u‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hu)

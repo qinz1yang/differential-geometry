@@ -10,6 +10,7 @@ import Mathlib.Order.Hom.Set
 import DifferentialGeometry.Topology.LoopSpace.AffineLift
 import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
 import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 
 set_option autoImplicit false
 noncomputable section
@@ -62,17 +63,9 @@ theorem phaseLift_add_one (r b : ℝ) {φ : ℝ → ℝ}
   rw [hp]
   ring
 
-private theorem displacement_periodic {φ : ℝ → ℝ}
-    (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) :
-    Periodic (fun t : ℝ => φ t - t) 1 := by
-  intro t
-  change φ (t + 1) - (t + 1) = φ t - t
-  rw [hp]
-  ring
-
 def displacement {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) : C(loopCircle, ℝ) :=
-  periodicLoop (fun t : ℝ => φ t - t) (displacement_periodic hp)
+  periodicLoop (fun t : ℝ => φ t - t) (affinePeriodic_sub_id hp)
     (hφ.continuous.sub continuous_id)
 
 @[simp] theorem displacement_coe {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)

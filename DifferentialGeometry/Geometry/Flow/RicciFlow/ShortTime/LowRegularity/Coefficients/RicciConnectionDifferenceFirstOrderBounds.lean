@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.CoefficientContractionBounds
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -39,19 +40,6 @@ open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iteratedCovGrad_smul_real
-    (g : SmoothRiemannianMetric I M) (r s j : ℕ) (c : ℝ)
-    (W : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • W) =
-      c • iteratedCovGrad (I := I) g r s j W := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-      rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem pure_eq
@@ -66,51 +54,6 @@ private theorem lieCorrectionZeroPureDT_eq_pureTrace
     lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 2 =
       pureTrace (I := I) (M := M) g₀ g₁ 2 := rfl
 
-private theorem norm_eq_of_sq_eq {a b : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a ^ 2 = b ^ 2) : a = b := by
-  have hs := congrArg Real.sqrt h
-  rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs,
-    abs_of_nonneg ha, abs_of_nonneg hb] at hs
-
-private theorem slotExtend_norm_le
-    (g : SmoothRiemannianMetric I M) (r s i : ℕ)
-    (Φ : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-        (slotExtend (I := I) (M := M) g r s Φ)‖ ≤
-      Real.sqrt (Module.finrank ℝ E) *
-        ‖iteratedCovGrad (I := I) g r s i Φ‖ := by
-  classical
-  let F : M → ℝ := fun x => (Module.finrank ℝ E : ℝ) *
-    riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-      ((iteratedCovGrad (I := I) g r s i Φ).toSection x)
-  have hFint : Integrable F
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    dsimp only [F]
-    exact (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad (I := I) g r s i Φ)).const_mul _
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-    (I := I) (M := M) g (r + 1) ((s + 1) + i)
-    (iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-      (slotExtend (I := I) (M := M) g r s Φ))
-    F hFint (fun x => riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
-      (I := I) (M := M) g r s Φ i x)
-  have hint : (∫ x,
-      riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-        ((iteratedCovGrad (I := I) g r s i Φ).toSection x)
-      ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
-    rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-        (I := I) (M := M) g r (s + i)]
-  dsimp only [F] at hsq
-  rw [MeasureTheory.integral_const_mul, hint] at hsq
-  refine le_of_sq_le_sq ?_
-    (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
-  rw [mul_pow, Real.sq_sqrt (by positivity :
-    (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ))]
-  exact hsq
-
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem conn_norm_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) :
@@ -118,7 +61,7 @@ private theorem conn_norm_eq
         (connectionDifferenceSection (I := I) g₁ g₀)‖ =
       ‖iteratedCovGrad (I := I) g₀ 0 3 i
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ := by
-  refine norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
       (I := I) (M := M) g₀ 1 (2 + i),
@@ -154,13 +97,13 @@ private theorem core_h2
           ‖iteratedCovGrad (I := I) g₀ 2 3 i
             (slotExtend (I := I) (M := M) g₀ 1 2
               (connectionDifferenceSection (I := I) g₁ g₀))‖ :=
-        slotExtend_norm_le (I := I) (M := M) g₀ 2 3 i _
+        iteratedCovGrad_slotExtend_norm_le (I := I) (M := M) g₀ 2 3 i _
       _ ≤ Real.sqrt (Module.finrank ℝ E) *
           (Real.sqrt (Module.finrank ℝ E) *
             ‖iteratedCovGrad (I := I) g₀ 1 2 i
               (connectionDifferenceSection (I := I) g₁ g₀)‖) :=
         mul_le_mul_of_nonneg_left
-          (slotExtend_norm_le (I := I) (M := M) g₀ 1 2 i _)
+          (iteratedCovGrad_slotExtend_norm_le (I := I) (M := M) g₀ 1 2 i _)
           (Real.sqrt_nonneg _)
       _ = 3 * ‖iteratedCovGrad (I := I) g₀ 0 3 i
           (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ := by
@@ -331,7 +274,7 @@ private theorem term_norm
           (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁))‖ =
       ‖iteratedCovGrad (I := I) g₀ 3 4 q
         (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
-  refine norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
       (I := I) (M := M) g₀ 3 (4 + q),
@@ -351,7 +294,7 @@ private theorem fullTerm_norm
             (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ρ)‖ =
       ‖iteratedCovGrad (I := I) g₀ 3 4 q
         (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
-  refine norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
       (I := I) (M := M) g₀ 3 (4 + q),
@@ -360,18 +303,6 @@ private theorem fullTerm_norm
   exact MeasureTheory.integral_congr_ae
     (Filter.Eventually.of_forall fun x =>
       fullTerm_riemannianFiberNormSq (I := I) (M := M) g₀ g₁ σ ρ q x)
-
-private theorem norm_five_le
-    {V : Type*} [SeminormedAddCommGroup V]
-    {a b c d e : V} {n : ℝ}
-    (ha : ‖a‖ = n) (hb : ‖b‖ = n) (hc : ‖c‖ = n)
-    (hd : ‖d‖ = n) (he : ‖e‖ = n) :
-    ‖a + b + c + d + e‖ ≤ 5 * n := by
-  have h1 := norm_add_le (a + b + c + d) e
-  have h2 := norm_add_le (a + b + c) d
-  have h3 := norm_add_le (a + b) c
-  have h4 := norm_add_le a b
-  linarith
 
 private theorem kernel_h2
     (g₀ g₁ : SmoothRiemannianMetric I M) (A : ℝ)
@@ -393,7 +324,7 @@ private theorem kernel_h2
     rw [hsplit, iteratedCovGrad_neg, norm_neg,
       iteratedCovGrad_add, iteratedCovGrad_add,
       iteratedCovGrad_add, iteratedCovGrad_add]
-    exact norm_five_le
+    exact c3_norm_five_le
       (fullTerm_norm (I := I) (M := M) g₀ g₁ ko0312 ki102 i)
       (fullTerm_norm (I := I) (M := M) g₀ g₁ ko0213 ki120 i)
       (term_norm (I := I) (M := M) g₀ g₁ ko2301 i)
@@ -502,7 +433,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_covariantJ
         (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ≤
       2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ := by
     intro i
-    rw [hcomb, iteratedCovGrad_smul_real,
+    rw [hcomb, iteratedCovGrad_smul,
       iteratedCovGrad_sub, iteratedCovGrad_sub, iteratedCovGrad_add,
       norm_smul, Real.norm_eq_abs,
       show |(1 : ℝ) / 2| = 1 / 2 by norm_num]
@@ -678,7 +609,7 @@ theorem exists_uniform_linearizedRicciConnectionDifferenceOrder1CoeffField_jet_t
         (ricciCometricFourTraceCastG0 (I := IU) g₀ g₁)‖ ≤
       2 * ‖iteratedCovGrad (I := IU) g₀ 4 2 i pureF‖ := by
     intro i
-    rw [hcomb, iteratedCovGrad_smul_real,
+    rw [hcomb, iteratedCovGrad_smul,
       iteratedCovGrad_sub, iteratedCovGrad_sub, iteratedCovGrad_add,
       norm_smul, Real.norm_eq_abs,
       show |(1 : ℝ) / 2| = 1 / 2 by norm_num]

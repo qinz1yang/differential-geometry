@@ -31,22 +31,6 @@ private local instance s16h_bufferSigma (ε : ℝ) : SigmaCompactSpace (spatialN
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel
       (spatialNeckBuffer ε).isOpen)
 
-theorem isCompact_spatialNeckClosedCore (ε : ℝ) :
-    IsCompact (spatialNeckClosedCore ε) := by
-  rw [Subtype.isCompact_iff]
-  have himg : ((↑) : spatialNeckBuffer ε → SpatialNeckCylinder) '' spatialNeckClosedCore ε =
-      (univ : Set SpatialNeckSphere) ×ˢ Icc (-ε⁻¹) ε⁻¹ := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨mem_univ _, hx.1, hx.2⟩
-    · rintro ⟨-, h1, h2⟩
-      refine ⟨⟨y, ?_⟩, ⟨h1, h2⟩, rfl⟩
-      change -ε⁻¹ - 1 < y.2 ∧ y.2 < ε⁻¹ + 1
-      constructor <;> linarith
-  rw [himg]
-  exact isCompact_univ.prod isCompact_Icc
-
 theorem isSolutionOn_strongNeckBackground (ε a : ℝ) (ha : a ≤ 0) :
     IsSolutionOn ({ base.metric := strongNeckBackgroundMetric ε } :
       SolutionOn (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε)
@@ -100,7 +84,7 @@ theorem exists_strongNeckJets_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε
   obtain ⟨C, hCzero, hC⟩ :=
     exists_ordinary_metric_time_jets_on_closed_interval S₀ hS₀ hac hcb hcarrier hregular
   let K := spatialNeckClosedCore ε
-  have hK : IsCompact K := isCompact_spatialNeckClosedCore ε
+  have hK : IsCompact K := spatialNeckClosedCore_isCompact ε
   let R := strongNeckBackgroundMetric ε 0
   let order := ⌈ε⁻¹⌉₊
   by_contra hcon

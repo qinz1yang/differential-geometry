@@ -235,7 +235,7 @@ theorem zero_derivative_comparison_KA5
     obtain ⟨w₀, hw₀, ho, hr⟩ := zero_component_saturation P hi hk hx h1 h2 hΛi hζ hζ1 hβ hE A
       hA hTR
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
-    · rw [hnorm, gInner_smul_self, hw₀]
+    · rw [hnorm, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
       have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by
         rw [mul_one, ← mul_pow, inv_mul_cancel₀ hri.ne', one_pow]
       rw [this, Real.sqrt_one]

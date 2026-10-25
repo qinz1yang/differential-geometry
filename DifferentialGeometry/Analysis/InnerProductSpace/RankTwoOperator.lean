@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 
 set_option autoImplicit false
 
@@ -8,25 +9,6 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
-
-omit [CompleteSpace V] in
-private theorem rankTwo_opNorm_le_of_components
-    {L : V →L[ℝ] EuclideanSpace ℝ (Fin 2)} {c : ℝ} (hc : 0 ≤ c)
-    (h0 : ∀ v, |L v 0| ≤ c * ‖v‖) (h1 : ∀ v, |L v 1| ≤ c * ‖v‖) :
-    ‖L‖ ≤ Real.sqrt 2 * c := by
-  refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs]
-  have e0 := h0 v
-  have e1 := h1 v
-  rw [show Real.sqrt 2 * c * ‖v‖ = Real.sqrt (2 * (c * ‖v‖) ^ 2) by
-    rw [Real.sqrt_mul (by norm_num), Real.sqrt_sq (by positivity)]
-    ring]
-  apply Real.sqrt_le_sqrt
-  have a0 : |(L v).ofLp 0| ^ 2 ≤ (c * ‖v‖) ^ 2 :=
-    pow_le_pow_left₀ (abs_nonneg _) e0 2
-  have a1 : |(L v).ofLp 1| ^ 2 ≤ (c * ‖v‖) ^ 2 :=
-    pow_le_pow_left₀ (abs_nonneg _) e1 2
-  linarith
 
 private theorem rankTwo_adjoint_apply
     (L : V →L[ℝ] EuclideanSpace ℝ (Fin 2))
@@ -71,7 +53,7 @@ theorem rank_two_gram_operator_bound (L : V →L[ℝ] EuclideanSpace ℝ (Fin 2)
       have t0 := mul_le_mul h0 (hgram i 0) (abs_nonneg _) (norm_nonneg _)
       have t1 := mul_le_mul h1 (hgram i 1) (abs_nonneg _) (norm_nonneg _)
       nlinarith)
-  have hn := rankTwo_opNorm_le_of_components
+  have hn := Geometry.Comparison.opNorm_le_of_components
     (L := A) (by positivity : 0 ≤ 2 * c) (fun y => hbound y 0) (fun y => hbound y 1)
   have hsqrt : Real.sqrt 2 ≤ 2 := by
     have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)

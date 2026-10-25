@@ -31,13 +31,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-omit [FiniteDimensional ℝ E] in
-private theorem cone_union (p : E) (X Y : Set E) :
-    coneSet p (X ∪ Y) = coneSet p X ∪ coneSet p Y := by
-  ext x
-  simp only [mem_coneSet_iff, mem_union, exists_or, or_and_right]
-  aesop
-
 open Classical in
 theorem exists_marked_derived_crossing_cell
     (R Γ : Geometry.SimplicialComplex ℝ E) [Finite R.faces]

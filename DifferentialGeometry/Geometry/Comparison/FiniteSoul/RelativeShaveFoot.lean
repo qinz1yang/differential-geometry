@@ -243,7 +243,7 @@ theorem mfderiv_symm_mem_sliceTangent_of_inner
     rw [hγ0] at h
     exact h
   refine ⟨h0, ?_⟩
-  refine mem_of_hasDerivAt_of_eventually_sub_mem hKcl hderiv ?_
+  refine mem_of_hasDerivAt_of_eventually hKcl hderiv ?_
   filter_upwards [hev] with s hs
   have h0' : e.symm (γv 0) ∈ K := by rw [hγ0]; exact h0
   exact K.sub_mem hs h0'

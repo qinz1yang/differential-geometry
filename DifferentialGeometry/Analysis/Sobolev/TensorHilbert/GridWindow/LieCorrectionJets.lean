@@ -70,12 +70,12 @@ private theorem mcd_correction_sub (g₀ : SmoothRiemannianMetric I M)
       operatorFieldApply (I := I) (M := M) g₀ 3 3 ΦA W₁ -
         operatorFieldApply (I := I) (M := M) g₀ 3 3 ΦA W₂ := by
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
-      operatorFieldComposition_sub_right (I := I) (M := M) g₀ 0 3 3 ΦA W₁ W₂
+      ccOperatorFieldComp_sub_right (I := I) (M := M) g₀ 0 3 3 ΦA W₁ W₂
   have hB : operatorFieldApply (I := I) (M := M) g₀ 3 3 ΦB (W₁ - W₂) =
       operatorFieldApply (I := I) (M := M) g₀ 3 3 ΦB W₁ -
         operatorFieldApply (I := I) (M := M) g₀ 3 3 ΦB W₂ := by
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
-      operatorFieldComposition_sub_right (I := I) (M := M) g₀ 0 3 3 ΦB W₁ W₂
+      ccOperatorFieldComp_sub_right (I := I) (M := M) g₀ 0 3 3 ΦB W₁ W₂
   rw [hA, hB]
   module
 

@@ -49,7 +49,7 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed
     exact chartGram_jets_continuousOn_of_metric_time_lipschitz
       (gSeqExt Φ R bf hsrc htgt (co.φ k)) R (Icc a b) p r hC hCt hL i j)
   have hgram := co.gramSmoothIcc (Φ := Φ) hab hcar hregular hjets
-  apply isSolutionOn_of_regularity co.gInf (FlowMetricConvergenceData.metricSmooth (Φ := Φ) hcarrier co)
+  apply isSolutionOn_of_reg co.gInf (FlowMetricConvergenceData.metricSmooth (Φ := Φ) hcarrier co)
     (fun t ht x v w => FlowMetricConvergenceData.metricPDE_regular (Φ := Φ) hcar co ht x v w)
   · simpa only [hcarrier] using scalarCont_of_joint co.gInf (Icc a b)
       (uniqueDiffOn_Icc hab) hgram

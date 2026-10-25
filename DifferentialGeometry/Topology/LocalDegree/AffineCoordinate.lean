@@ -10,7 +10,7 @@ namespace DifferentialGeometry.LocalDegree
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem normalize_pos_smul (z : E) {a : ℝ} (ha : 0 < a) :
+theorem normalize_pos_smul (z : E) {a : ℝ} (ha : 0 < a) :
     ‖a • z‖⁻¹ • (a • z) = ‖z‖⁻¹ • z := by
   rw [norm_smul, Real.norm_of_nonneg ha.le, mul_inv_rev, smul_smul,
     mul_assoc, inv_mul_cancel₀ ha.ne', mul_one]

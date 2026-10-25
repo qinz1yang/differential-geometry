@@ -17,7 +17,7 @@ private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpa
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-private theorem initial_curvature_norm_le_of_metric_bound
+theorem initial_curvature_norm_le_of_metric_bound
     {D : ℝ} {J : RealTimeInterval}
     (L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J)
     (g₀ : SmoothRiemannianMetric ThreeModel (standardCapWindow D))

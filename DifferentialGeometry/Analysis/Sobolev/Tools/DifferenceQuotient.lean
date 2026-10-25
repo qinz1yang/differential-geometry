@@ -694,40 +694,6 @@ theorem eLpNorm_diffQuot_le_eLpNorm_partialDeriv
     (d := d) hv i hh
 
 omit [NeZero d] in
-private lemma diffQuot_bound_of_lipschitz
-    {φ : E → ℝ} (hφ_C1 : ContDiff ℝ 1 φ) (hφ_support : HasCompactSupport φ)
-    (i : Fin d) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ h : ℝ, ∀ x : E, |diffQuot i h φ x| ≤ L := by
-  obtain ⟨L, hL_nn, hLip⟩ :=
-    lipschitz_of_contDiff_compactSupport (d := d) hφ_C1 hφ_support
-  refine ⟨L, hL_nn, fun h x => ?_⟩
-  by_cases hh : h = 0
-  · rw [hh, diffQuot_zero_h]; simpa using hL_nn
-  · rw [diffQuot_apply_of_ne (d := d) i hh φ x]
-    have hLip_apply :
-        ‖φ (x + h • EuclideanSpace.single i 1) - φ x‖ ≤
-          L * ‖x + h • EuclideanSpace.single i 1 - x‖ := hLip _ _
-    have hsimp : x + h • EuclideanSpace.single i 1 - x =
-        h • EuclideanSpace.single i 1 := by
-      rw [add_sub_cancel_left]
-    rw [hsimp] at hLip_apply
-    have hsing_norm :
-        ‖(EuclideanSpace.single i (1 : ℝ) : E)‖ = 1 := by simp
-    have hnorm_smul :
-        ‖h • EuclideanSpace.single i (1 : ℝ)‖ = |h| := by
-      rw [norm_smul, hsing_norm, mul_one, Real.norm_eq_abs]
-    rw [hnorm_smul] at hLip_apply
-    rw [abs_div]
-    have habs_h : 0 < |h| := abs_pos.mpr hh
-    rw [div_le_iff₀ habs_h]
-    have h_lhs_norm :
-        |φ (x + h • EuclideanSpace.single i 1) - φ x| =
-          ‖φ (x + h • EuclideanSpace.single i 1) - φ x‖ :=
-      (Real.norm_eq_abs _).symm
-    rw [h_lhs_norm]
-    exact hLip_apply
-
-omit [NeZero d] in
 theorem hasWeakPartialDeriv_of_diffQuot_tendsto_inner
     (i : Fin d) {v g : E → ℝ}
     (hv_memLp : MemLp v 2 (volume : Measure E))

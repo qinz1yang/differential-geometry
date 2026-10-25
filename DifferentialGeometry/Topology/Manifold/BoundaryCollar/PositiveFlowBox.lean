@@ -54,7 +54,7 @@ theorem exists_positive_flowBox_of_flow
     change 0 < deriv (fun t => (Ψ (t, w)).1) t
     rw [hd.deriv]
     exact (hsmall w hw t (interior_subset ht)).2
-  obtain ⟨e, he, heq⟩ := exists_flowBox_of_flow hΦ hzero
+  obtain ⟨e, he, heq⟩ := Analysis.ODE.exists_flow_box_of_flow hΦ hzero
     (by simpa only [hzero] using hder (0, z) 0) hpos.ne'
   let S : Set (ℝ × E) := Ioo (-ε) ε ×ˢ W
   have hS : IsOpen S := isOpen_Ioo.prod hW

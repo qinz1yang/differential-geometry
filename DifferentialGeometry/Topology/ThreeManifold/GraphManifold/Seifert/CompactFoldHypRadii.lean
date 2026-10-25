@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Compact
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 import Mathlib.Analysis.Complex.Trigonometric
 import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
 
 set_option autoImplicit false
 
@@ -220,18 +221,11 @@ theorem canon_add_aux {a b x y t : ℝ} (ht : oplus x y = t) (hxy : 0 < 1 + x * 
   field_simp
   ring
 
-theorem normSq_one_sub_ofReal_mul (t : ℝ) (W : ℂ) :
-    normSq (1 - (t : ℂ) * W) = (1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2 := by
-  rw [normSq_apply]
-  simp only [sub_re, sub_im, one_re, one_im, mul_re, mul_im, ofReal_re, ofReal_im, zero_mul,
-    sub_zero, zero_sub]
-  ring
-
 theorem norm_mob_ofReal_sq {t : ℝ} {W : ℂ} (h : 1 - (t : ℂ) * W ≠ 0) :
     ‖mob (t : ℂ) W‖ ^ 2 * ((1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2) =
       (W.re - t) ^ 2 + W.im ^ 2 := by
   have hN : normSq (1 - (t : ℂ) * W) ≠ 0 := normSq_eq_zero.not.2 h
-  rw [Complex.sq_norm, normSq_mob_eq, Complex.conj_ofReal, ← normSq_one_sub_ofReal_mul,
+  rw [Complex.sq_norm, normSq_mob_eq, Complex.conj_ofReal, ← Geometry.Hyperbolic.normSq_one_sub_ofReal_mul,
     div_mul_cancel₀ _ hN, normSq_apply]
   simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
   ring
@@ -248,12 +242,6 @@ theorem norm_mob_ofReal_lt_one {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (
   apply norm_mob_lt_one _ hW
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]
   exact ht1
-
-theorem one_sub_ofReal_mul_ne_zero {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ}
-    (hW : ‖W‖ < 1) : 1 - (t : ℂ) * W ≠ 0 := by
-  have := one_sub_conj_mul_ne_zero (a := (t : ℂ))
-    (by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]; exact ht1) hW
-  rwa [Complex.conj_ofReal] at this
 
 theorem pair_bracket {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha1 : a < 1)
     (hb0 : 0 < b) (hb1 : b < 1) (hab : oplus a b = t) {W : ℂ} (hW : W ∈ pairDom t) :
@@ -272,7 +260,7 @@ theorem mem_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W�
   have hm0 := norm_nonneg (mob (t : ℂ) W)
   rcases h2 with h2 | h2
   · exact bracket_den_pos_of_im ht0 ht1 hX h2 hm0
-      (by linear_combination norm_mob_ofReal_sq (one_sub_ofReal_mul_ne_zero ht0 ht1 hW))
+      (by linear_combination norm_mob_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW))
   · exact bracket_den_pos_of_re ht0 ht1 hX h2 hm0
 
 variable (σ : CompactShape)
@@ -415,7 +403,7 @@ theorem norm_mob_vertexOne_eq (z : ℂ) :
     ‖mob σ.vertexOne z‖ = ‖mob (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
   have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
   have ez : z = exp ((σ.θ₃ : ℂ) * I) * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
-    rw [← mul_assoc, exp_mul_exp_neg, one_mul]
+    rw [← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   conv_lhs => rw [vertexOne_eq, mul_comm, ez, mob_mul_mul hu, norm_mul, hu, one_mul]
 
 theorem canon_add_canon_zero_three {z : ℂ} (hz : z ∈ domZeroThree σ) :
@@ -472,10 +460,6 @@ omit h in
 theorem re_nonneg_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.re :=
   re_nonneg_of_sector (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (sector_three hz).1 (sector_three hz).2
 
-omit h in
-theorem eq_ofReal_of_im {z : ℂ} (hz : z.im = 0) : z = (z.re : ℂ) :=
-  Complex.ext (by simp) (by simp [hz])
-
 theorem mem_domZeroThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h2 : z ≠ σ.vertexTwo) :
     z ∈ domZeroThree σ := by
   have hz1 := norm_lt_one_of_mem h hz
@@ -493,13 +477,13 @@ theorem mem_domZeroThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h2 :
     · right
       by_contra hc
       push Not at hc
-      have hx : z = (z.re : ℂ) := eq_ofReal_of_im hi
+      have hx : z = (z.re : ℂ) := eq_ofReal_re_of_im_sph hi
       rcases hc.lt_or_eq with hc | hc
       · have hw := hz.2 2
         rw [hx, wallSide_two_ofReal h] at hw
         have hr1 : z.re < 1 := lt_of_le_of_lt (Complex.re_le_norm z) hz1
         have : 0 < 1 - sideTwoThree σ * z.re := by nlinarith
-        have := mul_pos (mul_pos (sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
+        have := mul_pos (mul_pos (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
           (show 0 < z.re - sideTwoThree σ by linarith)) this
         nlinarith
       · exact h2 (by rw [hx, vertexTwo_eq, hc])
@@ -513,7 +497,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
     rw [hW, norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
       _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
   have ez : z = exp ((σ.θ₃ : ℂ) * I) * W := by
-    rw [hW, ← mul_assoc, exp_mul_exp_neg, one_mul]
+    rw [hW, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hWi : W.im = -σ.wallSide 1 z := by
     rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_neg]
   have hre : 0 ≤ W.re := by
@@ -543,7 +527,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
     · right
       by_contra hc
       push Not at hc
-      have hx : W = (W.re : ℂ) := eq_ofReal_of_im hi
+      have hx : W = (W.re : ℂ) := eq_ofReal_re_of_im_sph hi
       rcases hc.lt_or_eq with hc | hc
       · have hw := hz.2 2
         have hr := wallSide_two_ray h W.re
@@ -551,7 +535,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
         have hr1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) (by rw [hn]; exact hz1)
         have a1 : 0 < 1 - sideOneThree σ * W.re := by nlinarith
         have a2 := mul_pos (mul_pos (mul_pos (sideTwoThree_pos h)
-          (sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))) (show 0 < W.re - sideOneThree σ by linarith)) a1
+          (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))) (show 0 < W.re - sideOneThree σ by linarith)) a1
         nlinarith
       · exact h1 (by rw [ez, hx, vertexOne_eq, hc, mul_comm])
     · exact Or.inl hi
@@ -584,13 +568,13 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
       · exact hr
       · have : W = 0 := Complex.ext (by simp [← hr]) (by simp [hi])
         refine absurd (rotTwo_injOn h hz1 (norm_vertexTwo_lt_one h) ?_) h2
-        rw [← hW, this, rotTwo_vertexTwo h]
+        rw [← hW, this, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h]
     · exact Or.inl hi
   · by_cases hi : W.im = 0
     · right
       by_contra hc
       push Not at hc
-      have hx : W = (W.re : ℂ) := eq_ofReal_of_im hi
+      have hx : W = (W.re : ℂ) := eq_ofReal_re_of_im_sph hi
       rcases hc.lt_or_eq with hc | hc
       · have hr1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW1
         have hone := (sector_one h hz).1
@@ -601,7 +585,7 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
         have a1 : 0 < 1 - sideOneTwo σ * W.re := by nlinarith
         have a2 : 0 < (W.re - sideOneTwo σ) / (1 - sideOneTwo σ * W.re) :=
           div_pos (by linarith) a1
-        have a3 := sin_pos_of_le (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
+        have a3 := EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
         nlinarith
       · refine absurd (rotTwo_injOn h hz1 (norm_vertexOne_lt_one h) ?_) h1
         rw [← hW, hx, rotTwo_vertexOne h, hW, ← hc]

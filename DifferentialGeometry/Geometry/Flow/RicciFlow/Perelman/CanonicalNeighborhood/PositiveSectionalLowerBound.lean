@@ -158,8 +158,8 @@ theorem secLower_of_ricci_lower_bound_of_scalar_upper
     SecLower g (2 * rho - S₀ / 2) U := by
   intro y hy v w
   have hR : metricScalarAt (I := I3) (M := M) g y ≤ S₀ := hscal y hy
-  have hA : 0 ≤ g.inner y v v := inner_self_nonneg (I := I3) g y v
-  have hB : 0 ≤ g.inner y w w := inner_self_nonneg (I := I3) g y w
+  have hA : 0 ≤ g.inner y v v := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := I3) g y v
+  have hB : 0 ≤ g.inner y w w := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := I3) g y w
   have hgram : 0 ≤ g.inner y v v * g.inner y w w - g.inner y v w ^ 2 :=
     sub_nonneg.mpr
       (DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq

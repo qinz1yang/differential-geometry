@@ -48,118 +48,6 @@ theorem norm_iterClassicalPartial_le_iteratedFDeriv :
       exact h_ih.trans h_step
 
 omit [NeZero d] in
-private theorem chosenWeakPartial_smooth_ae
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ_open : IsOpen Ω)
-    {ψ : E → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_W : DeGiorgi.MemW1p p ψ Ω) (i : Fin d) :
-    chosenWeakPartialOrZero p i ψ Ω
-      =ᵐ[volume.restrict Ω]
-      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) := by
-  have h_chosen : DeGiorgi.HasWeakPartialDeriv i (chosenWeakPartialOrZero p i ψ Ω) ψ Ω :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hψ_W i
-  have h_classical : DeGiorgi.HasWeakPartialDeriv i
-      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) ψ Ω :=
-    DeGiorgi.HasWeakPartialDeriv.of_contDiff hΩ_open
-      (hψ_smooth.of_le (by norm_cast))
-  have h_chosen_local : LocallyIntegrable (chosenWeakPartialOrZero p i ψ Ω)
-      (volume.restrict Ω) :=
-    (chosenWeakPartialOrZero_memLp_of_mem hψ_W i).locallyIntegrable hp
-  have h_classical_local : LocallyIntegrable
-      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) (volume.restrict Ω) := by
-    have h_cont : Continuous (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-      (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
-    exact h_cont.locallyIntegrable.mono_measure Measure.restrict_le_self
-  exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ_open h_chosen h_classical
-    h_chosen_local h_classical_local
-
-omit [NeZero d] in
-private theorem MemWkp_of_smooth_compactSupport_local
-    {Ω : Set E} (hΩ_open : IsOpen Ω)
-    {ψ : E → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_compact : HasCompactSupport ψ) (hψ_support : tsupport ψ ⊆ Ω)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (k : ℕ) :
-    MemWkp (d := d) k p ψ Ω := by
-  classical
-  induction k generalizing ψ with
-  | zero =>
-      rw [MemWkp_zero]
-      exact (hψ_smooth.continuous.memLp_of_hasCompactSupport
-        (μ := (volume : Measure E)) hψ_compact).restrict _
-  | succ k ih =>
-      rw [MemWkp_succ]
-      have hψ_W1p : DeGiorgi.MemW1p p ψ Ω := by
-        refine ⟨(hψ_smooth.continuous.memLp_of_hasCompactSupport
-          (μ := (volume : Measure E)) hψ_compact).restrict _, ?_⟩
-        intro i
-        refine ⟨fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1), ?_, ?_⟩
-        · have h_cont : Continuous
-              (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-            (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
-          have h_compact : HasCompactSupport
-              (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-            hψ_compact.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-          exact (h_cont.memLp_of_hasCompactSupport
-            (μ := (volume : Measure E)) h_compact).restrict _
-        · exact DeGiorgi.HasWeakPartialDeriv.of_contDiff hΩ_open
-            (hψ_smooth.of_le (by norm_cast))
-      refine ⟨hψ_W1p, ?_⟩
-      intro i
-      have h_ae := chosenWeakPartial_smooth_ae (d := d) hp hΩ_open hψ_smooth hψ_W1p i
-      have h_classical_smooth : ContDiff ℝ (⊤ : ℕ∞)
-          (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-        (hψ_smooth.fderiv_right (m := (⊤ : ℕ∞))
-          (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) + 1 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))).clm_apply
-            contDiff_const
-      have h_classical_compact : HasCompactSupport
-          (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-        hψ_compact.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      have h_classical_support :
-          tsupport (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) ⊆ Ω := by
-        refine subset_trans ?_ hψ_support
-        exact tsupport_fderiv_apply_subset (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      have h_ih_classical := ih h_classical_smooth h_classical_compact h_classical_support
-      exact (MemWkp_congr_ae (d := d) hp hΩ_open h_ae).mpr h_ih_classical
-
-omit [NeZero d] in
-private theorem iterWeakPartial_smooth_ae_eq_iterClassicalPartial_local
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ_open : IsOpen Ω) :
-    ∀ (j : ℕ) (β : Fin j → Fin d) {ψ : E → ℝ},
-      ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ Ω →
-      iterWeakPartial (d := d) p j β ψ Ω
-        =ᵐ[volume.restrict Ω] iterClassicalPartial (d := d) j β ψ := by
-  intro j
-  induction j with
-  | zero =>
-      intro β ψ _ _ _
-      simp [iterWeakPartial_zero, iterClassicalPartial_zero]
-  | succ j ih =>
-      intro β ψ hψ_smooth hψ_compact hψ_support
-      rw [iterWeakPartial_succ, iterClassicalPartial_succ]
-      have hψ_W1p : DeGiorgi.MemW1p p ψ Ω := by
-        have hψ_Wk : MemWkp (d := d) 1 p ψ Ω :=
-          MemWkp_of_smooth_compactSupport_local (d := d) hΩ_open hψ_smooth hψ_compact
-            hψ_support hp 1
-        rwa [MemWkp.one_iff_memW1p] at hψ_Wk
-      have h_ae := chosenWeakPartial_smooth_ae (d := d) hp hΩ_open hψ_smooth hψ_W1p (β 0)
-      have h_classical_smooth : ContDiff ℝ (⊤ : ℕ∞)
-          (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single (β 0) 1)) :=
-        (hψ_smooth.fderiv_right (m := (⊤ : ℕ∞))
-          (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) + 1 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))).clm_apply
-            contDiff_const
-      have h_classical_compact : HasCompactSupport
-          (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single (β 0) 1)) :=
-        hψ_compact.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single (β 0) 1)
-      have h_classical_support :
-          tsupport (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single (β 0) 1)) ⊆ Ω :=
-        (tsupport_fderiv_apply_subset (𝕜 := ℝ)
-          (EuclideanSpace.single (β 0) 1)).trans hψ_support
-      have h_ih := ih (fun i : Fin j => β i.succ)
-        h_classical_smooth h_classical_compact h_classical_support
-      have h_iter_congr := iterWeakPartial_ae_congr (d := d) hp hΩ_open j
-        (fun i : Fin j => β i.succ) h_ae
-      exact h_iter_congr.trans h_ih
-
-omit [NeZero d] in
 lemma exists_iter_deriv_bound_of_smooth_compactSupport
     {η : E → ℝ} (hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_compact : HasCompactSupport η) (k : ℕ) :
@@ -263,7 +151,7 @@ private theorem comp_smooth_compactSupport_memWkp
   have hg_support : tsupport g ⊆ Ωsource :=
     (tsupport_mul_subset_left (f := η) (g := fun x => ψ (Φ.toFun x))).trans hη_support
   have hg_mem : MemWkp (d := d) k p g Ωsource :=
-    MemWkp_of_smooth_compactSupport_local (d := d) hΩ_open hg_smooth hg_compact hg_support hp k
+    MemWkp_of_smooth_compactSupport (d := d) hΩ_open hg_smooth hg_compact hg_support hp k
   have h_ae : (fun x => ψ (Φ.toFun x)) =ᵐ[volume.restrict Ωsource] g := by
     refine (ae_restrict_iff' hΩ_open.measurableSet).mpr ?_
     refine Filter.Eventually.of_forall ?_
@@ -464,7 +352,7 @@ private lemma norm_iteratedFDeriv_cutoff_comp_le
   exact h_mul.trans (h_sum_le.trans (h_factor_choose_le.trans h_align))
 
 omit [NeZero d] in
-private lemma euclidean_coord_le_norm
+lemma euclidean_coord_le_norm
     (v : EuclideanSpace ℝ (Fin d)) (i : Fin d) :
     |v i| ≤ ‖v‖ := by
   classical
@@ -565,7 +453,7 @@ private lemma norm_iteratedFDeriv_le_sum_basis
   continuousMultilinearMap_norm_le_sum_basis (d := d) (iteratedFDeriv ℝ n ψ y)
 
 omit [NeZero d] in
-private lemma iteratedFDeriv_clm_apply_basis
+lemma iteratedFDeriv_clm_apply_basis
     {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {g : E → F →L[ℝ] ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (v : F)
@@ -581,7 +469,7 @@ private lemma iteratedFDeriv_clm_apply_basis
   exact h.symm
 
 omit [NeZero d] in
-private lemma iteratedFDeriv_basis_eq_iterClassicalPartial_rev :
+lemma iteratedFDeriv_basis_eq_iterClassicalPartial_rev :
     ∀ (n : ℕ) (β : Fin n → Fin d) {f : E → ℝ},
       ContDiff ℝ (⊤ : ℕ∞) f → ∀ y : E,
         iteratedFDeriv ℝ n f y
@@ -756,7 +644,7 @@ lemma eLpNorm_iteratedFDeriv_le_wkpNorm
       eLpNorm (iterClassicalPartial (d := d) n β ψ) p (volume.restrict Ω) =
       eLpNorm (iterWeakPartial (d := d) p n β ψ Ω) p (volume.restrict Ω) := fun n β => by
     refine eLpNorm_congr_ae ?_
-    exact (iterWeakPartial_smooth_ae_eq_iterClassicalPartial_local
+    exact (iterWeakPartial_smooth_ae_eq_iterClassicalPartial
       (d := d) hp_one hΩ_open n β hψ_smooth hψ_compact hψ_support).symm
   unfold iteratedWeakSobolevNorm
   refine Finset.sum_le_sum ?_
@@ -894,7 +782,7 @@ theorem eLpNorm_comp_toFun_le_const
   exact h_pow_le
 
 omit [NeZero d] in
-private lemma iterClassicalPartial_eqOn_of_eqOn
+lemma iterClassicalPartial_eqOn_of_eqOn
     {Ω : Set E} (hΩ_open : IsOpen Ω) :
     ∀ (j : ℕ) (β : Fin j → Fin d) {g h : E → ℝ},
       ContDiff ℝ (⊤ : ℕ∞) g → ContDiff ℝ (⊤ : ℕ∞) h →
@@ -956,7 +844,7 @@ private theorem iterWeakPartial_comp_smooth_ae_eq_iterClassicalPartial
   have hg_support : tsupport g ⊆ Ω :=
     (tsupport_mul_subset_left (f := η) (g := comp_smooth)).trans hη_support
   have h_g_ae :=
-    iterWeakPartial_smooth_ae_eq_iterClassicalPartial_local
+    iterWeakPartial_smooth_ae_eq_iterClassicalPartial
       (d := d) hp_one hΩ j β hg_smooth hg_compact hg_support
   have h_comp_ae_g : comp_smooth =ᵐ[volume.restrict Ω] g := by
     refine (ae_restrict_iff' hΩ.measurableSet).mpr ?_
@@ -1351,7 +1239,7 @@ theorem MemWkp.comp_smoothDiffeoBounded
         ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)) := fun n =>
     (h_approx n).choose_spec.2.2.2
   have hψ_mem_target : ∀ n, MemWkp (d := d) k p (ψ n) Ω' := fun n =>
-    MemWkp_of_smooth_compactSupport_local
+    MemWkp_of_smooth_compactSupport
       (d := d) hΩ' (hψ_smooth n) (hψ_compact n) (hψ_support n) hp_one k
   have hψ_comp_mem : ∀ n, MemWkp (d := d) k p (fun x => ψ n (Φ.toFun x)) Ω :=
     fun n =>

@@ -249,13 +249,6 @@ private theorem mvDualAlternatingConst_d_zero_one :
   ext φ
   simp [dualDifferential]
 
-private theorem mvDualAlternatingConst_d_one_two :
-    (dualCochainComplex
-      (ChainComplex.alternatingConst.obj (ModuleCat.of ℤ ℤ))).d 1 2 =
-        𝟙 (ModuleCat.of ℤ (integerDual (ModuleCat.of ℤ ℤ))) := by
-  ext φ
-  rfl
-
 private theorem mvDualAlternatingConst_exactAt_one :
     (dualCochainComplex
       (ChainComplex.alternatingConst.obj (ModuleCat.of ℤ ℤ))).ExactAt 1 := by
@@ -271,7 +264,7 @@ private theorem mvDualAlternatingConst_exactAt_one :
         (𝟙 (ModuleCat.of ℤ (integerDual (ModuleCat.of ℤ ℤ)))) := by
       infer_instance
     change Mono (K.d 1 2)
-    rw [mvDualAlternatingConst_d_one_two]
+    rw [dualAlternatingConst_d_one_two]
     exact hmono)
 
 theorem isZero_singularCohomology_punit_one :

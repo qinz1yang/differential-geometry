@@ -127,7 +127,7 @@ private theorem IsPLHomeomorphOn.image_stdSimplexBoundary_of_map_disk
     hf.bijOn.injOn.image_sdiff_subset hAS, hf.image_eq, hfA,
     hS'.inter_closure_sdiff_eq_image_stdSimplexBoundary hq' hA'S']
 
-private theorem IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_side_of_complex
+theorem IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_side_of_complex
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hK : IsPLBall 2 K.space)
     {r : (Fin 3 → ℝ) → E}
     (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) K.space)

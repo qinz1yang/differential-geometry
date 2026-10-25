@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Tactic
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
 
 noncomputable section
 
@@ -11,46 +12,6 @@ open Complex
 open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-private theorem det_mul_cross (A : ℂ →ₗ[ℝ] ℂ) (N V : ℂ) :
-    (A N).re * (A V).im - (A V).re * (A N).im = A.det * (N.re * V.im - V.re * N.im) := by
-  rw [DifferentialGeometry.Geometry.complex_linearMap_det]
-  have hN : A N = N.re • A 1 + N.im • A I := by
-    conv_lhs => rw [← Complex.re_add_im N]
-    rw [map_add, show (N.im : ℂ) * I = N.im • I by simp [Complex.real_smul],
-      show (N.re : ℂ) = N.re • (1 : ℂ) by simp [Complex.real_smul], map_smul, map_smul]
-  have hV : A V = V.re • A 1 + V.im • A I := by
-    conv_lhs => rw [← Complex.re_add_im V]
-    rw [map_add, show (V.im : ℂ) * I = V.im • I by simp [Complex.real_smul],
-      show (V.re : ℂ) = V.re • (1 : ℂ) by simp [Complex.real_smul], map_smul, map_smul]
-  rw [hN, hV]
-  simp only [add_re, add_im, smul_re, smul_im, smul_eq_mul]
-  ring
-
-private theorem polar_cross (S S' a b e Θ : ℝ) :
-    ((((S' * b : ℝ) : ℂ) + (S : ℂ) * e * I) * exp ((Θ : ℂ) * I)).re *
-        (((S * a : ℝ) : ℂ) * I * exp ((Θ : ℂ) * I)).im -
-      (((S * a : ℝ) : ℂ) * I * exp ((Θ : ℂ) * I)).re *
-        ((((S' * b : ℝ) : ℂ) + (S : ℂ) * e * I) * exp ((Θ : ℂ) * I)).im =
-      S * S' * a * b := by
-  rw [Complex.exp_mul_I]
-  simp only [← Complex.ofReal_cos, ← Complex.ofReal_sin, mul_re, mul_im, add_re, add_im,
-    ofReal_re, ofReal_im, I_re, I_im]
-  have hcs := Real.cos_sq_add_sin_sq Θ
-  linear_combination (S * S' * a * b) * hcs
-
-private theorem hasDerivAt_line_of_differentiableAt {F : ℂ → ℂ} {z : ℂ} (hF : DifferentiableAt ℝ F z)
-    (N : ℂ) : HasDerivAt (fun t : ℝ => F (z + t * N)) (fderiv ℝ F z N) 0 := by
-  have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * N) N 0 := by
-    simpa using ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const N).const_add z
-  have hF' : HasFDerivAt F (fderiv ℝ F z) (z + ((0 : ℝ) : ℂ) * N) := by
-    simpa using hF.hasFDerivAt
-  exact hF'.comp_hasDerivAt 0 hl
-
-private theorem hasDerivAt_curve_of_differentiableAt {F : ℂ → ℂ} {γ : ℝ → ℂ} {V : ℂ}
-    (hF : DifferentiableAt ℝ F (γ 0)) (hγ : HasDerivAt γ V 0) :
-    HasDerivAt (fun t => F (γ t)) (fderiv ℝ F (γ 0) V) 0 :=
-  hF.hasFDerivAt.comp_hasDerivAt 0 hγ
 
 private theorem det_fderiv_polar_identity {c : ℂ} {S : ℝ → ℝ} {ρ Θ : ℂ → ℝ} {z V N : ℂ}
     {γ : ℝ → ℂ} {S' a b e : ℝ} (hS : HasDerivAt S S' (ρ z)) (hρ : DifferentiableAt ℝ ρ z)
@@ -68,7 +29,7 @@ private theorem det_fderiv_polar_identity {c : ℂ} {S : ℝ → ℝ} {ρ Θ : �
     have h2 : DifferentiableAt ℝ (fun u => exp ((Θ u : ℂ) * I)) z :=
       ((Complex.ofRealCLM.differentiableAt.comp z hΘ).mul_const I).cexp
     exact (differentiableAt_const c).add (h1.mul h2)
-  have hFV := hasDerivAt_curve_of_differentiableAt (hγ0 ▸ hFd) hγ
+  have hFV := Topology.ThreeManifold.Seifert.hasDerivAt_curve_of_differentiableAt (hγ0 ▸ hFd) hγ
   rw [hγ0] at hFV
   have hFV' : HasDerivAt (fun t => c + (S (ρ (γ t)) : ℂ) * exp ((Θ (γ t) : ℂ) * I))
       (((S (ρ z) * a : ℝ) : ℂ) * I * exp ((Θ z : ℂ) * I)) 0 := by
@@ -81,7 +42,7 @@ private theorem det_fderiv_polar_identity {c : ℂ} {S : ℝ → ℝ} {ρ Θ : �
     refine (h.congr_of_eventuallyEq hc).congr_deriv ?_
     push_cast
     ring
-  have hFN := hasDerivAt_line_of_differentiableAt hFd N
+  have hFN := Topology.ThreeManifold.Seifert.hasDerivAt_line_of_differentiableAt hFd N
   have hFN' : HasDerivAt (fun t : ℝ => c + (S (ρ (z + t * N)) : ℂ) *
       exp ((Θ (z + t * N) : ℂ) * I))
       ((((S' * b : ℝ) : ℂ) + (S (ρ z) : ℂ) * e * I) * exp ((Θ z : ℂ) * I)) 0 := by
@@ -95,10 +56,10 @@ private theorem det_fderiv_polar_identity {c : ℂ} {S : ℝ → ℝ} {ρ Θ : �
     ring
   have e1 := hFV.unique hFV'
   have e2 := hFN.unique hFN'
-  have hdet := det_mul_cross
+  have hdet := Topology.ThreeManifold.Seifert.det_mul_cross
     (fderiv ℝ (fun u => c + (S (ρ u) : ℂ) * exp ((Θ u : ℂ) * I)) z : ℂ →ₗ[ℝ] ℂ) N V
   simp only [ContinuousLinearMap.coe_coe] at hdet
-  rw [e1, e2, polar_cross] at hdet
+  rw [e1, e2, Topology.ThreeManifold.Seifert.polar_cross] at hdet
   rw [← hdet]
 
 theorem det_fderiv_polar_ne_zero {c : ℂ} {S : ℝ → ℝ} {ρ Θ : ℂ → ℝ} {z V N : ℂ} {γ : ℝ → ℂ}

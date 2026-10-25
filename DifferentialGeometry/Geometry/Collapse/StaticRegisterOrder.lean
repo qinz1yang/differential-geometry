@@ -9,9 +9,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-private theorem exists_pos_lt_V4C {b : ℝ} (hb : 0 < b) : ∃ x, 0 < x ∧ x < b :=
-  ⟨b / 2, half_pos hb, half_lt_self hb⟩
-
 namespace ClosedStaticChoices
 
 variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} {st : ClosedStage D}
@@ -32,7 +29,7 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : 
   set γc := la₀.circle.γc
   have hγc : 0 < γc := la₀.γc_pos
   have hcu := T.circleUp_pos st β₃ θs θe θ₂
-  obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt_V4C
+  obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt
     (lt_min (lt_min (div_pos hγc (by norm_num : (0 : ℝ) < 1000)) hcu)
       (div_pos hβ₂ (by norm_num : (0 : ℝ) < 3)))
   let ci : ClosedCircleRequestsV2 := ⟨θs, θe, θ₂, γ, E, δ, γc, βc⟩
@@ -49,32 +46,32 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : 
       (T.errorsUp st ci ex) :=
     lt_min (lt_min (div_pos (pow_pos hθe 2) (by norm_num))
       (div_pos one_pos (mul_pos (by norm_num) hLpos))) heu
-  obtain ⟨qe, hqe, hqel⟩ := exists_pos_lt_V4C hqb
-  obtain ⟨qs, hqs, hqsl⟩ := exists_pos_lt_V4C hqb
-  obtain ⟨ve, hve, hvel⟩ := exists_pos_lt_V4C (lt_min (div_pos hθe (by norm_num : (0 : ℝ) < 100)) heu)
-  obtain ⟨ε, hε, hεl⟩ := exists_pos_lt_V4C heu
-  obtain ⟨ζ, hζ, hζl⟩ := exists_pos_lt_V4C heu
-  obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt_V4C
+  obtain ⟨qe, hqe, hqel⟩ := exists_pos_lt hqb
+  obtain ⟨qs, hqs, hqsl⟩ := exists_pos_lt hqb
+  obtain ⟨ve, hve, hvel⟩ := exists_pos_lt (lt_min (div_pos hθe (by norm_num : (0 : ℝ) < 100)) heu)
+  obtain ⟨ε, hε, hεl⟩ := exists_pos_lt heu
+  obtain ⟨ζ, hζ, hζl⟩ := exists_pos_lt heu
+  obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt
     (lt_min (show (0 : ℝ) < 1 / 1000 by norm_num) heu)
-  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt_V4C (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
+  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
   let co : ClosedCoordErrors := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
   have hsu := T.sectionUp_pos st ci ex co
-  obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt_V4C
+  obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
       (div_pos hβ₂ (mul_pos (by norm_num : (0 : ℝ) < 4) hΔpos)))
-  obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt_V4C
+  obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
   let bd : ClosedBorder := ⟨τ, μ⟩
   have hW := T.lfr29W_pos st ci ex co bd
-  obtain ⟨b', hb', hb'l⟩ := exists_pos_lt_V4C
+  obtain ⟨b', hb', hb'l⟩ := exists_pos_lt
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
-  obtain ⟨s', hs', hs'l⟩ := exists_pos_lt_V4C
+  obtain ⟨s', hs', hs'l⟩ := exists_pos_lt
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   let wk : ClosedWeak := ⟨b', s'⟩
-  obtain ⟨s, hs, hsl⟩ := exists_pos_lt_V4C
+  obtain ⟨s, hs, hsl⟩ := exists_pos_lt
     (lt_min (mul_pos (by norm_num : (0 : ℝ) < 1 / 10 ^ 5) (lt_min hb' hs'))
       (T.endpointUp_pos st ci ex co bd wk))
-  obtain ⟨σ, hσ, hσl⟩ := exists_pos_lt_V4C
+  obtain ⟨σ, hσ, hσl⟩ := exists_pos_lt
     (lt_min (T.σcolUp_pos st ci ex co bd wk s) one_pos)
   let er : ClosedErrorsV2 := ⟨co, bd, wk, s, σ⟩
   set Cρ := closedScaleConstantV4 D T st with hCρ
@@ -92,7 +89,7 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : 
       add_pos_of_pos_of_nonneg (add_pos one_pos hb)
         (div_nonneg (mul_nonneg hN hc) (le_of_lt hS))
     exact mul_pos (mul_pos (by norm_num) h1) h2
-  obtain ⟨Λ, hΛ, hΛl⟩ := exists_pos_lt_V4C (show 0 < min (T.scaleUp st ci ex er)
+  obtain ⟨Λ, hΛ, hΛl⟩ := exists_pos_lt (show 0 < min (T.scaleUp st ci ex er)
       (min (1 / 10 ^ 5 / closedLongLength ex) (min (1 / 10 ^ 8 / (100 * Δ))
         (min (1 / 10 ^ 6 / (Cρ * Δ)) (min (st.e 0 / (1000 * D.C 0) / Δ)
           (min (1 / (100 * (2 * 10 ^ 6) * Δ)) (s' / (10 ^ 8 * Δ ^ 2))))))) by
@@ -104,12 +101,12 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : 
         (div_pos hs' (mul_pos (by norm_num) (pow_pos hΔpos 2)))))))))
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
-  obtain ⟨w, hw, hwl⟩ := exists_pos_lt_V4C (lt_min (T.wUp_pos st ci ex er Λ)
+  obtain ⟨w, hw, hwl⟩ := exists_pos_lt (lt_min (T.wUp_pos st ci ex er Λ)
     (show 0 < euclideanThreeUnitBallVolume by unfold euclideanThreeUnitBallVolume; positivity))
   let sc : ClosedScales := ⟨Λ, w⟩
-  obtain ⟨b, hb, hbl⟩ := exists_pos_lt_V4C
+  obtain ⟨b, hb, hbl⟩ := exists_pos_lt
     (lt_min (T.splitUp_pos st ci ex er sc) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
-  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt_V4C
+  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt
     (lt_min (T.β₁Up_pos st ci ex er sc b) (lt_min hβ₂ hζ))
   let T₀ := max (1600 * closedLongLength ex) (T.T₀Low st ci ex er sc b β₁)
   let sp : ClosedSplittings := ⟨b, β₁, T₀, T.lpa02V st ci ex er sc b β₁ T₀⟩

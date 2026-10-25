@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorR4B
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
 
 set_option autoImplicit false
 noncomputable section
@@ -16,16 +17,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
-private theorem fold_mfderivWithin_congr_R4C {F G : ℂ → M} {H : Set ℂ}
-    (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
-      (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z) := by
-  have hd := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
-  ext w
-  simpa only [ContinuousLinearMap.comp_apply] using!
-    congrArg (fun D : ℂ →L[ℝ] E => D w) hd
-
 omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem fold_conormal_congr_R4C
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F G : ℂ → M} {H : Set ℂ}
@@ -35,7 +26,7 @@ private theorem fold_conormal_congr_R4C
     (Real.sqrt (g.inner q (D 1) (D 1)) *
       tangentTwoJacobian g (x := q) (D 1) (D Complex.I))⁻¹ •
       (g.inner q (D 1) (D 1) • D Complex.I - g.inner q (D 1) (D Complex.I) • D 1)
-  have h := congrArg₂ Q (heq hz) (fold_mfderivWithin_congr_R4C heq hz)
+  have h := congrArg₂ Q (heq hz) (seam_mfderivWithin_congr heq hz)
   simpa only [Q, inwardConormalWithin, gramWithin, densityWithin, partialWithin] using! h
 
 theorem exists_better_competitor_of_fold_seam
@@ -111,12 +102,12 @@ theorem exists_better_competitor_of_fold_seam
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk p R) z) := by
     intro z hz
     exact (congrArg (fun D : ℂ →L[ℝ] E => Function.Injective D)
-      (fold_mfderivWithin_congr_R4C (E := E) hdeq₁ hz)).mpr (hi z hz)
+      (seam_mfderivWithin_congr (E := E) hdeq₁ hz)).mpr (hi z hz)
   have hir_d : ∀ z ∈ closedHalfDisk p R, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj) (closedHalfDisk p R) z) := by
     intro z hz
     exact (congrArg (fun D : ℂ →L[ℝ] E => Function.Injective D)
-      (fold_mfderivWithin_congr_R4C (E := E) hdeq₂ hz)).mpr (hir z hz)
+      (seam_mfderivWithin_congr (E := E) hdeq₂ hz)).mpr (hir z hz)
   have heq₁_d : EqOn (diskExtension d) (U₀ ∘ ψ₁) (openHalfDisk p R) :=
     fun z hz => (hdeq₁ (hopenClosed hz)).trans (heq₁ hz)
   have heq₂_d : EqOn (diskExtension d ∘ conj) (U₀ ∘ ψ₂) (openHalfDisk p R) :=

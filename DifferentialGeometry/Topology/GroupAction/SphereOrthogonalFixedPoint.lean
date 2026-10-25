@@ -79,13 +79,6 @@ theorem sphereOrthogonal_eq_one_or_neg_of_mem_free_subgroup
     have hAH' : A ∈ ({1, LinearIsometryEquiv.neg ℝ} : Set OrthogonalThree) := hAH
     simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using hAH'
 
-theorem sphereOrthogonal_free_subgroup_eq_bot_or_antipodal
-    (G : Subgroup OrthogonalThree)
-    (hfree : ∀ A : OrthogonalThree, A ∈ G → A ≠ 1 →
-      ∀ y : SphereTwo, A (y : SphereAmbient) ≠ (y : SphereAmbient)) :
-    G = ⊥ ∨ G = Subgroup.zpowers (LinearIsometryEquiv.neg ℝ : OrthogonalThree) :=
-  DifferentialGeometry.Topology.orthogonal_free_subgroup_eq_bot_or_neg G hfree
-
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

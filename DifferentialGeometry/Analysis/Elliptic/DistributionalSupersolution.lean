@@ -142,7 +142,7 @@ theorem laplacian_chart_divergence
   have h_voss :
       ΔG (I := I) g ⟨f, hf⟩ x =
         chartVossWeylLaplacian (I := I) g α f x :=
-    laplacian_eq_chartVossWeyl_of_sigmaCompact (I := I) g α hf hx_src
+    voss_weyl_laplacian_formula_of_closed (I := I) g α hf hx_src
   have h_density :
       chartDensity (I := I) g α x = densityOnEuclid (I := I) g α y := by
     rfl

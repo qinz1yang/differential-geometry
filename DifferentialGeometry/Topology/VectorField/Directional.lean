@@ -65,7 +65,7 @@ theorem exists_contMDiffOn_vectorField_mfderiv_eq_neg_one
     let s_loc : (y : Uo) → TangentSpace I y := fun y => sM y.val
     have hs_loc : ContMDiff I I.tangent ∞
         (fun y : Uo => (⟨y, s_loc y⟩ : TangentBundle I Uo)) := by
-      exact DifferentialGeometry.VectorField.contMDiff_tangentSection_restrict_opens Uo hsM.contMDiffOn
+      exact DifferentialGeometry.VectorField.contMDiff_restrict Uo hsM.contMDiffOn
     obtain ⟨O, hOeq, hOopen, hxO⟩ := eventually_nhds_iff.1 φ.eventuallyEq_one
     let Ux : Set Uo := {y | y.val ∈ O}
     have hxUx : x ∈ Ux := hxO

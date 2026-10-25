@@ -535,7 +535,7 @@ lemma uc_pi1_countable_telescope
       (⟦_root_.Path.concat (p ∘ Fin.castSucc) (fun i => F i.castSucc)⟧)
       (⟦F (Fin.last n)⟧) (⟦c (Fin.last n).succ⟧)).symm
 
-private theorem exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
+theorem exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
     (X : Type*) [TopologicalSpace X]
     [hsecond : SecondCountableTopology X] [hconnected : ConnectedSpace X]
     [hlocPath : LocallyPathConnectedSpace X]
@@ -1116,31 +1116,6 @@ theorem _root_.DifferentialGeometry.Topology.Covering.countable_fundamentalGroup
     exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
       X x B hBopen hBpc hBnull hBbasis
   exact hf.countable
-
-theorem fundamentalGroup_countable_surjection_of_nullHomotopic_basis
-    (X : Type*) [TopologicalSpace X]
-    [hsecond : SecondCountableTopology X] [hconnected : ConnectedSpace X]
-    [hlocPath : LocallyPathConnectedSpace X]
-    [hsemilocally :
-      DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
-    (x : X)
-    (B : ℕ → Set X)
-    (hBopen : ∀ n, IsOpen (B n))
-    (hBpc : ∀ n, IsPathConnected (B n))
-    (hBnull : ∀ n, ∀ (y : X) (_ : y ∈ B n) (γ : _root_.Path y y),
-      Set.range γ.toContinuousMap ⊆ B n →
-        (⟦γ⟧ : _root_.Path.Homotopic.Quotient y y) = ⟦_root_.Path.refl y⟧)
-    (hBbasis : TopologicalSpace.IsTopologicalBasis (Set.range B)) :
-    ∃ (S : Type) (_ : Countable S) (f : S → FundamentalGroup X x),
-      Function.Surjective f := by
-  let _ := hBopen
-  let _ := hBpc
-  let _ := hBnull
-  let _ := hBbasis
-  have hcount : Countable (FundamentalGroup X x) :=
-    _root_.DifferentialGeometry.Topology.Covering.countable_fundamentalGroup X x
-  obtain ⟨f, hf⟩ := exists_surjective_nat (FundamentalGroup X x)
-  exact ⟨ℕ, inferInstance, f, hf⟩
 
 end UniversalCover
 end Topology

@@ -516,7 +516,6 @@ theorem chartRicciSecondOrderPart_eq_principalSymbol_add_remainder
     ← chartRicciFirstOrderRemainder_eq_abstract g α h y i k] at hcomp
   exact hcomp
 
-
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRicciSecondOrderPart_eq_principalSymbol_add_remainder_of_mem_source
@@ -721,7 +720,7 @@ lemma chartRicciSecondOrderPrincipalSymbol_zero
   rw [Finset.sum_const_zero, Finset.sum_const_zero, mul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_add_apply
+lemma partialDeriv_partialDeriv_add_apply
     (h₁ h₂ : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((h₁ + h₂) a b)) y =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b)) y +
@@ -739,7 +738,7 @@ private lemma partialDeriv_partialDeriv_add_apply
         (partialDeriv_perturbation_differentiableAt h₂ q a b y)]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_smul_apply
+lemma partialDeriv_partialDeriv_smul_apply
     (c : ℝ) (h : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((c • h) a b)) y =
       c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b)) y := by

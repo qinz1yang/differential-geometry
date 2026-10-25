@@ -82,7 +82,7 @@ theorem LocalKappaLateAt.mono {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hvol' : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       ballVolume (H.stageMetric (H.activeStage t) t) p r :=
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hinv (by positivity))).trans hvol
-  have hx' := riemannianBallOf_mono _ p (mul_le_mul_of_nonneg_right hAA hr0.le) hx
+  have hx' := DifferentialGeometry.riemannianBallOf_mono _ p (mul_le_mul_of_nonneg_right hAA hr0.le) hx
   exact (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hκ (by positivity))).trans
     (hK n t p r hTt hr hsmall hvol' x hx' ρ' hlow hup hball)
 
@@ -110,11 +110,11 @@ theorem localKappaLateAt_of_le_quarter {P : OrientedThreeStage.{u}} {g : P.Metri
   have hr : 0 < r := hsmall.1
   have hρ' : 0 < ρ' := hball.1
   have hx4 : x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (r / 4) :=
-    riemannianBallOf_mono _ p (by nlinarith) hx
+    DifferentialGeometry.riemannianBallOf_mono _ p (by nlinarith) hx
   set c : ℝ := A⁻¹ * Real.exp (-3) / 512 with hc
   have hc0 : 0 ≤ c := by positivity
   have hnear := fun (s : ℝ) (hs : 0 < s) (hsr : s ≤ r / 2) =>
-    volume_lower_of_nearby_center hsmall hvol hx4 hs hsr
+    hasSmallParabolicCurvature.volume_lower_of_nearby_center hsmall hvol hx4 hs hsr
   have hcoef : A⁻¹ * Real.exp (-3) / 4096 = c / 8 := by rw [hc]; ring
   rw [hcoef]
   rcases le_or_gt ρ' (r / 2) with hρr | hρr
@@ -123,7 +123,7 @@ theorem localKappaLateAt_of_le_quarter {P : OrientedThreeStage.{u}} {g : P.Metri
     nlinarith
   · have hhalf := hnear (r / 2) (by positivity) le_rfl
     refine (ENNReal.ofReal_le_ofReal ?_).trans (hhalf.trans
-      (MeasureTheory.measure_mono (riemannianBallOf_mono _ _ hρr.le)))
+      (MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ hρr.le)))
     have hρ3 : ρ' ^ 3 ≤ r ^ 3 := pow_le_pow_left₀ hρ'.le hup 3
     have : c / 8 * ρ' ^ 3 ≤ c / 8 * r ^ 3 := mul_le_mul_of_nonneg_left hρ3 (by positivity)
     calc c / 8 * ρ' ^ 3 ≤ c / 8 * r ^ 3 := this
@@ -163,7 +163,7 @@ theorem localKappaWindow_of_late {P : OrientedThreeStage.{u}} {g : P.Metric}
       have h1 : 1 ≤ 512 * Real.exp 57 := by nlinarith
       nlinarith [mul_pos hA hr0]
     nlinarith
-  have hx' := riemannianBallOf_mono _ O hball' hx
+  have hx' := DifferentialGeometry.riemannianBallOf_mono _ O hball' hx
   exact hK n v O (r / 100) hTv htimeV hseedV hvolA' x hx' ρ' hlow hup.le hball
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CGradient
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CMajorant
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CTaylor
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
 
 set_option autoImplicit false
 
@@ -275,9 +276,6 @@ theorem step_arith {C₀ θ r₀ A M₁ K δ R₁ Y E : ℝ} {n : ℕ} (hC₀ : 
   rw [hsplit] at hE'
   linarith
 
-theorem natCast_le_infty (m : ℕ) : (m : ℕ∞ω) ≤ ∞ := by
-  exact_mod_cast (le_top : (m : ℕ∞) ≤ ⊤)
-
 section Induction
 
 universe u
@@ -387,7 +385,7 @@ theorem depth_step {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen V)
     intro z hz
     obtain ⟨hzU, -⟩ := hwin z hz
     exact ((hv.contDiffAt (hΩ.mem_nhds (hball hzU))).iteratedFDeriv_right (m := 2) (i := n + 1)
-      (natCast_le_infty _)).contDiffWithinAt
+      (CheegerGromovCompactness.natCast_le_infty _)).contDiffWithinAt
   have hfM : ∀ z ∈ ball y ρ, ‖iteratedFDeriv ℝ (n + 1) v z‖ ≤
       2 * M₁ * K ^ n * risingF (1 / 2) n / δ ^ n := by
     intro z hz
@@ -400,7 +398,7 @@ theorem depth_step {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F} (hV : IsOpen V)
     intro z hz
     obtain ⟨hzU, -⟩ := hwin z hz
     have hcd : ContDiffAt ℝ ((n + 1 : ℕ) + 2) v z :=
-      (hv.contDiffAt (hΩ.mem_nhds (hball hzU))).of_le (natCast_le_infty _)
+      (hv.contDiffAt (hΩ.mem_nhds (hball hzU))).of_le (CheegerGromovCompactness.natCast_le_infty _)
     rw [hcd.laplacian_iteratedFDeriv]
     exact hd z hz
   have hgrad := norm_fderiv_le_gradConst hρ hfC hfM hfB
@@ -490,7 +488,7 @@ theorem exists_bound_iteratedFDeriv {E' : Type*} [NormedAddCommGroup E'] [Normed
     ∃ B : ℝ, ∀ y ∈ Kc, ‖iteratedFDeriv ℝ k v y‖ ≤ B := by
   have hcont : ContinuousOn (iteratedFDeriv ℝ k v) Kc := fun y hy =>
     ((hv.contDiffAt (hΩ.mem_nhds (hsub hy))).iteratedFDeriv_right (m := 0) (i := k)
-      (by rw [zero_add]; exact natCast_le_infty k)).continuousAt.continuousWithinAt
+      (by rw [zero_add]; exact CheegerGromovCompactness.natCast_le_infty k)).continuousAt.continuousWithinAt
   exact hKc.exists_bound_of_continuousOn hcont
 
 theorem analyticOnNhd_of_laplacian_eq {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : Set F}

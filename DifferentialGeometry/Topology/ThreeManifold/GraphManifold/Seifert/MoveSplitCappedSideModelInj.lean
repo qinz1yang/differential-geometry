@@ -64,7 +64,7 @@ theorem liftPt_inj {t : Bool} {q q' : ℂ × Circle} (hq : E.sideDom h t q) (hq'
       linarith
     obtain ⟨e1, e2⟩ := E.solidPt_inj h (hn _ h1) (hn _ h1') he
     refine Prod.ext (smul_right_injective ℂ (by norm_num : (2 : ℝ) ≠ 0) e1) ?_
-    rw [← zpow_zpow_unit he₀ q.2, e2, zpow_zpow_unit he₀]
+    rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
   · simp only [h1, h1', ↓reduceIte] at he
     exact absurd he (E.solidPt_ne_hostPt h _ _ _ _)
   · simp only [h1, h1', ↓reduceIte] at he
@@ -82,7 +82,7 @@ theorem liftPt_inj {t : Bool} {q q' : ℂ × Circle} (hq : E.sideDom h t q) (hq'
     unfold liftFib at e2
     rw [e5, mul_right_inj] at e2
     have e7 : unitOf q.1 = unitOf q'.1 := by
-      rw [← zpow_zpow_unit he₁ (unitOf q.1), e2, zpow_zpow_unit he₁]
+      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₁ (unitOf q.1), e2, AnnulusStraightening.zpow_sign_zpow_sign he₁]
     exact Prod.ext (eq_of_norm_eq_of_unitOf_eq e6 e7) e5
 
 theorem liftPt_radius {t : Bool} {q : ℂ × Circle} (hq : E.sideDom h t q)
@@ -110,7 +110,7 @@ theorem liftMap_injOn (t : Bool) :
     have e := Prod.ext_iff.mp (E.toTorus.eq_of_cutMap_sideCollar_eq he)
     have e2 : q.2 ^ (E.splitCharts h hlin).e₀ = q'.2 ^ (E.splitCharts h hlin).e₀ := e.2
     refine Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e.1) ?_
-    rw [← zpow_zpow_unit he₀ q.2, e2, zpow_zpow_unit he₀]
+    rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
   · rw [E.liftPt_of_three_halves h hlin t h1, E.liftPt_of_three h hlin t h1'] at he
     exact absurd he (E.cutMap_seamSide_ne_portSide h t _ _)
   · rw [E.liftPt_of_three h hlin t h1, E.liftPt_of_three_halves h hlin t h1'] at he
@@ -122,7 +122,7 @@ theorem liftMap_injOn (t : Bool) :
     unfold liftFib at e2
     rw [e5, mul_right_inj] at e2
     have e7 : unitOf q.1 = unitOf q'.1 := by
-      rw [← zpow_zpow_unit he₁ (unitOf q.1), e2, zpow_zpow_unit he₁]
+      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₁ (unitOf q.1), e2, AnnulusStraightening.zpow_sign_zpow_sign he₁]
     exact Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e7) e5
 
 end Lift

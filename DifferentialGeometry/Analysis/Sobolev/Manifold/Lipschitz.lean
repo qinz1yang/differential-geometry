@@ -28,6 +28,7 @@ import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 import DifferentialGeometry.Geometry.TensorField.Field
 import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
 import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Analysis.Calculus.ChartPushforward
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -89,10 +90,10 @@ theorem chart_pou_lip
   have hρ_le_one (x : M) : ρ x ≤ 1 := by
     exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α x
   have hv_compact : HasCompactSupport v := by
-    exact ChartTower.hasCompactSupport_chartPushedRaw_pou_mul
+    exact Chart.hasCompactSupport_chartPushedRaw_pou_mul
       (I := I) (M := M) α u
   have hv_support : tsupport v ⊆ Ω := by
-    exact ChartTower.tsupport_chartPushedRaw_pou_mul_subset_target
+    exact Chart.tsupport_chartPushedRaw_pou_mul_subset_target
       (I := I) (M := M) α u
   have hρE_smooth : ContDiff ℝ ∞ ρE := by
     have hone : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => (1 : ℝ)) :=
@@ -242,32 +243,6 @@ theorem chart_pou_lip
         exact bot_le
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.lip_of_local_comp
     hv_local hv_compact hv_amp
-omit [IsManifold I ∞ M] in
-private lemma chart_raw_zero
-    (α : M) {a : M → ℝ}
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∉ toEuclidean '' ((extChartAt I α) '' tsupport a)) :
-    chartPushedRaw (I := I) (M := M) α a y = 0 := by
-  by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · exact chartPushedRaw_eq_zero_off_image_tsupport
-      (I := I) (M := M) α hy_target hy
-  · exact chartPushedRaw_apply_of_notMem
-      (I := I) (M := M) α a hy_target
-
-omit [IsManifold I ∞ M] in
-private lemma chart_raw_comp
-    (α : M) {a : M → ℝ}
-    (ha_cs : HasCompactSupport a)
-    (ha_supp : tsupport a ⊆ (chartAt H α).source) :
-    IsCompact (toEuclidean '' ((extChartAt I α) '' tsupport a)) := by
-  have hsource : tsupport a ⊆ (extChartAt I α).source := by
-    intro x hx
-    rw [extChartAt_source]
-    exact ha_supp hx
-  have hcont : ContinuousOn (extChartAt I α) (tsupport a) :=
-    (continuousOn_extChartAt α).mono hsource
-  exact (ha_cs.image_of_continuousOn hcont).image
-    (toEuclidean (E := E)).continuous
 
 private lemma chart_raw_smooth
     [I.Boundaryless]
@@ -280,7 +255,7 @@ private lemma chart_raw_smooth
   let K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     toEuclidean '' ((extChartAt I α) '' tsupport a)
   have hK_compact : IsCompact K := by
-    simpa only [K] using chart_raw_comp (I := I) (M := M) α ha_cs ha_supp
+    simpa only [K] using Calculus.isCompact_chartImage_tsupport (I := I) (M := M) α ha_cs ha_supp
   have hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α := by
     simpa only [K] using
       image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
@@ -308,22 +283,7 @@ private lemma chart_raw_smooth
       (f := fun _ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => (0 : ℝ))
       contDiffAt_const
     filter_upwards [hK_compact.isClosed.isOpen_compl.mem_nhds hyK] with z hz
-    exact chart_raw_zero (I := I) (M := M) α hz
-
-omit [IsManifold I ∞ M] in
-private lemma chart_raw_cs
-    (α : M) {a : M → ℝ}
-    (ha_cs : HasCompactSupport a)
-    (ha_supp : tsupport a ⊆ (chartAt H α).source) :
-    HasCompactSupport (chartPushedRaw (I := I) (M := M) α a) := by
-  let K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    toEuclidean '' ((extChartAt I α) '' tsupport a)
-  have hK_compact : IsCompact K := by
-    simpa only [K] using chart_raw_comp (I := I) (M := M) α ha_cs ha_supp
-  refine HasCompactSupport.of_support_subset_isCompact hK_compact ?_
-  intro y hy
-  by_contra hyK
-  exact hy (chart_raw_zero (I := I) (M := M) α hyK)
+    exact Calculus.chartPushedRaw_eq_zero_of_notMem_chartImage_tsupport (I := I) (M := M) α hz
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -415,7 +375,7 @@ theorem exists_lipschitzWith_chartPullZero_mul
   have hrawA_smooth : ContDiff ℝ ∞ rawA := by
     simpa only [rawA] using chart_raw_smooth (I := I) (M := M) α ha ha_cs ha_supp
   have hrawA_cs : HasCompactSupport rawA := by
-    simpa only [rawA] using chart_raw_cs (I := I) (M := M) α ha_cs ha_supp
+    simpa only [rawA] using Calculus.hasCompactSupport_chartPushedRaw_of_tsupport_subset (I := I) (M := M) α ha_cs ha_supp
   obtain ⟨K, hrawA_lip⟩ :=
     ContDiff.lipschitzWith_of_hasCompactSupport hrawA_cs hrawA_smooth (by simp)
   have hrawU_local := chart_raw_locLip (I := I) (M := M) g α hu
@@ -439,11 +399,11 @@ theorem exists_lipschitzWith_chartPullZero_mul
     let K₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
       toEuclidean '' ((extChartAt I α) '' tsupport a)
     have hK₀_closed : IsClosed K₀ :=
-      (chart_raw_comp (I := I) (M := M) α ha_cs ha_supp).isClosed
+      (Calculus.isCompact_chartImage_tsupport (I := I) (M := M) α ha_cs ha_supp).isClosed
     have hsupp : Function.support rawA ⊆ K₀ := by
       intro y hy
       by_contra hyK
-      exact hy (chart_raw_zero (I := I) (M := M) α hyK)
+      exact hy (Calculus.chartPushedRaw_eq_zero_of_notMem_chartImage_tsupport (I := I) (M := M) α hyK)
     have hts : tsupport rawA ⊆ K₀ := closure_minimal hsupp hK₀_closed
     exact hts.trans (by
       simpa only [K₀] using
@@ -565,7 +525,7 @@ theorem exists_chartPushedRaw_memW1p_on_ball_of_lipschitz
     (closure_minimal hcut_support (isClosed_tsupport _)).trans hχ_supp
   have hcutRaw_cs : HasCompactSupport cutRaw := by
     simpa only [cutRaw] using
-      chart_raw_cs (I := I) (M := M) α hcut_cs hcut_supp
+      Calculus.hasCompactSupport_chartPushedRaw_of_tsupport_subset (I := I) (M := M) α hcut_cs hcut_supp
   let c : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     toEuclidean (E := E) (extChartAt I α α)
   have hchart_tendsto : Tendsto
@@ -727,7 +687,7 @@ theorem mem_chart_one_of_lip
     chartPushedRaw (I := I) (M := M) α (fun x => ρ x * u x)
   have hv_compact : HasCompactSupport v := by
     simpa only [v, ρ] using
-      ChartTower.hasCompactSupport_chartPushedRaw_pou_mul
+      Chart.hasCompactSupport_chartPushedRaw_pou_mul
         (I := I) (M := M) α u
   obtain ⟨C, hCv⟩ := chart_pou_lip (I := I) g α hu hB
   have hCv' : LipschitzWith C v := by

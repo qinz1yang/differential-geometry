@@ -36,7 +36,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
 theorem gradientFun_congr_metric (g g' : SmoothRiemannianMetric I M)
     (f : M → Real) {x : M} (heq : g'.inner x = g.inner x) :
     gradientFun (I := I) g' f x = gradientFun (I := I) g f x := by
-  refine SmoothRiemannianMetric.eq_of_inner_eq_gen g (fun ζ => ?_)
+  refine SmoothRiemannianMetric.eq_of_inner_eq g (fun ζ => ?_)
   calc
     g.inner x (gradientFun (I := I) g' f x) ζ =
         g'.inner x (gradientFun (I := I) g' f x) ζ := by rw [heq]
@@ -353,7 +353,7 @@ theorem calabiDist_hess_support_on_of_sectional_lower_bound_lt
   let e : TangentSpace I tail.splitPoint := tail.terminalLength⁻¹ • tail.endpointVector
   have he_unit : g.inner tail.splitPoint e e = 1 := by
     dsimp only [e]
-    rw [gInner_smul_self (I := I) g tail.splitPoint, hu_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g tail.splitPoint, hu_sq]
     field_simp [tail.terminalLength_pos.ne']
   have hscale : tail.terminalLength • e = tail.endpointVector := by
     dsimp only [e]

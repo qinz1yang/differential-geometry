@@ -31,7 +31,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem unitModel_add_app
+theorem unitModel_add_app
     (g : SmoothRiemannianMetric I M) (A B : SmoothCcTensor g 0 2)
     (x : M) (v : Fin 2 → E) :
     unitModel (I := I) (M := M) g 2 (A + B) x v =
@@ -60,17 +60,6 @@ private theorem unitModel_sub_app
     rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
       sub_apply, Tensor0SSpace.toModel_sub]
   rw [hfun, sub_apply]
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem covariantJet_const
-    (g : SmoothRiemannianMetric I M) {r : Nat}
-    (A : SmoothCcTensor g r 2) {delta delta' : Real} :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r
-      (fun _ => A) (δ := delta) (δ' := delta') := by
-  rw [linearizedRicciCovariantJetJointSmoothness]
-  exact (A.toSection.contMDiff.comp_contMDiffOn contMDiffOn_fst).mono
-    (Set.subset_univ _)
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -111,7 +100,7 @@ private theorem covariantJet_param_smul
         p.2 ((A p.2).toSection p.1)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem covariantJet_comp
+theorem covariantJet_comp
     (g : SmoothRiemannianMetric I M) (a b : Nat)
     (A : Real -> SmoothCcTensor g b 2) (B : SmoothCcTensor g a b)
     {delta delta' : Real}
@@ -277,7 +266,7 @@ theorem edgeLiePair_joint
   simpa only [Fin.sum_univ_three] using hscaled
 
 omit [SigmaCompactSpace M] in
-private theorem ricciHalf_joint
+theorem ricciHalf_joint
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
@@ -303,7 +292,7 @@ private theorem ricciHalf_joint
   simpa only [ricciPalatiniHalfCoefficient, linearizedRicciConnectionDifferenceOrder0Coeff] using hsum
 
 omit [SigmaCompactSpace M] in
-private theorem ricciDecomposition0_joint
+theorem ricciDecomposition0_joint
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
@@ -314,18 +303,18 @@ private theorem ricciDecomposition0_joint
       (fun t => ricciDecomposition0 (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) (t • T))
       (δ := delta) (δ' := delta) := by
-  have hriem := covariantJet_const (I := I) (M := M) g
+  have hriem := covariantJetJoint_const (I := I) (M := M) g
     (ricciOrderZeroRiemannCoeff (I := I) (M := M) g g)
-    (delta := delta) (delta' := delta)
+    (δ := delta) (δ' := delta)
   have hAA :=
     ricciOrderZeroAACommCoeffField_metricPerturbationPath_covariantJetJointSmoothness
       (I := I) (M := M) g T hdelta hdeltaZ
   have hBackground :=
     ricciOrderZeroBackgroundRCommCoeffField_metricPerturbationPath_covariantJetJointSmoothness
       (I := I) (M := M) g T hdelta hdeltaZ
-  have hBackground0 := covariantJet_const (I := I) (M := M) g
+  have hBackground0 := covariantJetJoint_const (I := I) (M := M) g
     (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g g)
-    (delta := delta) (delta' := delta)
+    (δ := delta) (δ' := delta)
   have hBackgroundDiff := covariantJetJoint_sub (I := I) (M := M) g _ _ hBackground hBackground0
   have hSwap := covariantJet_comp (I := I) (M := M) g 2 2 _
     (ccSlotSwapField (I := I) (M := M) g) hBackgroundDiff

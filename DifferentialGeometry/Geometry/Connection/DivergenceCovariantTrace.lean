@@ -154,7 +154,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     in
-private lemma trivToE_chartBasisVecFiber
+lemma trivToE_chartBasisVecFiber
     (α : M) (m : Fin (Module.finrank ℝ E)) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
@@ -291,7 +291,7 @@ lemma chartCoord_leviCivita_chartBasis
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     in
-private lemma tangent_eq_coordSum
+lemma tangent_eq_coordSum
     (α : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (w : TangentSpace I b) :
@@ -587,42 +587,6 @@ lemma localDivergence_eq_coord_covariant_divergence
     rw [partialDeriv_chartDensityOnE_eq_sum_chartChristoffel_diag (I := I) g α i hy₀_int]
     ring
 
-omit [CompactSpace M] [I.Boundaryless] [T2Space M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma linearMapTrace_eq_chart_sum
-    (α : M) {b : M}
-    (hb : b ∈ (trivializationAt E (TangentSpace I : M → Type _) α).baseSet)
-    (F : TangentSpace I b →L[ℝ] TangentSpace I b) :
-    LinearMap.trace ℝ (TangentSpace I b) F.toLinearMap =
-      ∑ i : Fin (Module.finrank ℝ E),
-        ((chartModelBasis E).repr
-          ((trivializationAt E (TangentSpace I : M → Type _) α).continuousLinearMapAt ℝ b
-            (F (chartBasisVecFiber (I := I) α i b)))) i := by
-  classical
-  set e := trivializationAt E (TangentSpace I : M → Type _) α with he
-  set basisB := chartBasisFamily (I := I) α hb with hbasisB_def
-  rw [LinearMap.trace_eq_matrix_trace ℝ basisB F.toLinearMap]
-  unfold Matrix.trace
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  simp only [Matrix.diag_apply]
-  rw [LinearMap.toMatrix_apply]
-  rw [show basisB i = chartBasisVecFiber (I := I) α i b from
-    chartBasisFamily_apply (I := I) α hb i]
-  change (basisB.repr (F (chartBasisVecFiber (I := I) α i b))) i =
-      ((chartModelBasis E).repr
-        (e.continuousLinearMapAt ℝ b (F (chartBasisVecFiber (I := I) α i b)))) i
-  rw [hbasisB_def]
-  unfold chartBasisFamily
-  rw [Module.Basis.map_repr]
-  simp only [LinearEquiv.trans_apply]
-  congr 2
-  change (e.continuousLinearEquivAt ℝ b hb : TangentSpace I b → E)
-      (F (chartBasisVecFiber (I := I) α i b)) =
-      (e.continuousLinearMapAt ℝ b : TangentSpace I b → E)
-        (F (chartBasisVecFiber (I := I) α i b))
-  rw [Trivialization.coe_continuousLinearEquivAt_eq (R := ℝ) e hb]
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem divergence_g_eq_leviCivita_divergence_of_isInteriorPoint
@@ -642,7 +606,7 @@ theorem divergence_g_eq_leviCivita_divergence_of_isInteriorPoint
   rw [localDivergence_eq_coord_covariant_divergence (I := I) g x Z hxgood]
   rw [divergence]
   rw [← LeviCivita_eq_leviCivitaConnectionOfMetric]
-  rw [linearMapTrace_eq_chart_sum (I := I) x hxbase]
+  rw [trace_eq_chart_sum (I := I) x hxbase]
   have hdiag : ∀ i : Fin (Module.finrank ℝ E),
       ((chartModelBasis E).repr
         ((trivializationAt E (TangentSpace I : M → Type _) x).continuousLinearMapAt ℝ x

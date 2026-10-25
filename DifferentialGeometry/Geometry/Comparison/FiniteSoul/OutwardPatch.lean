@@ -19,15 +19,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-theorem inner_self_nonneg_finite {n : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M)
-    (w : TangentSpace I x) : 0 ≤ g.inner x w w := by
-  by_cases hw : w = 0
-  · rw [hw]
-    simp
-  · exact (g.pos x w hw).le
-
 theorem convex_combination_lt {α β p q L : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : α + β = 1)
     (hp : p < L) (hq : q < L) : α * p + β * q < L := by
   rcases eq_or_lt_of_le hα with h | h
@@ -197,7 +188,7 @@ theorem exists_contMDiff_outward_field [SigmaCompactSpace M]
         FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
       ring
     have hsym : g.inner x w₂ w₁ = g.inner x w₁ w₂ := g.symm x w₂ w₁
-    have hdiff : 0 ≤ g.inner x (w₁ - w₂) (w₁ - w₂) := inner_self_nonneg_finite g x _
+    have hdiff : 0 ≤ g.inner x (w₁ - w₂) (w₁ - w₂) := Collapse.finite_inner_self_nonneg g x _
     have hdexp : g.inner x (w₁ - w₂) (w₁ - w₂) =
         g.inner x w₁ w₁ - g.inner x w₁ w₂ - g.inner x w₂ w₁ + g.inner x w₂ w₂ := by
       simp only [map_sub, sub_apply]

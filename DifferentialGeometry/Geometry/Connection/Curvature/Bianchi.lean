@@ -60,7 +60,7 @@ private theorem contMDiffAt_tangentConstAt_self_minTwo
         ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v))
   exact (h_on x₀ hx).contMDiffAt (e.open_baseSet.mem_nhds hx)
 
-private theorem contMDiffAt_tangentConstAt_mlieBracket_self_one
+theorem contMDiffAt_tangentConstAt_mlieBracket_self_one
     (x₀ : M) (v w : TangentSpace I x₀) :
     ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : ℕ∞)
       (T% (VectorField.mlieBracket I
@@ -86,7 +86,7 @@ private theorem contMDiffAt_tangentConstAt_mlieBracket_self_one
         rw [minSmoothness_of_isRCLikeNormedField]
         norm_num)
 
-private theorem mdifferentiableAt_tangentConstAt_mlieBracket_self
+theorem mdifferentiableAt_tangentConstAt_mlieBracket_self
     (x₀ : M) (v w : TangentSpace I x₀) :
     MDiffAt (T% (VectorField.mlieBracket I
       (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v)
@@ -94,7 +94,7 @@ private theorem mdifferentiableAt_tangentConstAt_mlieBracket_self
   (contMDiffAt_tangentConstAt_mlieBracket_self_one (I := I) x₀ v w).mdifferentiableAt
     (by norm_num : ((1 : ℕ∞) : WithTop ℕ∞) ≠ 0)
 
-private theorem tangentConst_torsion_derivative_eq_add
+theorem tangentConst_torsion_derivative_eq_add
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (1 : WithTop ℕ∞))
@@ -167,7 +167,7 @@ private theorem tangentConst_torsion_derivative_eq_add
   rw [cov.isCovariantDerivativeOnUniv.add hBA hBr] at happly
   simpa [Ac, Bc, Cc, ABc, BAc, BrAB, Pi.add_apply] using happly
 
-private theorem tangentConst_torsion_bracket_eq_add
+theorem tangentConst_torsion_bracket_eq_add
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree (I := I) cov)
     (x : M) (A B C : TangentSpace I x) :
@@ -210,7 +210,7 @@ private theorem tangentConst_torsion_bracket_eq_add
     exact sub_eq_zero.mp hzero
   simpa [Ac, Bc, Cc, BrAB] using (sub_eq_iff_eq_add.mp ht).trans (by abel)
 
-private theorem tangentConst_mlieBracket_jacobi_cyclic
+theorem tangentConst_mlieBracket_jacobi_cyclic
     (x : M) (X Y Z : TangentSpace I x) :
     let Xc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
       (I := I) x X
@@ -299,6 +299,5 @@ theorem first_bianchi_of_torsionFree
   dsimp only at hJacobian
   abel_nf
   simpa [add_assoc] using hJacobian
-
 
 end DifferentialGeometry.Geometry.Connection

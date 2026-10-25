@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffers
 import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.LevelSetChain
 
 set_option autoImplicit false
 
@@ -15,22 +16,6 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-private theorem ceil_mul_le_P6L {ℓ r₀ : ℝ} (hℓ : 0 ≤ ℓ) (hr₀ : 0 < r₀) :
-    ((⌈ℓ / (r₀ / 2)⌉₊ + 1 : ℕ) : ℝ) * r₀ ≤ 2 * ℓ + 2 * r₀ := by
-  have h1 : ((⌈ℓ / (r₀ / 2)⌉₊ : ℕ) : ℝ) < ℓ / (r₀ / 2) + 1 :=
-    Nat.ceil_lt_add_one (div_nonneg hℓ (by positivity))
-  have h2 : ℓ / (r₀ / 2) * r₀ = 2 * ℓ := by field_simp
-  push_cast
-  nlinarith
-
-private theorem div_ceil_lt_P6L {ℓ r₀ : ℝ} (hr₀ : 0 < r₀) :
-    ℓ / ((⌈ℓ / (r₀ / 2)⌉₊ + 1 : ℕ) : ℝ) < r₀ := by
-  have hN : (0 : ℝ) < ((⌈ℓ / (r₀ / 2)⌉₊ + 1 : ℕ) : ℝ) := by positivity
-  rw [div_lt_iff₀ hN]
-  have h1 : ℓ / (r₀ / 2) ≤ ((⌈ℓ / (r₀ / 2)⌉₊ : ℕ) : ℝ) := Nat.le_ceil _
-  have h2 : ℓ = ℓ / (r₀ / 2) * (r₀ / 2) := by field_simp
-  push_cast
-  nlinarith
 
 theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_P6L {P : OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad : ℝ≥0) {q : ℝ} (hq : 0 < q)
@@ -115,7 +100,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_P6L {P : OrientedThree
         push_cast
         ring
       rw [heq, abs_neg, abs_of_nonneg (by positivity)]
-      exact (ENNReal.ofReal_lt_ofReal_iff hr₀).mpr (div_ceil_lt_P6L hr₀)
+      exact (ENNReal.ofReal_lt_ofReal_iff hr₀).mpr (Geometry.Metric.div_ceil_lt hr₀)
     · have hpk : A.flow.scalar T (pc k) ≤ m := by
         rw [hmq]
         exact hbelow _ (hmem k)
@@ -126,7 +111,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_P6L {P : OrientedThree
         exact (ENNReal.ofReal_lt_ofReal_iff hr).mpr ((hmem k).2.trans_lt hxz')
       exact A.scalar_le_six_mul_on_ball_of_gradient_bound_static Cgrad hm
         (le_max_left _ _) U hgradient (pc k) (hU (pc k) hdk) hpk w hw
-    · have h := ceil_mul_le_P6L hℓ hr₀
+    · have h := Geometry.Metric.ceil_mul_le hℓ hr₀
       rw [← hNcdef] at h
       linarith
 

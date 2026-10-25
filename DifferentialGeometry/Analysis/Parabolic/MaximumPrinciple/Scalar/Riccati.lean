@@ -22,7 +22,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-private theorem barrier_strict_neg
+theorem barrier_strict_neg
     (n s a eps : Real) (hn : 0 < n) (hs : 0 < s) (heps : 0 < eps)
     (hpos : 0 < s * a - n / 2 - eps * s) :
     a - (2 * s / n) * a ^ 2 - eps < 0 := by

@@ -127,7 +127,7 @@ theorem parabolicBall_kappa
     _ ≤ ENNReal.ofReal (Real.sqrt R) ^ Module.finrank Real E * B.volume :=
       mul_le_mul_right hB.2 _
 
-private theorem parabolicWindow
+theorem parabolicWindow
     (tau R : Real) (hR : 0 < R) (s q r : Real)
     (hq : q ∈ Set.Icc (s - (Real.sqrt R * r) ^ 2) s) :
     parabolicTime tau R q ∈
@@ -275,7 +275,7 @@ theorem backBall_kappa
     simpa only [a, n, mul_assoc, mul_left_comm, mul_comm] using hscaled
   exact (ENNReal.mul_le_mul_iff_right hfac0 hfactop).mp hscaled'
 
-private theorem backWindow
+theorem backWindow
     (tau R : Real) (hR : 0 < R) (s q r : Real)
     (hq : q ∈ Set.Icc
       (parabolicTime tau R s - (r / Real.sqrt R) ^ 2) (parabolicTime tau R s)) :

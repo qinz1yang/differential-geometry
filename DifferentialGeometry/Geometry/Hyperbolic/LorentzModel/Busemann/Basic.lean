@@ -17,35 +17,9 @@ open Matrix
 
 variable {n : ℕ}
 
-theorem lorB_upper_boundary_neg (x : HUpper n) (ξ : BoundaryH n) :
-    lorB x.val ξ.val < 0 := by
-  have htv : tc ξ.val = 1 := ξ.tc_eq
-  have hnull : lorB ξ.val ξ.val = 0 := ξ.is_null
-  have hsv : sdot ξ.val ξ.val = 1 := by
-    have h := hnull
-    simp only [lorB] at h
-    rw [htv] at h
-    nlinarith
-  have htx : 0 < tc x.val := x.future
-  have hx2 : tc x.val ^ 2 = 1 + sdot x.val x.val := HUpper.tc_sq x
-  have hcs : |sdot x.val ξ.val| ≤ Real.sqrt (sdot x.val x.val) := by
-    have h := abs_sdot_le x.val ξ.val
-    rw [hsv, Real.sqrt_one, mul_one] at h
-    exact h
-  have hsqrt : Real.sqrt (sdot x.val x.val) < tc x.val := by
-    have h1 : sdot x.val x.val < tc x.val ^ 2 := by linarith [hx2]
-    calc Real.sqrt (sdot x.val x.val) < Real.sqrt (tc x.val ^ 2) :=
-          Real.sqrt_lt_sqrt (sdot_self_nonneg _) h1
-      _ = tc x.val := Real.sqrt_sq (le_of_lt htx)
-  have hsd : sdot x.val ξ.val < tc x.val :=
-    lt_of_le_of_lt ((le_abs_self _).trans hcs) hsqrt
-  have heq : lorB x.val ξ.val = sdot x.val ξ.val - tc x.val := by
-    simp only [lorB]; rw [htv]; ring
-  rw [heq]; linarith [hsd]
-
 theorem neg_lorB_upper_boundary_pos (x : HUpper n) (ξ : BoundaryH n) :
     0 < - lorB x.val ξ.val :=
-  neg_pos.mpr (lorB_upper_boundary_neg x ξ)
+  neg_pos.mpr (lorB_hUpper_boundary_neg x ξ)
 
 noncomputable def busemann (ξ : BoundaryH n) (x : HUpper n) : ℝ :=
   Real.log (- lorB x.val ξ.val)
@@ -70,7 +44,7 @@ theorem add_dirTo_eq (o : HUpper n) (ξ : BoundaryH n) :
   change o.val + (- lorB o.val ξ.val)⁻¹ • (ξ.val + lorB o.val ξ.val • o.val) = _
   rw [smul_add, smul_smul]
   have h2 : (- lorB o.val ξ.val)⁻¹ * lorB o.val ξ.val = -1 := by
-    have hc : lorB o.val ξ.val ≠ 0 := ne_of_lt (lorB_upper_boundary_neg o ξ)
+    have hc : lorB o.val ξ.val ≠ 0 := ne_of_lt (lorB_hUpper_boundary_neg o ξ)
     rw [inv_neg, neg_mul, inv_mul_cancel₀ hc]
   rw [h2, neg_one_smul]
   have : o.val + ((- lorB o.val ξ.val)⁻¹ • ξ.val + -o.val)
@@ -196,7 +170,7 @@ theorem busemann_smul_of_fix (g : LorGrp n) (ξ : BoundaryH n)
     conv_lhs => rw [← hfix]
     rw [lorB_matOf_mulVec]
   have htc : 0 < tc (matOf g *ᵥ x.val) :=
-    tc_pos_of_lorB_boundary_neg hunit (hpair ▸ lorB_upper_boundary_neg x ξ)
+    tc_pos_of_lorB_boundary_neg hunit (hpair ▸ lorB_hUpper_boundary_neg x ξ)
   have hup : upperize (matOf g *ᵥ x.val) = matOf g *ᵥ x.val := by
     unfold upperize; rw [ite_eq_left htc]
   change Real.log (- lorB (g • x).val ξ.val) = Real.log (- lorB x.val ξ.val)
@@ -206,7 +180,7 @@ theorem smul_mem_horoball_of_fix {g : LorGrp n} {ξ : BoundaryH n}
     (hfix : matOf g *ᵥ ξ.val = ξ.val) {c : ℝ} {x : HUpper n} (hx : x ∈ horoball ξ c) :
     g • x ∈ horoball ξ c := by
   change busemann ξ (g • x) ≤ c
-  rw [busemann_smul_of_fix g ξ hfix x]
+  rw [DifferentialGeometry.Busemann.busemann_smul_of_fix g ξ hfix x]
   exact hx
 
 theorem mem_horoball_geodFromTo (ξ : BoundaryH n) {c : ℝ} {x y : HUpper n}

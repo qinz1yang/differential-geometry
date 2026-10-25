@@ -45,31 +45,6 @@ private theorem lowerSemicontinuous_positive_affine_map
       rw [le_sub_iff_add_le, le_div_iff₀ (hden x)]
       constructor <;> intro h <;> nlinarith only [h]
 
-private theorem two_lt_cutoff_inner :
-    (2 : ℝ) < DifferentialGeometry.Analysis.SingularBarrier.value (1 / 12) := by
-  change (2 : ℝ) < ((1 - (max (20 * (1 / 12 : ℝ) - 1) 0) ^ 4) ^ 4)⁻¹
-  norm_num
-
-private theorem physicalWeightedCost_eq_coe
-    (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
-    (T B r A v : ℝ) (p : (H.stage last).Carrier) (O q : (H.stage first).Carrier)
-    (L : ℝ)
-    (hinside : riemannianEDistOf (H.stageMetric first (T - v ^ 2)) O q <
-      ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)))
-    (hcost : H.regularizedCost first last hle T B 0 v p q = (L : WithTop ℝ)) :
-    H.physicalWeightedCost first last hle T B r A v p O q =
-      ((DifferentialGeometry.Analysis.SingularBarrier.value
-        ((riemannianEDistOf (H.stageMetric first (T - v ^ 2)) O q).toReal / r -
-          A * (1 - 2 * v ^ 2 / r ^ 2)) * (2 * v * L + 2 * r * v) : ℝ) : WithTop ℝ) := by
-  simp only [physicalWeightedCost, if_pos hinside, hcost, WithTop.map_coe]
-
-private theorem physicalWeightedCost_eq_top_of_cost
-    (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
-    (T B r A v : ℝ) (p : (H.stage last).Carrier) (O q : (H.stage first).Carrier)
-    (hcost : H.regularizedCost first last hle T B 0 v p q = ⊤) :
-    H.physicalWeightedCost first last hle T B r A v p O q = ⊤ := by
-  simp only [physicalWeightedCost, hcost, WithTop.map_top, ite_self]
-
 noncomputable def tracedPhysicalWeightedMinimum
     (H : ObservedHistory.{u}) (aSeed t : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (p x : (H.stageAt t).Carrier)

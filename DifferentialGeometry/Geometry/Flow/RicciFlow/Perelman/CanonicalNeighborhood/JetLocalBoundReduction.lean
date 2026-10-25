@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 set_option autoImplicit false
 
@@ -90,7 +91,7 @@ theorem highCurvatureDerivativePullback_of_eta_le (a b : ℕ) {eta eta' : ℝ} (
   refine ⟨Q0, hQ0, fun x t ht hQ y hy => hmain x t ht hQ y ?_⟩
   have hQpos : 0 < S.scalar t x := lt_of_lt_of_le hQ0 hQ
   have hroot : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.2 hQpos
-  exact riemannianBallOf_mono (I := I3) (S.base.metric t) x
+  exact DifferentialGeometry.riemannianBallOf_mono (I := I3) (S.base.metric t) x
     (div_le_div_of_nonneg_right heta hroot.le) hy
 
 theorem highCurvatureModelReduction_of_harnackCollapse (a b : ℕ)
@@ -110,9 +111,6 @@ theorem exists_jetLocalBound_of_harnackCollapse (a b : ℕ)
     highCurvatureModelReduction_of_harnackCollapse a b hcollapse hgap heta hpb
   exact high_curvature_derivatives_of_modelReduction a b hC heta' hred
 
-private theorem jetLocalThreeSpace_finrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 theorem exists_ancientModelMixedBound_of_seedCollapse (a b : ℕ)
     (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := I3) universalKappaConstant)
     (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := I3) universalKappaConstant)
@@ -120,7 +118,7 @@ theorem exists_ancientModelMixedBound_of_seedCollapse (a b : ℕ)
     ∃ C : ℝ, 0 < C ∧ AncientModelMixedBound.{u} a b C :=
   exists_ancientModelMixedBound_of_harnackCollapse a b
     (kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-      (I := I3) jetLocalThreeSpace_finrank hseed hcollapse) hgap
+      (I := I3) finrank_threeSpace_eq_three hseed hcollapse) hgap
 
 theorem exists_jetLocalBound_of_seedCollapse (a b : ℕ)
     (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := I3) universalKappaConstant)
@@ -130,7 +128,7 @@ theorem exists_jetLocalBound_of_seedCollapse (a b : ℕ)
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧ JetLocalBound.{u} a b C eta :=
   exists_jetLocalBound_of_harnackCollapse a b
     (kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-      (I := I3) jetLocalThreeSpace_finrank hseed hcollapse) hgap heta hpb
+      (I := I3) finrank_threeSpace_eq_three hseed hcollapse) hgap heta hpb
 
 theorem highCurvatureDerivativePullback_of_scalar_nonpositive (a b : ℕ) {eta : ℝ}
     (heta : 0 < eta)

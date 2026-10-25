@@ -96,7 +96,7 @@ def raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
   sSup {R : ℝ | R ≤ ray.length ∧
     ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i}
 
-private theorem bddAbove_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+theorem bddAbove_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (i : ℕ) :
     BddAbove {R : ℝ | R ≤ ray.length ∧
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i} :=
@@ -116,7 +116,7 @@ private theorem exists_pos_mem_raySubendScale (g : SmoothRiemannianMetric I3 W)
       have := min_le_left delta ray.length
       linarith))
 
-private theorem nonempty_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+theorem nonempty_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (i : ℕ) :
     {R : ℝ | R ≤ ray.length ∧
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R →

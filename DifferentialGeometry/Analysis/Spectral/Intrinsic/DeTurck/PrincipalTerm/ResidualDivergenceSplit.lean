@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.Divergence
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.InverseMetricQuadraticResidual
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -31,11 +33,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-private lemma termResidual_vecTail_cons {α : Type*} {n : ℕ} (a : α) (w : Fin n → α) :
-    Matrix.vecTail (Fin.cons a w) = w := by
-  funext j
-  simp [Matrix.vecTail, Fin.cons_succ]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -74,68 +71,6 @@ private lemma termResidual_model_slot1_linear {s : ℕ} {ι : Type*} (fs : Finse
       c f rest]
   exact Finset.sum_congr rfl fun j _ => by rw [hcur]
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma termResidual_orthoFrame_expansion (g₀ : SmoothRiemannianMetric I M) (b : M)
-    (u : TangentSpace I b) :
-    u = ∑ i : Fin (Module.finrank ℝ E),
-      g₀.inner b u (smoothOrthoFrame (I := I) g₀ b i b) •
-        smoothOrthoFrame (I := I) g₀ b i b := by
-  classical
-  let e : Fin (Module.finrank ℝ E) → TangentSpace I b :=
-    fun i => smoothOrthoFrame (I := I) g₀ b i b
-  have horth : ∀ a c : Fin (Module.finrank ℝ E),
-      g₀.inner b (e a) (e c) = if a = c then 1 else 0 :=
-    fun a c => smoothOrthoFrame_orthonormal_at_center (I := I) g₀ b a c
-  have he_li : LinearIndependent ℝ e := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g₀.inner b (e k) (∑ j ∈ fs, c j • e j) = 0 := by
-      rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g₀.inner b (e k) (c j • e j) =
-        c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [(g₀.inner b (e k)).map_smul (c j), smul_eq_mul, horth k j]
-    rw [Finset.sum_congr rfl h_pull, Finset.sum_eq_single_of_mem k hk_mem] at h_zero
-    · rwa [ite_eq_left rfl, mul_one] at h_zero
-    · intro j _ hjk
-      rw [ite_eq_right (fun h => hjk h.symm), mul_zero]
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) = Module.finrank ℝ E :=
-    Fintype.card_fin _
-  set bse := basisOfLinearIndependentOfCardEqFinrank he_li hcard with hbse_def
-  have hbse : ∀ i, bse i = e i :=
-    fun i => congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i
-  have hcoeff : ∀ j : Fin (Module.finrank ℝ E),
-      g₀.inner b u (e j) = bse.repr u j := by
-    intro j
-    rw [g₀.symm b u (e j)]
-    conv_lhs => rw [← bse.sum_repr u]
-    rw [map_sum]
-    rw [Finset.sum_congr rfl (fun i (_ : i ∈ Finset.univ) => by
-      rw [(g₀.inner b (e j)).map_smul (bse.repr u i),
-        smul_eq_mul, hbse i, horth j i])]
-    rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
-    · rw [ite_eq_left rfl, mul_one]
-    · intro i _ hij
-      rw [ite_eq_right (fun h => hij h.symm), mul_zero]
-  calc u = ∑ i : Fin (Module.finrank ℝ E), bse.repr u i • bse i := (bse.sum_repr u).symm
-    _ = ∑ i : Fin (Module.finrank ℝ E), g₀.inner b u (e i) • e i := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [hcoeff i, hbse i]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma termResidual_toModel_contract_covariant (s : ℕ) (b : M) (v : TangentSpace I b)
-    (A : TensorRSSpace 0 (s + 1) I b) (D : Tensor0SSpace 0 I b) (m : Fin s → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from
-          Tensor0SBundle.contractCovariant 0 s b v A) D) m =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (s + 1) I b from A) D)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b v) m) :=
-  rfl
-
 omit [CompactSpace M] [SigmaCompactSpace M] in
 private lemma termResidual_covDivergence_toSection (g₀ : SmoothRiemannianMetric I M)
     (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) (b : M) :
@@ -158,38 +93,6 @@ private lemma termResidual_covDivergence_toSection (g₀ : SmoothRiemannianMetri
   rw [tensorCovDerivAt_def (I := I) (M := M) g₀ 0 (s + 1) V b
     (tangentSpaceModelContinuousLinearEquiv (I := I) b ei),
     ContinuousLinearEquiv.symm_apply_apply]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma termResidual_toModel_doubleTraceFib (g₀ : SmoothRiemannianMetric I M) (b : M)
-    (W : Tensor0SSpace (2 + 2) I b) (m : Fin 2 → E) :
-    Tensor0SSpace.toModel (DeTurck.cometricDoubleTraceFib (I := I) g₀ 2 b W) m =
-      ∑ i : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel W
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (smoothOrthoFrame (I := I) g₀ b i b))
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (smoothOrthoFrame (I := I) g₀ b i b)) m)) := by
-  classical
-  let e : Fin (Module.finrank ℝ E) → TangentSpace I b :=
-    fun i => smoothOrthoFrame (I := I) g₀ b i b
-  let ve := fun i => tangentSpaceModelContinuousLinearEquiv (I := I) b (e i)
-  rw [DeTurck.cometricDoubleTraceFib_eq_orthoFrame_diag (I := I) g₀ 2 b
-    (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) b) W]
-  rw [termResidual_toModel_sum (I := I) (M := M) b Finset.univ
-    (fun i => Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 b
-      (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (2 + 1) b W
-        (e i))
-      (e i))]
-  rw [sum_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
-    (T := Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (2 + 1) b W
-      (e i))
-    (v0 := e i) (vs := m)]
-  rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M) (T := W)
-    (v0 := e i)
-    (vs := Fin.cons (ve i) m)]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -218,7 +121,7 @@ private lemma termResidual_slot01_transpose (g₀ g₁ : SmoothRiemannianMetric 
     fun a c => metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ b a c
   have hexp : ∀ v : TangentSpace I b,
       v = ∑ j : Fin (Module.finrank ℝ E), g₀.inner b v (e j) • e j :=
-    fun v => termResidual_orthoFrame_expansion (I := I) (M := M) g₀ b v
+    fun v => orthoFrame_expansion_at_center (I := I) (M := M) g₀ b v
   have hexpM : ∀ v : TangentSpace I b,
       tangentSpaceModelContinuousLinearEquiv (I := I) b v =
         ∑ j : Fin (Module.finrank ℝ E), g₀.inner b v (e j) • ve j := by
@@ -256,26 +159,6 @@ private lemma termResidual_slot01_transpose (g₀ g₁ : SmoothRiemannianMetric 
   have hco : g₀.inner b (Λ (e j)) (e i) = g₀.inner b (Λ (e i)) (e j) := by
     rw [hadj (e j) (e i), g₀.symm b (e j) (Λ (e i))]
   rw [hco]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma termResidual_covGrad_eval (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (W : SmoothCcTensor g₀ 0 s) (b : M) (D : Tensor0SSpace 0 I b)
-    (v0 : E) (vs : Fin s → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (s + 1) I b from
-          (covGrad (I := I) (M := M) g₀ 0 s W).toSection b) D) (Fin.cons v0 vs) =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from
-          tensorCovDerivAt (I := I) (M := M) g₀ 0 s W b v0) D) vs := by
-  have h := covGrad_toSection_apply_eval (I := I) (M := M) g₀ 0 s W b D (Fin.cons v0 vs)
-  have ht : Matrix.vecTail (Fin.cons v0 vs : Fin (s + 1) → TangentSpace I b) = vs := by
-    funext j
-    rfl
-  exact h.trans (congrArg (fun w : Fin s → E =>
-    Tensor0SSpace.toModel
-      ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from
-        tensorCovDerivAt (I := I) (M := M) g₀ 0 s W b v0) D) w) ht)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -317,7 +200,7 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
   let vLam := tangentSpaceModelContinuousLinearEquiv (I := I) b (Λf b ei)
   let vD : Tensor0SSpace (2 + 1) I b :=
     (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from Du.toSection b) D
-  rw [termResidual_toModel_contract_covariant (I := I) (M := M) 2 b ei _ D m]
+  rw [contract_toModel_apply (I := I) (M := M) 2 b ei _ D m]
   have hderiv := tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g₀ (2 + 1) (2 + 1)
     (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λf) Du b vei
   rw [hderiv]

@@ -67,7 +67,7 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω}
 
-private theorem contMDiffAt_to_open_subtype
+theorem contMDiffAt_to_open_subtype
     {U : Opens N} {f : M → U} {x : M}
     (hf : ContMDiffAt I J n (fun y => (f y : N)) x) :
     ContMDiffAt I J n f x := by

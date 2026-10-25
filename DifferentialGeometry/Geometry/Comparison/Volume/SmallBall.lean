@@ -99,29 +99,6 @@ private theorem normal_dens_lower
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
   [T2Space M] [T2Space (TangentBundle I M)] in
-private lemma sqrt_inner_le_norm
-    (g : SmoothRiemannianMetric I M) (p : M) (w : E) :
-    Real.sqrt (g.inner p w w) ≤
-      (Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ + 1) * ‖w‖ := by
-  let gp := tangentBilinearFormToModel (I := I) p (g.inner p)
-  have hgp : gp w w = g.inner p w w := by
-    rfl
-  have hop : |gp w w| ≤ ‖gp‖ * ‖w‖ * ‖w‖ := by
-    simpa only [Real.norm_eq_abs] using gp.le_opNorm₂ w w
-  have hquad : g.inner p w w ≤ ‖gp‖ * ‖w‖ ^ 2 := by
-    calc
-      g.inner p w w = gp w w := hgp.symm
-      _ ≤ |gp w w| := le_abs_self _
-      _ ≤ ‖gp‖ * ‖w‖ * ‖w‖ := hop
-      _ = ‖gp‖ * ‖w‖ ^ 2 := by ring
-  have hsqrt := Real.sqrt_le_sqrt hquad
-  rw [Real.sqrt_mul (norm_nonneg gp), Real.sqrt_sq (norm_nonneg w)] at hsqrt
-  exact hsqrt.trans (by
-    nlinarith [Real.sqrt_nonneg ‖gp‖, norm_nonneg w])
-
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-  [T2Space M] [T2Space (TangentBundle I M)] in
 private lemma exists_inner_bound
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ w : E,
@@ -129,7 +106,7 @@ private lemma exists_inner_bound
   refine ⟨Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ + 1, ?_, ?_⟩
   · nlinarith [Real.sqrt_nonneg
       ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖]
-  · exact sqrt_inner_le_norm (I := I) g p
+  · exact sqrt_inner_le_opNorm_const (I := I) g p
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
