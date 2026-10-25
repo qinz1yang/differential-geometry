@@ -364,12 +364,95 @@ theorem ContMDiffSection.exists_eq_at
   let b := Module.finBasis ℝ F
   have he : p ∈ e.baseSet := mem_baseSet_trivializationAt F V p
   have hframe := e.isLocalFrameOn_localFrame_baseSet I (↑n) b
-  obtain ⟨s', hs'⟩ := hframe.exists_contMDiffSection_eqOn_nhd e.open_baseSet he
+  obtain ⟨s', hs'⟩ := _root_.exists_contMDiffSection_eqOn_nhd
+    (I := I) (F := F) (V := V) (n := n) (s := fun i => e.localFrame b i)
+    (fun i => hframe.contMDiffOn i) e.open_baseSet he
   refine ⟨∑ i, ((hframe.toBasisAt he).repr v i) • s' i, ?_⟩
   rw [ContMDiffSection.finset_sum_apply]
   simp only [ContMDiffSection.coe_smul, Pi.smul_apply]
   simp_rw [hs'.self_of_nhds, ← hframe.toBasisAt_coe he]
   exact (hframe.toBasisAt he).sum_repr v
+
+omit [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] in
+theorem exists_global_smooth_section_of_local_unique
+    [IsManifold I ∞ M] [T2Space M]
+    {P : ∀ x, V x → Prop}
+    (hlocal : ∀ x, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
+      ∃ s : ∀ y, V y,
+        ContMDiffOn I (I.prod 𝓘(ℝ, F)) ∞
+          (fun y => TotalSpace.mk' F y (s y)) U ∧
+        ∀ y ∈ U, P y (s y))
+    (huniq : ∀ x ⦃v w : V x⦄, P x v → P x w → v = w) :
+    ∃ s : Cₛ^∞⟮I; F, V⟯, ∀ x, P x (s x) := by
+  classical
+  let U : M → Set M := fun x => Classical.choose (hlocal x)
+  have hU : ∀ x, IsOpen (U x) ∧ x ∈ U x ∧
+      ∃ s : ∀ y, V y,
+        ContMDiffOn I (I.prod 𝓘(ℝ, F)) ∞
+          (fun y => TotalSpace.mk' F y (s y)) (U x) ∧
+        ∀ y ∈ U x, P y (s y) :=
+    fun x => Classical.choose_spec (hlocal x)
+  let sx : ∀ x, ∀ y, V y := fun x =>
+    Classical.choose (hU x).2.2
+  have hsx : ∀ x,
+      ContMDiffOn I (I.prod 𝓘(ℝ, F)) ∞
+        (fun y => TotalSpace.mk' F y (sx x y)) (U x) ∧
+      ∀ y ∈ U x, P y (sx x y) :=
+    fun x => Classical.choose_spec (hU x).2.2
+  let s : ∀ x, V x := fun x => sx x x
+  have hsP : ∀ x, P x (s x) := fun x => (hsx x).2 x (hU x).2.1
+  refine ⟨⟨s, ?_⟩, hsP⟩
+  intro x
+  have hxU : x ∈ U x := (hU x).2.1
+  have hxU_nhds : U x ∈ 𝓝 x := (hU x).1.mem_nhds hxU
+  have heq : ∀ᶠ y in 𝓝 x, s y = sx x y := by
+    filter_upwards [hxU_nhds] with y hy
+    exact huniq y (hsP y) ((hsx x).2 y hy)
+  exact ((hsx x).1.contMDiffAt hxU_nhds).congr_of_eventuallyEq
+    (heq.mono fun y hy => congrArg (fun v => TotalSpace.mk' F y v) hy)
+
+theorem exists_contMDiffSection_on_open_of_locally_unique
+    [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
+    {U : Set M}
+    {P : ∀ x, V x → Prop}
+    (hlocal : ∀ x ∈ U, ∃ W : Set M, IsOpen W ∧ x ∈ W ∧ W ⊆ U ∧
+      ∃ s : ∀ y, V y,
+        ContMDiffOn I (I.prod 𝓘(ℝ, F)) ∞
+          (fun y => TotalSpace.mk' F y (s y)) W ∧
+        ∀ y ∈ W, P y (s y))
+    (huniq : ∀ x, x ∈ U → ∀ ⦃v w : V x⦄, P x v → P x w → v = w) :
+    ∃ s : ∀ x, V x,
+      ContMDiffOn I (I.prod 𝓘(ℝ, F)) ∞
+        (fun x => TotalSpace.mk' F x (s x)) U ∧
+      ∀ x ∈ U, P x (s x) := by
+  classical
+  choose W hW using fun x : U => hlocal x x.2
+  choose sl hsl using fun x : U => (hW x).2.2.2
+  let s : ∀ x, V x := fun x =>
+    if hx : x ∈ U then sl ⟨x, hx⟩ x else 0
+  have hsP : ∀ x (hx : x ∈ U), P x (s x) := by
+    intro x hx
+    simp only [s, dite_eq_left hx]
+    exact (hsl ⟨x, hx⟩).2 x (hW ⟨x, hx⟩).2.1
+  refine ⟨s, ?_, hsP⟩
+  intro x hx
+  let z : U := ⟨x, hx⟩
+  have hxW : x ∈ W z := (hW z).2.1
+  obtain ⟨t, ht⟩ := _root_.exists_contMDiffSection_eqOn_nhd
+    (I := I) (F := F) (V := V) (n := (⊤ : ℕ∞)) (ι := Unit)
+    (s := fun _ => sl z) (fun _ => (hsl z).1) (hW z).1 hxW
+  have heq : ∀ᶠ y in 𝓝 x, s y = t Unit.unit y := by
+    filter_upwards [(hW z).1.mem_nhds hxW, ht] with y hyW hty
+    have hyU : y ∈ U := (hW z).2.2.1 hyW
+    have hyW' : y ∈ W ⟨y, hyU⟩ := (hW ⟨y, hyU⟩).2.1
+    have h_local : sl ⟨y, hyU⟩ y = sl z y :=
+      huniq y hyU ((hsl ⟨y, hyU⟩).2 y hyW') ((hsl z).2 y hyW)
+    rw [show s y = sl z y by simp only [s, dite_eq_left hyU, h_local]]
+    exact (hty Unit.unit).symm
+  have heq_total : (fun y => TotalSpace.mk' F y (s y)) =ᶠ[𝓝 x]
+      (fun y => TotalSpace.mk' F y (t Unit.unit y)) :=
+    heq.mono fun y hy => congrArg (fun v => TotalSpace.mk' F y v) hy
+  exact ((t Unit.unit).contMDiff.contMDiffAt).congr_of_eventuallyEq heq_total |>.contMDiffWithinAt
 
 end SectionConstruction
 

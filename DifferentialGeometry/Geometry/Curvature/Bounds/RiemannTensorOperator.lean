@@ -214,7 +214,7 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

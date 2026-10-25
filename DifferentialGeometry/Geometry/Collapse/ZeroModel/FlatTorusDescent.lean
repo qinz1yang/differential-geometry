@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.Quotient
 import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
+import DifferentialGeometry.Topology.Diffeomorph.FiniteProduct
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PeriodicCover
 
 set_option autoImplicit false
 
@@ -23,114 +25,45 @@ theorem exists_diffeomorph_addCircle_prod_apply_of_periodic_cover (hdim : Module
     (hfib : ∀ y z, c y = c z ↔ ∃ m n : ℤ, z - y = m • u + n • v) (q : E) :
     ∃ Φ : (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), I⟯ M,
       ∀ s t : ℝ, Φ ((s : AddCircle (1 : ℝ)), (t : AddCircle (1 : ℝ))) = c (q + s • u + t • v) := by
-  let b : Module.Basis (Fin 2) ℝ E := basisOfLinearIndependentOfCardEqFinrank hli (by simp [hdim])
+  let b : Module.Basis (Fin 2) ℝ E :=
+    basisOfLinearIndependentOfCardEqFinrank hli (by simp [hdim])
   have hb0 : b 0 = u := by
     simp [b, coe_basisOfLinearIndependentOfCardEqFinrank]
   have hb1 : b 1 = v := by
     simp [b, coe_basisOfLinearIndependentOfCardEqFinrank]
-  let c₁ : E →L[ℝ] ℝ := LinearMap.toContinuousLinearMap (b.coord 0)
-  let c₂ : E →L[ℝ] ℝ := LinearMap.toContinuousLinearMap (b.coord 1)
-  have hrepr : ∀ z, c₁ z • u + c₂ z • v = z := by
-    intro z
-    have h := b.sum_repr z
-    rw [Fin.sum_univ_two, hb0, hb1] at h
-    exact h
-  have hcoord : ∀ s t : ℝ, c₁ (s • u + t • v) = s ∧ c₂ (s • u + t • v) = t := by
-    intro s t
-    have h1 : b.repr (s • u + t • v) = Finsupp.single 0 s + Finsupp.single 1 t := by
-      rw [← hb0, ← hb1, map_add, map_smul, map_smul, b.repr_self, b.repr_self,
-        Finsupp.smul_single_one, Finsupp.smul_single_one]
-    refine ⟨?_, ?_⟩
-    · change b.repr (s • u + t • v) 0 = s
-      rw [h1]
-      simp
-    · change b.repr (s • u + t • v) 1 = t
-      rw [h1]
-      simp
-  let cov : E → M := fun z => c (q + z)
-  let T : E ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E :=
-    { toEquiv := Equiv.addLeft q
-      contMDiff_toFun := by
-        change ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun z : E => q + z)
-        exact (contDiff_const.add contDiff_id).contMDiff
-      contMDiff_invFun := by
-        change ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun z : E => -q + z)
-        exact (contDiff_const.add contDiff_id).contMDiff }
-  have hcov : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ cov := fun z =>
-    IsLocalDiffeomorphAt.comp (P := M) I (T.isLocalDiffeomorph z) (hc (q + z))
-  have hcsurj : Surjective cov := fun x => by
-    obtain ⟨y, hy⟩ := hsurj x
-    exact ⟨-q + y, by simp only [cov, add_neg_cancel_left, hy]⟩
-  let pair : E → AddCircle (1 : ℝ) × AddCircle (1 : ℝ) := fun z =>
-    ((c₁ z : AddCircle (1 : ℝ)), (c₂ z : AddCircle (1 : ℝ)))
-  have h₁ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun z => (c₁ z : AddCircle (1 : ℝ))) :=
-    AddCircle.contMDiff_coe.comp c₁.contDiff.contMDiff
-  have h₂ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun z => (c₂ z : AddCircle (1 : ℝ))) :=
-    AddCircle.contMDiff_coe.comp c₂.contDiff.contMDiff
-  have hpair_s : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ pair := h₁.prodMk h₂
-  have hpair_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) pair y) := by
-    intro y w w' h
-    rw [mfderiv_prodMk (h₁.mdifferentiableAt (by simp)) (h₂.mdifferentiableAt (by simp))] at h
-    have e1 := FlatSurface.injective_mfderiv_coe_comp c₁ y w w' (congrArg Prod.fst h)
-    have e2 := FlatSurface.injective_mfderiv_coe_comp c₂ y w w' (congrArg Prod.snd h)
-    rw [← hrepr w, ← hrepr w', e1, e2]
-  have hpair : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ pair :=
-    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv pair hpair_s
-      hpair_inj (by simp [hdim])
-  have hpair_uv : ∀ s t : ℝ, pair (s • u + t • v) = ((s : AddCircle (1 : ℝ)), (t : AddCircle (1 : ℝ))) :=
-    fun s t => by simp only [pair, (hcoord s t).1, (hcoord s t).2]
-  have hpsurj : Surjective pair := by
-    rintro ⟨x₁, x₂⟩
-    obtain ⟨s, rfl⟩ := QuotientAddGroup.mk_surjective x₁
-    obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective x₂
-    exact ⟨s • u + t • v, hpair_uv s t⟩
-  have hpair_eq : ∀ y z, pair y = pair z ↔ ∃ m n : ℤ, z - y = m • u + n • v := by
+  have hfib_b : ∀ y z, c y = c z ↔ z - y ∈ Submodule.span ℤ (Set.range b) := by
     intro y z
-    simp only [pair, Prod.mk.injEq, FlatSurface.addCircle_coe_eq_coe_iff]
+    rw [hfib]
     constructor
-    · rintro ⟨⟨m, hm⟩, ⟨n, hn⟩⟩
-      refine ⟨m, n, ?_⟩
-      rw [← Int.cast_smul_eq_zsmul ℝ, ← Int.cast_smul_eq_zsmul ℝ, ← hm, ← hn, sub_smul, sub_smul]
-      conv_lhs => rw [← hrepr z, ← hrepr y]
-      abel
     · rintro ⟨m, n, hmn⟩
-      rw [← Int.cast_smul_eq_zsmul ℝ, ← Int.cast_smul_eq_zsmul ℝ] at hmn
-      have hz : z = y + ((m : ℝ) • u + (n : ℝ) • v) := by rw [← hmn]; abel
-      have hcz := hcoord (c₁ y + m) (c₂ y + n)
-      have hz' : (c₁ y + m) • u + (c₂ y + n) • v = z := by
-        rw [hz, add_smul, add_smul]
-        conv_rhs => rw [← hrepr y]
-        abel
-      rw [hz'] at hcz
-      exact ⟨⟨m, by rw [hcz.1]; ring⟩, ⟨n, by rw [hcz.2]; ring⟩⟩
-  have hcompat : ∀ y z, cov y = cov z ↔ pair y = pair z := fun y z => by
-    rw [hpair_eq, show (cov y = cov z) = (c (q + y) = c (q + z)) from rfl, hfib,
-      add_sub_add_left_eq_sub]
-  let φ : M → AddCircle (1 : ℝ) × AddCircle (1 : ℝ) := fun x => pair (surjInv hcsurj x)
-  let ψ : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) → M := fun x => cov (surjInv hpsurj x)
-  have hφcov : ∀ z, φ (cov z) = pair z := fun z => (hcompat _ _).mp (surjInv_eq hcsurj (cov z))
-  have hψp : ∀ z, ψ (pair z) = cov z := fun z => (hcompat _ _).mpr (surjInv_eq hpsurj (pair z))
-  have hφs : ContMDiff I (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ φ := by
-    refine hcov.contMDiff_of_comp_of_surjective hcsurj ?_
-    have h : φ ∘ cov = pair := funext hφcov
-    rw [h]
-    exact hpair_s
-  have hψs : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ ψ := by
-    refine hpair.contMDiff_of_comp_of_surjective hpsurj ?_
-    have h : ψ ∘ pair = cov := funext hψp
-    rw [h]
-    exact hcov.contMDiff
-  have hleft : LeftInverse ψ φ := by
-    intro x
-    obtain ⟨z, rfl⟩ := hcsurj x
-    rw [hφcov, hψp]
-  have hright : RightInverse ψ φ := by
-    intro x
-    obtain ⟨z, rfl⟩ := hpsurj x
-    rw [hψp, hφcov]
-  refine ⟨{ toEquiv := ⟨ψ, φ, hright, hleft⟩, contMDiff_toFun := hψs, contMDiff_invFun := hφs },
-    fun s t => ?_⟩
-  change ψ ((s : AddCircle (1 : ℝ)), (t : AddCircle (1 : ℝ))) = c (q + s • u + t • v)
-  rw [← hpair_uv, hψp, add_assoc]
+      rw [hmn, ← hb0, ← hb1]
+      exact Submodule.add_mem _
+        (Submodule.smul_mem _ m (Submodule.subset_span ⟨0, rfl⟩))
+        (Submodule.smul_mem _ n (Submodule.subset_span ⟨1, rfl⟩))
+    · intro h
+      rw [Submodule.mem_span_range_iff_exists_fun] at h
+      obtain ⟨k, hk⟩ := h
+      refine ⟨k 0, k 1, ?_⟩
+      rw [← hb0, ← hb1, ← hk, Fin.sum_univ_two]
+  obtain ⟨Φ, hΦ⟩ := DifferentialGeometry.Topology.Manifold.exists_diffeomorph_finAddCircle_of_lattice_cover b hc hsurj hfib_b q
+  let pi := Diffeomorph.piFinTwo (fun _ : Fin 2 => 𝓘(ℝ, ℝ))
+    (fun _ => AddCircle (1 : ℝ)) ∞
+  refine ⟨pi.symm.trans Φ, ?_⟩
+  intro s t
+  change Φ (pi.symm ((s : AddCircle (1 : ℝ)), (t : AddCircle (1 : ℝ)))) =
+    c (q + s • u + t • v)
+  have hpi : pi.symm ((s : AddCircle (1 : ℝ)), (t : AddCircle (1 : ℝ))) =
+      fun i => ((![s, t] i : ℝ) : AddCircle (1 : ℝ)) := by
+    apply pi.injective
+    change pi (pi.symm ((s : AddCircle (1 : ℝ)), (t : AddCircle (1 : ℝ)))) =
+      pi (fun i => ((![s, t] i : ℝ) : AddCircle (1 : ℝ)))
+    rw [Diffeomorph.apply_symm_apply]
+    simp [pi]
+  rw [hpi, hΦ (fun i => ![s, t] i)]
+  congr 1
+  rw [Fin.sum_univ_two]
+  simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one]
+  rw [hb0, hb1]
+  abel
 
 end DifferentialGeometry.Geometry.Collapse.ZeroModel

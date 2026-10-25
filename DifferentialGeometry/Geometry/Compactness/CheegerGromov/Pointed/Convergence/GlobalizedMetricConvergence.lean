@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalMetricCompactness
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 

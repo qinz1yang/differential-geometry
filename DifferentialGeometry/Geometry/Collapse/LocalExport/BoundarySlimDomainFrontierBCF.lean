@@ -1,5 +1,6 @@
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
+import DifferentialGeometry.Topology.Maps.Proper.Frontier
 
 set_option autoImplicit false
 
@@ -19,11 +20,11 @@ theorem relFrontier_image_subset {X Y : Type*} [TopologicalSpace X] [MetricSpace
     (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {M : Set X} (hM : IsClosed M)
     (hsat : ∀ p ∈ U, ∀ q ∈ U, f q = f p → p ∈ M → q ∈ M) :
     f '' (M ∩ U) \ relInterior Bs (f '' (M ∩ U)) ⊆ f '' (frontier M ∩ U) := by
-  have hmaps : ∀ p ∈ U, f p ∈ Bs := fun p hp => himg ▸ mem_image_of_mem f hp
-  set g : U → Bs := fun p => ⟨f p, hmaps p.1 p.2⟩ with hg
+  let g : U → Bs := fun p =>
+    ⟨f p, by rw [← himg]; exact mem_image_of_mem f p.2⟩
   have hgc : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hcont).subtype_mk _
   have hgp : IsProperMap g := by
-    refine _root_.isProperMap_iff_isCompact_preimage.mpr ⟨hgc, fun K hK => ?_⟩
+    refine isProperMap_iff_isCompact_preimage.mpr ⟨hgc, fun K hK => ?_⟩
     have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
     have hc := hproper _ (Subtype.coe_image_subset _ _) hK'
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
@@ -38,35 +39,8 @@ theorem relFrontier_image_subset {X Y : Type*} [TopologicalSpace X] [MetricSpace
       change g ⟨q, hqU⟩ ∈ K
       rw [this]
       exact hzK
-  rintro y ⟨⟨p, ⟨hpM, hpU⟩, rfl⟩, hyI⟩
-  by_contra hne
-  set E : Set U := {q | q.1 ∉ interior M} with hE
-  have hEc : IsClosed E := (isOpen_interior.preimage continuous_subtype_val).isClosed_compl
-  have hgE : IsClosed (g '' E) := hgp.isClosedMap E hEc
-  have hpE : g ⟨p, hpU⟩ ∉ g '' E := by
-    rintro ⟨q, hqE, hq⟩
-    have hfq : f q.1 = f p := congrArg Subtype.val hq
-    have hqM : q.1 ∈ M := hsat p hpU q.1 q.2 hfq hpM
-    have hqf : q.1 ∉ frontier M := fun hf => hne ⟨q.1, ⟨hf, q.2⟩, hfq⟩
-    exact hqE (by
-      rw [hM.frontier_eq] at hqf
-      by_contra hqI
-      exact hqf ⟨hqM, hqI⟩)
-  obtain ⟨G, hG, hGE⟩ := isOpen_induced_iff.mp hgE.isOpen_compl
-  apply hyI
-  refine mem_relInterior_iff.mpr ⟨hmaps p hpU, G, hG, ?_, ?_⟩
-  · have : g ⟨p, hpU⟩ ∈ Subtype.val ⁻¹' G := hGE ▸ hpE
-    exact this
-  · rintro z ⟨hzG, hzB⟩
-    obtain ⟨q, hqU, rfl⟩ : z ∈ f '' U := himg ▸ hzB
-    have hgq : g ⟨q, hqU⟩ ∉ g '' E := by
-      have : g ⟨q, hqU⟩ ∈ Subtype.val ⁻¹' G := hzG
-      rw [hGE] at this
-      exact this
-    have hqI : q ∈ interior M := by
-      by_contra h
-      exact hgq ⟨⟨q, hqU⟩, h, rfl⟩
-    exact ⟨q, ⟨interior_subset hqI, hqU⟩, rfl⟩
+  simpa only [relInterior] using
+    DifferentialGeometry.Topology.relFrontier_image_subset_frontier himg hgp hM hsat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 

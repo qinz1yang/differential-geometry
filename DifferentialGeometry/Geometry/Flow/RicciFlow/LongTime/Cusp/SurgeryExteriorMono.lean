@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowMain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Order.IntervalSubgroupMonotonicity
 
 set_option autoImplicit false
 noncomputable section
@@ -33,7 +34,6 @@ theorem hmono_of_residual {L : LateCutFamily F K slices}
   classical
   let kr : ∀ r : ℝ, E.start ≤ r → Subgroup (FundamentalGroup Torus x) := fun r hr =>
     (FundamentalGroup.map (portLoopRegionMap E i q r hr) x).ker
-  let S : Set ℝ := {r | ∀ hr : E.start ≤ r, kr s hs ≤ kr r hr}
   have hcs : L.cores.start ≤ E.start := E.after_cores
   have hball : ∀ (τ : Ici E.start) (P' : Ici E.start → Prop), (∀ᶠ r in 𝓝 τ, P' r) →
       ∃ ε : ℝ, 0 < ε ∧ ∀ r : Ici E.start, |r.1 - τ.1| < ε → P' r := by
@@ -66,32 +66,32 @@ theorem hmono_of_residual {L : LateCutFamily F K slices}
       have e : (⟨E.start, Set.mem_Ici.mpr le_rfl⟩ : Ici E.start) = r := Subtype.ext hr.symm
       have h4 : kr r.1 r.2 = kr E.start le_rfl := by subst e; rfl
       exact h3.trans h4.symm
-  have hsS : s ∈ S := fun hr => le_rfl
-  have hclosed : IsClosed (S ∩ Icc s t) := by
-    refine isClosed_of_closure_subset fun r hr => ?_
-    have hrc : r ∈ closure (Icc s t) :=
-      closure_mono (inter_subset_right : S ∩ Icc s t ⊆ Icc s t) hr
-    have hrI : r ∈ Icc s t := closure_minimal subset_rfl isClosed_Icc hrc
-    refine ⟨?_, hrI⟩
-    rcases eq_or_lt_of_le hrI.1 with h | h
-    · rw [← h]; exact hsS
-    · have hEr : E.start < r := lt_of_le_of_lt hs h
-      obtain ⟨ε, hε, hLε⟩ := hL ⟨r, hEr.le⟩ hEr
-      obtain ⟨r', ⟨hr'S, hr'I⟩, hr'd⟩ := Metric.mem_closure_iff.mp hr ε hε
-      intro hrE
-      have hr'E : E.start ≤ r' := hs.trans hr'I.1
-      have := hLε ⟨r', hr'E⟩ (by rw [← Real.dist_eq]; rw [dist_comm]; exact hr'd)
-      exact (hr'S hr'E).trans this
-  have hstep : ∀ r ∈ S ∩ Ico s t, S ∈ 𝓝[>] r := by
-    rintro r ⟨hrS, hr1, hr2⟩
-    have hrE : E.start ≤ r := hs.trans hr1
-    obtain ⟨ε, hε, hRε⟩ := hR ⟨r, hrE⟩
-    have : Ioo r (r + ε) ⊆ S := by
-      intro r' hr' hr'E
-      have := hRε ⟨r', hr'E⟩ hr'.1.le hr'.2
-      exact (hrS hrE).trans (le_of_eq this.symm)
-    exact mem_of_superset (Ioo_mem_nhdsGT (by linarith)) this
-  have := hclosed.Icc_subset_of_forall_mem_nhdsWithin hsS hstep
-  exact this ⟨hst, le_rfl⟩ (hs.trans hst)
+  let K : ℝ → Subgroup (FundamentalGroup Torus x) := fun r =>
+    if hr : E.start ≤ r then kr r hr else ⊥
+  have hleftK : ∀ r ∈ Ioc s t, ∃ ε > 0, ∀ y ∈ Icc s t, |y - r| < ε → K y ≤ K r := by
+    intro r hr
+    have hrE : E.start < r := lt_of_le_of_lt hs hr.1
+    obtain ⟨ε, hε, hle⟩ := hL ⟨r, hrE.le⟩ hrE
+    refine ⟨ε, hε, fun y hy hyε => ?_⟩
+    have hyE : E.start ≤ y := hs.trans hy.1
+    have hKy : K y = kr y hyE := by simp only [K, dite_eq_left hyE]
+    have hKr : K r = kr r hrE.le := by simp only [K, dite_eq_left hrE.le]
+    rw [hKy, hKr]
+    exact hle ⟨y, hyE⟩ hyε
+  have hrightK : ∀ r ∈ Icc s t, ∃ ε > 0, ∀ y ∈ Icc s t, r ≤ y → y < r + ε → K y = K r := by
+    intro r hr
+    have hrE : E.start ≤ r := hs.trans hr.1
+    obtain ⟨ε, hε, heq⟩ := hR ⟨r, hrE⟩
+    refine ⟨ε, hε, fun y hy hry hyε => ?_⟩
+    have hyE : E.start ≤ y := hs.trans hy.1
+    have hKy : K y = kr y hyE := by simp only [K, dite_eq_left hyE]
+    have hKr : K r = kr r hrE := by simp only [K, dite_eq_left hrE]
+    rw [hKy, hKr]
+    exact heq ⟨y, hyE⟩ hry hyε
+  have hmain := DifferentialGeometry.Topology.monotone_of_local_right_eq_of_local_left_le
+    hst hleftK hrightK
+  have hsK : K s = kr s hs := by simp only [K, dite_eq_left hs]
+  have htK : K t = kr t (hs.trans hst) := by simp only [K, dite_eq_left (hs.trans hst)]
+  simpa only [hsK, htK] using hmain
 
 end DifferentialGeometry.RicciFlow.LongTime

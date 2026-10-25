@@ -8,9 +8,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Function Manifold Set
+open Function _root_.Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH
 

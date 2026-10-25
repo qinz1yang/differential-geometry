@@ -31,7 +31,7 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Spectral
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {Idx : Type*} [Fintype Idx]
 

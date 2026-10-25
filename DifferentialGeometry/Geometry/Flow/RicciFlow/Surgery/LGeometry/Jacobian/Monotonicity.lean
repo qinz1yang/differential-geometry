@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ClosedStart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.StageMonotonicity
+import DifferentialGeometry.Analysis.Calculus.Derivative.AntitoneOffFinite
 
 set_option autoImplicit false
 

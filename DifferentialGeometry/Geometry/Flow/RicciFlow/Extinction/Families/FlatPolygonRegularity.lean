@@ -109,13 +109,6 @@ theorem contMDiffAt_flatPolygon_interior (g : SmoothRiemannianMetric I Q)
   exact flatPolygon_apply_of_mem_Ico g P N γ hN hi hiN ⟨ht.1.le, ht.2⟩
 
 omit [CompleteSpace E] hT2 hCompact hConnected in
-private theorem contMDiffAt_of_contDiffAt_comp_embedding {d : ℕ}
-    (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {f : ℝ → Q} {x : ℝ}
-    (hf : ContDiffAt ℝ ∞ (e.map ∘ f) x) : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ f x := by
-  exact DifferentialGeometry.Geometry.Manifold.contMDiffAt_of_contDiffAt_comp_embedding
-    e.map e.smooth e.isClosedEmbedding.isEmbedding (e.injective_mfderiv (f x)) hf
-
-omit [CompleteSpace E] hT2 hCompact hConnected in
 theorem contMDiff_flatPolygon (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {N : ℕ}
     (hN : 0 < N) (γ : Surgery.Topology.Circle → Q)
@@ -137,7 +130,9 @@ theorem contMDiff_flatPolygon (g : SmoothRiemannianMetric I Q)
       exact (e.smooth.contMDiffAt.comp x
         (contMDiffAt_flatPolygon_interior g P hN γ hi hiN (hseg i hi hiN) hx)).contDiffAt
   intro x
-  exact contMDiffAt_of_contDiffAt_comp_embedding e hglobal.contDiffAt
+  exact DifferentialGeometry.Geometry.Manifold.contMDiffAt_of_contDiffAt_comp_embedding
+    (f := fun t : ℝ => flatPolygon g P N γ (t : Surgery.Topology.Circle)) (x := x)
+    e.map e.smooth e.isClosedEmbedding.isEmbedding (e.injective_mfderiv _) hglobal.contDiffAt
 
 end DifferentialGeometry.RicciFlow.Extinction.Families
 

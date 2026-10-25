@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.DifferentiatedTower
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrameIndependentOperator
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.OrderZero
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -415,44 +416,121 @@ private theorem pureREndoOp_contMDiff (g : SmoothRiemannianMetric I M) (m : ℕ)
   exact (congrArg (TotalSpace.mk' (Tensor0SModel (m + 1) ℝ E)
     (E := fun z : M => Tensor0SSpace (m + 1) I z) x) (hpt x)).symm ▸ rfl
 
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+private lemma pureRGenuineEndoFib_linear_of_perturbation
+    (g : SmoothRiemannianMetric I M) (m : ℕ) (c₁ c₂ : ℝ)
+    (W₁ W₂ : SmoothCcTensor g 0 (m + 1)) (x : M) :
+    pureRGenuineEndoFib (I := I) (M := M) g m
+        (c₁ • W₁ + c₂ • W₂) x =
+      c₁ • pureRGenuineEndoFib (I := I) (M := M) g m W₁ x +
+        c₂ • pureRGenuineEndoFib (I := I) (M := M) g m W₂ x := by
+  classical
+  rw [pureRGenuineEndoFib, pureRGenuineEndoFib, pureRGenuineEndoFib]
+  rw [pureRFrozenEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
+  rw [← map_smul (covGradBundleEquiv (I := I) (M := M) 0 m x) c₁,
+    ← map_smul (covGradBundleEquiv (I := I) (M := M) 0 m x) c₂,
+    ← map_add (covGradBundleEquiv (I := I) (M := M) 0 m x)]
+  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
+  refine ContinuousLinearMap.ext (fun v => ?_)
+  rw [add_apply, smul_apply, smul_apply,
+    pureRFrozenDirCLM_apply, pureRFrozenDirCLM_apply, pureRFrozenDirCLM_apply,
+    Finset.smul_sum, Finset.smul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  have hval : (c₁ • W₁ + c₂ • W₂).toSection x =
+      c₁ • W₁.toSection x + c₂ • W₂.toSection x := by
+    rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
+      SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
+      SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply]
+  rw [hval, map_add, map_smul, map_smul, add_apply, smul_apply, smul_apply,
+    map_add, map_smul, map_smul]
+
+omit [CompactSpace M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma pureRGenuineEndoFib_local_of_perturbation
+    (g : SmoothRiemannianMetric I M) (m : ℕ)
+    (W₁ W₂ : SmoothCcTensor g 0 (m + 1)) (x : M)
+    (hx : W₁.toSection x = W₂.toSection x) :
+    pureRGenuineEndoFib (I := I) (M := M) g m W₁ x =
+      pureRGenuineEndoFib (I := I) (M := M) g m W₂ x := by
+  classical
+  rw [pureRGenuineEndoFib, pureRGenuineEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
+  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
+  refine ContinuousLinearMap.ext (fun v => ?_)
+  rw [pureRFrozenDirCLM_apply, pureRFrozenDirCLM_apply]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [hx]
+
+private theorem pureRGenuineDiffOp_pointwise_linear_local
+    (g : SmoothRiemannianMetric I M) :
+    (∀ (r : ℕ) (c₁ c₂ : ℝ) (W₁ W₂ : SmoothCcTensor g 0 r) (x : M),
+      (pureRGenuineDiffOp (I := I) (M := M) g 0 r (c₁ • W₁ + c₂ • W₂)).toSection x =
+        c₁ • (pureRGenuineDiffOp (I := I) (M := M) g 0 r W₁).toSection x +
+          c₂ • (pureRGenuineDiffOp (I := I) (M := M) g 0 r W₂).toSection x) ∧
+    (∀ (r : ℕ) (W₁ W₂ : SmoothCcTensor g 0 r) (x : M),
+      W₁.toSection x = W₂.toSection x →
+        (pureRGenuineDiffOp (I := I) (M := M) g 0 r W₁).toSection x =
+          (pureRGenuineDiffOp (I := I) (M := M) g 0 r W₂).toSection x) := by
+  constructor
+  · intro r c₁ c₂ W₁ W₂ x
+    cases r with
+    | zero =>
+        have h0 : ∀ W : SmoothCcTensor g 0 0,
+            (pureRGenuineDiffOp (I := I) (M := M) g 0 0 W).toSection x =
+              (0 : TensorRSSpace 0 (0 + 0) I x) := by
+          intro W
+          change (pureRGenuineEndo0 (I := I) (M := M) g 0 W).toSection x =
+            (0 : TensorRSSpace 0 (0 + 0) I x)
+          rw [show pureRGenuineEndo0 (I := I) (M := M) g 0 W = 0 from rfl,
+            SmoothCcTensor.toSection_zero, ContMDiffSection.coe_zero]
+          rfl
+        rw [h0, h0, h0]
+        simp
+    | succ m =>
+        rw [show (pureRGenuineDiffOp (I := I) (M := M) g 0 (m + 1) (c₁ • W₁ + c₂ • W₂)).toSection x =
+              pureRGenuineEndoFib (I := I) (M := M) g m (c₁ • W₁ + c₂ • W₂) x from rfl,
+          show (pureRGenuineDiffOp (I := I) (M := M) g 0 (m + 1) W₁).toSection x =
+              pureRGenuineEndoFib (I := I) (M := M) g m W₁ x from rfl,
+          show (pureRGenuineDiffOp (I := I) (M := M) g 0 (m + 1) W₂).toSection x =
+              pureRGenuineEndoFib (I := I) (M := M) g m W₂ x from rfl,
+          pureRGenuineEndoFib_linear_of_perturbation (I := I) (M := M) g m c₁ c₂ W₁ W₂ x]
+  · intro r W₁ W₂ x hx
+    cases r with
+    | zero =>
+        have h0 : ∀ W : SmoothCcTensor g 0 0,
+            (pureRGenuineDiffOp (I := I) (M := M) g 0 0 W).toSection x =
+              (0 : TensorRSSpace 0 (0 + 0) I x) := by
+          intro W
+          change (pureRGenuineEndo0 (I := I) (M := M) g 0 W).toSection x =
+            (0 : TensorRSSpace 0 (0 + 0) I x)
+          rw [show pureRGenuineEndo0 (I := I) (M := M) g 0 W = 0 from rfl,
+            SmoothCcTensor.toSection_zero, ContMDiffSection.coe_zero]
+          rfl
+        rw [h0, h0]
+    | succ m =>
+        rw [show (pureRGenuineDiffOp (I := I) (M := M) g 0 (m + 1) W₁).toSection x =
+              pureRGenuineEndoFib (I := I) (M := M) g m W₁ x from rfl,
+          show (pureRGenuineDiffOp (I := I) (M := M) g 0 (m + 1) W₂).toSection x =
+              pureRGenuineEndoFib (I := I) (M := M) g m W₂ x from rfl,
+          pureRGenuineEndoFib_local_of_perturbation (I := I) (M := M) g m W₁ W₂ x hx]
+
 theorem exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (g : SmoothRiemannianMetric I M) :
     ∃ Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0),
       ∀ (r : ℕ) (W : SmoothCcTensor g 0 r),
         pureRGenuineDiffOp (I := I) (M := M) g 0 r W =
           operatorFieldApply (I := I) (M := M) g (r + 0) (r + 0) (Φ₀ r) W := by
-  classical
-  refine ⟨fun r => match r with
-    | 0 => 0
-    | (m + 1) =>
-        { toSection :=
-            { toFun := fun x : M => TensorRSSpace.ofCLM (pureREndoOpFib (I := I) (M := M) g m x)
-              contMDiff_toFun := pureREndoOp_contMDiff (I := I) (M := M) g m }
-          hasCompactSupport := HasCompactSupport.of_compactSpace _ }, ?_⟩
-  intro r W
-  cases r with
-  | zero =>
-      apply SmoothCcTensor.ext
-      apply ContMDiffSection.ext
-      intro x
-      rw [show (pureRGenuineDiffOp (I := I) (M := M) g 0 0 W).toSection x =
-            (pureRGenuineEndo0 (I := I) (M := M) g 0 W).toSection x from rfl,
-        show pureRGenuineEndo0 (I := I) (M := M) g 0 W = 0 from rfl,
-        SmoothCcTensor.toSection_zero, ContMDiffSection.coe_zero]
-      rw [operatorFieldApplication_toSection (I := I) (M := M) g 0 0 0 W]
-      rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 0 I x from
-            (0 : SmoothCcTensor g 0 0).toSection x) = 0 from by
-        rw [SmoothCcTensor.toSection_zero, ContMDiffSection.coe_zero]; rfl]
-      rw [ContinuousLinearMap.zero_comp]
-      rfl
-  | succ m =>
-      apply SmoothCcTensor.ext
-      apply ContMDiffSection.ext
-      intro x
-      rw [show (pureRGenuineDiffOp (I := I) (M := M) g 0 (m + 1) W).toSection x =
-            pureRGenuineEndoFib (I := I) (M := M) g m W x from rfl]
-      rw [operatorFieldApplication_toSection (I := I) (M := M) g (m + 1) (m + 1) _ W]
-      rw [pureRGenuineEndoFib_eq_comp (I := I) (M := M) g m W x]
-      rfl
+  obtain ⟨hlinear, hlocal⟩ := pureRGenuineDiffOp_pointwise_linear_local (I := I) (M := M) g
+  obtain ⟨Φ, hΦ⟩ := DifferentialGeometry.Analysis.Spectral.exists_operatorField_apply_eq_of_pointwise_linear_local
+    (I := I) (M := M) g (fun r W => pureRGenuineDiffOp (I := I) (M := M) g 0 r W)
+    hlinear hlocal
+  refine ⟨fun r => ?_, ?_⟩
+  · simpa using Φ r
+  · intro r W
+    apply SmoothCcTensor.ext
+    apply ContMDiffSection.ext
+    intro x
+    rw [operatorFieldApplication_toSection]
+    exact hΦ r W x
 
 theorem exists_proportional_pureRGenuineDiffOp_highOrder (g : SmoothRiemannianMetric I M) :
     ∃ kappaHigh : ℕ → ℕ → ℝ, (∀ p r, 0 ≤ kappaHigh p r) ∧

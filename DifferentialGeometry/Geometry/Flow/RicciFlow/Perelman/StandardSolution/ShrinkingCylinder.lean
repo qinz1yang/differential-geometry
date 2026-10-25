@@ -2,6 +2,7 @@ import Mathlib.Topology.Sequences
 import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Metric.Completeness.Cylinder
 
 set_option autoImplicit false
 noncomputable section
@@ -64,7 +65,8 @@ theorem shrinkingCylinderSolutionOn_isSolutionOn :
 theorem shrinkingCylinderMetric_complete (t : ℝ) :
     RiemannianMetricComplete (shrinkingCylinderMetric (E := E) t) := by
   let : CompactSpace (Metric.sphere (0 : E) 1) := inferInstance
-  exact cylinder_complete_of_compact _
+  exact RiemannianMetricComplete.cylinderMetric_of_compact
+    (scaleMetric (sphereScale t) (sphereScale_pos t) (roundMetric (E := E) (n := 2)))
 
 theorem shrinkingCylinderMetric_scalar_pos {t : ℝ} (ht : t < 1)
     (x : Metric.sphere (0 : E) 1 × ℝ) :

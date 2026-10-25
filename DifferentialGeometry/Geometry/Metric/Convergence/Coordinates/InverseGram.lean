@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
 import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
+import DifferentialGeometry.Analysis.Matrix.InverseNorm
 
 noncomputable section
 

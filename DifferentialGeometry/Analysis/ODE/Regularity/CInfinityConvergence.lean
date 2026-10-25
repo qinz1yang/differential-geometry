@@ -8,7 +8,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Filter Metric Set Topology
+open Filter Metric Set _root_.Topology
 open DifferentialGeometry.Analysis.ODE.Flow
 open scoped ContDiff NNReal
 

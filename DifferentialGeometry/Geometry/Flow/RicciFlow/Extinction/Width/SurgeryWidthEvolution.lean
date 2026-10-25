@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+import DifferentialGeometry.Topology.Manifold.ConnectedComponentDiffeomorph
 
 noncomputable section
 
@@ -69,16 +70,8 @@ theorem canonicalWidth_eq_of_isometry
 
 def componentDiffeomorph (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     (c : ConnectedComponents P.Carrier) :
-    (P.component c).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ P.Carrier where
-  toFun := Subtype.val
-  invFun x := ⟨x, Subsingleton.elim _ _⟩
-  left_inv x := Subtype.ext rfl
-  right_inv _ := rfl
-  contMDiff_toFun := contMDiff_subtype_val
-  contMDiff_invFun := by
-    intro x
-    exact codRestr_contMDiffAt (V := P.componentOpen c)
-      (f := id) (fun _ => Subsingleton.elim _ _) contMDiffAt_id
+    (P.component c).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ P.Carrier :=
+  DifferentialGeometry.Topology.Manifold.connectedComponentDiffeomorph ThreeModel P.Carrier c
 
 theorem componentDiffeomorph_metric (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     (g : P.Metric) (c : ConnectedComponents P.Carrier)

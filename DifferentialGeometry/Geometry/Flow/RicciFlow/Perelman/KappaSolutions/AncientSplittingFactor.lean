@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Metric.Product.Completeness
+import DifferentialGeometry.Topology.Covering.SimplyConnectedProduct
 
 set_option autoImplicit false
 
@@ -47,12 +49,8 @@ local instance ancientSplittingFactorSemilocallySimplyConnected :
 
 private theorem simplyConnectedSpace_of_simplyConnectedSpace_prod_real {X : Type*}
     [TopologicalSpace X] [SimplyConnectedSpace (X × ℝ)] : SimplyConnectedSpace X := by
-  let eR : ContinuousMap.HomotopyEquiv ℝ Unit :=
-    Classical.choice (ContractibleSpace.hequiv ℝ Unit)
-  let e : ContinuousMap.HomotopyEquiv (X × ℝ) X :=
-    ((ContinuousMap.HomotopyEquiv.refl X).prodCongr eR).trans
-      (Homeomorph.prodUnique X Unit).toHomotopyEquiv
-  exact e.simplyConnectedSpace_iff.mp ‹SimplyConnectedSpace (X × ℝ)›
+  exact DifferentialGeometry.Topology.simplyConnectedSpace_of_simplyConnectedSpace_prod_of_contractible
+    (X := X) (Y := ℝ)
 
 theorem connectedSpace_and_simplyConnectedSpace_of_universalCover_product
     (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval)

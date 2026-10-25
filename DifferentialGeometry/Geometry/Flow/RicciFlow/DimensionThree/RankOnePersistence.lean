@@ -15,6 +15,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.TimeRestr
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductQuotient
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.Order.IntervalContinuation
 
 noncomputable section
 
@@ -350,41 +351,6 @@ theorem exists_right_interval_curvatureOperatorImageAt_finrank_eq_one_of_complet
     rw [hrank] at hle
     exact hle
 
-private theorem rank_le_on_interval_of_closed_and_right_extension
-    {a b s : ℝ} (q : ℝ → ℕ) (hs : s ∈ Ioo a b)
-    (hclosed : ∀ v ∈ Ioo s b, IsClosed ({t | q t ≤ 1} ∩ Icc s v))
-    (hzero : ∀ t ∈ Ioo a b, q t = 0 → ∀ u ∈ Ioo a b, q u = 0)
-    (hforward : ∀ t ∈ Ioo a b, q t = 1 →
-      ∃ c ∈ Ioo t b, ∀ u ∈ Ico t c, q u ≤ 1)
-    (hmono : MonotoneOn q (Ioo a b))
-    (hrank : q s = 1) : ∀ t ∈ Ioo a b, q t = 1 := by
-  have hright (v : ℝ) (hv : v ∈ Ioo s b) : q v ≤ 1 := by
-    apply (hclosed v hv).mem_of_ge_of_forall_exists_gt (s := {t | q t ≤ 1})
-      (by simp [hrank]) hv.1.le
-    rintro t ⟨htq, hst, htv⟩
-    change q t ≤ 1 at htq
-    have ht : t ∈ Ioo a b := ⟨hs.1.trans_le hst, htv.trans hv.2⟩
-    have hq : q t = 1 := by
-      have : 1 ≤ q t := by simpa [hrank] using hmono hs ht hst
-      omega
-    obtain ⟨c, ⟨htc, hcb⟩, hc⟩ := hforward t ht hq
-    obtain ⟨u, htu, hu⟩ := exists_between (lt_min htc htv)
-    exact ⟨u, hc u ⟨htu.le, (lt_min_iff.mp hu).1⟩,
-      htu, (lt_min_iff.mp hu).2.le⟩
-  intro t ht
-  rcases le_total t s with hts | hst
-  · have hle : q t ≤ 1 := by simpa [hrank] using hmono ht hs hts
-    have hne : q t ≠ 0 := by
-      intro hz
-      have := hzero t ht hz s hs
-      omega
-    omega
-  · rcases eq_or_lt_of_le hst with rfl | hst
-    · exact hrank
-    · have hle := hright t ⟨hst, ht.2⟩
-      have hge : 1 ≤ q t := by simpa [hrank] using hmono hs ht hst.le
-      omega
-
 theorem curvatureOperatorImageAt_finrank_eq_one_on_interval_of_complete
     [SimplyConnectedSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -438,7 +404,7 @@ theorem curvatureOperatorImageAt_finrank_eq_one_on_interval_of_complete
         ⟨hu.1.trans_le ht.1, ht.2.trans_lt hv.2⟩
       exact curvatureOperatorImageAt_finrank_le_at_later_time S hS hdim huv
         (hsub.trans hreg) (fun t ht => hR t (hsub ht)) x₀ x₀
-  have hall := rank_le_on_interval_of_closed_and_right_extension q hs
+  have hall := MonotoneOn.eq_on_Ioo_of_eq_one_of_isClosed_le_one (q := q) hs
     hclosed hzero hforward hmono hrank
   intro t ht x
   obtain ⟨r, har, hrt⟩ := exists_between ht.1
@@ -544,7 +510,7 @@ theorem curvatureOperatorImageAt_finrank_eq_one_on_interval_of_complete_existenc
         ⟨hu.1.trans_le ht.1, ht.2.trans_lt hv.2⟩
       exact curvatureOperatorImageAt_finrank_le_at_later_time S hS hdim huv
         (hsub.trans hreg) (fun t ht => hR t (hsub ht)) x₀ x₀
-  have hall := rank_le_on_interval_of_closed_and_right_extension q hs
+  have hall := MonotoneOn.eq_on_Ioo_of_eq_one_of_isClosed_le_one (q := q) hs
     hclosed hzero hforward hmono hrank
   intro t ht x
   obtain ⟨r, har, hrt⟩ := exists_between ht.1
@@ -867,7 +833,7 @@ theorem curvatureOperatorImageAt_finrank_eq_one_on_interval_of_compact
         ⟨hu.1.trans_le ht.1, ht.2.trans_lt hv.2⟩
       exact curvatureOperatorImageAt_finrank_le_at_later_time S hS hdim huv
         (hsub.trans hreg) (fun t ht => hR t (hsub ht)) x₀ x₀
-  have hall := rank_le_on_interval_of_closed_and_right_extension q hs
+  have hall := MonotoneOn.eq_on_Ioo_of_eq_one_of_isClosed_le_one (q := q) hs
     hclosed hzero hforward' hmono hrank
   intro t ht x
   obtain ⟨r, har, hrt⟩ := exists_between ht.1

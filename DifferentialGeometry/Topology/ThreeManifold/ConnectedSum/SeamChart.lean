@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+import DifferentialGeometry.Geometry.Metric.Sphere.RadialReflection
+import DifferentialGeometry.Topology.Manifold.ConnectedSum.Collar
 
 noncomputable section
 
@@ -113,6 +115,22 @@ theorem seam_ne_zero (x : Seam) : (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 := by
 
 def seamDir (x : Seam) : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
   unitVec (x : EuclideanSpace ℝ (Fin 3)) (seam_ne_zero x)
+
+theorem coe_seamDir_eq (x : Seam) :
+    ((seamDir x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
+      EuclideanSpace ℝ (Fin 3)) = (‖(x : EuclideanSpace ℝ (Fin 3))‖)⁻¹ •
+        (x : EuclideanSpace ℝ (Fin 3)) := rfl
+
+theorem smul_seamDir (x : Seam) :
+    ‖(x : EuclideanSpace ℝ (Fin 3))‖ •
+      ((seamDir x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
+        EuclideanSpace ℝ (Fin 3)) = (x : EuclideanSpace ℝ (Fin 3)) :=
+  smul_unitVec _ (seam_ne_zero x)
+
+theorem seamDir_eq_general (x : Seam) :
+    seamDir x = SeamCollar.seamDir (n := 3) x := by
+  apply Subtype.ext
+  rw [coe_seamDir_eq, SeamCollar.coe_seamDir_eq]
 
 theorem continuous_seamDir : Continuous (seamDir : Seam → _) := by
   have hnorm : Continuous fun x : Seam => ‖(x : EuclideanSpace ℝ (Fin 3))‖ :=
@@ -252,14 +270,27 @@ theorem seamMap_of_lt_one (x : Seam) (h : ¬ 1 ≤ ‖(x : EuclideanSpace ℝ (F
   unfold seamMap
   rw [ite_eq_right h]
 
+theorem seamMap_eq_general :
+    (seamMap c d a : Seam → ConnectedSumQuotient c d a) =
+      (SeamCollar.seamMap c d a :
+        SeamCollar.Seam 3 → ConnectedSumQuotient c d a) := by
+  funext x
+  by_cases h : 1 ≤ ‖(x : EuclideanSpace ℝ (Fin 3))‖
+  · rw [seamMap_of_one_le c d a x h,
+      SeamCollar.seamMap_of_one_le c d a x h,
+      seamLeft_eq_of_one_le c d a x h,
+      SeamCollar.seamLeft_eq_of_one_le c d a x h]
+    congr 1
+  · have hlt : ‖(x : EuclideanSpace ℝ (Fin 3))‖ < 1 := not_le.mp h
+    rw [seamMap_of_lt_one c d a x h,
+      SeamCollar.seamMap_of_lt_one c d a x h,
+      seamRight_eq_of_lt_one c d a x hlt,
+      SeamCollar.seamRight_eq_of_lt_one c d a x hlt]
+    congr 1
+
 theorem continuous_seamMap : Continuous (seamMap c d a) := by
-  have h : seamMap c d a = fun x : Seam =>
-      if 1 ≤ ‖(x : EuclideanSpace ℝ (Fin 3))‖ then seamLeft c d a x else seamRight c d a x := rfl
-  rw [h]
-  refine continuous_if ?_ ((continuous_seamLeft c d a).continuousOn.mono (Set.subset_univ _))
-    ((continuous_seamRight c d a).continuousOn.mono (Set.subset_univ _))
-  intro x hx
-  exact seamLeft_eq_seamRight_of_norm_eq_one c d a x (frontier_seam_cut hx)
+  rw [seamMap_eq_general]
+  exact (DifferentialGeometry.Topology.seamMap_isOpenEmbedding c d a).continuous
 
 theorem norm_smul_seamDir (x : Seam) {r : ℝ} (hr : 0 ≤ r) :
     ‖r • ((seamDir x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
@@ -406,83 +437,8 @@ theorem eq_of_radialMap_eq_of_lt_one (x y : Seam) (hx : ‖(x : EuclideanSpace �
   exact eq_of_norm_eq_of_seamDir_eq (by linarith) (congrArg Subtype.val huv)
 
 theorem seamMap_injective : Function.Injective (seamMap c d a) := by
-  intro x y hxy
-  by_cases hx : 1 ≤ ‖(x : EuclideanSpace ℝ (Fin 3))‖
-  · by_cases hy : 1 ≤ ‖(y : EuclideanSpace ℝ (Fin 3))‖
-    · rw [seamMap_of_one_le c d a x hx, seamMap_of_one_le c d a y hy,
-        seamLeft_eq_of_one_le c d a x hx, seamLeft_eq_of_one_le c d a y hy] at hxy
-      exact seamDir_eq_of_radialMap_eq c x y hx hy (inl_injective c d a hxy)
-    · have hy' : ‖(y : EuclideanSpace ℝ (Fin 3))‖ < 1 := not_le.mp hy
-      rw [seamMap_of_one_le c d a x hx, seamMap_of_lt_one c d a y hy,
-        seamLeft_eq_of_one_le c d a x hx, seamRight_eq_of_lt_one c d a y hy'] at hxy
-      obtain ⟨z, hz, hz'⟩ := (inl_eq_inr_iff c d a _ _).mp hxy
-      have hzx : ((z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-          EuclideanSpace ℝ (Fin 3)) =
-          ‖(x : EuclideanSpace ℝ (Fin 3))‖ •
-            ((seamDir x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-              EuclideanSpace ℝ (Fin 3)) :=
-        c.chart.toPartialEquiv.injOn (coe_sphere_mem_source c z)
-          (smul_coe_sphere_mem_source c (seamDir x) hx (by linarith [x.2.2]))
-          (congrArg Subtype.val hz)
-      have hzy : ((a z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-          EuclideanSpace ℝ (Fin 3)) =
-          (2 - ‖(y : EuclideanSpace ℝ (Fin 3))‖) •
-            ((a (seamDir y) : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-              EuclideanSpace ℝ (Fin 3)) :=
-        d.chart.toPartialEquiv.injOn (coe_sphere_mem_source d (a z))
-          (smul_coe_sphere_mem_source d (a (seamDir y)) (by linarith [hy'])
-            (by have h := norm_nonneg (y : EuclideanSpace ℝ (Fin 3)); linarith))
-          (congrArg Subtype.val hz')
-      have h1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
-        have hnorm := congrArg (fun w : EuclideanSpace ℝ (Fin 3) => ‖w‖) hzx
-        rw [norm_coe_sphere] at hnorm
-        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith), norm_coe_sphere,
-          mul_one] at hnorm
-        exact hnorm.symm
-      have h2 : ‖(y : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
-        have hnorm := congrArg (fun w : EuclideanSpace ℝ (Fin 3) => ‖w‖) hzy
-        rw [norm_coe_sphere, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith),
-          norm_coe_sphere, mul_one] at hnorm
-        linarith
-      linarith
-  · have hx' : ‖(x : EuclideanSpace ℝ (Fin 3))‖ < 1 := not_le.mp hx
-    by_cases hy : 1 ≤ ‖(y : EuclideanSpace ℝ (Fin 3))‖
-    · rw [seamMap_of_lt_one c d a x hx, seamMap_of_one_le c d a y hy,
-        seamRight_eq_of_lt_one c d a x hx', seamLeft_eq_of_one_le c d a y hy] at hxy
-      obtain ⟨z, hz, hz'⟩ := (inl_eq_inr_iff c d a _ _).mp hxy.symm
-      have hzy : ((z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-          EuclideanSpace ℝ (Fin 3)) =
-          ‖(y : EuclideanSpace ℝ (Fin 3))‖ •
-            ((seamDir y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-              EuclideanSpace ℝ (Fin 3)) :=
-        c.chart.toPartialEquiv.injOn (coe_sphere_mem_source c z)
-          (smul_coe_sphere_mem_source c (seamDir y) hy (by linarith [y.2.2]))
-          (congrArg Subtype.val hz)
-      have hzx : ((a z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-          EuclideanSpace ℝ (Fin 3)) =
-          (2 - ‖(x : EuclideanSpace ℝ (Fin 3))‖) •
-            ((a (seamDir x) : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-              EuclideanSpace ℝ (Fin 3)) :=
-        d.chart.toPartialEquiv.injOn (coe_sphere_mem_source d (a z))
-          (smul_coe_sphere_mem_source d (a (seamDir x)) (by linarith [hx'])
-            (by have h := norm_nonneg (x : EuclideanSpace ℝ (Fin 3)); linarith))
-          (congrArg Subtype.val hz')
-      have h1 : ‖(y : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
-        have hnorm := congrArg (fun w : EuclideanSpace ℝ (Fin 3) => ‖w‖) hzy
-        rw [norm_coe_sphere] at hnorm
-        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith), norm_coe_sphere,
-          mul_one] at hnorm
-        exact hnorm.symm
-      have h2 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
-        have hnorm := congrArg (fun w : EuclideanSpace ℝ (Fin 3) => ‖w‖) hzx
-        rw [norm_coe_sphere, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith),
-          norm_coe_sphere, mul_one] at hnorm
-        linarith
-      linarith
-    · have hy' : ‖(y : EuclideanSpace ℝ (Fin 3))‖ < 1 := not_le.mp hy
-      rw [seamMap_of_lt_one c d a x hx, seamMap_of_lt_one c d a y hy,
-        seamRight_eq_of_lt_one c d a x hx', seamRight_eq_of_lt_one c d a y hy'] at hxy
-      exact eq_of_radialMap_eq_of_lt_one d a x y hx' hy' (inr_injective c d a hxy)
+  rw [seamMap_eq_general]
+  exact (DifferentialGeometry.Topology.seamMap_isOpenEmbedding c d a).injective
 
 noncomputable def unitVecFun (x : EuclideanSpace ℝ (Fin 3)) :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
@@ -538,6 +494,27 @@ noncomputable def reflectMapInv
     (x : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   (2 - ‖x‖) • ((a.symm (unitVecFun x) : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     EuclideanSpace ℝ (Fin 3))
+
+theorem unitVec_eq_geometry_unitVector (x : EuclideanSpace ℝ (Fin 3)) (hx : x ≠ 0) :
+    unitVec x hx = Geometry.unitVector x hx := by
+  apply Subtype.ext
+  rw [unitVec_val, Geometry.unitVector_val]
+
+theorem reflectMap_eq_shellReflect_of_ne
+    (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₜ
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+    {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) :
+    reflectMap a x = Geometry.shellReflect a 2 x := by
+  rw [reflectMap, unitVecFun_of_ne hx, Geometry.shellReflect_of_ne a 2 hx,
+    unitVec_eq_geometry_unitVector x hx]
+
+theorem reflectMapInv_eq_shellReflect_of_ne
+    (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₜ
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+    {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) :
+    reflectMapInv a x = Geometry.shellReflect a.symm 2 x := by
+  rw [reflectMapInv, unitVecFun_of_ne hx, Geometry.shellReflect_of_ne a.symm 2 hx,
+    unitVec_eq_geometry_unitVector x hx]
 
 theorem continuousOn_reflectMap
     (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₜ
@@ -601,55 +578,30 @@ theorem reflectMapInv_reflectMap
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (x : Seam) :
     reflectMapInv a (reflectMap a (x : EuclideanSpace ℝ (Fin 3))) =
       (x : EuclideanSpace ℝ (Fin 3)) := by
-  have hle : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 2 := by linarith [x.2.2]
-  have hnorm : ‖reflectMap a (x : EuclideanSpace ℝ (Fin 3))‖ =
-      2 - ‖(x : EuclideanSpace ℝ (Fin 3))‖ := norm_reflectMap hle
-  have hpos : 0 < 2 - ‖(x : EuclideanSpace ℝ (Fin 3))‖ := by linarith [x.2.2]
-  have hne : reflectMap a (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 := by
-    intro h
-    rw [h, norm_zero] at hnorm
-    linarith
-  have hunit : unitVecFun (reflectMap a (x : EuclideanSpace ℝ (Fin 3))) =
-      a (unitVecFun (x : EuclideanSpace ℝ (Fin 3))) := by
-    refine Subtype.ext ?_
-    rw [unitVecFun_of_ne hne, unitVec_val, hnorm, reflectMap, smul_smul,
-      inv_mul_cancel₀ (ne_of_gt hpos), one_smul]
-  rw [reflectMapInv, hunit, hnorm]
-  rw [show 2 - (2 - ‖(x : EuclideanSpace ℝ (Fin 3))‖) = ‖(x : EuclideanSpace ℝ (Fin 3))‖ from by
-    ring]
-  rw [a.symm_apply_apply]
-  rw [unitVecFun_of_ne (seam_ne_zero x)]
-  exact smul_unitVec _ (seam_ne_zero x)
+  have hx : (x : EuclideanSpace ℝ (Fin 3)) ∈ Geometry.shell 2 := by
+    constructor <;> linarith [x.2.1, x.2.2]
+  have hy : Geometry.shellReflect a 2 (x : EuclideanSpace ℝ (Fin 3)) ∈ Geometry.shell 2 :=
+    Geometry.shellReflect_mapsTo a (by norm_num) hx
+  have hy0 : Geometry.shellReflect a 2 (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 :=
+    norm_ne_zero_iff.mp (ne_of_gt hy.1)
+  rw [reflectMap_eq_shellReflect_of_ne a (seam_ne_zero x),
+    reflectMapInv_eq_shellReflect_of_ne a hy0]
+  exact Geometry.shellReflect_symm_shellReflect a (by norm_num) hx
 
 theorem reflectMap_reflectMapInv
     (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₜ
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (x : Seam) :
     reflectMap a (reflectMapInv a (x : EuclideanSpace ℝ (Fin 3))) =
       (x : EuclideanSpace ℝ (Fin 3)) := by
-  have hle : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 2 := by linarith [x.2.2]
-  have hnorm : ‖reflectMapInv a (x : EuclideanSpace ℝ (Fin 3))‖ =
-      2 - ‖(x : EuclideanSpace ℝ (Fin 3))‖ := norm_reflectMapInv hle
-  have hpos : 0 < 2 - ‖(x : EuclideanSpace ℝ (Fin 3))‖ := by linarith [x.2.2]
-  have hne : reflectMapInv a (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 := by
-    intro h
-    rw [h, norm_zero] at hnorm
-    linarith
-  have hunit : unitVecFun (reflectMapInv a (x : EuclideanSpace ℝ (Fin 3))) =
-      a.symm (unitVecFun (x : EuclideanSpace ℝ (Fin 3))) := by
-    refine Subtype.ext ?_
-    rw [unitVecFun_of_ne hne, unitVec_val, hnorm, reflectMapInv, smul_smul,
-      inv_mul_cancel₀ (ne_of_gt hpos), one_smul]
-  rw [reflectMap, hunit, hnorm,
-    show 2 - (2 - ‖(x : EuclideanSpace ℝ (Fin 3))‖) = ‖(x : EuclideanSpace ℝ (Fin 3))‖ from by
-      ring]
-  rw [a.apply_symm_apply, unitVecFun_of_ne (seam_ne_zero x)]
-  exact smul_unitVec _ (seam_ne_zero x)
-
-theorem smul_seamDir (x : Seam) :
-    ‖(x : EuclideanSpace ℝ (Fin 3))‖ •
-      ((seamDir x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-        EuclideanSpace ℝ (Fin 3)) = (x : EuclideanSpace ℝ (Fin 3)) :=
-  smul_unitVec _ (seam_ne_zero x)
+  have hx : (x : EuclideanSpace ℝ (Fin 3)) ∈ Geometry.shell 2 := by
+    constructor <;> linarith [x.2.1, x.2.2]
+  have hy : Geometry.shellReflect a.symm 2 (x : EuclideanSpace ℝ (Fin 3)) ∈ Geometry.shell 2 :=
+    Geometry.shellReflect_mapsTo a.symm (by norm_num) hx
+  have hy0 : Geometry.shellReflect a.symm 2 (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 :=
+    norm_ne_zero_iff.mp (ne_of_gt hy.1)
+  rw [reflectMapInv_eq_shellReflect_of_ne a (seam_ne_zero x),
+    reflectMap_eq_shellReflect_of_ne a hy0]
+  exact Geometry.shellReflect_shellReflect_symm a (by norm_num) hx
 
 theorem chart_mem_punctured (c : BallChart 3 I M) {x : EuclideanSpace ℝ (Fin 3)}
     (hx : x ∈ c.chart.source) (hx1 : 1 ≤ ‖x‖) :
@@ -660,12 +612,6 @@ theorem chart_mem_punctured (c : BallChart 3 I M) {x : EuclideanSpace ℝ (Fin 3
   have := Metric.mem_ball.mp hy
   rw [dist_zero_right] at this
   linarith
-
-theorem coe_seamDir_eq (x : Seam) :
-    ((seamDir x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-      EuclideanSpace ℝ (Fin 3)) = (‖(x : EuclideanSpace ℝ (Fin 3))‖)⁻¹ •
-        (x : EuclideanSpace ℝ (Fin 3)) := by
-  simp only [seamDir, unitVec_val]
 
 theorem unitVecFun_coe_sphere (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     unitVecFun (z : EuclideanSpace ℝ (Fin 3)) = z := by
@@ -757,39 +703,10 @@ theorem isOpen_image_union_of_boundary_iff {n : ℕ} (c : BallChart n I M) (d : 
     {U : Set c.Punctured} {V : Set d.Punctured} (hU : IsOpen U) (hV : IsOpen V)
     (hUV : ∀ z, c.boundaryMap z ∈ U ↔ d.boundaryMap (a z) ∈ V) :
     IsOpen (inl c d a '' U ∪ inr c d a '' V) := by
-  have hcoe : (adjunctionMk c.boundaryMap (d.boundaryMap ∘ a)) ⁻¹'
-      (inl c d a '' U ∪ inr c d a '' V) = Sum.inl '' U ∪ Sum.inr '' V := by
-    ext s
-    constructor
-    · rintro (⟨p, hpU, hp⟩ | ⟨q, hqV, hq⟩)
-      · cases s with
-        | inl x =>
-            refine Or.inl ⟨x, ?_, rfl⟩
-            rwa [← (inl_injective c d a hp)]
-        | inr y =>
-            obtain ⟨z, hz, hz'⟩ := (inl_eq_inr_iff c d a p y).mp hp
-            refine Or.inr ⟨y, ?_, rfl⟩
-            have hpU' : c.boundaryMap z ∈ U := by rwa [hz]
-            have hV' : d.boundaryMap (a z) ∈ V := (hUV z).mp hpU'
-            rwa [hz'] at hV'
-      · cases s with
-        | inl x =>
-            obtain ⟨z, hz, hz'⟩ := (inl_eq_inr_iff c d a x q).mp hq.symm
-            refine Or.inl ⟨x, ?_, rfl⟩
-            have hV' : d.boundaryMap (a z) ∈ V := by rwa [hz']
-            have hU' : c.boundaryMap z ∈ U := (hUV z).mpr hV'
-            rwa [hz] at hU'
-        | inr y =>
-            refine Or.inr ⟨y, ?_, rfl⟩
-            rwa [← (inr_injective c d a hq)]
-    · rintro (⟨x, hx, rfl⟩ | ⟨y, hy, rfl⟩)
-      · exact Or.inl ⟨x, hx, rfl⟩
-      · exact Or.inr ⟨y, hy, rfl⟩
-  change IsOpen[TopologicalSpace.coinduced
-    (adjunctionMk c.boundaryMap (d.boundaryMap ∘ a)) inferInstance]
-    (inl c d a '' U ∪ inr c d a '' V)
-  rw [isOpen_coinduced, hcoe]
-  exact (isOpenMap_inl U hU).union (isOpenMap_inr V hV)
+  change IsOpen (adjunctionCell c.boundaryMap (fun z => d.boundaryMap (a z)) '' U ∪
+    adjunctionLower (fun z => d.boundaryMap (a z)) '' V)
+  exact DifferentialGeometry.Topology.isOpen_adjunction_image_union c.boundaryMap
+    (fun z => d.boundaryMap (a z)) hU hV hUV
 
 def innerSeamImage (d : BallChart 3 J N)
     (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₜ
@@ -826,34 +743,14 @@ theorem isOpen_outerSeamImage (c : BallChart 3 I M) (W : Set Seam) (hW : IsOpen 
 
 theorem isOpen_reflectMap_image (W : Set Seam) (hW : IsOpen W) :
     IsOpen (reflectMap a '' (Subtype.val '' W)) := by
-  have hWz : IsOpen (Subtype.val '' W) := isOpen_seamShell.isOpenMap_subtype_val W hW
-  have hshell : Subtype.val '' W ⊆ SeamShell := by
-    rintro y ⟨x, -, rfl⟩
-    exact x.2
-  have hpre : IsOpen ({x : EuclideanSpace ℝ (Fin 3) | x ≠ 0} ∩
-      (reflectMapInv a) ⁻¹' (Subtype.val '' W)) :=
-    (continuousOn_reflectMapInv a).isOpen_inter_preimage isOpen_ne hWz
-  have hpre' : IsOpen (SeamShell ∩ (reflectMapInv a) ⁻¹' (Subtype.val '' W)) :=
-    (continuousOn_reflectMapInv_shell a).isOpen_inter_preimage isOpen_seamShell hWz
-  have hset : reflectMap a '' (Subtype.val '' W) =
-      SeamShell ∩ (reflectMapInv a) ⁻¹' (Subtype.val '' W) := by
-    ext y
-    constructor
-    · rintro ⟨x, hxW, rfl⟩
-      have hx := hshell hxW
-      refine ⟨?_, ?_⟩
-      · change (1 / 2 : ℝ) < ‖reflectMap a x‖ ∧ ‖reflectMap a x‖ < 3 / 2
-        rw [norm_reflectMap (by linarith [hx.2])]
-        exact ⟨by linarith [hx.2], by linarith [hx.1]⟩
-      · have h := reflectMapInv_reflectMap a ⟨x, hx⟩
-        change reflectMapInv a (reflectMap a x) ∈ Subtype.val '' W
-        rw [show reflectMapInv a (reflectMap a x) = x from h]
-        exact hxW
-    · rintro ⟨hyshell, hyW⟩
-      refine ⟨reflectMapInv a y, hyW, ?_⟩
-      exact reflectMap_reflectMapInv a ⟨y, hyshell⟩
-  rw [hset]
-  exact hpre'
+  have himg : reflectMap a '' (Subtype.val '' W) =
+      Geometry.shellReflect a 2 '' (Subtype.val '' W) := by
+    apply Set.image_congr
+    intro x hx
+    rcases hx with ⟨y, hy, rfl⟩
+    exact reflectMap_eq_shellReflect_of_ne a (seam_ne_zero y)
+  rw [himg]
+  exact SeamCollar.isOpen_shellReflect_image_seam a hW
 
 theorem isOpen_innerSeamImage (W : Set Seam) (hW : IsOpen W) :
     IsOpen (innerSeamImage d a W) := by
@@ -998,10 +895,8 @@ theorem boundary_compat (W : Set Seam)
     rfl
 
 theorem seamMap_isOpenMap : IsOpenMap (seamMap c d a) := by
-  intro W hW
-  rw [seamMap_image_eq c d a W]
-  exact isOpen_image_union_of_boundary_iff c d a
-    (isOpen_outerSeamImage c W hW) (isOpen_innerSeamImage d a W hW) (boundary_compat c d a W)
+  rw [seamMap_eq_general]
+  exact (DifferentialGeometry.Topology.seamMap_isOpenEmbedding c d a).isOpenMap
 
 theorem seamMap_eq_inl_chart (x : Seam) (h : 1 ≤ ‖(x : EuclideanSpace ℝ (Fin 3))‖) :
     seamMap c d a x = inl c d a
@@ -1020,9 +915,9 @@ theorem seamMap_eq_inr_chart (x : Seam) (h : ‖(x : EuclideanSpace ℝ (Fin 3))
   congr 1
   exact radialMap_a_seamDir_eq d a x h
 
-theorem isOpenEmbedding_seamMap : IsOpenEmbedding (seamMap c d a) :=
-  IsOpenEmbedding.of_continuous_injective_isOpenMap (continuous_seamMap c d a)
-    (seamMap_injective c d a) (seamMap_isOpenMap c d a)
+theorem isOpenEmbedding_seamMap : IsOpenEmbedding (seamMap c d a) := by
+  rw [seamMap_eq_general]
+  exact DifferentialGeometry.Topology.seamMap_isOpenEmbedding c d a
 
 end ConnectedSumQuotient
 

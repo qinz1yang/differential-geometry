@@ -102,8 +102,13 @@ theorem volume_riemannianBallOf_le_exp_mul_of_rmNormSq_le
   have hmeas : MeasurableSet (riemannianBallOf (S.base.metric T) x ρ) :=
     (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.base.metric T) x)
       continuous_const).measurableSet
-  have hvol := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
-    (I := I) (M := M) (S.base.metric t) (S.base.metric T) (Real.exp_pos (2 * A)) hmeas hdown
+  have hrestrict := DifferentialGeometry.Integral.Measure.volumeMeasure_restrict_le
+    (I := I) (M := M) (S.base.metric t) (S.base.metric T)
+    (Q := Real.exp (2 * A)) (Real.exp_pos (2 * A)) hmeas hdown
+  have hvol := Measure.le_iff.mp hrestrict
+    (riemannianBallOf (S.base.metric T) x ρ) hmeas
+  simp only [Measure.restrict_apply hmeas, Measure.smul_apply, smul_eq_mul,
+    inter_self] at hvol
   rw [hsqrtPow] at hvol
   exact hvol.trans (mul_le_mul' le_rfl (measure_mono hsub))
 

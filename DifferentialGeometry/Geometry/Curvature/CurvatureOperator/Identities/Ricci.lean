@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Geometry.Connection.Hessian.Metric
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -419,53 +420,18 @@ theorem inner_cov_gradFun_eq_abstractHessian [I.Boundaryless]
     g.inner x ((LeviCivita (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x (X x)) (Y x) =
       abstractHessian (I := I) g f x (X x) (Y x) := by
-  classical
-  set cov := LeviCivita (I := I) g with hcov
-  set θ : Π b : M, TangentSpace I b →L[ℝ] ℝ := mvfderiv (I := I) f with hθ_def
-  have h_grad_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y
-        (gradFun (I := I) g f y)) :=
-    gradFun_contMDiff_total (I := I) g hf
-  have h_grad_at : MDiffAt (T% (fun b => gradFun (I := I) g f b)) x :=
-    (h_grad_smooth x).mdifferentiableAt (by simp)
-  have hY_at : MDiffAt (T% Y) x := (hY x).mdifferentiableAt (by simp)
-  have hθ_at : MDiffAtCotangent θ x := by
-    have hext_smooth :=
-      cotangentCov_mvfderiv_smooth (I := I) hf
-    exact (hext_smooth x).mdifferentiableAt (by simp)
-  have hpair := cotangentCov_dualPairing cov hθ_at h_grad_at (X x)
-  have hpair' := cotangentCov_dualPairing cov hθ_at hY_at (X x)
-  have h_eq_fn : (fun b : M => mvfderiv (I := I) f b (Y b)) =
-      (fun b : M => g.inner b (gradFun (I := I) g f b) (Y b)) := by
-    funext b
-    exact (gradFun_metricDual_mvfderiv (I := I) g f b (Y b)).symm
-  have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply h_grad_at hY_at (X x)
-  have hmc' : mvfderiv (I := I) (fun b => g.inner b (gradFun (I := I) g f b) (Y b)) x (X x) =
-      g.inner x (cov.toFun (fun b => gradFun (I := I) g f b) x (X x)) (Y x) +
-        g.inner x (gradFun (I := I) g f x) (cov.toFun Y x (X x)) := by
-    have hext_eq : mvfderiv (I := I) (fun b => g.inner b (gradFun (I := I) g f b) (Y b)) x (X x)
-      =
-        (mfderiv I 𝓘(ℝ) (fun b : M => g.inner b (gradFun (I := I) g f b) (Y b)) x) (X x) := rfl
-    rw [hext_eq, hmc]
-  have h_lhs_eq : mvfderiv (I := I) (fun b : M => θ b (Y b)) x (X x) =
-      mvfderiv (I := I) (fun b : M => g.inner b (gradFun (I := I) g f b) (Y b)) x (X x) := by
-    have h_eq : (fun b : M => θ b (Y b)) =
-        (fun b : M => g.inner b (gradFun (I := I) g f b) (Y b)) := h_eq_fn
-    rw [h_eq]
-  rw [h_lhs_eq] at hpair'
-  have h_grad_inner : g.inner x (gradFun (I := I) g f x) (cov.toFun Y x (X x)) =
-      θ x (cov.toFun Y x (X x)) := by
-    rw [gradFun_metricDual_mvfderiv (I := I) g f x (cov.toFun Y x (X x))]
-  have hkey : g.inner x (cov.toFun (fun b => gradFun (I := I) g f b) x (X x)) (Y x) =
-      ((cotangentCov cov).toFun θ x (X x)) (Y x) := by
-    have hlhs : mvfderiv (I := I) (fun b => g.inner b (gradFun (I := I) g f b) (Y b)) x (X x) =
-        g.inner x (cov.toFun (fun b => gradFun (I := I) g f b) x (X x)) (Y x) +
-          g.inner x (gradFun (I := I) g f x) (cov.toFun Y x (X x)) := hmc'
-    rw [h_grad_inner] at hlhs
-    have h := hlhs.symm.trans hpair'
-    linarith [h]
-  rw [hkey]
-  rfl
+  have : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y) := hY
+  have hbridge :
+      abstractHessian (I := I) g f x =
+        (CovariantDerivative.trivial I M ℝ).hessian
+          (LeviCivita (I := I) g) f x := by
+    rw [CovariantDerivative.hessian_trivial_eq_cotangentCov (I := I)
+      (LeviCivita (I := I) g) (hf.contMDiffAt.of_le (by norm_num))]
+    rfl
+  rw [hbridge]
+  exact (CovariantDerivative.hessian_eq_inner_cov_gradient_of_metricCompatible
+    (I := I) g (LeviCivita (I := I) g) (LeviCivita_isMetricCompatible (I := I) g)
+    hf x (X x) (Y x)).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

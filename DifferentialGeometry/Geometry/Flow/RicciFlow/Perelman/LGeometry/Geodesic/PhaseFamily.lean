@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Extension
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -782,5 +783,51 @@ theorem exists_lRegularizedGeodesicFamily_to_time_of_smooth_phase
   exact lRegularizedSolution_eqOn S hS T hK hKconn hsK hJ hconn hs0
     (hcurves a0 haU).2.2 hγ ((hcurves a0 haU).1.trans hstart.symm)
     ((hcurves a0 haU).2.1.trans hvel.symm)
+
+theorem exists_lRegularizedGeodesicFamily_of_contMDiffOn_one
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    {γ : ℝ → M} {b : ℝ} (hb : 0 < b)
+    (hc1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 b))
+    (hclock : ∀ r ∈ Icc 0 b, T - r ^ 2 ∈ D.regular)
+    (hgeo : IsLRegularizedGeodesicOn S T γ (Ioo 0 b)) :
+    ∃ Z : E, ∃ V : Set E, IsOpen V ∧ Z ∈ V ∧
+      ∃ K : Set ℝ, IsOpen K ∧ IsConnected K ∧ (0 : ℝ) ∈ K ∧ K ⊆ Iio b ∧
+        ∃ α : E × ℝ → M,
+          ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ K) ∧
+          (∀ z ∈ V, α (z, 0) = γ 0 ∧
+            lVelocity (I := I) (fun r => α (z, r)) 0 = (2 : ℝ) • z ∧
+            IsLRegularizedGeodesicOn S T (fun r => α (z, r)) K) ∧
+          EqOn (fun r => α (Z, r)) γ (K ∩ Ici 0) := by
+  obtain ⟨η, hηeq, e, he, hηgeo⟩ :=
+    exists_lRegularizedExtOn S hS T 0 b hb γ hc1 hclock (fun r hr => (hgeo r hr).2)
+  let J : Set ℝ := Ioo (0 - e) (b + e)
+  have h0J : (0 : ℝ) ∈ J := ⟨by linarith, by linarith⟩
+  have hη0 : η 0 = γ 0 := hηeq ⟨le_rfl, hb.le⟩
+  let Z : E := (1 / 2 : ℝ) • lVelocity (I := I) η 0
+  have hZ : (2 : ℝ) • Z = lVelocity (I := I) η 0 := by
+    change (2 : ℝ) • ((1 / 2 : ℝ) • (lVelocity (I := I) η 0 : E)) = _
+    rw [smul_smul]
+    norm_num
+  let ζ : E → TangentBundle I M := fun z => ⟨γ 0, (2 : ℝ) • z⟩
+  have hζ : ContMDiff 𝓘(ℝ, E) I.tangent ∞ ζ :=
+    (DifferentialGeometry.contMDiff_tangentFiber (I := I) (n := ∞) (γ 0)).comp
+      (show ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun z : E => (2 : ℝ) • z) from
+        (contDiff_const.smul contDiff_id).contMDiff)
+  obtain ⟨V, hV, hZV, _, C, hC, hCconn, h0C, _, α, hα, hcurves, hcenter⟩ :=
+    exists_lRegularizedGeodesicFamily_to_time_of_smooth_phase S hS T
+      isOpen_univ (mem_univ Z) ζ hζ.contMDiffOn isOpen_Ioo isPreconnected_Ioo h0J h0J
+      hη0 hZ.symm hηgeo
+  let K : Set ℝ := C ∩ J ∩ Iio b
+  have h0K : (0 : ℝ) ∈ K := ⟨⟨h0C, h0J⟩, hb⟩
+  have hKconn : IsPreconnected K :=
+    ((hCconn.ordConnected.inter ordConnected_Ioo).inter ordConnected_Iio).isPreconnected
+  refine ⟨Z, V, hV, hZV, K, (hC.inter isOpen_Ioo).inter isOpen_Iio,
+    ⟨⟨0, h0K⟩, hKconn⟩, h0K, inter_subset_right, α,
+    hα.mono (prod_mono subset_rfl (inter_subset_left.trans inter_subset_left)), ?_, ?_⟩
+  · intro z hz
+    obtain ⟨hpos, hvel, hgeoz⟩ := hcurves z hz
+    exact ⟨hpos, hvel, fun r hr => hgeoz r hr.1.1⟩
+  · intro r hr
+    exact (hcenter hr.1.1).trans (hηeq ⟨hr.2, hr.1.2.le⟩)
 
 end DifferentialGeometry.RicciFlow.Perelman

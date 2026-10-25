@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.St
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderIdentification
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Metric.PositiveDefiniteFamily
+import DifferentialGeometry.Geometry.Metric.Family.ChartGramContinuity
 
 noncomputable section
 open Set Filter Bundle Manifold
@@ -29,22 +31,37 @@ theorem not_exists_continuous_metric_extension_shrinkingCylinder :
     change (1 : ℝ) = 0 at h'
     exact one_ne_zero h'
   let A := (roundMetric (E := E3) (n := 2)).inner x.1 v.1 v.1
-  have he : EqOn (fun t => (g t).inner x v v) (fun t => 2 * (1 - t) * A) (Ico 0 1) := by
-    intro t ht
-    change (g t).inner x v v = 2 * (1 - t) * A
-    rw [heq t ht, shrinkingCylinderMetric_inner ht.2]
-    simp only [v, mul_zero, add_zero, A]
-  have hg : ContinuousOn (fun t => (g t).inner x v v) (closure (Ico (0 : ℝ) 1)) := by
-    rw [closure_Ico (by norm_num : (0 : ℝ) ≠ 1)]
-    exact hcont x v v
-  have ha : ContinuousOn (fun t => 2 * (1 - t) * A) (closure (Ico (0 : ℝ) 1)) := by
-    fun_prop
-  have hzero := he.of_subset_closure hg ha subset_closure Subset.rfl
-  have hm : (1 : ℝ) ∈ closure (Ico (0 : ℝ) 1) := by
-    rw [closure_Ico (by norm_num : (0 : ℝ) ≠ 1)]
-    exact ⟨zero_le_one, le_rfl⟩
-  have hz : (g 1).inner x v v = 0 := by simpa using hzero hm
-  exact (ne_of_gt ((g 1).pos x v hv)) hz
+  let g' : ℝ → TangentSpace IC x →L[ℝ] TangentSpace IC x →L[ℝ] ℝ :=
+    fun t => (g t).inner x
+  apply DifferentialGeometry.Geometry.Metric.not_exists_continuous_posDef_extension_of_tendsto_zero
+    g' hv
+  · simpa only [g'] using hcont x v v
+  · intro t ht w hw
+    exact (g t).pos x w hw
+  · have hIoo : Ioo (0 : ℝ) 1 ∈ 𝓝[<] 1 := by
+      rw [show Ioo (0 : ℝ) 1 = Ioi 0 ∩ Iio 1 from rfl]
+      rw [← nhdsWithin_inter_of_mem (s := Ioi (0 : ℝ)) (t := Iio 1)
+        (nhdsWithin_le_nhds (Ioi_mem_nhds zero_lt_one))]
+      exact self_mem_nhdsWithin
+    have hIco : Ico (0 : ℝ) 1 ∈ 𝓝[<] 1 :=
+      mem_of_superset hIoo (fun t ht => ⟨ht.1.le, ht.2⟩)
+    have heq' : (fun t => g' t v v) =ᶠ[𝓝[<] 1] (fun t => 2 * (1 - t) * A) := by
+      refine eventuallyEq_of_mem hIco ?_
+      intro t ht
+      change (g t).inner x v v = 2 * (1 - t) * A
+      rw [heq t ht, shrinkingCylinderMetric_inner ht.2]
+      simp only [v, mul_zero, add_zero, A]
+    have hlim : Tendsto (fun t : ℝ => 2 * (1 - t) * A) (𝓝[<] 1) (𝓝 0) := by
+      have h1 : Tendsto (fun t : ℝ => 1 - t) (𝓝[<] 1) (𝓝 0) := by
+        simpa using (tendsto_const_nhds.sub
+          ((tendsto_id : Tendsto (fun t : ℝ => t) (𝓝 1) (𝓝 1)).mono_left
+            nhdsWithin_le_nhds) :
+          Tendsto (fun t : ℝ => (1 : ℝ) - t) (𝓝[<] 1) (𝓝 (1 - 1)))
+      have h2 : Tendsto (fun t : ℝ => 2 * (1 - t) * A) (𝓝[<] 1)
+          (𝓝 (2 * 0 * A)) :=
+        (tendsto_const_nhds.mul h1).mul_const A
+      simpa using h2
+    exact (tendsto_congr' heq').mpr hlim
 
 private theorem metric_inner_continuousOn_of_gram
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -57,10 +74,8 @@ private theorem metric_inner_continuousOn_of_gram
         (A ×ˢ (trivializationAt E (TangentSpace I) q).baseSet))
     (x : M) (v w : TangentSpace I x) :
     ContinuousOn (fun t => (g t).inner x v w) A := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  exact (tensor0SEvalCLM (I := I) (vec2 v w)).continuous.comp_continuousOn
-    (metricCovDeriv_contDiffOn_time g A hgram (g 0) 0 x).continuousOn
+  exact DifferentialGeometry.Geometry.Metric.continuousOn_inner_of_chartGram_contMDiffOn
+    g (A := A) hgram x v w
 
 private theorem cylinderCopy_extension_impossible
     (g : ℝ → SmoothRiemannianMetric (𝓡 3) cylinderReferenceCopy.Q)

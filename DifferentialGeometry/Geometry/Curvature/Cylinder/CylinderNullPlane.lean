@@ -13,7 +13,7 @@ open _root_.Bundle Module
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)

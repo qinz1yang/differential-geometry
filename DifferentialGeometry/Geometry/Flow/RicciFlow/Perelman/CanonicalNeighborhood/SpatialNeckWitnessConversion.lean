@@ -50,9 +50,8 @@ private theorem metricDerivNorm_eq_tensor02_error
     (g h : SmoothRiemannianMetric SpatialNeckCylinderModel N) (a : ℕ) (z : N) :
     metricDerivNorm a g h h z = tensor02CovDerivNormWith a
       (metricTensorField g - metricTensorField h) h h z := by
-  unfold metricDerivNorm tensor02CovDerivNormWith
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_sub]
-  rfl
+  exact (tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm
+    g h h a z).symm
 
 private theorem cylinderReference_axial_normalized_inner (C : CylinderReference)
     (w : SpatialNeckCylinder) (v v' : TangentSpace SpatialNeckCylinderModel w) :

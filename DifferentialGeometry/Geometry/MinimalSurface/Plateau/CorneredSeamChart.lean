@@ -4,6 +4,7 @@ import Mathlib.Topology.Instances.Int
 import Mathlib.Analysis.Complex.Convex
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredJordanDisk
 import DifferentialGeometry.Topology.Manifold.InverseFunction
+import DifferentialGeometry.Topology.Planar.SeamChart
 
 set_option autoImplicit false
 noncomputable section
@@ -154,22 +155,13 @@ theorem IsCorneredJordanDisk.exists_seamTube_partialDiffeomorph
     (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞,
       (0 : ℂ) ∈ Φ.source ∧ EqOn (seamTube c t₀) Φ Φ.source := by
-  obtain ⟨ε, hε, hc, hd⟩ := h.exists_contDiffOn_ball ht₀
-  let V : Set ℂ := (fun z : ℂ => t₀ + z.re) ⁻¹' Metric.ball t₀ ε
-  have hV : IsOpen V := Metric.isOpen_ball.preimage (continuous_const.add continuous_re)
-  have h0V : (0 : ℂ) ∈ V := by simp [V, hε]
-  have hball : Metric.ball t₀ ε ∈ 𝓝 t₀ := Metric.ball_mem_nhds t₀ hε
-  have hdc : ContDiffOn ℝ ∞ (deriv c) (Metric.ball t₀ ε) :=
-    hc.deriv_of_isOpen Metric.isOpen_ball (by simp)
-  have hL := hasFDerivAt_seamTube ((hc.contDiffAt hball).differentiableAt (by simp))
-    ((hdc.contDiffAt hball).differentiableAt (by simp))
-  have hΘ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (seamTube c t₀) V :=
-    contMDiffOn_iff_contDiffOn.mpr (contDiffOn_seamTube hc)
-  have hinv : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (seamTube c t₀) 0).IsInvertible := by
-    rw [mfderiv_eq_fderiv, hL.fderiv]
-    exact isInvertible_mul (hd t₀ (Metric.mem_ball_self hε))
-  exact DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
-    hV h0V hΘ hinv
+  obtain ⟨ε, hε, hc, hderiv⟩ := h.exists_contDiffOn_ball ht₀
+  obtain ⟨Φ, h0, hΦ⟩ :=
+    DifferentialGeometry.Topology.Planar.exists_seamPartialDiffeomorph_of_contDiffOn
+      ⟨ε, hε, hc⟩ (hderiv t₀ (Metric.mem_ball_self hε))
+  refine ⟨Φ, h0, ?_⟩
+  intro z hz
+  simpa only [seamTube] using hΦ hz
 
 theorem subset_interior_or_compl {Ω s : Set ℂ} (hΩ : IsClosed Ω) (hs : IsPreconnected s)
     (hfr : ∀ y ∈ s, y ∉ frontier Ω) : s ⊆ interior Ω ∨ s ⊆ Ωᶜ := by
@@ -195,28 +187,10 @@ theorem seam_chart_of_sides {Ω : Set ℂ} (hΩ : IsClosed Ω) {w : ℂ} {δ : �
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, 0 ≤ z.im → χ z ∉ interior Ω) ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, z.im ≤ 0 → χ z ∈ Ω) ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, z.im < 0 → χ z ∈ interior Ω) := by
-  let χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ :=
-    A.toDiffeomorph.toPartialDiffeomorph.trans Φ
-  have hχ : ∀ z, χ z = Φ (A z) := fun z => rfl
-  refine ⟨χ, fun z hz => ⟨mem_univ _, hsrc z hz⟩, ?_, ?_, ?_, ?_, ?_⟩
-  · rintro _ ⟨z, hz, rfl⟩
-    rw [hχ]
-    exact himg z hz
-  · rw [hχ]
-    exact h0
-  · intro z hz him hint
-    rw [hχ] at hint
-    rcases him.lt_or_eq with hpos | hzero
-    · exact hup z hz hpos (interior_subset hint)
-    · exact disjoint_interior_frontier.ne_of_mem hint (hreal z hz hzero.symm) rfl
-  · intro z hz him
-    rw [hχ]
-    rcases him.lt_or_eq with hneg | hzero
-    · exact interior_subset (hdown z hz hneg)
-    · exact hΩ.frontier_subset (hreal z hz hzero)
-  · intro z hz him
-    rw [hχ]
-    exact hdown z hz him
+  obtain ⟨χ, h1, h2, h3, h4, h5, h6, -⟩ :=
+    DifferentialGeometry.Topology.Planar.seam_chart_of_sides_of_partialDiffeomorph
+      hΩ Φ A hsrc himg h0 hup hreal hdown
+  exact ⟨χ, h1, h2, h3, h4, h5, h6⟩
 
 theorem exists_seam_chart {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
     (h : IsCorneredJordanDisk Ω c Cr) {t₀ : ℝ} (ht₀ : ∀ s ∈ Cr, ∀ m : ℤ, t₀ ≠ s + m)
@@ -227,141 +201,8 @@ theorem exists_seam_chart {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, 0 ≤ z.im → χ z ∉ interior Ω) ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, z.im ≤ 0 → χ z ∈ Ω) ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, z.im < 0 → χ z ∈ interior Ω) := by
-  have hΩ : IsClosed Ω := h.1.isClosed
-  obtain ⟨Φ, h0, hΦ⟩ := h.exists_seamTube_partialDiffeomorph ht₀
-  have hΘ0 : seamTube c t₀ 0 = c t₀ := by simpa using seamTube_ofReal c t₀ 0
-  have hΦ0 : Φ 0 = c t₀ := (hΦ h0).symm.trans hΘ0
-  obtain ⟨r₀, hr₀, hr₀s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (Φ.open_source.mem_nhds h0)
-  obtain ⟨κ, hκ, hloc⟩ := h.exists_local_boundary t₀ hr₀
-  have hΦc : ContinuousAt Φ 0 :=
-    Φ.contMDiffOn_toFun.continuousOn.continuousAt (Φ.open_source.mem_nhds h0)
-  obtain ⟨r₁, hr₁, hr₁b⟩ := Metric.continuousAt_iff.mp hΦc (min δ κ) (lt_min hδ hκ)
-  set r : ℝ := min (r₀ / 2) (r₁ / 2) with hrdef
-  have hr : 0 < r := lt_min (half_pos hr₀) (half_pos hr₁)
-  have hrr₀ : r < r₀ := (min_le_left _ _).trans_lt (half_lt_self hr₀)
-  have hrr₁ : r < r₁ := (min_le_right _ _).trans_lt (half_lt_self hr₁)
-  have hsrc : ∀ z ∈ Metric.ball (0 : ℂ) r, z ∈ Φ.source := fun z hz =>
-    hr₀s (Metric.ball_subset_closedBall (Metric.ball_subset_ball hrr₀.le hz))
-  have hnear : ∀ z ∈ Metric.ball (0 : ℂ) r, dist (Φ z) (c t₀) < min δ κ := by
-    intro z hz
-    rw [← hΦ0]
-    exact hr₁b (Metric.ball_subset_ball hrr₁.le hz)
-  have hF1 : ∀ z ∈ Metric.ball (0 : ℂ) r, z.im = 0 → Φ z ∈ frontier Ω := by
-    intro z hz him
-    have hzr : z = (z.re : ℂ) := by apply Complex.ext <;> simp [him]
-    rw [← hΦ (hsrc z hz), hzr, seamTube_ofReal, h.2.2.1]
-    exact mem_range_self _
-  have hF2 : ∀ z ∈ Metric.ball (0 : ℂ) r, z.im ≠ 0 → Φ z ∉ frontier Ω := by
-    intro z hz him hfr
-    obtain ⟨x, hx, hxc⟩ := hloc _ hfr ((hnear z hz).trans_le (min_le_right _ _))
-    have hxs : (x : ℂ) ∈ Φ.source := hr₀s (by
-      rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs]
-      exact hx.le)
-    have hΦx : Φ (x : ℂ) = c (t₀ + x) := (hΦ hxs).symm.trans (seamTube_ofReal c t₀ x)
-    have heq : z = (x : ℂ) := Φ.toPartialEquiv.injOn (hsrc z hz) hxs (hxc.trans hΦx.symm)
-    apply him
-    rw [heq, ofReal_im]
-  let Up : Set ℂ := Metric.ball (0 : ℂ) r ∩ {z | 0 < z.im}
-  let Dn : Set ℂ := Metric.ball (0 : ℂ) r ∩ {z | z.im < 0}
-  have hΦcont : ContinuousOn Φ (Metric.ball (0 : ℂ) r) :=
-    Φ.contMDiffOn_toFun.continuousOn.mono hsrc
-  have hUp : Φ '' Up ⊆ interior Ω ∨ Φ '' Up ⊆ Ωᶜ := by
-    refine subset_interior_or_compl hΩ ?_ ?_
-    · exact ((convex_ball _ _).inter (convex_halfSpace_im_gt 0)).isPreconnected.image _
-        (hΦcont.mono inter_subset_left)
-    · rintro _ ⟨z, hz, rfl⟩
-      exact hF2 z hz.1 (ne_of_gt hz.2)
-  have hDn : Φ '' Dn ⊆ interior Ω ∨ Φ '' Dn ⊆ Ωᶜ := by
-    refine subset_interior_or_compl hΩ ?_ ?_
-    · exact ((convex_ball _ _).inter (convex_halfSpace_im_lt 0)).isPreconnected.image _
-        (hΦcont.mono inter_subset_left)
-    · rintro _ ⟨z, hz, rfl⟩
-      exact hF2 z hz.1 (ne_of_lt hz.2)
-  have hO : IsOpen (Φ '' Metric.ball (0 : ℂ) r) :=
-    Φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball hsrc
-  have hwO : c t₀ ∈ Φ '' Metric.ball (0 : ℂ) r := ⟨0, Metric.mem_ball_self hr, hΦ0⟩
-  have hwfr : c t₀ ∈ frontier Ω := by
-    rw [← hΦ0]
-    exact hF1 0 (Metric.mem_ball_self hr) (by simp)
-  have hcases : (Φ '' Up ⊆ Ωᶜ ∧ Φ '' Dn ⊆ interior Ω) ∨
-      (Φ '' Up ⊆ interior Ω ∧ Φ '' Dn ⊆ Ωᶜ) := by
-    rcases hUp with hU | hU <;> rcases hDn with hD | hD
-    · exfalso
-      have hOΩ : Φ '' Metric.ball (0 : ℂ) r ⊆ Ω := by
-        rintro _ ⟨z, hz, rfl⟩
-        rcases lt_trichotomy z.im 0 with hlt | heq | hgt
-        · exact interior_subset (hD ⟨z, ⟨hz, hlt⟩, rfl⟩)
-        · exact hΩ.frontier_subset (hF1 z hz heq)
-        · exact interior_subset (hU ⟨z, ⟨hz, hgt⟩, rfl⟩)
-      exact disjoint_interior_frontier.ne_of_mem (interior_maximal hOΩ hO hwO) hwfr rfl
-    · exact Or.inr ⟨hU, hD⟩
-    · exact Or.inl ⟨hU, hD⟩
-    · exfalso
-      have hcl : c t₀ ∈ closure (interior Ω) := by
-        rw [h.closure_interior]
-        exact hΩ.frontier_subset hwfr
-      obtain ⟨y, hyO, hyint⟩ := mem_closure_iff.mp hcl _ hO hwO
-      obtain ⟨z, hz, rfl⟩ := hyO
-      rcases lt_trichotomy z.im 0 with hlt | heq | hgt
-      · exact hD ⟨z, ⟨hz, hlt⟩, rfl⟩ (interior_subset hyint)
-      · exact disjoint_interior_frontier.ne_of_mem hyint (hF1 z hz heq) rfl
-      · exact hU ⟨z, ⟨hz, hgt⟩, rfl⟩ (interior_subset hyint)
-  have ha : (0 : ℝ) < r / 2 := half_pos hr
-  let S : ℂ ≃L[ℝ] ℂ := (LinearEquiv.smulOfNeZero ℝ ℂ (r / 2) ha.ne').toContinuousLinearEquiv
-  have hS : ∀ z, S z = ((r / 2 : ℝ) : ℂ) * z := fun z => by
-    change (r / 2 : ℝ) • z = _
-    rw [Complex.real_smul]
-  have hSball : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ w : ℂ, ‖w‖ = ‖z‖ →
-      ((r / 2 : ℝ) : ℂ) * w ∈ Metric.ball (0 : ℂ) r := by
-    intro z hz w hw
-    rw [Metric.mem_ball, dist_zero_right, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos ha, hw]
-    have : ‖z‖ ≤ 1 := by simpa using hz
-    nlinarith
-  have himg : ∀ w ∈ Metric.ball (0 : ℂ) r, Φ w ∈ Metric.ball (c t₀) δ := fun w hw =>
-    Metric.mem_ball.mpr ((hnear w hw).trans_le (min_le_left _ _))
-  rcases hcases with ⟨hU, hD⟩ | ⟨hU, hD⟩
-  · refine seam_chart_of_sides hΩ Φ S ?_ ?_ ?_ ?_ ?_ ?_
-    · intro z hz; rw [hS]; exact hsrc _ (hSball z hz z rfl)
-    · intro z hz; rw [hS]; exact himg _ (hSball z hz z rfl)
-    · rw [map_zero]; exact hΦ0
-    · intro z hz him
-      rw [hS]
-      refine hU ⟨_, ⟨hSball z hz z rfl, ?_⟩, rfl⟩
-      change 0 < (((r / 2 : ℝ) : ℂ) * z).im
-      rw [im_ofReal_mul]
-      exact mul_pos ha him
-    · intro z hz him
-      rw [hS]
-      refine hF1 _ (hSball z hz z rfl) ?_
-      rw [im_ofReal_mul, him, mul_zero]
-    · intro z hz him
-      rw [hS]
-      refine hD ⟨_, ⟨hSball z hz z rfl, ?_⟩, rfl⟩
-      change (((r / 2 : ℝ) : ℂ) * z).im < 0
-      rw [im_ofReal_mul]
-      exact mul_neg_of_pos_of_neg ha him
-  · let A : ℂ ≃L[ℝ] ℂ := conjCLE.trans S
-    have hA : ∀ z, A z = ((r / 2 : ℝ) : ℂ) * conj z := fun z => hS (conj z)
-    refine seam_chart_of_sides hΩ Φ A ?_ ?_ ?_ ?_ ?_ ?_
-    · intro z hz; rw [hA]; exact hsrc _ (hSball z hz (conj z) (Complex.norm_conj z))
-    · intro z hz; rw [hA]; exact himg _ (hSball z hz (conj z) (Complex.norm_conj z))
-    · rw [map_zero]; exact hΦ0
-    · intro z hz him
-      rw [hA]
-      refine hD ⟨_, ⟨hSball z hz (conj z) (Complex.norm_conj z), ?_⟩, rfl⟩
-      change (((r / 2 : ℝ) : ℂ) * conj z).im < 0
-      rw [im_ofReal_mul, conj_im]
-      exact mul_neg_of_pos_of_neg ha (neg_lt_zero.mpr him)
-    · intro z hz him
-      rw [hA]
-      refine hF1 _ (hSball z hz (conj z) (Complex.norm_conj z)) ?_
-      rw [im_ofReal_mul, conj_im, him, neg_zero, mul_zero]
-    · intro z hz him
-      rw [hA]
-      refine hU ⟨_, ⟨hSball z hz (conj z) (Complex.norm_conj z), ?_⟩, rfl⟩
-      change 0 < (((r / 2 : ℝ) : ℂ) * conj z).im
-      rw [im_ofReal_mul, conj_im]
-      exact mul_pos ha (neg_pos.mpr him)
+  obtain ⟨ε, hε, hc, hderiv⟩ := h.exists_contDiffOn_ball ht₀
+  exact DifferentialGeometry.Geometry.exists_seam_chart_of_regular_boundary_point
+    h.1 h.2.1 h.2.2.1 ⟨ε, hε, hc⟩ (hderiv t₀ (Metric.mem_ball_self hε)) hδ
 
 end DifferentialGeometry.Geometry

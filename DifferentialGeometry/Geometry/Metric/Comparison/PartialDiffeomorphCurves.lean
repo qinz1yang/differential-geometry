@@ -9,7 +9,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.PartialDiffeomorph
 
 open Set Filter Bundle
-open scoped Manifold ContDiff _root_.Topology NNReal ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
 noncomputable section MetricUpper
 

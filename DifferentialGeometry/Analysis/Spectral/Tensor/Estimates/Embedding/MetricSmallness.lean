@@ -5,7 +5,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow
 
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral

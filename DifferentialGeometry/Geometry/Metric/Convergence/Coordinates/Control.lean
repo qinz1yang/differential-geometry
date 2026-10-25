@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
+import DifferentialGeometry.Analysis.Matrix.InverseNorm
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -453,69 +454,27 @@ theorem ginv_compL2_le
   have hpos : (gramE (I := I) e₀ g basisE y).PosDef := by
     refine Matrix.PosDef.of_dotProduct_mulVec_pos (gramE_herm (I := I) e₀ g basisE y) ?_
     intro v hv
-    rw [show (star v : Idx → Real) = v from funext fun i => star_trivial _]
+    rw [show (star v : Idx → ℝ) = v from funext fun i => star_trivial _]
     have hvv : 0 < v ⬝ᵥ v := by
       obtain ⟨i, hi⟩ := Function.ne_iff.mp hv
       exact Finset.sum_pos' (fun e _ => mul_self_nonneg _)
         ⟨i, Finset.mem_univ i, mul_self_pos.mpr hi⟩
     exact lt_of_lt_of_le (mul_pos hc hvv) (hquad v)
-  have hdet : IsUnit (gramE (I := I) e₀ g basisE y).det :=
-    isUnit_iff_ne_zero.mpr (ne_of_gt hpos.det_pos)
-  have hcol : ∀ l : Idx,
-      ((fun e => (gramE (I := I) e₀ g basisE y)⁻¹ e l) ⬝ᵥ
-        (fun e => (gramE (I := I) e₀ g basisE y)⁻¹ e l)) ≤ (1 / c) ^ 2 := by
-    intro l
-    set w : Idx → Real := fun e => (gramE (I := I) e₀ g basisE y)⁻¹ e l with hw
-    have hGw : (gramE (I := I) e₀ g basisE y).mulVec w = Pi.single l 1 := by
-      have h1 : w = (gramE (I := I) e₀ g basisE y)⁻¹.mulVec (Pi.single l 1) := by
-        funext e
-        simp [hw, Matrix.mulVec_single]
-      rw [h1, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hdet, Matrix.one_mulVec]
-    have hq := hquad w
-    rw [hGw, show w ⬝ᵥ Pi.single l 1 = w l from by
-      simp [dotProduct, Pi.single_apply]] at hq
-    have hself : (w l) ^ 2 ≤ w ⬝ᵥ w := by
-      have h := Finset.single_le_sum (f := fun e => w e * w e)
-        (fun e _ => mul_self_nonneg _) (Finset.mem_univ l)
-      simpa [dotProduct, sq] using h
-    have hS0 : (0 : Real) ≤ w ⬝ᵥ w :=
-      Finset.sum_nonneg fun e _ => mul_self_nonneg _
-    have h1 : (c * (w ⬝ᵥ w)) * (c * (w ⬝ᵥ w)) ≤ (w l) * (w l) :=
-      mul_self_le_mul_self (mul_nonneg hc.le hS0) hq
-    have h3 : c ^ 2 * (w ⬝ᵥ w) ^ 2 ≤ w ⬝ᵥ w := by nlinarith [h1, hself]
-    rcases hS0.lt_or_eq with hSpos | hS0'
-    · rw [div_pow, one_pow, le_div_iff₀ (by positivity)]
-      nlinarith [h3, hSpos]
-    · rw [← hS0']
-      positivity
-  have hsq : compL2Sq (ginvCompField (I := I) e₀ g basisE y) ≤
-      (Real.sqrt (Fintype.card Idx) / c) ^ 2 := by
-    have hre : compL2Sq (ginvCompField (I := I) e₀ g basisE y) =
-        ∑ p : Idx × Idx, ((gramE (I := I) e₀ g basisE y)⁻¹ p.1 p.2) ^ 2 := by
+  have hbound := DifferentialGeometry.Matrix.frobenius_norm_inv_le_of_quadratic_lower_bound
+    (gramE (I := I) e₀ g basisE y) hpos hc hquad
+  have hsum : compL2Sq (ginvCompField (I := I) e₀ g basisE y) =
+      ∑ i : Idx, ∑ j : Idx, ((gramE (I := I) e₀ g basisE y)⁻¹ i j) ^ 2 := by
+    rw [show compL2Sq (ginvCompField (I := I) e₀ g basisE y) =
+        ∑ p : Idx × Idx, ((gramE (I := I) e₀ g basisE y)⁻¹ p.1 p.2) ^ 2 from by
       simp only [compL2Sq]
       exact Fintype.sum_equiv (piFinTwoEquiv (fun _ : Fin 2 => Idx))
-        _ _ (fun m => rfl)
-    rw [hre, div_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
-    calc (∑ p : Idx × Idx, ((gramE (I := I) e₀ g basisE y)⁻¹ p.1 p.2) ^ 2)
-        = ∑ l : Idx, ∑ e : Idx, ((gramE (I := I) e₀ g basisE y)⁻¹ e l) ^ 2 := by
-          rw [Fintype.sum_prod_type]
-          exact Finset.sum_comm
-      _ ≤ ∑ _l : Idx, (1 / c) ^ 2 := by
-          refine Finset.sum_le_sum fun l _ => ?_
-          have h := hcol l
-          calc (∑ e : Idx, ((gramE (I := I) e₀ g basisE y)⁻¹ e l) ^ 2)
-              = (fun e => (gramE (I := I) e₀ g basisE y)⁻¹ e l) ⬝ᵥ
-                (fun e => (gramE (I := I) e₀ g basisE y)⁻¹ e l) := by
-                simp [dotProduct, sq]
-            _ ≤ (1 / c) ^ 2 := h
-      _ = (Fintype.card Idx : Real) * (1 / c) ^ 2 := by
-          rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      _ = (Fintype.card Idx : Real) / c ^ 2 := by ring
+        _ _ (fun m => rfl)]
+    exact Fintype.sum_prod_type _
   calc compL2 (ginvCompField (I := I) e₀ g basisE y)
-      = Real.sqrt (compL2Sq (ginvCompField (I := I) e₀ g basisE y)) := rfl
-    _ ≤ Real.sqrt ((Real.sqrt (Fintype.card Idx) / c) ^ 2) := Real.sqrt_le_sqrt hsq
-    _ = Real.sqrt (Fintype.card Idx) / c := Real.sqrt_sq
-        (div_nonneg (Real.sqrt_nonneg _) hc.le)
+      = Real.sqrt (∑ i : Idx, ∑ j : Idx,
+          ((gramE (I := I) e₀ g basisE y)⁻¹ i j) ^ 2) := by
+        rw [compL2, hsum]
+    _ ≤ Real.sqrt (Fintype.card Idx) / c := hbound
 
 omit [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in

@@ -126,13 +126,6 @@ theorem locallyLipschitz_positiveSideCollapseMap (d : normalizedDatum g x₀ δ 
     (d.positiveSideCollapseMetric hA hAB) (d.positiveSideCollapseMap hA hAB)).mpr
       (d.positiveSideCollapseMap_local_intrinsic_bound hA hAB)
 
-private theorem eVariationOn_eq_mul_of_edist
-    {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
-    (f : ℝ → X) (h : ℝ → Y) (s : Set ℝ) (c : ℝ≥0∞)
-    (he : ∀ t u, edist (f t) (f u) = c * edist (h t) (h u)) :
-    eVariationOn f s = c * eVariationOn h s :=
-  DifferentialGeometry.Topology.eVariationOn_eq_mul_of_edist f h s c he
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k) {A : ℝ}
@@ -195,9 +188,18 @@ theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k
   have hc := collapseMap_eVariationOn_le_of_cylinder_lower hA hAB
     d.controlledMetric_cylinder_lower.1 d.controlledMetric
     d.controlledMetric_cylinder_lower.2 ζ a b hζ
-  have hs := @eVariationOn_eq_mul_of_edist _ _ mc mi ζ γ (Icc a b) α
+  have hs := @DifferentialGeometry.Topology.eVariationOn_eq_mul_of_edist _ _
+    mc.toUniformSpace.toTopologicalSpace
+    (@PseudoEMetricSpace.toWeakPseudoEMetricSpace _ mc)
+    mi.toUniformSpace.toTopologicalSpace
+    (@PseudoEMetricSpace.toWeakPseudoEMetricSpace _ mi)
+    ζ γ (Icc a b) α
     (fun t u => controlledChart_symm_edist d (γ t) (γ u))
-  have ht := @eVariationOn_eq_mul_of_edist _ _ mh mn
+  have ht := @DifferentialGeometry.Topology.eVariationOn_eq_mul_of_edist _ _
+    mh.toUniformSpace.toTopologicalSpace
+    (@PseudoEMetricSpace.toWeakPseudoEMetricSpace _ mh)
+    mn.toUniformSpace.toTopologicalSpace
+    (@PseudoEMetricSpace.toWeakPseudoEMetricSpace _ mn)
     (d.positiveSideCollapseMap hA hAB ∘ γ) (collapseMap hA hAB ∘ ζ) (Icc a b) β
     (fun t u => edistOf_scale (metricScalarAt g x₀)⁻¹ (inv_pos.mpr d.scalar_pos) n
       (collapseMap hA hAB (ζ t)) (collapseMap hA hAB (ζ u)))

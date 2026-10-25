@@ -1,6 +1,8 @@
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSign
+import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Comparison
+import DifferentialGeometry.Analysis.Calculus.SupportedMultiplication
 
 set_option autoImplicit false
 
@@ -97,18 +99,11 @@ theorem not_pos_of_sublevel {K : Set M} {z : M} {φ ψ : M → ℝ}
     (hφ0 : φ z = 0) (hψ0 : ψ z = 0) (hφK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ φ u ≤ 0)
     (hψK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ ψ u ≤ 0) {v : EuclideanSpace ℝ (Fin 2)}
     (hv : dirDeriv (𝓡 2) φ z v < 0) : ¬ 0 < dirDeriv (𝓡 2) ψ z v := by
-  intro hpos
-  have h1 := eventually_lt_chartLine (BoundarylessManifold.isInteriorPoint (I := 𝓡 2)) v
-    hφd hv
-  have h2 := eventually_pos_chartLine v hψd hψ0 hpos
-  have hT := (tendsto_chartLine (I := 𝓡 2) z v).mono_left
-    (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)
-  obtain ⟨t, ht1, ht2, ht3, ht4⟩ :=
-    (h1.and (h2.and ((hT.eventually hφK).and (hT.eventually hψK)))).exists
-  rw [hφ0] at ht1
-  have hK : chartLine (𝓡 2) z v t ∈ K := ht3.2 ht1.le
-  have := ht4.1 hK
-  linarith
+  change ¬ 0 < DifferentialGeometry.Geometry.Boundary.realMfderiv (𝓡 2) ψ z v
+  apply DifferentialGeometry.Geometry.Boundary.not_pos_of_sublevel (I := 𝓡 2)
+    hφd hψd hφ0 hψ0 hφK hψK
+  change DifferentialGeometry.Geometry.Boundary.realMfderiv (𝓡 2) φ z v < 0 at hv
+  exact hv
 
 theorem dirDeriv_neg_of_sublevel {K : Set M} {z : M} {φ ψ : M → ℝ}
     (hφd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) φ z) (hψd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) ψ z)
@@ -116,45 +111,20 @@ theorem dirDeriv_neg_of_sublevel {K : Set M} {z : M} {φ ψ : M → ℝ}
     (hφK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ φ u ≤ 0) (hψK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ ψ u ≤ 0)
     {v : EuclideanSpace ℝ (Fin 2)} (hv : dirDeriv (𝓡 2) φ z v < 0) :
     dirDeriv (𝓡 2) ψ z v < 0 := by
-  by_contra hge
-  push Not at hge
-  obtain ⟨u, hu⟩ := exists_dirDeriv_neg hψr
-  have hev : ∀ᶠ s in 𝓝 (0 : ℝ), dirDeriv (𝓡 2) φ z (v + s • (-u)) < 0 := by
-    have hc : Continuous fun s : ℝ => dirDeriv (𝓡 2) φ z (v + s • (-u)) := by
-      simp only [dirDeriv_add_smul]
-      exact continuous_const.add (continuous_id.mul continuous_const)
-    exact hc.continuousAt.eventually_lt continuousAt_const (by simpa using hv)
-  have hev' : ∀ᶠ s in 𝓝[>] (0 : ℝ), dirDeriv (𝓡 2) φ z (v + s • (-u)) < 0 :=
-    nhdsWithin_le_nhds hev
-  obtain ⟨s, hs, hspos⟩ := (hev'.and
-    (self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ))).exists
-  apply not_pos_of_sublevel hφd hψd hφ0 hψ0 hφK hψK hs
-  rw [dirDeriv_add_smul, dirDeriv_neg]
-  have hs' : (0 : ℝ) < s := hspos
-  nlinarith
+  change DifferentialGeometry.Geometry.Boundary.realMfderiv (𝓡 2) ψ z v < 0
+  apply DifferentialGeometry.Geometry.Boundary.dirDeriv_neg_of_sublevel_of_regular (I := 𝓡 2)
+    hφd hψd hφ0 hψ0 hψr hφK hψK
+  change DifferentialGeometry.Geometry.Boundary.realMfderiv (𝓡 2) φ z v < 0 at hv
+  exact hv
 
 theorem hasMFDerivAt_mul_of_tsupport {β ψ : M → ℝ} {U : Set M} (hU : IsOpen U)
     (hβU : tsupport β ⊆ U) (hβ : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ β)
     (hψ : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ ψ U) {z : M} (hz0 : z ∈ U → ψ z = 0) :
     HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun u => β u * ψ u) z (β z • mderivR (𝓡 2) ψ z) := by
-  by_cases hzU : z ∈ U
-  · have hψd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) ψ z :=
-      ((hψ z hzU).contMDiffAt (hU.mem_nhds hzU)).mdifferentiableAt (by simp)
-    have hβd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) β z := (hβ z).mdifferentiableAt (by simp)
-    have h := hβd.hasMFDerivAt.mul hψd.hasMFDerivAt
-    refine h.congr_mfderiv ?_
-    ext w
-    rw [hz0 hzU]
-    change β z * mderivR (𝓡 2) ψ z w + 0 * mderivR (𝓡 2) β z w =
-      β z * mderivR (𝓡 2) ψ z w
-    ring
-  · have hz : z ∉ tsupport β := fun h => hzU (hβU h)
-    have hev : (fun u => β u * ψ u) =ᶠ[𝓝 z] fun _ => (0 : ℝ) := by
-      filter_upwards [notMem_tsupport_iff_eventuallyEq.1 hz] with u hu
-      simp only [Pi.zero_apply] at hu
-      simp [hu]
-    rw [image_eq_zero_of_notMem_tsupport hz, zero_smul]
-    exact (hasMFDerivAt_const (0 : ℝ) z).congr_of_eventuallyEq hev
+  change HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun u => β u * ψ u) z
+    (β z • mfderiv (𝓡 2) 𝓘(ℝ, ℝ) ψ z)
+  exact DifferentialGeometry.Analysis.hasMFDerivAt_mul_of_tsupport
+    (I := 𝓡 2) hU hβU hβ hψ hz0
 
 theorem hasMFDerivAt_sum_mul {J : Type*} [Fintype J] (β ψ : J → M → ℝ) (U : J → Set M)
     (hU : ∀ j, IsOpen (U j)) (hβU : ∀ j, tsupport (β j) ⊆ U j)
@@ -163,13 +133,10 @@ theorem hasMFDerivAt_sum_mul {J : Type*} [Fintype J] (β ψ : J → M → ℝ) (
     (hz0 : ∀ j, z ∈ U j → ψ j z = 0) :
     HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun u => ∑ j, β j u * ψ j u) z
       (∑ j, β j z • mderivR (𝓡 2) (ψ j) z) := by
-  have h := HasMFDerivAt.sum (t := Finset.univ) (f := fun j u => β j u * ψ j u)
-    (fun j _ => hasMFDerivAt_mul_of_tsupport (hU j) (hβU j) (hβ j) (hψ j) (hz0 j))
-  have hfun : (fun u => ∑ j, β j u * ψ j u) = ∑ j, (fun u => β j u * ψ j u) := by
-    ext u
-    simp [Finset.sum_apply]
-  rw [hfun]
-  exact h
+  change HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun u => ∑ j, β j u * ψ j u) z
+    (∑ j, β j z • mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (ψ j) z)
+  exact DifferentialGeometry.Analysis.hasMFDerivAt_finset_sum_mul_of_eq_zero
+    (I := 𝓡 2) β ψ U hU hβU hβ hψ hz0
 
 theorem mfderiv_sum_mul_sub_ne_zero {J : Type*} [Fintype J] {K : Set M}
     (β ψ : J → M → ℝ) (U : J → Set M) (hU : ∀ j, IsOpen (U j))

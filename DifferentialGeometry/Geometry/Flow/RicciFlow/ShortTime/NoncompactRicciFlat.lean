@@ -7,8 +7,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open Bundle _root_.Manifold Set DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold ContDiff BigOperators
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 

@@ -25,7 +25,7 @@ namespace CheegerGromovCompactness
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff BigOperators Bundle
+open scoped _root_.Manifold ContDiff BigOperators Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

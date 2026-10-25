@@ -11,7 +11,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set Filter
-open scoped Manifold _root_.Topology ContDiff
+open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]

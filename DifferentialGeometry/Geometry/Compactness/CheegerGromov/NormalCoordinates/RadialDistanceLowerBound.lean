@@ -16,11 +16,11 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 section PathBridge
 
-open Set Manifold
+open Set _root_.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

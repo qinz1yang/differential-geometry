@@ -8,7 +8,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open Geometry.Curvature Geometry.Operator Analysis.Parabolic
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

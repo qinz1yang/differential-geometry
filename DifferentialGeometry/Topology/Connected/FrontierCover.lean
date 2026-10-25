@@ -41,4 +41,56 @@ theorem subset_iUnion_of_frontier_sections
     exact hx.2 (interior_mono (subset_iUnion A i) hint)
   exact (hsections i hfi).elim (hsection i.castSucc) (hsection i.succ)
 
+
+
+theorem frontier_eq_union_interfaces_of_closed_cover {X : Type*} [TopologicalSpace X]
+    {W U₁ U₂ U₃ A C : Set X} (hcover : U₁ ∪ U₂ ∪ U₃ = W)
+    (h₁ : IsClosed U₁) (h₂ : IsClosed U₂) (h₃ : IsClosed U₃)
+    (h₁₂ : U₁ ∩ U₂ = A) (h₂₃ : U₂ ∩ U₃ = C)
+    (hA : A ⊆ frontier U₂) (hC : C ⊆ frontier U₂) :
+    frontier U₂ = (U₂ ∩ frontier W) ∪ A ∪ C := by
+  have hU₂W : U₂ ⊆ W := by
+    intro x hx
+    rw [← hcover]
+    exact Or.inl (Or.inr hx)
+  apply Subset.antisymm
+  · intro x hx
+    have hxU₂ : x ∈ U₂ := h₂.frontier_subset hx
+    by_cases hxW : x ∈ frontier W
+    · exact Or.inl (Or.inl ⟨hxU₂, hxW⟩)
+    by_cases hxA : x ∈ A
+    · exact Or.inl (Or.inr hxA)
+    by_cases hxC : x ∈ C
+    · exact Or.inr hxC
+    exfalso
+    have hxint : x ∈ interior W := by
+      by_contra hxint
+      exact hxW ((mem_frontier_iff_notMem_interior (hU₂W hxU₂)).mpr hxint)
+    have hxU₁ : x ∉ U₁ := fun h => hxA (h₁₂ ▸ ⟨h, hxU₂⟩)
+    have hxU₃ : x ∉ U₃ := fun h => hxC (h₂₃ ▸ ⟨hxU₂, h⟩)
+    have hopen : IsOpen (interior W ∩ (U₁ ∪ U₃)ᶜ) :=
+      isOpen_interior.inter (h₁.union h₃).isOpen_compl
+    have hmem : x ∈ interior W ∩ (U₁ ∪ U₃)ᶜ := by
+      refine ⟨hxint, ?_⟩
+      simp only [mem_compl_iff, mem_union, not_or]
+      exact ⟨hxU₁, hxU₃⟩
+    have hsub : interior W ∩ (U₁ ∪ U₃)ᶜ ⊆ U₂ := by
+      rintro y ⟨hyW, hy⟩
+      simp only [mem_compl_iff, mem_union, not_or] at hy
+      have hycover : y ∈ U₁ ∪ U₂ ∪ U₃ := by
+        rw [hcover]
+        exact interior_subset hyW
+      rcases hycover with (hy₁ | hy₂) | hy₃
+      · exact (hy.1 hy₁).elim
+      · exact hy₂
+      · exact (hy.2 hy₃).elim
+    exact (mem_frontier_iff_notMem_interior hxU₂).mp hx
+      (interior_maximal hsub hopen hmem)
+  · refine union_subset (union_subset ?_ hA) hC
+    rintro x ⟨hxU₂, hxW⟩
+    refine (mem_frontier_iff_notMem_interior hxU₂).mpr ?_
+    intro hxint
+    exact (mem_frontier_iff_notMem_interior (hU₂W hxU₂)).mp hxW
+      (interior_mono hU₂W hxint)
+
 end DifferentialGeometry.Topology

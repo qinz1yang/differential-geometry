@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import DifferentialGeometry.Topology.Morse.NormalForm.Local
+import DifferentialGeometry.Analysis.ODE.Flow.LevelTransport
 
 open DifferentialGeometry.Analysis.ODE
 
@@ -236,17 +237,32 @@ omit [TopologicalSpace M] in
 theorem UnitSpeedFlow.flow_image_sublevel (Φ : UnitSpeedFlow f a b)
     {t : ℝ} (ht : t ∈ Set.Icc 0 (b - a)) :
     (fun x : M => Φ.flow t x) '' sublevel f b = sublevel f (b - t) := by
-  ext y
-  constructor
-  · rintro ⟨x, hx, hxy⟩
-    rw [← hxy]
-    exact Φ.flow_sublevel (t := t) ht (x := x) hx
-  · intro hy
-    refine ⟨Φ.flow (-t) y, Φ.flow_sublevel_back (t := t) ht (y := y) hy, ?_⟩
-    have h := congrFun (Φ.flow_add t (-t)) y
-    change Φ.flow (t + -t) y = Φ.flow t (Φ.flow (-t) y) at h
-    rw [add_neg_cancel] at h
-    simpa [Φ.flow_zero] using h.symm
+  have hadd : ∀ s r x, Φ.flow (s + r) x = Φ.flow r (Φ.flow s x) := by
+    intro s r x
+    have h := congrFun (Φ.flow_add r s) x
+    change Φ.flow (r + s) x = Φ.flow r (Φ.flow s x) at h
+    rwa [add_comm] at h
+  have hgen := DifferentialGeometry.Analysis.flow_image_sublevel_eq_of_rate
+    (φ := Φ.flow) Φ.flow_zero hadd (a := b - t) (b := b) (by linarith [ht.1]) (D := Set.univ)
+    (by intro s x _; trivial)
+    (by
+      intro x _ _ s hs ha
+      exact Φ.strip_eq_sub x s hs (le_trans (by linarith [ht.2]) ha))
+    (by
+      intro x _ s hs
+      exact Φ.rate_bound x s hs)
+  have hneg : (b - t) - b = -t := by ring
+  rw [hneg] at hgen
+  have hgen' : Φ.flow (-t) '' {x | f x ≤ b - t} = {x | f x ≤ b} := by
+    simpa [Set.univ_inter] using hgen
+  have hcomp : (fun x : M => Φ.flow t (Φ.flow (-t) x)) = id := by
+    funext x
+    have h := hadd (-t) t x
+    rw [neg_add_cancel, Φ.flow_zero] at h
+    exact h.symm
+  change (fun x : M => Φ.flow t x) '' {x | f x ≤ b} = {x | f x ≤ b - t}
+  rw [← hgen', Set.image_image]
+  rw [hcomp, Set.image_id]
 
 theorem GradientLikeFlow.toDiffeomorph_image_sublevel (Φ : GradientLikeFlow I f a b)
     {t : ℝ} (ht : t ∈ Set.Icc 0 (b - a)) :
@@ -257,29 +273,22 @@ theorem GradientLikeFlow.toDiffeomorph_image_sublevel (Φ : GradientLikeFlow I f
 omit [TopologicalSpace M] in
 theorem UnitSpeedFlow.image_sublevels (Φ : UnitSpeedFlow f a b) (hab : a ≤ b) :
     (fun x : M => Φ.flow (a - b) x) '' sublevel f a = sublevel f b := by
-  have ht : b - a ∈ Set.Icc (0 : ℝ) (b - a) := ⟨sub_nonneg.mpr hab, le_rfl⟩
-  ext y
-  constructor
-  · rintro ⟨x, hx, hxy⟩
-    rw [← hxy]
-    have hb : b - (b - a) = a := by ring
-    have hx' : x ∈ sublevel f (b - (b - a)) := by
-      simpa [hb] using hx
-    have hback := Φ.flow_sublevel_back (t := b - a) ht (y := x) hx'
-    have hneg : -(b - a) = a - b := by ring
-    simpa [hneg] using hback
-  · intro hy
-    refine ⟨Φ.flow (b - a) y, ?_, ?_⟩
-    · have hsub := Φ.flow_sublevel (t := b - a) ht (x := y) hy
-      have hb : b - (b - a) = a := by ring
-      simpa [hb] using hsub
-    · have h := congrFun (Φ.flow_add (a - b) (b - a)) y
-      have hz : (a - b) + (b - a) = 0 := by ring
-      calc
-        Φ.flow (a - b) (Φ.flow (b - a) y) = (Φ.flow (a - b) ∘ Φ.flow (b - a)) y := rfl
-        _ = Φ.flow ((a - b) + (b - a)) y := h.symm
-        _ = Φ.flow 0 y := by rw [hz]
-        _ = y := Φ.flow_zero y
+  have hadd : ∀ s r x, Φ.flow (s + r) x = Φ.flow r (Φ.flow s x) := by
+    intro s r x
+    have h := congrFun (Φ.flow_add r s) x
+    change Φ.flow (r + s) x = Φ.flow r (Φ.flow s x) at h
+    rwa [add_comm] at h
+  have hgen := DifferentialGeometry.Analysis.flow_image_sublevel_eq_of_rate
+    (φ := Φ.flow) Φ.flow_zero hadd hab (D := Set.univ)
+    (by intro s x _; trivial)
+    (by
+      intro x _ _ s hs ha
+      exact Φ.strip_eq_sub x s hs ha)
+    (by
+      intro x _ s hs
+      exact Φ.rate_bound x s hs)
+  change Φ.flow (a - b) '' {x | f x ≤ a} = {x | f x ≤ b}
+  simpa [Set.univ_inter] using hgen
 
 theorem sublevel_transport_of_unitSpeedVectorField [T2Space M] (I : ModelWithCorners ℝ E H)
     [I.Boundaryless] [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M] (a b : ℝ) (f : M → ℝ)
@@ -307,114 +316,57 @@ theorem sublevel_transport_on_set_of_stripUnitSpeedVectorField [I.Boundaryless]
     (hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v)
     (hpreserve : ∀ t : ℝ, Set.MapsTo (fun x => curveAt v hcomplete x t) D D) :
     (fun x : M => curveAt v hcomplete x (a - b)) '' (D ∩ sublevel f a) = D ∩ sublevel f b := by
-  let t : ℝ := b - a
-  have ht_def : t = b - a := rfl
-  have ht : 0 ≤ t := by dsimp [t]; linarith
-  let Φ : ℝ → M → M := fun s x => curveAt v hcomplete x s
-  have hΦadd : ∀ s r : ℝ, ∀ x : M, Φ (s + r) x = Φ r (Φ s x) := by
+  let φ : ℝ → M → M := fun s x => curveAt v hcomplete x s
+  have hzero : ∀ x : M, φ 0 x = x := by
+    intro x
+    exact curveAt_zero v hcomplete x
+  have hadd : ∀ s r : ℝ, ∀ x : M, φ (s + r) x = φ r (φ s x) := by
     intro s r x
     exact curveAt_add v hv hcomplete x s r
-  have hrate_Φ : ∀ x ∈ D, ∀ s : ℝ, 0 ≤ s → f x - s ≤ f (Φ s x) ∧ f (Φ s x) ≤ f x := by
+  have hrateφ : ∀ x ∈ D, ∀ s : ℝ, 0 ≤ s →
+      f x - s ≤ f (φ s x) ∧ f (φ s x) ≤ f x := by
     intro x hx s hs
     have hrb := f_rate_bounds_of_integralCurve_on_set f hf v D hrate
       (curveAt_integralCurve v hcomplete x) hs (fun u _ => hpreserve u hx)
-    simpa [Φ, curveAt_zero v hcomplete x] using hrb
-  have hstrip_Φ : ∀ x : M, ∀ s : ℝ, 0 ≤ s →
-      (∀ u ∈ Set.Icc (0 : ℝ) s, Φ u x ∈ D ∩ f ⁻¹' Set.Icc a b) →
-      f (Φ s x) = f x - s := by
-    intro x s hs hstay
+    simpa [φ, curveAt_zero v hcomplete x] using hrb
+  have hstrip : ∀ x ∈ D, f x ≤ b → ∀ s : ℝ, 0 ≤ s → a ≤ f x - s →
+      f (φ s x) = f x - s := by
+    intro x hx hxb s hs ha
+    have hstay : ∀ u ∈ Set.Icc (0 : ℝ) s, φ u x ∈ D ∩ f ⁻¹' Set.Icc a b := by
+      intro u hu
+      refine ⟨hpreserve u hx, ?_⟩
+      constructor
+      · have hle := (hrateφ x hx u hu.1).1
+        linarith [ha, hu.2, hle]
+      · exact le_trans (hrateφ x hx u hu.1).2 hxb
     have hd (u : ℝ) (hu : u ∈ Set.Icc (0 : ℝ) s) :
-        HasDerivAt (fun u => f (Φ u x) + u) 0 u := by
-      have hfd : HasFDerivAt (fun u => f (Φ u x))
-          ((mfderiv I 𝓘(ℝ, ℝ) f (Φ u x)).comp
-            ((1 : ℝ →L[ℝ] ℝ).smulRight (v (Φ u x)))) u :=
-        hasMFDerivAt_iff_hasFDerivAt.mp ((hf (Φ u x)).hasMFDerivAt.comp u
+        HasDerivAt (fun u => f (φ u x) + u) 0 u := by
+      have hfd : HasFDerivAt (fun u => f (φ u x))
+          ((mfderiv I 𝓘(ℝ, ℝ) f (φ u x)).comp
+            ((1 : ℝ →L[ℝ] ℝ).smulRight (v (φ u x)))) u :=
+        hasMFDerivAt_iff_hasFDerivAt.mp ((hf (φ u x)).hasMFDerivAt.comp u
           (curveAt_integralCurve v hcomplete x u))
-      have heq := hdfOn (Φ u x) (hstay u hu)
-      have hneg : HasDerivAt (fun u => f (Φ u x)) (-1) u := by
+      have heq := hdfOn (φ u x) (hstay u hu)
+      have hneg : HasDerivAt (fun u => f (φ u x)) (-1) u := by
         apply hasDerivAt_iff_hasFDerivAt.mpr
         apply hfd.congr_fderiv
         apply ContinuousLinearMap.ext
         intro r
-        change (mfderiv I 𝓘(ℝ, ℝ) f (Φ u x)) (r • v (Φ u x)) = r • (-1 : ℝ)
+        change (mfderiv I 𝓘(ℝ, ℝ) f (φ u x)) (r • v (φ u x)) = r • (-1 : ℝ)
         rw [map_smul]
         exact congrArg (fun z : ℝ => r • z) heq
       simpa only [neg_add_cancel] using! hneg.add (hasDerivAt_id u)
     have heq := intervalIntegral.integral_eq_sub_of_hasDerivAt
-      (a := 0) (b := s) (f := fun u => f (Φ u x) + u) (f' := fun _ => (0 : ℝ))
+      (a := 0) (b := s) (f := fun u => f (φ u x) + u) (f' := fun _ => (0 : ℝ))
       (fun u hu => hd u (by simpa only [Set.uIcc_of_le hs] using hu))
       intervalIntegrable_const
-    simp only [intervalIntegral.integral_zero, Φ, curveAt_zero, add_zero] at heq
+    simp only [intervalIntegral.integral_zero, φ, curveAt_zero, add_zero] at heq
     linarith
-  ext y
-  constructor
-  · rintro ⟨x, hx, hxy⟩
-    rw [← hxy]
-    refine ⟨hpreserve (a - b) hx.1, ?_⟩
-    change f (Φ (a - b) x) ≤ b
-    have hγ' : IsMIntegralCurve (fun s : ℝ => Φ (s - t) x) v := by
-      have hc := IsMIntegralCurve.comp_add (curveAt_integralCurve v hcomplete x) (-t)
-      have hfun : (curveAt v hcomplete x ∘ fun s : ℝ ↦ s + -t) =
-          fun s : ℝ ↦ Φ (s - t) x := by
-        funext s
-        rfl
-      rw [← hfun]
-      exact hc
-    have hrb := f_rate_bounds_of_integralCurve_on_set f hf v D hrate (hγ := hγ')
-      (t := t) ht (fun u _ => hpreserve (u - t) hx.1)
-    have hmain : f (Φ (-t) x) ≤ f x + t := by
-      have h1 : f (Φ (-t) x) - t ≤ f x := by
-        simpa [Φ, curveAt_zero v hcomplete x] using hrb.1
-      linarith
-    have hneg : a - b = -t := by dsimp [t]; ring
-    rw [hneg]
-    have hx' : f x ≤ a := by simpa [sublevel] using hx.2
-    linarith [ht_def]
-  · intro hy
-    have hflow : f (Φ t y) ≤ a := by
-      by_cases hst : a ≤ f y - t
-      · have hstay : ∀ s ∈ Set.Icc (0 : ℝ) t, Φ s y ∈ D ∩ f ⁻¹' Set.Icc a b := by
-          intro s hs
-          have hrb := hrate_Φ y hy.1 s hs.1
-          have hfy : f y ≤ b := by simpa [sublevel] using hy.2
-          refine ⟨hpreserve s hy.1, ?_⟩
-          constructor <;> linarith [hst, hrb.1, hrb.2, hs.2, hfy]
-        have heq := hstrip_Φ y t ht hstay
-        have hfy : f y ≤ b := by simpa [sublevel] using hy.2
-        linarith [heq, hfy, ht_def]
-      · by_cases hbelow : f y ≤ a
-        · exact (hrate_Φ y hy.1 t ht).2.trans hbelow
-        · have hafy : a < f y := lt_of_not_ge hbelow
-          let s₀ : ℝ := f y - a
-          have hs₀pos : 0 < s₀ := by dsimp [s₀]; linarith
-          have hs₀t : s₀ < t := by
-            dsimp [s₀]
-            linarith
-          have hstay₀ : ∀ s ∈ Set.Icc (0 : ℝ) s₀, Φ s y ∈ D ∩ f ⁻¹' Set.Icc a b := by
-            intro s hs
-            have hrb := hrate_Φ y hy.1 s hs.1
-            have hfy : f y ≤ b := by simpa [sublevel] using hy.2
-            refine ⟨hpreserve s hy.1, ?_⟩
-            constructor <;> linarith [hs.2, hrb.1, hrb.2, hfy]
-          have heq₀ := hstrip_Φ y s₀ (le_of_lt hs₀pos) hstay₀
-          have hval₀ : f (Φ s₀ y) = a := by
-            dsimp [s₀] at heq₀ ⊢
-            linarith
-          have hrb := hrate_Φ (Φ s₀ y) (hpreserve s₀ hy.1) (t - s₀) (by linarith)
-          have hflow' : Φ t y = Φ (t - s₀) (Φ s₀ y) := by
-            have hh := hΦadd s₀ (t - s₀) y
-            change Φ (s₀ + (t - s₀)) y = Φ (t - s₀) (Φ s₀ y) at hh
-            rwa [add_sub_cancel] at hh
-          rw [hflow']
-          linarith
-    refine ⟨Φ t y, ?_, ?_⟩
-    · exact ⟨hpreserve t hy.1, hflow⟩
-    · have hh := hΦadd t (a - b) y
-      have hz : t + (a - b) = 0 := by dsimp [t]; ring
-      calc
-        Φ (a - b) (Φ t y) = Φ (t + (a - b)) y := hh.symm
-        _ = Φ 0 y := by rw [hz]
-        _ = y := by dsimp [Φ]; exact curveAt_zero v hcomplete y
+  have hgen := DifferentialGeometry.Analysis.flow_image_sublevel_eq_of_rate
+    (φ := φ) hzero hadd hab (D := D) hpreserve hstrip hrateφ
+  change (fun x : M => curveAt v hcomplete x (a - b)) '' (D ∩ {x | f x ≤ a}) =
+    D ∩ {x | f x ≤ b}
+  simpa [φ] using hgen
 
 theorem sublevel_transport_of_stripUnitSpeedVectorField [I.Boundaryless]
     [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M] [T2Space M]

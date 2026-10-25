@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.StrongBackwardIdentification
 import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.SobolevInclusion
 import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.TimeRegularity
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongPair
 
 noncomputable section
 open MeasureTheory Set
@@ -21,36 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
-
-private theorem coeff_eq_integral_of_heat_equation
-    (u : timeH1 (TensorHs g r s a) T)
-    (U : timeL2 (TensorHs g r s (a + 2)) T)
-    (hU : timeL2Inclusion (g := g) (r := r) (s := s)
-      (show a ≤ a + 2 by linarith) U = timeH1.toTimeL2 _ T u)
-    (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U)
-    (i : TensorEigenIdx g r s) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
-    (u.toFun t).coeff i = u.initial.coeff i +
-      ∫ q in (0 : ℝ)..t, -TensorEigenIdx.lambda i * (u.toFun q).coeff i := by
-  let x := strongCross U u hU
-  have hmode : ∀ᵐ q ∂timeMeasure T,
-      (u.deriv q).coeff i = -TensorEigenIdx.lambda i * x.coeffFun i q := by
-    have hderiv : u.deriv = timeScaleLaplacian a U := heq
-    have hDelta := timeScaleLaplacian_coeFn U
-    filter_upwards [hDelta, x.ae_coeffFun_eq_hiL2] with q hq hx
-    rw [hderiv, hq, tensorScaleLaplacian_coeff, hx i]
-    rfl
-  have hsub : Ioc (0 : ℝ) t ⊆ Icc (0 : ℝ) T :=
-    fun q hq => ⟨hq.1.le, hq.2.trans ht.2⟩
-  have hint : (∫ q in (0 : ℝ)..t, (u.deriv q).coeff i) =
-      ∫ q in (0 : ℝ)..t, -TensorEigenIdx.lambda i * x.coeffFun i q := by
-    rw [intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1]
-    exact integral_congr_ae
-      (ae_restrict_of_ae_restrict_of_subset (μ := volume) hsub hmode)
-  have h := x.coeffFun_eq_integral i ht
-  change (u.toFun t).coeff i = u.initial.coeff i +
-    ∫ q in (0 : ℝ)..t, (u.deriv q).coeff i at h
-  rw [hint] at h
-  exact h
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end
@@ -74,6 +45,40 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
+theorem strongPair_deriv_coeff_eq_neg_lambda_mul
+    (u : timeH1 (TensorHs g r s a) T)
+    (U : timeL2 (TensorHs g r s (a + 2)) T)
+    (hU : timeL2Inclusion (g := g) (r := r) (s := s)
+      (show a ≤ a + 2 by linarith) U = timeH1.toTimeL2 _ T u)
+    (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U) :
+    ∀ᵐ t ∂timeMeasure T, ∀ i,
+      (tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (u.deriv t) i =
+        -TensorEigenIdx.lambda i *
+          (tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (u.toFun t) i := by
+  have hUae : (fun t => tensorHsInclusion (I := I) (M := M)
+      (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith) (U t))
+      =ᵐ[timeMeasure T] u.toFun := by
+    have h := (tensorHsInclusion (I := I) (M := M)
+      (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)).coeFn_compLpL
+      (p := 2) (μ := timeMeasure T) U
+    have hU' : (tensorHsInclusion (I := I) (M := M)
+      (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)).compLpL
+        2 (timeMeasure T) U = timeH1.toTimeL2 _ T u := hU
+    rw [hU', timeH1.toTimeL2_apply] at h
+    exact h.symm.trans (TimeSobolev.coeFn_ofContinuousOn u.continuousOn_toFun)
+  have hderiv : (fun t => u.deriv t) =ᵐ[timeMeasure T]
+      fun t => tensorScaleLaplacian (I := I) (M := M) a (U t) := by
+    exact (Filter.EventuallyEq.of_eq
+      (congrArg (fun f : timeL2 (TensorHs g r s a) T =>
+        (f : ℝ → TensorHs g r s a)) heq)).trans
+      (timeScaleLaplacian_coeFn (I := I) (M := M) (τ := a) U)
+  filter_upwards [hderiv, hUae] with t ht hUt
+  intro i
+  rw [tensorHsHilbertBasis_repr_apply_apply,
+    tensorHsHilbertBasis_repr_apply_apply, ht, tensorScaleLaplacian_coeff,
+    ← hUt, tensorHsInclusion_coeff_apply]
+  ring
+
 theorem strongPair_toFun_eq_heatSemigroup
     (u : timeH1 (TensorHs g r s a) T)
     (U : timeL2 (TensorHs g r s (a + 2)) T)
@@ -82,14 +87,12 @@ theorem strongPair_toFun_eq_heatSemigroup
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     u.toFun t = tensorHeatSemigroupHsExt (I := I) (M := M) g r s a t u.initial := by
-  apply TensorHs.ext
-  funext i
-  rw [tensorHeatSemigroupHsExt_coeff ht.1]
-  apply DifferentialGeometry.Analysis.ODE.eq_exp_mul_of_integral_eq (ht.1.trans ht.2)
-    (f := fun q => (u.toFun q).coeff i)
-  · exact (strongCross U u hU).continuousOn_coeffFun i
-  · exact fun q hq => coeff_eq_integral_of_heat_equation u U hU heq i hq
-  · exact ht
+  rw [tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
+    (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) ht.1]
+  exact strongSolution_eq_abstractSpectralSemigroup
+    (tensorHsHilbertBasis (g := g) (r := r) (s := s) a)
+    (fun i => tensor_lambda_nonneg (I := I) (M := M) i) u
+    (strongPair_deriv_coeff_eq_neg_lambda_mul u U hU heq) ht
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end

@@ -2,6 +2,7 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.MetricSpace.ProperSpace
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
+import DifferentialGeometry.Topology.MetricSpace.OrderedNet
 
 set_option autoImplicit false
 
@@ -12,123 +13,73 @@ namespace CheegerGromovCompactness
 namespace OrderedNet
 
 open Metric Set
-open scoped Bundle Manifold ContDiff
+open scoped Bundle _root_.Manifold ContDiff
 
 variable {M : Type*} [MetricSpace M] [ProperSpace M]
 
-def availSet (O : M) (lam : ℝ → ℝ) (U : Set M) : Set M :=
-  {x | Disjoint (Metric.ball x (lam (dist x O))) U}
-
 omit [ProperSpace M] in
 theorem isClosed_availSet (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam) (U : Set M) :
-    IsClosed (availSet O lam U) := by
-  rcases U.eq_empty_or_nonempty with rfl | hUne
-  · have : availSet O lam (∅ : Set M) = Set.univ := by ext x; simp [availSet]
-    rw [this]; exact isClosed_univ
-  have hset : availSet O lam U = {x | lam (dist x O) ≤ Metric.infDist x U} := by
-    ext x
-    simp only [availSet, Set.mem_ofPred_eq, Set.disjoint_left, Metric.mem_ball]
-    constructor
-    · intro h
-      rw [Metric.le_infDist hUne]
-      intro y hy
-      rw [dist_comm x y]
-      exact not_lt.mp (fun hlt => h hlt hy)
-    · intro hle a ha haU
-      have hax : Metric.infDist x U ≤ dist a x := by
-        rw [dist_comm a x]; exact Metric.infDist_le_dist_of_mem haU
-      linarith [le_trans hle hax]
-  rw [hset]
-  exact isClosed_le (hlam.comp (continuous_id.dist continuous_const))
-    (Metric.continuous_infDist_pt U)
+    IsClosed (Metric.OrderedNet.availSet O lam U) :=
+  Metric.OrderedNet.isClosed_availSet O hlam U
 
 theorem exists_min_dist_base (O : M) {S : Set M} (hScl : IsClosed S) (hSne : S.Nonempty) :
-    ∃ x ∈ S, ∀ y ∈ S, dist x O ≤ dist y O := by
-  obtain ⟨s₀, hs₀⟩ := hSne
-  have hcpt : IsCompact (S ∩ Metric.closedBall O (dist s₀ O)) :=
-    (isCompact_closedBall O (dist s₀ O)).inter_left hScl
-  have hne : (S ∩ Metric.closedBall O (dist s₀ O)).Nonempty :=
-    ⟨s₀, hs₀, Metric.mem_closedBall.mpr le_rfl⟩
-  obtain ⟨x, ⟨hxS, hxball⟩, hxmin⟩ :=
-    hcpt.exists_isMinOn hne ((continuous_id.dist continuous_const).continuousOn)
-  refine ⟨x, hxS, fun y hyS => ?_⟩
-  by_cases hy : y ∈ Metric.closedBall O (dist s₀ O)
-  · exact hxmin ⟨hyS, hy⟩
-  · rw [Metric.mem_closedBall, not_le] at hy
-    have hx_le : dist x O ≤ dist s₀ O := Metric.mem_closedBall.mp hxball
-    linarith
-
-def forbidden (O : M) (lam : ℝ → ℝ) (prior : List M) : Set M :=
-  ⋃ c ∈ prior, Metric.ball c (lam (dist c O))
-
-open Classical in
-def netList (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) : ℕ → List M
-  | 0 => [O]
-  | (α + 1) =>
-      if h : (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty then
-        netList O lam hlam α ++
-          [(exists_min_dist_base O
-              (isClosed_availSet O hlam (forbidden O lam (netList O lam hlam α))) h).choose]
-      else netList O lam hlam α
+    ∃ x ∈ S, ∀ y ∈ S, dist x O ≤ dist y O :=
+  Metric.OrderedNet.exists_min_dist_base O hScl hSne
 
 theorem O_mem_netList (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) :
-    O ∈ netList O lam hlam α := by
+    O ∈ Metric.OrderedNet.netList O lam hlam α := by
   induction α with
-  | zero => simp [netList]
+  | zero => simp [Metric.OrderedNet.netList]
   | succ α ih =>
-      rw [netList]
+      rw [Metric.OrderedNet.netList]
       split_ifs with h
       · exact List.mem_append_left _ ih
       · exact ih
 
 theorem netList_succ_spec (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ)
-    (h : (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty) :
-    ∃ x, netList O lam hlam (α + 1) = netList O lam hlam α ++ [x] ∧
-      x ∈ availSet O lam (forbidden O lam (netList O lam hlam α)) ∧
-      (∀ y ∈ availSet O lam (forbidden O lam (netList O lam hlam α)), dist x O ≤ dist y O) := by
+    (h : (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty) :
+    ∃ x, Metric.OrderedNet.netList O lam hlam (α + 1) = Metric.OrderedNet.netList O lam hlam α ++ [x] ∧
+      x ∈ Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α)) ∧
+      (∀ y ∈ Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α)), dist x O ≤ dist y O) := by
   classical
-  refine ⟨(exists_min_dist_base O
-      (isClosed_availSet O hlam (forbidden O lam (netList O lam hlam α))) h).choose, ?_,
-      (exists_min_dist_base O
-        (isClosed_availSet O hlam (forbidden O lam (netList O lam hlam α))) h).choose_spec.1,
-      (exists_min_dist_base O
-        (isClosed_availSet O hlam (forbidden O lam (netList O lam hlam α))) h).choose_spec.2⟩
-  rw [netList, dite_eq_left h]
-
-def ballsDisjoint (O : M) (lam : ℝ → ℝ) (l : List M) : Prop :=
-  l.Pairwise fun a b =>
-    Disjoint (Metric.ball a (lam (dist a O))) (Metric.ball b (lam (dist b O)))
+  refine ⟨(Metric.OrderedNet.exists_min_dist_base O
+      (Metric.OrderedNet.isClosed_availSet O hlam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))) h).choose, ?_,
+      (Metric.OrderedNet.exists_min_dist_base O
+        (Metric.OrderedNet.isClosed_availSet O hlam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))) h).choose_spec.1,
+      (Metric.OrderedNet.exists_min_dist_base O
+        (Metric.OrderedNet.isClosed_availSet O hlam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))) h).choose_spec.2⟩
+  rw [Metric.OrderedNet.netList, dite_eq_left h]
 
 theorem netList_ballsDisjoint (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) :
-    ballsDisjoint O lam (netList O lam hlam α) := by
+    Metric.OrderedNet.ballsDisjoint O lam (Metric.OrderedNet.netList O lam hlam α) := by
   classical
   induction α with
   | zero => exact List.pairwise_singleton _ _
   | succ α ih =>
-      by_cases h : (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty
+      by_cases h : (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty
       · obtain ⟨x, hxeq, hxavail, _⟩ := netList_succ_spec O lam hlam α h
-        rw [ballsDisjoint, hxeq]
+        rw [Metric.OrderedNet.ballsDisjoint, hxeq]
         refine List.pairwise_append.mpr ⟨ih, List.pairwise_singleton _ _, ?_⟩
         intro a ha b hb
         rw [List.mem_singleton] at hb
         subst hb
-        simp only [availSet, Set.mem_ofPred_eq, forbidden,
+        simp only [Metric.OrderedNet.availSet, Set.mem_ofPred_eq, Metric.OrderedNet.forbidden,
           Set.disjoint_iUnion_right] at hxavail
         exact (hxavail a ha).symm
-      · rw [ballsDisjoint, netList, dite_eq_right h]; exact ih
+      · rw [Metric.OrderedNet.ballsDisjoint, Metric.OrderedNet.netList, dite_eq_right h]; exact ih
 
 @[simp] theorem netList_zero (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) :
-    netList O lam hlam 0 = [O] := rfl
+    Metric.OrderedNet.netList O lam hlam 0 = [O] := rfl
 
 theorem netList_succ_stop (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ)
-    (h : ¬ (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty) :
-    netList O lam hlam (α + 1) = netList O lam hlam α := by
-  rw [netList, dite_eq_right h]
+    (h : ¬ (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty) :
+    Metric.OrderedNet.netList O lam hlam (α + 1) = Metric.OrderedNet.netList O lam hlam α := by
+  rw [Metric.OrderedNet.netList, dite_eq_right h]
 
 theorem mem_netList_succ (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ)
-    {a : M} (ha : a ∈ netList O lam hlam α) : a ∈ netList O lam hlam (α + 1) := by
+    {a : M} (ha : a ∈ Metric.OrderedNet.netList O lam hlam α) : a ∈ Metric.OrderedNet.netList O lam hlam (α + 1) := by
   classical
-  by_cases h : (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty
+  by_cases h : (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty
   · obtain ⟨x, hxeq, -, -⟩ := netList_succ_spec O lam hlam α h
     rw [hxeq]
     exact List.mem_append_left _ ha
@@ -137,10 +88,10 @@ theorem mem_netList_succ (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α
 
 omit [ProperSpace M] in
 theorem meets_of_not_avail (O : M) (lam : ℝ → ℝ) {l : List M} {p : M}
-    (hp : p ∉ availSet O lam (forbidden O lam l)) :
+    (hp : p ∉ Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam l)) :
     ∃ c ∈ l,
       ¬ Disjoint (Metric.ball p (lam (dist p O))) (Metric.ball c (lam (dist c O))) := by
-  simp only [availSet, Set.mem_ofPred_eq, forbidden, Set.disjoint_iUnion_right,
+  simp only [Metric.OrderedNet.availSet, Set.mem_ofPred_eq, Metric.OrderedNet.forbidden, Set.disjoint_iUnion_right,
     not_forall] at hp
   obtain ⟨c, hc, hmeet⟩ := hp
   exact ⟨c, hc, hmeet⟩
@@ -160,16 +111,16 @@ theorem dist_lt_two_lam {lam : ℝ → ℝ} (hanti : Antitone lam) {O p c : M}
 theorem netList_cover (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam) (hanti : Antitone lam)
     (p : M) :
     ∀ α : ℕ,
-      (availSet O lam (forbidden O lam (netList O lam hlam α)) = ∅ ∨
-        ∃ c ∈ netList O lam hlam α, dist p O < dist c O) →
-      ∃ c ∈ netList O lam hlam α,
+      (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α)) = ∅ ∨
+        ∃ c ∈ Metric.OrderedNet.netList O lam hlam α, dist p O < dist c O) →
+      ∃ c ∈ Metric.OrderedNet.netList O lam hlam α,
         dist c O ≤ dist p O ∧ dist p c < 2 * lam (dist c O) := by
   intro α
   induction α with
   | zero =>
       intro hpast
       rcases hpast with hemp | ⟨c, hc, hlt⟩
-      · have hp : p ∉ availSet O lam (forbidden O lam (netList O lam hlam 0)) := by
+      · have hp : p ∉ Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam 0)) := by
           rw [hemp]
           simp
         obtain ⟨c, hc, hmeet⟩ := meets_of_not_avail O lam hp
@@ -184,14 +135,14 @@ theorem netList_cover (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam) (hanti
         exact absurd hlt (not_lt.mpr dist_nonneg)
   | succ α ih =>
       intro hpast
-      by_cases hpastα : ∃ c ∈ netList O lam hlam α, dist p O < dist c O
+      by_cases hpastα : ∃ c ∈ Metric.OrderedNet.netList O lam hlam α, dist p O < dist c O
       · obtain ⟨c, hc, hcd, hcb⟩ := ih (Or.inr hpastα)
         exact ⟨c, mem_netList_succ O lam hlam α hc, hcd, hcb⟩
       · push Not at hpastα
-        by_cases h : (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty
+        by_cases h : (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty
         · obtain ⟨x, hxeq, hxavail, hxmin⟩ := netList_succ_spec O lam hlam α h
           by_cases hxs : dist p O < dist x O
-          · have hp : p ∉ availSet O lam (forbidden O lam (netList O lam hlam α)) :=
+          · have hp : p ∉ Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α)) :=
               fun hp => absurd (hxmin p hp) (not_le.mpr hxs)
             obtain ⟨c, hc, hmeet⟩ := meets_of_not_avail O lam hp
             have hcd : dist c O ≤ dist p O := hpastα c hc
@@ -201,7 +152,7 @@ theorem netList_cover (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam) (hanti
           · push Not at hxs
             rcases hpast with hemp | ⟨c, hc, hlt⟩
             · have hp :
-                  p ∉ availSet O lam (forbidden O lam (netList O lam hlam (α + 1))) := by
+                  p ∉ Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam (α + 1))) := by
                 rw [hemp]
                 simp
               obtain ⟨c, hc, hmeet⟩ := meets_of_not_avail O lam hp
@@ -220,7 +171,7 @@ theorem netList_cover (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam) (hanti
                 subst hc
                 exact absurd hlt (not_lt.mpr hxs)
         · have hemp := Set.not_nonempty_iff_eq_empty.mp h
-          have hp : p ∉ availSet O lam (forbidden O lam (netList O lam hlam α)) := by
+          have hp : p ∉ Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α)) := by
             rw [hemp]
             simp
           obtain ⟨c, hc, hmeet⟩ := meets_of_not_avail O lam hp
@@ -231,26 +182,26 @@ theorem netList_cover (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam) (hanti
 
 omit [ProperSpace M] in
 theorem availSet_antitone (O : M) (lam : ℝ → ℝ) {U V : Set M} (hUV : U ⊆ V) :
-    availSet O lam V ⊆ availSet O lam U :=
+    Metric.OrderedNet.availSet O lam V ⊆ Metric.OrderedNet.availSet O lam U :=
   fun _ hx => hx.mono_right hUV
 
 omit [ProperSpace M] in
 theorem forbidden_mono (O : M) (lam : ℝ → ℝ) {l l' : List M} (h : ∀ a ∈ l, a ∈ l') :
-    forbidden O lam l ⊆ forbidden O lam l' := by
+    Metric.OrderedNet.forbidden O lam l ⊆ Metric.OrderedNet.forbidden O lam l' := by
   intro z hz
-  simp only [forbidden, Set.mem_iUnion] at hz ⊢
+  simp only [Metric.OrderedNet.forbidden, Set.mem_iUnion] at hz ⊢
   obtain ⟨c, hc, hzc⟩ := hz
   exact ⟨c, h c hc, hzc⟩
 
 theorem availSet_succ_subset (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) :
-    availSet O lam (forbidden O lam (netList O lam hlam (α + 1))) ⊆
-      availSet O lam (forbidden O lam (netList O lam hlam α)) :=
+    Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam (α + 1))) ⊆
+      Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α)) :=
   availSet_antitone O lam
     (forbidden_mono O lam fun _ ha => mem_netList_succ O lam hlam α ha)
 
 theorem netList_dist_le_avail (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) :
-    ∀ c ∈ netList O lam hlam α,
-      ∀ y ∈ availSet O lam (forbidden O lam (netList O lam hlam α)),
+    ∀ c ∈ Metric.OrderedNet.netList O lam hlam α,
+      ∀ y ∈ Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α)),
         dist c O ≤ dist y O := by
   induction α with
   | zero =>
@@ -261,7 +212,7 @@ theorem netList_dist_le_avail (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam
   | succ α ih =>
       intro c hc y hy
       have hyα := availSet_succ_subset O lam hlam α hy
-      by_cases h : (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty
+      by_cases h : (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty
       · obtain ⟨x, hxeq, hxavail, hxmin⟩ := netList_succ_spec O lam hlam α h
         rw [hxeq, List.mem_append] at hc
         rcases hc with hc | hc
@@ -273,13 +224,13 @@ theorem netList_dist_le_avail (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam
         exact ih c hc y hyα
 
 theorem netList_sorted (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) :
-    (netList O lam hlam α).Pairwise fun a b => dist a O ≤ dist b O := by
+    (Metric.OrderedNet.netList O lam hlam α).Pairwise fun a b => dist a O ≤ dist b O := by
   induction α with
   | zero =>
       rw [netList_zero]
       exact List.pairwise_singleton _ _
   | succ α ih =>
-      by_cases h : (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty
+      by_cases h : (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty
       · obtain ⟨x, hxeq, hxavail, _⟩ := netList_succ_spec O lam hlam α h
         rw [hxeq, List.pairwise_append]
         refine ⟨ih, List.pairwise_singleton _ _, ?_⟩
@@ -292,10 +243,10 @@ theorem netList_sorted (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α :
 
 theorem netList_separated (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
     (hanti : Antitone lam) (hpos : ∀ s : ℝ, 0 < lam s) (α : ℕ)
-    {x y : M} (hx : x ∈ netList O lam hlam α) (hy : y ∈ netList O lam hlam α)
+    {x y : M} (hx : x ∈ Metric.OrderedNet.netList O lam hlam α) (hy : y ∈ Metric.OrderedNet.netList O lam hlam α)
     (hxy : x ≠ y) {r : ℝ} (hxr : dist x O ≤ r) :
     lam r ≤ dist x y := by
-  have hpd : (netList O lam hlam α).Pairwise fun a b =>
+  have hpd : (Metric.OrderedNet.netList O lam hlam α).Pairwise fun a b =>
       Disjoint (Metric.ball a (lam (dist a O))) (Metric.ball b (lam (dist b O))) :=
     netList_ballsDisjoint O lam hlam α
   have hsymm : Std.Symm fun a b : M =>
@@ -314,7 +265,7 @@ theorem netList_count_le (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
     (pack : ∀ (r : ℝ) (J : Finset M), (∀ x ∈ J, dist x O ≤ r) →
       (∀ x ∈ J, ∀ y ∈ J, x ≠ y → lam r ≤ dist x y) → J.card ≤ A r)
     (α : ℕ) (r : ℝ) (J : Finset M)
-    (hJl : ∀ x ∈ J, x ∈ netList O lam hlam α)
+    (hJl : ∀ x ∈ J, x ∈ Metric.OrderedNet.netList O lam hlam α)
     (hJr : ∀ x ∈ J, dist x O ≤ r) :
     J.card ≤ A r :=
   pack r J hJr fun x hx y hy hxy =>
@@ -322,7 +273,7 @@ theorem netList_count_le (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
 
 theorem netList_dist_ge (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
     (hanti : Antitone lam) (hpos : ∀ s : ℝ, 0 < lam s) (α : ℕ)
-    {c : M} (hc : c ∈ netList O lam hlam α) (hcO : c ≠ O) :
+    {c : M} (hc : c ∈ Metric.OrderedNet.netList O lam hlam α) (hcO : c ≠ O) :
     lam 0 ≤ dist c O := by
   have h := netList_separated O hlam hanti hpos α (O_mem_netList O lam hlam α) hc
     hcO.symm (le_of_eq (dist_self O))
@@ -331,7 +282,7 @@ theorem netList_dist_ge (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
 theorem netList_dist_le (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
     (hanti : Antitone lam) (hpos : ∀ s : ℝ, 0 < lam s)
     (hint : ∀ p : M, ∀ t : ℝ, 0 ≤ t → t ≤ dist p O → ∃ q : M, dist q O = t)
-    (α : ℕ) : ∀ c ∈ netList O lam hlam α, dist c O ≤ 2 * lam 0 * (α : ℝ) := by
+    (α : ℕ) : ∀ c ∈ Metric.OrderedNet.netList O lam hlam α, dist c O ≤ 2 * lam 0 * (α : ℝ) := by
   induction α with
   | zero =>
       intro c hc
@@ -341,7 +292,7 @@ theorem netList_dist_le (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
   | succ α ih =>
       intro c hc
       have hl0 : (0:ℝ) ≤ lam 0 := (hpos 0).le
-      by_cases h : (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty
+      by_cases h : (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty
       · obtain ⟨x, hxeq, hxavail, hxmin⟩ := netList_succ_spec O lam hlam α h
         rw [hxeq, List.mem_append] at hc
         rcases hc with hc | hc
@@ -357,7 +308,7 @@ theorem netList_dist_le (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
             mul_nonneg (by linarith) (by positivity)
           obtain ⟨q, hqO⟩ := hint x (2 * lam 0 * ((α : ℝ) + 1)) ht0 hgt.le
           have hqlt : dist q O < dist x O := by rw [hqO]; exact hgt
-          have hqna : q ∉ availSet O lam (forbidden O lam (netList O lam hlam α)) :=
+          have hqna : q ∉ Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α)) :=
             fun hq => absurd (hxmin q hq) (not_le.mpr hqlt)
           obtain ⟨c', hc', hmeet⟩ := meets_of_not_avail O lam hqna
           obtain ⟨w, hwq, hwc⟩ := Set.not_disjoint_iff.mp hmeet
@@ -381,44 +332,44 @@ theorem netList_dist_le (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
 
 theorem netList_disjoint_of_le (O : M) {lam lam' : ℝ → ℝ} (hlam : Continuous lam)
     (hle : ∀ s : ℝ, lam' s ≤ lam s) (α : ℕ) :
-    (netList O lam hlam α).Pairwise fun a b =>
+    (Metric.OrderedNet.netList O lam hlam α).Pairwise fun a b =>
       Disjoint (Metric.ball a (lam' (dist a O))) (Metric.ball b (lam' (dist b O))) := by
-  have h : (netList O lam hlam α).Pairwise fun a b =>
+  have h : (Metric.OrderedNet.netList O lam hlam α).Pairwise fun a b =>
       Disjoint (Metric.ball a (lam (dist a O))) (Metric.ball b (lam (dist b O))) :=
     netList_ballsDisjoint O lam hlam α
   exact h.imp fun hd =>
     hd.mono (_root_.Metric.ball_subset_ball (hle _)) (_root_.Metric.ball_subset_ball (hle _))
 
 theorem netList_prefix (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) {α β : ℕ}
-    (h : α ≤ β) : netList O lam hlam α <+: netList O lam hlam β := by
+    (h : α ≤ β) : Metric.OrderedNet.netList O lam hlam α <+: Metric.OrderedNet.netList O lam hlam β := by
   induction β, h using Nat.le_induction with
   | base => exact List.prefix_refl _
   | succ β hαβ ih =>
       refine ih.trans ?_
-      by_cases hav : (availSet O lam (forbidden O lam (netList O lam hlam β))).Nonempty
+      by_cases hav : (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam β))).Nonempty
       · obtain ⟨x, hxeq, -, -⟩ := netList_succ_spec O lam hlam β hav
         rw [hxeq]
         exact List.prefix_append _ _
       · rw [netList_succ_stop O lam hlam β hav]
 
 theorem netList_stall (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) {α β : ℕ} (h : α ≤ β)
-    (hav : ¬ (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty) :
-    netList O lam hlam β = netList O lam hlam α := by
+    (hav : ¬ (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty) :
+    Metric.OrderedNet.netList O lam hlam β = Metric.OrderedNet.netList O lam hlam α := by
   induction β, h using Nat.le_induction with
   | base => rfl
   | succ β hαβ ih =>
-      have hstop : netList O lam hlam (β + 1) = netList O lam hlam β := by
+      have hstop : Metric.OrderedNet.netList O lam hlam (β + 1) = Metric.OrderedNet.netList O lam hlam β := by
         apply netList_succ_stop
         rw [ih]
         exact hav
       rw [hstop, ih]
 
 theorem netList_length_le (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) :
-    (netList O lam hlam α).length ≤ α + 1 := by
+    (Metric.OrderedNet.netList O lam hlam α).length ≤ α + 1 := by
   induction α with
   | zero => simp
   | succ α ih =>
-      by_cases h : (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty
+      by_cases h : (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty
       · obtain ⟨x, hxeq, -, -⟩ := netList_succ_spec O lam hlam α h
         rw [hxeq, List.length_append, List.length_singleton]
         omega
@@ -426,8 +377,8 @@ theorem netList_length_le (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (�
         omega
 
 theorem netList_length_eq_of_available (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ)
-    (h : ∀ γ < α, (availSet O lam (forbidden O lam (netList O lam hlam γ))).Nonempty) :
-    (netList O lam hlam α).length = α + 1 := by
+    (h : ∀ γ < α, (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam γ))).Nonempty) :
+    (Metric.OrderedNet.netList O lam hlam α).length = α + 1 := by
   induction α with
   | zero => simp
   | succ α ih =>
@@ -436,11 +387,11 @@ theorem netList_length_eq_of_available (O : M) (lam : ℝ → ℝ) (hlam : Conti
         ih fun γ hγ => h γ (hγ.trans (Nat.lt_succ_self α))]
 
 theorem netList_alive_of_le (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) {γ β : ℕ}
-    (h : γ ≤ β) (hβ : γ < (netList O lam hlam β).length) :
-    γ < (netList O lam hlam γ).length := by
+    (h : γ ≤ β) (hβ : γ < (Metric.OrderedNet.netList O lam hlam β).length) :
+    γ < (Metric.OrderedNet.netList O lam hlam γ).length := by
   by_contra hγ
   push Not at hγ
-  have hex : ∃ s < γ, ¬ (availSet O lam (forbidden O lam (netList O lam hlam s))).Nonempty := by
+  have hex : ∃ s < γ, ¬ (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam s))).Nonempty := by
     by_contra hall
     push Not at hall
     have := netList_length_eq_of_available O lam hlam γ hall
@@ -452,70 +403,61 @@ theorem netList_alive_of_le (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) 
   omega
 
 theorem netList_nodup (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
-    (hpos : ∀ s : ℝ, 0 < lam s) (α : ℕ) : (netList O lam hlam α).Nodup := by
+    (hpos : ∀ s : ℝ, 0 < lam s) (α : ℕ) : (Metric.OrderedNet.netList O lam hlam α).Nodup := by
   have h := netList_ballsDisjoint O lam hlam α
   exact h.imp fun hd hab => by
     subst hab
     exact Set.disjoint_left.mp hd (Metric.mem_ball_self (hpos _))
       (Metric.mem_ball_self (hpos _))
 
-noncomputable def netCenter (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) :
-    Option M :=
-  (netList O lam hlam α)[α]?
-
 theorem netCenter_eq (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) :
-    netCenter O lam hlam α = (netList O lam hlam α)[α]? := rfl
+    Metric.OrderedNet.netCenter O lam hlam α = (Metric.OrderedNet.netList O lam hlam α)[α]? := rfl
 
 theorem netCenter_zero (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) :
-    netCenter O lam hlam 0 = some O := rfl
+    Metric.OrderedNet.netCenter O lam hlam 0 = some O := rfl
 
 theorem netCenter_lt_length (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) {α : ℕ}
-    {x : M} (hx : netCenter O lam hlam α = some x) :
-    α < (netList O lam hlam α).length := by
+    {x : M} (hx : Metric.OrderedNet.netCenter O lam hlam α = some x) :
+    α < (Metric.OrderedNet.netList O lam hlam α).length := by
   by_contra h
   push Not at h
   rw [netCenter_eq, List.getElem?_eq_none h] at hx
   simp at hx
 
-noncomputable def netRadius (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) : ℝ :=
-  match netCenter O lam hlam α with
-  | some x => dist x O
-  | none => 0
-
 theorem netRadius_of_center (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ)
-    {x : M} (hx : netCenter O lam hlam α = some x) :
-    netRadius O lam hlam α = dist x O := by
-  unfold netRadius
+    {x : M} (hx : Metric.OrderedNet.netCenter O lam hlam α = some x) :
+    Metric.OrderedNet.netRadius O lam hlam α = dist x O := by
+  unfold Metric.OrderedNet.netRadius
   rw [hx]
 
 theorem netCenter_mem (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) (α : ℕ) {x : M}
-    (hx : netCenter O lam hlam α = some x) : x ∈ netList O lam hlam α := by
+    (hx : Metric.OrderedNet.netCenter O lam hlam α = some x) : x ∈ Metric.OrderedNet.netList O lam hlam α := by
   rw [netCenter_eq] at hx
   exact List.mem_of_getElem? hx
 
 theorem netRadius_mem (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
     (hanti : Antitone lam) (hpos : ∀ s : ℝ, 0 < lam s)
     (hint : ∀ p : M, ∀ t : ℝ, 0 ≤ t → t ≤ dist p O → ∃ q : M, dist q O = t) (α : ℕ) :
-    netRadius O lam hlam α ∈ Set.Icc (0 : ℝ) (2 * lam 0 * (α : ℝ)) := by
+    Metric.OrderedNet.netRadius O lam hlam α ∈ Set.Icc (0 : ℝ) (2 * lam 0 * (α : ℝ)) := by
   have hub : (0 : ℝ) ≤ 2 * lam 0 * (α : ℝ) :=
     mul_nonneg (mul_nonneg (by norm_num) (hpos 0).le) (Nat.cast_nonneg α)
-  unfold netRadius
-  cases hc : netCenter O lam hlam α with
+  unfold Metric.OrderedNet.netRadius
+  cases hc : Metric.OrderedNet.netCenter O lam hlam α with
   | none => exact ⟨le_refl 0, hub⟩
   | some x =>
       exact ⟨dist_nonneg,
         netList_dist_le O hlam hanti hpos hint α x (netCenter_mem O lam hlam α hc)⟩
 
 theorem netCenter_of_stage (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) {γ β : ℕ}
-    (h : γ ≤ β) (hβ : γ < (netList O lam hlam β).length) :
-    netCenter O lam hlam γ = (netList O lam hlam β)[γ]? := by
-  have hγ : γ < (netList O lam hlam γ).length := netList_alive_of_le O lam hlam h hβ
+    (h : γ ≤ β) (hβ : γ < (Metric.OrderedNet.netList O lam hlam β).length) :
+    Metric.OrderedNet.netCenter O lam hlam γ = (Metric.OrderedNet.netList O lam hlam β)[γ]? := by
+  have hγ : γ < (Metric.OrderedNet.netList O lam hlam γ).length := netList_alive_of_le O lam hlam h hβ
   obtain ⟨t, ht⟩ := netList_prefix O lam hlam h
   rw [netCenter_eq, ← ht, List.getElem?_append_left hγ]
 
 theorem netCenter_stable (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) {α β : ℕ}
-    (h : α ≤ β) {x : M} (hx : netCenter O lam hlam α = some x) :
-    (netList O lam hlam β)[α]? = some x := by
+    (h : α ≤ β) {x : M} (hx : Metric.OrderedNet.netCenter O lam hlam α = some x) :
+    (Metric.OrderedNet.netList O lam hlam β)[α]? = some x := by
   have hlen := netCenter_lt_length O lam hlam hx
   obtain ⟨t, ht⟩ := netList_prefix O lam hlam h
   rw [← ht, List.getElem?_append_left hlen, ← netCenter_eq]
@@ -523,22 +465,22 @@ theorem netCenter_stable (O : M) (lam : ℝ → ℝ) (hlam : Continuous lam) {α
 
 theorem netCenter_ne (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
     (hpos : ∀ s : ℝ, 0 < lam s) {α β : ℕ} (hαβ : α ≠ β) {x y : M}
-    (hx : netCenter O lam hlam α = some x) (hy : netCenter O lam hlam β = some y) :
+    (hx : Metric.OrderedNet.netCenter O lam hlam α = some x) (hy : Metric.OrderedNet.netCenter O lam hlam β = some y) :
     x ≠ y := by
   intro hxy
   subst hxy
   have hx' := netCenter_stable O lam hlam (le_max_left α β) hx
   have hy' := netCenter_stable O lam hlam (le_max_right α β) hy
-  have hαl : α < (netList O lam hlam (max α β)).length :=
+  have hαl : α < (Metric.OrderedNet.netList O lam hlam (max α β)).length :=
     lt_of_lt_of_le (netCenter_lt_length O lam hlam hx)
       (List.IsPrefix.length_le (netList_prefix O lam hlam (le_max_left α β)))
-  have hβl : β < (netList O lam hlam (max α β)).length :=
+  have hβl : β < (Metric.OrderedNet.netList O lam hlam (max α β)).length :=
     lt_of_lt_of_le (netCenter_lt_length O lam hlam hy)
       (List.IsPrefix.length_le (netList_prefix O lam hlam (le_max_right α β)))
-  have hgα : (netList O lam hlam (max α β))[α] = x := by
+  have hgα : (Metric.OrderedNet.netList O lam hlam (max α β))[α] = x := by
     rw [List.getElem?_eq_getElem hαl] at hx'
     exact Option.some.inj hx'
-  have hgβ : (netList O lam hlam (max α β))[β] = x := by
+  have hgβ : (Metric.OrderedNet.netList O lam hlam (max α β))[β] = x := by
     rw [List.getElem?_eq_getElem hβl] at hy'
     exact Option.some.inj hy'
   have hnd := netList_nodup O hlam hpos (max α β)
@@ -549,14 +491,14 @@ theorem netCenter_ne (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
 
 theorem netCenter_disjoint (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
     (hpos : ∀ s : ℝ, 0 < lam s) {α β : ℕ} (hαβ : α ≠ β) {x y : M}
-    (hx : netCenter O lam hlam α = some x) (hy : netCenter O lam hlam β = some y) :
+    (hx : Metric.OrderedNet.netCenter O lam hlam α = some x) (hy : Metric.OrderedNet.netCenter O lam hlam β = some y) :
     Disjoint (Metric.ball x (lam (dist x O))) (Metric.ball y (lam (dist y O))) := by
   have hxy := netCenter_ne O hlam hpos hαβ hx hy
-  have hxm : x ∈ netList O lam hlam (max α β) :=
+  have hxm : x ∈ Metric.OrderedNet.netList O lam hlam (max α β) :=
     (netList_prefix O lam hlam (le_max_left α β)).subset (netCenter_mem O lam hlam α hx)
-  have hym : y ∈ netList O lam hlam (max α β) :=
+  have hym : y ∈ Metric.OrderedNet.netList O lam hlam (max α β) :=
     (netList_prefix O lam hlam (le_max_right α β)).subset (netCenter_mem O lam hlam β hy)
-  have hpd : (netList O lam hlam (max α β)).Pairwise fun a b =>
+  have hpd : (Metric.OrderedNet.netList O lam hlam (max α β)).Pairwise fun a b =>
       Disjoint (Metric.ball a (lam (dist a O))) (Metric.ball b (lam (dist b O))) :=
     netList_ballsDisjoint O lam hlam (max α β)
   have hsymm : Std.Symm fun a b : M =>
@@ -568,20 +510,20 @@ theorem netCenter_index_lt (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
     (hanti : Antitone lam) (hpos : ∀ s : ℝ, 0 < lam s) {A : ℝ → ℕ}
     (pack : ∀ (r : ℝ) (J : Finset M), (∀ x ∈ J, dist x O ≤ r) →
       (∀ x ∈ J, ∀ y ∈ J, x ≠ y → lam r ≤ dist x y) → J.card ≤ A r)
-    (α : ℕ) {x : M} (hx : netCenter O lam hlam α = some x) {r : ℝ}
+    (α : ℕ) {x : M} (hx : Metric.OrderedNet.netCenter O lam hlam α = some x) {r : ℝ}
     (hxr : dist x O ≤ r) :
     α < A r := by
   classical
   have hlen := netCenter_lt_length O lam hlam hx
-  have hxget : (netList O lam hlam α)[α] = x := by
+  have hxget : (Metric.OrderedNet.netList O lam hlam α)[α] = x := by
     have heq := List.getElem?_eq_getElem hlen
     rw [netCenter_eq, heq] at hx
     exact Option.some.inj hx
   have hnd := netList_nodup O hlam hpos α
-  have hcard : (netList O lam hlam α).toFinset.card = (netList O lam hlam α).length :=
+  have hcard : (Metric.OrderedNet.netList O lam hlam α).toFinset.card = (Metric.OrderedNet.netList O lam hlam α).length :=
     List.toFinset_card_of_nodup hnd
   have hsorted := netList_sorted O lam hlam α
-  have hmemr : ∀ y ∈ (netList O lam hlam α).toFinset, dist y O ≤ r := by
+  have hmemr : ∀ y ∈ (Metric.OrderedNet.netList O lam hlam α).toFinset, dist y O ≤ r := by
     intro y hy
     rw [List.mem_toFinset] at hy
     obtain ⟨i, hi, hiy⟩ := List.mem_iff_getElem.mp hy
@@ -595,7 +537,7 @@ theorem netCenter_index_lt (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
       rw [hyx]
       exact hxr
   have hcount := netList_count_le O hlam hanti hpos pack α r
-    (netList O lam hlam α).toFinset
+    (Metric.OrderedNet.netList O lam hlam α).toFinset
     (fun y hy => List.mem_toFinset.mp hy) hmemr
   omega
 
@@ -604,20 +546,20 @@ theorem netList_passes (O : M) {lam : ℝ → ℝ} (hlam : Continuous lam)
     (pack : ∀ (r : ℝ) (J : Finset M), (∀ x ∈ J, dist x O ≤ r) →
       (∀ x ∈ J, ∀ y ∈ J, x ≠ y → lam r ≤ dist x y) → J.card ≤ A r)
     (r : ℝ) :
-    ∃ α : ℕ, availSet O lam (forbidden O lam (netList O lam hlam α)) = ∅ ∨
-      ∃ c ∈ netList O lam hlam α, r < dist c O := by
+    ∃ α : ℕ, Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α)) = ∅ ∨
+      ∃ c ∈ Metric.OrderedNet.netList O lam hlam α, r < dist c O := by
   classical
   by_contra hcon
   push Not at hcon
-  have hav : ∀ α, (availSet O lam (forbidden O lam (netList O lam hlam α))).Nonempty :=
+  have hav : ∀ α, (Metric.OrderedNet.availSet O lam (Metric.OrderedNet.forbidden O lam (Metric.OrderedNet.netList O lam hlam α))).Nonempty :=
     fun α => (hcon α).1
-  have hbd : ∀ α, ∀ c ∈ netList O lam hlam α, dist c O ≤ r := fun α => (hcon α).2
+  have hbd : ∀ α, ∀ c ∈ Metric.OrderedNet.netList O lam hlam α, dist c O ≤ r := fun α => (hcon α).2
   have hlen := netList_length_eq_of_available O lam hlam (A r + 1) fun γ _ => hav γ
   have hnd := netList_nodup O hlam hpos (A r + 1)
-  have hcard : (netList O lam hlam (A r + 1)).toFinset.card = A r + 2 := by
+  have hcard : (Metric.OrderedNet.netList O lam hlam (A r + 1)).toFinset.card = A r + 2 := by
     rw [List.toFinset_card_of_nodup hnd, hlen]
   have hle := netList_count_le O hlam hanti hpos pack (A r + 1) r
-    (netList O lam hlam (A r + 1)).toFinset
+    (Metric.OrderedNet.netList O lam hlam (A r + 1)).toFinset
     (fun y hy => List.mem_toFinset.mp hy)
     (fun y hy => hbd _ y (List.mem_toFinset.mp hy))
   omega
@@ -641,7 +583,7 @@ noncomputable def orderedNet (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     List ((X.obj k).M) :=
   letI : MetricSpace (X.obj k).M := (P k).ms
   haveI : ProperSpace (X.obj k).M := (P k).proper
-  OrderedNet.netList (X.obj k).basepoint (hd.lambda D) (hd.lambda_continuous D) α
+  Metric.OrderedNet.netList (X.obj k).basepoint (hd.lambda D) (hd.lambda_continuous D) α
 
 omit [CompleteSpace E] in
 theorem ProperMetricOn.dist_eq (hd : InjectivityRadiusDecay (I := I) X)

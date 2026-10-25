@@ -20,32 +20,7 @@ variable {Ea : Type*} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 theorem LocallyFinitePLPieceIn.isClosed_preimage_avoidingUnion
     (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (a : Ea) :
     IsClosed ((Subtype.val : 𝒦.complex.space → Ea) ⁻¹' avoidingUnion 𝒦.complex a) := by
-  let F : 𝒦.complex.faces → Set 𝒦.complex.space := fun s =>
-    {z | a ∉ (s : Finset Ea) ∧ (z : Ea) ∈ convexHull ℝ ((s : Finset Ea) : Set Ea)}
-  have hF : LocallyFinite F := 𝒦.locallyFinite.subset fun s z hz => hz.2
-  have hFc : ∀ s, IsClosed (F s) := by
-    intro s
-    by_cases has : a ∈ (s : Finset Ea)
-    · have hempty : F s = ∅ := eq_empty_of_forall_notMem fun z hz => hz.1 has
-      rw [hempty]
-      exact isClosed_empty
-    · have heq : F s = (Subtype.val : 𝒦.complex.space → Ea) ⁻¹'
-          convexHull ℝ ((s : Finset Ea) : Set Ea) := by
-        ext z
-        exact ⟨fun hz => hz.2, fun hz => ⟨has, hz⟩⟩
-      rw [heq]
-      exact ((s : Finset Ea).finite_toSet.isCompact_convexHull ℝ).isClosed.preimage
-        continuous_subtype_val
-  have heq : (Subtype.val : 𝒦.complex.space → Ea) ⁻¹' avoidingUnion 𝒦.complex a = ⋃ s, F s := by
-    ext z
-    simp only [avoidingUnion, mem_preimage, mem_iUnion]
-    constructor
-    · rintro ⟨t, ⟨ht, hat⟩, hzt⟩
-      exact ⟨⟨t, ht⟩, hat, hzt⟩
-    · rintro ⟨⟨t, ht⟩, hat, hzt⟩
-      exact ⟨t, ⟨ht, hat⟩, hzt⟩
-  rw [heq]
-  exact hF.isClosed_iUnion hFc
+  exact isClosed_preimage_avoidingUnion_of_locallyFinite 𝒦.complex 𝒦.locallyFinite a
 
 theorem LocallyFinitePLPieceIn.subset_openStar_of_isPreconnected [FiniteDimensional ℝ Ea]
     (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (hK : IsCombinatorialManifold 3 𝒦.complex) {a : Ea}
@@ -54,90 +29,17 @@ theorem LocallyFinitePLPieceIn.subset_openStar_of_isPreconnected [FiniteDimensio
     (hYs : ∀ s ∈ 𝒦.complex.faces, s.card = 3 → a ∉ s →
       Disjoint Y (convexHull ℝ (s : Set Ea))) :
     Y ⊆ openStar 𝒦.complex a := by
-  classical
-  let Y' : Set 𝒦.complex.space := Subtype.val ⁻¹' Y
-  have hY' : IsPreconnected Y' := by
-    rw [← IsInducing.subtypeVal.isPreconnected_image, Subtype.image_preimage_coe,
-      inter_eq_right.mpr hY𝒦]
-    exact hY
-  let u : Set 𝒦.complex.space := (Subtype.val ⁻¹' avoidingUnion 𝒦.complex a)ᶜ
-  have hu : IsOpen u := (𝒦.isClosed_preimage_avoidingUnion a).isOpen_compl
-  let C : Set 𝒦.complex.space :=
-    {z | ∃ t ∈ 𝒦.complex.faces, a ∈ t ∧ (z : Ea) ∈ convexHull ℝ (t : Set Ea)}
-  have hC : IsClosed C := by
-    let G : 𝒦.complex.faces → Set 𝒦.complex.space := fun s =>
-      {z | a ∈ (s : Finset Ea) ∧ (z : Ea) ∈ convexHull ℝ ((s : Finset Ea) : Set Ea)}
-    have hG : LocallyFinite G := 𝒦.locallyFinite.subset fun s z hz => hz.2
-    have hGc : ∀ s, IsClosed (G s) := by
-      intro s
-      by_cases has : a ∈ (s : Finset Ea)
-      · have heq : G s = (Subtype.val : 𝒦.complex.space → Ea) ⁻¹'
-            convexHull ℝ ((s : Finset Ea) : Set Ea) := by
-          ext z
-          exact ⟨fun hz => hz.2, fun hz => ⟨has, hz⟩⟩
-        rw [heq]
-        exact ((s : Finset Ea).finite_toSet.isCompact_convexHull ℝ).isClosed.preimage
-          continuous_subtype_val
-      · have hempty : G s = ∅ := eq_empty_of_forall_notMem fun z hz => has hz.1
-        rw [hempty]
-        exact isClosed_empty
-    have heq : C = ⋃ s, G s := by
-      ext z
-      simp only [C, G, mem_ofPred_eq, mem_iUnion]
-      constructor
-      · rintro ⟨t, ht, hat, hzt⟩
-        exact ⟨⟨t, ht⟩, hat, hzt⟩
-      · rintro ⟨⟨t, ht⟩, hat, hzt⟩
-        exact ⟨t, ht, hat, hzt⟩
-    rw [heq]
-    exact hG.isClosed_iUnion hGc
-  have huC : u ⊆ C := by
-    intro z hz
-    obtain ⟨t, ht, hzt⟩ := exists_face_mem_openSimplex 𝒦.complex z.2
-    by_cases hat : a ∈ t
-    · exact ⟨t, ht, hat, openSimplex_subset_convexHull t hzt⟩
-    · exact absurd (mem_iUnion₂.mpr ⟨t, ⟨ht, hat⟩, openSimplex_subset_convexHull t hzt⟩) hz
-  have hclosure : closure u ∩ Y' ⊆ u := by
-    rintro z ⟨hzu, hzY⟩
-    by_contra hzn
-    have hzA : (z : Ea) ∈ avoidingUnion 𝒦.complex a := not_not.mp hzn
-    obtain ⟨t, ht, hat, hzt⟩ := closure_minimal huC hC hzu
-    obtain ⟨σ, ⟨hσ, haσ⟩, hzσ⟩ := mem_iUnion₂.mp hzA
-    obtain ⟨ρ, hρ, hzρ⟩ := exists_face_mem_openSimplex 𝒦.complex z.2
-    have hρt : ρ ⊆ t := face_subset_of_mem_openSimplex_of_mem_convexHull _ hρ ht hzρ hzt
-    have hρσ : ρ ⊆ σ := face_subset_of_mem_openSimplex_of_mem_convexHull _ hρ hσ hzρ hzσ
-    have haρ : a ∉ ρ := fun h => haσ (hρσ h)
-    have hins : insert a ρ ∈ 𝒦.complex.faces :=
-      𝒦.complex.down_closed ht (Finset.insert_subset hat hρt) (Finset.insert_nonempty a ρ)
-    have hρL : ρ ∈ (SimplicialComplex.geometricLink 𝒦.complex {a}).faces :=
-      (SimplicialComplex.mem_geometricLink_singleton 𝒦.complex a ρ).mpr
-        ⟨𝒦.complex.nonempty_of_mem_faces hρ, haρ, hins⟩
-    have : Finite (SimplicialComplex.geometricLink 𝒦.complex {a}).faces :=
-      (𝒦.geometricLink_faces_finite ha).to_subtype
-    obtain ⟨s, hsL, hρs, hs3⟩ :=
-      exists_face_superset_card_eq_of_isPLSphere (n := 2) _ (hK a ha) hρL
-    obtain ⟨-, has, hins'⟩ := (SimplicialComplex.mem_geometricLink_singleton 𝒦.complex a s).mp hsL
-    have hsK : s ∈ 𝒦.complex.faces :=
-      𝒦.complex.down_closed hins' (Finset.subset_insert a s) (Finset.card_pos.mp (by omega))
-    exact disjoint_left.mp (hYs s hsK (by omega) has) hzY
-      (convexHull_mono (Finset.coe_subset.mpr hρs) (openSimplex_subset_convexHull ρ hzρ))
-  obtain ⟨y₀, hy₀Y, hy₀K, hy₀A⟩ := hYa
-  have hsub := hY'.subset_of_closure_inter_subset hu ⟨⟨y₀, hy₀K⟩, hy₀Y, hy₀A⟩ hclosure
-  intro y hy
-  exact ⟨hY𝒦 hy, hsub (show (⟨y, hY𝒦 hy⟩ : 𝒦.complex.space) ∈ Y' from hy)⟩
+  exact SimplicialComplex.subset_openStar_of_isPreconnected (m := 2)
+    𝒦.complex 𝒦.locallyFinite (hK a ha)
+    (hlinkfinite := (𝒦.geometricLink_faces_finite ha).to_subtype)
+    hY hY𝒦 hYa (fun s hs hs3 has => hYs s hs (by omega) has)
 
 end OpenStar
 
 theorem IsPLCellOn.isConnected {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {d : ℕ} {S B : Set M} (hS : IsPLCellOn d S B) :
     IsConnected S := by
-  obtain ⟨P, r, v, hr, hv, rfl, -⟩ := hS
-  have hP : IsConnected P := by
-    have h1 : IsConnected (Convexity.StdSimplex.coordinateSet ℝ (Fin (d + 1))) :=
-      (Convexity.StdSimplex.convex_coordinateSet ℝ _).isConnected ⟨_, Convexity.StdSimplex.single_mem_coordinateSet ℝ (0 : Fin (d + 1))⟩
-    have h2 := h1.image r hr.isPiecewiseAffineOn.continuousOn
-    rwa [hr.bijOn.image_eq] at h2
-  exact hP.image v hv.continuousOn
+  exact IsPLCellIn.isConnected (n := 3) hS
 
 section Frames
 

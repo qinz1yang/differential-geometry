@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+import DifferentialGeometry.Topology.Connected.OpenPartition
 
 set_option autoImplicit false
 
@@ -17,20 +18,9 @@ variable {C : CompactCarrier.{u}} (D : C.Components)
 
 theorem exists_unique_owner {M : Type v} [TopologicalSpace M] [ConnectedSpace M]
     (f : M → C.Carrier) (hf : Continuous f) :
-    ∃! i : Fin D.count, range f ⊆ D.piece i := by
-  classical
-  obtain ⟨x⟩ := (inferInstance : Nonempty M)
-  have hx : f x ∈ ⋃ i, (D.piece i : Set C.Carrier) := by
-    rw [D.covers]
-    exact mem_univ _
-  obtain ⟨i, hi⟩ := mem_iUnion.mp hx
-  have howner : range f ⊆ D.piece i :=
-    (isPreconnected_range hf).subset_isClopen ⟨D.closed i, (D.piece i).isOpen⟩
-      ⟨f x, ⟨x, rfl⟩, hi⟩
-  refine ⟨i, howner, ?_⟩
-  intro j hj
-  by_contra hne
-  exact (disjoint_left.mp (D.disjoint hne)) (hj ⟨x, rfl⟩) hi
+    ∃! i : Fin D.count, range f ⊆ D.piece i :=
+  exists_unique_component_of_continuous (fun i : Fin D.count => (D.piece i : Set C.Carrier))
+    (fun i => (D.piece i).isOpen) D.disjoint D.covers f hf
 
 theorem exists_owner {M : Type v} [TopologicalSpace M] [ConnectedSpace M]
     (f : M → C.Carrier) (hf : Continuous f) :

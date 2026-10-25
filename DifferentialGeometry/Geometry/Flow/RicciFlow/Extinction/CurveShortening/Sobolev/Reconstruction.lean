@@ -4,6 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
 import DifferentialGeometry.Analysis.Calculus.TimeJet.ParametricSmoothing
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+
+open private
+  circleFirstJet
+  reference_shifted_coefficients_continuousOn
+  DifferentialGeometry.Analysis.Parabolic.circleFirstJet
+  DifferentialGeometry.Analysis.Parabolic.reference_shifted_coefficients_continuousOn from
+DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
 noncomputable section
 
@@ -177,10 +185,8 @@ open private
   firstJetCoordinates
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates
   geometric_coefficients_contDiffOn
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.geometric_coefficients_contDiffOn
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.geometric_coefficients_contDiffOn from
+DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 open private
   parameterDerivativeForcingFieldLift
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeForcingFieldLift
@@ -204,10 +210,6 @@ open private
   referenceCircleSymmetricCoefficientFacts
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
-open private
-  reference_shifted_coefficients_continuousOn
-  DifferentialGeometry.Analysis.Parabolic.reference_shifted_coefficients_continuousOn from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -634,10 +636,8 @@ open private
   DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 open private
   firstJetCoordinates
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates from
+DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 open private
   parameterDerivativeForcingFieldLift
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeForcingFieldLift from
@@ -779,10 +779,8 @@ open private
   DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 open private
   firstJetCoordinates
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates from
+DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 open private
   parameterDerivativeForcingFieldLift
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeForcingFieldLift from

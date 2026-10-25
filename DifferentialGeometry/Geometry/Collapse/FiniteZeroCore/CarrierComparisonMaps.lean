@@ -30,23 +30,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Type*} [TopologicalSpace P] [ChartedSpace E P] [IsManifold 𝓘(ℝ, E) ∞ P]
 
 theorem exists_partialDiffeomorph_mem_source_apply_eq (x : M) (y : P) :
-    ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M P ∞, x ∈ Φ.source ∧ Φ x = y := by
-  let c := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) ∞ x
-  let d := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) ∞ y
-  let τ := (DifferentialGeometry.Topology.translateDiffeomorph
-    (extChartAt 𝓘(ℝ, E) y y - extChartAt 𝓘(ℝ, E) x x)).toPartialDiffeomorph
-  have hτ : τ (c x) = extChartAt 𝓘(ℝ, E) y y := by
-    change extChartAt 𝓘(ℝ, E) x x + (extChartAt 𝓘(ℝ, E) y y - extChartAt 𝓘(ℝ, E) x x) = _
-    abel
-  refine ⟨(c.trans τ).trans d.symm, ?_, ?_⟩
-  · rw [_root_.PartialDiffeomorph.trans_source, _root_.PartialDiffeomorph.trans_source]
-    refine ⟨⟨mem_extChartAt_source x, mem_univ _⟩, ?_⟩
-    change τ (c x) ∈ (extChartAt 𝓘(ℝ, E) y).target
-    rw [hτ]
-    exact mem_extChartAt_target y
-  · change (extChartAt 𝓘(ℝ, E) y).symm (τ (c x)) = y
-    rw [hτ]
-    exact extChartAt_to_inv y
+    ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M P ∞, x ∈ Φ.source ∧ Φ x = y :=
+  DifferentialGeometry.Manifold.PartialDiffeomorph.exists_source_apply_eq_of_linearEquiv
+    (ContinuousLinearEquiv.refl ℝ E) x y
 
 end Fallback
 
@@ -108,7 +94,8 @@ theorem CarrierRechart.exists_smooth_comparison_maps (Λ : (EB × F) ≃L[ℝ] E
     CarrierRechart.exists_comparison_data Λ e (m := 1) G h1n h1s g h1k j q hexh hconv hdist
   have hfb : ∀ i, ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) (CarrierRechart e.toHomeomorph Λ)
       (Y i) ∞, (⟨q⟩ : CarrierRechart e.toHomeomorph Λ) ∈ Φ.source ∧ Φ ⟨q⟩ = j i q :=
-    fun i => exists_partialDiffeomorph_mem_source_apply_eq _ _
+    fun i => DifferentialGeometry.Manifold.PartialDiffeomorph.exists_source_apply_eq_of_linearEquiv
+      (ContinuousLinearEquiv.refl ℝ E) _ _
   choose fb hfbsrc hfbval using hfb
   have h2 : ((1 + 1 : ℕ) : ℕ∞ω) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
   obtain ⟨j', hj'⟩ : ∃ j' : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E)

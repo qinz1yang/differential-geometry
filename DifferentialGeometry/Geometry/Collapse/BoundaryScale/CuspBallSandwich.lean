@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandAppl
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarOneEndLowerDistance
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
 
 set_option autoImplicit false
 
@@ -60,10 +61,11 @@ theorem cuspMeasure_le_flat (gT : SmoothRiemannianMetric torusModel Topology.Tor
         volume).withDensity fun p => ENNReal.ofReal (Real.exp (-p.2))) S ≤
       (@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
         volume) S := by
-  rw [withDensity_apply _ (measurableSet_prod_of_borel hS), ← setLIntegral_one]
-  refine setLIntegral_mono' (measurableSet_prod_of_borel hS) fun p hp => ?_
-  rw [← ENNReal.ofReal_one]
-  exact ENNReal.ofReal_le_ofReal (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (hSd p hp)))
+  let : IsFiniteMeasure (riemannianVolumeMeasure torusModel Topology.Torus gT) :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := torusModel) (M := Topology.Torus) gT
+  exact MeasureTheory.withDensity_exp_le_prod
+    (mu := riemannianVolumeMeasure torusModel Topology.Torus gT)
+    (measurableSet_prod_of_borel hS) hSd
 
 theorem exp_mul_flat_le_cuspMeasure (gT : SmoothRiemannianMetric torusModel Topology.Torus)
     {S : Set (Topology.Torus × ℝ)} (hS : MeasurableSet[borel (Topology.Torus × ℝ)] S) {h : ℝ}
@@ -73,9 +75,11 @@ theorem exp_mul_flat_le_cuspMeasure (gT : SmoothRiemannianMetric torusModel Topo
           volume) S ≤
       ((@Measure.prod Topology.Torus ℝ (borel Topology.Torus) _ (riemannianVolumeMeasure torusModel Topology.Torus gT)
         volume).withDensity fun p => ENNReal.ofReal (Real.exp (-p.2))) S := by
-  rw [withDensity_apply _ (measurableSet_prod_of_borel hS), ← setLIntegral_const]
-  refine setLIntegral_mono' (measurableSet_prod_of_borel hS) fun p hp => ?_
-  exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (neg_le_neg (hSd p hp)))
+  let : IsFiniteMeasure (riemannianVolumeMeasure torusModel Topology.Torus gT) :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := torusModel) (M := Topology.Torus) gT
+  exact MeasureTheory.withDensity_exp_ge_const_mul
+    (mu := riemannianVolumeMeasure torusModel Topology.Torus gT)
+    (measurableSet_prod_of_borel hS) hSd
 
 theorem rpow_three_halves_eq {x : ℝ} (hx : 0 < x) : x ^ ((3 : ℝ) / 2) = x * Real.sqrt x := by
   rw [show (3 : ℝ) / 2 = 1 + 1 / 2 by norm_num, Real.rpow_add hx, Real.rpow_one,

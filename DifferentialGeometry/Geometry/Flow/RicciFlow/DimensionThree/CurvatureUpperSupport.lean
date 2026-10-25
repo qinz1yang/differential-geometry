@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open Bundle CovariantDerivative
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 private theorem upperSupport_of_hasDerivAt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -52,7 +52,7 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
-open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

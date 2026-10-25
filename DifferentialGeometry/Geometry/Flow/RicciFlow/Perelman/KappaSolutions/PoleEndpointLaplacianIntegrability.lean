@@ -16,6 +16,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointVolumeDensity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceScalarContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+import DifferentialGeometry.Analysis.Integration.LocallyIntegrable.QuadraticForm
 
 noncomputable section
 
@@ -68,117 +69,6 @@ private local instance timeDualNormedAddCommGroup :
 private local instance timeDualNormedSpace : NormedSpace ℝ (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-private theorem weak_log_coefficients_measurable_bounded_on_compacts
-    {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)
-    {f : (ℝ × E) → ℝ} (hf : LocallyLipschitzOn Ω f)
-    (rho R q : (ℝ × E) → ℝ)
-    (B : (ℝ × E) → (E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ)
-    (hrho : ContinuousOn rho Ω) (hR : ContinuousOn R Ω) (hq : ContinuousOn q Ω)
-    (hB : ContinuousOn B Ω)
-    (π : ((ℝ × E) →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ))
-    (μ : Measure (ℝ × E)) :
-    let d := fun z => π (fderiv ℝ f z)
-    let b := fun z => rho z • ((B z (d z)).comp π)
-    let c := fun z => rho z *
-      ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z)
-    (∀ v, AEStronglyMeasurable (fun z => b z v) (μ.restrict Ω)) ∧
-      AEStronglyMeasurable c (μ.restrict Ω) ∧
-      ∀ K : Set (ℝ × E), IsCompact K → K ⊆ Ω → ∃ M N : ℝ,
-        (∀ᵐ z ∂μ.restrict K, ‖b z‖ ≤ M) ∧
-        (∀ᵐ z ∂μ.restrict K, ‖c z‖ ≤ N) := by
-  intro d b c
-  have hdm : AEStronglyMeasurable d (μ.restrict Ω) :=
-    π.continuous.comp_aestronglyMeasurable (measurable_fderiv ℝ f).aestronglyMeasurable
-  have hrhom : AEStronglyMeasurable rho (μ.restrict Ω) :=
-    hrho.aestronglyMeasurable hΩ.measurableSet
-  have hRm : AEStronglyMeasurable R (μ.restrict Ω) :=
-    hR.aestronglyMeasurable hΩ.measurableSet
-  have hqm : AEStronglyMeasurable q (μ.restrict Ω) :=
-    hq.aestronglyMeasurable hΩ.measurableSet
-  have hBm : AEStronglyMeasurable B (μ.restrict Ω) :=
-    hB.aestronglyMeasurable hΩ.measurableSet
-  have hBdm : AEStronglyMeasurable (fun z => B z (d z)) (μ.restrict Ω) :=
-    (ContinuousLinearMap.id ℝ
-      ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ)).aestronglyMeasurable_comp₂ hBm hdm
-  have hQm : AEStronglyMeasurable (fun z => B z (d z) (d z)) (μ.restrict Ω) :=
-    (ContinuousLinearMap.id ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ)).aestronglyMeasurable_comp₂ hBdm hdm
-  refine ⟨?_, ?_, ?_⟩
-  · intro v
-    change AEStronglyMeasurable (fun z => rho z * B z (d z) (π v)) (μ.restrict Ω)
-    exact hrhom.mul (hBdm.apply_continuousLinearMap (π v))
-  · exact hrhom.mul (((hQm.const_mul (1 / 2 : ℝ)).sub (hRm.const_mul (1 / 2 : ℝ))).add hqm)
-  · intro K hK hKΩ
-    obtain ⟨L, hL, hKL, hLΩ⟩ := exists_compact_between hK hΩ hKΩ
-    obtain ⟨C, hLip⟩ := (hf.mono hLΩ).exists_lipschitzOnWith_of_compact hL
-    have hderiv (z : ℝ × E) (hz : z ∈ K) : ‖fderiv ℝ f z‖ ≤ (C : ℝ) :=
-      norm_fderiv_le_of_lipschitzOn ℝ
-        (mem_interior_iff_mem_nhds.mp (hKL hz)) hLip
-    let D : ℝ := ‖π‖ * (C : ℝ)
-    have hD : 0 ≤ D := mul_nonneg (norm_nonneg _) C.coe_nonneg
-    have hd (z : ℝ × E) (hz : z ∈ K) : ‖d z‖ ≤ D :=
-      π.le_opNorm_of_le (hderiv z hz)
-    have hcoeff : ContinuousOn
-        (fun z => ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖) K :=
-      ((((hrho.mono hKΩ).norm.add (hB.mono hKΩ).norm).add
-        (hR.mono hKΩ).norm).add (hq.mono hKΩ).norm)
-    obtain ⟨A₀, hA₀⟩ := hK.exists_bound_of_continuousOn hcoeff
-    let A : ℝ := max A₀ 0
-    have hA : 0 ≤ A := le_max_right _ _
-    have hbounds (z : ℝ × E) (hz : z ∈ K) :
-        ‖rho z‖ ≤ A ∧ ‖B z‖ ≤ A ∧ ‖R z‖ ≤ A ∧ ‖q z‖ ≤ A := by
-      have hsum : ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖ ≤ A :=
-        (le_abs_self _).trans ((hA₀ z hz).trans (le_max_left A₀ 0))
-      have hsum₃ : ‖rho z‖ + ‖B z‖ + ‖R z‖ ≤ A :=
-        (le_add_of_nonneg_right (norm_nonneg (q z))).trans hsum
-      have hsum₂ : ‖rho z‖ + ‖B z‖ ≤ A :=
-        (le_add_of_nonneg_right (norm_nonneg (R z))).trans hsum₃
-      exact ⟨(le_add_of_nonneg_right (norm_nonneg (B z))).trans hsum₂,
-        (le_add_of_nonneg_left (norm_nonneg (rho z))).trans hsum₂,
-        (le_add_of_nonneg_left
-          (add_nonneg (norm_nonneg (rho z)) (norm_nonneg (B z)))).trans hsum₃,
-        (le_add_of_nonneg_left (add_nonneg
-          (add_nonneg (norm_nonneg (rho z)) (norm_nonneg (B z)))
-          (norm_nonneg (R z)))).trans hsum⟩
-    have hBd (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z)‖ ≤ A * D :=
-      ((B z).le_opNorm (d z)).trans
-        (mul_le_mul (hbounds z hz).2.1 (hd z hz) (norm_nonneg _) hA)
-    have hQ (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z) (d z)‖ ≤ A * D * D :=
-      ((B z (d z)).le_opNorm (d z)).trans
-        (mul_le_mul (hBd z hz) (hd z hz) (norm_nonneg _) (mul_nonneg hA hD))
-    refine ⟨A * (A * D * ‖π‖), A * ((1 / 2 : ℝ) * (A * D * D) +
-      (1 / 2 : ℝ) * A + A), ?_, ?_⟩
-    · refine (ae_restrict_mem hK.measurableSet).mono ?_
-      intro z hz
-      have hcomp : ‖(B z (d z)).comp π‖ ≤ A * D * ‖π‖ :=
-        ((B z (d z)).opNorm_comp_le π).trans
-          (mul_le_mul_of_nonneg_right (hBd z hz) (norm_nonneg _))
-      exact (norm_smul_le (rho z) ((B z (d z)).comp π)).trans
-        (mul_le_mul (hbounds z hz).1 hcomp (norm_nonneg _) hA)
-    · refine (ae_restrict_mem hK.measurableSet).mono ?_
-      intro z hz
-      have hhalf : 0 ≤ (1 / 2 : ℝ) := by norm_num
-      have hscalar :
-          ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z‖ ≤
-            (1 / 2 : ℝ) * (A * D * D) + (1 / 2 : ℝ) * A + A := by
-        calc
-          ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z‖ ≤
-              ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z‖ + ‖q z‖ :=
-            norm_add_le _ _
-          _ ≤ (‖(1 / 2 : ℝ) * B z (d z) (d z)‖ +
-              ‖(1 / 2 : ℝ) * R z‖) + ‖q z‖ :=
-            add_le_add (norm_sub_le _ _) le_rfl
-          _ = (1 / 2 : ℝ) * ‖B z (d z) (d z)‖ +
-              (1 / 2 : ℝ) * ‖R z‖ + ‖q z‖ := by
-            simp only [norm_mul, Real.norm_of_nonneg hhalf]
-          _ ≤ (1 / 2 : ℝ) * (A * D * D) + (1 / 2 : ℝ) * A + A :=
-            add_le_add
-              (add_le_add (mul_le_mul_of_nonneg_left (hQ z hz) hhalf)
-                (mul_le_mul_of_nonneg_left (hbounds z hz).2.2.1 hhalf))
-              (hbounds z hz).2.2.2
-      exact (norm_mul_le (rho z)
-        ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z)).trans
-        (mul_le_mul (hbounds z hz).1 hscalar (norm_nonneg _) hA)
-
 private theorem locallyIntegrableOn_weak_log_coefficient
     {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)
     {f : (ℝ × E) → ℝ} (hf : LocallyLipschitzOn Ω f)
@@ -192,17 +82,9 @@ private theorem locallyIntegrableOn_weak_log_coefficient
     LocallyIntegrableOn
       (fun z => rho z * ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z))
       Ω μ := by
-  intro d
-  let c := fun z => rho z *
-    ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z)
-  change LocallyIntegrableOn c Ω μ
-  obtain ⟨_, hcm, hbound⟩ := weak_log_coefficients_measurable_bounded_on_compacts
+  dsimp only
+  exact DifferentialGeometry.Analysis.locallyIntegrableOn_mul_quadraticForm_fderiv
     hΩ hf rho R q B hrho hR hq hB π μ
-  apply (locallyIntegrableOn_iff hΩ.isLocallyClosed).mpr
-  intro K hKΩ hK
-  obtain ⟨_, N, _, hN⟩ := hbound K hK hKΩ
-  exact IntegrableOn.of_bound hK.measure_lt_top
-    (hcm.mono_measure (Measure.restrict_mono hKΩ le_rfl)) N hN
 
 end DifferentialGeometry.Analysis
 

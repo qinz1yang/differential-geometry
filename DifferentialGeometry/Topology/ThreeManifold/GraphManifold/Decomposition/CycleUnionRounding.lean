@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.C
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrantProducer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPieces
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.RegularValueSign
 
 set_option autoImplicit false
 
@@ -43,30 +44,10 @@ variable {W : CompactCarrier.{u}}
 
 theorem exists_pos_rounding_of_mem_nhds
     (R : CircleRegion W) {b : R.Base} (hb : R.rounding b = 0) {N : Set R.Base}
-    (hN : N ∈ 𝓝 b) : ∃ b' ∈ N, 0 < R.rounding b' := by
-  have hne := R.rounding_regular b hb
-  have hsurj : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) R.rounding b) := by
-    let L : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := mfderiv (𝓡 2) 𝓘(ℝ, ℝ) R.rounding b
-    have hL : L ≠ 0 := hne
-    obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
-      by_contra hall
-      push Not at hall
-      exact hL (ContinuousLinearMap.ext hall)
-    intro r
-    let r' : ℝ := r
-    refine ⟨(r' / L v) • v, ?_⟩
-    change L ((r' / L v) • v) = r'
-    rw [L.map_smul, smul_eq_mul, div_mul_cancel₀ _ hv]
-  have hmap := DifferentialGeometry.Topology.map_nhds_eq_of_mfderiv_surjective_at
-    (R.rounding_smooth.contMDiffAt.of_le (by norm_num)) hsurj
-  have himg : R.rounding '' N ∈ 𝓝 (0 : ℝ) := by
-    rw [← hb, ← hmap]
-    exact Filter.image_mem_map hN
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp himg
-  obtain ⟨b', hb'N, hb'⟩ := hball (show ε / 2 ∈ Metric.ball (0 : ℝ) ε by
-    rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos (by linarith)]
-    linarith)
-  exact ⟨b', hb'N, by rw [hb']; linarith⟩
+    (hN : N ∈ 𝓝 b) : ∃ b' ∈ N, 0 < R.rounding b' :=
+  (DifferentialGeometry.Topology.Manifold.exists_pos_and_neg_of_isRegularZero_of_isInteriorPoint
+    R.rounding_smooth.contMDiffAt BoundarylessManifold.isInteriorPoint hb
+    (R.rounding_regular b hb) hN).1
 
 end CircleRegion
 
@@ -221,16 +202,15 @@ def roundedComplement : Set W.Carrier :=
 theorem exists_pos_roundedFunction_of_mem_nhds {y : W.Carrier} (hyd : y ∈ D.circ.domain)
     (hρ : D.circ.roundedFunction y = 0) {N : Set W.Carrier} (hN : N ∈ 𝓝 y) :
     ∃ z ∈ N, z ∈ D.circ.domain ∧ 0 < D.circ.roundedFunction z := by
-  have hN' : (Subtype.val ⁻¹' N : Set D.circ.domain) ∈ 𝓝 (⟨y, hyd⟩ : D.circ.domain) :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds hN
-  have himg := (CircleRegion.isOpenMap_proj_of_submersion D.circ).image_mem_nhds hN'
-  have h0 : D.circ.rounding (D.circ.proj ⟨y, hyd⟩) = 0 := by
-    rw [← D.circ.roundedFunction_apply ⟨y, hyd⟩]
-    exact hρ
-  obtain ⟨b', ⟨z, hzN, rfl⟩, hpos⟩ := D.circ.exists_pos_rounding_of_mem_nhds h0 himg
-  refine ⟨z.1, hzN, z.2, ?_⟩
-  rw [D.circ.roundedFunction_apply z]
-  exact hpos
+  have hN' : N ∩ (D.circ.domain : Set W.Carrier) ∈ 𝓝 y :=
+    Filter.inter_mem hN (D.circ.domain.isOpen.mem_nhds hyd)
+  have hyint : W.model.IsInteriorPoint y := D.circ.domain_interior hyd
+  obtain ⟨z, hzN, hzpos⟩ :=
+    (DifferentialGeometry.Topology.Manifold.exists_pos_and_neg_of_isRegularZero_of_isInteriorPoint
+      ((D.circ.contMDiffOn_roundedFunction y hyd).contMDiffAt
+        (D.circ.domain.isOpen.mem_nhds hyd))
+      hyint hρ (D.circ.roundedFunction_regular y hyd hρ) hN').1
+  exact ⟨z, hzN.1, hzN.2, hzpos⟩
 
 theorem endDisk_subset_vertex_image
     (h : Fin D.handleCount) (b : Bool) :

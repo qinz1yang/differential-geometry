@@ -1,6 +1,8 @@
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import Mathlib.Topology.Sequences
+import Mathlib.Topology.Order.LiminfLimsup
+import DifferentialGeometry.Topology.MetricSpace.Geodesic
 
 set_option autoImplicit false
 noncomputable section
@@ -10,38 +12,6 @@ open scoped Topology NNReal
 namespace Metric
 
 variable {X : Type*} [MetricSpace X]
-
-theorem dist_eq_mul_of_lipschitz_interval {L : ℝ≥0}
-    (f : Icc (0 : ℝ) 1 → X) (hf : LipschitzWith L f)
-    (hend : dist (f ⟨0, by norm_num⟩) (f ⟨1, by norm_num⟩) = L) :
-    ∀ s t, dist (f s) (f t) = (L : ℝ) * dist s t := by
-  have hordered (s t : Icc (0 : ℝ) 1) (hst : (s : ℝ) ≤ t) :
-      dist (f s) (f t) = (L : ℝ) * dist s t := by
-    let z : Icc (0 : ℝ) 1 := ⟨0, by norm_num⟩
-    let o : Icc (0 : ℝ) 1 := ⟨1, by norm_num⟩
-    have hzs := hf.dist_le_mul z s
-    have hto := hf.dist_le_mul t o
-    have hst' := hf.dist_le_mul s t
-    change dist (f z) (f s) ≤ (L : ℝ) * |0 - (s : ℝ)| at hzs
-    change dist (f t) (f o) ≤ (L : ℝ) * |(t : ℝ) - 1| at hto
-    change dist (f s) (f t) ≤ (L : ℝ) * |(s : ℝ) - (t : ℝ)| at hst'
-    rw [zero_sub, abs_neg, abs_of_nonneg s.property.1] at hzs
-    rw [abs_of_nonpos (sub_nonpos.mpr t.property.2)] at hto
-    rw [abs_of_nonpos (sub_nonpos.mpr hst)] at hst'
-    have htri₁ := dist_triangle (f z) (f s) (f o)
-    have htri₂ := dist_triangle (f s) (f t) (f o)
-    have hfull : dist (f z) (f o) = L := hend
-    rw [hfull] at htri₁
-    change dist (f s) (f t) = (L : ℝ) * |(s : ℝ) - (t : ℝ)|
-    rw [abs_of_nonpos (sub_nonpos.mpr hst)]
-    linarith
-  intro s t
-  rcases le_total (s : ℝ) (t : ℝ) with hst | hts
-  · exact hordered s t hst
-  · calc
-      _ = dist (f t) (f s) := dist_comm _ _
-      _ = (L : ℝ) * dist t s := hordered t s hts
-      _ = _ := by rw [dist_comm t s]
 
 theorem exists_metric_segment_of_compact_lipschitz_curves
     {K : Set X} (hK : IsCompact K) {L : ℝ≥0} {p q : X} (hpq : dist p q = L)
@@ -53,14 +23,39 @@ theorem exists_metric_segment_of_compact_lipschitz_curves
     (hq : Tendsto (fun n => c n 1) atTop (𝓝 q)) :
     ∃ f : Icc (0 : ℝ) 1 → X, Continuous f ∧
       f ⟨0, by norm_num⟩ = p ∧ f ⟨1, by norm_num⟩ = q ∧
-      (∀ s, f s ∈ K) ∧ ∀ s t, dist (f s) (f t) = (L : ℝ) * dist s t := by
+      (∀ s, f s ∈ K) ∧ ∀ s t, dist (f s) (f t) = (L : ℝ) * dist s t :=
+  exists_isometricSegment_of_compact_lipschitz_curves hK hpq c hc hmem hLip hp hq
+
+end Metric
+
+namespace DifferentialGeometry.Topology
+
+variable {X : Type*} [MetricSpace X]
+
+theorem exists_uniform_limit_of_compact_lipschitz_segments
+    {K : Set X} (hK : IsCompact K) {length : ℕ → ℝ} {r : ℝ}
+    (hlength : ∀ n, 0 ≤ length n) (hlengthT : Tendsto length atTop (𝓝 r))
+    (c : ℕ → Icc (0 : ℝ) 1 → X)
+    (hmem : ∀ n s, c n s ∈ K)
+    (hdist : ∀ n s t, dist (c n s) (c n t) = length n * dist s t)
+    {p q : X}
+    (hp : Tendsto (fun n => c n ⟨0, by norm_num⟩) atTop (𝓝 p))
+    (hq : Tendsto (fun n => c n ⟨1, by norm_num⟩) atTop (𝓝 q)) :
+    ∃ (f : Icc (0 : ℝ) 1 → X) (phi : ℕ → ℕ),
+      StrictMono phi ∧ Continuous f ∧ TendstoUniformly (fun n => c (phi n)) f atTop ∧
+      f ⟨0, by norm_num⟩ = p ∧ f ⟨1, by norm_num⟩ = q ∧
+      (∀ s, f s ∈ K) ∧ ∀ s t, dist (f s) (f t) = r * dist s t := by
+  obtain ⟨B, hB⟩ := hlengthT.bddAbove_range
+  have hBnonneg : 0 ≤ B := (hlength 0).trans (hB (mem_range_self 0))
+  let L : ℝ≥0 := ⟨B, hBnonneg⟩
+  have hLip (n : ℕ) : LipschitzWith L (c n) := by
+    apply LipschitzWith.of_dist_le_mul
+    intro s t
+    rw [hdist n s t]
+    exact mul_le_mul_of_nonneg_right (hB (mem_range_self n)) dist_nonneg
   let T := Icc (0 : ℝ) 1
   let F (n : ℕ) : T →ᵇ X :=
-    BoundedContinuousFunction.mkOfCompact ⟨fun s => c n s, (hc n).domRestrict⟩
-  have hLF (n : ℕ) : LipschitzWith L (F n) := by
-    apply LipschitzWith.of_dist_le_mul
-    intro a b
-    exact (lipschitzOnWith_iff_dist_le_mul.mp (hLip n)) a a.property b b.property
+    BoundedContinuousFunction.mkOfCompact ⟨c n, (hLip n).continuous⟩
   let A := range F
   have hEA : Equicontinuous (fun f : A => ((f : T →ᵇ X) : T → X)) := by
     apply UniformEquicontinuous.equicontinuous
@@ -68,32 +63,31 @@ theorem exists_metric_segment_of_compact_lipschitz_curves
     intro f
     obtain ⟨n, hn⟩ := f.property
     rw [← hn]
-    exact hLF n
+    exact hLip n
   have hAcpt : IsCompact (closure A) := by
     apply BoundedContinuousFunction.arzela_ascoli K hK A
     · intro f s hf
       obtain ⟨n, rfl⟩ := hf
-      exact hmem n s s.property
+      exact hmem n s
     · exact hEA
   obtain ⟨f, _hf, phi, hphi, hlim⟩ :=
     hAcpt.tendsto_subseq (fun n => subset_closure (mem_range_self n))
-  have heval (s : T) : Tendsto (fun n => F (phi n) s) atTop (𝓝 (f s)) :=
+  have heval (s : T) : Tendsto (fun n => c (phi n) s) atTop (𝓝 (f s)) :=
     ((BoundedContinuousFunction.lipschitz_eval_const s).continuous.tendsto f).comp hlim
-  have hfl : LipschitzWith L f := by
-    apply LipschitzWith.of_dist_le_mul
-    intro a b
-    exact le_of_tendsto ((heval a).dist (heval b))
-      (Eventually.of_forall (fun n => (hLF (phi n)).dist_le_mul a b))
+  have huniform : TendstoUniformly (fun n => c (phi n)) f atTop :=
+    BoundedContinuousFunction.tendsto_iff_tendstoUniformly.mp hlim
   have hzero : f ⟨0, by norm_num [T]⟩ = p :=
     tendsto_nhds_unique (heval ⟨0, by norm_num [T]⟩) (hp.comp hphi.tendsto_atTop)
   have hone : f ⟨1, by norm_num [T]⟩ = q :=
     tendsto_nhds_unique (heval ⟨1, by norm_num [T]⟩) (hq.comp hphi.tendsto_atTop)
-  refine ⟨f, f.continuous, hzero, hone, ?_, ?_⟩
+  refine ⟨f, phi, hphi, f.continuous, huniform, hzero, hone, ?_, ?_⟩
   · intro s
     exact hK.isClosed.mem_of_tendsto (heval s)
-      (Eventually.of_forall (fun n => hmem (phi n) s s.property))
-  · apply dist_eq_mul_of_lipschitz_interval f hfl
-    rw [hzero, hone]
-    exact hpq
+      (Eventually.of_forall (fun n => hmem (phi n) s))
+  · intro s t
+    have hpair := (heval s).dist (heval t)
+    have hscale := (hlengthT.comp hphi.tendsto_atTop).mul_const (dist s t)
+    exact tendsto_nhds_unique hpair
+      (hscale.congr (fun n => (hdist (phi n) s t).symm))
 
-end Metric
+end DifferentialGeometry.Topology

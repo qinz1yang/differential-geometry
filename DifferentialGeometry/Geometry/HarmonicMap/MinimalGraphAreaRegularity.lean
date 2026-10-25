@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaEquation
+import Mathlib.Analysis.InnerProductSpace.GramMatrix
 
 set_option autoImplicit false
 noncomputable section
@@ -71,6 +72,8 @@ theorem chartGraphArea_determinant_pos
     0 < B V V * B W W - (B V W) ^ 2 := by
   let B := chartMetricBilin g a x
   let D : ℂ →L[ℝ] E := L + slope.smulRight N
+  change 0 < B (D 1) (D 1) * B (D Complex.I) (D Complex.I) -
+    (B (D 1) (D Complex.I)) ^ 2
   have hprojD (w : ℂ) : proj (D w) = w := by
     simp only [D, add_apply, ContinuousLinearMap.smulRight_apply,
       map_add, map_smul, hN, smul_zero, add_zero, hL]
@@ -86,33 +89,78 @@ theorem chartGraphArea_determinant_pos
       rw [T.continuousLinearMapAt_symmL hb, map_zero] at hh
       exact hv hh
     exact g.pos b (T.symmL ℝ b v) hne
-  let G : LinearMap.BilinForm ℝ ℂ :=
-    LinearMap.BilinForm.comp B.toLinearMap₁₂ D.toLinearMap D.toLinearMap
-  have hsym : G.IsSymm := by
-    refine ⟨fun v w => ?_⟩
+  have hBsymm (u v : E) : B u v = B v u := by
+    change g.inner ((extChartAt 𝓘(ℝ, E) a).symm x)
+      (Connection.trivFromE 𝓘(ℝ, E) a ((extChartAt 𝓘(ℝ, E) a).symm x) u)
+      (Connection.trivFromE 𝓘(ℝ, E) a ((extChartAt 𝓘(ℝ, E) a).symm x) v) =
+      g.inner ((extChartAt 𝓘(ℝ, E) a).symm x)
+      (Connection.trivFromE 𝓘(ℝ, E) a ((extChartAt 𝓘(ℝ, E) a).symm x) v)
+      (Connection.trivFromE 𝓘(ℝ, E) a ((extChartAt 𝓘(ℝ, E) a).symm x) u)
     exact g.symm _ _ _
-  have hGp : G.toQuadraticMap.PosDef := by
-    intro v hv
-    apply hBpos (D v)
-    intro h
-    have hh := hprojD v
-    rw [h, map_zero] at hh
-    exact hv hh.symm
-  have hp := ((LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
-    Complex.basisOneI G hsym).mp hGp).det_pos
-  have he (i j : Fin 2) : G.toMatrix Complex.basisOneI i j =
-      B (D (Complex.basisOneI i)) (D (Complex.basisOneI j)) := by
-    rw [LinearMap.BilinForm.toMatrix_apply]
-    rfl
-  rw [Matrix.det_fin_two] at hp
-  simp only [he, Complex.coe_basisOneI, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one] at hp
-  have hsymB : B (D Complex.I) (D 1) = B (D 1) (D Complex.I) :=
-    hsym.eq Complex.I 1
-  rw [hsymB] at hp
-  simpa only [B, D, add_apply, ContinuousLinearMap.smulRight_apply,
-    pow_two] using hp
-
+  let core : InnerProductSpace.Core ℝ E :=
+  { inner := fun u v => B u v
+    conj_inner_symm := by
+      intro u v
+      simp only [RCLike.conj_to_real]
+      exact (hBsymm u v).symm
+    re_inner_nonneg := by
+      intro u
+      by_cases hu : u = 0
+      · simp only [hu, map_zero, le_refl]
+      · exact (hBpos u hu).le
+    add_left := by
+      intro u v w
+      simp only [map_add, add_apply]
+    smul_left := by
+      intro u v c
+      simp only [map_smul, smul_apply, smul_eq_mul, RCLike.conj_to_real]
+    definite := by
+      intro u hu
+      by_contra h
+      exact (hBpos u h).ne' hu }
+  let oldAdd : AddCommGroup E := inferInstance
+  let oldModule : Module ℝ E := inferInstance
+  let normed : NormedAddCommGroup E :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ E _ oldAdd oldModule core
+  letI : NormedAddCommGroup E := normed
+  letI : Module ℝ E := oldModule
+  letI : InnerProductSpace ℝ E :=
+    @InnerProductSpace.ofCore ℝ E _ oldAdd oldModule core.toCore
+  have hcore : ∀ u v : E, inner ℝ u v = B u v := fun u v => rfl
+  have hDinj : Function.Injective D := by
+    intro u v huv
+    have h := congrArg proj huv
+    simpa only [hprojD] using h
+  let vec : Fin 2 → E := ![D 1, D Complex.I]
+  have hli : LinearIndependent ℝ vec := by
+    rw [linearIndependent_fin2]
+    change D Complex.I ≠ 0 ∧ ∀ a : ℝ, a • D Complex.I ≠ D 1
+    constructor
+    · intro h
+      have h' := congrArg proj h
+      simp only [hprojD, map_zero] at h'
+      exact Complex.I_ne_zero h'
+    · intro a ha
+      have h' := congrArg proj ha
+      simp only [hprojD, map_smul] at h'
+      have him := congrArg Complex.im h'
+      have hre := congrArg Complex.re h'
+      simp only [Complex.smul_im, Complex.smul_re, Complex.I_re, Complex.I_im,
+        Complex.one_re, Complex.one_im, smul_eq_mul, mul_zero, mul_one] at him hre
+      linarith
+  have hPD : (Matrix.gram ℝ vec).PosDef :=
+    Matrix.posDef_gram_iff_linearIndependent.mpr hli
+  have hgram : Matrix.gram ℝ vec =
+      !![B (D 1) (D 1), B (D 1) (D Complex.I);
+        B (D Complex.I) (D 1), B (D Complex.I) (D Complex.I)] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have hdet := hPD.det_pos
+  rw [hgram, Matrix.det_fin_two] at hdet
+  change 0 < B (D 1) (D 1) * B (D Complex.I) (D Complex.I) -
+    B (D 1) (D Complex.I) * B (D Complex.I) (D 1) at hdet
+  rw [hBsymm (D Complex.I) (D 1)] at hdet
+  simpa only [pow_two] using hdet
 theorem chartGraphArea_firstJet_contDiffOn
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
     (x₀ : E) (c : ℂ) (proj : E →L[ℝ] ℂ) (L : ℂ →L[ℝ] E) (N : E)

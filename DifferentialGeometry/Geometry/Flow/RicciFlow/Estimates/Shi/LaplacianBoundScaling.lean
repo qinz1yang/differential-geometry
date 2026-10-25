@@ -17,7 +17,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Operator
 
 open _root_.Bundle
-open scoped _root_.Manifold ContDiff Matrix
+open scoped _root_.Manifold ContDiff _root_.Matrix
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

@@ -30,26 +30,7 @@ theorem exists_isPLHomeomorphOn_extension_of_stdSimplexBoundary {n : ℕ} {P : S
     (hg : IsPLHomeomorphOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) Q) {b : E → F}
     (hb : IsPLHomeomorphOn b (f '' stdSimplexBoundary (n + 1)) (g '' stdSimplexBoundary (n + 1))) :
     ∃ H : E → F, IsPLHomeomorphOn H P Q ∧ EqOn H b (f '' stdSimplexBoundary (n + 1)) := by
-  classical
-  have hP : IsPLBall (n + 1) P := ⟨f, hf⟩
-  have hQ : IsPLBall (n + 1) Q := ⟨g, hg⟩
-  obtain ⟨K, hKfin, hKP⟩ := hP.isPolyhedron.exists_simplicialComplex
-  obtain ⟨L, hLfin, hLQ⟩ := hQ.isPolyhedron.exists_simplicialComplex
-  let _ : Finite K.faces := hKfin.to_subtype
-  let _ : Finite L.faces := hLfin.to_subtype
-  have hfK : IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) K.space := hKP.symm ▸ hf
-  have hgL : IsPLHomeomorphOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) L.space := hLQ.symm ▸ hg
-  have hKboundary := boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex K hfK
-  have hLboundary := boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex L hgL
-  rw [simplexBoundary_stdVertices_space] at hKboundary hLboundary
-  have hbKL : IsPLHomeomorphOn b (boundaryComplex (n + 1) K).space (boundaryComplex (n + 1) L).space
-      := by
-    rwa [hKboundary, hLboundary]
-  obtain ⟨H, hH, hHb⟩ := exists_isPLHomeomorphOn_of_boundaryComplex K L
-    (⟨f, hfK⟩ : IsPLBall (n + 1) K.space) (⟨g, hgL⟩ : IsPLBall (n + 1) L.space) hbKL
-  rw [hKP, hLQ] at hH
-  rw [hKboundary] at hHb
-  exact ⟨H, hH, hHb⟩
+  exact exists_isPLHomeomorphOn_of_stdSimplexBoundary hf hg hb
 
 theorem exists_isPLHomeomorphOn_replace_ball {n : ℕ} {P Q R J : Set E}
     (hP : IsPolyhedron P) {f g : (Fin (n + 2) → ℝ) → E}

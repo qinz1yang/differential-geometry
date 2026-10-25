@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.RicciFlow.Pullback

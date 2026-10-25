@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
 import DifferentialGeometry.Geometry.Metric.Scaling
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
 
 set_option autoImplicit false
 

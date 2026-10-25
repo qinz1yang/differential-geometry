@@ -42,7 +42,7 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
   SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
 
-open Module WithLp DifferentialGeometry.Manifold
+open _root_.Module WithLp DifferentialGeometry.Manifold
 
 local instance slimOrientationReorderedFinrank : NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩

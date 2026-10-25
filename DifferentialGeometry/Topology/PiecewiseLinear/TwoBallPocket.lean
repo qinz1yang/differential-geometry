@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.BallLocalSide
 import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskFamilyGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.SphereCircleCapSplit
+import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
 
 open Set Topology
 
@@ -19,29 +20,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 
 theorem IsPLSphere.closure_sdiff_closure_sdiff_of_Icc {S β : Set F} (hS : IsPLSphere 1 S)
     {γ : ℝ → F} (hγ : IsPLHomeomorphOn γ (Icc 0 1) β) (hβS : β ⊆ S) :
-    closure (S \ closure (S \ β)) = β := by
-  obtain ⟨δ, hδ, hδ0, hδ1, hmeet, hunion⟩ := hS.exists_isPLHomeomorphOn_closure_sdiff hγ hβS
-  have hβc : IsClosed β :=
-    ((isPLBall_Icc (zero_lt_one' ℝ)).of_isPLHomeomorphOn hγ).isPolyhedron.isClosed
-  have hSc : IsClosed S := hS.isPolyhedron.isClosed
-  have hβ'S : closure (S \ β) ⊆ S := closure_minimal sdiff_subset hSc
-  obtain ⟨-, -, -, -, hmeet', -⟩ := hS.exists_isPLHomeomorphOn_closure_sdiff hδ hβ'S
-  apply Subset.antisymm
-  · refine closure_minimal (fun x hx => ?_) hβc
-    have hxS : x ∈ β ∪ closure (S \ β) := by
-      rw [hunion]
-      exact hx.1
-    rcases hxS with h | h
-    · exact h
-    · exact absurd h hx.2
-  · intro x hx
-    by_cases hx' : x ∈ closure (S \ β)
-    · have hxe : x ∈ ({δ 0, δ 1} : Set F) := by
-        rw [hδ0, hδ1, ← hmeet]
-        exact ⟨hx, hx'⟩
-      rw [← hmeet'] at hxe
-      exact hxe.2
-    · exact subset_closure ⟨hβS hx, hx'⟩
+    closure (S \ closure (S \ β)) = β :=
+  IsPLSphere.closure_sdiff_closure_sdiff_eq_of_isPLBall (by omega) hS
+    ((isPLBall_Icc (zero_lt_one' ℝ)).of_isPLHomeomorphOn hγ) hβS
 
 theorem exists_complementary_arcs_of_or {S β A B : Set F} (hS : IsPLSphere 1 S) {γ : ℝ → F}
     (hγ : IsPLHomeomorphOn γ (Icc 0 1) β) (hβS : β ⊆ S)

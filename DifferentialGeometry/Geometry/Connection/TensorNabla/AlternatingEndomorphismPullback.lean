@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 import DifferentialGeometry.Geometry.Connection.PullbackHom
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
 import DifferentialGeometry.Geometry.TensorField.Alternating.BundleCompSmooth
+import DifferentialGeometry.Geometry.Connection.HomBundle.Conjugation
 
 noncomputable section
 
@@ -195,7 +196,10 @@ theorem map_homBundleCovariantDerivativeGen_alternating_conjugate
         (Q x).toContinuousLinearMap := by
   let Q := fun y => (φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (F := ℝ)
   let _ : CompleteSpace (F₁ [⋀^Fin k]→L[ℝ] ℝ) := FiniteDimensional.complete ℝ _
+  let C := CovariantDerivative.alternating cov k
   have hQ := ContMDiff.alternating_bundle_congrLeft φ hφ k
+  let P := CovariantDerivative.pullbackFiberwiseLinearEquiv
+    (fun y => (Q y).toLinearEquiv) hQ.clm_bundle_map C
   have hQinv : ContMDiff I
       (I.prod 𝓘(ℝ, (F₂ [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] F₁ [⋀^Fin k]→L[ℝ] ℝ)) 1
       (fun y => (⟨y, (Q y).symm.toContinuousLinearMap⟩ : TotalSpace
@@ -203,11 +207,15 @@ theorem map_homBundleCovariantDerivativeGen_alternating_conjugate
         (fun y => (V₂ y [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] V₁ y [⋀^Fin k]→L[ℝ] ℝ))) := by
     simpa only [ContinuousLinearMap.inverse_equiv] using
       hQ.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
-  have hB := ((hQinv x).mdifferentiableAt (by simp)).clm_bundle_comp
-    (hA.clm_bundle_comp ((hQ x).mdifferentiableAt (by simp)))
+  have hQx := (hQ x).mdifferentiableAt (by simp)
+  have hQinvx := (hQinv x).mdifferentiableAt (by simp)
+  have hB := hQinvx.clm_bundle_comp (hA.clm_bundle_comp hQx)
   have heq := homBundleCovariantDerivativeGen_alternating_pullback_eq φ hφ cov k hB X
-  have h := map_homBundleCovariantDerivativeGen_conjugate Q hQ
-    (CovariantDerivative.alternating cov k) hA X
+  have hp : homBundleCovariantDerivativeGen I M _ _ _ _ P C
+      (fun y => (Q y).toContinuousLinearMap) = 0 :=
+    homBundleCovariantDerivativeGen_pullbackFiberwiseLinearEquiv Q hQ C
+  have h := map_homBundleCovariantDerivativeGen_conjugate_of_parallel P C Q A x
+    hQx hQinvx hA hp X
   exact (congrArg ((Q x).toContinuousLinearMap.comp) heq).trans h
 
 end DifferentialGeometry.HomConnectionGen

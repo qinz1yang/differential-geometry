@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConormApplications
 import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+import DifferentialGeometry.Analysis.InnerProductSpace.Conorm
 
 set_option autoImplicit false
 
@@ -76,17 +77,8 @@ theorem conorm_homotopy {T : Type*} (S : Set T) (a b : T → EuclideanSpace ℝ 
     {c ε τ : ℝ} (ha : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W ∈ S, c < inner ℝ (a W) ξ)
     (hab : ∀ W ∈ S, ‖b W - a W‖ ≤ ε) (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1)
     (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
-    ∃ W ∈ S, c - ε < inner ℝ ((1 - τ) • a W + τ • b W) ξ := by
-  refine conorm_perturb S a (fun W => (1 - τ) • a W + τ • b W) ha (fun W hW => ?_) ξ hξ
-  have he : (1 - τ) • a W + τ • b W - a W = τ • (b W - a W) := by
-    rw [smul_sub, sub_smul, one_smul]
-    abel
-  rw [he, norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ0]
-  have h1 := hab W hW
-  have h0 : 0 ≤ ‖b W - a W‖ := norm_nonneg _
-  have hε : 0 ≤ ε := h0.trans h1
-  calc τ * ‖b W - a W‖ ≤ 1 * ε := mul_le_mul hτ1 h1 h0 zero_le_one
-    _ = ε := one_mul ε
+    ∃ W ∈ S, c - ε < inner ℝ ((1 - τ) • a W + τ • b W) ξ :=
+  DifferentialGeometry.Analysis.conorm_homotopy S a b ha hab hτ0 hτ1 ξ hξ
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

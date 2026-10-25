@@ -6,6 +6,27 @@ noncomputable section
 open Set Function Manifold IsManifold
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
+
+namespace ModelWithCorners
+
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+
+noncomputable def diffeomorphOfContinuousLinearEquiv {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] (L : E ≃L[ℝ] F) :
+    Diffeomorph I (𝓘(ℝ, F)) H F ∞ := by
+  refine
+    { toEquiv := (I.toHomeomorph.trans L.toHomeomorph).toEquiv
+      contMDiff_toFun := ?_
+      contMDiff_invFun := ?_ }
+  · exact L.contDiff.contMDiff.comp I.contMDiff
+  · have hI : ContMDiff 𝓘(ℝ, E) I ∞ I.symm := by
+      rw [← contMDiffOn_univ, ← I.range_eq_univ]
+      exact I.contMDiffOn_symm
+    exact hI.comp L.symm.contDiff.contMDiff
+
+end ModelWithCorners
+
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev NormalE2 := EuclideanSpace ℝ (Fin 2)
 private abbrev NormalC := NormalE2 × ℝ
@@ -23,13 +44,12 @@ def coreBoundaryAmbientLinearEquiv : (NormalE2 × EuclideanSpace ℝ (Fin 1)) �
     (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ))).trans (coreAmbientLinearEquiv hdim).symm
 
 def coreAmbientCoordinateDiffeomorph : H ≃ₘ⟮I, 𝓘(ℝ, NormalC)⟯ NormalC where
-  toEquiv := (I.toHomeomorph.trans (coreAmbientLinearEquiv hdim).toHomeomorph).toEquiv
-  contMDiff_toFun := (coreAmbientLinearEquiv hdim).contDiff.contMDiff.comp I.contMDiff
-  contMDiff_invFun := by
-    have hI : ContMDiff 𝓘(ℝ, E) I ∞ I.symm := by
-      rw [← contMDiffOn_univ, ← I.range_eq_univ]
-      exact I.contMDiffOn_symm
-    exact hI.comp (coreAmbientLinearEquiv hdim).symm.contDiff.contMDiff
+  toEquiv := (ModelWithCorners.diffeomorphOfContinuousLinearEquiv I
+    (coreAmbientLinearEquiv hdim)).toEquiv
+  contMDiff_toFun := (ModelWithCorners.diffeomorphOfContinuousLinearEquiv I
+    (coreAmbientLinearEquiv hdim)).contMDiff_toFun
+  contMDiff_invFun := (ModelWithCorners.diffeomorphOfContinuousLinearEquiv I
+    (coreAmbientLinearEquiv hdim)).contMDiff_invFun
 
 def coreAmbientNormalizingHomeomorph (a σ : ℝ) (hσ : σ ^ 2 = 1) : NormalH ≃ₜ H :=
   (NormalIC.toHomeomorph.trans

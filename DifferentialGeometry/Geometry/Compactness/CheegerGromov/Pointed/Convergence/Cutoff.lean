@@ -9,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set
-open scoped Manifold ContDiff CompactlySupported _root_.Topology
+open scoped _root_.Manifold ContDiff CompactlySupported _root_.Topology
 
 universe u uE uH
 

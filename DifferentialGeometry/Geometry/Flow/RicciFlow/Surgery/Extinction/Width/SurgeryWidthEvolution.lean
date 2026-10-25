@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Ancestry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Manifold.ConnectedComponentDiffeomorph
 
 noncomputable section
 
@@ -419,7 +420,10 @@ theorem historyWidth_initial_eq_of_isometry
   let c := (finiteAncestorChain H terminal).component 0
   let := (H.stage 0).component_connected c
   let := h0 c
-  let d := componentDiffeomorph (H.stage 0) c
+  let d : ((H.stage 0).component c).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯
+      (H.stage 0).Carrier :=
+    DifferentialGeometry.Topology.Manifold.connectedComponentDiffeomorph
+      ThreeModel (H.stage 0).Carrier c
   have hd : ∀ x y, riemannianEDistOf (H.initialMetric 0) (d x) (d y) =
       riemannianEDistOf ((H.stage 0).componentMetric (H.initialMetric 0) c) x y :=
     riemannianEDist_eq_of_diffeomorph_metric_pullback _ _ d
@@ -572,7 +576,11 @@ theorem initialIdentification_components_simplyConnected
     d.map.toHomeomorph.connectedSpace_iff.mp inferInstance
   let : SimplyConnectedSpace (H.stage 0).Carrier :=
     d.map.toHomeomorph.symm.toHomotopyEquiv.simplyConnectedSpace
-  exact (componentDiffeomorph (H.stage 0) c).toHomeomorph.toHomotopyEquiv.simplyConnectedSpace
+  let d : ((H.stage 0).component c).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯
+      (H.stage 0).Carrier :=
+    DifferentialGeometry.Topology.Manifold.connectedComponentDiffeomorph
+      ThreeModel (H.stage 0).Carrier c
+  exact d.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace
 
 theorem rfs_initial_width_data (P : OrientedThreeStage.{u})
     [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier] (g₀ : P.Metric) :

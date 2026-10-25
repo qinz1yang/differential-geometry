@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.Histor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Comparison.Volume.CanonicalWitness
 
 set_option autoImplicit false
 noncomputable section
@@ -19,8 +20,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open private volume_lower_of_scaled_rm_bound from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePort
 open private ObservedHistory.volume_lower_bound_of_smaller_controlled_radii
   from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 
@@ -96,17 +95,13 @@ theorem volume_near_contact_of_witness_seed {P : OrientedThreeStage.{u}} {g : P.
         (8 * (1 / 50) ^ 3) * ρ ^ 3) ≤
       riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g y ρ) := by
   have hctrl := witness_ball_control_near_contact V hσ hcurv hyw
-  have hB : 0 ≤ max C2 1 := zero_le_one.trans (le_max_right _ _)
-  have hk : 9 * (9 * max C2 1) ≤ 2 * (7 * Real.sqrt (max C2 1)) ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt hB]
-    nlinarith
-  have hvolD : ENNReal.ofReal (κw / 100 ^ 3 * σ ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g y (σ / 50)) := by
-    have he : κw / 100 ^ 3 * σ ^ 3 = κw * (σ / 100) ^ 3 := by ring
-    rw [he]
-    exact hseed.trans (measure_mono hctrl.1)
-  exact volume_lower_of_scaled_rm_bound g y (c := 7 * Real.sqrt (max C2 1)) (k := 9 * max C2 1)
-    (α := 1 / 50) (by positivity) (by norm_num) hσ hρ hρD (le_of_eq (by ring)) hk hctrl.2 hvolD
+  have he : κw / 100 ^ 3 * Real.exp (-(2 * (7 * Real.sqrt (max C2 1)) * (1 / 50))) /
+      (8 * (1 / 50) ^ 3) = κw / 64 * Real.exp (-(7 * Real.sqrt (max C2 1) / 25)) := by
+    field_simp
+    ring_nf
+  rw [he]
+  exact DifferentialGeometry.Geometry.Comparison.volume_lower_of_canonicalWitness_seed
+    g (RiemannianMetricComplete.of_compact g) hσ hyw hseed hctrl.2 hρ hρD
 
 theorem terminal_volume_of_curvature_contact_seed (C2 κw : ℝ) (hκw : 0 < κw) :
     ∃ κ : ℝ, 0 < κ ∧

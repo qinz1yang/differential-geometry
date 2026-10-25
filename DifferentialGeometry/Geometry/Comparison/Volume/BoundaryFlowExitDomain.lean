@@ -1,11 +1,12 @@
 import Mathlib.Analysis.Normed.Module.Normalize
 import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+import DifferentialGeometry.Analysis.ODE.Flow.ExitTime
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set
+open Bundle Manifold Set DifferentialGeometry.Analysis.ODE
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -19,27 +20,17 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 
 def boundaryFlowExitDomain (g : SmoothRiemannianMetric I N) (seed : TangentBundle I N)
     (a : ℝ) : Set ℝ :=
-  {t | 0 < t ∧ (t < a ∨ (seed, t - a) ∈ g.geodesicFlowDomain)}
+  maximalFlowExitDomain g.geodesicSpray seed a
 
 noncomputable def boundaryFlowExitTime (g : SmoothRiemannianMetric I N)
     (seed : TangentBundle I N) (a : ℝ) : ℝ≥0∞ :=
-  sSup (ENNReal.ofReal '' boundaryFlowExitDomain g seed a)
+  maximalFlowExitTime g.geodesicSpray seed a
 
 theorem boundaryFlowExitDomain_down (g : SmoothRiemannianMetric I N)
     (seed : TangentBundle I N) (a : ℝ) {s t : ℝ} (hs : 0 < s) (hst : s ≤ t)
     (ht : t ∈ boundaryFlowExitDomain g seed a) : s ∈ boundaryFlowExitDomain g seed a := by
-  rcases ht with ⟨htpos, hbefore | hflow⟩
-  · exact ⟨hs, Or.inl (hst.trans_lt hbefore)⟩
-  · refine ⟨hs, ?_⟩
-    by_cases hsa : s < a
-    · exact Or.inl hsa
-    · apply Or.inr
-      change s - a ∈ maximalIntegralCurveInterval g.geodesicSpray seed
-      have hzero : (0 : ℝ) ∈ maximalIntegralCurveInterval g.geodesicSpray seed :=
-        g.mem_geodesicFlowDomain_zero (r := ⊤) le_top seed
-      have htflow : t - a ∈ maximalIntegralCurveInterval g.geodesicSpray seed := hflow
-      exact ordConnected_maximalIntegralCurveInterval.out hzero htflow
-        ⟨by linarith [le_of_not_gt hsa], by linarith⟩
+  exact maximalFlowExitDomain_down g.geodesicSpray seed a
+    (g.mem_geodesicFlowDomain_zero (r := ⊤) le_top seed) hs hst ht
 
 variable [interiorT2 : T2Space N]
 
@@ -67,11 +58,9 @@ theorem boundaryFlowExitTime_mem_iff {g : SmoothRiemannianMetric I N}
       (ENNReal.ofReal_lt_ofReal_iff (by linarith : 0 < t + δ / 2)).mpr (by linarith)
     exact hlt.trans_le (le_sSup ⟨t + δ / 2, hr, rfl⟩)
   · intro hlt
-    obtain ⟨r, hr, htr⟩ := lt_sSup_iff.mp hlt
-    obtain ⟨s, hs, hsr⟩ := hr
-    rw [← hsr] at htr
-    exact boundaryFlowExitDomain_down g seed a ht
-      ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht.le).mp htr).le hs
+    simpa only [boundaryFlowExitDomain, boundaryFlowExitTime] using
+      (maximalFlowExitTime_mem_iff (v := g.geodesicSpray) (x := seed) (a := a)
+        (g.mem_geodesicFlowDomain_zero (r := ⊤) le_top seed) ht).mpr hlt
 
 theorem boundaryFlowExitTime_pos (g : SmoothRiemannianMetric I N)
     (seed : TangentBundle I N) {a : ℝ} (ha : 0 < a) : 0 < boundaryFlowExitTime g seed a := by

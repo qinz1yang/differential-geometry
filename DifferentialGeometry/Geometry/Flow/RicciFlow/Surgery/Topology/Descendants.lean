@@ -1,6 +1,7 @@
 import Mathlib.Topology.Connected.Clopen
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.InteriorConnected
 
 noncomputable section
 open Set Filter Manifold
@@ -9,109 +10,13 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-namespace DescendantInterior
 
-private theorem connected_of_dense_local_inter {X : Type*} [TopologicalSpace X]
-    [PreconnectedSpace X] {U : Set X} (hU : Dense U) (hne : U.Nonempty)
-    (hloc : ∀ p : X, ∃ V : Set X, IsOpen V ∧ p ∈ V ∧ IsPreconnected (V ∩ U)) :
-    IsConnected U := by
-  obtain ⟨x, hx⟩ := hne
-  let C := connectedComponentIn U x
-  have hCU : C ⊆ U := connectedComponentIn_subset U x
-  have hxC : x ∈ C := mem_connectedComponentIn hx
-  have hCo : IsOpen (closure C) := by
-    apply isOpen_iff_mem_nhds.mpr
-    intro y hy
-    obtain ⟨V, hVo, hyV, hVU⟩ := hloc y
-    obtain ⟨z, hzV, hzC⟩ := mem_closure_iff.mp hy V hVo hyV
-    have hVC : V ∩ U ⊆ C := by
-      have hz : V ∩ U ⊆ connectedComponentIn U z :=
-        hVU.subset_connectedComponentIn ⟨hzV, hCU hzC⟩ inter_subset_right
-      rwa [← connectedComponentIn_eq hzC] at hz
-    exact mem_of_superset (hVo.mem_nhds hyV)
-      ((hU.open_subset_closure_inter hVo).trans (closure_mono hVC))
-  have hCall : closure C = univ :=
-    (show IsClopen (closure C) from ⟨isClosed_closure, hCo⟩).eq_univ
-      ⟨x, subset_closure hxC⟩
-  have hclosed : IsClosed ((Subtype.val : U → X) ⁻¹' C) := by
-    simp only [C, connectedComponentIn_eq_image hx,
-      Set.preimage_image_eq _ Subtype.val_injective]
-    exact isClosed_connectedComponent
-  have hUC : U ⊆ C := by
-    have hh := isClosed_preimage_val.mp hclosed
-    simpa only [inter_eq_right.mpr hCU, hCall, inter_univ] using hh
-  refine ⟨⟨x, hx⟩, ?_⟩
-  rw [← subset_antisymm hCU hUC]
-  exact isPreconnected_connectedComponentIn
+namespace DescendantInterior
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem chart_inverse_interior (p : M) {v : E}
-    (hv : v ∈ interior (extChartAt I p).target) :
-    (extChartAt I p).symm v ∈ I.interior M := by
-  have hvt : v ∈ (extChartAt I p).target := interior_subset hv
-  have hy : (extChartAt I p).symm v ∈ (chartAt H p).source := by
-    simpa only [extChartAt_source] using (extChartAt I p).map_target hvt
-  apply (I.isInteriorPoint_iff_of_mem_atlas (n := ∞) (by simp) (chart_mem_atlas H p) hy).mpr
-  change (extChartAt I p) ((extChartAt I p).symm v) ∈ interior (extChartAt I p).target
-  simpa only [(extChartAt I p).right_inv hvt] using hv
-
-private theorem dense_interior : Dense (I.interior M) := by
-  intro p
-  have hc : extChartAt I p p ∈ closure (interior (extChartAt I p).target) :=
-    extChartAt_target_subset_closure_interior (mem_extChartAt_target (I := I) p)
-  have him := mem_closure_image
-    ((chartAt H p).continuousAt_extend_symm (I := I) (mem_chart_source H p)) hc
-  have hsub : (extChartAt I p).symm '' interior (extChartAt I p).target ⊆ I.interior M := by
-    rintro _ ⟨v, hv, rfl⟩
-    exact chart_inverse_interior I p hv
-  have hh := closure_mono hsub him
-  change (extChartAt I p).symm (extChartAt I p p) ∈ closure (I.interior M) at hh
-  rw [(extChartAt I p).left_inv (mem_extChartAt_source p)] at hh
-  exact hh
-
-private theorem locally_preconnected_inter_interior (p : M) :
-    ∃ V : Set M, IsOpen V ∧ p ∈ V ∧ IsPreconnected (V ∩ I.interior M) := by
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp
-    (extChartAt_target_union_compl_range_mem_nhds_of_mem (mem_extChartAt_target (I := I) p))
-  have hsub : Metric.ball (extChartAt I p p) r ∩ range I ⊆ (extChartAt I p).target := by
-    intro v hv
-    rcases hball hv.1 with h | h
-    · exact h
-    · exact False.elim (h hv.2)
-  let V : Set M := (extChartAt I p).source ∩ (extChartAt I p) ⁻¹' Metric.ball (extChartAt I p p) r
-  have hVo : IsOpen V := (chartAt H p).isOpen_extend_preimage' Metric.isOpen_ball
-  have hpV : p ∈ V := ⟨mem_extChartAt_source p, Metric.mem_ball_self hr⟩
-  refine ⟨V, hVo, hpV, ?_⟩
-  have he : V ∩ I.interior M =
-      (extChartAt I p).symm '' (Metric.ball (extChartAt I p p) r ∩ interior (range I)) := by
-    ext y
-    constructor
-    · rintro ⟨⟨hyS, hyB⟩, hyI⟩
-      have hyChart : extChartAt I p y ∈ interior (extChartAt I p).target := by
-        apply (I.isInteriorPoint_iff_of_mem_atlas (n := ∞) (by simp)
-          (chart_mem_atlas H p) ?_).mp hyI
-        simpa only [extChartAt_source] using hyS
-      refine ⟨extChartAt I p y, ⟨hyB, ?_⟩, (extChartAt I p).left_inv hyS⟩
-      exact interior_mono (extChartAt_target_subset_range p) hyChart
-    · rintro ⟨v, hv, rfl⟩
-      have hvt := hsub ⟨hv.1, interior_subset hv.2⟩
-      have hvi : v ∈ interior (extChartAt I p).target :=
-        (extChartAt_target_eventuallyEqSet_of_mem hvt).symm.mem_interior hv.2
-      refine ⟨⟨(extChartAt I p).map_target hvt, ?_⟩, chart_inverse_interior I p hvi⟩
-      simpa only [mem_preimage, (extChartAt I p).right_inv hvt] using hv.1
-  rw [he]
-  apply ((convex_ball (extChartAt I p p) r).inter I.convex_range.interior).isPreconnected.image
-  exact (continuousOn_extChartAt_symm p).mono (fun _ hv => hsub ⟨hv.1, interior_subset hv.2⟩)
-
-private theorem connected_native_interior [ConnectedSpace M] : IsConnected (I.interior M) := by
-  have hne : (I.interior M).Nonempty := by
-    obtain ⟨p⟩ := (inferInstance : Nonempty M)
-    obtain ⟨v, hv⟩ := interior_extChartAt_target_nonempty I p
-    exact ⟨_, chart_inverse_interior I p hv⟩
-  exact connected_of_dense_local_inter (dense_interior I) hne (locally_preconnected_inter_interior I)
 end DescendantInterior
 
 namespace SmoothCutCapTransition
@@ -206,7 +111,7 @@ theorem childCore_interior_connected (c : ConnectedComponents Q.Carrier) :
   let := E.childCoreCharts c
   let := E.childCore_isManifold c
   let := E.childCore_connected c
-  exact DescendantInterior.connected_native_interior (𝓡∂ 3)
+  exact ModelWithCorners.isConnected_interior (I := 𝓡∂ 3)
 
 theorem childParent_unique (c : ConnectedComponents Q.Carrier) :
     ∃! parent : ConnectedComponents P.Carrier,

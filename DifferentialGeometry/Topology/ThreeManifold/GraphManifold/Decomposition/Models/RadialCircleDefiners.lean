@@ -1,5 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleProduct
+import DifferentialGeometry.Analysis.Calculus.Derivative.Radial
+import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 set_option autoImplicit false
 noncomputable section
@@ -26,15 +28,29 @@ theorem radialBaseNorm_mfderiv (b : radialCircleBase) :
 
 theorem radialBaseNorm_regular (b : radialCircleBase) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) radialBaseNorm b ≠ 0 := by
-  intro hz
-  have hg : (2 : ℕ) • innerSL ℝ b.val.val = 0 :=
-    (radialBaseNorm_mfderiv b).symm.trans hz
-  have hh := congrArg (fun A : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ => A b.val.val) hg
-  rw [two_nsmul] at hh
-  change inner ℝ b.val.val b.val.val + inner ℝ b.val.val b.val.val = 0 at hh
-  rw [real_inner_self_eq_norm_sq] at hh
-  have hp : (1 / 2 : ℝ) < ‖b.val.val‖ ^ 2 := b.property
-  linarith only [hh, hp]
+  let z : EuclideanSpace ℝ (Fin 2) := b.val.val
+  have hpos : (1 / 2 : ℝ) < ‖z‖ ^ 2 := b.property
+  have hc : 2 * ‖z‖ ^ 2 ≠ 0 := by
+    have hpos' : 0 < 2 * ‖z‖ ^ 2 := by nlinarith [sq_nonneg ‖z‖]
+    exact ne_of_gt hpos'
+  have hderiv : HasDerivAt (fun s : ℝ => ‖s • z‖ ^ 2) (2 * ‖z‖ ^ 2) 1 := by
+    have h : HasDerivAt (fun s : ℝ => s ^ 2 * ‖z‖ ^ 2) (2 * ‖z‖ ^ 2) 1 :=
+      ((hasDerivAt_pow 2 (1 : ℝ)).mul_const (‖z‖ ^ 2)).congr_deriv (by norm_num)
+    refine h.congr_of_eventuallyEq ?_
+    filter_upwards with s
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+  have hf : DifferentiableAt ℝ (fun v : EuclideanSpace ℝ (Fin 2) => ‖v‖ ^ 2) z :=
+    (hasStrictFDerivAt_norm_sq z).differentiableAt
+  have hfd : fderiv ℝ (fun v : EuclideanSpace ℝ (Fin 2) => ‖v‖ ^ 2) z ≠ 0 :=
+    DifferentialGeometry.fderiv_ne_zero_of_hasDerivAt_smul hf hderiv hc
+  have hmf : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) radialBaseNorm b =
+      fderiv ℝ (fun v : EuclideanSpace ℝ (Fin 2) => ‖v‖ ^ 2) z := by
+    rw [radialBaseNorm_mfderiv, fderiv_norm_sq_apply]
+    simp only [z]
+    rfl
+  intro hzero
+  rw [hmf] at hzero
+  exact hfd hzero
 
 def radialDefiningAmbient (l : Fin 2) (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   if l = 0 then (3 / 4 : ℝ) - ‖z‖ ^ 2 else ‖z‖ ^ 2 - (7 / 8 : ℝ)
@@ -94,14 +110,38 @@ theorem radialCircleDefining_mfderiv (l : Fin 2) (b : radialCircleBase) :
 
 theorem radialCircleDefining_regular (l : Fin 2) (b : radialCircleBase) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (radialCircleDefining l) b ≠ 0 := by
-  rw [radialCircleDefining_mfderiv]
-  have hn : (2 : ℕ) • innerSL ℝ b.val.val ≠ 0 := by
-    have hh := radialBaseNorm_regular b
-    rw [radialBaseNorm_mfderiv] at hh
-    exact hh
-  split
-  · exact neg_ne_zero.mpr hn
-  · exact hn
+  have hreg := radialBaseNorm_regular b
+  by_cases hl : l = 0
+  · have hderiv : HasDerivAt (fun t : ℝ => (3 / 4 : ℝ) - t) (-1) (radialBaseNorm b) := by
+      have h := (hasDerivAt_const (x := radialBaseNorm b) (c := (3 / 4 : ℝ))).sub
+        (hasDerivAt_id (x := radialBaseNorm b))
+      convert h using 1
+      · ext x
+        simp
+      · norm_num
+    have h := DifferentialGeometry.mfderiv_comp_ne_zero_of_deriv_ne_zero
+      (I := 𝓡 2) (f := radialBaseNorm) (φ := fun t : ℝ => (3 / 4 : ℝ) - t)
+      (p := b) (c := -1) hderiv (by norm_num) hreg
+    have hfun : radialCircleDefining l =
+        (fun t : ℝ => (3 / 4 : ℝ) - t) ∘ radialBaseNorm := by
+      funext x
+      simp [radialCircleDefining, radialDefiningAmbient, hl, radialBaseNorm]
+    rw [hfun]
+    exact h
+  · have hderiv : HasDerivAt (fun t : ℝ => t - (7 / 8 : ℝ)) 1 (radialBaseNorm b) := by
+      have h := (hasDerivAt_id (x := radialBaseNorm b)).sub_const (7 / 8 : ℝ)
+      convert h using 1
+      ext x
+      simp
+    have h := DifferentialGeometry.mfderiv_comp_ne_zero_of_deriv_ne_zero
+      (I := 𝓡 2) (f := radialBaseNorm) (φ := fun t : ℝ => t - (7 / 8 : ℝ))
+      (p := b) (c := 1) hderiv (by norm_num) hreg
+    have hfun : radialCircleDefining l =
+        (fun t : ℝ => t - (7 / 8 : ℝ)) ∘ radialBaseNorm := by
+      funext x
+      simp [radialCircleDefining, radialDefiningAmbient, hl, radialBaseNorm]
+    rw [hfun]
+    exact h
 
 theorem radialCircleDefining_no_double (b : radialCircleBase) {l l' : Fin 2}
     (hn : l ≠ l') (hl : radialCircleDefining l b = 0)

@@ -74,7 +74,8 @@ theorem dist_le_of_ricci_inv_time_component
     convert hh using 1
     rw [mfderiv_subtype_val_apply]
     rfl
-  have hh := dist_le_of_ricci_inv_time S' hS' (by simp [ThreeSpace]) hC hav0 hv01 hreg
+  have hh := DifferentialGeometry.PDE.RicciFlow.dist_le_add_sqrt_of_ricci_le_inv_time
+    S' hS' (by simp [ThreeSpace]) hC hav0 hv01 hreg
     (fun v hv => hcomp v ⟨hv.1.le, hv.2⟩) xU yU hcR hRic'
   simpa only [hd] using hh
 

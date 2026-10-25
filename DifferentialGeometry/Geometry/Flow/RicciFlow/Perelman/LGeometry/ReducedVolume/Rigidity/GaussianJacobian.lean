@@ -30,7 +30,7 @@ open Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor0SBundle
-open scoped ContDiff ENNReal Manifold _root_.Topology
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]

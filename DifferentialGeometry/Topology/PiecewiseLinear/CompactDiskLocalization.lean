@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactMeridianSystem
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactSeparatingTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusDiskLocalization
 
 open Set Topology
 
@@ -45,47 +46,37 @@ theorem CompactCutFrame.disk_subset_vertexBall_of_boundary_subset
       (hcut.splitDiskBoundary_is_essential hf₁ s e he).2
     exact Set.disjoint_left.mpr fun x hxD hxE =>
       Set.disjoint_left.mp hdis hxD (hmeet.subset ⟨hDT hxD, hxE⟩)
-  have hDV : D ⊆ section34CompactVertexBallImage src f₁ w := by
-    classical
-    obtain ⟨n, v, -, hv, hadj, hnext, -, -, hU⟩ :=
-      exists_cycle_order_compact_face_vertex_balls hcut hf₁ s
-    obtain ⟨i₀, hi₀⟩ := (hv w).mp hw
-    let O := ⋃ j ∈ {j : Fin (n + 3) | j ≠ i₀}, section34CompactVertexBallImage src f₁ (v j)
-    have hO : IsClosed O := (Set.toFinite _).isClosed_biUnion fun j _ =>
-      (hcut.isPLCellOn_vertexBallImage hf₁ (v j)).isCompact.isClosed
-    have hcover : D ⊆ section34CompactVertexBallImage src f₁ (v i₀) ∪ O := by
-      intro x hx
-      have hxT := hT.isPolyhedron.isClosed.frontier_subset (hDT hx)
-      rw [← hU] at hxT
-      obtain ⟨j, hxj⟩ := mem_iUnion.mp hxT
-      by_cases hji : j = i₀
-      · exact Or.inl (hji ▸ hxj)
-      · exact Or.inr (mem_iUnion₂.mpr ⟨j, hji, hxj⟩)
-    have hinter : D ∩ (section34CompactVertexBallImage src f₁ (v i₀) ∩ O) = ∅ := by
-      apply Set.eq_empty_iff_forall_notMem.mpr
-      rintro x ⟨hxD, hx₀, hxO⟩
-      obtain ⟨j, hji, hxj⟩ := mem_iUnion₂.mp hxO
-      have hij := (hadj i₀ j hji.symm).mpr ⟨x, hx₀, hxj⟩
-      obtain ⟨e, he, heq⟩ := hnext i₀ j hij
-      exact Set.disjoint_left.mp (hDE e he) hxD (heq.symm.subset ⟨hx₀, hxj⟩)
-    have hD : IsPLBall 2 D := ⟨q, hq⟩
-    rcases isPreconnected_iff_subset_of_disjoint_closed.mp hD.isConnected.isPreconnected
-        (section34CompactVertexBallImage src f₁ (v i₀)) O
-        (hcut.isPLCellOn_vertexBallImage hf₁ (v i₀)).isCompact.isClosed hO hcover hinter with
-      hd | hd
-    · rwa [hi₀] at hd
-    · obtain ⟨x, hx⟩ := hq.isPLSphere_image_stdSimplexBoundary.nonempty
-      have hxD : x ∈ D := by
+  classical
+  obtain ⟨n, v, -, hv, hadj, hnext, -, -, hU⟩ :=
+    exists_cycle_order_compact_face_vertex_balls hcut hf₁ s
+  obtain ⟨i₀, hi₀⟩ := (hv w).mp hw
+  have hJne : (q '' stdSimplexBoundary 2).Nonempty :=
+    hq.isPLSphere_image_stdSimplexBoundary.nonempty
+  have hJdisj' : ∀ i : Fin (n + 3), i ≠ i₀ → Disjoint D
+      (section34CompactVertexBallImage src f₁ (v i₀) ∩
+        section34CompactVertexBallImage src f₁ (v i)) := by
+    intro i hi
+    by_cases hadjii : (SimpleGraph.cycleGraph (n + 3)).Adj i₀ i
+    · obtain ⟨e, he, heq⟩ := hnext i₀ i hadjii
+      rw [← heq]
+      exact hDE e he
+    · have hnon : ¬(section34CompactVertexBallImage src f₁ (v i₀) ∩
+          section34CompactVertexBallImage src f₁ (v i)).Nonempty := by
+        intro hne
+        exact hadjii ((hadj i₀ i hi.symm).mpr hne)
+      exact Set.disjoint_left.mpr fun x _ hx => hnon ⟨x, hx⟩
+  have hfront : D ⊆ frontier (section34CompactVertexBallImage src f₁ (v i₀)) :=
+    disk_subset_ball_boundary_of_boundary_subset
+      (fun i => section34CompactVertexBallImage src f₁ (v i)) i₀
+      (fun i => (hcut.isPLCellOn_vertexBallImage hf₁ (v i)).isPLBall_three)
+      hU (D := D) (J := q '' stdSimplexBoundary 2) ⟨q, hq⟩ hDT
+      (fun x hx => by
         obtain ⟨a, ha, rfl⟩ := hx
-        exact hq.bijOn.mapsTo ha.1
-      have hxV : x ∈ section34CompactVertexBallImage src f₁ (v i₀) := hi₀.symm ▸ hJV hx
-      exact (Set.notMem_empty x (hinter ▸ ⟨hxD, hxV, hd hxD⟩)).elim
+        exact hq.bijOn.mapsTo ha.1)
+      hJne (by simpa only [hi₀] using hJV) hJdisj'
   refine ⟨?_, hDE⟩
   rw [(hcut.isPLCellOn_vertexBallImage hf₁ w).boundary_eq_frontier]
-  have hVT : section34CompactVertexBallImage src f₁ w ⊆
-      section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s :=
-    fun x hx => mem_iUnion₂.mpr ⟨⟨(s, w), hw⟩, rfl, hx⟩
-  exact fun x hx => ⟨subset_closure (hDV hx), fun hi => (hDT hx).2 (interior_mono hVT hi)⟩
+  simpa only [hi₀] using hfront
 
 theorem exists_vertex_disk_avoiding_other_face_seams
     (hinv : CompactFaceBallInvariants K K' h H

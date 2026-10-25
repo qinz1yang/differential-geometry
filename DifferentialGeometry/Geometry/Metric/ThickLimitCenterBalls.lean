@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
 import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+import DifferentialGeometry.Geometry.Metric.Volume.RestrictOpenBall
 
 set_option autoImplicit false
 
@@ -28,19 +29,8 @@ theorem ballVolume_restrictOpen_of_buffer
     {r R : ℝ} (hr : 0 < r) (hrR : r < R)
     (hsub : riemannianClosedBallOf g (x : M) R ⊆ U) :
     ballVolume (g.restrictOpen U) x r = ballVolume g (x : M) r := by
-  have hcompact := FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset g U x R hsub
-  have himage := image_riemannianBallOf_localPullMetric g (Subtype.val : U → M)
-    (isLocalDiffeomorph_subtype_val U) Subtype.val_injective x hr hrR
-    (by simpa only [localPullMetric_subtype_val] using hcompact)
-  have hmeas : MeasurableSet (riemannianBallOf (g.restrictOpen U) x r) :=
-    (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ x) continuous_const).measurableSet
-  have hvol := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-    (g.restrictOpen U) g (Subtype.val : U → M) (isLocalDiffeomorph_subtype_val U)
-    Subtype.val_injective (fun y v w => by simp only [SmoothRiemannianMetric.restrictOpen_inner,
-      mfderiv_subtype_val_apply]) hmeas
-  simp only [localPullMetric_subtype_val] at himage
-  rw [himage] at hvol
-  exact hvol
+  simpa only [DifferentialGeometry.Geometry.Collapse.ballVolume] using
+    ballVolume_restrictOpen_of_closedBall_subset g U x hr hrR hsub
 
 theorem seed_volume_on_open_ball (v : ℝ) (hv : 0 < v) :
     ∃ κ : ℝ, 0 < κ ∧
@@ -76,7 +66,9 @@ theorem seed_volume_on_open_ball (v : ℝ) (hv : 0 < v) :
       _ ≤ ENNReal.ofReal ρ + ENNReal.ofReal b := add_le_add hpx hy
       _ = ENNReal.ofReal (ρ + b) := (ENNReal.ofReal_add hρ.le hb.le).symm
       _ < ENNReal.ofReal (2 * b) := (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith)
-  rw [ballVolume_restrictOpen_of_buffer g U x hρ (by linarith : ρ < b) hsub]
+  rw [show ballVolume (g.restrictOpen U) x ρ = ballVolume g (x : M) ρ by
+    simpa only [DifferentialGeometry.Geometry.Collapse.ballVolume] using
+      ballVolume_restrictOpen_of_closedBall_subset g U x hρ (by linarith : ρ < b) hsub]
   have h := hvol M g p a ha hsec hseed p hpp x hpx' ρ hρ hρa.le
   simpa only [ballVolume, ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hρ.le] using h
 

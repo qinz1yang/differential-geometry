@@ -101,36 +101,9 @@ def adjunctionSpaceHomeomorphOfRelHomeomorph
     (e : B ⊕ X ≃ₜ B' ⊕ X')
     (h : ∀ u v, adjunctionRel i φ u v → adjunctionRel i' φ' (e u) (e v))
     (h' : ∀ u v, adjunctionRel i' φ' u v → adjunctionRel i φ (e.symm u) (e.symm v)) :
-    AdjunctionSpace i φ ≃ₜ AdjunctionSpace i' φ' := by
-  classical
-  have hFrel : ∀ u v, adjunctionRel i φ u v →
-      adjunctionMk i' φ' (e u) = adjunctionMk i' φ' (e v) :=
-    fun u v huv => Quot.sound (h u v huv)
-  let F : AdjunctionSpace i φ → AdjunctionSpace i' φ' :=
-    Quot.lift (fun s => adjunctionMk i' φ' (e s)) hFrel
-  have hFcont : Continuous F :=
-    continuous_adjunction_lift i φ hFrel ((continuous_adjunctionMk i' φ').comp e.continuous)
-  have hGrel : ∀ u v, adjunctionRel i' φ' u v →
-      adjunctionMk i φ (e.symm u) = adjunctionMk i φ (e.symm v) :=
-    fun u v huv => Quot.sound (h' u v huv)
-  let G : AdjunctionSpace i' φ' → AdjunctionSpace i φ :=
-    Quot.lift (fun s => adjunctionMk i φ (e.symm s)) hGrel
-  have hGcont : Continuous G :=
-    continuous_adjunction_lift i' φ' hGrel ((continuous_adjunctionMk i φ).comp e.symm.continuous)
-  have hleft : Function.LeftInverse G F := by
-    intro z
-    induction z using Quot.induction_on with
-    | _ s =>
-      change Quot.mk (adjunctionRel i φ) (e.symm (e s)) = Quot.mk (adjunctionRel i φ) s
-      rw [e.symm_apply_apply]
-  have hright : Function.RightInverse G F := by
-    intro z
-    induction z using Quot.induction_on with
-    | _ s =>
-      change Quot.mk (adjunctionRel i' φ') (e (e.symm s)) = Quot.mk (adjunctionRel i' φ') s
-      rw [e.apply_symm_apply]
-  exact Homeomorph.mk
-    { toFun := F, invFun := G, left_inv := hleft, right_inv := hright } hFcont hGcont
+    AdjunctionSpace i φ ≃ₜ AdjunctionSpace i' φ' :=
+  Homeomorph.Quot.congr e fun u v =>
+    ⟨h u v, fun huv => by simpa using h' (e u) (e v) huv⟩
 
 end DifferentialGeometry.Topology
 

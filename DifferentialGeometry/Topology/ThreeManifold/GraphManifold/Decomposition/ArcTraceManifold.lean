@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+import DifferentialGeometry.Topology.Manifold.RegularLevel.NormalCrossing
 
 set_option autoImplicit false
 
@@ -190,32 +191,30 @@ theorem CircleRegion.traceHP :
 
 instance CircleRegion.traceChartedSpace :
     ChartedSpace (EuclideanHalfSpace 1) (R.traceSet i) :=
-  sliceChartedSpace (fun c => c ∈ R.traceSet i) (R.traceBd i) (R.traceHP i)
+  DifferentialGeometry.Topology.Manifold.normalCrossingTraceChartedSpace (C := R.cornerBase)
+    R.defining i R.defining_smooth R.defining_regular R.depth_le_two R.defining_independent
+    R.cornerBase_eq
 
 instance CircleRegion.traceIsManifold : IsManifold (𝓡∂ 1) ∞ (R.traceSet i) :=
-  slice_isManifold (fun c => c ∈ R.traceSet i) (R.traceBd i) (R.traceHP i)
+  DifferentialGeometry.Topology.Manifold.normalCrossingTrace_isManifold (C := R.cornerBase)
+    R.defining i R.defining_smooth R.defining_regular R.depth_le_two R.defining_independent
+    R.cornerBase_eq
 
 instance CircleRegion.traceCompactSpace : CompactSpace (R.traceSet i) :=
-  isCompact_iff_compactSpace.mp (R.isCompact_traceSet i)
+  DifferentialGeometry.Topology.Manifold.normalCrossingTrace_compactSpace (C := R.cornerBase)
+    R.defining i R.defining_smooth R.cornerBase_eq (isCompact_iff_compactSpace.mp R.cornerBase_compact)
 
 theorem CircleRegion.trace_isBoundaryPoint_iff {R : CircleRegion W} {i : Fin R.definingCount}
     {x : R.traceSet i} :
     (𝓡∂ 1).IsBoundaryPoint x ↔ R.traceBd i x.1 :=
-  slice_isBoundaryPoint_iff (R.traceHP i)
+  DifferentialGeometry.Topology.Manifold.normalCrossingTrace_isBoundaryPoint_iff
+    (C := R.cornerBase) R.defining i R.defining_smooth R.defining_regular R.depth_le_two
+    R.defining_independent R.cornerBase_eq
 
 theorem CircleRegion.trace_val_isSmoothEmbedding :
-    IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (Subtype.val : R.traceSet i → R.Base) := by
-  have hrank : Module.finrank ℝ (EuclideanSpace ℝ (Fin (0 + 1)) × ℝ) =
-      Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) := by
-    simp
-  let L : (EuclideanSpace ℝ (Fin (0 + 1)) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
-    ContinuousLinearEquiv.ofFinrankEq hrank
-  have himm := slice_isImmersionOfComplement_val (fun c => c ∈ R.traceSet i)
-    (R.traceBd i) (R.traceHP i) L (fun x hx =>
-      (R.exists_traceChart i x hx).imp fun _ hp =>
-        ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.2⟩)
-  let _ : ChartedSpace (EuclideanHalfSpace (0 + 1)) (R.traceSet i) :=
-    R.traceChartedSpace i
-  exact ⟨himm.isImmersion, IsEmbedding.subtypeVal⟩
+    IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (Subtype.val : R.traceSet i → R.Base) :=
+  DifferentialGeometry.Topology.Manifold.normalCrossingTrace_val_isSmoothEmbedding
+    (C := R.cornerBase) R.defining i R.defining_smooth R.defining_regular R.depth_le_two
+    R.defining_independent R.cornerBase_eq
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

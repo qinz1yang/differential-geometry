@@ -15,7 +15,7 @@ open MeasureTheory
 open Spectral
 open Parabolic.TensorHeatEquation
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

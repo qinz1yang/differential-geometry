@@ -246,54 +246,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ F] [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [RegularSpace N]
 
-private theorem local_intrinsic_bound_of_coordinate
-    (g : SmoothRiemannianMetric I M) (k : SmoothRiemannianMetric J N)
-    (f : M → N) (p : M) (hc : ContinuousAt f p)
-    (hcoord : ∃ C : ℝ≥0, ∃ s ∈ 𝓝 (metricChartEuclideanEquiv g p (extChartAt I p p)),
-      LipschitzOnWith C (euclideanChartExpression g k f p (f p)) s) :
-    ∃ L : ℝ≥0, ∃ t ∈ 𝓝 p, ∀ x ∈ t, ∀ y ∈ t,
-      riemannianEDistOf k (f x) (f y) ≤ L * riemannianEDistOf g x y := by
-  let A := metricChartEuclideanEquiv g p
-  let D := metricChartEuclideanEquiv k (f p)
-  let φ := extChartAt I p
-  let ψ := extChartAt J (f p)
-  obtain ⟨C, s, hs, hC⟩ := hcoord
-  obtain ⟨Ug, hpg, hgchart, hgcomp⟩ :=
-    exists_open_riemannianEDistOf_comparison g p (K := 2) (by norm_num)
-  obtain ⟨Uk, hpk, hkchart, hkcomp⟩ :=
-    exists_open_riemannianEDistOf_comparison k (f p) (K := 2) (by norm_num)
-  have hg (x : M) (hx : x ∈ Ug) (y : M) (hy : y ∈ Ug) :
-      edist (A (φ x)) (A (φ y)) ≤ (2 : ℝ≥0∞) * riemannianEDistOf g x y := by
-    rw [edist_metricChartEuclideanEquiv]
-    simpa only [ENNReal.ofReal_ofNat] using (hgcomp x hx y hy).1
-  have hk (x : N) (hx : x ∈ Uk) (y : N) (hy : y ∈ Uk) :
-      riemannianEDistOf k x y ≤ (2 : ℝ≥0∞) * edist (D (ψ x)) (D (ψ y)) := by
-    rw [edist_metricChartEuclideanEquiv]
-    simpa only [ENNReal.ofReal_ofNat] using (hkcomp x hx y hy).2
-  let t := (Ug : Set M) ∩ f ⁻¹' (Uk : Set N) ∩ φ.source ∩ (fun x => A (φ x)) ⁻¹' s
-  have hφ : ContinuousAt φ p := (contMDiffAt_extChartAt (I := I) (n := ∞)).continuousAt
-  have ht : t ∈ 𝓝 p := inter_mem (inter_mem
-    (inter_mem (Ug.isOpen.mem_nhds hpg) (hc.preimage_mem_nhds (Uk.isOpen.mem_nhds hpk)))
-    ((isOpen_extChartAt_source (I := I) p).mem_nhds (mem_extChartAt_source p)))
-    ((A.continuousAt.comp hφ).preimage_mem_nhds hs)
-  refine ⟨4 * C, t, ht, ?_⟩
-  intro x hx y hy
-  have hCxy : edist (D (ψ (f x))) (D (ψ (f y))) ≤
-      (C : ℝ≥0∞) * edist (A (φ x)) (A (φ y)) := by
-    have h := hC hx.2 hy.2
-    change edist (D (ψ (f (φ.symm (A.symm (A (φ x)))))))
-      (D (ψ (f (φ.symm (A.symm (A (φ y))))))) ≤ _ at h
-    rwa [A.symm_apply_apply, A.symm_apply_apply, φ.left_inv hx.1.2, φ.left_inv hy.1.2] at h
-  calc
-    _ ≤ (2 : ℝ≥0∞) * edist (D (ψ (f x))) (D (ψ (f y))) :=
-      hk _ hx.1.1.2 _ hy.1.1.2
-    _ ≤ (2 : ℝ≥0∞) * ((C : ℝ≥0∞) * edist (A (φ x)) (A (φ y))) :=
-      mul_right_mono hCxy
-    _ ≤ (2 : ℝ≥0∞) * ((C : ℝ≥0∞) * (2 * riemannianEDistOf g x y)) :=
-      mul_right_mono (mul_right_mono (hg _ hx.1.1.1 _ hy.1.1.1))
-    _ = ((4 * C : ℝ≥0) : ℝ≥0∞) * riemannianEDistOf g x y := by
-      simp only [ENNReal.coe_mul, ENNReal.coe_ofNat]
-      ring
 end ReverseChart
 
 private def ambientClamp (A : ℝ) (q : E3 × ℝ) : E3 :=
@@ -383,8 +335,8 @@ theorem collapseMap_local_intrinsic_bound {A B : ℝ} (hA : 0 < A) (hAB : 2 * A 
     ∃ L : ℝ≥0, ∃ t ∈ 𝓝 p, ∀ x ∈ t, ∀ y ∈ t,
       riemannianEDistOf k (collapseMap hA hAB x) (collapseMap hA hAB y) ≤
         L * riemannianEDistOf g x y :=
-  local_intrinsic_bound_of_coordinate g k (collapseMap hA hAB) p
-    (continuous_collapseMap hA hAB).continuousAt
+  DifferentialGeometry.Geometry.Metric.locallyLipschitz_of_lipschitzOn_chartExpression
+    g k (collapseMap hA hAB) p (continuous_collapseMap hA hAB).continuousAt
     (collapseMap_coordinate_lipschitz hA hAB g k p)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

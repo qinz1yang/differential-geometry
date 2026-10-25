@@ -14,7 +14,7 @@ namespace CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 section AlgebraCompat
 

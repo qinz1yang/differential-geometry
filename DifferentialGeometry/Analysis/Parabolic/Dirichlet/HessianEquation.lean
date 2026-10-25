@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceRegularity
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferentiatedEquation
 
 noncomputable section
 
@@ -18,76 +19,6 @@ section
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-private theorem exists_lp_differentiated_forcing
-    {ν : Measure (ℝ × E)} [IsFiniteMeasure ν]
-    {O P : Set (ℝ × E)} (hO : IsOpen O) (hP : IsOpen P) (hPO : P ⊆ O)
-    {ρ : ℝ × E → ℝ} {A : Fin d → Fin d → ℝ × E → ℝ}
-    (hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ O)
-    (hA : ∀ i j, ContDiffOn ℝ (⊤ : ℕ∞) (A i j) O)
-    (hbound : ∀ f : ℝ × E → ℝ, ContinuousOn f O → MemLp f ∞ ν)
-    {V : ℝ × E → ℝ} (hV : MemLp V 2 ν)
-    (H : Fin d → Lp ℝ 2 ν) (K : Fin d → Fin d → Lp ℝ 2 ν)
-    (R F : Lp ℝ 2 ν) (DF : Fin d → Lp ℝ 2 ν)
-    (hH : ∀ i, ∀ φ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-      tsupport φ ⊆ P → (∫ p, V p * fderiv ℝ φ p (0, EuclideanSpace.single i 1) ∂ν) =
-        -∫ p, H i p * φ p ∂ν)
-    (hK : ∀ i j, ∀ φ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-      tsupport φ ⊆ P → (∫ p, H i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) =
-        -∫ p, K i j p * φ p ∂ν)
-    (hR : ∀ φ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-      tsupport φ ⊆ P → (∫ p, V p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, R p * φ p ∂ν)
-    (hDF : ∀ l, ∀ φ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-      tsupport φ ⊆ P → (∫ p, F p * fderiv ℝ φ p (0, EuclideanSpace.single l 1) ∂ν) =
-        -∫ p, DF l p * φ p ∂ν)
-    (hbase : ∀ φ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-      tsupport φ ⊆ P → (∫ p, ρ p * V p * fderiv ℝ φ p (1, 0) ∂ν) =
-        (∑ i, ∑ j, ∫ p, A i j p * H i p *
-          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, F p * φ p ∂ν)
-    (l : Fin d) :
-    ∃ S : Lp ℝ 2 ν,
-      (S =ᵐ[ν] fun p => DF l p +
-        (∑ i, ∑ j, (fderiv ℝ (A i j) p (0, EuclideanSpace.single l 1) * K i j p +
-          fderiv ℝ (fun y => fderiv ℝ (A i j) y (0, EuclideanSpace.single l 1)) p
-            (0, EuclideanSpace.single j 1) * H i p)) -
-        (fderiv ℝ ρ p (0, EuclideanSpace.single l 1) * R p +
-          fderiv ℝ (fun y => fderiv ℝ ρ y (0, EuclideanSpace.single l 1)) p (1, 0) * V p)) ∧
-      ∀ φ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ P →
-        (∫ p, ρ p * H l p * fderiv ℝ φ p (1, 0) ∂ν) =
-          (∑ i, ∑ j, ∫ p, A i j p * K i l p *
-            fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, S p * φ p ∂ν := by
-  have : IsLocallyFiniteMeasure ν := inferInstance
-  have hDA (i j) : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p => fderiv ℝ (A i j) p (0, EuclideanSpace.single l 1)) O :=
-    ((hA i j).fderiv_of_isOpen hO (by simp)).clm_apply contDiffOn_const
-  have hDρ : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p => fderiv ℝ ρ p (0, EuclideanSpace.single l 1)) O :=
-    (hρ.fderiv_of_isOpen hO (by simp)).clm_apply contDiffOn_const
-  have hDDA (i j) : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p => fderiv ℝ (fun y => fderiv ℝ (A i j) y (0, EuclideanSpace.single l 1)) p
-        (0, EuclideanSpace.single j 1)) O :=
-    ((hDA i j).fderiv_of_isOpen hO (by simp)).clm_apply contDiffOn_const
-  have hTDρ : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p => fderiv ℝ (fun y => fderiv ℝ ρ y (0, EuclideanSpace.single l 1)) p (1, 0)) O :=
-    (hDρ.fderiv_of_isOpen hO (by simp)).clm_apply contDiffOn_const
-  have hbase' : ∀ ψ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
-      tsupport ψ ⊆ P → (∫ p, ρ p * V p * fderiv ℝ ψ p (1, 0) ∂ν) =
-        (∑ ij : Fin d × Fin d, ∫ p, A ij.1 ij.2 p * H ij.1 p *
-          fderiv ℝ ψ p (0, EuclideanSpace.single ij.2 1) ∂ν) - ∫ p, F p * ψ p ∂ν := by
-    simpa only [Fintype.sum_prod_type] using hbase
-  have hs := Sobolev.exists_lp_weak_deriv_weighted_divergence Finset.univ hP
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) (0, EuclideanSpace.single l 1) (1, 0)
-    (fun ij : Fin d × Fin d => (0, EuclideanSpace.single ij.2 1))
-    hV ((Lp.memLp (H l)).locallyIntegrable (by norm_num)) (Lp.memLp R) (Lp.memLp (DF l))
-    (fun ij _ => Lp.memLp (H ij.1))
-    (fun ij _ => (Lp.memLp (K ij.1 l)).locallyIntegrable (by norm_num))
-    (fun ij _ => Lp.memLp (K ij.1 ij.2))
-    (hρ.mono hPO) (fun ij _ => (hA ij.1 ij.2).mono hPO)
-    (fun ij _ => hbound _ (hDA ij.1 ij.2).continuousOn)
-    (fun ij _ => hbound _ (hDDA ij.1 ij.2).continuousOn)
-    (hbound _ hDρ.continuousOn) (hbound _ hTDρ.continuousOn)
-    (hH l) hR (fun ij _ => hK ij.1 l) (fun ij _ => hK ij.1 ij.2) (hDF l) hbase'
-  simpa only [Fintype.sum_prod_type] using hs
 
 end
 
@@ -318,10 +249,35 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
       ((Lp.memLp (F k)).locallyIntegrable (by norm_num))
       ((Lp.memLp (DF k l)).locallyIntegrable (by norm_num)) l (hDF k l) φ hφ hφc
       (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
-  choose S hSformula hS using fun k l => exists_lp_differentiated_forcing
-    (D.regular_isOpen.prod hΩ) (isOpen_Ioo.prod hΩ₀) hPO hρall hAall hlift
-    (hV k) (H k) (K k) (DR k) (F k) (DF k) (hHint k) (hKint k) (htime k)
-    (hDFint k) (hF k) l
+  choose S hSformula hS using fun k l => by
+    have hDA (i j) : ContDiffOn ℝ (⊤ : ℕ∞)
+        (fun p => fderiv ℝ (A i j) p (0, EuclideanSpace.single l 1))
+        (D.regular ×ˢ Ω) :=
+      ((hAall i j).fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply
+        contDiffOn_const
+    have hDDA (i j) : ContDiffOn ℝ (⊤ : ℕ∞)
+        (fun p => fderiv ℝ
+          (fun y => fderiv ℝ (A i j) y (0, EuclideanSpace.single l 1)) p
+            (0, EuclideanSpace.single j 1)) (D.regular ×ˢ Ω) :=
+      ((hDA i j).fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply
+        contDiffOn_const
+    have hDρ : ContDiffOn ℝ (⊤ : ℕ∞)
+        (fun p => fderiv ℝ ρ p (0, EuclideanSpace.single l 1)) (D.regular ×ˢ Ω) :=
+      (hρall.fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply
+        contDiffOn_const
+    have hTDρ : ContDiffOn ℝ (⊤ : ℕ∞)
+        (fun p => fderiv ℝ
+          (fun y => fderiv ℝ ρ y (0, EuclideanSpace.single l 1)) p (1, 0))
+        (D.regular ×ˢ Ω) :=
+      (hDρ.fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply
+        contDiffOn_const
+    exact exists_lp_differentiated_equation
+      (isOpen_Ioo.prod hΩ₀) hPO hρall hAall
+      (hV k) (H k) (K k) (DR k) (F k) (DF k) (hHint k) (hKint k) (htime k)
+      (hDFint k) l
+      (fun i j => hlift _ (hDA i j).continuousOn)
+      (fun i j => hlift _ (hDDA i j).continuousOn)
+      (hlift _ hDρ.continuousOn) (hlift _ hTDρ.continuousOn) (hF k)
   refine ⟨R, H, F, hR, hH, hHsym, hFormula, hF, K, DR, DF, hK, hDR, hDF,
     hDFformula, hFW, hFLp, htime, hKsym, S, hSformula, ?_⟩
   intro k l φ hφ hφc hφs

@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
+import DifferentialGeometry.Topology.Morse.RegularLevel.Band
 
 set_option autoImplicit false
 
@@ -21,43 +22,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [TopologicalSpace M] in
 theorem sublevel_bandDefiningFunction (f : M → ℝ) {a b : ℝ} (hab : a ≤ b) :
     sublevel (fun x => (f x - a) * (f x - b)) 0 = f ⁻¹' Icc a b := by
-  ext x
-  change (f x - a) * (f x - b) ≤ 0 ↔ a ≤ f x ∧ f x ≤ b
-  rw [mul_nonpos_iff]
-  constructor
-  · rintro (h | h) <;> constructor <;> linarith
-  · intro h
-    exact Or.inl ⟨sub_nonneg.mpr h.1, sub_nonpos.mpr h.2⟩
+  exact DifferentialGeometry.Morse.sublevel_bandDefiningFunction f hab
 
 theorem bandDefiningFunction_regular {f : M → ℝ} {a b : ℝ} (hab : a < b) {x : M}
     (hfx : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (hx : (f x - a) * (f x - b) = 0)
     (hreg : ¬ IsCriticalPointAt I f x) :
     ¬ IsCriticalPointAt I (fun y => (f y - a) * (f y - b)) x := by
-  have hend : f x = a ∨ f x = b := by
-    simpa only [mul_eq_zero, sub_eq_zero] using hx
-  have hd : HasDerivAt (fun t : ℝ => (t - a) * (t - b)) ((f x - b) + (f x - a)) (f x) := by
-    convert ((hasDerivAt_id (f x)).sub_const a).mul ((hasDerivAt_id (f x)).sub_const b)
-      using 1 <;> first | rfl | simp
-  have hcomp := hd.hasFDerivAt.hasMFDerivAt.comp x hfx.hasMFDerivAt
-  have hder : mfderiv I 𝓘(ℝ, ℝ) (fun y => (f y - a) * (f y - b)) x =
-      ((f x - b) + (f x - a)) • mfderiv I 𝓘(ℝ, ℝ) f x := by
-    change mfderiv I 𝓘(ℝ, ℝ) ((fun t : ℝ => (t - a) * (t - b)) ∘ f) x = _
-    rw [hcomp.mfderiv]
-    ext v
-    change (show ℝ from (mfderiv I 𝓘(ℝ, ℝ) f x) v) * ((f x - b) + (f x - a)) =
-      ((f x - b) + (f x - a)) * (show ℝ from (mfderiv I 𝓘(ℝ, ℝ) f x) v)
-    exact mul_comm _ _
-  intro hz
-  change mfderiv I 𝓘(ℝ, ℝ) (fun y => (f y - a) * (f y - b)) x = 0 at hz
-  have he : (((f x - b) + (f x - a)) • mfderiv I 𝓘(ℝ, ℝ) f x :
-      TangentSpace I x →L[ℝ] ℝ) = 0 := hder.symm.trans hz
-  rcases smul_eq_zero.mp he with hzero | hzero
-  · rcases hend with ha | hb
-    · rw [ha] at hzero
-      linarith
-    · rw [hb] at hzero
-      linarith
-  · exact hreg hzero
+  exact DifferentialGeometry.Morse.bandDefiningFunction_regular (I := I) hab hfx hx hreg
 
 end DefiningFunction
 

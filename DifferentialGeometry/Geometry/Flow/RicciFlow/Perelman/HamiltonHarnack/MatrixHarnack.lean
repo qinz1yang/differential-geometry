@@ -16,6 +16,10 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnack
 import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Estimates.FiniteSumYoung
+import DifferentialGeometry.Analysis.Parabolic.Heat.Product
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.ExponentialBarrier
+import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
 
 set_option autoImplicit false
 
@@ -395,36 +399,9 @@ private theorem scalar_time_space_product_evolution
       d - laplacianAt (I := I) G t (q t) x =
         (c' * h x - c t * laplacianAt (I := I) G t h x) * F t x +
           c t * h x * LF := by
-  dsimp only
-  let q := fun r y => c r * (h y * F r y)
-  let d := c' * (h x * F t x) + c t * (h x * dF)
-  have htime : HasDerivAt (fun r : Real => q r x) d t := by
-    convert (hc.mul (hFtime.const_mul (h x))).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall fun _ => rfl) using 1
-  refine ⟨htime, ?_⟩
-  have hprod : ContMDiff I 𝓘(Real, Real) ∞
-      (fun y : M => h y * F t y) := hh.mul hFsmooth
-  have hlapProduct := laplacianAt_mul_of_scalarRegular (I := I) (x := x) G t
-    (hh.mdifferentiable (by simp))
-    (hFsmooth.mdifferentiable (by simp))
-    (fun y => gradientFun_mdiffAt (I := I) (G.metric t) hh y)
-    (fun y => gradientFun_mdiffAt (I := I) (G.metric t) hFsmooth y)
-  have hlapScale := laplacianAt_smul (I := I) G t (c t)
-    (hprod.mdifferentiable (by simp))
-    (gradientFun_mdiffAt (I := I) (G.metric t) hprod x)
-  have hcross' : (G.metric t).inner x
-      (gradientAt (I := I) G t h x) (gradientAt (I := I) G t (F t) x) = 0 := by
-    simpa only [gradientAt] using hcross
-  have hlap : laplacianAt (I := I) G t (q t) x =
-      c t * (h x * laplacianAt (I := I) G t (F t) x +
-        F t x * laplacianAt (I := I) G t h x) := by
-    change laplacianAt (I := I) G t
-      ((c t) • fun y : M => h y * F t y) x = _
-    rw [hlapScale, hlapProduct, hcross']
-    ring
-  rw [hlap]
-  linear_combination c t * h x * hFheat
-
+  exact DifferentialGeometry.Analysis.Parabolic.scalar_time_space_product_evolution
+    (I := I) (M := M) (G := G) (t := t) (x := x) c h F c' dF LF
+    hc hFtime hh hFsmooth hcross hFheat
 omit [SigmaCompactSpace M] in
 theorem hamilton_harnack_block_exact_evolution
     [I.Boundaryless]
@@ -1098,55 +1075,9 @@ private theorem scalar_time_space_product_evolution_within
       d - laplacianAt (I := I) G t (q t) x =
         (c' * φ t x - c t * laplacianAt (I := I) G t (φ t) x + c t * dφ) * F t x +
           c t * φ t x * LF := by
-  dsimp only
-  let q := fun r y => c r * (φ r y * F r y)
-  let d := c' * (φ t x * F t x) + c t * (dφ * F t x + φ t x * dF)
-  have htime : HasDerivWithinAt (fun r : ℝ => q r x) d T t := by
-    have hprod : HasDerivWithinAt (fun r : ℝ => φ r x * F r x)
-        (dφ * F t x + φ t x * dF) T t := hφtime.mul hFtime
-    have hmul : HasDerivWithinAt (fun r : ℝ => c r * (φ r x * F r x))
-        (c' * (φ t x * F t x) + c t * (dφ * F t x + φ t x * dF)) T t :=
-      hc.mul hprod
-    simpa only [q, d] using hmul
-  refine ⟨htime, ?_⟩
-  have hφnear : ∀ᶠ y in nhds x, ContMDiffAt I 𝓘(ℝ, ℝ) 2 (φ t) y :=
-    (contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by decide)).mp hφ
-  have hFnear : ∀ᶠ y in nhds x, ContMDiffAt I 𝓘(ℝ, ℝ) 2 (F t) y :=
-    (contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by decide)).mp hF
-  have hφmdiff : ∀ᶠ y in nhds x, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ t) y :=
-    hφnear.mono fun y hy => hy.mdifferentiableAt (by decide)
-  have hFmdiff : ∀ᶠ y in nhds x, MDifferentiableAt I 𝓘(ℝ, ℝ) (F t) y :=
-    hFnear.mono fun y hy => hy.mdifferentiableAt (by decide)
-  have hprodmdiff : ∀ᶠ y in nhds x,
-      MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z : M => φ t z * F t z) y :=
-    (hφmdiff.and hFmdiff).mono fun y hy => hy.1.mul hy.2
-  have hgradφ : MDiffAt (T% fun y : M => gradientFun (I := I) (G.metric t) (φ t) y) x :=
-    (gradientFun_contMDiffAt_one (I := I) (G.metric t) hφ).mdifferentiableAt (by simp)
-  have hgradF : MDiffAt (T% fun y : M => gradientFun (I := I) (G.metric t) (F t) y) x :=
-    (gradientFun_contMDiffAt_one (I := I) (G.metric t) hF).mdifferentiableAt (by simp)
-  have hgradprod : MDiffAt
-      (T% fun y : M => gradientFun (I := I) (G.metric t) (fun z : M => φ t z * F t z) y) x :=
-    mdifferentiableAt_gradientFun_mul (I := I) (G.metric t) hφmdiff hFmdiff hgradφ hgradF
-  have hlapScale : laplacianAt (I := I) G t (q t) x =
-      c t * laplacianAt (I := I) G t (fun z : M => φ t z * F t z) x := by
-    have h := laplacianAt_smul_at (I := I) G t (c t) hprodmdiff hgradprod
-    change laplacianAt (I := I) G t (fun y : M => c t * (φ t y * F t y)) x =
-      c t * laplacianAt (I := I) G t (fun z : M => φ t z * F t z) x at h
-    simpa only [q] using h
-  have hlapMul : laplacianAt (I := I) G t (fun z : M => φ t z * F t z) x =
-      φ t x * laplacianAt (I := I) G t (F t) x +
-        F t x * laplacianAt (I := I) G t (φ t) x +
-          2 * (G.metric t).inner x
-            (gradientAt (I := I) G t (φ t) x) (gradientAt (I := I) G t (F t) x) := by
-    have h := laplacian_mul_at (I := I) (G.connection t) (G.metric t) hφmdiff hFmdiff hgradφ hgradF
-    simpa only [laplacianAt, gradientAt] using h
-  have hlap : laplacianAt (I := I) G t (q t) x =
-      c t * (φ t x * laplacianAt (I := I) G t (F t) x +
-        F t x * laplacianAt (I := I) G t (φ t) x) := by
-    rw [hlapScale, hlapMul, hcross]
-    ring
-  rw [hlap]
-  linear_combination (c t * φ t x) * hFheat
+  exact DifferentialGeometry.Analysis.Parabolic.scalar_time_space_product_evolution_within
+    (I := I) (M := M) (G := G) (t := t) (x := x) (T := T) c φ F c' dφ dF LF
+    hc hφtime hφ hFtime hF hcross hFheat
 omit [SigmaCompactSpace M] in
 theorem hamilton_perturbed_harnack_block_exact_evolution_of_phi
     [I.Boundaryless]
@@ -2041,15 +1972,7 @@ private theorem hamilton_weighted_two_mul_le
     (hN : 0 < N) (hpsi : 0 < psi) :
     2 * B * u * w <=
       psi / (2 * N) * u ^ 2 + 2 * N * B ^ 2 / psi * w ^ 2 := by
-  have hden : 0 < 2 * N * psi := by positivity
-  have hscaled :
-      (2 * N * psi) * (2 * B * u * w) <=
-        (2 * N * psi) *
-          (psi / (2 * N) * u ^ 2 + 2 * N * B ^ 2 / psi * w ^ 2) := by
-    field_simp
-    nlinarith [sq_nonneg (psi * u - 2 * N * B * w)]
-  exact le_of_mul_le_mul_left hscaled hden
-
+  exact DifferentialGeometry.Analysis.two_mul_mul_le hN hpsi
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamilton_mixed_term_abs_le
     {A : Type*} [Fintype A] [Nonempty A]
@@ -2061,76 +1984,7 @@ private theorem hamilton_mixed_term_abs_le
       psi / 2 * (∑ a, ∑ b, (U a b) ^ 2) +
         2 * B ^ 2 * (Fintype.card A : Real) ^ 3 / psi *
           (∑ c, (W c) ^ 2) := by
-  classical
-  let N : Real := Fintype.card A
-  have hN : 0 < N := by
-    dsimp only [N]
-    positivity
-  have hterm : forall a b c,
-      2 * |P a b c * U a b * W c| <=
-        psi / (2 * N) * (U a b) ^ 2 +
-          2 * N * B ^ 2 / psi * (W c) ^ 2 := by
-    intro a b c
-    rw [abs_mul, abs_mul]
-    calc
-      2 * (|P a b c| * |U a b| * |W c|) =
-          2 * |P a b c| * |U a b| * |W c| := by ring
-      _ <= 2 * B * |U a b| * |W c| := by
-        have hpu := mul_le_mul_of_nonneg_right (hP a b c) (abs_nonneg (U a b))
-        have hpuw := mul_le_mul_of_nonneg_right hpu (abs_nonneg (W c))
-        nlinarith
-      _ <= psi / (2 * N) * |U a b| ^ 2 +
-          2 * N * B ^ 2 / psi * |W c| ^ 2 :=
-        hamilton_weighted_two_mul_le hN hpsi
-      _ = psi / (2 * N) * (U a b) ^ 2 +
-          2 * N * B ^ 2 / psi * (W c) ^ 2 := by
-        simp only [sq_abs]
-  have hfirst :
-      (∑ a, ∑ b, ∑ _c : A, psi / (2 * N) * (U a b) ^ 2) =
-        psi / 2 * (∑ a, ∑ b, (U a b) ^ 2) := by
-    have hcancel (u : Real) :
-        N * (psi / (2 * N) * u ^ 2) = psi / 2 * u ^ 2 := by
-      field_simp [ne_of_gt hN]
-    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    simp_rw [show (Fintype.card A : Real) = N by rfl, hcancel]
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro a _
-    rw [Finset.mul_sum]
-  have hsecond :
-      (∑ _a : A, ∑ _b : A, ∑ c,
-          2 * N * B ^ 2 / psi * (W c) ^ 2) =
-        2 * B ^ 2 * (Fintype.card A : Real) ^ 3 / psi *
-          (∑ c, (W c) ^ 2) := by
-    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    rw [show (Fintype.card A : Real) = N by rfl]
-    rw [show (∑ c, 2 * N * B ^ 2 / psi * (W c) ^ 2) =
-        (2 * N * B ^ 2 / psi) * (∑ c, (W c) ^ 2) by
-      rw [Finset.mul_sum]]
-    ring
-  calc
-    |2 * (∑ a, ∑ b, ∑ c, P a b c * U a b * W c)| =
-        2 * |∑ a, ∑ b, ∑ c, P a b c * U a b * W c| := by
-      rw [abs_mul, abs_of_nonneg (by norm_num : (0 : Real) <= 2)]
-    _ <= 2 * (∑ a, ∑ b, ∑ c, |P a b c * U a b * W c|) := by
-      gcongr
-      exact (Finset.abs_sum_le_sum_abs _ _).trans
-        (Finset.sum_le_sum fun a _ =>
-          (Finset.abs_sum_le_sum_abs _ _).trans
-            (Finset.sum_le_sum fun b _ => Finset.abs_sum_le_sum_abs _ _))
-    _ = ∑ a, ∑ b, ∑ c, 2 * |P a b c * U a b * W c| := by
-      simp_rw [Finset.mul_sum]
-    _ <= ∑ a, ∑ b, ∑ c,
-        (psi / (2 * N) * (U a b) ^ 2 +
-          2 * N * B ^ 2 / psi * (W c) ^ 2) := by
-      exact Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ =>
-        Finset.sum_le_sum fun c _ => hterm a b c
-    _ = psi / 2 * (∑ a, ∑ b, (U a b) ^ 2) +
-        2 * B ^ 2 * (Fintype.card A : Real) ^ 3 / psi *
-          (∑ c, (W c) ^ 2) := by
-      simp only [Finset.sum_add_distrib]
-      rw [hfirst, hsecond]
-
+  exact DifferentialGeometry.Analysis.abs_two_mul_sum_mul_le P U W hpsi hP
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamiltonPerturbedBlockQuadratic_ge_of_unshifted_bounds
     {A : Type*} [Fintype A] [Nonempty A]
@@ -2157,49 +2011,23 @@ private theorem hamiltonPerturbedBlockQuadratic_ge_of_unshifted_bounds
             B * (Fintype.card A : Real) -
             2 * B ^ 2 * (Fintype.card A : Real) ^ 3 / psi) *
           (∑ a, (W a) ^ 2) := by
-  let U2 := ∑ a, ∑ b, (U a b) ^ 2
-  let W2 := ∑ a, (W a) ^ 2
-  let mixed := 2 * (∑ a, ∑ b, ∑ c, P a b c * U a b * W c)
-  let mbarquad := ∑ a, ∑ b, Mbar a b * W a * W b
-  let ricquad := ∑ a, ∑ b, Ric a b * W a * W b
-  have hmixedAbs :
-      |mixed| <= psi / 2 * U2 +
-        2 * B ^ 2 * (Fintype.card A : Real) ^ 3 / psi * W2 := by
-    exact hamilton_mixed_term_abs_le P U W B psi hpsi hP
-  have hmixed :
-      -(psi / 2 * U2 +
-          2 * B ^ 2 * (Fintype.card A : Real) ^ 3 / psi * W2) <= mixed :=
-    neg_le_of_abs_le hmixedAbs
-  have hmbarquadAbs :
-      |mbarquad| <= B * (Fintype.card A : Real) * W2 := by
-    exact DifferentialGeometry.Tensor0SBundle.abs_quadratic_sum_le
-      Mbar W B hB hMbar
-  have hmbarquad :
-      -(B * (Fintype.card A : Real) * W2) <= mbarquad :=
-    neg_le_of_abs_le hmbarquadAbs
-  have hshift : 0 <= (1 / (2 * clock.elapsed)) * ricquad :=
-    mul_nonneg (one_div_pos.mpr (mul_pos (by norm_num) clock.elapsed_pos)).le hRic
-  rw [hamiltonPerturbedBlockQuadratic_expand clock K P
-    (fun a b => Mbar a b + (1 / (2 * clock.elapsed)) * Ric a b)
-    phi psi U W hU]
   rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
-  unfold DifferentialGeometry.Analysis.Spectral.hamiltonQuadraticForm
-  have hMsplit :
-      (∑ a, ∑ b,
-          (Mbar a b + (1 / (2 * clock.elapsed)) * Ric a b) * W a * W b) =
-        mbarquad + (1 / (2 * clock.elapsed)) * ricquad := by
-    dsimp only [mbarquad, ricquad]
-    simp only [add_mul, Finset.sum_add_distrib, Finset.mul_sum]
-    ring_nf
-  rw [hMsplit]
-  change
-    (∑ a, ∑ b, ∑ c, ∑ d, K a b c d * U a b * U c d) +
-        mixed + (mbarquad + (1 / (2 * clock.elapsed)) * ricquad) +
-          phi / clock.elapsed * W2 + psi * U2 >= _
-  dsimp only [U2, W2, ricquad] at hK hmixed hmbarquad hshift ⊢
-  ring_nf at hmixed hmbarquad hshift ⊢
-  linarith
-
+  have hKblock : hamiltonPerturbedCurvatureBlock K psi =
+      DifferentialGeometry.Analysis.Spectral.perturbedCurvatureBlock K psi := by
+    funext a b c d
+    simp [hamiltonPerturbedCurvatureBlock, hamiltonMetricCurvatureBlockPerturbation,
+      DifferentialGeometry.Analysis.Spectral.perturbedCurvatureBlock,
+      DifferentialGeometry.Analysis.Spectral.metricCurvatureBlockPerturbation]
+  have hMblock : hamiltonPerturbedMBlock clock
+        (fun a b => Mbar a b + (1 / (2 * clock.elapsed)) * Ric a b) phi =
+      DifferentialGeometry.Analysis.Spectral.perturbedMBlock clock.elapsed
+        (fun a b => Mbar a b + (1 / (2 * clock.elapsed)) * Ric a b) phi := by
+    funext a b
+    simp [hamiltonPerturbedMBlock,
+      DifferentialGeometry.Analysis.Spectral.perturbedMBlock]
+  rw [hKblock, hMblock]
+  exact DifferentialGeometry.Analysis.Spectral.hamiltonPerturbedBlockQuadratic_ge_of_unshifted_bounds
+    (A := A) clock.elapsed_pos K P Mbar Ric phi psi B U W hU hK hRic hB hpsi hP hMbar
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamilton_curvature_block_coordinates_nonneg
     {x : M} {A : Type*} [Fintype A]
@@ -2555,34 +2383,7 @@ private theorem exists_hamilton_barrier_parameters
       0 < kappa ∧ C < A - Ch ∧ C < B ∧
         forall s, s ∈ Set.Icc (0 : Real) S ->
           C * kappa * Real.exp ((B - A) * s) < 1 := by
-  let A := C + Ch + 1
-  let B := A + 1
-  let kappa := (2 * (C + 1) * Real.exp S)⁻¹
-  have hC1 : 0 < C + 1 := by linarith
-  have hden : 0 < 2 * (C + 1) * Real.exp S := by positivity
-  refine ⟨A, B, kappa, inv_pos.mpr hden, ?_, ?_, ?_⟩
-  · dsimp only [A]
-    linarith
-  · dsimp only [B, A]
-    linarith
-  · intro s hs
-    have hexp : Real.exp s <= Real.exp S := Real.exp_le_exp.mpr hs.2
-    have hfactor : 0 <= C * kappa := mul_nonneg hC (inv_pos.mpr hden).le
-    calc
-      C * kappa * Real.exp ((B - A) * s) =
-          C * kappa * Real.exp s := by
-            congr 2
-            dsimp only [B]
-            ring
-      _ <= C * kappa * Real.exp S :=
-        mul_le_mul_of_nonneg_left hexp hfactor
-      _ = C / (2 * (C + 1)) := by
-        dsimp only [kappa]
-        field_simp [Real.exp_ne_zero]
-      _ < 1 := by
-        rw [div_lt_one (by positivity : 0 < 2 * (C + 1))]
-        linarith
-
+  exact DifferentialGeometry.Analysis.Parabolic.exists_exponential_barrier_parameters hC hCh
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [TopologicalSpace M] in
 private theorem hamilton_barrier_phi_gt_control_mul_psi
     {C A B kappa epsilon origin stop t h : Real} {x : M}

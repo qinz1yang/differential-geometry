@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Set Filter
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -154,7 +154,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Set Filter
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

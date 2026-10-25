@@ -182,6 +182,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Metric.Pullback.Composition
 
 set_option autoImplicit false
 
@@ -225,20 +226,8 @@ theorem localPullInner_transfer {W₀ P : CompactCarrier.{u}}
     (hb : ∀ p ∈ cuspDomain, c (L p) = φ p) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
     localPullInner (I := halfCollarModel) (J := P.model) h L p =
       localPullInner (I := halfCollarModel) (J := W₀.model) g φ p := by
-  have hn : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-  have hnhds : cuspDomain ∈ nhds p := isOpen_cuspDomain.mem_nhds hp
-  have hLd : MDifferentiableAt halfCollarModel P.model L p :=
-    (hL.contMDiffAt hnhds).mdifferentiableAt hn
-  have hcd : MDifferentiableAt P.model W₀.model c (L p) := (hc (L p)).mdifferentiableAt hn
-  have hev : φ =ᶠ[nhds p] c ∘ L :=
-    Filter.eventuallyEq_of_mem hnhds (fun q hq => (hb q hq).symm)
-  have hder : mfderiv halfCollarModel W₀.model φ p =
-      (mfderiv P.model W₀.model c (L p)).comp (mfderiv halfCollarModel P.model L p) := by
-    rw [hev.mfderiv_eq]
-    exact mfderiv_comp p hcd hLd
-  refine ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => ?_
-  rw [localPullInner_apply, localPullInner_apply, hind, hder, ← hb p hp]
-  rfl
+  exact DifferentialGeometry.Geometry.Metric.localPullInner_comp (I := halfCollarModel) (J := P.model) (IR := W₀.model)
+    g c hc h hind L φ cuspDomain hL isOpen_cuspDomain hb hp
 
 theorem cuspMetricErrorBound_transfer {W₀ P : CompactCarrier.{u}}
     (g : SmoothRiemannianMetric W₀.model W₀.Carrier)
@@ -255,7 +244,8 @@ theorem cuspMetricErrorBound_transfer {W₀ P : CompactCarrier.{u}}
   have heq : ∀ z ∈ cuspDomain, cuspMetricError h H L z = cuspMetricError g H φ z := by
     intro z hz
     unfold cuspMetricError
-    rw [localPullInner_transfer g c hc h hind L φ hL hb hz]
+    rw [DifferentialGeometry.Geometry.Metric.localPullInner_comp (I := halfCollarModel) (J := P.model) (IR := W₀.model)
+      g c hc h hind L φ cuspDomain hL isOpen_cuspDomain hb hz]
   rw [iterated_norm_congr H (cuspMetricError h H L) (cuspMetricError g H φ) heq k hp]
   exact hbd k hk p hp
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.WeakIdentification
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongPair
 
 noncomputable section
 open MeasureTheory Set
@@ -25,12 +26,30 @@ theorem strongPair_toFun_eq_heatSemigroup_sub
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U)
     {t z : ℝ} (hz : z ∈ Icc (0 : ℝ) t) (ht : t ≤ T) :
     u.toFun t = tensorHeatSemigroupHsExt g r s a (t - z) (u.toFun z) := by
-  rw [strongPair_toFun_eq_heatSemigroup u U hU heq ⟨hz.1.trans hz.2, ht⟩,
-    strongPair_toFun_eq_heatSemigroup u U hU heq ⟨hz.1, hz.2.trans ht⟩]
-  have h := tensorHeatSemigroupHsExt_add (g := g) (r := r) (s := s) (σ := a)
-    (sub_nonneg.mpr hz.2) hz.1
-  rw [sub_add_cancel] at h
-  exact congrArg (fun L => L u.initial) h
+  have hzT : z ∈ Icc (0 : ℝ) T := ⟨hz.1, hz.2.trans ht⟩
+  have htT' : t ∈ Icc (0 : ℝ) T := ⟨hz.1.trans hz.2, ht⟩
+  let b := tensorHsHilbertBasis (g := g) (r := r) (s := s) a
+  let hb : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
+    fun i => tensor_lambda_nonneg (I := I) (M := M) i
+  have hspec : ∀ᵐ q ∂timeMeasure T, ∀ i,
+      b.repr (u.deriv q) i =
+        -TensorEigenIdx.lambda (I := I) (M := M) i * b.repr (u.toFun q) i :=
+    strongPair_deriv_coeff_eq_neg_lambda_mul u U hU heq
+  rw [strongSolution_eq_abstractSpectralSemigroup b hb u hspec htT',
+    strongSolution_eq_abstractSpectralSemigroup b hb u hspec hzT,
+    tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
+      (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a)
+      (sub_nonneg.mpr hz.2)]
+  calc
+    (abstractSpectralSemigroup b hb t) u.initial =
+        (abstractSpectralSemigroup b hb (t - z + z)) u.initial := by
+      rw [sub_add_cancel]
+    _ = ((abstractSpectralSemigroup b hb (t - z)).comp
+        (abstractSpectralSemigroup b hb z)) u.initial := by
+      rw [abstractSpectralSemigroup_apply_add b hb (sub_nonneg.mpr hz.2) hz.1]
+    _ = (abstractSpectralSemigroup b hb (t - z))
+        ((abstractSpectralSemigroup b hb z) u.initial) := rfl
 
 theorem strongPair_norm_toFun_le (u : timeH1 (TensorHs g r s a) T)
     (U : timeL2 (TensorHs g r s (a + 2)) T)
@@ -53,28 +72,30 @@ theorem strongPair_norm_toFun_sq_le_timeL2
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U)
     {t : ℝ} (ht : 0 < t) (htT : t ≤ T) :
     ‖u.toFun t‖ ^ 2 ≤ ‖u.toFunL2‖ ^ 2 / t := by
-  have hmeasure : timeMeasure t ≤ timeMeasure T :=
-    Measure.restrict_mono (Icc_subset_Icc le_rfl htT) le_rfl
-  have hrep := (TimeSobolev.coeFn_ofContinuousOn u.continuousOn_toFun).filter_mono
-    (ae_mono hmeasure)
-  have hi : Integrable (fun z ↦ ‖u.toFunL2 z‖ ^ 2) (timeMeasure T) :=
-    (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable u.toFunL2)).mp
-      (Lp.memLp u.toFunL2)
-  have hb : ∀ᵐ z ∂timeMeasure t, ‖u.toFun t‖ ^ 2 ≤ ‖u.toFunL2 z‖ ^ 2 := by
-    filter_upwards [hrep, ae_restrict_mem measurableSet_Icc] with z hz hmem
-    change u.toFunL2 z = u.toFun z at hz
-    rw [hz]
-    exact pow_le_pow_left₀ (norm_nonneg _) (strongPair_norm_toFun_le u U hU heq hmem htT) 2
-  have hbound := integral_mono_ae (integrable_const (‖u.toFun t‖ ^ 2))
-    (hi.mono_measure hmeasure) hb
-  have hmono := integral_mono_measure hmeasure
-    (Filter.Eventually.of_forall fun z => sq_nonneg ‖u.toFunL2 z‖) hi
-  rw [integral_const, timeMeasure_real_univ ht.le] at hbound
-  have hnorm : (∫ z, ‖u.toFunL2 z‖ ^ 2 ∂timeMeasure T) = ‖u.toFunL2‖ ^ 2 :=
-    (TimeSobolev.norm_sq_eq_integral u.toFunL2).symm
-  rw [hnorm] at hmono
-  apply (le_div_iff₀ ht).mpr
-  simpa only [smul_eq_mul, mul_comm] using hbound.trans hmono
+  let U' : timeL2 (TensorHs g r s a) T :=
+    timeL2Inclusion (g := g) (r := r) (s := s)
+      (show a ≤ a + 2 by linarith) U
+  have hrep : (U' : ℝ → TensorHs g r s a) =ᵐ[timeMeasure T] u.toFun := by
+    change ((timeL2Inclusion (g := g) (r := r) (s := s)
+      (show a ≤ a + 2 by linarith) U : timeL2 (TensorHs g r s a) T) :
+        ℝ → TensorHs g r s a) =ᵐ[timeMeasure T] u.toFun
+    rw [hU, timeH1.toTimeL2_apply]
+    exact TimeSobolev.coeFn_ofContinuousOn u.continuousOn_toFun
+  have hspec : ∀ᵐ q ∂timeMeasure T, ∀ i,
+      (tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (u.deriv q) i =
+        -TensorEigenIdx.lambda i *
+          (tensorHsHilbertBasis (g := g) (r := r) (s := s) a).repr (U' q) i := by
+    filter_upwards [strongPair_deriv_coeff_eq_neg_lambda_mul u U hU heq, hrep]
+      with q hq hUq
+    intro i
+    rw [hq i, hUq]
+  have h := strongSolution_norm_sq_le_timeL2
+    (tensorHsHilbertBasis (g := g) (r := r) (s := s) a)
+    (fun i => tensor_lambda_nonneg (I := I) (M := M) i) u U' hrep hspec ht htT
+  rw [intervalIntegral_norm_sq_toFun_eq_norm_sq_toFunL2 u (le_trans ht.le htT)] at h
+  calc
+    ‖u.toFun t‖ ^ 2 ≤ (1 / t) * ‖u.toFunL2‖ ^ 2 := h
+    _ = ‖u.toFunL2‖ ^ 2 / t := by ring
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end

@@ -13,8 +13,8 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open _root_.Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold _root_.Topology ContDiff ENNReal BigOperators
+open _root_.Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold _root_.Topology ContDiff ENNReal BigOperators
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.Connection

@@ -117,6 +117,7 @@ import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.Planar.BoxComplementDisc
 
 set_option autoImplicit false
 
@@ -336,99 +337,9 @@ theorem contractibleSpace_planarBox_inter_holeOut {a b x₁ x₂ y₁ y₂ : ℝ
     (hw : b + 1 / 2 < y₂ ∨ (x₂ - x₁) ^ 2 < 4 * (1 / 4 - (y₂ - b) ^ 2))
     (hne : (planarBox x₁ x₂ y₁ y₂ ∩ holeOut a b).Nonempty) :
     ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ holeOut a b) := by
-  obtain ⟨z₀, hz₀⟩ := hne
-  let s : ℝ → ℝ := fun x => (max y₁ (holeHeight a b x) + y₂) / 2
-  have hs : Continuous s := by
-    have := continuous_holeHeight a b
-    fun_prop
-  have hmem : ∀ z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut a b,
-      holeHeight a b z.re ≤ z.im ∧ y₁ < y₂ := by
-    rintro z ⟨⟨-, -, h1, h2⟩, h3⟩
-    exact ⟨(holeOut_iff_holeHeight_le (by linarith only [hy₁, h1])).mp h3,
-      by linarith only [h1, h2]⟩
-  have hgood : ∀ x, holeHeight a b x < y₂ → y₁ < y₂ → ∀ y, max y₁ (holeHeight a b x) ≤ y →
-      y < y₂ → y₁ < y → (x : ℂ) + (y : ℂ) * I ∈ holeOut a b := by
-    intro x hx hy y hy1 hy2 hy3
-    change 1 / 4 ≤ (((x : ℂ) + (y : ℂ) * I).re - a) ^ 2 + (((x : ℂ) + (y : ℂ) * I).im - b) ^ 2
-    simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re, mul_zero,
-      Complex.ofReal_im, Complex.I_im, mul_one, sub_self, add_zero, Complex.add_im,
-      Complex.mul_im, zero_add]
-    exact (holeOut_iff_holeHeight_le (le_trans (le_holeHeight a b x)
-      (le_trans (le_max_right _ _) hy1))).mpr (le_trans (le_max_right _ _) hy1)
-  refine contractibleSpace_of_verticalSlices ⟨z₀, hz₀⟩ hs z₀.re (fun z hz t ht => ?_)
-    (fun z hz t ht => ?_)
-  · obtain ⟨hg, hyy⟩ := hmem z hz
-    obtain ⟨⟨hx1, hx2, hz1, hz2⟩, -⟩ := hz
-    obtain ⟨ht0, ht1⟩ := ht
-    have hmax : max y₁ (holeHeight a b z.re) < y₂ := max_lt hyy (lt_of_le_of_lt hg hz2)
-    have hmz : max y₁ (holeHeight a b z.re) ≤ z.im := max_le hz1.le hg
-    have hsm : max y₁ (holeHeight a b z.re) ≤ s z.re := by
-      change _ ≤ (_ + _) / 2
-      linarith only [hmax]
-    have hsy : s z.re < y₂ := by
-      change (_ + _) / 2 < _
-      linarith only [hmax]
-    have hlow : max y₁ (holeHeight a b z.re) ≤ (1 - t) * z.im + t * s z.re := by
-      nlinarith only [hmz, hsm, ht0, ht1]
-    have hup : (1 - t) * z.im + t * s z.re < y₂ := convex_comb_lt ht0 ht1 hz2 hsy
-    have hy1' : y₁ < (1 - t) * z.im + t * s z.re := by
-      have : y₁ < s z.re := by
-        change _ < (_ + _) / 2
-        linarith only [le_max_left y₁ (holeHeight a b z.re), hyy]
-      exact lt_convex_comb ht0 ht1 hz1 this
-    refine ⟨⟨by simpa using hx1, by simpa using hx2, by simpa using hy1', by simpa using hup⟩,
-      ?_⟩
-    have h := hgood z.re (lt_of_le_of_lt hg hz2) hyy _ hlow hup hy1'
-    exact h
-  · obtain ⟨hg, hyy⟩ := hmem z hz
-    obtain ⟨hg₀, -⟩ := hmem z₀ hz₀
-    obtain ⟨⟨hx1, hx2, hz1, hz2⟩, -⟩ := hz
-    obtain ⟨⟨hx01, hx02, hz01, hz02⟩, -⟩ := hz₀
-    obtain ⟨ht0, ht1⟩ := ht
-    set x := (1 - t) * z.re + t * z₀.re with hxdef
-    have hx1' : x₁ < x := lt_convex_comb ht0 ht1 hx1 hx01
-    have hx2' : x < x₂ := convex_comb_lt ht0 ht1 hx2 hx02
-    have hgx : holeHeight a b x < y₂ := by
-      rcases hw with hw | hw
-      · exact lt_of_le_of_lt (holeHeight_le a b x) hw
-      · have hb : b < y₂ := by linarith only [hy₁, hyy]
-        rw [holeHeight_lt_iff hb]
-        have hu := (holeHeight_lt_iff hb).mp (lt_of_le_of_lt hg hz2)
-        have hu₀ := (holeHeight_lt_iff hb).mp (lt_of_le_of_lt hg₀ hz02)
-        have hd : (z.re - a - (z₀.re - a)) ^ 2 < 4 * (1 / 4 - (y₂ - b) ^ 2) := by
-          have h1 : (z.re - z₀.re) ^ 2 < (x₂ - x₁) ^ 2 := by
-            have h2 : |z.re - z₀.re| < x₂ - x₁ :=
-              abs_lt.mpr ⟨by linarith only [hx1, hx02], by linarith only [hx2, hx01]⟩
-            have h3 : 0 ≤ |z.re - z₀.re| := abs_nonneg _
-            calc (z.re - z₀.re) ^ 2 = |z.re - z₀.re| ^ 2 := (sq_abs _).symm
-              _ < (x₂ - x₁) ^ 2 := pow_lt_pow_left₀ h2 h3 two_ne_zero
-          have h4 : z.re - a - (z₀.re - a) = z.re - z₀.re := by ring
-          rw [h4]
-          linarith only [h1, hw]
-        have h := sq_between ⟨ht0, ht1⟩ hu hu₀ hd
-        have h5 : (1 - t) * (z.re - a) + t * (z₀.re - a) = x - a := by rw [hxdef]; ring
-        rwa [h5] at h
-    have hmax : max y₁ (holeHeight a b x) < y₂ := max_lt hyy hgx
-    have hsm : max y₁ (holeHeight a b x) ≤ s x := by
-      change _ ≤ (_ + _) / 2
-      linarith only [hmax]
-    have hsy : s x < y₂ := by
-      change (_ + _) / 2 < _
-      linarith only [hmax]
-    have hs1 : y₁ < s x := by
-      change _ < (_ + _) / 2
-      linarith only [le_max_left y₁ (holeHeight a b x), hmax]
-    have hre : (spinePoint s x).re = x := by simp [spinePoint]
-    have him : (spinePoint s x).im = s x := by simp [spinePoint]
-    refine ⟨⟨?_, ?_, ?_, ?_⟩, hgood x hgx hyy (s x) hsm hsy hs1⟩
-    · rw [hre]
-      exact hx1'
-    · rw [hre]
-      exact hx2'
-    · rw [him]
-      exact hs1
-    · rw [him]
-      exact hsy
+  change ContractibleSpace ↥(DifferentialGeometry.Topology.Planar.planarBox x₁ x₂ y₁ y₂ ∩
+    DifferentialGeometry.Topology.Planar.holeOut a b)
+  exact DifferentialGeometry.Topology.contractibleSpace_planarBox_inter_holeOut hy₁ hw hne
 
 theorem contractibleSpace_of_mem_iff (φ : ℂ ≃ₜ ℂ) {S S' : Set ℂ} (h : ∀ z, z ∈ S ↔ φ z ∈ S')
     [ContractibleSpace S'] : ContractibleSpace S := by

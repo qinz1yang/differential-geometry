@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCover
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphApproximation
+import DifferentialGeometry.Topology.PiecewiseLinear.ResidualCover
 
 open Set Topology
 
@@ -177,8 +178,8 @@ theorem iUnion_compactDualCutCell (M K : Geometry.SimplicialComplex ℝ E3)
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
   apply Subset.antisymm
   · exact iUnion_subset fun l => compactDualCutCell_subset_space_union M K hKM l
-  · rw [← compact_cut_primary_cover (fun _ hs => hK.exists_face_superset_card_eq hs)
-      (compactDualNeighborhood M K)]
+  · rw [← space_union_iUnion_residualCell_eq K 3
+      (fun _ hs => hK.exists_face_superset_card_eq hs) (compactDualNeighborhood M K)]
     refine union_subset ?_ (iUnion_subset fun t => ?_)
     · rw [← iUnion_compactDualVertexBall M K]
       exact iUnion_subset fun w => subset_iUnion_of_subset (.vertexBall w) subset_rfl

@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Extend
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureBound
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 
 set_option autoImplicit false
 
@@ -203,21 +204,15 @@ private theorem hasDerivWithinAt_of_continuousOn_Ico
     (hf : ContinuousOn f (Ico a s)) (hF : ContinuousOn F (Ico a s))
     (hderiv : ∀ t ∈ Ioo a s, HasDerivWithinAt f (F t) (Ico a s) t) :
     HasDerivWithinAt f (F a) (Ici a) a := by
-  have hd (t : ℝ) (ht : t ∈ Ioo a s) : HasDerivAt f (F t) t :=
-    (hderiv t ht).hasDerivAt (Ico_mem_nhds ht.1 ht.2)
-  have hdiff : DifferentiableOn ℝ f (Ioo a s) :=
-    fun t ht => (hd t ht).differentiableAt.differentiableWithinAt
-  have hFlim0 : Tendsto F (𝓝[Ioo a s] a) (𝓝 (F a)) :=
-    (hF.continuousWithinAt ⟨le_rfl, has⟩).mono_left
-      (nhdsWithin_mono a fun t ht => ⟨ht.1.le, ht.2⟩)
-  have hFlim : Tendsto F (𝓝[>] a) (𝓝 (F a)) := by
-    rwa [nhdsWithin_Ioo_eq_nhdsGT has] at hFlim0
-  refine hasDerivWithinAt_Ici_of_tendsto_deriv hdiff
-    ((hf.continuousWithinAt ⟨le_rfl, has⟩).mono fun t ht => ⟨ht.1.le, ht.2⟩)
-    (Ioo_mem_nhdsGT has) ?_
-  refine hFlim.congr' ?_
-  filter_upwards [Ioo_mem_nhdsGT has] with t ht
-  exact (hd t ht).deriv.symm
+  have hmem : Ico a s ∈ 𝓝[Ici a] a := by
+    have h : Ici a ∩ Iio s ∈ 𝓝[Ici a] a :=
+      inter_mem_nhdsWithin (Ici a) (Iio_mem_nhds has)
+    rwa [show Ici a ∩ Iio s = Ico a s by ext x; simp [Ico]] at h
+  exact DifferentialGeometry.Analysis.hasDerivWithinAt_Ici_of_continuousWithinAt has
+    ((hf.continuousWithinAt ⟨le_rfl, has⟩).mono_of_mem_nhdsWithin hmem)
+    ((hF.continuousWithinAt ⟨le_rfl, has⟩).mono_of_mem_nhdsWithin hmem)
+    (hF.mono Ioo_subset_Ico_self)
+    (fun t ht => (hderiv t ht).mono Ioo_subset_Ico_self)
 
 namespace IncomingSlab
 

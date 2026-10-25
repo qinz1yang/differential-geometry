@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Attachment.Basic
 import DifferentialGeometry.Topology.Handle.Duality
 import DifferentialGeometry.Topology.Homotopy.ClosedCell
 import DifferentialGeometry.Topology.Homotopy.Interval
+import DifferentialGeometry.Topology.MetricSpace.RadialCollar
 
 namespace DifferentialGeometry.Topology.Handle
 
@@ -79,54 +80,88 @@ private theorem radialStep_boundaryNormalize {k : ℕ} (x : EuclideanSpace ℝ (
   rw [mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx)]
   simp
 
-private theorem normalize_norm {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) (hx : x ≠ 0) :
-    ‖‖x‖⁻¹ • x‖ = 1 := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg x))]
-  exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr hx)
+private noncomputable def metricSphereHomeomorphCellBoundary (k : ℕ) :
+    Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 ≃ₜ CellBoundary k where
+  toFun x := ⟨(x : EuclideanSpace ℝ (Fin k)), by
+    simp⟩
+  invFun x := ⟨(x : EuclideanSpace ℝ (Fin k)), by
+    simpa [Metric.mem_sphere, dist_eq_norm] using x.2⟩
+  left_inv x := by rfl
+  right_inv x := by rfl
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val
+
+private noncomputable def unitBallPuncturedHomeomorph (k : ℕ) :
+    {p : EuclideanSpace ℝ (Fin k) // p ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧ p ≠ 0} ≃ₜ
+      CellBoundary k × Set.Ico (0 : ℝ) 1 :=
+  (Metric.puncturedUnitBallHomeomorph (EuclideanSpace ℝ (Fin k))).trans
+    ((metricSphereHomeomorphCellBoundary k).prodCongr (Homeomorph.refl (Set.Ico (0 : ℝ) 1)))
+
+private theorem unitBallPuncturedHomeomorph_fst (k : ℕ)
+    (p : {p : EuclideanSpace ℝ (Fin k) // p ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧ p ≠ 0}) :
+    ((unitBallPuncturedHomeomorph k) p).1 =
+      boundaryNormalize (p : EuclideanSpace ℝ (Fin k)) p.2.2 := by
+  rfl
+
+private theorem unitBallPuncturedHomeomorph_snd (k : ℕ)
+    (p : {p : EuclideanSpace ℝ (Fin k) // p ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧ p ≠ 0}) :
+    ((unitBallPuncturedHomeomorph k) p).2 =
+      (⟨1 - ‖(p : EuclideanSpace ℝ (Fin k))‖,
+        one_minus_norm_mem_Ico
+          (x := (⟨(p : EuclideanSpace ℝ (Fin k)), by
+            simpa [Metric.mem_closedBall, dist_eq_norm] using p.2.1⟩ : ClosedCell k)) p.2.2⟩ :
+        Set.Ico (0 : ℝ) 1) := by
+  rfl
 
 private noncomputable def attachingCollarInvFun (k l : ℕ) :
     {p : StandardHandle k l // p ∉ cocoreDisk k l} →
       AttachingRegion k l × Set.Ico (0 : ℝ) 1 :=
-  fun p => ((boundaryNormalize ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
-      (ne_zero_of_not_mem_cocore k l p.2), (p : StandardHandle k l).2),
-    ⟨1 - ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖,
-      one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2)⟩)
+  fun p =>
+    let q : {q : EuclideanSpace ℝ (Fin k) //
+        q ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧ q ≠ 0} :=
+      ⟨(p : StandardHandle k l).1, by
+        constructor
+        · rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
+          exact (p : StandardHandle k l).1.2
+        · exact ne_zero_of_not_mem_cocore k l p.2⟩
+    let z := (unitBallPuncturedHomeomorph k) q
+    ((z.1, (p : StandardHandle k l).2), z.2)
 
 private theorem continuous_attachingCollarInvFun (k l : ℕ) :
     Continuous (attachingCollarInvFun k l) := by
-  change Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
-    ((boundaryNormalize ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
-      (ne_zero_of_not_mem_cocore k l p.2), (p : StandardHandle k l).2),
-      (⟨1 - ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖,
-        one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2)⟩ : Set.Ico (0 : ℝ) 1)))
-  have h₂ : Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
-      ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))) :=
-    continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)
-  have h₁ : Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
-      ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖) :=
-    continuous_norm.comp h₂
-  have h₃ : Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
-      (p : StandardHandle k l).2) :=
-    continuous_snd.comp continuous_subtype_val
-  have hsmul : Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
-      ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖⁻¹ •
-        ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))) := by
-    exact Continuous.smul
-      (Continuous.inv₀ h₁ (fun p => norm_ne_zero_iff.mpr (ne_zero_of_not_mem_cocore k l p.2)))
-      h₂
-  have hJ : Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
-      (⟨1 - ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖,
-        one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2)⟩ : Set.Ico (0 : ℝ) 1)) := by
-    exact Continuous.subtype_mk (p := fun r : ℝ => r ∈ Set.Ico (0 : ℝ) 1)
-      (continuous_const.sub h₁) (fun p => one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2))
-  have hregion : Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
-      (boundaryNormalize ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
-        (ne_zero_of_not_mem_cocore k l p.2), (p : StandardHandle k l).2)) := by
-    exact (Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin k) => ‖z‖ = 1)
-      hsmul (fun p => by
-        exact normalize_norm ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
-          (ne_zero_of_not_mem_cocore k l p.2))).prodMk h₃
-  exact hregion.prodMk hJ
+  have hq : Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
+      (⟨(p : StandardHandle k l).1, by
+        constructor
+        · rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
+          exact (p : StandardHandle k l).1.2
+        · exact ne_zero_of_not_mem_cocore k l p.2⟩ :
+        {q : EuclideanSpace ℝ (Fin k) //
+          q ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧ q ≠ 0})) := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)
+  have hz := (unitBallPuncturedHomeomorph k).continuous.comp hq
+  exact (hz.fst.prodMk (continuous_snd.comp continuous_subtype_val)).prodMk hz.snd
+
+private theorem attachingCollarInvFun_apply (k l : ℕ)
+    (p : {p : StandardHandle k l // p ∉ cocoreDisk k l}) :
+    attachingCollarInvFun k l p =
+      ((boundaryNormalize ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
+          (ne_zero_of_not_mem_cocore k l p.2), (p : StandardHandle k l).2),
+        (⟨1 - ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖,
+          one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2)⟩ :
+          Set.Ico (0 : ℝ) 1)) := by
+  apply Prod.ext
+  · apply Prod.ext
+    · dsimp [attachingCollarInvFun]
+      rw [unitBallPuncturedHomeomorph_fst]
+    · rfl
+  · apply Subtype.ext
+    dsimp [attachingCollarInvFun]
+    rw [unitBallPuncturedHomeomorph_snd]
 
 noncomputable def attachingCollar (k l : ℕ) :
     (AttachingRegion k l × Set.Ico (0 : ℝ) 1) ≃ₜ
@@ -143,7 +178,7 @@ noncomputable def attachingCollar (k l : ℕ) :
         have hx : (radialStep k (icoToI t) (cellBoundaryInclusion k u) :
             EuclideanSpace ℝ (Fin k)) = (1 - (t : ℝ)) • (u : EuclideanSpace ℝ (Fin k)) := by
           simp [radialStep, icoToI, cellBoundaryInclusion]
-        dsimp [attachingCollarInvFun]
+        rw [attachingCollarInvFun_apply]
         dsimp [boundaryNormalize]
         rw [hx]
         rw [norm_smul_cellBoundary t u]
@@ -155,6 +190,7 @@ noncomputable def attachingCollar (k l : ℕ) :
         simp
       · rfl
     · apply Subtype.ext
+      rw [attachingCollarInvFun_apply]
       change 1 - ‖(radialStep k (icoToI t) (cellBoundaryInclusion k u) :
         EuclideanSpace ℝ (Fin k))‖ = (t : ℝ)
       rw [radialStep_cellBoundary_norm]
@@ -165,6 +201,7 @@ noncomputable def attachingCollar (k l : ℕ) :
     apply Subtype.ext
     apply Prod.ext
     · apply Subtype.ext
+      rw [attachingCollarInvFun_apply]
       exact congrArg (fun z : ClosedCell k => (z : EuclideanSpace ℝ (Fin k)))
         (radialStep_boundaryNormalize (q.1 : EuclideanSpace ℝ (Fin k))
           (ne_zero_of_not_mem_cocore k l hq) q.1.2)
@@ -187,49 +224,49 @@ noncomputable def attachingCollar (k l : ℕ) :
 private noncomputable def beltCollarInvFun (k l : ℕ) :
     {p : StandardHandle k l // p ∉ coreDisk k l} →
       BeltRegion k l × Set.Ico (0 : ℝ) 1 :=
-  fun p => (((p : StandardHandle k l).1,
-    boundaryNormalize ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
-      (ne_zero_of_not_mem_core k l p.2)),
-    ⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
-      one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2)⟩)
+  fun p =>
+    let q : {q : EuclideanSpace ℝ (Fin l) //
+        q ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1 ∧ q ≠ 0} :=
+      ⟨(p : StandardHandle k l).2, by
+        constructor
+        · rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
+          exact (p : StandardHandle k l).2.2
+        · exact ne_zero_of_not_mem_core k l p.2⟩
+    let z := (unitBallPuncturedHomeomorph l) q
+    (((p : StandardHandle k l).1, z.1), z.2)
 
 private theorem continuous_beltCollarInvFun (k l : ℕ) :
     Continuous (beltCollarInvFun k l) := by
-  change Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l} =>
-    (((p : StandardHandle k l).1,
-      boundaryNormalize ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
-        (ne_zero_of_not_mem_core k l p.2)),
-      (⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
-        one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2)⟩ : Set.Ico (0 : ℝ) 1)))
-  have h₂ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l} =>
-      ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))) :=
-    continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)
-  have h₁ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l} =>
-      ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖) :=
-    continuous_norm.comp h₂
-  have h₃ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l} =>
-      (p : StandardHandle k l).1) :=
-    continuous_fst.comp continuous_subtype_val
-  have hsmul : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l} =>
-      ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖⁻¹ •
-        ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))) := by
-    exact Continuous.smul
-      (Continuous.inv₀ h₁ (fun p => norm_ne_zero_iff.mpr (ne_zero_of_not_mem_core k l p.2)))
-      h₂
-  have hJ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l} =>
-      (⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
-        one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2)⟩ : Set.Ico (0 : ℝ) 1)) := by
-    exact Continuous.subtype_mk (p := fun r : ℝ => r ∈ Set.Ico (0 : ℝ) 1)
-      (continuous_const.sub h₁) (fun p => one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2))
-  have hregion : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l} =>
-      ((p : StandardHandle k l).1,
+  have hq : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l} =>
+      (⟨(p : StandardHandle k l).2, by
+        constructor
+        · rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
+          exact (p : StandardHandle k l).2.2
+        · exact ne_zero_of_not_mem_core k l p.2⟩ :
+        {q : EuclideanSpace ℝ (Fin l) //
+          q ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1 ∧ q ≠ 0})) := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)
+  have hz := (unitBallPuncturedHomeomorph l).continuous.comp hq
+  exact ((continuous_fst.comp continuous_subtype_val).prodMk hz.fst).prodMk hz.snd
+
+private theorem beltCollarInvFun_apply (k l : ℕ)
+    (p : {p : StandardHandle k l // p ∉ coreDisk k l}) :
+    beltCollarInvFun k l p =
+      (((p : StandardHandle k l).1,
         boundaryNormalize ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
-          (ne_zero_of_not_mem_core k l p.2))) := by
-    exact h₃.prodMk (Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin l) => ‖z‖ = 1)
-      hsmul (fun p => by
-        exact normalize_norm ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
-          (ne_zero_of_not_mem_core k l p.2)))
-  exact hregion.prodMk hJ
+          (ne_zero_of_not_mem_core k l p.2)),
+        (⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
+          one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2)⟩ :
+          Set.Ico (0 : ℝ) 1)) := by
+  apply Prod.ext
+  · apply Prod.ext
+    · rfl
+    · dsimp [beltCollarInvFun]
+      rw [unitBallPuncturedHomeomorph_fst]
+  · apply Subtype.ext
+    dsimp [beltCollarInvFun]
+    rw [unitBallPuncturedHomeomorph_snd]
 
 noncomputable def beltCollar (k l : ℕ) :
     (BeltRegion k l × Set.Ico (0 : ℝ) 1) ≃ₜ
@@ -247,7 +284,7 @@ noncomputable def beltCollar (k l : ℕ) :
         have hx : (radialStep l (icoToI t) (cellBoundaryInclusion l v) :
             EuclideanSpace ℝ (Fin l)) = (1 - (t : ℝ)) • (v : EuclideanSpace ℝ (Fin l)) := by
           simp [radialStep, icoToI, cellBoundaryInclusion]
-        dsimp [beltCollarInvFun]
+        rw [beltCollarInvFun_apply]
         dsimp [boundaryNormalize]
         rw [hx]
         rw [norm_smul_cellBoundary t v]
@@ -258,6 +295,7 @@ noncomputable def beltCollar (k l : ℕ) :
         rw [inv_mul_cancel₀ h]
         simp
     · apply Subtype.ext
+      rw [beltCollarInvFun_apply]
       change 1 - ‖(radialStep l (icoToI t) (cellBoundaryInclusion l v) :
         EuclideanSpace ℝ (Fin l))‖ = (t : ℝ)
       rw [radialStep_cellBoundary_norm]
@@ -269,6 +307,7 @@ noncomputable def beltCollar (k l : ℕ) :
     apply Prod.ext
     · rfl
     · apply Subtype.ext
+      rw [beltCollarInvFun_apply]
       exact congrArg (fun z : ClosedCell l => (z : EuclideanSpace ℝ (Fin l)))
         (radialStep_boundaryNormalize (q.2 : EuclideanSpace ℝ (Fin l))
           (ne_zero_of_not_mem_core k l hq) q.2.2)
@@ -290,69 +329,75 @@ noncomputable def beltCollar (k l : ℕ) :
 private noncomputable def bicollarInvFun (k l : ℕ) :
     {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} →
       Corner k l × Set.Ico (0 : ℝ) 1 × Set.Ico (0 : ℝ) 1 :=
-  fun p => ((boundaryNormalize ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
-      (ne_zero_of_not_mem_cocore k l p.2.2),
-    boundaryNormalize ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
-      (ne_zero_of_not_mem_core k l p.2.1)),
-    (⟨1 - ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖,
-        one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2.2)⟩,
-      ⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
-        one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2.1)⟩))
+  fun p =>
+    let q₁ : {q : EuclideanSpace ℝ (Fin k) //
+        q ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧ q ≠ 0} :=
+      ⟨(p : StandardHandle k l).1, by
+        constructor
+        · rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
+          exact (p : StandardHandle k l).1.2
+        · exact ne_zero_of_not_mem_cocore k l p.2.2⟩
+    let q₂ : {q : EuclideanSpace ℝ (Fin l) //
+        q ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1 ∧ q ≠ 0} :=
+      ⟨(p : StandardHandle k l).2, by
+        constructor
+        · rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
+          exact (p : StandardHandle k l).2.2
+        · exact ne_zero_of_not_mem_core k l p.2.1⟩
+    let z₁ := (unitBallPuncturedHomeomorph k) q₁
+    let z₂ := (unitBallPuncturedHomeomorph l) q₂
+    ((z₁.1, z₂.1), z₁.2, z₂.2)
 
 private theorem continuous_bicollarInvFun (k l : ℕ) :
     Continuous (bicollarInvFun k l) := by
-  change Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
-    ((boundaryNormalize ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
-        (ne_zero_of_not_mem_cocore k l p.2.2),
-      boundaryNormalize ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
-        (ne_zero_of_not_mem_core k l p.2.1)),
-      ((⟨1 - ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖,
-          one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2.2)⟩ : Set.Ico (0 : ℝ) 1),
-        (⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
-          one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2.1)⟩ : Set.Ico (0 : ℝ) 1))))
-  have h₁c : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
-      ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))) :=
-    continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)
-  have h₂c : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
-      ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))) :=
-    continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)
-  have hn₁ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
-      ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖) :=
-    continuous_norm.comp h₁c
-  have hn₂ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
-      ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖) :=
-    continuous_norm.comp h₂c
-  have hsmul₁ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
-      ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖⁻¹ •
-        ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))) := by
-    exact Continuous.smul
-      (Continuous.inv₀ hn₁ (fun p => norm_ne_zero_iff.mpr (ne_zero_of_not_mem_cocore k l p.2.2)))
-      h₁c
-  have hsmul₂ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
-      ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖⁻¹ •
-        ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))) := by
-    exact Continuous.smul
-      (Continuous.inv₀ hn₂ (fun p => norm_ne_zero_iff.mpr (ne_zero_of_not_mem_core k l p.2.1)))
-      h₂c
-  have hJ₁ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
-      (⟨1 - ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖,
-        one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2.2)⟩ : Set.Ico (0 : ℝ) 1)) := by
-    exact Continuous.subtype_mk (p := fun r : ℝ => r ∈ Set.Ico (0 : ℝ) 1)
-      (continuous_const.sub hn₁) (fun p => one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2.2))
-  have hJ₂ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
-      (⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
-        one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2.1)⟩ : Set.Ico (0 : ℝ) 1)) := by
-    exact Continuous.subtype_mk (p := fun r : ℝ => r ∈ Set.Ico (0 : ℝ) 1)
-      (continuous_const.sub hn₂) (fun p => one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2.1))
-  exact ((Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin k) => ‖z‖ = 1)
-      hsmul₁ (fun p => by
-        exact normalize_norm ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
-          (ne_zero_of_not_mem_cocore k l p.2.2))).prodMk
-    (Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin l) => ‖z‖ = 1)
-      hsmul₂ (fun p => by
-        exact normalize_norm ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
-          (ne_zero_of_not_mem_core k l p.2.1)))).prodMk
-    (hJ₁.prodMk hJ₂)
+  have hq₁ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
+      (⟨(p : StandardHandle k l).1, by
+        constructor
+        · rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
+          exact (p : StandardHandle k l).1.2
+        · exact ne_zero_of_not_mem_cocore k l p.2.2⟩ :
+        {q : EuclideanSpace ℝ (Fin k) //
+          q ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧ q ≠ 0})) := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)
+  have hq₂ : Continuous (fun p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l} =>
+      (⟨(p : StandardHandle k l).2, by
+        constructor
+        · rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
+          exact (p : StandardHandle k l).2.2
+        · exact ne_zero_of_not_mem_core k l p.2.1⟩ :
+        {q : EuclideanSpace ℝ (Fin l) //
+          q ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1 ∧ q ≠ 0})) := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)
+  have hz₁ := (unitBallPuncturedHomeomorph k).continuous.comp hq₁
+  have hz₂ := (unitBallPuncturedHomeomorph l).continuous.comp hq₂
+  exact (hz₁.fst.prodMk hz₂.fst).prodMk (hz₁.snd.prodMk hz₂.snd)
+
+private theorem bicollarInvFun_apply (k l : ℕ)
+    (p : {p : StandardHandle k l // p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l}) :
+    bicollarInvFun k l p =
+      ((boundaryNormalize ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
+          (ne_zero_of_not_mem_cocore k l p.2.2),
+        boundaryNormalize ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
+          (ne_zero_of_not_mem_core k l p.2.1)),
+        (⟨1 - ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖,
+            one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2.2)⟩,
+          ⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
+            one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2.1)⟩)) := by
+  apply Prod.ext
+  · apply Prod.ext
+    · dsimp [bicollarInvFun]
+      rw [unitBallPuncturedHomeomorph_fst]
+    · dsimp [bicollarInvFun]
+      rw [unitBallPuncturedHomeomorph_fst]
+  · apply Prod.ext
+    · apply Subtype.ext
+      dsimp [bicollarInvFun]
+      rw [unitBallPuncturedHomeomorph_snd]
+    · apply Subtype.ext
+      dsimp [bicollarInvFun]
+      rw [unitBallPuncturedHomeomorph_snd]
 
 noncomputable def bicollar (k l : ℕ) :
     (Corner k l × Set.Ico (0 : ℝ) 1 × Set.Ico (0 : ℝ) 1) ≃ₜ
@@ -372,7 +417,7 @@ noncomputable def bicollar (k l : ℕ) :
         have hx₁ : (radialStep k (icoToI t₁) (cellBoundaryInclusion k u) :
             EuclideanSpace ℝ (Fin k)) = (1 - (t₁ : ℝ)) • (u : EuclideanSpace ℝ (Fin k)) := by
           simp [radialStep, icoToI, cellBoundaryInclusion]
-        dsimp [bicollarInvFun]
+        rw [bicollarInvFun_apply]
         dsimp [boundaryNormalize]
         rw [hx₁]
         rw [norm_smul_cellBoundary t₁ u]
@@ -386,7 +431,7 @@ noncomputable def bicollar (k l : ℕ) :
         have hx₂ : (radialStep l (icoToI t₂) (cellBoundaryInclusion l v) :
             EuclideanSpace ℝ (Fin l)) = (1 - (t₂ : ℝ)) • (v : EuclideanSpace ℝ (Fin l)) := by
           simp [radialStep, icoToI, cellBoundaryInclusion]
-        dsimp [bicollarInvFun]
+        rw [bicollarInvFun_apply]
         dsimp [boundaryNormalize]
         rw [hx₂]
         rw [norm_smul_cellBoundary t₂ v]
@@ -398,11 +443,13 @@ noncomputable def bicollar (k l : ℕ) :
         simp
     · apply Prod.ext
       · apply Subtype.ext
+        rw [bicollarInvFun_apply]
         change 1 - ‖(radialStep k (icoToI t₁) (cellBoundaryInclusion k u) :
           EuclideanSpace ℝ (Fin k))‖ = (t₁ : ℝ)
         rw [radialStep_cellBoundary_norm]
         ring
       · apply Subtype.ext
+        rw [bicollarInvFun_apply]
         change 1 - ‖(radialStep l (icoToI t₂) (cellBoundaryInclusion l v) :
           EuclideanSpace ℝ (Fin l))‖ = (t₂ : ℝ)
         rw [radialStep_cellBoundary_norm]
@@ -413,10 +460,12 @@ noncomputable def bicollar (k l : ℕ) :
     apply Subtype.ext
     apply Prod.ext
     · apply Subtype.ext
+      rw [bicollarInvFun_apply]
       exact congrArg (fun z : ClosedCell k => (z : EuclideanSpace ℝ (Fin k)))
         (radialStep_boundaryNormalize (q.1 : EuclideanSpace ℝ (Fin k))
           (ne_zero_of_not_mem_cocore k l hq.2) q.1.2)
     · apply Subtype.ext
+      rw [bicollarInvFun_apply]
       exact congrArg (fun z : ClosedCell l => (z : EuclideanSpace ℝ (Fin l)))
         (radialStep_boundaryNormalize (q.2 : EuclideanSpace ℝ (Fin l))
           (ne_zero_of_not_mem_core k l hq.1) q.2.2)
@@ -483,7 +532,7 @@ theorem attachingCollar_symm_apply (k l : ℕ) (p : {p : StandardHandle k l // p
           (ne_zero_of_not_mem_cocore k l p.2), (p : StandardHandle k l).2),
         ⟨1 - ‖((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))‖,
           one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2)⟩) := by
-  rfl
+  exact attachingCollarInvFun_apply k l p
 
 theorem beltCollar_symm_apply (k l : ℕ) (p : {p : StandardHandle k l // p ∉ coreDisk k l}) :
     (beltCollar k l).symm p =
@@ -492,7 +541,7 @@ theorem beltCollar_symm_apply (k l : ℕ) (p : {p : StandardHandle k l // p ∉ 
           (ne_zero_of_not_mem_core k l p.2)),
         ⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
           one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2)⟩) := by
-  rfl
+  exact beltCollarInvFun_apply k l p
 
 theorem bicollar_symm_apply (k l : ℕ) (p : {p : StandardHandle k l //
       p ∉ coreDisk k l ∧ p ∉ cocoreDisk k l}) :
@@ -505,7 +554,7 @@ theorem bicollar_symm_apply (k l : ℕ) (p : {p : StandardHandle k l //
             one_minus_norm_mem_Ico (ne_zero_of_not_mem_cocore k l p.2.2)⟩,
           ⟨1 - ‖((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))‖,
             one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2.1)⟩)) := by
-  rfl
+  exact bicollarInvFun_apply k l p
 
 theorem swap_attachingCollar (k l : ℕ) (a : AttachingRegion k l) (t : Set.Ico (0 : ℝ) 1) :
     (swap k l ((attachingCollar k l) (a, t)) : StandardHandle l k) =

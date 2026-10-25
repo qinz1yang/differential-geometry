@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
 import DifferentialGeometry.Geometry.Measure.ExponentialWarpedEnd
 import DifferentialGeometry.Geometry.Measure.ProductMetric
 import DifferentialGeometry.Geometry.Metric.WarpedProduct.ExponentialProduct
+import DifferentialGeometry.Geometry.Metric.WarpedProduct.CuspVolume
 
 set_option autoImplicit false
 noncomputable section
@@ -39,13 +40,11 @@ theorem HyperbolicCusp.volume_tail (H : HyperbolicCusp) {a : ℝ} (ha : 0 ≤ a)
       {p | a < p.2.val 0} =
       riemannianVolumeMeasure torusModel Topology.Torus H.torusMetric Set.univ *
         ENNReal.ofReal (Real.exp (-a)) := by
-  have h := riemannianVolumeMeasure_exponentialWarpedEnd_prod
-    (I := torusModel) (M := Topology.Torus)
-    (E := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))
-    H.torusMetric (1 / 2) (T := Set.Ioi a) measurableSet_Ioi
   rw [H.metric_eq_exponentialWarpedEnd]
-  simp only [halfCollarModel, CuspHalfSpace, Set.mem_Ioi] at h ⊢
-  rw [h, cusp_exponential_integrand, lintegral_exp_neg_halfLine_tail ha]
+  convert DifferentialGeometry.Geometry.Metric.Cusp.volume_tail
+    H.torusMetric (1 / 2) (by norm_num) (by norm_num [Module.finrank_prod])
+    (a := a) ha using 1
+  norm_num [Module.finrank_prod]
 
 theorem HyperbolicCusp.volume_closed_tail (H : HyperbolicCusp) {a : ℝ} (ha : 0 ≤ a) :
     riemannianVolumeMeasure halfCollarModel CuspHalfSpace H.metric

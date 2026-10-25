@@ -2,11 +2,14 @@ import Mathlib.Order.Zorn
 import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
 import DifferentialGeometry.Analysis.ODE.Uniqueness
 import DifferentialGeometry.Topology.Order.Interval
+import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 noncomputable section
 
 open Set Filter
-open scoped Topology
+open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Analysis.ODE
 
@@ -346,5 +349,121 @@ theorem isForwardInvariantForODEOn_iff_exists_maximal_of_contDiffOn
     intro t ht
     rw [← heq ht]
     exact hmap ⟨hI ht, ht.1⟩
+
+end DifferentialGeometry.Analysis.ODE
+
+
+
+namespace DifferentialGeometry.Analysis.ODE
+
+open Set Filter Bundle Manifold
+open scoped Manifold ContDiff _root_.Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+noncomputable def maximalSolution (v : ℝ → E → E) (q : E × ℝ) : ℝ → E :=
+  fun t => (maximalIntegralCurve
+    (autonomizedFlowVF (I := 𝓘(ℝ, E)) (M := E) (fun s z => v s z))
+    (q.2, q.1) (t - q.2)).2
+
+noncomputable def maximalSolutionInterval (v : ℝ → E → E) (q : E × ℝ) : Set ℝ :=
+  {t | t - q.2 ∈ maximalIntegralCurveInterval
+    (autonomizedFlowVF (I := 𝓘(ℝ, E)) (M := E) (fun s z => v s z)) (q.2, q.1)}
+
+omit [FiniteDimensional ℝ E] in
+theorem maximalSolutionInterval_open (v : ℝ → E → E) (q : E × ℝ) :
+    IsOpen (maximalSolutionInterval v q) :=
+  (isOpen_maximalIntegralCurveInterval (v := autonomizedFlowVF
+    (I := 𝓘(ℝ, E)) (M := E) (fun s z => v s z)) (x := (q.2, q.1))).preimage
+    (continuous_id.sub continuous_const)
+
+omit [FiniteDimensional ℝ E] in
+theorem maximalSolutionInterval_ordConnected (v : ℝ → E → E) (q : E × ℝ) :
+    (maximalSolutionInterval v q).OrdConnected := by
+  refine ⟨fun a ha b hb c hc => ?_⟩
+  exact ordConnected_maximalIntegralCurveInterval (v := autonomizedFlowVF
+    (I := 𝓘(ℝ, E)) (M := E) (fun s z => v s z)) (x := (q.2, q.1)) |>.out ha hb
+    ⟨by linarith [hc.1], by linarith [hc.2]⟩
+
+omit [FiniteDimensional ℝ E] in
+theorem maximalSolutionInterval_preconnected (v : ℝ → E → E) (q : E × ℝ) :
+    IsPreconnected (maximalSolutionInterval v q) :=
+  (maximalSolutionInterval_ordConnected v q).isPreconnected
+
+theorem contMDiffOn_maximalSolution (v : ℝ → E → E)
+    (hv : ContDiff ℝ ∞ (Function.uncurry v)) :
+    ContMDiffOn (((𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞
+      (fun p : (E × ℝ) × ℝ => maximalSolution v p.1 p.2)
+      {p | p.2 ∈ maximalSolutionInterval v p.1} := by
+  have hmap : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
+      (fun q : ℝ × E => v q.1 q.2) := by
+    have h := hv.contMDiff
+    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at h
+    exact h
+  have hV : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) (𝓘(ℝ, E)).tangent ∞
+      (fun q : ℝ × E => (⟨q.2, (v q.1 q.2 : TangentSpace 𝓘(ℝ, E) q.2)⟩ :
+        TangentBundle 𝓘(ℝ, E) E)) := by
+    intro q
+    rw [Bundle.contMDiffAt_totalSpace]
+    exact ⟨contMDiffAt_snd, by
+      simpa only [trivializationAt_model_space_apply] using hmap.contMDiffAt⟩
+  have hW := contMDiff_autonomizedFlowVF_section (fun s (z : E) => v s z) hV
+  have hflow := TauCeti.contMDiffOn_maximalIntegralCurve
+    (I := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) (n := (⊤ : ℕ∞)) le_top hW
+  let shift : ((ℝ × E) × ℝ) → (ℝ × E) × ℝ := fun p => (p.1, p.2 - p.1.1)
+  have hshift : ContMDiffOn ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ))
+      ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)) ∞ shift Set.univ := by
+    intro p hp
+    have hfst : ContMDiffAt ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ))
+        (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞ (fun q : (ℝ × E) × ℝ => q.1) p :=
+      contMDiffAt_fst
+    have hsnd₁ : ContMDiffAt ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
+        (fun q : (ℝ × E) × ℝ => q.1.1) p :=
+      contMDiffAt_fst.comp p contMDiffAt_fst
+    have hsnd : ContMDiffAt ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
+        (fun q : (ℝ × E) × ℝ => q.2 - q.1.1) p :=
+      contMDiffAt_snd.sub hsnd₁
+    exact hfst.prodMk hsnd
+  have hmaps : MapsTo shift {p : (ℝ × E) × ℝ | p.2 - p.1.1 ∈
+      maximalIntegralCurveInterval (autonomizedFlowVF
+        (I := 𝓘(ℝ, E)) (M := E) (fun s z => v s z)) p.1}
+      (TauCeti.maximalIntegralCurveFlowDomain (autonomizedFlowVF
+        (I := 𝓘(ℝ, E)) (M := E) (fun s z => v s z))) := by
+    intro p hp
+    exact hp
+  have hcomp := hflow.comp (hshift.mono (subset_univ _)) hmaps
+  have hmain : ContMDiffOn ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞
+      (fun p : (ℝ × E) × ℝ => maximalSolution v (p.1.2, p.1.1) p.2)
+      {p : (ℝ × E) × ℝ | p.2 - p.1.1 ∈ maximalIntegralCurveInterval
+        (autonomizedFlowVF (I := 𝓘(ℝ, E)) (M := E) (fun s z => v s z)) p.1} := by
+    intro p hp
+    have h := (hcomp p hp).snd
+    simpa only [maximalSolution, shift, Function.comp_apply] using h
+  have hswap : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
+      (Prod.swap : E × ℝ → ℝ × E) := contMDiff_snd.prodMk contMDiff_fst
+  have hshift₂ : ContMDiffOn (((𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ))
+      (((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)) ∞
+      (fun p : (E × ℝ) × ℝ => ((p.1.2, p.1.1), p.2)) Set.univ :=
+    ((hswap.comp contMDiff_fst).prodMk contMDiff_snd).contMDiffOn
+  have hmaps₂ : MapsTo (fun p : (E × ℝ) × ℝ => ((p.1.2, p.1.1), p.2))
+      {p | p.2 ∈ maximalSolutionInterval v p.1}
+      {p : (ℝ × E) × ℝ | p.2 - p.1.1 ∈ maximalIntegralCurveInterval
+        (autonomizedFlowVF (I := 𝓘(ℝ, E)) (M := E) (fun s z => v s z)) p.1} := by
+    intro p hp
+    exact hp
+  exact hmain.comp (hshift₂.mono (subset_univ _)) hmaps₂
+
+
+theorem contMDiffOn_maximalSolution_fixedTime (v : ℝ → E → E)
+    (hv : ContDiff ℝ ∞ (Function.uncurry v)) (t : ℝ) :
+    ContMDiffOn ((𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞
+      (fun q : E × ℝ => maximalSolution v q t)
+      {q | t ∈ maximalSolutionInterval v q} := by
+  have hmain := contMDiffOn_maximalSolution v hv
+  have hpair : ContMDiffOn ((𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ))
+      (((𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) ∞
+      (fun q : E × ℝ => (q, t)) {q | t ∈ maximalSolutionInterval v q} :=
+    contMDiffOn_id.prodMk contMDiffOn_const
+  exact hmain.comp hpair (fun q hq => hq)
 
 end DifferentialGeometry.Analysis.ODE

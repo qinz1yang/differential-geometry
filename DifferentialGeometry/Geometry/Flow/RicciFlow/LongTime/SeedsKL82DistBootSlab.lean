@@ -19,50 +19,52 @@ theorem downward_bootstrap {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Prop)
     (hstep : ∀ u ∈ Ioc v0 v1, (∀ v ∈ Icc u v1, Q v) →
       ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Icc v0 v1, u - δ ≤ v → Q v) :
     ∀ v ∈ Icc v0 v1, Q v := by
-  let G : Set ℝ := {u | v0 ≤ u ∧ ∀ v ∈ Icc u v1, Q v}
-  have hv1G : v1 ∈ G := ⟨hv01, fun v hv => by rwa [le_antisymm hv.2 hv.1]⟩
-  have hne : G.Nonempty := ⟨v1, hv1G⟩
-  have hbdd : BddBelow G := ⟨v0, fun u hu => hu.1⟩
-  have hu0v0 : v0 ≤ sInf G := le_csInf hne (fun u hu => hu.1)
-  have hu0v1 : sInf G ≤ v1 := csInf_le hbdd hv1G
-  have hQgt : ∀ v, sInf G < v → v ≤ v1 → Q v := by
-    intro v hv hv1
-    obtain ⟨u, huG, hu⟩ := exists_lt_of_csInf_lt hne hv
-    exact huG.2 v ⟨hu.le, hv1⟩
-  have hQu0 : Q (sInf G) := by
-    rcases eq_or_lt_of_le hu0v1 with h | h
-    · rw [h]; exact h1
-    · have hcl : sInf G ∈ closure (Ioc (sInf G) v1) := by
-        rw [closure_Ioc h.ne]; exact ⟨le_rfl, h.le⟩
-      have hsub : Ioc (sInf G) v1 ⊆ Icc v0 v1 ∩ {v | Q v} := fun v hv =>
-        ⟨⟨hu0v0.trans hv.1.le, hv.2⟩, hQgt v hv.1 hv.2⟩
-      exact (hclosed.closure_subset_iff.mpr hsub hcl).2
-  have hu0G : sInf G ∈ G := ⟨hu0v0, fun v hv => by
-    rcases eq_or_lt_of_le hv.1 with h | h
-    · rw [← h]; exact hQu0
-    · exact hQgt v h hv.2⟩
-  have hv0 : sInf G = v0 := by
-    by_contra hne'
-    have hlt : v0 < sInf G := lt_of_le_of_ne hu0v0 (Ne.symm hne')
-    obtain ⟨δ, hδ, hstep'⟩ := hstep (sInf G) ⟨hlt, hu0v1⟩ hu0G.2
-    have hu1G : max v0 (sInf G - δ) ∈ G := ⟨le_max_left _ _, fun v hv =>
-      hstep' v ⟨(le_max_left _ _).trans hv.1, hv.2⟩ ((le_max_right _ _).trans hv.1)⟩
-    have h1' := csInf_le hbdd hu1G
-    have h2' : max v0 (sInf G - δ) < sInf G := max_lt hlt (by linarith)
-    linarith
+  let G : Set ℝ := {u | v0 ≤ u ∧ u ≤ v1 ∧ ∀ v ∈ Icc u v1, Q v}
+  have hv1G : v1 ∈ G :=
+    ⟨hv01, le_rfl, fun v hv => by rw [le_antisymm hv.2 hv.1]; exact h1⟩
+  have hGsubI : G ⊆ Icc v0 v1 := fun u hu => ⟨hu.1, hu.2.1⟩
+  have hGclosed : IsClosed G := by
+    rw [← closure_subset_iff_isClosed]
+    intro x hx
+    have hxI : x ∈ Icc v0 v1 :=
+      closure_minimal hGsubI isClosed_Icc hx
+    have hsub : G ⊆ Icc v0 v1 ∩ {v | Q v} := by
+      intro u hu
+      exact ⟨⟨hu.1, hu.2.1⟩, hu.2.2 u ⟨le_rfl, hu.2.1⟩⟩
+    have hxq : Q x := by
+      have hxcl : x ∈ closure (Icc v0 v1 ∩ {v | Q v}) := closure_mono hsub hx
+      exact (hclosed.closure_subset hxcl).2
+    refine ⟨hxI.1, hxI.2, ?_⟩
+    intro y hy
+    rcases lt_or_eq_of_le hy.1 with hxy | rfl
+    · rw [mem_closure_iff] at hx
+      obtain ⟨u, ⟨huy, huG⟩⟩ := hx (Iio y) isOpen_Iio (by simpa using hxy)
+      exact huG.2.2 y ⟨huy.le, hy.2⟩
+    · exact hxq
+  have hGclosedI : IsClosed (G ∩ Icc v0 v1) := by
+    rw [inter_eq_left.mpr hGsubI]
+    exact hGclosed
+  have hv0G : v0 ∈ G := by
+    refine IsClosed.mem_of_ge_of_forall_exists_lt hGclosedI hv1G hv01 ?_
+    intro x hx
+    obtain ⟨δ, hδ, hδQ⟩ := hstep x hx.2 hx.1.2.2
+    refine ⟨max v0 (x - δ / 2), ?_, ?_⟩
+    · refine ⟨le_max_left _ _, ?_, ?_⟩
+      · exact max_le (hx.1.1.trans hx.2.2) (by linarith [hx.2.2])
+      · intro v hv
+        have hxδ : x - δ ≤ max v0 (x - δ / 2) := by
+          have : x - δ ≤ x - δ / 2 := by linarith
+          exact this.trans (le_max_right _ _)
+        exact hδQ v ⟨(le_max_left _ _).trans hv.1, hv.2⟩ (hxδ.trans hv.1)
+    · exact ⟨le_max_left _ _, max_lt hx.2.1 (by linarith)⟩
   intro v hv
-  exact hu0G.2 v ⟨hv0 ▸ hv.1, hv.2⟩
+  exact hv0G.2.2 v hv
 
 theorem edist_ne_top_component {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (x y : M) (hy : y ∈ connectedComponent x) :
-    riemannianEDistOf g x y ≠ ⊤ := by
-  let U := connectedComponentOpen (I := ThreeModel) x
-  let : ConnectedSpace U := connectedComponentOpen_connectedSpace (I := ThreeModel) x
-  let xU : U := ⟨x, mem_connectedComponent⟩
-  let yU : U := ⟨y, hy⟩
-  have h := riemannianEDistOf_ne_top (g.restrictOpen U) xU yU
-  rwa [edistOf_restrictOpen_connCompOpen g x xU yU] at h
+    riemannianEDistOf g x y ≠ ⊤ :=
+  DifferentialGeometry.riemannianEDistOf_ne_top_of_mem_connectedComponent g x y hy
 
 theorem continuousOn_dist_component
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

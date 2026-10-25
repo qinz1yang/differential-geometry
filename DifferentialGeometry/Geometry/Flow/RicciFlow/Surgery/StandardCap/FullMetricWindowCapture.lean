@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
+import DifferentialGeometry.Geometry.Metric.Covering
 
 set_option autoImplicit false
 noncomputable section
@@ -278,44 +279,6 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_capture (R₀ : ℝ)
     (finiteFullPreparedMetric_witness_inner I hprecision f hf hdisj hs U g R hRet c hc
       x₀ order d₀ hOriginal hrec d hmap hside w b) p hp
 
-omit [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)] [I.Boundaryless] [T2Space M] in
-private theorem window_or_retained_ball_of_capture {K : Type*} {D : ℝ}
-    (Φ : K → standardCapWindow D → U) (Q : K → ℝ) (hQ : ∀ b, 0 < Q b)
-    (V : Set U) (T δ : ℝ)
-    (hpreimage : ∀ y : U, y ∉ V →
-      ∃ b : K, ∃ p : standardCapWindow D, ‖p.val‖ ≤ T ∧ Φ b p = y)
-    (hcapture : ∀ b : K, ∀ p : standardCapWindow D, ‖p.val‖ ≤ T →
-      riemannianBallOf (scaleMetric (Q b) (hQ b) g) (Φ b p) δ ⊆
-        (Φ b) '' {x : standardCapWindow D | dist x.val p.val ≤ 1}) :
-    ∀ (q : U) (r : ℝ), (∀ b : K, Real.sqrt (Q b) * r ≤ δ) →
-      (∃ b : K, ∃ x : standardCapWindow D, ‖x.val‖ ≤ T + 1 ∧ Φ b x = q) ∨
-        riemannianBallOf g q r ⊆ V := by
-  intro q r hscale
-  classical
-  by_cases hq : ∃ b : K, ∃ x : standardCapWindow D, ‖x.val‖ ≤ T + 1 ∧ Φ b x = q
-  · exact Or.inl hq
-  right
-  intro y hy
-  by_contra hyold
-  obtain ⟨b, p, hp, himage⟩ := hpreimage y hyold
-  have hback : q ∈ riemannianBallOf g (Φ b p) r := by
-    change riemannianEDistOf g (Φ b p) q < ENNReal.ofReal r
-    rw [himage, riemannianEDistOf_comm]
-    exact hy
-  have hnormalized : q ∈ riemannianBallOf (scaleMetric (Q b) (hQ b) g) (Φ b p) δ := by
-    apply riemannianBallOf_mono _ _ (hscale b)
-    rwa [riemannianBallOf_scaleMetric]
-  obtain ⟨x, hx, hxq⟩ := hcapture b p hp hnormalized
-  apply hq
-  refine ⟨b, x, ?_, hxq⟩
-  change dist x.val p.val ≤ 1 at hx
-  have hn := norm_le_norm_sub_add x.val p.val
-  rw [← dist_eq_norm] at hn
-  calc
-    ‖x.val‖ ≤ dist x.val p.val + ‖p.val‖ := hn
-    _ ≤ 1 + T := add_le_add hx hp
-    _ = T + 1 := add_comm _ _
-
 theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
     ∃ δ : ℝ, 0 < δ ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -362,14 +325,18 @@ theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
   intro E H M _ _ _ _ _ I _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet
     c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w heps hD
     _ _ _ _ _ gRet
-  refine window_or_retained_ball_of_capture (𝓡 3)
-    (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) gRet
-    (fun b x => finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
+  refine DifferentialGeometry.Geometry.Metric.ball_subset_of_forall_not_mem_window_image_of_weight
+    (I := (𝓡 3)) (U := finiteCapRetained transitionEnd_pos hδ f hf hdisj R) (g := gRet)
+    (Φ := fun b x => finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
       ((w b).window x))
-    (fun b => metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)))
-    (fun b => (d b).scalar_pos)
-    (interior (range (finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R)))
-    transitionEnd δ ?_ ?_
+    (Q := fun b => metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)))
+    (hQ := fun b => (d b).scalar_pos)
+    (V := interior (range (finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R)))
+    (weight := fun x : standardCapWindow D => ‖x.val‖)
+    (hweight := by
+      intro x p
+      simpa [Subtype.dist_eq, dist_eq_norm] using norm_le_norm_sub_add x.val p.val)
+    (T := transitionEnd) (δ := δ) ?_ ?_
   · exact finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
       I hδ f hf hdisj hs R c hc U g (fun b => (d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
       k' d w (lt_trans (lt_add_one transitionEnd) (lt_trans hD (lt_add_one D)))

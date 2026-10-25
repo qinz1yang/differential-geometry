@@ -93,9 +93,12 @@ theorem eventually_defect_lt_of_realized_limit
     obtain ⟨X, m, f, hf, hinj, hm, hlow, hdef⟩ := hreal n s hs
     rw [hm] at hκB ⊢
     rw [← hdef]
-    exact deficit_ge_of_pullback m
+    have h := DifferentialGeometry.Geometry.Metric.sqrt_mul_scalar_mul_volume_le_deficit
+      (I := ThreeModel) (W := M) (X := X.Carrier) (m := m)
+      (c := Hp.scalarShift) (T := t n * (1 + s)) (t := t n) (hdim := by simp)
       (add_pos (mul_pos (ht n) (by linarith [hs.1])) Hp.scalarShift_pos)
       (ht n) (fun x => by simpa only [neg_div] using hlow x) f hf hinj hB hκ hκB
+    simpa only [metricDeficit] using h
   have hric := ricci_limit_of_realizations Hp g L hθ hθ1 (Real.exp_pos (18 * K * θ)) hS
     (fun n s hs x v => inner_comparison_of_curvature (L n) hθ.le hK (hLS n)
       (hcurv n) s hs x v) hconv' t ht httend hlow hreal'

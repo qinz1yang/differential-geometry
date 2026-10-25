@@ -4,6 +4,8 @@ import DifferentialGeometry.Analysis.Integration.Measure.Estimates.ExponentialTa
 import DifferentialGeometry.Analysis.Integration.Measure.Estimates.LevelSetDecay
 import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
 import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ExponentialRescaling
+import DifferentialGeometry.Analysis.Integration.Measure.Estimates.MomentCrossover
+import DifferentialGeometry.Analysis.Integration.Measure.TimeRescaling
 
 noncomputable section
 
@@ -110,19 +112,10 @@ theorem crossover_of_centered_exponential_tails
     (∫ x, u x ^ p ∂μplus) * (∫ x, u x ^ (-p) ∂μminus) ≤
       (μplus.real Set.univ + Bplus * p / (decay - p)) *
         (μminus.real Set.univ + Bminus * p / (decay - p)) := by
-  have hplus :=
-    DifferentialGeometry.Analysis.Measure.integrable_exp_and_integral_le_of_exponential_tail
-      μplus (fun x => Real.log (u x) - c) hmeasPlus hp hpdecay hBplus htailPlus
-  have hminus :=
-    DifferentialGeometry.Analysis.Measure.integrable_exp_and_integral_le_of_exponential_tail
-      μminus (fun x => -(Real.log (u x) - c)) hmeasMinus.neg
-        hp hpdecay hBminus htailMinus
-  apply crossover_of_centered_exponential_bounds μplus μminus u hpos
-    (by
-      apply add_nonneg ENNReal.toReal_nonneg
-      exact div_nonneg (mul_nonneg hBplus hp.le) (sub_nonneg.mpr hpdecay.le))
-    hplus.2
-  simpa only [mul_neg, neg_mul] using hminus.2
+  exact MeasureTheory.integral_rpow_mul_integral_rpow_neg_le_of_exponential_tails
+    μplus μminus u hpos hp hpdecay hBplus hBminus hmeasPlus hmeasMinus
+    htailPlus htailMinus
+
 
 theorem crossover_of_centered_level_set_decay
     (μplus μminus : Measure α)
@@ -216,24 +209,23 @@ theorem localizedSpacetimeRpowNorm_le_exponentialTimeRescale
   let v := exponentialTimeRescale rate center u
   have hv := contMDiff_exponentialTimeRescale rate center u hu
   have hvpos := exponentialTimeRescale_pos rate center u hpos
-  apply localizedSpacetimeRpowNorm_le_const_mul_of_ae
-    (I := I) (M := M) cutoff u v hu.continuous hv.continuous hpos hvpos
-      hp (Real.exp_pos _)
-  filter_upwards [ae_localizedSpacetimeMeasure_fst_mem_Ioc
-    (I := I) (M := M) cutoff a b] with z hz
-  have hfactor : 1 ≤
-      Real.exp (center - rate * a) * Real.exp (rate * z.1 - center) := by
-    rw [← Real.exp_add]
-    apply Real.one_le_exp_iff.mpr
-    have := mul_nonneg hrate (sub_nonneg.mpr hz.1.le)
-    nlinarith
-  calc
-    u z.1 z.2 = 1 * u z.1 z.2 := (one_mul _).symm
-    _ ≤ (Real.exp (center - rate * a) * Real.exp (rate * z.1 - center)) *
-        u z.1 z.2 := mul_le_mul_of_nonneg_right hfactor (hpos z.1 z.2).le
-    _ = Real.exp (center - rate * a) * v z.1 z.2 := by
-      simp only [v, exponentialTimeRescale]
-      ring
+  have hint := integrable_localizedSpacetimeRpow_of_continuous_pos
+    (I := I) (M := M) cutoff u hu.continuous hpos p a b
+  have hintv : Integrable (fun z : ℝ × M =>
+      (Real.exp (rate * z.1 - center) * u z.1 z.2) ^ p)
+      (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b) := by
+    simpa only [v, exponentialTimeRescale] using
+      (integrable_localizedSpacetimeRpow_of_continuous_pos
+        (I := I) (M := M) cutoff v hv.continuous hvpos p a b)
+  have hmain :=
+    DifferentialGeometry.Analysis.Measure.integral_rpow_le_exp_mul_integral_rpow_comp
+      (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b)
+      (a := a) (b := b) (center := center) (rate := rate) (p := p)
+      hrate (ae_localizedSpacetimeMeasure_fst_mem_Ioc
+        (I := I) (M := M) cutoff a b)
+      (fun z : ℝ × M => u z.1 z.2) (fun z => hpos z.1 z.2) hp hint hintv
+  simpa only [localizedSpacetimeRpowNorm, localizedSpacetimeRpowMoment,
+    v, exponentialTimeRescale] using hmain
 
 omit [I.Boundaryless] in
 theorem localizedSpacetimeRpowNorm_inv_le_exponentialTimeRescale_inv
@@ -248,44 +240,60 @@ theorem localizedSpacetimeRpowNorm_inv_le_exponentialTimeRescale_inv
       Real.exp (-center + rate * b) *
         localizedSpacetimeRpowNorm (I := I) (M := M) cutoff
           (fun t x => (exponentialTimeRescale rate center u t x)⁻¹) p a b := by
-  let v := exponentialTimeRescale rate center u
   let uinv : ℝ → M → ℝ := fun t x => (u t x)⁻¹
-  let vinv : ℝ → M → ℝ := fun t x => (v t x)⁻¹
-  have hv := contMDiff_exponentialTimeRescale rate center u hu
-  have hvpos := exponentialTimeRescale_pos rate center u hpos
+  let vinv : ℝ → M → ℝ := fun t x =>
+    Real.exp (center - rate * t) * (u t x)⁻¹
   have huinv : Continuous (fun z : ℝ × M => uinv z.1 z.2) :=
     hu.continuous.inv₀ fun z => (hpos z.1 z.2).ne'
-  have hvinv : Continuous (fun z : ℝ × M => vinv z.1 z.2) :=
-    hv.continuous.inv₀ fun z => (hvpos z.1 z.2).ne'
-  change localizedSpacetimeRpowNorm (I := I) (M := M) cutoff uinv p a b ≤
-    Real.exp (-center + rate * b) *
-      localizedSpacetimeRpowNorm (I := I) (M := M) cutoff vinv p a b
-  apply localizedSpacetimeRpowNorm_le_const_mul_of_ae
-    (I := I) (M := M) cutoff uinv vinv huinv hvinv
-      (fun t x => inv_pos.mpr (hpos t x))
-      (fun t x => inv_pos.mpr (hvpos t x)) hp (Real.exp_pos _)
-  filter_upwards [ae_localizedSpacetimeMeasure_fst_mem_Ioc
-    (I := I) (M := M) cutoff a b] with z hz
-  have hfactor : 1 ≤
-      Real.exp (-center + rate * b) * Real.exp (center - rate * z.1) := by
-    rw [← Real.exp_add]
-    apply Real.one_le_exp_iff.mpr
-    have := mul_nonneg hrate (sub_nonneg.mpr hz.2)
-    nlinarith
-  have hvinv_eq : vinv z.1 z.2 =
-      Real.exp (center - rate * z.1) * uinv z.1 z.2 := by
-    dsimp only [vinv, v, uinv, exponentialTimeRescale]
+  have hvinv : Continuous (fun z : ℝ × M => vinv z.1 z.2) := by
+    dsimp only [vinv]
+    have hexp : Continuous (fun z : ℝ × M =>
+        Real.exp (center - rate * z.1)) :=
+      Real.continuous_exp.comp
+        (continuous_const.sub (continuous_const.mul continuous_fst))
+    exact hexp.mul (hu.continuous.inv₀ fun z => (hpos z.1 z.2).ne')
+  have hposinv : ∀ t x, 0 < uinv t x := fun t x => inv_pos.mpr (hpos t x)
+  have hposvinv : ∀ t x, 0 < vinv t x := fun t x =>
+    mul_pos (Real.exp_pos _) (hposinv t x)
+  have hint : Integrable (fun z : ℝ × M => u z.1 z.2 ^ (-p))
+      (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b) := by
+    simpa only [uinv, Real.rpow_neg_eq_inv_rpow] using
+      (integrable_localizedSpacetimeRpow_of_continuous_pos
+        (I := I) (M := M) cutoff uinv huinv hposinv p a b)
+  have hintv : Integrable (fun z : ℝ × M =>
+      (Real.exp (center - rate * z.1) * (u z.1 z.2)⁻¹) ^ p)
+      (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b) := by
+    simpa only [vinv] using
+      (integrable_localizedSpacetimeRpow_of_continuous_pos
+        (I := I) (M := M) cutoff vinv hvinv hposvinv p a b)
+  have hmain :=
+    DifferentialGeometry.Analysis.Measure.integral_rpow_root_inv_le_exp_mul_integral_rpow_root_comp
+      (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b)
+      (a := a) (b := b) (center := center) (rate := rate) (p := p)
+      hrate (ae_localizedSpacetimeMeasure_fst_mem_Ioc
+        (I := I) (M := M) cutoff a b)
+      (fun z : ℝ × M => u z.1 z.2) (fun z => hpos z.1 z.2) hp hint hintv
+  have hlhs : localizedSpacetimeRpowNorm (I := I) (M := M) cutoff
+      (fun t x => (u t x)⁻¹) p a b =
+      (∫ z, u z.1 z.2 ^ (-p) ∂
+        localizedSpacetimeMeasure (I := I) (M := M) cutoff a b) ^ (1 / p) := by
+    rw [localizedSpacetimeRpowNorm_inv]
+    rfl
+  have hnorm_rhs : localizedSpacetimeRpowNorm (I := I) (M := M) cutoff
+      (fun t x => (exponentialTimeRescale rate center u t x)⁻¹) p a b =
+      (∫ z, vinv z.1 z.2 ^ p ∂
+        localizedSpacetimeMeasure (I := I) (M := M) cutoff a b) ^ (1 / p) := by
+    unfold localizedSpacetimeRpowNorm localizedSpacetimeRpowMoment
+    apply congrArg (fun y : ℝ => y ^ (1 / p))
+    apply integral_congr_ae
+    filter_upwards [] with z
+    dsimp only [vinv, exponentialTimeRescale]
     rw [mul_inv_rev, ← Real.exp_neg,
       show -(rate * z.1 - center) = center - rate * z.1 by ring]
-    ring
-  rw [hvinv_eq]
-  calc
-    uinv z.1 z.2 = 1 * uinv z.1 z.2 := (one_mul _).symm
-    _ ≤ (Real.exp (-center + rate * b) * Real.exp (center - rate * z.1)) *
-        uinv z.1 z.2 :=
-      mul_le_mul_of_nonneg_right hfactor (inv_nonneg.mpr (hpos z.1 z.2).le)
-    _ = Real.exp (-center + rate * b) *
-        (Real.exp (center - rate * z.1) * uinv z.1 z.2) := by ring
+    rw [mul_comm]
+  rw [hlhs, hnorm_rhs]
+  exact hmain
+
 
 omit [I.Boundaryless] in
 theorem localizedSpacetimeRpowNorm_le_of_exponentialTimeRescale_bound_of_inv_bound

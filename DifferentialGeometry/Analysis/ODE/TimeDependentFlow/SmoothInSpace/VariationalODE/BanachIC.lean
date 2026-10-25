@@ -132,7 +132,7 @@ end SmoothLocalFlow
 section TransferSmoothness
 
 open Set Metric Function DifferentialGeometry.Analysis.ODE.Flow
-open scoped NNReal Topology
+open scoped NNReal _root_.Topology
 
 variable [CompleteSpace E]
 

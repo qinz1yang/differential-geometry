@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.Tensor02
+import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
 
 noncomputable section
 

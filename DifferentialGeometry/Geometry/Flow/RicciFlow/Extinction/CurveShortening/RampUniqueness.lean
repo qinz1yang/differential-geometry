@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampContinuation
+import DifferentialGeometry.Topology.Connected.LocalContinuation
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -60,71 +61,39 @@ theorem RampLocalUniqueness.of_shortTime
     (H : RampShortTimeUniqueness (I := I) (M := M) (D := D) (a := a) (b := b) B lambda) :
     RampLocalUniqueness (I := I) (M := M) (D := D) (a := a) (b := b) B lambda := by
   intro s t₁ t₂ has hs₁ hs₂ hb₁ hb₂ c₁ c₂ hc₁ hc₂ h₀
-  set L : ℝ := min t₁ t₂ with hL
-  have hsL : s < L := by rw [hL]; exact lt_min hs₁ hs₂
-  have hLt₁ : L ≤ t₁ := by rw [hL]; exact min_le_left t₁ t₂
-  have hLt₂ : L ≤ t₂ := by rw [hL]; exact min_le_right t₁ t₂
+  let L := min t₁ t₂
+  have hLt₁ : L ≤ t₁ := min_le_left t₁ t₂
+  have hLt₂ : L ≤ t₂ := min_le_right t₁ t₂
   have hLb : L ≤ b := hLt₁.trans hb₁
-  set A : Set ℝ := {t | t ∈ Icc s L ∧ ∀ z u, u ∈ Icc s t → c₁.map z u = c₂.map z u} with hA
-  have hsA : s ∈ A := by
-    rw [hA]
-    refine ⟨⟨le_rfl, hsL.le⟩, fun z u hu => ?_⟩
-    rw [Icc_self] at hu
-    rw [hu]
-    exact h₀ z
-  have hAbdd : BddAbove A := ⟨L, fun t ht => by rw [hA] at ht; exact ht.1.2⟩
-  have hBclosed : IsClosed (⋂ z : Surgery.Topology.Circle,
-      {t : ℝ | t ∈ Icc s L ∧ c₁.map z t = c₂.map z t}) := by
-    refine isClosed_iInter (fun z => ?_)
-    rw [hL]
-    exact isClosed_Icc.isClosed_eq
-      ((ProductCurve.continuousOn_map hc₁.smooth z).mono
-        (Icc_subset_Icc le_rfl (min_le_left t₁ t₂)))
-      ((ProductCurve.continuousOn_map hc₂.smooth z).mono
-        (Icc_subset_Icc le_rfl (min_le_right t₁ t₂)))
-  have hAsub : A ⊆ ⋂ z : Surgery.Topology.Circle,
-      {t : ℝ | t ∈ Icc s L ∧ c₁.map z t = c₂.map z t} := by
-    intro t ht
-    rw [hA] at ht
-    exact Set.mem_iInter.mpr fun z => ⟨ht.1, ht.2 z t ⟨ht.1.1, le_rfl⟩⟩
-  have hTmemB : sSup A ∈ ⋂ z : Surgery.Topology.Circle,
-      {t : ℝ | t ∈ Icc s L ∧ c₁.map z t = c₂.map z t} := by
-    have hcl : sSup A ∈ closure A := csSup_mem_closure ⟨s, hsA⟩ hAbdd
-    rw [← hBclosed.closure_eq]
-    exact closure_mono hAsub hcl
-  have hTmem : sSup A ∈ Icc s L ∧
-      ∀ z u, u ∈ Icc s (sSup A) → c₁.map z u = c₂.map z u := by
-    rw [hA]
-    refine ⟨(Set.mem_iInter.mp hTmemB (0 : Surgery.Topology.Circle)).1, fun z u hu => ?_⟩
-    rcases lt_or_eq_of_le hu.2 with hlt | heq
-    · obtain ⟨t, htA, hut⟩ := (lt_csSup_iff hAbdd ⟨s, hsA⟩).mp hlt
-      rw [hA] at htA
-      exact htA.2 z u ⟨hu.1, hut.le⟩
-    · rw [heq]
-      exact (Set.mem_iInter.mp hTmemB z).2
-  have hsT : s ≤ sSup A := hTmem.1.1
-  have hTle : sSup A ≤ L := hTmem.1.2
-  have hTL : sSup A = L := by
-    by_contra hne
-    have hlt : sSup A < L := lt_of_le_of_ne hTle hne
-    have hrestrict₁ : c₁.IsSolutionOn B.family.metric lambda (Icc (sSup A) L) :=
-      hc₁.mono_Icc hsT hLt₁ hlt
-    have hrestrict₂ : c₂.IsSolutionOn B.family.metric lambda (Icc (sSup A) L) :=
-      hc₂.mono_Icc hsT hLt₂ hlt
-    obtain ⟨δ, hδ, hagree⟩ :=
-      H (sSup A) L (has.trans hsT) hlt hLb c₁ c₂ hrestrict₁ hrestrict₂
-        (fun z => hTmem.2 z (sSup A) ⟨hsT, le_rfl⟩)
-    have hnew : min L (sSup A + δ) ∈ A := by
-      rw [hA]
-      refine ⟨⟨le_min hsL.le (by linarith), min_le_left L (sSup A + δ)⟩, fun z u hu => ?_⟩
-      rcases le_total u (sSup A) with hle | hle
-      · exact hTmem.2 z u ⟨hu.1, hle⟩
-      · exact hagree z u ⟨hle, hu.2⟩
-    have hbound : min L (sSup A + δ) ≤ sSup A := le_csSup hAbdd hnew
-    have hgt : sSup A < min L (sSup A + δ) := lt_min hlt (by linarith)
-    linarith
+  let F : ℝ → Surgery.Topology.Circle → M × Surgery.Topology.Circle := fun t z => c₁.map z t
+  let G : ℝ → Surgery.Topology.Circle → M × Surgery.Topology.Circle := fun t z => c₂.map z t
+  have hF : ContinuousOn F (Icc s L) := by
+    apply continuousOn_pi.2
+    intro z
+    exact (ProductCurve.continuousOn_map hc₁.smooth z).mono
+      (Icc_subset_Icc le_rfl hLt₁)
+  have hG : ContinuousOn G (Icc s L) := by
+    apply continuousOn_pi.2
+    intro z
+    exact (ProductCurve.continuousOn_map hc₂.smooth z).mono
+      (Icc_subset_Icc le_rfl hLt₂)
+  have hEq : EqOn F G (Icc s L) := by
+    apply DifferentialGeometry.Topology.eqOn_Icc_of_local_eqOn_of_eq_at hF hG
+    · funext z
+      exact h₀ z
+    · intro u hu heq
+      have hsu : s ≤ u := hu.1
+      have huL : u < L := hu.2
+      obtain ⟨δ, hδ, hagree⟩ :=
+        H u L (has.trans hsu) huL hLb c₁ c₂
+          (hc₁.mono_Icc hsu hLt₁ huL) (hc₂.mono_Icc hsu hLt₂ huL)
+          (fun z => congrFun heq z)
+      refine ⟨δ, hδ, ?_⟩
+      intro t ht
+      funext z
+      exact hagree z t ht
   intro z t ht
-  have ht' : t ∈ Icc s (sSup A) := by rw [hTL, hL]; exact ht
-  exact hTmem.2 z t ht'
+  have ht' : t ∈ Icc s L := ht
+  exact congrFun (hEq ht') z
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

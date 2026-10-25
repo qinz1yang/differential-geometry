@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembrane
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
 import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
+import DifferentialGeometry.Topology.ContinuousMap.Pasting
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -350,33 +351,7 @@ theorem exists_continuousMap_compact_union {X M : Type*}
     ∃ F : C(↥(A ∪ B), M),
       (∀ x : A, F ⟨x.1, Or.inl x.2⟩ = f x) ∧
       (∀ x : B, F ⟨x.1, Or.inr x.2⟩ = g x) := by
-  let : CompactSpace A := isCompact_iff_compactSpace.mp hA
-  let : CompactSpace B := isCompact_iff_compactSpace.mp hB
-  let q : C(A ⊕ B, ↥(A ∪ B)) :=
-    ⟨Sum.elim (fun x => ⟨x.1, Or.inl x.2⟩) (fun x => ⟨x.1, Or.inr x.2⟩),
-      (continuous_subtype_val.subtype_mk _).sumElim (continuous_subtype_val.subtype_mk _)⟩
-  have hqs : Function.Surjective q := by
-    intro x
-    rcases x.2 with hx | hx
-    · exact ⟨Sum.inl ⟨x.1, hx⟩, rfl⟩
-    · exact ⟨Sum.inr ⟨x.1, hx⟩, rfl⟩
-  have hq : IsQuotientMap q := .of_surjective_continuous hqs q.continuous
-  let a : C(A ⊕ B, M) := ⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩
-  have ha : Function.FactorsThrough a q := by
-    intro x y hxy
-    have hval := congrArg (fun z : ↥(A ∪ B) => z.1) hxy
-    rcases x with x | x <;> rcases y with y | y
-    · exact congrArg f (Subtype.ext hval)
-    · change f x = g y
-      have hyB : x.1 ∈ B := hval ▸ y.2
-      exact (hfg x.1 x.2 hyB).trans (congrArg g (Subtype.ext hval))
-    · change g x = f y
-      have hyA : x.1 ∈ A := hval ▸ y.2
-      exact (hfg x.1 hyA x.2).symm.trans (congrArg f (Subtype.ext hval))
-    · exact congrArg g (Subtype.ext hval)
-  refine ⟨hq.lift a ha, fun x => ?_, fun x => ?_⟩
-  · exact congrArg (fun c => c (Sum.inl x)) (hq.lift_comp a ha)
-  · exact congrArg (fun c => c (Sum.inr x)) (hq.lift_comp a ha)
+  exact DifferentialGeometry.Topology.exists_continuousMap_union hA hB f g hfg
 
 theorem exists_affine_cone_membrane {q : ℕ} {M : Type*} [TopologicalSpace M]
     (v : Fin (q + 3) → E) (hv : AffineIndependent ℝ v) (a : Fin (q + 3))
@@ -422,7 +397,7 @@ theorem exists_affine_cone_membrane {q : ℕ} {M : Type*} [TopologicalSpace M]
     ⟨fun x => g' ⟨s.roofReflection v hv x.1, hr x.1 x.2⟩,
       continuous_subtype_val.comp (g'.continuous.comp
         (((s.roofReflection v hv).continuous.comp continuous_subtype_val).subtype_mk _))⟩
-  obtain ⟨c, hc₀, hc₁⟩ := exists_continuousMap_compact_union
+  obtain ⟨c, hc₀, hc₁⟩ := DifferentialGeometry.Topology.exists_continuousMap_union
     (isCompact_simplexFacet v a) (s.isCompact_lowerRoof v) f r (by
       intro x hx hxR
       have hxU : x ∈ s.upperRoof v := (coneSplit_upperRoof v a).symm ▸ hx
@@ -472,7 +447,7 @@ theorem exists_affine_cone_membrane_glue {q : ℕ} {M : Type*} [TopologicalSpace
     apply hboundary ⟨x.1, hfa x.2⟩
     rw [facet_boundary_eq_inter_roof v hv a]
     exact ⟨x.2, hx⟩) hU hM
-  obtain ⟨F, hF₀, hF₁⟩ := exists_continuousMap_compact_union hA
+  obtain ⟨F, hF₀, hF₁⟩ := DifferentialGeometry.Topology.exists_continuousMap_union hA
     ((finite_range v).isCompact_convexHull ℝ) f G (by
       intro x hxA hxS
       have hxB : x ∈ simplexFacet v a := hattach ▸ (show x ∈ A ∩ convexHull ℝ (range v)

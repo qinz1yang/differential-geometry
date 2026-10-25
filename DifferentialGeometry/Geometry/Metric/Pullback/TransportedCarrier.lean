@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 import DifferentialGeometry.Topology.Manifold.TransportedCarrier
+import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
 
 set_option autoImplicit false
 
@@ -38,6 +39,20 @@ omit [FiniteDimensional ℝ E] in
       g.inner y.point (mfderiv IX I (TransportedCarrier.identity F) y v)
         (mfderiv IX I (TransportedCarrier.identity F) y w) :=
   rfl
+
+omit [FiniteDimensional ℝ E] in
+theorem TransportedCarrier.metric_eq_pullback {r : ℕ∞} (F : X ≃ₘ^r⟮IX, I⟯ N)
+    {m n : WithTop ℕ∞} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
+    (hmn : m ≤ n) (hmr : m + 1 ≤ r) :
+    TransportedCarrier.metric F g hmn hmr =
+      Bundle.ContMDiffRiemannianMetric.pullback g (TransportedCarrier.identity F)
+        (TransportedCarrier.identity F).contMDiff
+        (fun y => by
+          have hr : (↑r : WithTop ℕ∞) ≠ 0 := withTop_ne_zero_of_add_one_le hmr
+          rw [← (TransportedCarrier.identity F).mfderivToContinuousLinearEquiv_coe hr]
+          exact ((TransportedCarrier.identity F).mfderivToContinuousLinearEquiv hr y).injective)
+        hmn hmr := by
+  exact finitePullbackMetric_eq_pullback g (TransportedCarrier.identity F) hmn hmr
 
 end Metric
 

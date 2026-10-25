@@ -40,13 +40,7 @@ theorem metricRm04_lifted_mem_sectionalNonnegativeCone_iff
         tensor04SectionalNonnegativeCone (I := I) ↔
       metricRm04At (I := I) g (UniversalCover.proj x') ∈
         tensor04SectionalNonnegativeCone (I := I) := by
-  rw [metricRm04At_mem_tensor04SectionalNonnegativeCone_iff,
-    metricRm04At_mem_tensor04SectionalNonnegativeCone_iff]
-  constructor
-  · intro h v w
-    exact (h v w).trans_eq (UniversalCover.metricRm_lifted (I := I) g x' v w w v)
-  · intro h v w
-    exact (h v w).trans_eq (UniversalCover.metricRm_lifted (I := I) g x' v w w v).symm
+  exact UniversalCover.metricRm04_lifted_mem_sectionalNonnegativeCone_iff (I := I) g x'
 
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

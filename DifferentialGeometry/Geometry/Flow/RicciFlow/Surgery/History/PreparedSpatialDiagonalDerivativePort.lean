@@ -17,6 +17,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay
 
 set_option autoImplicit false
 noncomputable section
@@ -42,17 +43,24 @@ private theorem state_neckRadius_compat
     (S : PreparedSpatialChain pBase C P g)
     (m n : ℕ) (hmn : m ≤ n) (t : ℝ) (ht : t ≤ preparedSpatialHorizon m) :
     (S.state n).parameters.neckRadius t = (S.state m).parameters.neckRadius t := by
-  have hclock : Monotone preparedSpatialHorizon := by
-    apply monotone_nat_of_le_succ
+  have hElt : ∀ k : ℕ, preparedSpatialHorizon k < preparedSpatialHorizon (k + 1) := by
     intro k
-    have h := (S.successor k).initial_prefix.1.horizon_le
-    change (S.state k).history.horizon ≤ (S.state (k + 1)).history.horizon at h
-    simpa only [(S.state k).horizon_eq, (S.state (k + 1)).horizon_eq] using
-      h
-  induction n, hmn using Nat.le_induction with
-  | base => rfl
-  | succ n hmn ih =>
-    exact ((S.successor n).parameters_past t (ht.trans (hclock hmn))).2.1.trans ih
+    cases k with
+    | zero => norm_num [preparedSpatialHorizon]
+    | succ k =>
+      change (3 : ℝ) ^ k < (3 : ℝ) ^ (k + 1)
+      exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self k)
+  have hEge : ∀ k : ℕ, (k : ℝ) ≤ preparedSpatialHorizon (k + 1) := by
+    intro k
+    simpa only [preparedSpatialHorizon] using (nat_lt_three_pow k).le
+  have hpast : ∀ k : ℕ, ∀ u : ℝ, u ≤ preparedSpatialHorizon k →
+      ((S.state (k + 1)).parameters.delta u = (S.state k).parameters.delta u ∧
+      (S.state (k + 1)).parameters.neckRadius u = (S.state k).parameters.neckRadius u ∧
+      (S.state (k + 1)).parameters.protectedRadius u =
+        (S.state k).parameters.protectedRadius u) :=
+    fun k u hu => (S.successor k).parameters_past u hu
+  exact (DifferentialGeometry.RicciFlow.LongTime.chain_compat preparedSpatialHorizon
+    hElt (fun k => (S.state k).parameters) hpast m n hmn t ht).2.1
 
 private theorem diagonal_neckRadius_eq_state
     {pBase : CutoffParameters} {C : ClosedBirthConstants}

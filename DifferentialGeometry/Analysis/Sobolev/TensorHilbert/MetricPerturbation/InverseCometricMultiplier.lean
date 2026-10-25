@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Fi
 import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.SlotInsertion
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
@@ -354,14 +355,25 @@ theorem riemannianFiberNormSq_gInvDiffSlotEndo_le
   classical
   set Λ : TangentSpace I x →L[ℝ] TangentSpace I x := metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x with
     hΛ
-  obtain ⟨n, e, hn, horth, hpar, heq⟩ :=
+  obtain ⟨n, e, hn, horth, hpar, _⟩ :=
     riemannianFiberNormSq_slotInsert_eq_dim_mul (I := I) g₀ x Λ
-  have hnE : (n : ℝ) = (Module.finrank ℝ E : ℝ) := by rw [hn]
+  subst hn
+  have heq :=
+    DifferentialGeometry.Geometry.Metric.riemannianFiberNormSq_slotInsertEndoFib_eq_card_mul_sum_sq_norm
+      (I := I) (M := M) g₀ x (s := 2) (k := 0) Λ
+        e (by
+          intro i j
+          exact horth i j)
   rw [show metricComparisonDifferenceSlotEndo (I := I) g₀ g₁ x = slotInsertEndoFib (I := I) (M := M) 2 0 x
-    Λ from rfl, heq]
+    Λ from rfl]
+  rw [heq]
+  rw [show (2 - 1 : ℕ) = 1 by norm_num, pow_one]
+  change (Module.finrank ℝ E : ℝ) *
+      (∑ a : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e a)) (Λ (e a))) ≤
+    ((Module.finrank ℝ E : ℝ) * (δ / (1 - δ))) ^ 2
   set r : ℝ := δ / (1 - δ) with hr
   have hr_nn : 0 ≤ r := div_nonneg hδ_nn (by linarith)
-  have hper : ∀ i : Fin n, g₀.inner x (Λ (e i)) (Λ (e i)) ≤ r ^ 2 := by
+  have hper : ∀ i : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e i)) (Λ (e i)) ≤ r ^ 2 := by
     intro i
     have hsqrt := sqrt_inner_metricComparisonDifferenceEndomorphism_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x (e i)
     rw [← hΛ] at hsqrt
@@ -371,23 +383,19 @@ theorem riemannianFiberNormSq_gInvDiffSlotEndo_le
       DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x (Λ (e i))
     have hsq := Real.sq_sqrt hLnn
     nlinarith [Real.sqrt_nonneg (g₀.inner x (Λ (e i)) (Λ (e i))), hsqrt, hsq, hr_nn]
-  have hJsplit : (∑ J : Fin 2 → Fin n, (g₀.inner x (Λ (e (J 0))) (e (J 1))) ^ 2)
-      = ∑ a : Fin n, ∑ b : Fin n, (g₀.inner x (Λ (e a)) (e b)) ^ 2 := by
-    rw [← (finTwoArrowEquiv (Fin n)).symm.sum_comp
-      (fun J : Fin 2 → Fin n => (g₀.inner x (Λ (e (J 0))) (e (J 1))) ^ 2)]
-    rw [Fintype.sum_prod_type]; rfl
-  have hParseval : (∑ a : Fin n, ∑ b : Fin n, (g₀.inner x (Λ (e a)) (e b)) ^ 2)
-      = ∑ a : Fin n, g₀.inner x (Λ (e a)) (Λ (e a)) :=
-    Finset.sum_congr rfl (fun a _ => hpar (Λ (e a)))
-  have hsum_le : (∑ a : Fin n, g₀.inner x (Λ (e a)) (Λ (e a))) ≤ (n : ℝ) * r ^ 2 := by
-    calc (∑ a : Fin n, g₀.inner x (Λ (e a)) (Λ (e a)))
-        ≤ ∑ _a : Fin n, r ^ 2 := Finset.sum_le_sum (fun a _ => hper a)
-      _ = (n : ℝ) * r ^ 2 := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]; ring
-  rw [hJsplit, hParseval]
-  have hn_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-  calc (n : ℝ) * (∑ a : Fin n, g₀.inner x (Λ (e a)) (Λ (e a)))
-      ≤ (n : ℝ) * ((n : ℝ) * r ^ 2) := mul_le_mul_of_nonneg_left hsum_le hn_nn
-    _ = ((Module.finrank ℝ E : ℝ) * r) ^ 2 := by rw [← hnE]; ring
+  have hsum_le : (∑ a : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e a)) (Λ (e a))) ≤
+      (Module.finrank ℝ E : ℝ) * r ^ 2 := by
+    calc (∑ a : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e a)) (Λ (e a)))
+        ≤ ∑ _a : Fin (Module.finrank ℝ E), r ^ 2 := Finset.sum_le_sum (fun a _ => hper a)
+      _ = (Module.finrank ℝ E : ℝ) * r ^ 2 := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+          ring
+  have hdim_nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
+  calc (Module.finrank ℝ E : ℝ) *
+        (∑ a : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e a)) (Λ (e a)))
+      ≤ (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) * r ^ 2) :=
+        mul_le_mul_of_nonneg_left hsum_le hdim_nn
+    _ = ((Module.finrank ℝ E : ℝ) * r) ^ 2 := by ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -582,15 +590,22 @@ theorem riemannianFiberNormSq_gInvSlotEndo_le
       ≤ ((Module.finrank ℝ E : ℝ) * (1 / (1 - δ))) ^ 2 := by
   classical
   set Λ : TangentSpace I x →L[ℝ] TangentSpace I x := metricComparisonEndomorphism (I := I) g₀ g₁ x with hΛ
-  obtain ⟨n, e, hn, horth, hpar, heq⟩ :=
+  obtain ⟨n, e, hn, horth, hpar, _⟩ :=
     riemannianFiberNormSq_slotInsert_eq_dim_mul (I := I) g₀ x Λ
-  have hnE : (n : ℝ) = (Module.finrank ℝ E : ℝ) := by rw [hn]
+  subst hn
+  have heq :=
+    DifferentialGeometry.Geometry.Metric.riemannianFiberNormSq_slotInsertEndoFib_eq_card_mul_sum_sq_norm
+      (I := I) (M := M) g₀ x (s := 2) (k := 0) Λ e horth
   rw [show gInvSlotEndo (I := I) g₀ g₁ x = slotInsertEndoFib (I := I) (M := M) 2 0 x Λ from rfl,
     heq]
+  rw [show (2 - 1 : ℕ) = 1 by norm_num, pow_one]
+  change (Module.finrank ℝ E : ℝ) *
+      (∑ a : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e a)) (Λ (e a))) ≤
+    ((Module.finrank ℝ E : ℝ) * (1 / (1 - δ))) ^ 2
   set r : ℝ := 1 / (1 - δ) with hr
   have hcoeff : 0 < 1 - δ := by linarith
   have hr_nn : 0 ≤ r := by rw [hr]; positivity
-  have hper : ∀ i : Fin n, g₀.inner x (Λ (e i)) (Λ (e i)) ≤ r ^ 2 := by
+  have hper : ∀ i : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e i)) (Λ (e i)) ≤ r ^ 2 := by
     intro i
     have hsqrt := sqrt_inner_metricComparisonEndomorphism_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x (e i)
     rw [← hΛ] at hsqrt
@@ -600,23 +615,19 @@ theorem riemannianFiberNormSq_gInvSlotEndo_le
       DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x (Λ (e i))
     have hsq := Real.sq_sqrt hLnn
     nlinarith [Real.sqrt_nonneg (g₀.inner x (Λ (e i)) (Λ (e i))), hsqrt, hsq, hr_nn]
-  have hJsplit : (∑ J : Fin 2 → Fin n, (g₀.inner x (Λ (e (J 0))) (e (J 1))) ^ 2)
-      = ∑ a : Fin n, ∑ b : Fin n, (g₀.inner x (Λ (e a)) (e b)) ^ 2 := by
-    rw [← (finTwoArrowEquiv (Fin n)).symm.sum_comp
-      (fun J : Fin 2 → Fin n => (g₀.inner x (Λ (e (J 0))) (e (J 1))) ^ 2)]
-    rw [Fintype.sum_prod_type]; rfl
-  have hParseval : (∑ a : Fin n, ∑ b : Fin n, (g₀.inner x (Λ (e a)) (e b)) ^ 2)
-      = ∑ a : Fin n, g₀.inner x (Λ (e a)) (Λ (e a)) :=
-    Finset.sum_congr rfl (fun a _ => hpar (Λ (e a)))
-  have hsum_le : (∑ a : Fin n, g₀.inner x (Λ (e a)) (Λ (e a))) ≤ (n : ℝ) * r ^ 2 := by
-    calc (∑ a : Fin n, g₀.inner x (Λ (e a)) (Λ (e a)))
-        ≤ ∑ _a : Fin n, r ^ 2 := Finset.sum_le_sum (fun a _ => hper a)
-      _ = (n : ℝ) * r ^ 2 := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]; ring
-  rw [hJsplit, hParseval]
-  have hn_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-  calc (n : ℝ) * (∑ a : Fin n, g₀.inner x (Λ (e a)) (Λ (e a)))
-      ≤ (n : ℝ) * ((n : ℝ) * r ^ 2) := mul_le_mul_of_nonneg_left hsum_le hn_nn
-    _ = ((Module.finrank ℝ E : ℝ) * r) ^ 2 := by rw [← hnE]; ring
+  have hsum_le : (∑ a : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e a)) (Λ (e a))) ≤
+      (Module.finrank ℝ E : ℝ) * r ^ 2 := by
+    calc (∑ a : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e a)) (Λ (e a)))
+        ≤ ∑ _a : Fin (Module.finrank ℝ E), r ^ 2 := Finset.sum_le_sum (fun a _ => hper a)
+      _ = (Module.finrank ℝ E : ℝ) * r ^ 2 := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+          ring
+  have hdim_nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
+  calc (Module.finrank ℝ E : ℝ) *
+        (∑ a : Fin (Module.finrank ℝ E), g₀.inner x (Λ (e a)) (Λ (e a)))
+      ≤ (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) * r ^ 2) :=
+        mul_le_mul_of_nonneg_left hsum_le hdim_nn
+    _ = ((Module.finrank ℝ E : ℝ) * r) ^ 2 := by ring
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 lemma inner_sharp_mixed (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)

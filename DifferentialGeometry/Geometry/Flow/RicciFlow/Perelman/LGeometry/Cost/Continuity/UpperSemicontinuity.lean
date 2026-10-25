@@ -8,10 +8,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Filter Manifold Set
+open Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]

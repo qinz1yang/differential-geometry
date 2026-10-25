@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamilySection
+import DifferentialGeometry.Geometry.Metric.NormalizedCenter
 
 set_option autoImplicit false
 
@@ -60,25 +61,23 @@ theorem normalized_volume_and_derivatives {X : Type} [mX : MetricSpace X] [Chart
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric' r⁻¹ (inv_pos.mpr hr)
   intro gR
-  have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
   have hmeq : normalizedCenterMetric g r hr = gR := by
     have key : ∀ (c d : ℝ) (hc : 0 < c) (hd : 0 < d), c = d →
         scaleMetric c hc g = scaleMetric d hd g := by
       rintro c d hc hd rfl
       rfl
     exact key _ _ _ _ (inv_pow r 2).symm
-  have hball : ∀ ρ', riemannianBallOf gR p ρ' = ball p ρ' := fun ρ' =>
-    DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm gR hnR p ρ'
-  refine ⟨?_, ?_⟩
-  · rw [hmeq] at hvol0
-    rw [← hball 1]
-    exact (ENNReal.ofReal_le_ofReal hvol0).trans ENNReal.ofReal_toReal_le
-  · intro R hR hRb k hk y hy
-    have hy' : y ∈ riemannianBallOf (normalizedCenterMetric g r hr) p R := by
-      rw [hmeq, hball]
-      exact hy
-    have hd := hder0 R hR hRb k hk y hy'
-    rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
-    exact hd
+  have hvol0' : v ≤ (riemannianVolumeMeasure 𝓘(ℝ, E3) X gR (riemannianBallOf gR p 1)).toReal := by
+    rw [hmeq] at hvol0
+    simpa [ballVolume] using hvol0
+  have hder0' : ∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K,
+      ∀ y ∈ riemannianBallOf gR p R, curvatureDerivativeNorm gR k y ≤ Acurv R := by
+    rw [hmeq] at hder0
+    exact hder0
+  have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
+  have hball : ∀ q : X, ∀ s : ℝ, riemannianBallOf gR q s = ball q s := fun q s =>
+    DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm gR hnR q s
+  exact DifferentialGeometry.Geometry.Riemannian.normalized_volume_and_derivatives gR hball
+    Acurv hvol0' hder0'
 
 end DifferentialGeometry.Geometry.Collapse

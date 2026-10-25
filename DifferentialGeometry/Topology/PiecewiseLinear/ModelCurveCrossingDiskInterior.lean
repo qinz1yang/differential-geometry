@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingCellInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
+import DifferentialGeometry.Topology.Maps.CompactEmbedding
 
 open Set Topology
 
@@ -29,25 +30,9 @@ theorem IsPLHomeomorphInto.eventually_mem_image_iff_of_isCompact
     (hu : IsPLHomeomorphInto 3 u P) (hP : IsCompact P)
     {A B : Set E3} (hAP : A ⊆ P) (hBP : B ⊆ P) {x : E3} (hxP : x ∈ P)
     (hlocal : ∀ᶠ y in 𝓝 x, y ∈ A ↔ y ∈ B) :
-    ∀ᶠ y in 𝓝 (u x), y ∈ u '' A ↔ y ∈ u '' B := by
-  obtain ⟨O, hOO, hO, hxO⟩ := _root_.mem_nhds_iff.mp hlocal
-  have hclosed : IsClosed (u '' (P \ O)) :=
-    ((hP.diff hO).image_of_continuousOn (hu.continuousOn.mono sdiff_subset)).isClosed
-  have hxout : u x ∉ u '' (P \ O) := by
-    rintro ⟨z, hz, hzx⟩
-    exact hz.2 (hu.injOn hz.1 hxP hzx ▸ hxO)
-  filter_upwards [hclosed.isOpen_compl.mem_nhds hxout] with y hy
-  constructor
-  · rintro ⟨z, hz, rfl⟩
-    have hzO : z ∈ O := by
-      by_contra hzO
-      exact hy ⟨z, ⟨hAP hz, hzO⟩, rfl⟩
-    exact ⟨z, (hOO hzO).mp hz, rfl⟩
-  · rintro ⟨z, hz, rfl⟩
-    have hzO : z ∈ O := by
-      by_contra hzO
-      exact hy ⟨z, ⟨hBP hz, hzO⟩, rfl⟩
-    exact ⟨z, (hOO hzO).mpr hz, rfl⟩
+    ∀ᶠ y in 𝓝 (u x), y ∈ u '' A ↔ y ∈ u '' B :=
+  DifferentialGeometry.Topology.eventually_mem_image_iff_of_isCompact
+    hP hu.continuousOn hu.injOn hAP hBP hxP hlocal
 
 theorem HasPLCurveCrossingOnAt.mem_closure_inter_model_diskInterior_in_chart
     (hu : IsPLHomeomorphInto 3 u P) (hP : IsCompact P)
@@ -65,7 +50,8 @@ theorem HasPLCurveCrossingOnAt.mem_closure_inter_model_diskInterior_in_chart
     exact image_mono fun z hz => hz.1
   have hcell : IsPLCellOn 2 (u '' D) (u '' (q '' stdSimplexBoundary 2)) :=
     ⟨D, q, u, hq, hu.mono_of_polyhedron (IsPLBall.isPolyhedron ⟨q, hq⟩) hDP, rfl, rfl⟩
-  have hlocal := hu.eventually_mem_image_iff_of_isCompact hP (hDbD.trans hDP) hBP hxP hboundary
+  have hlocal := DifferentialGeometry.Topology.eventually_mem_image_iff_of_isCompact
+    hP hu.continuousOn hu.injOn (hDbD.trans hDP) hBP hxP hboundary
   have hacc := HasPLCurveCrossingOnAt.mem_closure_inter_cellInterior_in_chart c hxc hc
     hcell (image_mono hDS) hlocal
   have himage : u '' (A ∩ (D \ q '' stdSimplexBoundary 2)) =

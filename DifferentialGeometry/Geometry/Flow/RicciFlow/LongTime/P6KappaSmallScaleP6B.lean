@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalKappaP6B
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Comparison.Volume.RelativeBallVolume
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +22,8 @@ theorem volume_ge_small_scale_of_controlled :
       ENNReal.ofReal (κ * ℓ ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x ℓ →
       0 < r → r ≤ ℓ →
       ENNReal.ofReal (c * κ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x r := by
-  obtain ⟨c, hc, hBG⟩ := exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
+  let c : ℝ := Real.exp (-6) / 8
+  have hc : 0 < c := by dsimp [c]; positivity
   refine ⟨c, hc, ?_⟩
   intro H t x ℓ κ r hκ hball hvol hr hrℓ
   have hℓ : 0 < ℓ := hball.1
@@ -34,7 +36,9 @@ theorem volume_ge_small_scale_of_controlled :
     have h := hB.1 t hat le_rfl
     rw [B.endpoint_eq] at h
     exact h
-  have hcmp := hBG (H.stageMetric (H.activeStage t) t) x hr hrℓ hRm
+  have hcmp := DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_ge_of_rm_le
+    (H.stageMetric (H.activeStage t) t) (RiemannianMetricComplete.of_compact _) x
+    (r := r) (R := ℓ) hr hrℓ hRm
   have hratio : c * κ * r ^ 3 = c * (r / ℓ) ^ 3 * (κ * ℓ ^ 3) := by
     field_simp
   calc ENNReal.ofReal (c * κ * r ^ 3)

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Topology.Manifold.WorldBridges
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Tower
 
 set_option autoImplicit false
 noncomputable section
@@ -23,6 +24,14 @@ universe u uE uH
 private def curvEquiv : (m : ℕ) → Fin (4 + m) ≃ Fin (m + 4)
   | 0 => Equiv.refl _
   | (m + 1) => frontExtendEquiv (curvEquiv m)
+
+private theorem curvEquiv_eq_tower : ∀ m : ℕ,
+    curvEquiv m = curvatureTowerSlotEquiv m
+  | 0 => rfl
+  | (m + 1) => by
+      change frontExtendEquiv (curvEquiv m) =
+        frontExtendEquiv (curvatureTowerSlotEquiv m)
+      rw [curvEquiv_eq_tower m]
 
 section TowerBridge
 
@@ -45,56 +54,9 @@ private theorem curv_apply_iterCov (g : SmoothRiemannianMetric I M) :
           ((iterCov (I := I) g 4
             (DifferentialGeometry.Geometry.Curvature.metricRm04
               (I := I) (M := M) g) m) x)) v := by
-  intro m
-  induction m with
-  | zero =>
-      intro x v
-      rfl
-  | succ m ih =>
-      intro x v
-      have hfield :
-          curvCovDeriv (I := I) (M := M) g m =
-            MultilinearSection.domDomCongr
-              (𝕜 := ℝ) (F := E) (IB := I) (E := TangentSpace I)
-              (∞ : WithTop ℕ∞) (curvEquiv m)
-              (iterCov (I := I) g 4
-                (DifferentialGeometry.Geometry.Curvature.metricRm04
-                  (I := I) (M := M) g) m) := by
-        refine DFunLike.ext _ _ (fun y => ?_)
-        refine ContinuousMultilinearMap.ext (fun w => ?_)
-        exact ih y w
-      calc
-        curvCovDeriv (I := I) (M := M) g (m + 1) x v =
-            curvCovDerivStep (I := I) g m
-              (curvCovDeriv (I := I) (M := M) g m) x v :=
-          congrArg (fun A => A x v)
-            (curvCovDeriv_succ (I := I) (M := M) g m)
-        _ = covStep (I := I) g (m + 4)
-              (curvCovDeriv (I := I) (M := M) g m) x v :=
-          congrArg (fun A => A x v)
-            (curvStep_eq_covStep (I := I) (M := M) g m _)
-        _ = covStep (I := I) g (m + 4)
-              (MultilinearSection.domDomCongr
-                (𝕜 := ℝ) (F := E) (IB := I) (E := TangentSpace I)
-                (∞ : WithTop ℕ∞) (curvEquiv m)
-                (iterCov (I := I) g 4
-                  (DifferentialGeometry.Geometry.Curvature.metricRm04
-                    (I := I) (M := M) g) m)) x v :=
-          congrArg (fun A => covStep (I := I) g (m + 4) A x v) hfield
-        _ = (MultilinearSection.domDomCongr
-              (𝕜 := ℝ) (F := E) (IB := I) (E := TangentSpace I)
-              (∞ : WithTop ℕ∞) (frontExtendEquiv (curvEquiv m))
-              (covStep (I := I) g (4 + m)
-                (iterCov (I := I) g 4
-                  (DifferentialGeometry.Geometry.Curvature.metricRm04
-                    (I := I) (M := M) g) m))) x v :=
-          congrArg (fun A => A x v)
-            (covStep_domDomCongr (I := I) g (curvEquiv m) _)
-        _ = (ContinuousMultilinearMap.domDomCongr (curvEquiv (m + 1))
-              ((iterCov (I := I) g 4
-                (DifferentialGeometry.Geometry.Curvature.metricRm04
-                  (I := I) (M := M) g) (m + 1)) x)) v := by
-          rfl
+  intro m x v
+  rw [curvCovDeriv_eq_domDomCongr_iterCov (I := I) (M := M) g m x v]
+  rw [← curvEquiv_eq_tower m]
 
 end TowerBridge
 

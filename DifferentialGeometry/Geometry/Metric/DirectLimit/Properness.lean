@@ -21,61 +21,6 @@ variable {A : ℕ → Type u} [∀ k, TopologicalSpace (A k)] [∀ k, ChartedSpa
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-omit [CompleteSpace E] in
-theorem isCompact_limit_closedBall (S : SmoothSeqSystem I A)
-    (g : ∀ k, SmoothRiemannianMetric I (A k)) (hg : S.MetricCocycle g)
-    (hexh : ∀ (z : S.toSeqSystem.Lim) (r : ENNReal),
-      letI : RiemannianBundle (fun z : S.toSeqSystem.Lim => TangentSpace I z) :=
-        ⟨(S.limitMetric g hg).toRiemannianMetric⟩
-      ∃ k, ∀ w : S.toSeqSystem.Lim,
-        Manifold.riemannianEDist I z w ≤ r → w ∈ Set.range (S.toSeqSystem.incl k))
-    (hcpt : ∀ (k : ℕ) (a : A k) (r : ENNReal),
-      letI : RiemannianBundle (fun x : A k => TangentSpace I x) :=
-        ⟨(g k).toRiemannianMetric⟩
-      IsCompact {b : A k | Manifold.riemannianEDist I a b ≤ r})
-    (z : S.toSeqSystem.Lim) (r : ENNReal) (hr : r ≠ ⊤) :
-    letI : RiemannianBundle (fun z : S.toSeqSystem.Lim => TangentSpace I z) :=
-      ⟨(S.limitMetric g hg).toRiemannianMetric⟩
-    IsCompact {w : S.toSeqSystem.Lim | Manifold.riemannianEDist I z w ≤ r} := by
-  let : RiemannianBundle (fun z : S.toSeqSystem.Lim => TangentSpace I z) :=
-    ⟨(S.limitMetric g hg).toRiemannianMetric⟩
-  obtain ⟨k, hk⟩ := hexh z (r + 1)
-  let : RiemannianBundle (fun x : A k => TangentSpace I x) :=
-    ⟨(g k).toRiemannianMetric⟩
-  have hz : z ∈ Set.range (S.toSeqSystem.incl k) :=
-    hk z (by rw [Manifold.riemannianEDist_self]; exact zero_le)
-  have himg : IsCompact (S.toSeqSystem.incl k ''
-      {b : A k | Manifold.riemannianEDist I (Function.invFun (S.toSeqSystem.incl k) z) b
-        ≤ r + 1}) :=
-    (hcpt k _ (r + 1)).image (S.toSeqSystem.continuous_incl k)
-  refine IsCompact.of_isClosed_subset himg ?_ ?_
-  · let : IsManifold I 1 S.toSeqSystem.Lim :=
-      IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-    let : TopologicalSpace.MetrizableSpace S.toSeqSystem.Lim :=
-      Manifold.metrizableSpace I S.toSeqSystem.Lim
-    let : T3Space S.toSeqSystem.Lim := inferInstance
-    let : IsContinuousRiemannianBundle E (fun z : S.toSeqSystem.Lim => TangentSpace I z) :=
-      ⟨⟨(S.limitMetric g hg).inner, (S.limitMetric g hg).contMDiff.continuous,
-        by intro x v w; rfl⟩⟩
-    let : EMetricSpace S.toSeqSystem.Lim :=
-      EMetricSpace.ofRiemannianMetric I S.toSeqSystem.Lim
-    have hcont : Continuous fun w : S.toSeqSystem.Lim => edist z w :=
-      continuous_const.edist continuous_id
-    have hset : {w : S.toSeqSystem.Lim | Manifold.riemannianEDist I z w ≤ r}
-        = (fun w : S.toSeqSystem.Lim => edist z w) ⁻¹' (Set.Iic r) := rfl
-    rw [hset]
-    exact IsClosed.preimage hcont isClosed_Iic
-  · intro w hw
-    have hw' : Manifold.riemannianEDist I z w ≤ r := hw
-    have hwr : w ∈ Set.range (S.toSeqSystem.incl k) :=
-      hk w (hw'.trans le_self_add)
-    have hlt : Manifold.riemannianEDist I z w < r + 1 :=
-      hw'.trans_lt (ENNReal.lt_add_right hr one_ne_zero)
-    have hstage := S.riemannianEDist_invIncl_le g hg k hlt hk
-    refine ⟨Function.invFun (S.toSeqSystem.incl k) w, hstage, Function.invFun_eq hwr⟩
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 def hasCompactBallCover (S : SmoothSeqSystem I A)
     (g : ∀ k, SmoothRiemannianMetric I (A k)) (hg : S.MetricCocycle g) : Prop :=
   ∀ (z : S.toSeqSystem.Lim) (r : ENNReal), r ≠ ⊤ →
@@ -143,6 +88,47 @@ theorem isCompact_limit_closedBall_of_cover (S : SmoothSeqSystem I A)
   · intro w hw
     change Manifold.riemannianEDist I z w ≤ r at hw
     exact hsub w hw
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [CompleteSpace E] in
+theorem isCompact_limit_closedBall (S : SmoothSeqSystem I A)
+    (g : ∀ k, SmoothRiemannianMetric I (A k)) (hg : S.MetricCocycle g)
+    (hexh : ∀ (z : S.toSeqSystem.Lim) (r : ENNReal),
+      letI : RiemannianBundle (fun z : S.toSeqSystem.Lim => TangentSpace I z) :=
+        ⟨(S.limitMetric g hg).toRiemannianMetric⟩
+      ∃ k, ∀ w : S.toSeqSystem.Lim,
+        Manifold.riemannianEDist I z w ≤ r → w ∈ Set.range (S.toSeqSystem.incl k))
+    (hcpt : ∀ (k : ℕ) (a : A k) (r : ENNReal),
+      letI : RiemannianBundle (fun x : A k => TangentSpace I x) :=
+        ⟨(g k).toRiemannianMetric⟩
+      IsCompact {b : A k | Manifold.riemannianEDist I a b ≤ r})
+    (z : S.toSeqSystem.Lim) (r : ENNReal) (hr : r ≠ ⊤) :
+    letI : RiemannianBundle (fun z : S.toSeqSystem.Lim => TangentSpace I z) :=
+      ⟨(S.limitMetric g hg).toRiemannianMetric⟩
+    IsCompact {w : S.toSeqSystem.Lim | Manifold.riemannianEDist I z w ≤ r} := by
+  have hcover : S.hasCompactBallCover g hg := by
+    intro z r hr
+    let : RiemannianBundle (fun z : S.toSeqSystem.Lim => TangentSpace I z) :=
+      ⟨(S.limitMetric g hg).toRiemannianMetric⟩
+    obtain ⟨k, hk⟩ := hexh z (r + 1)
+    let : RiemannianBundle (fun x : A k => TangentSpace I x) :=
+      ⟨(g k).toRiemannianMetric⟩
+    let a₀ : A k := Function.invFun (S.toSeqSystem.incl k) z
+    refine ⟨k, {b : A k | Manifold.riemannianEDist I a₀ b ≤ r + 1},
+      hcpt k a₀ (r + 1), ?_⟩
+    intro w hw
+    have hwr : w ∈ Set.range (S.toSeqSystem.incl k) :=
+      hk w (hw.trans le_self_add)
+    have hlt : Manifold.riemannianEDist I z w < r + 1 :=
+      hw.trans_lt (ENNReal.lt_add_right hr one_ne_zero)
+    have hstage := S.riemannianEDist_invIncl_le g hg k hlt hk
+    obtain ⟨a, rfl⟩ := hwr
+    refine ⟨a, ?_, rfl⟩
+    have ha : Function.invFun (S.toSeqSystem.incl k) (S.toSeqSystem.incl k a) = a :=
+      Function.leftInverse_invFun (S.toSeqSystem.incl_injective k) a
+    rwa [ha] at hstage
+  exact S.isCompact_limit_closedBall_of_cover g hg hcover z r hr
 
 end SmoothSeqSystem
 end DifferentialGeometry

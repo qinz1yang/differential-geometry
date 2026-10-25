@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.L2
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.WeakPartials
+import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
 
 open DifferentialGeometry.Analysis.Spectral
 noncomputable section
@@ -80,18 +81,24 @@ theorem eigenvectorResolvent_h1NormSq_eq
       eigenvectorResolvent (I := I) (M := M) g r s i = Rφ := by
     rw [eigenvectorResolvent, hRφ, hφ]
   rw [h_eig]
-  have h_self : ‖Rφ‖ ^ 2 = ⟪Rφ, Rφ⟫_ℝ := (real_inner_self_eq_norm_sq Rφ).symm
-  have h_var : ⟪Rφ, Rφ⟫_ℝ =
-      ⟪TensorH1ComplToTensorL2 (I := I) (M := M) g r s Rφ, φ⟫_ℝ := by
-    rw [hRφ]
-    exact tensorResolvent_inner_eq_lpFunctional (I := I) (M := M) g r s φ
-      (tensorResolvent (I := I) (M := M) g r s φ)
-  have h_l2 : TensorH1ComplToTensorL2 (I := I) (M := M) g r s Rφ =
-      i.fst.val • φ := by
-    rw [hRφ, ← tensorResolventL2_apply (I := I) (M := M) g r s φ]
+  have hT : (TensorH1ComplToTensorL2 (I := I) (M := M) g r s).comp
+      (tensorResolvent (I := I) (M := M) g r s) φ = i.fst.val • φ := by
+    rw [ContinuousLinearMap.comp_apply, ← tensorResolventL2_apply (I := I) (M := M) g r s φ]
     exact tensorResolventL2_eigenbasisVec_eq
       (I := I) (M := M) g r s i
-  rw [h_self, h_var, h_l2, real_inner_smul_left, real_inner_self_eq_norm_sq]
+  have hR : inner ℝ Rφ Rφ =
+      inner ℝ ((TensorH1ComplToTensorL2 (I := I) (M := M) g r s).comp
+        (tensorResolvent (I := I) (M := M) g r s) φ) φ := by
+    rw [ContinuousLinearMap.comp_apply]
+    simpa [hRφ] using
+      tensorResolvent_inner_eq_lpFunctional (I := I) (M := M) g r s φ Rφ
+  have hmain :=
+    DifferentialGeometry.Analysis.norm_sq_eq_eigenvalue_mul_norm_sq_of_inner_self_eq
+      (R := tensorResolvent (I := I) (M := M) g r s)
+      (T := (TensorH1ComplToTensorL2 (I := I) (M := M) g r s).comp
+        (tensorResolvent (I := I) (M := M) g r s))
+      (φ := φ) (μ := i.fst.val) hR hT
+  simpa [hRφ] using hmain
 
 open DifferentialGeometry.Analysis.Spectral in
 theorem eigenvectorResolvent_h1Norm_le

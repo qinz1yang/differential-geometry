@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.JointCostSemicontinuityPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
+import DifferentialGeometry.Topology.Semicontinuity.Infimum
 
 set_option autoImplicit false
 noncomputable section
@@ -51,22 +52,20 @@ private theorem continuous_stage_clock_edist
   let D := RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt
   have hcont := metricTensor_cont_restrict_of_metricFamilySmoothOn
     G.flow.base.metric G.equation.smoothMetric (Subset.refl D.carrier)
-  apply continuous_iff_continuousAt.mpr
-  intro z
-  have hreg : T - z.1.val ^ 2 ∈ D.regular := hclock z.1.val z.1.property
-  have hn : D.carrier ∈ 𝓝 (T - z.1.val ^ 2) :=
-    mem_of_superset (D.regular_isOpen.mem_nhds hreg) D.regular_subset
-  have he := Geometry.Riemannian.continuousAt_riemannianEDistOf G.flow.base.metric hcont hn
-    (RiemannianMetricComplete.of_compact _) O z.2
+  have hJ : D.carrier.OrdConnected := by
+    change (Set.Ico (H.time first) (H.stageEndTime first)).OrdConnected
+    exact ordConnected_Ico
+  have hd := Geometry.Riemannian.continuousOn_riemannianEDistOf
+    G.flow.base.metric hJ hcont (fun _ _ => RiemannianMetricComplete.of_compact _) O
   have hm : Continuous (fun z : Icc a b × (H.stage first).Carrier =>
       (T - z.1.val ^ 2, z.2)) :=
     (continuous_const.sub ((continuous_subtype_val.comp continuous_fst).pow 2)).prodMk
       continuous_snd
-  simpa only [Function.comp_def, hG] using
-    he.comp (f := fun z : Icc a b × (H.stage first).Carrier => (T - z.1.val ^ 2, z.2)) (x := z)
-      hm.continuousAt
+  have hc := hd.comp_continuous hm (fun z => ⟨⟨(hclock z.1.val z.1.property).1.le,
+    (hclock z.1.val z.1.property).2⟩, mem_univ _⟩)
+  simpa only [Function.comp_def, hG] using hc
 
-theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage
+private theorem physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B Bsharp r A a b : ℝ) (hr : 0 < r) (ha : 0 < a) (hab : a ≤ b)
     (hBsharp : 0 ≤ Bsharp) (hroom : (2 * Bsharp / 3) * b ^ 3 < r)
@@ -82,11 +81,13 @@ theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage
       ∀ y : (H.stage j.val).Carrier,
         -Bsharp ≤ metricScalarAt (H.stageMetric j.val (T - s ^ 2)) y)
     (x : (H.stage last).Carrier) (O : (H.stage first).Carrier) :
-    let M : ℝ → WithTop ℝ := fun w => sInf (Set.range
-      (H.physicalWeightedCost first last hle T B r A w x O))
-    LowerSemicontinuousOn M (Icc a b) ∧ ∀ w ∈ Icc a b, 0 ≤ M w := by
+    LowerSemicontinuous (fun z : Icc a b × (H.stage first).Carrier =>
+      H.physicalWeightedCost first last hle T B r A z.1.val x O z.2) ∧
+    (∀ z : Icc a b × (H.stage first).Carrier,
+      0 ≤ H.physicalWeightedCost first last hle T B r A z.1.val x O z.2) ∧
+    ∀ bound : ℝ, IsCompact {z : Icc a b × (H.stage first).Carrier |
+      H.physicalWeightedCost first last hle T B r A z.1.val x O z.2 ≤ (bound : WithTop ℝ)} := by
   classical
-  intro M
   let X := Icc a b × (H.stage first).Carrier
   let cost : X → WithTop ℝ := fun z => H.regularizedCost first last hle T B 0 z.1.val x z.2
   let dist : X → ENNReal := fun z =>
@@ -252,7 +253,7 @@ theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage
       ring
     have hclosed : IsClosed {z : K | W z.val ≤ (bound : WithTop ℝ)} :=
       lowerSemicontinuous_iff_isClosed_preimage.mp hKlsc _
-    letI : CompactSpace K := isCompact_iff_compactSpace.mp hKcompact
+    have : CompactSpace K := isCompact_iff_compactSpace.mp hKcompact
     have himg := hclosed.isCompact.image continuous_subtype_val
     convert himg using 1
     ext z
@@ -267,39 +268,43 @@ theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage
     cases bound using WithTop.recTopCoe with
     | top => simpa only [Iic_top, preimage_univ] using isClosed_univ
     | coe bound => exact (hcompact bound).isClosed
-  have hrange (w : Icc a b) : (range (fun y => W (w, y))).Nonempty :=
-    ⟨_, mem_range_self O⟩
-  have hbdd (w : Icc a b) : BddBelow (range (fun y => W (w, y))) :=
-    ⟨0, by rintro _ ⟨y, rfl⟩; exact hnonneg (w, y)⟩
-  have hmin (w : Icc a b) : ∃ y : (H.stage first).Carrier, M w.val = W (w, y) := by
-    have hl := hWlsc.comp (continuous_const.prodMk continuous_id :
-      Continuous (fun y : (H.stage first).Carrier => (w, y)))
-    obtain ⟨y, _, hy⟩ := LowerSemicontinuousOn.exists_isMinOn
-      ⟨O, mem_univ O⟩ isCompact_univ (hl.lowerSemicontinuousOn univ)
-    refine ⟨y, le_antisymm (csInf_le (hbdd w) (mem_range_self y)) ?_⟩
-    apply le_csInf (hrange w)
-    rintro _ ⟨z, rfl⟩
-    exact hy (mem_univ z)
-  have hMlsc : LowerSemicontinuous (fun w : Icc a b => M w.val) := by
-    rw [lowerSemicontinuous_iff_isClosed_preimage]
-    intro bound
-    cases bound using WithTop.recTopCoe with
-    | top => simpa only [Iic_top, preimage_univ] using isClosed_univ
-    | coe bound =>
-      have hp := (hcompact bound).image (continuous_fst : Continuous (Prod.fst : X → Icc a b))
-      convert hp.isClosed using 1
-      ext w
-      constructor
-      · intro hw
-        obtain ⟨y, hy⟩ := hmin w
-        exact ⟨(w, y), hy.symm.trans_le hw, rfl⟩
-      · rintro ⟨⟨w, y⟩, hy, rfl⟩
-        exact (csInf_le (hbdd w) (mem_range_self y)).trans hy
-  refine ⟨lowerSemicontinuous_restrict_iff.mp hMlsc, ?_⟩
-  intro w hw
-  apply le_csInf (hrange ⟨w, hw⟩)
-  rintro _ ⟨y, rfl⟩
-  exact hnonneg (⟨w, hw⟩, y)
+  exact ⟨hWlsc, hnonneg, hcompact⟩
+
+theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_on_stage
+    (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+    (T B Bsharp r A a b : ℝ) (hr : 0 < r) (ha : 0 < a) (hab : a ≤ b)
+    (hBsharp : 0 ≤ Bsharp) (hroom : (2 * Bsharp / 3) * b ^ 3 < r)
+    (hupper : T ∈ H.stageDomain last)
+    (hclock : ∀ w ∈ Icc a b,
+      T - w ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))
+    (hscalar : ∀ j : H.StageInterval first last,
+      ∀ s ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val),
+      ∀ y : (H.stage j.val).Carrier,
+        -B ≤ metricScalarAt (H.stageMetric j.val (T - s ^ 2)) y)
+    (hsharp : ∀ j : H.StageInterval first last,
+      ∀ s ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val),
+      ∀ y : (H.stage j.val).Carrier,
+        -Bsharp ≤ metricScalarAt (H.stageMetric j.val (T - s ^ 2)) y)
+    (x : (H.stage last).Carrier) (O : (H.stage first).Carrier) :
+    let M : ℝ → WithTop ℝ := fun w => sInf (Set.range
+      (H.physicalWeightedCost first last hle T B r A w x O))
+    LowerSemicontinuousOn M (Icc a b) ∧ ∀ w ∈ Icc a b, 0 ≤ M w := by
+  classical
+  intro M
+  let W : Icc a b × (H.stage first).Carrier → WithTop ℝ := fun z =>
+    H.physicalWeightedCost first last hle T B r A z.1.val x O z.2
+  have hW := physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel H first last hle
+    T B Bsharp r A a b hr ha hab hBsharp hroom hupper hclock hscalar hsharp x O
+  have hbdd (w : Icc a b) : BddBelow (Set.range fun y => W (w, y)) :=
+    ⟨0, by rintro _ ⟨y, rfl⟩; exact hW.2.1 (w, y)⟩
+  have hgen := LowerSemicontinuous.lowerSemicontinuous_sInf_of_isCompact_sublevel
+    W hW.1 ⟨O⟩ hbdd hW.2.2
+  refine ⟨?_, ?_⟩
+  · exact lowerSemicontinuous_restrict_iff.mp (by simpa only [M, W, Set.domRestrict_eq, Function.comp_def] using hgen.1)
+  · intro w hw
+    apply le_csInf ⟨_, Set.mem_range_self O⟩
+    rintro _ ⟨y, rfl⟩
+    exact hW.2.1 (⟨w, hw⟩, y)
 
 theorem lowerSemicontinuousOn_sInf_physicalWeightedCost_of_cutoff_records
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)

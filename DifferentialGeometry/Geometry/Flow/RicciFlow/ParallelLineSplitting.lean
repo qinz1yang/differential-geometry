@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe uE uH uM
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]

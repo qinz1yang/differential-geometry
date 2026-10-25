@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.FamilyContinuation
 
 noncomputable section
 open Set Bundle Filter Manifold TopologicalSpace MeasureTheory
@@ -419,49 +420,10 @@ private theorem exists_recent_family_patch
         (∀ z ∈ U, IsLRegularizedGeodesicOn G.flow T (fun q => δ (z, q)) (J ∩ Ioo r w)) ∧
         EqOn (fun q => δ (a0, q)) γ (J ∩ Icc r w) ∧
         EqOn δ (fun p : A × ℝ => g (θ p)) (U ×ˢ (L ∩ Ioo c d)) := by
-  classical
-  let C := L ∩ Ioo c d
-  have hC : IsOpen C := hL.inter isOpen_Ioo
-  have hCconn : IsPreconnected C := (hLconn.ordConnected.inter ordConnected_Ioo).isPreconnected
-  have htC : t₀ ∈ C := ⟨ht₀L, ht₀.1, ht₀.2.trans hwd⟩
-  have hwC : w ∈ C := ⟨hwL, ht₀.1.trans ht₀.2, hwd⟩
-  let J := (K ∩ Iio w) ∪ C
-  let δ : A × ℝ → Q.Carrier := fun p => if p.2 ∈ K ∩ Iio w then α p else g (θ p)
-  have hδα : EqOn δ α (U ×ˢ (K ∩ Iio w)) := fun p hp => ite_eq_left hp.2
-  have hδθ : EqOn δ (fun p : A × ℝ => g (θ p)) (U ×ˢ C) := by
-    intro p hp
-    by_cases hr : p.2 ∈ K ∩ Iio w
-    · exact (ite_eq_left hr).trans (heq ⟨hp.1, ⟨hp.2.1, hr.1⟩, hp.2.2.1, hr.2⟩).symm
-    · exact ite_eq_right hr
-  have hδ : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ δ (U ×ˢ J) := by
-    rw [prod_union]
-    exact ((hα.mono (prod_mono hUV inter_subset_left)).congr hδα).union_of_isOpen
-      (((hg.contMDiff.comp_contMDiffOn hθ).mono (prod_mono subset_rfl inter_subset_left)).congr hδθ)
-      (hU.prod (hK.inter isOpen_Iio)) (hU.prod hC)
-  have hJconn : IsPreconnected J :=
-    (hKconn.ordConnected.inter ordConnected_Iio).isPreconnected.union t₀ ⟨ht₀K, ht₀.2⟩ htC hCconn
-  refine ⟨J, (hK.inter isOpen_Iio).union hC, hJconn,
-    Or.inl ⟨hrK, hrc.trans (ht₀.1.trans ht₀.2)⟩, Or.inr hwC, δ, hδ, hδα,
-    (fun z hz => hδθ ⟨hz, hwC⟩), ?_, ?_, hδθ⟩
-  · intro z hz q hq
-    rcases hq.1 with hqK | hqC
-    · have hgerm : (fun x => δ (z, x)) =ᶠ[𝓝 q] (fun x => α (z, x)) := by
-        filter_upwards [(hK.inter isOpen_Iio).mem_nhds hqK] with x hx
-        exact hδα ⟨hz, hx⟩
-      exact lRegularizedData_congr G.flow T q hgerm (hαgeo z (hUV hz) q ⟨hqK.1, hq.2⟩)
-    · have hgeo := (show IsLRegularizedGeodesicOn S T (fun x => θ (z, x)) (L ∩ Ioo c w) from
-          fun x hx => hθgeo z hz x hx.1).comp_of_localPullMetric (S' := G.flow) hg
-          (fun x hx => hmetric x hx.2) (fun x hx _ => hclock x hx.2) (fun x hx => by
-            filter_upwards [hL.mem_nhds hx.1] with v hv
-            exact (hθgeo z hz v hv).2.1)
-      have hgerm : (fun x => δ (z, x)) =ᶠ[𝓝 q] (fun x => g (θ (z, x))) := by
-        filter_upwards [hC.mem_nhds hqC] with x hx
-        exact hδθ ⟨hz, hx⟩
-      exact lRegularizedData_congr G.flow T q hgerm (hgeo q ⟨hqC.1, hqC.2.1, hq.2.2⟩)
-  · intro q hq
-    rcases hq.1 with hqK | hqC
-    · exact (hδα ⟨haU, hqK⟩).trans (hαcenter ⟨hqK.1, hq.2⟩)
-    · exact (hδθ ⟨haU, hqC⟩).trans (hθcenter ⟨hqC.1, hqC.2.1.le, hq.2.2⟩)
+  exact DifferentialGeometry.RicciFlow.Perelman.exists_lRegularizedGeodesicFamily_glue_of_localPullMetric
+    (I := ThreeModel) (M := X) (Q := Q.Carrier) (G := G.flow) (D_G := RealTimeInterval.closedOpen s b G.lt)
+    S g hg hrc ht₀ hwd hclock hmetric hU hUV haU hK hKconn hrK ht₀K
+    hL hLconn ht₀L hwL hα hθ hαgeo hθgeo heq hαcenter hθcenter
 
 end
 
@@ -1677,51 +1639,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
-private theorem exists_initial_family_of_contMDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
-    {γ : ℝ → M} {b : ℝ} (hb : 0 < b)
-    (hc1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 b))
-    (hclock : ∀ r ∈ Icc 0 b, T - r ^ 2 ∈ D.regular)
-    (hgeo : IsLRegularizedGeodesicOn S T γ (Ioo 0 b)) :
-    ∃ Z : E, ∃ V : Set E, IsOpen V ∧ Z ∈ V ∧
-      ∃ K : Set ℝ, IsOpen K ∧ IsConnected K ∧ (0 : ℝ) ∈ K ∧ K ⊆ Iio b ∧
-        ∃ α : E × ℝ → M,
-          ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ K) ∧
-          (∀ z ∈ V, α (z, 0) = γ 0 ∧
-            lVelocity (I := I) (fun r => α (z, r)) 0 = (2 : ℝ) • z ∧
-            IsLRegularizedGeodesicOn S T (fun r => α (z, r)) K) ∧
-          EqOn (fun r => α (Z, r)) γ (K ∩ Ici 0) := by
-  obtain ⟨η, hηeq, e, he, hηgeo⟩ :=
-    exists_lRegularizedExtOn S hS T 0 b hb γ hc1 hclock (fun r hr => (hgeo r hr).2)
-  let J := Ioo (0 - e) (b + e)
-  have h0J : (0 : ℝ) ∈ J := ⟨by linarith, by linarith⟩
-  have hη0 : η 0 = γ 0 := hηeq ⟨le_rfl, hb.le⟩
-  let Z : E := (1 / 2 : ℝ) • lVelocity (I := I) η 0
-  have hZ : (2 : ℝ) • Z = lVelocity (I := I) η 0 := by
-    change (2 : ℝ) • ((1 / 2 : ℝ) • (lVelocity (I := I) η 0 : E)) = _
-    rw [smul_smul]
-    norm_num
-  let ζ : E → TangentBundle I M := fun z => ⟨γ 0, (2 : ℝ) • z⟩
-  have hζ : ContMDiff 𝓘(ℝ, E) I.tangent ∞ ζ :=
-    (DifferentialGeometry.contMDiff_tangentFiber (I := I) (n := ∞) (γ 0)).comp
-      (show ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun z : E => (2 : ℝ) • z) from
-        (contDiff_const.smul contDiff_id).contMDiff)
-  obtain ⟨V, hV, hZV, _, C, hC, hCconn, h0C, _, α, hα, hcurves, hcenter⟩ :=
-    exists_lRegularizedGeodesicFamily_to_time_of_smooth_phase S hS T
-      isOpen_univ (mem_univ Z) ζ hζ.contMDiffOn isOpen_Ioo isPreconnected_Ioo h0J h0J
-      hη0 hZ.symm hηgeo
-  let K := C ∩ J ∩ Iio b
-  have h0K : (0 : ℝ) ∈ K := ⟨⟨h0C, h0J⟩, hb⟩
-  have hKconn : IsPreconnected K :=
-    ((hCconn.ordConnected.inter ordConnected_Ioo).inter ordConnected_Iio).isPreconnected
-  refine ⟨Z, V, hV, hZV, K, (hC.inter isOpen_Ioo).inter isOpen_Iio,
-    ⟨⟨0, h0K⟩, hKconn⟩, h0K, inter_subset_right, α,
-    hα.mono (prod_mono subset_rfl (inter_subset_left.trans inter_subset_left)), ?_, ?_⟩
-  · intro z hz
-    obtain ⟨hpos, hvel, hgeoz⟩ := hcurves z hz
-    exact ⟨hpos, hvel, fun r hr => hgeoz r hr.1.1⟩
-  · intro r hr
-    exact (hcenter hr.1.1).trans (hηeq ⟨hr.2, hr.1.2.le⟩)
 
 end DifferentialGeometry.RicciFlow.Perelman
 
@@ -1828,7 +1745,8 @@ private theorem exists_initial_family_of_history_minimum
   have hgeo := lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval_of_minimal
     S hS T 0 b (gamma j) hACsub hintSub (fun r hr => hclock r (Ioo_subset_Icc_self hr)) hminSub
   obtain ⟨Z, V, hV, hZV, K, hK, hKconn, h0K, hKb, α, hα, hcurves, hcenter⟩ :=
-    exists_initial_family_of_contMDiffOn_one S hS T hb hC1 hclock hgeo
+    DifferentialGeometry.RicciFlow.Perelman.exists_lRegularizedGeodesicFamily_of_contMDiffOn_one
+      S hS T hb hC1 hclock hgeo
   exact ⟨Z, V, hV, hZV, K, hK, hKconn, h0K,
     fun r hr => (hKb hr).trans hbe, α, hα, hcurves, hcenter⟩
 

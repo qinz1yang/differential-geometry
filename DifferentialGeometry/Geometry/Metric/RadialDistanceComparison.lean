@@ -16,13 +16,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-private theorem inner_smul_left (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
+protected theorem inner_smul_left (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (y : E) (a : ℝ) (v w : E) : g.inner y (a • v) w = a * g.inner y v w := by
   have h := (g.inner y).map_smul a v
   exact DFunLike.congr_fun h w
 
 omit [FiniteDimensional ℝ E] in
-private theorem inner_smul_right (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
+protected theorem inner_smul_right (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (y : E) (a : ℝ) (v w : E) : g.inner y v (a • w) = a * g.inner y v w :=
   (g.inner y v).map_smul a w
 
@@ -92,7 +92,7 @@ theorem riemannianEDist_smul_le_of_inner_le
             ((ContinuousLinearMap.toSpanSingleton ℝ ((s' - s) • e)) 1)
             ((ContinuousLinearMap.toSpanSingleton ℝ ((s' - s) • e)) 1)) =
               Real.sqrt ((s' - s) ^ 2 * g.inner (γ τ) e e) := by
-          rw [hts, inner_smul_left, inner_smul_right]
+          rw [hts, Riemannian.inner_smul_left, Riemannian.inner_smul_right]
           ring_nf
         refine key.le.trans ?_
         rw [Real.sqrt_le_left (by positivity)]
@@ -159,7 +159,7 @@ theorem riemannianEDist_le_of_radial_upper_bound
       have h := hfar (r • e) (by rw [hn]; exact hr.1)
       rw [hn] at h
       have hexp : g.inner (r • e) (r • e) (r • e) = r ^ 2 * g.inner (r • e) e e := by
-        rw [inner_smul_left, inner_smul_right]
+        rw [Riemannian.inner_smul_left, Riemannian.inner_smul_right]
         ring
       rw [hexp] at h
       have hr2 : 0 < r ^ 2 := by positivity

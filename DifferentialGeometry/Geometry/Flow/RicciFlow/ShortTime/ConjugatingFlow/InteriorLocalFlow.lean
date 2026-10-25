@@ -11,13 +11,14 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCo
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.DeTurckNonlinearity
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.GlobalGluing
 
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
-open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
+open Bundle Filter
+open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.RicciFlow.Pullback
@@ -80,33 +81,8 @@ theorem chartCover_orbit_hasMFDerivWithinAt
         ((mfderivWithin 𝓘(ℝ, E) I (extChartAt I α).symm (Set.range I)
             ((hper α).flow (I ((chartAt H α) x)) t)) ∘L
           ((ContinuousLinearMap.id ℝ ℝ).smulRight (X t (Φcc t x)))) := by
-  intro t ht0 htT x
-  obtain ⟨α, hxU, hΦrepr⟩ := hrepr x
-  refine ⟨α, hxU, hΦrepr, ?_⟩
-  set y : E := I ((chartAt H α) x) with hy
-  have ht_Icc : t ∈ Set.Icc (0 : ℝ) (hper α).T :=
-    ⟨ht0.le, (htT.le).trans (hTle α)⟩
-  have hconf_t : ((hper α).flow y) ⁻¹' (Set.range I) ∈
-      𝓝[Set.Icc (0 : ℝ) (hper α).T] t := hconf x α hxU t ht0 htT
-  have htgt_t : (hper α).flow y t ∈ (extChartAt I α).target := htgt x α hxU t ht0 htT
-  have hbridge :
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I
-        (fun s : ℝ => (chartAt H α).symm (I.symm ((hper α).flow y s)))
-        (Set.Icc 0 (hper α).T) t
-        ((mfderivWithin 𝓘(ℝ, E) I (extChartAt I α).symm (Set.range I)
-            ((hper α).flow y t)) ∘L
-          ((ContinuousLinearMap.id ℝ ℝ).smulRight
-            (X t ((chartAt H α).symm (I.symm ((hper α).flow y t)))))) :=
-    manifoldFlow_hasMFDerivWithinAt_of_chartLocal (I := I) X α x (hper α)
-      hxU t ht_Icc hconf_t htgt_t
-  have hcurve : (fun s : ℝ => Φcc s x) =
-      fun s : ℝ => (chartAt H α).symm (I.symm ((hper α).flow y s)) := by
-    funext s; rw [hΦrepr s]
-  have hvel : (X t (Φcc t x) : E) =
-      (X t ((chartAt H α).symm (I.symm ((hper α).flow y t))) : E) := by
-    rw [hΦrepr t]
-  rw [hcurve, hvel]
-  exact hbridge
+  exact DifferentialGeometry.Analysis.ODE.chartCover_orbit_hasMFDerivWithinAt (I := I)
+    X T Φcc hper hTle hrepr hconf htgt
 
 private structure ChartFlowEngineInputs
     (X : ℝ → ∀ x : M, TangentSpace I x)
@@ -150,39 +126,13 @@ private structure ChartFlowEngineInputs
             ∀ s ∈ Set.Ico (0 : ℝ) S_α,
               Ψ s (Φ s x) = x ∧ Φ s (Ψ s x) = x
 
-private noncomputable def glueFlow
-    (Y : ℝ → ∀ x : M, TangentSpace I x)
-    (hperY : ∀ α : M, ChartLocalPicardData (I := I) Y α) : ℝ → M → M :=
-  (chart_local_picard_flow_selection (I := I) Y hperY).choose_spec.2.choose_spec.2.choose
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
-    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem glueFlow_spec
-    (Y : ℝ → ∀ x : M, TangentSpace I x)
-    (hperY : ∀ α : M, ChartLocalPicardData (I := I) Y α) :
-    (∀ x : M, glueFlow (I := I) Y hperY 0 x = x) ∧
-    (∀ x : M, ∃ α : M, x ∈ (hperY α).U ∧ ∀ s : ℝ,
-      glueFlow (I := I) Y hperY s x =
-        (chartAt H α).symm (I.symm ((hperY α).flow (I ((chartAt H α) x)) s))) := by
-  have hspec :=
-    (chart_local_picard_flow_selection (I := I) Y hperY).choose_spec.2.choose_spec.2.choose_spec
-  refine ⟨hspec.1, fun x => ?_⟩
-  obtain ⟨α, _hαS, hxU, _hTle, hrepr⟩ := hspec.2 x
-  exact ⟨α, hxU, hrepr⟩
-
 private noncomputable def flowBijectiveHorizon
     (X : ℝ → ∀ x : M, TangentSpace I x)
     (hper : ∀ α : M, ChartLocalPicardData (I := I) X α)
     (hperNeg : ∀ α : M, ChartLocalPicardData (I := I) (fun t x => -(X t x)) α)
     (hinputs : ChartFlowEngineInputs (I := I) X hper hperNeg) : ℝ :=
-  chart_cover_flow_bijective_two_sided_uniform_horizon (I := I) X hper hperNeg
-    (glueFlow (I := I) X hper) (glueFlow (I := I) (fun t x => -(X t x)) hperNeg)
-    (hinputs.bijPerChart (glueFlow (I := I) X hper)
-      (glueFlow (I := I) (fun t x => -(X t x)) hperNeg)
-      (glueFlow_spec (I := I) X hper).1 (glueFlow_spec (I := I) (fun t x => -(X t x)) hperNeg).1
-      (fun x => let ⟨α, _, h⟩ := (glueFlow_spec (I := I) X hper).2 x; ⟨α, h⟩)
-      (fun x => let ⟨α, _, h⟩ := (glueFlow_spec (I := I) (fun t x => -(X t x)) hperNeg).2 x;
-        ⟨α, h⟩)) |>.choose
+  DifferentialGeometry.Analysis.ODE.flowBijectiveHorizon (I := I) X hper hperNeg
+    hinputs.bijPerChart
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -213,47 +163,8 @@ theorem interior_flow_uniqueness_glue
           ((mfderivWithin 𝓘(ℝ, E) I (extChartAt I α).symm (Set.range I)
               ((hper α).flow (I ((chartAt H α) x)) t)) ∘L
             ((ContinuousLinearMap.id ℝ ℝ).smulRight (X t (Φcc t x))))) := by
-  classical
-  set Φ : ℝ → M → M := glueFlow (I := I) X hper with hΦ_def
-  set Ψ : ℝ → M → M := glueFlow (I := I) (fun t x => -(X t x)) hperNeg with hΨ_def
-  obtain ⟨hΦ0, hΦreprU⟩ := glueFlow_spec (I := I) X hper
-  obtain ⟨hΨ0, hΨreprU⟩ := glueFlow_spec (I := I) (fun t x => -(X t x)) hperNeg
-  have hΦrepr : ∀ x : M, ∃ α : M, ∀ s : ℝ, Φ s x =
-      (chartAt H α).symm (I.symm ((hper α).flow (I ((chartAt H α) x)) s)) :=
-    fun x => let ⟨α, _, h⟩ := hΦreprU x; ⟨α, h⟩
-  have hΨrepr : ∀ x : M, ∃ α : M, ∀ s : ℝ, Ψ s x =
-      (chartAt H α).symm (I.symm ((hperNeg α).flow (I ((chartAt H α) x)) s)) :=
-    fun x => let ⟨α, _, h⟩ := hΨreprU x; ⟨α, h⟩
-  have hΦreprU' : ∀ x : M, ∃ α : M, x ∈ (hper α).U ∧ ∀ s : ℝ, Φ s x =
-      (chartAt H α).symm (I.symm ((hper α).flow (I ((chartAt H α) x)) s)) := hΦreprU
-  refine ⟨Φ, hΦ0, hΦrepr, ?_, ?_⟩
-  · have hΦsmooth : ∀ t, 0 < t → t < T → ContMDiff I I ∞ (Φ t) :=
-      time_dependent_vf_flow_smooth_in_space T hT Φ
-        (hinputs.localFwd Φ T hT hΦreprU)
-    have hΨreprU' : ∀ x : M, ∃ α : M, x ∈ (hperNeg α).U ∧ ∀ s : ℝ, Ψ s x =
-        (chartAt H α).symm (I.symm ((hperNeg α).flow (I ((chartAt H α) x)) s)) := hΨreprU
-    have hΨsmooth : ∀ t, 0 < t → t < T → ContMDiff I I ∞ (Ψ t) :=
-      time_dependent_vf_flow_smooth_in_space T hT Ψ
-        (hinputs.localRev Ψ T hT hΨreprU)
-    have hbij := (chart_cover_flow_bijective_two_sided_uniform_horizon (I := I) X hper hperNeg
-      Φ Ψ
-      (hinputs.bijPerChart Φ Ψ hΦ0 hΨ0 hΦrepr hΨrepr)).choose_spec
-    have hTbij_def : flowBijectiveHorizon (I := I) X hper hperNeg hinputs =
-        (chart_cover_flow_bijective_two_sided_uniform_horizon (I := I) X hper hperNeg
-          Φ Ψ
-          (hinputs.bijPerChart Φ Ψ hΦ0 hΨ0 hΦrepr hΨrepr)).choose := rfl
-    obtain ⟨_hTbij_pos, hΨΦ, hΦΨ⟩ := hbij
-    have hΨΦ_T : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ x : M, Ψ s (Φ s x) = x := by
-      intro s hs x
-      exact hΨΦ s ⟨hs.1, lt_of_lt_of_le hs.2 (by rw [hTbij_def] at hThoriz; exact hThoriz)⟩ x
-    have hΦΨ_T : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ x : M, Φ s (Ψ s x) = x := by
-      intro s hs x
-      exact hΦΨ s ⟨hs.1, lt_of_lt_of_le hs.2 (by rw [hTbij_def] at hThoriz; exact hThoriz)⟩ x
-    intro t ht
-    exact time_dependent_vf_hdiffeo_of_smooth_bijective Φ Ψ T
-      hΦsmooth hΨsmooth hΨΦ_T hΦΨ_T t ht.1 ht.2
-  · intro t ht x
-    exact chartCover_orbit_hasMFDerivWithinAt X T Φ hper hTle
-      hΦreprU' hconf htgt t ht.1 ht.2 x
+  exact DifferentialGeometry.Analysis.ODE.exists_globalFlow_of_chartLocalFlows (I := I)
+    X T hT hper hperNeg hTle hinputs.localFwd hinputs.localRev hinputs.bijPerChart
+    hconf htgt hThoriz
 
 end DifferentialGeometry.RicciFlow

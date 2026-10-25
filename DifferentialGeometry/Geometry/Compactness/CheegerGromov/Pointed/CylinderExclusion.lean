@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CompactEmbedding
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
 import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 
 noncomputable section
 
@@ -27,16 +28,6 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [TopologicalSpace P] [ChartedSpace H'' P]
   {n : ℕ∞ω} [IsManifold I n M] [IsManifold K n P] {f : M → N}
 
-private theorem isSmoothEmbedding_diffeomorph_comp
-    (hf : IsSmoothEmbedding I J n f) (d : Diffeomorph J K N P n) (hn : n ≠ 0) :
-    IsSmoothEmbedding I K n (d ∘ f) := by
-  refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
-    hn (d.contMDiff.comp hf.contMDiff) ?_, d.toHomeomorph.isEmbedding.comp hf.isEmbedding⟩
-  intro x
-  rw [mfderiv_comp x (d.contMDiff.mdifferentiableAt hn) (hf.contMDiff.mdifferentiableAt hn)]
-  exact ((d.isLocalDiffeomorph (f x)).mfderivToContinuousLinearEquiv hn).injective.comp
-    ((hf.isImmersion.isImmersionAt x).mfderiv_injective hn)
-
 end
 
 universe u uE uH
@@ -60,7 +51,7 @@ theorem pointedLimit_not_projectiveSmoothEmbedding
   obtain ⟨f, hf, _, hfeq⟩ := hk0 k0 le_rfl
   let d := hEuclidean (subseq k0)
   have hcomp : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (d ∘ f) :=
-    isSmoothEmbedding_diffeomorph_comp hf d (by decide)
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp_crossModel hf d (by decide)
   apply SphereAntipodalQuotient.not_isSmoothEmbedding_euclideanThree
     (fun x => d (Phi.map k0 (e x)))
   have hmaps : (fun x => d (Phi.map k0 (e x))) = d ∘ f := by
@@ -77,11 +68,11 @@ theorem pointedLimit_not_nontrivialCylinderQuotient_diffeomorph
   constructor
   · rintro ⟨d⟩
     apply hlimit (d ∘ SphereAntipodalQuotient.zeroSlice)
-    exact isSmoothEmbedding_diffeomorph_comp
+    exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp_crossModel
       SphereAntipodalQuotient.isSmoothEmbedding_zeroSlice d (by decide)
   · rintro ⟨d⟩
     apply hlimit (d ∘ CylinderDiagonalQuotient.projectiveSlice)
-    exact isSmoothEmbedding_diffeomorph_comp
+    exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp_crossModel
       CylinderDiagonalQuotient.isSmoothEmbedding_projectiveSlice d (by decide)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

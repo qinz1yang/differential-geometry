@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullba
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
 import DifferentialGeometry.Topology.Manifold.Diffeomorph
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.WeightedLength
 
 set_option autoImplicit false
 
@@ -13,6 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Bundle
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry
 
 universe uM uN uE uH
 
@@ -35,16 +37,12 @@ theorem lDensity_pullback
     (T : Real) (alpha : Real → M) (s : Real) :
     lDensity (solutionOnPullback (I := I) S Φ) T alpha s =
       lDensity S T (fun r => Φ (alpha r)) s := by
-  have hvel : lVelocity (I := I) (fun r => Φ (alpha r)) s =
-      mfderiv I I Φ (alpha s) (lVelocity (I := I) alpha s) := by
-    change (mfderiv 𝓘(Real, Real) I (Φ ∘ alpha) s) (1 : Real) = _
-    rw [Φ.mfderiv_comp (by decide)]
-    rfl
   unfold lDensity lSpeedSq
   rw [scalar_pullback (I := I) S Φ]
   rw [show (solutionOnPullback (I := I) S Φ).base.metric (T - s) =
       Diffeomorph.pullbackMetric (I := I) (S.base.metric (T - s)) Φ from rfl]
-  rw [Diffeomorph.pullbackMetric_inner, hvel]
+  exact weightedDensity_pullback (g := fun t => S.base.metric (T - t))
+    Φ (fun t x => S.scalar (T - t) x) alpha s
 
 theorem lLength_pullback
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
@@ -52,9 +50,25 @@ theorem lLength_pullback
     lLength (solutionOnPullback (I := I) S Φ) T alpha a b =
       lLength S T (fun r => Φ (alpha r)) a b := by
   unfold lLength
-  apply intervalIntegral.integral_congr
-  intro s _
-  exact lDensity_pullback S Φ T alpha s
+  rw [show (∫ s in a..b, lDensity (solutionOnPullback (I := I) S Φ) T alpha s) =
+      ∫ s in a..b, weightedDensity
+        (fun t => Diffeomorph.pullbackMetric (I := I) (S.base.metric (T - t)) Φ)
+        (fun t x => S.scalar (T - t) (Φ x)) alpha s from by
+    apply intervalIntegral.integral_congr
+    intro s _
+    rw [lDensity_pullback S Φ T alpha s]
+    change weightedDensity (fun t => S.base.metric (T - t))
+        (fun t x => S.scalar (T - t) x) (Φ ∘ alpha) s =
+      weightedDensity (fun t => Diffeomorph.pullbackMetric (I := I) (S.base.metric (T - t)) Φ)
+        (fun t x => S.scalar (T - t) (Φ x)) alpha s
+    exact (weightedDensity_pullback (g := fun t => S.base.metric (T - t))
+      Φ (fun t x => S.scalar (T - t) x) alpha s).symm]
+  change weightedLength (fun t => Diffeomorph.pullbackMetric (I := I) (S.base.metric (T - t)) Φ)
+      (fun t x => S.scalar (T - t) (Φ x)) alpha a b =
+    weightedLength (fun t => S.base.metric (T - t))
+      (fun t x => S.scalar (T - t) x) (Φ ∘ alpha) a b
+  exact weightedLength_pullback (g := fun t => S.base.metric (T - t))
+    Φ (fun t x => S.scalar (T - t) x) alpha a b
 
 end Pullback
 
@@ -64,18 +78,10 @@ theorem lDensity_restrictOpen
     (T : Real) (gamma : Real → U) (s : Real) :
     lDensity (CheegerGromovCompactness.solutionOnRestrictOpen (I := I) S U) T gamma s =
       lDensity S T (fun r => (gamma r : M)) s := by
-  have hvel : lVelocity (I := I) (fun r => (gamma r : M)) s =
-      lVelocity (I := I) gamma s := by
-    unfold lVelocity
-    rw [mfderiv_subtypeVal_comp]
-    rfl
   unfold lDensity lSpeedSq
   rw [CheegerGromovCompactness.scalar_restrictOpen]
-  change Real.sqrt s *
-      (S.scalar (T - s) (gamma s : M) +
-        ((S.base.metric (T - s)).restrictOpen (I := I) U).inner
-          (gamma s) (lVelocity (I := I) gamma s) (lVelocity (I := I) gamma s)) = _
-  rw [SmoothRiemannianMetric.restrictOpen_inner, hvel]
+  exact weightedDensity_restrictOpen (g := fun t => S.base.metric (T - t))
+    (f := fun t x => S.scalar (T - t) x) U gamma s
 
 theorem lLength_restrictOpen
     (S : SolutionOn (I := I) (M := M) D)
@@ -84,9 +90,25 @@ theorem lLength_restrictOpen
     lLength (CheegerGromovCompactness.solutionOnRestrictOpen (I := I) S U) T gamma a b =
       lLength S T (fun s => (gamma s : M)) a b := by
   unfold lLength
-  apply intervalIntegral.integral_congr
-  intro s _
-  exact lDensity_restrictOpen S U T gamma s
+  rw [show (∫ s in a..b,
+      lDensity (CheegerGromovCompactness.solutionOnRestrictOpen (I := I) S U) T gamma s) =
+      ∫ s in a..b, weightedDensity (fun t => (S.base.metric (T - t)).restrictOpen U)
+        (fun t x => S.scalar (T - t) (x : M)) gamma s from by
+    apply intervalIntegral.integral_congr
+    intro s _
+    rw [lDensity_restrictOpen S U T gamma s]
+    change weightedDensity (fun t => S.base.metric (T - t))
+        (fun t x => S.scalar (T - t) x) (fun r => (gamma r : M)) s =
+      weightedDensity (fun t => (S.base.metric (T - t)).restrictOpen U)
+        (fun t x => S.scalar (T - t) (x : M)) gamma s
+    exact (weightedDensity_restrictOpen (g := fun t => S.base.metric (T - t))
+      (f := fun t x => S.scalar (T - t) x) U gamma s).symm]
+  change weightedLength (fun t => (S.base.metric (T - t)).restrictOpen U)
+      (fun t x => S.scalar (T - t) (x : M)) gamma a b =
+    weightedLength (fun t => S.base.metric (T - t))
+      (fun t x => S.scalar (T - t) x) (fun r => (gamma r : M)) a b
+  exact weightedLength_restrictOpen (g := fun t => S.base.metric (T - t))
+    (f := fun t x => S.scalar (T - t) x) U gamma a b
 
 section CrossModel
 
@@ -101,16 +123,13 @@ theorem lDensity_pullback_cross
     (T : ℝ) (alpha : ℝ → M) (s : ℝ) :
     lDensity (S.pullback Φ) T alpha s =
       lDensity S T (fun r => Φ (alpha r)) s := by
-  have hvel : lVelocity (I := J) (fun r => Φ (alpha r)) s =
-      mfderiv I J Φ (alpha s) (lVelocity (I := I) alpha s) := by
-    change (mfderiv 𝓘(ℝ, ℝ) J (Φ ∘ alpha) s) (1 : ℝ) = _
-    rw [Φ.mfderiv_comp (by decide)]
-    rfl
   unfold lDensity lSpeedSq
   rw [SolutionOn.pullback_scalar]
   rw [show (S.pullback Φ).base.metric (T - s) =
       Diffeomorph.pullbackMetricCross (S.base.metric (T - s)) Φ from rfl]
-  rw [Diffeomorph.pullbackMetricCross_inner, hvel]
+  exact weightedDensity_pullback_cross (M := M)
+    (g := fun t => S.base.metric (T - t))
+    Φ (fun t x => S.scalar (T - t) x) alpha s
 
 theorem lLength_pullback_cross
     (S : SolutionOn (I := J) (M := N) D) (Φ : M ≃ₘ⟮I, J⟯ N)
@@ -118,9 +137,27 @@ theorem lLength_pullback_cross
     lLength (S.pullback Φ) T alpha a b =
       lLength S T (fun r => Φ (alpha r)) a b := by
   unfold lLength
-  apply intervalIntegral.integral_congr
-  intro s _
-  exact lDensity_pullback_cross S Φ T alpha s
+  rw [show (∫ s in a..b, lDensity (S.pullback Φ) T alpha s) =
+      ∫ s in a..b, weightedDensity
+        (fun t => Diffeomorph.pullbackMetricCross (S.base.metric (T - t)) Φ)
+        (fun t x => S.scalar (T - t) (Φ x)) alpha s from by
+    apply intervalIntegral.integral_congr
+    intro s _
+    rw [lDensity_pullback_cross S Φ T alpha s]
+    change weightedDensity (fun t => S.base.metric (T - t))
+        (fun t x => S.scalar (T - t) x) (Φ ∘ alpha) s =
+      weightedDensity (fun t => Diffeomorph.pullbackMetricCross (S.base.metric (T - t)) Φ)
+        (fun t x => S.scalar (T - t) (Φ x)) alpha s
+    exact (weightedDensity_pullback_cross (M := M)
+      (g := fun t => S.base.metric (T - t))
+      Φ (fun t x => S.scalar (T - t) x) alpha s).symm]
+  change weightedLength (fun t => Diffeomorph.pullbackMetricCross (S.base.metric (T - t)) Φ)
+      (fun t x => S.scalar (T - t) (Φ x)) alpha a b =
+    weightedLength (fun t => S.base.metric (T - t))
+      (fun t x => S.scalar (T - t) x) (Φ ∘ alpha) a b
+  exact weightedLength_pullback_cross (M := M)
+    (g := fun t => S.base.metric (T - t))
+    Φ (fun t x => S.scalar (T - t) x) alpha a b
 
 end CrossModel
 
@@ -131,6 +168,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 set_option autoImplicit false
 
@@ -64,23 +65,22 @@ theorem not_kleinerLottApprox_prod {X : Type uX} [MetricSpace X] {V : Type uV} {
     [NormedAddCommGroup V] [MetricSpace Y] (v : V) (hv : ‖v‖ = 2) {p : X} {q : Y} {β : ℝ}
     (hβ : β ≤ 1 / 4) (hX : ∀ x, dist x p < 1)
     (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : V), q)) β) : False := by
-  have hβ0 := f.error_pos
   have hy : dist (WithLp.toLp 2 (v, q) : WithLp 2 (V × Y)) (WithLp.toLp 2 ((0 : V), q)) = 2 := by
     rw [WithLp.prod_dist_eq_add (by norm_num)]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self, dist_zero_right, hv,
       ENNReal.toReal_ofNat]
     rw [Real.zero_rpow two_ne_zero, add_zero, ← Real.rpow_mul (by norm_num)]
     norm_num
-  have hinv : 4 ≤ β⁻¹ := by
-    rw [le_inv_comm₀ (by norm_num) hβ0]; linarith
-  obtain ⟨x, hx, hxy⟩ := f.coverage_witness (WithLp.toLp 2 (v, q)) (by rw [hy]; linarith)
-  have hr := f.radial_error x hx
-  have h1 := dist_triangle (WithLp.toLp 2 (v, q) : WithLp 2 (V × Y)) (f.toFun x)
-    (WithLp.toLp 2 ((0 : V), q))
-  have h2 := hX x
-  rw [hy] at h1
-  have h3 := (abs_le.mp hr).2
-  linarith
+  have hcov : dist (WithLp.toLp 2 (v, q) : WithLp 2 (V × Y))
+      (WithLp.toLp 2 ((0 : V), q)) < β⁻¹ - β := by
+    have hβ0 := f.error_pos
+    have hinv : 4 ≤ β⁻¹ := by
+      rw [le_inv_comm₀ (by norm_num) hβ0]
+      linarith
+    rw [hy]
+    linarith
+  exact KleinerLottApprox.not_kleinerLottApprox_of_dist_lt_one_of_two_le_dist_of_dist_lt_inv_sub
+    hβ hX hy.ge hcov f
 
 theorem dihedralTiny_rescaled_dist_lt (p x : dihedralZeroSource) :
     @dist dihedralZeroSource (dihedralTinyMetricSpace.rescale (dihedralTinyRho p)⁻¹

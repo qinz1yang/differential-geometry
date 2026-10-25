@@ -12,8 +12,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold _root_.Topology ContDiff BigOperators
+open Bundle _root_.Manifold Set DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -42,104 +42,6 @@ private theorem prod_open_nhds {S U : Set M} (hS : IsOpen S) {x₀ : M} (hx₀ :
   have hSsubU : S ⊆ U := hSU
   exact ⟨J, self_mem_nhdsWithin, S, mem_nhdsWithin_of_mem_nhds (hS.mem_nhds hx₀),
     fun p hp => hp⟩
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-private lemma local_frame_eq_chart
-    (α : M) {x : M}
-    (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
-    (i : Fin (Module.finrank Real E)) :
-    (trivializationAt E (TangentSpace I) α).localFrame (chartModelBasis E) i x =
-      chartBasisVecFiber (I := I) α i x := by
-  rw [(trivializationAt E (TangentSpace I) α).localFrame_apply_of_mem_baseSet
-    (chartModelBasis E) hx]
-  rw [Bundle.Trivialization.basisAt, Module.Basis.map_apply]
-  change ((trivializationAt E (TangentSpace I) α).linearEquivAt Real x hx).symm
-      (chartModelBasis E i) =
-    (trivializationAt E (TangentSpace I) α).symmL Real x (chartModelBasis E i)
-  rw [(trivializationAt E (TangentSpace I) α).symmL_apply hx]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private lemma local_chr_eq_chart
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
-    (i j k : Fin (Module.finrank Real E)) :
-    let e := trivializationAt E (TangentSpace I) α
-    let frame := e.localFrame (chartModelBasis E)
-    let hframe := e.isLocalFrameOn_localFrame_baseSet I (1 : WithTop ℕ∞)
-      (chartModelBasis E)
-    christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
-      chartChristoffel (I := I) g α i j k (extChartAt I α x) := by
-  dsimp
-  let e := trivializationAt E (TangentSpace I) α
-  let frame := e.localFrame (chartModelBasis E)
-  let hframe := e.isLocalFrameOn_localFrame_baseSet I (1 : WithTop ℕ∞)
-    (chartModelBasis E)
-  have hxbase : x ∈ e.baseSet := by
-    simpa only [e] using chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
-  have hcov :
-      (metricCov (I := I) g) (frame j) x (frame i x) =
-        ∑ l : Fin (Module.finrank Real E),
-          chartChristoffel (I := I) g α i j l (extChartAt I α x) •
-            frame l x := by
-    have hframe_diff :=
-      (hframe.contMDiffAt e.open_baseSet hxbase j).mdifferentiableAt (by simp)
-    have hchart_diff :=
-      chartBasisVec_alpha_mdifferentiableAt (I := I) α j hx
-    have hev :
-        (fun y : M => frame j y) =ᶠ[𝓝 x]
-          (fun y : M => chartBasisVecFiber (I := I) α j y) := by
-      filter_upwards [e.open_baseSet.mem_nhds hxbase] with y hy
-      exact local_frame_eq_chart (I := I) α hy j
-    have hcov_congr :
-        (metricCov (I := I) g).toFun (frame j) x =
-          (LeviCivita (I := I) g).toFun
-            (fun y : M => chartBasisVecFiber (I := I) α j y) x := by
-      change
-        (LeviCivita (I := I) g).toFun (frame j) x =
-          (LeviCivita (I := I) g).toFun
-            (fun y : M => chartBasisVecFiber (I := I) α j y) x
-      exact
-        (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-          hframe_diff hchart_diff Filter.univ_mem hev
-    calc
-      (metricCov (I := I) g) (frame j) x (frame i x) =
-          (LeviCivita (I := I) g).toFun
-            (fun y : M => chartBasisVecFiber (I := I) α j y) x
-            (frame i x) :=
-        congrArg (fun L => L (frame i x)) hcov_congr
-      _ = (LeviCivita (I := I) g).toFun
-            (fun y : M => chartBasisVecFiber (I := I) α j y) x
-            (chartBasisVecFiber (I := I) α i x) := by
-        have hi : frame i x = chartBasisVecFiber (I := I) α i x := by
-          simpa only [frame, e] using local_frame_eq_chart (I := I) α hxbase i
-        rw [hi]
-      _ = ∑ l : Fin (Module.finrank Real E),
-            chartChristoffel (I := I) g α i j l (extChartAt I α x) •
-              chartBasisVecFiber (I := I) α l x :=
-        LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g α i j hx
-      _ = ∑ l : Fin (Module.finrank Real E),
-            chartChristoffel (I := I) g α i j l (extChartAt I α x) •
-              frame l x := by
-        refine Finset.sum_congr rfl fun l _ => ?_
-        have hl : frame l x = chartBasisVecFiber (I := I) α l x := by
-          simpa only [frame, e] using local_frame_eq_chart (I := I) α hxbase l
-        rw [hl]
-  have hcoeff (l : Fin (Module.finrank Real E)) :
-      hframe.coeff k x (frame l x) = if l = k then 1 else 0 := by
-    rw [hframe.coeff_apply_of_mem hxbase]
-    change
-      ((hframe.toBasisAt hxbase).repr
-        (e.localFrame (chartModelBasis E) l x)) k =
-          if l = k then 1 else 0
-    rw [← hframe.toBasisAt_coe hxbase l]
-    rw [(hframe.toBasisAt hxbase).repr_self]
-    simp [Finsupp.single_apply]
-  change christoffelSymbolInFrame (metricCov (I := I) g) frame hframe x i j k =
-    chartChristoffel (I := I) g α i j k (extChartAt I α x)
-  rw [christoffelSymbolInFrame_eval, hcov, map_sum]
-  simp only [map_smul, hcoeff]
-  simp
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem nablaChartJoint

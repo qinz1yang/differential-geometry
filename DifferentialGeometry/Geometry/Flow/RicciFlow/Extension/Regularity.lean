@@ -24,7 +24,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 open DifferentialGeometry.Integral
 open DifferentialGeometry.Integral.Measure

@@ -41,7 +41,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection (LeviCivita)
 open DifferentialGeometry.Geometry.Operator
   (gradientFun gradientFun_const_smul laplacian laplacian_smul_at)
-open scoped Manifold ContDiff _root_.Topology Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

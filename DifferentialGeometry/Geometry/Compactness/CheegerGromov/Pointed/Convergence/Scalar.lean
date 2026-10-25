@@ -10,11 +10,11 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open _root_.Bundle Filter Manifold Set
+open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Topology ContDiff Manifold
+open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
 
@@ -201,11 +201,11 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open _root_.Bundle Filter Manifold Set
+open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Topology ContDiff Manifold
+open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
 
@@ -397,11 +397,11 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open _root_.Bundle Filter Manifold Set
+open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Topology ContDiff Manifold
+open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
 
@@ -513,7 +513,7 @@ end
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

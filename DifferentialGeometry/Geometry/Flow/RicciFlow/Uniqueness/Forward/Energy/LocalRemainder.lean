@@ -9,12 +9,12 @@ open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffSq metricDiffSq_def reLower reLowerDefSq_le reLowerPair
     reLowerPairSq_le traceNormSq_le)
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold _root_.Topology ContDiff BigOperators
+open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

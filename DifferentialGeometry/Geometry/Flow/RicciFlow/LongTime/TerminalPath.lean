@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.PathLength.RestrictOpen
 
 set_option autoImplicit false
 
@@ -25,14 +26,7 @@ theorem pathLength_restrictOpen {M : Type u} [TopologicalSpace M] [ChartedSpace 
     (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) :
     metricPathELength (g.restrictOpen U) γ 0 1 =
       metricPathELength g ((Subtype.val : U → M) ∘ γ) 0 1 := by
-  rw [metricPathELength_eq, metricPathELength_eq]
-  apply setLIntegral_congr_fun measurableSet_Ioo
-  intro s _
-  dsimp only
-  rw [mfderiv_comp_apply s ((contMDiff_subtype_val (I := ThreeModel) (n := ∞) (U := U)).mdifferentiableAt (by simp))
-    (hγ.mdifferentiableAt (by norm_num))]
-  rw [DifferentialGeometry.mfderiv_subtype_val]
-  rfl
+  exact metricPathELength_restrictOpen g U γ hγ
 
 def terminalPathSolution {P : OrientedThreeStage.{u}} {a b : ℝ}
     {G : P.IncomingSlab a b} (L : G.TerminalLimitMetric) :
@@ -80,7 +74,7 @@ theorem incoming_path_estimate {P : OrientedThreeStage.{u}} {a b : ℝ}
       have hlenEq : metricPathELength (S.base.metric t) γ 0 1 =
           metricPathELength (G.flow.base.metric t) (Subtype.val ∘ γ) 0 1 := by
         rw [heq]
-        exact pathLength_restrictOpen _ _ _ hγ
+        exact metricPathELength_restrictOpen _ _ _ hγ
       have hγval : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (Subtype.val ∘ γ) :=
         (contMDiff_subtype_val (n := 1)).comp hγ
       have hd := edistOf_le_metricPathELength (G.flow.base.metric t) hz.1
@@ -103,7 +97,7 @@ theorem incoming_path_estimate {P : OrientedThreeStage.{u}} {a b : ℝ}
   obtain ⟨hL, _, hcurv⟩ := hresult t ⟨ht.1, ht.2.le⟩
   have heq : S.base.metric t = (G.flow.base.metric t).restrictOpen G.terminalRegularOpen :=
     L.extendedMetric_before ht.2
-  rw [heq, pathLength_restrictOpen _ _ _ hγ, htop] at hL
+  rw [heq, metricPathELength_restrictOpen _ _ _ hγ, htop] at hL
   refine ⟨hL, ?_⟩
   intro z hz
   have h := hcurv z hz

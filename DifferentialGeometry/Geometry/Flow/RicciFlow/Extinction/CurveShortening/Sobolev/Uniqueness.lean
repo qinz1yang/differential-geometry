@@ -4,6 +4,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CurveRepresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TimeTranslation
 import DifferentialGeometry.Analysis.Calculus.InitialInterval
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+
+open private
+  circleFirstJet
+  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
+DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
 open private
   ScalarVectorTimeCoefficients.radius
@@ -47,8 +53,6 @@ open private
   DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 
 open private
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet
   ambientSobolev
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientSobolev
   scalarH1ToContinuous_ambientSobolev
@@ -63,7 +67,7 @@ open private
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.initial_diffusion_coefficients
   ambientCoefficients_eval_of_eq_circleFirstJet
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_eval_of_eq_circleFirstJet from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
 open private
   scalarVectorTimeCoefficients_rhs_continuousOn

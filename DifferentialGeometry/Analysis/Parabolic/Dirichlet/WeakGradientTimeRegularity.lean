@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MixedWeakDerivative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 
 noncomputable section
 
@@ -56,13 +58,14 @@ theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
     exact Measure.restrict_le_self
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono hμle (Measure.restrict_mono hsub le_rfl)
-  have hU : LocallyIntegrable U ν :=
-    ((Lp.memLp U).mono_measure hmeasure).locallyIntegrable one_le_two
   have hshift : MeasurePreserving (fun s : ℝ => a + s)
       (timeMeasure (b - a)) μ := by
     rw [← hμ]
     exact measurePreserving_add_right_timeMeasure_restrict hI
   intro i
+  have hU : MemLp U 2 ν := (Lp.memLp U).mono_measure hmeasure
+  let U₀ : Lp ℝ 2 ν := hU.toLp U
+  have hU₀ : (U₀ : ℝ × EuStd → ℝ) =ᵐ[ν] U := hU.coeFn_toLp
   let V := dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
   have hVi : MemLp V 2 ν := (Lp.memLp V).mono_measure hmeasure
   let V₀ : Lp ℝ 2 ν := hVi.toLp V
@@ -72,22 +75,21 @@ theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
     exact ((hasWeakPartialDeriv_dirichletLocalSpacetimeWeakPartialLp q α
       hΩ hΩc hΩs (timeMeasure T) i u).filter_mono (ae_mono hμle)).mono
       (fun t ht => ht.restrict hΩ₀ hsub)
-  have hweak : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
+  have hspace : ∀ᵐ t ∂volume.restrict (Icc a b), DeGiorgi.HasWeakPartialDeriv i
+      (fun z => V₀ (t, z)) (fun z => U₀ (t, z)) Ω₀ := by
+    filter_upwards [hfirst, Measure.ae_ae_of_ae_prod hV₀,
+      Measure.ae_ae_of_ae_prod hU₀] with t ht heV heU
+    exact DeGiorgi.HasWeakPartialDeriv.congr_ae ht
+      (Filter.EventuallyEq.symm heU) (Filter.EventuallyEq.symm heV)
+  have htime : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
       HasCompactSupport φ → tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
-      (∫ p, V₀ p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, DR i p * φ p ∂ν := by
+      (∫ p, U₀ p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, R p * φ p ∂ν := by
     intro φ hφ hφc hφs
-    have hcongr : (∫ p, V₀ p * fderiv ℝ φ p (1, 0) ∂ν) =
-        ∫ p, V p * fderiv ℝ φ p (1, 0) ∂ν :=
-      integral_congr_ae (hV₀.mono
-        (fun p hp => congrArg (fun v => v * fderiv ℝ φ p (1, 0)) hp))
-    exact hcongr.trans
-      (Sobolev.Euclidean.integral_fderiv_prod_left_eq_neg_of_weak_partials (1 : ℝ) i
-        hU (hVi.locallyIntegrable one_le_two)
-        ((Lp.memLp R).locallyIntegrable one_le_two)
-        ((Lp.memLp (DR i)).locallyIntegrable one_le_two)
-        hfirst (hDR i) hR hφ hφc hφs)
-  refine Exists.elim (exists_timeH1_of_spacetime_weak_deriv hab hΩ₀ V₀ (DR i) hweak) ?_
-  intro w hwae
+    refine (integral_congr_ae ?_).trans (hR φ hφ hφc hφs)
+    filter_upwards [hU₀] with p hp
+    rw [hp]
+  obtain ⟨w, hw⟩ := exists_timeH1_of_weak_spatial_deriv hab hΩ₀ U₀ R V₀ (DR i) i
+    hspace (hDR i) htime
   have hP₀ : ∀ᵐ t ∂μ, (fun x => V₀ (t, x)) =ᵐ[volume.restrict Ω₀]
       dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) := by
     have hc := (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs
@@ -96,7 +98,7 @@ theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
       (fun t h => Filter.EventuallyEq.trans h.1
         (ae_restrict_of_ae_restrict_of_subset hsub h.2))
   refine ⟨w, ?_⟩
-  exact (hwae.and (hshift.quasiMeasurePreserving.ae hP₀)).mono
+  exact (hw.and (hshift.quasiMeasurePreserving.ae hP₀)).mono
     (fun s h => ⟨Filter.EventuallyEq.trans h.1.1 h.2, h.1.2⟩)
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

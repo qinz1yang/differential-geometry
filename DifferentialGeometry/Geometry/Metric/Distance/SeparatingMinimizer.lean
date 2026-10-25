@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+import DifferentialGeometry.Topology.MetricSpace.MinimizingCrossing
 
 set_option autoImplicit false
 noncomputable section
@@ -40,33 +41,9 @@ theorem exists_minimizing_segment_across_open_embedding_sides
   refine ⟨gamma, hstart, hend, hsmooth, hmem, hmin, ?_⟩
   let length := (riemannianEDistOf g (E a) (E b)).toReal
   have hlength : 0 ≤ length := ENNReal.toReal_nonneg
-  let G : ℝ → U := fun t =>
-    ⟨gamma (projIcc 0 length hlength t),
-      hcapture (hmem _ (projIcc 0 length hlength t).property)⟩
-  let lifted : ℝ → A := fun t => E.symm (G t)
-  have hGc : Continuous G :=
-    ((hsmooth.continuousOn.domRestrict.comp continuous_projIcc).subtype_mk _)
-  have hcont : Continuous lifted := E.symm.continuous.comp hGc
-  have hround (t : ℝ) (ht : t ∈ Icc 0 length) : (E (lifted t) : M) = gamma t := by
-    have hh := congrArg Subtype.val (E.apply_symm_apply (G t))
-    change (E (lifted t) : M) = gamma (projIcc 0 length hlength t) at hh
-    simpa only [projIcc_of_mem hlength ht] using hh
-  have hstartLift : lifted 0 = a := E.injective (Subtype.ext
-    ((hround 0 ⟨le_rfl, hlength⟩).trans hstart))
-  have hendLift : lifted length = b := E.injective (Subtype.ext
-    ((hround length ⟨hlength, le_rfl⟩).trans hend))
-  have hcross : ∃ t ∈ Icc 0 length, lifted t ∈ S := by
-    by_contra hnone
-    have havoid : lifted '' Icc 0 length ⊆ Sᶜ := by
-      rintro z ⟨t, ht, rfl⟩ hS
-      exact hnone ⟨t, ht, hS⟩
-    rcases d.subset_left_or_subset_right
-      (isPreconnected_Icc.image lifted hcont.continuousOn) havoid with hl | hr
-    · exact disjoint_left.mp d.disjoint
-        (hendLift ▸ hl ⟨length, ⟨hlength, le_rfl⟩, rfl⟩) hb
-    · exact disjoint_left.mp d.disjoint ha
-        (hstartLift ▸ hr ⟨0, ⟨le_rfl, hlength⟩, rfl⟩)
-  obtain ⟨t, ht, htS⟩ := hcross
-  exact ⟨t, ht, lifted t, htS, hround t ht⟩
+  have hγU : ∀ t ∈ Icc 0 length, gamma t ∈ U := fun t ht => hcapture (hmem t ht)
+  obtain ⟨t, ht, htS⟩ := Metric.exists_mem_separator_of_continuousOn U E d a b hlength
+    hstart hend hsmooth.continuousOn hγU ha hb
+  exact ⟨t, ht, htS⟩
 
 end DifferentialGeometry.Geometry.Riemannian

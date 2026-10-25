@@ -11,6 +11,8 @@ import Mathlib.Tactic
 import Mathlib.Topology.Order.OrderClosed
 import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
+import DifferentialGeometry.Analysis.Convex.MulLogTangent
+import DifferentialGeometry.Analysis.Convex.SpectralRegion
 
 set_option autoImplicit false
 
@@ -889,68 +891,64 @@ theorem hamiltonIveyBarrier_reaction_derivative_pos_on_boundary
 def hamiltonIveyTangentLine (K τ a X : Real) : Real :=
   a * X - K * Real.exp (a + 2) / (1 + 2 * K * τ)
 
+private theorem hamiltonIveyBarrier_eq_scaled_mul_log {K τ : ℝ} (hK : 0 < K)
+    (hτ : 0 ≤ τ) {X : ℝ} (hX : 0 < X) :
+    hamiltonIveyBarrier K τ X =
+      (K / (1 + 2 * K * τ)) *
+        ((X * (1 + 2 * K * τ) / K) *
+          (Real.log (X * (1 + 2 * K * τ) / K) - 3)) := by
+  let D : ℝ := 1 + 2 * K * τ
+  have hDpos : 0 < D := by
+    dsimp [D]
+    nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
+  have hlog : Real.log (X * D / K) = Real.log X + Real.log D - Real.log K := by
+    rw [Real.log_div (mul_pos hX hDpos).ne' hK.ne', Real.log_mul hX.ne' hDpos.ne']
+  unfold hamiltonIveyBarrier
+  rw [Real.log_div hX.ne' hK.ne', hlog]
+  dsimp [D]
+  field_simp [hK.ne']
+  ring
+
 theorem hamiltonIveyTangentLine_le_hamiltonIveyBarrier
     {K τ a X : Real} (hK : 0 < K) (hτ : 0 ≤ τ) (hX : 0 ≤ X) :
     hamiltonIveyTangentLine K τ a X ≤ hamiltonIveyBarrier K τ X := by
+  let D : ℝ := 1 + 2 * K * τ
+  have hDpos : 0 < D := by
+    dsimp [D]
+    nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
+  let y : ℝ := X * D / K
+  have hy : 0 ≤ y := by
+    dsimp [y]
+    positivity
+  have hgen : a * y - Real.exp (a + 2) ≤ y * (Real.log y - 3) := by
+    have h := mul_log_add_mul_le_tangent (-3) a y hy
+    convert h using 2
+    all_goals ring
+  have htan : hamiltonIveyTangentLine K τ a X =
+      (K / D) * (a * y - Real.exp (a + 2)) := by
+    unfold hamiltonIveyTangentLine
+    dsimp [y]
+    field_simp [hK.ne', hDpos.ne']
+    ring
   by_cases hX0 : X = 0
   · subst X
-    unfold hamiltonIveyTangentLine hamiltonIveyBarrier
-    have hD : 0 < 1 + 2 * K * τ := by
-      nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
-    have hexp : 0 < K * Real.exp (a + 2) / (1 + 2 * K * τ) := by positivity
-    linarith
+    have hbar : hamiltonIveyBarrier K τ 0 = 0 := by
+      unfold hamiltonIveyBarrier
+      simp
+    rw [htan, hbar]
+    dsimp [y]
+    have hleft : a * (0 * D / K) - Real.exp (a + 2) ≤ 0 := by
+      have hexp : 0 < Real.exp (a + 2) := Real.exp_pos _
+      simp
+      linarith
+    have hm := mul_le_mul_of_nonneg_left hleft (div_nonneg hK.le hDpos.le)
+    simpa using hm
   · have hXpos : 0 < X := lt_of_le_of_ne hX (Ne.symm hX0)
-    let D : Real := 1 + 2 * K * τ
-    let y : Real := X * D / K
-    let z : Real := a + 2 - Real.log y
-    have hDpos : 0 < D := by
-      dsimp [D]
-      nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
-    have hypos : 0 < y := by
-      dsimp [y]
-      positivity
-    have hz : z + 1 ≤ Real.exp z := by
-      dsimp [z]
-      exact Real.add_one_le_exp (a + 2 - Real.log y)
-    have hwle : (z + 1) * Real.exp (-z) ≤ 1 := by
-      have hmul := mul_le_mul_of_nonneg_right hz (le_of_lt (Real.exp_pos (-z)))
-      have hcalc : Real.exp z * Real.exp (-z) = 1 := by
-        rw [← Real.exp_add]
-        simp
-      nlinarith
-    have hexp_eq : Real.exp (a + 2) * Real.exp (-z) = y := by
-      dsimp [z]
-      rw [← Real.exp_add]
-      have hsum : a + 2 + -(a + 2 - Real.log y) = Real.log y := by ring
-      rw [hsum, Real.exp_log hypos]
-    have hwy : y * (z + 1) ≤ Real.exp (a + 2) := by
-      have hmul := mul_le_mul_of_nonneg_left hwle (le_of_lt (Real.exp_pos (a + 2)))
-      calc
-        y * (z + 1) = Real.exp (a + 2) * ((z + 1) * Real.exp (-z)) := by
-          rw [← hexp_eq]
-          ring
-        _ ≤ Real.exp (a + 2) := by
-          simpa using hmul
-    have hbracket : 0 ≤ Real.exp (a + 2) - y * (z + 1) := sub_nonneg.mpr hwy
-    have hlogy : Real.log y = Real.log X + Real.log D - Real.log K := by
-      dsimp [y]
-      rw [Real.log_div (mul_pos hXpos hDpos).ne' hK.ne']
-      rw [Real.log_mul hXpos.ne' hDpos.ne']
-    have hlogXK : Real.log (X / K) = Real.log X - Real.log K :=
-      Real.log_div hXpos.ne' hK.ne'
-    have hlogD : Real.log (1 + 2 * K * τ) = Real.log D := by
-      dsimp [D]
-    have hdiff : hamiltonIveyBarrier K τ X - hamiltonIveyTangentLine K τ a X =
-        K / D * (Real.exp (a + 2) - y * (z + 1)) := by
-      unfold hamiltonIveyBarrier hamiltonIveyTangentLine
-      dsimp [D, y, z]
-      rw [hlogy, hlogXK, hlogD]
-      field_simp [hK.ne', hDpos.ne']
-      ring_nf
-    have hnonneg : 0 ≤ hamiltonIveyBarrier K τ X - hamiltonIveyTangentLine K τ a X := by
-      rw [hdiff]
-      exact mul_nonneg (div_nonneg hK.le hDpos.le) hbracket
-    linarith
+    have hbar : hamiltonIveyBarrier K τ X =
+        (K / D) * (y * (Real.log y - 3)) := by
+      simpa [D, y] using hamiltonIveyBarrier_eq_scaled_mul_log hK hτ hXpos
+    rw [htan, hbar]
+    exact mul_le_mul_of_nonneg_left hgen (div_nonneg hK.le hDpos.le)
 
 theorem pinchHeight_le_linear_sectionalSum_of_barrier
     {K τ X S δ : Real} (hK : 0 < K) (hδ : 0 < δ) (hτ : 0 ≤ τ)
@@ -980,42 +978,74 @@ theorem pinchHeight_le_linear_sectionalSum_of_barrier
 theorem hamiltonIveyTangentLine_initial_le_neg_three_mul
     {K a X : Real} (hK : 0 < K) (hX : 0 ≤ X) (hXK : X ≤ K) :
     hamiltonIveyTangentLine K 0 a X ≤ -3 * X := by
-  unfold hamiltonIveyTangentLine
-  norm_num
-  have hE : a + 3 ≤ Real.exp (a + 2) := by
-    have hE0 := Real.add_one_le_exp (a + 2)
-    have hsum : a + 2 + 1 = a + 3 := by ring
-    simpa [hsum] using hE0
-  have hEpos : 0 < Real.exp (a + 2) := Real.exp_pos _
-  by_cases hcoef : 0 ≤ a + 3
-  · have h1 := mul_le_mul_of_nonneg_left hXK (le_of_lt hEpos)
-    have h2 := mul_le_mul_of_nonneg_right hE hX
-    have h12 : (a + 3) * X ≤ Real.exp (a + 2) * K := h2.trans h1
-    nlinarith
-  · have hleft : (a + 3) * X ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (le_of_lt (lt_of_not_ge hcoef)) hX
-    nlinarith [hleft, mul_nonneg hK.le hEpos.le]
+  have hbase := hamiltonIveyTangentLine_le_hamiltonIveyBarrier
+    (K := K) (τ := 0) (a := a) (X := X) hK le_rfl hX
+  have hbar : hamiltonIveyBarrier K 0 X ≤ -3 * X := by
+    have hdiv : 0 ≤ X / K := div_nonneg hX hK.le
+    have hdivle : X / K ≤ 1 := by
+      rw [div_le_one hK]
+      exact hXK
+    have hlog : Real.log (X / K) ≤ 0 := Real.log_nonpos hdiv hdivle
+    unfold hamiltonIveyBarrier
+    norm_num
+    nlinarith [mul_nonpos_of_nonneg_of_nonpos hX hlog]
+  exact hbase.trans hbar
+
+theorem hamiltonIveyTangentLine_eq_barrier_at_tangent_point
+    {K τ a : Real} (hK : 0 < K) (hτ : 0 ≤ τ) :
+    hamiltonIveyTangentLine K τ a (K * Real.exp (a + 2) / (1 + 2 * K * τ)) =
+      hamiltonIveyBarrier K τ (K * Real.exp (a + 2) / (1 + 2 * K * τ)) := by
+  let D : ℝ := 1 + 2 * K * τ
+  let X : ℝ := K * Real.exp (a + 2) / D
+  have hDpos : 0 < D := by
+    dsimp [D]
+    nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
+  have hXpos : 0 < X := by
+    dsimp [X]
+    positivity
+  have htan : hamiltonIveyTangentLine K τ a X =
+      (K / D) * (a * Real.exp (a + 2) - Real.exp (a + 2)) := by
+    unfold hamiltonIveyTangentLine
+    dsimp [X]
+    field_simp [hK.ne', hDpos.ne']
+    ring
+  have hbar : hamiltonIveyBarrier K τ X =
+      (K / (1 + 2 * K * τ)) *
+        (Real.exp (a + 2) * (Real.log (Real.exp (a + 2)) - 3)) := by
+    have h := hamiltonIveyBarrier_eq_scaled_mul_log hK hτ hXpos
+    have hy : X * (1 + 2 * K * τ) / K = Real.exp (a + 2) := by
+      dsimp [X, D]
+      field_simp [hK.ne', hDpos.ne']
+    rw [hy] at h
+    exact h
+  change hamiltonIveyTangentLine K τ a X = hamiltonIveyBarrier K τ X
+  rw [htan, hbar]
+  have hgen : a * Real.exp (a + 2) - Real.exp (a + 2) =
+      Real.exp (a + 2) * (Real.log (Real.exp (a + 2)) - 3) := by
+    have h := mul_log_add_mul_eq_tangent (-3) a
+    have harg : a + 3 - 1 = a + 2 := by ring
+    simpa [harg, sub_eq_add_neg] using h
+  rw [hgen]
 
 theorem hamiltonIveyBarrier_eq_tangentLine_of_slope
     {K τ X : Real} (hK : 0 < K) (hτ : 0 ≤ τ) (hX : 0 < X) :
     hamiltonIveyBarrier K τ X =
       hamiltonIveyTangentLine K τ
         (Real.log (X * (1 + 2 * K * τ) / K) - 2) X := by
-  unfold hamiltonIveyBarrier hamiltonIveyTangentLine
   have hD : 0 < 1 + 2 * K * τ := by
     nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
   have harg : 0 < X * (1 + 2 * K * τ) / K := by positivity
-  have hlog : Real.log (X / K) + Real.log (1 + 2 * K * τ) =
-      Real.log (X * (1 + 2 * K * τ) / K) := by
-    rw [Real.log_div hX.ne' hK.ne']
-    rw [Real.log_div (mul_pos hX hD).ne' hK.ne']
-    rw [Real.log_mul hX.ne' hD.ne']
-    ring
-  rw [hlog]
-  rw [show Real.log (X * (1 + 2 * K * τ) / K) - 2 + 2 =
-      Real.log (X * (1 + 2 * K * τ) / K) by ring]
-  rw [Real.exp_log harg]
-  field_simp [hK.ne', hD.ne']
-  ring
+  let a : ℝ := Real.log (X * (1 + 2 * K * τ) / K) - 2
+  have ha : K * Real.exp (a + 2) / (1 + 2 * K * τ) = X := by
+    dsimp [a]
+    rw [show Real.log (X * (1 + 2 * K * τ) / K) - 2 + 2 =
+        Real.log (X * (1 + 2 * K * τ) / K) by ring,
+      Real.exp_log harg]
+    field_simp [hK.ne', hD.ne']
+  have h := hamiltonIveyTangentLine_eq_barrier_at_tangent_point
+    (K := K) (τ := τ) (a := a) hK hτ
+  rw [ha] at h
+  exact h.symm
 
 theorem exists_hamiltonIveyTangentLine_eq_barrier
     {K τ X : Real} (hK : 0 < K) (hτ : 0 ≤ τ) (hX : 0 < X) :
@@ -1193,26 +1223,6 @@ theorem hamiltonIveyConvexBarrier_failure_pinch_pos
   rw [hmaxval] at hfail
   exact hfail
 
-theorem hamiltonIveyTangentLine_eq_barrier_at_tangent_point
-    {K τ a : Real} (hK : 0 < K) (hτ : 0 ≤ τ) :
-    hamiltonIveyTangentLine K τ a (K * Real.exp (a + 2) / (1 + 2 * K * τ)) =
-      hamiltonIveyBarrier K τ (K * Real.exp (a + 2) / (1 + 2 * K * τ)) := by
-  unfold hamiltonIveyTangentLine hamiltonIveyBarrier
-  have hD : 0 < 1 + 2 * K * τ := by
-    nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
-  have hXpos : 0 < K * Real.exp (a + 2) / (1 + 2 * K * τ) := by positivity
-  have hlog : Real.log (K * Real.exp (a + 2) / (1 + 2 * K * τ) / K) +
-      Real.log (1 + 2 * K * τ) = a + 2 := by
-    have h1 : K * Real.exp (a + 2) / (1 + 2 * K * τ) / K =
-        Real.exp (a + 2) / (1 + 2 * K * τ) := by
-      field_simp [hK.ne', hD.ne']
-    rw [h1, Real.log_div (Real.exp_pos (a + 2)).ne' hD.ne',
-      Real.log_exp]
-    ring
-  rw [hlog]
-  field_simp [hK.ne', hD.ne']
-  ring
-
 def sectionalReactionMatrix3 (l : Fin 3 → Real) : Matrix (Fin 3) (Fin 3) Real :=
   fun i j =>
     if i = j then
@@ -1382,92 +1392,82 @@ theorem hamiltonIveyBarrier_monotoneOn_of_exp_two_le
     MonotoneOn (hamiltonIveyBarrier K τ)
       (Set.Ici (K * Real.exp 2 / (1 + 2 * K * τ))) := by
   intro x hx y hy hxy
-  let D : Real := 1 + 2 * K * τ
+  let D : ℝ := 1 + 2 * K * τ
   have hDpos : 0 < D := by
     dsimp [D]
     nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
-  have hx0 : 0 < K * Real.exp 2 / D := by positivity
-  have hxpos : 0 < x := lt_of_lt_of_le hx0 hx
+  have hxpos : 0 < x := by
+    have hx0 : 0 < K * Real.exp 2 / D := by positivity
+    exact lt_of_lt_of_le hx0 (by simpa [D] using hx)
   have hypos : 0 < y := lt_of_lt_of_le hxpos hxy
-  have hargpos : 0 < x * D / K := by positivity
-  have hle : Real.exp 2 ≤ x * D / K := by
-    have hmul := mul_le_mul_of_nonneg_right hx (le_of_lt hDpos)
-    have hcalc : (K * Real.exp 2 / D) * D = K * Real.exp 2 := by
-      field_simp [hDpos.ne']
-    rw [hcalc] at hmul
-    have hmul2 := mul_le_mul_of_nonneg_left hmul (le_of_lt (inv_pos.mpr hK))
-    have hcalc2 : K⁻¹ * (K * Real.exp 2) = Real.exp 2 := by
-      field_simp [hK.ne']
-    have hcalc3 : K⁻¹ * (x * D) = x * D / K := by ring
-    rw [hcalc2, hcalc3] at hmul2
-    exact hmul2
-  have hlog : 2 ≤ Real.log (x * D / K) := by
-    simpa [Real.log_exp] using (Real.log_le_log_iff (Real.exp_pos 2) hargpos).2 hle
-  let a : Real := Real.log (x * (1 + 2 * K * τ) / K) - 2
-  have ha : 0 ≤ a := by
-    dsimp [a]
-    change 0 ≤ Real.log (x * D / K) - 2
-    linarith [hlog]
-  have hline_le := hamiltonIveyTangentLine_le_hamiltonIveyBarrier
-    (K := K) (τ := τ) (a := a) (X := y) hK hτ (le_of_lt hypos)
-  have hline_eq : hamiltonIveyBarrier K τ x = hamiltonIveyTangentLine K τ a x := by
-    dsimp [a, D]
-    exact hamiltonIveyBarrier_eq_tangentLine_of_slope hK hτ hxpos
-  have hlin_inc : hamiltonIveyTangentLine K τ a x ≤ hamiltonIveyTangentLine K τ a y := by
-    unfold hamiltonIveyTangentLine
-    exact sub_le_sub_right (mul_le_mul_of_nonneg_left hxy ha) _
-  calc
-    hamiltonIveyBarrier K τ x = hamiltonIveyTangentLine K τ a x := hline_eq
-    _ ≤ hamiltonIveyTangentLine K τ a y := hlin_inc
-    _ ≤ hamiltonIveyBarrier K τ y := hline_le
+  have hxE : Real.exp 2 ≤ x * D / K := by
+    have hmul : K * Real.exp 2 ≤ x * D := by
+      calc
+        K * Real.exp 2 = (K * Real.exp 2 / D) * D :=
+          (div_mul_cancel₀ (K * Real.exp 2) hDpos.ne').symm
+        _ ≤ x * D := mul_le_mul_of_nonneg_right (by simpa [D] using hx) hDpos.le
+    have hmul' : Real.exp 2 * K ≤ x * D := by simpa [mul_comm] using hmul
+    exact (le_div_iff₀ hK).2 hmul'
+  have hyE : Real.exp 2 ≤ y * D / K := by
+    have hmul : K * Real.exp 2 ≤ y * D := by
+      calc
+        K * Real.exp 2 = (K * Real.exp 2 / D) * D :=
+          (div_mul_cancel₀ (K * Real.exp 2) hDpos.ne').symm
+        _ ≤ y * D := mul_le_mul_of_nonneg_right (by simpa [D] using hy) hDpos.le
+    have hmul' : Real.exp 2 * K ≤ y * D := by simpa [mul_comm] using hmul
+    exact (le_div_iff₀ hK).2 hmul'
+  have hxy' : x * D / K ≤ y * D / K := by
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hxy hDpos.le) hK.le
+  have hxE' : x * D / K ∈ Set.Ici (Real.exp (-(-3 : ℝ) - 1)) := by
+    rw [show -(-3 : ℝ) - 1 = 2 by norm_num]
+    exact hxE
+  have hyE' : y * D / K ∈ Set.Ici (Real.exp (-(-3 : ℝ) - 1)) := by
+    rw [show -(-3 : ℝ) - 1 = 2 by norm_num]
+    exact hyE
+  have hmono := (strictMonoOn_mul_log_add_mul (-3)).monotoneOn hxE' hyE' hxy'
+  rw [hamiltonIveyBarrier_eq_scaled_mul_log hK hτ hxpos,
+    hamiltonIveyBarrier_eq_scaled_mul_log hK hτ hypos]
+  exact mul_le_mul_of_nonneg_left hmono (div_nonneg hK.le hDpos.le)
 
 theorem hamiltonIveyBarrier_antitoneOn_of_le_exp_two
     {K τ : Real} (hK : 0 < K) (hτ : 0 ≤ τ) :
     AntitoneOn (hamiltonIveyBarrier K τ)
       (Set.Ioc 0 (K * Real.exp 2 / (1 + 2 * K * τ))) := by
   intro x hx y hy hxy
-  let D : Real := 1 + 2 * K * τ
+  let D : ℝ := 1 + 2 * K * τ
   have hDpos : 0 < D := by
     dsimp [D]
     nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
-  have hxpos : 0 < x := hx.1
-  have hypos : 0 < y := hy.1
-  have hargpos : 0 < y * D / K := by positivity
-  have hle : y * D / K ≤ Real.exp 2 := by
-    have hmul := mul_le_mul_of_nonneg_right hy.2 (le_of_lt hDpos)
-    have hcalc : (K * Real.exp 2 / D) * D = K * Real.exp 2 := by
-      field_simp [hDpos.ne']
-    rw [hcalc] at hmul
-    have hmul2 := mul_le_mul_of_nonneg_left hmul (le_of_lt (inv_pos.mpr hK))
-    have hcalc2 : K⁻¹ * (K * Real.exp 2) = Real.exp 2 := by
-      field_simp [hK.ne']
-    have hcalc3 : K⁻¹ * (y * D) = y * D / K := by ring
-    rw [hcalc2, hcalc3] at hmul2
-    exact hmul2
-  have hlog : Real.log (y * D / K) ≤ 2 := by
-    simpa [Real.log_exp] using (Real.log_le_log_iff hargpos (Real.exp_pos 2)).2 hle
-  let a : Real := Real.log (y * (1 + 2 * K * τ) / K) - 2
-  have ha : a ≤ 0 := by
-    dsimp [a]
-    change Real.log (y * D / K) - 2 ≤ 0
-    linarith [hlog]
-  have hline_le := hamiltonIveyTangentLine_le_hamiltonIveyBarrier
-    (K := K) (τ := τ) (a := a) (X := x) hK hτ (le_of_lt hxpos)
-  have hline_eq : hamiltonIveyBarrier K τ y = hamiltonIveyTangentLine K τ a y := by
-    dsimp [a, D]
-    exact hamiltonIveyBarrier_eq_tangentLine_of_slope hK hτ hypos
-  have hlin_inc : hamiltonIveyTangentLine K τ a y ≤ hamiltonIveyTangentLine K τ a x := by
-    unfold hamiltonIveyTangentLine
-    have hprod : 0 ≤ a * (x - y) := by
-      exact mul_nonneg_of_nonpos_of_nonpos ha (sub_nonpos.mpr hxy)
-    have hsub : a * y - K * Real.exp (a + 2) / (1 + 2 * K * τ) ≤
-        a * x - K * Real.exp (a + 2) / (1 + 2 * K * τ) := by
-      nlinarith [hprod]
-    exact hsub
-  calc
-    hamiltonIveyBarrier K τ y = hamiltonIveyTangentLine K τ a y := hline_eq
-    _ ≤ hamiltonIveyTangentLine K τ a x := hlin_inc
-    _ ≤ hamiltonIveyBarrier K τ x := hline_le
+  have hxE : x * D / K ≤ Real.exp 2 := by
+    have hmul : x * D ≤ K * Real.exp 2 := by
+      calc
+        x * D ≤ (K * Real.exp 2 / D) * D :=
+          mul_le_mul_of_nonneg_right (by simpa [D] using hx.2) hDpos.le
+        _ = K * Real.exp 2 := div_mul_cancel₀ (K * Real.exp 2) hDpos.ne'
+    have hmul' : x * D ≤ Real.exp 2 * K := by simpa [mul_comm] using hmul
+    exact (div_le_iff₀ hK).2 hmul'
+  have hyE : y * D / K ≤ Real.exp 2 := by
+    have hmul : y * D ≤ K * Real.exp 2 := by
+      calc
+        y * D ≤ (K * Real.exp 2 / D) * D :=
+          mul_le_mul_of_nonneg_right (by simpa [D] using hy.2) hDpos.le
+        _ = K * Real.exp 2 := div_mul_cancel₀ (K * Real.exp 2) hDpos.ne'
+    have hmul' : y * D ≤ Real.exp 2 * K := by simpa [mul_comm] using hmul
+    exact (div_le_iff₀ hK).2 hmul'
+  have hxy' : x * D / K ≤ y * D / K := by
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hxy hDpos.le) hK.le
+  have hxE' : x * D / K ∈ Set.Ioc 0 (Real.exp (-(-3 : ℝ) - 1)) := by
+    rw [show -(-3 : ℝ) - 1 = 2 by norm_num]
+    have hxpos' : 0 < x * D / K := div_pos (mul_pos hx.1 hDpos) hK
+    exact ⟨hxpos', hxE⟩
+  have hyE' : y * D / K ∈ Set.Ioc 0 (Real.exp (-(-3 : ℝ) - 1)) := by
+    rw [show -(-3 : ℝ) - 1 = 2 by norm_num]
+    have hypos' : 0 < y * D / K := div_pos (mul_pos hy.1 hDpos) hK
+    exact ⟨hypos', hyE⟩
+  have hanti := (strictAntiOn_mul_log_add_mul (-3)).antitoneOn hxE' hyE' hxy'
+  rw [hamiltonIveyBarrier_eq_scaled_mul_log hK hτ hx.1,
+    hamiltonIveyBarrier_eq_scaled_mul_log hK hτ hy.1]
+  exact mul_le_mul_of_nonneg_left hanti (div_nonneg hK.le hDpos.le)
 
 theorem hamiltonIveyBarrier_le_scalarLower_of_ge_subregion_le_exp_two
     {K τ X : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
@@ -1475,55 +1475,56 @@ theorem hamiltonIveyBarrier_le_scalarLower_of_ge_subregion_le_exp_two
     (hXe : X ≤ K * Real.exp 2 / (1 + 2 * K * τ)) :
     hamiltonIveyBarrier K τ X ≤ scalarSectionalLowerBarrier3 K τ := by
   let D : ℝ := 1 + 2 * K * τ
-  let E : ℝ := K * Real.exp 2 / D
   have hDpos : 0 < D := by
     dsimp [D]
     nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
-  have hEpos : 0 < E := by
-    dsimp [E]
-    positivity
-  have hX0pos : 0 < K / D := by positivity
-  have hXpos : 0 < X := lt_of_lt_of_le hX0pos hX0
-  have hX0mem : K / D ∈ Set.Ioc (0 : ℝ) E := by
-    dsimp [E]
+  have h4pos : 0 < 1 + 4 * K * τ := by
+    nlinarith [mul_nonneg (mul_pos (by norm_num : (0 : ℝ) < 4) hK).le hτ]
+  have hXpos : 0 < X := by
+    have hpos : 0 < K / D := by positivity
+    exact lt_of_lt_of_le hpos (by simpa [D] using hX0)
+  let y : ℝ := X * D / K
+  have h1le : 1 ≤ y := by
+    have hmul : K ≤ X * D := by
+      calc
+        K = (K / D) * D := by field_simp [hDpos.ne']
+        _ ≤ X * D := mul_le_mul_of_nonneg_right (by simpa [D] using hX0) hDpos.le
+    dsimp [y]
+    have hmul' : 1 * K ≤ X * D := by simpa using hmul
+    exact (le_div_iff₀ hK).2 hmul'
+  have hleE : y ≤ Real.exp 2 := by
+    have hmul : X * D ≤ K * Real.exp 2 := by
+      calc
+        X * D ≤ (K * Real.exp 2 / D) * D :=
+          mul_le_mul_of_nonneg_right (by simpa [D] using hXe) hDpos.le
+        _ = K * Real.exp 2 := div_mul_cancel₀ (K * Real.exp 2) hDpos.ne'
+    dsimp [y]
+    have hmul' : X * D ≤ Real.exp 2 * K := by simpa [mul_comm] using hmul
+    exact (div_le_iff₀ hK).2 hmul' 
+  have h1mem : (1 : ℝ) ∈ Set.Ioc 0 (Real.exp (-(-3 : ℝ) - 1)) := by
+    rw [show -(-3 : ℝ) - 1 = 2 by norm_num]
     constructor
-    · exact hX0pos
-    · have hle_exp : (1 : ℝ) ≤ Real.exp 2 := Real.one_le_exp (by norm_num : (0 : ℝ) ≤ 2)
-      have hKnonneg : 0 ≤ K := le_of_lt hK
-      have hmul := mul_le_mul_of_nonneg_right hle_exp hKnonneg
-      have hdiv := div_le_div_of_nonneg_right hmul hDpos.le
-      simpa [D, mul_comm] using hdiv
-  have hXmem : X ∈ Set.Ioc (0 : ℝ) E := by
-    dsimp [E]
-    exact ⟨hXpos, hXe⟩
-  have hanti := hamiltonIveyBarrier_antitoneOn_of_le_exp_two (K := K) (τ := τ) hK hτ
-  have hleX : hamiltonIveyBarrier K τ X ≤ hamiltonIveyBarrier K τ (K / D) :=
-    hanti hX0mem hXmem (by simpa [D] using hX0)
-  have hval : hamiltonIveyBarrier K τ (K / D) = -3 * K / D := by
-    have hXK : (K / D) / K = (1 : ℝ) / D := by
-      field_simp [hK.ne', hDpos.ne']
-    have hlog1 : Real.log ((K / D) / K) + Real.log (1 + 2 * K * τ) = 0 := by
-      rw [hXK]
-      have hlogD : Real.log ((1 : ℝ) / D) = -Real.log D := by
-        rw [Real.log_div one_ne_zero hDpos.ne', Real.log_one, zero_sub]
-      have hDdef : 1 + 2 * K * τ = D := rfl
-      rw [hlogD, hDdef]
-      ring
-    unfold hamiltonIveyBarrier
-    dsimp [D] at hXK hlog1
-    rw [hlog1]
-    ring
-  have hscalar_ge : -3 * K / D ≤ scalarSectionalLowerBarrier3 K τ := by
-    unfold scalarSectionalLowerBarrier3
-    have hden4 : 0 < 1 + 4 * K * τ := by
-      nlinarith [mul_nonneg (mul_pos (by norm_num : (0 : ℝ) < 4) hK).le hτ]
-    have hDne : D ≠ 0 := ne_of_gt hDpos
-    have hden4ne : 1 + 4 * K * τ ≠ 0 := ne_of_gt hden4
-    have hmain : -3 * K / D ≤ -3 * K / (1 + 4 * K * τ) := by
-      field_simp [hDne, hden4ne]
-      nlinarith [mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) hK.le) hτ]
-    simpa [D] using hmain
-  exact le_trans hleX (le_trans (le_of_eq hval) hscalar_ge)
+    · norm_num
+    · exact le_of_lt ((Real.one_lt_exp_iff).2 (by norm_num : (0 : ℝ) < 2))
+  have hymem : y ∈ Set.Ioc 0 (Real.exp (-(-3 : ℝ) - 1)) := by
+    rw [show -(-3 : ℝ) - 1 = 2 by norm_num]
+    exact ⟨lt_of_lt_of_le zero_lt_one h1le, hleE⟩
+  have hanti := (strictAntiOn_mul_log_add_mul (-3)).antitoneOn h1mem hymem h1le
+  have hfy : y * (Real.log y - 3) ≤ -3 := by
+    simpa [sub_eq_add_neg] using hanti
+  have hbar := hamiltonIveyBarrier_eq_scaled_mul_log hK hτ hXpos
+  rw [hbar]
+  have hscaled : (K / D) * (y * (Real.log y - 3)) ≤ (K / D) * (-3) :=
+    mul_le_mul_of_nonneg_left hfy (div_nonneg hK.le hDpos.le)
+  refine hscaled.trans ?_
+  unfold scalarSectionalLowerBarrier3
+  rw [show -3 * K / (1 + 4 * K * τ) = (-3 * K) / (1 + 4 * K * τ) by ring]
+  have hscalar : -3 * K / D ≤ (-3 * K) / (1 + 4 * K * τ) := by
+    rw [div_le_div_iff₀ hDpos h4pos]
+    nlinarith [mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hK.le) hτ]
+  have hcalc : (K / D) * (-3) = -3 * K / D := by ring
+  rw [hcalc]
+  exact hscalar
 
 theorem hamiltonIveyConvexBarrier_monotoneOn_of_ge_subregion
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ) :
@@ -1535,139 +1536,44 @@ theorem hamiltonIveyConvexBarrier_monotoneOn_of_ge_subregion
     dsimp [D]
     nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
   intro x hx y hy hxy
+  have hxKD : K / D ≤ x := by simpa [D] using hx
   by_cases hxE : x ≤ E
-  · have hraw_x : hamiltonIveyBarrier K τ x ≤ scalarSectionalLowerBarrier3 K τ :=
-      hamiltonIveyBarrier_le_scalarLower_of_ge_subregion_le_exp_two hK hτ (by simpa [D] using hx) hxE
-    have hconv_x : hamiltonIveyConvexBarrier K τ x = scalarSectionalLowerBarrier3 K τ := by
+  · have hrawx : hamiltonIveyBarrier K τ x ≤ scalarSectionalLowerBarrier3 K τ :=
+      hamiltonIveyBarrier_le_scalarLower_of_ge_subregion_le_exp_two hK hτ
+        (by simpa [D] using hxKD) (by simpa [E, D] using hxE)
+    have hconvx : hamiltonIveyConvexBarrier K τ x = scalarSectionalLowerBarrier3 K τ := by
       unfold hamiltonIveyConvexBarrier
-      exact max_eq_left hraw_x
-    rw [hconv_x]
+      exact max_eq_left hrawx
+    rw [hconvx]
     exact le_max_left _ _
-  · have hx_gt_E : E < x := lt_of_not_ge hxE
-    have hx_ge_E : E ≤ x := le_of_lt hx_gt_E
-    have hy_ge_E : E ≤ y := le_trans hx_ge_E hxy
-    by_cases hy_scalar : hamiltonIveyBarrier K τ y ≤ scalarSectionalLowerBarrier3 K τ
-    · have hraw_le : hamiltonIveyBarrier K τ x ≤ hamiltonIveyBarrier K τ y :=
-        (hamiltonIveyBarrier_monotoneOn_of_exp_two_le (K := K) (τ := τ) hK hτ) hx_ge_E hy_ge_E hxy
-      have hconv_x : hamiltonIveyConvexBarrier K τ x = scalarSectionalLowerBarrier3 K τ := by
-        unfold hamiltonIveyConvexBarrier
-        exact max_eq_left (le_trans hraw_le hy_scalar)
-      have hconv_y : hamiltonIveyConvexBarrier K τ y = scalarSectionalLowerBarrier3 K τ := by
-        unfold hamiltonIveyConvexBarrier
-        exact max_eq_left hy_scalar
-      rw [hconv_x, hconv_y]
-    · have hraw_gt : scalarSectionalLowerBarrier3 K τ < hamiltonIveyBarrier K τ y := lt_of_not_ge hy_scalar
-      have hconv_y : hamiltonIveyConvexBarrier K τ y = hamiltonIveyBarrier K τ y := by
-        unfold hamiltonIveyConvexBarrier
-        exact max_eq_right (le_of_lt hraw_gt)
-      have hconv_x_le : hamiltonIveyConvexBarrier K τ x ≤ hamiltonIveyBarrier K τ y := by
-        by_cases hxE2 : x ≤ E
-        · have hraw_x : hamiltonIveyBarrier K τ x ≤ scalarSectionalLowerBarrier3 K τ :=
-            hamiltonIveyBarrier_le_scalarLower_of_ge_subregion_le_exp_two hK hτ (by simpa [D] using hx) hxE2
-          have hconv_x : hamiltonIveyConvexBarrier K τ x = scalarSectionalLowerBarrier3 K τ := by
-            unfold hamiltonIveyConvexBarrier
-            exact max_eq_left hraw_x
-          rw [hconv_x]
-          exact le_of_lt hraw_gt
-        · have hx_ge_E2 : E ≤ x := le_of_not_ge hxE2
-          have hraw_le : hamiltonIveyBarrier K τ x ≤ hamiltonIveyBarrier K τ y :=
-            (hamiltonIveyBarrier_monotoneOn_of_exp_two_le (K := K) (τ := τ) hK hτ) hx_ge_E2 hy_ge_E hxy
-          by_cases hrawx_scalar : hamiltonIveyBarrier K τ x ≤ scalarSectionalLowerBarrier3 K τ
-          · have hconv_x : hamiltonIveyConvexBarrier K τ x = scalarSectionalLowerBarrier3 K τ := by
-              unfold hamiltonIveyConvexBarrier
-              exact max_eq_left hrawx_scalar
-            rw [hconv_x]
-            exact le_of_lt hraw_gt
-          · have hscalar_lt_rawx : scalarSectionalLowerBarrier3 K τ < hamiltonIveyBarrier K τ x := lt_of_not_ge hrawx_scalar
-            have hconv_x : hamiltonIveyConvexBarrier K τ x = hamiltonIveyBarrier K τ x := by
-              unfold hamiltonIveyConvexBarrier
-              exact max_eq_right (le_of_lt hscalar_lt_rawx)
-            rw [hconv_x]
-            exact hraw_le
-      rw [hconv_y]
-      exact hconv_x_le
+  · have hxE' : E < x := lt_of_not_ge hxE
+    have hyE : E ≤ y := le_trans (le_of_lt hxE') hxy
+    have hmono := hamiltonIveyBarrier_monotoneOn_of_exp_two_le (K := K) (τ := τ) hK hτ
+    have hbar_le : hamiltonIveyBarrier K τ x ≤ hamiltonIveyBarrier K τ y :=
+      hmono (by simpa [E, D] using le_of_lt hxE') (by simpa [E, D] using hyE) hxy
+    unfold hamiltonIveyConvexBarrier
+    exact max_le_max le_rfl hbar_le
 
 theorem convex_hamiltonIveyConvexMatrixRegion
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ) :
     Convex ℝ (hamiltonIveyConvexMatrixRegion K τ) := by
-  rw [convex_iff_forall_pos]
-  intro A hA B hB a b ha hb hab
-  rw [hamiltonIveyConvexMatrixRegion] at hA hB ⊢
-  rcases hA with ⟨hAh, hAbar⟩
-  rcases hB with ⟨hBh, hBbar⟩
-  let C : Matrix (Fin 3) (Fin 3) ℝ := a • A + b • B
-  have hCh : C.IsHermitian := by
-    have hA' : A.transpose = A := by simpa [Matrix.IsHermitian] using hAh
-    have hB' : B.transpose = B := by simpa [Matrix.IsHermitian] using hBh
-    change (a • A + b • B).conjTranspose = a • A + b • B
-    simp [hA', hB']
-  have hx_convergence : max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 ≤
-      a * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0 + b * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0 := by
-    have hconv :=
-      (DifferentialGeometry.Analysis.Convex.convex_neg_part_minimumRayleighQuotient3.2)
-        (x := A) (y := B)
-      (by trivial) (by trivial) (a := a) (b := b) ha.le hb.le hab
-    simpa [C, smul_eq_mul] using hconv
-  have hbar_convergence : hamiltonIveyConvexBarrier K τ
-      (a * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0 + b * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0) ≤ C.trace := by
-    have hbarA : hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0) ≤ A.trace := by
-      simpa [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hAh] using hAbar
-    have hbarB : hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0) ≤ B.trace := by
-      simpa [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hBh] using hBbar
-    have hconv := ((hamiltonIveyConvexBarrier_convexOn (K := K) (τ := τ) hK).2)
-      (x := max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0) (y := max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0)
-      (by exact (le_max_right (a := -DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) (b := 0)))
-      (by exact (le_max_right (a := -DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) (b := 0)))
-      (a := a) (b := b) ha.le hb.le hab
-    have hmul : a * hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0) +
-          b * hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0) ≤ C.trace := by
-      dsimp [C]
-      have hsum := add_le_add (mul_le_mul_of_nonneg_left hbarA ha.le) (mul_le_mul_of_nonneg_left hbarB hb.le)
-      simpa [Matrix.trace_add, Matrix.trace_smul, add_comm, add_left_comm, add_assoc] using hsum
-    exact le_trans hconv hmul
-  have hmain : hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0) ≤ C.trace := by
-    let x0 : ℝ := K / (1 + 2 * K * τ)
-    have hden : 0 < 1 + 2 * K * τ := by
-      nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
-    by_cases hx0_le : x0 ≤ max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0
-    · have hmono := hamiltonIveyConvexBarrier_monotoneOn_of_ge_subregion hK hτ
-      have hle1 := hmono hx0_le (le_trans hx0_le hx_convergence) hx_convergence
-      exact le_trans hle1 hbar_convergence
-    · have hlt : max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 < x0 := lt_of_not_ge hx0_le
-      have hC0x : 0 ≤ max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 := le_max_right _ _
-      have hsub : max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 ≤ K / (1 + 2 * K * τ) := le_of_lt hlt
-      have hraw : hamiltonIveyBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0) ≤
-          -3 * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 :=
-        hamiltonIveyBarrier_le_neg_three_pinchHeight_of_subregion hK hden hC0x hsub
-      have htrace_ge : -3 * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 ≤ C.trace := by
-        simpa using
-          (DifferentialGeometry.Analysis.Convex.neg_three_mul_neg_part_minimumRayleighQuotient3_le_trace hCh)
-      have hA_scalar : scalarSectionalLowerBarrier3 K τ ≤ A.trace := by
-        have hbar := (scalarSectionalLowerBarrier3_le_hamiltonIveyConvexBarrier K τ
-          (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0)).trans (by
-            simpa [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hAh] using hAbar)
-        exact hbar
-      have hB_scalar : scalarSectionalLowerBarrier3 K τ ≤ B.trace := by
-        have hbar := (scalarSectionalLowerBarrier3_le_hamiltonIveyConvexBarrier K τ
-          (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0)).trans (by
-            simpa [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hBh] using hBbar)
-        exact hbar
-      have hscalar_le : scalarSectionalLowerBarrier3 K τ ≤ C.trace := by
-        dsimp [C]
-        have hsum := add_le_add (mul_le_mul_of_nonneg_left hA_scalar ha.le)
-          (mul_le_mul_of_nonneg_left hB_scalar hb.le)
-        have hcalc : a * scalarSectionalLowerBarrier3 K τ + b * scalarSectionalLowerBarrier3 K τ =
-            scalarSectionalLowerBarrier3 K τ := by
-          rw [← add_mul, hab, one_mul]
-        have hsum' : scalarSectionalLowerBarrier3 K τ ≤ a * A.trace + b * B.trace := by
-          rwa [hcalc] at hsum
-        simpa [Matrix.trace_add, Matrix.trace_smul] using hsum'
-      have hconv_le : hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0) ≤ C.trace := by
-        unfold hamiltonIveyConvexBarrier
-        exact max_le hscalar_le (le_trans hraw htrace_ge)
-      exact hconv_le
-  refine ⟨hCh, ?_⟩
-  simpa [C, DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hCh] using hmain
+  have hden : 0 < 1 + 2 * K * τ := by
+    nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
+  have h := convex_setOf_trace_ge_max_const_barrier
+    (c := scalarSectionalLowerBarrier3 K τ)
+    (ψ := fun X : ℝ => hamiltonIveyBarrier K τ X)
+    (x0 := K / (1 + 2 * K * τ))
+    (hamiltonIveyBarrier_convexOn (K := K) (τ := τ) hK)
+    (by
+      have h := hamiltonIveyConvexBarrier_monotoneOn_of_ge_subregion (K := K) (τ := τ) hK hτ
+      change MonotoneOn (fun x : ℝ =>
+        max (scalarSectionalLowerBarrier3 K τ) (hamiltonIveyBarrier K τ x))
+        (Set.Ici (K / (1 + 2 * K * τ)))
+      exact h)
+    (by
+      intro x hx
+      exact hamiltonIveyBarrier_le_neg_three_pinchHeight_of_subregion hK hden hx.1 hx.2)
+  simpa [hamiltonIveyConvexMatrixRegion, hamiltonIveyConvexBarrier] using h
 
 noncomputable def hamiltonIveyConvexMatrixRegionEuclidean (K τ : Real) :
     Set (EuclideanSpace ℝ (Fin 3 × Fin 3)) :=

@@ -24,7 +24,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 open scoped Matrix.Norms.Frobenius
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -4871,7 +4871,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

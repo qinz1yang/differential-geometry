@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleDefiners
+import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 set_option autoImplicit false
 noncomputable section
@@ -49,25 +50,37 @@ theorem radialCircleRounding_mfderiv (b : radialCircleBase) :
 theorem radialCircleRounding_regular (b : radialCircleBase)
     (hb : radialCircleRounding b = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) radialCircleRounding b ≠ 0 := by
-  intro hz
-  have hg := (radialCircleRounding_mfderiv b).symm.trans hz
-  have he := congrArg (fun A : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ => A b.val.val) hg
-  rw [two_nsmul] at he
-  change (radialBaseNorm b - (3 / 4 : ℝ)) *
-      (inner ℝ b.val.val b.val.val + inner ℝ b.val.val b.val.val) +
-    (radialBaseNorm b - (7 / 8 : ℝ)) *
-      (inner ℝ b.val.val b.val.val + inner ℝ b.val.val b.val.val) = 0 at he
-  rw [real_inner_self_eq_norm_sq] at he
-  change (radialBaseNorm b - (3 / 4 : ℝ)) * (radialBaseNorm b - (7 / 8 : ℝ)) = 0 at hb
-  change (radialBaseNorm b - (3 / 4 : ℝ)) * (radialBaseNorm b + radialBaseNorm b) +
-      (radialBaseNorm b - (7 / 8 : ℝ)) * (radialBaseNorm b + radialBaseNorm b) = 0 at he
-  rcases mul_eq_zero.mp hb with ha | hc
-  · have hn := sub_eq_zero.mp ha
-    rw [hn] at he
-    norm_num at he
-  · have hn := sub_eq_zero.mp hc
-    rw [hn] at he
-    norm_num at he
+  have hreg := radialBaseNorm_regular b
+  have hb' : (radialBaseNorm b - (3 / 4 : ℝ)) * (radialBaseNorm b - (7 / 8 : ℝ)) = 0 := by
+    change (radialBaseNorm b - (3 / 4 : ℝ)) * (radialBaseNorm b - (7 / 8 : ℝ)) = 0 at hb
+    exact hb
+  have hderiv : HasDerivAt (fun t : ℝ => (t - (3 / 4 : ℝ)) * (t - (7 / 8 : ℝ)))
+      (2 * radialBaseNorm b - (3 / 4 : ℝ) - (7 / 8 : ℝ)) (radialBaseNorm b) := by
+    have h1 : HasDerivAt (fun t : ℝ => t - (3 / 4 : ℝ)) 1 (radialBaseNorm b) :=
+      (hasDerivAt_id (x := radialBaseNorm b)).sub_const (3 / 4 : ℝ)
+    have h2 : HasDerivAt (fun t : ℝ => t - (7 / 8 : ℝ)) 1 (radialBaseNorm b) :=
+      (hasDerivAt_id (x := radialBaseNorm b)).sub_const (7 / 8 : ℝ)
+    have h := h1.mul h2
+    convert h using 1
+    ring
+  have hc : 2 * radialBaseNorm b - (3 / 4 : ℝ) - (7 / 8 : ℝ) ≠ 0 := by
+    rcases mul_eq_zero.mp hb' with h | h
+    · have h1 : radialBaseNorm b = 3 / 4 := sub_eq_zero.mp h
+      rw [h1]
+      norm_num
+    · have h1 : radialBaseNorm b = 7 / 8 := sub_eq_zero.mp h
+      rw [h1]
+      norm_num
+  have h := DifferentialGeometry.mfderiv_comp_ne_zero_of_deriv_ne_zero
+    (I := 𝓡 2) (f := radialBaseNorm)
+    (φ := fun t : ℝ => (t - (3 / 4 : ℝ)) * (t - (7 / 8 : ℝ)))
+    (p := b) (c := 2 * radialBaseNorm b - (3 / 4 : ℝ) - (7 / 8 : ℝ)) hderiv hc hreg
+  have hfun : radialCircleRounding =
+      (fun t : ℝ => (t - (3 / 4 : ℝ)) * (t - (7 / 8 : ℝ))) ∘ radialBaseNorm := by
+    funext x
+    simp [radialCircleRounding, radialRoundingAmbient, radialBaseNorm]
+  rw [hfun]
+  exact h
 
 theorem radialCircleRounding_sublevel : {b | radialCircleRounding b ≤ 0} =
     radialCircleCornerBase := by

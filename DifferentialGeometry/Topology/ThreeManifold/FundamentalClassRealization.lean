@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.Homology
+import Mathlib.Topology.LocallyConstant.Basic
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Bundle Manifold Set
@@ -53,21 +54,16 @@ theorem exists_fundamentalClass_of_local_realization_at (o : TangentOrientationS
     ∃ z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x := by
   obtain ⟨z, hz⟩ := h
-  let S : Set M := {x | absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x}
-  have hSopen : IsOpen S := by
-    rw [isOpen_iff_mem_nhds]
-    intro x hx
+  let P : M → Prop := fun x => absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x
+  have hP : IsLocallyConstant P := by
+    rw [IsLocallyConstant.iff_exists_open]
+    intro x
     obtain ⟨U, hU, hxU, hconst⟩ := hprop z x
-    exact Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy => (hconst y hy).mpr hx
-  have hSclosed : IsClosed S := by
-    rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
-    intro x hx
-    obtain ⟨U, hU, hxU, hconst⟩ := hprop z x
-    exact Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy hyS => hx ((hconst y hy).mp hyS)
-  have hSuniv : S = univ := IsClopen.eq_univ ⟨hSclosed, hSopen⟩ ⟨x₀, hz⟩
+    exact ⟨U, hU, hxU, fun y hy => propext (hconst y hy)⟩
   refine ⟨z, fun x => ?_⟩
-  have : x ∈ S := by rw [hSuniv]; trivial
-  exact this
+  change P x
+  rw [hP.apply_eq_of_isPreconnected isPreconnected_univ (mem_univ x) (mem_univ x₀)]
+  exact hz
 
 theorem exists_fundamentalClass_of_local_realization (o : TangentOrientationSection M)
     (hprop : localClassRealizationLocallyConstant o) (x₀ : M)

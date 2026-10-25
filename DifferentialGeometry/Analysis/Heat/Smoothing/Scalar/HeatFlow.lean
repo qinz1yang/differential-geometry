@@ -8435,17 +8435,6 @@ private lemma le_of_forall_pos_lt_add
       exact hd
     nlinarith
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
-private lemma riemannianEDist_congr_enorm
-    (x y : M)
-    (A B : ∀ x : M, ENorm (TangentSpace I x))
-    (h : ∀ (x : M) (v : TangentSpace I x),
-      @enorm (TangentSpace I x) (A x) v = @enorm (TangentSpace I x) (B x) v) :
-    @riemannianEDist E _ _ H _ I M _ _ A x y =
-      @riemannianEDist E _ _ H _ I M _ _ B x y :=
-  DifferentialGeometry.riemannianEDist_congr_enorm (A := A) (B := B) (x := x) (y := y) h
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] in
@@ -8503,7 +8492,9 @@ private lemma scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci_of_enorm
     intro x v
     rw [hEnorm x v, hEnormRB x v]
   have : IsRiemannianManifold I M := ⟨fun x y =>
-    (hedist x y).trans (riemannianEDist_congr_enorm x y hENorm RBENorm hnorm_eq)⟩
+    (hedist x y).trans
+      (DifferentialGeometry.riemannianEDist_congr_enorm
+        (A := hENorm) (B := RBENorm) (x := x) (y := y) hnorm_eq)⟩
   have hdistRB : @riemannianEDist E _ _ H _ I M _ _ RBENorm x y = edist x y :=
     ((inferInstance : IsRiemannianManifold I M).out x y).symm
   have hb1 : 0 ≤ b + 1 := by linarith

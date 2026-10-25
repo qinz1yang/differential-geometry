@@ -40,6 +40,38 @@ theorem coverage_witness (f : KleinerLottApprox p q δ)
   obtain ⟨z, ⟨x, hx, rfl⟩, hz⟩ := (Metric.infDist_lt_iff f.image_nonempty).mp h
   exact ⟨x, hx, hz⟩
 
+theorem raw_buffer {β : ℝ} (f : KleinerLottApprox p q β) (hβδ : 3 * β < δ)
+    (hR : R + β ≤ β⁻¹) :
+    (∀ x ∈ Metric.ball p R, ∀ x' ∈ Metric.ball p R,
+      |dist (f.toFun x) (f.toFun x') - dist x x'| < δ) ∧
+    ∀ y : Y, dist y q < R →
+      ∃ x, dist x p < dist y q + δ ∧ dist (f.toFun x) y < δ := by
+  have hβ := f.error_pos
+  have hRle : R ≤ β⁻¹ := by linarith
+  have hsub : Metric.ball p R ⊆ Metric.ball p β⁻¹ := Metric.ball_subset_ball hRle
+  refine ⟨?_, ?_⟩
+  · intro x hx x' hx'
+    exact (f.distortion x (hsub hx) x' (hsub hx')).trans_lt (by linarith)
+  · intro y hy
+    have hy' : dist y q < β⁻¹ - β := by linarith
+    obtain ⟨x, hx, hxy⟩ := f.coverage_witness y hy'
+    have hrad := (abs_le.mp (f.radial_error x hx)).1
+    have htri : dist (f.toFun x) q ≤ dist (f.toFun x) y + dist y q :=
+      dist_triangle _ _ _
+    rw [dist_comm] at hxy
+    exact ⟨x, by linarith, by linarith⟩
+
+theorem not_kleinerLottApprox_of_dist_lt_one_of_two_le_dist_of_dist_lt_inv_sub
+    {y : Y} (hδ : δ ≤ 1 / 4) (hX : ∀ x, dist x p < 1) (hy : 2 ≤ dist y q)
+    (hycov : dist y q < δ⁻¹ - δ) :
+    KleinerLottApprox p q δ → False := by
+  intro f
+  obtain ⟨x, hx, hxy⟩ := f.coverage_witness y hycov
+  have hr := (abs_le.mp (f.radial_error x hx)).2
+  have hx1 := hX x
+  have htri := dist_triangle y (f.toFun x) q
+  linarith
+
 def toClosedBall (f : KleinerLottApprox p q δ)
     (hδR : 3 * δ < R) (hR : R < δ⁻¹) : PointedBallApprox p q R (3 * δ) where
   error_pos := by linarith [f.error_pos]

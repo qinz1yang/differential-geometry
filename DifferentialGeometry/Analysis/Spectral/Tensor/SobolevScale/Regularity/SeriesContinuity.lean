@@ -8,8 +8,8 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry
 
-open _root_.Bundle Manifold MeasureTheory Set Filter
-open scoped Manifold _root_.Topology ContDiff ENNReal BigOperators
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter
+open scoped _root_.Manifold _root_.Topology ContDiff ENNReal BigOperators
 
 namespace Analysis
 namespace Parabolic

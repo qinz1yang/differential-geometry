@@ -1,5 +1,6 @@
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Analysis.InnerProductSpace.ProdL2
+import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 
 set_option autoImplicit false
 
@@ -32,13 +33,19 @@ theorem edgeBand_mem_ball_and_infDist_window (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10
   have hτΔ : τ * Δ ≤ Δ / 10000 := by nlinarith
   have hμ0 : 0 ≤ μ * Δ := (abs_nonneg _).trans (hF p)
   have hμΔ : μ * Δ ≤ Δ / 1000000 := by nlinarith
-  have hxp : dist x p < 100 * Δ := hx
-  have hx200 : x ∈ ball p (200 * Δ) := (show dist x p < 200 * Δ by linarith)
+  have hx200 : x ∈ ball p (200 * Δ) := (show dist x p < 200 * Δ by
+    have hx' := hx
+    rw [mem_ball] at hx'
+    linarith)
+  have hτ1 : τ ≤ 1 := by linarith
   have hρx : |ρ x - 1| ≤ 1 / 1000000 := by
     have h := hρ.dist_le_mul x p
     rw [Real.dist_eq, hρp] at h
     have h2 : (Λ : ℝ) * dist x p ≤ Λ * (100 * Δ) :=
-      mul_le_mul_of_nonneg_left hxp.le Λ.coe_nonneg
+      mul_le_mul_of_nonneg_left (show dist x p ≤ 100 * Δ from by
+        have hx' := hx
+        rw [mem_ball] at hx'
+        exact hx'.le) Λ.coe_nonneg
     nlinarith
   have hρpos : 0 < ρ x := by linarith [(abs_le.mp hρx).1]
   have hFlo : Δ / 10 * ρ x ≤ F x := (le_div_iff₀ hρpos).mp hη
@@ -48,21 +55,9 @@ theorem edgeBand_mem_ball_and_infDist_window (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10
   have hFx := abs_le.mp (hF x)
   have hdlo : 9 / 100 * Δ < infDist x A := by nlinarith
   have hdhi : infDist x A < 101 / 10 * Δ := by nlinarith
+  have hinf : infDist x A ≤ 70 * Δ := hdhi.le.trans (by nlinarith)
+  have hb := coarseBorder_snd_sub_infDist_le hΔ hdist hheight hpA hborder hx hinf
   refine ⟨?_, hdlo, hdhi⟩
-  obtain ⟨z, hzA, hxz⟩ := (infDist_lt_iff ⟨p, hpA⟩).mp
-    (show infDist x A < infDist x A + Δ / 1000 by linarith)
-  have hzp : dist z p < 190 * Δ := by
-    have := dist_triangle z x p
-    rw [dist_comm z x] at this
-    linarith
-  have hz200 : z ∈ ball p (200 * Δ) := (show dist z p < 200 * Δ by linarith)
-  have hbz := hborder z ⟨hzA, hzp⟩
-  have hb : (Q x).snd ≤ infDist x A + 2 * (τ * Δ) + Δ / 1000 := by
-    have h1 := (abs_le.mp (hdist x hx200 z hz200)).2
-    have h2 : (Q x).snd - (Q z).snd ≤ dist (Q x) (Q z) := by
-      have h := WithLp.dist_snd_le (Q x) (Q z)
-      exact (le_abs_self _).trans (by rw [← Real.dist_eq]; exact h)
-    linarith
   have hb0 := hheight x hx200
   have hu : |(Q x).fst| ≤ 10 * Δ + μ * Δ := by
     have h := hf x hx
@@ -76,7 +71,7 @@ theorem edgeBand_mem_ball_and_infDist_window (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10
       pow_le_pow_left₀ (abs_nonneg _) (by linarith) 2
     have h2 : |(Q x).snd| ^ 2 ≤ (10111 / 1000 * Δ) ^ 2 := by
       rw [abs_of_nonneg hb0]
-      exact pow_le_pow_left₀ hb0 (by linarith) 2
+      exact pow_le_pow_left₀ hb0 (by nlinarith) 2
     have h3 : ‖Q x‖ ^ 2 < (143 / 10 * Δ) ^ 2 := by nlinarith
     exact lt_of_pow_lt_pow_left₀ 2 (by positivity) h3
   have h := (abs_le.mp (hdist x hx200 p hp)).1

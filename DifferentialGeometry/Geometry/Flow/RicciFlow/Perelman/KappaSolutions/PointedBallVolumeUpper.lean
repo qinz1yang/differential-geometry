@@ -41,6 +41,8 @@ import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 set_option autoImplicit false
 
@@ -72,6 +74,24 @@ private local instance ballUpperLocalMBorel : BorelSpace M := ⟨rfl⟩
 private local instance ballUpperLocalNMeasurable : MeasurableSpace N := borel N
 private local instance ballUpperLocalNBorel : BorelSpace N := ⟨rfl⟩
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ N] [T2Space N] [SigmaCompactSpace N] in
+private theorem mfderiv_apply_mfderiv_symm_apply_of_mem_target
+    (F : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞)) {y : N}
+    (hy : y ∈ F.target) (w : TangentSpace I y) :
+    mfderiv I I (F : M → N) (F.symm y)
+      (mfderiv I I (F.symm : N → M) y w) = w := by
+  have hsrc : F.symm y ∈ F.source := F.map_target hy
+  have hloc : (fun q : N => F (F.symm q)) =ᶠ[nhds y] id :=
+    Filter.eventuallyEq_of_mem (F.open_target.mem_nhds hy) fun q hq => F.right_inv' hq
+  have hcomp := mfderiv_comp y (F.mdifferentiableAt (by decide) hsrc)
+    (F.symm.mdifferentiableAt (by decide) hy)
+  have h1 : mfderiv I I (fun q : N => F (F.symm q)) y w =
+      mfderiv I I (F : M → N) (F.symm y)
+        (mfderiv I I (F.symm : N → M) y w) :=
+    DFunLike.congr_fun hcomp w
+  rw [hloc.mfderiv_eq, mfderiv_id] at h1
+  exact h1.symm
+
 omit [CompleteSpace E] in
 private theorem pointedBallUpper_volume_le_image
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
@@ -91,15 +111,8 @@ private theorem pointedBallUpper_volume_le_image
     (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
-  let _ : MeasurableSpace U := borel U
-  let _ : BorelSpace U := ⟨rfl⟩
-  let _ : MeasurableSpace V := borel V
-  let _ : BorelSpace V := ⟨rfl⟩
   let e : U ≃ₘ⟮I, I⟯ V := PartialDiffeomorph.toOpensDiffeo F hU
   let B : Set U := (Subtype.val : U → M) ⁻¹' A
-  let gU := g.restrictOpen U
-  let hV := h.restrictOpen V
-  let gP := Diffeomorph.pullbackMetric hV e
   have hB : MeasurableSet B := hA.preimage continuous_subtype_val.measurable
   have hvalB : (Subtype.val : U → M) '' B = A := by
     ext x
@@ -115,31 +128,38 @@ private theorem pointedBallUpper_volume_le_image
     rw [← Set.image_image, hvalB]
   have he : MeasurableEmbedding (e : U → V) :=
     e.toHomeomorph.toMeasurableEquiv.measurableEmbedding
-  have hpres := (volumeMeasurePreserving_pullbackMetric hV e).measure_preimage_emb he
-    ((e : U → V) '' B)
-  rw [he.injective.preimage_image] at hpres
-  have hcomp : ∀ x ∈ B, ∀ v : TangentSpace I x,
-      gU.inner x v v ≤ Q * gP.inner x v v := by
-    intro x hx v
-    dsimp only [gP, gU, hV]
-    rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
-      SmoothRiemannianMetric.restrictOpen_inner]
-    dsimp only [e]
-    rw [PartialDiffeomorph.mfderiv_toOpensDiffeo]
-    exact hmetric (x : M) hx v
-  calc
-    riemannianVolumeMeasure (I := I) (M := M) g A =
-        riemannianVolumeMeasure (I := I) (M := U) gU B := by
-      rw [riemannianVolumeMeasure_restrictOpen_apply, hvalB]
-    _ ≤ ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
-        riemannianVolumeMeasure (I := I) (M := U) gP B :=
-      riemannianVolumeMeasure_le_on gP gU hB hQ hcomp
-    _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
-        riemannianVolumeMeasure (I := I) (M := V) hV ((e : U → V) '' B) := by
-      rw [hpres]
-    _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
-        riemannianVolumeMeasure (I := I) (M := N) h ((F : M → N) '' A) := by
-      rw [riemannianVolumeMeasure_restrictOpen_apply, himage]
+  have hA' : MeasurableSet ((F : M → N) '' A) := by
+    rw [← himage]
+    exact MeasurableSet.subtype_image V.isOpen.measurableSet ((he.measurableSet_image).2 hB)
+  have hsource' : (F : M → N) '' A ⊆ F.symm.source := by
+    rintro y ⟨x, hx, rfl⟩
+    exact F.map_source' (hsource hx)
+  have hmetric' : ∀ y ∈ (F : M → N) '' A, ∀ w : TangentSpace I y,
+      g.inner (F.symm y) (mfderiv I I (F.symm : N → M) y w)
+        (mfderiv I I (F.symm : N → M) y w) ≤ Q * h.inner y w w := by
+    rintro y ⟨x, hx, rfl⟩ w
+    have hxsrc := hsource hx
+    have hderiv := mfderiv_apply_mfderiv_symm_apply_of_mem_target F (F.map_source' hxsrc) w
+    rw [_root_.PartialDiffeomorph.symm_apply_apply F hxsrc] at hderiv
+    have h := hmetric x hx (mfderiv I I (F.symm : N → M) (F x) w)
+    rw [_root_.PartialDiffeomorph.symm_apply_apply F hxsrc] at h
+    rw [hderiv] at h
+    rw [_root_.PartialDiffeomorph.symm_apply_apply F hxsrc]
+    exact h
+  have hmain := DifferentialGeometry.Geometry.Metric.volume_image_le_of_quadratic_bound
+    (I := I) (M := N) (N := M) (g := h) (h := g) (F := F.symm)
+    hA' hsource' hQ hmetric'
+  have hpre : (F.symm : N → M) '' ((F : M → N) '' A) = A := by
+    ext x
+    constructor
+    · rintro ⟨y, ⟨z, hz, hyz⟩, hxy⟩
+      rw [← hxy, ← hyz]
+      rw [_root_.PartialDiffeomorph.symm_apply_apply F (hsource hz)]
+      exact hz
+    · intro hx
+      exact ⟨F x, ⟨x, hx, rfl⟩, _root_.PartialDiffeomorph.symm_apply_apply F (hsource hx)⟩
+  rw [hpre] at hmain
+  exact hmain
 
 end LocalVolume
 

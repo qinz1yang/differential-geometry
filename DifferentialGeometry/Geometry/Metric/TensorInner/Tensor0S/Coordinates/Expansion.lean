@@ -8,6 +8,8 @@ import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
 import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Geometry.TensorField.Product.Basis
 import DifferentialGeometry.Geometry.TensorField.Algebra.Product
+import DifferentialGeometry.Analysis.InnerProductSpace.PositiveTrace
+import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
 
 set_option autoImplicit false
 
@@ -155,13 +157,55 @@ theorem linearMap_trace_eq_sum_inv_inner_apply
     LinearMap.trace Real (TangentSpace I x) A =
       ∑ i : Idx, ∑ j : Idx, gInv i j * g.inner x (A (basis i)) (basis j) := by
   classical
-  rw [LinearMap.trace_eq_matrix_trace Real basis A]
-  rw [Matrix.trace]
-  simp only [Matrix.diag_apply]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [LinearMap.toMatrix_apply]
-  exact basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv (A (basis i)) i
+  let cd : InnerProductSpace.Core Real (TangentSpace I x) :=
+    g.toRiemannianMetric.toCore x
+  let : FiniteDimensional Real (TangentSpace I x) := basis.finiteDimensional_of_finite
+  have hc : ContinuousAt (fun v : TangentSpace I x => cd.inner v v) 0 :=
+    g.toRiemannianMetric.continuousAt x
+  have hbnd : Bornology.IsVonNBounded Real {v : TangentSpace I x |
+      RCLike.re (cd.inner v v) < 1} :=
+    g.toRiemannianMetric.isVonNBounded x
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    cd.toNormedAddCommGroupOfTopology hc hbnd
+  let : InnerProductSpace Real (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbnd
+  let A' : TangentSpace I x →L[Real] TangentSpace I x := A.toContinuousLinearMap
+  have hInnerV : ∀ u v : TangentSpace I x, Inner.inner Real u v = g.inner x u v := by
+    intro u v
+    change cd.inner u v = g.inner x u v
+    rfl
+  have hInv : ∀ i j : Idx,
+      ∑ k : Idx, gInv i k * Inner.inner Real (basis k) (basis j) =
+        if i = j then 1 else 0 := by
+    intro i j
+    have h := (hinv i j).1
+    simpa [hInnerV] using h
+  have hHS := ContinuousLinearMap.hilbertSchmidtInner_eq_sum_invGram
+    basis gInv hInv A' (ContinuousLinearMap.id Real (TangentSpace I x))
+  have hL : ContinuousLinearMap.hilbertSchmidtInner A'
+      (ContinuousLinearMap.id Real (TangentSpace I x)) =
+      LinearMap.trace Real (TangentSpace I x) A := by
+    rw [ContinuousLinearMap.hilbertSchmidtInner_eq_sum
+      (stdOrthonormalBasis Real (TangentSpace I x))]
+    rw [LinearMap.trace_eq_sum_inner A
+      (stdOrthonormalBasis Real (TangentSpace I x))]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [ContinuousLinearMap.id_apply]
+    exact real_inner_comm (stdOrthonormalBasis Real (TangentSpace I x) i)
+      (A (stdOrthonormalBasis Real (TangentSpace I x) i))
+  calc
+    LinearMap.trace Real (TangentSpace I x) A =
+        ContinuousLinearMap.hilbertSchmidtInner A'
+          (ContinuousLinearMap.id Real (TangentSpace I x)) := hL.symm
+    _ = ∑ i : Idx, ∑ j : Idx,
+          gInv i j * Inner.inner Real
+            (A' (basis i)) ((ContinuousLinearMap.id Real (TangentSpace I x)) (basis j)) := hHS
+    _ = ∑ i : Idx, ∑ j : Idx,
+          gInv i j * g.inner x (A (basis i)) (basis j) := by
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      refine Finset.sum_congr rfl (fun j _ => ?_)
+      rw [ContinuousLinearMap.id_apply, hInnerV]
+      rfl
 
 theorem linearMap_trace_nonneg_of_metric_inner_apply_self_nonneg
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -175,26 +219,92 @@ theorem linearMap_trace_nonneg_of_metric_inner_apply_self_nonneg
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
   let : InnerProductSpace Real (TangentSpace I x) :=
     @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
-  rw [LinearMap.trace_eq_sum_inner A
-    (stdOrthonormalBasis Real (TangentSpace I x))]
-  exact Finset.sum_nonneg fun i _ => by
-    have hi := hA (stdOrthonormalBasis Real (TangentSpace I x) i)
-    have hinner :
-        Inner.inner Real
-            (A (stdOrthonormalBasis Real (TangentSpace I x) i))
-            (stdOrthonormalBasis Real (TangentSpace I x) i) =
-          g.inner x
-            (A (stdOrthonormalBasis Real (TangentSpace I x) i))
-            (stdOrthonormalBasis Real (TangentSpace I x) i) := by
-      change D.inner
-          (A (stdOrthonormalBasis Real (TangentSpace I x) i))
-          (stdOrthonormalBasis Real (TangentSpace I x) i) =
-        g.inner x
-          (A (stdOrthonormalBasis Real (TangentSpace I x) i))
-          (stdOrthonormalBasis Real (TangentSpace I x) i)
+  refine LinearMap.trace_nonneg_of_inner_apply_self_nonneg A (fun v => ?_)
+  have hinner : Inner.inner Real (A v) v = g.inner x (A v) v := by
+    change D.inner (A v) v = g.inner x (A v) v
+    rfl
+  rw [hinner]
+  exact hA v
+
+private theorem homFlatLinear_eq_sum_invGram
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    {W : Type*} [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (gInv : Idx -> Idx -> Real)
+    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (D : MetricFiberData W)
+    (A B : TangentSpace I x →ₗ[Real] W) :
+    MetricFiberData.homFlatLinear (tangentMetricData (I := I) g x).metric D A B =
+      ∑ i : Idx, ∑ j : Idx,
+        gInv i j * D.inner (A (basis i)) (B (basis j)) := by
+  classical
+  let DV := (tangentMetricData (I := I) g x).metric
+  let cd : InnerProductSpace.Core Real (TangentSpace I x) := DV.toCore
+  have hc : ContinuousAt (fun v : TangentSpace I x => cd.inner v v) 0 :=
+    g.toRiemannianMetric.continuousAt x
+  have hbnd : Bornology.IsVonNBounded Real {v : TangentSpace I x |
+      RCLike.re (cd.inner v v) < 1} :=
+    g.toRiemannianMetric.isVonNBounded x
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    cd.toNormedAddCommGroupOfTopology hc hbnd
+  let : InnerProductSpace Real (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbnd
+  let : InnerProductSpace.Core Real W := D.toCore
+  let : NormedAddCommGroup W :=
+    @InnerProductSpace.Core.toNormedAddCommGroup Real W _ _ _ D.toCore
+  let : InnerProductSpace Real W :=
+    @InnerProductSpace.ofCore Real W _ _ _ D.toCore.toCore
+  let A' : TangentSpace I x →L[Real] W := A.toContinuousLinearMap
+  let B' : TangentSpace I x →L[Real] W := B.toContinuousLinearMap
+  have hInnerV : ∀ u v : TangentSpace I x, Inner.inner Real u v = g.inner x u v := by
+    intro u v
+    change DV.inner u v = g.inner x u v
+    rfl
+  have hInv : ∀ i j : Idx,
+      ∑ k : Idx, gInv i k * Inner.inner Real (basis k) (basis j) =
+        if i = j then 1 else 0 := by
+    intro i j
+    have h := (hinv i j).1
+    simpa [hInnerV] using h
+  have hHS := ContinuousLinearMap.hilbertSchmidtInner_eq_sum_invGram
+    basis gInv hInv A' B'
+  have hL : ContinuousLinearMap.hilbertSchmidtInner A' B' =
+      MetricFiberData.homFlatLinear DV D A B := by
+    change ContinuousLinearMap.hilbertSchmidtInner A' B' =
+      LinearMap.trace Real (TangentSpace I x) ((DV.adjoint D A).comp B)
+    rw [ContinuousLinearMap.hilbertSchmidtInner_eq_sum
+      (stdOrthonormalBasis Real (TangentSpace I x))]
+    rw [LinearMap.trace_eq_sum_inner _
+      (stdOrthonormalBasis Real (TangentSpace I x))]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [LinearMap.comp_apply]
+    rw [← real_inner_comm (stdOrthonormalBasis Real (TangentSpace I x) i)
+      (DV.adjoint D A (B (stdOrthonormalBasis Real (TangentSpace I x) i)))]
+    change Inner.inner Real (A (stdOrthonormalBasis Real (TangentSpace I x) i))
+        (B (stdOrthonormalBasis Real (TangentSpace I x) i)) =
+      Inner.inner Real
+        (DV.adjoint D A (B (stdOrthonormalBasis Real (TangentSpace I x) i)))
+        (stdOrthonormalBasis Real (TangentSpace I x) i)
+    rw [MetricFiberData.toCore_inner D]
+    rw [show Inner.inner Real
+        (DV.adjoint D A (B (stdOrthonormalBasis Real (TangentSpace I x) i)))
+        (stdOrthonormalBasis Real (TangentSpace I x) i) =
+        DV.inner (DV.adjoint D A (B (stdOrthonormalBasis Real (TangentSpace I x) i)))
+          (stdOrthonormalBasis Real (TangentSpace I x) i) from rfl]
+    rw [MetricFiberData.adjoint_inner]
+    exact D.symm _ _
+  calc
+    MetricFiberData.homFlatLinear (tangentMetricData (I := I) g x).metric D A B =
+        ContinuousLinearMap.hilbertSchmidtInner A' B' := hL.symm
+    _ = ∑ i : Idx, ∑ j : Idx,
+          gInv i j * Inner.inner Real (A' (basis i)) (B' (basis j)) := hHS
+    _ = ∑ i : Idx, ∑ j : Idx,
+          gInv i j * D.inner (A (basis i)) (B (basis j)) := by
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      refine Finset.sum_congr rfl (fun j _ => ?_)
+      rw [MetricFiberData.toCore_inner D]
       rfl
-    rw [real_inner_comm, hinner]
-    exact hi
 
 theorem hom_normSq_eq_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -208,35 +318,7 @@ theorem hom_normSq_eq_basis
     MetricFiberData.homFlatLinear (tangentMetricData (I := I) g x).metric D A A =
       ∑ i : Idx, ∑ j : Idx,
         gInv i j * D.inner (A (basis i)) (A (basis j)) := by
-  change LinearMap.trace Real (TangentSpace I x)
-      ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D A).comp A) =
-    ∑ i : Idx, ∑ j : Idx,
-      gInv i j * D.inner (A (basis i)) (A (basis j))
-  classical
-  rw [LinearMap.trace_eq_matrix_trace Real basis
-    ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D A).comp A)]
-  rw [Matrix.trace]
-  simp only [Matrix.diag_apply]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [LinearMap.toMatrix_apply]
-  rw [basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv]
-  apply Finset.sum_congr rfl
-  intro j _
-  congr 1
-  change
-    g.inner x
-        ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D A)
-          (A (basis i)))
-        (basis j) =
-      D.inner (A (basis i)) (A (basis j))
-  rw [← TangentMetricData.inner_eq (I := I)
-    (tangentMetricData (I := I) g x)
-    ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D A)
-      (A (basis i)))
-    (basis j)]
-  exact MetricFiberData.adjoint_inner
-    (tangentMetricData (I := I) g x).metric D A (A (basis i)) (basis j)
+  exact homFlatLinear_eq_sum_invGram (I := I) g x basis gInv hinv D A A
 
 theorem hom_inner_eq_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -250,37 +332,7 @@ theorem hom_inner_eq_basis
     MetricFiberData.homFlatLinear (tangentMetricData (I := I) g x).metric D A B =
       ∑ i : Idx, ∑ j : Idx,
         gInv i j * D.inner (A (basis i)) (B (basis j)) := by
-  rw [MetricFiberData.homFlatLinear_comm
-    (tangentMetricData (I := I) g x).metric D A B]
-  change LinearMap.trace Real (TangentSpace I x)
-      ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D B).comp A) =
-    ∑ i : Idx, ∑ j : Idx,
-      gInv i j * D.inner (A (basis i)) (B (basis j))
-  classical
-  rw [LinearMap.trace_eq_matrix_trace Real basis
-    ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D B).comp A)]
-  rw [Matrix.trace]
-  simp only [Matrix.diag_apply]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [LinearMap.toMatrix_apply]
-  rw [basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv]
-  apply Finset.sum_congr rfl
-  intro j _
-  congr 1
-  change
-    g.inner x
-        ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D B)
-          (A (basis i)))
-        (basis j) =
-      D.inner (A (basis i)) (B (basis j))
-  rw [← TangentMetricData.inner_eq (I := I)
-    (tangentMetricData (I := I) g x)
-    ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D B)
-      (A (basis i)))
-    (basis j)]
-  exact MetricFiberData.adjoint_inner
-    (tangentMetricData (I := I) g x).metric D B (A (basis i)) (basis j)
+  exact homFlatLinear_eq_sum_invGram (I := I) g x basis gInv hinv D A B
 
 theorem homCLM_normSq_eq_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]

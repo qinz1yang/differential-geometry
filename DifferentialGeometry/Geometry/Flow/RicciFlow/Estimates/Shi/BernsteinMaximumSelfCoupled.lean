@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff _root_.Topology Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

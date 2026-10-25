@@ -116,22 +116,31 @@ theorem saturated_frontier_fibre_subset {Bs : Bases C.toChain}
   intro st hst p hp q hq hpq hpA hqI
   have hy : C.toChain.stageMap st p ∈ Bs.base st := Bs.image_eq st ▸ mem_image_of_mem _ hp
   have hZ := isPreconnected_fibre_V2b_BGR WF hst hy
-  refine hpA (mem_interior_of_isPreconnected hZ hfr hFA ?_ ⟨hp, rfl⟩ ⟨hq, hpq⟩ hqI)
-  rintro ⟨r, ⟨hrX, hr⟩, hrF⟩ x ⟨hxX, hx⟩
-  have hxr : C.toChain.stageMap st x = C.toChain.stageMap st r := hx.trans hr.symm
-  obtain ⟨j, hj⟩ := mem_iUnion.mp hrF
-  refine mem_iUnion.mpr ⟨j, ?_⟩
-  rcases j with k | i
-  · change x ∈ frontier (C.toChain.actualZeroDomain k)
-    change r ∈ frontier (C.toChain.actualZeroDomain k) at hj
-    rw [Zd.frontier_eq k] at hj ⊢
-    exact C.toChain.zeroFace_saturated (zeroTag_mem_stageTags S st k) hj hxr
-  · change x ∈ frontier (C.toChain.cuspCore i)
-    change r ∈ frontier (C.toChain.cuspCore i) at hj
-    have hf : frontier (C.toChain.cuspCore i) = C.toChain.cuspFront i :=
-      (hcomp i).relative_frontier_eq
-    rw [hf] at hj ⊢
-    exact C.toChain.cuspFront_saturated st i hj hxr
+  have hZF : ¬ (Bs.fibre st (C.toChain.stageMap st p) ∩
+      (⋃ j, frontier (P j))).Nonempty := by
+    rintro ⟨r, ⟨hrX, hr⟩, hrF⟩
+    have hqF : q ∈ ⋃ j, frontier (P j) := by
+      obtain ⟨j, hj⟩ := mem_iUnion.mp hrF
+      refine mem_iUnion.mpr ⟨j, ?_⟩
+      rcases j with k | i
+      · change q ∈ frontier (C.toChain.actualZeroDomain k)
+        change r ∈ frontier (C.toChain.actualZeroDomain k) at hj
+        rw [Zd.frontier_eq k] at hj ⊢
+        exact C.toChain.zeroFace_saturated (zeroTag_mem_stageTags S st k) hj (hpq.trans hr.symm)
+      · change q ∈ frontier (C.toChain.cuspCore i)
+        change r ∈ frontier (C.toChain.cuspCore i) at hj
+        have hf : frontier (C.toChain.cuspCore i) = C.toChain.cuspFront i :=
+          (hcomp i).relative_frontier_eq
+        rw [hf] at hj ⊢
+        exact C.toChain.cuspFront_saturated st i hj (hpq.trans hr.symm)
+    exact Set.disjoint_left.mp hFA hqF hqI
+  have hdisj : Disjoint (Bs.fibre st (C.toChain.stageMap st p))
+      (frontier ((⋃ k, C.toChain.actualZeroDomain k) ∪ C.toChain.cuspCores)) := by
+    rw [Set.disjoint_left]
+    intro x hxZ hxfr
+    exact hZF ⟨x, hxZ, hfr hxfr⟩
+  exact hpA (DifferentialGeometry.Topology.PiecewiseLinear.IsPreconnected.subset_interior_of_disjoint_frontier
+    hZ hdisj ⟨q, ⟨hq, hpq⟩, hqI⟩ ⟨hp, rfl⟩)
 
 theorem stageMap_saturated_on_of_defining {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Zd : BoundaryZeroDefining C.toChain)

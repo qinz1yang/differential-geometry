@@ -73,6 +73,38 @@ theorem isConnected_open_partition_of_card_connectedComponents_le_two
       exact ⟨x', by rw [← heq]; exact mem_connectedComponent, rfl⟩
   exact ⟨hAeq.symm ▸ himg a', hBeq.symm ▸ himg b'⟩
 
+theorem exists_unique_component_of_continuous {ι X M : Type*} [Finite ι]
+    [TopologicalSpace X] [TopologicalSpace M] [ConnectedSpace M] (U : ι → Set X) (hopen : ∀ i, IsOpen (U i))
+    (hdisj : Pairwise fun i j => Disjoint (U i) (U j)) (hcov : ⋃ i, U i = univ) (f : M → X)
+    (hf : Continuous f) : ∃! i, range f ⊆ U i := by
+  classical
+  obtain ⟨x⟩ := (inferInstance : Nonempty M)
+  have hx : f x ∈ ⋃ i, U i := by
+    rw [hcov]
+    exact mem_univ _
+  obtain ⟨i, hi⟩ := mem_iUnion.mp hx
+  have hclosed : IsClosed (U i) := by
+    rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
+    intro y hy
+    have hy' : y ∈ ⋃ j, U j := by
+      rw [hcov]
+      exact mem_univ y
+    obtain ⟨j, hj⟩ := mem_iUnion.mp hy'
+    have hji : j ≠ i := by
+      rintro rfl
+      exact hy hj
+    refine ⟨U j, ?_, hopen j, hj⟩
+    intro z hz hzi
+    exact Set.disjoint_left.mp (hdisj (i := j) (j := i) hji) hz hzi
+  have howner : range f ⊆ U i :=
+    (isConnected_range hf).isPreconnected.subset_isClopen ⟨hclosed, hopen i⟩
+      ⟨f x, mem_range_self x, hi⟩
+  refine ⟨i, howner, ?_⟩
+  intro j hj
+  by_contra hji
+  have hxboth : f x ∈ U i ∩ U j := ⟨howner (mem_range_self x), hj (mem_range_self x)⟩
+  exact Set.disjoint_left.mp (hdisj (i := i) (j := j) (Ne.symm hji)) hxboth.1 hxboth.2
+
 end DifferentialGeometry.Topology
 
 end

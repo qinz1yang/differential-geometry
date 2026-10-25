@@ -9,6 +9,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.Spher
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CapAttachment
 
 open private exists_compactDomain_of_cylinder_slab from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
@@ -134,117 +135,26 @@ theorem SpatialLocalCap.exists_truncated_compactDomain
       K.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ U ∧
       frontier K.carrier = range (fun q : Sphere 2 => cap.tubeMap (q, c)) := by
-  have hcpos : 0 < c := hc.1
-  let V := cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)
   have hsrc : (univ ×ˢ Icc (0 : ℝ) c : Set Cylinder) ⊆ cap.tubeMap.source :=
     fun z hz => cap.tube_domain ⟨hz.1, hz.2.1, hz.2.2.trans hc.2.le⟩
-  obtain ⟨T, hT⟩ := exists_compactDomain_of_cylinder_slab cap.tubeMap hc.1 hsrc
-  have hVc : IsCompact V := cap.core.compact.union (hT ▸ T.compact)
-  have hVU : V ⊆ U := by
-    rintro y (hy | ⟨z, hz, rfl⟩)
-    · exact cap.union_eq.ge (Or.inl hy)
-    · exact cap.union_eq.ge (Or.inr (cap.tube_eq ▸
-        ⟨z, ⟨hz.1, hz.2.1, hz.2.2.trans hc.2.le⟩, rfl⟩))
-  have hcoreInt : cap.core.carrier ⊆ interior V := by
+  have hside : ∀ z t, t ∈ Ioo (0 : ℝ) c → cap.tubeMap (z, t) ∉ cap.core.carrier := by
+    intro z t ht hmem
+    have ht0 : t = 0 :=
+      (cap.tubeMap_mem_core_iff ⟨le_of_lt ht.1, ht.2.le.trans hc.2.le⟩).mp hmem
+    exact (ne_of_gt ht.1) ht0
+  have hU : cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ⊆ U := by
+    have hsub : cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ⊆ cap.tube := by
+      rw [← cap.tube_eq]
+      exact image_mono (prod_mono subset_rfl (fun t ht =>
+        ⟨ht.1, ht.2.trans hc.2.le⟩))
     intro y hy
-    by_cases hyint : y ∈ interior cap.core.carrier
-    · exact interior_mono subset_union_left hyint
-    · have hbaseNeighborhood : y ∈ interior U := cap.core_inside hy
-      have hVnear : V ∈ 𝓝 y := by
-        have hremove : y ∉ cap.tubeMap '' (univ ×ˢ Icc (c / 2) 1) := by
-          rintro ⟨q, hq, hqy⟩
-          have hqcore : cap.tubeMap q ∈ cap.core.carrier := hqy.symm ▸ hy
-          have heq := (cap.tubeMap_mem_core_iff
-            ⟨hq.2.1.trans' (half_pos hc.1).le, hq.2.2⟩).mp hqcore
-          linarith only [hq.2.1, hc.1, heq]
-        have hclosed : IsClosed (cap.tubeMap '' (univ ×ˢ Icc (c / 2) 1)) :=
-          ((isCompact_univ.prod isCompact_Icc).image_of_continuousOn
-            (cap.tubeMap.contMDiffOn_toFun.continuousOn.mono (fun q hq =>
-              cap.tube_domain ⟨hq.1, (half_pos hc.1).le.trans hq.2.1, hq.2.2⟩))).isClosed
-        apply Filter.mem_of_superset ((isOpen_interior.inter hclosed.isOpen_compl).mem_nhds
-          ⟨hbaseNeighborhood, hremove⟩)
-        intro q hq
-        rcases cap.union_eq.le (interior_subset hq.1) with hqcore | hqtube
-        · exact Or.inl hqcore
-        · obtain ⟨z, hz, rfl⟩ := cap.tube_eq.symm ▸ hqtube
-          have hzhalf : z.2 < c / 2 := by
-            by_contra hn
-            exact hq.2 ⟨z, ⟨hz.1, le_of_not_gt hn, hz.2.2⟩, rfl⟩
-          exact Or.inr ⟨z, ⟨hz.1, hz.2.1, by linarith only [hzhalf, hc.1]⟩, rfl⟩
-      exact mem_interior_iff_mem_nhds.mpr hVnear
-  have hfront : frontier V = range (fun q : Sphere 2 => cap.tubeMap (q, c)) := by
-    apply Subset.antisymm
-    · intro y hy
-      have hyV := hVc.isClosed.frontier_subset hy
-      rcases hyV with hycore | ⟨z, hz, rfl⟩
-      · exact False.elim (hy.2 (hcoreInt hycore))
-      · by_cases heq : z.2 = c
-        · exact ⟨z.1, by rw [← heq]⟩
-        have hzlt : z.2 < c := lt_of_le_of_ne hz.2.2 heq
-        by_cases hz0 : z.2 = 0
-        · have hzcore := (cap.tubeMap_mem_core_iff (z := z.1)
-            ⟨hz.2.1, hz.2.2.trans hc.2.le⟩).mpr hz0
-          exact False.elim (hy.2 (hcoreInt hzcore))
-        have hzpos : 0 < z.2 := lt_of_le_of_ne hz.2.1 (Ne.symm hz0)
-        have hopen : IsOpen (cap.tubeMap '' (univ ×ˢ Ioo (0 : ℝ) c)) :=
-          cap.tubeMap.toOpenPartialHomeomorph.isOpen_image_of_subset_source
-            (isOpen_univ.prod isOpen_Ioo) (fun q hq => hsrc ⟨hq.1, hq.2.1.le, hq.2.2.le⟩)
-        have hsub : cap.tubeMap '' (univ ×ˢ Ioo (0 : ℝ) c) ⊆ V :=
-          fun q hq => Or.inr (image_mono (prod_mono subset_rfl Ioo_subset_Icc_self) hq)
-        exact False.elim (hy.2 (hopen.subset_interior_iff.mpr hsub
-          ⟨z, ⟨hz.1, hzpos, hzlt⟩, rfl⟩))
-    · rintro y ⟨q, rfl⟩
-      have hpoint : cap.tubeMap (q, c) ∈ V := Or.inr ⟨(q, c), ⟨mem_univ _, hc.1.le, le_rfl⟩, rfl⟩
-      refine ⟨subset_closure hpoint, ?_⟩
-      intro hInt
-      have htend : ContinuousAt (fun s : ℝ => cap.tubeMap (q, s)) c :=
-        (cap.tubeMap.contMDiffOn_toFun.continuousOn.continuousAt
-          (cap.tubeMap.open_source.mem_nhds (hsrc ⟨mem_univ _, hc.1.le, le_rfl⟩))).comp
-          (continuous_const.continuousAt.prodMk continuous_id.continuousAt)
-      have hmem := htend.preimage_mem_nhds (isOpen_interior.mem_nhds hInt)
-      have hR : Ioo c 1 ∈ 𝓝[>] c := Ioo_mem_nhdsGT hc.2
-      have hsmall : ∀ᶠ s in 𝓝[>] c, cap.tubeMap (q, s) ∈ interior V := Filter.mem_of_superset
-        (nhdsWithin_le_nhds hmem) (fun _ h => h)
-      obtain ⟨s, hs, hsv⟩ := ((show ∀ᶠ s in 𝓝[>] c, s ∈ Ioo c 1 from hR).and hsmall).exists
-      have hsc := (cap.mem_truncated_core_on_tube hc q
-        ⟨hc.1.le.trans hs.1.le, hs.2.le⟩).mp (interior_subset hsv)
-      exact (not_lt_of_ge hsc) hs.1
-  have hmeet : (cap.core.carrier ∩ T.carrier).Nonempty := by
-    let q := DifferentialGeometry.Topology.sphereTwoNorth
-    have hm : cap.tubeMap (q, 0) ∈ cap.core.carrier :=
-      (cap.tubeMap_mem_core_iff ⟨le_rfl, zero_le_one⟩).mpr rfl
-    exact ⟨_, hm, hT.symm ▸ ⟨(q, 0), ⟨mem_univ _, le_rfl, hc.1.le⟩, rfl⟩⟩
-  refine ⟨{ carrier := V
-            compact := hVc
-            connected := by
-              change IsConnected (cap.core.carrier ∪ _)
-              rw [← hT]
-              exact cap.core.connected.union hmeet T.connected
-            regular_closed := ?_
-            boundary_chart := ?_ }, rfl, interior_mono subset_union_left cap.center_inside,
-    hVU, hfront⟩
-  · apply Subset.antisymm (closure_minimal interior_subset hVc.isClosed)
-    rintro y (hy | hy)
-    · exact (closure_mono (interior_mono subset_union_left)) (cap.core.regular_closed.symm ▸ hy)
-    · have hsub : T.carrier ⊆ V := fun y hy => Or.inr (hT ▸ hy)
-      exact closure_mono (interior_mono hsub) (T.regular_closed.symm ▸ (hT.symm ▸ hy))
-  · intro y hy
-    obtain ⟨q, rfl⟩ := hfront ▸ hy
-    obtain ⟨F, hF, hzero, hside⟩ := slab_boundary_chart cap.tubeMap hc.1 hsrc q
-    have hnot : cap.tubeMap (q, c) ∉ cap.core.carrier := by
-      rw [cap.tubeMap_mem_core_iff ⟨hc.1.le, hc.2.le⟩]
-      exact hc.1.ne'
-    let F' := DifferentialGeometry.Topology.PartialDiffeomorph.restrict F cap.core.carrierᶜ
-      cap.core.compact.isClosed.isOpen_compl
-    refine ⟨F', ⟨hF, hnot⟩, hzero, ?_⟩
-    intro z hz
-    change z ∈ V ↔ F z 0 ≤ 0
-    constructor
-    · rintro (hzcore | hzslab)
-      · exact (hz.2 hzcore).elim
-      · exact (hside z hz.1).mp hzslab
-    · intro hh
-      exact Or.inr ((hside z hz.1).mpr hh)
+    rcases hy with hy | hy
+    · exact cap.union_eq.ge (Or.inl hy)
+    · exact cap.union_eq.ge (Or.inr (hsub hy))
+  obtain ⟨K, hKcarrier, hKint, hKfront, hKU⟩ :=
+    DifferentialGeometry.Geometry.Neck.CompactDomain.exists_union_cylinder_slab
+      cap.core hc.1 hsrc cap.inner_boundary hside hU
+  exact ⟨K, hKcarrier, hKint (interior_subset cap.center_inside), hKU, hKfront⟩
 
 variable [SigmaCompactSpace M] {C1 C2 : ℝ}
 

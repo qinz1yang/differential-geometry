@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeFreeFace
 import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.Cone.Deletion
 
 open Set
 
@@ -69,32 +70,23 @@ theorem exists_isPLHomeomorphOn_frontier_coneComplex_eraseTriangleComplex
           (hp.of_faces_subset (eraseTriangleComplex_faces_subset K t))).space ∧ EqOn h id Uᶜ := by
   classical
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
-  let R := eraseTriangleComplex K t
-  let hpR := hp.of_faces_subset (eraseTriangleComplex_faces_subset K t)
-  have hRfin : Finite R.faces := (eraseTriangleComplex_faces_finite K t).to_subtype
-  have hCfin : Finite (coneComplex hp).faces := (coneComplex_faces_finite hp (Set.toFinite
-      K.faces)).to_subtype
-  have hC'fin : Finite (coneComplex hpR).faces :=
-    (coneComplex_faces_finite hpR (eraseTriangleComplex_faces_finite K t)).to_subtype
-  have hsub : (coneComplex hpR).faces ⊆ (coneComplex hp).faces := by
-    rintro u (hu | rfl | ⟨s, hs, rfl⟩)
-    · exact Or.inl (eraseTriangleComplex_faces_subset K t hu)
-    · exact Or.inr (Or.inl rfl)
-    · exact Or.inr (Or.inr ⟨s, eraseTriangleComplex_faces_subset K t hs, rfl⟩)
-  have htop : insert p t ∈ (coneComplex hp).faces := Or.inr (Or.inr ⟨t, ht, rfl⟩)
-  have htopcard : (insert p t).card = 4 := by rw [Finset.card_insert_of_notMem (hp.notMem_face ht),
-      htcard]
+  let L := eraseTriangleComplex K t
+  let _ : Finite L.faces := (eraseTriangleComplex_faces_finite K t).to_subtype
   have hcard : ∀ s ∈ K.faces, s.card ≤ 3 := fun s hs => card_le_of_isPLBall K hK hs
-  have hdelete : ∀ u ∈ (coneComplex hp).faces, u.card = 4 →
-      (u ∈ (coneComplex hpR).faces ↔ u ≠ insert p t) := by
+  have hdelete : ∀ u ∈ K.faces, u.card = 3 → (u ∈ L.faces ↔ u ≠ t) := by
     intro u hu hucard
-    simpa only [hu, true_and] using mem_coneComplex_eraseTriangleComplex_tetrahedron_iff K hp hcard
-        ht hucard
-  exact exists_isPLHomeomorphOn_frontier_of_delete_free_tetrahedron (coneComplex hp) (coneComplex
-      hpR)
-    (hp.isPLBall_of_isPLBall hK) (hpR.isPLBall_of_isPLBall hR) hsub htop htopcard hdelete
-    (isPLBall_frontier_coneComplex_inter_convexHull_insert (n := 1) (by simp) K hp hK ht htcard
-      hs hst hsne (by simpa only [Finset.coe_erase] using htrace)) hU (by simpa only
-          [Finset.coe_insert] using htU)
+    change u ∈ (eraseTriangleComplex K t).faces ↔ u ≠ t
+    rw [mem_eraseTriangleComplex_triangle_iff K t hcard hucard]
+    exact ⟨fun h => h.2, fun h => ⟨hu, h⟩⟩
+  have hD : IsPLBall 2 (frontier (coneComplex hp).space ∩
+      convexHull ℝ ((insert p t : Finset (EuclideanSpace ℝ (Fin 3))) : Set
+        (EuclideanSpace ℝ (Fin 3)))) :=
+    isPLBall_frontier_coneComplex_inter_convexHull_insert (dE := Classical.decEq _) (n := 1)
+      (by simp) K hp hK ht htcard hs hst hsne
+      (by simpa only [Finset.coe_erase] using htrace)
+  obtain ⟨h, hh, himage, hfix⟩ := exists_isPLHomeomorphOn_frontier_cone_of_freeFace
+    (dE := Classical.decEq _) K L hp hK hR (eraseTriangleComplex_faces_subset K t) ht htcard
+      hdelete hD hU (by simpa only [Finset.coe_insert] using htU)
+  exact ⟨h, hh, by simpa only [L] using himage, hfix⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -6,6 +6,7 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic
 import DifferentialGeometry.Analysis.Parabolic.Operator
 import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+import DifferentialGeometry.Analysis.ODE.Comparison
 
 set_option autoImplicit false
 

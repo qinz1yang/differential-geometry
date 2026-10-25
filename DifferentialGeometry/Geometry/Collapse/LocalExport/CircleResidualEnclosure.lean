@@ -31,23 +31,9 @@ theorem circlePacket_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpa
     (hclose : ∀ x ∈ ball q 200, ‖η x - (F.toFun x).fst‖ < 1 / 10) :
     ∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → x ∈ ball q 10 := by
   intro x hx h8
-  have hβpos := F.error_pos
-  have h200 : (200 : ℝ) ≤ β⁻¹ := by
-    rw [le_inv_comm₀ (by norm_num) hβpos]
-    linarith
-  have hxβ : x ∈ ball q β⁻¹ := _root_.Metric.ball_subset_ball h200 hx
-  have hq : q ∈ ball q β⁻¹ := mem_ball_self (inv_pos.mpr hβpos)
-  have hdist := F.distortion x hxβ q hq
-  have hp : (F.toFun q).fst = 0 := by
-    rw [F.basepoint]
-    rfl
-  have hsnd : (F.toFun q).snd = a := by
-    rw [F.basepoint]
-    rfl
-  refine mem_ball.mpr (dist_lt_ten_of_circle_coordinate F.toFun η hp ?_ ?_ (hclose x hx) h8)
-  · exact hdist.trans_lt (by linarith)
-  · rw [hsnd]
-    exact (hres x hx).le
+  exact DifferentialGeometry.Geometry.Metric.dist_lt_ten_of_approx_product F.toFun η F.error_pos hβ F.basepoint
+    (fun y hy => F.distortion y hy q (mem_ball_self (inv_pos.mpr F.error_pos))) hres hclose
+    x hx h8
 
 theorem exists_circleChart_with_tests_residual_at_scale :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

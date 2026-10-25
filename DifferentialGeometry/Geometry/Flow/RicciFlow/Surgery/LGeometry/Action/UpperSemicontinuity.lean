@@ -127,20 +127,6 @@ private theorem lRegularizedLagrangian_congr_of_eventuallyEq (S : SolutionOn (I 
   unfold lRegularizedLagrangian
   rw [hval, hvel]
 
-omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem lVelocity_extChartAt_symm_comp (p : M) {v : ℝ → E} {s : ℝ}
-    (hv : DifferentiableAt ℝ v s) (hs : v s ∈ (extChartAt I p).target) :
-    lVelocity (I := I) (fun r => (extChartAt I p).symm (v r)) s =
-      mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm (v s) (deriv v s) := by
-  have hg : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I p).symm (v s) :=
-    ((contMDiffOn_extChartAt_symm (n := 1) (I := I) p).contMDiffAt
-      ((isOpen_extChartAt_target p).mem_nhds hs)).mdifferentiableAt one_ne_zero
-  have hf : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) v s := hv.mdifferentiableAt
-  unfold lVelocity
-  rw [show (fun r => (extChartAt I p).symm (v r)) = (extChartAt I p).symm ∘ v from rfl,
-    mfderiv_comp s hg hf, mfderiv_eq_fderiv]
-  rfl
-
 omit [T2Space M] in
 private theorem lRegularizedLagrangian_extChartAt_symm_comp (S : SolutionOn (I := I) (M := M) D)
     (T : ℝ) (p : M) {v : ℝ → E} {s : ℝ} (hv : DifferentiableAt ℝ v s)
@@ -149,7 +135,10 @@ private theorem lRegularizedLagrangian_extChartAt_symm_comp (S : SolutionOn (I :
       (1 / 2 : ℝ) * chartQuad S p (T - s ^ 2) (v s) (deriv v s) +
         2 * s ^ 2 * S.scalar (T - s ^ 2) ((extChartAt I p).symm (v s)) := by
   unfold lRegularizedLagrangian
-  rw [lVelocity_extChartAt_symm_comp p hv hs]
+  rw [show lVelocity (I := I) (fun r => (extChartAt I p).symm (v r)) s =
+      (mfderiv% (fun r => (extChartAt I p).symm (v r)) s) (1 : ℝ) from rfl,
+    DifferentialGeometry.Geometry.Riemannian.Geodesic.lVelocity_extChartAt_symm_comp
+      (I := I) p (v := v) (s := s) hv hs]
   rfl
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in

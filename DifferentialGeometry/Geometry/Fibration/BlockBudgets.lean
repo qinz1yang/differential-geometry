@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
 import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -84,7 +85,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem mvfderiv_apply_congr {f f' : M → F} {x : M} (h : f =ᶠ[𝓝 x] f')
     (v : TangentSpace I x) : mvfderiv I f x v = mvfderiv I f' x v := by
-  rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv_eq]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv_eq]
   rfl
 
 theorem le_of_mem_tsupport {Y : Type*} [TopologicalSpace Y] {f : Y → ℝ} {u : Y → ℝ} {c : ℝ}
@@ -343,7 +344,7 @@ theorem slim_block_budget
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (u y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hud
   have hη : ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (u y)) x v‖ = |mvfderiv 𝓘(ℝ, E3) u x v| := by
-    rw [mvfderiv_clm_comp hud planeAxis v, norm_planeAxis]
+    rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis hud v, norm_planeAxis]
   have hζd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (L.slim.cutoff j) x := by
     rw [slimFamily_cutoff_eq L.toLocalChartFamily hj]
     exact ((L.slim.centre j hj).contMDiff_cutoff x).mdifferentiableAt (by simp)
@@ -446,7 +447,7 @@ theorem zero_block_budget {N' C' : X → Type} [∀ a, MetricSpace (N' a)]
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (u y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hud
   have hη : ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (u y)) x v‖ = |mvfderiv 𝓘(ℝ, E3) u x v| := by
-    rw [mvfderiv_clm_comp hud planeAxis v, norm_planeAxis]
+    rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis hud v, norm_planeAxis]
   have hΦd : HasDerivAt (Calculus.annularCutoff Calculus.cutoffProfile)
       (deriv (Calculus.annularCutoff Calculus.cutoffProfile) (u x)) (u x) :=
     ((Calculus.annularCutoff_contDiff Calculus.cutoffProfile_contDiff).differentiable (by simp)
@@ -762,7 +763,7 @@ theorem edge_block_budget {β : ℕ → ℝ}
     (F.contMDiff_cutoff_of_margin hΔ hρc hm x).mdifferentiableAt (by simp)
   have ha : ρ j * ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (F.coord j y)) x v‖ ≤
       (1 + σc) * ν := by
-    rw [mvfderiv_clm_comp hud planeAxis v, norm_planeAxis]
+    rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis hud v, norm_planeAxis]
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) (F.coord j) x v| ≤ ρ j * ((1 + σc) / ρ j * ν) :=
           mul_le_mul_of_nonneg_left hu hrj.le
       _ = (1 + σc) * ν := by field_simp
@@ -934,7 +935,7 @@ theorem edgeMarker_block_budget
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt htd
   have ha : ρ x * ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (cgpHeight L y)) x v‖ ≤
       (1 + γc) * ν := by
-    rw [mvfderiv_clm_comp htd planeAxis v, norm_planeAxis]
+    rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis htd v, norm_planeAxis]
     calc ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight L) x v| ≤ ρ x * ((1 + γc) / ρ x * ν) :=
           mul_le_mul_of_nonneg_left ht hrx.le
       _ = (1 + γc) * ν := by field_simp

@@ -11,7 +11,7 @@ namespace DifferentialGeometry.RicciFlow
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]

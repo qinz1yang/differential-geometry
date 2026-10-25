@@ -67,7 +67,7 @@ theorem scalar_le_zero_of_defect (s : RegularSlice F.observation) (q : s.stage.C
       rw [inner_sum]
       apply Finset.sum_congr rfl
       intro i _
-      rw [inner_smul_right, hBv, sum_inner]
+      rw [_root_.inner_smul_right, hBv, sum_inner]
       congr 1
       simp only [inner_smul_left]
       rw [Finset.sum_eq_single i]

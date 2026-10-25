@@ -2,6 +2,7 @@ import Mathlib
 import DifferentialGeometry.Geometry.Curvature.RicciJetContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Curvature.Convergence.RicciDefect
 
 set_option autoImplicit false
 
@@ -65,16 +66,12 @@ theorem terminal_defect_of_flow_defect {P : OrientedThreeStage.{u}} {a s : ℝ}
     filter_upwards [hev δ hδ] with t ht
     rw [Real.dist_eq]
     exact (hu (gt t) ht).2
-  have htime : Tendsto (fun t : ℝ => 2 * t) (𝓝[<] s) (𝓝 (2 * s)) :=
-    ((tendsto_id.const_mul 2).mono_left nhdsWithin_le_nhds)
-  have hF : Tendsto (fun t => η * (gt t).inner z V V -
-      |2 * t * ricciTensor (gt t) z V V + (gt t).inner z V V|) (𝓝[<] s)
-      (𝓝 (η * gbar.inner z V V - |2 * s * ricciTensor gbar z V V + gbar.inner z V V|)) :=
-    (hInn.const_mul η).sub (((htime.mul hRic).add hInn).abs)
-  have hnn : ∀ᶠ t in 𝓝[<] s, 0 ≤ η * (gt t).inner z V V -
-      |2 * t * ricciTensor (gt t) z V V + (gt t).inner z V V| := by
-    filter_upwards [Ico_mem_nhdsLT ha'] with t ht
-    exact sub_nonneg.mpr (hdef t ht)
-  exact sub_nonneg.mp (ge_of_tendsto hF hnn)
+  have ht : Tendsto (fun t : ℝ => t) (𝓝[<] s) (𝓝 s) :=
+    (tendsto_id : Tendsto (fun t : ℝ => t) (𝓝[<] s) (𝓝[<] s)).mono_right
+      nhdsWithin_le_nhds
+  exact ricci_defect_le_of_tendsto (l := 𝓝[<] s) (g := gt) (g₀ := gbar)
+    (t := fun t : ℝ => t) (t₀ := s) (η := η) V hRic hInn ht (by
+      filter_upwards [Ico_mem_nhdsLT ha'] with t htmem
+      exact hdef t htmem)
 
 end DifferentialGeometry.RicciFlow.LongTime

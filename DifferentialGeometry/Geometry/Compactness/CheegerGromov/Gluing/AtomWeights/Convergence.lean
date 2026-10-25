@@ -19,7 +19,7 @@ section OriginMetric
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open scoped Manifold
+open scoped _root_.Manifold
 
 universe u uE uH
 

@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Algebra.BigOperators.WithTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Calculus.Parabolic.PhysicalClock
 
 set_option autoImplicit false
 noncomputable section
@@ -108,42 +109,33 @@ theorem physical_clock_support_of_same_history_jets
     have hreal : cost ≤ F (z.1, Real.sqrt (T - z.2)) := WithTop.coe_le_coe.mp hc
     exact mul_le_mul_of_nonneg_left hreal
       (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))
-  have hslice (y : (H.stage first).Carrier) (hy : (y, v) ∈ U) :
-      ContMDiffAt ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => F (y, v)) y :=
-    (hF.contMDiffAt (hU.mem_nhds hy)).comp y
-      (contMDiffAt_id.prodMk contMDiffAt_const)
-  have hmd : ∀ᶠ y in 𝓝 q, MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ)
-      (fun y => F (y, v)) y := by
-    filter_upwards [(hU.preimage (continuous_id.prodMk continuous_const)).mem_nhds hqU]
-      with y hy
-    exact (hslice y hy).mdifferentiableAt (by norm_num)
-  have hgradMD := (gradientFun_contMDiffAt_one g (hslice q hqU)).mdifferentiableAt
-    (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
-  have hscaledSlice : (fun y => Aphys (y, T - v ^ 2)) =
-      (2 * v) • (fun y => F (y, v)) := by
-    funext y
-    change 2 * Real.sqrt (T - (T - v ^ 2)) *
-      F (y, Real.sqrt (T - (T - v ^ 2))) = 2 * v * F (y, v)
-    rw [hroot]
-  have hgrad : gradientFun g (fun y => Aphys (y, T - v ^ 2)) q = (2 * v) • V := by
-    rw [hscaledSlice, gradientFun_const_smul g (2 * v) hmd.self_of_nhds, hgradient]
-  have hlap : laplacian (LeviCivita g) g (fun y => Aphys (y, T - v ^ 2)) q =
-      2 * v * laplacian (LeviCivita g) g (fun y => F (y, v)) q := by
-    rw [hscaledSlice]
-    exact laplacian_smul_at (LeviCivita g) g (2 * v) hmd hgradMD
-  have hw : HasDerivAt (fun s : ℝ => Real.sqrt (T - s))
-      (-1 / (2 * v)) (T - v ^ 2) := by
-    have hs : HasDerivAt (fun s : ℝ => T - s) (-1) (T - v ^ 2) :=
-      (hasDerivAt_id (T - v ^ 2)).const_sub T
-    simpa only [hroot] using hs.sqrt (by rw [hback]; exact ne_of_gt (sq_pos_of_pos hv))
-  have hcomp := hclock.comp_of_eq (T - v ^ 2) hw hroot.symm
-  have hproduct := (hw.const_mul 2).mul hcomp
+  have hcore := DifferentialGeometry.Analysis.physical_clock_heat_operator
+    (E := ThreeSpace) (H := ThreeSpace) (I := ThreeModel)
+    (M := (H.stage first).Carrier)
+    (g := g) (F := F) (T := T) (t0 := T - v ^ 2) (v := v) (L := L)
+    (U := U) (x := q) (V := V)
+    (dF := 2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V)
+    hU hqU hF hcontact hgradient hclock hv rfl
+  rw [hback, Real.sqrt_sq hv.le] at hcore
+  have hgrad : gradientFun g (fun y => Aphys (y, T - v ^ 2)) q =
+      (2 * v) • V := by
+    simp only [Aphys]
+    rw [hback, Real.sqrt_sq hv.le]
+    exact hcore.1
   have hderiv : HasDerivAt (fun s => Aphys (q, s))
       (-L / v - 2 * v ^ 2 * R + g.inner q V V / 2) (T - v ^ 2) := by
-    apply hproduct.congr_deriv
-    simp only [Function.comp_apply, hroot, hcontact]
-    field_simp [hv.ne']
+    have h : HasDerivAt (fun s => Aphys (q, s))
+        (-L / v - (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V))
+        (T - v ^ 2) := by
+      simpa only [Aphys] using hcore.2.1
+    convert h using 1
     ring
+  have hlap : laplacian (LeviCivita g) g
+      (fun y => Aphys (y, T - v ^ 2)) q =
+      2 * v * laplacian (LeviCivita g) g (fun y => F (y, v)) q := by
+    simp only [Aphys]
+    rw [hback, Real.sqrt_sq hv.le]
+    exact hcore.2.2
   have hcancel : 2 * v *
       (3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + epsilon) =
       (-L / v - 2 * v ^ 2 * R + g.inner q V V / 2) + 6 + 2 * v * epsilon := by

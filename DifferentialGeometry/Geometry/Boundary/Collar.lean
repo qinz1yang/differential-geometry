@@ -37,7 +37,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-private theorem exists_injective_regular_neighborhood
+theorem exists_injective_regular_neighborhood
     {Q : ℂ → M} {N : Set ℂ} (hN : IsOpen N)
     (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 Q N)
     {a : ℂ} (ha : a ∈ N)

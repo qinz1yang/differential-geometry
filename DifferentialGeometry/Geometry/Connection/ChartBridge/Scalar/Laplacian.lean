@@ -2,6 +2,8 @@ import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -45,6 +47,37 @@ theorem hessTensorAt_apply
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private lemma hessianSec_leviCivita_eq_hessTensorAt
+    [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M) {f : M → ℝ}
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
+    hessianSec (I := I) (LeviCivita (I := I) g)
+      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (I := I) (M := M) g)
+      f hf x = hessTensorAt (I := I) g f x := by
+  classical
+  let hcov : (LeviCivita (I := I) g).ContMDiffCovariantDerivativeLocally
+      (∞ : WithTop ℕ∞) :=
+    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (I := I) (M := M) g
+  change hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf x =
+    hessTensorAt (I := I) g f x
+  let basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
+    Module.finBasis ℝ (TangentSpace I x)
+  apply ext0S_basis (I := I) basis
+  intro slots
+  have hslots : (fun a : Fin 2 => basis (slots a)) =
+      vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
+    funext a
+    fin_cases a <;> rfl
+  simp only [component0S_apply, hslots, hessTensorAt_apply]
+  rw [hessSec_inner_cov (I := I) (LeviCivita (I := I) g) hcov
+    g (LeviCivita_isMetricCompatible (I := I) g) f hf x
+    (basis (slots 0)) (basis (slots 1))]
+  exact (hessFun_eq_cov_grad (I := I) g hf x
+    (basis (slots 0)) (basis (slots 1))).symm
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lap_eq_hess_on [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {U : Set M} {x : M}
@@ -53,30 +86,23 @@ theorem lap_eq_hess_on [I.Boundaryless]
     (hx : x ∈ U) :
     laplacian (I := I) (LeviCivita (I := I) g) g f x =
       metricTracePair0SAt (I := I) g (hessTensorAt (I := I) g f x) := by
-  classical
-  let basis :
-      Module.Basis (CoordinateIdx (𝕜 := ℝ) E) ℝ (TangentSpace I x) :=
-    coordinateFrameAtToBasis (I := I) x
-  let gInv : CoordinateIdx (𝕜 := ℝ) E → CoordinateIdx (𝕜 := ℝ) E → ℝ :=
-    fun i j =>
-      inverseMetricFlatModelInChartComponent (I := I) g x i j
-        (extChartAt I x x)
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv :=
-    inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) g x
-  unfold laplacian divergence
-  rw [linearMap_trace_eq_sum_inv_inner_apply
-    (I := I) g x basis gInv hinv
-    ((LeviCivita (I := I) g).toFun
-      (fun y => gradientFun (I := I) g f y) x).toLinearMap]
-  rw [metricTracePair0SAt_eq_sum_basis
-    (I := I) g basis gInv hinv (hessTensorAt (I := I) g f x)]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [hessTensorAt_apply]
-  rw [hessFun_eq_cov_local (I := I) g hU hf hx]
-  rfl
+  obtain ⟨F, hF, hFf⟩ :=
+    DifferentialGeometry.exists_smooth_germ (I := I) hU hx hf
+  have hlap :
+      laplacian (I := I) (LeviCivita (I := I) g) g f x =
+        laplacian (I := I) (LeviCivita (I := I) g) g F x :=
+    laplacian_congr_of_eventuallyEq (I := I) (LeviCivita (I := I) g) g
+      (hf.contMDiffAt (hU.mem_nhds hx)) hF.contMDiffAt hFf.symm
+  rw [hlap, laplacian_eq_metricTrace_hessian (I := I)
+    (LeviCivita (I := I) g)
+    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (I := I) (M := M) g) g
+    (LeviCivita_isMetricCompatible (I := I) g) hF x]
+  rw [hessianSec_leviCivita_eq_hessTensorAt (I := I) g hF x]
+  have hH : hessTensorAt (I := I) g F x = hessTensorAt (I := I) g f x := by
+    unfold hessTensorAt
+    rw [hessFun_congr (I := I) g hFf]
+  rw [hH]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem laplacian_eq_chart_hessian_trace [I.Boundaryless]

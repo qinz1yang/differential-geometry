@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Matrix
+import DifferentialGeometry.Geometry.Operator.Hessian.ChartInvariance
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -371,39 +372,9 @@ private lemma chartHessianTensor_alpha_eq_P_chartHessianTensor_x
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         chartAlphaCoBchange (I := I) α x i a *
           chartAlphaCoBchange (I := I) α x j b *
-          chartHessianTensor (I := I) g x f a b x := by
-  classical
-  have hM_alpha : chartAlphaMatrixIdentity (I := I) (M := M) g α f x :=
-    chartAlphaMatrixIdentity_holds_chartSource (I := I) g α hf hx
-  rw [← hM_alpha i j]
-  have hi := chartBasisVecFiber_decompose_in_modelBasis (I := I) α x i
-  have hj := chartBasisVecFiber_decompose_in_modelBasis (I := I) α x j
-  have hM_x : chartHessianMatrixIdentity (I := I) g f x :=
-    chartHessianMatrixIdentity_holds (I := I) g hf x
-  have h_expand :
-      abstractHessian (I := I) g f x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          chartAlphaCoBchange (I := I) α x i a *
-          chartAlphaCoBchange (I := I) α x j b *
-          abstractHessian (I := I) g f x
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x a)
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x b) := by
-    conv_lhs => rw [hi, hj]
-    exact clm_bilinear_expand_two_sums (I := I)
-      (abstractHessian (I := I) g f x)
-      (Module.finrank ℝ E)
-      (fun a => chartAlphaCoBchange (I := I) α x i a)
-      (fun b => chartAlphaCoBchange (I := I) α x j b)
-      (fun a => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x a)
-      (fun b => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x b)
-  rw [h_expand]
-  refine Finset.sum_congr rfl ?_
-  intro a _
-  refine Finset.sum_congr rfl ?_
-  intro b _
-  rw [hM_x a b]
+          chartHessianTensor (I := I) g x f a b x :=
+  DifferentialGeometry.Geometry.Operator.chartHessianTensor_eq_changeOfBasis
+    (I := I) g hf hx i j
 
 private lemma nested_sum_perm
     {n : ℕ} (f : Fin n → Fin n → Fin n → Fin n → Fin n → Fin n → Fin n → Fin n → ℝ) :

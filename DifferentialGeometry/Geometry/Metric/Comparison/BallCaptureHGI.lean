@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Bundle Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u v uE uH
 

@@ -11,7 +11,7 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.RicciFlow.IntrinsicSpectral
-open scoped ContDiff Manifold _root_.Topology BigOperators
+open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -36,7 +36,7 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Integral.L2
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

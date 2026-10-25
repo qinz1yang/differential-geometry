@@ -1445,3 +1445,6 @@ end Analysis
 end DifferentialGeometry
 
 end
+
+alias _root_.DifferentialGeometry.Analysis.Parabolic.exists_riemannPalatiniDecomposition :=
+  _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.exists_riemannPalatini_decomposition_identity_with_bounds

@@ -4,6 +4,10 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Homotopy.Path
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 noncomputable section
 
@@ -422,5 +426,75 @@ theorem isPathConnected_det_pos (n : ℕ) :
   · intro B hB
     obtain ⟨γ, hγ⟩ := exists_path_of_det_pos 1 B (by simp only [Matrix.det_one]; norm_num) hB
     exact ⟨γ, fun t => hγ t⟩
+
+
+theorem linearEquiv_homotopic_id_of_det_pos {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (L : E ≃L[ℝ] E)
+    (h : 0 < LinearMap.det L.toLinearMap) :
+    ∃ H : (⟨L, L.continuous⟩ : C(E, E)).Homotopy (ContinuousMap.id E),
+      (∀ t z, z ≠ 0 → H (t, z) ≠ 0) ∧
+      ∃ C, ∀ t z, ‖H (t, z)‖ ≤ C * ‖z‖ := by
+  classical
+  let b := stdOrthonormalBasis ℝ E
+  let B : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
+    LinearMap.toMatrix b.toBasis b.toBasis L.toLinearMap
+  have hB : 0 < B.det := by
+    rw [show B.det = LinearMap.det L.toLinearMap from
+      LinearMap.det_toMatrix b.toBasis L.toLinearMap]
+    exact h
+  have hOne : (0 : ℝ) <
+      (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ).det := by
+    simp
+  obtain ⟨γ, hγ⟩ := exists_path_of_det_pos
+    (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) B hOne hB
+  let δ : Path B 1 := γ.symm
+  have hδ : ∀ t, 0 < (δ t).det := by
+    intro t
+    change 0 < (γ (unitInterval.symm t)).det
+    exact hγ _
+  let A : unitInterval → E →L[ℝ] E := fun t =>
+    LinearMap.toContinuousLinearMap (Matrix.toLin b.toBasis b.toBasis (δ t))
+  have hAcont : Continuous A := by
+    have hto : Continuous fun M :
+        Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ =>
+        LinearMap.toContinuousLinearMap (Matrix.toLin b.toBasis b.toBasis M) := by
+      exact LinearMap.continuous_of_finiteDimensional
+        ((LinearMap.toContinuousLinearMap : (E →ₗ[ℝ] E) ≃ₗ[ℝ] (E →L[ℝ] E)).toLinearMap.comp
+          (Matrix.toLin b.toBasis b.toBasis).toLinearMap)
+    exact hto.comp δ.continuous
+  let H : (⟨L, L.continuous⟩ : C(E, E)).Homotopy (ContinuousMap.id E) := {
+    toFun := fun p => A p.1 p.2
+    continuous_toFun := hAcont.comp continuous_fst |>.clm_apply continuous_snd
+    map_zero_left := fun z => by
+      have h0 : δ 0 = B := Path.source δ
+      simp [A, h0, B, Matrix.toLin_toMatrix]
+    map_one_left := fun z => by
+      have h1 : δ 1 = 1 := Path.target δ
+      simp [A, h1] }
+  refine ⟨H, ?_, ?_⟩
+  · intro t z hz hzero
+    have hdet : (δ t).det ≠ 0 := ne_of_gt (hδ t)
+    have hdetLin : LinearMap.det (Matrix.toLin b.toBasis b.toBasis (δ t)) ≠ 0 := by
+      rw [← LinearMap.det_toMatrix b.toBasis]
+      simpa using hdet
+    have hker : LinearMap.ker (Matrix.toLin b.toBasis b.toBasis (δ t)) = ⊥ := by
+      by_contra hne
+      exact hdetLin ((LinearMap.det_eq_zero_iff_ker_ne_bot).mpr hne)
+    have hinj : Function.Injective (Matrix.toLin b.toBasis b.toBasis (δ t)) :=
+      LinearMap.ker_eq_bot.mp hker
+    apply hz
+    apply hinj
+    change A t z = 0 at hzero
+    simpa [A] using hzero
+  · have hcontNorm : Continuous fun t : unitInterval => ‖A t‖ := hAcont.norm
+    obtain ⟨t₀, -, ht₀⟩ := isCompact_univ.exists_isMaxOn (Set.univ_nonempty)
+      hcontNorm.continuousOn
+    refine ⟨‖A t₀‖, fun t z => ?_⟩
+    calc
+      ‖H (t, z)‖ = ‖A t z‖ := rfl
+      _ ≤ ‖A t‖ * ‖z‖ := (A t).le_opNorm z
+      _ ≤ ‖A t₀‖ * ‖z‖ := by
+        exact mul_le_mul_of_nonneg_right (by simpa using ht₀ (Set.mem_univ t))
+          (norm_nonneg z)
 
 end DifferentialGeometry.Topology

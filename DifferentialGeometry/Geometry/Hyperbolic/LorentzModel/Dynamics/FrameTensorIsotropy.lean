@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.FrameRotations
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.MovingFrameTensor
+import DifferentialGeometry.Analysis.InnerProductSpace.QuarterTurnRigidity
 
 noncomputable section
 
@@ -28,47 +29,13 @@ theorem eq_id_of_quarterTurns (T : Horizontal m →L[ℝ] Horizontal m)
     (hQ : ∀ (i j : Fin m), i ≠ j → ∀ u v,
       inner ℝ (T (quarterTurn i j u)) (quarterTurn i j v) = inner ℝ (T u) v) :
     T = ContinuousLinearMap.id ℝ (Horizontal m) := by
-  classical
-  let k : Fin m := Classical.choice inferInstance
-  let c : ℝ := inner ℝ (T (basisVector k)) (basisVector k)
-  have hd (i j : Fin m) :
-      inner ℝ (T (basisVector i)) (basisVector i) =
-        inner ℝ (T (basisVector j)) (basisVector j) := by
-    by_cases hij : i = j
-    · rw [hij]
-    · have h := hQ i j hij (basisVector i) (basisVector i)
-      rw [quarterTurn_first, map_neg, inner_neg_left, inner_neg_right, neg_neg] at h
-      exact h.symm
-  have ho (i j : Fin m) (hij : i ≠ j) :
-      inner ℝ (T (basisVector i)) (basisVector j) = 0 := by
-    have h := hQ i j hij (basisVector i) (basisVector j)
-    rw [quarterTurn_first, quarterTurn_second hij, map_neg, inner_neg_left,
-      hsym (basisVector j) (basisVector i)] at h
-    linarith
-  have hb (i : Fin m) : T (basisVector i) = c • basisVector i := by
-    ext j
-    have he : inner ℝ (T (basisVector i)) (basisVector j) = (T (basisVector i)) j := by
-      simp only [basisVector, EuclideanSpace.inner_basisFun_real]
-    rw [← he]
-    by_cases hij : i = j
-    · subst j
-      have hc : (c • basisVector i) i = c := by
-        simp [basisVector, EuclideanSpace.basisFun_apply]
-      rw [hc]
-      exact hd i k
-    · rw [ho i j hij]
-      simp [basisVector, EuclideanSpace.basisFun_apply, Ne.symm hij]
-  have hT : T = c • ContinuousLinearMap.id ℝ (Horizontal m) := by
-    rw [← sum_basis_differential T,
-      ← sum_basis_differential (c • ContinuousLinearMap.id ℝ (Horizontal m))]
-    apply Finset.sum_congr rfl
-    intro i _
-    change (EuclideanSpace.proj i).smulRight (T (basisVector i)) =
-      (EuclideanSpace.proj i).smulRight (c • basisVector i)
-    rw [hb]
-  have hc : 0 ≤ c := hpos (basisVector k)
-  rw [hT, norm_smul, ContinuousLinearMap.norm_id, mul_one, Real.norm_of_nonneg hc] at hnorm
-  rw [hT, hnorm, one_smul]
+  refine DifferentialGeometry.Analysis.InnerProductSpace.eq_id_of_forall_quarterTurn_inner_eq
+    (Q := fun i j => quarterTurn i j) T hsym hpos hnorm ?_ ?_ ?_
+  · intro i j
+    exact quarterTurn_first i j
+  · intro i j hij
+    exact quarterTurn_second hij
+  · exact hQ
 
 theorem ae_frameTensor_eq_id_of_horospherical
     (F : Horizontal m → Horizontal m)

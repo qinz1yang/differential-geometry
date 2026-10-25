@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
 open CovariantDerivative
 open PositiveSystem
-open scoped ContDiff Manifold InnerProductSpace BigOperators
+open scoped ContDiff _root_.Manifold InnerProductSpace BigOperators
 
 universe uE uH uM uF uV
 

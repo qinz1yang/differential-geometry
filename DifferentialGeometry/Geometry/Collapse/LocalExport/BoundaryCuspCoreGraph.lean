@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreLevel
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -24,9 +25,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 theorem mvfderiv_congr {f f₁ : M → ℝ} {x : M} (h : f₁ =ᶠ[𝓝 x] f) :
     mvfderiv I f₁ x = mvfderiv I f x := by
-  unfold mvfderiv
-  rw [h.mfderiv_eq]
-  rfl
+  ext v
+  exact DifferentialGeometry.Analysis.mvfderiv_congr h v
 
 theorem mfderiv_ne_zero_of_mvfderiv {f : M → ℝ} {x : M} {w : TangentSpace I x}
     (hw : mvfderiv I f x w ≠ 0) : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := by

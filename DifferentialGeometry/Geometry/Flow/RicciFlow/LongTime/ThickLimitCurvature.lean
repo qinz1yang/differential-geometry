@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Seed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Convergence.EinsteinLimit
 
 set_option autoImplicit false
 
@@ -29,44 +30,22 @@ theorem ricci_of_canonical_defect (S : LatePointSequence F) (σ : ℕ → ℕ)
       NormalizedRicciDefect (S.slices (σ n)) (Φ.map n x) < ε) :
     ∀ v w : TangentSpace ThreeModel x,
       ricciTensor L.metric x v w = -(1 / 2 : ℝ) * L.metric.inner x v w := by
-  apply bilin_eq_of_quad_eq _ _ _ (ricciTensor_symm L.metric x) (L.metric.symm x)
-  intro v
-  let a : ℕ → ℝ := fun n => ricciTensor (S.slices (σ n)).normalizedMetric (Φ.map n x)
-    (mfderiv ThreeModel ThreeModel (Φ.map n) x v) (mfderiv ThreeModel ThreeModel (Φ.map n) x v)
-  let b : ℕ → ℝ := fun n => (S.slices (σ n)).normalizedMetric.inner (Φ.map n x)
-    (mfderiv ThreeModel ThreeModel (Φ.map n) x v) (mfderiv ThreeModel ThreeModel (Φ.map n) x v)
-  let A := ricciTensor L.metric x v v
-  let B := L.metric.inner x v v
-  have hB : 0 ≤ B := metric_inner_self_nonneg L.metric x v
-  have ha : Tendsto a atTop (𝓝 A) :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedRicci_tendsto_of_metricCG_canonical_domains C hcan x v
-  have hb : Tendsto b atTop (𝓝 B) := by
-    apply pointed_metric_inner_tendsto (Phi := Φ) _ x v v
-    intro K hK
-    simpa only [show C.domain = CanonicalMetricCompactness.canonicalSourceData Φ from funext hcan]
-      using C.converges K hK 0
-  have hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, |2 * a n + b n| ≤ ε * b n := by
-    intro ε hε
-    filter_upwards [hdef ε hε] with n hn
-    have hq := defect_quad_le (S.slices (σ n)).normalizedMetric (Φ.map n x)
-      (mfderiv ThreeModel ThreeModel (Φ.map n) x v)
-    have hD : sSup (defectSet (S.slices (σ n)).normalizedMetric (Φ.map n x)) < ε := hn
-    exact hq.trans (mul_le_mul_of_nonneg_right hD.le (metric_inner_self_nonneg _ _ _))
-  have hlim : ∀ ε : ℝ, 0 < ε → |2 * A + B| ≤ ε * B := by
-    intro ε hε
-    exact le_of_tendsto_of_tendsto ((tendsto_const_nhds.mul ha).add hb).abs
-      (tendsto_const_nhds.mul hb) (hineq ε hε)
-  have hz : 2 * A + B = 0 := by
-    apply abs_nonpos_iff.mp
-    apply le_of_forall_pos_lt_add
-    intro ε hε
-    have h := hlim (ε / (B + 1)) (by positivity)
-    have hh : ε / (B + 1) * B < ε := by
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
-      nlinarith
-    linarith
-  change A = -(1 / 2 : ℝ) * B
-  linarith
+  have h := DifferentialGeometry.CheegerGromovCompactness.ricci_eq_of_ricciDefect_tendsto_zero
+    (c := 1) zero_lt_one S.pointedSeq L σ Φ C hcan x (by
+      intro ε hε
+      filter_upwards [hdef ε hε] with n hn
+      simp only [LatePointSequence.pointedSeq, inv_one]
+      change sSup (ricciDefectSet (scaleMetric (1 : ℝ) (zero_lt_one)
+        ((S.slices (σ n)).normalizedMetric)) (Φ.map n x)) < ε
+      have hscale : scaleMetric (1 : ℝ) (zero_lt_one)
+          ((S.slices (σ n)).normalizedMetric) = (S.slices (σ n)).normalizedMetric := by
+        apply SmoothRiemannianMetric.ext_inner
+        intro y v w
+        simp
+      rw [hscale]
+      exact hn)
+  simpa only [mul_one, Nat.cast_one] using h
+
 
 theorem canonical_limit_hyperbolic {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)

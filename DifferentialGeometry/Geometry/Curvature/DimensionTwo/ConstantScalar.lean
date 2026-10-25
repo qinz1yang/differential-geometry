@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 

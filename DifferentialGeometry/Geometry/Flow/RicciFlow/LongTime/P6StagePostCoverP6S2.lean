@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BoundaryCasesP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HorizonExtP6S2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedInterior
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PostCover
 
 set_option autoImplicit false
 
@@ -25,40 +26,8 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a
 theorem post_cover_event (hold : E.old = E.transition.trace.retainedCore) (q : Q.Carrier) :
     (∃ (b : E.transition.trace.tubes.Boundary) (x : ThreeBall),
         E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) ∨
-      ∃ p : P.Carrier, E.RegularCrossing p q := by
-  classical
-  by_cases hcap : ∃ (b : E.transition.trace.tubes.Boundary) (x : ThreeBall),
-      E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q
-  · exact Or.inl hcap
-  right
-  refine E.exists_regularCrossing_of_mem_interior_oldOutput q ?_
-  have : CompactSpace ThreeBall := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
-  let T := E.transition.trace
-  let g : Q.Carrier → E.capped.Carrier := fun q' => T.presentation.symm (Sum.inl q')
-  have hg : Continuous g := T.presentation.symm.continuous.comp continuous_inl
-  let C : Set E.capped.Carrier := ⋃ b : T.tubes.Boundary, range (T.capping.cap b)
-  have hC : IsClosed C :=
-    isClosed_iUnion_of_finite fun b => (isCompact_range (T.capping.cap b).continuous).isClosed
-  have hqV : q ∈ g ⁻¹' Cᶜ := by
-    intro hq
-    obtain ⟨b, x, hx⟩ := mem_iUnion.1 hq
-    exact hcap ⟨b, x, by rw [hx]; exact T.presentation.apply_symm_apply _⟩
-  refine mem_interior.2 ⟨g ⁻¹' Cᶜ, ?_, hC.isOpen_compl.preimage hg, hqV⟩
-  intro q' hq'
-  have hmem : g q' ∈ range T.capping.coreInclusion ∪ C := by
-    rw [T.capping.exhaustive]
-    exact mem_univ _
-  rcases hmem with ⟨c, hc⟩ | hC'
-  · have hpres : T.presentation (T.capping.coreInclusion c) = Sum.inl q' := by
-      rw [hc]
-      exact T.presentation.apply_symm_apply _
-    have hcold : c ∈ E.old := by
-      rw [hold]
-      exact ⟨q', hpres⟩
-    refine ⟨⟨c, hcold⟩, ?_⟩
-    have h2 := E.oldOutput_eq ⟨c, hcold⟩
-    exact (Sum.inl_injective (h2.symm.trans hpres))
-  · exact absurd hC' hq'
+      ∃ p : P.Carrier, E.RegularCrossing p q :=
+  E.cap_image_or_regularCrossing hold q
 
 theorem retainedBoundary_of_cap {b : E.transition.trace.tubes.Boundary} {x : ThreeBall}
     {q : Q.Carrier}
@@ -94,7 +63,7 @@ theorem postCover (R : GeometricCutoffRecord H i p) (q : (H.stage i.succ).Carrie
     (∃ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
         q = (R.static b).inclusion ((R.static b).witness.cap x)) ∨
       ∃ p' : (H.stage i.castSucc).Carrier, (H.event i).RegularCrossing p' q := by
-  rcases (H.event i).post_cover_event R.old_eq_retained q with ⟨b, x, h⟩ | h
+  rcases (H.event i).cap_image_or_regularCrossing R.old_eq_retained q with ⟨b, x, h⟩ | h
   · left
     have hb := (H.event i).retainedBoundary_of_cap h
     refine ⟨⟨b, hb⟩, x, ?_⟩

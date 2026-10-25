@@ -1,6 +1,7 @@
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -201,36 +202,13 @@ private theorem exists_orthonormalBasis_of_posDef
     ∃ b : Module.Basis (Fin (Module.finrank Real V)) Real V,
       ∀ i j, B (b i) (b j) = if i = j then 1 else 0 := by
   classical
-  obtain ⟨v, hv⟩ := LinearMap.BilinForm.exists_orthogonal_basis (B := B) hsymm
-  have hdpos : ∀ i, 0 < B (v i) (v i) := fun i => hpos (v i) (v.ne_zero i)
-  set w : Fin (Module.finrank Real V) → Real :=
-    fun i => (Real.sqrt (B (v i) (v i)))⁻¹ with hw
-  have hwunit : ∀ i, IsUnit (w i) := by
-    intro i
-    refine isUnit_iff_ne_zero.mpr ?_
-    simp only [hw]
-    exact inv_ne_zero (Real.sqrt_pos.mpr (hdpos i)).ne'
-  refine ⟨v.isUnitSMul hwunit, ?_⟩
-  intro i j
-  have hreduce :
-      B ((v.isUnitSMul hwunit) i) ((v.isUnitSMul hwunit) j) =
-        (w i * w j) * B (v i) (v j) := by
-    simp only [Module.Basis.isUnitSMul_apply, map_smul, LinearMap.smul_apply,
-      smul_eq_mul]
-    ring
-  rw [hreduce]
-  by_cases hij : i = j
-  · subst hij
-    rw [ite_eq_left rfl]
-    have hd : 0 < B (v i) (v i) := hdpos i
-    have hroot :
-        Real.sqrt (B (v i) (v i)) * Real.sqrt (B (v i) (v i)) = B (v i) (v i) :=
-      Real.mul_self_sqrt hd.le
-    simp only [hw]
-    rw [← mul_inv, hroot, inv_mul_cancel₀ hd.ne']
-  · rw [ite_eq_right hij]
-    have horth : B (v i) (v j) = 0 := (LinearMap.isOrthoᵢ_def.mp hv) i j hij
-    rw [horth, mul_zero]
+  let b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V := Module.finBasis ℝ V
+  obtain ⟨e, hON, hspan⟩ :=
+    gramSchmidt_orthonormal_of_pos_def_bilinear B (fun x y => hsymm.eq x y) hpos b b.linearIndependent
+  have hLIe : LinearIndependent ℝ e := GramSchmidt.orthonormal_linearIndependent B hON
+  refine ⟨Module.Basis.mk hLIe ?_, ?_⟩
+  · rw [hspan, b.span_eq]
+  · simpa using hON
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in

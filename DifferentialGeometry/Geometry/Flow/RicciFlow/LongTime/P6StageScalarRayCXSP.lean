@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Order.P6LastCrossingCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreDefP6TC
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Comparison.ScalarLevel
 
 set_option autoImplicit false
 
@@ -30,22 +31,16 @@ private theorem segment_scalar_le_of_canonical_level_CXSP
       Nonempty (SpatialCanonicalWitness g ε C1 C2 (γ v)))
     (hlen : b - a < (Real.sqrt Λ)⁻¹) :
     metricScalarAt g (γ b) ≤ C2 * Λ := by
-  have hf : ContinuousOn (fun v => metricScalarAt g (γ v)) (Icc a b) :=
-    (metricScalar_smooth g).continuous.comp_continuousOn hγ
-  obtain ⟨v, hv, hRv, _hlast, _hclosed, _hopen⟩ :=
-    exists_last_threshold hf hab hleft hright
-  obtain ⟨W⟩ := hcan v ⟨hv.1.le, hv.2.le⟩ hRv
-  have hball : γ b ∈ riemannianBallOf g (γ v)
-      (Real.sqrt (metricScalarAt g (γ v)))⁻¹ := by
-    change riemannianEDistOf g (γ v) (γ b) < ENNReal.ofReal _
-    rw [hmin v ⟨hv.1.le, hv.2.le⟩ b ⟨hab, le_rfl⟩, hRv,
-      abs_of_nonpos (sub_nonpos.mpr hv.2.le), neg_sub]
-    exact (ENNReal.ofReal_lt_ofReal_iff
-      (inv_pos.mpr (Real.sqrt_pos.mpr hΛ))).mpr
-        ((sub_le_sub_left hv.1.le b).trans_lt hlen)
-  have hbound := (W.scalar_bounds (γ b)
-    (W.ball_inside (riemannianBallOf_mono g (γ v) W.radius_lower hball))).2
-  simpa only [hRv] using hbound
+  refine DifferentialGeometry.Geometry.scalar_le_mul_of_minimizing_segment_level
+    g hab hΛ hmin ?_ hleft hright ?_ hlen
+  · exact (metricScalar_smooth g).continuous.comp_continuousOn hγ
+  · intro v hv hRv y hy
+    obtain ⟨W⟩ := hcan v hv hRv
+    have hrad : (Real.sqrt Λ)⁻¹ ≤ W.radius := by
+      simpa only [hRv] using W.radius_lower
+    have hdom : y ∈ W.domain.carrier :=
+      W.ball_inside (riemannianBallOf_mono g (γ v) hrad hy)
+    exact (W.scalar_bounds y hdom).2.trans_eq (by rw [hRv])
 
 theorem scalar_limit_tendsto_atTop_of_timeCore_segments
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}

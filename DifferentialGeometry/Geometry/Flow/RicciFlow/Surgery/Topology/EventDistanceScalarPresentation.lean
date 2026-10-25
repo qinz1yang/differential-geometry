@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Metric.LipschitzExtension
 
 set_option autoImplicit false
 noncomputable section
@@ -44,31 +45,12 @@ theorem MetricCutCapEvent.HasUniformDistanceScalar.oldTerminal_edist_le
     (z w : E.old) :
     riemannianEDistOf E.terminal.metric (E.oldTerminal z) (E.oldTerminal w) ≤
       (C : ℝ≥0∞) * riemannianEDistOf E.outputMetric (E.oldOutput z) (E.oldOutput w) := by
-  let d := riemannianEDistOf E.terminal.metric (E.oldTerminal z) (E.oldTerminal w)
-  let B := (C : ℝ≥0∞) * riemannianEDistOf E.outputMetric (E.oldOutput z) (E.oldOutput w)
-  have hmin (N : ℝ≥0) : min d (N : ℝ≥0∞) ≤ B := by
-    obtain ⟨G, hG, hLip⟩ := h (E.oldTerminal w) N
-    have hzero : G (E.oldOutput w) = 0 := by
-      rw [hG w, riemannianEDistOf_self]
-      simp
-    have hbound := hLip (E.oldOutput z) (E.oldOutput w)
-    rw [hG z, hzero] at hbound
-    change edist ((min d (N : ℝ≥0∞)).toReal) 0 ≤ B at hbound
-    have hfin : min d (N : ℝ≥0∞) ≠ ⊤ :=
-      ne_top_of_le_ne_top ENNReal.coe_ne_top (min_le_right _ _)
-    simpa only [edist_dist, Real.dist_eq, sub_zero,
-      abs_of_nonneg ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hfin] using hbound
-  change d ≤ B
-  by_contra hle
-  have hBd : B < d := lt_of_not_ge hle
-  have hBfin : B ≠ ⊤ := ne_top_of_lt hBd
-  let N : ℝ≥0 := B.toNNReal + 1
-  have hBN : B < (N : ℝ≥0∞) := by
-    calc
-      B = (B.toNNReal : ℝ≥0∞) := (ENNReal.coe_toNNReal hBfin).symm
-      _ < ((B.toNNReal + 1 : ℝ≥0) : ℝ≥0∞) :=
-        ENNReal.coe_lt_coe.mpr (lt_add_of_pos_right _ zero_lt_one)
-  exact (not_lt_of_ge (hmin N)) (lt_min hBd hBN)
+  exact DifferentialGeometry.Topology.edist_le_of_forall_truncated_distance_lipschitz
+    E.oldTerminal E.oldOutput
+    (fun y z => riemannianEDistOf E.terminal.metric y z)
+    (fun y z => riemannianEDistOf E.outputMetric y z)
+    C (fun p => riemannianEDistOf_self E.terminal.metric p)
+    (fun p N => h p N) z w
 
 theorem MetricCutCapEvent.SamePresentation.hasUniformDistanceScalar
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}

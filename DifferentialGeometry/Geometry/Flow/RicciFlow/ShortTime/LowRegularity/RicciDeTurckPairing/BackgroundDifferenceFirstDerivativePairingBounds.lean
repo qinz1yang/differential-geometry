@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.KernelRadiusFreeBounds
+import DifferentialGeometry.Geometry.Metric.MetricComparisonStability
 
 noncomputable section
 
@@ -370,85 +371,9 @@ private theorem exists_sharpFlatEndoCc_pairing_second_order_bounds
           (sharpFlatEndoCc (I := I) g gT -
             sharpFlatEndoCc (I := I) g gU) ≤
           (C * ‖ccTensorToHs (I := I) (M := M) g 2
-            (2 : ℝ) (T - U)‖) ^ 2 := by
-  obtain ⟨ρs, Cs, hρs, hCs, hsharpPair⟩ :=
-    sharp_pair_h2 (I := I) (M := M) hDim g hδ₀0 hδ₀
-  obtain ⟨Ks, hKs, hsharpBdd⟩ :=
-    sharp_h2_low (I := I) (M := M) g hδ₀0 hδ₀
-  obtain ⟨Ch, hCh, hhs⟩ :=
-    hs2_low2 (I := I) (M := M) g 2
-  let ρ : ℝ := min ρs 1
-  let S0 : ℝ := Ks * (1 + Ch ^ 2)
-  let S : ℝ := Real.sqrt S0
-  have hρ : 0 < ρ := lt_min hρs (by norm_num)
-  have hS0 : 0 ≤ S0 :=
-    mul_nonneg hKs (add_nonneg (by norm_num) (sq_nonneg Ch))
-  have hS : 0 ≤ S := Real.sqrt_nonneg _
-  have hSsq : S ^ 2 = S0 := by
-    simpa only [S] using Real.sq_sqrt hS0
-  refine ⟨ρ, S, Cs, hρ, hS, hCs, ?_⟩
-  intro gT gU T U hT hU hTtie hUtie
-    δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU hTHs hUHs
-  have hTHss : ‖ccTensorToHs (I := I) (M := M) g 2
-      (2 : ℝ) T‖ ≤ ρs := hTHs.trans (min_le_left _ _)
-  have hUHss : ‖ccTensorToHs (I := I) (M := M) g 2
-      (2 : ℝ) U‖ ≤ ρs := hUHs.trans (min_le_left _ _)
-  have hTHs1 : ‖ccTensorToHs (I := I) (M := M) g 2
-      (2 : ℝ) T‖ ≤ 1 := hTHs.trans (min_le_right _ _)
-  have hUHs1 : ‖ccTensorToHs (I := I) (M := M) g 2
-      (2 : ℝ) U‖ ≤ 1 := hUHs.trans (min_le_right _ _)
-  have hT2 : covariantJetNormSq (I := I) (M := M) g 2 T ≤ Ch ^ 2 := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2 T ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
-            (2 : ℝ) T‖) ^ 2 := by
-        simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs T
-      _ ≤ (Ch * 1) ^ 2 :=
-        pow_le_pow_left₀
-          (mul_nonneg hCh (norm_nonneg _))
-          (mul_le_mul_of_nonneg_left hTHs1 hCh) 2
-      _ = Ch ^ 2 := by rw [mul_one]
-  have hU2 : covariantJetNormSq (I := I) (M := M) g 2 U ≤ Ch ^ 2 := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2 U ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
-            (2 : ℝ) U‖) ^ 2 := by
-        simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs U
-      _ ≤ (Ch * 1) ^ 2 :=
-        pow_le_pow_left₀
-          (mul_nonneg hCh (norm_nonneg _))
-          (mul_le_mul_of_nonneg_left hUHs1 hCh) 2
-      _ = Ch ^ 2 := by rw [mul_one]
-  have hST : covariantJetNormSq (I := I) (M := M) g 2
-      (sharpFlatEndoCc (I := I) g gT) ≤ S ^ 2 := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2
-          (sharpFlatEndoCc (I := I) g gT) ≤
-          Ks * (1 + covariantJetNormSq (I := I) (M := M) g 2 T) :=
-        hsharpBdd gT T hT hTtie hδT_le hδT0 hδT
-      _ ≤ S0 := by
-        dsimp only [S0]
-        exact mul_le_mul_of_nonneg_left (add_le_add le_rfl hT2) hKs
-      _ = S ^ 2 := hSsq.symm
-  have hSU : covariantJetNormSq (I := I) (M := M) g 2
-      (sharpFlatEndoCc (I := I) g gU) ≤ S ^ 2 := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2
-          (sharpFlatEndoCc (I := I) g gU) ≤
-          Ks * (1 + covariantJetNormSq (I := I) (M := M) g 2 U) :=
-        hsharpBdd gU U hU hUtie hδU_le hδU0 hδU
-      _ ≤ S0 := by
-        dsimp only [S0]
-        exact mul_le_mul_of_nonneg_left (add_le_add le_rfl hU2) hKs
-      _ = S ^ 2 := hSsq.symm
-  have hSD : covariantJetNormSq (I := I) (M := M) g 2
-      (sharpFlatEndoCc (I := I) g gT -
-        sharpFlatEndoCc (I := I) g gU) ≤
-      (Cs * ‖ccTensorToHs (I := I) (M := M) g 2
-        (2 : ℝ) (T - U)‖) ^ 2 := by
-    exact hsharpPair gT gU T U hT hU hTtie hUtie
-      hδT_le hδT0 hδT hδU_le hδU0 hδU hTHss hUHss
-  exact ⟨hST, hSU, hSD⟩
+            (2 : ℝ) (T - U)‖) ^ 2  := by
+  exact DifferentialGeometry.Geometry.Metric.exists_sharpFlatEndoCc_pairing_second_order_bounds
+    (I := I) (M := M) hDim g hδ₀0 hδ₀
 
 theorem exists_deTurckLieFirstOrderBackgroundCoefficient_difference_pairing_secondOrder_bound
     (hDim : Module.finrank ℝ E = 3)

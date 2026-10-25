@@ -10,7 +10,7 @@ open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 private theorem pinching_from_three_error_bounds
     {R c B delta q hq r ric : ℝ}

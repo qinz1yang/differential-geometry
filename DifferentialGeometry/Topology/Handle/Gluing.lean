@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Handle.Attachment.Basic
 import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Attachment.Gluing
 
 namespace DifferentialGeometry.Topology.Handle
 
@@ -14,43 +15,24 @@ variable {k l : ℕ}
 def adjunctionMap {X : Type u} {Y : Type v} (φ : AttachingRegion k l → X)
     (φ' : AttachingRegion k l → Y) (h : X → Y) (hφ : ∀ a, h (φ a) = φ' a) :
     AdjunctionSpace k l φ → AdjunctionSpace k l φ' :=
-  Quot.lift (Sum.elim (fun d : StandardHandle k l => cell φ' d) (fun x : X => lower φ' (h x)))
-    (by
-      intro a b hab
-      rcases hab with ⟨x, hx | hx⟩
-      · rcases hx with ⟨ha, hb⟩
-        subst a
-        subst b
-        change cell φ' (attachingInclusion k l x) = lower φ' (h (φ x))
-        rw [adjunction_coherence φ' x]
-        exact congrArg (lower φ') (hφ x).symm
-      · rcases hx with ⟨hb, ha⟩
-        subst a
-        subst b
-        change lower φ' (h (φ x)) = cell φ' (attachingInclusion k l x)
-        rw [adjunction_coherence φ' x]
-        exact congrArg (lower φ') (hφ x))
+  DifferentialGeometry.Topology.adjunctionMap (attachingInclusion k l) φ φ' h hφ
 
 theorem adjunctionMap_lower {X : Type u} {Y : Type v} (φ : AttachingRegion k l → X)
     (φ' : AttachingRegion k l → Y) (h : X → Y) (hφ : ∀ a, h (φ a) = φ' a) (x : X) :
     adjunctionMap φ φ' h hφ (lower φ x) = lower φ' (h x) := by
-  rfl
+  exact DifferentialGeometry.Topology.adjunctionMap_lower
+    (attachingInclusion k l) φ φ' h hφ x
 
 theorem adjunctionMap_cell {X : Type u} {Y : Type v} (φ : AttachingRegion k l → X)
     (φ' : AttachingRegion k l → Y) (h : X → Y) (hφ : ∀ a, h (φ a) = φ' a)
     (d : StandardHandle k l) :
     adjunctionMap φ φ' h hφ (cell φ d) = cell φ' d := by
-  rfl
+  exact DifferentialGeometry.Topology.adjunctionMap_cell
+    (attachingInclusion k l) φ φ' h hφ d
 
 theorem adjunctionMap_id {X : Type u} (φ : AttachingRegion k l → X) :
     adjunctionMap φ φ id (fun _ => rfl) = id := by
-  funext z
-  rcases Quot.exists_rep z with ⟨s, rfl⟩
-  cases s with
-  | inl d =>
-    rfl
-  | inr x =>
-    rfl
+  exact DifferentialGeometry.Topology.adjunctionMap_id (attachingInclusion k l) φ
 
 theorem adjunctionMap_comp {X : Type u} {Y : Type v} {Z : Type w} (φ : AttachingRegion k l → X)
     (φ' : AttachingRegion k l → Y) (φ'' : AttachingRegion k l → Z) (h : X → Y) (g : Y → Z)
@@ -60,114 +42,36 @@ theorem adjunctionMap_comp {X : Type u} {Y : Type v} {Z : Type w} (φ : Attachin
         change g (h (φ a)) = φ'' a
         rw [hφ a]
         exact hφ' a) := by
-  funext z
-  rcases Quot.exists_rep z with ⟨s, rfl⟩
-  cases s with
-  | inl d =>
-    rfl
-  | inr x =>
-    rfl
+  exact DifferentialGeometry.Topology.adjunctionMap_comp
+    (attachingInclusion k l) φ φ' φ'' h g hφ hφ'
 
 theorem continuous_adjunctionMap {X : Type u} {Y : Type v} [TopologicalSpace X]
     [TopologicalSpace Y] (φ : AttachingRegion k l → X) (φ' : AttachingRegion k l → Y)
     (h : X → Y) (hφ : ∀ a, h (φ a) = φ' a) (hh : Continuous h) :
     Continuous (adjunctionMap φ φ' h hφ) := by
-  have hrel : ∀ a b : StandardHandle k l ⊕ X,
-      DifferentialGeometry.Topology.adjunctionRel (attachingInclusion k l) φ a b →
-      Sum.elim (fun d : StandardHandle k l => cell φ' d) (fun x : X => lower φ' (h x)) a =
-        Sum.elim (fun d : StandardHandle k l => cell φ' d) (fun x : X => lower φ' (h x)) b := by
-    intro a b hab
-    rcases hab with ⟨x, hx | hx⟩
-    · rcases hx with ⟨ha, hb⟩
-      subst a
-      subst b
-      change cell φ' (attachingInclusion k l x) = lower φ' (h (φ x))
-      rw [adjunction_coherence φ' x]
-      exact congrArg (lower φ') (hφ x).symm
-    · rcases hx with ⟨hb, ha⟩
-      subst a
-      subst b
-      change lower φ' (h (φ x)) = cell φ' (attachingInclusion k l x)
-      rw [adjunction_coherence φ' x]
-      exact congrArg (lower φ') (hφ x)
-  exact continuous_quot_lift hrel (Continuous.sumElim (continuous_cell φ') ((continuous_lower φ').comp hh))
+  exact DifferentialGeometry.Topology.continuous_adjunctionMap
+    (attachingInclusion k l) φ φ' h hφ hh
 
 noncomputable def adjunctionCongr {X : Type u} {Y : Type v} [TopologicalSpace X]
     [TopologicalSpace Y] (φ : AttachingRegion k l → X) (φ' : AttachingRegion k l → Y)
     (h : X ≃ₜ Y) (hφ : ∀ a, h.toFun (φ a) = φ' a) :
-    AdjunctionSpace k l φ ≃ₜ AdjunctionSpace k l φ' where
-  toFun := adjunctionMap φ φ' h.toFun hφ
-  invFun := adjunctionMap φ' φ h.symm.toFun (fun a => by
-    rw [← hφ a]
-    exact h.left_inv (φ a))
-  left_inv := by
-    intro z
-    have hmain : adjunctionMap φ' φ h.symm.toFun
-        (fun a => by
-          rw [← hφ a]
-          exact h.left_inv (φ a)) ∘
-        adjunctionMap φ φ' h.toFun hφ = id := by
-      calc
-        adjunctionMap φ' φ h.symm.toFun
-            (fun a => by
-              rw [← hφ a]
-              exact h.left_inv (φ a)) ∘
-            adjunctionMap φ φ' h.toFun hφ =
-            adjunctionMap φ φ (h.symm.toFun ∘ h.toFun)
-              (fun a => by
-                change h.symm.toFun (h.toFun (φ a)) = φ a
-                exact h.left_inv (φ a)) :=
-          adjunctionMap_comp φ φ' φ h.toFun h.symm.toFun hφ (fun a => by
-            rw [← hφ a]
-            exact h.left_inv (φ a))
-        _ = adjunctionMap φ φ id (fun a => rfl) := by
-          congr 1
-          funext x
-          exact h.left_inv x
-        _ = id := adjunctionMap_id φ
-    exact congrFun hmain z
-  right_inv := by
-    intro z
-    have hmain : adjunctionMap φ φ' h.toFun hφ ∘
-        adjunctionMap φ' φ h.symm.toFun
-          (fun a => by
-            rw [← hφ a]
-            exact h.left_inv (φ a)) = id := by
-      calc
-        adjunctionMap φ φ' h.toFun hφ ∘
-            adjunctionMap φ' φ h.symm.toFun
-              (fun a => by
-                rw [← hφ a]
-                exact h.left_inv (φ a)) =
-            adjunctionMap φ' φ' (h.toFun ∘ h.symm.toFun)
-              (fun a => by
-                change h.toFun (h.symm.toFun (φ' a)) = φ' a
-                exact h.right_inv (φ' a)) :=
-          adjunctionMap_comp φ' φ φ' h.symm.toFun h.toFun (fun a => by
-            rw [← hφ a]
-            exact h.left_inv (φ a)) hφ
-        _ = adjunctionMap φ' φ' id (fun a => rfl) := by
-          congr 1
-          funext x
-          exact h.right_inv x
-        _ = id := adjunctionMap_id φ'
-    exact congrFun hmain z
-  continuous_toFun := continuous_adjunctionMap φ φ' h.toFun hφ h.continuous_toFun
-  continuous_invFun := continuous_adjunctionMap φ' φ h.symm.toFun (fun a => by
-    rw [← hφ a]
-    exact h.left_inv (φ a)) h.symm.continuous_toFun
+    AdjunctionSpace k l φ ≃ₜ AdjunctionSpace k l φ' :=
+  DifferentialGeometry.Topology.adjunctionCongr
+    (attachingInclusion k l) φ φ' h hφ
 
 theorem adjunctionCongr_lower {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     (φ : AttachingRegion k l → X) (φ' : AttachingRegion k l → Y) (h : X ≃ₜ Y)
     (hφ : ∀ a, h.toFun (φ a) = φ' a) (x : X) :
     adjunctionCongr φ φ' h hφ (lower φ x) = lower φ' (h.toFun x) := by
-  exact adjunctionMap_lower φ φ' h.toFun hφ x
+  exact DifferentialGeometry.Topology.adjunctionCongr_lower
+    (attachingInclusion k l) φ φ' h hφ x
 
 theorem adjunctionCongr_cell {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     (φ : AttachingRegion k l → X) (φ' : AttachingRegion k l → Y) (h : X ≃ₜ Y)
     (hφ : ∀ a, h.toFun (φ a) = φ' a) (d : StandardHandle k l) :
     adjunctionCongr φ φ' h hφ (cell φ d) = cell φ' d := by
-  exact adjunctionMap_cell φ φ' h.toFun hφ d
+  exact DifferentialGeometry.Topology.adjunctionCongr_cell
+    (attachingInclusion k l) φ φ' h hφ d
 
 @[reducible]
 noncomputable def adjunctionChartedSpace {X : Type u} {Y : Type v} [TopologicalSpace X]

@@ -20,9 +20,13 @@ variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 theorem isClopen_component (c : ConnectedComponents Q.Carrier) :
     IsClopen {y : Q.Carrier | ConnectedComponents.mk y = c} := by
   have : LocallyConnectedSpace Q.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace Q.Carrier
-  have : DiscreteTopology (ConnectedComponents Q.Carrier) := inferInstance
-  exact (isClopen_discrete ({c} : Set (ConnectedComponents Q.Carrier))).preimage
-    ConnectedComponents.continuous_coe
+  obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
+  have h : {y : Q.Carrier | ConnectedComponents.mk y = ConnectedComponents.mk x} =
+      connectedComponent x := by
+    ext y
+    rw [Set.mem_ofPred_eq, ConnectedComponents.coe_eq_coe, connectedComponent_eq_iff_mem]
+  rw [h]
+  exact isClopen_connectedComponent
 
 def childCoreToQ (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, Q.Carrier) :=
   ⟨fun y => (E.childCoreInclusion c y).1,

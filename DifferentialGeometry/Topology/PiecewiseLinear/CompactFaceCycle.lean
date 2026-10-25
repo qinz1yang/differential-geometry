@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusNecklace
 
 open Set
 
@@ -164,26 +165,127 @@ theorem exists_cycle_order_compact_face_vertex_balls
       exact insert_subset_iff.mpr
         ⟨(hwvinc v) (by simp [wv]),
           singleton_subset_iff.mpr ((hwvinc v') (by simp [wv]))⟩
-  obtain ⟨g⟩ := (SimplicialComplex.edgeGraph L).exists_cycleGraphIsoOfConnectedDegreeTwo hconn hdeg
-  have h3 := (SimplicialComplex.edgeGraph L).three_le_card_of_connected_degree_two hconn hdeg
-  obtain ⟨n, hn⟩ : ∃ n, Fintype.card L.vertices = n + 3 := ⟨Fintype.card L.vertices - 3, by omega⟩
-  rw [hn] at g
-  let v := wv ∘ g
-  have hvinj : Function.Injective v := hwvinj.comp g.injective
+  let B : L.vertices → Set E3 := fun v => section34CompactVertexBallImage src f₁ (wv v)
+  have hB : ∀ v, IsPLBall 3 (B v) := fun v =>
+    (hcut.isPLCellOn_vertexBallImage hf₁ (wv v)).isPLBall_three
+  have htripleB : ∀ i j k : L.vertices, i ≠ j → i ≠ k → j ≠ k → B i ∩ B j ∩ B k = ∅ := by
+    intro i j k hij hik hjk
+    apply Set.eq_empty_iff_forall_notMem.mpr
+    rintro x ⟨⟨hxi, hxj⟩, hxk⟩
+    obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁ (hwvinj.ne hij) hxi hxj
+    obtain ⟨a, b, -, hab, -⟩ := hcut.splitDiskImage_eq_inter hf₁ e
+    have hcases : ∀ w : CompactVertexIndex K K',
+        x ∈ section34CompactVertexBallImage src f₁ w → w = a ∨ w = b :=
+      fun w hx => eq_or_eq_of_section34CompactVertexIndex_subset e hab
+        (hcut.subset_of_mem_splitDiskImage hf₁ hxe hx)
+    rcases hcases (wv i) hxi with hi | hi <;> rcases hcases (wv j) hxj with hj | hj <;>
+      rcases hcases (wv k) hxk with hk | hk
+    all_goals first
+      | exact hij (hwvinj (hi.trans hj.symm))
+      | exact hik (hwvinj (hi.trans hk.symm))
+      | exact hjk (hwvinj (hj.trans hk.symm))
+  have hBcover : (⋃ v : L.vertices, B v) =
+      section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s := by
+    apply Subset.antisymm
+    · refine iUnion_subset fun v x hx => ?_
+      exact mem_iUnion₂.mpr ⟨⟨(s, wv v), hwvinc v⟩, rfl, hx⟩
+    · intro x hx
+      obtain ⟨a, ha, hxa⟩ := mem_iUnion₂.mp hx
+      have hinc : Incident a.1.2.1 s.1 := ha ▸ a.2
+      obtain ⟨v, hv⟩ := hwvsurj a.1.2 hinc
+      refine mem_iUnion.mpr ⟨v, ?_⟩
+      rwa [← hv] at hxa
+  have hBconn : IsConnected (⋃ v : L.vertices, B v) := by
+    have hpre : IsPreconnected (⋃ v : L.vertices, B v) := by
+      apply IsPreconnected.iUnion_of_reflTransGen
+      · exact fun v => (hB v).isConnected.isPreconnected
+      · intro i j
+        have hrt := (SimpleGraph.reachable_iff_reflTransGen i j).mp (hconn i j)
+        induction hrt with
+        | refl => exact Relation.ReflTransGen.refl
+        | tail _ hab ih =>
+            exact ih.tail ((hadj _ _ (SimpleGraph.Adj.ne hab)).mp hab)
+    obtain ⟨i⟩ := hconn.nonempty
+    obtain ⟨x, hx⟩ := (hB i).nonempty
+    exact ⟨⟨x, mem_iUnion.mpr ⟨i, hx⟩⟩, hpre⟩
+  have h3 : 3 ≤ Fintype.card L.vertices := by
+    simpa using (SimplicialComplex.edgeGraph L).three_le_card_of_connected_degree_two hconn hdeg
+  obtain ⟨n, hn⟩ : ∃ n, Fintype.card L.vertices = n + 3 :=
+    ⟨Fintype.card L.vertices - 3, by omega⟩
+  let eL : Fin (n + 3) ≃ L.vertices := (Fintype.equivFinOfCardEq hn).symm
+  let B' : Fin (n + 3) → Set E3 := fun i => B (eL i)
+  have hB' : ∀ i, IsPLBall 3 (B' i) := fun i => hB (eL i)
+  have htriple' : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → B' i ∩ B' j ∩ B' k = ∅ := by
+    intro i j k hij hik hjk
+    exact htripleB (eL i) (eL j) (eL k) (fun h => hij (eL.injective h))
+      (fun h => hik (eL.injective h)) (fun h => hjk (eL.injective h))
+  have hdeg' : ∀ i : Fin (n + 3), ∃ j k, j ≠ i ∧ k ≠ i ∧ j ≠ k ∧
+      (B' i ∩ B' j).Nonempty ∧ (B' i ∩ B' k).Nonempty ∧
+      ∀ l, (B' i ∩ B' l).Nonempty → l = i ∨ l = j ∨ l = k := by
+    intro i
+    let u := eL i
+    obtain ⟨j₀, k₀, hjk₀, hset⟩ := Set.ncard_eq_two.mp (hdeg u)
+    have hj₀mem : j₀ ∈ (SimplicialComplex.edgeGraph L).neighborSet u := by
+      rw [hset]
+      exact Set.mem_insert _ _
+    have hk₀mem : k₀ ∈ (SimplicialComplex.edgeGraph L).neighborSet u := by
+      rw [hset]
+      exact Set.mem_insert_of_mem _ (Set.mem_singleton _)
+    have hj₀adj : (SimplicialComplex.edgeGraph L).Adj u j₀ :=
+      (SimpleGraph.mem_neighborSet (G := SimplicialComplex.edgeGraph L) u j₀).mp hj₀mem
+    have hk₀adj : (SimplicialComplex.edgeGraph L).Adj u k₀ :=
+      (SimpleGraph.mem_neighborSet (G := SimplicialComplex.edgeGraph L) u k₀).mp hk₀mem
+    have hji : eL.symm j₀ ≠ i := by
+      intro h
+      exact hj₀adj.ne (by simpa [u] using (congrArg eL h).symm)
+    have hki : eL.symm k₀ ≠ i := by
+      intro h
+      exact hk₀adj.ne (by simpa [u] using (congrArg eL h).symm)
+    have hjk : eL.symm j₀ ≠ eL.symm k₀ := fun h => hjk₀ (eL.symm.injective h)
+    have hneij : (B' i ∩ B' (eL.symm j₀)).Nonempty := by
+      have h : (B u ∩ B j₀).Nonempty := (hadj u j₀ hj₀adj.ne).mp hj₀adj
+      simpa only [B', u, Equiv.apply_symm_apply] using h
+    have hneik : (B' i ∩ B' (eL.symm k₀)).Nonempty := by
+      have h : (B u ∩ B k₀).Nonempty := (hadj u k₀ hk₀adj.ne).mp hk₀adj
+      simpa only [B', u, Equiv.apply_symm_apply] using h
+    refine ⟨eL.symm j₀, eL.symm k₀, hji, hki, hjk, hneij, hneik, ?_⟩
+    intro l hnon
+    by_cases hli : l = i
+    · exact Or.inl hli
+    · have hlne : u ≠ eL l := by
+        intro h
+        have h' : i = l := by simpa [u] using congrArg eL.symm h
+        exact hli h'.symm
+      have hnon' : (B u ∩ B (eL l)).Nonempty := by
+        simpa only [B', u] using hnon
+      have hadjl : (SimplicialComplex.edgeGraph L).Adj u (eL l) :=
+        (hadj u (eL l) hlne).mpr hnon'
+      have hlmem : eL l ∈ (SimplicialComplex.edgeGraph L).neighborSet u :=
+        (SimpleGraph.mem_neighborSet (G := SimplicialComplex.edgeGraph L) u (eL l)).mpr hadjl
+      rw [hset] at hlmem
+      rcases (by simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using hlmem) with h | h
+      · exact Or.inr (Or.inl (by simpa using congrArg eL.symm h))
+      · exact Or.inr (Or.inr (by simpa using congrArg eL.symm h))
+  obtain ⟨σ, hσ⟩ := exists_cycle_equiv_of_connected_ballIntersections hB' hdeg' (by
+    rw [show (⋃ i : Fin (n + 3), B' i) = ⋃ v : L.vertices, B v from by
+      exact eL.surjective.iUnion_comp B]
+    exact hBconn)
+  let v : Fin (n + 3) → CompactVertexIndex K K' := fun i => wv (eL (σ i))
+  have hvinj : Function.Injective v := hwvinj.comp (eL.injective.comp σ.injective)
   have hvsurj : ∀ w, Incident w.1 s.1 ↔ ∃ i, v i = w := by
     intro w
     constructor
     · intro hw
       obtain ⟨a, rfl⟩ := hwvsurj w hw
-      obtain ⟨i, rfl⟩ := g.surjective a
+      obtain ⟨i, rfl⟩ := (σ.trans eL).surjective a
       exact ⟨i, rfl⟩
     · rintro ⟨i, rfl⟩
-      exact hwvinc (g i)
+      exact hwvinc (eL (σ i))
   have hadjv : ∀ i j, i ≠ j → ((SimpleGraph.cycleGraph (n + 3)).Adj i j ↔
       (section34CompactVertexBallImage src f₁ (v i) ∩
         section34CompactVertexBallImage src f₁ (v j)).Nonempty) := by
     intro i j hij
-    exact g.map_adj_iff.symm.trans (hadj (g i) (g j) (fun h => hij (g.injective h)))
+    simpa only [v, B', Function.comp_apply] using (hσ i j hij).symm
   have heinc : ∀ e : CompactEdgeIndex K K',
       ∀ i j, i ≠ j → section34CompactSplitDiskImage src f₁ e =
         section34CompactVertexBallImage src f₁ (v i) ∩
@@ -206,7 +308,7 @@ theorem exists_cycle_order_compact_face_vertex_balls
       rw [Finset.card_union_of_disjoint hdis, (v i).2.2.1, (v j).2.2.1, e.2.2.1]
     change (e.1 : Set E3) ⊆ convexHull ℝ (s.1 : Set E3)
     rw [← hpair, Finset.coe_union]
-    exact union_subset (hwvinc (g i)) (hwvinc (g j))
+    exact union_subset (hwvinc (eL (σ i))) (hwvinc (eL (σ j)))
   refine ⟨n, v, hvinj, hvsurj, hadjv, ?_, ?_, ?_, ?_⟩
   · intro i j hij
     have hnon := (hadjv i j hij.ne).mp hij

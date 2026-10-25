@@ -1,8 +1,10 @@
 import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
+import DifferentialGeometry.Topology.MetricSpace.Geodesic
 
 set_option autoImplicit false
 
 open Set Metric
+open scoped NNReal
 
 namespace Metric
 
@@ -29,8 +31,61 @@ theorem path_zero (σ : GeodesicRepresentative p) : σ.path 0 = p := by
 
 theorem dist_path (σ : GeodesicRepresentative p) {s t : ℝ}
     (hs : s ∈ Icc (0 : ℝ) σ.length) (ht : t ∈ Icc (0 : ℝ) σ.length) :
-    dist (σ.path s) (σ.path t) = |s - t| :=
-  σ.isometry.dist_IccExtend σ.length_pos.le hs ht
+    dist (σ.path s) (σ.path t) = |s - t| := by
+  let L : ℝ≥0 := ⟨σ.length, σ.length_pos.le⟩
+  let γ : ℝ → X := fun u => σ.path (u * σ.length)
+  have hmem (u : ℝ) (hu : u ∈ Icc (0 : ℝ) 1) :
+      u * σ.length ∈ Icc (0 : ℝ) σ.length :=
+    ⟨mul_nonneg hu.1 σ.length_pos.le, by nlinarith [hu.2, σ.length_pos.le]⟩
+  have hγeq (u v : Icc (0 : ℝ) 1) :
+      dist (γ u) (γ v) = (L : ℝ) * dist u v := by
+    dsimp only [γ, path]
+    rw [σ.isometry.dist_IccExtend σ.length_pos.le (hmem u u.property) (hmem v v.property)]
+    rw [Subtype.dist_eq, Real.dist_eq]
+    rw [← sub_mul, abs_mul, abs_of_nonneg σ.length_pos.le]
+    exact mul_comm _ _
+  have hγ : LipschitzOnWith L γ (Icc (0 : ℝ) 1) :=
+    lipschitzOnWith_iff_dist_le_mul.mpr (fun u hu v hv => by
+      rw [hγeq ⟨u, hu⟩ ⟨v, hv⟩, Subtype.dist_eq])
+  have hxy : dist (γ 0) (γ 1) = (L : ℝ) := by
+    simpa [L, Subtype.dist_eq] using hγeq ⟨0, by norm_num⟩ ⟨1, by norm_num⟩
+  have hmin : ∀ t ∈ Icc (0 : ℝ) 1,
+      dist (γ 0) (γ t) = t * dist (γ 0) (γ 1) ∧
+      dist (γ t) (γ 1) = (1 - t) * dist (γ 0) (γ 1) := by
+    intro t ht
+    constructor
+    · rw [hγeq ⟨0, by norm_num⟩ ⟨t, ht⟩, hxy]
+      rw [Subtype.dist_eq, Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg ht.1]
+      ring
+    · rw [hγeq ⟨t, ht⟩ ⟨1, by norm_num⟩, hxy]
+      rw [Subtype.dist_eq, Real.dist_eq,
+        abs_of_nonpos (sub_nonpos.mpr ht.2)]
+      ring
+  have hcore := dist_of_minimizing_geodesic (x := γ 0) (y := γ 1) (L := L)
+    hxy hγ rfl rfl hmin
+  let u : ℝ := s / σ.length
+  let v : ℝ := t / σ.length
+  have hu : u ∈ Icc (0 : ℝ) 1 := by
+    dsimp only [u]
+    exact ⟨div_nonneg hs.1 σ.length_pos.le, (div_le_one σ.length_pos).mpr hs.2⟩
+  have hv : v ∈ Icc (0 : ℝ) 1 := by
+    dsimp only [v]
+    exact ⟨div_nonneg ht.1 σ.length_pos.le, (div_le_one σ.length_pos).mpr ht.2⟩
+  have hus : u * σ.length = s := by
+    dsimp only [u]
+    field_simp [σ.length_pos.ne']
+  have hvt : v * σ.length = t := by
+    dsimp only [v]
+    field_simp [σ.length_pos.ne']
+  have hmain := hcore u hu v hv
+  dsimp only [γ] at hmain
+  rw [hus, hvt, hxy] at hmain
+  rw [hmain]
+  have hL : (L : ℝ) = σ.length := rfl
+  rw [hL]
+  dsimp only [u, v]
+  rw [← sub_div, abs_div, abs_of_pos σ.length_pos]
+  exact div_mul_cancel₀ _ σ.length_pos.ne'
 
 theorem dist_base_path (σ : GeodesicRepresentative p) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) σ.length) : dist p (σ.path t) = t := by

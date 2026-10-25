@@ -54,26 +54,4 @@ theorem exists_finite_components_of_embedding [CompactSpace T] {g : T → Z}
       exact ⟨x, h6 ▸ mem_connectedComponent, rfl⟩
     · exact iUnion_subset fun i => image_subset_range _ _
 
-theorem locallyConnectedSpace_of_local_faces {B : Type*} [TopologicalSpace B]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B] [IsManifold (𝓡 2) ∞ B] {ι : Type*} {S : Set B}
-    (h : ∀ c ∈ frontier S, ∃ U : TopologicalSpace.Opens B, c ∈ U ∧
-      ∃ (L : Finset ι) (φ : ι → B → ℝ),
-        (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U) ∧
-        (Surjective fun w : TangentSpace (𝓡 2) c =>
-          fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
-        S ∩ U = {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0}) :
-    LocallyConnectedSpace S := by
-  have hlc : LocallyConnectedSpace B :=
-    ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin 2)) B
-  refine locallyConnectedSpace_of_forall_exists_preconnected fun x hx U hU => ?_
-  by_cases hfr : x ∈ frontier S
-  · obtain ⟨U0, hxU0, L, φ, hφ, hsurj, hS0⟩ := h x hfr
-    exact exists_preconnected_nhds_of_faces U0.isOpen hxU0 hx L φ hφ hsurj hS0 hU
-  · have hxi : x ∈ interior S := by
-      by_contra hxi
-      exact hfr ⟨subset_closure hx, hxi⟩
-    obtain ⟨V, hV, hVc, hVU⟩ := locallyConnectedSpace_iff_connected_subsets.mp hlc x
-      (U ∩ interior S) (inter_mem hU (isOpen_interior.mem_nhds hxi))
-    exact ⟨V, nhdsWithin_le_nhds hV, hVc, fun z hz => ⟨interior_subset (hVU hz).2, (hVU hz).1⟩⟩
-
 end DifferentialGeometry.Topology

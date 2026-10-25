@@ -7,7 +7,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness.PointedCGHMaps
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 

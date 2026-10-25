@@ -10,7 +10,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle Set Filter
-open scoped Manifold ContDiff _root_.Topology Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
 open DifferentialGeometry.Geometry.Riemannian
   (metricCoerciveConst le_metricCoerciveConst metricCoerciveConst_le)

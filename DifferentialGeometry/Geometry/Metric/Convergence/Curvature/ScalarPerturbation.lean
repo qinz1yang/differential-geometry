@@ -6,7 +6,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 open CheegerGromovCompactness
 

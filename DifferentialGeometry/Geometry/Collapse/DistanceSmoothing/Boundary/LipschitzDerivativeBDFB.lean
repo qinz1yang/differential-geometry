@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LocalApproximation
 import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -101,7 +102,7 @@ theorem abs_mvfderiv_le_of_lipschitz_riemannianEDistOf [RegularSpace M]
     have h := (contMDiffAt_iff.mp hf).2
     simpa only [extChartAt_model_space_eq_id, PartialEquiv.refl_coe, Function.id_comp] using h
   have hD : mvfderiv I f p v = fderivWithin ℝ (f ∘ φ.symm) (range I) (φ p) v := by
-    rw [mvfderiv_apply, (hf.mdifferentiableAt one_ne_zero).mfderiv]
+    rw [DifferentialGeometry.Analysis.mvfderiv_apply, (hf.mdifferentiableAt one_ne_zero).mfderiv]
     simp only [writtenInExtChartAt, extChartAt_model_space_eq_id, PartialEquiv.refl_coe,
       Function.id_comp, hφ]
     rfl

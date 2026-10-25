@@ -671,10 +671,29 @@ private theorem image_interior_subset_interior_image_of_partialDiffeomorph
     (χ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, F) E F ∞)
     {R : Set E} (hR : R ⊆ χ.source) :
     χ '' interior R ⊆ interior (χ '' R) := by
-  have hopen : IsOpen (χ '' interior R) :=
-    χ.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_interior
-      (interior_subset.trans hR)
-  exact interior_maximal (image_mono interior_subset) hopen
+  let A : Set χ.source := {x | (x : E) ∈ R}
+  have hpre : interior A = Subtype.val ⁻¹' interior R := by
+    rw [χ.open_source.isOpenEmbedding_subtypeVal.isOpenMap.preimage_interior_eq_interior_preimage
+      continuous_subtype_val]
+    rfl
+  have hg : IsOpenMap (χ.source.domRestrict (χ : E → F)) :=
+    χ.toOpenPartialHomeomorph.isOpenEmbedding_restrict.isOpenMap
+  have h := IsOpenMap.image_interior_subset hg A
+  have hI : χ.source.domRestrict (χ : E → F) '' interior A = χ '' interior R := by
+    rw [hpre, Set.image_domRestrict]
+    congr 1
+    rw [inter_comm]
+    exact inter_eq_right.mpr (interior_subset.trans hR)
+  have hA : χ.source.domRestrict (χ : E → F) '' A = χ '' R := by
+    change χ.source.domRestrict (χ : E → F) '' Subtype.val ⁻¹' R = χ '' R
+    rw [Set.image_domRestrict]
+    congr 1
+    rw [inter_comm]
+    exact inter_eq_right.mpr hR
+  calc
+    χ '' interior R = χ.source.domRestrict (χ : E → F) '' interior A := hI.symm
+    _ ⊆ interior (χ.source.domRestrict (χ : E → F) '' A) := h
+    _ = interior (χ '' R) := by rw [hA]
 
 private theorem source_projection_interior
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

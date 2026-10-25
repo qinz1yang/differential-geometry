@@ -40,6 +40,7 @@ import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Metric.Cutoff
 
 set_option autoImplicit false
 
@@ -100,45 +101,17 @@ theorem exists_entropy_cutoff (g : SmoothRiemannianMetric I M) (x : M)
         (riemannianVolumeMeasure I M g) ∧
       (∀ y, Real.sqrt (g.inner y (gradFun g η y) (gradFun g η y)) ≤ 3 / r) ∧
       (∀ y ∉ riemannianBallOf g x r, gradFun g η y = 0) := by
-  let ρ : ℝ := 4 * r / 3
-  have hρ : 0 < ρ := by dsimp only [ρ]; positivity
-  let η : M → ℝ := riemDistTent g x hρ
-  let L : ℝ≥0 := ⟨3 / r, by positivity⟩
-  have hscale : 4 / ρ = 3 / r := by dsimp only [ρ]; field_simp [hr.ne']
-  have hL : (⟨4 / ρ, div_nonneg (by norm_num) hρ.le⟩ : ℝ≥0) = L :=
-    NNReal.eq hscale
-  have hηlip : ∀ y z, edist (η y) (η z) ≤ (L : ℝ≥0∞) * riemannianEDistOf g y z := by
-    intro y z
-    simpa only [hL] using riemTent_lip g x hρ y z
-  have hηrange (y : M) : η y ∈ Icc (0 : ℝ) 1 := riemTent_mem_Icc g x hρ y
-  have hηbound (y : M) : ‖η y‖₊ ≤ (1 : ℝ≥0) := by
-    exact_mod_cast (show ‖η y‖ ≤ (1 : ℝ) by
-      rw [Real.norm_eq_abs, abs_of_nonneg (hηrange y).1]
-      exact (hηrange y).2)
-  have hηcont : Continuous η := intrinsic_lip_cont g hηlip
-  have hηsupp : Function.support η ⊆ riemannianBallOf g x r := by
-    have hrad : 3 * ρ / 4 = r := by dsimp only [ρ]; ring
-    simpa only [hrad, riemannianBallOf] using riemTent_support g x hρ
-  have hgrad (y : M) : Real.sqrt (g.inner y (gradFun g η y) (gradFun g η y)) ≤ 3 / r :=
-    Geometry.Riemannian.grad_norm_le_lip_all g hηlip
-  have hgrad2 : MemLp (fun y => Real.sqrt (g.inner y (gradFun g η y) (gradFun g η y))) 2
-      (riemannianVolumeMeasure I M g) := by
-    let : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
-      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
-    exact MemLp.of_bound (grad_norm_aesm g
-      (DifferentialGeometry.Analysis.Sobolev.Chart.ae_mdiff_of_lip g hηlip)) (3 / r)
-      (Eventually.of_forall fun y => by
-        rw [Real.norm_of_nonneg (Real.sqrt_nonneg _)]
-        exact hgrad y)
-  refine ⟨η, hηcont, hηrange, ?_, hηsupp, weak_grad_of_lip g hηlip hηbound, hgrad2, hgrad, ?_⟩
-  · intro y hy
-    apply riemTent_eq_one g x hρ
-    exact hy.le.trans (ENNReal.ofReal_le_ofReal (by dsimp only [ρ]; linarith))
-  · intro y hy
-    have hz : η y = 0 := by
-      by_contra hz
-      exact hy (hηsupp hz)
-    exact gradFun_eq_zero_of_nonneg_of_eq_zero g (fun z => (hηrange z).1) hz
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+  let : T3Space M := inferInstance
+  have hg : RiemannianMetricComplete g := RiemannianMetricComplete.of_compact g
+  obtain ⟨η, hηcont, hηrange, hηone, hηsupp, hηweak, hηgrad2, hηgrad⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_lipschitz_cutoff g hg x hr
+  refine ⟨η, hηcont, hηrange, hηone, hηsupp, hηweak, hηgrad2, hηgrad, ?_⟩
+  intro y hy
+  have hz : η y = 0 := by
+    by_contra hz
+    exact hy (hηsupp hz)
+  exact gradFun_eq_zero_of_nonneg_of_eq_zero g (fun z => (hηrange z).1) hz
 
 theorem exists_normalized_cutoff_wform (g : SmoothRiemannianMetric I M) (x : M)
     {r D b : ℝ} (hr : 0 < r) (hD : 1 ≤ D)

@@ -146,18 +146,9 @@ private noncomputable def firstOrderActionCore
     (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
     (σ : ℝ) :
     SmoothCcTensor g 0 2 →ₗ[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 σ where
-  toFun := fun W =>
-    ccTensorToHs (I := I) (M := M) g 2 σ
-      (A.firstOrderAction (I := I) (M := M) W)
-  map_add' := fun W V => by
-    simp only [LowerScaleActionCoefficients.firstOrderAction, iteratedCovGrad_add,
-      operatorFieldApplication_add_right, ccTensorToHs_add]
-    module
-  map_smul' := fun c W => by
-    simp only [RingHom.id_apply, LowerScaleActionCoefficients.firstOrderAction,
-      iteratedCovGrad_smul, operatorFieldApplication_smul_right, ccTensorToHs_add,
-      ccTensorToHs_smul, smul_add]
+      TensorHs (I := I) (M := M) g 0 2 σ :=
+  DifferentialGeometry.Analysis.Spectral.firstOrderActionCore (I := I) (M := M) g
+    A.zeroOrderCoefficient A.firstOrderCoefficient σ
 
 noncomputable def LowerScaleActionCoefficients.firstOrderActionThirdToSecondOrder
     {g : SmoothRiemannianMetric I M} (A : LowerScaleActionCoefficients g) :

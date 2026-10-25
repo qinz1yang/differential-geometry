@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -85,7 +86,7 @@ theorem differential_normalized_sign (g : SmoothRiemannianMetric I M)
     simp [hAdef]
   have hDφ : ∀ y ∈ ball p rx, ∀ u : TangentSpace I y,
       mvfderiv I (fun z => S (φc z)) y u = S (mvfderiv I φc y u) := fun y hy u =>
-    mvfderiv_clm_comp (hdiff y hy) S u
+    DifferentialGeometry.Analysis.mvfderiv_clm_comp S (hdiff y hy) u
   have hrr : ∀ y ∈ ball p r, y ∈ ball p rx := fun y hy =>
     mem_ball.mpr (lt_of_lt_of_le (mem_ball.mp hy) hrx)
   obtain ⟨θ', hθ', hle⟩ := differential_normalized g hEnorm ψ' A hA

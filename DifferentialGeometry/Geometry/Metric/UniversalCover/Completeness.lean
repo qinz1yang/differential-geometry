@@ -88,7 +88,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 section ProjLipschitz
 
-open Manifold MeasureTheory
+open _root_.Manifold MeasureTheory
 
 variable [Nonempty M]
 
@@ -187,7 +187,7 @@ theorem proj_lipschitzWith_one [RegularSpace
 
 end ProjLipschitz
 
-open Manifold MeasureTheory in
+open _root_.Manifold MeasureTheory in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in

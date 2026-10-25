@@ -10,7 +10,7 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 abbrev pointedDirectLimit
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]

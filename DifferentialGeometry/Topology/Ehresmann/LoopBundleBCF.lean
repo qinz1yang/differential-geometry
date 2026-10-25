@@ -1,6 +1,7 @@
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpenBCF
+import DifferentialGeometry.Topology.Connected.OpenMap
 
 set_option autoImplicit false
 
@@ -13,41 +14,6 @@ namespace DifferentialGeometry.Topology
 section Connected
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-
-theorem preconnectedSpace_of_isOpenMap_fibres [PreconnectedSpace β] {g : α → β}
-    (hg : IsOpenMap g) (hs : Surjective g) (hfib : ∀ b, IsPreconnected (g ⁻¹' {b})) :
-    PreconnectedSpace α := by
-  refine ⟨fun u v hu hv huv ⟨x, _, hxu⟩ ⟨y, _, hyv⟩ => ?_⟩
-  by_contra hne
-  have hdis : ∀ z, z ∈ u → z ∉ v := fun z hzu hzv => hne ⟨z, mem_univ _, hzu, hzv⟩
-  have hf : ∀ b, g ⁻¹' {b} ⊆ u ∨ g ⁻¹' {b} ⊆ v := by
-    intro b
-    by_contra h
-    obtain ⟨h1, h2⟩ := not_or.mp h
-    obtain ⟨p, hp, hpu⟩ := not_subset.mp h1
-    obtain ⟨q, hq, hqv⟩ := not_subset.mp h2
-    have hcov : g ⁻¹' {b} ⊆ u ∪ v := fun z _ => huv (mem_univ z)
-    have hpv : p ∈ v := (hcov hp).resolve_left hpu
-    have hqu : q ∈ u := (hcov hq).resolve_right hqv
-    obtain ⟨z, -, hzu, hzv⟩ := hfib b u v hu hv hcov ⟨q, hq, hqu⟩ ⟨p, hp, hpv⟩
-    exact hdis z hzu hzv
-  have hA : IsOpen (g '' u) := hg u hu
-  have hB : IsOpen (g '' v) := hg v hv
-  have hcov : (univ : Set β) ⊆ g '' u ∪ g '' v := by
-    intro b _
-    obtain ⟨z, rfl⟩ := hs b
-    rcases huv (mem_univ z) with h | h
-    · exact Or.inl ⟨z, h, rfl⟩
-    · exact Or.inr ⟨z, h, rfl⟩
-  have hAne : (univ ∩ g '' u).Nonempty := ⟨g x, mem_univ _, x, hxu, rfl⟩
-  have hBne : (univ ∩ g '' v).Nonempty := ⟨g y, mem_univ _, y, hyv, rfl⟩
-  obtain ⟨b, -, ⟨z, hzu, hzb⟩, ⟨z', hz'v, hz'b⟩⟩ :=
-    (isPreconnected_univ (α := β)) _ _ hA hB hcov hAne hBne
-  have hzF : z ∈ g ⁻¹' {b} := hzb
-  have hz'F : z' ∈ g ⁻¹' {b} := hz'b
-  rcases hf b with h | h
-  · exact hdis z' (h hz'F) hz'v
-  · exact hdis z hzu (h hzF)
 
 end Connected
 

@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Set TopologicalSpace
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 
@@ -91,7 +91,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Set TopologicalSpace Filter Bundle
-open scoped Manifold ContDiff _root_.Topology NNReal ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
 universe u uE uH
 
@@ -220,7 +220,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Set TopologicalSpace Filter Bundle
-open scoped Manifold ContDiff _root_.Topology NNReal ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
 universe u uE uH
 

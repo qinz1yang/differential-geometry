@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
 
 set_option autoImplicit false
 noncomputable section

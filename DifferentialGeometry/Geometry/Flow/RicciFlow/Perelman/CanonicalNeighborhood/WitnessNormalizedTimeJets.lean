@@ -25,13 +25,10 @@ theorem hasDerivWithinAt_rescaled_time_tower
     (q : ℕ) (s : ℝ) (hs : s ∈ J) :
     HasDerivWithinAt (fun r => (Q * Q⁻¹ ^ q) • A q (parabolicTime t Q r))
       ((Q * Q⁻¹ ^ (q + 1)) • A (q + 1) (parabolicTime t Q s)) J s := by
+  have hφ : HasDerivAt (fun x : ℝ => t + x / Q) Q⁻¹ s := by
+    simpa only [one_div, id_eq] using ((hasDerivAt_id s).div_const Q).const_add t
   exact DifferentialGeometry.Analysis.hasDerivWithinAt_rescaled_time_tower
-    A Q (parabolicTime t Q) q s (by
-      have hd := ((hasDerivAt_id s).div_const Q).const_add t
-      convert hd using 1
-      · ext x
-        simp [parabolicTime]
-      · simp [one_div]) hmap hA hs
+    A Q (parabolicTime t Q) q s hφ hmap hA hs
 
 end ChainRule
 

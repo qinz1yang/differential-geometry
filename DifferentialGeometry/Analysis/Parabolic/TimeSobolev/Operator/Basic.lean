@@ -54,15 +54,13 @@ theorem timeOp_sub
     (hC : ∀ᵐ t ∂timeMeasure T, ‖A t - B t‖ ≤ (C : ℝ)) :
     timeOp A hA CA hCA - timeOp B hB CB hCB =
       timeOp (fun t ↦ A t - B t) (hA.sub hB) C hC := by
-  apply ContinuousLinearMap.ext
-  intro f
-  apply Lp.ext
-  filter_upwards [Lp.coeFn_sub (timeOp A hA CA hCA f) (timeOp B hB CB hCB f),
-    timeOp_apply_ae A hA CA hCA f, timeOp_apply_ae B hB CB hCB f,
-    timeOp_apply_ae (fun t ↦ A t - B t) (hA.sub hB) C hC f]
-    with t hsub hAf hBf hDf
-  change ((timeOp A hA CA hCA f - timeOp B hB CB hCB f : timeL2 Y T) : ℝ → Y) t = _
-  rw [hsub, Pi.sub_apply, hAf, hBf, hDf, sub_apply]
+  change Lp.multiplicationOperator (p := 2) A
+      (fun v => hA.apply_continuousLinearMap v) CA hCA -
+    Lp.multiplicationOperator (p := 2) B
+      (fun v => hB.apply_continuousLinearMap v) CB hCB =
+    Lp.multiplicationOperator (p := 2) (fun t => A t - B t)
+      (fun v => (hA.sub hB).apply_continuousLinearMap v) C hC
+  exact Lp.multiplicationOperator_sub A B hA hB CA CB C hCA hCB hC
 
 theorem timeOp_sub_norm_le
     (A B : ℝ → X →L[ℝ] Y)

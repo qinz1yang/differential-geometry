@@ -61,7 +61,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

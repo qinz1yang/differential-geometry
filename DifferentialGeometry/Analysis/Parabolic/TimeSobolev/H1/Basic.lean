@@ -458,6 +458,18 @@ theorem norm_toFunL2_le (u : timeH1 X T) :
   exact u.norm_toFun_le_norm ht
 
 omit [CompleteSpace X] in
+theorem norm_toFunL2_le_of_initial_eq_zero {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] {T : ℝ} (hT : 0 ≤ T)
+    (u : timeH1 X T) (hu : u.initial = 0) :
+    ‖u.toFunL2‖ ≤ T * ‖u.deriv‖ := by
+  have hb : ∀ t ∈ Icc (0 : ℝ) T, ‖u.toFun t‖ ≤ Real.sqrt T * ‖u.deriv‖ := by
+    intro t ht
+    simpa only [timeH1.trace0_apply, timeH1.timeDeriv_apply, hu, norm_zero, zero_add] using
+      u.norm_toFun_le ht
+  simpa only [timeH1.toFunL2, ← mul_assoc, Real.mul_self_sqrt hT] using
+    norm_ofContinuousOn_le_of_bound u.continuousOn_toFun hb
+
+omit [CompleteSpace X] in
 theorem toFun_add (u w : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     (u + w).toFun t = u.toFun t + w.toFun t := by
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, le_trans ht.1 ht.2⟩

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeAlgebra
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Convergence.EinsteinLimit
 
 set_option autoImplicit false
 noncomputable section
@@ -209,43 +210,22 @@ theorem ricci_point_of_defect (Q : UnscathedParabolicLimit F) (s : ℝ)
     ∀ v w : TangentSpace ThreeModel x,
       ricciTensor (Q.metric s) x v w = -(2 * s)⁻¹ * (Q.metric s).inner x v w := by
   have hs0 : 0 < s := Q.interval_pos hs
-  apply bilin_eq_of_quad_eq (ricciTensor (Q.metric s) x) ((Q.metric s).inner x)
-    (-(2 * s)⁻¹) (ricciTensor_symm (Q.metric s) x) ((Q.metric s).symm x)
-  intro v
-  let a : ℕ → ℝ := fun k => ricciTensor ((Q.seqAt s hs).obj (id k)).metric (Φ.map k x)
-      (mfderiv ThreeModel ThreeModel (Φ.map k) x v) (mfderiv ThreeModel ThreeModel (Φ.map k) x v)
-  let b : ℕ → ℝ := fun k => ((Q.seqAt s hs).obj (id k)).metric.inner (Φ.map k x)
-      (mfderiv ThreeModel ThreeModel (Φ.map k) x v) (mfderiv ThreeModel ThreeModel (Φ.map k) x v)
-  set A := ricciTensor (Q.metric s) x v v with hAdef
-  set B := (Q.metric s).inner x v v with hBdef
-  have hB0 : 0 ≤ B := metric_inner_self_nonneg (Q.metric s) x v
-  have ha : Tendsto a atTop (𝓝 A) :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedRicci_tendsto_of_metricCG_canonical_domains
-      C hcan x v
-  have hb : Tendsto b atTop (𝓝 B) := by
-    have href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric := by
-      intro k; rw [hcan k]; rfl
-    apply Metric.tendsto_atTop.mpr
-    intro e he
-    obtain ⟨k0, hk0⟩ :=
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
-        C href {x} isCompact_singleton (e / (B + 1))
-          (div_pos he (add_pos_of_nonneg_of_pos hB0 zero_lt_one))
-    refine ⟨k0, fun k hk => ?_⟩
-    have h1 := (hk0 k hk).2 x (mem_singleton x) v
-    rw [Real.dist_eq]
-    calc |b k - B| ≤ e / (B + 1) * B := h1
-      _ < e := epsilon_mul_div_lt_O5 B e hB0 he
-  have hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, |2 * a k + s⁻¹ * b k| ≤ ε * (s⁻¹ * b k) := by
-    intro ε hε
-    filter_upwards [hdef ε hε] with k hk
-    set sl := Q.slice k s hs
-    set V := mfderiv ThreeModel ThreeModel (Φ.map k) x v
-    have hD : sSup (defectSet sl.normalizedMetric (Φ.map k x)) < ε := hk
-    exact scaled_defect_quad_le_O5 sl.metric (Φ.map k x) V sl.time (Q.times k) s
-      (Q.slice_time k s hs) sl.positive (Q.times_pos k) hs0 ε hD.le
-  exact ricci_scalar_of_defect_limit_O5 a b A B s
-    (mul_nonneg (inv_pos.mpr hs0).le hB0) ha hb hineq
+  have h := DifferentialGeometry.CheegerGromovCompactness.ricci_eq_of_ricciDefect_tendsto_zero
+    (c := s) hs0 (Q.seqAt s hs) (Q.limitAt s) id Φ C hcan x (by
+      intro ε hε
+      filter_upwards [hdef ε hε] with j hj
+      have hscale : scaleMetric s⁻¹ (inv_pos.mpr hs0)
+          ((Q.seqAt s hs).obj (id j)).metric = (Q.slice j s hs).normalizedMetric := by
+        apply SmoothRiemannianMetric.ext_inner
+        intro y v w
+        dsimp only [UnscathedParabolicLimit.seqAt, RegularSlice.normalizedMetric]
+        simp only [id_eq, scaleMetric_inner]
+        rw [Q.slice_time j s hs, mul_inv]
+        ring
+      rw [hscale]
+      exact hj)
+  simpa only [one_div] using h
+
 
 theorem ricci_of_center
     (hcenter : ∀ (S : LatePointSequence F) (a v : ℝ), 0 < a → 0 < v →

@@ -179,12 +179,6 @@ theorem curvatureOperator_rank_three_iff_injective
   simpa only [Matrix.coe_mulVecLin, Fintype.card_fin] using
     (Matrix.rank_eq_card_iff_injective_mulVec (K := Real) (A := A))
 
-private theorem adjugate_eq_zero_of_rank_lt
-    {R : Type*} [Field R] {n : ℕ}
-    (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (hrank : A.rank < n) :
-    A.adjugate = 0 :=
-  Matrix.adjugate_eq_zero_of_rank_lt (A := A) hrank
-
 theorem curvatureOperatorReaction3_mulVec_eq_zero_of_rank_ne_two
     {A : Matrix (Fin 3) (Fin 3) ℝ} (hrank : A.rank ≠ 2)
     {v : Fin 3 → ℝ} (hv : A.mulVec v = 0) :
@@ -198,7 +192,7 @@ theorem curvatureOperatorReaction3_mulVec_eq_zero_of_rank_ne_two
       simpa using hv
     rw [hvzero, Matrix.mulVec_zero]
   · have hlow : A.rank < 2 := by omega
-    have hadj := adjugate_eq_zero_of_rank_lt A hlow
+    have hadj := Matrix.adjugate_eq_zero_of_rank_lt (A := A) hlow
     rw [curvatureOperatorReaction3, hadj, add_zero, ← Matrix.mulVec_mulVec, hv,
       Matrix.mulVec_zero]
 

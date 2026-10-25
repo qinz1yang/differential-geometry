@@ -8,6 +8,64 @@ noncomputable section
 open Bundle Set ContinuousAlternatingMap Function Filter
 open scoped Topology Manifold ContDiff Bundle
 
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners Real F G}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+  {k : Nat} {f : M → N} {x : M}
+  {α : ∀ y : N, TangentSpace J y [⋀^Fin k]→L[Real] Real}
+
+private theorem alternating_pullback_inCoordinates (x₀ y : M)
+    (hy : f y ∈ (trivializationAt F (TangentSpace J) (f x₀)).baseSet) :
+    (trivializationAt (E [⋀^Fin k]→L[Real] Real)
+      (Bundle.continuousAlternatingMap Real (Fin k) E (TangentSpace I) Real
+        (Bundle.Trivial M Real)) x₀
+      ⟨y, (α (f y)).compContinuousLinearMap (mfderiv I J f y)⟩).2 =
+      ((trivializationAt (F [⋀^Fin k]→L[Real] Real)
+        (Bundle.continuousAlternatingMap Real (Fin k) F (TangentSpace J) Real
+          (Bundle.Trivial N Real)) (f x₀) ⟨f y, α (f y)⟩).2).compContinuousLinearMap
+        (inTangentCoordinates I J id f (mfderiv I J f) x₀ y) := by
+  rw [FiberBundle.trivializationAt_continuousAlternatingMap_apply,
+    FiberBundle.trivializationAt_continuousAlternatingMap_apply]
+  ext v
+  simp only [ContinuousAlternatingMap.inCoordinates, Trivial.fiberBundle_trivializationAt',
+    Trivial.continuousLinearMapAt_trivialization, ContinuousAlternatingMap.compContinuousLinearMap_apply,
+    ContinuousLinearMap.compContinuousAlternatingMap_coe, ContinuousLinearMap.coe_id', Function.comp_apply,
+    id_eq, inTangentCoordinates, ContinuousLinearMap.inCoordinates]
+  congr 1
+  funext i
+  exact ((trivializationAt F (TangentSpace J) (f x₀)).symmL_continuousLinearMapAt hy _).symm
+
+theorem ContMDiffAt.alternating_pullback
+    (hf : ContMDiffAt I J ∞ f x)
+    (hα : ContMDiffAt J (J.prod 𝓘(Real, F [⋀^Fin k]→L[Real] Real)) ∞
+      (fun y => (⟨y, α y⟩ : TotalSpace (F [⋀^Fin k]→L[Real] Real)
+        (Bundle.continuousAlternatingMap Real (Fin k) F (TangentSpace J) Real
+          (Bundle.Trivial N Real)))) (f x)) :
+    ContMDiffAt I (I.prod 𝓘(Real, E [⋀^Fin k]→L[Real] Real)) ∞
+      (fun y => (⟨y, (α (f y)).compContinuousLinearMap (mfderiv I J f y)⟩ :
+        TotalSpace (E [⋀^Fin k]→L[Real] Real)
+          (Bundle.continuousAlternatingMap Real (Fin k) E (TangentSpace I) Real
+            (Bundle.Trivial M Real)))) x := by
+  rw [contMDiffAt_section] at hα ⊢
+  have hAc := hf.mfderiv_const (m := ∞) (by simp)
+  have hαc := hα.comp x hf
+  have hcomp := (ContinuousAlternatingMap.compContinuousLinearMapCLM_contMDiff_of_space_real
+    (F₁ := E) (F₁' := F) (F₂ := Real) (ι := Fin k)).of_le (show (∞ : ℕ∞ω) ≤ ⊤ from le_top)
+  have hcompAt := hcomp.contMDiffAt.comp x hAc
+  have h := hcompAt.clm_apply hαc
+  apply h.congr_of_eventuallyEq
+  have hx := mem_baseSet_trivializationAt F (TangentSpace J) (f x)
+  filter_upwards [hf.continuousAt
+    ((trivializationAt F (TangentSpace J) (f x)).open_baseSet.mem_nhds hx)] with y hy
+  exact alternating_pullback_inCoordinates x y hy
+
+end
+
 namespace DifferentialGeometry
 namespace DifferentialForm
 
@@ -81,68 +139,10 @@ private lemma contMDiffAt_localRep (η : DifferentialForm IN N k) (y₀ : N) :
 
 noncomputable def pullback (f : M → N) (hf : ContMDiff IM IN ∞ f)
     (η : DifferentialForm IN N k) : DifferentialForm IM M k :=
-  ⟨fun x => (η (f x)).compContinuousLinearMap (mfderiv IM IN f x), by
-    intro x₀
-    let e := trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
-        (Bundle.Trivial M ℝ)) x₀
-    rw [Bundle.Trivialization.contMDiffAt_section_iff e
-      (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
-          (Bundle.Trivial M ℝ)) x₀)]
-    have hsec : ContMDiffAt IM 𝓘(ℝ, EN [⋀^Fin k]→L[ℝ] ℝ) ∞
-        (fun x : M => (trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
-            (Bundle.Trivial N ℝ)) (f x₀) ⟨f x, η (f x)⟩).2) x₀ := by
-      exact (contMDiffAt_localRep η (f x₀)).comp x₀ hf.contMDiffAt
-    have htc : ContMDiffAt IM 𝓘(ℝ, EM →L[ℝ] EN) ∞
-        (fun x : M => inTangentCoordinates IM IN id f
-          (fun x : M => tangentLinearMapToModel (mfderiv IM IN f x)) x₀ x) x₀ := by
-      have hmap (x : M) : tangentLinearMapToModel (mfderiv IM IN f x) =
-          (mfderiv IM IN f x : EM →L[ℝ] EN) := by
-        apply ContinuousLinearMap.ext
-        intro v
-        rw [tangentLinearMapToModel_apply,
-          tangentSpaceModelContinuousLinearEquiv_apply,
-          tangentSpaceModelContinuousLinearEquiv_symm_apply]
-        rfl
-      simpa only [inTangentCoordinates, hmap] using!
-        (ContMDiffAt.mfderiv_const (I := IM) (I' := IN) (f := f) (hf := hf.contMDiffAt)
-          (m := ∞) (by simp))
-    let g : M → (EN [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] (EM [⋀^Fin k]→L[ℝ] ℝ) := fun x =>
-      ContinuousAlternatingMap.compContinuousLinearMapCLM
-        (inTangentCoordinates IM IN id f
-          (fun x : M => tangentLinearMapToModel (mfderiv IM IN f x)) x₀ x)
-    have hg : ContMDiffAt IM 𝓘(ℝ, (EN [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] (EM [⋀^Fin k]→L[ℝ] ℝ)) ∞ g x₀ := by
-      exact (ContinuousAlternatingMap.compContinuousLinearMapCLM_contMDiff_of_space_real
-        (F₁ := EM) (F₁' := EN) (F₂ := ℝ) (ι := Fin k)).of_le (by simp) |>.contMDiffAt.comp x₀ htc
-    have hgf : ContMDiffAt IM 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ) ∞
-        (fun x : M => g x ((trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
-            (Bundle.Trivial N ℝ)) (f x₀) ⟨f x, η (f x)⟩).2)) x₀ :=
-      hg.clm_apply hsec
-    refine hgf.congr_of_eventuallyEq ?_
-    filter_upwards [(trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
-        (Bundle.Trivial M ℝ)) x₀).open_baseSet.mem_nhds
-      (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
-          (Bundle.Trivial M ℝ)) x₀),
-      (isOpen_extChartAt_source (I := IM) x₀).mem_nhds (mem_extChartAt_source x₀),
-      hf.contMDiffAt.continuousAt.preimage_mem_nhds
-        ((isOpen_extChartAt_source (I := IN) (f x₀)).mem_nhds (mem_extChartAt_source (f x₀)))]
-      with x hx₁ hx₂ hx₃
-    change (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
-          (Bundle.Trivial M ℝ)) x₀
-        ⟨x, (η (f x)).compContinuousLinearMap (mfderiv IM IN f x)⟩).2 =
-      g x ((trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
-          (Bundle.Trivial N ℝ)) (f x₀) ⟨f x, η (f x)⟩).2)
-    rw [pullback_localRep_eq (IM := IM) (M := M) (IN := IN) (N := N) (f := f) η
-      (by simpa [extChartAt_source] using hx₂) (by simpa [extChartAt_source] using hx₃)]
-    simp [g, ContinuousAlternatingMap.compContinuousLinearMapCLM_apply]
-  ⟩
+  ⟨fun x => (η (f x)).compContinuousLinearMap (mfderiv IM IN f x),
+    fun x => ContMDiffAt.alternating_pullback (I := IM) (J := IN) (M := M) (N := N)
+      (E := EM) (F := EN) (H := HM) (G := HN) (k := k) (f := f) (x := x) (α := η)
+      hf.contMDiffAt (η.contMDiff_toFun (f x))⟩
 
 @[simp] theorem pullback_apply (f : M → N) (hf : ContMDiff IM IN ∞ f)
     (η : DifferentialForm IN N k) (x : M) :

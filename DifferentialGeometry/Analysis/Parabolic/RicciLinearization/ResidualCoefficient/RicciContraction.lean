@@ -13,6 +13,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
+import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature
@@ -383,7 +384,7 @@ theorem ricciContractionBiContrFib_eq_fixedFrame_on_neighborhood (g₀ g₁ : Sm
     rfl
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₁ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)]
-  exact double_frame_bilin_trace_indep (I := I) g₁ y
+  exact metric_doubleOrthonormalContraction_independent (I := I) (M := M) g₁ y
     (frameRicciContractionKernel (I := I) g₀ S y (vt 0) (vt 1)) Dd
     (fun a => smoothOrthoFrame (I := I) g₁ y a y)
     (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)

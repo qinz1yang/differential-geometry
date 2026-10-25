@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PiecewiseAreaConsumerAREA
+import DifferentialGeometry.Analysis.Integration.Measure.DisjointUnion
+import DifferentialGeometry.Topology.PiecewiseLinear.NullIntersection
 
 set_option autoImplicit false
 noncomputable section
@@ -20,36 +22,24 @@ theorem volume_convexHull_inter_eq_zero {T : _root_.Geometry.SimplicialComplex �
     {s t : Finset ℂ} (hs : s ∈ T.faces) (ht : t ∈ T.faces) (hcs : s.card = 3)
     (hct : t.card = 3) (hne : s ≠ t) :
     volume (convexHull ℝ (s : Set ℂ) ∩ convexHull ℝ (t : Set ℂ)) = 0 := by
-  have hsub : convexHull ℝ (s : Set ℂ) ∩ convexHull ℝ (t : Set ℂ) ⊆
-      convexHull ℝ ((s ∩ t : Finset ℂ) : Set ℂ) :=
-    (Finset.coe_inter s t).symm ▸ T.inter_subset_convexHull hs ht
-  have hlt : s ∩ t ⊂ s := by
-    refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.inter_subset_left, fun h => hne ?_⟩
-    have hst : s ⊆ t := h ▸ Finset.inter_subset_right
-    exact Finset.eq_of_subset_of_card_le hst (by omega)
-  have hcard : (s ∩ t).card ≤ 2 := by
-    have := Finset.card_lt_card hlt
-    omega
-  have hindep : AffineIndependent ℝ ((↑) : (s ∩ t : Finset ℂ) → ℂ) :=
-    affineIndependent_of_subset (T.indep hs) Finset.inter_subset_left
-  have hspan : affineSpan ℝ ((s ∩ t : Finset ℂ) : Set ℂ) ≠ ⊤ := by
-    intro h
-    have hr : range ((↑) : (s ∩ t : Finset ℂ) → ℂ) = ((s ∩ t : Finset ℂ) : Set ℂ) := by
-      ext x
-      simp
-    have h' := hr ▸ h
-    have := hindep.affineSpan_eq_top_iff_card_eq_finrank_add_one.mp h'
-    rw [Fintype.card_coe, Complex.finrank_real_complex] at this
-    omega
-  exact measure_mono_null (hsub.trans (convexHull_subset_affineSpan _))
-    (Measure.addHaar_affineSubspace (E := ℂ) volume _ hspan)
+  have hs_card : s.card = 3 := hcs
+  have ht_card : t.card = 3 := hct
+  simpa [hs_card, ht_card] using
+    _root_.Geometry.SimplicialComplex.volume_convexHull_inter_eq_zero
+      (μ := volume) (K := T) hs ht hne
 
 theorem aedisjoint_openFace {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
     {s t : Finset ℂ} (hs : s ∈ T.faces) (ht : t ∈ T.faces) (hcs : s.card = 3)
     (hct : t.card = 3) (hne : s ≠ t) :
-    AEDisjoint volume (openFace s) (openFace t) :=
-  measure_mono_null (inter_subset_inter (sdiff_subset.trans interior_subset)
-    (sdiff_subset.trans interior_subset)) (volume_convexHull_inter_eq_zero hs ht hcs hct hne)
+    AEDisjoint volume (openFace s) (openFace t) := by
+  have hs_card : s.card = 3 := hcs
+  have ht_card : t.card = 3 := hct
+  have hmain : volume (openFace s ∩ openFace t) = 0 :=
+    measure_mono_null (inter_subset_inter (sdiff_subset.trans interior_subset)
+      (sdiff_subset.trans interior_subset))
+      (_root_.Geometry.SimplicialComplex.volume_convexHull_inter_eq_zero
+        (μ := volume) (K := T) hs ht hne)
+  simpa [AEDisjoint, openFace, hs_card, ht_card] using hmain
 
 universe u
 
@@ -94,10 +84,10 @@ theorem sum_faces_area_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
   have hint : IntegrableOn (riemannianAreaDensity g u) (closedBall 0 1) :=
     integrableOn_riemannianAreaDensity_of_lipschitz g hu _
-  rw [← riemannianArea_finite_decomposition g u (fun k => α '' openFace (face k)) hBm hd
-    (hint.mono_set (iUnion_subset hBsub))]
-  exact setIntegral_mono_set (E := ℝ) hint (Eventually.of_forall (riemannianAreaDensity_nonneg g u))
-    (LE.le.eventuallySubset (iUnion_subset hBsub))
+  simpa only [riemannianArea] using
+    Finset.sum_setIntegral_le_setIntegral_of_pairwise_aedisjoint (μ := volume)
+      (f := riemannianAreaDensity g u) (s := fun k => α '' openFace (face k))
+      (B := closedBall 0 1) hint (fun x => riemannianAreaDensity_nonneg g u x) hBm hBsub hd
 
 end Faces
 

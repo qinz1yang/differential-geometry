@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ChartConvergence
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
 
 set_option autoImplicit false
 noncomputable section
@@ -110,31 +111,16 @@ theorem tensor02_covariant_norm_tendsto_zero_of_smooth_chart_convergence
     (hz : Tendsto z atTop (𝓝 z₀)) (a : ℕ) :
     Tendsto (fun n => tensor02CovDerivNormWith (I := I) a (A n) (g n) (g n)
       ((extChartAt I p).symm (z n))) atTop (𝓝 0) := by
-  classical
-  have hbase := mapCInfConvergence_pi hW hA
-    (fun slots n => tensor_field_chart_components_contDiffOn (A n) p hWt slots)
-    (fun _ => contDiffOn_const)
-  have hi := iterCov_chart_components_mapCInf g g₀ A
-    (0 : Tensor0SField (I := I) (M := M) (n := ∞) 2) p hW hWt hgram hbase a
-  have hzero : iterCov (I := I) g₀ 2 (0 : Tensor0SField (I := I) (M := M) (n := ∞) 2) a = 0 := by
-    have hh := iterCov_sub g₀ 2 (0 : Tensor0SField (I := I) (M := M) (n := ∞) 2) 0 a
-    simpa only [sub_self] using hh
-  simp only [hzero, ContMDiffSection.coe_zero, Pi.zero_apply, Tensor0SSpace.zero_apply] at hi
-  have hic (n : ℕ) := contDiffOn_pi.mpr fun slots =>
-    tensor_field_chart_components_contDiffOn (iterCov (I := I) (g n) 2 (A n) a) p hWt slots
-  have hv := tensor_norm_tendsto_zero_of_smooth_chart_convergence g g₀
-    (fun n => iterCov (I := I) (g n) 2 (A n) a) p hW hWt hgram
-    (fun slots => mapCInf_apply hW hi hic contDiffOn_const slots) hK hKW z hzK hz₀ hz
-  have heq (n : ℕ) (x : M) : tensor02CovDerivNormWith (I := I) a (A n) (g n) (g n) x =
-      Real.sqrt (normSq0S (I := I) (g n) x (2 + a) (iterCov (I := I) (g n) 2 (A n) a x)) := by
-    obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (g n) x
-    have hinv : MetricInverseInBasis (I := I) (g n) x basis
-        (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-      have hh := metricInverseInBasis_of_orthonormal (I := I) (g n) basis hON
-      intro i j
-      simpa only [identityInvMetric, diagonalInvMetric] using hh i j
-    rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_eq_iterCov,
-      Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr (g n) x basis hinv]
-  exact hv.congr' (Filter.Eventually.of_forall fun n => (heq n _).symm)
+  have h := CheegerGromovCompactness.tensor02_covariant_norm_tendsto_of_smooth_chart_convergence
+    g g₀ A 0 p hW hWt hgram hA hK hKW z hzK hz₀ hz a
+  have hzero : tensor02CovDerivNormWith (I := I) a
+      (0 : Tensor0SField (I := I) (M := M) (n := ∞) 2) g₀ g₀
+      ((extChartAt I p).symm z₀) = 0 := by
+    rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
+      covDerivOfField_zero_tensor]
+    simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
+      MetricFiberData.inner, map_zero, Real.sqrt_zero]
+  rw [hzero] at h
+  exact h
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

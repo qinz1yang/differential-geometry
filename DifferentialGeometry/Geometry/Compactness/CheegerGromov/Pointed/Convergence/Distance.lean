@@ -10,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Set Filter Bundle
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u v uE uH
 
@@ -148,8 +148,8 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 universe u uE uH
 
-open Filter Set Manifold
-open scoped _root_.Topology ContDiff Manifold ENNReal
+open Filter Set _root_.Manifold
+open scoped _root_.Topology ContDiff _root_.Manifold ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

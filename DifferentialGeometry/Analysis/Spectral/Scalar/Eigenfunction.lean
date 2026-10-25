@@ -13,7 +13,7 @@ open Parabolic.TensorHeatEquation
 open Parabolic.TensorSpectral (eigenvectorSmooth)
 open DifferentialGeometry.Analysis.Laplacian (SmoothScalar)
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
 variable [NeZero (Module.finrank Real E)]

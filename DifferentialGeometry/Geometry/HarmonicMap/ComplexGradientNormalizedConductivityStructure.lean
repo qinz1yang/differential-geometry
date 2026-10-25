@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
+import DifferentialGeometry.Analysis.InnerProductSpace.OperatorPerturbation
 
 set_option autoImplicit false
 
@@ -40,27 +41,6 @@ private theorem complex_conjugate_det_one
     (Analysis.planarComplexMulMatrix q⁻¹ * A * Analysis.planarComplexMulMatrix q).det = 1 := by
   rw [Matrix.det_mul, Matrix.det_mul, complexMulMatrix_det, complexMulMatrix_det,
     Complex.normSq_inv, hA, mul_one, inv_mul_cancel₀ (Complex.normSq_pos.mpr hq).ne']
-
-private theorem complex_operator_quadratic_bounds
-    {T : ℂ →L[ℝ] ℂ} (hT : ‖T - ContinuousLinearMap.id ℝ ℂ‖ ≤ (1 / 2 : ℝ))
-    (v : ℂ) :
-    (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ ⟪v, T v⟫_ℝ ∧
-      ⟪v, T v⟫_ℝ ≤ (3 / 2 : ℝ) * ‖v‖ ^ 2 := by
-  have hdiff : |⟪v, T v⟫_ℝ - ‖v‖ ^ 2| ≤ (1 / 2 : ℝ) * ‖v‖ ^ 2 := by
-    calc
-      _ = |⟪v, (T - ContinuousLinearMap.id ℝ ℂ) v⟫_ℝ| := by
-        simp only [sub_apply, ContinuousLinearMap.id_apply,
-          inner_sub_right, real_inner_self_eq_norm_sq]
-      _ ≤ ‖v‖ * ‖(T - ContinuousLinearMap.id ℝ ℂ) v‖ := abs_real_inner_le_norm _ _
-      _ ≤ ‖v‖ * (‖T - ContinuousLinearMap.id ℝ ℂ‖ * ‖v‖) :=
-        mul_le_mul_of_nonneg_left ((T - ContinuousLinearMap.id ℝ ℂ).le_opNorm v)
-          (norm_nonneg v)
-      _ ≤ ‖v‖ * ((1 / 2 : ℝ) * ‖v‖) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hT (norm_nonneg v))
-          (norm_nonneg v)
-      _ = (1 / 2 : ℝ) * ‖v‖ ^ 2 := by ring
-  obtain ⟨hl, hu⟩ := abs_le.mp hdiff
-  constructor <;> nlinarith
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -123,7 +103,7 @@ theorem chartLeadingPlaneProjection_normalized_conductivity_structure
     intro i j
     fin_cases i <;> fin_cases j <;> simp [A, Analysis.planarConductivity]
   have hAdet : (A w).det = 1 := Analysis.det_planarConductivity hdetG
-  refine ⟨hY, hdetG, ?_, ?_, complex_operator_quadratic_bounds hnorm⟩
+  refine ⟨hY, hdetG, ?_, ?_, DifferentialGeometry.Analysis.InnerProductSpace.half_norm_sq_le_inner_of_norm_sub_id_le_half hnorm⟩
   · by_cases hw0 : w = 0
     · subst w
       rw [hK0]

@@ -1098,7 +1098,7 @@ end JetEndpoints
 
 section InvGram
 
-open Matrix
+open _root_.Matrix
 
 variable (gRef : SmoothRiemannianMetric I M) (x : M)
 

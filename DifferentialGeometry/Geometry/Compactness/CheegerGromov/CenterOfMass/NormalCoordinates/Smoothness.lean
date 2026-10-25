@@ -11,7 +11,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -21,7 +21,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 section NormalCoordinateSmoothness
 
-open Set Manifold
+open Set _root_.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+import DifferentialGeometry.Geometry.Metric.Convergence.UniformChartBounds
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -54,7 +55,8 @@ theorem bufferGram3_bnd
     have hy' : y ∈ (extChartAt I α).source := hbufferSource hy
     simpa only [extChartAt_source] using hy'
   choose Cq hCq hbound using fun q : Fin 4 =>
-    chartGram_of_orders (I := I) gRef gSeq α hbufferCpt hbufferChart q.val B
+    exists_uniform_iteratedFDeriv_chartGram_le (I := I) gRef gSeq α hbufferCpt
+      hbufferSource q.val B
       (fun k m hm y _hy => hbdd k m (by omega) y (Set.mem_univ y))
   let C : ℝ := ∑ q : Fin 4, Cq q
   have hC : 0 ≤ C := by
@@ -102,13 +104,10 @@ theorem fineGram_of_orders
       chartClosedBall_compact_of_continuousOn (extChartAt I α)
         ((extChartAt I α) (z.1 : K)) (2 * ε)
         (continuousOn_extChartAt_symm α) (houter z)
-    have hKsrc : Kc ⊆ (chartAt H α).source := by
-      intro y hy
-      have hy' : y ∈ (extChartAt I α).source :=
-        chartClosedBall_source (extChartAt I α)
-          ((extChartAt I α) (z.1 : K)) (2 * ε) (houter z) hy
-      simpa only [extChartAt_source] using hy'
-    exact chartGram_of_orders (I := I) gRef gSeq α hKc hKsrc r B
+    have hKsrc : Kc ⊆ (extChartAt I α).source :=
+      chartClosedBall_source (extChartAt I α)
+        ((extChartAt I α) (z.1 : K)) (2 * ε) (houter z)
+    exact exists_uniform_iteratedFDeriv_chartGram_le (I := I) gRef gSeq α hKc hKsrc r B
       (fun k q hq y _hy => hbdd k q hq y (Set.mem_univ y))
   choose Cz hCz hbound using hper
   let C : ℝ := ∑ z : S, Cz z

@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion
 import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusNecklace
 
 open Set
 
@@ -88,27 +89,60 @@ theorem isCombinatorialSolidTorus_image_iUnion_graphDualCells
     rw [show C i ∩ C j = (splittingDisk M {v i, v j} (hKM heK)).space from
       graphDualCell_space_inter M L hLM hcard hne heL]
     exact hM.isPLBall_splittingDisk M (hKM heK) (k := 1) (Finset.card_pair hne) (by decide)
-  have hAdj : ∀ i j : Fin 3, i ≠ j → (SimpleGraph.cycleGraph 3).Adj i j := by decide
-  have hball : IsCombinatorialSolidTorus (⋃ i : Fin 3, f '' C i) := by
-    apply isCombinatorialSolidTorus_iUnion_of_cycle (n := 0)
-      (fun i => f '' C i)
-    · intro i
-      exact (hC i).of_isPLHomeomorphOn (hf.restrict (hC i).isPolyhedron (hCN i))
-    · intro i j hij
-      have hd := hCC i j hij.ne
-      rw [← hf.bijOn.injOn.image_inter (hCN i) (hCN j)]
-      exact hd.of_isPLHomeomorphOn (hf.restrict hd.isPolyhedron
-        (inter_subset_left.trans (hCN i)))
-    · intro i j hij hnot
-      exact (hnot (hAdj i j hij)).elim
-    · intro i j k hij hik hjk
-      rw [← hf.bijOn.injOn.image_inter (hCN i) (hCN j),
-        ← hf.bijOn.injOn.image_inter (inter_subset_left.trans (hCN i)) (hCN k)]
-      have htr := graphDualCell_triple_inter_eq_empty M L hLM hcard
-        (hvL i) (hvL j) (hvL k) (fun h => hij (hinj h))
-        (fun h => hik (hinj h)) (fun h => hjk (hinj h))
-      change f '' ((C i ∩ C j) ∩ C k) = ∅
-      rw [htr, image_empty]
+  let D : Fin 3 → Set E3 := fun i => f '' C i
+  have hD : ∀ i, IsPLBall 3 (D i) := by
+    intro i
+    exact (hC i).of_isPLHomeomorphOn (hf.restrict (hC i).isPolyhedron (hCN i))
+  have hDD : ∀ i j : Fin 3, i ≠ j → IsPLBall 2 (D i ∩ D j) := by
+    intro i j hij
+    have hd := hCC i j hij
+    dsimp only [D]
+    rw [← hf.bijOn.injOn.image_inter (hCN i) (hCN j)]
+    exact hd.of_isPLHomeomorphOn (hf.restrict hd.isPolyhedron
+      (inter_subset_left.trans (hCN i)))
+  have hDtriple : ∀ i j k : Fin 3, i ≠ j → i ≠ k → j ≠ k →
+      D i ∩ D j ∩ D k = ∅ := by
+    intro i j k hij hik hjk
+    dsimp only [D]
+    rw [← hf.bijOn.injOn.image_inter (hCN i) (hCN j),
+      ← hf.bijOn.injOn.image_inter (inter_subset_left.trans (hCN i)) (hCN k)]
+    have htr := graphDualCell_triple_inter_eq_empty M L hLM hcard
+      (hvL i) (hvL j) (hvL k) (fun h => hij (hinj h))
+      (fun h => hik (hinj h)) (fun h => hjk (hinj h))
+    change f '' ((C i ∩ C j) ∩ C k) = ∅
+    rw [htr, image_empty]
+  have hDconn : IsConnected (⋃ i : Fin 3, D i) := by
+    apply IsConnected.iUnion_of_reflTransGen
+    · exact fun i => (hD i).isConnected
+    · intro i j
+      by_cases hij : i = j
+      · subst j
+        exact Relation.ReflTransGen.refl
+      · exact Relation.ReflTransGen.single (hDD i j hij).nonempty
+  have hDdeg : ∀ i : Fin 3, ∃ j k, j ≠ i ∧ k ≠ i ∧ j ≠ k ∧
+      (D i ∩ D j).Nonempty ∧ (D i ∩ D k).Nonempty ∧
+      ∀ l, (D i ∩ D l).Nonempty → l = i ∨ l = j ∨ l = k := by
+    intro i
+    fin_cases i
+    · refine ⟨1, 2, by decide, by decide, by decide, ?_, ?_, ?_⟩
+      · exact (hDD 0 1 (by decide)).nonempty
+      · exact (hDD 0 2 (by decide)).nonempty
+      · intro l
+        fin_cases l <;> simp
+    · refine ⟨0, 2, by decide, by decide, by decide, ?_, ?_, ?_⟩
+      · exact (hDD 1 0 (by decide)).nonempty
+      · exact (hDD 1 2 (by decide)).nonempty
+      · intro l
+        fin_cases l <;> simp
+    · refine ⟨0, 1, by decide, by decide, by decide, ?_, ?_, ?_⟩
+      · exact (hDD 2 0 (by decide)).nonempty
+      · exact (hDD 2 1 (by decide)).nonempty
+      · intro l
+        fin_cases l <;> simp
+  have hball : IsCombinatorialSolidTorus (⋃ i : Fin 3, D i) := by
+    obtain ⟨-, hsolid, -⟩ := isCombinatorialSolidTorus_iUnion_of_ballCycle hD
+      (fun i j hij => Or.inl (hDD i j hij)) hDtriple hDdeg hDconn
+    exact hsolid
   have heq : (⋃ i : Fin 3, C i) = ⋃ z ∈ (s.1 : Set E3), (graphDualCell M L z).space := by
     apply Subset.antisymm
     · exact iUnion_subset fun i => subset_iUnion₂_of_subset (v i) (hv i) subset_rfl

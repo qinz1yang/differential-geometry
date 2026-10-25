@@ -19,6 +19,8 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Met
 import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Topology.Manifold.Background
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
 set_option autoImplicit false
 noncomputable section
@@ -52,8 +54,38 @@ theorem NormalizedNeck.metricRm04_chart_horizontal_pos
     intro m hm
     rw [← roundCylinderMetric_eq_geometry]
     exact (derivNorm_le_sup (isCompact_neckClosedTest δ) (hm.trans hk) _ _ _ hx).trans N.closeness.le
-  have hpos := metricRm04_restricted_roundCylinder_horizontal_pos_of_small_metric_derivatives
-    (neckBuffer δ) N.normalizedMetric x hδ hsmall u v hu hv huv
+  have hLI : LinearIndependent ℝ ![u, v] :=
+    DifferentialGeometry.Geometry.tangent_pair_linearIndependent_of_orthonormal
+      (g := Geometry.roundMetric (E := ThreeSpace) (n := 2))
+      (x := x.val.1) (v := u) (w := v) hu hv huv
+  have hLIpair : LinearIndependent ℝ
+      ![((u, 0) : TangentSpace NeckCylinderModel x),
+        ((v, 0) : TangentSpace NeckCylinderModel x)] := by
+    have hmap := hLI.map'
+      (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin 2)) ℝ).toLinearMap
+      (LinearMap.ker_eq_bot.mpr (fun a b h => by
+        change (a, 0) = (b, 0) at h
+        simpa using h))
+    have hfam : (fun i => (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin 2)) ℝ)
+        (![u, v] i)) =
+        ![((u, 0) : TangentSpace NeckCylinderModel x),
+          ((v, 0) : TangentSpace NeckCylinderModel x)] := by
+      funext i
+      fin_cases i <;> rfl
+    change LinearIndependent ℝ (fun i =>
+      (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin 2)) ℝ) (![u, v] i)) at hmap
+    rw [hfam] at hmap
+    exact hmap
+  have hgram : 0 < N.normalizedMetric.inner x (u, 0) (u, 0) *
+      N.normalizedMetric.inner x (v, 0) (v, 0) -
+      (N.normalizedMetric.inner x (u, 0) (v, 0)) ^ 2 :=
+    DifferentialGeometry.Geometry.gram_determinant_pos
+      N.normalizedMetric x (u, 0) (v, 0) hLIpair
+  have hlower := metricRm04_restricted_roundCylinder_horizontal_lower_bound_of_small_metric_derivatives
+    (neckBuffer δ) N.normalizedMetric x hδ.le hsmall u v
+  have hpos : 0 < metricRm04StandardAt N.normalizedMetric x
+      (u, 0) (v, 0) (v, 0) (u, 0) := by
+    nlinarith [hlower, hgram]
   have hlocal : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ N.chart := fun y =>
     Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq
       (by simp [ThreeSpace, Module.finrank_prod]) (N.chart_smooth.isImmersion.isImmersionAt y)

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
 
 open Set
 
@@ -45,15 +46,7 @@ theorem IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier {n : ℕ}
     {f : (Fin (n + 2) → ℝ) → EuclideanSpace ℝ (Fin (n + 1))}
     (hf : IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) P) :
     f '' stdSimplexBoundary (n + 1) = frontier P := by
-  classical
-  let _ : DecidableEq (EuclideanSpace ℝ (Fin (n + 1))) := Classical.decEq _
-  have hP : IsPLBall (n + 1) P := ⟨f, hf⟩
-  obtain ⟨K, hfin, hKspace⟩ := hP.isPolyhedron.exists_simplicialComplex
-  let _ : Finite K.faces := hfin.to_subtype
-  have hK : IsPLBall (n + 1) K.space := hKspace.symm ▸ hP
-  rw [← hKspace, frontier_space_eq_boundaryComplex_space hK.isCombinatorialManifoldWithBoundary,
-    boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex K (hKspace.symm ▸ hf),
-    simplexBoundary_stdVertices_space]
+  exact hf.image_stdSimplexBoundary
 
 theorem IsPLBall.interior_nonempty {n : ℕ}
     {P : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hP : IsPLBall (n + 1) P) :
@@ -65,19 +58,13 @@ theorem IsPLBall.interior_nonempty {n : ℕ}
 theorem IsPLBall.closure_interior {n : ℕ}
     {P : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hP : IsPLBall (n + 1) P) :
     closure (interior P) = P := by
-  apply Subset.antisymm (closure_minimal interior_subset hP.isPolyhedron.isCompact.isClosed)
   obtain ⟨f, hf⟩ := hP
-  have hmap : MapsTo f (openSimplex (stdVertices n)) (interior P) :=
-    fun _ hx => mem_interior_image_of_isPLHomeomorphOn_stdSimplex hf hx
-  have hclsub : closure (openSimplex (stdVertices n)) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) :=
-    closure_minimal openSimplex_stdVertices_subset_stdSimplex (Convexity.StdSimplex.isCompact_coordinateSet ℝ _).isClosed
-  have hclmap := hmap.closure_of_continuousOn (hf.isPiecewiseAffineOn.continuousOn.mono hclsub)
-  intro y hy
-  obtain ⟨x, hx, rfl⟩ := hf.bijOn.surjOn hy
-  apply hclmap
-  apply convexHull_subset_closure_openSimplex
-    (Finset.card_pos.mp (lt_of_lt_of_le (by decide : 0 < 2) (two_le_card_stdVertices n)))
-  rwa [convexHull_stdVertices]
+  have hclosed : IsClosed P := (IsPLBall.isPolyhedron ⟨f, hf⟩).isClosed
+  have hdiff : P \ f '' stdSimplexBoundary (n + 1) = interior P := by
+    rw [hf.image_stdSimplexBoundary, hclosed.frontier_eq,
+      sdiff_sdiff_cancel_left interior_subset]
+  rw [← hdiff]
+  exact hf.closure_sdiff_image_stdSimplexBoundary
 
 theorem IsPLBall.interior_eq_empty_of_lt_finrank
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

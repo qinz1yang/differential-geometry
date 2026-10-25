@@ -36,6 +36,10 @@ import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.SqrtBounds
+import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
+import DifferentialGeometry.Geometry.Curve.Frenet
+import DifferentialGeometry.Geometry.Metric.CurveVariation.MovingCurve
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -86,37 +90,58 @@ theorem regularizedCurvature_error (c : CurveMap M) (g : ℝ → SmoothRiemannia
     (ε : ℝ) (hε : 0 ≤ ε) (x t : ℝ) :
     0 ≤ c.regularizedCurvature g ε x t - c.curvature g x t ∧
       c.regularizedCurvature g ε x t - c.curvature g x t ≤ ε := by
-  have hk := c.curvature_nonneg g x t
-  have hsq := c.curvature_sq g x t
-  constructor
-  · exact sub_nonneg.mpr (Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg ε)))
-  · apply sub_le_iff_le_add.mpr
-    apply Real.sqrt_le_iff.mpr
-    constructor
-    · exact add_nonneg hε hk
-    · nlinarith [mul_nonneg hε hk]
+  have h := DifferentialGeometry.Analysis.abs_sqrt_sq_add_sq_sub_self_le
+    (x := c.curvature g x t) (eps := ε) (c.curvature_nonneg g x t) hε
+  have h' : |c.regularizedCurvature g ε x t - c.curvature g x t| ≤ ε := by
+    simpa only [CurveMap.regularizedCurvature, ← c.curvature_sq g x t] using h
+  have hle := abs_le.mp h'
+  have hdiff : 0 ≤ c.regularizedCurvature g ε x t - c.curvature g x t := by
+    simp only [CurveMap.regularizedCurvature, CurveMap.curvature]
+    exact sub_nonneg.mpr (Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg ε)))
+  exact ⟨hdiff, hle.2⟩
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem unitTangent_eq_curve (g : ℝ → SmoothRiemannianMetric I M)
+    (c : CurveMap M) (x t : ℝ) :
+    c.unitTangent g x t =
+      DifferentialGeometry.Geometry.Curve.unitTangent (g t) (fun y => c.lift y t) x := rfl
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem curvatureVector_eq_curve (g : ℝ → SmoothRiemannianMetric I M)
+    (c : CurveMap M) (x t : ℝ) :
+    c.curvatureVector g x t =
+      DifferentialGeometry.Geometry.Curve.curvatureVector (g t) (fun y => c.lift y t) x := rfl
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem Ds_eq_curve (g : ℝ → SmoothRiemannianMetric I M)
+    (c : CurveMap M) (V : c.Field (I := I)) (x t : ℝ) :
+    c.Ds g V x t =
+      DifferentialGeometry.Geometry.Curve.Ds (g t) (fun y => c.lift y t) (fun y => V y t) x := rfl
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem curvatureSq_eq_curve (g : ℝ → SmoothRiemannianMetric I M)
+    (c : CurveMap M) (x t : ℝ) :
+    c.curvatureSq g x t =
+      DifferentialGeometry.Geometry.Curve.curvatureSq (g t) (fun y => c.lift y t) x := rfl
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem normalCurvatureDerivative_eq_curve (g : ℝ → SmoothRiemannianMetric I M)
+    (c : CurveMap M) (x t : ℝ) :
+    c.normalCurvatureDerivative g x t =
+      DifferentialGeometry.Geometry.Curve.normalCurvatureDerivative (g t)
+        (fun y => c.lift y t) x := rfl
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem ds_eq_curve (g : ℝ → SmoothRiemannianMetric I M)
+    (c : CurveMap M) (f : ℝ → ℝ → ℝ) (x t : ℝ) :
+    c.ds g f x t =
+      DifferentialGeometry.Geometry.Curve.ds (g t) (fun y => c.lift y t)
+        (fun y => f y t) x := rfl
 
 end CurveMap
 
 variable [hBoundary : I.Boundaryless] {D : RealTimeInterval} {a b s u : ℝ}
 include hBoundary
-
-section TangentGeometry
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary
-
-private theorem tangent_geometry_unit_norm (g : ℝ → SmoothRiemannianMetric I M)
-    (c : CurveMap M) (J : Set ℝ) (hi : c.ImmersedOn (I := I) J)
-    (x t : ℝ) (ht : t ∈ J) :
-    (g t).inner (c.lift x t) (c.unitTangent g x t) (c.unitTangent g x t) = 1 := by
-  have hs := c.speed_pos g hi x t ht
-  have hsq : c.speed g x t ^ 2 = (g t).inner (c.lift x t) (c.X x t) (c.X x t) :=
-    Real.sq_sqrt ((g t).pos _ _ (hi x t ht)).le
-  simp only [CurveMap.unitTangent, map_smul, smul_apply, smul_eq_mul]
-  rw [← hsq]
-  field_simp [ne_of_gt hs]
-
-end TangentGeometry
 
 theorem tangent_curvature_geometry (g : ℝ → SmoothRiemannianMetric I M)
     (c : CurveMap M) (J : Set ℝ) (hc : c.SmoothOn (I := I) J)
@@ -128,58 +153,16 @@ theorem tangent_curvature_geometry (g : ℝ → SmoothRiemannianMetric I M)
   let _ := (inferInstance : CompleteSpace E)
   let _ := (inferInstance : SigmaCompactSpace M)
   let _ := (inferInstance : T2Space M)
-  have hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun y => c.lift y t) :=
+  let γ : ℝ → M := fun y => c.lift y t
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
     contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
-  have hT := CurveMap.unitTangent_contMDiff g c J hc hi t ht
-  have hH := CurveMap.curvatureVector_contMDiff g c J hc hi t ht
-  have hunit := tangent_geometry_unit_norm g c J hi
-  have hDxT : ∀ y, (g t).inner (c.lift y t)
-      (c.Dx g (c.unitTangent g) y t) (c.unitTangent g y t) = 0 := by
+  have hi' : ∀ y, mfderiv 𝓘(ℝ, ℝ) I γ y (1 : ℝ) ≠ 0 := by
     intro y
-    have hd := metric_compat_hasDerivAt_inner (by simp : (1 : WithTop ℕ∞) ≤ ∞)
-      (g t) (fun y => c.lift y t) (fun y => c.unitTangent g y t)
-      (fun y => c.unitTangent g y t) y hg
-      (chartRep_diff _ _ hT y) (chartRep_diff _ _ hT y)
-    have hf : (fun y => (g t).inner (c.lift y t)
-        (c.unitTangent g y t) (c.unitTangent g y t)) = fun _ => (1 : ℝ) :=
-      funext (fun y => hunit y t ht)
-    rw [hf] at hd
-    have hz := hd.unique (hasDerivAt_const (x := y) (c := (1 : ℝ)))
-    change (g t).inner (c.lift y t) (c.Dx g (c.unitTangent g) y t)
-      (c.unitTangent g y t) + (g t).inner (c.lift y t) (c.unitTangent g y t)
-      (c.Dx g (c.unitTangent g) y t) = 0 at hz
-    rw [(g t).symm (c.lift y t) (c.unitTangent g y t)
-      (c.Dx g (c.unitTangent g) y t)] at hz
-    linarith
-  have horth : ∀ y, (g t).inner (c.lift y t)
-      (c.curvatureVector g y t) (c.unitTangent g y t) = 0 := by
-    intro y
-    simp only [CurveMap.curvatureVector, CurveMap.Ds, map_smul,
-      smul_apply, smul_eq_mul]
-    rw [hDxT y, mul_zero]
-  refine ⟨hunit x t ht, horth x, ?_⟩
-  have hd := metric_compat_hasDerivAt_inner (by simp : (1 : WithTop ℕ∞) ≤ ∞)
-    (g t) (fun y => c.lift y t) (fun y => c.curvatureVector g y t)
-    (fun y => c.unitTangent g y t) x hg
-    (chartRep_diff _ _ hH x) (chartRep_diff _ _ hT x)
-  have hf : (fun y => (g t).inner (c.lift y t)
-      (c.curvatureVector g y t) (c.unitTangent g y t)) = fun _ => (0 : ℝ) :=
-    funext horth
-  rw [hf] at hd
-  have hz := hd.unique (hasDerivAt_const (x := x) (c := (0 : ℝ)))
-  change (g t).inner (c.lift x t) (c.Dx g (c.curvatureVector g) x t)
-    (c.unitTangent g x t) + (g t).inner (c.lift x t) (c.curvatureVector g x t)
-    (c.Dx g (c.unitTangent g) x t) = 0 at hz
-  have hs := congrArg (fun z : ℝ => (c.speed g x t)⁻¹ * z) hz
-  simp only [mul_add, mul_zero] at hs
-  have hHH : (c.speed g x t)⁻¹ * (g t).inner (c.lift x t)
-      (c.curvatureVector g x t) (c.Dx g (c.unitTangent g) x t) =
-      c.curvatureSq g x t := by
-    simp only [CurveMap.curvatureSq, CurveMap.normSq, CurveMap.curvatureVector,
-      CurveMap.Ds, map_smul, smul_apply, smul_eq_mul]
-  rw [hHH] at hs
-  simp only [CurveMap.Ds, map_smul, smul_apply, smul_eq_mul]
-  linarith
+    simpa only [γ, CurveMap.X] using hi y t ht
+  have h := DifferentialGeometry.Geometry.Curve.inner_curvatureVector_unitTangent
+    (g := g t) (c := γ) hγ hi' x
+  simpa only [γ, CurveMap.unitTangent_eq_curve, CurveMap.curvatureVector_eq_curve,
+    CurveMap.Ds_eq_curve, CurveMap.curvatureSq_eq_curve] using h
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 private theorem chartRepAtBase_smulFun {β : M} {γ : ℝ → M}
@@ -392,153 +375,6 @@ theorem rfs_csf_speed (B : RicciBackground (I := I) (M := M) D a b)
     rw [hTan, hTanFun, hleib, hinv, hDTX, hvel, hDs, smul_smul]
     module
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [SigmaCompactSpace M] [T2Space M] hBoundary in
-private theorem fderivWithin_strip_inl {a b : ℝ} (Φ : ℝ × ℝ → ℝ) {p : ℝ × ℝ}
-    (hp : p ∈ univ ×ˢ Icc a b)
-    (h : DifferentiableWithinAt ℝ Φ (univ ×ˢ Icc a b) p) :
-    fderivWithin ℝ Φ (univ ×ˢ Icc a b) p (1, 0) = deriv (fun y => Φ (y, p.2)) p.1 := by
-  have hι : HasFDerivWithinAt (fun y : ℝ => (y, p.2)) (ContinuousLinearMap.inl ℝ ℝ ℝ)
-      univ p.1 :=
-    (hasFDerivAt_prodMk_left p.1 p.2).hasFDerivWithinAt
-  have hmap : MapsTo (fun y : ℝ => (y, p.2)) univ (univ ×ˢ Icc a b) := fun y _ => hp
-  have hcomp := (h.hasFDerivWithinAt).comp p.1 hι hmap
-  have hderiv : HasDerivAt (fun y : ℝ => Φ (y, p.2))
-      ((fderivWithin ℝ Φ (univ ×ˢ Icc a b) p ∘SL ContinuousLinearMap.inl ℝ ℝ ℝ) 1) p.1 :=
-    (hcomp.hasFDerivAt univ_mem).hasDerivAt
-  rw [hderiv.deriv, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply]
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [SigmaCompactSpace M] [T2Space M] hBoundary in
-private theorem fderivWithin_strip_inr {a b : ℝ} (Φ : ℝ × ℝ → ℝ) {p : ℝ × ℝ}
-    (hp : p ∈ univ ×ˢ Icc a b) (hab : a < b)
-    (h : DifferentiableWithinAt ℝ Φ (univ ×ˢ Icc a b) p) :
-    fderivWithin ℝ Φ (univ ×ˢ Icc a b) p (0, 1) =
-      derivWithin (fun r => Φ (p.1, r)) (Icc a b) p.2 := by
-  have hι : HasFDerivWithinAt (fun r : ℝ => (p.1, r)) (ContinuousLinearMap.inr ℝ ℝ ℝ)
-      (Icc a b) p.2 :=
-    (hasFDerivAt_prodMk_right p.1 p.2).hasFDerivWithinAt
-  have hmap : MapsTo (fun r : ℝ => (p.1, r)) (Icc a b) (univ ×ˢ Icc a b) :=
-    fun r hr => ⟨trivial, hr⟩
-  have hcomp := (h.hasFDerivWithinAt).comp p.2 hι hmap
-  have hderiv : HasDerivWithinAt (fun r : ℝ => Φ (p.1, r))
-      ((fderivWithin ℝ Φ (univ ×ˢ Icc a b) p ∘SL ContinuousLinearMap.inr ℝ ℝ ℝ) 1)
-      (Icc a b) p.2 :=
-    hcomp.hasDerivWithinAt
-  have huniq : UniqueDiffWithinAt ℝ (Icc a b) p.2 := (uniqueDiffOn_Icc hab) p.2 hp.2
-  rw [hderiv.derivWithin huniq, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [SigmaCompactSpace M] [T2Space M] hBoundary in
-private theorem derivWithin_deriv_eq_deriv_derivWithin {a b : ℝ} (F : ℝ × ℝ → ℝ) (hab : a < b)
-    (hF : ContDiffOn ℝ ∞ F (univ ×ˢ Icc a b)) {x t : ℝ} (ht : t ∈ Icc a b) :
-    derivWithin (fun r => deriv (fun y => F (y, r)) x) (Icc a b) t =
-      deriv (fun y => derivWithin (fun r => F (y, r)) (Icc a b) t) x := by
-  have hSunique : UniqueDiffOn ℝ (univ ×ˢ Icc a b) :=
-    UniqueDiffOn.prod (𝕜 := ℝ) (s := (univ : Set ℝ)) (t := Icc a b)
-    uniqueDiffOn_univ (uniqueDiffOn_Icc hab)
-  have hmem : (x, t) ∈ univ ×ˢ Icc a b := ⟨mem_univ x, ht⟩
-  have hclos : (x, t) ∈ closure (interior (univ ×ˢ Icc a b)) := by
-    rw [interior_prod_eq, interior_univ, interior_Icc, closure_prod_eq, closure_univ,
-      closure_Ioo (ne_of_lt hab)]
-    exact ⟨mem_univ x, ht⟩
-  have hmin : minSmoothness ℝ 2 ≤ (∞ : ℕ∞ω) := by
-    simp
-  have hsymm := (hF (x, t) hmem).isSymmSndFDerivWithinAt hmin hSunique hclos hmem
-  have htwo : (1 : ℕ∞ω) + 1 ≤ ∞ := by
-    have hone : (1 : ℕ∞ω) + 1 = (2 : ℕ∞ω) := by norm_num
-    rw [hone]
-    exact WithTop.coe_le_coe.mpr le_top
-  have hcont1 : ContDiffWithinAt ℝ (1 : ℕ∞ω) (fderivWithin ℝ F (univ ×ˢ Icc a b))
-      (univ ×ˢ Icc a b) (x, t) :=
-    (hF (x, t) hmem).fderivWithin_right hSunique htwo hmem
-  have hdiff : DifferentiableWithinAt ℝ (fderivWithin ℝ F (univ ×ˢ Icc a b))
-      (univ ×ˢ Icc a b) (x, t) := hcont1.differentiableWithinAt (by norm_num)
-  have hd1 : DifferentiableWithinAt ℝ
-      (fun q : ℝ × ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) q (0, 1))
-      (univ ×ˢ Icc a b) (x, t) :=
-    hdiff.clm_apply (differentiableWithinAt_const (0, 1))
-  have hd0 : DifferentiableWithinAt ℝ
-      (fun q : ℝ × ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) q (1, 0))
-      (univ ×ˢ Icc a b) (x, t) :=
-    hdiff.clm_apply (differentiableWithinAt_const (1, 0))
-  have hident1 : fderivWithin ℝ
-      (fun q : ℝ × ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) q (0, 1))
-      (univ ×ˢ Icc a b) (x, t) (1, 0) =
-      fderivWithin ℝ (fderivWithin ℝ F (univ ×ˢ Icc a b)) (univ ×ˢ Icc a b) (x, t)
-        (1, 0) (0, 1) := by
-    rw [fderivWithin_clm_apply (hSunique (x, t) hmem)
-      hdiff (differentiableWithinAt_const (0, 1))]
-    simp
-  have hident0 : fderivWithin ℝ
-      (fun q : ℝ × ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) q (1, 0))
-      (univ ×ˢ Icc a b) (x, t) (0, 1) =
-      fderivWithin ℝ (fderivWithin ℝ F (univ ×ˢ Icc a b)) (univ ×ˢ Icc a b) (x, t)
-        (0, 1) (1, 0) := by
-    rw [fderivWithin_clm_apply (hSunique (x, t) hmem)
-      hdiff (differentiableWithinAt_const (1, 0))]
-    simp
-  have hA : fderivWithin ℝ
-      (fun q : ℝ × ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) q (1, 0))
-      (univ ×ˢ Icc a b) (x, t) (0, 1) =
-      derivWithin (fun r => deriv (fun y => F (y, r)) x) (Icc a b) t := by
-    rw [fderivWithin_strip_inr
-      (fun q : ℝ × ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) q (1, 0)) hmem hab hd0]
-    exact derivWithin_congr (fun r hr =>
-      fderivWithin_strip_inl F ⟨mem_univ x, hr⟩
-        ((hF (x, r) ⟨mem_univ x, hr⟩).differentiableWithinAt (by norm_num)))
-      (fderivWithin_strip_inl F ⟨mem_univ x, ht⟩
-        ((hF (x, t) hmem).differentiableWithinAt (by norm_num)))
-  have hB : fderivWithin ℝ
-      (fun q : ℝ × ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) q (0, 1))
-      (univ ×ˢ Icc a b) (x, t) (1, 0) =
-      deriv (fun y => derivWithin (fun r => F (y, r)) (Icc a b) t) x := by
-    rw [fderivWithin_strip_inl
-      (fun q : ℝ × ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) q (0, 1)) hmem hd1]
-    exact Filter.EventuallyEq.deriv_eq (Filter.Eventually.of_forall fun y =>
-      fderivWithin_strip_inr F ⟨mem_univ y, ht⟩ hab
-        ((hF (y, t) ⟨mem_univ y, ht⟩).differentiableWithinAt (by norm_num)))
-  rw [← hA, ← hB, hident0, hident1]
-  exact hsymm (0, 1) (1, 0)
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [SigmaCompactSpace M] [T2Space M] hBoundary in
-private theorem hasDerivWithinAt_deriv_strip {a b : ℝ} (F : ℝ × ℝ → ℝ) (hab : a < b)
-    (hF : ContDiffOn ℝ ∞ F (univ ×ˢ Icc a b)) {x t : ℝ} (ht : t ∈ Icc a b) :
-    HasDerivWithinAt (fun r => deriv (fun y => F (y, r)) x)
-      (deriv (fun y => derivWithin (fun r => F (y, r)) (Icc a b) t) x) (Icc a b) t := by
-  have hval := derivWithin_deriv_eq_deriv_derivWithin F hab hF (x := x) ht
-  have hSunique : UniqueDiffOn ℝ (univ ×ˢ Icc a b) :=
-    UniqueDiffOn.prod (𝕜 := ℝ) (s := (univ : Set ℝ)) (t := Icc a b)
-    uniqueDiffOn_univ (uniqueDiffOn_Icc hab)
-  have hmem : (x, t) ∈ univ ×ˢ Icc a b := ⟨mem_univ x, ht⟩
-  have htwo : (1 : ℕ∞ω) + 1 ≤ ∞ := by
-    have hone : (1 : ℕ∞ω) + 1 = (2 : ℕ∞ω) := by norm_num
-    rw [hone]
-    exact WithTop.coe_le_coe.mpr le_top
-  have hcont1 : ContDiffWithinAt ℝ (1 : ℕ∞ω) (fderivWithin ℝ F (univ ×ˢ Icc a b))
-      (univ ×ˢ Icc a b) (x, t) :=
-    (hF (x, t) hmem).fderivWithin_right hSunique htwo hmem
-  have hdiff : DifferentiableWithinAt ℝ (fderivWithin ℝ F (univ ×ˢ Icc a b))
-      (univ ×ˢ Icc a b) (x, t) := hcont1.differentiableWithinAt (by norm_num)
-  have hd1 : DifferentiableWithinAt ℝ
-      (fun q : ℝ × ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) q (1, 0))
-      (univ ×ˢ Icc a b) (x, t) :=
-    hdiff.clm_apply (differentiableWithinAt_const (1, 0))
-  have hinner : DifferentiableWithinAt ℝ (fun r : ℝ => (x, r)) (Icc a b) t :=
-    (differentiableWithinAt_const x).prodMk differentiableWithinAt_id
-  have hmap : MapsTo (fun r : ℝ => (x, r)) (Icc a b) (univ ×ˢ Icc a b) :=
-    fun r hr => ⟨trivial, hr⟩
-  have hline : DifferentiableWithinAt ℝ
-      (fun r : ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) (x, r) (1, 0)) (Icc a b) t :=
-    hd1.comp t hinner hmap
-  have hon : EqOn (fun r : ℝ => fderivWithin ℝ F (univ ×ˢ Icc a b) (x, r) (1, 0))
-      (fun r => deriv (fun y => F (y, r)) x) (Icc a b) :=
-    fun r hr => fderivWithin_strip_inl F ⟨mem_univ x, hr⟩
-      ((hF (x, r) ⟨mem_univ x, hr⟩).differentiableWithinAt (by norm_num))
-  rw [← hval]
-  exact (hline.congr hon.symm (hon ht).symm).hasDerivWithinAt
-
 theorem scalar_arclength_commutator (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
@@ -548,46 +384,46 @@ theorem scalar_arclength_commutator (B : RicciBackground (I := I) (M := M) D a b
     derivWithin (c.ds B.family.metric f x) (Icc s u) t -
       c.ds B.family.metric (fun y r => derivWithin (f y) (Icc s u) r) x t =
     c.q B.family x t * c.ds B.family.metric f x t := by
-  have hds : c.ds B.family.metric f x =
-      fun r => (c.speed B.family.metric x r)⁻¹ * deriv (fun y => f y r) x := rfl
-  rw [hds]
-  simp only [CurveMap.ds]
-  have huniq : UniqueDiffWithinAt ℝ (Icc s u) t := (uniqueDiffOn_Icc hsu) t ht
-  have hvpos : 0 < c.speed B.family.metric x t :=
-    c.speed_pos B.family.metric hc.immersed x t ht
-  have hvnn : 0 ≤ c.speed B.family.metric x t := hvpos.le
-  have hspeed : HasDerivWithinAt (c.speed B.family.metric x)
-      (-c.q B.family x t * c.speed B.family.metric x t) (Icc s u) t := by
-    have hpair := CurveMap.pairingEvolution B hsu hwindow c hc
-    have hsq : HasDerivWithinAt (fun r => c.speed B.family.metric x r ^ 2)
-        (-2 * c.speed B.family.metric x t ^ 2 * c.q B.family x t) (Icc s u) t := by
-      convert hpair x t ht using 1
-      · funext r
-        exact (normSq_velocity_eq_speed_sq c B.family.metric x r).symm
-      · rw [normSq_velocity_eq_speed_sq]
-    have h := hsq.sqrt (by positivity)
-    convert h using 1
-    · funext r
-      exact (Real.sqrt_sq (c.speed_nonneg B.family.metric x r)).symm
-    · rw [Real.sqrt_sq hvnn]
-      field_simp
-  have hinv : HasDerivWithinAt (fun r => (c.speed B.family.metric x r)⁻¹)
-      (-(-c.q B.family x t * c.speed B.family.metric x t) /
-        (c.speed B.family.metric x t) ^ 2) (Icc s u) t :=
-    hspeed.inv (ne_of_gt hvpos)
-  have hgd : HasDerivWithinAt (fun r => deriv (fun y => f y r) x)
-      (deriv (fun y => derivWithin (f y) (Icc s u) t) x) (Icc s u) t :=
-    hasDerivWithinAt_deriv_strip (fun p : ℝ × ℝ => f p.1 p.2) hsu hf ht
-  have hmul := hinv.mul hgd
-  have hmul' : HasDerivWithinAt
-      (fun r => (c.speed B.family.metric x r)⁻¹ * deriv (fun y => f y r) x)
-      ((-(-c.q B.family x t * c.speed B.family.metric x t) /
-          (c.speed B.family.metric x t) ^ 2) * deriv (fun y => f y t) x +
-        (c.speed B.family.metric x t)⁻¹ *
-          deriv (fun y => derivWithin (f y) (Icc s u) t) x) (Icc s u) t := hmul
-  rw [hmul'.derivWithin huniq]
-  field_simp [ne_of_gt hvpos]
-  ring_nf
+  have hpair := CurveMap.pairingEvolution B hsu hwindow c hc
+  have hsp : ∀ x r, r ∈ Icc s u → HasDerivWithinAt
+      (fun τ => DifferentialGeometry.Geometry.Curve.speed (B.family.metric τ)
+        (fun y => c.lift y τ) x)
+      (-(c.q B.family x r) *
+        DifferentialGeometry.Geometry.Curve.speed (B.family.metric r) (fun y => c.lift y r) x)
+      (Icc s u) r := by
+    intro x r hr
+    have hvpos : 0 < c.speed B.family.metric x r :=
+      c.speed_pos B.family.metric hc.immersed x r hr
+    have hvnn : 0 ≤ c.speed B.family.metric x r := hvpos.le
+    have hspeed : HasDerivWithinAt (c.speed B.family.metric x)
+        (-c.q B.family x r * c.speed B.family.metric x r) (Icc s u) r := by
+      have hsq : HasDerivWithinAt (fun τ => c.speed B.family.metric x τ ^ 2)
+          (-2 * c.speed B.family.metric x r ^ 2 * c.q B.family x r) (Icc s u) r := by
+        convert hpair x r hr using 1
+        · funext τ
+          exact (normSq_velocity_eq_speed_sq c B.family.metric x τ).symm
+        · rw [normSq_velocity_eq_speed_sq]
+      have h := hsq.sqrt (by positivity)
+      convert h using 1
+      · funext τ
+        exact (Real.sqrt_sq (c.speed_nonneg B.family.metric x τ)).symm
+      · rw [Real.sqrt_sq hvnn]
+        field_simp
+    change HasDerivWithinAt (fun τ => c.speed B.family.metric x τ)
+      (-(c.q B.family x r) * c.speed B.family.metric x r) (Icc s u) r
+    exact hspeed
+  have hi' : ∀ x r, r ∈ Icc s u →
+      mfderiv 𝓘(ℝ, ℝ) I (fun y => c.lift y r) x (1 : ℝ) ≠ 0 := by
+    intro x r hr
+    simpa only [CurveMap.X] using hc.immersed x r hr
+  have hdsfun : c.ds B.family.metric f x =
+      fun r => DifferentialGeometry.Geometry.Curve.ds (B.family.metric r)
+        (fun y => c.lift y r) (fun y => f y r) x := by
+    funext r
+    exact CurveMap.ds_eq_curve B.family.metric c f x r
+  have h := DifferentialGeometry.Geometry.Metric.CurveVariation.scalar_arclength_commutator_of_speed
+    (c := fun x r => c.lift x r) (g := B.family.metric) hsu hi' hsp hf x t ht
+  simpa only [hdsfun, CurveMap.ds_eq_curve] using h
 
 omit [SigmaCompactSpace M] in
 theorem CurveMap.derivWithin_normSq
@@ -678,14 +514,22 @@ theorem CurveMap.normSq_normalCurvatureDerivative (g : ℝ → SmoothRiemannianM
     (hi : c.ImmersedOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
     c.normSq g (c.normalCurvatureDerivative g) x t =
       c.normSq g (c.Ds g (c.curvatureVector g)) x t - c.curvatureSq g x t ^ 2 := by
-  have hgeom := tangent_curvature_geometry g c J hc hi x t ht
-  have hN : c.normalCurvatureDerivative g x t =
-      c.Ds g (c.curvatureVector g) x t + c.curvatureSq g x t • c.unitTangent g x t := rfl
-  rw [CurveMap.normSq, CurveMap.normSq, hN]
-  simp only [map_add, add_apply, map_smul, smul_apply, smul_eq_mul]
-  rw [(g t).symm (c.lift x t) (c.unitTangent g x t) (c.Ds g (c.curvatureVector g) x t),
-    hgeom.1, hgeom.2.2]
-  ring
+  let _ := (inferInstance : CompleteSpace E)
+  let _ := (inferInstance : SigmaCompactSpace M)
+  let _ := (inferInstance : T2Space M)
+  let γ : ℝ → M := fun y => c.lift y t
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
+    contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
+  have hi' : ∀ y, mfderiv 𝓘(ℝ, ℝ) I γ y (1 : ℝ) ≠ 0 := by
+    intro y
+    simpa only [γ, CurveMap.X] using hi y t ht
+  have h := (DifferentialGeometry.Geometry.Curve.normSq_normalCurvatureDerivative
+    (g := g t) (c := γ) hγ hi' x).1
+  have h' : c.normSq g (c.Ds g (c.curvatureVector g)) x t =
+      c.normSq g (c.normalCurvatureDerivative g) x t + c.curvatureSq g x t ^ 2 := by
+    simpa only [γ, CurveMap.normSq, CurveMap.Ds_eq_curve, CurveMap.curvatureVector_eq_curve,
+      CurveMap.normalCurvatureDerivative_eq_curve, CurveMap.curvatureSq_eq_curve] using h
+  linarith
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem CurveMap.Ds_curvatureVector_slice_contMDiff
@@ -1313,128 +1157,6 @@ theorem nablaRicci_unit_right_le (B : RicciBackground (I := I) (M := M) D a b)
     Real.sqrt_le_iff.mpr ⟨B.B₂_nonneg, B.nablaRicci_bound t ht p⟩
   exact h1.trans (mul_le_mul_of_nonneg_right hnorm (Real.sqrt_nonneg _))
 
-omit [SigmaCompactSpace M] hBoundary in
-private theorem expDecay_antitone
-    (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M)
-    (x : ℝ) (A : ℝ)
-    (hsp : ∀ τ, τ ∈ Icc s u → HasDerivWithinAt (c.speed B.family.metric x)
-        (-(c.q B.family x τ) * c.speed B.family.metric x τ) (Icc s u) τ)
-    (hA : ∀ τ ∈ Icc s u, -A ≤ c.q B.family x τ) :
-    AntitoneOn (fun τ => c.speed B.family.metric x τ * Real.exp (-A * (τ - s))) (Icc s u) := by
-  have hcont : ContinuousOn (fun τ => c.speed B.family.metric x τ * Real.exp (-A * (τ - s)))
-      (Icc s u) := by
-    apply ContinuousOn.mul
-    · exact fun τ hτ => (hsp τ hτ).continuousWithinAt
-    · exact Real.continuous_exp.comp_continuousOn
-        ((continuousOn_id.sub continuousOn_const).const_mul (-A))
-  refine antitoneOn_of_deriv_nonpos (convex_Icc s u) hcont ?_ ?_
-  · intro τ hτ
-    rw [interior_Icc] at hτ
-    have h1 : HasDerivAt (fun τ => c.speed B.family.metric x τ)
-        (-(c.q B.family x τ) * c.speed B.family.metric x τ) τ :=
-      (hsp τ ⟨hτ.1.le, hτ.2.le⟩).hasDerivAt (Icc_mem_nhds hτ.1 hτ.2)
-    have h2 : HasDerivAt (fun τ => Real.exp (-A * (τ - s)))
-        (Real.exp (-A * (τ - s)) * (-A)) τ := by
-      have h3 : HasDerivAt (fun τ : ℝ => -A * (τ - s)) (-A) τ := by
-        simpa using ((hasDerivAt_id τ).sub_const s).const_mul (-A)
-      simpa using h3.exp
-    exact ((h1.mul h2).differentiableAt).differentiableWithinAt
-  · intro τ hτ
-    rw [interior_Icc] at hτ
-    have hτI : τ ∈ Icc s u := ⟨hτ.1.le, hτ.2.le⟩
-    have h1 : HasDerivAt (fun τ => c.speed B.family.metric x τ)
-        (-(c.q B.family x τ) * c.speed B.family.metric x τ) τ :=
-      (hsp τ hτI).hasDerivAt (Icc_mem_nhds hτ.1 hτ.2)
-    have h2 : HasDerivAt (fun τ => Real.exp (-A * (τ - s)))
-        (Real.exp (-A * (τ - s)) * (-A)) τ := by
-      have h3 : HasDerivAt (fun τ : ℝ => -A * (τ - s)) (-A) τ := by
-        simpa using ((hasDerivAt_id τ).sub_const s).const_mul (-A)
-      simpa using h3.exp
-    have hdv : deriv ((fun τ => c.speed B.family.metric x τ) *
-        fun τ => Real.exp (-A * (τ - s))) τ
-        = (-(c.q B.family x τ) * c.speed B.family.metric x τ) * Real.exp (-A * (τ - s))
-          + c.speed B.family.metric x τ * (Real.exp (-A * (τ - s)) * (-A)) :=
-      (h1.mul h2).deriv
-    have hsame : deriv (fun τ => c.speed B.family.metric x τ * Real.exp (-A * (τ - s))) τ
-        = deriv ((fun τ => c.speed B.family.metric x τ) *
-            fun τ => Real.exp (-A * (τ - s))) τ := by
-      congr 1
-    rw [hsame, hdv]
-    have hvnn : 0 ≤ c.speed B.family.metric x τ := c.speed_nonneg B.family.metric x τ
-    have hexp : 0 < Real.exp (-A * (τ - s)) := Real.exp_pos _
-    have hq : -A ≤ c.q B.family x τ := hA τ hτI
-    have hfac : (-(c.q B.family x τ) * c.speed B.family.metric x τ)
-          * Real.exp (-A * (τ - s))
-        + c.speed B.family.metric x τ * (Real.exp (-A * (τ - s)) * (-A))
-        = -(Real.exp (-A * (τ - s)) *
-            (c.speed B.family.metric x τ * (c.q B.family x τ + A))) := by ring
-    rw [hfac]
-    have hnn : 0 ≤ c.speed B.family.metric x τ * (c.q B.family x τ + A) :=
-      mul_nonneg hvnn (by linarith)
-    nlinarith [hexp, hnn]
-
-omit [SigmaCompactSpace M] hBoundary in
-private theorem expGrowth_monotone
-    (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M)
-    (x : ℝ) (A : ℝ)
-    (hsp : ∀ τ, τ ∈ Icc s u → HasDerivWithinAt (c.speed B.family.metric x)
-        (-(c.q B.family x τ) * c.speed B.family.metric x τ) (Icc s u) τ)
-    (hA : ∀ τ ∈ Icc s u, c.q B.family x τ ≤ A) :
-    MonotoneOn (fun τ => c.speed B.family.metric x τ * Real.exp (A * (τ - s))) (Icc s u) := by
-  have hcont : ContinuousOn (fun τ => c.speed B.family.metric x τ * Real.exp (A * (τ - s)))
-      (Icc s u) := by
-    apply ContinuousOn.mul
-    · exact fun τ hτ => (hsp τ hτ).continuousWithinAt
-    · exact Real.continuous_exp.comp_continuousOn
-        ((continuousOn_id.sub continuousOn_const).const_mul A)
-  refine monotoneOn_of_deriv_nonneg (convex_Icc s u) hcont ?_ ?_
-  · intro τ hτ
-    rw [interior_Icc] at hτ
-    have h1 : HasDerivAt (fun τ => c.speed B.family.metric x τ)
-        (-(c.q B.family x τ) * c.speed B.family.metric x τ) τ :=
-      (hsp τ ⟨hτ.1.le, hτ.2.le⟩).hasDerivAt (Icc_mem_nhds hτ.1 hτ.2)
-    have h2 : HasDerivAt (fun τ => Real.exp (A * (τ - s)))
-        (Real.exp (A * (τ - s)) * A) τ := by
-      have h3 : HasDerivAt (fun τ : ℝ => A * (τ - s)) A τ := by
-        simpa using ((hasDerivAt_id τ).sub_const s).const_mul A
-      simpa using h3.exp
-    exact ((h1.mul h2).differentiableAt).differentiableWithinAt
-  · intro τ hτ
-    rw [interior_Icc] at hτ
-    have hτI : τ ∈ Icc s u := ⟨hτ.1.le, hτ.2.le⟩
-    have h1 : HasDerivAt (fun τ => c.speed B.family.metric x τ)
-        (-(c.q B.family x τ) * c.speed B.family.metric x τ) τ :=
-      (hsp τ hτI).hasDerivAt (Icc_mem_nhds hτ.1 hτ.2)
-    have h2 : HasDerivAt (fun τ => Real.exp (A * (τ - s)))
-        (Real.exp (A * (τ - s)) * A) τ := by
-      have h3 : HasDerivAt (fun τ : ℝ => A * (τ - s)) A τ := by
-        simpa using ((hasDerivAt_id τ).sub_const s).const_mul A
-      simpa using h3.exp
-    have hdv : deriv ((fun τ => c.speed B.family.metric x τ) *
-        fun τ => Real.exp (A * (τ - s))) τ
-        = (-(c.q B.family x τ) * c.speed B.family.metric x τ) * Real.exp (A * (τ - s))
-          + c.speed B.family.metric x τ * (Real.exp (A * (τ - s)) * A) :=
-      (h1.mul h2).deriv
-    have hsame : deriv (fun τ => c.speed B.family.metric x τ * Real.exp (A * (τ - s))) τ
-        = deriv ((fun τ => c.speed B.family.metric x τ) *
-            fun τ => Real.exp (A * (τ - s))) τ := by
-      congr 1
-    rw [hsame, hdv]
-    have hvnn : 0 ≤ c.speed B.family.metric x τ := c.speed_nonneg B.family.metric x τ
-    have hexp : 0 < Real.exp (A * (τ - s)) := Real.exp_pos _
-    have hq : c.q B.family x τ ≤ A := hA τ hτI
-    have hfac : (-(c.q B.family x τ) * c.speed B.family.metric x τ)
-          * Real.exp (A * (τ - s))
-        + c.speed B.family.metric x τ * (Real.exp (A * (τ - s)) * A)
-        = Real.exp (A * (τ - s)) *
-            (c.speed B.family.metric x τ * (A - c.q B.family x τ)) := by ring
-    rw [hfac]
-    have hnn : 0 ≤ c.speed B.family.metric x τ * (A - c.q B.family x τ) :=
-      mul_nonneg hvnn (by linarith)
-    nlinarith [hexp, hnn]
-
 private theorem q_lower_bound
     (B : RicciBackground (I := I) (M := M) D a b)
     (hwindow : Icc s u ⊆ Icc a b)
@@ -1515,34 +1237,15 @@ theorem speed_exponential_bounds (B : RicciBackground (I := I) (M := M) D a b)
   have hsp : CurveMap.SpeedEvolution (I := I) (D := D) (a := a) (b := b) (s := s) (u := u) B c :=
     CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
       (CurveMap.pairingEvolution B hsu hwindow c hc)
-  have hs : s ∈ Icc s u := ⟨le_rfl, hsu.le⟩
-  constructor
-  · have hmono := expGrowth_monotone B c x (K ^ 2 + B.B₀) (fun τ hτ => hsp x τ hτ)
-      (fun τ hτ => q_upper_bound B hwindow c hc K hcurv x τ hτ)
-    have h0 : c.speed B.family.metric x s ≤
-        c.speed B.family.metric x t * Real.exp ((K ^ 2 + B.B₀) * (t - s)) := by
-      have h := hmono hs ht ht.1
-      simpa using h
-    have hmul := mul_le_mul_of_nonneg_right h0
-      (Real.exp_nonneg (-(K ^ 2 + B.B₀) * (t - s)))
-    have hkey : Real.exp ((K ^ 2 + B.B₀) * (t - s)) *
-        Real.exp (-(K ^ 2 + B.B₀) * (t - s)) = 1 := by
-      rw [← Real.exp_add, Real.exp_eq_one_iff]
-      ring
-    rw [mul_assoc, hkey, mul_one] at hmul
-    exact hmul
-  · have hanti := expDecay_antitone B c x B.B₀ (fun τ hτ => hsp x τ hτ)
-      (fun τ hτ => by simpa using q_lower_bound B hwindow c hc x τ hτ)
-    have h0 : c.speed B.family.metric x t * Real.exp (-B.B₀ * (t - s)) ≤
-        c.speed B.family.metric x s := by
-      have h := hanti hs ht ht.1
-      simpa using h
-    have hmul := mul_le_mul_of_nonneg_right h0 (Real.exp_nonneg (B.B₀ * (t - s)))
-    have hkey : Real.exp (-B.B₀ * (t - s)) * Real.exp (B.B₀ * (t - s)) = 1 := by
-      rw [← Real.exp_add, Real.exp_eq_one_iff]
-      ring
-    rw [mul_assoc, hkey, mul_one] at hmul
-    exact hmul
+  have hsub : Icc s t ⊆ Icc s u := Icc_subset_Icc le_rfl ht.2
+  exact DifferentialGeometry.Analysis.ODE.exp_bounds_of_hasDerivWithinAt_neg_mul
+    (v := fun τ => c.speed B.family.metric x τ)
+    (q := fun τ => c.q B.family x τ)
+    (s := s) (u := t) (A := K ^ 2 + B.B₀) (B := B.B₀) ht.1
+    (fun τ hτ => c.speed_pos B.family.metric hc.immersed x τ (hsub hτ))
+    (fun τ hτ => (hsp x τ (hsub hτ)).mono hsub)
+    (fun τ hτ => q_upper_bound B hwindow c hc K hcurv x τ (hsub hτ))
+    (fun τ hτ => q_lower_bound B hwindow c hc x τ (hsub hτ))
 
 theorem curvature_evolution_le_of_rfs_csf_curvature
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -1657,48 +1360,19 @@ theorem CurveMap.inner_normalCurvatureDerivative_curvatureVector_sq
     (hi : c.ImmersedOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
     (g t).inner (c.lift x t) (c.normalCurvatureDerivative g x t) (c.curvatureVector g x t) =
       (1 / 2) * c.ds g (c.curvatureSq g) x t := by
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun y : ℝ => c.lift y t) :=
+  let _ := (inferInstance : SigmaCompactSpace M)
+  let _ := (inferInstance : T2Space M)
+  let γ : ℝ → M := fun y => c.lift y t
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
     contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
-  have hVc := CurveMap.curvatureVector_contMDiff g c J hc hi t ht
-  have hd := metric_compat_hasDerivAt_inner (by simp : (1 : WithTop ℕ∞) ≤ ∞)
-    (g t) (fun y : ℝ => c.lift y t) (fun y => c.curvatureVector g y t)
-    (fun y => c.curvatureVector g y t) x hγ
-    (chartRep_diff (I := I) (fun y : ℝ => c.lift y t)
-      (fun y => c.curvatureVector g y t) hVc x)
-    (chartRep_diff (I := I) (fun y : ℝ => c.lift y t)
-      (fun y => c.curvatureVector g y t) hVc x)
-  have hsymm : (g t).inner (c.lift x t) (c.curvatureVector g x t)
-      (covDerivAlong (g t) (fun y : ℝ => c.lift y t) (fun y => c.curvatureVector g y t) x) =
-      (g t).inner (c.lift x t)
-      (covDerivAlong (g t) (fun y : ℝ => c.lift y t) (fun y => c.curvatureVector g y t) x)
-      (c.curvatureVector g x t) :=
-    (g t).symm (c.lift x t) (c.curvatureVector g x t)
-      (covDerivAlong (g t) (fun y : ℝ => c.lift y t) (fun y => c.curvatureVector g y t) x)
-  have hfun : (fun y : ℝ => c.curvatureSq g y t) =
-      (fun y : ℝ => (g t).inner (c.lift y t) (c.curvatureVector g y t)
-        (c.curvatureVector g y t)) := rfl
-  have hderiv : deriv (fun y : ℝ => c.curvatureSq g y t) x =
-      2 * (g t).inner (c.lift x t) (c.Dx g (c.curvatureVector g) x t)
-        (c.curvatureVector g x t) := by
-    rw [hfun, hd.deriv, hsymm]
-    simp only [CurveMap.Dx]
-    ring
-  have hgeom := tangent_curvature_geometry g c J hc hi x t ht
-  have horth : (g t).inner (c.lift x t) (c.curvatureVector g x t) (c.unitTangent g x t) = 0 :=
-    hgeom.2.1
-  have hspos : 0 < c.speed g x t := c.speed_pos g hi x t ht
-  have hds : c.ds g (c.curvatureSq g) x t =
-      (c.speed g x t)⁻¹ * deriv (fun y : ℝ => c.curvatureSq g y t) x := rfl
-  have hDs : c.Ds g (c.curvatureVector g) x t =
-      (c.speed g x t)⁻¹ • c.Dx g (c.curvatureVector g) x t := rfl
-  have hN : c.normalCurvatureDerivative g x t =
-      c.Ds g (c.curvatureVector g) x t + c.curvatureSq g x t • c.unitTangent g x t := rfl
-  rw [hN, map_add, add_apply, map_smul, smul_apply, smul_eq_mul,
-    (g t).symm (c.lift x t) (c.unitTangent g x t) (c.curvatureVector g x t),
-    horth, mul_zero, add_zero]
-  rw [hDs, map_smul, smul_apply, smul_eq_mul]
-  rw [hds, hderiv]
-  field_simp
+  have hi' : ∀ y, mfderiv 𝓘(ℝ, ℝ) I γ y (1 : ℝ) ≠ 0 := by
+    intro y
+    simpa only [γ, CurveMap.X] using hi y t ht
+  have h := (DifferentialGeometry.Geometry.Curve.normSq_normalCurvatureDerivative
+    (g := g t) (c := γ) hγ hi' x).2.1
+  simpa only [γ, CurveMap.normalCurvatureDerivative_eq_curve,
+    CurveMap.curvatureVector_eq_curve, CurveMap.ds_eq_curve,
+    CurveMap.curvatureSq_eq_curve, DifferentialGeometry.Geometry.Curve.curvatureSq] using h
 
 omit [CompleteSpace E] in
 theorem CurveMap.ds_curvatureSq_sq_le_mul_normSq_normalCurvatureDerivative
@@ -1707,18 +1381,19 @@ theorem CurveMap.ds_curvatureSq_sq_le_mul_normSq_normalCurvatureDerivative
     (hi : c.ImmersedOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
     (c.ds g (c.curvatureSq g) x t) ^ 2 ≤
       4 * c.curvatureSq g x t * c.normSq g (c.normalCurvatureDerivative g) x t := by
-  have hkey := CurveMap.inner_normalCurvatureDerivative_curvatureVector_sq g c J hc hi x t ht
-  have hcs := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-    (I := I) (M := M) (g t) (c.lift x t)
-    (c.normalCurvatureDerivative g x t) (c.curvatureVector g x t)
-  have hnn : c.normSq g (c.normalCurvatureDerivative g) x t =
-      (g t).inner (c.lift x t) (c.normalCurvatureDerivative g x t)
-        (c.normalCurvatureDerivative g x t) := rfl
-  have hkk : c.curvatureSq g x t =
-      (g t).inner (c.lift x t) (c.curvatureVector g x t) (c.curvatureVector g x t) := rfl
-  rw [hkey] at hcs
-  rw [← hnn, ← hkk] at hcs
-  nlinarith [hcs]
+  let _ := (inferInstance : SigmaCompactSpace M)
+  let _ := (inferInstance : T2Space M)
+  let γ : ℝ → M := fun y => c.lift y t
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
+    contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
+  have hi' : ∀ y, mfderiv 𝓘(ℝ, ℝ) I γ y (1 : ℝ) ≠ 0 := by
+    intro y
+    simpa only [γ, CurveMap.X] using hi y t ht
+  have h := (DifferentialGeometry.Geometry.Curve.normSq_normalCurvatureDerivative
+    (g := g t) (c := γ) hγ hi' x).2.2
+  simpa only [γ, CurveMap.ds_eq_curve, CurveMap.curvatureSq_eq_curve,
+    CurveMap.normalCurvatureDerivative_eq_curve, CurveMap.normSq,
+    DifferentialGeometry.Geometry.Curve.curvatureSq] using h
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem CurveMap.ds_regularizedCurvature (g : ℝ → SmoothRiemannianMetric I M)

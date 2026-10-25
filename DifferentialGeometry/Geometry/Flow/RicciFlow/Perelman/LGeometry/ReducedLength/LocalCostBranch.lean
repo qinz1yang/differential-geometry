@@ -8,6 +8,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Uniqueness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.EndpointVariation
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Calculus.UpperSupport.Barrier
+import DifferentialGeometry.Geometry.Comparison.Variation.CutLocus
 
 set_option autoImplicit false
 
@@ -16,7 +18,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -46,27 +48,7 @@ theorem upper_deriv_eq
     (hFup : f ≤ᶠ[nhds x] F) (hGup : f ≤ᶠ[nhds x] G)
     (hFx : F x = f x) (hGx : G x = f x) :
     fderiv Real F x = fderiv Real G x := by
-  have hFmin : IsLocalMin (fun y ↦ F y - f y) x := by
-    change ∀ᶠ y in nhds x, F x - f x ≤ F y - f y
-    filter_upwards [hFup] with y hy
-    rw [hFx, sub_self]
-    exact sub_nonneg.mpr hy
-  have hGmin : IsLocalMin (fun y ↦ G y - f y) x := by
-    change ∀ᶠ y in nhds x, G x - f x ≤ G y - f y
-    filter_upwards [hGup] with y hy
-    rw [hGx, sub_self]
-    exact sub_nonneg.mpr hy
-  have hFzero := hFmin.fderiv_eq_zero
-  have hGzero := hGmin.fderiv_eq_zero
-  change fderiv Real (F - f) x = 0 at hFzero
-  change fderiv Real (G - f) x = 0 at hGzero
-  rw [fderiv_sub hF hf] at hFzero
-  rw [fderiv_sub hG hf] at hGzero
-  have hFzero' : fderiv Real F x - fderiv Real f x = 0 := by
-    exact hFzero
-  have hGzero' : fderiv Real G x - fderiv Real f x = 0 := by
-    exact hGzero
-  exact sub_eq_zero.mp hFzero' |>.trans (sub_eq_zero.mp hGzero').symm
+  exact DifferentialGeometry.Analysis.fderiv_eq_of_upper_barriers hf hF hG hFup hGup hFx hGx
 
 theorem not_diff_two_upper
     {f F G : X → Real} {x : X}
@@ -75,8 +57,7 @@ theorem not_diff_two_upper
     (hFx : F x = f x) (hGx : G x = f x)
     (hne : fderiv Real F x ≠ fderiv Real G x) :
     ¬ DifferentiableAt Real f x := by
-  intro hf
-  exact hne (upper_deriv_eq hf hF hG hFup hGup hFx hGx)
+  exact DifferentialGeometry.Analysis.not_differentiableAt_of_upper_barriers hF hG hFup hGup hFx hGx hne
 
 end Barrier
 
@@ -1160,123 +1141,54 @@ theorem lCost_nondiff_two
   let hWdom := ((mem_lMinDomain S T x W tau).1 hWmin).1
   let b : Real := Real.sqrt tau
   let y : M := lExp S T x Z tau
-  let vZ : TangentSpace I y :=
-    lVelocity (I := I) (lRegularizedCurve S T x Z) b
-  let vW : TangentSpace I y :=
-    lVelocity (I := I) (lRegularizedCurve S T x W) b
-  let V : TangentSpace I y := vZ - vW
-  obtain ⟨UZ, hUZopen, hyUZ, hZder⟩ :=
-    exists_branch_deriv S hS T x Z tau hZdom hZconj
-  obtain ⟨UW, hUWopen, hyWU, hWder⟩ :=
-    exists_branch_deriv S hS T x W tau hWdom hWconj
-  have hyUW : y ∈ UW := by
-    dsimp only [y]
-    rw [hpos]
-    exact hyWU
-  obtain ⟨eta, heta, hetaU, heta0, hetaVelocity⟩ :=
-    exists_smooth_curve y V (UZ ∩ UW) (hUZopen.inter hUWopen)
-      ⟨by simpa only [y] using hyUZ, hyUW⟩
-  have hetaZ : ∀ u : Real, eta u ∈ UZ :=
-    fun u ↦ (hetaU u).1
-  have hetaW : ∀ u : Real, eta u ∈ UW :=
-    fun u ↦ (hetaU u).2
-  have heta0Z : eta 0 = lExp S T x Z tau := by
-    simpa only [y] using heta0
-  have heta0W : eta 0 = lExp S T x W tau := heta0Z.trans hpos
-  have hetaVelocity' : lVelocity (I := I) eta 0 = V := by
-    simpa only [lVelocity] using hetaVelocity
-  let F : Real → Real := fun u ↦
-    lActBranch S hS T x Z tau hZdom hZconj (eta u)
-  let G : Real → Real := fun u ↦
-    lActBranch S hS T x W tau hWdom hWconj (eta u)
-  let c : Real → Real := fun u ↦ lCost S T x (eta u) tau
-  have heta8 : ContMDiff (modelWithCornersSelf Real Real) I (8 : Nat) eta :=
-    heta.of_le (by
-      change (↑(8 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
-      exact WithTop.coe_le_coe.mpr le_top)
-  have hFd : HasDerivAt F
-      ((S.base.metric (T - tau)).inner y V vZ) 0 := by
-    simpa only [F, y, b, vZ, hetaVelocity'] using
-      hZder eta heta8 hetaZ heta0Z
-  have hGd : HasDerivAt G
-      ((S.base.metric (T - tau)).inner y V vW) 0 := by
-    have hraw := hWder eta heta8 hetaW heta0W
-    rw [← hpos] at hraw
-    simpa only [G, y, b, vW, hetaVelocity'] using hraw
-  have hZup : c ≤ᶠ[nhds (0 : Real)] F := by
-    have htend : Tendsto eta (nhds (0 : Real)) (nhds y) := by
-      have hcont : ContinuousAt eta (0 : Real) :=
-        heta.continuous.continuousAt
-      change Tendsto eta (nhds (0 : Real)) (nhds (eta 0)) at hcont
-      rw [heta0] at hcont
-      exact hcont
-    have hup := htend.eventually
-      (lActBranch_upper S hS T x Z tau hZdom hZconj)
-    change ∀ᶠ u in nhds (0 : Real),
-      lCost S T x (eta u) tau ≤
-        lActBranch S hS T x Z tau hZdom hZconj (eta u)
-    exact hup
-  have hWup : c ≤ᶠ[nhds (0 : Real)] G := by
-    have htend : Tendsto eta (nhds (0 : Real))
-        (nhds (lExp S T x W tau)) := by
-      have hcont : ContinuousAt eta (0 : Real) :=
-        heta.continuous.continuousAt
-      change Tendsto eta (nhds (0 : Real)) (nhds (eta 0)) at hcont
-      rw [heta0W] at hcont
-      exact hcont
-    have hup := htend.eventually
-      (lActBranch_upper S hS T x W tau hWdom hWconj)
-    change ∀ᶠ u in nhds (0 : Real),
-      lCost S T x (eta u) tau ≤
-        lActBranch S hS T x W tau hWdom hWconj (eta u)
-    exact hup
-  have hFtouch : F 0 = c 0 := by
-    simpa only [F, c, heta0Z] using
-      lActBranch_touch S hS T x Z tau hZmin hZconj
-  have hGtouch : G 0 = c 0 := by
-    simpa only [G, c, heta0W] using
-      lActBranch_touch S hS T x W tau hWmin hWconj
-  rcases (mem_lExpPosDom S T x Z tau).1 hZdom with
-    ⟨htau, _hZtau, hZb⟩
-  rcases (mem_lExpPosDom S T x W tau).1 hWdom with
-    ⟨_hWtau, _hWtau0, hWb⟩
-  have hvelNe : vZ ≠ vW := by
+  let hZbranch : IsMinimizingBranch (I := I) (S.base.metric (T - tau))
+      (fun q : M => lCost S T x q tau) y :=
+    { branch := lActBranch S hS T x Z tau hZdom hZconj
+      differentiableAt := (lActBranch_hasMFD S hS T x Z tau hZdom hZconj).mdifferentiableAt
+      upper := by
+        simpa only [y] using lActBranch_upper S hS T x Z tau hZdom hZconj
+      touch := by
+        simpa only [y, hZdom] using lActBranch_touch S hS T x Z tau hZmin hZconj
+      velocity := lVelocity (I := I) (lRegularizedCurve S T x Z) b
+      mfderiv_branch := (lActBranch_hasMFD S hS T x Z tau hZdom hZconj).mfderiv }
+  let hWbranch : IsMinimizingBranch (I := I) (S.base.metric (T - tau))
+      (fun q : M => lCost S T x q tau) y :=
+    { branch := lActBranch S hS T x W tau hWdom hWconj
+      differentiableAt := by
+        change MDifferentiableAt I (modelWithCornersSelf Real Real)
+          (lActBranch S hS T x W tau hWdom hWconj) (lExp S T x Z tau)
+        rw [hpos]
+        exact (lActBranch_hasMFD S hS T x W tau hWdom hWconj).mdifferentiableAt
+      upper := by
+        change (fun q : M => lCost S T x q tau) ≤ᶠ[nhds (lExp S T x Z tau)]
+          lActBranch S hS T x W tau hWdom hWconj
+        rw [hpos]
+        exact lActBranch_upper S hS T x W tau hWdom hWconj
+      touch := by
+        change lActBranch S hS T x W tau hWdom hWconj (lExp S T x Z tau) =
+          lCost S T x (lExp S T x Z tau) tau
+        rw [hpos]
+        simpa only [hWdom] using lActBranch_touch S hS T x W tau hWmin hWconj
+      velocity := lVelocity (I := I) (lRegularizedCurve S T x W) b
+      mfderiv_branch := by
+        change mfderiv I (modelWithCornersSelf Real Real)
+          (lActBranch S hS T x W tau hWdom hWconj) (lExp S T x Z tau) =
+          LinearMap.toContinuousLinearMap
+            (Geometry.Operator.metricFlatMap (S.base.metric (T - tau))
+              (lExp S T x Z tau)
+              (lVelocity (I := I) (lRegularizedCurve S T x W) (Real.sqrt tau)))
+        rw [hpos]
+        exact (lActBranch_hasMFD S hS T x W tau hWdom hWconj).mfderiv }
+  have hvelNe : hZbranch.velocity ≠ hWbranch.velocity := by
+    dsimp only [hZbranch, hWbranch]
+    rcases (mem_lExpPosDom S T x Z tau).1 hZdom with ⟨_htau, _hZtau, hZb⟩
+    rcases (mem_lExpPosDom S T x W tau).1 hWdom with ⟨_hWtau, _hWtau0, hWb⟩
+    change lVelocity (I := I) (lRegularizedCurve S T x Z) b ≠
+      lVelocity (I := I) (lRegularizedCurve S T x W) b
     apply lRegularizedCurve_endpoint_velocity_ne_of_initialVector_ne_of_endpoint_eq
       S hS T x hZb hWb hZW
-    simpa only [vZ, vW, y, b, lExp] using hpos
-  have hVne : V ≠ 0 := sub_ne_zero.mpr hvelNe
-  have hvalNe :
-      (S.base.metric (T - tau)).inner y V vZ ≠
-        (S.base.metric (T - tau)).inner y V vW := by
-    intro heq
-    have hzero : (S.base.metric (T - tau)).inner y V V = 0 := by
-      dsimp only [V]
-      rw [((S.base.metric (T - tau)).inner y (vZ - vW)).map_sub,
-        heq, sub_self]
-    exact (ne_of_gt ((S.base.metric (T - tau)).pos y V hVne)) hzero
-  have hderNe : fderiv Real F 0 ≠ fderiv Real G 0 := by
-    intro heq
-    have happ := congrArg (fun L : Real →L[Real] Real ↦ L (1 : Real)) heq
-    rw [hFd.hasFDerivAt.fderiv, hGd.hasFDerivAt.fderiv] at happ
-    exact hvalNe (by simpa using happ)
-  have hcnot : ¬ DifferentiableAt Real c 0 :=
-    not_diff_two_upper hFd.differentiableAt hGd.differentiableAt
-      hZup hWup hFtouch hGtouch hderNe
-  intro hcost
-  have hetaMd : MDifferentiableAt (modelWithCornersSelf Real Real) I eta 0 :=
-    heta.mdifferentiableAt (by norm_num)
-  have hcomp : MDifferentiableAt (modelWithCornersSelf Real Real)
-      (modelWithCornersSelf Real Real)
-      ((fun q : M ↦ lCost S T x q tau) ∘ eta) 0 :=
-    MDifferentiableAt.comp_of_eq (x := (0 : Real)) (f := eta)
-      hcost hetaMd heta0Z
-  apply hcnot
-  exact mdifferentiableAt_iff_differentiableAt.mp
-    (by
-      change MDifferentiableAt (modelWithCornersSelf Real Real)
-        (modelWithCornersSelf Real Real)
-        (fun u : Real ↦ lCost S T x (eta u) tau) 0 at hcomp
-      exact hcomp)
+    simpa only [b, lExp] using hpos
+  exact not_differentiableAt_value_of_two_minimizing_branches hZbranch hWbranch hvelNe
 
 end DifferentialGeometry.RicciFlow.Perelman
 

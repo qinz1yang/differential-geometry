@@ -11,7 +11,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Filter _root_.Topology
-open scoped Manifold ContDiff Bundle
+open scoped _root_.Manifold ContDiff Bundle
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 

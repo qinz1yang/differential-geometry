@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingCaccioppoli
 import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
+import DifferentialGeometry.Analysis.Integration.Measure.ParametricAverage
+import DifferentialGeometry.Analysis.Integration.Measure.WeightedL2
 
 noncomputable section
 
@@ -8,6 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
+open DifferentialGeometry.Analysis.Integration.Measure
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Connection
@@ -204,56 +207,24 @@ theorem hasDerivAt_evolvingCutoffMass
     (evolvingLocalizedIntegral (I := I) (M := M) g cutoff (fun _ _ => 1)) _ t
   simpa only [deriv_const, zero_add, mul_one] using h
 
-theorem hasDerivAt_evolvingLocalizedAverage
+private theorem integrable_evolving_weighted_deriv_terms
     (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
     (u : ℝ → M → ℝ) (t : ℝ)
     (hg : MetricFamilyRegularAt (I := I) g t)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
-      (fun p : ℝ × M => u p.1 p.2))
-    (hmass : evolvingCutoffMass (I := I) (M := M) g cutoff t ≠ 0) :
-    HasDerivAt
-      (evolvingLocalizedAverage (I := I) (M := M) g cutoff u)
-      (((∫ x, cutoff x ^ 2 *
-            (deriv (fun s => u s x) t +
-              (1 / 2) * traceTimeDerivMetric (I := I) g t x * u t x)
-          ∂(riemannianMeasureFamily (I := I) (M := M) g t)) *
-          evolvingCutoffMass (I := I) (M := M) g cutoff t -
-        evolvingLocalizedIntegral (I := I) (M := M) g cutoff u t *
-          (∫ x, cutoff x ^ 2 *
-              ((1 / 2) * traceTimeDerivMetric (I := I) g t x)
-            ∂(riemannianMeasureFamily (I := I) (M := M) g t))) /
-        evolvingCutoffMass (I := I) (M := M) g cutoff t ^ 2) t := by
-  have hnum := hasDerivAt_evolvingLocalizedIntegral
-    (I := I) (M := M) g cutoff u t hg hcutoff hu
-  have hden := hasDerivAt_evolvingCutoffMass
-    (I := I) (M := M) g cutoff t hg hcutoff
-  change HasDerivAt
-    (evolvingLocalizedIntegral (I := I) (M := M) g cutoff u /
-      evolvingCutoffMass (I := I) (M := M) g cutoff) _ t
-  exact hnum.div hden hmass
-
-theorem deriv_evolvingLocalizedAverage_eq_integral_centered
-    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
-    (u : ℝ → M → ℝ) (t : ℝ)
-    (hg : MetricFamilyRegularAt (I := I) g t)
-    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
-    (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
-      (modelWithCornersSelf ℝ ℝ) ∞
-      (fun p : ℝ × M => u p.1 p.2))
-    (hmass : evolvingCutoffMass (I := I) (M := M) g cutoff t ≠ 0) :
-    deriv (evolvingLocalizedAverage (I := I) (M := M) g cutoff u) t =
-      (∫ x, cutoff x ^ 2 *
-          (deriv (fun s => u s x) t +
-            (1 / 2) * traceTimeDerivMetric (I := I) g t x *
-              (u t x - evolvingLocalizedAverage
-                (I := I) (M := M) g cutoff u t))
-        ∂(riemannianMeasureFamily (I := I) (M := M) g t)) /
-        evolvingCutoffMass (I := I) (M := M) g cutoff t := by
+      (fun p : ℝ × M => u p.1 p.2)) :
+    Integrable (fun x : M => cutoff x ^ 2 *
+      deriv (fun s => u s x) t)
+      (riemannianMeasureFamily (I := I) (M := M) g t) ∧
+    Integrable (fun x : M => cutoff x ^ 2 *
+      ((1 / 2) * traceTimeDerivMetric (I := I) g t x) * u t x)
+      (riemannianMeasureFamily (I := I) (M := M) g t) ∧
+    Integrable (fun x : M => cutoff x ^ 2 *
+      ((1 / 2) * traceTimeDerivMetric (I := I) g t x))
+      (riemannianMeasureFamily (I := I) (M := M) g t) := by
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
-  let mass := evolvingCutoffMass (I := I) (M := M) g cutoff t
-  let average := evolvingLocalizedAverage (I := I) (M := M) g cutoff u t
   let trace : M → ℝ := fun x =>
     (1 / 2) * traceTimeDerivMetric (I := I) g t x
   let timeDeriv : M → ℝ := fun x => deriv (fun s => u s x) t
@@ -285,6 +256,159 @@ theorem deriv_evolvingLocalizedAverage_eq_integral_centered
       (fun x : M => cutoff x ^ 2 * trace x) μ :=
     (hweight.mul htrace).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
+  exact ⟨by simpa only [μ, timeDeriv] using htime_int,
+    by simpa only [μ, trace] using htrace_u_int,
+    by simpa only [μ, trace] using htrace_int⟩
+
+theorem hasDerivAt_evolvingLocalizedAverage
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (u : ℝ → M → ℝ) (t : ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2))
+    (hmass : evolvingCutoffMass (I := I) (M := M) g cutoff t ≠ 0) :
+    HasDerivAt
+      (evolvingLocalizedAverage (I := I) (M := M) g cutoff u)
+      (((∫ x, cutoff x ^ 2 *
+            (deriv (fun s => u s x) t +
+              (1 / 2) * traceTimeDerivMetric (I := I) g t x * u t x)
+          ∂(riemannianMeasureFamily (I := I) (M := M) g t)) *
+          evolvingCutoffMass (I := I) (M := M) g cutoff t -
+        evolvingLocalizedIntegral (I := I) (M := M) g cutoff u t *
+          (∫ x, cutoff x ^ 2 *
+              ((1 / 2) * traceTimeDerivMetric (I := I) g t x)
+            ∂(riemannianMeasureFamily (I := I) (M := M) g t))) /
+        evolvingCutoffMass (I := I) (M := M) g cutoff t ^ 2) t := by
+  let μ := riemannianMeasureFamily (I := I) (M := M) g t
+  let : IsFiniteMeasure μ := by
+    dsimp only [μ, riemannianMeasureFamily]
+    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (I := I) (M := M) (g t)
+  have hterms := integrable_evolving_weighted_deriv_terms
+    (I := I) (M := M) g cutoff u t hg hcutoff hu
+  have hA : Integrable (fun x : M => cutoff x ^ 2 *
+      deriv (fun s => u s x) t) μ := hterms.1
+  have hB : Integrable (fun x : M => cutoff x ^ 2 *
+      ((1 / 2) * traceTimeDerivMetric (I := I) g t x) * u t x) μ :=
+    hterms.2.1
+  have hC : Integrable (fun x : M => cutoff x ^ 2 *
+      ((1 / 2) * traceTimeDerivMetric (I := I) g t x)) μ := hterms.2.2
+  have hsum_int : Integrable (fun x : M => cutoff x ^ 2 *
+      (deriv (fun s => u s x) t +
+        (1 / 2) * traceTimeDerivMetric (I := I) g t x * u t x)) μ := by
+    refine (hA.add hB).congr (ae_of_all μ fun x => ?_)
+    simp only [Pi.add_apply]
+    ring
+  have hcentered :
+      (∫ x, cutoff x ^ 2 * (deriv (fun s => u s x) t +
+        (1 / 2) * traceTimeDerivMetric (I := I) g t x *
+          (u t x - evolvingLocalizedIntegral (I := I) (M := M) g cutoff u t /
+            evolvingCutoffMass (I := I) (M := M) g cutoff t)) ∂μ) =
+        (∫ x, cutoff x ^ 2 * (deriv (fun s => u s x) t +
+          (1 / 2) * traceTimeDerivMetric (I := I) g t x * u t x) ∂μ) -
+          (evolvingLocalizedIntegral (I := I) (M := M) g cutoff u t /
+            evolvingCutoffMass (I := I) (M := M) g cutoff t) *
+            (∫ x, cutoff x ^ 2 *
+              ((1 / 2) * traceTimeDerivMetric (I := I) g t x) ∂μ) := by
+    calc
+      _ = ∫ x, cutoff x ^ 2 *
+          (deriv (fun s => u s x) t +
+            (1 / 2) * traceTimeDerivMetric (I := I) g t x * u t x) -
+          (evolvingLocalizedIntegral (I := I) (M := M) g cutoff u t /
+            evolvingCutoffMass (I := I) (M := M) g cutoff t) *
+            (cutoff x ^ 2 * ((1 / 2) * traceTimeDerivMetric (I := I) g t x)) ∂μ := by
+        refine integral_congr_ae (ae_of_all μ fun x => ?_)
+        ring
+      _ = _ := by
+        rw [integral_sub hsum_int
+          (hC.const_mul (evolvingLocalizedIntegral (I := I) (M := M) g cutoff u t /
+            evolvingCutoffMass (I := I) (M := M) g cutoff t)), integral_const_mul]
+  have hM : HasDerivAt (evolvingCutoffMass (I := I) (M := M) g cutoff)
+      (∫ x, cutoff x ^ 2 *
+        ((1 / 2) * traceTimeDerivMetric (I := I) g t x) ∂μ) t := by
+    simpa only [μ] using hasDerivAt_evolvingCutoffMass
+      (I := I) (M := M) g cutoff t hg hcutoff
+  have hN : HasDerivAt (evolvingLocalizedIntegral (I := I) (M := M) g cutoff u)
+      (∫ x, cutoff x ^ 2 * (deriv (fun s => u s x) t +
+        (1 / 2) * traceTimeDerivMetric (I := I) g t x * u t x) ∂μ) t := by
+    simpa only [μ] using hasDerivAt_evolvingLocalizedIntegral
+      (I := I) (M := M) g cutoff u t hg hcutoff hu
+  have hgen := hasDerivAt_weighted_average_centered
+    (μ := μ) (w := fun x => cutoff x ^ 2) (u := u)
+    (h := fun _ x => (1 / 2) * traceTimeDerivMetric (I := I) g t x)
+    (M := evolvingCutoffMass (I := I) (M := M) g cutoff)
+    (N := evolvingLocalizedIntegral (I := I) (M := M) g cutoff u)
+    (t := t) hM hN rfl hmass hA hB hC
+  have hgen' : HasDerivAt
+      (fun s => evolvingLocalizedIntegral (I := I) (M := M) g cutoff u s /
+        evolvingCutoffMass (I := I) (M := M) g cutoff s)
+      ((∫ x, cutoff x ^ 2 * (deriv (fun s => u s x) t +
+        (1 / 2) * traceTimeDerivMetric (I := I) g t x *
+          (u t x - evolvingLocalizedIntegral (I := I) (M := M) g cutoff u t /
+            evolvingCutoffMass (I := I) (M := M) g cutoff t)) ∂μ) /
+        evolvingCutoffMass (I := I) (M := M) g cutoff t) t := by
+    simpa only [μ] using hgen
+  have hgen'' : HasDerivAt
+      (evolvingLocalizedAverage (I := I) (M := M) g cutoff u)
+      ((∫ x, cutoff x ^ 2 * (deriv (fun s => u s x) t +
+        (1 / 2) * traceTimeDerivMetric (I := I) g t x *
+          (u t x - evolvingLocalizedIntegral (I := I) (M := M) g cutoff u t /
+            evolvingCutoffMass (I := I) (M := M) g cutoff t)) ∂μ) /
+        evolvingCutoffMass (I := I) (M := M) g cutoff t) t := hgen'
+  refine hgen''.congr_deriv ?_
+  rw [hcentered]
+  dsimp only [μ]
+  field_simp [hmass]
+  have htwo : (∫ x, cutoff x ^ 2 *
+      (deriv (fun s => u s x) t * 2 +
+        traceTimeDerivMetric (I := I) g t x * u t x) / 2 ∂μ) =
+      ∫ x, cutoff x ^ 2 *
+        (2 * deriv (fun s => u s x) t +
+          traceTimeDerivMetric (I := I) g t x * u t x) / 2 ∂μ := by
+    refine integral_congr_ae (ae_of_all μ fun x => ?_)
+    ring
+  dsimp only [μ] at htwo ⊢
+  rw [htwo]
+  ring
+
+
+
+theorem deriv_evolvingLocalizedAverage_eq_integral_centered
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (u : ℝ → M → ℝ) (t : ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g t)
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2))
+    (hmass : evolvingCutoffMass (I := I) (M := M) g cutoff t ≠ 0) :
+    deriv (evolvingLocalizedAverage (I := I) (M := M) g cutoff u) t =
+      (∫ x, cutoff x ^ 2 *
+          (deriv (fun s => u s x) t +
+            (1 / 2) * traceTimeDerivMetric (I := I) g t x *
+              (u t x - evolvingLocalizedAverage
+                (I := I) (M := M) g cutoff u t))
+        ∂(riemannianMeasureFamily (I := I) (M := M) g t)) /
+        evolvingCutoffMass (I := I) (M := M) g cutoff t := by
+  let μ := riemannianMeasureFamily (I := I) (M := M) g t
+  let mass := evolvingCutoffMass (I := I) (M := M) g cutoff t
+  let average := evolvingLocalizedAverage (I := I) (M := M) g cutoff u t
+  let trace : M → ℝ := fun x =>
+    (1 / 2) * traceTimeDerivMetric (I := I) g t x
+  let timeDeriv : M → ℝ := fun x => deriv (fun s => u s x) t
+  have hterms := integrable_evolving_weighted_deriv_terms
+    (I := I) (M := M) g cutoff u t hg hcutoff hu
+  have htime_int : Integrable
+      (fun x : M => cutoff x ^ 2 * timeDeriv x) μ := by
+    simpa only [μ, timeDeriv] using hterms.1
+  have htrace_u_int : Integrable
+      (fun x : M => cutoff x ^ 2 * trace x * u t x) μ := by
+    simpa only [μ, trace] using hterms.2.1
+  have htrace_int : Integrable
+      (fun x : M => cutoff x ^ 2 * trace x) μ := by
+    simpa only [μ, trace] using hterms.2.2
   have hcentered :
       (∫ x, cutoff x ^ 2 *
           (timeDeriv x + trace x * (u t x - average)) ∂μ) =
@@ -332,23 +456,7 @@ theorem deriv_evolvingLocalizedAverage_eq_integral_centered
   dsimp only [average, evolvingLocalizedAverage, mass]
   field_simp [hmass]
 
-private theorem covariance_young_lower {d h K H : ℝ}
-    (hK : 0 < K) (hh : |h| ≤ H) :
-    -(1 / (4 * K)) * d ^ 2 - K * H ^ 2 ≤ h * d := by
-  have hh_bounds := abs_le.mp hh
-  have hh_sq : h ^ 2 ≤ H ^ 2 := by
-    nlinarith
-  have hsquare : 0 ≤ (d + 2 * K * h) ^ 2 := sq_nonneg _
-  have hraw : -d ^ 2 - 4 * K ^ 2 * H ^ 2 ≤ 4 * K * (h * d) := by
-    nlinarith
-  have hden : 0 < 4 * K := mul_pos (by norm_num) hK
-  calc
-    -(1 / (4 * K)) * d ^ 2 - K * H ^ 2 =
-        (-d ^ 2 - 4 * K ^ 2 * H ^ 2) / (4 * K) := by
-          field_simp [hK.ne']
-    _ ≤ (4 * K * (h * d)) / (4 * K) :=
-      (div_le_div_iff_of_pos_right hden).mpr hraw
-    _ = h * d := by field_simp [hK.ne']
+
 
 private theorem quarter_dirichlet_le_covariance_cost
     {oscillation dirichlet K : ℝ} (hK : 0 < K)
@@ -391,7 +499,6 @@ theorem evolving_volume_covariance_lower_bound
   let center := evolvingLocalizedAverage (I := I) (M := M) g cutoff u t
   let h : M → ℝ := fun x =>
     (1 / 2) * traceTimeDerivMetric (I := I) g t x
-  let dev : M → ℝ := fun x => u t x - center
   let : IsFiniteMeasureOnCompacts μ := by
     dsimp only [μ, riemannianMeasureFamily]
     exact riemannianVolumeMeasure_isFiniteMeasureOnCompacts
@@ -401,7 +508,8 @@ theorem evolving_volume_covariance_lower_bound
   have hh : Continuous h := by
     exact continuous_const.mul
       (traceTimeDerivMetric_continuous (I := I) (M := M) hg)
-  have hdev : Continuous dev := hu_t.sub continuous_const
+  have hdev_cont : Continuous (fun x : M => u t x - center) :=
+    hu_t.sub continuous_const
   have hweight_support : HasCompactSupport (fun x : M => cutoff x ^ 2) := by
     rw [show (fun x : M => cutoff x ^ 2) = cutoff * cutoff by
       funext x
@@ -410,53 +518,22 @@ theorem evolving_volume_covariance_lower_bound
   have hweight : Integrable (fun x : M => cutoff x ^ 2) μ :=
     (hcutoff.continuous.pow 2).integrable_of_hasCompactSupport
       hweight_support
-  have hdeviation : Integrable
-      (fun x : M => cutoff x ^ 2 * dev x ^ 2) μ :=
-    ((hcutoff.continuous.pow 2).mul (hdev.pow 2))
+  have hdev : Integrable
+      (fun x : M => cutoff x ^ 2 * (u t x - center) ^ 2) μ :=
+    ((hcutoff.continuous.pow 2).mul (hdev_cont.pow 2))
       |>.integrable_of_hasCompactSupport hweight_support.mul_right
-  have hinside : Continuous
-      (fun x : M => -(1 / (4 * K)) * dev x ^ 2 - K * H ^ 2) :=
-    (continuous_const.mul (hdev.pow 2)).sub continuous_const
-  have hleft : Integrable
-      (fun x : M => cutoff x ^ 2 *
-        (-(1 / (4 * K)) * dev x ^ 2 - K * H ^ 2)) μ :=
-    ((hcutoff.continuous.pow 2).mul hinside)
-      |>.integrable_of_hasCompactSupport hweight_support.mul_right
-  have hright : Integrable
-      (fun x : M => cutoff x ^ 2 * h x * dev x) μ :=
-    (((hcutoff.continuous.pow 2).mul hh).mul hdev)
+  have hcross : Integrable
+      (fun x : M => cutoff x ^ 2 * h x * (u t x - center)) μ :=
+    (((hcutoff.continuous.pow 2).mul hh).mul hdev_cont)
       |>.integrable_of_hasCompactSupport hweight_support.mul_right.mul_right
-  have hpointwise : ∀ x : M,
-      cutoff x ^ 2 * (-(1 / (4 * K)) * dev x ^ 2 - K * H ^ 2) ≤
-        cutoff x ^ 2 * h x * dev x := by
-    intro x
-    have hyoung := covariance_young_lower (d := dev x) (h := h x) hK (htrace x)
-    have hmul := mul_le_mul_of_nonneg_left hyoung (sq_nonneg (cutoff x))
-    calc
-      cutoff x ^ 2 * (-(1 / (4 * K)) * dev x ^ 2 - K * H ^ 2) ≤
-          cutoff x ^ 2 * (h x * dev x) := hmul
-      _ = cutoff x ^ 2 * h x * dev x := by ring
-  have hintegral := integral_mono hleft hright hpointwise
-  have hleft_eq :
-      (∫ x, cutoff x ^ 2 *
-          (-(1 / (4 * K)) * dev x ^ 2 - K * H ^ 2) ∂μ) =
-        -(1 / (4 * K)) * (∫ x, cutoff x ^ 2 * dev x ^ 2 ∂μ) -
-          K * H ^ 2 * ∫ x, cutoff x ^ 2 ∂μ := by
-    calc
-      _ = ∫ x,
-          (-(1 / (4 * K))) * (cutoff x ^ 2 * dev x ^ 2) +
-            (-(K * H ^ 2)) * cutoff x ^ 2 ∂μ := by
-              refine integral_congr_ae (ae_of_all μ fun x => ?_)
-              ring
-      _ = _ := by
-        rw [integral_add (hdeviation.const_mul (-(1 / (4 * K))))
-          (hweight.const_mul (-(K * H ^ 2))),
-          integral_const_mul, integral_const_mul]
-        ring
-  rw [hleft_eq] at hintegral
+  have hmain := integral_mul_sub_center_lower_bound
+    (mu := μ) (w := fun x => cutoff x ^ 2) (u := u t) (h := h)
+    center hK (fun x => sq_nonneg (cutoff x))
+      (by simpa only [h] using htrace) hdev hweight hcross
   simpa only [evolvingLocalizedL2Oscillation, evolvingLocalizedL2Deviation,
-    evolvingCutoffMass, evolvingLocalizedIntegral, center, dev, h, μ, mul_one]
-    using hintegral
+    evolvingCutoffMass, evolvingLocalizedIntegral, center, h, μ, mul_one]
+    using hmain
+
 
 omit [CompactSpace M] in
 theorem evolving_volume_covariance_lower_bound_of_poincare

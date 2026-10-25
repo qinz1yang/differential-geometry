@@ -57,6 +57,7 @@ import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmooth
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.ChainRule
+import DifferentialGeometry.Geometry.Metric.Family.ChartRegularity
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -65,7 +66,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
-open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.RicciFlow.Pullback
@@ -1296,61 +1297,13 @@ theorem deturck_vf_joint_smoothness
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (deTurckVF (I := I) (g_DT q.1) g_bg q.2)
         : TangentBundle I M))
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
-  classical
-  intro q₀ hq₀
-  set α : M := q₀.2 with hα
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_snd, ?_⟩
-  simp only [← hα]
-  have hgood_open : IsOpen (chartLeviCivitaGoodSet (I := I) α) :=
-    chartLeviCivitaGoodSet_isOpen (I := I) α
-  have hα_mem : α ∈ chartLeviCivitaGoodSet (I := I) α :=
-    self_mem_chartLeviCivitaGoodSet (I := I) α
-  have hcoeff := fun p =>
-    DeTurckVFSmoothnessKeystone.chartDeTurckVFComp_joint_contMDiffOn
-      (I := I) g_DT g_bg α T (h_gDT α) p
-  set F : ℝ × M → E := fun q : ℝ × M =>
-    ∑ p : Fin (Module.finrank ℝ E),
-      chartDeTurckVFComp (I := I) (g_DT q.1) g_bg α p (extChartAt I α q.2) •
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : E) with hF
-  set G : ℝ × M → E := fun q : ℝ × M =>
-    (trivializationAt E (TangentSpace I) α
-      ⟨q.2, (deTurckVF (I := I) (g_DT q.1) g_bg) q.2⟩).2 with hG
-  have hsum_within : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞ F
-      (Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) q₀ := by
-    rw [hF]
-    refine contMDiffWithinAt_finsetSum (fun p _ => ?_)
-    have hq₀_mem : q₀ ∈ Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α :=
-      ⟨hq₀.1, hα ▸ hα_mem⟩
-    have hconst : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
-        (fun _ : ℝ × M => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : E))
-        (Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) q₀ :=
-      contMDiffWithinAt_const
-    exact ((hcoeff p) q₀ hq₀_mem).smul hconst
-  have hnhds : Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α
-      ∈ nhdsWithin q₀ (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
-    have hsub : Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α
-        ⊆ Set.Ioo (0 : ℝ) T ×ˢ Set.univ :=
-      Set.prod_mono_right (Set.subset_univ _)
-    have hopen : IsOpen (Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) :=
-      isOpen_Ioo.prod hgood_open
-    have hmemq₀ : q₀ ∈ Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α :=
-      ⟨hq₀.1, hα ▸ hα_mem⟩
-    exact Filter.mem_of_superset
-      (nhdsWithin_le_nhds (hopen.mem_nhds hmemq₀)) (by intro x hx; exact hx)
-  have hsum_within' : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞ F
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) q₀ :=
-    hsum_within.mono_of_mem_nhdsWithin hnhds
-  have heqOn : Set.EqOn G F
-      (Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) := by
-    intro q hq
-    exact DeTurckVFSmoothnessKeystone.deTurckVF_trivSnd_eq_chartModelBasis_sum
-      (I := I) (g_DT q.1) g_bg α hq.2
-  have hev : G =ᶠ[nhdsWithin q₀ (Set.Ioo (0 : ℝ) T ×ˢ Set.univ)] F := by
-    filter_upwards [hnhds] with q hq using heqOn hq
-  have hxeq : G q₀ = F q₀ :=
-    heqOn (by exact ⟨hq₀.1, hα ▸ hα_mem⟩)
-  exact hsum_within'.congr_of_eventuallyEq hev hxeq
+  by_cases hne : Nonempty M
+  · let α : M := Classical.choice hne
+    exact (DifferentialGeometry.Geometry.Curvature.contMDiffOn_chartChristoffel_and_inverseGram
+      (I := I) g_DT g_bg α T h_gDT).2.2
+  · have hempty : IsEmpty M := not_nonempty_iff.mp hne
+    intro q _
+    exact (hempty.false q.2).elim
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] in

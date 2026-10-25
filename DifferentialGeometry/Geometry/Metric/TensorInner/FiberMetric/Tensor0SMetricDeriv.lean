@@ -1093,11 +1093,17 @@ theorem hasDerivAt_normSq0S_one_of_metric_variation {x : M} {t : Real}
       exact congrArg v (Subsingleton.elim i 0)
     rw [hv]
     exact hA (v 0)
-  have h := hasDerivAt_inner0S_of_metric_variation_in_basis
-    (I := I) g Q A A Adot Adot basis hg hA' hA'
+  have h := hasDerivAt_inner0S_of_metric_variation
+    (I := I) g Q A A Adot Adot hg hA' hA'
+  have hpair : metricVariationPairing0S (I := I) (g t) x 1 Q (A t) (A t) =
+      2 * Q (fun a : Fin 2 =>
+        if a = 0 then cotangentSharp (I := I) (g t) x (A t)
+        else cotangentSharp (I := I) (g t) x (A t)) := by
+    simpa [metricVariationPairing0S, basis] using
+      metricVariationContract_one (I := I) (g t) basis Q (A t) (A t)
   change HasDerivAt (fun r : Real => inner0S (I := I) (g r) x 1 (A r) (A r)) _ t
   refine h.congr_deriv ?_
-  rw [metricVariationContract_one, inner0S_symm (I := I) (g t) x (A t) Adot]
+  rw [hpair, inner0S_symm (I := I) (g t) x (A t) Adot]
   ring
 
 end

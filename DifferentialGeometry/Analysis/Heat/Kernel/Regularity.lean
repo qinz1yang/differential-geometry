@@ -23,7 +23,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection (LeviCivita LeviCivita_eq_leviCivitaConnectionOfMetric)
 open DifferentialGeometry.Geometry.Curvature (laplacianAt RealTimeInterval stationaryMetricFamily)
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}

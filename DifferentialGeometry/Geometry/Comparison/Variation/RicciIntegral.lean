@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConve
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
+import DifferentialGeometry.Analysis.Integration.WeightedEndpointBound
 
 set_option autoImplicit false
 
@@ -552,103 +553,24 @@ theorem integral_ricciTensor_le_of_endpoint_bound
     fun t ↦ (mfderiv 𝓘(Real, Real) I gamma t 1 : E)
   let R : Real → Real := fun t ↦
     ricciTensor (I := I) g (gamma t) (velocity t) (velocity t)
-  let q : timeH1 Real L := timeH1.trapezoid L r
-  have hq0 : q.toFun 0 = 0 := by
-    dsimp only [q]
-    rw [timeH1.trapezoid_toFun_left hr hL ⟨le_rfl, hr.le⟩]
-    simp only [zero_div]
-  have hqL : q.toFun L = 0 := by
-    dsimp only [q]
-    rw [timeH1.trapezoid_toFun_right hr hL ⟨sub_le_self L hr.le, le_rfl⟩]
-    simp only [sub_self, zero_div]
   have hR : Continuous R :=
     continuous_ricciTensor_mfderiv g (hgamma.of_le (by simp))
-  have hRInt : IntervalIntegrable R volume 0 L := hR.intervalIntegrable 0 L
-  have hWeighted :
+  have hweighted : ∀ q : timeH1 Real L, q.toFun 0 = 0 → q.toFun L = 0 →
       (∫ t in (0 : Real)..L, q.toFun t ^ 2 * R t) ≤
-        (Module.finrank Real E - 1 : Real) * (2 / r) := by
-    have h := integral_sq_mul_ricciTensor_le g gamma hL0 hgamma hgeo hunit hmin q hq0 hqL
-    have hqnorm : ‖q.deriv‖ ^ 2 = 2 / r := timeH1.norm_deriv_trapezoid_sq hr hL
-    simpa only [R, velocity, hqnorm] using h
-  let defect : Real → Real := fun t ↦ 1 - q.toFun t ^ 2
-  have hDefectCont : ContinuousOn defect (Icc (0 : Real) L) :=
-    continuousOn_const.sub (q.continuousOn_toFun.pow 2)
-  have hDefectRInt : IntervalIntegrable (fun t ↦ defect t * R t) volume 0 L := by
-    apply ContinuousOn.intervalIntegrable
-    rw [uIcc_of_le hL0]
-    exact hDefectCont.mul hR.continuousOn
-  have hDefectInt : IntervalIntegrable defect volume 0 L := by
-    apply ContinuousOn.intervalIntegrable
-    rwa [uIcc_of_le hL0]
-  have hDefectBound :
-      (∫ t in (0 : Real)..L, defect t * R t) ≤
-        A * (4 * r / 3) := by
-    have hpoint : ∀ᵐ t ∂(volume.restrict (uIoc (0 : Real) L)),
-        defect t * R t ≤ A * defect t := by
-      have hmem : ∀ᵐ t ∂(volume.restrict (uIoc (0 : Real) L)),
-          t ∈ Ioo (0 : Real) L := by
-        rw [uIoc_of_le hL0, ← restrict_Ioo_eq_restrict_Ioc]
-        exact ae_restrict_mem measurableSet_Ioo
-      filter_upwards [hmem] with t ht
-      have htIcc : t ∈ Icc (0 : Real) L := ⟨ht.1.le, ht.2.le⟩
-      by_cases hleft : t < r
-      · have hRt : R t ≤ A := hRic t htIcc (Or.inl hleft)
-        have hq : q.toFun t = t / r :=
-          timeH1.trapezoid_toFun_left hr hL ⟨ht.1.le, hleft.le⟩
-        have hd : 0 ≤ defect t := by
-          dsimp only [defect]
-          rw [hq]
-          have hnonneg : 0 ≤ t / r := div_nonneg ht.1.le hr.le
-          have hone : t / r ≤ 1 := (div_le_one hr).2 hleft.le
-          nlinarith
-        simpa only [mul_comm] using mul_le_mul_of_nonneg_left hRt hd
-      · by_cases hright : L - r < t
-        · have hRt : R t ≤ A := hRic t htIcc (Or.inr hright)
-          have hq : q.toFun t = (L - t) / r :=
-            timeH1.trapezoid_toFun_right hr hL ⟨hright.le, ht.2.le⟩
-          have hd : 0 ≤ defect t := by
-            dsimp only [defect]
-            rw [hq]
-            have hnonneg : 0 ≤ (L - t) / r := div_nonneg (sub_nonneg.mpr ht.2.le) hr.le
-            have hone : (L - t) / r ≤ 1 := (div_le_one hr).2 (by linarith)
-            nlinarith
-          simpa only [mul_comm] using mul_le_mul_of_nonneg_left hRt hd
-        · have hq : q.toFun t = 1 :=
-            timeH1.trapezoid_toFun_mid hr ⟨le_of_not_gt hleft, le_of_not_gt hright⟩
-          simp only [defect, hq, one_pow, sub_self, zero_mul, mul_zero]
-          exact le_rfl
-    calc
-      (∫ t in (0 : Real)..L, defect t * R t) ≤
-          ∫ t in (0 : Real)..L, A * defect t :=
-        intervalIntegral.integral_mono_ae_restrict hL0 hDefectRInt
-          (hDefectInt.const_mul A) (by
-            simpa only [uIoc_of_le hL0, restrict_Ioc_eq_restrict_Icc,
-              Filter.EventuallyLE] using hpoint)
-      _ = A * (∫ t in (0 : Real)..L, defect t) := by
-        rw [intervalIntegral.integral_const_mul]
-      _ = A * (4 * r / 3) := by
-        rw [show (∫ t in (0 : Real)..L, defect t) = 4 * r / 3 by
-          exact timeH1.integral_one_sub_trapezoid_sq hr hL]
-  have hSplit :
-      (∫ t in (0 : Real)..L, R t) =
-        (∫ t in (0 : Real)..L, q.toFun t ^ 2 * R t) +
-          ∫ t in (0 : Real)..L, defect t * R t := by
-    have hWeightedInt : IntervalIntegrable
-        (fun t ↦ q.toFun t ^ 2 * R t) volume 0 L := by
-      have hqCont : ContinuousOn (fun t ↦ q.toFun t ^ 2)
-          (uIcc (0 : Real) L) := by
-        rw [uIcc_of_le hL0]
-        exact q.continuousOn_toFun.pow 2
-      simpa only [mul_comm] using
-        hRInt.mul_continuousOn hqCont
-    rw [← intervalIntegral.integral_add hWeightedInt hDefectRInt]
-    apply intervalIntegral.integral_congr
-    intro t _
-    dsimp only [defect]
-    ring
-  change (∫ t in (0 : Real)..L, R t) ≤ _
-  rw [hSplit]
-  linarith
+        (Module.finrank Real E - 1 : Real) * ‖q.deriv‖ ^ 2 := by
+    intro q hq0 hqL
+    simpa only [R, velocity] using
+      integral_sq_mul_ricciTensor_le g gamma hL0 hgamma hgeo hunit hmin q hq0 hqL
+  have hendpoint : ∀ t ∈ Icc (0 : Real) L, t < r ∨ L - r < t → R t ≤ A := by
+    intro t ht h
+    simpa only [R, velocity] using hRic t ht h
+  have hmain :
+      (∫ t in (0 : Real)..L, R t) ≤
+        (Module.finrank Real E - 1 : Real) * (2 / r) + A * (4 * r / 3) :=
+    DifferentialGeometry.Analysis.integral_le_of_weighted_sq_integral_le
+      (C := (Module.finrank Real E - 1 : Real)) R hR.continuousOn hr hL
+      hweighted hendpoint
+  simpa only [R, velocity] using hmain
 
 section ClassicalIndex
 
@@ -863,241 +785,6 @@ theorem sum_indexIntegrand_eq_weighted_ricci
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   rw [Nat.cast_sub (Nat.pos_of_ne_zero (NeZero.ne _)), Nat.cast_one]
 
-omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem weighted_ricci_integral_le_with_frame
-    [RiemannianBundle (fun x : M => TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (_hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (gamma : Real → M) {L : Real} (hL : 0 < L)
-    (hgamma : ContMDiff 𝓘(Real, Real) I ∞ gamma)
-    (hgeo : IsGeodesicOn (I := I) g gamma (Set.Icc 0 L))
-    (hmin : ∀ eta : Real → M,
-      ContMDiffOn 𝓘(Real, Real) I 1 eta (Set.Icc 0 L) →
-      eta 0 = gamma 0 → eta L = gamma L →
-      arcLength (I := I) g gamma 0 L ≤ arcLength (I := I) g eta 0 L)
-    (hunit : ∀ t ∈ Set.Icc (0 : Real) L,
-      g.inner (gamma t)
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)) = 1)
-    (F : Fin (Module.finrank Real E - 1) →
-      ∀ t : Real, TangentSpace I (gamma t))
-    (hFdiff : ∀ i, ∀ t ∈ Set.Icc (0 : Real) L,
-      DifferentiableAt Real (chartRepAt (I := I) gamma (F i) t) t)
-    (hFpar : ∀ i, ∀ t ∈ Set.Icc (0 : Real) L,
-      covDerivAlong (I := I) g gamma (F i) t = 0)
-    (hFON : ∀ t ∈ Set.Icc (0 : Real) L, ∀ i j,
-      g.inner (gamma t) (F i t) (F j t) = if i = j then 1 else 0)
-    (hFperp : ∀ t ∈ Set.Icc (0 : Real) L, ∀ i,
-      g.inner (gamma t) (F i t)
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)) = 0)
-    (hFsmooth : ∀ i, ContMDiff 𝓘(Real, Real) I.tangent ∞
-      (fun t => TotalSpace.mk' E
-        (E := (TangentSpace I : M → Type _)) (gamma t) (F i t)))
-    (phi : Real → Real) (hphi : ContDiff Real ∞ phi)
-    (hphi0 : phi 0 = 0) (hphiL : phi L = 0) :
-    (∫ t in (0 : Real)..L, phi t ^ 2 *
-      ricciTensor (I := I) g (gamma t)
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))) ≤
-      (Module.finrank Real E - 1 : Real) *
-        ∫ t in (0 : Real)..L, deriv phi t ^ 2 := by
-  classical
-  let basis : Fin (Module.finrank Real E - 1) →
-      EuclideanSpace Real (Fin (Module.finrank Real E - 1)) :=
-    fun i => EuclideanSpace.single i 1
-  let y : Fin (Module.finrank Real E - 1) →
-      Real → EuclideanSpace Real (Fin (Module.finrank Real E - 1)) :=
-    fun i t => phi t • basis i
-  let dy : Fin (Module.finrank Real E - 1) →
-      Real → EuclideanSpace Real (Fin (Module.finrank Real E - 1)) :=
-    fun i t => deriv phi t • basis i
-  let V : Fin (Module.finrank Real E - 1) → Real → E :=
-    fun i t => perpFrameLift (I := I) F (y i) t
-  have hy_smooth (i : Fin (Module.finrank Real E - 1)) :
-      ContDiff Real ∞ (y i) :=
-    hphi.smul_const (basis i)
-  have hdy_smooth (i : Fin (Module.finrank Real E - 1)) :
-      ContDiff Real ∞ (dy i) :=
-    (contDiff_infty_iff_deriv.mp hphi).2.smul_const (basis i)
-  have hy_deriv (i : Fin (Module.finrank Real E - 1)) :
-      deriv (y i) = dy i := by
-    funext t
-    exact ((((contDiff_infty_iff_deriv.mp hphi).1 t).hasDerivAt.smul_const
-      (basis i)).deriv)
-  have hV_smooth (i : Fin (Module.finrank Real E - 1)) :
-      ContMDiff 𝓘(Real, Real) I.tangent ∞
-        (fun t => TotalSpace.mk' E
-          (E := (TangentSpace I : M → Type _)) (gamma t) (V i t)) :=
-    perpLift_smooth (I := I) hgamma F (y i) (hy_smooth i) hFsmooth
-  have hform_nonneg (i : Fin (Module.finrank Real E - 1)) :
-      0 ≤ DifferentialGeometry.Analysis.ODE.indexForm
-        (perpCurvOp (I := I) g gamma F) 0 L
-        (y i) (dy i) (y i) (dy i) := by
-    have hVperp : ∀ t ∈ Set.Icc (0 : Real) L,
-        g.inner (gamma t) (V i t)
-          (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)) = 0 := by
-      intro t ht
-      exact perpLift_perp (I := I) g F (y i) t _ (hFperp t ht)
-    have hV0 : V i 0 = 0 := by
-      apply perpLift_zero
-      simp only [y, hphi0, zero_smul]
-    have hVL : V i L = 0 := by
-      apply perpLift_zero
-      simp only [y, hphiL, zero_smul]
-    have hnonneg : 0 ≤ indexForm (I := I) g gamma 0 L (V i) (V i) :=
-      indexForm_nonneg_of_minimising_geodesic
-        (I := I) g gamma L (V i) hL.le
-          ((hV_smooth i).of_le
-            (show (8 : ℕ∞ω) ≤ (∞ : ℕ∞ω) from ENat.LEInfty.out))
-          hgeo hmin hunit hVperp hV0 hVL
-    have heq := perpLift_indexForm (I := I) g gamma F (y i) (y i) 0 L
-      (fun t _ => ((hy_smooth i).differentiable (by simp)) t)
-      (fun t _ => ((hy_smooth i).differentiable (by simp)) t)
-      (fun j t ht => hFdiff j t (by simpa [Set.uIcc_of_le hL.le] using ht))
-      (fun j t ht => hFpar j t (by simpa [Set.uIcc_of_le hL.le] using ht))
-      (fun t ht => hFON t (by simpa [Set.uIcc_of_le hL.le] using ht))
-    change indexForm (I := I) g gamma 0 L (V i) (V i) = _ at heq
-    rw [hy_deriv i] at heq
-    rw [← heq]
-    exact hnonneg
-  have hsum_nonneg : 0 ≤
-      ∑ i : Fin (Module.finrank Real E - 1),
-        DifferentialGeometry.Analysis.ODE.indexForm
-          (perpCurvOp (I := I) g gamma F) 0 L
-          (y i) (dy i) (y i) (dy i) :=
-    Finset.sum_nonneg fun i _ => hform_nonneg i
-  have hR_smooth : ContDiff Real ∞ (perpCurvOp (I := I) g gamma F) :=
-    perpCurv_smooth (I := I) g gamma hgamma F hFsmooth
-  have hint (i : Fin (Module.finrank Real E - 1)) :
-      IntervalIntegrable
-        (DifferentialGeometry.Analysis.ODE.indexIntegrand
-          (perpCurvOp (I := I) g gamma F)
-          (y i) (dy i) (y i) (dy i)) volume 0 L :=
-    DifferentialGeometry.Analysis.ODE.intInt_indexIntegrand
-      hR_smooth.continuous.continuousOn
-      (hy_smooth i).continuous.continuousOn
-      (hdy_smooth i).continuous.continuousOn
-      (hy_smooth i).continuous.continuousOn
-      (hdy_smooth i).continuous.continuousOn
-  have hsum_eq :
-      (∑ i : Fin (Module.finrank Real E - 1),
-        DifferentialGeometry.Analysis.ODE.indexForm
-          (perpCurvOp (I := I) g gamma F) 0 L
-          (y i) (dy i) (y i) (dy i)) =
-      ∫ t in (0 : Real)..L,
-        ((Module.finrank Real E - 1 : Real) * deriv phi t ^ 2 -
-          phi t ^ 2 * ricciTensor (I := I) g (gamma t)
-            (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
-            (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))) := by
-    calc
-      (∑ i : Fin (Module.finrank Real E - 1),
-          DifferentialGeometry.Analysis.ODE.indexForm
-            (perpCurvOp (I := I) g gamma F) 0 L
-            (y i) (dy i) (y i) (dy i)) =
-          ∑ i : Fin (Module.finrank Real E - 1),
-            ∫ t in (0 : Real)..L,
-              DifferentialGeometry.Analysis.ODE.indexIntegrand
-                (perpCurvOp (I := I) g gamma F)
-                (y i) (dy i) (y i) (dy i) t := by rfl
-      _ = ∫ t in (0 : Real)..L,
-          ∑ i : Fin (Module.finrank Real E - 1),
-            DifferentialGeometry.Analysis.ODE.indexIntegrand
-              (perpCurvOp (I := I) g gamma F)
-              (y i) (dy i) (y i) (dy i) t :=
-        (intervalIntegral.integral_finsetSum (fun i _ => hint i)).symm
-      _ = ∫ t in (0 : Real)..L,
-          ((Module.finrank Real E - 1 : Real) * deriv phi t ^ 2 -
-            phi t ^ 2 * ricciTensor (I := I) g (gamma t)
-              (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
-              (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))) := by
-        apply intervalIntegral.integral_congr
-        intro t ht
-        have htIcc : t ∈ Set.Icc (0 : Real) L := by
-          simpa [Set.uIcc_of_le hL.le] using ht
-        simpa only [y, dy, basis,
-          DifferentialGeometry.Analysis.ODE.indexIntegrand] using
-            sum_indexIntegrand_eq_weighted_ricci (I := I) g gamma F t
-              (phi t) (deriv phi t)
-              (hunit t htIcc) (hFON t htIcc) (hFperp t htIcc)
-  have henergy_int : IntervalIntegrable
-      (fun t : Real => (Module.finrank Real E - 1 : Real) * deriv phi t ^ 2)
-      volume 0 L :=
-    ((contDiff_infty_iff_deriv.mp hphi).2.continuous.pow 2).intervalIntegrable 0 L
-      |>.const_mul _
-  have hsum_int : IntervalIntegrable
-      (fun t : Real =>
-        ∑ i : Fin (Module.finrank Real E - 1),
-          DifferentialGeometry.Analysis.ODE.indexIntegrand
-            (perpCurvOp (I := I) g gamma F)
-            (y i) (dy i) (y i) (dy i) t) volume 0 L := by
-    have hs := IntervalIntegrable.sum Finset.univ fun i _ => hint i
-    refine hs.congr ?_
-    intro t _
-    simp
-  have hric_int : IntervalIntegrable
-      (fun t : Real => phi t ^ 2 * ricciTensor (I := I) g (gamma t)
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))) volume 0 L := by
-    refine (henergy_int.sub hsum_int).congr ?_
-    intro t ht
-    have ht' : t ∈ Set.uIcc (0 : Real) L := Set.uIoc_subset_uIcc ht
-    have htIcc : t ∈ Set.Icc (0 : Real) L := by
-      simpa [Set.uIcc_of_le hL.le] using ht'
-    have hp := sum_indexIntegrand_eq_weighted_ricci (I := I) g gamma F t
-      (phi t) (deriv phi t)
-      (hunit t htIcc) (hFON t htIcc) (hFperp t htIcc)
-    have hp' :
-        (∑ i : Fin (Module.finrank Real E - 1),
-          DifferentialGeometry.Analysis.ODE.indexIntegrand
-            (perpCurvOp (I := I) g gamma F)
-            (y i) (dy i) (y i) (dy i) t) =
-          (Module.finrank Real E - 1 : Real) * deriv phi t ^ 2 -
-            phi t ^ 2 * ricciTensor (I := I) g (gamma t)
-              (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
-              (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)) := by
-      simpa only [y, dy, basis,
-        DifferentialGeometry.Analysis.ODE.indexIntegrand] using hp
-    linarith
-  rw [hsum_eq, intervalIntegral.integral_sub henergy_int hric_int,
-    intervalIntegral.integral_const_mul] at hsum_nonneg
-  linarith
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [SigmaCompactSpace M] in
-private theorem weighted_ricci_integral_le_aux
-    [RiemannianBundle (fun x : M => TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (gamma : Real → M) {L : Real} (hL : 0 < L)
-    (hgamma : ContMDiff 𝓘(Real, Real) I ∞ gamma)
-    (hgeo : IsGeodesicOn (I := I) g gamma (Set.Icc 0 L))
-    (hmin : ∀ eta : Real → M,
-      ContMDiffOn 𝓘(Real, Real) I 1 eta (Set.Icc 0 L) →
-      eta 0 = gamma 0 → eta L = gamma L →
-      arcLength (I := I) g gamma 0 L ≤ arcLength (I := I) g eta 0 L)
-    (hunit : ∀ t ∈ Set.Icc (0 : Real) L,
-      g.inner (gamma t)
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)) = 1)
-    (phi : Real → Real) (hphi : ContDiff Real ∞ phi)
-    (hphi0 : phi 0 = 0) (hphiL : phi L = 0) :
-    (∫ t in (0 : Real)..L, phi t ^ 2 *
-      ricciTensor (I := I) g (gamma t)
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
-        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))) ≤
-      (Module.finrank Real E - 1 : Real) *
-        ∫ t in (0 : Real)..L, deriv phi t ^ 2 := by
-  obtain ⟨F, hFdiff, hFpar, hFON, hFperp, hFsmooth⟩ :=
-    exists_parallel_perp_frame (I := I) g gamma hgamma hL hgeo
-      (hunit 0 ⟨le_rfl, hL.le⟩)
-  exact weighted_ricci_integral_le_with_frame
-    (I := I) g hEnorm gamma hL hgamma hgeo hmin hunit
-      (fun i => (F i).toFun) hFdiff hFpar hFON hFperp hFsmooth
-        phi hphi hphi0 hphiL
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem weighted_ricci_integral_le_of_minimising_geodesic
@@ -1122,24 +809,54 @@ theorem weighted_ricci_integral_le_of_minimising_geodesic
         (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))) ≤
       (Module.finrank Real E - 1 : Real) *
         ∫ t in (0 : Real)..L, deriv phi t ^ 2 := by
-  let : IsManifold I 1 M :=
-    IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
-      (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-  let : TopologicalSpace.MetrizableSpace M :=
-    Manifold.metrizableSpace I M
-  let : T3Space M := inferInstance
-  let : RiemannianBundle (fun x : M => TangentSpace I x) :=
-    ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let : PseudoEMetricSpace M := inferInstance
-  let : CompleteSpace M := hcomplete.complete
-  let hEnorm : IsMetricNorm (I := I) (M := M) g :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
-  exact weighted_ricci_integral_le_aux
-    (I := I) g hEnorm gamma hL hgamma hgeo hmin hunit
-      phi hphi hphi0 hphiL
+  classical
+  have _ := hcomplete
+  have _ : Module.finrank Real E ≠ 0 := NeZero.ne _
+  have hphi1 : ContDiffOn Real 1 phi (Set.Icc 0 L) :=
+    hphi.contDiffOn.of_le (by exact_mod_cast le_top)
+  let q : timeH1 Real L := timeH1.ofContDiffOn hL.le phi hphi1
+  have hq0 : q.toFun 0 = 0 := by
+    dsimp only [q]
+    rw [timeH1.toFun_ofContDiffOn hL.le phi hphi1 ⟨le_rfl, hL.le⟩, hphi0]
+  have hqL : q.toFun L = 0 := by
+    dsimp only [q]
+    rw [timeH1.toFun_ofContDiffOn hL.le phi hphi1 ⟨hL.le, le_rfl⟩, hphiL]
+  have h := integral_sq_mul_ricciTensor_le g gamma hL.le hgamma hgeo hunit hmin q hq0 hqL
+  have hqfun : q.toFun =ᵐ[timeMeasure L] phi :=
+    (timeH1.toFun_ofContDiffOn hL.le phi hphi1).eventuallyEq_of_mem
+      (self_mem_ae_restrict measurableSet_Icc)
+  have hqderiv : q.deriv =ᵐ[timeMeasure L] deriv phi :=
+    timeH1.deriv_ofContDiffOn hL.le phi hphi1
+  have hInt : (∫ t in (0 : Real)..L, q.toFun t ^ 2 *
+      ricciTensor (I := I) g (gamma t)
+        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
+        (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))) =
+      ∫ t in (0 : Real)..L, phi t ^ 2 *
+        ricciTensor (I := I) g (gamma t)
+          (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
+          (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)) := by
+    have hqfun' : q.toFun =ᵐ[timeMeasure L] phi := hqfun
+    have hmem : ∀ᵐ t ∂volume, t ∈ Set.Icc (0 : Real) L → q.toFun t = phi t :=
+      ae_imp_of_ae_restrict hqfun'
+    apply intervalIntegral.integral_congr_ae
+    filter_upwards [hmem] with t ht hui
+    have htIcc : t ∈ Set.Icc (0 : Real) L :=
+      Set.Ioc_subset_Icc_self (by simpa [Set.uIoc_of_le hL.le] using hui)
+    rw [ht htIcc]
+  have hnorm : ‖q.deriv‖ ^ 2 = ∫ t in (0 : Real)..L, deriv phi t ^ 2 := by
+    rw [DifferentialGeometry.Analysis.Parabolic.TimeSobolev.norm_sq_eq_integral]
+    rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hL.le]
+    have hqderiv' : q.deriv =ᵐ[timeMeasure L] deriv phi := hqderiv
+    have hmem : ∀ᵐ t ∂volume, t ∈ Set.Icc (0 : Real) L → q.deriv t = deriv phi t :=
+      ae_imp_of_ae_restrict hqderiv'
+    apply intervalIntegral.integral_congr_ae
+    filter_upwards [hmem] with t ht hui
+    have htIcc : t ∈ Set.Icc (0 : Real) L :=
+      Set.Ioc_subset_Icc_self (by simpa [Set.uIoc_of_le hL.le] using hui)
+    rw [ht htIcc, Real.norm_eq_abs, sq_abs]
+  rw [← hInt]
+  rw [hnorm] at h
+  exact h
 
 end ClassicalIndex
 end DifferentialGeometry.Geometry.Riemannian.Variation

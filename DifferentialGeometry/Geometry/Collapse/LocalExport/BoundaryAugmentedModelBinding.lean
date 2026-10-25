@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlimDifferential
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -58,7 +59,7 @@ theorem mvfderiv_smul_block (W : CompactCarrier.{0})
     hηd.comp x (mdifferentiableAt_val W x)
   have hL : mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => R⁻¹ • P.block b y) x u =
       R⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => P.block b y) x u := by
-    have h := mvfderiv_clm_comp hBdv (R⁻¹ • ContinuousLinearMap.id ℝ (ℝ × ℝ)) u
+    have h := DifferentialGeometry.Analysis.mvfderiv_clm_comp (R⁻¹ • ContinuousLinearMap.id ℝ (ℝ × ℝ)) hBdv u
     simpa using h
   have hRr : mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => (P.height b y - c) / R) x u =
       R⁻¹ * mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => P.height b y) x u := by

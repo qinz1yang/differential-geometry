@@ -1,12 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+import DifferentialGeometry.Analysis.Complex.PolarCoordinates
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
@@ -228,24 +229,9 @@ def mobiusPuncturedComplex : TopologicalSpace.Opens ℂ :=
   ⟨{z | z ≠ 0}, isOpen_ne⟩
 
 def mobiusRegularRadialDiffeomorph :
-    (Circle × ℝ) ≃ₘ⟮(𝓡 1).prod 𝓘(ℝ, ℝ), 𝓘(ℝ, ℂ)⟯ mobiusPuncturedComplex where
-  toFun p := ⟨mobiusRegularAnnulusPoint p.1 p.2,
-    mobiusRegularAnnulusPoint_ne_zero p.1 p.2⟩
-  invFun z := (unitOf z.val, mobiusRegularHeight z.val)
-  left_inv p := by
-    exact Prod.ext (unitOf_mobiusRegularAnnulusPoint p.1 p.2)
-      (mobiusRegularHeight_annulusPoint p.1 p.2)
-  right_inv z := Subtype.ext (mobiusRegularAnnulusPoint_height z.property)
-  contMDiff_toFun := by
-    intro p
-    exact (ContMDiffAt.subtypeVal_comp_iff mobiusPuncturedComplex _ p).mp
-      contMDiff_mobiusRegularAnnulusPoint.contMDiffAt
-  contMDiff_invFun := by
-    intro z
-    exact ((contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds z.property)).comp z
-      contMDiff_subtype_val.contMDiffAt).prodMk
-      ((contMDiffAt_mobiusRegularHeight z.property).comp z
-        contMDiff_subtype_val.contMDiffAt)
+    (Circle × ℝ) ≃ₘ⟮(𝓡 1).prod 𝓘(ℝ, ℝ), 𝓘(ℝ, ℂ)⟯ mobiusPuncturedComplex :=
+  radialDiffeomorph mobiusRegularRadialScale mobiusRegularRadialScale_pos
+    contMDiff_mobiusRegularRadialScale
 
 theorem mobiusBandCover_neg_neg (z : Circle) (y : ℝ) :
     mobiusBandCover (-z, -y) = mobiusBandCover (z, y) := by

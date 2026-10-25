@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 set_option autoImplicit false
 noncomputable section
@@ -23,28 +24,9 @@ theorem isLocalDiffeomorph_subtypeMap
     (hVU : ∀ y : V, Φd.symm (y : M') ∈ U) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
       (fun x : U => (⟨Φd (x : M), hUV x⟩ : V)) := by
-  let φ : PartialDiffeomorph (𝓡 3) (𝓡 3) U V ∞ :=
-    { toFun := fun x : U => (⟨Φd (x : M), hUV x⟩ : V)
-      invFun := fun y : V => (⟨Φd.symm (y : M'), hVU y⟩ : U)
-      source := Set.univ
-      target := Set.univ
-      map_source' := fun x _ => Set.mem_univ _
-      map_target' := fun y _ => Set.mem_univ _
-      left_inv' := fun x _ => Subtype.ext (Φd.left_inv (x : M))
-      right_inv' := fun y _ => Subtype.ext (Φd.right_inv (y : M'))
-      open_source := isOpen_univ
-      open_target := isOpen_univ
-      contMDiffOn_toFun := by
-        intro x _
-        rw [← ContMDiffWithinAt.subtypeVal_comp_iff (U := V)]
-        exact Φd.contMDiff.contMDiffAt.comp_contMDiffWithinAt x
-          (contMDiff_subtype_val (U := U)).contMDiffAt.contMDiffWithinAt
-      contMDiffOn_invFun := by
-        intro y _
-        rw [← ContMDiffWithinAt.subtypeVal_comp_iff (U := U)]
-        exact Φd.symm.contMDiff.contMDiffAt.comp_contMDiffWithinAt y
-          (contMDiff_subtype_val (U := V)).contMDiffAt.contMDiffWithinAt }
-  exact fun x => ⟨φ, Set.mem_univ x, fun y _ => rfl⟩
+  simpa only using
+    (DifferentialGeometry.IsLocalDiffeomorph.subtypeMap (I := (𝓡 3)) Φd U V
+      (fun x hx => hUV ⟨x, hx⟩) (fun y hy => hVU ⟨y, hy⟩))
 
 end SubtypeMap
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.RegionDistance
+import DifferentialGeometry.Analysis.Convex.LinearImage
 
 set_option autoImplicit false
 
@@ -372,27 +373,6 @@ private lemma inner0S_fiberOperatorTensor_eq
   exact fiberOperatorTensor_curvatureOperatorMatrix g basis
     (fun i j => by simpa [OrthonormalBasisAt, delta3] using horth i j) hR
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 2 M]
-  [SigmaCompactSpace M] [T2Space M] in
-private lemma sSup_mul_image
-    {s : Set ℝ} (hs : BddAbove s) (hsne : s.Nonempty) :
-    sSup {x : ℝ | ∃ y ∈ s, x = 4 * y} = 4 * sSup s := by
-  have hLUB : IsLUB s (sSup s) := isLUB_csSup hsne hs
-  have hLUB' : IsLUB {x : ℝ | ∃ y ∈ s, x = 4 * y} (4 * sSup s) := by
-    constructor
-    · rintro x ⟨y, hy, rfl⟩
-      exact mul_le_mul_of_nonneg_left (hLUB.1 hy) (by norm_num)
-    · intro u hu
-      have hdiv : ∀ y ∈ s, y ≤ u / 4 := by
-        intro y hy
-        have hy' : 4 * y ≤ u := hu ⟨y, hy, rfl⟩
-        exact (le_div_iff₀' (by norm_num : (0 : ℝ) < 4)).mpr hy'
-      have hsup_le : sSup s ≤ u / 4 := hLUB.2 hdiv
-      exact (le_div_iff₀' (by norm_num : (0 : ℝ) < 4)).mp hsup_le
-  exact hLUB'.csSup_eq (by
-    rcases hsne with ⟨y, hy⟩
-    exact ⟨4 * y, ⟨y, hy, rfl⟩⟩)
-
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
 private lemma inner0S_sub_right
@@ -498,6 +478,77 @@ theorem fiberHamiltonIveyRegion_mem_iff_forall_support_le
         (mem_hamiltonIveyConvexMatrixRegionEuclidean_iff K τ
           (matrixToEuclidean (curvatureOperatorMatrixAt (I := I) x (basisAt x) ⟨A, hA⟩))).mp hmatA'⟩
 
+private noncomputable def curvatureMatrixLinearMap
+    (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x)) (x : M) :
+    algebraicCurvatureTensorSubmodule (I := I) (M := M) x →ₗ[ℝ]
+      EuclideanSpace ℝ (Fin 3 × Fin 3) where
+  toFun A := matrixToEuclidean
+    (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x)
+      (A : Tensor04At (I := I) (M := M) x))
+  map_add' A B := by
+    ext ij
+    simp [matrixToEuclidean, tensor04CurvatureOperatorMatrixAt]
+  map_smul' c A := by
+    ext ij
+    simp [matrixToEuclidean, tensor04CurvatureOperatorMatrixAt]
+
+omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
+theorem fiberHamiltonIveyRegion_matrixImage_eq_regionEuclidean_of_orthonormal
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basisAt : ∀ y : M, Module.Basis (Fin 3) ℝ (TangentSpace I y))
+    (horth : OrthonormalBasisAt (I := I) g x (basisAt x))
+    (K τ : ℝ) :
+    (fun A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x =>
+      matrixToEuclidean (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x)
+        (A : Tensor04At (I := I) (M := M) x))) ''
+      ((fun A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x =>
+        (A : Tensor04At (I := I) (M := M) x)) ⁻¹'
+        fiberHamiltonIveyRegion (I := I) basisAt K τ x)
+    = hamiltonIveyConvexMatrixRegionEuclidean K τ := by
+  classical
+  ext q
+  constructor
+  · rintro ⟨A, hA, rfl⟩
+    rw [Set.mem_preimage] at hA
+    rw [fiberHamiltonIveyRegion_eq_inter_preimage_euclidean] at hA
+    exact hA.2
+  · intro hq
+    have hmat_mem : euclideanToMatrix q ∈ hamiltonIveyConvexMatrixRegion K τ := by
+      rw [mem_hamiltonIveyConvexMatrixRegionEuclidean_iff] at hq
+      simpa [euclideanToMatrix_matrixToEuclidean] using hq
+    have hherm : (euclideanToMatrix q).IsHermitian := by
+      rw [hamiltonIveyConvexMatrixRegion] at hmat_mem
+      exact hmat_mem.1
+    have hsymm : (euclideanToMatrix q).IsSymm := by
+      rw [Matrix.IsSymm]
+      ext i j
+      have h := congrFun (congrFun hherm i) j
+      simpa [Matrix.conjTranspose, Matrix.transpose_apply, star_trivial] using h
+    let A₀ : Tensor04At (I := I) (M := M) x :=
+      fiberOperatorTensor (I := I) g (basisAt x) (euclideanToMatrix q)
+    have hA₀ : A₀ ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
+      fiberOperatorTensor_mem_algebraic (I := I) g (basisAt x) hsymm
+    have hmat : tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) A₀ =
+        euclideanToMatrix q := by
+      exact tensor04CurvatureOperatorMatrixAt_fiberOperatorTensor
+        (I := I) g (basisAt x) horth (euclideanToMatrix q)
+    refine ⟨⟨A₀, hA₀⟩, ?_, ?_⟩
+    · rw [Set.mem_preimage]
+      rw [fiberHamiltonIveyRegion_eq_inter_preimage_euclidean]
+      constructor
+      · exact hA₀
+      · change matrixToEuclidean
+          (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) A₀) ∈
+            hamiltonIveyConvexMatrixRegionEuclidean K τ
+        rw [hmat]
+        rw [matrixToEuclidean_euclideanToMatrix]
+        exact hq
+    · change matrixToEuclidean
+          (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) A₀) = q
+      rw [hmat]
+      exact matrixToEuclidean_euclideanToMatrix q
+
 omit [CompleteSpace E] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
 theorem fiberHamiltonIveySupport_eq_sSup
@@ -511,74 +562,95 @@ theorem fiberHamiltonIveySupport_eq_sSup
       sSup {r : ℝ | ∃ q : Tensor04At (I := I) (M := M) x,
         q ∈ fiberHamiltonIveyRegion basisAt K τ x ∧ r = inner0S (I := I) g x 4 q ν} := by
   rcases hν with ⟨hνalg, hcond⟩
-  let matν := curvatureOperatorMatrixAt (I := I) x (basisAt x) ⟨ν, hνalg⟩
-  let ν' : EuclideanSpace ℝ (Fin 3 × Fin 3) := matrixToEuclidean matν
-  have hν' : ν' ∈ finiteSupportDirections (hamiltonIveyConvexMatrixRegionEuclidean K τ) := by
+  classical
+  have _ : IsManifold I 1 M := inferInstance
+  let _ : InnerProductSpace.Core ℝ (Tensor04At (I := I) (M := M) x) :=
+    (tensor0SMetricData (I := I) g x 4).toCore
+  let _ : NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (Tensor04At (I := I) (M := M) x)
+      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) g x 4).toCore
+  let _ : InnerProductSpace ℝ (Tensor04At (I := I) (M := M) x) :=
+    @InnerProductSpace.ofCore ℝ (Tensor04At (I := I) (M := M) x)
+      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) g x 4).toCore.toCore
+  let N := algebraicCurvatureTensorSubmodule (I := I) (M := M) x
+  let L : N →ₗ[ℝ] EuclideanSpace ℝ (Fin 3 × Fin 3) :=
+    curvatureMatrixLinearMap (I := I) (M := M) basisAt x
+  let m : Tensor04At (I := I) (M := M) x → EuclideanSpace ℝ (Fin 3 × Fin 3) :=
+    fun B => matrixToEuclidean (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) B)
+  let S : Set (EuclideanSpace ℝ (Fin 3 × Fin 3)) :=
+    hamiltonIveyConvexMatrixRegionEuclidean K τ
+  let mν : EuclideanSpace ℝ (Fin 3 × Fin 3) :=
+    matrixToEuclidean (curvatureOperatorMatrixAt (I := I) x (basisAt x) ⟨ν, hνalg⟩)
+  let a : N := ⟨ν, hνalg⟩
+  have hLa : L a = mν := rfl
+  have hzero : matrixToEuclidean
+      (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x)
+        (0 : Tensor04At (I := I) (M := M) x)) = 0 := by
+    ext ij
+    simp [matrixToEuclidean, tensor04CurvatureOperatorMatrixAt, tensor04StandardAt]
+  have hL : ∀ B : N, ‖B‖ = 2 * ‖L B‖ := by
+    intro B
+    have h := dist_algebraicCurvatureTensor_eq_two_mul_matrixDist_of_orthonormal
+      (I := I) (M := M) g x (basisAt x) (horth0 x) B 0
+    simpa [L, curvatureMatrixLinearMap, dist_eq_norm, hzero] using h
+  have himg : (fun B : N => L B) ''
+      ((fun B : N => (B : Tensor04At (I := I) (M := M) x)) ⁻¹'
+        fiberHamiltonIveyRegion (I := I) basisAt K τ x) = S := by
+    simpa [L, m, S, curvatureMatrixLinearMap, fiberHamiltonIveyRegion] using
+      fiberHamiltonIveyRegion_matrixImage_eq_regionEuclidean_of_orthonormal
+        (I := I) g x basisAt (horth0 x) K τ
+  have hsurj : ∀ z ∈ S, ∃ B : N, L B = z := by
+    intro z hz
+    have hz' : z ∈ (fun B : N => L B) ''
+        ((fun B : N => (B : Tensor04At (I := I) (M := M) x)) ⁻¹'
+          fiberHamiltonIveyRegion (I := I) basisAt K τ x) := by
+      rwa [himg]
+    rcases hz' with ⟨B, -, hBz⟩
+    exact ⟨B, hBz⟩
+  have hνm : mν ∈ finiteSupportDirections (hamiltonIveyConvexMatrixRegionEuclidean K τ) := by
     rw [mem_finiteSupportDirections_hamiltonIvey_region_iff hK hτ]
     exact hcond
-  have hsup : fiberHamiltonIveySupport basisAt K τ x ν =
-      4 * hamiltonIveyConvexMatrixRegionSupportEuclidean K τ ν' := by
-    rw [fiberHamiltonIveySupport_eq basisAt K τ x hνalg]
+  have hνL : L a ∈ finiteSupportDirections S := by
+    rw [hLa]
+    exact hνm
+  have hsup := supportFunction_preimage_eq_mul_sq_supportFunction L (c := 2)
+    (by norm_num) hL S hsurj a (nonempty_hamiltonIveyConvexMatrixRegionEuclidean hK hτ) hνL
   have hEq := hamiltonIveyConvexMatrixRegionSupportEuclidean_eq_supportFunction_of_finiteSupportDirections
-    hK hτ ν' hν'
-  unfold supportFunction at hEq
-  have hset : {r : ℝ | ∃ q : Tensor04At (I := I) (M := M) x,
-        q ∈ fiberHamiltonIveyRegion basisAt K τ x ∧ r = inner0S (I := I) g x 4 q ν} =
-      {x : ℝ | ∃ c : EuclideanSpace ℝ (Fin 3 × Fin 3),
-        c ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ ∧ x = 4 * inner ℝ ν' c} := by
+    hK hτ mν hνm
+  have hsupp : fiberHamiltonIveySupport basisAt K τ x ν = 4 * supportFunction S mν := by
+    rw [fiberHamiltonIveySupport_eq basisAt K τ x hνalg]
+    rw [hEq]
+  have hsup' : supportFunction (L ⁻¹' S) a = 4 * supportFunction S mν := by
+    rw [hsup, hLa]
+    norm_num
+  have hinner (q : Tensor04At (I := I) (M := M) x) :
+      inner0S (I := I) g x 4 q ν = inner ℝ ν q := by
+    rw [inner0S_symm (I := I) g x q ν]
+    rfl
+  have hLHS : supportFunction (L ⁻¹' S) a =
+      sSup {r : ℝ | ∃ q : Tensor04At (I := I) (M := M) x,
+        q ∈ fiberHamiltonIveyRegion basisAt K τ x ∧ r = inner0S (I := I) g x 4 q ν} := by
+    have hpre_eq : L ⁻¹' S =
+        Subtype.val ⁻¹' ((N : Set (Tensor04At (I := I) (M := M) x)) ∩ m ⁻¹' S) := by
+      ext B
+      simp [L, curvatureMatrixLinearMap, m]
+    rw [hpre_eq]
+    rw [supportFunction_submodule_eq_of_subset N
+      (T := (N : Set (Tensor04At (I := I) (M := M) x)) ∩ m ⁻¹' S)
+      (ν := ν) inter_subset_left hνalg]
+    unfold supportFunction
+    congr 1
     ext r
     constructor
     · rintro ⟨q, hq, rfl⟩
-      rcases hq with ⟨hqalg, hqmat⟩
-      let c : EuclideanSpace ℝ (Fin 3 × Fin 3) :=
-        matrixToEuclidean (curvatureOperatorMatrixAt (I := I) x (basisAt x) ⟨q, hqalg⟩)
-      refine ⟨c, ?_, ?_⟩
-      · rw [mem_hamiltonIveyConvexMatrixRegionEuclidean_iff]
-        simpa [c, euclideanToMatrix_matrixToEuclidean] using hqmat
-      · have h4 := inner0S_algebraic_eq_four_inner_matrixToEuclidean g x (basisAt x) (horth0 x)
-          ⟨q, hqalg⟩ ⟨ν, hνalg⟩
-        simpa [ν', c] using h4
-    · rintro ⟨c, hc, rfl⟩
-      let q := fiberOperatorTensor g (basisAt x) (euclideanToMatrix c)
-      have hqalg : q ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-        fiberOperatorTensor_mem_algebraic g (basisAt x)
-          (euclideanToMatrix_isSymm_of_mem_hamiltonIveyConvexMatrixRegionEuclidean hc)
-      refine ⟨q, ⟨hqalg, ?_⟩, ?_⟩
-      · rw [fiberOperatorTensor_curvatureOperatorMatrix g (basisAt x)
-          (fun i j => by simpa [OrthonormalBasisAt, delta3] using horth0 x i j)
-          (euclideanToMatrix_isSymm_of_mem_hamiltonIveyConvexMatrixRegionEuclidean hc)]
-        exact (mem_hamiltonIveyConvexMatrixRegionEuclidean_iff K τ c).mp hc
-      · have h4 := inner0S_algebraic_eq_four_inner_matrixToEuclidean g x (basisAt x) (horth0 x)
-          ⟨q, hqalg⟩ ⟨ν, hνalg⟩
-        rw [h4]
-        congr 1
-        rw [fiberOperatorTensor_curvatureOperatorMatrix g (basisAt x)
-          (fun i j => by simpa [OrthonormalBasisAt, delta3] using horth0 x i j)
-          (euclideanToMatrix_isSymm_of_mem_hamiltonIveyConvexMatrixRegionEuclidean hc)]
-        rw [matrixToEuclidean_euclideanToMatrix]
-  calc
-    fiberHamiltonIveySupport basisAt K τ x ν = 4 * hamiltonIveyConvexMatrixRegionSupportEuclidean K τ ν' := hsup
-    _ = 4 * sSup {x : ℝ | ∃ c : EuclideanSpace ℝ (Fin 3 × Fin 3),
-          c ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ ∧ x = inner ℝ ν' c} := by
-      rw [hEq]
-    _ = sSup {x : ℝ | ∃ c : EuclideanSpace ℝ (Fin 3 × Fin 3),
-          c ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ ∧ x = 4 * inner ℝ ν' c} := by
-      rw [← sSup_mul_image hν' (⟨(0 : ℝ), ⟨(0 : EuclideanSpace ℝ (Fin 3 × Fin 3)),
-        ⟨zero_mem_hamiltonIveyConvexMatrixRegionEuclidean hK hτ, by simp⟩⟩⟩)]
-      apply congrArg sSup
-      ext x
-      constructor
-      · rintro ⟨y, hy, rfl⟩
-        rcases hy with ⟨c, hc, rfl⟩
-        exact ⟨c, hc, rfl⟩
-      · rintro ⟨c, hc, rfl⟩
-        refine ⟨inner ℝ ν' c, ?_⟩
-        constructor
-        · exact ⟨c, hc, rfl⟩
-        · rfl
-    _ = sSup {r : ℝ | ∃ q : Tensor04At (I := I) (M := M) x,
-          q ∈ fiberHamiltonIveyRegion basisAt K τ x ∧ r = inner0S (I := I) g x 4 q ν} := by
-      rw [hset]
+      have hq' : q ∈ fiberHamiltonIveyRegion basisAt K τ x := by
+        simpa [fiberHamiltonIveyRegion_eq_inter_preimage_euclidean, m, S, N] using hq
+      exact ⟨q, hq', (hinner q).symm⟩
+    · rintro ⟨q, hq, rfl⟩
+      have hq' : q ∈ (N : Set (Tensor04At (I := I) (M := M) x)) ∩ m ⁻¹' S := by
+        simpa [fiberHamiltonIveyRegion_eq_inter_preimage_euclidean, m, S, N] using hq
+      exact ⟨q, hq', hinner q⟩
+  rw [hsupp, ← hsup', hLHS]
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -656,62 +728,36 @@ theorem fiberHamiltonIveyRegion_normal
     exact hle
   exact (le_div_iff₀' (by norm_num : (0 : ℝ) < 4)).mpr hle4
 
-omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
-theorem fiberHamiltonIveyRegion_matrixImage_eq_regionEuclidean_of_orthonormal
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basisAt : ∀ y : M, Module.Basis (Fin 3) ℝ (TangentSpace I y))
-    (horth : OrthonormalBasisAt (I := I) g x (basisAt x))
-    (K τ : ℝ) :
-    (fun A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x =>
-      matrixToEuclidean (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x)
-        (A : Tensor04At (I := I) (M := M) x))) ''
-      ((fun A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x =>
-        (A : Tensor04At (I := I) (M := M) x)) ⁻¹'
-        fiberHamiltonIveyRegion (I := I) basisAt K τ x)
-    = hamiltonIveyConvexMatrixRegionEuclidean K τ := by
-  classical
-  ext q
-  constructor
-  · rintro ⟨A, hA, rfl⟩
-    rw [Set.mem_preimage] at hA
-    rw [fiberHamiltonIveyRegion_eq_inter_preimage_euclidean] at hA
-    exact hA.2
-  · intro hq
-    have hmat_mem : euclideanToMatrix q ∈ hamiltonIveyConvexMatrixRegion K τ := by
-      rw [mem_hamiltonIveyConvexMatrixRegionEuclidean_iff] at hq
-      simpa [euclideanToMatrix_matrixToEuclidean] using hq
-    have hherm : (euclideanToMatrix q).IsHermitian := by
-      rw [hamiltonIveyConvexMatrixRegion] at hmat_mem
-      exact hmat_mem.1
-    have hsymm : (euclideanToMatrix q).IsSymm := by
-      rw [Matrix.IsSymm]
-      ext i j
-      have h := congrFun (congrFun hherm i) j
-      simpa [Matrix.conjTranspose, Matrix.transpose_apply, star_trivial] using h
-    let A₀ : Tensor04At (I := I) (M := M) x :=
-      fiberOperatorTensor (I := I) g (basisAt x) (euclideanToMatrix q)
-    have hA₀ : A₀ ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-      fiberOperatorTensor_mem_algebraic (I := I) g (basisAt x) hsymm
-    have hmat : tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) A₀ =
-        euclideanToMatrix q := by
-      exact tensor04CurvatureOperatorMatrixAt_fiberOperatorTensor
-        (I := I) g (basisAt x) horth (euclideanToMatrix q)
-    refine ⟨⟨A₀, hA₀⟩, ?_, ?_⟩
-    · rw [Set.mem_preimage]
-      rw [fiberHamiltonIveyRegion_eq_inter_preimage_euclidean]
-      constructor
-      · exact hA₀
-      · change matrixToEuclidean
-          (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) A₀) ∈
-            hamiltonIveyConvexMatrixRegionEuclidean K τ
-        rw [hmat]
-        rw [matrixToEuclidean_euclideanToMatrix]
-        exact hq
-    · change matrixToEuclidean
-          (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) A₀) = q
-      rw [hmat]
-      exact matrixToEuclidean_euclideanToMatrix q
+
+private theorem infDist_subtype_eq_of_subset {E : Type*} [PseudoMetricSpace E]
+    {s T : Set E} (hT : T ⊆ s) {x : E} (hx : x ∈ s) :
+    Metric.infDist (⟨x, hx⟩ : s) (Subtype.val ⁻¹' T) = Metric.infDist x T := by
+  by_cases hne : T.Nonempty
+  · have hpre : (Subtype.val ⁻¹' T : Set s).Nonempty := by
+      obtain ⟨y, hy⟩ := hne
+      exact ⟨⟨y, hT hy⟩, hy⟩
+    apply le_antisymm
+    · refine le_of_forall_pos_le_add ?_
+      intro ε hε
+      obtain ⟨y, hyT, hy⟩ :=
+        (Metric.infDist_lt_iff hne).mp (lt_add_of_pos_right _ hε)
+      have hb : (⟨y, hT hyT⟩ : s) ∈ Subtype.val ⁻¹' T := hyT
+      have h := Metric.infDist_le_dist_of_mem (x := (⟨x, hx⟩ : s))
+        (y := (⟨y, hT hyT⟩ : s)) hb
+      have hd : dist (⟨x, hx⟩ : s) (⟨y, hT hyT⟩ : s) = dist x y := rfl
+      rw [hd] at h
+      linarith
+    · refine le_of_forall_pos_le_add ?_
+      intro ε hε
+      obtain ⟨b, hb, hbdist⟩ :=
+        (Metric.infDist_lt_iff hpre).mp (lt_add_of_pos_right _ hε)
+      have h := Metric.infDist_le_dist_of_mem (s := T) (x := x) hb
+      have hd : dist x (b : E) = dist (⟨x, hx⟩ : s) b := rfl
+      rw [hd] at h
+      linarith
+  · rw [not_nonempty_iff_eq_empty] at hne
+    subst T
+    simp [Metric.infDist_empty]
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
 theorem infDist_fiberHamiltonIveyRegion_eq_two_mul_matrixInfDist_of_orthonormal
@@ -734,6 +780,8 @@ theorem infDist_fiberHamiltonIveyRegion_eq_two_mul_matrixInfDist_of_orthonormal
         (matrixToEuclidean (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) A))
         (hamiltonIveyConvexMatrixRegionEuclidean K τ) := by
   classical
+  have _ : 0 < K := hK
+  have _ : 0 ≤ τ := hτ
   let _ : InnerProductSpace.Core ℝ (Tensor04At (I := I) (M := M) x) :=
     (tensor0SMetricData (I := I) g x 4).toCore
   let _ : NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
@@ -742,68 +790,52 @@ theorem infDist_fiberHamiltonIveyRegion_eq_two_mul_matrixInfDist_of_orthonormal
   let _ : InnerProductSpace ℝ (Tensor04At (I := I) (M := M) x) :=
     @InnerProductSpace.ofCore ℝ (Tensor04At (I := I) (M := M) x)
       inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) g x 4).toCore.toCore
-  let C : Set (Tensor04At (I := I) (M := M) x) :=
-    fiberHamiltonIveyRegion (I := I) basisAt K τ x
-  let S : Set (EuclideanSpace ℝ (Fin 3 × Fin 3)) :=
-    hamiltonIveyConvexMatrixRegionEuclidean K τ
+  let N := algebraicCurvatureTensorSubmodule (I := I) (M := M) x
+  let L : N →ₗ[ℝ] EuclideanSpace ℝ (Fin 3 × Fin 3) :=
+    curvatureMatrixLinearMap (I := I) (M := M) basisAt x
   let m : Tensor04At (I := I) (M := M) x → EuclideanSpace ℝ (Fin 3 × Fin 3) :=
     fun B => matrixToEuclidean (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x) B)
-  have himg : (fun B : algebraicCurvatureTensorSubmodule (I := I) (M := M) x =>
-        m (B : Tensor04At (I := I) (M := M) x)) ''
-      ((fun B : algebraicCurvatureTensorSubmodule (I := I) (M := M) x =>
-        (B : Tensor04At (I := I) (M := M) x)) ⁻¹' C) = S := by
-    simpa [C, S, m] using fiberHamiltonIveyRegion_matrixImage_eq_regionEuclidean_of_orthonormal
-      (I := I) g x basisAt horth K τ
-  have hdist : ∀ (B : Tensor04At (I := I) (M := M) x),
-      B ∈ C → dist A B = 2 * dist (m A) (m B) := by
-    intro B hB
-    have hBmem := hB
-    change B ∈ fiberHamiltonIveyRegion (I := I) basisAt K τ x at hBmem
-    rw [fiberHamiltonIveyRegion_eq_inter_preimage_euclidean] at hBmem
-    have hB' : B ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x := hBmem.1
-    have hd := dist_algebraicCurvatureTensor_eq_two_mul_matrixDist_of_orthonormal (I := I) (M := M)
-      g x (basisAt x) horth ⟨A, hA⟩ ⟨B, hB'⟩
-    simpa [m] using hd
-  have hS_ne : S.Nonempty := nonempty_hamiltonIveyConvexMatrixRegionEuclidean hK hτ
-  have hC_ne : C.Nonempty := by
-    exact nonempty_fiberHamiltonIveyRegion (I := I) basisAt hK hτ x
-  apply le_antisymm
-  · have hle : ∀ q : EuclideanSpace ℝ (Fin 3 × Fin 3), q ∈ S →
-        Metric.infDist A C ≤ 2 * dist (m A) q := by
-      intro q hq
-      have hq' : q ∈ (fun B : algebraicCurvatureTensorSubmodule (I := I) (M := M) x =>
-            m (B : Tensor04At (I := I) (M := M) x)) ''
-          ((fun B : algebraicCurvatureTensorSubmodule (I := I) (M := M) x =>
-            (B : Tensor04At (I := I) (M := M) x)) ⁻¹' C) := by
-        rwa [← himg] at hq
-      rcases hq' with ⟨B, hBpre, hBq⟩
-      have hBmem : (B : Tensor04At (I := I) (M := M) x) ∈ C := Set.mem_preimage.mp hBpre
-      have hd := hdist (B : Tensor04At (I := I) (M := M) x) hBmem
-      have hd' : dist A (B : Tensor04At (I := I) (M := M) x) = 2 * dist (m A) q := by
-        simpa [hBq] using hd
-      have h1 : Metric.infDist A C ≤ dist A (B : Tensor04At (I := I) (M := M) x) :=
-        Metric.infDist_le_dist_of_mem hBmem
-      have h1' : Metric.infDist A C ≤ 2 * dist (m A) q := by
-        simpa [hd'] using h1
-      exact h1'
-    have h2 : (Metric.infDist A C) / 2 ≤ Metric.infDist (m A) S := by
-      exact (Metric.le_infDist hS_ne).mpr (by
-        intro q hq
-        have hle' := hle q hq
-        exact (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mpr (by simpa [mul_comm] using hle'))
-    nlinarith
-  · have hle : ∀ (B : Tensor04At (I := I) (M := M) x), B ∈ C →
-        2 * Metric.infDist (m A) S ≤ dist A B := by
-      intro B hB
-      have hBsub : B ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-        (mem_fiberHamiltonIveyRegion (I := I) basisAt K τ x B).mp hB |>.1
-      have hBm : m B ∈ S := by
-        exact (mem_fiberHamiltonIveyRegion (I := I) basisAt K τ x B).mp hB |>.2
-      have hd := hdist B hB
-      have h1 : Metric.infDist (m A) S ≤ dist (m A) (m B) :=
-        Metric.infDist_le_dist_of_mem hBm
-      nlinarith
-    exact (Metric.le_infDist hC_ne).mpr hle
+  let S : Set (EuclideanSpace ℝ (Fin 3 × Fin 3)) :=
+    hamiltonIveyConvexMatrixRegionEuclidean K τ
+  let a : N := ⟨A, hA⟩
+  have hzero : matrixToEuclidean
+      (tensor04CurvatureOperatorMatrixAt (I := I) (basisAt x)
+        (0 : Tensor04At (I := I) (M := M) x)) = 0 := by
+    ext ij
+    simp [matrixToEuclidean, tensor04CurvatureOperatorMatrixAt, tensor04StandardAt]
+  have hL : ∀ B : N, ‖B‖ = 2 * ‖L B‖ := by
+    intro B
+    have h := dist_algebraicCurvatureTensor_eq_two_mul_matrixDist_of_orthonormal
+      (I := I) (M := M) g x (basisAt x) horth B 0
+    simpa [L, curvatureMatrixLinearMap, dist_eq_norm, hzero] using h
+  have himg : (fun B : N => L B) ''
+      ((fun B : N => (B : Tensor04At (I := I) (M := M) x)) ⁻¹'
+        fiberHamiltonIveyRegion (I := I) basisAt K τ x) = S := by
+    simpa [L, m, S, curvatureMatrixLinearMap, fiberHamiltonIveyRegion] using
+      fiberHamiltonIveyRegion_matrixImage_eq_regionEuclidean_of_orthonormal
+        (I := I) g x basisAt horth K τ
+  have hsurj : ∀ z ∈ S, ∃ B : N, L B = z := by
+    intro z hz
+    have hz' : z ∈ (fun B : N => L B) ''
+        ((fun B : N => (B : Tensor04At (I := I) (M := M) x)) ⁻¹'
+          fiberHamiltonIveyRegion (I := I) basisAt K τ x) := by
+      rwa [himg]
+    rcases hz' with ⟨B, -, hBz⟩
+    exact ⟨B, hBz⟩
+  have hmain := Metric.infDist_preimage_eq_mul_infDist_of_norm_smul L (c := 2)
+    (by norm_num) hL S hsurj a
+  rw [fiberHamiltonIveyRegion_eq_inter_preimage_euclidean]
+  change Metric.infDist A (N ∩ m ⁻¹' S) = 2 * Metric.infDist (m A) S
+  have hset : L ⁻¹' S =
+      Subtype.val ⁻¹' ((N : Set (Tensor04At (I := I) (M := M) x)) ∩ m ⁻¹' S) := by
+    ext B
+    simp [L, curvatureMatrixLinearMap, m]
+  rw [← infDist_subtype_eq_of_subset (s := N)
+    (T := (N : Set (Tensor04At (I := I) (M := M) x)) ∩ m ⁻¹' S)
+    (x := A) inter_subset_left hA]
+  have hmain' := hmain
+  rw [hset] at hmain'
+  exact hmain'
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
     [SigmaCompactSpace M] [T2Space M] in

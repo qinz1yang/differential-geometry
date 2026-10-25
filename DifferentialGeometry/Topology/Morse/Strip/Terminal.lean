@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
+import DifferentialGeometry.Analysis.ODE.Comparison
 
 namespace DifferentialGeometry.Topology
 
@@ -23,34 +24,33 @@ theorem normSq_posPart_mul_le {r₀ θ₀ : ℝ} (hr₀ : 0 < r₀) {γ : ℝ �
     {T : ℝ} (hT : 0 ≤ T) (hγ : ∀ t ∈ Icc 0 T, HasDerivAt γ (modelField k r₀ (γ t)) t)
     (hθ : ∀ t ∈ Icc 0 T, θ₀ ≤ theta r₀ (γ t)) :
     ‖posPart hk (γ T)‖ ^ 2 * (1 + 2 * θ₀ * T) ≤ ‖posPart hk (γ 0)‖ ^ 2 := by
-  have hanti := normSq_posPart_antitoneOn hk hr₀ hγ
-  have hc0 : 0 ≤ ‖posPart hk (γ T)‖ ^ 2 := sq_nonneg _
-  have hd : ∀ t ∈ Icc 0 T, HasDerivAt
-      (fun s => ‖posPart hk (γ s)‖ ^ 2 + 2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2 * s)
-      (-(2 * theta r₀ (γ t) * ‖posPart hk (γ t)‖ ^ 2) + 2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2) t := by
-    intro t ht
-    have := (hasDerivAt_normSq_posPart_curve hk hγ ht).add
-      ((hasDerivAt_id' (x := t)).const_mul (2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2))
-    rw [mul_one] at this
-    exact this
-  have hm : AntitoneOn
-      (fun s => ‖posPart hk (γ s)‖ ^ 2 + 2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2 * s) (Icc 0 T) := by
-    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 T)
-      (f' := fun t => -(2 * theta r₀ (γ t) * ‖posPart hk (γ t)‖ ^ 2) +
-        2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2)
-      (HasDerivAt.continuousOn hd) (fun t ht => ?_) (fun t ht => ?_)
-    · rw [interior_Icc] at ht
-      exact (hd t (Ioo_subset_Icc_self ht)).hasDerivWithinAt
-    · rw [interior_Icc] at ht
-      have ht' := Ioo_subset_Icc_self ht
-      have h1 := hθ t ht'
-      have h2 : ‖posPart hk (γ T)‖ ^ 2 ≤ ‖posPart hk (γ t)‖ ^ 2 :=
-        hanti ht' (right_mem_Icc.2 hT) ht'.2
-      have h4 : 0 ≤ theta r₀ (γ t) := (theta_pos hr₀ _).le
-      nlinarith [mul_le_mul h1 h2 hc0 h4]
-  have := hm (left_mem_Icc.2 hT) (right_mem_Icc.2 hT) hT
-  simp only [mul_zero, add_zero] at this
-  linarith
+  by_cases hθ₀ : 0 ≤ θ₀
+  · refine DifferentialGeometry.Analysis.ODE.mul_one_add_le_of_hasDerivAt_le
+      (B := fun t => ‖posPart hk (γ t)‖ ^ 2)
+      (B' := fun t => -(2 * theta r₀ (γ t) * ‖posPart hk (γ t)‖ ^ 2))
+      (c := 2 * θ₀) (T := T) ?_ hT ?_ ?_ ?_ ?_
+    · linarith
+    · exact HasDerivAt.continuousOn fun t ht =>
+        hasDerivAt_normSq_posPart_curve hk hγ ht
+    · intro t ht
+      exact hasDerivAt_normSq_posPart_curve hk hγ (Ioo_subset_Icc_self ht)
+    · intro t ht
+      have hθt := hθ t (Ioo_subset_Icc_self ht)
+      have hB : 0 ≤ ‖posPart hk (γ t)‖ ^ 2 := sq_nonneg _
+      nlinarith [mul_le_mul_of_nonneg_right hθt hB]
+    · intro t ht
+      exact sq_nonneg _
+  · have hanti := normSq_posPart_antitoneOn hk hr₀ hγ
+    have hBT : ‖posPart hk (γ T)‖ ^ 2 ≤ ‖posPart hk (γ 0)‖ ^ 2 :=
+      hanti (left_mem_Icc.2 hT) (right_mem_Icc.2 hT) hT
+    have hfac_le : 1 + 2 * θ₀ * T ≤ 1 := by nlinarith
+    by_cases hfac : 0 ≤ 1 + 2 * θ₀ * T
+    · have hB0 : 0 ≤ ‖posPart hk (γ 0)‖ ^ 2 := sq_nonneg _
+      have := mul_le_mul_of_nonneg_right hBT hfac
+      nlinarith
+    · have hnonpos : ‖posPart hk (γ T)‖ ^ 2 * (1 + 2 * θ₀ * T) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (le_of_not_ge hfac)
+      linarith [sq_nonneg (‖posPart hk (γ 0)‖ : ℝ)]
 
 end ModelField
 

@@ -50,6 +50,7 @@ import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -76,15 +77,10 @@ theorem mvfderiv_comp_hasFDerivAt {f : M → F} {x : M} (hf : MDifferentiableAt 
     {φ : F → G} {φ' : F →L[ℝ] G} (hφ : HasFDerivAt φ φ' (f x)) (v : TangentSpace I x) :
     mvfderiv I (fun y => φ (f y)) x v = φ' (mvfderiv I f x v) := by
   have h := hφ.hasMFDerivAt.comp x hf.hasMFDerivAt
-  rw [mvfderiv_apply, mvfderiv_apply]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply]
   change mfderiv I 𝓘(ℝ, G) (φ ∘ f) x v = _
   rw [h.mfderiv]
   rfl
-
-theorem mvfderiv_clm_comp {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
-    (A : F →L[ℝ] G) (v : TangentSpace I x) :
-    mvfderiv I (fun y => A (f y)) x v = A (mvfderiv I f x v) :=
-  mvfderiv_comp_hasFDerivAt hf A.hasFDerivAt v
 
 theorem mvfderiv_comp_hasDerivAt {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     {φ : ℝ → ℝ} {φ' : ℝ} (hφ : HasDerivAt φ φ' (f x)) (v : TangentSpace I x) :
@@ -134,7 +130,7 @@ theorem norm_mvfderiv_le_of_lipschitzOn_riem {W : Type*} [NormedAddCommGroup W]
   have hnu : ‖u‖ = 1 := by
     rw [hu, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr h0)]
   let A : W →L[ℝ] ℝ := innerSL ℝ u
-  have hA : mvfderiv I (fun y => A (f y)) x v = A w := mvfderiv_clm_comp hf A v
+  have hA : mvfderiv I (fun y => A (f y)) x v = A w := DifferentialGeometry.Analysis.mvfderiv_clm_comp A hf v
   have hAw : A w = ‖w‖ := by
     change inner ℝ u w = ‖w‖
     rw [hu, inner_smul_left, real_inner_self_eq_norm_sq]

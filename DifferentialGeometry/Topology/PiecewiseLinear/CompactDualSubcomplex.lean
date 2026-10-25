@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
+import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSpace
 
 open Set Topology
 
@@ -12,50 +13,36 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private theorem restrict_subcomplex_space (R A : Geometry.SimplicialComplex ℝ E3)
-    (hAR : A.faces ⊆ R.faces) : (restrict R A.space).space = A.space := by
-  rw [restrict_space_eq_inter_of_faces_subset R R A subset_rfl hAR]
-  exact inter_eq_right.mpr (space_mono_of_faces_subset hAR)
+    (hAR : A.faces ⊆ R.faces) : (restrict R A.space).space = A.space :=
+  isSubcomplexSpace_of_faces_subset R A hAR
 
 private theorem restrict_inter_space_of_restrict_space
     {R : Geometry.SimplicialComplex ℝ E3} {P Q : Set E3}
     (hP : (restrict R P).space = P) (hQ : (restrict R Q).space = Q) :
     (restrict R (P ∩ Q)).space = P ∩ Q := by
-  have h := restrict_space_eq_inter_of_faces_subset R (restrict R P) (restrict R Q)
-    (restrict_faces_subset R P) (restrict_faces_subset R Q)
-  simpa only [hQ, restrict_restrict, hP] using h
+  change IsSubcomplexSpace R (P ∩ Q)
+  exact isSubcomplexSpace_inter hP hQ
 
 private theorem restrict_iUnion_space_of_restrict_space
     {R : Geometry.SimplicialComplex ℝ E3} {I : Type*} {P : I → Set E3}
     (hP : ∀ i, (restrict R (P i)).space = P i) :
     (restrict R (⋃ i, P i)).space = ⋃ i, P i := by
-  refine Subset.antisymm (restrict_space_subset R _) (iUnion_subset fun i => ?_)
-  exact (hP i).symm.subset.trans (restrict_space_mono (subset_iUnion P i))
+  change IsSubcomplexSpace R (⋃ i, P i)
+  exact isSubcomplexSpace_iUnion hP
 
 private theorem restrict_closure_sdiff_of_restrict_spaces
     {R : Geometry.SimplicialComplex ℝ E3} [Finite R.faces] {P Q : Set E3}
     (hP : (restrict R P).space = P) (hQ : (restrict R Q).space = Q) :
     (restrict R (closure (P \ Q))).space = closure (P \ Q) := by
-  let A := restrict R P
-  let B := restrict R Q
-  let G := subcomplexGeneratedBy A B.facesᶜ
-  let _ : Finite A.faces := (restrict_faces_finite R P).to_subtype
-  have hAR : A.faces ⊆ R.faces := restrict_faces_subset R P
-  have hBR : B.faces ⊆ R.faces := restrict_faces_subset R Q
-  have hGR : G.faces ⊆ R.faces :=
-    (subcomplexGeneratedBy_faces_subset A B.facesᶜ).trans hAR
-  have hG : closure (P \ Q) = G.space := by
-    rw [← hP, ← hQ]
-    exact closure_space_sdiff_space_eq_subcomplexGeneratedBy R A B hAR hBR
-  rw [hG]
-  exact restrict_subcomplex_space R G hGR
+  change IsSubcomplexSpace R (closure (P \ Q))
+  exact isSubcomplexSpace_closure_sdiff hP hQ
 
 private theorem restrict_frontier_of_restrict_space
     {R : Geometry.SimplicialComplex ℝ E3} [Finite R.faces] {P : Set E3}
     (hP : (restrict R P).space = P) :
     (restrict R (frontier P)).space = frontier P := by
-  let _ : Finite (restrict R P).faces := (restrict_faces_finite R P).to_subtype
-  simpa only [hP] using restrict_space_frontier_of_faces_subset R (restrict R P)
-    (restrict_faces_subset R P)
+  change IsSubcomplexSpace R (frontier P)
+  exact isSubcomplexSpace_frontier hP
 
 theorem restrict_compactDualCutCell_space
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]

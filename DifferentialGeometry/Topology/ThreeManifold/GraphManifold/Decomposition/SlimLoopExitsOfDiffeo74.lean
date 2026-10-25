@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleBinderECM
+import DifferentialGeometry.Topology.Connected.OpenMap
 
 set_option autoImplicit false
 
@@ -26,68 +27,33 @@ theorem isPreconnected_of_circleSubmersion74 {O : Set X} (hO : IsOpen O) (hc : I
     {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)
     (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x))
     (hF : IsPreconnected {x | x ∈ O ∧ p x = 1}) : IsPreconnected O := by
-  have hopen := (isOpenMap_of_mfderiv_surjective (hp.of_le (by norm_num)) hO hsub).1
-  have key : ∀ u v : Set X, IsOpen u → IsOpen v → O ⊆ u ∪ v → O ∩ (u ∩ v) = ∅ →
-      {x | x ∈ O ∧ p x = 1} ⊆ u → O ⊆ u := by
-    intro u v hu hv hcov hdis hFu
-    set A : Set X := O ∩ vᶜᶜ with hA
-    have hAeq : O ∩ v = O \ u := by
-      ext x
+  by_cases hOempty : O = ∅
+  · rw [hOempty]
+    exact isPreconnected_empty
+  have hopenSub := (isOpenMap_of_mfderiv_surjective (hp.of_le (by norm_num)) hO hsub).1
+  have hopen : ∀ U, IsOpen U → U ⊆ O → IsOpen (p '' U) := by
+    intro U hU hUO
+    have hpre : IsOpen ((Subtype.val : O → X) ⁻¹' U) := hU.preimage continuous_subtype_val
+    have h := hopenSub _ hpre
+    have hEq : (O.domRestrict p) '' ((Subtype.val : O → X) ⁻¹' U) = p '' U := by
+      ext y
       constructor
-      · rintro ⟨hxO, hxv⟩
-        refine ⟨hxO, fun hxu => ?_⟩
-        have : x ∈ O ∩ (u ∩ v) := ⟨hxO, hxu, hxv⟩
-        rw [hdis] at this
-        exact this
-      · rintro ⟨hxO, hxu⟩
-        exact ⟨hxO, (hcov hxO).resolve_left hxu⟩
-    have hAopen : IsOpen (O ∩ v) := hO.inter hv
-    have hAcomp : IsCompact (O ∩ v) := by
-      rw [hAeq]
-      exact hc.diff hu
-    have himg : IsOpen (p '' (O ∩ v)) := by
-      have h1 : IsOpen ((Subtype.val : O → X) ⁻¹' (O ∩ v)) := hAopen.preimage continuous_subtype_val
-      have h2 := hopen _ h1
-      have h3 : (O.domRestrict p) '' ((Subtype.val : O → X) ⁻¹' (O ∩ v)) = p '' (O ∩ v) := by
-        ext y
-        constructor
-        · rintro ⟨⟨x, hxO⟩, hx, rfl⟩
-          exact ⟨x, hx, rfl⟩
-        · rintro ⟨x, hx, rfl⟩
-          exact ⟨⟨x, hx.1⟩, hx, rfl⟩
-      rwa [h3] at h2
-    have hclosed : IsClosed (p '' (O ∩ v)) := by
-      have hcp : ContinuousOn p (O ∩ v) :=
-        (hp.continuousOn).mono inter_subset_left
-      exact (hAcomp.image_of_continuousOn hcp).isClosed
-    rcases isClopen_iff.mp ⟨hclosed, himg⟩ with hempty | huniv
-    · intro x hx
-      rcases hcov hx with hxu | hxv
-      · exact hxu
-      · have : p x ∈ p '' (O ∩ v) := ⟨x, ⟨hx, hxv⟩, rfl⟩
-        rw [hempty] at this
-        exact this.elim
-    · exfalso
-      have h1 : (1 : Circle) ∈ p '' (O ∩ v) := by rw [huniv]; trivial
-      obtain ⟨a, ⟨haO, hav⟩, hap⟩ := h1
-      have hau : a ∈ u := hFu ⟨haO, hap⟩
-      have : a ∈ O ∩ (u ∩ v) := ⟨haO, hau, hav⟩
-      rw [hdis] at this
-      exact this
-  rw [isPreconnected_iff_subset_of_disjoint]
-  intro u v hu hv hcov hdis
-  by_cases hFu : {x | x ∈ O ∧ p x = 1} ⊆ u
-  · exact Or.inl (key u v hu hv hcov hdis hFu)
-  · have hFv : {x | x ∈ O ∧ p x = 1} ⊆ v := by
-      rcases isPreconnected_iff_subset_of_disjoint.mp hF u v hu hv (fun x hx => hcov hx.1) (by
-        rw [← subset_empty_iff]
-        intro x hx
-        have : x ∈ O ∩ (u ∩ v) := ⟨hx.1.1, hx.2⟩
-        rw [hdis] at this
-        exact this) with h | h
-      · exact absurd h hFu
-      · exact h
-    exact Or.inr (key v u hv hu (by rwa [union_comm]) (by rwa [inter_comm v u]) hFv)
+      · rintro ⟨⟨x, hxO⟩, hx, rfl⟩
+        exact ⟨x, hx, rfl⟩
+      · rintro ⟨x, hxU, rfl⟩
+        exact ⟨⟨x, hUO hxU⟩, hxU, rfl⟩
+    rwa [hEq] at h
+  have hcont : ContinuousOn p O := hp.continuousOn
+  have hnonempty : (p '' O).Nonempty := by
+    obtain ⟨x, hx⟩ : O.Nonempty := Set.nonempty_iff_ne_empty.mpr hOempty
+    exact ⟨p x, x, hx, rfl⟩
+  have hopenO : IsOpen (p '' O) := hopen O hO subset_rfl
+  have hclosedO : IsClosed (p '' O) := (hc.image_of_continuousOn hcont).isClosed
+  have huniv : p '' O = univ := IsClopen.eq_univ ⟨hclosedO, hopenO⟩ hnonempty
+  have hy : ∃ x ∈ O, p x = 1 := by
+    have h1 : (1 : Circle) ∈ p '' O := by rw [huniv]; exact mem_univ 1
+    exact h1
+  exact isPreconnected_of_isOpenMap_of_preconnected_fiber hO hc hcont hopen hy hF
 
 end Connected
 

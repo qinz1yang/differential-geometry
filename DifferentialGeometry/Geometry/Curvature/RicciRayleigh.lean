@@ -30,6 +30,7 @@ import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -66,6 +67,39 @@ theorem upperRicciTensorAt_apply
     metricRicciAt g x (vec2 (I := 𝓡 3) v w) = _
   rw [metricRicciAt_apply_eq_ricciTensor g x v w]
 
+private noncomputable def upperRicciBilin
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
+    TangentSpace (𝓡 3) x →L[ℝ] TangentSpace (𝓡 3) x →L[ℝ] ℝ :=
+  (metricScalarAt g x / 2) • g.inner x - ricciTensor g x
+
+private noncomputable def upperRicciEndo
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
+    TangentSpace (𝓡 3) x →L[ℝ] TangentSpace (𝓡 3) x :=
+  ((metricFlatMap (I := 𝓡 3) g x).symm.toLinearMap.comp
+    ((ContinuousLinearMap.coeLM ℝ).comp
+      (upperRicciBilin g x).toLinearMap)).toContinuousLinearMap
+
+private theorem upperRicciEndo_inner
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
+    (v w : TangentSpace (𝓡 3) x) :
+    g.inner x (upperRicciEndo g x v) w = upperRicciBilin g x v w := by
+  change g.inner x (metricSharp (I := 𝓡 3) g x (upperRicciBilin g x v)) w =
+    upperRicciBilin g x v w
+  exact inner_metricSharp (I := 𝓡 3) g x (upperRicciBilin g x v) w
+
+private theorem upperRicciBilin_symm
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
+    (v w : TangentSpace (𝓡 3) x) :
+    upperRicciBilin g x v w = upperRicciBilin g x w v := by
+  simp only [upperRicciBilin, sub_apply, smul_apply, smul_eq_mul]
+  rw [g.symm x v w, ricciTensor_symm g x v w]
+
+private theorem upperRicciEndo_symm
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
+    (v w : TangentSpace (𝓡 3) x) :
+    g.inner x (upperRicciEndo g x v) w = g.inner x (upperRicciEndo g x w) v := by
+  rw [upperRicciEndo_inner, upperRicciEndo_inner, upperRicciBilin_symm]
+
 theorem continuous_upperRicciRayleighAt_unitSphere
     (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
     Continuous (fun v : ↥(Metric.sphere (0 : E3) 1) => upperRicciRayleighAt g x v.val) := by
@@ -79,18 +113,6 @@ theorem continuous_upperRicciRayleighAt_unitSphere
     ((continuous_const (y := ricciTensor g x)).clm_apply hv).clm_apply hv
   exact ((continuous_const.mul hd).sub hRic).div hd
     (fun v => ne_of_gt (g.pos x v.val (Metric.ne_of_mem_sphere v.property one_ne_zero)))
-
-theorem exists_unitSphere_minimizer_upperRicciRayleighAt
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
-    ∃ v : ↥(Metric.sphere (0 : E3) 1),
-      leastUpperRicciAt g x = upperRicciRayleighAt g x v.val ∧
-      ∀ w : ↥(Metric.sphere (0 : E3) 1),
-        upperRicciRayleighAt g x v.val ≤ upperRicciRayleighAt g x w.val := by
-  obtain ⟨v, _hv, hval, hmin⟩ :=
-    (isCompact_univ : IsCompact (Set.univ : Set ↥(Metric.sphere (0 : E3) 1))).exists_sInf_image_eq_and_le unitSphere_univ_nonempty
-        (continuous_upperRicciRayleighAt_unitSphere g x).continuousOn
-  refine ⟨v, ?_, fun w => hmin w (Set.mem_univ w)⟩
-  simpa only [leastUpperRicciAt, Set.image_univ] using hval
 
 theorem upperRicciRayleighAt_smul
     (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
@@ -110,6 +132,155 @@ theorem upperRicciRayleighAt_smul
       c ^ 2 * Ric v v =
       c ^ 2 * (metricScalarAt g x / 2 * B v v - Ric v v) by ring]
   exact mul_div_mul_left _ _ (pow_ne_zero 2 hc)
+
+private theorem image_upperRicciRayleighAt_eq_image_sphere
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) {r : ℝ} (hr : 0 < r) :
+    upperRicciRayleighAt g x '' {0}ᶜ =
+      upperRicciRayleighAt g x '' Metric.sphere (0 : E3) r := by
+  ext a
+  constructor
+  · rintro ⟨v, hv : v ≠ 0, rfl⟩
+    let c : ℝ := ‖v‖⁻¹ * r
+    have hc : c ≠ 0 :=
+      mul_ne_zero (inv_ne_zero (norm_ne_zero_iff.mpr hv)) hr.ne' 
+    refine ⟨c • v, ?_, ?_⟩
+    · rw [mem_sphere_zero_iff_norm]
+      have hvnorm : 0 < ‖v‖ := norm_pos_iff.mpr hv
+      rw [norm_smul, Real.norm_eq_abs,
+        abs_of_pos (mul_pos (inv_pos.mpr hvnorm) hr)]
+      field_simp [c]
+    · rw [upperRicciRayleighAt_smul g x v c hc]
+  · rintro ⟨v, hv, rfl⟩
+    exact ⟨v, Metric.ne_of_mem_sphere hv hr.ne', rfl⟩
+
+private theorem leastUpperRicciAt_eq_iInf_upper
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
+    leastUpperRicciAt g x =
+      ⨅ v : {v : E3 // v ≠ 0}, upperRicciRayleighAt g x v := by
+  have hsphere : Set.range (fun v : ↥(Metric.sphere (0 : E3) 1) =>
+      upperRicciRayleighAt g x v.val) =
+      upperRicciRayleighAt g x '' Metric.sphere (0 : E3) 1 := by
+    ext a
+    constructor
+    · rintro ⟨v, rfl⟩
+      exact ⟨v, v.property, rfl⟩
+    · rintro ⟨v, hv, rfl⟩
+      exact ⟨⟨v, hv⟩, rfl⟩
+  have hnonzero : (⨅ v : {v : E3 // v ≠ 0}, upperRicciRayleighAt g x v) =
+      sInf (upperRicciRayleighAt g x '' {0}ᶜ) := by
+    rw [show (⨅ v : {v : E3 // v ≠ 0}, upperRicciRayleighAt g x v) =
+      sInf (Set.range fun v : {v : E3 // v ≠ 0} => upperRicciRayleighAt g x v.val)
+      from rfl]
+    congr 1
+    ext a
+    constructor
+    · rintro ⟨v, rfl⟩
+      exact ⟨v, v.property, rfl⟩
+    · rintro ⟨v, hv, rfl⟩
+      exact ⟨⟨v, hv⟩, rfl⟩
+  rw [leastUpperRicciAt, hsphere, hnonzero,
+    image_upperRicciRayleighAt_eq_image_sphere g x (r := 1) zero_lt_one]
+
+theorem exists_unitSphere_minimizer_upperRicciRayleighAt
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
+    ∃ v : ↥(Metric.sphere (0 : E3) 1),
+      leastUpperRicciAt g x = upperRicciRayleighAt g x v.val ∧
+      ∀ w : ↥(Metric.sphere (0 : E3) 1),
+        upperRicciRayleighAt g x v.val ≤ upperRicciRayleighAt g x w.val :=
+  let stdNorm : E3 → ℝ := fun v => ‖v‖
+  have stdNorm_pos : ∀ v : E3, v ≠ 0 → 0 < stdNorm v := by
+    intro v hv
+    exact norm_pos_iff.mpr hv
+  have stdNorm_smul : ∀ (c : ℝ) (v : E3),
+      stdNorm (c • v) = |c| * stdNorm v := by
+    intro c v
+    exact norm_smul c v
+  have stdNorm_mem_sphere : ∀ v : E3, stdNorm v = 1 →
+      v ∈ Metric.sphere (0 : E3) 1 := by
+    intro v hv
+    simpa only [stdNorm, Metric.mem_sphere, dist_zero_right] using hv
+  have stdNorm_eq_one : ∀ v : E3, v ∈ Metric.sphere (0 : E3) 1 →
+      stdNorm v = 1 := by
+    intro v hv
+    simpa only [stdNorm, Metric.mem_sphere, dist_zero_right] using hv
+  let C₀ := (g.toRiemannianMetric).toCore x
+  letI : NormedAddCommGroup (TangentSpace (𝓡 3) x) :=
+    C₀.toNormedAddCommGroupOfTopology
+      (g.toRiemannianMetric.continuousAt x)
+      (g.toRiemannianMetric.isVonNBounded x)
+  letI : InnerProductSpace ℝ (TangentSpace (𝓡 3) x) :=
+    InnerProductSpace.ofCoreOfTopology C₀
+      (g.toRiemannianMetric.continuousAt x)
+      (g.toRiemannianMetric.isVonNBounded x)
+  by
+  classical
+  let T : TangentSpace (𝓡 3) x →L[ℝ] TangentSpace (𝓡 3) x := upperRicciEndo g x
+  have hinner : ∀ v w : TangentSpace (𝓡 3) x, inner ℝ v w = g.inner x v w :=
+    fun v w => rfl
+  have hTq (v : TangentSpace (𝓡 3) x) :
+      T.rayleighQuotient v = upperRicciRayleighAt g x v := by
+    rw [ContinuousLinearMap.rayleighQuotient]
+    rw [ContinuousLinearMap.reApplyInnerSelf_apply]
+    simp only [RCLike.re_to_real]
+    rw [show inner ℝ (T v) v = g.inner x (T v) v from hinner _ _]
+    rw [show g.inner x (T v) v = upperRicciBilin g x v v from
+      upperRicciEndo_inner g x v v]
+    have hnorm : ‖v‖ ^ 2 = g.inner x v v := by
+      rw [← hinner v v, real_inner_self_eq_norm_sq]
+    rw [hnorm]
+    unfold upperRicciRayleighAt upperRicciBilin
+    rfl
+  have hleast : leastUpperRicciAt g x =
+      ⨅ v : {v : TangentSpace (𝓡 3) x // v ≠ 0}, T.rayleighQuotient v := by
+    rw [leastUpperRicciAt_eq_iInf_upper]
+    congr 1
+    ext v
+    exact (hTq v.val).symm
+  obtain ⟨v, hv, hval⟩ :=
+    @ContinuousLinearMap.exists_mem_sphere_eq_iInf_rayleighQuotient ℝ
+      (TangentSpace (𝓡 3) x) _ _ _ _
+      (Module.nontrivial_of_finrank_pos (by
+        rw [show Module.finrank ℝ (TangentSpace (𝓡 3) x) = Module.finrank ℝ E3 from rfl]
+        simp)) T
+  have hvnorm : ‖v‖ = 1 := by simpa using hv
+  have hquot : inner ℝ (T v) v = T.rayleighQuotient v := by
+    rw [ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply,
+      RCLike.re_to_real]
+    rw [show ‖v‖ ^ 2 = 1 by rw [hvnorm]; norm_num]
+    simp
+  have hval' : leastUpperRicciAt g x = upperRicciRayleighAt g x v := by
+    rw [hleast, ← hval, hquot, hTq]
+    simp only [RCLike.re_to_real]
+  let vE : E3 := show E3 from v
+  have hvalE : leastUpperRicciAt g x = upperRicciRayleighAt g x vE := hval'
+  have hvne_local : v ≠ 0 := by
+    intro h
+    rw [h] at hvnorm
+    norm_num at hvnorm
+  have hvne : vE ≠ 0 := hvne_local
+  have hstdpos : 0 < stdNorm vE := stdNorm_pos vE hvne
+  let w : E3 := (stdNorm vE)⁻¹ • vE
+  have hw_norm : stdNorm w = 1 := by
+    rw [show w = (stdNorm vE)⁻¹ • vE from rfl, stdNorm_smul]
+    rw [abs_inv, abs_of_pos hstdpos, inv_mul_cancel₀ hstdpos.ne']
+  have hw : w ∈ Metric.sphere (0 : E3) 1 := stdNorm_mem_sphere w hw_norm
+  have hwupper : upperRicciRayleighAt g x w = upperRicciRayleighAt g x vE := by
+    rw [show w = (stdNorm vE)⁻¹ • vE from rfl]
+    exact upperRicciRayleighAt_smul g x vE (stdNorm vE)⁻¹ (inv_ne_zero hstdpos.ne')
+  refine ⟨⟨w, hw⟩, ?_, ?_⟩
+  · change leastUpperRicciAt g x = upperRicciRayleighAt g x w
+    rw [hvalE, hwupper]
+  · intro w'
+    let w'T : TangentSpace (𝓡 3) x := show TangentSpace (𝓡 3) x from w'.val
+    have hw'T_ne : w'T ≠ 0 := by
+      intro h
+      have h' : w'.val = 0 := by
+        have hc := congrArg (fun z : TangentSpace (𝓡 3) x => (show E3 from z)) h
+        exact hc
+      exact (Metric.ne_of_mem_sphere w'.property one_ne_zero) h'
+    change upperRicciRayleighAt g x w ≤ upperRicciRayleighAt g x w'T
+    rw [hwupper, ← hvalE, hleast, ← hTq w'T]
+    exact T.iInf_rayleighQuotient_le hw'T_ne
 
 theorem leastUpperRicciAt_le_rayleigh
     (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)

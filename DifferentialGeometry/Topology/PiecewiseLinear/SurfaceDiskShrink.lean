@@ -94,7 +94,7 @@ theorem exists_isotopy_shrink_closedBall_embedding
   have hrange : ∀ m : ℝ, 0 ≤ m → m ≤ 1 → a < 1 - c * m ∧ 1 - c * m < b := by
     intro m h0 h1
     constructor <;> nlinarith
-  have hdist : ∀ x : Plane, a < ‖x‖ → dist x (radialBandDirection a x) = |‖x‖ - 1| := by
+  have hdist : ∀ x : Plane, a < ‖x‖ → dist x (DifferentialGeometry.Topology.radialBandDirection a x) = |‖x‖ - 1| := by
     intro x hx
     have hxpos : 0 < ‖x‖ := ha.trans hx
     have hid : ‖x‖ - 1 = (1 - ‖x‖⁻¹) * ‖x‖ := by
@@ -110,7 +110,7 @@ theorem exists_isotopy_shrink_closedBall_embedding
           G 0 = Homeomorph.refl S ∧
           (∃ K : Set S, IsCompact K ∧ K ⊆ W ∧ ∀ t, EqOn (G t) id Kᶜ) ∧
           G 1 '' range e =
-            e '' {v | ‖v.val‖ ≤ 1 - c * M (radialBandDirection a v.val)} := by
+            e '' {v | ‖v.val‖ ≤ 1 - c * M (DifferentialGeometry.Topology.radialBandDirection a v.val)} := by
     intro L
     induction L with
     | nil =>
@@ -155,8 +155,8 @@ theorem exists_isotopy_shrink_closedBall_embedding
       have hfix : ∀ t, EqOn (σ t) id Cᶜ ∧ EqOn (σ t).symm id Cᶜ := by
         intro t
         have hpt : ∀ x : Plane, x ∉ C →
-            radialBandPush a b (fun y => P (t, y)) (fun y => Q (t, y)) x = x ∧
-            radialBandPush a b (fun y => Q (t, y)) (fun y => P (t, y)) x = x := by
+            DifferentialGeometry.Topology.radialBandPush a b (fun y => P (t, y)) (fun y => Q (t, y)) x = x ∧
+            DifferentialGeometry.Topology.radialBandPush a b (fun y => Q (t, y)) (fun y => P (t, y)) x = x := by
           intro x hx
           rcases le_or_gt ‖x‖ a with hxa | hxa
           · exact ⟨radialBandPush_of_norm_le (fun y => (hP (t, y)).1) hxa,
@@ -164,19 +164,19 @@ theorem exists_isotopy_shrink_closedBall_embedding
           rcases le_or_gt b ‖x‖ with hxb | hxb
           · exact ⟨radialBandPush_of_le_norm (fun y => (hP (t, y)).2) hxb,
               radialBandPush_of_le_norm (fun y => (hQ (t, y)).2) hxb⟩
-          have hβ0 : β u (radialBandDirection a x) = 0 := by
+          have hβ0 : β u (DifferentialGeometry.Topology.radialBandDirection a x) = 0 := by
             by_contra hne
             have hlt := hβpos u _ (lt_of_le_of_ne (hβ01 u _).1 (Ne.symm hne))
             apply hx
             rw [mem_closedBall]
             have h1 := hdist x hxa
             have h2 : |‖x‖ - 1| < ε := abs_sub_lt_iff.mpr ⟨by linarith, by linarith⟩
-            calc dist x u ≤ dist x (radialBandDirection a x) +
-                  dist (radialBandDirection a x) u := dist_triangle _ _ _
+            calc dist x u ≤ dist x (DifferentialGeometry.Topology.radialBandDirection a x) +
+                  dist (DifferentialGeometry.Topology.radialBandDirection a x) u := dist_triangle _ _ _
               _ ≤ δ / 2 := by rw [h1]; linarith
-          have hPQ : P (t, radialBandDirection a x) = Q (t, radialBandDirection a x) := by
-            change 1 - c * M' (radialBandDirection a x) = 1 - c * max (M' (radialBandDirection a x))
-              (max 0 (min 1 t) * β u (radialBandDirection a x))
+          have hPQ : P (t, DifferentialGeometry.Topology.radialBandDirection a x) = Q (t, DifferentialGeometry.Topology.radialBandDirection a x) := by
+            change 1 - c * M' (DifferentialGeometry.Topology.radialBandDirection a x) = 1 - c * max (M' (DifferentialGeometry.Topology.radialBandDirection a x))
+              (max 0 (min 1 t) * β u (DifferentialGeometry.Topology.radialBandDirection a x))
             rw [hβ0, mul_zero, max_eq_left (hM'01 _).1]
           exact ⟨radialBandPush_of_eq hPQ, radialBandPush_of_eq hPQ.symm⟩
         exact ⟨fun x hx => by rw [(hσeq t x).1]; exact (hpt x hx).1,
@@ -240,38 +240,38 @@ theorem exists_isotopy_shrink_closedBall_embedding
       ext y
       constructor
       · rintro ⟨_, ⟨v, hv, rfl⟩, rfl⟩
-        have hle : Q (1, radialBandDirection a v.val) ≤ P (1, radialBandDirection a v.val) := by
+        have hle : Q (1, DifferentialGeometry.Topology.radialBandDirection a v.val) ≤ P (1, DifferentialGeometry.Topology.radialBandDirection a v.val) := by
           rw [hQ1]
           change _ ≤ 1 - c * M' _
-          nlinarith [le_max_left (M' (radialBandDirection a v.val))
-            (β u (radialBandDirection a v.val))]
+          nlinarith [le_max_left (M' (DifferentialGeometry.Topology.radialBandDirection a v.val))
+            (β u (DifferentialGeometry.Topology.radialBandDirection a v.val))]
         have hnorm : ‖σ 1 v.val‖ ≤ ‖v.val‖ := by
           rw [(hσeq 1 _).1]
           exact norm_radialBandPush_le_norm ha (fun y => hP (1, y)) (fun y => hQ (1, y)) hle
         have hv1 : σ 1 v.val ∈ closedBall (0 : Plane) 1 :=
           mem_closedBall_zero_iff.mpr (hnorm.trans (mem_closedBall_zero_iff.mp v.2))
         refine ⟨⟨σ 1 v.val, hv1⟩, ?_, (hJ1 v hv1).symm⟩
-        change ‖σ 1 v.val‖ ≤ 1 - c * max (M' (radialBandDirection a (σ 1 v.val)))
-          (β u (radialBandDirection a (σ 1 v.val)))
+        change ‖σ 1 v.val‖ ≤ 1 - c * max (M' (DifferentialGeometry.Topology.radialBandDirection a (σ 1 v.val)))
+          (β u (DifferentialGeometry.Topology.radialBandDirection a (σ 1 v.val)))
         rw [(hσeq 1 _).1, radialBandDirection_radialBandPush ha (fun y => hP (1, y))
           (fun y => hQ (1, y)), ← hQ1]
         exact norm_radialBandPush_le ha (fun y => hP (1, y)) (fun y => hQ (1, y)) hv
       · rintro ⟨v', hv', rfl⟩
-        have hv'Q : ‖v'.val‖ ≤ Q (1, radialBandDirection a v'.val) :=
+        have hv'Q : ‖v'.val‖ ≤ Q (1, DifferentialGeometry.Topology.radialBandDirection a v'.val) :=
           le_of_le_of_eq hv' (hQ1 _).symm
-        have hxn : ‖(σ 1).symm v'.val‖ ≤ 1 - c * M' (radialBandDirection a v'.val) := by
+        have hxn : ‖(σ 1).symm v'.val‖ ≤ 1 - c * M' (DifferentialGeometry.Topology.radialBandDirection a v'.val) := by
           rw [(hσeq 1 _).2]
           exact norm_radialBandPush_le ha (fun y => hQ (1, y)) (fun y => hP (1, y)) hv'Q
-        have hxd : radialBandDirection a ((σ 1).symm v'.val) =
-            radialBandDirection a v'.val := by
+        have hxd : DifferentialGeometry.Topology.radialBandDirection a ((σ 1).symm v'.val) =
+            DifferentialGeometry.Topology.radialBandDirection a v'.val := by
           rw [(hσeq 1 _).2]
           exact radialBandDirection_radialBandPush ha (fun y => hQ (1, y)) (fun y => hP (1, y)) _
         have hx1 : (σ 1).symm v'.val ∈ closedBall (0 : Plane) 1 :=
           mem_closedBall_zero_iff.mpr (hxn.trans (by
-            nlinarith [hM'01 (radialBandDirection a v'.val)]))
+            nlinarith [hM'01 (DifferentialGeometry.Topology.radialBandDirection a v'.val)]))
         have hσx : σ 1 ((σ 1).symm v'.val) = v'.val := (σ 1).apply_symm_apply _
         refine ⟨e ⟨(σ 1).symm v'.val, hx1⟩, ⟨⟨(σ 1).symm v'.val, hx1⟩, ?_, rfl⟩, ?_⟩
-        · change ‖(σ 1).symm v'.val‖ ≤ 1 - c * M' (radialBandDirection a ((σ 1).symm v'.val))
+        · change ‖(σ 1).symm v'.val‖ ≤ 1 - c * M' (DifferentialGeometry.Topology.radialBandDirection a ((σ 1).symm v'.val))
           rw [hxd]
           exact hxn
         · have hv1 : σ 1 ((σ 1).symm v'.val) ∈ closedBall (0 : Plane) 1 := by
@@ -295,19 +295,19 @@ theorem exists_isotopy_shrink_closedBall_embedding
   · intro hv
     rcases le_or_gt ‖v.val‖ a with hva | hva
     · linarith
-    · have hn1 : ‖radialBandDirection a v.val‖ = 1 := by
+    · have hn1 : ‖DifferentialGeometry.Topology.radialBandDirection a v.val‖ = 1 := by
         rw [radialBandDirection_of_lt hva, norm_smul, norm_inv, norm_norm,
           inv_mul_cancel₀ (ha.trans hva).ne']
       obtain ⟨u, huT, hud⟩ := mem_iUnion₂.mp (hTcov (mem_sphere_zero_iff_norm.mpr hn1))
-      have hM1 : M (radialBandDirection a v.val) = 1 := by
+      have hM1 : M (DifferentialGeometry.Topology.radialBandDirection a v.val) = 1 := by
         refine le_antisymm (hM01 _).2 ?_
-        calc (1 : ℝ) = β u (radialBandDirection a v.val) :=
+        calc (1 : ℝ) = β u (DifferentialGeometry.Topology.radialBandDirection a v.val) :=
               (hβone u _ (mem_ball.mp hud)).symm
-          _ ≤ M (radialBandDirection a v.val) := hMβ u (by simpa using huT) _
+          _ ≤ M (DifferentialGeometry.Topology.radialBandDirection a v.val) := hMβ u (by simpa using huT) _
       rw [hM1, mul_one] at hv
       exact hv
   · intro hv
-    have := (hM01 (radialBandDirection a v.val)).2
+    have := (hM01 (DifferentialGeometry.Topology.radialBandDirection a v.val)).2
     nlinarith
 
 end DifferentialGeometry.Topology.PiecewiseLinear

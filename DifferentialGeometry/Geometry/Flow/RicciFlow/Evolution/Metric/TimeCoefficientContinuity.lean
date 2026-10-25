@@ -2,6 +2,7 @@ import Mathlib.Topology.Instances.Matrix
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+import DifferentialGeometry.Analysis.InnerProductSpace.GramMatrix
 
 set_option autoImplicit false
 
@@ -59,31 +60,22 @@ theorem basis_repr_eq_sum_inverse_inner {n : ℕ} {x : M}
     (v : TangentSpace I x) (j : Fin n) :
     basis.repr v j = ∑ k : Fin n,
       basisInvMetric (I := I) g x basis j k * g.inner x v (basis k) := by
-  have hex (k : Fin n) : g.inner x v (basis k) =
-      ∑ l : Fin n, basis.repr v l * g.inner x (basis l) (basis k) := by
-    calc
-      g.inner x v (basis k) =
-          g.inner x (∑ l : Fin n, basis.repr v l • basis l) (basis k) :=
-        congrArg (fun w => g.inner x w (basis k)) (basis.sum_repr v).symm
-      _ = _ := by
-        simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul]
-  symm
-  calc
-    (∑ k : Fin n, basisInvMetric (I := I) g x basis j k * g.inner x v (basis k)) =
-        ∑ l : Fin n, basis.repr v l *
-          (∑ k : Fin n, basisInvMetric (I := I) g x basis j k *
-            g.inner x (basis k) (basis l)) := by
-      simp_rw [hex, Finset.mul_sum]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun l _ => ?_
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [g.symm x (basis l) (basis k)]
-      ring
-    _ = ∑ l : Fin n, basis.repr v l * (if j = l then 1 else 0) := by
-      exact Finset.sum_congr rfl fun l _ =>
-        congrArg (fun c => basis.repr v l * c)
-          (basisInvMetric_isInverse (I := I) g x basis j l).1
-    _ = basis.repr v j := by simp
+  classical
+  let B : LinearMap.BilinForm ℝ (TangentSpace I x) :=
+    LinearMap.mk₂ ℝ (fun y z => g.inner x y z)
+      (fun y z w => by simp [map_add, add_apply])
+      (fun c y z => by simp [map_smul, smul_apply])
+      (fun y z w => by simp [map_add])
+      (fun c y z => by simp [map_smul])
+  have hBsymm : B.IsSymm := ⟨fun y z => g.symm x y z⟩
+  have hBpos : ∀ y : TangentSpace I x, y ≠ 0 → 0 < B y y := fun y hy => g.pos x y hy
+  have h := Basis.repr_eq_sum_inv_bilin_mul (B := B) hBsymm hBpos basis v j
+  have hmatrix : LinearMap.BilinForm.toMatrix basis B =
+      Matrix.of (fun i j => g.inner x (basis i) (basis j)) := by
+    ext i j
+    simp [B, LinearMap.BilinForm.toMatrix_apply]
+  rw [basisInvMetric_eq_matrix_inv]
+  simpa [hmatrix, B] using h
 
 section Ricci
 

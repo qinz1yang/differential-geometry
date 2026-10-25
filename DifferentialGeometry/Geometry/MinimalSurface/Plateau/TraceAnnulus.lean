@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
 import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceReparametrization
 
 noncomputable section
 
@@ -26,6 +27,10 @@ theorem exists_spanning_disk_competitor_area_eq_of_smooth_positive_trace
   obtain ⟨Lγ, hLγ⟩ := regularLoop_riemannian_lipschitz g
     (⟨γ, hγ.of_le (by simp)⟩ : regularLoop E M)
   obtain ⟨K, hK⟩ := tracePhaseAnnulus_lipschitzOn_strip g hLγ hδlip
-  exact exists_spanningDiskCompetitor_of_tracePhase_lipschitz g hψ hl hδ hγ htrace hLip ⟨K, hK⟩
+  obtain ⟨C, hC⟩ := tracePhaseAnnulusStrip_lipschitz_of_strip g hK
+  exact exists_disk_trace_eq_area_eq_of_trace_eq_comp g
+    (fun θ => tracePhaseAnnulusStrip_zero hδ hl θ)
+    (fun θ => tracePhaseAnnulusStrip_one θ) htrace hLip ⟨C, hC⟩
+    (cylinderArea_tracePhaseAnnulusStrip_eq_zero g hγ hψ hδ)
 
 end DifferentialGeometry.Geometry

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.EMetricSpace.BoundedVariation
 import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
+import Mathlib.Topology.Order.ProjIcc
 
 set_option autoImplicit false
 
@@ -120,9 +121,24 @@ theorem exists_metric_segment_of_compact_arbitrarily_short_curves
   have hf1 : f 1 = b := tendsto_nhds_unique (hconv 1)
     (by simpa only [g, hτ1, hc1] using
       (tendsto_const_nhds : Tendsto (fun _ : ℕ => b) U (𝓝 b)))
-  refine ⟨f, hLip.continuous, hf0, hf1, hfK, ?_⟩
-  apply dist_eq_mul_of_lipschitz_interval f hLip
-  change dist (f 0) (f 1) = dist a b
-  rw [hf0, hf1]
+  let F : ℝ → X := Set.IccExtend zero_le_one f
+  have hF (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : F t = f ⟨t, ht⟩ :=
+    Set.IccExtend_of_mem zero_le_one f ht
+  have hFcont : Continuous F := continuous_IccExtend_iff.mpr hLip.continuous
+  exact exists_isometricSegment_of_compact_lipschitz_curves hK rfl (fun _ => F)
+    (fun _ => hFcont.continuousOn)
+    (fun _ s hs => by rw [hF s hs]; exact hfK ⟨s, hs⟩)
+    (fun _ => lipschitzOnWith_iff_dist_le_mul.mpr (by
+      intro s hs t ht
+      rw [hF s hs, hF t ht]
+      simpa only [Subtype.dist_eq] using hLip.dist_le_mul ⟨s, hs⟩ ⟨t, ht⟩))
+    (by
+      have h0 : F 0 = a := by rw [hF 0 (by norm_num)]; exact hf0
+      simpa only [h0] using
+        (tendsto_const_nhds : Tendsto (fun _ : ℕ => a) atTop (𝓝 a)))
+    (by
+      have h1 : F 1 = b := by rw [hF 1 (by norm_num)]; exact hf1
+      simpa only [h1] using
+        (tendsto_const_nhds : Tendsto (fun _ : ℕ => b) atTop (𝓝 b)))
 
 end Metric

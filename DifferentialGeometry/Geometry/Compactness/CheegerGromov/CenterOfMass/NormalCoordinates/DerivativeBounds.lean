@@ -118,8 +118,8 @@ private theorem normalChartCenterOfMassEquation_second_derivative_norm_le_aux
 
 section NormalCoordinateDerivativeBounds
 
-open Set Bundle Manifold
-open scoped Manifold ContDiff ENNReal
+open Set Bundle _root_.Manifold
+open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

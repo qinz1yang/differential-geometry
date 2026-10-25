@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
+import DifferentialGeometry.Geometry.Metric.Convergence.Pushforward
 
 set_option autoImplicit false
 
@@ -80,60 +81,8 @@ theorem tendsto_pushforward_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
       (𝓝 (⟨x₀, ζ₀⟩ : TangentBundle I N))) :
     Tendsto (fun k => (g k).inner (j k (x k)) (mfderiv I I (j k : N → M k) (x k) (ξ k))
       (mfderiv I I (j k : N → M k) (x k) (ζ k))) atTop (𝓝 (G.inner x₀ ξ₀ ζ₀)) := by
-  have : ProperSpace E := FiniteDimensional.proper ℝ E
-  have hproj := FiberBundle.continuous_proj E (TangentSpace I : N → Type _)
-  have hxlim : Tendsto x atTop (𝓝 x₀) := (hproj.tendsto _).comp hξ
-  have hxsrc : ∀ᶠ k in atTop, x k ∈ (chartAt H x₀).source :=
-    hxlim ((chartAt H x₀).open_source.mem_nhds (mem_chart_source H x₀))
-  have hjsrc : ∀ᶠ k in atTop, x k ∈ (j k).source := by
-    filter_upwards [hexh C hC] with k hk
-    exact hk (hx k)
-  have hread : ∀ (p₀ : TangentSpace I x₀) (p : ∀ k, TangentSpace I (x k)),
-      Tendsto (fun k => (⟨x k, p k⟩ : TangentBundle I N)) atTop
-        (𝓝 (⟨x₀, p₀⟩ : TangentBundle I N)) →
-      Tendsto (fun k => mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) (x k) (p k)) atTop
-        (𝓝 (mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) x₀ p₀)) := by
-    intro p₀ p hp
-    have hsrc : (⟨x₀, p₀⟩ : TangentBundle I N) ∈
-        (extChartAt I.tangent (⟨x₀, 0⟩ : TangentBundle I N)).source := by
-      rw [extChartAt_source]
-      exact (TangentBundle.mem_chart_source_iff _ _).mpr (mem_chart_source H x₀)
-    have h := (continuous_snd.tendsto _).comp ((continuousAt_extChartAt' hsrc).tendsto.comp hp)
-    rw [extChartAt_tangent_apply_eq_mfderiv (⟨x₀, 0⟩ : TangentBundle I N) ⟨x₀, p₀⟩
-      (mem_chart_source H x₀)] at h
-    refine h.congr' ?_
-    filter_upwards [hxsrc] with k hk
-    simp only [Function.comp_apply]
-    rw [extChartAt_tangent_apply_eq_mfderiv (⟨x₀, 0⟩ : TangentBundle I N) ⟨x k, p k⟩ hk]
-  have hz₀t : extChartAt I x₀ x₀ ∈ (extChartAt I x₀).target := mem_extChartAt_target x₀
-  have htgt : (extChartAt I x₀).target ∈ 𝓝 (extChartAt I x₀ x₀) :=
-    (isOpen_extChartAt_target x₀).mem_nhds hz₀t
-  obtain ⟨ρ, hρ, hρsub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp htgt
-  have hconvL := hconv x₀ (closedBall (extChartAt I x₀ x₀) ρ) (isCompact_closedBall _ ρ) hρsub
-  have hzlim : Tendsto (fun k => extChartAt I x₀ (x k)) atTop (𝓝 (extChartAt I x₀ x₀)) :=
-    (continuousAt_extChartAt x₀).tendsto.comp hxlim
-  have hzball : ∀ᶠ k in atTop, extChartAt I x₀ (x k) ∈ closedBall (extChartAt I x₀ x₀) ρ :=
-    hzlim (closedBall_mem_nhds _ hρ)
-  have hccont : ContinuousAt (chartCoeff G x₀) (extChartAt I x₀ x₀) :=
-    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt htgt
-  have hBlim : Tendsto (fun k => pullbackMetricCoefficients (g k)
-      ((j k : N → M k) ∘ (extChartAt I x₀).symm) (extChartAt I x₀ (x k))) atTop
-      (𝓝 (chartCoeff G x₀ (extChartAt I x₀ x₀))) := by
-    refine (hccont.tendsto.comp hzlim).congr_dist ?_
-    rw [Metric.tendsto_nhds]
-    intro ε hε
-    obtain ⟨k₀, hk₀⟩ := hconvL (ε / 2) (half_pos hε)
-    filter_upwards [hzball, eventually_ge_atTop k₀] with k hk hkk
-    have h0 := hk₀ k hkk 0 (Nat.zero_le _) _ hk
-    rw [mapDerivNorm, norm_iteratedFDeriv_zero] at h0
-    rw [Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg, dist_eq_norm, norm_sub_rev]
-    exact h0.trans_lt (half_lt_self hε)
-  have hlim := tendsto_bilin_apply₂ hBlim (hread ξ₀ ξ hξ) (hread ζ₀ ζ hζ)
-  rw [chartCoeff_mfderiv G x₀ (mem_extChartAt_source x₀) ξ₀ ζ₀] at hlim
-  refine hlim.congr' ?_
-  filter_upwards [hxsrc, hjsrc] with k hk hkj
-  exact pullbackMetricCoefficients_extChartAt_mfderiv (g k) hK (j k) x₀
-    (by rwa [extChartAt_source]) hkj (ξ k) (ζ k)
+  exact DifferentialGeometry.Geometry.tendsto_pushforward_inner (M := M) hr G g hK j hexh
+    hconv hC x hx ξ ζ x₀ ξ₀ ζ₀ hξ hζ
 
 section Limit
 

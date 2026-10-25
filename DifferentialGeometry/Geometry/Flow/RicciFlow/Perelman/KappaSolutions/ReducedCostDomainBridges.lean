@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle (normSq0S)
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -102,10 +102,10 @@ end DifferentialGeometry.RicciFlow.Perelman
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Manifold Set
+open Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Extinction.Families
-open scoped ENNReal Manifold ContDiff _root_.Topology Bundle
+open scoped ENNReal _root_.Manifold ContDiff _root_.Topology Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

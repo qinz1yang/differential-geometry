@@ -3171,7 +3171,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Spectral
 
 open _root_.Bundle
-open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization

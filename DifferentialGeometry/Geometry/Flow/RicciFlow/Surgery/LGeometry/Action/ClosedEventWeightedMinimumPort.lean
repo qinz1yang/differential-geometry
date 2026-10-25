@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Dis
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.Semicontinuity.Infimum
 
 set_option autoImplicit false
 noncomputable section
@@ -381,42 +382,24 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
     cases bound using WithTop.recTopCoe with
     | top => simpa only [Iic_top, preimage_univ] using isClosed_univ
     | coe bound => exact (hcompact bound).isClosed
-  have hrange (w : Icc a k) : (range (fun y => W (w, y))).Nonempty :=
-    ⟨_, mem_range_self O⟩
   have hbdd (w : Icc a k) : BddBelow (range (fun y => W (w, y))) :=
     ⟨0, by rintro _ ⟨y, rfl⟩; exact hnonneg (w, y)⟩
-  have hmin (w : Icc a k) : ∃ y : (H.stage first).Carrier,
-      Mstage w.val = W (w, y) ∧ ∀ z, W (w, y) ≤ W (w, z) := by
-    have hl := hWlsc.comp (continuous_const.prodMk continuous_id :
-      Continuous (fun y : (H.stage first).Carrier => (w, y)))
-    obtain ⟨y, _, hy⟩ := LowerSemicontinuousOn.exists_isMinOn
-      ⟨O, mem_univ O⟩ isCompact_univ (hl.lowerSemicontinuousOn univ)
-    refine ⟨y, le_antisymm (csInf_le (hbdd w) (mem_range_self y)) ?_,
-      fun z => hy (mem_univ z)⟩
-    apply le_csInf (hrange w)
-    rintro _ ⟨z, rfl⟩
-    exact hy (mem_univ z)
-  have hMlsc : LowerSemicontinuous (fun w : Icc a k => Mstage w.val) := by
-    rw [lowerSemicontinuous_iff_isClosed_preimage]
-    intro bound
-    cases bound using WithTop.recTopCoe with
-    | top => simpa only [Iic_top, preimage_univ] using isClosed_univ
-    | coe bound =>
-      have hp := (hcompact bound).image (continuous_fst : Continuous (Prod.fst : X → Icc a k))
-      convert hp.isClosed using 1
-      ext w
-      constructor
-      · intro hw
-        obtain ⟨y, hy, _⟩ := hmin w
-        exact ⟨(w, y), le_trans hy.symm.le hw, rfl⟩
-      · rintro ⟨⟨w, y⟩, hy, rfl⟩
-        exact (csInf_le (hbdd w) (mem_range_self y)).trans hy
-  refine ⟨(lowerSemicontinuous_restrict_iff.mp hMlsc) k ⟨hak, le_rfl⟩, ?_,
-    hmin ⟨k, hak, le_rfl⟩⟩
-  intro w hw
-  apply le_csInf (hrange ⟨w, hw⟩)
-  rintro _ ⟨y, rfl⟩
-  exact hnonneg (⟨w, hw⟩, y)
+  have hgen := LowerSemicontinuous.lowerSemicontinuous_sInf_of_isCompact_sublevel
+    W hWlsc ⟨O⟩ hbdd hcompact
+  have hMlscOn : LowerSemicontinuousOn Mstage (Icc a k) :=
+    lowerSemicontinuous_restrict_iff.mp (by
+      simpa only [Mstage, W, Set.domRestrict_eq, Function.comp_def] using hgen.1)
+  refine ⟨hMlscOn k ⟨hak, le_rfl⟩, ?_, ?_⟩
+  · intro w hw
+    apply le_csInf ⟨_, Set.mem_range_self O⟩
+    rintro _ ⟨y, rfl⟩
+    exact hnonneg (⟨w, hw⟩, y)
+  · obtain ⟨q, hq⟩ := hgen.2 ⟨k, ⟨hak, le_rfl⟩⟩
+    refine ⟨q, by simpa only [Mstage, W] using hq, ?_⟩
+    intro y
+    have hle := csInf_le (hbdd ⟨k, ⟨hak, le_rfl⟩⟩) (Set.mem_range_self y)
+    rw [hq] at hle
+    simpa only [W] using hle
 
 theorem exists_closed_event_traced_weighted_minimum_of_preceding_stage_bound
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)

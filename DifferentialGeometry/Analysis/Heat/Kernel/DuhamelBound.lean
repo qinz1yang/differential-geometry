@@ -7,7 +7,7 @@ namespace DifferentialGeometry.Analysis.HeatEquation
 
 open MeasureTheory Set Filter
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

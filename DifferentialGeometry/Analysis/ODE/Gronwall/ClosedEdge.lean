@@ -1,5 +1,6 @@
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 set_option autoImplicit false
 
@@ -99,5 +100,67 @@ theorem gronwall_zero_on {a c K : ℝ} (hac : a < c)
         simpa only [add_zero] using hbound x hxc) t ⟨hε.2.le, le_rfl⟩
     simpa only [gronwallBound_ε0] using hgr
   exact le_antisymm (ge_of_tendsto hrhs hev) (hnonneg t ht)
+
+end DifferentialGeometry.Analysis.ODE
+
+namespace DifferentialGeometry.Analysis.ODE
+
+theorem exp_bounds_of_hasDerivWithinAt_neg_mul
+    {v q : ℝ → ℝ} {s u A B : ℝ} (hsu : s ≤ u)
+    (hpos : ∀ t ∈ Icc s u, 0 < v t)
+    (hderiv : ∀ t ∈ Icc s u, HasDerivWithinAt v (-(q t) * v t) (Icc s u) t)
+    (hA : ∀ t ∈ Icc s u, q t ≤ A)
+    (hB : ∀ t ∈ Icc s u, -B ≤ q t) :
+    v s * Real.exp (-A * (u - s)) ≤ v u ∧
+      v u ≤ v s * Real.exp (B * (u - s)) := by
+  have hcont : ContinuousOn v (Icc s u) := fun t ht => (hderiv t ht).continuousWithinAt
+  have hderiv_at : ∀ t ∈ Ioo s u, HasDerivAt v (-(q t) * v t) t := by
+    intro t ht
+    exact (hderiv t ⟨ht.1.le, ht.2.le⟩).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
+  constructor
+  · let C : ℝ := (v s)⁻¹ * Real.exp (A * (u - s))
+    have hwcont : ContinuousOn (fun t => (v t)⁻¹) (Icc s u) :=
+      hcont.inv₀ (fun t ht => ne_of_gt (hpos t ht))
+    have hwderiv : ∀ t ∈ Ioo s u,
+        HasDerivAt (fun r => (v r)⁻¹) (q t * (v t)⁻¹) t := by
+      intro t ht
+      have htI : t ∈ Icc s u := ⟨ht.1.le, ht.2.le⟩
+      have hv : HasDerivAt v (-(q t) * v t) t :=
+        (hderiv t htI).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
+      have h := HasDerivAt.inv hv (ne_of_gt (hpos t htI))
+      convert h using 1
+      field_simp [ne_of_gt (hpos t htI)]
+    have hwbound : ∀ t ∈ Ioo s u, q t * (v t)⁻¹ ≤ A * (v t)⁻¹ := by
+      intro t ht
+      have htI : t ∈ Icc s u := ⟨ht.1.le, ht.2.le⟩
+      exact mul_le_mul_of_nonneg_right (hA t htI)
+        (inv_nonneg.mpr (le_of_lt (hpos t htI)))
+    have hgr := le_gronwallBound_of_hasDerivAt_on_Ioo
+      (u := fun t => (v t)⁻¹) (u' := fun t => q t * (v t)⁻¹)
+      (a := s) (b := u) (δ := (v s)⁻¹) (K := A) (ε := 0)
+      hwcont hwderiv le_rfl (fun t ht => by simpa only [add_zero] using hwbound t ht)
+    have hw : (v u)⁻¹ ≤ C := by
+      simpa only [C, gronwallBound_ε0] using hgr u ⟨hsu, le_rfl⟩
+    have hCpos : 0 < C := by
+      exact mul_pos (inv_pos.mpr (hpos s ⟨le_rfl, hsu⟩)) (Real.exp_pos _)
+    have hvu : C⁻¹ ≤ v u :=
+      (inv_le_comm₀ (hpos u ⟨hsu, le_rfl⟩) hCpos).mp hw
+    have hCinv : C⁻¹ = v s * Real.exp (-A * (u - s)) := by
+      rw [show C = (v s)⁻¹ * Real.exp (A * (u - s)) from rfl, mul_inv, inv_inv,
+        ← Real.exp_neg]
+      congr 1
+      ring_nf
+    simpa only [hCinv] using hvu
+  · have hgr := le_gronwallBound_of_hasDerivAt_on_Ioo
+      (u := v) (u' := fun t => -(q t) * v t)
+      (a := s) (b := u) (δ := v s) (K := B) (ε := 0)
+      hcont hderiv_at le_rfl (by
+        intro t ht
+        have htI : t ∈ Icc s u := ⟨ht.1.le, ht.2.le⟩
+        have hqB : -(q t) ≤ B := by linarith [hB t htI]
+        have hmul : -(q t) * v t ≤ B * v t :=
+          mul_le_mul_of_nonneg_right hqB (le_of_lt (hpos t htI))
+        simpa only [add_zero] using hmul)
+    simpa only [gronwallBound_ε0] using hgr u ⟨hsu, le_rfl⟩
 
 end DifferentialGeometry.Analysis.ODE

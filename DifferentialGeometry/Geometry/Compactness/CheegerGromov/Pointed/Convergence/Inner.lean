@@ -6,10 +6,10 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle Filter Manifold Set
+open Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Topology ContDiff Manifold
+open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
 

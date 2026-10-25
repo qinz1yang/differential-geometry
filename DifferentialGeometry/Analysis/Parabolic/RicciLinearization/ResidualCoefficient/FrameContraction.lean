@@ -16,6 +16,8 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
+import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.DoubleContraction
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
@@ -336,26 +338,20 @@ private theorem kc_double_frame_bilin_trace_eq_fixed
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                 (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l)))) := by
   classical
-  have hinner : ∀ a, ∑ b, K (B a) (B b) * L (B a) (B b) =
-      kcOuterPairBilin (I := I) g x K L (B a) (B a) := by
-    intro a
-    rw [kcOuterPairBilin_apply]
-    have h := orthonormal_basis_bilin_trace (I := I) (M := M) g (x := x)
-      (kcInnerPairBilin (I := I) x K L (B a)) B hB
-    simp only [kcInnerPairBilin_apply] at h
-    simp_rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply] at h
-    exact h
-  rw [Finset.sum_congr rfl (fun a _ => hinner a)]
-  have hout := orthonormal_basis_bilin_trace (I := I) (M := M) g (x := x)
-    (kcOuterPairBilin (I := I) g x K L) B hB
-  simp_rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply] at hout
-  rw [hout]
-  refine Finset.sum_congr rfl (fun m _ => ?_)
-  refine Finset.sum_congr rfl (fun n _ => ?_)
-  exact congrArg (fun z : ℝ => chartInvGramMatrix (I := I) g x x m n * z)
-    (kcOuterPairBilin_apply (I := I) g x K L
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m))
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E n)))
+  have hG : metricGramMatrix (I := I) g x
+      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) =
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x := by
+    ext i j
+    simp only [metricGramMatrix, Matrix.of_apply,
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+      ← DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x i,
+      ← DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x j]
+  have h := metric_doubleOrthonormalContraction_eq_invGram_sum (I := I) (M := M) g x K L
+    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) B hB
+  rw [hG] at h
+  simp only [chartInvGramMatrix] at h ⊢
+  simpa only [DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_symm_chart_basis]
+    using h
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -367,8 +363,8 @@ private theorem kc_double_frame_bilin_trace_indep
     (hC : ∀ i j, g.inner x (C i) (C j) = if i = j then (1 : ℝ) else 0) :
     ∑ a, ∑ b, K (B a) (B b) * L (B a) (B b) =
       ∑ a, ∑ b, K (C a) (C b) * L (C a) (C b) := by
-  rw [kc_double_frame_bilin_trace_eq_fixed (I := I) g x K L B hB,
-    kc_double_frame_bilin_trace_eq_fixed (I := I) g x K L C hC]
+  exact metric_doubleOrthonormalContraction_independent
+    (I := I) (M := M) g x K L B C hB hC
 
 private def kcToModelEvalCLM (s : ℕ) (x : M) (v : Fin s → E) :
     Tensor0SSpace s I x →L[ℝ] ℝ :=
@@ -473,6 +469,24 @@ theorem decompositionKernelContractionMonomialBiContrFib_eq_fixedFrame_on_neighb
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g₁ y i j)
     (fun i j => smoothOrthoFrame_orthonormal (I := I) g₁ x₀ hy i j)
 
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M]
+    [NeZero (Module.finrank ℝ E)] [T2Space M] in
+private theorem decompositionKernelContractionMonomialBiContrFib_eq_doubleContraction
+    (g₁ : SmoothRiemannianMetric I M) (Gs : Π b : M, Tensor0SSpace 4 I b)
+    (σ : Equiv.Perm (Fin 4)) (x : M) (D : Tensor0SSpace 2 I x) :
+    curvatureDecompositionMonomialOrthonormalFrameBiContraction (I := I) (M := M) g₁ Gs σ x D =
+      curvatureDoubleContraction (I := I) (M := M) g₁ Gs σ x D := by
+  classical
+  simp only [curvatureDecompositionMonomialOrthonormalFrameBiContraction,
+    curvatureDecompositionMonomialFrameContraction,
+    curvatureDoubleContraction, curvatureActionMonomialTrace, curvatureActionMonomialFrameTrace,
+    decompositionKernelArgumentPairEvalCLM_apply, curvatureActionMonomialCLM,
+    ContinuousLinearMap.smulRight_apply, smul_apply, ContinuousLinearMap.comp_apply,
+    Tensor0SSpace.eval, Tensor0SSpace.toModel_apply,
+    LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
+    sum_apply]
+  rfl
+
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem decompositionKernelContractionMonomialBiContrFib_contMDiff (g₁ : SmoothRiemannianMetric I M)
     (Gs : Π b : M, Tensor0SSpace 4 I b)
@@ -485,35 +499,15 @@ theorem decompositionKernelContractionMonomialBiContrFib_contMDiff (g₁ : Smoot
         (E := fun z : M => TensorRSSpace 2 2 I z) x
         (TensorRSSpace.ofCLM (curvatureDecompositionMonomialOrthonormalFrameBiContraction (I := I) (M := M)
           g₁ Gs σ x))) := by
-  classical
-  intro x₀
-  have h_fixed : ContMDiffAt I (I.prod 𝓘(ℝ, TensorRSModel 2 2 ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
-        (E := fun z : M => TensorRSSpace 2 2 I z) x
-        (TensorRSSpace.ofCLM (curvatureDecompositionMonomialFrameContraction (I := I) (M := M)
-          Gs σ (smoothOrthoFrame (I := I) g₁ x₀) x))) x₀ := by
-    have h_glob : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 2 ℝ E)) ∞
-        (fun x : M => TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
-          (E := fun z : M => TensorRSSpace 2 2 I z) x
-          (TensorRSSpace.ofCLM (curvatureDecompositionMonomialFrameContraction (I := I) (M := M)
-            Gs σ (smoothOrthoFrame (I := I) g₁ x₀) x))) := by
-      apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
-        (F₁ := Tensor0SModel 2 ℝ E) (V₁ := fun z : M => Tensor0SSpace 2 I z)
-        (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun z : M => Tensor0SSpace 2 I z)
-        (φ := fun x : M => curvatureDecompositionMonomialFrameContraction (I := I) (M := M)
-          Gs σ (smoothOrthoFrame (I := I) g₁ x₀) x)
-      intro Y
-      exact decompositionKernelContractionMonomialFibFixedFrame_apply_section_contMDiff
-        (I := I) (M := M) Gs hGs σ (smoothOrthoFrame (I := I) g₁ x₀)
-        (fun i => smoothOrthoFrame_smooth (I := I) g₁ x₀ i) Y
-    exact h_glob x₀
-  refine h_fixed.congr_of_eventuallyEq ?_
-  filter_upwards [smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x₀] with y hy
+  have h := contMDiff_curvatureDoubleContraction (I := I) (M := M) g₁ Gs hGs σ
+  refine h.congr ?_
+  intro x
   exact congrArg (TotalSpace.mk' (TensorRSModel 2 2 ℝ E)
-    (E := fun z : M => TensorRSSpace 2 2 I z) y)
-    (congrArg TensorRSSpace.ofCLM
-      (decompositionKernelContractionMonomialBiContrFib_eq_fixedFrame_on_neighborhood (I := I) (M := M)
-        g₁ Gs σ x₀ hy))
+    (E := fun z : M => TensorRSSpace 2 2 I z) x)
+    (congrArg TensorRSSpace.ofCLM (ContinuousLinearMap.ext fun D =>
+      decompositionKernelContractionMonomialBiContrFib_eq_doubleContraction
+        (I := I) (M := M) g₁ Gs σ x D))
+
 
 def decompositionKernelContractionMonomialField (g₀ g₁ : SmoothRiemannianMetric I M)
     (G : SmoothCcTensor g₀ 0 4) (σ : Equiv.Perm (Fin 4)) : SmoothCcTensor g₀ 2 2 where

@@ -8,7 +8,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
-open scoped ContDiff ENNReal Manifold
+open scoped ContDiff ENNReal _root_.Manifold
 
 open DifferentialGeometry.Geometry.Curvature
 

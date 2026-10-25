@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMap
 import DifferentialGeometry.Topology.Manifold.Orientation.PartialDiffeomorphism
+import DifferentialGeometry.Topology.Manifold.Orientation.LocalDiffeomorphism
 
 set_option autoImplicit false
 noncomputable section

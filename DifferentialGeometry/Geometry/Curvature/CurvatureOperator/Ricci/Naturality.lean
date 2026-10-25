@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 open Bundle
 open scoped Manifold ContDiff
 
-open VectorField
+open _root_.VectorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

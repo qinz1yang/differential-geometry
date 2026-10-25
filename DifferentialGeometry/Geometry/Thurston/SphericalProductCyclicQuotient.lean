@@ -1,6 +1,7 @@
 import Mathlib.Topology.Homeomorph.Quotient
 import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Quotient
 
 set_option autoImplicit false
 
@@ -273,23 +274,8 @@ theorem nonempty_diffeomorph_of_same_fibres
     (hps : Function.Surjective p) (q : SpatialNeckCylinder → W)
     (hq : IsLocalDiffeomorph CM I₃ ∞ q) (hqs : Function.Surjective q)
     (hfib : ∀ a b, p a = p b ↔ q a = q b) : Nonempty (Y ≃ₘ⟮I₂, I₃⟯ W) := by
-  have hpq : Topology.IsQuotientMap p :=
-    hp.isOpenMap.isQuotientMap hp.contMDiff.continuous hps
-  have hqq : Topology.IsQuotientMap q :=
-    hq.isOpenMap.isQuotientMap hq.contMDiff.continuous hqs
-  let pc : C(SpatialNeckCylinder, Y) := ⟨p, hpq.continuous⟩
-  let qc : C(SpatialNeckCylinder, W) := ⟨q, hqq.continuous⟩
-  let hY := Topology.IsQuotientMap.homeomorph (f := pc) hpq
-  let hW := Topology.IsQuotientMap.homeomorph (f := qc) hqq
-  let d : Y ≃ₜ W :=
-    hY.symm.trans ((Homeomorph.Quotient.congrRight (fun a b => hfib a b)).trans hW)
-  have hd : ∀ x, d (p x) = q x := by
-    intro x
-    have h1 : hY.symm (p x) = Quotient.mk _ x := hY.symm_apply_eq.mpr rfl
-    simp only [d, Homeomorph.trans_apply, h1]
-    rfl
-  obtain ⟨F, -⟩ := exists_diffeomorph_of_homeomorph_comp_localDiffeomorph p hp hps q hq d hd
-  exact ⟨F⟩
+  exact DifferentialGeometry.Topology.Manifold.nonempty_diffeomorph_of_same_fibres
+    p hp hps q hq hqs hfib
 
 theorem nonempty_diffeomorph_of_cyclic_presentation
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace E3 Z]

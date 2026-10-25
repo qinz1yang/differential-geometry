@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open scoped ContDiff Manifold _root_.Topology BigOperators ENNReal
+open scoped ContDiff _root_.Manifold _root_.Topology BigOperators ENNReal
 open MeasureTheory
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.L2

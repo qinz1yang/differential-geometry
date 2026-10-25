@@ -205,9 +205,9 @@ theorem exists_roundedMin_regular_of_compactSpace [CompactSpace M]
   obtain ⟨δ, hδ, hsub⟩ := exists_band_subset_of_isCompact isCompact_univ hV hφ.continuous
     hψ.continuous (fun x _ => hcorner x)
   refine ⟨δ / 3, by positivity, fun ε hε hεδ x hx => ?_⟩
-  exact mfderiv_roundedMin_ne_zero ((hφ x).mdifferentiableAt (by simp))
-    ((hψ x).mdifferentiableAt (by simp)) hε (by linarith) (hφreg x) (hψreg x)
-    (fun ha hb hs => hind x (hsub x (mem_univ x) ha hb hs) ha hb) hx
+  exact (roundedMin_corner_rounding hφ hψ hφreg hψreg
+    (fun x ha hb hs => hind x (hsub x (mem_univ x) ha hb hs) ha hb) hε
+      (by linarith)).2.1 x hx
 
 end Manifold
 

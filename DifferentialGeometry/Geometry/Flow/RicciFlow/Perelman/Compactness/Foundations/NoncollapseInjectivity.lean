@@ -18,8 +18,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Manifold MeasureTheory Metric Set
-open scoped Manifold ContDiff _root_.Topology
+open Bundle _root_.Manifold MeasureTheory Metric Set
+open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Geometry.Riemannian.Exponential

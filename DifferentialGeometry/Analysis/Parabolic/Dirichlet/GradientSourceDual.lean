@@ -16,32 +16,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 
-private theorem integral_cutoff_weak_equation
-    {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))} {a b : ℝ}
-    (hΩ : IsOpen Ω) {ν : Measure (ℝ × EuclideanSpace ℝ (Fin d))}
-    {r W C : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
-    {P : Fin d → ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
-    {η : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
-    (hr : ContDiffOn ℝ (⊤ : ℕ∞) r (Ioo a b ×ˢ Ω))
-    (hrne : ∀ p ∈ Ioo a b ×ˢ Ω, r p ≠ 0)
-    (hC : LocallyIntegrable (fun p => η p.2 * C p) ν)
-    (hQ : ∀ j, LocallyIntegrable (fun p => (η p.2 / r p) * P j p) ν)
-    (hB : ∀ j, LocallyIntegrable (fun p => P j p * fderiv ℝ
-      (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) ν)
-    (hweak : ∀ (φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ), ContDiff ℝ (⊤ : ℕ∞) φ →
-      HasCompactSupport φ → tsupport φ ⊆ Ioo a b ×ˢ Ω →
-      (∫ p, W p * fderiv ℝ φ p (1, 0) ∂ν) =
-        (∑ j, ∫ p, P j p * fderiv ℝ (fun z => φ z / r z) p
-          (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, C p * φ p ∂ν)
-    (φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
-    (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ω) :
-    (∫ p, η p.2 * W p * fderiv ℝ φ p (1, 0) ∂ν) =
-      (∑ j, ∫ p, ((η p.2 / r p) * P j p) * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) -
-      ∫ p, (η p.2 * C p - ∑ j, P j p * fderiv ℝ (fun z => η z.2 / r z) p
-        (0, EuclideanSpace.single j 1)) * φ p ∂ν := by
-  exact DifferentialGeometry.Analysis.Sobolev.integral_cutoff_weak_equation hΩ hη hr hrne hC hQ hB hweak φ hφ hφc hφs
-
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]

@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallAccuracy
 
 set_option autoImplicit false
 noncomputable section
@@ -145,20 +146,10 @@ theorem diagonalLargerBallAccuracy_spec
     have hpos := q.delta_pos (max 0 ((2 * t) / 4)) (le_max_left _ _)
     linarith
   · intro A s _ hs hsmall
-    change q.delta s < 2 * q.delta (max 0 (A / 4)) at hsmall
-    by_contra hA
-    have hlarge : 12 * max 1 s ≤ A := le_of_not_gt hA
-    have harg : 3 * max 1 s ≤ max 0 (A / 4) := by
-      have hmax := le_max_right 0 (A / 4)
-      linarith
-    have hnonneg : 0 ≤ 3 * max 1 s := by
-      have hm : (0 : ℝ) ≤ max 1 s := le_trans (by norm_num) (le_max_left _ _)
-      positivity
-    have hanti := diagonal_delta_antitone S hnonneg (Set.mem_Ici.mpr (le_max_left _ _)) harg
-    have hlag := diagonal_delta_quarter_lag S hdrop s hs
-    have hpos := q.delta_pos s hs
-    change q.delta (3 * max 1 s) ≤ q.delta s / 4 at hlag
-    linarith
+    change q.delta s < DifferentialGeometry.RicciFlow.LongTime.diagonalAccuracy q.delta A s at hsmall
+    exact DifferentialGeometry.RicciFlow.LongTime.eligibility_of_quarterLag
+      q.delta_pos (diagonal_delta_antitone S)
+      (diagonal_delta_quarter_lag S hdrop) A s hs hsmall
 
 theorem diagonalLargerBallAccuracy_birth_block_bound
     {pBase : CutoffParameters} {C : ClosedBirthConstants}

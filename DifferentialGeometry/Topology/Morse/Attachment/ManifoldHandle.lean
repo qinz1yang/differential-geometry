@@ -6,6 +6,8 @@ import DifferentialGeometry.Topology.Handle.Retraction
 import DifferentialGeometry.Topology.Homotopy.EquivUnder
 import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
 import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+import DifferentialGeometry.Analysis.Normed.ClosedBall
+import DifferentialGeometry.Analysis.ODE.Flow.Sublevel
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -5815,25 +5817,19 @@ theorem morseModelHandleMapHomeo_symm_apply {m k : ℕ} (hk : k ≤ m + 1) (ε r
   exact congrArg Subtype.val ((morseModelHandleMapHomeo hk ε r hε hr).apply_symm_apply y)
 
 noncomputable def closedCellClamp (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) : ClosedCell n :=
-  ⟨(max ‖x‖ 1)⁻¹ • x, by
-    have hpos : 0 < max ‖x‖ 1 := lt_of_lt_of_le zero_lt_one (le_max_right ‖x‖ 1)
-    have hle : ‖x‖ ≤ max ‖x‖ 1 := le_max_left ‖x‖ 1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (le_of_lt hpos))]
-    rw [mul_comm, ← div_eq_mul_inv]
-    exact (div_le_one hpos).mpr hle⟩
+  ⟨DifferentialGeometry.Analysis.closedBallClamp (EuclideanSpace ℝ (Fin n)) x, by
+    have h := (DifferentialGeometry.Analysis.closedBallClamp (EuclideanSpace ℝ (Fin n)) x).2
+    have hd : dist (DifferentialGeometry.Analysis.closedBallClamp
+        (EuclideanSpace ℝ (Fin n)) x : EuclideanSpace ℝ (Fin n)) 0 ≤ 1 :=
+      Metric.mem_closedBall.mp h
+    simpa [dist_eq_norm] using hd⟩
 
 theorem continuous_closedCellClamp (n : ℕ) : Continuous (closedCellClamp n) := by
-  refine Continuous.subtype_mk ?_ (fun x => by
-    have hpos : 0 < max ‖x‖ 1 := lt_of_lt_of_le zero_lt_one (le_max_right ‖x‖ 1)
-    have hle : ‖x‖ ≤ max ‖x‖ 1 := le_max_left ‖x‖ 1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (le_of_lt hpos))]
-    rw [mul_comm, ← div_eq_mul_inv]
-    exact (div_le_one hpos).mpr hle)
-  have hf : Continuous (fun x : EuclideanSpace ℝ (Fin n) => (max ‖x‖ 1)⁻¹) := by
-    refine Continuous.inv₀ ?_ (fun x => ?_)
-    · exact continuous_norm.max continuous_const
-    · exact ne_of_gt (lt_of_lt_of_le zero_lt_one (le_max_right ‖x‖ 1))
-  exact hf.smul continuous_id
+  have hval : Continuous (fun x : EuclideanSpace ℝ (Fin n) =>
+      (DifferentialGeometry.Analysis.closedBallClamp (EuclideanSpace ℝ (Fin n)) x : EuclideanSpace ℝ (Fin n))) :=
+    continuous_subtype_val.comp (DifferentialGeometry.Analysis.continuous_closedBallClamp (EuclideanSpace ℝ (Fin n)))
+  refine Continuous.subtype_mk ?_ (fun x => (closedCellClamp n x).2)
+  exact hval
 
 noncomputable def modelHandleMapRawSymm {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (y : MorseModel n) : StandardHandle k (n - k) :=
@@ -5886,14 +5882,14 @@ theorem modelHandleMapRawSymm_map {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
   have hb : closedCellClamp (n - k) (r⁻¹ • posPart hk y) =
       (⟨r⁻¹ • posPart hk y, by exact hbnd₁⟩ : ClosedCell (n - k)) := by
     apply Subtype.ext
-    dsimp [closedCellClamp]
+    dsimp [closedCellClamp, DifferentialGeometry.Analysis.closedBallClamp]
     have hmax : max ‖(r⁻¹ • posPart hk y : EuclideanSpace ℝ (Fin (n - k)))‖ 1 = 1 := by
       rw [max_eq_right hbnd₁]
     rw [hmax, inv_one, one_smul]
   have ha : closedCellClamp k ((Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))⁻¹ • negPart hk y) =
       (⟨(Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))⁻¹ • negPart hk y, by exact hbnd₂'⟩ : ClosedCell k) := by
     apply Subtype.ext
-    dsimp [closedCellClamp]
+    dsimp [closedCellClamp, DifferentialGeometry.Analysis.closedBallClamp]
     have hmax : max ‖((Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))⁻¹ • negPart hk y :
         EuclideanSpace ℝ (Fin k))‖ 1 = 1 := by
       rw [max_eq_right hbnd₂']
@@ -10373,6 +10369,63 @@ theorem morseFarExpandMapInverse_strict {m : ℕ} (c ε r δ ρ ρ' : ℝ) {H : 
     rwa [← hspec] at hlt
   exact (hstrict.lt_iff_lt).1 hlt'
 
+private theorem morseFarExpandTimeSmooth_profile {c ε δ ρ ρ' r : ℝ}
+    (hρ : 0 < ρ) (hρ' : 0 < ρ') (hε : 0 < ε) (hδ : 0 < δ)
+    (hr2 : r ^ 2 = 2 * ε) (hρρ' : ρ + ρ' ≤ δ) :
+    (∀ t ≤ c - ε - δ + ρ', morseFarExpandTimeSmooth c ε δ ρ ρ' t = 0) ∧
+    StrictMono (fun t => t - morseFarExpandTimeSmooth c ε δ ρ ρ' t) ∧
+    ((c - ε) - morseFarExpandTimeSmooth c ε δ ρ ρ' (c - ε) = c + r ^ 2 / 2) ∧
+    (∀ t ≤ c - ε, t - morseFarExpandTimeSmooth c ε δ ρ ρ' t ≤ c + r ^ 2 / 2) ∧
+    (∀ t ≤ c - ε - δ, t - morseFarExpandTimeSmooth c ε δ ρ ρ' t = t) ∧
+    (∀ t, t ≤ t - morseFarExpandTimeSmooth c ε δ ρ ρ' t) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro t ht
+    exact morseFarExpandTimeSmooth_zero hρ ht
+  · intro a b hab
+    exact morseFarExpandTimeSmooth_levelMap_strictMono hρ hρ' hε hδ hab
+  · rw [morseFarExpandTimeSmooth_top hρ hε hδ hρρ']
+    rw [hr2]
+    ring
+  · intro t ht
+    have h := morseFarExpandTimeSmooth_levelMap_le_top (t := t) hρ hρ' hε hδ ht
+    have hr2' : c + ε = c + r ^ 2 / 2 := by rw [hr2]; ring
+    simpa [hr2'] using h
+  · intro t ht
+    have h0 : morseFarExpandTimeSmooth c ε δ ρ ρ' t = 0 :=
+      morseFarExpandTimeSmooth_zero hρ (by linarith)
+    rw [h0]
+    ring
+  · intro t
+    have h := morseFarExpandTimeSmooth_nonpos (c := c) (ε := ε) (δ := δ)
+      (ρ := ρ) (ρ' := ρ') (t := t) hδ hε
+    linarith
+
+private theorem morseFarExpandLevelInverse_profile {c ε δ ρ ρ' r : ℝ}
+    (hρ : 0 < ρ) (hρ' : 0 < ρ') (hε : 0 < ε) (hδ : 0 < δ)
+    (hr2 : r ^ 2 = 2 * ε) (hρρ' : ρ + ρ' ≤ δ) :
+    (∀ t, morseFarExpandLevelInverse c ε δ ρ ρ' hρ hρ' hε hδ hρρ'
+        (t - morseFarExpandTimeSmooth c ε δ ρ ρ' t) = t) ∧
+    (∀ u, morseFarExpandLevelInverse c ε δ ρ ρ' hρ hρ' hε hδ hρρ' u -
+        morseFarExpandTimeSmooth c ε δ ρ ρ'
+          (morseFarExpandLevelInverse c ε δ ρ ρ' hρ hρ' hε hδ hρρ' u) = u) ∧
+    (∀ u ≤ c + r ^ 2 / 2,
+      morseFarExpandLevelInverse c ε δ ρ ρ' hρ hρ' hε hδ hρρ' u ≤ c - ε) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro t
+    let L : ℝ → ℝ := fun u => u - morseFarExpandTimeSmooth c ε δ ρ ρ' u
+    have hmono : StrictMono L := by
+      intro a b hab
+      exact morseFarExpandTimeSmooth_levelMap_strictMono hρ hρ' hε hδ hab
+    apply hmono.injective
+    have hspec := morseFarExpandLevelInverse_spec (c := c) (ε := ε) (δ := δ)
+      (ρ := ρ) (ρ' := ρ') hρ hρ' hε hδ hρρ' (L t)
+    exact hspec
+  · intro u
+    exact morseFarExpandLevelInverse_spec hρ hρ' hε hδ hρρ' u
+  · intro u hu
+    have hr2' : c + ε = c + r ^ 2 / 2 := by rw [hr2]; ring
+    exact morseFarExpandLevelInverse_mem_lower hρ hρ' hε hδ hρρ' u (by rwa [← hr2'] at hu)
+
 noncomputable def morseFarExpandMapSmoothSublevelDiffeomorph {m : ℕ} (c ε r δ ρ ρ' : ℝ) {H : Type}
     [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} [I.Boundaryless]
@@ -10399,93 +10452,25 @@ noncomputable def morseFarExpandMapSmoothSublevelDiffeomorph {m : ℕ} (c ε r �
       (SublevelSpace f (c + r ^ 2 / 2)) _
       (manifoldSublevelChartedSpace I f (c + r ^ 2 / 2) hf hreg₂)
       (⊤ : ℕ∞) := by
-  let _ : ChartedSpace (MorseHalfSpace m) (SublevelSpace f (c - ε)) :=
-    manifoldSublevelChartedSpace I f (c - ε) hf hreg₁
-  let _ : ChartedSpace (MorseHalfSpace m) (SublevelSpace f (c + r ^ 2 / 2)) :=
-    manifoldSublevelChartedSpace I f (c + r ^ 2 / 2) hf hreg₂
-  let F : M → M := morseFarExpandMapSmooth c ε δ ρ ρ' f v hv hsupp
-  let G : M → M := morseFarExpandMapInverse c ε δ ρ ρ' f v hv hsupp hρ hρ' hε hδ hρρ'
-  have hFsm : ContMDiff I I (↑(⊤ : ℕ∞) : WithTop ℕ∞) F := by
-    dsimp [F]
-    exact contMDiff_morseFarExpandMapSmooth (m := m) (c := c) (ε := ε) (δ := δ) (ρ := ρ)
-      (ρ' := ρ') (f := f) (v := v) (hv := hv) (hsupp := hsupp) hρ hρ' hδ hf
-  have hGsm : ContMDiff I I (↑(⊤ : ℕ∞) : WithTop ℕ∞) G := by
-    dsimp [G]
-    exact contMDiff_morseFarExpandMapInverse (m := m) (c := c) (ε := ε) (δ := δ) (ρ := ρ)
-      (ρ' := ρ') (f := f) (hf := hf) (v := v) (hv := hv) (hsupp := hsupp) hρ hρ' hε hδ hρρ'
-  have hmapF : ∀ x : M, f x ≤ c - ε → f (F x) ≤ c + r ^ 2 / 2 := by
-    intro x hx
-    dsimp [F]
-    exact morseFarExpandMapSmooth_mem_upper (m := m) (c := c) (ε := ε) (r := r) (δ := δ)
-      (ρ := ρ) (ρ' := ρ') (hf := hf) (hε := hε) (hδ := hδ) (hρ := hρ) (hρ' := hρ')
-      (hr2 := hr2) (v := v) (hv := hv) (hsupp := hsupp) (hdfOn := hdfOn) (hrate := hrate)
-      ⟨x, hx⟩
-  have hbndF : ∀ x : M, f x = c - ε → f (F x) = c + r ^ 2 / 2 := by
-    intro x hx
-    dsimp [F]
-    exact morseFarExpandMapSmooth_boundary (m := m) (c := c) (ε := ε) (r := r) (δ := δ)
-      (ρ := ρ) (ρ' := ρ') (hf := hf) (hε := hε) (hδ := hδ) (hρ := hρ) (hρ' := hρ')
-      (hr2 := hr2) (hρρ' := hρρ') (v := v) (hv := hv) (hsupp := hsupp) (hdfOn := hdfOn)
-      (hrate := hrate) ⟨x, le_of_eq hx⟩ hx
-  have hstrictF : ∀ x : M, f x < c - ε → f (F x) < c + r ^ 2 / 2 := by
-    intro x hx
-    dsimp [F]
-    exact morseFarExpandMapSmooth_strict (m := m) (c := c) (ε := ε) (r := r) (δ := δ)
-      (ρ := ρ) (ρ' := ρ') (hf := hf) (hε := hε) (hδ := hδ) (hρ := hρ) (hρ' := hρ')
-      (hr2 := hr2) (hρρ' := hρρ') (v := v) (hv := hv) (hsupp := hsupp) (hdfOn := hdfOn)
-      (hrate := hrate) ⟨x, le_of_lt hx⟩ hx
-  have hmapG : ∀ y : M, f y ≤ c + r ^ 2 / 2 → f (G y) ≤ c - ε := by
-    intro y hy
-    dsimp [G]
-    exact morseFarExpandMapInverse_mem_lower (m := m) (c := c) (ε := ε) (r := r) (δ := δ)
-      (ρ := ρ) (ρ' := ρ') (hf := hf) (hε := hε) (hδ := hδ) (hρ := hρ) (hρ' := hρ')
-      (hr2 := hr2) (hρρ' := hρρ') (v := v) (hv := hv) (hsupp := hsupp) (hdfOn := hdfOn)
-      (hrate := hrate) hy
-  have hbndG : ∀ y : M, f y = c + r ^ 2 / 2 → f (G y) = c - ε := by
-    intro y hy
-    dsimp [G]
-    exact morseFarExpandMapInverse_boundary (m := m) (c := c) (ε := ε) (r := r) (δ := δ)
-      (ρ := ρ) (ρ' := ρ') (hf := hf) (hε := hε) (hδ := hδ) (hρ := hρ) (hρ' := hρ')
-      (hr2 := hr2) (hρρ' := hρρ') (v := v) (hv := hv) (hsupp := hsupp) (hdfOn := hdfOn)
-      (hrate := hrate) hy
-  have hstrictG : ∀ y : M, f y < c + r ^ 2 / 2 → f (G y) < c - ε := by
-    intro y hy
-    dsimp [G]
-    exact morseFarExpandMapInverse_strict (m := m) (c := c) (ε := ε) (r := r) (δ := δ)
-      (ρ := ρ) (ρ' := ρ') (hf := hf) (hε := hε) (hδ := hδ) (hρ := hρ) (hρ' := hρ')
-      (hr2 := hr2) (hρρ' := hρρ') (v := v) (hv := hv) (hsupp := hsupp) (hdfOn := hdfOn)
-      (hrate := hrate) hy
-  let toFun : SublevelSpace f (c - ε) → SublevelSpace f (c + r ^ 2 / 2) :=
-    fun x => ⟨F x.1, hmapF x.1 x.2⟩
-  let invFun : SublevelSpace f (c + r ^ 2 / 2) → SublevelSpace f (c - ε) :=
-    fun y => ⟨G y.1, hmapG y.1 y.2⟩
-  let e : SublevelSpace f (c - ε) ≃ SublevelSpace f (c + r ^ 2 / 2) := by
-    refine { toFun := toFun, invFun := invFun, left_inv := ?_, right_inv := ?_ }
-    · intro x
-      apply Subtype.ext
-      dsimp [toFun, invFun, F, G]
-      exact morseFarExpandMapInverse_left_inv (m := m) (c := c) (ε := ε) (r := r) (δ := δ)
-        (ρ := ρ) (ρ' := ρ') (hf := hf) (hε := hε) (hδ := hδ) (hρ := hρ) (hρ' := hρ')
-        (hr2 := hr2) (hρρ' := hρρ') (v := v) (hv := hv) (hsupp := hsupp) (hdfOn := hdfOn)
-        (hrate := hrate) (x := x.1) x.2
-    · intro y
-      apply Subtype.ext
-      dsimp [toFun, invFun, F, G]
-      exact morseFarExpandMapSmooth_left_inv (m := m) (c := c) (ε := ε) (r := r) (δ := δ)
-        (ρ := ρ) (ρ' := ρ') (hf := hf) (hε := hε) (hδ := hδ) (hρ := hρ) (hρ' := hρ')
-        (hρρ' := hρρ') (v := v) (hv := hv) (hsupp := hsupp) (hdfOn := hdfOn) (hrate := hrate)
-        (y := y.1) y.2
-  refine { toEquiv := e, contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
-  · have hmain := contMDiff_manifoldSublevelMap (I := I) f f (c - ε) (c + r ^ 2 / 2)
-      hf hf hreg₁ hreg₂ F hFsm hmapF hbndF hstrictF
-      (hcs₁ := manifoldSublevelChartedSpace I f (c - ε) hf hreg₁)
-      (hcs₂ := manifoldSublevelChartedSpace I f (c + r ^ 2 / 2) hf hreg₂)
-    exact hmain.congr (fun y => rfl)
-  · have hmain := contMDiff_manifoldSublevelMap (I := I) f f (c + r ^ 2 / 2) (c - ε)
-      hf hf hreg₂ hreg₁ G hGsm hmapG hbndG hstrictG
-      (hcs₁ := manifoldSublevelChartedSpace I f (c + r ^ 2 / 2) hf hreg₂)
-      (hcs₂ := manifoldSublevelChartedSpace I f (c - ε) hf hreg₁)
-    exact hmain.congr (fun y => rfl)
+  obtain ⟨hτdeep, hLstrict, hLtop, hLle, hLdeep, hLge⟩ :=
+    morseFarExpandTimeSmooth_profile (c := c) (ε := ε) (δ := δ) (ρ := ρ) (ρ' := ρ')
+      (r := r) hρ hρ' hε hδ hr2 hρρ'
+  obtain ⟨hs_left, hs_right, hs_le⟩ :=
+    morseFarExpandLevelInverse_profile (c := c) (ε := ε) (δ := δ) (ρ := ρ) (ρ' := ρ')
+      (r := r) hρ hρ' hε hδ hr2 hρρ'
+  exact DifferentialGeometry.Analysis.exists_diffeomorph_sublevel_of_flow
+    (m := m) (H := H) (M := M) (I := I)
+    (c := c) (ε := ε) (r := r) (δ := δ) (ρ' := ρ')
+    (hf := hf) (v := v) (hv := hv) (hsupp := hsupp)
+    (hρ' := hρ') (hr2 := hr2) (hdf := hdfOn) (hrate := hrate)
+    (τ := morseFarExpandTimeSmooth c ε δ ρ ρ')
+    (hτ := contDiff_morseFarExpandTimeSmooth hρ hρ' hδ)
+    (hτdeep := hτdeep) (hLstrict := hLstrict) (hLtop := hLtop)
+    (hLle := hLle) (hLdeep := hLdeep) (hLge := hLge)
+    (s := morseFarExpandLevelInverse c ε δ ρ ρ' hρ hρ' hε hδ hρρ')
+    (hs := contDiff_morseFarExpandLevelInverse hρ hρ' hε hδ hρρ')
+    (hs_left := hs_left) (hs_right := hs_right) (hs_le := hs_le)
+    (hreg₁ := hreg₁) (hreg₂ := hreg₂)
 
 theorem morseFarExpandTime_antiMonotone {c ε δ : ℝ} (hδ : 0 < δ) (hε : 0 < ε)
     {t₁ t₂ : ℝ} (ht : t₁ ≤ t₂) :
@@ -18601,7 +18586,9 @@ noncomputable def morseHandleAdjunctionChartedSpace {m k : ℕ} (hk : k ≤ m + 
       (SublevelSpace (morseRoundedFunction hk c ε r δ R₀' R₁' data) c) :=
     morseRoundedSublevelChartedSpace hk c ε r δ R₀' R₁' R₁'' data hε hδ hδr hR hR0' hbig' hR₁₂
       hR₁₂R'' hR₁₂R''' hf hreg_f
-  exact chartedSpaceOfHomeomorph
+  exact Handle.adjunctionChartedSpace
+    (morseAttachingEmbedding hk c ε r data hε
+      (le_trans (le_of_lt hεr') (by nlinarith only [data.radius_pos] : data.R / 2 ≤ data.R)))
     (morseHandleAdjunctionEquivRoundedSublevel hk c ε r δ θ R₀ R₀' R₁' data hε hδ hθ hδr
       hθr hr hεr hεr' hR0 hR0lt hbig hRbig hR hR0' hbig' hR₁big hR₁₂R hcont)
 

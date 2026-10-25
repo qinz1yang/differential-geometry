@@ -69,7 +69,7 @@ abbrev stageAt (t : Icc (0 : ℝ) H.horizon) : OrientedThreeStage.{u} :=
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 variable {P : OrientedThreeStage} {g : ℝ → P.Metric} {J K : Set ℝ}
 
 theorem MetricSmoothUpTo.mono (hg : P.MetricSmoothUpTo g J) (hK : K ⊆ J) :

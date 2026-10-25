@@ -141,30 +141,24 @@ theorem marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       dist (projectedGlobalMap L Z t q) (projectedGlobalMap L Z t p) ≤ L' * max (sg * ρ q) (sg * ρ p) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by
   have hΔ0 : 0 < Δ := by linarith
-  have hD : ∀ i, cgpMarkerDomain_BAUGP L (ι i) = 200 ∨
-      cgpMarkerDomain_BAUGP L (ι i) = 100 * Δ ∨
-      cgpMarkerDomain_BAUGP L (ι i) = 1000000 * Δ := by
-    intro i
-    rcases ι i with j | j | j
-    · exact Or.inl rfl
-    · exact Or.inr (Or.inr rfl)
-    · exact Or.inr (Or.inl rfl)
-  have hsmall' : ((Real.toNNReal Λ : NNReal) : ℝ) * (1000000 * Δ) ≤ 1 / 4 := by
-    rw [Real.coe_toNNReal _ hΛ]
-    exact hsmall
-  have hmk : ∀ i p, cgpMarker_BAUGP L Z (ι i) (projectedGlobalMap L Z t p) =
-      ρ (cgpMarkerCentre_BAUGP L (ι i)) *
-        (Subtype.val : ball (cgpMarkerCentre_BAUGP L (ι i))
-          (cgpMarkerDomain_BAUGP L (ι i) * ρ (cgpMarkerCentre_BAUGP L (ι i))) → X).extend
-          (fun z => cgpMarkerCutoff_BAUGP L (ι i) z.1) 0 p := by
-    intro i p
-    rw [marker_projectedGlobalMap L Z (ht i), cgpMarker_globalMap_BAUGP L Z hΔ0]
   simpa only [dist_comm] using
-    _root_.DifferentialGeometry.MetricGeometry.marker_scale_on_projected_cloud (f := projectedGlobalMap L Z t) (ρ := ρ) (Λ := Real.toNNReal Λ)
+    _root_.DifferentialGeometry.MetricGeometry.marker_scale_on_projected_cloud
+      (f := projectedGlobalMap L Z t) (ρ := ρ) (Λ := Real.toNNReal Λ)
       (hρ := L.lipschitz_scale) (center := fun i => cgpMarkerCentre_BAUGP L (ι i))
-      (D := fun i => cgpMarkerDomain_BAUGP L (ι i)) (Δ := Δ) hΔ hD hsmall'
+      (D := fun i => cgpMarkerDomain_BAUGP L (ι i)) (Δ := Δ) hΔ
+      (hD := by
+        intro i
+        rcases ι i with j | j | j
+        · exact Or.inl rfl
+        · exact Or.inr (Or.inr rfl)
+        · exact Or.inr (Or.inl rfl))
+      (hsmall := by simpa [Real.coe_toNNReal _ hΛ] using hsmall)
       (hpos := fun i => hρ _) (ζ := fun i z => cgpMarkerCutoff_BAUGP L (ι i) z.1)
-      (marker := fun i => cgpMarker_BAUGP L Z (ι i)) hmk core hcore hplateau cloud hcover
+      (marker := fun i => cgpMarker_BAUGP L Z (ι i))
+      (hmarker := by
+        intro i p
+        rw [marker_projectedGlobalMap L Z (ht i), cgpMarker_globalMap_BAUGP L Z hΔ0])
+      core hcore hplateau cloud hcover
       (hlip := fun i => lipschitzWith_cgpMarker_BAUGP L Z (ι i))
 
 theorem edge_marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :

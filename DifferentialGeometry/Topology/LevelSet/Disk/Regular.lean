@@ -82,6 +82,25 @@ theorem isPreconnected_regular_level_on_ball_of_strict_levels
   rw [← heq]
   exact hlevel.image Subtype.val continuous_subtype_val.continuousOn
 
+private theorem isPathConnected_regular_level_on_ball_of_strict_levels
+    {R : ℝ} (hR : 0 < R) {f : Plane → ℝ} (c : ℝ)
+    (hf : ContinuousOn f (ball (0 : Plane) R))
+    (hreg : ∀ p ∈ ball (0 : Plane) R, f p = c → ContDiffAt ℝ 1 f p)
+    (hdf : ∀ p ∈ ball (0 : Plane) R, f p = c → fderiv ℝ f p ≠ 0)
+    (hp : IsPreconnected (ball (0 : Plane) R ∩ {x | c < f x}))
+    (hn : IsPreconnected (ball (0 : Plane) R ∩ {x | f x < c}))
+    {x : Plane} (hx : x ∈ ball (0 : Plane) R ∩ {x | f x = c}) :
+    IsPathConnected (ball (0 : Plane) R ∩ {x | f x = c}) := by
+  let S := ball (0 : Plane) R ∩ {x | f x = c}
+  have hpre : IsPreconnected S :=
+    isPreconnected_regular_level_on_ball_of_strict_levels hR c hf hreg hdf hp hn
+  let : LocallyPathConnectedSpace S :=
+    DifferentialGeometry.Analysis.locallyPathConnectedSpace_level_of_fderiv_ne_zero
+      (by simp : Module.finrank ℝ Plane = 2) isOpen_ball c hreg hdf
+  let : ConnectedSpace S := isConnected_iff_connectedSpace.mp ⟨⟨x, hx⟩, hpre⟩
+  let : PathConnectedSpace S := PathConnectedSpace.of_locallyPathConnectedSpace
+  exact isPathConnected_iff_pathConnectedSpace.mpr inferInstance
+
 theorem joinedIn_regular_level_on_ball_of_strict_levels
     {R : ℝ} (hR : 0 < R) {f : Plane → ℝ} (c : ℝ)
     (hf : ContinuousOn f (ball (0 : Plane) R))
@@ -91,17 +110,8 @@ theorem joinedIn_regular_level_on_ball_of_strict_levels
     (hn : IsPreconnected (ball (0 : Plane) R ∩ {x | f x < c}))
     {x y : Plane} (hx : x ∈ ball (0 : Plane) R ∩ {x | f x = c})
     (hy : y ∈ ball (0 : Plane) R ∩ {x | f x = c}) :
-    JoinedIn (ball (0 : Plane) R ∩ {x | f x = c}) x y := by
-  let S := ball (0 : Plane) R ∩ {x | f x = c}
-  have hS : IsPreconnected S :=
-    isPreconnected_regular_level_on_ball_of_strict_levels hR c hf hreg hdf hp hn
-  let : LocallyPathConnectedSpace S :=
-    DifferentialGeometry.Analysis.locallyPathConnectedSpace_level_of_fderiv_ne_zero
-      (by simp : Module.finrank ℝ Plane = 2) isOpen_ball c hreg hdf
-  let : ConnectedSpace S := isConnected_iff_connectedSpace.mp ⟨⟨x, hx⟩, hS⟩
-  let : PathConnectedSpace S := PathConnectedSpace.of_locallyPathConnectedSpace
-  have hpS : IsPathConnected S := isPathConnected_iff_pathConnectedSpace.mpr inferInstance
-  exact hpS.joinedIn x hx y hy
+    JoinedIn (ball (0 : Plane) R ∩ {x | f x = c}) x y :=
+  (isPathConnected_regular_level_on_ball_of_strict_levels hR c hf hreg hdf hp hn hx).joinedIn x hx y hy
 
 end DifferentialGeometry.Topology
 
@@ -248,31 +258,6 @@ theorem isConnected_regular_level_on_ball_of_maximum_minimum_principle
     (isPreconnected_ball_superlevel_of_maximum_principle hR hf hboundary hmax c)
     (isPreconnected_ball_sublevel_of_minimum_principle hR hf hboundary hmin c)⟩
 
-theorem isPathConnected_regular_level_on_ball_of_maximum_minimum_principle
-    {R : ℝ} (hR : 0 < R) {f : Plane → ℝ}
-    (hf : ContinuousOn f (closedBall (0 : Plane) R))
-    (hboundary : ∀ x ∈ sphere (0 : Plane) R, f x = x 0)
-    (hreg : ContDiffOn ℝ 1 f (ball (0 : Plane) R))
-    (hdf : ∀ p ∈ ball (0 : Plane) R, fderiv ℝ f p ≠ 0)
-    (hmax : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
-      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
-        (∀ x ∈ frontier Ω, f x ≤ c) → ∀ x ∈ Ω, f x ≤ c)
-    (hmin : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
-      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
-        (∀ x ∈ frontier Ω, c ≤ f x) → ∀ x ∈ Ω, c ≤ f x)
-    {c : ℝ} (hc : -R < c ∧ c < R) :
-    IsPathConnected (ball (0 : Plane) R ∩ {x | f x = c}) := by
-  have hconn := isConnected_regular_level_on_ball_of_maximum_minimum_principle
-    hR hf hboundary hreg hdf hmax hmin hc
-  let S := ball (0 : Plane) R ∩ {x | f x = c}
-  let : LocallyPathConnectedSpace S :=
-    DifferentialGeometry.Analysis.locallyPathConnectedSpace_level_of_fderiv_ne_zero
-      (by simp : Module.finrank ℝ Plane = 2) isOpen_ball c
-      (fun p hp _ => hreg.contDiffAt (isOpen_ball.mem_nhds hp)) (fun p hp _ => hdf p hp)
-  let : ConnectedSpace S := isConnected_iff_connectedSpace.mp hconn
-  let : PathConnectedSpace S := PathConnectedSpace.of_locallyPathConnectedSpace
-  exact isPathConnected_iff_pathConnectedSpace.mpr inferInstance
-
 end DifferentialGeometry.Topology
 
 end
@@ -387,11 +372,40 @@ theorem isPathConnected_level_of_noncritical_disk_coordinate
     (hdf : ∀ p ∈ ball (0 : Plane) R, fderiv ℝ f p ≠ 0)
     {c : ℝ} (hc : -R < c ∧ c < R) :
     IsPathConnected (ball (0 : Plane) R ∩ {x | f x = c}) := by
-  exact isPathConnected_regular_level_on_ball_of_maximum_minimum_principle hR hf hboundary hreg hdf
-    (fun Ω hΩ hcompact hsub a hbd => maximum_principle_closedBall_of_fderiv_ne_zero
-      hf hdf hΩ hcompact hsub hbd)
-    (fun Ω hΩ hcompact hsub a hbd => minimum_principle_closedBall_of_fderiv_ne_zero
-      hf hdf hΩ hcompact hsub hbd) hc
+  obtain ⟨x, hx, hfx⟩ := exists_mem_ball_level_of_boundary_coordinate hc hf hboundary
+  have hmax : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
+      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
+        (∀ x ∈ frontier Ω, f x ≤ c) → ∀ x ∈ Ω, f x ≤ c :=
+    fun Ω hΩ hcompact hsub a hbd =>
+      maximum_principle_closedBall_of_fderiv_ne_zero hf hdf hΩ hcompact hsub hbd
+  have hmin : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
+      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
+        (∀ x ∈ frontier Ω, c ≤ f x) → ∀ x ∈ Ω, c ≤ f x :=
+    fun Ω hΩ hcompact hsub a hbd =>
+      minimum_principle_closedBall_of_fderiv_ne_zero hf hdf hΩ hcompact hsub hbd
+  have hp := isPreconnected_ball_superlevel_of_maximum_principle hR hf hboundary hmax c
+  have hn := isPreconnected_ball_sublevel_of_minimum_principle hR hf hboundary hmin c
+  exact isPathConnected_regular_level_on_ball_of_strict_levels hR c
+    (hf.mono ball_subset_closedBall) (fun p hp _ => hreg.contDiffAt (isOpen_ball.mem_nhds hp))
+    (fun p hp _ => hdf p hp) hp hn ⟨hx, hfx⟩
+
+theorem isPathConnected_regular_level_on_ball_of_maximum_minimum_principle
+    {R : ℝ} (hR : 0 < R) {f : Plane → ℝ}
+    (hf : ContinuousOn f (closedBall (0 : Plane) R))
+    (hboundary : ∀ x ∈ sphere (0 : Plane) R, f x = x 0)
+    (hreg : ContDiffOn ℝ 1 f (ball (0 : Plane) R))
+    (hdf : ∀ p ∈ ball (0 : Plane) R, fderiv ℝ f p ≠ 0)
+    (hmax : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
+      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
+        (∀ x ∈ frontier Ω, f x ≤ c) → ∀ x ∈ Ω, f x ≤ c)
+    (hmin : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
+      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
+        (∀ x ∈ frontier Ω, c ≤ f x) → ∀ x ∈ Ω, c ≤ f x)
+    {c : ℝ} (hc : -R < c ∧ c < R) :
+    IsPathConnected (ball (0 : Plane) R ∩ {x | f x = c}) := by
+  have _ := hmax
+  have _ := hmin
+  exact isPathConnected_level_of_noncritical_disk_coordinate hR hf hboundary hreg hdf hc
 
 theorem isConnected_level_of_noncritical_disk_coordinate
     {R : ℝ} (hR : 0 < R) {f : Plane → ℝ}

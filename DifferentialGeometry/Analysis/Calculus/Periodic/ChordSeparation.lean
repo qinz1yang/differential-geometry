@@ -4,7 +4,7 @@ open Set Metric
 
 namespace DifferentialGeometry.Analysis
 
-private theorem exists_uniform_positive_projection
+theorem exists_uniform_positive_projection
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {v : ℝ → E} (hv : ContinuousOn v (Icc 0 2))
     (hne : ∀ x ∈ Icc (0 : ℝ) 2, v x ≠ 0) :

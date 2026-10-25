@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageCutoffs
 import DifferentialGeometry.Geometry.Fibration.StageOneStep
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -69,7 +70,7 @@ theorem gafStage_projMap_mvfderiv (st : Fin 3) {p : X}
       fun y => (gafStageQ L Z st).starProjection (cgpGlobalMap L Z y) :=
     funext fun y => (gafStageQ_starProjection_globalMap L Z st y).symm
   rw [hfun]
-  exact mvfderiv_clm_comp hF _ w
+  exact DifferentialGeometry.Analysis.mvfderiv_clm_comp _ hF w
 
 theorem gafStage_two_normal
     (hF : ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L Z => ℝ²))

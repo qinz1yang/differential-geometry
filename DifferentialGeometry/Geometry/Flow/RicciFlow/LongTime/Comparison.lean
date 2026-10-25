@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.S7Final_S86
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Embedding
 
 set_option autoImplicit false
 
@@ -40,23 +41,8 @@ theorem isSmoothEmbedding_invFunOn_comp {M M' N : Type u}
     (hmem : ∀ p ∈ V, f p ∈ φ '' (U' : Set M'))
     (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => Function.invFunOn φ U' (f p)) V) :
     IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : V => Function.invFunOn φ U' (f x)) := by
-  have hn : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-  let F' : V → U' := fun x =>
-    ⟨Function.invFunOn φ U' (f x), Function.invFunOn_mem (hmem x x.2)⟩
-  have hval : ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : V => (F' x : M')) :=
-    hsm.comp_contMDiff contMDiff_subtype_val (fun x => x.2)
-  have hF' : ContMDiff (𝓡 3) (𝓡 3) ∞ F' := contMDiff_codRestrict_opens U' F' hval
-  have hcomp : ((fun x : U' => φ x) ∘ F') = fun x : V => f x := by
-    funext x
-    exact Function.invFunOn_eq (hmem x x.2)
-  have hfV := isSmoothEmbedding_restrict_open f U V hVU hfemb
-  have hF'emb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ F' :=
-    IsSmoothEmbedding.of_comp (g := fun x : U' => φ x) (f := F') (by rw [hcomp]; exact hfV) hn
-      hF' hφemb.contMDiff
-  have hvalemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (Subtype.val ∘ (id : U' → U')) :=
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_fromOpen (𝓡 3) (𝓡 3) U' id
-      IsSmoothEmbedding.id
-  exact (IsSmoothEmbedding.comp (g := Subtype.val ∘ (id : U' → U')) (f := F') hvalemb hF'emb hn :)
+  exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_comp_invFunOn
+    f φ U V U' hVU hfemb hφemb hmem hsm
 
 theorem comparison
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →

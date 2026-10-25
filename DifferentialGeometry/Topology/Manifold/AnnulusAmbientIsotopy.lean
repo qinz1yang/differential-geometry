@@ -38,14 +38,11 @@ theorem exists_supported_diffeomorph_matching_annulus_ends
     ∃ F : E3 ≃ₘ[ℝ] E3,
       (∀ p : S2, F (e (p,0)) = e (p,1)) ∧
       ∃ K : Set E3, IsCompact K ∧ K ⊆ U ∧ EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
-  let e' : S2 × unitInterval → E3 := fun q => e q
-  have he' : ContMDiff CI (𝓡 3) ∞ e' := he
-  have hemb : ∀ t : unitInterval,
-      IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (fun p : S2 => e' (p, t)) :=
-    fun t => isSmoothEmbedding_annulus_slice e hes he hei t
-  have heU : e' '' univ ⊆ U := by
-    rintro z ⟨q, -, rfl⟩
-    exact hetU (e.map_source (hes ▸ mem_univ q))
-  exact _root_.Manifold.exists_supported_diffeomorph_matching_annulus_ends he' hemb hU heU
+  exact _root_.Manifold.exists_supported_diffeomorph_matching_annulus_ends
+    (S := S2) (E := E3) (F := EuclideanSpace ℝ (Fin 2)) (H := EuclideanSpace ℝ (Fin 2))
+    (I := 𝓡 2) he
+    (fun t => isSmoothEmbedding_annulus_slice e hes he hei t) hU (by
+      rintro z ⟨q, -, rfl⟩
+      exact hetU (e.map_source (hes ▸ mem_univ q)))
 
 end DifferentialGeometry.Topology.Manifold

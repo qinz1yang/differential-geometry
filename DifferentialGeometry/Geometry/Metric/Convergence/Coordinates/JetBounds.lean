@@ -5,7 +5,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Tensor.Coordinates
 
-open scoped Manifold ContDiff Topology BigOperators Matrix
+open scoped Manifold ContDiff Topology BigOperators _root_.Matrix
 
 open CheegerGromovCompactness Geometry.Curvature Geometry.Operator
 open Analysis.Calculus

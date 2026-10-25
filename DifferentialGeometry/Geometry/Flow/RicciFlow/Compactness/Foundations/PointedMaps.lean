@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import DifferentialGeometry.Topology.Exhaustion
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
 
 set_option autoImplicit false
 
@@ -390,25 +391,6 @@ theorem targetDomSigmaOf
   change SigmaCompactSpace {x : (X.term (subseq k)).M // x ∈ Φ.target k}
   exact isSigmaCompact_iff_sigmaCompactSpace.mp hσ
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem contMDiff_openCod
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H N]
-    [IsManifold I ∞ M] [IsManifold I ∞ N]
-    {U : TopologicalSpace.Opens N}
-    {f : M -> U}
-    (hf : ContMDiff I I (∞ : WithTop ℕ∞) (fun x : M => (f x : N))) :
-    ContMDiff I I (∞ : WithTop ℕ∞) f := by
-  have : IsManifold I ∞ U :=
-    { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-  rw [contMDiff_iff_target] at hf ⊢
-  constructor
-  · exact Continuous.subtype_mk hf.1 (fun x => (f x).2)
-  · intro y
-    have hy := hf.2 (y : N)
-    simpa [Function.comp_def, extChartAt, TopologicalSpace.Opens.chartAt_eq,
-      Set.preimage_preimage] using hy
-
 noncomputable def sourceTargetDiff
     {X : PointedFlowSeq (I := I)}
     {P : PointedRiemannianManifold (I := I)}
@@ -435,38 +417,7 @@ noncomputable def sourceTargetDiff
   letI : TopologicalSpace (TargetDomain (I := I) Φ k) := targetDomTop (I := I) Φ k
   letI : ChartedSpace H (TargetDomain (I := I) Φ k) := targetDomCharted (I := I) Φ k
   letI : IsManifold I ∞ (TargetDomain (I := I) Φ k) := targetDomSmooth (I := I) Φ k
-  let e := Φ.partialDiffeomorph k
-  refine
-    { toEquiv := e.toPartialEquiv.toEquiv
-      contMDiff_toFun := ?_
-      contMDiff_invFun := ?_ }
-  · have hbase :
-        ContMDiff I I (∞ : WithTop ℕ∞)
-          (fun x : SourceDomain (I := I) Φ k => e (x : P.M)) := by
-      intro x
-      have hx : (x : P.M) ∈ e.source := x.2
-      have hAt :
-          ContMDiffAt I I (∞ : WithTop ℕ∞) (fun y : P.M => e y) (x : P.M) :=
-        e.contMDiffOn_toFun.contMDiffAt (e.open_source.mem_nhds hx)
-      exact (contMDiffAt_subtype_iff
-        (U := sourceOpen (I := I) Φ k)
-        (f := fun y : P.M => e y) (x := x)).2 hAt
-    exact contMDiff_openCod (I := I) (U := targetOpen (I := I) Φ k) hbase
-  · have hbase :
-        ContMDiff I I (∞ : WithTop ℕ∞)
-          (fun y : TargetDomain (I := I) Φ k => e.toPartialEquiv.symm
-            (y : (X.term (subseq k)).M)) := by
-      intro y
-      have hy : (y : (X.term (subseq k)).M) ∈ e.target := y.2
-      have hAt :
-          ContMDiffAt I I (∞ : WithTop ℕ∞)
-            (fun z : (X.term (subseq k)).M => e.toPartialEquiv.symm z)
-            (y : (X.term (subseq k)).M) :=
-        e.contMDiffOn_invFun.contMDiffAt (e.open_target.mem_nhds hy)
-      exact (contMDiffAt_subtype_iff
-        (U := targetOpen (I := I) Φ k)
-            (f := fun z : (X.term (subseq k)).M => e.toPartialEquiv.symm z) (x := y)).2 hAt
-    exact contMDiff_openCod (I := I) (U := sourceOpen (I := I) Φ k) hbase
+  exact _root_.PartialDiffeomorph.sourceTargetDiffeomorph (Φ.partialDiffeomorph k)
 
 @[simp]
 theorem sourceTargetDiff_apply

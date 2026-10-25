@@ -7,6 +7,7 @@ import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
 
 set_option autoImplicit false
 

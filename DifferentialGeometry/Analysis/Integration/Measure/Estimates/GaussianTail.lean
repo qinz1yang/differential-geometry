@@ -275,3 +275,73 @@ theorem antitone_gaussianTail_decay (d N : ℕ) :
 end DifferentialGeometry.Analysis.Measure
 
 end
+
+section
+
+noncomputable section
+
+open Filter MeasureTheory Set
+open scoped ENNReal Topology
+
+namespace DifferentialGeometry.Analysis.Integration.Measure
+
+open DifferentialGeometry.Analysis.Measure
+
+universe u
+
+theorem exists_uniform_gaussian_tail_of_ball_growth (n : ℕ) (epsilon : ℝ≥0∞)
+    (hepsilon : 0 < epsilon) (C : ℝ≥0∞) (hC : C ≠ ⊤) {decay : ℝ} (hdecay : 0 < decay)
+    (A B : ℝ) (hA : 0 ≤ A) :
+    ∃ N : ℕ, ∀ (X : Type u) [PseudoMetricSpace X] [MeasurableSpace X]
+      (mu : Measure X) (p : X) (ell : X → ℝ),
+      (∀ r : ℝ, 1 ≤ r → mu (Metric.ball p r) ≤ C * ENNReal.ofReal (r ^ n)) →
+      (∀ x, decay * dist p x ^ 2 - B ≤ ell x) →
+      ∫⁻ x in {x | (N : ℝ) ≤ dist p x},
+          ENNReal.ofReal (A * Real.exp (-ell x)) ∂mu < epsilon := by
+  let K : ℝ≥0∞ := ENNReal.ofReal (A * Real.exp B)
+  have hK : K ≠ ⊤ := ENNReal.ofReal_ne_top
+  have hKC : K * C ≠ ⊤ := ENNReal.mul_ne_top hK hC
+  have hlim : Tendsto (fun N : ℕ => K * (C * gaussianTail n decay N)) atTop (nhds 0) := by
+    have h := ENNReal.Tendsto.const_mul
+      (tendsto_gaussianTail n hdecay) (Or.inr hKC)
+    simpa only [mul_zero, mul_assoc] using h
+  obtain ⟨N, hN⟩ := (hlim.eventually (Iio_mem_nhds hepsilon)).exists
+  refine ⟨N, ?_⟩
+  intro X _ _ mu p ell hball hEll
+  have hfin := lintegral_gaussian_le_of_ball_growth (μ := mu) (q := p) (d := n)
+    (C := C) hdecay hball N
+  have htail : (Metric.ball p (N : ℝ))ᶜ = {x : X | (N : ℝ) ≤ dist p x} := by
+    ext x
+    simp only [mem_compl_iff, Metric.mem_ball, mem_ofPred_eq, not_lt]
+    rw [dist_comm]
+  rw [htail] at hfin
+  have hpoint (x : X) :
+      ENNReal.ofReal (A * Real.exp (-ell x)) ≤
+        ENNReal.ofReal (A * Real.exp B) *
+          ENNReal.ofReal (Real.exp (-decay * dist p x ^ 2)) := by
+    rw [← ENNReal.ofReal_mul (mul_nonneg hA (Real.exp_pos B).le)]
+    apply ENNReal.ofReal_le_ofReal
+    rw [mul_assoc, ← Real.exp_add]
+    apply mul_le_mul_of_nonneg_left _ hA
+    exact Real.exp_le_exp.mpr (by linarith [hEll x])
+  calc
+    (∫⁻ x in {x : X | (N : ℝ) ≤ dist p x},
+        ENNReal.ofReal (A * Real.exp (-ell x)) ∂mu) ≤
+        ∫⁻ x in {x : X | (N : ℝ) ≤ dist p x},
+          ENNReal.ofReal (A * Real.exp B) *
+            ENNReal.ofReal (Real.exp (-decay * dist p x ^ 2)) ∂mu :=
+      lintegral_mono hpoint
+    _ = ENNReal.ofReal (A * Real.exp B) *
+        ∫⁻ x in {x : X | (N : ℝ) ≤ dist p x},
+          ENNReal.ofReal (Real.exp (-decay * dist p x ^ 2)) ∂mu :=
+      lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
+    _ ≤ ENNReal.ofReal (A * Real.exp B) * (C * gaussianTail n decay N) :=
+      mul_le_mul_right hfin _
+    _ = K * (C * gaussianTail n decay N) := rfl
+    _ < epsilon := hN
+
+end DifferentialGeometry.Analysis.Integration.Measure
+
+end
+
+end

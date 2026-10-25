@@ -10,8 +10,8 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Filter Manifold
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open Bundle Filter _root_.Manifold
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
@@ -215,7 +215,7 @@ end DifferentialGeometry
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
 

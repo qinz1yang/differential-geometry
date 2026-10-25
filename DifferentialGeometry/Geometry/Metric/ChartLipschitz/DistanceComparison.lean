@@ -26,6 +26,55 @@ variable {F H' N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
+theorem locallyLipschitz_of_lipschitzOn_chartExpression [RegularSpace M] [RegularSpace N]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (f : M → N) (p : M) (hc : ContinuousAt f p)
+    (hcoord : ∃ C : ℝ≥0, ∃ s ∈ 𝓝 (metricChartEuclideanEquiv g p (extChartAt I p p)),
+      LipschitzOnWith C (euclideanChartExpression g h f p (f p)) s) :
+    ∃ L : ℝ≥0, ∃ t ∈ 𝓝 p, ∀ x ∈ t, ∀ y ∈ t,
+      riemannianEDistOf h (f x) (f y) ≤ L * riemannianEDistOf g x y := by
+  let A := metricChartEuclideanEquiv g p
+  let D := metricChartEuclideanEquiv h (f p)
+  let φ := extChartAt I p
+  let ψ := extChartAt J (f p)
+  obtain ⟨C, s, hs, hC⟩ := hcoord
+  obtain ⟨Ug, hpg, hgchart, hgcomp⟩ :=
+    exists_open_riemannianEDistOf_comparison g p (K := 2) (by norm_num)
+  obtain ⟨Uk, hpk, hkchart, hkcomp⟩ :=
+    exists_open_riemannianEDistOf_comparison h (f p) (K := 2) (by norm_num)
+  have hg (x : M) (hx : x ∈ Ug) (y : M) (hy : y ∈ Ug) :
+      edist (A (φ x)) (A (φ y)) ≤ (2 : ℝ≥0∞) * riemannianEDistOf g x y := by
+    rw [edist_metricChartEuclideanEquiv]
+    simpa only [ENNReal.ofReal_ofNat] using (hgcomp x hx y hy).1
+  have hk (x : N) (hx : x ∈ Uk) (y : N) (hy : y ∈ Uk) :
+      riemannianEDistOf h x y ≤ (2 : ℝ≥0∞) * edist (D (ψ x)) (D (ψ y)) := by
+    rw [edist_metricChartEuclideanEquiv]
+    simpa only [ENNReal.ofReal_ofNat] using (hkcomp x hx y hy).2
+  let t := (Ug : Set M) ∩ f ⁻¹' (Uk : Set N) ∩ φ.source ∩ (fun x => A (φ x)) ⁻¹' s
+  have hφ : ContinuousAt φ p := (contMDiffAt_extChartAt (I := I) (n := ∞)).continuousAt
+  have ht : t ∈ 𝓝 p := inter_mem (inter_mem
+    (inter_mem (Ug.isOpen.mem_nhds hpg) (hc.preimage_mem_nhds (Uk.isOpen.mem_nhds hpk)))
+    ((isOpen_extChartAt_source (I := I) p).mem_nhds (mem_extChartAt_source p)))
+    ((A.continuousAt.comp hφ).preimage_mem_nhds hs)
+  refine ⟨4 * C, t, ht, ?_⟩
+  intro x hx y hy
+  have hCxy : edist (D (ψ (f x))) (D (ψ (f y))) ≤
+      (C : ℝ≥0∞) * edist (A (φ x)) (A (φ y)) := by
+    have h := hC hx.2 hy.2
+    change edist (D (ψ (f (φ.symm (A.symm (A (φ x)))))))
+      (D (ψ (f (φ.symm (A.symm (A (φ y))))))) ≤ _ at h
+    rwa [A.symm_apply_apply, A.symm_apply_apply, φ.left_inv hx.1.2, φ.left_inv hy.1.2] at h
+  calc
+    _ ≤ (2 : ℝ≥0∞) * edist (D (ψ (f x))) (D (ψ (f y))) :=
+      hk _ hx.1.1.2 _ hy.1.1.2
+    _ ≤ (2 : ℝ≥0∞) * ((C : ℝ≥0∞) * edist (A (φ x)) (A (φ y))) :=
+      mul_right_mono hCxy
+    _ ≤ (2 : ℝ≥0∞) * ((C : ℝ≥0∞) * (2 * riemannianEDistOf g x y)) :=
+      mul_right_mono (mul_right_mono (hg _ hx.1.1.1 _ hy.1.1.1))
+    _ = ((4 * C : ℝ≥0) : ℝ≥0∞) * riemannianEDistOf g x y := by
+      simp only [ENNReal.coe_mul, ENNReal.coe_ofNat]
+      ring
+
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

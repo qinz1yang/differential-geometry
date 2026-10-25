@@ -5,6 +5,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearS
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 
 set_option autoImplicit false
 
@@ -116,8 +117,17 @@ def fillingHostFibreChange {r : ℕ} (B : PlanarBase.{u} r)
   invFun y := (y.1, (g y.1)⁻¹ * y.2)
   left_inv x := by simp
   right_inv y := by simp
-  contMDiff_toFun := contMDiff_fst.prodMk ((hg.comp contMDiff_fst).mul contMDiff_snd)
-  contMDiff_invFun := contMDiff_fst.prodMk ((hg.inv.comp contMDiff_fst).mul contMDiff_snd)
+  contMDiff_toFun := by
+    have h := (AnnulusStraightening.fibreRotate g hg 1 (Or.inl rfl)).contMDiff
+    exact h.congr (fun x => by
+      change (x.1, g x.1 * x.2) = (x.1, g x.1 * x.2 ^ (1 : ℤ))
+      rw [zpow_one])
+  contMDiff_invFun := by
+    have h := (AnnulusStraightening.fibreRotate g hg 1 (Or.inl rfl)).symm.contMDiff
+    exact h.congr (fun x => by
+      rw [AnnulusStraightening.fibreRotate_symm_apply, zpow_one]
+      change (x.1, (g x.1)⁻¹ * x.2) = (x.1, (g x.1)⁻¹ * x.2)
+      rfl)
 
 def fillingHostPhase {r : ℕ} (B : PlanarBase.{u} r) (i : Fin r) (n : ℤ)
     (z : B.surface.Carrier) : Circle :=
@@ -2002,10 +2012,21 @@ def outerCappingCapFibreChange (q : ℤ) :
   invFun y := (y.1, (outerCappingCapPhase q y.1)⁻¹ * y.2)
   left_inv x := by simp
   right_inv y := by simp
-  contMDiff_toFun := contMDiff_fst.prodMk
-    (((outerCappingCapPhase_smooth q).comp contMDiff_fst).mul contMDiff_snd)
-  contMDiff_invFun := contMDiff_fst.prodMk
-    (((outerCappingCapPhase_smooth q).inv.comp contMDiff_fst).mul contMDiff_snd)
+  contMDiff_toFun := by
+    have h := (AnnulusStraightening.fibreRotate (outerCappingCapPhase q)
+      (outerCappingCapPhase_smooth q) 1 (Or.inl rfl)).contMDiff
+    exact h.congr (fun x => by
+      change (x.1, outerCappingCapPhase q x.1 * x.2) =
+        (x.1, outerCappingCapPhase q x.1 * x.2 ^ (1 : ℤ))
+      rw [zpow_one])
+  contMDiff_invFun := by
+    have h := (AnnulusStraightening.fibreRotate (outerCappingCapPhase q)
+      (outerCappingCapPhase_smooth q) 1 (Or.inl rfl)).symm.contMDiff
+    exact h.congr (fun x => by
+      rw [AnnulusStraightening.fibreRotate_symm_apply, zpow_one]
+      change (x.1, (outerCappingCapPhase q x.1)⁻¹ * x.2) =
+        (x.1, (outerCappingCapPhase q x.1)⁻¹ * x.2)
+      rfl)
 
 theorem outerCapping_phase_matching (q : ℤ) (t v : Circle) :
     unitOf ((3 : ℂ) * ((t⁻¹ : Circle) : ℂ) - (3 / 2 : ℂ)) ^ (-q) *

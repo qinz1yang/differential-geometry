@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRankTri
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalProductSplitting
 import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Comparison.Splitting.LineRank
 
 set_option autoImplicit false
 noncomputable section
@@ -58,28 +59,19 @@ theorem curvatureOperatorImageAt_finrank_eq_one_of_line [ConnectedSpace M]
       (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 1 := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hb : b ∈ Icc a b := ⟨hab.le, le_rfl⟩
-  have hsec (p : M) : metricRm04At (S.base.metric b) p ∈
-      tensor04SectionalNonnegativeCone (I := I) (M := M) :=
-    (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff _ p).mpr fun v w =>
-      mem_algebraicSectionalNonnegativeCone.mp
-        (algebraicCurvatureOperatorNonnegativeCone_le_sectionalNonnegativeCone (hR b hb p)) v w
-  obtain ⟨v, w, hplane, hnull⟩ :=
-    Perelman.KappaSolutions.exists_null_plane_of_nonnegative_sectional_intrinsic_line
-      (S.base.metric b) hcomplete (by omega) hsec hline x
+  have hle (y : M) :
+      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) y
+        (metricAlgebraicCurvatureTensorAt (S.family.metric b) y)) ≤ 1 :=
+    DifferentialGeometry.Geometry.Comparison.curvatureOperatorImageAt_finrank_le_one_of_complete_of_line
+      (S.base.metric b) hdim hcomplete (hR b hb) hline y
   rcases curvatureOperatorImageAt_finrank_trichotomy_at_right_endpoint S hS hdim hab hcar hreg hR
     with hzero | hone | hthree
   · obtain ⟨y, hy⟩ := hnonflat
     exact (hy (rm04_eq_zero_of_image_finrank_eq_zero _ y hdim (hzero y))).elim
   · exact hone x
-  · have hp := DimensionThree.leastCurvatureOperatorEigenvalueAt_pos_of_image_finrank_eq_three
-      (S.base.metric b) x hdim (metricAlgebraicCurvatureTensorAt (S.base.metric b) x)
-      (hR b hb x) (hthree x)
-    have hpos := (Perelman.KappaSolutions.curvatureOperatorPositiveAt_iff_sectional
-      (S.base.metric b) x hdim).mp
-      (Perelman.KappaSolutions.curvatureOperatorPositiveAt_of_leastCurvatureOperatorEigenvalueAt_pos
-        (S.base.metric b) x hdim hp) v w hplane
-    rw [hnull] at hpos
-    exact (lt_irrefl 0 hpos).elim
+  · have h3 := hthree x
+    have h1 := hle x
+    omega
 
 theorem exists_surface_product_on_closed_interval_of_line [SimplyConnectedSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

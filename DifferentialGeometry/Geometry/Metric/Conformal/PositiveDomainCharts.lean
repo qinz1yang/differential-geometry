@@ -101,11 +101,11 @@ end DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
 
 namespace DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
 
-open Bundle Manifold Set Filter
+open Bundle _root_.Manifold Set Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus.Hadamard DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
-open scoped _root_.Topology Manifold ContDiff
+open scoped _root_.Topology _root_.Manifold ContDiff
 
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V]

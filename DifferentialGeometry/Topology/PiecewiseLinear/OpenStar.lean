@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
 
 open Set Topology
 
@@ -21,6 +22,39 @@ theorem isClosed_avoidingUnion (K : Geometry.SimplicialComplex ℝ E) [Finite K.
     IsClosed (avoidingUnion K p) :=
   ((Set.toFinite K.faces).subset (Set.sep_subset _ _)).isClosed_biUnion fun t _ =>
     (t.finite_toSet.isCompact_convexHull ℝ).isClosed
+
+theorem isClosed_preimage_avoidingUnion_of_locallyFinite
+    (K : Geometry.SimplicialComplex ℝ E)
+    (hK : LocallyFinite (fun s : K.faces =>
+      (Subtype.val : K.space → E) ⁻¹' convexHull ℝ ((s : Finset E) : Set E)))
+    (p : E) :
+    IsClosed ((Subtype.val : K.space → E) ⁻¹' avoidingUnion K p) := by
+  let F : K.faces → Set K.space := fun s =>
+    {z | p ∉ (s : Finset E) ∧ (z : E) ∈ convexHull ℝ ((s : Finset E) : Set E)}
+  have hF : LocallyFinite F := hK.subset fun s z hz => hz.2
+  have hFc : ∀ s, IsClosed (F s) := by
+    intro s
+    by_cases hps : p ∈ (s : Finset E)
+    · have hempty : F s = ∅ := eq_empty_of_forall_notMem fun z hz => hz.1 hps
+      rw [hempty]
+      exact isClosed_empty
+    · have heq : F s = (Subtype.val : K.space → E) ⁻¹'
+          convexHull ℝ ((s : Finset E) : Set E) := by
+        ext z
+        exact ⟨fun hz => hz.2, fun hz => ⟨hps, hz⟩⟩
+      rw [heq]
+      exact ((s : Finset E).finite_toSet.isCompact_convexHull ℝ).isClosed.preimage
+        continuous_subtype_val
+  have heq : (Subtype.val : K.space → E) ⁻¹' avoidingUnion K p = ⋃ s, F s := by
+    ext z
+    simp only [avoidingUnion, mem_preimage, mem_iUnion]
+    constructor
+    · rintro ⟨t, ⟨ht, hpt⟩, hzt⟩
+      exact ⟨⟨t, ht⟩, hpt, hzt⟩
+    · rintro ⟨⟨t, ht⟩, hpt, hzt⟩
+      exact ⟨t, ⟨ht, hpt⟩, hzt⟩
+  rw [heq]
+  exact hF.isClosed_iUnion hFc
 
 theorem openStar_subset_space (K : Geometry.SimplicialComplex ℝ E) (p : E) :
     openStar K p ⊆ K.space := sdiff_subset
@@ -50,6 +84,90 @@ theorem exists_vertex_mem_openStar (K : Geometry.SimplicialComplex ℝ E) {x : E
   obtain ⟨p, hp⟩ := K.nonempty_of_mem_faces hu
   refine ⟨p, K.down_closed hu (Finset.singleton_subset_iff.mpr hp) (Finset.singleton_nonempty p),
     hx, notMem_avoidingUnion_of_mem_openSimplex K hu hxu hp⟩
+
+open Classical in
+theorem SimplicialComplex.subset_openStar_of_isPreconnected [FiniteDimensional ℝ E]
+    (K : Geometry.SimplicialComplex ℝ E)
+    (hKloc : LocallyFinite (fun s : K.faces =>
+      (Subtype.val : K.space → E) ⁻¹' convexHull ℝ ((s : Finset E) : Set E)))
+    {m : ℕ} {a : E}
+    (hlink : IsPLSphere m (SimplicialComplex.geometricLink K {a}).space)
+    [hlinkfinite : Finite (SimplicialComplex.geometricLink K {a}).faces]
+    {Y : Set E} (hY : IsPreconnected Y) (hYK : Y ⊆ K.space)
+    (hYa : (Y ∩ openStar K a).Nonempty)
+    (hYs : ∀ s ∈ K.faces, s.card = m + 1 → a ∉ s →
+      Disjoint Y (convexHull ℝ (s : Set E))) :
+    Y ⊆ openStar K a := by
+  classical
+  let Y' : Set K.space := Subtype.val ⁻¹' Y
+  have hY' : IsPreconnected Y' := by
+    rw [← IsInducing.subtypeVal.isPreconnected_image, Subtype.image_preimage_coe,
+      inter_eq_right.mpr hYK]
+    exact hY
+  let u : Set K.space := (Subtype.val ⁻¹' avoidingUnion K a)ᶜ
+  have hu : IsOpen u :=
+    (isClosed_preimage_avoidingUnion_of_locallyFinite K hKloc a).isOpen_compl
+  let C : Set K.space :=
+    {z | ∃ t ∈ K.faces, a ∈ t ∧ (z : E) ∈ convexHull ℝ (t : Set E)}
+  have hC : IsClosed C := by
+    let G : K.faces → Set K.space := fun s =>
+      {z | a ∈ (s : Finset E) ∧ (z : E) ∈ convexHull ℝ ((s : Finset E) : Set E)}
+    have hG : LocallyFinite G := hKloc.subset fun s z hz => hz.2
+    have hGc : ∀ s, IsClosed (G s) := by
+      intro s
+      by_cases has : a ∈ (s : Finset E)
+      · have heq : G s = (Subtype.val : K.space → E) ⁻¹'
+            convexHull ℝ ((s : Finset E) : Set E) := by
+          ext z
+          exact ⟨fun hz => hz.2, fun hz => ⟨has, hz⟩⟩
+        rw [heq]
+        exact ((s : Finset E).finite_toSet.isCompact_convexHull ℝ).isClosed.preimage
+          continuous_subtype_val
+      · have hempty : G s = ∅ := eq_empty_of_forall_notMem fun z hz => has hz.1
+        rw [hempty]
+        exact isClosed_empty
+    have heq : C = ⋃ s, G s := by
+      ext z
+      simp only [C, G, mem_ofPred_eq, mem_iUnion]
+      constructor
+      · rintro ⟨t, ht, hat, hzt⟩
+        exact ⟨⟨t, ht⟩, hat, hzt⟩
+      · rintro ⟨⟨t, ht⟩, hat, hzt⟩
+        exact ⟨t, ht, hat, hzt⟩
+    rw [heq]
+    exact hG.isClosed_iUnion hGc
+  have huC : u ⊆ C := by
+    intro z hz
+    obtain ⟨t, ht, hzt⟩ := exists_face_mem_openSimplex K z.2
+    by_cases hat : a ∈ t
+    · exact ⟨t, ht, hat, openSimplex_subset_convexHull t hzt⟩
+    · exact absurd (mem_iUnion₂.mpr ⟨t, ⟨ht, hat⟩, openSimplex_subset_convexHull t hzt⟩) hz
+  have hclosure : closure u ∩ Y' ⊆ u := by
+    rintro z ⟨hzu, hzY⟩
+    by_contra hzn
+    have hzA : (z : E) ∈ avoidingUnion K a := not_not.mp hzn
+    obtain ⟨t, ht, hat, hzt⟩ := closure_minimal huC hC hzu
+    obtain ⟨σ, ⟨hσ, haσ⟩, hzσ⟩ := mem_iUnion₂.mp hzA
+    obtain ⟨ρ, hρ, hzρ⟩ := exists_face_mem_openSimplex K z.2
+    have hρt : ρ ⊆ t := face_subset_of_mem_openSimplex_of_mem_convexHull K hρ ht hzρ hzt
+    have hρσ : ρ ⊆ σ := face_subset_of_mem_openSimplex_of_mem_convexHull K hρ hσ hzρ hzσ
+    have haρ : a ∉ ρ := fun h => haσ (hρσ h)
+    have hins : insert a ρ ∈ K.faces :=
+      K.down_closed ht (Finset.insert_subset hat hρt) (Finset.insert_nonempty a ρ)
+    have hρL : ρ ∈ (SimplicialComplex.geometricLink K {a}).faces :=
+      (SimplicialComplex.mem_geometricLink_singleton K a ρ).mpr
+        ⟨K.nonempty_of_mem_faces hρ, haρ, hins⟩
+    obtain ⟨s, hsL, hρs, hsCard⟩ :=
+      exists_face_superset_card_eq_of_isPLSphere (n := m) _ hlink hρL
+    obtain ⟨-, has, hins'⟩ := (SimplicialComplex.mem_geometricLink_singleton K a s).mp hsL
+    have hsK : s ∈ K.faces :=
+      K.down_closed hins' (Finset.subset_insert a s) (Finset.card_pos.mp (by omega))
+    exact disjoint_left.mp (hYs s hsK hsCard has) hzY
+      (convexHull_mono (Finset.coe_subset.mpr hρs) (openSimplex_subset_convexHull ρ hzρ))
+  obtain ⟨y₀, hy₀Y, hy₀K, hy₀A⟩ := hYa
+  have hsub := hY'.subset_of_closure_inter_subset hu ⟨⟨y₀, hy₀K⟩, hy₀Y, hy₀A⟩ hclosure
+  intro y hy
+  exact ⟨hYK hy, hsub (show (⟨y, hYK hy⟩ : K.space) ∈ Y' from hy)⟩
 
 section Cone
 

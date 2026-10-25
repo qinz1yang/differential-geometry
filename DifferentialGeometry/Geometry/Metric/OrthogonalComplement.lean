@@ -22,9 +22,6 @@ theorem exists_perp_basis
     ∃ B : Module.Basis (Option (Fin (Module.finrank Real E - 1))) Real E,
       B none = (u : E) ∧ ∀ i, B (some i) = (v i : E) := by
   classical
-  let _ : FiniteDimensional ℝ (TangentSpace I p) := by
-    change FiniteDimensional ℝ E
-    infer_instance
   let cd : InnerProductSpace.Core ℝ (TangentSpace I p) := g.toRiemannianMetric.toCore p
   have hc : ContinuousAt (fun z : TangentSpace I p => cd.inner z z) 0 :=
     g.toRiemannianMetric.continuousAt p
@@ -43,9 +40,7 @@ theorem exists_perp_basis
     intro i
     change g.inner p u (v i) = 0
     exact hperp i
-  obtain ⟨B, hB, hBv⟩ :=
-    DifferentialGeometry.Analysis.InnerProductSpace.exists_perp_basis
-      (E := TangentSpace I p) u v hu_ne hv hperp'
-  exact ⟨B, hB, hBv⟩
+  exact DifferentialGeometry.Analysis.InnerProductSpace.exists_perp_basis
+    (E := TangentSpace I p) u v hu_ne hv hperp'
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

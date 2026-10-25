@@ -9,9 +9,9 @@ import Mathlib.Topology.TietzeExtension
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.SphereArcs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.EmbeddedSphereArc
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open Set Filter
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
@@ -57,77 +57,56 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     clear hφ₁ hφ₂ hfin hne hw₁ hw₂ hc₁ hc₂ hv hkp hkq h6 hℓ hℓn hf
     intro N hN Φ G O S T F x₁ x₂ hΦ hΦS hO hSO hG hGΦ hΦG hx₁S hx₂S hx₁₂ hx₁T hx₂T hF hST
     classical
-    have hFS : (F ∩ S ∩ {z | z ≠ x₁ ∧ z ≠ x₂}).Finite := hF.subset (fun z hz => hz.1.1)
-    set S' : Finset (EuclideanSpace ℝ (Fin N)) := hFS.toFinset.image G with hS'
-    have hG1 := hΦG x₁ hx₁S
-    have hG2 := hΦG x₂ hx₂S
-    have hz₁₂ : G x₁ ≠ G x₂ := fun h => hx₁₂ (by rw [← hG1.2, h, hG2.2])
-    have hzS : ∀ x ∈ S, (x = x₁ ∨ x = x₂) → G x ∉ S' := by
-      intro x hx hxx hmem
-      rw [hS', Finset.mem_image] at hmem
-      obtain ⟨z, hz, hzG⟩ := hmem
-      rw [Set.Finite.mem_toFinset] at hz
-      have : z = x := by rw [← (hΦG z hz.1.2).2, hzG, (hΦG x hx).2]
-      subst this
-      rcases hxx with h | h
-      · exact hz.2.1 h
-      · exact hz.2.2 h
-    obtain ⟨g, hg, hg1, hgm1, hgp1, hginj, hgd, hgS⟩ := exists_sphere_arc hN S' hG1.1 hG2.1 hz₁₂
-      (hzS x₁ hx₁S (Or.inl rfl)) (hzS x₂ hx₂S (Or.inr rfl))
-    have hg0 : ∀ t, g t ≠ 0 := fun t h => by
-      have := hg1 t
-      rw [h, norm_zero] at this
-      exact zero_ne_one this
-    have hγS : ∀ t, Φ (g t) ∈ S := fun t => hΦS _ (hg0 t)
-    have hGγ : ∀ t, G (Φ (g t)) = g t := fun t => hGΦ _ (hg1 t)
-    have hγsm : ∀ t, ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (Φ ∘ g) t := fun t =>
-      (hΦ _ (hg0 t)).comp t (contMDiff_iff_contDiff.2 hg).contMDiffAt
-    have hIcc : Icc (-1 : ℝ) 1 ⊆ Icc (-2) 2 := Icc_subset_Icc (by norm_num) (by norm_num)
-    refine ⟨Φ ∘ g, fun t => hγsm t, ?_, ?_, hγS, ?_, ?_, ?_⟩
-    · intro t _ h0
-      have hGd : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) G (Φ (g t)) :=
-        (hG.contMDiffAt (hO.mem_nhds (hSO (hγS t)))).mdifferentiableAt (by simp)
-      have hγd : MDifferentiableAt 𝓘(ℝ, ℝ) I (Φ ∘ g) t := (hγsm t).mdifferentiableAt (by simp)
-      have hcomp := mfderiv_comp t hGd hγd
-      have heq : G ∘ (Φ ∘ g) = g := funext hGγ
-      rw [heq, mfderiv_eq_fderiv] at hcomp
-      have h1 : fderiv ℝ g t 1 = mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) G (Φ (g t))
-          (mfderiv 𝓘(ℝ, ℝ) I (Φ ∘ g) t 1) := by
-        exact DFunLike.congr_fun hcomp 1
-      have h2 : mfderiv 𝓘(ℝ, ℝ) I (Φ ∘ g) t 1 = 0 := h0
-      rw [h2, map_zero] at h1
-      apply hgd t
-      rw [← fderiv_apply_one_eq_deriv]
-      exact h1
-    · intro s hs t ht hst
-      apply hginj (hIcc hs) (hIcc ht)
-      have := congrArg G hst
-      simpa only [Function.comp_apply, hGγ] using this
-    · intro t ht
-      constructor
-      · intro hT
-        by_cases h1 : (Φ ∘ g) t = x₁
-        · left
-          apply hginj (hIcc ht) (by norm_num)
-          rw [hgm1, ← hGγ t]
-          exact congrArg G h1
-        by_cases h2 : (Φ ∘ g) t = x₂
-        · right
-          apply hginj (hIcc ht) (by norm_num)
-          rw [hgp1, ← hGγ t]
-          exact congrArg G h2
-        exfalso
-        rcases hST _ (hγS t) hT with h | h | h
-        · exact h1 h
-        · exact h2 h
-        apply hgS t (hIcc ht)
-        rw [← hGγ t, hS', Finset.mem_image]
-        exact ⟨Φ (g t), (Set.Finite.mem_toFinset _).2 ⟨⟨h, hγS t⟩, h1, h2⟩, rfl⟩
-      · rintro (h | h)
-        · subst h; simp only [Function.comp_apply, hgm1, hG1.2]; exact hx₁T
-        · subst h; simp only [Function.comp_apply, hgp1, hG2.2]; exact hx₂T
-    · simp only [Function.comp_apply, hgm1, hG1.2]
-    · simp only [Function.comp_apply, hgp1, hG2.2]
+    have hImageS : ∀ z ∈ Φ '' Metric.sphere 0 1, z ∈ S := by
+      rintro z ⟨v, hv, rfl⟩
+      rw [Metric.mem_sphere] at hv
+      have hvnorm : ‖v‖ = 1 := by simpa using hv
+      exact hΦS v (norm_ne_zero_iff.mp (by rw [hvnorm]; norm_num))
+    have hx₁I : x₁ ∈ Φ '' Metric.sphere 0 1 :=
+      ⟨G x₁, by rw [Metric.mem_sphere]; simpa using (hΦG x₁ hx₁S).1, (hΦG x₁ hx₁S).2⟩
+    have hx₂I : x₂ ∈ Φ '' Metric.sphere 0 1 :=
+      ⟨G x₂, by rw [Metric.mem_sphere]; simpa using (hΦG x₂ hx₂S).1, (hΦG x₂ hx₂S).2⟩
+    obtain ⟨γ, hγsm, hγimm, hγinj, hγS, hγF, hγm, hγp⟩ :=
+      exists_contMDiff_arc_on_embedded_sphere_avoiding_finset hN
+        (fun v hv => hΦ v (norm_ne_zero_iff.mp (by rw [hv]; norm_num)))
+        (fun z hz => hG.contMDiffAt (hO.mem_nhds (hSO (hImageS z hz))))
+        hGΦ (fun z hz => (hΦG z (hImageS z hz)).2) hF hx₁I hx₂I hx₁₂
+    have hγS' : ∀ t, γ t ∈ S := by
+      intro t
+      rcases hγS t with ⟨v, hv, hvγ⟩
+      rw [← hvγ]
+      rw [Metric.mem_sphere] at hv
+      have hvnorm : ‖v‖ = 1 := by simpa using hv
+      exact hΦS v (norm_ne_zero_iff.mp (by rw [hvnorm]; norm_num))
+    refine ⟨γ, hγsm, hγimm, hγinj, hγS', ?_, hγm, hγp⟩
+    intro t ht
+    constructor
+    · intro htT
+      by_cases h1 : γ t = x₁
+      · left
+        apply hγinj ht (by norm_num)
+        rw [h1, hγm]
+      by_cases h2 : γ t = x₂
+      · right
+        apply hγinj ht (by norm_num)
+        rw [h2, hγp]
+      rcases hST (γ t) (hγS' t) htT with h | h | h
+      · exact (h1 h).elim
+      · exact (h2 h).elim
+      · have hne1 : t ≠ -1 := by
+          intro h
+          apply h1
+          rw [h, hγm]
+        have hne2 : t ≠ 1 := by
+          intro h
+          apply h2
+          rw [h, hγp]
+        exact (hγF t ⟨lt_of_le_of_ne ht.1 hne1.symm, lt_of_le_of_ne ht.2 hne2⟩ h).elim
+    · rintro (rfl | rfl)
+      · rw [hγm]
+        exact hx₁T
+      · rw [hγp]
+        exact hx₂T
   have arcSL : ∀ (m : ℕ) (γ : ℝ → M) (t₀ : ℝ) (φ : (Fin m → ℝ) → M) (U : Set (Fin m → ℝ))
       (Ψ : M → (Fin m → ℝ)) (O W : Set M) (π : Fin m → Prop) (S T : Set M) (ρ₁ : ℝ),
       IsOpen U → (0 : Fin m → ℝ) ∈ U → ContMDiffOn 𝓘(ℝ, Fin m → ℝ) I ∞ φ U →
@@ -785,8 +764,8 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
       rP v ∈ (D.chart p hp).rightModelSphere ε := by
     intro v hv
     have hn : 0 < ‖v‖ := norm_pos_iff.2 hv
-    refine ⟨Morse.CellAttachment.negPart_recombine (D.chart p hp).hk _ _, ?_⟩
-    rw [Morse.CellAttachment.posPart_recombine, norm_smul, Real.norm_eq_abs,
+    refine ⟨_root_.DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine (D.chart p hp).hk _ _, ?_⟩
+    rw [_root_.DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine, norm_smul, Real.norm_eq_abs,
       abs_of_nonneg (div_nonneg hs2.le hn.le), div_mul_cancel₀ _ hn.ne', Real.sq_sqrt (by linarith only [hε])]
   have hrPR : ∀ v : EuclideanSpace ℝ (Fin (n - (D.chart p hp).k)), v ≠ 0 →
       morseNorm n (rP v) ≤ (D.chart p hp).R := fun v hv =>
@@ -831,7 +810,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     simp only [hGRf, hΦR]
     rw [hflowR, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc _ (hrPR v hv0))]
     simp only [hrP]
-    rw [Morse.CellAttachment.posPart_recombine, hv, div_one, smul_smul, inv_mul_cancel₀ hs2.ne', one_smul]
+    rw [_root_.DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine, hv, div_one, smul_smul, inv_mul_cancel₀ hs2.ne', one_smul]
   have hΦGR : ∀ z ∈ D.rightSphere p hp ε c, ‖GRf z‖ = 1 ∧ ΦR (GRf z) = z := by
     rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
     have hyR := (D.chart p hp).morseNorm_le_R_of_mem_rightModelSphere hRp.le hy

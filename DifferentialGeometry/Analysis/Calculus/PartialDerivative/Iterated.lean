@@ -10,6 +10,19 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Calculus
 
+theorem norm_iteratedFDerivWithin_fderivWithin_apply_le
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {u : E → ℝ} {s : Set E} (hs : IsOpen s) (hu : ContDiffOn ℝ ∞ u s)
+    (v : E) (N : ℕ) {y : E} (hy : y ∈ s) :
+    ‖iteratedFDerivWithin ℝ N (fun z => fderivWithin ℝ u s z v) s y‖ ≤
+      ‖v‖ * ‖iteratedFDerivWithin ℝ (N + 1) u s y‖ := by
+  have hf : ContDiffWithinAt ℝ ∞ (fderivWithin ℝ u s) s y :=
+    (hu.fderivWithin hs.uniqueDiffOn (by rw [ENat.coe_top_add_one])).contDiffWithinAt hy
+  have h := norm_iteratedFDerivWithin_clm_apply_const
+    (f := fderivWithin ℝ u s) (c := v) (s := s) (x := y)
+    (N := ∞) (n := N) hf hs.uniqueDiffOn hy (by exact_mod_cast le_top)
+  rwa [norm_iteratedFDerivWithin_fderivWithin hs.uniqueDiffOn hy] at h
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 
@@ -134,23 +147,9 @@ theorem norm_iteratedFDerivWithin_partialDeriv_le
     (N : ℕ) {y : E} (hy : y ∈ s) :
     ‖iteratedFDerivWithin ℝ N (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u) s y‖ ≤
       ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i‖ * ‖iteratedFDerivWithin ℝ (N + 1) u s y‖ := by
-  have hcongr :
-      iteratedFDerivWithin ℝ N (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u) s y =
-        iteratedFDerivWithin ℝ N
-          (fun z => fderivWithin ℝ u s z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) s y :=
-    iteratedFDerivWithin_congr (partialDeriv_eqOn_fderivWithin_apply hs i) hy N
-  rw [hcongr]
-  have hfderiv : ContDiffOn ℝ ∞ (fderivWithin ℝ u s) s :=
-    hu.fderivWithin (hs.uniqueDiffOn) (by rw [ENat.coe_top_add_one])
-  have hclm := norm_iteratedFDerivWithin_clm_apply_const
-    (f := fderivWithin ℝ u s) (c := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) (s := s) (x := y)
-    (N := (⊤ : ℕ∞)) (n := N)
-    (hfderiv.contDiffWithinAt hy) hs.uniqueDiffOn hy (by exact_mod_cast le_top)
-  refine hclm.trans ?_
-  have heq : ‖iteratedFDerivWithin ℝ N (fderivWithin ℝ u s) s y‖ =
-      ‖iteratedFDerivWithin ℝ (N + 1) u s y‖ :=
-    norm_iteratedFDerivWithin_fderivWithin hs.uniqueDiffOn hy
-  rw [heq]
+  rw [iteratedFDerivWithin_congr (partialDeriv_eqOn_fderivWithin_apply hs i) hy N]
+  exact norm_iteratedFDerivWithin_fderivWithin_apply_le hs hu
+    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) N hy
 
 theorem iteratedFDerivSeminorm_partialDeriv_le
     {u : E → ℝ} {s : Set E} (hs : IsOpen s)

@@ -1,9 +1,11 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Analysis.Schauder.Holder.Scaling
+import DifferentialGeometry.Analysis.Calculus.HolderLocalization
 
 noncomputable section
 
 open Set
+open DifferentialGeometry.Analysis.Calculus (bufferedBallHolderConst bufferedBallHolderConst_def)
 open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Schauder
@@ -616,10 +618,6 @@ theorem eContDiffHolderGaugeOn_congr_of_eqOn_open
 def holderBallOscillationConst (R : Real) (alpha K : NNReal) : NNReal :=
   K * (Real.toNNReal R) ^ (alpha : Real)
 
-def bufferedBallHolderConst
-    (alpha C B delta : NNReal) : NNReal :=
-  C + 2 * B / delta ^ (alpha : Real)
-
 omit [NormedSpace Real F] [NormedAddCommGroup V] [NormedSpace Real V] in
 theorem holderWith_restrict_of_buffered_ball_cover
     {ι : Type*} {K : Set X} {alpha C B delta : NNReal}
@@ -683,7 +681,7 @@ theorem holderWith_restrict_of_buffered_ball_cover
             dist x.1 y.1 ^ (alpha : Real) := by
               apply mul_le_mul_of_nonneg_right _
                 (Real.rpow_nonneg (dist_nonneg) _)
-              simp only [bufferedBallHolderConst, NNReal.coe_add,
+              simp only [bufferedBallHolderConst_def, NNReal.coe_add,
                 NNReal.coe_div, NNReal.coe_mul, NNReal.coe_ofNat,
                 NNReal.coe_rpow]
               exact le_add_of_nonneg_left C.coe_nonneg

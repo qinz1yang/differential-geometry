@@ -33,8 +33,8 @@ theorem implicitFunction_firstComponent_hasStrictFDerivAt
 
 section ChartEquation
 
-open Set Bundle Manifold
-open scoped Manifold ContDiff ENNReal
+open Set Bundle _root_.Manifold
+open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -283,8 +283,8 @@ end ChartEquation
 
 section DiagExpIdentification
 
-open Set Bundle Manifold
-open scoped Manifold ContDiff ENNReal
+open Set Bundle _root_.Manifold
+open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

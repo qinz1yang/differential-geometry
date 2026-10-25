@@ -22,7 +22,7 @@ open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff _root_.Topology Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
 theorem cutoff_par_bound
     (a U c Q Cη E r P ep epp G : Real)

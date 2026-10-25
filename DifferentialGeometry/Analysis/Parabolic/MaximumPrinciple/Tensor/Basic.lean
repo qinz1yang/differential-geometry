@@ -10,6 +10,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
+import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -350,51 +351,20 @@ theorem negBarrier_unit
   let B : TwoTensorFamily (I := I) (M := M) :=
     tensorBarrierFamily (I := I) (M := M) G
       (twoTensorSecToFamily (I := I) (M := M) S) epsilon delta t0
-  have hv : v ≠ 0 := by
-    intro hv0
-    have hzero : B t x (0 : TangentSpace I x) (0 : TangentSpace I x) = 0 := by
-      have hscale := barrierFamily_smul2 (I := I) (M := M)
-        G S epsilon delta t0 t x 0 (0 : TangentSpace I x)
-      simpa [B] using hscale
-    have hnegB : B t x v v < 0 := by
-      simpa [B] using hneg
-    have hvzero : B t x v v = 0 := by
-      simpa [hv0] using hzero
-    rw [hvzero] at hnegB
-    linarith
-  let r : Real := (G t).inner x v v
-  have hrpos : 0 < r := (G t).pos x v hv
-  let s : Real := Real.sqrt r
-  have hspos : 0 < s := Real.sqrt_pos.mpr hrpos
-  have hsne : s ≠ 0 := ne_of_gt hspos
-  let a : Real := s⁻¹
-  let u : TangentSpace I x := a • v
-  have hss : s * s = r := by
-    simpa [sq] using (Real.sq_sqrt (le_of_lt hrpos))
-  have hunit : (G t).inner x u u = 1 := by
-    have haa : a * a * r = 1 := by
-      have hmul : (s * s) * (s⁻¹ * s⁻¹) = 1 := by
-        field_simp [hsne]
-      calc
-        a * a * r = (s⁻¹ * s⁻¹) * (s * s) := by
-          rw [hss]
-        _ = (s * s) * (s⁻¹ * s⁻¹) := by ring
-        _ = 1 := hmul
-    calc
-      (G t).inner x u u = a * a * r := by
-        simpa [u, r] using metric_smul2 (I := I) (M := M) (G t) a v
-      _ = 1 := haa
-  have hcoeff_pos : 0 < a * a := mul_pos (inv_pos.mpr hspos) (inv_pos.mpr hspos)
-  have hquad :
-      B t x u u = a * a * B t x v v := by
-    simpa [B, u, a] using
-      barrierFamily_smul2 (I := I) (M := M) G S epsilon delta t0 t x a v
-  refine ⟨u, hunit, ?_⟩
-  change B t x u u < 0
-  rw [hquad]
-  have hnegB : B t x v v < 0 := by
-    simpa [B] using hneg
-  exact mul_neg_of_pos_of_neg hcoeff_pos hnegB
+  have hQ : ∀ (a : Real) (w : TangentSpace I x),
+      B t x (a • w) (a • w) = a ^ 2 * B t x w w := by
+    intro a w
+    simpa [B, pow_two] using
+      barrierFamily_smul2 (I := I) (M := M) G S epsilon delta t0 t x a w
+  have hb : ∀ (a : Real) (w : TangentSpace I x),
+      (G t).inner x (a • w) (a • w) = a ^ 2 * (G t).inner x w w := by
+    intro a w
+    simpa [pow_two] using metric_smul2 (I := I) (M := M) (G t) a w
+  have hbpos : ∀ w : TangentSpace I x, w ≠ 0 → 0 < (G t).inner x w w :=
+    fun w hw => (G t).pos x w hw
+  obtain ⟨u, hunit, hnegu⟩ :=
+    DifferentialGeometry.Analysis.InnerProductSpace.exists_quadraticForm_eq_one_of_quadratic_neg (Q := fun w => B t x w w) (b := fun w => (G t).inner x w w) hQ hb hbpos hneg
+  exact ⟨u, hunit, by simpa [B] using hnegu⟩
 
 def barrierUnitQuad
     (G : Real -> SmoothRiemannianMetric I M)

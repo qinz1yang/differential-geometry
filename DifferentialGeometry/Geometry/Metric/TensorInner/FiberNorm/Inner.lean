@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
+import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
 
 noncomputable section
 

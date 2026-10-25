@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
+import DifferentialGeometry.Geometry.Curvature.Bounds.Reaction
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -111,42 +112,6 @@ def rmReactionDown (R : Idx → Idx → Idx → Idx → Real) : Real :=
       (bTensorDown R a b c d - bTensorDown R a b d c +
         bTensorDown R a c b d - bTensorDown R a d b c)
 
-private theorem abs_four_bracket_le (w x y z : Real) :
-    |w - x + y - z| ≤ |w| + |x| + |y| + |z| := by
-  refine abs_le.mpr ⟨?_, ?_⟩
-  · have hw := neg_abs_le w
-    have hx := le_abs_self x
-    have hy := neg_abs_le y
-    have hz := le_abs_self z
-    linarith
-  · have hw := le_abs_self w
-    have hx := neg_abs_le x
-    have hy := le_abs_self y
-    have hz := neg_abs_le z
-    linarith
-
-private theorem abs_bracket_le
-    (R : Idx → Idx → Idx → Idx → Real) (a b c d : Idx) :
-    |bTensorDown R a b c d - bTensorDown R a b d c +
-        bTensorDown R a c b d - bTensorDown R a d b c| ≤
-      4 * ((Fintype.card Idx : Real) ^ 2 * compNormSq4 R) := by
-  have h1 := abs_bTensorDown_le R a b c d
-  have h2 := abs_bTensorDown_le R a b d c
-  have h3 := abs_bTensorDown_le R a c b d
-  have h4 := abs_bTensorDown_le R a d b c
-  calc
-    |bTensorDown R a b c d - bTensorDown R a b d c +
-        bTensorDown R a c b d - bTensorDown R a d b c|
-        ≤ |bTensorDown R a b c d| + |bTensorDown R a b d c| +
-            |bTensorDown R a c b d| + |bTensorDown R a d b c| :=
-          abs_four_bracket_le _ _ _ _
-    _ ≤ ((Fintype.card Idx : Real) ^ 2 * compNormSq4 R) +
-          ((Fintype.card Idx : Real) ^ 2 * compNormSq4 R) +
-          ((Fintype.card Idx : Real) ^ 2 * compNormSq4 R) +
-          ((Fintype.card Idx : Real) ^ 2 * compNormSq4 R) := by
-          gcongr
-    _ = 4 * ((Fintype.card Idx : Real) ^ 2 * compNormSq4 R) := by ring
-
 theorem rpow_three_halves_eq_mul_sqrt {x : Real} (hx : 0 ≤ x) :
     x ^ (3 / 2 : Real) = x * Real.sqrt x := by
   have hsplit : (3 / 2 : Real) = 1 + 1 / 2 := by norm_num
@@ -158,63 +123,10 @@ theorem abs_rmReactionDown_le
     |rmReactionDown R| ≤
       16 * (Fintype.card Idx : Real) ^ 6 *
         (compNormSq4 R * Real.sqrt (compNormSq4 R)) := by
-  classical
-  set N : Real := compNormSq4 R with hN
-  have hNnonneg : 0 ≤ N := compNormSq4_nonneg R
-  have hsqrt_nonneg : 0 ≤ Real.sqrt N := Real.sqrt_nonneg _
-  have hInner :
-      |∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx,
-          R a b c d *
-            (bTensorDown R a b c d - bTensorDown R a b d c +
-              bTensorDown R a c b d - bTensorDown R a d b c)| ≤
-        ∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx,
-          (Real.sqrt N * (4 * ((Fintype.card Idx : Real) ^ 2 * N))) := by
-    refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-    refine Finset.sum_le_sum fun a _ => ?_
-    refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-    refine Finset.sum_le_sum fun b _ => ?_
-    refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-    refine Finset.sum_le_sum fun c _ => ?_
-    refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-    refine Finset.sum_le_sum fun d _ => ?_
-    rw [abs_mul]
-    have hbnd1 : |R a b c d| ≤ Real.sqrt N := by
-      rw [hN]; exact abs_le_sqrt_compNormSq4 R a b c d
-    have hbnd2 :
-        |bTensorDown R a b c d - bTensorDown R a b d c +
-            bTensorDown R a c b d - bTensorDown R a d b c| ≤
-          4 * ((Fintype.card Idx : Real) ^ 2 * N) := by
-      rw [hN]; exact abs_bracket_le R a b c d
-    have hnn : (0 : Real) ≤ 4 * ((Fintype.card Idx : Real) ^ 2 * N) := by
-      have : (0 : Real) ≤ (Fintype.card Idx : Real) ^ 2 * N :=
-        mul_nonneg (by positivity) hNnonneg
-      linarith
-    exact mul_le_mul hbnd1 hbnd2 (abs_nonneg _) hsqrt_nonneg
-  have hConst :
-      (∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx,
-          (Real.sqrt N * (4 * ((Fintype.card Idx : Real) ^ 2 * N)))) =
-        (Fintype.card Idx : Real) ^ 4 *
-          (Real.sqrt N * (4 * ((Fintype.card Idx : Real) ^ 2 * N))) := by
-    simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    ring
-  rw [hN] at hInner hConst ⊢
-  unfold rmReactionDown
-  rw [abs_mul]
-  have h4 : |(4 : Real)| = 4 := by norm_num
-  rw [h4]
-  calc
-    4 * |∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx,
-          R a b c d *
-            (bTensorDown R a b c d - bTensorDown R a b d c +
-              bTensorDown R a c b d - bTensorDown R a d b c)|
-        ≤ 4 * ((Fintype.card Idx : Real) ^ 4 *
-            (Real.sqrt (compNormSq4 R) *
-              (4 * ((Fintype.card Idx : Real) ^ 2 * compNormSq4 R)))) := by
-          have hInner' := le_trans hInner (le_of_eq hConst)
-          exact mul_le_mul_of_nonneg_left hInner' (by norm_num)
-    _ = 16 * (Fintype.card Idx : Real) ^ 6 *
-          (compNormSq4 R * Real.sqrt (compNormSq4 R)) := by
-          ring
+  simpa only [rmReactionDown, bTensorDown, compNormSq4,
+    DifferentialGeometry.Geometry.Curvature.bTensorDown,
+    DifferentialGeometry.Geometry.Curvature.compNormSq4] using
+    (DifferentialGeometry.Geometry.Curvature.abs_rmReaction_le R)
 
 end ComponentAlgebra
 

@@ -43,13 +43,13 @@ theorem exists_euclidean_plane_base_of_fin_two
       letI := cs
       IsManifold (𝓡 2) ∞ B ∧ ContMDiff (𝓡 2) IM n b ∧ ∀ x ∈ S, ContMDiffAt IM (𝓡 2) n R x := by
   let L : (Fin 2 → ℝ) ≃L[ℝ] E2 := ContinuousLinearEquiv.ofFinrankEq (by simp)
-  have hcompat : ∀ y, (𝓡 2) (L.toHomeomorph y) = L (𝓘(ℝ, Fin 2 → ℝ) y) := fun _ => rfl
-  refine ⟨chartedSpaceTransHomeomorph (M := B) L.toHomeomorph,
-    isManifold_transHomeomorph 𝓘(ℝ, Fin 2 → ℝ) (𝓡 2) L.toHomeomorph L hcompat,
-    (contMDiff_chartedSpaceTransHomeomorph_source_iff 𝓘(ℝ, Fin 2 → ℝ) (𝓡 2)
-      L.toHomeomorph L hcompat IM).mpr hb,
-    fun x hx => (contMDiffAt_chartedSpaceTransHomeomorph_iff 𝓘(ℝ, Fin 2 → ℝ) (𝓡 2)
-      L.toHomeomorph L hcompat IM).mpr (hR x hx)⟩
+  let cs : ChartedSpace E2 B := DifferentialGeometry.Topology.linearRechart (M := B) L
+  let Φ := DifferentialGeometry.Topology.linearRechartDiffeomorph (M := B) L n
+  refine ⟨cs, ?_, ?_, ?_⟩
+  · exact DifferentialGeometry.Topology.linearRechart_isManifold (M := B) L ∞
+  · exact hb.comp Φ.symm.contMDiff
+  · intro x hx
+    exact (Φ.contMDiff (R x)).comp x (hR x hx)
 
 theorem finite_model_ball_type_all_scales_withCarrier
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)

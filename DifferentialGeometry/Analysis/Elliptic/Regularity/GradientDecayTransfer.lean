@@ -15,7 +15,7 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private theorem smoothGradField_eq_gradient (v : E → ℝ) (x : E) :
+theorem smoothGradField_eq_gradient (v : E → ℝ) (x : E) :
     smoothGradField v x = gradient v x := by
   ext i
   change fderiv ℝ v x (EuclideanSpace.single i 1) = gradient v x i
@@ -23,7 +23,7 @@ private theorem smoothGradField_eq_gradient (v : E → ℝ) (x : E) :
   simp only [conj_trivial, one_mul]
 
 omit [NeZero d] in
-private theorem smoothGradField_comp_spdSqrt
+theorem smoothGradField_comp_spdSqrt
     (K : Matrix (Fin d) (Fin d) ℝ) (hK : K.PosDef) (v : E → ℝ) (x : E) :
     smoothGradField (v ∘ spdSqrtEquiv K hK) x =
       spdSqrtEquiv K hK (smoothGradField v (spdSqrtEquiv K hK x)) := by
@@ -45,7 +45,7 @@ private theorem smoothGradField_comp_spdSqrt
       simp only [conj_trivial, one_mul]
 
 omit [NeZero d] in
-private theorem measurePreserving_spdSqrt_of_det_one
+theorem measurePreserving_spdSqrt_of_det_one
     (K : Matrix (Fin d) (Fin d) ℝ) (hK : K.PosDef) (hdet : K.det = 1) :
     MeasurePreserving (spdSqrtEquiv K hK) volume volume := by
   let L := spdSqrtEquiv K hK
@@ -60,7 +60,7 @@ private theorem measurePreserving_spdSqrt_of_det_one
   simpa only [hd, abs_one, inv_one, _root_.ENNReal.ofReal_one, one_smul] using! hm
 
 omit [NeZero d] in
-private theorem transformed_gradient_sub_memLp
+theorem transformed_gradient_sub_memLp
     (K : Matrix (Fin d) (Fin d) ℝ) (hK : K.PosDef) (hdet : K.det = 1)
     {c : E} {R : ℝ} {v : E → ℝ}
     (hgradLp : MemLp (smoothGradField v) 2 (volume.restrict (Metric.ball c R))) (q : E) :
@@ -77,19 +77,19 @@ private theorem transformed_gradient_sub_memLp
     using! hh
 
 omit [NeZero d] in
-private theorem norm_smoothGradField_sub_sq (v : E → ℝ) (y q : E) :
+theorem norm_smoothGradField_sub_sq (v : E → ℝ) (y q : E) :
     ‖smoothGradField v y - q‖ ^ 2 =
       ∑ j : Fin d, (fderiv ℝ v y (EuclideanSpace.single j 1) - q j) ^ 2 := by
   simp only [EuclideanSpace.real_norm_sq_eq, PiLp.sub_apply, smoothGradField]
 
 omit [NeZero d] in
-private theorem norm_smoothGradField_sq (v : E → ℝ) (y : E) :
+theorem norm_smoothGradField_sq (v : E → ℝ) (y : E) :
     ‖smoothGradField v y‖ ^ 2 =
       ∑ j : Fin d, (fderiv ℝ v y (EuclideanSpace.single j 1)) ^ 2 := by
   simpa only [sub_zero, PiLp.zero_apply] using norm_smoothGradField_sub_sq v y 0
 
 omit [NeZero d] in
-private theorem norm_sq_le_inverse_norm_sq
+theorem norm_sq_le_inverse_norm_sq
     (L : E ≃L[ℝ] E) {N : ℝ} (hN : 0 ≤ N)
     (hLN : ‖(L.symm : E →L[ℝ] E)‖ ≤ N) (z : E) :
     ‖z‖ ^ 2 ≤ N ^ 2 * ‖L z‖ ^ 2 := by
@@ -101,7 +101,7 @@ private theorem norm_sq_le_inverse_norm_sq
   simpa only [mul_pow] using! (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hN (norm_nonneg _))).2 hn
 
 omit [NeZero d] in
-private theorem norm_sq_map_le
+theorem norm_sq_map_le
     (L : E ≃L[ℝ] E) {M : ℝ} (hM : 0 ≤ M)
     (hLM : ‖(L : E →L[ℝ] E)‖ ≤ M) (z : E) :
     ‖L z‖ ^ 2 ≤ M ^ 2 * ‖z‖ ^ 2 := by

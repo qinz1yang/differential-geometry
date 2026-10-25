@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -122,7 +123,7 @@ theorem slim_block_budget_KA2_BDFB
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (u y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hud
   have hη : ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (u y)) x v‖ = |mvfderiv 𝓘(ℝ, E3) u x v| := by
-    rw [mvfderiv_clm_comp hud planeAxis v, norm_planeAxis]
+    rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis hud v, norm_planeAxis]
   have hζd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (L.slim.cutoff j) x := by
     rw [slimFamily_cutoff_eq_KA2_BAUGP L hj]
     exact ((L.slim.centre j hj).contMDiff_cutoff x).mdifferentiableAt (by simp)
@@ -194,7 +195,7 @@ theorem zero_block_budget_KA2_BDFB {N' C' : X → Type} [∀ a, MetricSpace (N' 
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (u y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hud
   have hη : ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (u y)) x v‖ = |mvfderiv 𝓘(ℝ, E3) u x v| := by
-    rw [mvfderiv_clm_comp hud planeAxis v, norm_planeAxis]
+    rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis hud v, norm_planeAxis]
   have hΦd : HasDerivAt (Calculus.annularCutoff Calculus.cutoffProfile)
       (deriv (Calculus.annularCutoff Calculus.cutoffProfile) (u x)) (u x) :=
     ((Calculus.annularCutoff_contDiff Calculus.cutoffProfile_contDiff).differentiable (by simp)
@@ -412,7 +413,7 @@ theorem edge_block_budget_KA2_BDFB {β : ℕ → ℝ}
     (F.contMDiff_cutoff_of_margin hΔ hρc hm x).mdifferentiableAt (by simp)
   have ha : ρ j * ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (F.coord j y)) x v‖ ≤
       (1 + σc) * ν := by
-    rw [mvfderiv_clm_comp hud planeAxis v, norm_planeAxis]
+    rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis hud v, norm_planeAxis]
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) (F.coord j) x v| ≤ ρ j * ((1 + σc) / ρ j * ν) :=
           mul_le_mul_of_nonneg_left hu hrj.le
       _ = (1 + σc) * ν := by field_simp [hrj.ne'] <;> ring
@@ -590,7 +591,7 @@ theorem edgeMarker_block_budget_KA2_BDFB
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt htd
   have ha : ρ x * ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (edgeHeight L y)) x v‖ ≤
       (1 + γc) * ν := by
-    rw [mvfderiv_clm_comp htd planeAxis v, norm_planeAxis]
+    rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis htd v, norm_planeAxis]
     exact hρt
   have hC : ‖planeAxis (edgeHeight L x)‖ ≤ 10 * Δ := by
     rw [norm_planeAxis, abs_of_nonneg (cgpHeight_nonneg_BAUGP L x)]

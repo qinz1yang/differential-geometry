@@ -1,4 +1,5 @@
 import Mathlib.Analysis.InnerProductSpace.ProdL2
+import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 
 set_option autoImplicit false
 
@@ -22,8 +23,11 @@ theorem coarseBorder_source_slab_subset_ball {Q : X → WithLp 2 (ℝ × ℝ)} {
     dist x p < 6 * Δ := by
   have hp : p ∈ ball p (200 * Δ) := mem_ball_self (by positivity)
   have hτ0 : 0 ≤ τ * Δ := by simpa using hdist p hp p hp
-  have hxp : dist x p < 100 * Δ := hx
-  have hx200 : x ∈ ball p (200 * Δ) := (show dist x p < 200 * Δ by linarith)
+  have hx200 : x ∈ ball p (200 * Δ) := (show dist x p < 200 * Δ by
+    have hx' := hx
+    rw [mem_ball] at hx'
+    linarith)
+  have hτ1 : τ ≤ 1 := by linarith
   obtain ⟨hρ0, hρ1⟩ := hρ x hx
   have hu : |(Q x).fst| ≤ (4 + μ) * Δ := by
     have h := abs_le.mp (hf x hx)
@@ -36,30 +40,10 @@ theorem coarseBorder_source_slab_subset_ball {Q : X → WithLp 2 (ℝ × ℝ)} {
   have hax : infDist x A ≤ (4 * (1 + lam) + μ) * Δ := by
     have h := (abs_le.mp (hF x hx)).1
     nlinarith
-  have hμ0 : 0 ≤ μ * Δ := (abs_nonneg _).trans (hF x hx)
-  have hlam0 : -1 ≤ lam := by
-    by_contra h
-    push Not at h
-    linarith
-  have hbx : (Q x).snd ≤ infDist x A + 2 * (τ * Δ) := by
-    by_contra hlt
-    push Not at hlt
-    obtain ⟨z, hzA, hz⟩ := (infDist_lt_iff ⟨p, hpA⟩).mp
-      (show infDist x A < min ((Q x).snd - 2 * (τ * Δ)) (infDist x A + Δ) from
-        lt_min (by linarith) (by linarith))
-    have hz1 := hz.trans_le (min_le_left _ _)
-    have hz2 := hz.trans_le (min_le_right _ _)
-    have hzp : dist z p < 190 * Δ := by
-      have := dist_triangle z x p
-      rw [dist_comm z x] at this
-      nlinarith
-    have hz200 : z ∈ ball p (200 * Δ) := (show dist z p < 200 * Δ by linarith)
-    have hd := (abs_le.mp (hdist x hx200 z hz200)).2
-    have hsnd : (Q x).snd - (Q z).snd ≤ dist (Q x) (Q z) := by
-      have h := WithLp.dist_snd_le (Q x) (Q z)
-      rw [Real.dist_eq] at h
-      linarith [le_abs_self ((Q x).snd - (Q z).snd)]
-    linarith [hborder z ⟨hzA, hzp⟩]
+  have hinf : infDist x A ≤ 70 * Δ := hax.trans (by nlinarith)
+  have hb := coarseBorder_snd_sub_infDist_le hΔ hdist hheight hpA hborder hx hinf
+  have hb' : (Q x).snd ≤ (4 * (1 + lam) + μ + 2 * τ) * Δ := by
+    nlinarith
   have hb0 := hheight x hx200
   have hnorm : ‖Q x‖ < 29 / 5 * Δ := by
     have hsq := WithLp.prod_norm_sq_eq_of_L2 (Q x)
@@ -67,19 +51,21 @@ theorem coarseBorder_source_slab_subset_ball {Q : X → WithLp 2 (ℝ × ℝ)} {
     have h1 : (Q x).fst ^ 2 ≤ ((4 + μ) * Δ) ^ 2 := by
       rw [← sq_abs]
       exact pow_le_pow_left₀ (abs_nonneg _) hu 2
-    have hb : (Q x).snd ≤ (4 * (1 + lam) + μ + 2 * τ) * Δ := by nlinarith
     have h2 : (Q x).snd ^ 2 ≤ ((4 * (1 + lam) + μ + 2 * τ) * Δ) ^ 2 :=
-      pow_le_pow_left₀ hb0 hb 2
+      pow_le_pow_left₀ hb0 hb' 2
     have hlt : ‖Q x‖ ^ 2 < (29 / 5 * Δ) ^ 2 := by
       rw [hsq]
       have hc1 : (4 + μ) * Δ ≤ 401 / 100 * Δ := by nlinarith
       have hc2 : (4 * (1 + lam) + μ + 2 * τ) * Δ ≤ 40502 / 10000 * Δ := by nlinarith
       have hc1' : 0 ≤ (4 + μ) * Δ := by nlinarith [abs_nonneg (Q x).fst]
-      have hc2' : 0 ≤ (4 * (1 + lam) + μ + 2 * τ) * Δ := hb0.trans hb
+      have hc2' : 0 ≤ (4 * (1 + lam) + μ + 2 * τ) * Δ := hb0.trans hb'
       nlinarith [pow_le_pow_left₀ hc1' hc1 2, pow_le_pow_left₀ hc2' hc2 2]
     exact (sq_lt_sq₀ (norm_nonneg _) (by positivity)).mp hlt
   have h := (abs_le.mp (hdist x hx200 p hp)).1
   rw [hQp, dist_zero_right] at h
-  nlinarith
+  have hτΔ : τ * Δ ≤ Δ / 10000 := by
+    nlinarith [mul_le_mul_of_nonneg_right hτ hΔ.le]
+  change dist x p < 6 * Δ
+  linarith
 
 end DifferentialGeometry.MetricGeometry

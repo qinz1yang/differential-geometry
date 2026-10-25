@@ -2,6 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSpectrum
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
+import DifferentialGeometry.Analysis.Spectral.CompactSelfAdjoint.Eigenbasis
 
 noncomputable section
 
@@ -76,7 +77,8 @@ noncomputable instance instFiniteDimensionalResolventEigenspace
 abbrev DirichletLaplacianEigenIndex
     (g : SmoothRiemannianMetric (I_half n) M) :=
   Σ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
-    Fin (Module.finrank ℝ (resolventEigenspace g μ.1))
+    Fin (Module.finrank ℝ
+      (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.1))
 
 private noncomputable def resolventDirichletEigenspaceONB
     {g : SmoothRiemannianMetric (I_half n) M}
@@ -85,21 +87,6 @@ private noncomputable def resolventDirichletEigenspaceONB
       (Fin (Module.finrank ℝ (resolventEigenspace g μ.1)))
       ℝ (resolventEigenspace g μ.1) :=
   stdOrthonormalBasis ℝ (resolventEigenspace g μ.1)
-
-private theorem resolventDirichletEigenspace_orthogonalFamily_nonzero
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    OrthogonalFamily ℝ
-      (fun μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap =>
-        ↥(resolventEigenspace g μ.1))
-      (fun μ => (resolventEigenspace g μ.1).subtypeₗᵢ) := by
-  have hsymm : (resolventDirichletL2 g).toLinearMap.IsSymmetric :=
-    (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric).mp
-      (resolventDirichletL2_isSelfAdjoint g)
-  have hfull : OrthogonalFamily ℝ
-      (fun μ : ℝ => ↥(resolventEigenspace g μ))
-      (fun μ => (resolventEigenspace g μ).subtypeₗᵢ) :=
-    hsymm.orthogonalFamily_eigenspaces
-  exact hfull.comp fun μ ν h => Subtype.ext h
 
 private noncomputable def resolventDirichletEigenbasisVec
     (g : SmoothRiemannianMetric (I_half n) M)
@@ -117,138 +104,41 @@ private lemma resolventDirichletEigenbasisVec_mem
   unfold resolventDirichletEigenbasisVec
   exact (resolventDirichletEigenspaceONB i.1 i.2).property
 
-private theorem resolventDirichletEigenbasisVec_orthonormal
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    Orthonormal ℝ (resolventDirichletEigenbasisVec g) := by
-  have hfamily := resolventDirichletEigenspace_orthogonalFamily_nonzero g
-  have heach : ∀ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
-      Orthonormal ℝ (resolventDirichletEigenspaceONB μ) :=
-    fun μ => (resolventDirichletEigenspaceONB μ).orthonormal
-  convert hfamily.orthonormal_sigma_orthonormal heach using 1
-  funext i
-  rfl
-
-private lemma span_resolventDirichletEigenbasisVec_le_iSup_eigenspace
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    Submodule.span ℝ (Set.range (resolventDirichletEigenbasisVec g)) ≤
-      ⨆ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
-        resolventEigenspace g μ.1 := by
-  rw [Submodule.span_le]
-  rintro v ⟨i, rfl⟩
-  exact Submodule.mem_iSup_of_mem i.1 (resolventDirichletEigenbasisVec_mem g i)
-
-private lemma resolventDirichletEigenspace_le_span_eigenbasisVec
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap) :
-    resolventEigenspace g μ.1 ≤
-      Submodule.span ℝ (Set.range (resolventDirichletEigenbasisVec g)) := by
-  intro x hx
-  set b := resolventDirichletEigenspaceONB μ
-  have hspan : Submodule.span ℝ
-      (Set.range (b.toBasis :
-        Fin (Module.finrank ℝ (resolventEigenspace g μ.1)) →
-          resolventEigenspace g μ.1)) = ⊤ :=
-    b.toBasis.span_eq
-  have himage :
-      (resolventEigenspace g μ.1).subtype '' Set.range b =
-        Set.range (fun k =>
-          ((b k : resolventEigenspace g μ.1) :
-            Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))) := by
-    ext y
-    simp only [Set.mem_image, Set.mem_range]
-    constructor
-    · rintro ⟨z, ⟨k, hk⟩, hzy⟩
-      exact ⟨k, by rw [← hzy, ← hk]; rfl⟩
-    · rintro ⟨k, hk⟩
-      exact ⟨b k, ⟨k, rfl⟩, hk⟩
-  have hsubset : Set.range (fun k =>
-      ((b k : resolventEigenspace g μ.1) :
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))) ⊆
-      Set.range (resolventDirichletEigenbasisVec g) := by
-    rintro y ⟨k, rfl⟩
-    exact ⟨⟨μ, k⟩, rfl⟩
-  have htop : (⟨x, hx⟩ : resolventEigenspace g μ.1) ∈
-      Submodule.span ℝ
-        (Set.range (b.toBasis :
-          Fin (Module.finrank ℝ (resolventEigenspace g μ.1)) →
-            resolventEigenspace g μ.1)) := by
-    rw [hspan]
-    trivial
-  have hmapped : x ∈ Submodule.map (resolventEigenspace g μ.1).subtype
-      (Submodule.span ℝ
-        (Set.range (b.toBasis :
-          Fin (Module.finrank ℝ (resolventEigenspace g μ.1)) →
-            resolventEigenspace g μ.1))) :=
-    ⟨⟨x, hx⟩, htop, rfl⟩
-  rw [Submodule.map_span] at hmapped
-  have hbasis :
-      (b.toBasis :
-        Fin (Module.finrank ℝ (resolventEigenspace g μ.1)) →
-          resolventEigenspace g μ.1) = (b : _ → _) := by
-    funext k
-    exact congr_fun (OrthonormalBasis.coe_toBasis b) k
-  rw [hbasis, himage] at hmapped
-  exact Submodule.span_mono hsubset hmapped
-
-private theorem span_resolventDirichletEigenbasisVec_eq_iSup_eigenspace
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    Submodule.span ℝ (Set.range (resolventDirichletEigenbasisVec g)) =
-      ⨆ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
-        resolventEigenspace g μ.1 := by
-  refine le_antisymm
-    (span_resolventDirichletEigenbasisVec_le_iSup_eigenspace g) ?_
-  exact iSup_le (resolventDirichletEigenspace_le_span_eigenbasisVec g)
-
-private theorem iSup_resolventDirichletEigenspace_orthogonal_eq_bot
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    (⨆ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
-      resolventEigenspace g μ.1)ᗮ = ⊥ := by
-  suffices hspaces :
-      (⨆ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
-        resolventEigenspace g μ.1) =
-      (⨆ μ : ℝ, resolventEigenspace g μ) by
-    rw [hspaces]
-    exact resolventEigenspaces_iSup_orthogonal_eq_bot g
-  refine le_antisymm ?_ ?_
-  · exact iSup_le fun μ =>
-      le_iSup (fun ν : ℝ => resolventEigenspace g ν) μ.1
-  · refine iSup_le fun μ => ?_
-    by_cases hbot : resolventEigenspace g μ = ⊥
-    · rw [hbot]
-      exact bot_le
-    · have heig : Module.End.HasEigenvalue
-          (resolventDirichletL2 g).toLinearMap μ := by
-        unfold resolventEigenspace at hbot
-        exact hbot
-      let ν : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap := ⟨μ, heig⟩
-      exact le_iSup
-        (fun ν : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap =>
-          resolventEigenspace g ν.1) ν
-
-private theorem span_resolventDirichletEigenbasisVec_orthogonal_eq_bot
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    (Submodule.span ℝ (Set.range (resolventDirichletEigenbasisVec g)))ᗮ = ⊥ := by
-  rw [span_resolventDirichletEigenbasisVec_eq_iSup_eigenspace]
-  exact iSup_resolventDirichletEigenspace_orthogonal_eq_bot g
-
 noncomputable def dirichletLaplacianHilbertBasis
     (g : SmoothRiemannianMetric (I_half n) M) :
     HilbertBasis (DirichletLaplacianEigenIndex g) ℝ
       (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) :=
-  HilbertBasis.mkOfOrthogonalEqBot
-    (resolventDirichletEigenbasisVec_orthonormal g)
-    (span_resolventDirichletEigenbasisVec_orthogonal_eq_bot g)
+  by
+    change HilbertBasis
+      (Σ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
+        Fin (Module.finrank ℝ
+          (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.val)))
+      ℝ (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+    exact ContinuousLinearMap.eigenvectorHilbertBasisSigma
+      (resolventDirichletL2 g)
+      (resolventDirichletL2_isCompactOperator g)
+      ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric).mp
+        (resolventDirichletL2_isSelfAdjoint g))
+      (resolventDirichletL2_injective g)
 
 private lemma dirichletLaplacianHilbertBasis_apply
     (g : SmoothRiemannianMetric (I_half n) M)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletLaplacianHilbertBasis g i =
       resolventDirichletEigenbasisVec g i := by
-  unfold dirichletLaplacianHilbertBasis
-  exact congr_fun
-    (HilbertBasis.coe_mkOfOrthogonalEqBot
-      (resolventDirichletEigenbasisVec_orthonormal g)
-      (span_resolventDirichletEigenbasisVec_orthogonal_eq_bot g)) i
+  dsimp only [dirichletLaplacianHilbertBasis]
+  change ContinuousLinearMap.eigenvectorHilbertBasisSigma
+      (resolventDirichletL2 g)
+      (resolventDirichletL2_isCompactOperator g)
+      ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric).mp
+        (resolventDirichletL2_isSelfAdjoint g))
+      (resolventDirichletL2_injective g)
+      (⟨i.1, i.2⟩ : Σ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
+        Fin (Module.finrank ℝ
+          (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.val))) =
+      resolventDirichletEigenbasisVec g i
+  rw [ContinuousLinearMap.eigenvectorHilbertBasisSigma_apply]
+  rfl
 
 theorem resolventDirichletL2_apply_dirichletLaplacianHilbertBasis
     (g : SmoothRiemannianMetric (I_half n) M)

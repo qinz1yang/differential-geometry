@@ -5,6 +5,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiFiel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.NhdsSet
 
 set_option autoImplicit false
 
@@ -26,45 +29,40 @@ theorem exists_bump_eq_one {K : Set ℝ} (hK : IsOpen K) {a b : ℝ} (hab : a �
     (hsub : Icc a b ⊆ K) :
     ∃ ρ : ℝ → ℝ, ∃ δ > 0, ContDiff ℝ ∞ ρ ∧ (∀ s ∈ Ioo (a - δ) (b + δ), ρ s = 1) ∧
       (∀ s, s ∉ K → ∀ᶠ r in 𝓝 s, ρ r = 0) ∧ Ioo (a - δ) (b + δ) ⊆ K := by
-  obtain ⟨ε₁, hε₁, h₁⟩ := Metric.isOpen_iff.1 hK a (hsub (left_mem_Icc.2 hab))
-  obtain ⟨ε₂, hε₂, h₂⟩ := Metric.isOpen_iff.1 hK b (hsub (right_mem_Icc.2 hab))
-  set ε := min ε₁ ε₂ with hε
-  have hε0 : 0 < ε := lt_min hε₁ hε₂
-  have hIoo : Ioo (a - ε) (b + ε) ⊆ K := by
-    intro s hs
-    by_cases hsa : s < a
-    · apply h₁
-      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-      constructor <;> linarith [hs.1, min_le_left ε₁ ε₂]
-    by_cases hsb : b < s
-    · apply h₂
-      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-      constructor <;> linarith [hs.2, min_le_right ε₁ ε₂]
-    exact hsub ⟨not_lt.1 hsa, not_lt.1 hsb⟩
-  set m := (a + b) / 2 with hm
-  let χ : ContDiffBump m := ⟨(b - a) / 2 + ε / 3, (b - a) / 2 + 2 * ε / 3, by linarith,
-    by linarith⟩
-  refine ⟨χ, ε / 3, by positivity, χ.contDiff, fun s hs => ?_, fun s hs => ?_,
-    (Ioo_subset_Ioo (by linarith) (by linarith)).trans hIoo⟩
-  · apply χ.one_of_mem_closedBall
-    rw [Metric.mem_closedBall, Real.dist_eq]
-    change |s - m| ≤ (b - a) / 2 + ε / 3
-    rw [abs_le]
-    constructor <;> linarith [hs.1, hs.2]
-  · have hfar : (b - a) / 2 + ε ≤ |s - m| := by
-      by_contra h
-      apply hs
-      apply hIoo
-      rw [not_le, abs_lt] at h
-      constructor <;> linarith [h.1, h.2]
-    filter_upwards [Metric.ball_mem_nhds s (show 0 < ε / 3 by positivity)] with r hr
-    apply χ.zero_of_le_dist
-    rw [Metric.mem_ball, Real.dist_eq] at hr
-    rw [Real.dist_eq]
-    have h3 := abs_sub_abs_le_abs_sub (s - m) (r - m)
-    have h4 : |s - m - (r - m)| = |r - s| := by rw [abs_sub_comm]; ring_nf
-    change (b - a) / 2 + 2 * ε / 3 ≤ |r - m|
+  obtain ⟨χ, hχsmooth, _hχcompact, hχone, hχsupport, _hχrange⟩ :=
+    DifferentialGeometry.Analysis.exists_bump_compact
+      (K := Icc a b) (U := K) isCompact_Icc hK hsub
+  obtain ⟨O, hOopen, hKO, hOone⟩ := eventually_nhdsSet_iff_exists.mp hχone
+  have hseg : Icc a b ⊆ O ∩ K := fun x hx => ⟨hKO hx, hsub hx⟩
+  obtain ⟨margin, hmargin, hbuffer⟩ :=
+    isCompact_Icc.exists_cthickening_subset_open (hOopen.inter hK) hseg
+  let δ : ℝ := margin / 2
+  have hδ : 0 < δ := by
+    dsimp only [δ]
     linarith
+  have hthick : ∀ s ∈ Ioo (a - δ) (b + δ), s ∈ Metric.cthickening margin (Icc a b) := by
+    intro s hs
+    by_cases hsa : s ≤ a
+    · refine Metric.mem_cthickening_of_dist_le s a margin (Icc a b)
+        ⟨le_rfl, hab⟩ ?_
+      rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hsa)]
+      dsimp only [δ] at hs
+      linarith only [hs.1, hmargin]
+    · by_cases hsb : s ≤ b
+      · exact Metric.mem_cthickening_of_dist_le s s margin (Icc a b)
+          ⟨(not_le.mp hsa).le, hsb⟩ (by simpa using hmargin.le)
+      · refine Metric.mem_cthickening_of_dist_le s b margin (Icc a b)
+          ⟨hab, le_rfl⟩ ?_
+        rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (not_le.mp hsb).le)]
+        dsimp only [δ] at hs
+        linarith only [hs.2, hmargin]
+  have hIooK : Ioo (a - δ) (b + δ) ⊆ K :=
+    fun s hs => (hbuffer (hthick s hs)).2
+  refine ⟨χ, δ, hδ, hχsmooth, ?_, ?_, hIooK⟩
+  · intro s hs
+    exact hOone s (hbuffer (hthick s hs)).1
+  · intro s hs
+    exact (notMem_tsupport_iff_eventuallyEq).mp (fun h => hs (hχsupport h))
 
 private theorem totalSpace_mk_eq_of_eq {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     {x y : X} (h : x = y) (v : ThreeSpace) :

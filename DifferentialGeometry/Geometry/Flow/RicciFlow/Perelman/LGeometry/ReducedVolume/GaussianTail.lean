@@ -9,7 +9,7 @@ open MeasureTheory Set
 open DifferentialGeometry.Analysis.Measure DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open scoped ContDiff ENNReal Manifold
+open scoped ContDiff ENNReal _root_.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -65,12 +66,12 @@ theorem mvfderiv_split (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → G} {
   refine ⟨by rw [hBx, hψ0, zero_smul, add_zero], ?_⟩
   have step1 : mvfderiv I B x w =
       mvfderiv I (fun y => r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y)))) x w := by
-    rw [mvfderiv_apply, mvfderiv_apply, hcongr]
+    rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, hcongr]
     rfl
   have step2 : mvfderiv I (fun y => r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y)))) x w =
       mvfderiv I (fun y => r • Lf (W (s * c y))) x w := by
     rw [hsum, add_apply, hprod, zero_apply, add_zero]
-  rw [step1, step2, mvfderiv_apply, hV.mfderiv]
+  rw [step1, step2, DifferentialGeometry.Analysis.mvfderiv_apply, hV.mfderiv]
   rfl
 
 theorem mvfderiv_clm_comp_apply_KC4 {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
@@ -80,7 +81,7 @@ theorem mvfderiv_clm_comp_apply_KC4 {F' : Type*} [NormedAddCommGroup F'] [Normed
   have h := Lc.hasFDerivAt.hasMFDerivAt.comp x hf.hasMFDerivAt
   have hfun : (Lc ∘ f) = fun y => Lc (f y) := rfl
   rw [hfun] at h
-  rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv]
   rfl
 
 end ManifoldGeneric

@@ -19,7 +19,7 @@ universe u uE uH
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff _root_.Topology Bundle BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology Bundle BigOperators
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

@@ -17,7 +17,7 @@ universe u uE uH
 
 open DifferentialGeometry.Geometry.Curvature MeasureTheory
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff ENNReal
+open scoped _root_.Manifold ContDiff ENNReal
 
 section LocalMetricInjectivity
 

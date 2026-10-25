@@ -13,7 +13,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open scoped ContDiff Manifold _root_.Topology BigOperators ENNReal
+open scoped ContDiff _root_.Manifold _root_.Topology BigOperators ENNReal
 open MeasureTheory
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.L2

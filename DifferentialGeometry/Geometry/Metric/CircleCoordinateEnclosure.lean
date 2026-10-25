@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 
+open Set Metric
+
 namespace DifferentialGeometry.MetricGeometry
 
 theorem dist_lt_ten_of_circle_coordinate {X Y : Type*} [MetricSpace X] [MetricSpace Y]
@@ -28,3 +30,35 @@ theorem dist_lt_ten_of_circle_coordinate {X Y : Type*} [MetricSpace X] [MetricSp
   linarith [(abs_lt.mp hdist).1]
 
 end DifferentialGeometry.MetricGeometry
+
+namespace DifferentialGeometry.Geometry.Metric
+
+theorem dist_lt_ten_of_approx_product {M Y : Type*} [MetricSpace M] [MetricSpace Y]
+    {q : M} {a : Y} {β : ℝ} (F : M → WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y))
+    (η : M → EuclideanSpace ℝ (Fin 2)) (hβ0 : 0 < β) (hβ : β ≤ 1 / 200)
+    (hbase : F q = WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a))
+    (hdist : ∀ x ∈ ball q β⁻¹, |dist (F x) (F q) - dist x q| ≤ β)
+    (hres : ∀ x ∈ ball q 200, dist (F x).snd a < 1)
+    (hval : ∀ x ∈ ball q 200, ‖η x - (F x).fst‖ < 1 / 10) :
+    ∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → x ∈ ball q 10 := by
+  intro x hx h8
+  have h200 : (200 : ℝ) ≤ β⁻¹ := by
+    rw [le_inv_comm₀ (by norm_num) hβ0]
+    linarith
+  have hxβ : x ∈ ball q β⁻¹ := _root_.Metric.ball_subset_ball h200 hx
+  have hq : q ∈ ball q β⁻¹ := mem_ball_self (inv_pos.mpr hβ0)
+  have hdistq := hdist x hxβ
+  have hp : (F q).fst = 0 := by
+    rw [hbase]
+    rfl
+  have hsnd : (F q).snd = a := by
+    rw [hbase]
+    rfl
+  refine DifferentialGeometry.MetricGeometry.dist_lt_ten_of_circle_coordinate F η hp ?_ ?_
+    (hval x hx) h8
+  · exact hdistq.trans_lt (by linarith)
+  · rw [hsnd]
+    exact (hres x hx).le
+
+
+end DifferentialGeometry.Geometry.Metric

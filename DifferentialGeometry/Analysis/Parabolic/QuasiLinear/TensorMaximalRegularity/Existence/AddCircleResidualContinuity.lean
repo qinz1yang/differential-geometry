@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentStability
+import DifferentialGeometry.Analysis.Integration.Lp.Composition
 
 noncomputable section
 
@@ -150,16 +151,30 @@ private theorem principal_ae_sub_norm_le
 private theorem lp_norm_sub_le_of_lipschitzWith
     {Ω E F : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] [NormedAddCommGroup F]
-    {μ : Measure Ω} {p : ℝ≥0∞}
+    {μ : Measure Ω} {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {c : ℝ≥0} {f : E → F} (hf : LipschitzWith c f)
     (u u0 : Lp E p μ) (v v0 : Lp F p μ)
     (hv : v =ᵐ[μ] fun t => f (u t)) (hv0 : v0 =ᵐ[μ] fun t => f (u0 t)) :
     ‖v - v0‖ ≤ (c : ℝ) * ‖u - u0‖ := by
-  apply Lp.norm_le_mul_norm_of_ae_le_mul
-  filter_upwards [hv, hv0, Lp.coeFn_sub v v0, Lp.coeFn_sub u u0]
-    with t hvt hv0t hvsub husub
-  rw [hvsub, husub, Pi.sub_apply, Pi.sub_apply, hvt, hv0t]
-  exact hf.norm_sub_le _ _
+  have hfs : LipschitzOnWith c f Set.univ := hf.lipschitzOnWith
+  have hm : AEStronglyMeasurable (fun t => f (u t) - f (u0 t)) μ :=
+    (hf.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable u)).sub
+      (hf.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable u0))
+  have h := MeasureTheory.LipschitzOnWith.eLpNorm_comp_sub_le hfs μ p
+    (fun t => u t) (fun t => u0 t)
+    (Filter.Eventually.of_forall fun _ => Set.mem_univ _)
+    (Filter.Eventually.of_forall fun _ => Set.mem_univ _) hm
+  have hve : v - v0 =ᵐ[μ] fun t => f (u t) - f (u0 t) := by
+    filter_upwards [hv, hv0, Lp.coeFn_sub v v0] with t hvt hv0t hsub
+    rw [hsub, Pi.sub_apply, hvt, hv0t]
+  have hue : u - u0 =ᵐ[μ] fun t => u t - u0 t := Lp.coeFn_sub u u0
+  have hu_ne : eLpNorm (fun t => u t - u0 t) p μ ≠ ⊤ := by
+    rw [← eLpNorm_congr_ae hue]
+    exact Lp.eLpNorm_ne_top (u - u0)
+  rw [Lp.norm_def, Lp.norm_def, eLpNorm_congr_ae hve, eLpNorm_congr_ae hue]
+  rw [← ENNReal.ofReal_coe_nnreal] at h
+  simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (NNReal.coe_nonneg c)] using
+    ENNReal.toReal_mono (ENNReal.mul_ne_top (by simp) hu_ne) h
 
 private theorem drift_lp_sub_norm_le
     {ι : Type*} [Fintype ι]

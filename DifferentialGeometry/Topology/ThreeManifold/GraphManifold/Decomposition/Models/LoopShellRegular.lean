@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShellRound
+import DifferentialGeometry.Analysis.Calculus.Derivative.Radial
 
 set_option autoImplicit false
 
@@ -38,18 +39,9 @@ theorem loopShellRounding_regular {z : EuclideanSpace ℝ (Fin 2)}
   have hsrc := loopShellRounding_source hz.le
   have hopen : IsOpen {w : EuclideanSpace ℝ (Fin 2) | ‖w‖ < 1} :=
     isOpen_lt continuous_norm continuous_const
-  have hat := loopShellRounding_smooth.contDiffAt (hopen.mem_nhds hsrc)
+  have hdiff : DifferentiableAt ℝ loopShellRounding z :=
+    (loopShellRounding_smooth.contDiffAt (hopen.mem_nhds hsrc)).differentiableAt (by simp)
   have hRadius := radialRadius_deriv hsrc
-  intro hzero
-  have hdiff : DifferentiableAt ℝ loopShellRounding z := hat.differentiableAt (by simp)
-  have hfd : HasFDerivAt loopShellRounding
-      (0 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ) z := by
-    simpa only [hzero] using hdiff.hasFDerivAt
-  have hγ : HasDerivAt (fun s : ℝ => s • z) z 1 := by
-    simpa only [id_eq, one_smul] using (hasDerivAt_id (1 : ℝ)).smul_const z
-  have hcomp0 : HasDerivAt (fun s : ℝ => loopShellRounding (s • z)) 0 1 := by
-    simpa only [Function.comp_def, zero_apply] using
-      hfd.comp_hasDerivAt_of_eq 1 hγ (by simp)
   rcases loopShellRounding_zero_iff.mp hz with hi | ho
   · have hr : loopModelRadius z = 1 := by
       rw [loopModelRadius_eq_sqrt]
@@ -68,8 +60,7 @@ theorem loopShellRounding_regular {z : EuclideanSpace ℝ (Fin 2)}
       hpoly.congr_of_eventuallyEq (by
         filter_upwards [hnear] with s hs
         exact loopShellRounding_inner (s • z) hs.le)
-    have he := hcomp0.unique hphi
-    norm_num at he
+    exact DifferentialGeometry.fderiv_ne_zero_of_hasDerivAt_smul hdiff hphi (by norm_num)
   · have hsq := loopModelRadius_sq hsrc
     rw [ho] at hsq
     have hn : 0 ≤ loopModelRadius z := by
@@ -102,6 +93,6 @@ theorem loopShellRounding_regular {z : EuclideanSpace ℝ (Fin 2)}
         (2 * ‖z‖ ^ 2 / loopModelRadius z) ≠ 0 :=
       mul_ne_zero (mul_ne_zero (by norm_num) (by linarith))
         (ne_of_gt (div_pos (by rw [ho]; norm_num) hpos))
-    exact hdne (hcomp0.unique hphi).symm
+    exact DifferentialGeometry.fderiv_ne_zero_of_hasDerivAt_smul hdiff hphi hdne
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

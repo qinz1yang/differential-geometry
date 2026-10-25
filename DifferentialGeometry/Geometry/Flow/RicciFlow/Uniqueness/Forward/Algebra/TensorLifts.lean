@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Difference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Criterion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.AlgebraicBridge
+import DifferentialGeometry.Analysis.Calculus.Derivative.TrilinearBasis
 
 set_option autoImplicit false
 
@@ -16,7 +17,7 @@ open DifferentialGeometry.TensorMetric (raiseAt)
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open scoped Manifold ContDiff BigOperators _root_.Topology
+open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 section NormedBase
 
@@ -152,27 +153,10 @@ theorem rmDiffVec_hasDerivAt_of_basis [Finite Idx]
     (X Y Z : TangentSpace I x) :
     HasDerivAt (fun r : Real => ((rmDiffVec (I := I) (g₁ r) (g₂ r) x X) Y) Z)
       (((Sdot X) Y) Z) t := by
-  classical
-  have : Fintype Idx := Fintype.ofFinite Idx
-  have hexp : ∀ r : Real,
-      ((rmDiffVec (I := I) (g₁ r) (g₂ r) x X) Y) Z =
-        ∑ i, ∑ j, ∑ k, (b.repr X i * b.repr Y j * b.repr Z k) •
-          ((rmDiffVec (I := I) (g₁ r) (g₂ r) x (b i)) (b j)) (b k) := fun r =>
-    tri_expand (I := I) _ b X Y Z
-  have htgt : ((Sdot X) Y) Z =
-      ∑ i, ∑ j, ∑ k, (b.repr X i * b.repr Y j * b.repr Z k) • ((Sdot (b i)) (b j)) (b k) :=
-    tri_expand (I := I) Sdot b X Y Z
-  rw [htgt]
-  have hstep : HasDerivAt
-      (fun r : Real =>
-        ∑ i, ∑ j, ∑ k, (b.repr X i * b.repr Y j * b.repr Z k) •
-          ((rmDiffVec (I := I) (g₁ r) (g₂ r) x (b i)) (b j)) (b k))
-      (∑ i, ∑ j, ∑ k, (b.repr X i * b.repr Y j * b.repr Z k) •
-        ((Sdot (b i)) (b j)) (b k)) t :=
-    HasDerivAt.fun_sum fun i _ =>
-      HasDerivAt.fun_sum fun j _ =>
-        HasDerivAt.fun_sum fun k _ => (hbasis i j k).const_smul _
-  simpa only [← hexp] using hstep
+  exact DifferentialGeometry.Analysis.hasDerivAt_of_hasDerivAt_basis
+    (V := TangentSpace I x)
+    (F := fun r : Real => rmDiffVec (I := I) (g₁ r) (g₂ r) x)
+    (Sdot := Sdot) (b := b) (t := t) hbasis X Y Z
 
 end Quad
 

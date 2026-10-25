@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 open Set MeasureTheory
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

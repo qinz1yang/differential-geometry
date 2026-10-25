@@ -33,23 +33,6 @@ private theorem mem_interior_iff_pos_of_halfspace_chart
   rw [hU, hset,
     ← ho.preimage_interior_eq_interior_preimage hq (Ici 0), interior_Ici]
 
-open Set in
-private theorem fderiv_eq_of_eqOn_halfspace
-    {n : ℕ} {F G : (Fin (n + 1) → ℝ) → ℝ}
-    {V : Set (Fin (n + 1) → ℝ)} {x : Fin (n + 1) → ℝ}
-    (hV : IsOpen V) (hxV : x ∈ V) (hx : 0 ≤ x 0)
-    (hF : DifferentiableAt ℝ F x) (hG : DifferentiableAt ℝ G x)
-    (heq : EqOn F G (V ∩ {z | 0 ≤ z 0})) :
-    fderiv ℝ F x = fderiv ℝ G x := by
-  have hL : (ContinuousLinearMap.proj (0 : Fin (n + 1)) :
-      (Fin (n + 1) → ℝ) →L[ℝ] ℝ) ≠ 0 := by
-    intro h
-    have h1 := congrArg (fun L : (Fin (n + 1) → ℝ) →L[ℝ] ℝ => L (Fin.cons 1 0)) h
-    simp only [zero_apply] at h1
-    norm_num at h1
-  exact DifferentialGeometry.Manifold.fderiv_eq_of_eqOn_halfspace
-    (ContinuousLinearMap.proj (0 : Fin (n + 1))) hL hV hxV hx hF hG heq
-
 private theorem mfderiv_eq_of_halfspace_chart
     {n : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -79,7 +62,14 @@ private theorem mfderiv_eq_of_halfspace_chart
     have hm := hmodel (c.symm ⟨z, hz.1⟩) (by
       simpa only [c.apply_symm_apply, Set.mem_ofPred_eq] using hz.2)
     simpa only [f, c.apply_symm_apply] using hm
-  have hder := fderiv_eq_of_eqOn_halfspace V.isOpen (c x).property hx hGdiff
+  have hL : (ContinuousLinearMap.proj (0 : Fin (n + 1)) :
+      (Fin (n + 1) → ℝ) →L[ℝ] ℝ) ≠ 0 := by
+    intro h
+    have h1 := congrArg (fun L : (Fin (n + 1) → ℝ) →L[ℝ] ℝ => L (Fin.cons 1 0)) h
+    simp only [zero_apply] at h1
+    norm_num at h1
+  have hder := DifferentialGeometry.Manifold.fderiv_eq_of_eqOn_halfspace
+    (ContinuousLinearMap.proj (0 : Fin (n + 1))) hL V.isOpen (c x).property hx hGdiff
     (hF.differentiable (by simp) (c x).val) heq
   change mfderiv 𝓘(ℝ, Fin (n + 1) → ℝ) 𝓘(ℝ) f (c x) = _
   rw [← hGeq]

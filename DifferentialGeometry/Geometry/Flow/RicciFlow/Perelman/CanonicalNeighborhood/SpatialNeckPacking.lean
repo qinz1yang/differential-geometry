@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.MetricSpace.Packing
 
 set_option autoImplicit false
 noncomputable section
@@ -114,32 +115,31 @@ theorem exists_uniform_central_sphere_packing_bound {eta : ℝ} (heta : 0 < eta)
   classical
   obtain ⟨A, hA⟩ := exists_uniform_central_sphere_cover (show 0 < eta / 3 by positivity)
   refine ⟨A.card, fun {M} _ _ _ {g} {eps} {x} nk hmetric S hS hsep => ?_⟩
-  have hcover (y : S) : ∃ q ∈ A,
-      Real.sqrt (metricScalarAt g x) * dist (y : M) (nk.map (q, 0)) < eta / 3 := by
-    obtain ⟨⟨p, z⟩, ⟨_, hz⟩, hpy⟩ := hS y.property
+  have hspos : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr nk.Q_pos
+  let A' : Finset M := A.image (fun q => nk.map (q, 0))
+  have hcover : ∀ y ∈ S, ∃ q ∈ A',
+      dist y q < (eta / 3) / Real.sqrt (metricScalarAt g x) := by
+    intro y hy
+    obtain ⟨⟨p, z⟩, ⟨_, hz⟩, hpy⟩ := hS hy
     have hz0 : z = 0 := hz
     subst z
     obtain ⟨q, hqA, hpq⟩ := hA nk p
     rw [edistOf_scale, ← hmetric, edist_dist,
       ← ENNReal.ofReal_mul (Real.sqrt_nonneg _), hpy] at hpq
-    exact ⟨q, hqA, (ENNReal.ofReal_lt_ofReal_iff_of_nonneg
-      (mul_nonneg (Real.sqrt_nonneg _) dist_nonneg)).mp hpq⟩
-  choose color hcolor hclose using hcover
-  let f : S → A := fun y => ⟨color y, hcolor y⟩
-  have hinj : Function.Injective f := by
-    intro y z heq
-    apply Subtype.ext
-    by_contra hyz
-    have hcol : color y = color z := congrArg Subtype.val heq
-    have hy := hclose y
-    have hz := hclose z
-    rw [← hcol] at hz
-    have ht := mul_le_mul_of_nonneg_left
-      (dist_triangle (y : M) (nk.map (color y, 0)) (z : M))
-      (Real.sqrt_nonneg (metricScalarAt g x))
-    rw [dist_comm (nk.map (color y, 0)) (z : M), mul_add] at ht
-    have hl := hsep y.property z.property hyz
-    linarith only [hy, hz, ht, hl, heta]
-  simpa only [Fintype.card_coe] using Fintype.card_le_of_injective f hinj
+    exact ⟨nk.map (q, 0), Finset.mem_image.mpr ⟨q, hqA, rfl⟩, (lt_div_iff₀' hspos).mpr
+      ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg
+        (mul_nonneg (Real.sqrt_nonneg _) dist_nonneg)).mp hpq)⟩
+  have hsep' : ∀ y ∈ S, ∀ z ∈ S, y ≠ z →
+      3 * ((eta / 3) / Real.sqrt (metricScalarAt g x)) ≤ dist y z := by
+    intro y hy z hz hyz
+    have h := hsep hy hz hyz
+    have h3 : 3 * ((eta / 3) / Real.sqrt (metricScalarAt g x)) =
+        eta / Real.sqrt (metricScalarAt g x) := by
+      field_simp
+    rw [h3]
+    exact (div_le_iff₀' hspos).mpr h
+  exact le_trans
+    (DifferentialGeometry.Topology.Finset.card_le_of_cover_ball_of_separated hcover hsep')
+    Finset.card_image_le
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+import DifferentialGeometry.Topology.ContinuousMap.UniformLimit
 
 set_option autoImplicit false
 noncomputable section
@@ -34,28 +35,32 @@ theorem exists_eventually_scalar_lower_bound_of_compact_positive_limit
     (hpositive : ∀ x : L.M, 0 < metricScalarAt L.metric x) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ i in atTop, ∀ x : (X.obj (subseq i)).M,
       c ≤ metricScalarAt (X.obj (subseq i)).metric x := by
-  obtain ⟨p, hp, hmin⟩ := isCompact_univ.exists_isMinOn
-    ⟨L.basepoint, mem_univ _⟩ (metricScalar_smooth L.metric).continuous.continuousOn
-  let c := metricScalarAt L.metric p / 2
-  have hc : 0 < c := half_pos (hpositive p)
-  obtain ⟨N, hN⟩ := pointedScalar_uniform_on_compact_of_canonical_domains
-    C hcanonical univ isCompact_univ c hc
-  refine ⟨c, hc, ?_⟩
   have hconnected (i : ℕ) : ConnectedSpace (X.obj (subseq i)).M := by
     let _ : PreconnectedSpace (X.obj (subseq i)).M := hconn i
     let _ : Nonempty (X.obj (subseq i)).M := ⟨(X.obj (subseq i)).basepoint⟩
     exact { toPreconnectedSpace := inferInstance, toNonempty := inferInstance }
-  obtain ⟨N0, hN0⟩ := compactLimit_eventually_globalizes F inferInstance hconnected
-  filter_upwards [eventually_ge_atTop N0, eventually_ge_atTop N] with i hi hNi
-  obtain ⟨_, _, e, he, _, _, _⟩ := hN0 i hi
-  intro x
-  obtain ⟨y, hy⟩ := e.surjective x
-  have hmap : F.map i y = x := (he y).symm.trans hy
-  rw [← hmap]
-  have herr := (abs_lt.mp ((hN i hNi).2 y (mem_univ _))).1
-  have hlow : metricScalarAt L.metric p ≤ metricScalarAt L.metric y := hmin (mem_univ y)
-  dsimp only [c] at herr ⊢
-  linarith
+  obtain ⟨N, hN⟩ := compactLimit_eventually_globalizes F inferInstance hconnected
+  have he : ∀ᶠ i in atTop, Function.Surjective (F.map i) := by
+    refine eventually_atTop.mpr ⟨N, fun i hi x => ?_⟩
+    obtain ⟨_, _, e, he, _, _, _⟩ := hN i hi
+    obtain ⟨y, hy⟩ := e.surjective x
+    exact ⟨y, (he y).symm.trans hy⟩
+  have hconv : TendstoUniformly
+      (fun i x => metricScalarAt (X.obj (subseq i)).metric (F.map i x))
+      (fun x => metricScalarAt L.metric x) atTop := by
+    rw [Metric.tendstoUniformly_iff]
+    intro ε hε
+    obtain ⟨Nε, hNε⟩ := pointedScalar_uniform_on_compact_of_canonical_domains
+      C hcanonical univ isCompact_univ ε hε
+    exact eventually_atTop.mpr ⟨Nε, fun i hi x => by
+      have h := (hNε i hi).2 x (mem_univ x)
+      simpa [Real.dist_eq, abs_sub_comm] using h⟩
+  exact DifferentialGeometry.exists_eventually_pos_lower_bound_of_compact_uniform_limit
+    (X := L.M) (Xn := fun i => (X.obj (subseq i)).M)
+    (f := fun x => metricScalarAt L.metric x)
+    (fn := fun i x => metricScalarAt (X.obj (subseq i)).metric x)
+    (e := fun i => F.map i)
+    (metricScalar_smooth L.metric).continuous hpositive he hconv
 
 theorem not_compact_space_of_positive_scalar_limit_of_source_scalar_tendsto_zero
     (F : PointedRiemannianConvergenceMaps X L subseq)

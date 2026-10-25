@@ -2,14 +2,34 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleContinuousComposition
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeTameComposition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+
+open private
+  circleDerivativeH1
+  circleFirstJet
+  circle_firstJetHs_normalized
+  DifferentialGeometry.Analysis.Parabolic.circleDerivativeH1
+  DifferentialGeometry.Analysis.Parabolic.circleFirstJet
+  DifferentialGeometry.Analysis.Parabolic.circle_firstJetHs_normalized from
+DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
 open private ScalarVectorTimeCoefficients.diffusion ScalarVectorTimeCoefficients.diffusionLipschitz ScalarVectorTimeCoefficients.diffusion_eval ScalarVectorTimeCoefficients.diffusion_lipschitz ScalarVectorTimeCoefficients.radius ScalarVectorTimeCoefficients.radius_pos ScalarVectorTimeCoefficients.range_mem ScalarVectorTimeCoefficients.reaction ScalarVectorTimeCoefficients.reaction_eval ScalarVectorTimeCoefficients.reaction_lipschitz from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
 open private coordinateMultiplication CircleHsPi circleHsPiInclusion extendClosedBall extendClosedBall_apply circleHsPiCongr circleHsPiCongr_apply from
   DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private firstJetCoordinates geometric_coefficients_contDiffOn circleDerivativeH1 circleFirstJet ambientCoordinateCc ambientSobolev tensorHsCongrL_ccTensorToHs ambientFirstJet ambientFirstJet_range ScalarVectorTimeCoefficients ambientCoefficients initial_diffusion_coefficients from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+open private
+  firstJetCoordinates
+  geometric_coefficients_contDiffOn
+  ambientCoordinateCc
+  ambientSobolev
+  tensorHsCongrL_ccTensorToHs
+  ambientFirstJet
+  ambientFirstJet_range
+  ScalarVectorTimeCoefficients
+  ambientCoefficients
+  initial_diffusion_coefficients from
+DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
@@ -24,51 +44,6 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 variable {ι : Type*} [Fintype ι]
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem circleFirstJet_eq_normalized_firstJetHs
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (u : CircleHsPi g ι (1 + 1)) :
-    circleFirstJet g u =
-      ContinuousLinearMap.piLpMap 2 (fun _ : ι ⊕ ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
-        (AddCircle.firstJetHs g 1
-          (circleHsPiCongr g ι (by norm_num : (1 : ℝ) + 1 = ((1 : ℕ) : ℝ) + 1) u)) := by
-  have hcongr {a b : ℝ} (h : a = b) (v : TensorHs g 0 0 a) :
-      (tensorHsCongrL g 0 0 h v).coeff = v.coeff := by
-    cases h
-    rfl
-  apply PiLp.ext
-  intro j
-  cases j with
-  | inl i =>
-    apply TensorHs.ext
-    change (u i).coeff =
-      (tensorHsCongrL g 0 0 (by norm_num : (1 : ℝ) + 1 = ((1 : ℕ) : ℝ) + 1)
-        (u i)).coeff
-    rw [hcongr]
-  | inr i =>
-    apply TensorHs.ext
-    change (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
-      ((AddCircle.parameterDerivativeHs g 1)
-        (tensorHsCongrL g 0 0
-          (by norm_num : (1 : ℝ) + 1 = ((1 : ℕ) : ℝ) + 1) (u i)))).coeff = _
-    rw [hcongr]
-    rfl
-
-private theorem circle_firstJetHs_normalized
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (u : CircleHsPi g ι (((1 : ℕ) : ℝ) + 1)) :
-    circleFirstJet g
-      (circleHsPiCongr g ι (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1) u) =
-      ContinuousLinearMap.piLpMap 2 (fun _ : ι ⊕ ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))) (AddCircle.firstJetHs g 1 u) := by
-  have hc {a b : ℝ} (h : a = b) (v : CircleHsPi g ι a) :
-      circleHsPiCongr g ι h.symm (circleHsPiCongr g ι h v) = v := by
-    cases h
-    rfl
-  rw [circleFirstJet_eq_normalized_firstJetHs, hc]
 
 private theorem circle_timeL2_h2_composition
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)

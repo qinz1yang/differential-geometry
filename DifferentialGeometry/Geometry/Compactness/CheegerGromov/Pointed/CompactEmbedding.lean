@@ -37,15 +37,15 @@ theorem pointedMaps_eventually_compactEmbedding
   refine ⟨k0, fun k hk => ?_⟩
   have hsource : ∀ x : S, e x ∈ Phi.source k :=
     fun x => hk0 k hk (Set.mem_range_self x)
-  have hcontinuous : Continuous (fun x : S => Phi.map k (e x)) := by
-    apply continuousOn_univ.mp
-    exact (Phi.partialDiffeomorph k).toOpenPartialHomeomorph.continuousOn.comp
-      he.continuous.continuousOn (fun x _ => hsource x)
-  have hinjective : Function.Injective (fun x : S => Phi.map k (e x)) := by
-    intro x y hxy
-    exact he.injective ((Phi.partialDiffeomorph k).toPartialEquiv.injOn
-      (hsource x) (hsource y) hxy)
-  exact ⟨⟨_, hcontinuous⟩, hcontinuous.isClosedEmbedding hinjective, fun _ => rfl⟩
+  have hsub : Set.range e ⊆ (Phi.partialDiffeomorph k).source := by
+    rintro _ ⟨x, rfl⟩
+    exact hsource x
+  have hs : IsEmbedding (Phi.map k ∘ e) :=
+    DifferentialGeometry.Topology.isEmbedding_comp_partialDiffeomorph
+      (Phi.partialDiffeomorph k) he hsub
+  let f : C(S, (X.obj (subseq k)).M) := ⟨Phi.map k ∘ e, hs.continuous⟩
+  let : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
+  exact ⟨f, hs.continuous.isClosedEmbedding hs.injective, fun _ => rfl⟩
 
 open scoped ContDiff
 

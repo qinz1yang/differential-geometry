@@ -25,46 +25,6 @@ def timeNlinAction
     (V : ℝ → X → ℝ) (u : timeH1 X T) : ℝ :=
   timeQuad A hA C hC u.deriv + timeNlinPot V u
 
-noncomputable def coeffForce
-    (DB : X →L[ℝ] (X →L[ℝ] X)) (p : X) : X :=
-  (InnerProductSpace.toDual ℝ X).symm
-    ((innerSL ℝ p).comp ((ContinuousLinearMap.apply ℝ X p).comp DB))
-
-theorem coeffForce_apply
-    (DB : X →L[ℝ] (X →L[ℝ] X)) (p w : X) :
-    inner ℝ (coeffForce DB p) w = inner ℝ ((DB w) p) p := by
-  have h := congrArg (fun L : X →L[ℝ] ℝ ↦ L w)
-    ((InnerProductSpace.toDual ℝ X).apply_symm_apply
-      ((innerSL ℝ p).comp ((ContinuousLinearMap.apply ℝ X p).comp DB)))
-  simpa only [coeffForce, InnerProductSpace.toDual_apply_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
-    innerSL_apply_apply, real_inner_comm] using h
-
-def timeCoeffAction
-    (B : ℝ → X → X →L[ℝ] X) (u : timeH1 X T) : ℝ :=
-  ∫ t in (0 : ℝ)..T,
-    inner ℝ (B t (u.toFun t) (u.deriv t)) (u.deriv t)
-
-def coeffLineLag
-    (B : ℝ → X → X →L[ℝ] X) (u v : timeH1 X T)
-    (c t : ℝ) : ℝ :=
-  inner ℝ
-    (B t (u.toFun t + c • v.toFun t) (u.deriv t + c • v.deriv t))
-    (u.deriv t + c • v.deriv t)
-
-def coeffLineDeriv
-    (B : ℝ → X → X →L[ℝ] X)
-    (DB : ℝ → X → X →L[ℝ] (X →L[ℝ] X))
-    (u v : timeH1 X T) (c t : ℝ) : ℝ :=
-  inner ℝ
-      (coeffForce (DB t (u.toFun t + c • v.toFun t))
-        (u.deriv t + c • v.deriv t))
-      (v.toFun t) +
-    2 * inner ℝ
-      (B t (u.toFun t + c • v.toFun t)
-        (u.deriv t + c • v.deriv t))
-      (v.deriv t)
-
 theorem coeffQuad_line
     (B : X → X →L[ℝ] X)
     (DB : X → X →L[ℝ] (X →L[ℝ] X))
@@ -276,51 +236,17 @@ theorem timeNlin_euler
         2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv +
           ∫ t in Icc (0 : ℝ) T, inner ℝ (F t) (v.toFun t) = 0 := by
   dsimp only
-  have hu : ContinuousOn u.toFun (Icc (0 : ℝ) T) :=
+  have hu : ContinuousOn u.toFun (Icc (0 : Real) T) :=
     u.continuousOn_toFun
-  have hFcont : ContinuousOn (fun t ↦ G t (u.toFun t)) (Icc (0 : ℝ) T) := by
+  have hFcont : ContinuousOn (fun t ↦ G t (u.toFun t)) (Icc (0 : Real) T) := by
     apply hGcont.continuousOn.comp (continuousOn_id.prodMk hu)
     exact Set.mapsTo_univ _ _
   refine ⟨hFcont.integrableOn_Icc, ?_⟩
   intro v hv0 hvT
-  let line : ℝ → timeH1 X T := fun c ↦ u + c • v
-  have hline0 : line 0 = u := by simp only [line, zero_smul, add_zero]
-  have hmaps : univ ⊆ line ⁻¹' sameTimeEnds u := by
-    intro c _
-    constructor
-    · simp only [line, timeH1.initial_add, timeH1.initial_smul, hv0, smul_zero, add_zero]
-    · change (u + c • v).toFun T = u.toFun T
-      rw [timeH1.toFun_add u (c • v) ⟨hT.le, le_rfl⟩,
-        timeH1.toFun_smul c v ⟨hT.le, le_rfl⟩, hvT, smul_zero, add_zero]
-  have hscalar : IsLocalMin (timeNlinAction A hA C hC V ∘ line) 0 := by
-    rw [← isLocalMinOn_univ_iff]
-    have hmin' : IsLocalMinOn (timeNlinAction A hA C hC V)
-        (sameTimeEnds u) (line 0) := by
-      simpa only [hline0] using hmin
-    exact hmin'.comp_continuousOn hmaps
-      (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
-      (mem_univ (0 : ℝ))
-  have hkin : HasDerivAt
-      (fun c : ℝ ↦ timeQuad A hA C hC ((line c).deriv))
-      (2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv) 0 := by
-    simpa only [line, timeH1.deriv_add, timeH1.deriv_smul] using
-      timeQuad_line A hA C hC hself u.deriv v.deriv
-  have hpot := timeNlinPot_line hT.le V G hVcont hGcont hgrad u v
-  have henergy : _root_.deriv (timeNlinAction A hA C hC V ∘ line) 0 =
-      2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv +
-        ∫ t in (0 : ℝ)..T,
-          inner ℝ (G t (u.toFun t)) (v.toFun t) := by
-    have hfun : timeNlinAction A hA C hC V ∘ line =
-        (fun c : ℝ => timeQuad A hA C hC ((line c).deriv)) +
-          fun c : ℝ => timeNlinPot V (u + c • v) := by
-      funext c
-      rfl
-    rw [hfun]
-    exact (hkin.add hpot).deriv
-  have hzero := hscalar.deriv_eq_zero
-  rw [henergy] at hzero
-  rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hT.le]
-  exact hzero
+  exact DifferentialGeometry.Analysis.Calculus.Variations.weak_eulerLagrange_of_isLocalMin_of_hasDerivAt_integral
+    hT.le A hA C hC hself (timeNlinPot V) u (fun t => G t (u.toFun t))
+    (fun v => timeNlinPot_line hT.le V G hVcont hGcont hgrad u v)
+    (by exact hmin) v hv0 hvT
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

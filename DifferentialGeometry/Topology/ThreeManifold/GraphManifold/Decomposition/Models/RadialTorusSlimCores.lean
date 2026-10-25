@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCores
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusSlimFaces
+import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 set_option autoImplicit false
 
@@ -54,16 +55,26 @@ theorem slimLowerDefiner_smooth :
 
 theorem slimLowerDefiner_regular (p : carrier.Carrier) (hp : slimLowerDefiner p = 0) :
     mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) slimLowerDefiner p ≠ 0 := by
-  have hh : height p = -(1 / 2 : ℝ) := sub_eq_zero.mp hp |>.symm
-  have hreg := carrier_mvfderiv_height_regular p (by rw [hh]; norm_num)
-  intro hzero
-  have hz : mvfderiv (𝓡∂ 3) slimLowerDefiner p = 0 := by
-    simp only [mvfderiv, hzero, ContinuousLinearMap.comp_zero]
-  change mvfderiv (𝓡∂ 3) (fun p => -(1 / 2 : ℝ) - height p) p = 0 at hz
-  rw [mvfderiv_fun_sub (g := fun _ => -(1 / 2 : ℝ)) (g' := height)
-    mdifferentiableAt_const (height_smooth.mdifferentiableAt (by simp)),
-    mvfderiv_const, zero_sub] at hz
-  exact hreg (neg_eq_zero.mp hz)
+  have hh : height p = -(1 / 2 : ℝ) := by
+    change -(1 / 2 : ℝ) - height p = 0 at hp
+    linarith
+  have hreg : mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) height p ≠ 0 :=
+    carrier_height_regular p (by
+      rw [hh]
+      constructor <;> norm_num)
+  have hderiv : HasDerivAt (fun t : ℝ => -(1 / 2 : ℝ) - t) (-1) (height p) := by
+    have h := (hasDerivAt_const (x := height p) (c := (-(1 / 2) : ℝ))).sub
+      (hasDerivAt_id (x := height p))
+    convert h using 1
+    · ext x
+      simp
+    · norm_num
+  have h := DifferentialGeometry.mfderiv_comp_ne_zero_of_deriv_ne_zero
+    (I := 𝓡∂ 3) (f := height) (φ := fun t : ℝ => -(1 / 2 : ℝ) - t)
+    (p := p) (c := -1) hderiv (by norm_num) hreg
+  have hfun : slimLowerDefiner = (fun t : ℝ => -(1 / 2 : ℝ) - t) ∘ height := rfl
+  rw [hfun]
+  exact h
 
 theorem slimLower_near_eq : range slimPiece.map ∩ slimLowerNear =
     {p | p ∈ slimLowerNear ∧ slimLowerDefiner p ≤ 0} := by

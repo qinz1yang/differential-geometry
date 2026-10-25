@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.SmoothCoreIdentification
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq)
@@ -33,7 +34,7 @@ variable
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
+  DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
 private abbrev rank2H4 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)

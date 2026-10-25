@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Order.SequenceThreshold
 
 set_option autoImplicit false
 
@@ -21,15 +22,29 @@ theorem eventually_normalizedRicciDefect_lt_of_seq {P : OrientedThreeStage.{u}} 
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ p : s.stage.Carrier, HasNormalizedSeed s p a v →
         ∀ q ∈ riemannianBallOf s.normalizedMetric p L, NormalizedRicciDefect s q < ε := by
-  by_contra hcon
-  simp only [not_exists, not_forall, not_lt] at hcon
-  choose s hsT p hseed q hqL hq using hcon
-  let S : LatePointSequence F :=
-    { slices := fun j : ℕ => s (j : ℝ)
-      times_tendsto := tendsto_atTop_mono (fun j : ℕ => hsT (j : ℝ)) tendsto_natCast_atTop_atTop
-      point := fun j => p (j : ℝ) }
-  have hev := hLTF03 S a v L ha hv hL (fun j => hseed (j : ℝ)) ε hε
-  obtain ⟨j, hj⟩ := hev.exists
-  exact absurd (hj (q (j : ℝ)) (hqL (j : ℝ))) (not_lt.mpr (hq (j : ℝ)))
+  let Good : ℝ → Prop := fun t =>
+    ∀ s : RegularSlice F.observation, t ≤ s.time →
+      ∀ p : s.stage.Carrier, HasNormalizedSeed s p a v →
+        ∀ q ∈ riemannianBallOf s.normalizedMetric p L, NormalizedRicciDefect s q < ε
+  have hGood : ∀ u : ℕ → ℝ, Tendsto u atTop atTop → ∀ᶠ n in atTop, Good (u n) := by
+    intro u hu
+    by_contra hnot
+    rw [Filter.not_eventually] at hnot
+    obtain ⟨ns, hns, hbad⟩ := Filter.exists_seq_forall_of_frequently hnot
+    have hu' : Tendsto (fun n => u (ns n)) atTop atTop := hu.comp hns
+    dsimp only [Good] at hbad
+    push Not at hbad
+    choose s hsT p hseed q hqL hq using hbad
+    let S : LatePointSequence F :=
+      { slices := fun j => s j
+        times_tendsto := tendsto_atTop_mono (fun j => hsT j) hu'
+        point := fun j => p j }
+    have hev := hLTF03 S a v L ha hv hL (fun j => hseed j) ε hε
+    obtain ⟨j, hj⟩ := hev.exists
+    exact absurd (hj (q j) (hqL j)) (not_lt.mpr (hq j))
+  have hmain : ∀ᶠ t in atTop, Good t :=
+    DifferentialGeometry.Topology.eventually_atTop_of_forall_tendsto_atTop hGood
+  obtain ⟨T, hT⟩ := Filter.eventually_atTop.mp hmain
+  exact ⟨T, fun s hs => hT s.time hs s le_rfl⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

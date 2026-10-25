@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -51,10 +52,6 @@ theorem hasMFDerivAt_block {R ζ : M → ℝ} {η : M → W} {x : M} {dR dζ : E
       simp only [Pi.mul_apply, Function.comp_apply, hx]
       rfl
 
-theorem mvfderiv_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (f : M → F)
-    (x : M) (v : TangentSpace I x) : mvfderiv I f x v = mfderiv I 𝓘(ℝ, F) f x v :=
-  rfl
-
 omit [InnerProductSpace ℝ W] in
 theorem norm_toLp_prod_le (w : W) (t : ℝ) :
     ‖(WithLp.toLp 2 (w, t) : WithLp 2 (W × ℝ))‖ ≤ ‖w‖ + |t| := by
@@ -77,7 +74,7 @@ theorem norm_mvfderiv_block_apply_le {R ζ : M → ℝ} {η : M → W} {x : M}
       WithLp.toLp 2 ((R x * ζ x) • mvfderiv I η x v +
         (R x * mvfderiv I ζ x v + ζ x * mvfderiv I R x v) • η x,
         R x * mvfderiv I ζ x v + ζ x * mvfderiv I R x v) := by
-    rw [mvfderiv_apply, hD]
+    rw [DifferentialGeometry.Analysis.mvfderiv_apply, hD]
     rfl
   rw [hval]
   set p : W := mvfderiv I η x v with hp
@@ -121,7 +118,7 @@ theorem mvfderiv_blockMap_apply_apply {R ζ : κ → M → ℝ} {η : ∀ i, M �
   have h := π.hasFDerivAt.hasMFDerivAt.comp x hF.hasMFDerivAt
   have hfun : (π ∘ blockMap R ζ η) = fun y => blockMap R ζ η y i := rfl
   rw [hfun] at h
-  rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv]
   rfl
 
 omit [Fintype κ] in
@@ -134,7 +131,7 @@ theorem mvfderiv_block_eq_zero_of_notMem_tsupport {R ζ : κ → M → ℝ} {η 
     rfl
   have h := (hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, WithLp 2 (V i × ℝ)))
     (0 : WithLp 2 (V i × ℝ)) x).congr_of_eventuallyEq hev
-  rw [mvfderiv_apply, h.mfderiv]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv]
   rfl
 
 open Classical in

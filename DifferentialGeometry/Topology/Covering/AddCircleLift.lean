@@ -149,4 +149,58 @@ theorem exists_contDiffOn_addCircle_lift_of_periodic {s : Set ℝ} (hs : Convex 
   rw [hval hUne.some hUne.some_mem, hval q hq] at hc
   linarith
 
+
+theorem sub_eq_const_of_coe_eq {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
+    {f g : X → ℝ} (hf : Continuous f) (hg : Continuous g)
+    (h : ∀ x, ((f x - g x : ℝ) : AddCircle (1 : ℝ)) = 0) :
+    ∃ k : ℝ, ∀ x, f x - g x = k := by
+  classical
+  by_cases hne : Nonempty X
+  · obtain ⟨x₀⟩ := hne
+    have hcont : Continuous fun x : X => f x - g x := hf.sub hg
+    have hint : ∀ x : X, ∃ n : ℤ, f x - g x = (n : ℝ) := by
+      intro x
+      have hx : ((f x - g x : ℝ) : AddCircle (1 : ℝ)) = 0 := h x
+      obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp hx
+      exact ⟨n, by simpa using hn.symm⟩
+    refine ⟨f x₀ - g x₀, ?_⟩
+    intro x
+    obtain ⟨n, hn⟩ := hint x
+    obtain ⟨m, hm⟩ := hint x₀
+    have hnm : n = m := by
+      by_contra hne'
+      rcases lt_or_gt_of_ne hne' with hlt | hgt
+      · have hmem : (f x - g x) + 1 / 2 ∈
+            Set.Icc (f x - g x) (f x₀ - g x₀) := by
+          refine ⟨by linarith, ?_⟩
+          have h1 : n + 1 ≤ m := by omega
+          have h2 : (n : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast h1
+          rw [hn, hm]
+          linarith
+        obtain ⟨z, hz⟩ := intermediate_value_univ x x₀ hcont hmem
+        obtain ⟨nz, hnz⟩ := hint z
+        have hz' : (nz : ℝ) = (n : ℝ) + 1 / 2 := by
+          rw [← hnz]
+          simpa only [hn] using hz
+        have hcast : ((2 * nz : ℤ) : ℝ) = ((2 * n + 1 : ℤ) : ℝ) := by push_cast; linarith
+        have hzi : 2 * nz = 2 * n + 1 := Int.cast_inj.mp hcast
+        omega
+      · have hmem : (f x₀ - g x₀) + 1 / 2 ∈
+            Set.Icc (f x₀ - g x₀) (f x - g x) := by
+          refine ⟨by linarith, ?_⟩
+          have h1 : m + 1 ≤ n := by omega
+          have h2 : (m : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast h1
+          rw [hn, hm]
+          linarith
+        obtain ⟨z, hz⟩ := intermediate_value_univ x₀ x hcont hmem
+        obtain ⟨nz, hnz⟩ := hint z
+        have hz' : (nz : ℝ) = (m : ℝ) + 1 / 2 := by
+          rw [← hnz]
+          simpa only [hm] using hz
+        have hcast : ((2 * nz : ℤ) : ℝ) = ((2 * m + 1 : ℤ) : ℝ) := by push_cast; linarith
+        have hzi : 2 * nz = 2 * m + 1 := Int.cast_inj.mp hcast
+        omega
+    rw [hn, hm, hnm]
+  · exact ⟨0, fun x => (hne ⟨x⟩).elim⟩
+
 end DifferentialGeometry.Topology

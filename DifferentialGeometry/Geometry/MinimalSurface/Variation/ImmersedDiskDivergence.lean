@@ -854,16 +854,6 @@ theorem continuousOn_stress_and_ambientDivergenceWithin
       ((hG 1 1).mul (hQ Complex.I Complex.I))).sub
         ((hG 1 Complex.I).mul ((hQ 1 Complex.I).add (hQ Complex.I 1)))).div hJ hJ0
 
-private theorem sourceSectionCovariantDerivative_ambient
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {z : ℂ}
-    (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U z)
-    (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p)
-    (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
-      (fun p => TotalSpace.mk' E p (Y p))) (v : ℂ) :
-    sourceSectionCovariantDerivative g U (fun q => Y (U q)) z v =
-      (leviCivitaConnectionOfMetric g) Y (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) := by
-  exact DifferentialGeometry.Geometry.sourceSectionCovariantDerivative_ambient g hU Y hY v
-
 omit [FiniteDimensional ℝ E] [T2Space M] in
 theorem contDiffOn_stressWithin_of_smooth_interior
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)

@@ -8,6 +8,7 @@ import DifferentialGeometry.External.Schoenflies.MatchedArc
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
 import DifferentialGeometry.Topology.PlanarJordan.CutPair
+import DifferentialGeometry.Topology.Connected.FrontierCover
 
 open Set Topology
 
@@ -421,50 +422,9 @@ theorem frontier_middle_eq_union_seams
     (h₁closed : IsClosed U₁) (h₂closed : IsClosed U₂) (h₃closed : IsClosed U₃)
     (hinter₁₂ : U₁ ∩ U₂ = A) (hinter₂₃ : U₂ ∩ U₃ = C)
     (hA₂ : A ⊆ frontier U₂) (hC₂ : C ⊆ frontier U₂) :
-    frontier U₂ = (U₂ ∩ frontier W) ∪ A ∪ C := by
-  have hU₂W : U₂ ⊆ W := by
-    intro x hx
-    rw [← hcover]
-    exact Or.inl (Or.inr hx)
-  apply Subset.antisymm
-  · intro x hx
-    have hxU₂ : x ∈ U₂ := h₂closed.frontier_subset hx
-    by_cases hxW : x ∈ frontier W
-    · exact Or.inl (Or.inl ⟨hxU₂, hxW⟩)
-    by_cases hxA : x ∈ A
-    · exact Or.inl (Or.inr hxA)
-    by_cases hxC : x ∈ C
-    · exact Or.inr hxC
-    exfalso
-    have hxint : x ∈ interior W := by
-      by_contra hxint
-      exact hxW ((mem_frontier_iff_notMem_interior (hU₂W hxU₂)).mpr hxint)
-    have hxU₁ : x ∉ U₁ := fun h => hxA (hinter₁₂ ▸ ⟨h, hxU₂⟩)
-    have hxU₃ : x ∉ U₃ := fun h => hxC (hinter₂₃ ▸ ⟨hxU₂, h⟩)
-    have hopen : IsOpen (interior W ∩ (U₁ ∪ U₃)ᶜ) :=
-      isOpen_interior.inter (h₁closed.union h₃closed).isOpen_compl
-    have hmem : x ∈ interior W ∩ (U₁ ∪ U₃)ᶜ := by
-      refine ⟨hxint, ?_⟩
-      simp only [mem_compl_iff, mem_union, not_or]
-      exact ⟨hxU₁, hxU₃⟩
-    have hsub : interior W ∩ (U₁ ∪ U₃)ᶜ ⊆ U₂ := by
-      rintro y ⟨hyW, hy⟩
-      simp only [mem_compl_iff, mem_union, not_or] at hy
-      have hycover : y ∈ U₁ ∪ U₂ ∪ U₃ := by
-        rw [hcover]
-        exact interior_subset hyW
-      rcases hycover with (hy₁ | hy₂) | hy₃
-      · exact (hy.1 hy₁).elim
-      · exact hy₂
-      · exact (hy.2 hy₃).elim
-    exact (mem_frontier_iff_notMem_interior hxU₂).mp hx
-      (interior_maximal hsub hopen hmem)
-  · refine union_subset (union_subset ?_ hA₂) hC₂
-    rintro x ⟨hxU₂, hxW⟩
-    refine (mem_frontier_iff_notMem_interior hxU₂).mpr ?_
-    intro hxint
-    exact (mem_frontier_iff_notMem_interior (hU₂W hxU₂)).mp hxW
-      (interior_mono hU₂W hxint)
+    frontier U₂ = (U₂ ∩ frontier W) ∪ A ∪ C :=
+  frontier_eq_union_interfaces_of_closed_cover hcover h₁closed h₂closed h₃closed
+    hinter₁₂ hinter₂₃ hA₂ hC₂
 
 theorem isCutPair_snd_eq_of_union_eq
     {J T A C S : Set (EuclideanSpace ℝ (Fin 2))} {r s : EuclideanSpace ℝ (Fin 2)}

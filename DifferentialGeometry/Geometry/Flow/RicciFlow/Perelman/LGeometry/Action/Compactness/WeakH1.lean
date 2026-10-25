@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Co
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Coercivity
 import DifferentialGeometry.Geometry.Operator.Family.Gram.WeakConvergence
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Comparison.CurveCompactness
 
 set_option autoImplicit false
 
@@ -61,65 +62,8 @@ theorem lAction_subseq
   have henergy (n : Nat) :
       curveEnergy (I := I) gRef (alpha n) a b ≤ B := by
     exact hbudget (alpha n) (href n) (hLag n) (hact n)
-  have hriedist (n : Nat) {s t : Real}
-      (has : a ≤ s) (hst : s ≤ t) (htb : t ≤ b) :
-      riemannianEDistOf (I := I) gRef (alpha n s) (alpha n t) ≤
-        ENNReal.ofReal (Real.sqrt (t - s) * Real.sqrt B) := by
-    have hsub : Set.Icc s t ⊆ Set.Icc a b := Set.Icc_subset_Icc has htb
-    have hsubE :
-        curveEnergy (I := I) gRef (alpha n) s t ≤
-          curveEnergy (I := I) gRef (alpha n) a b :=
-      curveEnergy_mono (I := I) gRef has hst htb (by
-        simpa only [lVelocity] using hE n)
-    exact edistOf_le_budget (I := I) gRef hst
-      ((halpha n).mono hsub)
-      (by simpa only [lVelocity] using (hE n).mono_set hsub)
-      (hsubE.trans (henergy n))
-  let f : Nat → C(Set.Icc a b, M) := fun n ↦
-    ⟨fun s ↦ alpha n s.1, (halpha n).continuousOn.domRestrict⟩
-  have hmod : Tendsto (fun r : Real ↦ Real.sqrt r * Real.sqrt B) (𝓝 0) (𝓝 0) := by
-    have hcont : Continuous (fun r : Real ↦ Real.sqrt r * Real.sqrt B) :=
-      Real.continuous_sqrt.mul continuous_const
-    simpa only [Real.sqrt_zero, zero_mul] using hcont.tendsto (0 : Real)
-  have huniform : UniformEquicontinuous (fun n ↦ (f n : Set.Icc a b → M)) := by
-    rw [Metric.uniformEquicontinuous_iff]
-    intro ε hε
-    let : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
-      ⟨gRef.toRiemannianMetric⟩
-    obtain ⟨ρ, hρ, htoDist⟩ := dist_lt_of_riedist (I := I) gRef hε
-    obtain ⟨δ, hδ, hmodδ⟩ := Metric.tendsto_nhds_nhds.1 hmod ρ hρ
-    refine ⟨δ, hδ, ?_⟩
-    intro x y hxy n
-    have hsmall : Real.sqrt (dist x y) * Real.sqrt B < ρ := by
-      have h := hmodδ (x := dist x y) (by simpa using hxy)
-      simpa only [Real.dist_eq, sub_zero,
-        abs_of_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))] using h
-    have hofReal :
-        ENNReal.ofReal (Real.sqrt (dist x y) * Real.sqrt B) < ENNReal.ofReal ρ :=
-      (ENNReal.ofReal_lt_ofReal_iff hρ).2 hsmall
-    rcases le_total x.1 y.1 with hxy' | hyx
-    · have hriem := hriedist n x.2.1 hxy' y.2.2
-      have hriem' := hriem.trans_lt (by
-        simpa only [Subtype.dist_eq, Real.dist_eq,
-          abs_of_nonpos (sub_nonpos.mpr hxy'), neg_sub] using hofReal)
-      have hout := htoDist (alpha n x.1) (alpha n y.1) (by
-        simpa only [riemannianEDistOf] using hriem')
-      with_unfolding_all exact hout
-    · have hriem := hriedist n y.2.1 hyx x.2.2
-      have hriem' := hriem.trans_lt (by
-        simpa only [Subtype.dist_eq, Real.dist_eq,
-          abs_of_nonneg (sub_nonneg.mpr hyx)] using hofReal)
-      have hout := htoDist (alpha n y.1) (alpha n x.1) (by
-        simpa only [riemannianEDistOf] using hriem')
-      rw [dist_comm]
-      with_unfolding_all exact hout
-  have hequi : Equicontinuous (fun n ↦ (f n : Set.Icc a b → M)) :=
-    huniform.equicontinuous
-  obtain ⟨phi, g, hphi, hconv⟩ :=
-    DifferentialGeometry.Analysis.arzela_subseq_compact
-      (K := Set.univ) isCompact_univ f (fun _ _ ↦ Set.mem_univ _) hequi
-  refine ⟨phi, g, hphi, ?_⟩
-  with_unfolding_all exact hconv
+  exact exists_strictMono_tendstoUniformly_of_curveEnergy_le (I := I)
+    gRef a b B alpha halpha henergy Set.univ isCompact_univ (fun _ _ ↦ Set.mem_univ _)
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in

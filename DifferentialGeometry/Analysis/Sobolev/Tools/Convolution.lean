@@ -1,4 +1,5 @@
 import Mathlib
+import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
 
 noncomputable section
 
@@ -115,56 +116,10 @@ theorem convolution_lipschitz_with
       (f ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] η) y‖ ≤
       L * (∫ t, ‖f t‖ ∂volume) * ‖x - y‖ := by
   classical
-  rcases exists_norm_bound_of_continuous_compactSupport (d := d)
-      hη_cont hη_compact with ⟨M, hM_nn, hη_bnd⟩
-  have hη_meas : AEStronglyMeasurable η volume := hη_cont.aestronglyMeasurable
-  have hη_meas_sub : ∀ z : E,
-      AEStronglyMeasurable (fun t : E => η (z - t)) volume := fun z =>
-    hη_meas.comp_measurePreserving (measurePreserving_constSub (d := d) z)
-  have hint_smul : ∀ z : E,
-      Integrable (fun t : E => f t • η (z - t)) volume := by
-    intro z
-    refine Integrable.mono' (g := fun t => M * ‖f t‖) ?_ ?_ ?_
-    · exact hf_int.norm.const_mul M
-    · exact hf_int.aestronglyMeasurable.smul (hη_meas_sub z)
-    · filter_upwards with t
-      have : ‖f t • η (z - t)‖ ≤ M * ‖f t‖ := by
-        rw [norm_smul, mul_comm M ‖f t‖]
-        exact mul_le_mul_of_nonneg_left (hη_bnd _) (norm_nonneg _)
-      exact this
-  have hconv_eq : ∀ z : E,
-      (f ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] η) z =
-        ∫ t, f t • η (z - t) ∂volume := by
-    intro z
-    simp [MeasureTheory.convolution_def, ContinuousLinearMap.lsmul_apply]
-  rw [hconv_eq x, hconv_eq y, ← integral_sub (hint_smul x) (hint_smul y)]
-  have hpt : ∀ t : E,
-      ‖f t • η (x - t) - f t • η (y - t)‖ ≤ L * ‖x - y‖ * ‖f t‖ := by
-    intro t
-    rw [show f t • η (x - t) - f t • η (y - t) =
-      f t • (η (x - t) - η (y - t)) from by rw [smul_sub]]
-    rw [norm_smul]
-    have h1 : ‖η (x - t) - η (y - t)‖ ≤ L * ‖(x - t) - (y - t)‖ :=
-      hη_lip (x - t) (y - t)
-    have hxy : (x - t) - (y - t) = x - y := by abel
-    rw [hxy] at h1
-    calc
-      ‖f t‖ * ‖η (x - t) - η (y - t)‖ ≤ ‖f t‖ * (L * ‖x - y‖) :=
-        mul_le_mul_of_nonneg_left h1 (norm_nonneg _)
-      _ = L * ‖x - y‖ * ‖f t‖ := by ring
-  have hint_diff :
-      Integrable (fun t : E =>
-        f t • η (x - t) - f t • η (y - t)) volume :=
-    (hint_smul x).sub (hint_smul y)
-  refine (norm_integral_le_integral_norm _).trans ?_
-  have hint_pt :
-      ∫ t, ‖f t • η (x - t) - f t • η (y - t)‖ ∂volume ≤
-        ∫ t, L * ‖x - y‖ * ‖f t‖ ∂volume := by
-    refine integral_mono_ae hint_diff.norm
-      (hf_int.norm.const_mul (L * ‖x - y‖)) ?_
-    filter_upwards with t using hpt t
-  refine hint_pt.trans ?_
-  rw [integral_const_mul]
-  rw [mul_assoc L ‖x - y‖ _, mul_comm ‖x - y‖ _, ← mul_assoc]
+  rcases exists_norm_bound_of_continuous_compactSupport (d := d) hη_cont hη_compact with
+    ⟨M, -, hη_bnd⟩
+  exact MeasureTheory.norm_convolution_sub_le (μ := (volume : Measure E))
+    hf_int hη_lip hη_bnd x y
+
 
 end DifferentialGeometry.Analysis.Sobolev

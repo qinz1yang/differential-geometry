@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
+import DifferentialGeometry.Topology.Combinatorics.VertexScales
 
 open Set
 
@@ -27,28 +28,8 @@ theorem exists_section34_vertex_scales_with_sum_margins
       (∀ w, 0 < ε w) ∧ (∀ w, ε w < cap w) ∧
       ∀ e, ε (ends e).1 + ε (ends e).2 < margin e := by
   classical
-  have hw (w : VertexIndex 𝒦 𝒦') :
-      ∃ r : ℝ, 0 < r ∧ r < cap w ∧
-        ∀ e, w = (ends e).1 ∨ w = (ends e).2 → r < margin e / 2 := by
-    let I := {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
-    let : Finite I := section34_incident_edges_finite hends w
-    let d : Option I → ℝ := fun i => i.elim (cap w) (fun e => margin e.1 / 2)
-    have hd : ∀ i, 0 < d i := by
-      intro i
-      cases i with
-      | none => exact hcap w
-      | some e => exact half_pos (hmargin e.1)
-    obtain ⟨i, hi⟩ := Finite.exists_min d
-    refine ⟨d i / 2, half_pos (hd i), ?_, ?_⟩
-    · exact (half_lt_self (hd i)).trans_le (hi none)
-    · intro e he
-      exact (half_lt_self (hd i)).trans_le (hi (some ⟨e, he⟩))
-  choose ε hε hcapε hmarginε using hw
-  refine ⟨ε, hε, hcapε, ?_⟩
-  intro e
-  have ha := hmarginε (ends e).1 e (Or.inl rfl)
-  have hb := hmarginε (ends e).2 e (Or.inr rfl)
-  linarith
+  exact DifferentialGeometry.Topology.exists_vertex_scales_with_sum_margins ends
+    (fun w => section34_incident_edges_finite hends w) cap hcap margin hmargin
 
 variable {M₂ : Type u} [MetricSpace M₂]
   {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}

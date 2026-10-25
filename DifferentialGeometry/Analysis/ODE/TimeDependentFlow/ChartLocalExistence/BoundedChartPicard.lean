@@ -36,7 +36,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle Metric
-open scoped Manifold Topology ContDiff NNReal
+open scoped Manifold _root_.Topology ContDiff NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

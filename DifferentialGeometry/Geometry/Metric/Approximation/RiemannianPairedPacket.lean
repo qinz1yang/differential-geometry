@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.MetricGeometry
 
-open scoped Manifold ContDiff ENNReal
+open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
@@ -74,7 +74,7 @@ end DifferentialGeometry.MetricGeometry
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.MetricGeometry
-open scoped Manifold ContDiff ENNReal
+open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 
 universe u v uE uH

@@ -1,6 +1,7 @@
 import Mathlib.Basic.ENNReal.Real
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Restriction
+import DifferentialGeometry.Topology.EMetricSpace.InjectivityRadius
 
 set_option autoImplicit false
 
@@ -38,15 +39,14 @@ def intrinsicInjRadiusSet
     (hEnorm : ∀ x : M, ∀ v : TangentSpace I x,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) : Set ℝ≥0∞ :=
-  {r | InjOn (intrinsicFramedExp (I := I) g hEnorm p)
-    (Metric.eball (0 : E) r)}
+  radialInjRadiusSet (intrinsicFramedExp (I := I) g hEnorm p)
 
 def intrinsicInjRadius
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ x : M, ∀ v : TangentSpace I x,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) : ℝ≥0∞ :=
-  sSup (intrinsicInjRadiusSet (I := I) g hEnorm p)
+  radialInjRadius (intrinsicFramedExp (I := I) g hEnorm p)
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] [ConnectedSpace M] in
 lemma intrinsicInj_down
@@ -56,7 +56,7 @@ lemma intrinsicInj_down
     (p : M) {r r' : ℝ≥0∞} (h : r' ≤ r)
     (hr : r ∈ intrinsicInjRadiusSet (I := I) g hEnorm p) :
     r' ∈ intrinsicInjRadiusSet (I := I) g hEnorm p :=
-  hr.mono (Metric.eball_subset_eball h)
+  radialInjRadiusSet_downward_closed h hr
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] [ConnectedSpace M] in
 lemma zero_mem_intrInj
@@ -64,11 +64,8 @@ lemma zero_mem_intrInj
     (hEnorm : ∀ x : M, ∀ v : TangentSpace I x,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) :
-    (0 : ℝ≥0∞) ∈ intrinsicInjRadiusSet (I := I) g hEnorm p := by
-  classical
-  change InjOn _ (Metric.eball (0 : E) (0 : ℝ≥0∞))
-  rw [Metric.eball_zero]
-  exact Set.injOn_empty _
+    (0 : ℝ≥0∞) ∈ intrinsicInjRadiusSet (I := I) g hEnorm p :=
+  zero_mem_radialInjRadiusSet (intrinsicFramedExp (I := I) g hEnorm p)
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] [ConnectedSpace M] in
 lemma le_intrInjRadius
@@ -78,7 +75,7 @@ lemma le_intrInjRadius
     (p : M) {r : ℝ≥0∞}
     (hr : r ∈ intrinsicInjRadiusSet (I := I) g hEnorm p) :
     r ≤ intrinsicInjRadius (I := I) g hEnorm p :=
-  le_sSup hr
+  le_radialInjRadius hr
 
 omit [ConnectedSpace M] in
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
@@ -89,11 +86,8 @@ theorem intrinsicInjOn_eball
     (p : M) {r : ℝ≥0∞}
     (hr : r < intrinsicInjRadius (I := I) g hEnorm p) :
     InjOn (intrinsicFramedExp (I := I) g hEnorm p)
-      (Metric.eball (0 : E) r) := by
-  classical
-  rcases lt_sSup_iff.mp hr with ⟨r', hr'_mem, hr_lt_r'⟩
-  exact hr'_mem.mono
-    (Metric.eball_subset_eball (le_of_lt hr_lt_r'))
+      (Metric.eball (0 : E) r) :=
+  injOn_eball_of_lt_radialInjRadius hr
 
 omit [ConnectedSpace M] in
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
@@ -168,7 +162,8 @@ theorem intrinsicInjRadius_restrictOpen
     [IsContinuousRiemannianBundle E (fun x : U => TangentSpace I x)]
     (hUEnorm : IsMetricNorm (g.restrictOpen U)) (x : U) :
     intrinsicInjRadius (g.restrictOpen U) hUEnorm x = intrinsicInjRadius g hEnorm (x : M) := by
-  unfold intrinsicInjRadius
+  change sSup (intrinsicInjRadiusSet (g.restrictOpen U) hUEnorm x) =
+    sSup (intrinsicInjRadiusSet g hEnorm (x : M))
   rw [intrinsicInjRadiusSet_restrictOpen g hEnorm U hUEnorm x]
 
 end NormalCoordinates

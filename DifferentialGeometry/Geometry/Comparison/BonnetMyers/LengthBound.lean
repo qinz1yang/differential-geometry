@@ -3,6 +3,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
 import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+import DifferentialGeometry.Analysis.Integration.Interval.SineWeight
+import DifferentialGeometry.Geometry.Comparison.Variation.IndexFormFrame
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -626,80 +628,38 @@ theorem sum_index_form_frame_evaluation
             - Real.sin (Real.pi * t / L) ^ 2
                 * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t)) := by
   classical
-  have hIF : ∀ i,
-      indexForm (I := I) g γ 0 L
-          ((SectionAlongCurve.smulFun
-            (fun t => Real.sin (Real.pi * t / L)) (e i)).toFun)
-          ((SectionAlongCurve.smulFun
-            (fun t => Real.sin (Real.pi * t / L)) (e i)).toFun) =
-        ∫ t in (0 : ℝ)..L,
-          indexFormIntegrand (I := I) g γ
-            ((SectionAlongCurve.smulFun
-              (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun)
-            ((SectionAlongCurve.smulFun
-              (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun) t := by
-    intro i
-    exact indexForm_eq_intervalIntegral (I := I) g γ 0 L _ _
-  have hSumEq : ∑ i : Fin (Module.finrank ℝ E - 1),
-        indexForm (I := I) g γ 0 L
-          ((SectionAlongCurve.smulFun
-            (fun t => Real.sin (Real.pi * t / L)) (e i)).toFun)
-          ((SectionAlongCurve.smulFun
-            (fun t => Real.sin (Real.pi * t / L)) (e i)).toFun) =
-      ∫ t in (0 : ℝ)..L,
-        ∑ i : Fin (Module.finrank ℝ E - 1),
-          indexFormIntegrand (I := I) g γ
-            ((SectionAlongCurve.smulFun
-              (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun)
-            ((SectionAlongCurve.smulFun
-              (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun) t := by
-    rw [show (∑ i : Fin (Module.finrank ℝ E - 1),
-              indexForm (I := I) g γ 0 L
-                ((SectionAlongCurve.smulFun
-                  (fun t => Real.sin (Real.pi * t / L)) (e i)).toFun)
-                ((SectionAlongCurve.smulFun
-                  (fun t => Real.sin (Real.pi * t / L)) (e i)).toFun))
-            = ∑ i : Fin (Module.finrank ℝ E - 1),
-              ∫ t in (0 : ℝ)..L,
-                indexFormIntegrand (I := I) g γ
-                  ((SectionAlongCurve.smulFun
-                    (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun)
-                  ((SectionAlongCurve.smulFun
-                    (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun) t
-        from Finset.sum_congr rfl (fun i _ => hIF i)]
-    exact (intervalIntegral.integral_finsetSum
-      (s := (Finset.univ : Finset (Fin (Module.finrank ℝ E - 1))))
-      (f := fun i t =>
-        indexFormIntegrand (I := I) g γ
-          ((SectionAlongCurve.smulFun
-            (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun)
-          ((SectionAlongCurve.smulFun
-            (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun) t)
-      (fun i _ => hIntegrandSum i)).symm
-  have hPointwise :
-      Set.EqOn
-        (fun t : ℝ => ∑ i : Fin (Module.finrank ℝ E - 1),
-          indexFormIntegrand (I := I) g γ
-            ((SectionAlongCurve.smulFun
-              (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun)
-            ((SectionAlongCurve.smulFun
-              (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun) t)
-        (fun t : ℝ =>
-          (Module.finrank ℝ E - 1 : ℝ) * (Real.pi / L) ^ 2
-              * Real.cos (Real.pi * t / L) ^ 2
-            - Real.sin (Real.pi * t / L) ^ 2
-                * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t))
-        (Set.Icc (0 : ℝ) L) := by
-    intro t ht
-    exact sum_index_form_integrand_eval (I := I) g γ uPrime huPrimeEq
-      hUnit e heDiff hParallel hON hPerp t ht
-  rw [hSumEq]
-  exact intervalIntegral.integral_congr
-    (by
-      intro t ht
-      have hL_nonneg : (0 : ℝ) ≤ L := le_of_lt hL
-      rw [Set.uIcc_of_le hL_nonneg] at ht
-      exact hPointwise ht)
+  have hcont : ContDiffOn ℝ 1 (fun t : ℝ => Real.sin (Real.pi * t / L))
+      (Set.Icc 0 L) := by
+    apply ContDiff.contDiffOn
+    fun_prop
+  have hmain := sum_index_form_weighted_frame_eq_integral (I := I) g (γ := γ) hL
+    uPrime huPrimeEq hUnit e heDiff hParallel hON hPerp
+    (w := fun t : ℝ => Real.sin (Real.pi * t / L)) hcont hIntegrandSum
+  rw [hmain]
+  apply intervalIntegral.integral_congr
+  intro t ht
+  change (Module.finrank ℝ E - 1 : ℝ) *
+        deriv (fun s : ℝ => Real.sin (Real.pi * s / L)) t ^ 2
+      - Real.sin (Real.pi * t / L) ^ 2
+          * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t) =
+    (Module.finrank ℝ E - 1 : ℝ) * (Real.pi / L) ^ 2
+        * Real.cos (Real.pi * t / L) ^ 2
+      - Real.sin (Real.pi * t / L) ^ 2
+          * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t)
+  have hd : HasDerivAt (fun s : ℝ => Real.sin (Real.pi * s / L))
+      (Real.cos (Real.pi * t / L) * (Real.pi / L)) t := by
+    have hlin : HasDerivAt (fun s : ℝ => Real.pi * s / L) (Real.pi / L) t := by
+      have h := (hasDerivAt_id t).const_mul Real.pi
+      simpa [div_eq_mul_inv] using h.div_const L
+    convert (Real.hasDerivAt_sin (Real.pi * t / L)).comp t hlin using 1
+    ext s
+    rfl
+  have hderiv : deriv (fun s : ℝ => Real.sin (Real.pi * s / L)) t =
+      (Real.pi / L) * Real.cos (Real.pi * t / L) := by
+    rw [hd.deriv]
+    ring
+  rw [hderiv]
+  ring
 
 omit [SigmaCompactSpace M] in
 theorem sum_index_form_bound_by_curvature_hypothesis
@@ -736,158 +696,69 @@ theorem sum_index_form_bound_by_curvature_hypothesis
           ((SectionAlongCurve.smulFun (fun t => Real.sin (Real.pi * t / L)) (e i)).toFun))
       ≤ (Module.finrank ℝ E - 1 : ℝ) * (L / 2) * ((Real.pi / L) ^ 2 - K) := by
   classical
-  have hEval :
-      (∑ i : Fin (Module.finrank ℝ E - 1),
-        indexForm (I := I) g γ 0 L
-          ((SectionAlongCurve.smulFun (fun t => Real.sin (Real.pi * t / L)) (e i)).toFun)
-          ((SectionAlongCurve.smulFun (fun t => Real.sin (Real.pi * t / L)) (e i)).toFun))
-      = ∫ t in (0 : ℝ)..L,
-          ((Module.finrank ℝ E - 1 : ℝ) * (Real.pi / L) ^ 2
-              * Real.cos (Real.pi * t / L) ^ 2
-            - Real.sin (Real.pi * t / L) ^ 2
-                * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t)) :=
-    sum_index_form_frame_evaluation (I := I) g γ hL uPrime huPrimeEq
-      hUnit e heDiff hParallel hON hPerp hIntegrandSum
+  have hEval := sum_index_form_frame_evaluation (I := I) g γ hL uPrime huPrimeEq
+    hUnit e heDiff hParallel hON hPerp hIntegrandSum
   rw [hEval]
-  have hL_nonneg : (0 : ℝ) ≤ L := le_of_lt hL
-  have h_sin_cont : Continuous (fun t : ℝ => Real.sin (Real.pi * t / L)) := by
-    have hcont : Continuous (fun t : ℝ => Real.pi * t / L) := by fun_prop
-    exact Real.continuous_sin.comp hcont
-  have h_cos_cont : Continuous (fun t : ℝ => Real.cos (Real.pi * t / L)) := by
-    have hcont : Continuous (fun t : ℝ => Real.pi * t / L) := by fun_prop
-    exact Real.continuous_cos.comp hcont
-  have h_sinSq_cont : Continuous (fun t : ℝ => Real.sin (Real.pi * t / L) ^ 2) :=
-    h_sin_cont.pow 2
-  have h_cosSq_cont : Continuous (fun t : ℝ => Real.cos (Real.pi * t / L) ^ 2) :=
-    h_cos_cont.pow 2
-  have hPtwise : ∀ t ∈ Set.Icc (0 : ℝ) L,
-      (Module.finrank ℝ E - 1 : ℝ) * (Real.pi / L) ^ 2
-            * Real.cos (Real.pi * t / L) ^ 2
-        - Real.sin (Real.pi * t / L) ^ 2
-            * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t)
-      ≤ (Module.finrank ℝ E - 1 : ℝ) *
-          ((Real.pi / L) ^ 2 * Real.cos (Real.pi * t / L) ^ 2
-            - K * Real.sin (Real.pi * t / L) ^ 2) := by
+  let a : ℝ := Real.pi / L
+  have hsin_cont : Continuous (fun t : ℝ => Real.sin (Real.pi * t / L) ^ 2) := by
+    fun_prop
+  have hq_int : IntervalIntegrable
+      (fun t : ℝ => (Module.finrank ℝ E - 1 : ℝ) * a ^ 2
+        + ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t))
+      MeasureTheory.volume 0 L := by
+    exact (continuous_const.intervalIntegrable 0 L).add hRicIntegrable
+  have hq_lower : ∀ t ∈ Set.Icc (0 : ℝ) L,
+      (Module.finrank ℝ E - 1 : ℝ) * (a ^ 2 + K) ≤
+        (Module.finrank ℝ E - 1 : ℝ) * a ^ 2
+          + ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t) := by
     intro t ht
-    have hRicAt : (Module.finrank ℝ E - 1 : ℝ) * K * (g.inner (γ t) (uPrime t) (uPrime t))
-        ≤ ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t) :=
-      hRic (γ t) (uPrime t)
+    have hRicAt := hRic (γ t) (uPrime t)
     have hUnit_t : g.inner (γ t) (uPrime t) (uPrime t) = 1 := hUnit t ht
     rw [hUnit_t, mul_one] at hRicAt
-    have hsin_sq_nn : 0 ≤ Real.sin (Real.pi * t / L) ^ 2 := sq_nonneg _
-    have h_mul : Real.sin (Real.pi * t / L) ^ 2 * ((Module.finrank ℝ E - 1 : ℝ) * K)
-        ≤ Real.sin (Real.pi * t / L) ^ 2
-            * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t) :=
-      mul_le_mul_of_nonneg_left hRicAt hsin_sq_nn
-    nlinarith [h_mul]
-  have h_LHS_integrable :
-      IntervalIntegrable
-        (fun t : ℝ =>
-          (Module.finrank ℝ E - 1 : ℝ) * (Real.pi / L) ^ 2
+    nlinarith
+  have hsinBound := interval_integral_sin_sq_mul_ge (L := L)
+    (K := (Module.finrank ℝ E - 1 : ℝ) * (a ^ 2 + K)) hL hq_int hq_lower
+  have hIntEq :
+      (∫ t in (0 : ℝ)..L,
+        ((Module.finrank ℝ E - 1 : ℝ) * a ^ 2
               * Real.cos (Real.pi * t / L) ^ 2
             - Real.sin (Real.pi * t / L) ^ 2
-                * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t))
-        MeasureTheory.volume 0 L := by
-    refine IntervalIntegrable.sub ?_ ?_
-    · have : Continuous (fun t : ℝ =>
-          (Module.finrank ℝ E - 1 : ℝ) * (Real.pi / L) ^ 2
-            * Real.cos (Real.pi * t / L) ^ 2) :=
-        h_cosSq_cont.const_mul _
-      exact this.intervalIntegrable 0 L
-    · exact hRicIntegrable.continuousOn_mul h_sinSq_cont.continuousOn
-  have h_RHS_integrable :
-      IntervalIntegrable
-        (fun t : ℝ =>
-          (Module.finrank ℝ E - 1 : ℝ) *
-            ((Real.pi / L) ^ 2 * Real.cos (Real.pi * t / L) ^ 2
-              - K * Real.sin (Real.pi * t / L) ^ 2))
-        MeasureTheory.volume 0 L := by
-    have h_cont : Continuous (fun t : ℝ =>
-        (Module.finrank ℝ E - 1 : ℝ) *
-          ((Real.pi / L) ^ 2 * Real.cos (Real.pi * t / L) ^ 2
-            - K * Real.sin (Real.pi * t / L) ^ 2)) := by
-      refine Continuous.mul continuous_const ?_
-      exact (h_cosSq_cont.const_mul _).sub (h_sinSq_cont.const_mul _)
-    exact h_cont.intervalIntegrable 0 L
-  have h_mono :
-      (∫ t in (0 : ℝ)..L,
-          ((Module.finrank ℝ E - 1 : ℝ) * (Real.pi / L) ^ 2
-              * Real.cos (Real.pi * t / L) ^ 2
-            - Real.sin (Real.pi * t / L) ^ 2
-                * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t)))
-        ≤ ∫ t in (0 : ℝ)..L,
-            (Module.finrank ℝ E - 1 : ℝ) *
-              ((Real.pi / L) ^ 2 * Real.cos (Real.pi * t / L) ^ 2
-                - K * Real.sin (Real.pi * t / L) ^ 2) :=
-    intervalIntegral.integral_mono_on hL_nonneg h_LHS_integrable h_RHS_integrable
-      hPtwise
-  refine h_mono.trans ?_
-  have h_pull_const :
-      (∫ t in (0 : ℝ)..L,
-        (Module.finrank ℝ E - 1 : ℝ) *
-          ((Real.pi / L) ^ 2 * Real.cos (Real.pi * t / L) ^ 2
-            - K * Real.sin (Real.pi * t / L) ^ 2))
-      = (Module.finrank ℝ E - 1 : ℝ) *
-          ∫ t in (0 : ℝ)..L,
-            ((Real.pi / L) ^ 2 * Real.cos (Real.pi * t / L) ^ 2
-              - K * Real.sin (Real.pi * t / L) ^ 2) :=
-    intervalIntegral.integral_const_mul _ _
-  rw [h_pull_const]
-  have h_pi_div_L_ne : (Real.pi / L) ≠ 0 :=
-    ne_of_gt (div_pos Real.pi_pos hL)
-  have h_L_ne : L ≠ 0 := ne_of_gt hL
-  have h_sinSq_fun :
-      (fun t : ℝ => Real.sin (Real.pi * t / L) ^ 2)
-      = (fun t : ℝ => (fun x : ℝ => Real.sin x ^ 2) ((Real.pi / L) * t)) := by
-    funext t
-    congr 1
-    congr 1
-    field_simp
-  have h_cosSq_fun :
-      (fun t : ℝ => Real.cos (Real.pi * t / L) ^ 2)
-      = (fun t : ℝ => (fun x : ℝ => Real.cos x ^ 2) ((Real.pi / L) * t)) := by
-    funext t
-    congr 1
-    congr 1
-    field_simp
-  have h_intsinSq : ∫ t in (0 : ℝ)..L, Real.sin (Real.pi * t / L) ^ 2 = L / 2 := by
-    rw [h_sinSq_fun,
-        intervalIntegral.integral_comp_mul_left (fun x => Real.sin x ^ 2) h_pi_div_L_ne]
-    have h_bndL : (Real.pi / L) * L = Real.pi := by field_simp
-    have h_bnd0 : (Real.pi / L) * 0 = 0 := mul_zero _
-    rw [h_bnd0, h_bndL, integral_sin_sq]
-    rw [Real.sin_zero, Real.cos_zero, Real.sin_pi, Real.cos_pi, smul_eq_mul]
-    field_simp
+                * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t))) =
+      ∫ t in (0 : ℝ)..L,
+        ((Module.finrank ℝ E - 1 : ℝ) * a ^ 2
+          - Real.sin (Real.pi * t / L) ^ 2 *
+              ((Module.finrank ℝ E - 1 : ℝ) * a ^ 2
+                + ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t))) := by
+    apply intervalIntegral.integral_congr
+    intro t ht
+    change (Module.finrank ℝ E - 1 : ℝ) * a ^ 2
+          * Real.cos (Real.pi * t / L) ^ 2
+        - Real.sin (Real.pi * t / L) ^ 2
+            * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t) =
+      (Module.finrank ℝ E - 1 : ℝ) * a ^ 2
+        - Real.sin (Real.pi * t / L) ^ 2 *
+            ((Module.finrank ℝ E - 1 : ℝ) * a ^ 2
+              + ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t))
+    have htrig := Real.sin_sq_add_cos_sq (Real.pi * t / L)
+    have hcos : Real.cos (Real.pi * t / L) ^ 2 =
+        1 - Real.sin (Real.pi * t / L) ^ 2 := by linarith
+    rw [hcos]
     ring
-  have h_intcosSq : ∫ t in (0 : ℝ)..L, Real.cos (Real.pi * t / L) ^ 2 = L / 2 := by
-    rw [h_cosSq_fun,
-        intervalIntegral.integral_comp_mul_left (fun x => Real.cos x ^ 2) h_pi_div_L_ne]
-    have h_bndL : (Real.pi / L) * L = Real.pi := by field_simp
-    have h_bnd0 : (Real.pi / L) * 0 = 0 := mul_zero _
-    rw [h_bnd0, h_bndL, integral_cos_sq]
-    rw [Real.sin_zero, Real.cos_zero, Real.sin_pi, Real.cos_pi, smul_eq_mul]
-    field_simp
-    ring
-  have h_cosSq_intInteg : IntervalIntegrable
-      (fun t : ℝ => Real.cos (Real.pi * t / L) ^ 2) MeasureTheory.volume 0 L :=
-    h_cosSq_cont.intervalIntegrable 0 L
-  have h_sinSq_intInteg : IntervalIntegrable
-      (fun t : ℝ => Real.sin (Real.pi * t / L) ^ 2) MeasureTheory.volume 0 L :=
-    h_sinSq_cont.intervalIntegrable 0 L
-  have h_split :
-      (∫ t in (0 : ℝ)..L,
-        ((Real.pi / L) ^ 2 * Real.cos (Real.pi * t / L) ^ 2
-          - K * Real.sin (Real.pi * t / L) ^ 2))
-      = (Real.pi / L) ^ 2 * (L / 2) - K * (L / 2) := by
-    rw [intervalIntegral.integral_sub
-        (h_cosSq_intInteg.const_mul ((Real.pi / L) ^ 2))
-        (h_sinSq_intInteg.const_mul K),
-      intervalIntegral.integral_const_mul,
-      intervalIntegral.integral_const_mul,
-      h_intsinSq, h_intcosSq]
-  rw [h_split]
-  apply le_of_eq
-  ring
+  rw [hIntEq]
+  have hconst_int : IntervalIntegrable
+      (fun _t : ℝ => (Module.finrank ℝ E - 1 : ℝ) * a ^ 2)
+      MeasureTheory.volume 0 L :=
+    continuous_const.intervalIntegrable 0 L
+  have hsinq_int : IntervalIntegrable
+      (fun t : ℝ => Real.sin (Real.pi * t / L) ^ 2 *
+        ((Module.finrank ℝ E - 1 : ℝ) * a ^ 2
+          + ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t)))
+      MeasureTheory.volume 0 L :=
+    hq_int.continuousOn_mul hsin_cont.continuousOn
+  rw [intervalIntegral.integral_sub hconst_int hsinq_int,
+    intervalIntegral.integral_const]
+  simp only [sub_zero, smul_eq_mul]
+  nlinarith
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

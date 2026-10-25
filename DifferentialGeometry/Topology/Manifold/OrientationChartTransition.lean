@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OrientationLinearVariation
 import DifferentialGeometry.Topology.Manifold.SmoothOrientation
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Conjugation
 
 set_option autoImplicit false
 noncomputable section
@@ -66,8 +67,7 @@ omit [FiniteDimensional ℝ E] in
 theorem orientation_map_trans (e f : E ≃ₗ[ℝ] E)
     (o : Orientation ℝ E (Fin (Module.finrank ℝ E))) :
     Orientation.map _ (e.trans f) o = Orientation.map _ f (Orientation.map _ e o) := by
-  induction o using Module.Ray.ind with
-  | h o ho => rfl
+  exact DifferentialGeometry.Geometry.orientation_map_trans e f o
 
 theorem preferredChartTransition_orientation (p q : M)
     (x : ↥((chartAt H p).source ∩ (chartAt H q).source))

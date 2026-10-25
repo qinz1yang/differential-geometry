@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff Bundle
+open scoped _root_.Manifold ContDiff Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]

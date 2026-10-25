@@ -29,6 +29,7 @@ import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Geometry.Metric.RadialDistanceComparison
 
 set_option autoImplicit false
 noncomputable section
@@ -67,15 +68,6 @@ private theorem scale_pullback_shrinkingCylinderMetric {s : ℝ} (hs : s < 1) :
   field_simp
   rw [hsq]
   ring
-
-private theorem inner_smul_left (g : SmoothRiemannianMetric (𝓡 3) E3) (y : E3) (a : ℝ)
-    (v w : E3) : g.inner y (a • v) w = a * g.inner y v w := by
-  have h := (g.inner y).map_smul a v
-  exact DFunLike.congr_fun h w
-
-private theorem inner_smul_right (g : SmoothRiemannianMetric (𝓡 3) E3) (y : E3) (a : ℝ)
-    (v w : E3) : g.inner y v (a • w) = a * g.inner y v w :=
-  (g.inner y v).map_smul a w
 
 private theorem mfderiv_apply_mfderiv_symm_of_mem_source
     (F : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) E3 ∞) {z : S2 × ℝ} (hz : z ∈ F.source)
@@ -177,7 +169,7 @@ private theorem radial_bounds_core {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
     have hrad : ⟪x, v⟫_ℝ = ‖x‖ * u.2 := by
       calc ⟪x, v⟫_ℝ = StandardCap.metric.inner x x v := (metric_inner_radial x v).symm
         _ = StandardCap.metric.inner x (‖x‖ • w) v := by rw [← hxw]
-        _ = ‖x‖ * StandardCap.metric.inner x w v := inner_smul_left _ _ _ _ _
+        _ = ‖x‖ * StandardCap.metric.inner x w v := DifferentialGeometry.Geometry.Riemannian.inner_smul_left _ _ _ _ _
         _ = ‖x‖ * u.2 := by rw [← hinv, hmet]
     have h1 := (hbd u).1
     rw [e] at h1
@@ -193,7 +185,8 @@ private theorem radial_bounds_core {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
     have hexp : g.inner x x x = ‖x‖ ^ 2 * g.inner x w w := by
       calc g.inner x x x = g.inner x (‖x‖ • w) (‖x‖ • w) := by rw [← hxw]
         _ = ‖x‖ ^ 2 * g.inner x w w := by
-          rw [inner_smul_left, inner_smul_right]
+          rw [DifferentialGeometry.Geometry.Riemannian.inner_smul_left,
+            DifferentialGeometry.Geometry.Riemannian.inner_smul_right]
           ring
     rw [hexp]
     calc ‖x‖ ^ 2 * g.inner x w w ≤ ‖x‖ ^ 2 * (1 + θ) :=

@@ -19,7 +19,7 @@ variable {E Hm Hint H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace Hint Mint] [IsManifold Iint ∞ Mint]
 
 omit [IsManifold Iint ∞ Mint] in
-private theorem mvfderiv_clm_comp {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem mvfderiv_clm_comp {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (L : F →L[ℝ] G) {f : Mint → F} {x : Mint}
     (hf : MDifferentiableAt Iint 𝓘(ℝ, F) f x) (v : TangentSpace Iint x) :
     mvfderiv Iint (fun y => L (f y)) x v = L (mvfderiv Iint f x v) := by
@@ -45,12 +45,12 @@ private theorem mvfderiv_comp_val {F : Type*} [NormedAddCommGroup F] [NormedSpac
   rfl
 
 omit [IsManifold Iint ∞ Mint] in
-private theorem mvfderiv_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem mvfderiv_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : Mint → F) (x : Mint) (v : TangentSpace Iint x) :
     mvfderiv Iint f x v = mfderiv Iint 𝓘(ℝ, F) f x v := rfl
 
 omit [IsManifold Iint ∞ Mint] in
-private theorem mvfderiv_congr {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem mvfderiv_congr {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f f' : Mint → F} {x : Mint} (h : f =ᶠ[𝓝 x] f') (v : TangentSpace Iint x) :
     mvfderiv Iint f x v = mvfderiv Iint f' x v := by
   rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv_eq]

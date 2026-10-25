@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoun
 import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Distance.FirstContact
 
 set_option autoImplicit false
 noncomputable section
@@ -18,9 +19,6 @@ universe u
 
 private local instance firstContactThreeSpaceNeZero :
     NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
-
-open private exists_closest_level_in_complete_extension nearest_level_edist_le from
-  DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 
 private theorem exists_first_rm_contact_or_large_ball_control
     {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
@@ -45,48 +43,11 @@ private theorem exists_first_rm_contact_or_large_ball_control
       exact bot_le)
     change f x ≤ 1 / 4 at hh
     linarith
-  by_cases hlarge : ∀ y ∈ riemannianBallOf g x ((A + 1) * r), f y ≤ 1
-  · exact Or.inl hlarge
-  push_neg at hlarge
-  obtain ⟨z, hz, hfz⟩ := hlarge
-  have hR : 0 < (A + 1) * r := by positivity
-  have hfinite : riemannianEDistOf g x z ≠ ⊤ := ne_top_of_lt hz
-  obtain ⟨g', U, w, _hcomplete, _hU, hKU, heq, _hmono, hw, hfw, hdist, hnearz,
-    hnearest⟩ := exists_closest_level_in_complete_extension g f hf
-      (isClosed_le hf continuous_const).isCompact x z hfx hfz.le hfinite
-  have hfinitew : riemannianEDistOf g x w ≠ ⊤ := by rw [hdist]; exact hfw
-  let D := (riemannianEDistOf g x w).toReal
-  have hD : riemannianEDistOf g x w = ENNReal.ofReal D :=
-    (ENNReal.ofReal_toReal hfinitew).symm
-  have hrD : r ≤ D := by
-    by_contra hnot
-    have hmem : w ∈ riemannianClosedBallOf g x r := by
-      change riemannianEDistOf g x w ≤ ENNReal.ofReal r
-      rw [hD]
-      exact ENNReal.ofReal_le_ofReal (le_of_lt (lt_of_not_ge hnot))
-    have hh := hnear w hmem
-    change f w ≤ 1 / 4 at hh
-    rw [hw] at hh
-    norm_num at hh
-  have hDR : D < (A + 1) * r := by
-    have hh : ENNReal.ofReal D < ENNReal.ofReal ((A + 1) * r) := by
-      rw [← hD]
-      exact hnearz.trans_lt hz
-    exact (ENNReal.ofReal_lt_ofReal_iff hR).mp hh
-  have hfront : ∀ v ∈ frontier {y | f y ≤ 1},
-      ENNReal.ofReal D ≤ riemannianEDistOf g x v := by
-    intro v hv
-    have hlevel : f v = 1 := frontier_le_subset_eq hf continuous_const hv
-    rw [← hD, hdist]
-    exact nearest_level_edist_le g g' f hf hfx hlevel.ge
-      (fun y hy => heq y (hKU hy)) hnearest
-  have hxint : x ∈ interior {y | f y ≤ 1} := by
-    apply mem_interior_iff_mem_nhds.mpr
-    exact Filter.mem_of_superset ((isOpen_lt hf continuous_const).mem_nhds hfx)
-      (fun y hy => le_of_lt (show f y < 1 from hy))
-  have hball := Geometry.Metric.riemannianEDistOf_closedBall_subset_of_le_frontier_distance
-    g (isClosed_le hf continuous_const) hxint ENNReal.ofReal_ne_top hfront
-  exact Or.inr ⟨D, w, hrD, hDR, hD, hw, fun y hy => hball hy⟩
+  have hK : IsCompact {y : P.Carrier | f y ≤ 1} :=
+    (isClosed_le hf continuous_const).isCompact
+  simpa only [f] using
+    Geometry.exists_first_level_closedBall_or_largeBall g f hf hK x hA hr hfx
+      (fun y hy => by simpa only [f] using hnear y hy)
 
 private theorem sqrt_rm_le_of_scaled_bound {P : OrientedThreeStage.{u}}
     (g : P.Metric) (y : P.Carrier) {r : ℝ} (hr : 0 < r)
@@ -162,11 +123,12 @@ private theorem volume_lower_of_scaled_rm_bound {P : OrientedThreeStage.{u}}
       div_le_div_of_nonneg_right hk (sq_nonneg r)
   have hh := volume_lower_of_rm_bound g x (div_nonneg hc hr.le) hρ hρD hD hk' hRm hvol
   have he : 2 * (c / r) * (α * r) = 2 * c * α := by
-    field_simp [hr.ne'] <;> ring
+    field_simp [hr.ne']
   rw [he] at hh
   have ha : Real.exp (-(2 * c * α)) * (ρ / (2 * (α * r))) ^ 3 * (v * r ^ 3) =
       v * Real.exp (-(2 * c * α)) / (8 * α ^ 3) * ρ ^ 3 := by
-    field_simp [hr.ne', hα.ne'] <;> ring
+    field_simp [hr.ne', hα.ne']
+    ring
   rwa [ha] at hh
 
 theorem exists_ball_volume_lower_of_seed_and_canonical_first_contacts
@@ -237,7 +199,7 @@ theorem exists_ball_volume_lower_of_seed_and_canonical_first_contacts
     have he : A⁻¹ * Real.exp (-(2 * 3 * (A + 1))) / (8 * (A + 1) ^ 3) = κlarge := by
       dsimp [κlarge]
       norm_num
-      field_simp [hA.ne', hA1.ne'] <;> ring
+      field_simp [hA.ne', hA1.ne']
     simpa only [he] using hv
   obtain ⟨V, hchart⟩ := hcan w hcontact
   have hC2 : 1 ≤ C2 := V.one_le_comparison_constant
@@ -321,12 +283,14 @@ theorem exists_ball_volume_lower_of_seed_and_canonical_first_contacts
       (le_refl (2 * s)) hK hRm hinnerSeed
     have hexponent : 2 * (9 * Real.sqrt B / r) * (2 * s) = 36 * Real.sqrt B / 100 := by
       dsimp [s]
-      field_simp [hr.ne'] <;> ring
+      field_simp [hr.ne']
+      ring
     have hcoefficient : Real.exp (-(2 * (9 * Real.sqrt B / r) * (2 * s))) *
         ((s / 2) / (2 * (2 * s))) ^ 3 * (κcan * s ^ 3) = κin * r ^ 3 := by
       rw [hexponent]
       dsimp [κin, s]
-      field_simp [hr.ne'] <;> ring
+      field_simp [hr.ne']
+      ring
     rw [hcoefficient] at hinner
     have hvolumeD : ENNReal.ofReal (κin * r ^ 3) ≤
         riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x D) := by
@@ -384,7 +348,7 @@ theorem exists_ball_volume_lower_of_seed_and_canonical_first_contacts
         (8 * (A + 1) ^ 3) = κwhole := by
       rw [show 2 * (6 * (C2 + 1)) * (A + 1) = 12 * (C2 + 1) * (A + 1) by ring]
       dsimp [κwhole]
-      field_simp [hA.ne', hA1.ne'] <;> ring
+      field_simp [hA.ne', hA1.ne']
     simpa only [he] using hv
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -15,6 +15,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import DifferentialGeometry.Topology.LevelSet.Graph
 
 set_option autoImplicit false
 
@@ -137,6 +138,7 @@ theorem nonempty_homeomorph_zeroLevel_of_splitting [CompactSpace W]
     apply Φ.injective
     rw [Φ.apply_symm_apply]
     rfl
-  exact nonempty_homeomorph_zeroLevel_of_graph hP hPinj hη hmono hval' hc hcb hS' hencl'
+  exact DifferentialGeometry.Topology.nonempty_homeomorph_zero_level_of_graph
+    hP hPinj hη hmono hval' hc hcb hS' hencl'
 
 end DifferentialGeometry.Geometry.Collapse

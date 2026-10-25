@@ -10,7 +10,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle
-open scoped Manifold ContDiff BigOperators _root_.Topology
+open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -108,7 +108,7 @@ end Constructors
 
 section
 
-open Set Manifold
+open Set _root_.Manifold
 
 variable {M'' : Type u} [TopologicalSpace M''] [ChartedSpace H M''] [IsManifold I ∞ M'']
   [T2Space M''] [T2Space (TangentBundle I M'')] [SigmaCompactSpace M'']

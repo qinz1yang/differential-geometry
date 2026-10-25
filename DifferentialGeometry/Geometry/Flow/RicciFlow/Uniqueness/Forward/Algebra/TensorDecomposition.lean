@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.R
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorLifts
 import DifferentialGeometry.Geometry.Operator.Laplacian.Bounds
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.IndexRaising
+import DifferentialGeometry.Analysis.Calculus.Derivative.TrilinearBasis
 
 set_option autoImplicit false
 
@@ -23,7 +24,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.RSTensor
-open scoped Manifold ContDiff BigOperators _root_.Topology
+open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 section NormedBase
 
@@ -218,23 +219,8 @@ theorem vec3_deriv_basis {Idx : Type*} [Finite Idx]
       HasDerivAt (fun r : Real => ((F r (b i)) (b j)) (b k)) (((Sdot (b i)) (b j)) (b k)) t)
     (X Y Z : TangentSpace I x) :
     HasDerivAt (fun r : Real => ((F r X) Y) Z) (((Sdot X) Y) Z) t := by
-  classical
-  have : Fintype Idx := Fintype.ofFinite Idx
-  have hexp : ∀ r : Real, ((F r X) Y) Z =
-      ∑ i, ∑ j, ∑ k, (b.repr X i * b.repr Y j * b.repr Z k) • ((F r (b i)) (b j)) (b k) :=
-    fun r => tri_expand (I := I) _ b X Y Z
-  have htgt : ((Sdot X) Y) Z =
-      ∑ i, ∑ j, ∑ k, (b.repr X i * b.repr Y j * b.repr Z k) • ((Sdot (b i)) (b j)) (b k) :=
-    tri_expand (I := I) Sdot b X Y Z
-  rw [htgt]
-  have hstep : HasDerivAt
-      (fun r : Real =>
-        ∑ i, ∑ j, ∑ k, (b.repr X i * b.repr Y j * b.repr Z k) • ((F r (b i)) (b j)) (b k))
-      (∑ i, ∑ j, ∑ k, (b.repr X i * b.repr Y j * b.repr Z k) • ((Sdot (b i)) (b j)) (b k)) t :=
-    HasDerivAt.fun_sum fun i _ =>
-      HasDerivAt.fun_sum fun j _ =>
-        HasDerivAt.fun_sum fun k _ => (hbasis i j k).const_smul _
-  simpa only [← hexp] using hstep
+  exact DifferentialGeometry.Analysis.hasDerivAt_of_hasDerivAt_basis
+    (V := TangentSpace I x) (F := F) (Sdot := Sdot) (b := b) (t := t) hbasis X Y Z
 
 omit [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem innerCurve_deriv (g : Real -> SmoothRiemannianMetric I M)

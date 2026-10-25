@@ -3,6 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.S
 import DifferentialGeometry.Geometry.Metric.Family.TimeShift
 import DifferentialGeometry.Analysis.Calculus.LipschitzRescaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+
+open private
+  circleFirstJet
+  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
+DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
 open private
   coordinateMultiplication
@@ -25,7 +31,6 @@ open private
 open private
   firstJetCoordinates
   geometric_coefficients_contDiffOn
-  circleFirstJet
   ambientCoordinate
   ambientSobolev
   tensorHsCongrL_ccTensorToHs
@@ -34,14 +39,13 @@ open private
   hasDerivAt_circleH2Pi
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.geometric_coefficients_contDiffOn
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoordinate
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientSobolev
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsCongrL_ccTensorToHs
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientFirstJet
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientFirstJet_range
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.hasDerivAt_circleH2Pi from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 open private
   exists_pos_parameterPrincipal_norm_le
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_pos_parameterPrincipal_norm_le from

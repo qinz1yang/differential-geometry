@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 open scoped Matrix.Norms.Frobenius
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1027,7 +1027,7 @@ namespace DifferentialGeometry.RicciFlow
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1126,7 +1126,7 @@ open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Connection
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1180,13 +1180,30 @@ theorem curvatureOperatorImageAt_finrank_le_at_terminal
       (S.base.metric t) x (hdim x) basis horth]
     exact metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
       (S.base.metric t) x (hdim x)
-  have hend : ContinuousWithinAt A (Iio T) T := by
-    have h := hcont T ⟨hT.le, le_rfl⟩
-    rw [ContinuousWithinAt, nhdsWithin_Icc_eq_nhdsLE hT] at h
-    exact h.mono_left (nhdsWithin_mono T Iio_subset_Iic_self)
-  have hev := hend.eventually_finrank_range_ge
-  obtain ⟨t, ht, hle⟩ := (Filter.eventually_and.2 ⟨Ioo_mem_nhdsLT hT, hev⟩).exists
-  rw [hrank T, hrank t] at hle
-  exact hle.trans (hbound t ht)
+  let Aext : ℝ → (EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)) :=
+    fun t => A (Set.projIcc 0 T hT.le t)
+  have hAext : Continuous Aext :=
+    hcont.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
+      (fun t => (Set.projIcc 0 T hT.le t).property)
+  have hrankExt (t : ℝ) (ht : t ∈ Icc 0 T) : Aext t = A t := by
+    dsimp only [Aext]
+    rw [Set.projIcc_of_mem hT.le ht]
+  have hclosed : IsClosed {t : ℝ | Module.finrank ℝ (Aext t).range ≤ q} :=
+    DifferentialGeometry.Analysis.isClosed_setOf_finrank_range_le hAext q
+  have hsub : Ioo 0 T ⊆ {t : ℝ | Module.finrank ℝ (Aext t).range ≤ q} := by
+    intro t ht
+    change Module.finrank ℝ (Aext t).range ≤ q
+    rw [hrankExt t ⟨ht.1.le, ht.2.le⟩, hrank t]
+    exact hbound t ht
+  have hTclosure : T ∈ closure (Ioo 0 T) := by
+    rw [closure_Ioo hT.ne]
+    exact ⟨hT.le, le_rfl⟩
+  have hmem : T ∈ closure {t : ℝ | Module.finrank ℝ (Aext t).range ≤ q} :=
+    closure_mono hsub hTclosure
+  have hTset : T ∈ {t : ℝ | Module.finrank ℝ (Aext t).range ≤ q} :=
+    hclosed.closure_subset hmem
+  change Module.finrank ℝ (Aext T).range ≤ q at hTset
+  rw [hrankExt T ⟨hT.le, le_rfl⟩, hrank T] at hTset
+  exact hTset
 
 end DifferentialGeometry.RicciFlow

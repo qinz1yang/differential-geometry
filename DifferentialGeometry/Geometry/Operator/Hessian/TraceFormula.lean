@@ -49,76 +49,9 @@ lemma chartHessTrace_expand
                 chartChristoffel (I := I) g x i j k (extChartAt I x x) *
                   DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
                     (scalarOnE (I := I) x f) (extChartAt I x x)) := by
-  classical
   rw [chartHessTrace_def]
-  rw [show
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g x x i j *
-            chartHessianTensor (I := I) g x f i j x) =
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g x x i j *
-            (chartIteratedPartialDeriv (I := I) x f i j (extChartAt I x x) -
-              ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) g x i j k (extChartAt I x x) *
-                  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-                    (scalarOnE (I := I) x f) (extChartAt I x x))) from ?_]
-  swap
-  · refine Finset.sum_congr rfl (fun i _ => ?_)
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [chartHessianTensor_def]
-  rw [show
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g x x i j *
-            (chartIteratedPartialDeriv (I := I) x f i j (extChartAt I x x) -
-              ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) g x i j k (extChartAt I x x) *
-                  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-                    (scalarOnE (I := I) x f) (extChartAt I x x))) =
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) g x x i j *
-            chartIteratedPartialDeriv (I := I) x f i j (extChartAt I x x) -
-            chartInvGramMatrix (I := I) g x x i j *
-              (∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) g x i j k (extChartAt I x x) *
-                  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-                    (scalarOnE (I := I) x f) (extChartAt I x x)))) from ?_]
-  swap
-  · refine Finset.sum_congr rfl (fun i _ => ?_)
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    ring
-  rw [show
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) g x x i j *
-            chartIteratedPartialDeriv (I := I) x f i j (extChartAt I x x) -
-            chartInvGramMatrix (I := I) g x x i j *
-              (∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) g x i j k (extChartAt I x x) *
-                  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-                    (scalarOnE (I := I) x f) (extChartAt I x x)))) =
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g x x i j *
-            chartIteratedPartialDeriv (I := I) x f i j (extChartAt I x x)) -
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g x x i j *
-              (∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) g x i j k (extChartAt I x x) *
-                  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-                    (scalarOnE (I := I) x f) (extChartAt I x x))) from ?_]
-  swap
-  · simp only [Finset.sum_sub_distrib]
-  congr 1
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl (fun k _ => ?_)
-  ring
+  simp only [chartHessianTensor_def, mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
+  ring_nf
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartVossWeylLaplacian_expand_hypothesisBearing
@@ -1123,17 +1056,8 @@ theorem chartInvGram_trace_hessianTensor_eq_laplacian_of_boundaryless
         chartInvGramMatrix (I := I) g x x i j *
           chartHessianTensor (I := I) g x f i j x =
       ΔG (I := I) g ⟨_, hf⟩ x := by
-  classical
-  have hxsrc : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
-    exact mem_chart_source H x
-  have hx_target : extChartAt I x x ∈ (extChartAt I x).target :=
-    (extChartAt I x).map_source hxsrc
-  have hcc : ∀ j : Fin (Module.finrank ℝ E),
-      ChartContractedChristoffelOn (I := I) g x (extChartAt I x x) j :=
-    fun j => chartContractedChristoffel_holds_of_boundaryless
-      (I := I) g x hx_target j
-  exact trace_hessFun_eq_laplacian (I := I) g hf x hcc
+  have h := chartHessTrace_eq_laplacian_of_boundaryless (I := I) g hf x
+  rwa [chartHessTrace_def] at h
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacian_sq_le_dim_mul_frobenius_sq_of_orthonormal

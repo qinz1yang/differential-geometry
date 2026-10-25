@@ -1,4 +1,7 @@
 import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+import DifferentialGeometry.Topology.Compactness.Separation
+import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
+import DifferentialGeometry.Analysis.ODE.Uniqueness
 
 namespace DifferentialGeometry.Topology
 
@@ -22,22 +25,9 @@ theorem flow_eq_of_agree {D₁ D₂ : GradientLikeStrip I f a b crit} {U : Set M
     (hV : ∀ x ∈ U, D₁.V x = D₂.V x) {x : M} {T : ℝ}
     (hmem : ∀ s ∈ Ico 0 T, D₁.flow s x ∈ U) :
     ∀ s ∈ Icc 0 T, D₂.flow s x = D₁.flow s x := by
-  have hQ : IsClosed {s : ℝ | D₂.flow s x = D₁.flow s x} :=
-    isClosed_eq (D₂.continuous_flow_curve x) (D₁.continuous_flow_curve x)
-  refine Icc_subset_of_isClosed_of_step hQ (by simp) fun t ht hIcc => ?_
-  have hxt : D₂.flow t x = D₁.flow t x := hIcc (right_mem_Icc.2 ht.1)
-  have hγ₁ : IsMIntegralCurveAt (fun s => D₁.flow s x) D₁.V t :=
-    (D₁.isMIntegralCurve_flow x).isMIntegralCurveAt t
-  have hγ₂ : IsMIntegralCurveAt (fun s => D₂.flow s x) D₁.V t := by
-    have hev : ∀ᶠ s in 𝓝 t, D₂.flow s x ∈ U :=
-      (D₂.continuous_flow_curve x).continuousAt.preimage_mem_nhds
-        (hU.mem_nhds (hxt ▸ hmem t ht))
-    filter_upwards [hev] with s hs
-    have := D₂.isMIntegralCurve_flow x s
-    rwa [← hV _ hs] at this
-  have heq := isMIntegralCurveAt_eventuallyEq_of_contMDiffAt_boundaryless
-    (D₁.smooth_one.contMDiffAt) hγ₁ hγ₂ hxt.symm
-  exact nhdsWithin_le_nhds (heq.mono fun s hs => hs.symm)
+  exact integralCurve_eq_on_Icc_of_agree_on_open (V₁ := D₁.V) (V₂ := D₂.V)
+    D₁.smooth_one hU hV (D₁.isMIntegralCurve_flow x) (D₂.isMIntegralCurve_flow x)
+    (by simp) hmem
 
 theorem flow_eq_of_agree_neg {D₁ D₂ : GradientLikeStrip I f a b crit} {U : Set M}
     (hU : IsOpen U) (hV : ∀ x ∈ U, D₁.V x = D₂.V x) {x : M} {T : ℝ} (hT : 0 ≤ T)
@@ -1048,93 +1038,97 @@ theorem exists_near_rightModelSphere {p : M} (d : MorseNormalChart I f p) {ε δ
     (hδ : 0 ≤ δ) {y : Fin n → ℝ} (hnf : morseNormalForm d.hk (f p) y = f p + ε)
     (hu : ‖negPart d.hk y‖ ^ 2 ≤ δ) :
     ∃ y₀ ∈ d.rightModelSphere ε, morseNorm n (y - y₀) ^ 2 ≤ δ + δ ^ 2 / (2 * ε) := by
-  have hv2 : ‖posPart d.hk y‖ ^ 2 = 2 * ε + ‖negPart d.hk y‖ ^ 2 := by
-    have := ModelField.nf_sub_eq d.hk (f p) y
-    rw [hnf] at this
-    linarith only [this]
-  set s := Real.sqrt (2 * ε) with hs
-  have hs2 : s ^ 2 = 2 * ε := Real.sq_sqrt (by linarith only [hε])
-  have hs0 : 0 < s := Real.sqrt_pos.2 (by linarith only [hε])
-  set t := ‖posPart d.hk y‖ with ht
-  have ht0 : 0 ≤ t := norm_nonneg _
-  have hts : s ≤ t := by
-    have hsq : s ^ 2 ≤ t ^ 2 := by
-      linarith only [hs2, ht, hv2, sq_nonneg ‖negPart d.hk y‖]
-    exact (sq_le_sq₀ hs0.le ht0).1 hsq
-  have htpos : 0 < t := hs0.trans_le hts
-  refine ⟨recombine d.hk 0 ((s / t) • posPart d.hk y), ⟨Morse.CellAttachment.negPart_recombine _ _ _, ?_⟩, ?_⟩
-  · rw [Morse.CellAttachment.posPart_recombine, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
-      mul_pow, div_pow, ← ht, hs2]
-    field_simp
-  · have hneg : negPart d.hk (y - recombine d.hk 0 ((s / t) • posPart d.hk y)) = negPart d.hk y := by
-      rw [← ModelField.negPartL_apply, map_sub, ModelField.negPartL_apply, ModelField.negPartL_apply,
-        Morse.CellAttachment.negPart_recombine, sub_zero]
-    have hpos : posPart d.hk (y - recombine d.hk 0 ((s / t) • posPart d.hk y)) =
-        (1 - s / t) • posPart d.hk y := by
-      rw [← ModelField.posPartL_apply, map_sub, ModelField.posPartL_apply, ModelField.posPartL_apply,
-        Morse.CellAttachment.posPart_recombine, sub_smul, one_smul]
-    rw [morseNorm_sq_eq_negPart_add_posPart d.hk, hneg, hpos, norm_smul, Real.norm_eq_abs,
-      mul_pow, sq_abs, ← ht]
-    have h1 : (1 - s / t) ^ 2 * t ^ 2 = (t - s) ^ 2 := by field_simp
-    rw [h1]
-    have h2 : (t - s) * s ≤ δ := by
-      have hm1 : (t - s) * s ≤ (t - s) * (t + s) :=
-        mul_le_mul_of_nonneg_left (by linarith only [ht0]) (by linarith only [hts])
-      have hm2 : (t - s) * (t + s) = t ^ 2 - s ^ 2 := by ring
-      have hm3 : t ^ 2 - s ^ 2 ≤ δ := by linarith only [hs2, ht, hv2, hu]
-      linarith only [hm1, hm2, hm3]
-    have h3 : (t - s) ^ 2 ≤ δ ^ 2 / (2 * ε) := by
-      rw [le_div_iff₀ (by positivity), ← hs2]
-      have h2' : ((t - s) * s) ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ (mul_nonneg (by linarith only [hts]) hs0.le) h2 2
-      rw [mul_pow] at h2'
-      exact h2'
-    linarith only [h3, hδ, hu]
+  have hδ0 : 0 ≤ δ := hδ
+  set x : EuclideanSpace ℝ (Fin n) := WithLp.toLp 2 y with hx
+  let e : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ]
+      WithLp 2 (EuclideanSpace ℝ (Fin (n - d.k)) × EuclideanSpace ℝ (Fin d.k)) :=
+    (EuclideanSplit.finSplit d.hk).trans (LinearIsometryEquiv.withLpProdComm 2 ℝ _ _)
+  have hfst : (e x).fst = posPart d.hk y := by
+    simp only [e, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.withLpProdComm_apply,
+      WithLp.toLp_fst, EuclideanSplit.finSplit_snd]
+    exact (DifferentialGeometry.Topology.Morse.CellAttachment.posPart_eq_split d.hk y).symm
+  have hsnd : (e x).snd = negPart d.hk y := by
+    simp only [e, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.withLpProdComm_apply,
+      WithLp.toLp_snd, EuclideanSplit.finSplit_fst]
+    exact (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_eq_split d.hk y).symm
+  have hq : ‖(e x).fst‖ ^ 2 - ‖(e x).snd‖ ^ 2 = 2 * ε := by
+    rw [hfst, hsnd]
+    have hsplit := morseNormalForm_split d.hk (f p) y
+    rw [hnf] at hsplit
+    linarith only [hsplit]
+  have hV : ‖(e x).snd‖ ^ 2 ≤ δ := by
+    rw [hsnd]
+    exact hu
+  obtain ⟨x₀, hx₀snd, hx₀q, hx₀norm⟩ :=
+    DifferentialGeometry.Analysis.InnerProductSpace.exists_norm_sub_sq_le_of_quadraticForm_eq
+      e (ε := 2 * ε) (δ := δ) (by linarith) hq hV
+  have h₀fst : (e x₀).fst = posPart d.hk (WithLp.ofLp x₀) := by
+    simp only [e, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.withLpProdComm_apply,
+      WithLp.toLp_fst, EuclideanSplit.finSplit_snd]
+    exact (DifferentialGeometry.Topology.Morse.CellAttachment.posPart_eq_split d.hk _).symm
+  have h₀snd : (e x₀).snd = negPart d.hk (WithLp.ofLp x₀) := by
+    simp only [e, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.withLpProdComm_apply,
+      WithLp.toLp_snd, EuclideanSplit.finSplit_fst]
+    exact (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_eq_split d.hk _).symm
+  have hpos : ‖posPart d.hk (WithLp.ofLp x₀)‖ ^ 2 = 2 * ε := by
+    rw [h₀fst, hx₀snd] at hx₀q
+    simpa using hx₀q
+  refine ⟨WithLp.ofLp x₀, ⟨?_, hpos⟩, ?_⟩
+  · rw [← h₀snd]
+    exact hx₀snd
+  · have hx0 : x - x₀ = WithLp.toLp 2 (y - WithLp.ofLp x₀) := rfl
+    have hnorm : morseNorm n (y - WithLp.ofLp x₀) ^ 2 = ‖x - x₀‖ ^ 2 := by
+      rw [hx0]
+    rw [hnorm]
+    have hden : δ ^ 2 / (2 * (2 * ε)) ≤ δ ^ 2 / (2 * ε) := by
+      apply div_le_div_of_nonneg_left (sq_nonneg δ) (by linarith)
+      linarith
+    linarith only [hx₀norm, hden]
 
 theorem exists_near_leftModelSphere {ε δ : ℝ} (hε : 0 < ε)
     (hδ : 0 ≤ δ) {y : Fin n → ℝ} (hnf : morseNormalForm e.hk (f q) y = f q - ε)
     (hv : ‖posPart e.hk y‖ ^ 2 ≤ δ) :
     ∃ y₀ ∈ e.leftModelSphere ε, morseNorm n (y - y₀) ^ 2 ≤ δ + δ ^ 2 / (2 * ε) := by
-  have hu2 : ‖negPart e.hk y‖ ^ 2 = 2 * ε + ‖posPart e.hk y‖ ^ 2 := by
-    have := ModelField.nf_sub_eq e.hk (f q) y
-    rw [hnf] at this
-    linarith only [this]
-  set s := Real.sqrt (2 * ε) with hs
-  have hs2 : s ^ 2 = 2 * ε := Real.sq_sqrt (by linarith only [hε])
-  have hs0 : 0 < s := Real.sqrt_pos.2 (by linarith only [hε])
-  set t := ‖negPart e.hk y‖ with ht
-  have ht0 : 0 ≤ t := norm_nonneg _
-  have hts : s ≤ t := by
-    have hsq : s ^ 2 ≤ t ^ 2 := by
-      linarith only [hs2, ht, hu2, sq_nonneg ‖posPart e.hk y‖]
-    exact (sq_le_sq₀ hs0.le ht0).1 hsq
-  have htpos : 0 < t := hs0.trans_le hts
-  refine ⟨recombine e.hk ((s / t) • negPart e.hk y) 0, ⟨Morse.CellAttachment.posPart_recombine _ _ _, ?_⟩, ?_⟩
-  · rw [Morse.CellAttachment.negPart_recombine, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
-      mul_pow, div_pow, ← ht, hs2]
-    field_simp
-  · have hpos : posPart e.hk (y - recombine e.hk ((s / t) • negPart e.hk y) 0) = posPart e.hk y := by
-      rw [← ModelField.posPartL_apply, map_sub, ModelField.posPartL_apply, ModelField.posPartL_apply,
-        Morse.CellAttachment.posPart_recombine, sub_zero]
-    have hneg : negPart e.hk (y - recombine e.hk ((s / t) • negPart e.hk y) 0) =
-        (1 - s / t) • negPart e.hk y := by
-      rw [← ModelField.negPartL_apply, map_sub, ModelField.negPartL_apply, ModelField.negPartL_apply,
-        Morse.CellAttachment.negPart_recombine, sub_smul, one_smul]
-    rw [morseNorm_sq_eq_negPart_add_posPart e.hk, hneg, hpos, norm_smul, Real.norm_eq_abs,
-      mul_pow, sq_abs, ← ht]
-    have h1 : (1 - s / t) ^ 2 * t ^ 2 = (t - s) ^ 2 := by field_simp
-    rw [h1]
-    have h2 : (t - s) * s ≤ δ := by
-      have hm1 : (t - s) * s ≤ (t - s) * (t + s) :=
-        mul_le_mul_of_nonneg_left (by linarith only [ht0]) (by linarith only [hts])
-      have hm2 : (t - s) * (t + s) = t ^ 2 - s ^ 2 := by ring
-      have hm3 : t ^ 2 - s ^ 2 ≤ δ := by linarith only [hs2, ht, hu2, hv]
-      linarith only [hm1, hm2, hm3]
-    have h3 : (t - s) ^ 2 ≤ δ ^ 2 / (2 * ε) := by
-      rw [le_div_iff₀ (by positivity), ← hs2]
-      have h2' : ((t - s) * s) ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ (mul_nonneg (by linarith only [hts]) hs0.le) h2 2
-      rw [mul_pow] at h2'
-      exact h2'
-    linarith only [h3, hδ, hv]
+  have hδ0 : 0 ≤ δ := hδ
+  set x : EuclideanSpace ℝ (Fin n) := WithLp.toLp 2 y with hx
+  have hfst : (EuclideanSplit.finSplit e.hk x).fst = negPart e.hk y := by
+    simp only [EuclideanSplit.finSplit_fst]
+    exact (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_eq_split e.hk y).symm
+  have hsnd : (EuclideanSplit.finSplit e.hk x).snd = posPart e.hk y := by
+    simp only [EuclideanSplit.finSplit_snd]
+    exact (DifferentialGeometry.Topology.Morse.CellAttachment.posPart_eq_split e.hk y).symm
+  have hq : ‖(EuclideanSplit.finSplit e.hk x).fst‖ ^ 2 -
+      ‖(EuclideanSplit.finSplit e.hk x).snd‖ ^ 2 = 2 * ε := by
+    rw [hfst, hsnd]
+    have hsplit := morseNormalForm_split e.hk (f q) y
+    rw [hnf] at hsplit
+    linarith only [hsplit]
+  have hV : ‖(EuclideanSplit.finSplit e.hk x).snd‖ ^ 2 ≤ δ := by
+    rw [hsnd]
+    exact hv
+  obtain ⟨x₀, hx₀snd, hx₀q, hx₀norm⟩ :=
+    DifferentialGeometry.Analysis.InnerProductSpace.exists_norm_sub_sq_le_of_quadraticForm_eq
+      (EuclideanSplit.finSplit e.hk) (ε := 2 * ε) (δ := δ) (by linarith) hq hV
+  have h₀fst : (EuclideanSplit.finSplit e.hk x₀).fst = negPart e.hk (WithLp.ofLp x₀) := by
+    simp only [EuclideanSplit.finSplit_fst]
+    exact (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_eq_split e.hk _).symm
+  have h₀snd : (EuclideanSplit.finSplit e.hk x₀).snd = posPart e.hk (WithLp.ofLp x₀) := by
+    simp only [EuclideanSplit.finSplit_snd]
+    exact (DifferentialGeometry.Topology.Morse.CellAttachment.posPart_eq_split e.hk _).symm
+  have hneg : ‖negPart e.hk (WithLp.ofLp x₀)‖ ^ 2 = 2 * ε := by
+    rw [h₀fst, hx₀snd] at hx₀q
+    simpa using hx₀q
+  refine ⟨WithLp.ofLp x₀, ⟨?_, hneg⟩, ?_⟩
+  · rw [← h₀snd]
+    exact hx₀snd
+  · have hx0 : x - x₀ = WithLp.toLp 2 (y - WithLp.ofLp x₀) := rfl
+    have hnorm : morseNorm n (y - WithLp.ofLp x₀) ^ 2 = ‖x - x₀‖ ^ 2 := by
+      rw [hx0]
+    rw [hnorm]
+    have hden : δ ^ 2 / (2 * (2 * ε)) ≤ δ ^ 2 / (2 * ε) := by
+      apply div_le_div_of_nonneg_left (sq_nonneg δ) (by linarith)
+      linarith
+    linarith only [hx₀norm, hden]
 
 end MorseNormalChart
 
@@ -1153,32 +1147,36 @@ theorem exists_tube_disjoint (p : M) (hp : p ∈ crit) (q : M) (hq : q ∈ crit)
     (hdisj : Disjoint (D.rightSphere p hp ε c) (D.leftSphere q hq ε c)) :
     ∃ δ, 0 < δ ∧ Disjoint (D.flow (f p + ε - c) '' ((D.chart p hp).χ '' D.rightTube p hp ε δ))
       (D.flow (f q - ε - c) '' ((D.chart q hq).χ '' D.leftTube q hq ε δ)) := by
-  obtain ⟨U, V, hU, hV, hSU, hSV, hUV⟩ := SeparatedNhds.of_isCompact_isCompact
-    (D.isCompact_rightSphere p hp hεp c) (D.isCompact_leftSphere q hq hεq c) hdisj
-  have hΦR : ContinuousOn (fun y => D.flow (f p + ε - c) ((D.chart p hp).χ y))
-      (Metric.ball 0 (D.chart p hp).R') :=
-    (D.continuous_flow _).comp_continuousOn ((D.chart p hp).χ.continuousOn.mono (D.chart p hp).hball)
-  have hΦL : ContinuousOn (fun y => D.flow (f q - ε - c) ((D.chart q hq).χ y))
-      (Metric.ball 0 (D.chart q hq).R') :=
-    (D.continuous_flow _).comp_continuousOn ((D.chart q hq).χ.continuousOn.mono (D.chart q hq).hball)
-  have hWR : IsOpen (Metric.ball (0 : Fin n → ℝ) (D.chart p hp).R' ∩
-      (fun y => D.flow (f p + ε - c) ((D.chart p hp).χ y)) ⁻¹' U) :=
-    hΦR.isOpen_inter_preimage Metric.isOpen_ball hU
-  have hWL : IsOpen (Metric.ball (0 : Fin n → ℝ) (D.chart q hq).R' ∩
-      (fun y => D.flow (f q - ε - c) ((D.chart q hq).χ y)) ⁻¹' V) :=
-    hΦL.isOpen_inter_preimage Metric.isOpen_ball hV
-  have hSR : (D.chart p hp).rightModelSphere ε ⊆ Metric.ball (0 : Fin n → ℝ) (D.chart p hp).R' ∩
-      (fun y => D.flow (f p + ε - c) ((D.chart p hp).χ y)) ⁻¹' U := fun y hy =>
-    ⟨(D.chart p hp).mem_ball_of_le ((D.chart p hp).morseNorm_le_R_of_mem_rightModelSphere hεp hy),
-      hSU ⟨_, ⟨y, hy, rfl⟩, rfl⟩⟩
-  have hSL : (D.chart q hq).leftModelSphere ε ⊆ Metric.ball (0 : Fin n → ℝ) (D.chart q hq).R' ∩
-      (fun y => D.flow (f q - ε - c) ((D.chart q hq).χ y)) ⁻¹' V := fun y hy =>
-    ⟨(D.chart q hq).mem_ball_of_le ((D.chart q hq).morseNorm_le_R_of_mem_leftModelSphere hεq hy),
-      hSV ⟨_, ⟨y, hy, rfl⟩, rfl⟩⟩
-  obtain ⟨η₁, hη₁, hthR⟩ := ((D.chart p hp).isCompact_rightModelSphere ε).exists_thickening_subset_open
-    hWR hSR
-  obtain ⟨η₂, hη₂, hthL⟩ := ((D.chart q hq).isCompact_leftModelSphere ε).exists_thickening_subset_open
-    hWL hSL
+  let F : (Fin n → ℝ) → M := fun y => D.flow (f p + ε - c) ((D.chart p hp).χ y)
+  let G : (Fin n → ℝ) → M := fun y => D.flow (f q - ε - c) ((D.chart q hq).χ y)
+  have hFcont : ∀ y ∈ (D.chart p hp).rightModelSphere ε, ContinuousAt F y := by
+    intro y hy
+    have hyR := (D.chart p hp).morseNorm_le_R_of_mem_rightModelSphere hεp hy
+    have hymem : y ∈ (D.chart p hp).χ.source := (D.chart p hp).hsrc y hyR
+    exact (D.continuous_flow _).continuousAt.comp ((D.chart p hp).χ.continuousAt hymem)
+  have hGcont : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ContinuousAt G y := by
+    intro y hy
+    have hyR := (D.chart q hq).morseNorm_le_R_of_mem_leftModelSphere hεq hy
+    have hymem : y ∈ (D.chart q hq).χ.source := (D.chart q hq).hsrc y hyR
+    exact (D.continuous_flow _).continuousAt.comp ((D.chart q hq).χ.continuousAt hymem)
+  have h1 : F '' (D.chart p hp).rightModelSphere ε = D.rightSphere p hp ε c := by
+    rw [rightSphere, ← image_comp]
+    rfl
+  have h2 : G '' (D.chart q hq).leftModelSphere ε = D.leftSphere q hq ε c := by
+    rw [leftSphere, ← image_comp]
+    rfl
+  have hdisj' : Disjoint (F '' (D.chart p hp).rightModelSphere ε)
+      (G '' (D.chart q hq).leftModelSphere ε) := by
+    rw [h1, h2]
+    exact hdisj
+  obtain ⟨U, V, hUo, hAU, hVo, hBV, hUV⟩ :=
+    DifferentialGeometry.Topology.exists_open_superset_images_disjoint
+      ((D.chart p hp).isCompact_rightModelSphere ε)
+      ((D.chart q hq).isCompact_leftModelSphere ε) hFcont hGcont hdisj'
+  obtain ⟨η₁, hη₁, hthR⟩ :=
+    ((D.chart p hp).isCompact_rightModelSphere ε).exists_thickening_subset_open hUo hAU
+  obtain ⟨η₂, hη₂, hthL⟩ :=
+    ((D.chart q hq).isCompact_leftModelSphere ε).exists_thickening_subset_open hVo hBV
   set η := min η₁ η₂ with hη
   have hηpos : 0 < η := lt_min hη₁ hη₂
   set δ := min 1 (η ^ 2 * ε / (2 * ε + 1)) with hδ
@@ -1202,23 +1200,24 @@ theorem exists_tube_disjoint (p : M) (hp : p ∈ crit) (q : M) (hq : q ∈ crit)
     have h6 : 0 < η ^ 2 := by positivity
     linarith only [h3, h4, h5, h6]
   refine ⟨δ, hδpos, ?_⟩
-  have hR : D.flow (f p + ε - c) '' ((D.chart p hp).χ '' D.rightTube p hp ε δ) ⊆ U := by
-    rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+  have hR : D.rightTube p hp ε δ ⊆ U := by
+    intro y hy
     obtain ⟨y₀, hy₀, hyy₀⟩ := (D.chart p hp).exists_near_rightModelSphere hε hδpos.le hy.1 hy.2
     have hdist : dist y y₀ < η₁ := by
       rw [dist_eq_norm]
       refine lt_of_le_of_lt (morseNorm_piNorm_le (y - y₀)) (lt_of_lt_of_le ?_ (min_le_left η₁ η₂))
       exact lt_of_pow_lt_pow_left₀ 2 hηpos.le (hyy₀.trans_lt hkey)
-    exact (hthR (Metric.mem_thickening_iff.2 ⟨y₀, hy₀, hdist⟩)).2
-  have hL : D.flow (f q - ε - c) '' ((D.chart q hq).χ '' D.leftTube q hq ε δ) ⊆ V := by
-    rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+    exact hthR (Metric.mem_thickening_iff.2 ⟨y₀, hy₀, hdist⟩)
+  have hL : D.leftTube q hq ε δ ⊆ V := by
+    intro y hy
     obtain ⟨y₀, hy₀, hyy₀⟩ := (D.chart q hq).exists_near_leftModelSphere hε hδpos.le hy.1 hy.2
     have hdist : dist y y₀ < η₂ := by
       rw [dist_eq_norm]
       refine lt_of_le_of_lt (morseNorm_piNorm_le (y - y₀)) (lt_of_lt_of_le ?_ (min_le_right η₁ η₂))
       exact lt_of_pow_lt_pow_left₀ 2 hηpos.le (hyy₀.trans_lt hkey)
-    exact (hthL (Metric.mem_thickening_iff.2 ⟨y₀, hy₀, hdist⟩)).2
-  exact hUV.mono hR hL
+    exact hthL (Metric.mem_thickening_iff.2 ⟨y₀, hy₀, hdist⟩)
+  have hd := hUV.mono (image_mono hR) (image_mono hL)
+  simpa only [F, G, ← image_comp, Function.comp_def] using hd
 
 omit [T2Space M] [I.Boundaryless] in
 theorem f_mem_Ioo (D : GradientLikeStrip I f a b crit) (p : M) (hp : p ∈ crit) :

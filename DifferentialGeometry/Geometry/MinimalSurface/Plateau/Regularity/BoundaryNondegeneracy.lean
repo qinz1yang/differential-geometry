@@ -105,14 +105,6 @@ end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry
 
-private theorem exists_annulus_mapsTo_of_boundary
-    {M : Type*} [TopologicalSpace M] (u : C(closedDisk, M))
-    {V : Set M} (hV : IsOpen V)
-    (hboundary : ∀ z : closedDisk, ‖(z : ℂ)‖ = 1 → u z ∈ V) :
-    ∃ r : ℝ, 0 < r ∧ r < 1 ∧
-      ∀ z : closedDisk, r ≤ ‖(z : ℂ)‖ → u z ∈ V :=
-  DifferentialGeometry.Topology.exists_annulus_mapsTo_of_boundary u hV hboundary
-
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M]
 
@@ -123,10 +115,11 @@ private theorem SmoothDiskExtension.exists_annulus_mapsTo
     (hboundary : ∀ z : closedDisk, ‖(z : ℂ)‖ = 1 → u z ∈ V) :
     ∃ r : ℝ, 0 < r ∧ r < 1 ∧
       MapsTo U (closedBall (0 : ℂ) 1 ∩ (ball (0 : ℂ) r)ᶜ) V := by
-  obtain ⟨r, hr, hr1, hrV⟩ := exists_annulus_mapsTo_of_boundary u hV hboundary
+  obtain ⟨r, hr, hr1, hrV⟩ :=
+    DifferentialGeometry.Topology.exists_annulus_mapsTo_of_boundary u hV hboundary
   refine ⟨r, hr, hr1, fun z hz => ?_⟩
   rw [hU.1 ⟨z, hz.1⟩]
-  apply hrV ⟨z, hz.1⟩
+  apply hrV
   exact not_lt.mp (fun hlt => hz.2 (mem_ball_zero_iff.mpr hlt))
 
 end DifferentialGeometry.Geometry

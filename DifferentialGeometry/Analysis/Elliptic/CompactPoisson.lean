@@ -9,7 +9,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open MeasureTheory
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]

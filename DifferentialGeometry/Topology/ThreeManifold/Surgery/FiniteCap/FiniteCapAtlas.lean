@@ -1,6 +1,7 @@
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapOpenChart
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorChart
+import DifferentialGeometry.Topology.Manifold.ModelSpace
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +14,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 
 def modelThreeHomeomorph (hdim : Module.finrank ℝ E = 3) : H ≃ₜ E3 :=
-  I.toHomeomorph.trans ((LinearEquiv.ofFinrankEq (R := ℝ) E E3 (by simpa using hdim)).toContinuousLinearEquiv.toHomeomorph)
+  (ModelWithCorners.diffeomorphEuclidean I hdim).toHomeomorph
 
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
 variable {precision : ι → ℝ} {L : ℝ}

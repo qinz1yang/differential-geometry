@@ -4,6 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
+import DifferentialGeometry.Geometry.Curvature.Bochner.Integrated
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -32,14 +33,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem integral_Δ_g_eq_zero
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    {φ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ) :
-    ∫ x, ΔG (I := I) g ⟨_, hφ⟩ x ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
-  exact integral_divergence_eq_zero_of_compact (I := I) g (gradG (I := I) g ⟨_, hφ⟩)
-
-omit [NeZero (Module.finrank ℝ E)] in
 private theorem integral_inner_grad_self_eq_neg_integral_f_Δf
     [I.Boundaryless] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -63,20 +56,13 @@ private theorem lichnerowicz_inequality
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {lam : ℝ} (ellipticity_pos : 0 < lam)
     (hf_eigen : ∀ x : M, ΔG (I := I) g ⟨_, hf⟩ x = -lam * f x)
-    (gradNormSqSmooth :
-      ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => g.inner x
-        ((gradG (I := I) g ⟨_, hf⟩ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ((gradG (I := I) g ⟨_, hf⟩ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)))
     (hessSqNorm : M → ℝ) (h_hessSqNorm_cont : Continuous hessSqNorm)
     (RicAtGrad : M → ℝ) (h_RicAtGrad_cont : Continuous RicAtGrad)
-    (h_bochner : ∀ x : M,
-      ΔG (I := I) g ⟨_, gradNormSqSmooth⟩ x =
-        2 * hessSqNorm x + 2 * RicAtGrad x +
-          2 * g.inner x
-            ((gradG (I := I) g ⟨_, hf⟩ :
-                Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g ⟨_, (Δ_g_contMDiff (I := I) g ⟨_, hf⟩)⟩ :
-                Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
+    (h_integral_hess :
+      ∫ x, hessSqNorm x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+        (∫ x, (ΔG (I := I) g ⟨_, hf⟩ x) ^ 2
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g)) -
+        ∫ x, RicAtGrad x ∂(riemannianVolumeMeasure (I := I) (M := M) g))
     (h_hess_lower_bound : ∀ x : M,
       (ΔG (I := I) g ⟨_, hf⟩ x)^2 / (Module.finrank ℝ E : ℝ) ≤ hessSqNorm x)
     (h_ricci_lower_bound : ∀ x : M,
@@ -113,97 +99,42 @@ private theorem lichnerowicz_inequality
       ∀ {φ : M → ℝ}, Continuous φ → Integrable φ μ := by
     intro φ hφ
     exact hφ.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have h_LHS_zero :
-      ∫ x, ΔG (I := I) g ⟨_, gradNormSqSmooth⟩ x ∂μ = 0 :=
-    integral_Δ_g_eq_zero (I := I) g gradNormSqSmooth
-  have h_bochner_int :
-      ∫ x, ΔG (I := I) g ⟨_, gradNormSqSmooth⟩ x ∂μ =
-        ∫ x, (2 * hessSqNorm x + 2 * RicAtGrad x +
-            2 * g.inner x (Gf x) (GΔf x)) ∂μ := by
-    refine integral_congr_ae (Filter.Eventually.of_forall ?_)
-    intro x; exact h_bochner x
-  have h_int_hess2 : Integrable (fun x : M => 2 * hessSqNorm x) μ :=
-    integrable_of_cont (continuous_const.mul h_hessSqNorm_cont)
-  have h_int_ric2 : Integrable (fun x : M => 2 * RicAtGrad x) μ :=
-    integrable_of_cont (continuous_const.mul h_RicAtGrad_cont)
-  have h_int_inner2 :
-      Integrable (fun x : M => 2 * g.inner x (Gf x) (GΔf x)) μ :=
-    integrable_of_cont (continuous_const.mul hgrad_Δ_inner_cont)
-  have h_int_first_two :
-      Integrable (fun x : M => 2 * hessSqNorm x + 2 * RicAtGrad x) μ :=
-    h_int_hess2.add h_int_ric2
-  have h_sum :
-      ∫ x, (2 * hessSqNorm x + 2 * RicAtGrad x +
-            2 * g.inner x (Gf x) (GΔf x)) ∂μ =
-        (∫ x, 2 * hessSqNorm x ∂μ) +
-          (∫ x, 2 * RicAtGrad x ∂μ) +
-          (∫ x, 2 * g.inner x (Gf x) (GΔf x) ∂μ) := by
-    rw [integral_add h_int_first_two h_int_inner2,
-        integral_add h_int_hess2 h_int_ric2]
-  have h_pullout1 :
-      ∫ x, 2 * hessSqNorm x ∂μ = 2 * (∫ x, hessSqNorm x ∂μ) :=
-    integral_const_mul _ _
-  have h_pullout2 :
-      ∫ x, 2 * RicAtGrad x ∂μ = 2 * (∫ x, RicAtGrad x ∂μ) :=
-    integral_const_mul _ _
-  have h_pullout3 :
-      ∫ x, 2 * g.inner x (Gf x) (GΔf x) ∂μ =
-        2 * (∫ x, g.inner x (Gf x) (GΔf x) ∂μ) :=
-    integral_const_mul _ _
-  have h_main_zero :
-      0 = 2 * (∫ x, hessSqNorm x ∂μ) +
-            2 * (∫ x, RicAtGrad x ∂μ) +
-            2 * (∫ x, g.inner x (Gf x) (GΔf x) ∂μ) := by
-    rw [← h_pullout1, ← h_pullout2, ← h_pullout3, ← h_sum, ← h_bochner_int,
-      h_LHS_zero]
-  have h_eigen_inner :
-      ∀ x : M, g.inner x (Gf x) (GΔf x) =
-        -lam * g.inner x (Gf x) (Gf x) := by
+  have h_int_hess : Integrable hessSqNorm μ := integrable_of_cont h_hessSqNorm_cont
+  have h_int_ric : Integrable RicAtGrad μ := integrable_of_cont h_RicAtGrad_cont
+  have h_integral_hess_μ :
+      ∫ x, hessSqNorm x ∂μ =
+        (∫ x, (ΔG (I := I) g ⟨_, hf⟩ x)^2 ∂μ) -
+          ∫ x, RicAtGrad x ∂μ := by
+    simpa only [μ] using h_integral_hess
+  have h_int_hess_bound :
+      ∫ x, (ΔG (I := I) g ⟨_, hf⟩ x)^2 / n ∂μ ≤
+        ∫ x, hessSqNorm x ∂μ := by
+    apply integral_mono_of_nonneg
+    · refine Filter.Eventually.of_forall (fun x => ?_)
+      have h1 : 0 ≤ (ΔG (I := I) g ⟨_, hf⟩ x)^2 := sq_nonneg _
+      exact div_nonneg h1 hn_pos.le
+    · exact h_int_hess
+    · refine Filter.Eventually.of_forall (fun x => ?_)
+      simpa only [hn_def] using h_hess_lower_bound x
+  have h_inner_self_nonneg : ∀ x : M, 0 ≤ g.inner x (Gf x) (Gf x) := by
     intro x
-    have h_GΔf_apply : (GΔf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
-        gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x := by
-      rw [hGΔf_def]; rfl
-    have h_Gf_apply : (Gf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
-        gradFun (I := I) g f x := by
-      rw [hGf_def]; rfl
-    rw [h_GΔf_apply, h_Gf_apply]
-    set d_f : TangentSpace I x →L[ℝ] ℝ := mfderiv I 𝓘(ℝ, ℝ) f x with hd_f_def
-    set d_Δf : TangentSpace I x →L[ℝ] ℝ := mfderiv I 𝓘(ℝ, ℝ) (ΔG (I := I) g ⟨_, hf⟩) x
-        with hd_Δf_def
-    have h_lhs_eq :
-        g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x)
-          = d_Δf (gradFun (I := I) g f x) := by
-      rw [hd_Δf_def]
-      exact inner_gradFun_right (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x
-        (gradFun (I := I) g f x)
-    have h_rhs_eq :
-        g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x)
-          = d_f (gradFun (I := I) g f x) := by
-      rw [hd_f_def]
-      exact inner_gradFun (I := I) g f x (gradFun (I := I) g f x)
-    rw [h_lhs_eq, h_rhs_eq]
-    have h_eq_fun : ∀ y : M, ΔG (I := I) g ⟨_, hf⟩ y = ((-lam) • f) y := by
-      intro y; exact hf_eigen y
-    have h_eqOn_nhd : ΔG (I := I) g ⟨_, hf⟩ =ᶠ[𝓝 x] ((-lam) • f) :=
-      Filter.Eventually.of_forall h_eq_fun
-    have h_d_Δf_eq : d_Δf = (-lam) • d_f := by
-      rw [hd_Δf_def, hd_f_def]
-      rw [Filter.EventuallyEq.mfderiv_eq h_eqOn_nhd]
-      exact const_smul_mfderiv (hf.mdifferentiable (by simp) x) (-lam)
-    rw [h_d_Δf_eq]
-    rw [smul_apply, smul_eq_mul]
-  have h_int_eigen_inner :
-      ∫ x, g.inner x (Gf x) (GΔf x) ∂μ =
-        -lam * ∫ x, g.inner x (Gf x) (Gf x) ∂μ := by
-    have h_pt :
-        (fun x : M => g.inner x (Gf x) (GΔf x)) =
-          (fun x : M => -lam * g.inner x (Gf x) (Gf x)) := by
-      funext x; exact h_eigen_inner x
-    rw [h_pt, integral_const_mul]
+    by_cases hv : (Gf : ∀ x, TangentSpace I x) x = 0
+    · rw [hv]; simp
+    · exact (g.pos x _ hv).le
+  have h_int_ricci_bound :
+      ∫ x, (n - 1) * K * g.inner x (Gf x) (Gf x) ∂μ ≤
+        ∫ x, RicAtGrad x ∂μ := by
+    apply integral_mono_of_nonneg
+    · refine Filter.Eventually.of_forall (fun x => ?_)
+      have h_prod1 : 0 ≤ (n - 1) * K := mul_nonneg hn_minus_one_pos.le hK.le
+      exact mul_nonneg h_prod1 (h_inner_self_nonneg x)
+    · exact h_int_ric
+    · refine Filter.Eventually.of_forall (fun x => ?_)
+      simpa only [hn_def] using h_ricci_lower_bound x
   have h_green :
       ∫ x, g.inner x (Gf x) (Gf x) ∂μ =
-        -∫ x, f x * ΔG (I := I) g ⟨_, hf⟩ x ∂μ :=
-    integral_inner_grad_self_eq_neg_integral_f_Δf (I := I) g hf
+        -∫ x, f x * ΔG (I := I) g ⟨_, hf⟩ x ∂μ := by
+    simpa only [μ] using integral_inner_grad_self_eq_neg_integral_f_Δf (I := I) g hf
   have h_f_Δf_pt : ∀ x : M, f x * ΔG (I := I) g ⟨_, hf⟩ x = -lam * (f x * f x) := by
     intro x
     rw [hf_eigen x]
@@ -221,32 +152,6 @@ private theorem lichnerowicz_inequality
         lam * ∫ x, f x * f x ∂μ := by
     rw [h_green, h_int_f_Δf]
     ring
-  have h_int_hess_bound :
-      ∫ x, (ΔG (I := I) g ⟨_, hf⟩ x)^2 / n ∂μ ≤
-        ∫ x, hessSqNorm x ∂μ := by
-    apply integral_mono_of_nonneg
-    · refine Filter.Eventually.of_forall (fun x => ?_)
-      have h1 : 0 ≤ (ΔG (I := I) g ⟨_, hf⟩ x)^2 := sq_nonneg _
-      exact div_nonneg h1 hn_pos.le
-    · exact integrable_of_cont h_hessSqNorm_cont
-    · refine Filter.Eventually.of_forall (fun x => ?_)
-      exact h_hess_lower_bound x
-  have h_inner_self_nonneg : ∀ x : M, 0 ≤ g.inner x (Gf x) (Gf x) := by
-    intro x
-    by_cases hv : (Gf : ∀ x, TangentSpace I x) x = 0
-    · rw [hv]; simp
-    · exact (g.pos x _ hv).le
-  have h_int_ricci_bound :
-      ∫ x, (n - 1) * K *
-          g.inner x (Gf x) (Gf x) ∂μ ≤
-        ∫ x, RicAtGrad x ∂μ := by
-    apply integral_mono_of_nonneg
-    · refine Filter.Eventually.of_forall (fun x => ?_)
-      have h_prod1 : 0 ≤ (n - 1) * K := mul_nonneg hn_minus_one_pos.le hK.le
-      exact mul_nonneg h_prod1 (h_inner_self_nonneg x)
-    · exact integrable_of_cont h_RicAtGrad_cont
-    · refine Filter.Eventually.of_forall (fun x => ?_)
-      exact h_ricci_lower_bound x
   have h_Δf_sq_eq : ∀ x : M, (ΔG (I := I) g ⟨_, hf⟩ x)^2 = lam^2 * (f x * f x) := by
     intro x
     rw [hf_eigen x]
@@ -262,8 +167,7 @@ private theorem lichnerowicz_inequality
       field_simp
     rw [h_pt, integral_const_mul]
   have h_int_ricci_lower_simplified :
-      ∫ x, (n - 1) * K *
-          g.inner x (Gf x) (Gf x) ∂μ =
+      ∫ x, (n - 1) * K * g.inner x (Gf x) (Gf x) ∂μ =
         ((n - 1) * K) * (lam * ∫ x, f x * f x ∂μ) := by
     have h_pt :
         (fun x : M => (n - 1) * K * g.inner x (Gf x) (Gf x)) =
@@ -272,15 +176,16 @@ private theorem lichnerowicz_inequality
     rw [h_pt, integral_const_mul, h_int_grad_sq]
   set S : ℝ := ∫ x, f x * f x ∂μ with hS_def
   have hS_pos : 0 < S := h_f_sq_pos
-  have h_int_inner_grad_Δ : ∫ x, g.inner x (Gf x) (GΔf x) ∂μ = -lam * (lam * S) := by
-    rw [h_int_eigen_inner, h_int_grad_sq, hS_def]
-  have h_main_zero_subst :
-      0 = 2 * (∫ x, hessSqNorm x ∂μ) +
-            2 * (∫ x, RicAtGrad x ∂μ) -
-            2 * lam^2 * S := by
-    have := h_main_zero
-    rw [h_int_inner_grad_Δ] at this
-    linarith [this]
+  have h_int_lap_sq :
+      ∫ x, (ΔG (I := I) g ⟨_, hf⟩ x)^2 ∂μ = lam^2 * S := by
+    have h_pt : (fun x : M => (ΔG (I := I) g ⟨_, hf⟩ x)^2) =
+        (fun x : M => lam^2 * (f x * f x)) := by
+      funext x
+      exact h_Δf_sq_eq x
+    rw [h_pt, integral_const_mul, hS_def]
+  have h_hess_eq :
+      ∫ x, hessSqNorm x ∂μ = lam^2 * S - ∫ x, RicAtGrad x ∂μ := by
+    rw [h_integral_hess_μ, h_int_lap_sq]
   have h_bochner_balanced :
       2 * lam^2 * S = 2 * (∫ x, hessSqNorm x ∂μ) +
             2 * (∫ x, RicAtGrad x ∂μ) := by
@@ -500,90 +405,12 @@ private theorem laplacian_sq_le_dim_mul_chartHessFrobeniusSq_pointwise
   rw [frobeniusSq_grad_vector_eq_chartHessFrobeniusSq (I := I) g hf x] at hCS
   exact hCS
 
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem ricciTensor_grad_grad_contMDiff
-    [I.Boundaryless] [T2Space M]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun b : M => ricciTensor (I := I) g b
-        (gradFun (I := I) g f b) (gradFun (I := I) g f b)) := by
-  classical
-  have hRic := ricciTensor_contMDiff (I := I) g
-  have hG := gradFun_contMDiff_total (I := I) g hf
-  have happ :
-      ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
-        (fun m : M => (⟨m,
-            ricciTensor (I := I) g m
-              (gradFun (I := I) g f m) (gradFun (I := I) g f m)⟩ :
-              TotalSpace ℝ (Bundle.Trivial M ℝ))) :=
-    ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
-      (b := id) hRic hG hG
-  intro m
-  have hpm := happ m
-  rw [Bundle.contMDiffAt_totalSpace] at hpm
-  exact hpm.2
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem ricciTensor_grad_grad_continuous
-    [I.Boundaryless] [T2Space M]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    Continuous (fun b : M => ricciTensor (I := I) g b
-      (gradFun (I := I) g f b) (gradFun (I := I) g f b)) :=
-  (ricciTensor_grad_grad_contMDiff (I := I) g hf).continuous
-
 theorem chartHessFrobeniusSq_continuous
     [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
     Continuous (fun b : M => chartHessFrobeniusSq (I := I) g f b) := by
-  classical
-  set Gf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    gradG (I := I) g ⟨_, hf⟩ with hGf_def
-  have hΔf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ΔG (I := I) g ⟨_, hf⟩) :=
-    Δ_g_contMDiff (I := I) g ⟨_, hf⟩
-  set GΔf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    gradG (I := I) g ⟨_, hΔf⟩ with hGΔf_def
-  have h1 : Continuous (ΔG (I := I) g ⟨_, (normGradSqFun_contMDiff (I := I) g hf)⟩) :=
-    (Δ_g_contMDiff (I := I) g ⟨_, (normGradSqFun_contMDiff (I := I) g hf)⟩).continuous
-  have h2 : Continuous (fun b : M => ricciTensor (I := I) g b
-      (gradFun (I := I) g f b) (gradFun (I := I) g f b)) :=
-    ricciTensor_grad_grad_continuous (I := I) g hf
-  have h3 : Continuous (fun b : M => g.inner b
-      ((Gf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b)
-      ((GΔf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b)) :=
-    TangentBundle.continuous_g_inner_of_smooth_sections (I := I) g Gf GΔf
-  have h_bochner_isolate : ∀ x : M,
-      chartHessFrobeniusSq (I := I) g f x =
-        ((ΔG (I := I) g ⟨_, (normGradSqFun_contMDiff (I := I) g hf)⟩ x) -
-          2 * ricciTensor (I := I) g x
-            (gradFun (I := I) g f x) (gradFun (I := I) g f x) -
-          2 * g.inner x
-            ((Gf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((GΔf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)) / 2 := by
-    intro x
-    have hB := bochner_pointwise_concrete_metric (I := I) g hf x
-    have hGf_x : (Gf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
-        gradFun (I := I) g f x := by
-      rw [hGf_def]; rfl
-    have hGΔf_x : (GΔf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
-        gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x := by
-      rw [hGΔf_def]; rfl
-    rw [hGf_x, hGΔf_x]
-    linarith [hB]
-  have hRHS_cont : Continuous (fun x : M =>
-      ((ΔG (I := I) g ⟨_, (normGradSqFun_contMDiff (I := I) g hf)⟩ x) -
-        2 * ricciTensor (I := I) g x
-          (gradFun (I := I) g f x) (gradFun (I := I) g f x) -
-        2 * g.inner x
-          ((Gf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-          ((GΔf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)) / 2) := by
-    refine ((h1.sub (continuous_const.mul h2)).sub
-      (continuous_const.mul h3)).div_const 2
-  refine hRHS_cont.congr ?_
-  intro x
-  exact (h_bochner_isolate x).symm
+  exact continuous_chartHessFrobeniusSq (I := I) g hf
 
 theorem lichnerowicz_eigenvalue_ge_dim_mul_curvature_of_closed
     [I.Boundaryless] [T2Space M] [CompactSpace M]
@@ -600,46 +427,13 @@ theorem lichnerowicz_eigenvalue_ge_dim_mul_curvature_of_closed
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) :
     (Module.finrank ℝ E : ℝ) * K ≤ lam := by
   classical
-  have hgrad_norm_sq_smooth :
-      ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => g.inner x
-        ((gradG (I := I) g ⟨_, hf⟩ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ((gradG (I := I) g ⟨_, hf⟩ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)) :=
-    contMDiff_g_inner_of_smooth_sections (I := I) (M := M) g
-      (gradG (I := I) g ⟨_, hf⟩) (gradG (I := I) g ⟨_, hf⟩)
   have h_frob_cont :
       Continuous (fun x : M => chartHessFrobeniusSq (I := I) g f x) :=
     chartHessFrobeniusSq_continuous (I := I) g hf
   have h_ricci_cont :
       Continuous (fun x : M => ricciTensor (I := I) g x
         (gradFun (I := I) g f x) (gradFun (I := I) g f x)) :=
-    ricciTensor_grad_grad_continuous (I := I) g hf
-  have h_bochner_section : ∀ x : M,
-      ΔG (I := I) g ⟨_, hgrad_norm_sq_smooth⟩ x =
-        2 * chartHessFrobeniusSq (I := I) g f x +
-          2 * ricciTensor (I := I) g x
-            ((gradG (I := I) g ⟨_, hf⟩ :
-                Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g ⟨_, hf⟩ :
-                Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) +
-          2 * g.inner x
-            ((gradG (I := I) g ⟨_, hf⟩ :
-                Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g ⟨_, (Δ_g_contMDiff (I := I) g ⟨_, hf⟩)⟩ :
-                Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) := by
-    intro x
-    have hB := bochner_pointwise_concrete_metric (I := I) g hf x
-    have hGf_x : (gradG (I := I) g ⟨_, hf⟩ :
-        Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
-        gradFun (I := I) g f x := grad_g_apply (I := I) g ⟨_, hf⟩ x
-    have hGΔf_x : (gradG (I := I) g ⟨_, (Δ_g_contMDiff (I := I) g ⟨_, hf⟩)⟩ :
-        Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
-        gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x :=
-      grad_g_apply (I := I) g ⟨_, (Δ_g_contMDiff (I := I) g ⟨_, hf⟩)⟩ x
-    rw [hGf_x, hGΔf_x]
-    have hLHS_eq : ΔG (I := I) g ⟨_, hgrad_norm_sq_smooth⟩ x =
-        ΔG (I := I) g ⟨_, (normGradSqFun_contMDiff (I := I) g hf)⟩ x := rfl
-    rw [hLHS_eq]
-    exact hB
+    continuous_ricciTensor_grad_grad (I := I) g hf
   have h_hess_lower_bound : ∀ x : M,
       (ΔG (I := I) g ⟨_, hf⟩ x)^2 / (Module.finrank ℝ E : ℝ) ≤
         chartHessFrobeniusSq (I := I) g f x := by
@@ -651,26 +445,24 @@ theorem lichnerowicz_eigenvalue_ge_dim_mul_curvature_of_closed
     have h := laplacian_sq_le_dim_mul_chartHessFrobeniusSq_pointwise
       (I := I) g hf x
     exact (div_le_iff₀ hpos).mpr (by linarith [h])
+  have h_integral_hess :
+      ∫ x, chartHessFrobeniusSq (I := I) g f x
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+        (∫ x, (ΔG (I := I) g ⟨_, hf⟩ x)^2
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g)) -
+        ∫ x, ricciTensor (I := I) g x
+          (gradFun (I := I) g f x) (gradFun (I := I) g f x)
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
+    integral_hessian_sq_eq_laplacian_sq_sub_ricci_grad (I := I) g hf
   exact lichnerowicz_inequality (I := I) (M := M) g hn_ge_two hK hf ellipticity_pos
-    hf_eigen hgrad_norm_sq_smooth
+    hf_eigen
     (fun x => chartHessFrobeniusSq (I := I) g f x) h_frob_cont
     (fun x => ricciTensor (I := I) g x
-      ((gradG (I := I) g ⟨_, hf⟩ :
-          Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g ⟨_, hf⟩ :
-          Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
-    (by
-      refine h_ricci_cont.congr ?_
-      intro x
-      change ricciTensor (I := I) g x (gradFun (I := I) g f x) (gradFun (I := I) g f x) =
-        ricciTensor (I := I) g x (gradFun (I := I) g f x) (gradFun (I := I) g f x)
-      rfl)
-    h_bochner_section
-    h_hess_lower_bound
+      (gradFun (I := I) g f x) (gradFun (I := I) g f x)) h_ricci_cont
+    h_integral_hess h_hess_lower_bound
     (by
       intro x
-      exact h_ricci x ((gradG (I := I) g ⟨_, hf⟩ :
-        Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
+      exact h_ricci x (gradFun (I := I) g f x))
     h_f_sq_pos
 
 end Laplacian

@@ -18,6 +18,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+import DifferentialGeometry.Geometry.Operator.Laplacian.Comparison
 
 set_option autoImplicit false
 

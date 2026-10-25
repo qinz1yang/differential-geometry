@@ -11,8 +11,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Filter Set Bundle Manifold
-open scoped ContDiff Manifold _root_.Topology
+open Filter Set Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential

@@ -16,6 +16,7 @@ import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
 import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+import DifferentialGeometry.Geometry.Connection.Christoffel
 
 set_option autoImplicit false
 
@@ -62,14 +63,7 @@ theorem christoffel_F3A_congr {M' : Type*} [TopologicalSpace M'] [ChartedSpace E
     (b : Module.Basis ι ℝ E) {y : E}
     (h : ∀ ξ η : E, metricCoeff G e ξ η =ᶠ[𝓝 y] metricCoeff G' e' ξ η) (i j k : ι) :
     christoffel G e b i j k y = christoffel G' e' b i j k y := by
-  have hgram : metricGram G e b y = metricGram G' e' b y := by
-    ext a c
-    exact (h (b a) (b c)).self_of_nhds
-  unfold christoffel
-  rw [hgram]
-  congr 1
-  refine Finset.sum_congr rfl fun l _ => ?_
-  rw [(h (b l) (b j)).fderiv_eq, (h (b l) (b i)).fderiv_eq, (h (b i) (b j)).fderiv_eq]
+  exact christoffel_congr_of_metric_eventuallyEq G e G' e' b h i j k
 
 theorem christoffelBilin_F3C_congr {M' : Type*} [TopologicalSpace M'] [ChartedSpace E M']
     [IsManifold 𝓘(ℝ, E) ∞ M'] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -81,7 +75,7 @@ theorem christoffelBilin_F3C_congr {M' : Type*} [TopologicalSpace M'] [ChartedSp
   unfold christoffelBilin
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun k _ => ?_
-  rw [christoffel_F3A_congr G e G' e' b h]
+  rw [christoffel_congr_of_metric_eventuallyEq G e G' e' b h]
 
 omit [FiniteDimensional ℝ E] in
 theorem metricCoeff_F3A_model (g' : SmoothRiemannianMetric 𝓘(ℝ, E) E) (a : E) (ξ η y : E) :

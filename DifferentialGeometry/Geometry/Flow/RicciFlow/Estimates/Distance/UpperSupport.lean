@@ -17,12 +17,12 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Manifold MeasureTheory Set
+open Bundle Filter _root_.Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open scoped Manifold ContDiff _root_.Topology Bundle ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology Bundle ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

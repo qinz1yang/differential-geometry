@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Re
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.VelocityComposition
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
 set_option autoImplicit false
 noncomputable section
@@ -11,53 +12,6 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem lintegral_sub_sq_time
-    (f : ℝ → ℝ≥0∞) (T a c : ℝ) (ha : 0 ≤ a) (hac : a ≤ c) :
-    (∫⁻ t in Ioo (T - c ^ 2) (T - a ^ 2), f t) =
-      ∫⁻ r in Ioo a c, ENNReal.ofReal (2 * r) * f (T - r ^ 2) := by
-  let F := fun r : ℝ => T - r ^ 2
-  have himage : F '' Ioo a c = Ioo (T - c ^ 2) (T - a ^ 2) := by
-    ext t
-    constructor
-    · rintro ⟨r, hr, rfl⟩
-      dsimp only [F]
-      have hr0 : 0 ≤ r := ha.trans hr.1.le
-      constructor <;> nlinarith [hr.1, hr.2, sq_nonneg (r - a), sq_nonneg (c - r)]
-    · intro ht
-      have hrad : 0 ≤ T - t := by nlinarith [sq_nonneg a, ht.2]
-      have hs := Real.sq_sqrt hrad
-      have hs0 := Real.sqrt_nonneg (T - t)
-      refine ⟨Real.sqrt (T - t), ⟨?_, ?_⟩, ?_⟩
-      · nlinarith [ht.2]
-      · nlinarith [ht.1, ha.trans hac]
-      · dsimp only [F]
-        linarith
-  have hF (r : ℝ) : HasFDerivAt F ((-2 * r) • ContinuousLinearMap.id ℝ ℝ) r := by
-    have h : HasDerivAt F (-2 * r) r := by
-      convert (hasDerivAt_pow 2 r).const_sub T using 1; first | rfl | ring
-    convert h.hasFDerivAt using 1
-    all_goals first | rfl | (ext; simp [smul_eq_mul])
-  have hinj : InjOn F (Ioo a c) := by
-    intro r hr u hu heq
-    dsimp only [F] at heq
-    have hr0 : 0 ≤ r := ha.trans hr.1.le
-    have hu0 : 0 ≤ u := ha.trans hu.1.le
-    nlinarith
-  have hh := lintegral_image_eq_lintegral_abs_det_fderiv_mul
-    (μ := volume) measurableSet_Ioo (fun r _ => (hF r).hasFDerivWithinAt) hinj f
-  rw [himage] at hh
-  refine hh.trans (lintegral_congr_ae ?_)
-  filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
-  have hr0 : 0 ≤ r := ha.trans hr.1.le
-  simp only [ContinuousLinearMap.det, ContinuousLinearMap.toLinearMap_smul,
-    ContinuousLinearMap.coe_id, LinearMap.det_smul, Module.finrank_self,
-    pow_one, LinearMap.det_id, mul_one, F]
-  rw [abs_of_nonpos (by nlinarith : -2 * r ≤ 0)]
-  congr 2
-  ring
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -151,25 +105,27 @@ theorem sqrt_mul_unweighted_action_le_lRegularizedAction
     rw [← ofReal_integral_eq_lintegral_ofReal hi hLag,
       ← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hac]
     rfl
-  have hchange : (∫⁻ t in Ioc b s, ENNReal.ofReal (U t)) =
-      ∫⁻ r in Ioo a c, ENNReal.ofReal (2 * r) * ENNReal.ofReal (U (T - r ^ 2)) := by
-    have h := lintegral_sub_sq_time (fun t => ENNReal.ofReal (U t)) T a c ha hac
-    have hb : T - c ^ 2 = b := by rw [hc2]; ring
-    have hs : T - a ^ 2 = s := by rw [ha2]; ring
-    rw [hb, hs, Measure.restrict_congr_set Ioo_ae_eq_Ioc] at h
-    exact h
-  change ENNReal.ofReal a * (∫⁻ t in Ioc b s, ENNReal.ofReal (U t)) ≤
-    ENNReal.ofReal (lRegularizedAction S T alpha a c)
-  rw [hchange, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, ← hIntegral]
-  apply lintegral_mono_ae
-  filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
-  have hr0 : 0 ≤ r := ha.trans hr.1.le
-  rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * r), ← ENNReal.ofReal_mul ha]
-  apply ENNReal.ofReal_le_ofReal
+  have hb : T - c ^ 2 = b := by rw [hc2]; ring
+  have hs : T - a ^ 2 = s := by rw [ha2]; ring
+  have hquad := ENNReal.mul_lintegral_le_quadratic_lintegral
+    (U := fun t : ℝ => ENNReal.ofReal (U t)) (T := T) (a := a) (c := c) ha hac
+  have hLagLint :
+      (∫⁻ r in Ioo a c,
+        ENNReal.ofReal (2 * r ^ 2) * ENNReal.ofReal (U (T - r ^ 2))) =
+        ∫⁻ r in Ioo a c, ENNReal.ofReal (lRegularizedLagrangian S T alpha r) := by
+    apply lintegral_congr_ae
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
+    rw [← ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 2 * r ^ 2),
+      (hdensity hr).symm]
   calc
-    a * (2 * r * U (T - r ^ 2)) = (a * (2 * r)) * U (T - r ^ 2) := by ring
-    _ ≤ (2 * r ^ 2) * U (T - r ^ 2) :=
-      mul_le_mul_of_nonneg_right (by nlinarith [mul_nonneg (sub_nonneg.mpr hr.1.le) hr0]) (hU hr)
-    _ = lRegularizedLagrangian S T alpha r := (hdensity hr).symm
+    ENNReal.ofReal a * (∫⁻ t in Ioc b s, ENNReal.ofReal (U t)) =
+        ENNReal.ofReal a *
+          (∫⁻ t in Ioc (T - c ^ 2) (T - a ^ 2), ENNReal.ofReal (U t)) := by
+      rw [← hb, ← hs]
+    _ ≤ ∫⁻ r in Ioo a c,
+        ENNReal.ofReal (2 * r ^ 2) * ENNReal.ofReal (U (T - r ^ 2)) := hquad
+    _ = ∫⁻ r in Ioo a c, ENNReal.ofReal (lRegularizedLagrangian S T alpha r) :=
+      hLagLint
+    _ = ENNReal.ofReal (lRegularizedAction S T alpha a c) := hIntegral
 
 end DifferentialGeometry.RicciFlow.Perelman

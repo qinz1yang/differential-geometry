@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.SectionLimit
+import DifferentialGeometry.Analysis.Integration.Lp.Support
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -87,50 +88,32 @@ theorem secCompLimit_ae_zero
       (chartTargetEuclid (I := I) (M := M) α) 0 (Nat.zero_le _) ![]
     rw [iterWeakPartial_zero] at h_eLp_le_wkp
     exact h_eLp_le_wkp.trans (hN n hn)
-  have hp_zero : p ≠ 0 := by
-    intro h
-    rw [h] at hp
-    exact absurd hp (by norm_num : ¬ ((1 : ℝ≥0∞) ≤ 0))
-  have h_meas : TendstoInMeasure
-      (volume.restrict (chartTargetEuclid (I := I) (M := M) α))
-      (fun n => secChartComp (I := I) (M := M)
-        r s (u n).1 α Idx Jdx)
-      atTop
-      (secCompLimit (I := I) (M := M) r s k hp u
-        h_cauchy α Idx Jdx) :=
-    tendstoInMeasure_of_tendsto_eLpNorm_of_ne_top hp_zero hp_top h_eLp
-  obtain ⟨ns, _hns, h_ae⟩ := h_meas.exists_seq_tendsto_ae
-  have h_off_meas : MeasurableSet
-      (chartTargetEuclid (I := I) (M := M) α \
-        chartImagePOUTsupport (I := I) (M := M) α) :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet.diff
-      (chartImagePOUTsupport_isCompact (I := I) (M := M) α).measurableSet
-  have h_ae_off :
-      ∀ᵐ y ∂(volume : Measure
-          (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
+  have hΩ : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
+    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
+  have hC : MeasurableSet (chartImagePOUTsupport (I := I) (M := M) α) :=
+    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).measurableSet
+  have hzero : ∀ n, ∀ᵐ y ∂(volume : Measure
+      (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
+        (chartTargetEuclid (I := I) (M := M) α),
+      y ∉ chartImagePOUTsupport (I := I) (M := M) α →
+        secChartComp (I := I) (M := M) r s (u n).1 α Idx Jdx y = 0 := by
+    intro n
+    filter_upwards [ae_restrict_mem hΩ] with y hy hyC
+    exact secComp_zero_kernel (I := I) (M := M)
+      r s (u n).1 α Idx Jdx hy hyC
+  have h := ae_eq_zero_of_tendsto_eLpNorm_of_ae_eq_zero_off hC hp hp_top h_eLp hzero
+  have h' : ∀ᵐ x ∂((volume : Measure
+      (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
+        (chartTargetEuclid (I := I) (M := M) α)).restrict
+          (chartImagePOUTsupport (I := I) (M := M) α)ᶜ,
+      secCompLimit (I := I) (M := M) r s k hp u h_cauchy α Idx Jdx x = 0 :=
+    (ae_restrict_iff' hC.compl).2 h
+  change ∀ᵐ x ∂(volume : Measure
+      (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
         (chartTargetEuclid (I := I) (M := M) α \
           chartImagePOUTsupport (I := I) (M := M) α),
-        Tendsto
-          (fun i => secChartComp (I := I) (M := M)
-            r s (u (ns i)).1 α Idx Jdx y)
-          atTop
-          (𝓝 (secCompLimit (I := I) (M := M) r s k hp u
-            h_cauchy α Idx Jdx y)) :=
-    h_ae.filter_mono
-      (ae_mono (Measure.restrict_mono_set volume Set.sdiff_subset))
-  filter_upwards [h_ae_off, ae_restrict_mem h_off_meas] with y hy_tendsto hy_off
-  have hzero : ∀ i, secChartComp (I := I) (M := M)
-      r s (u (ns i)).1 α Idx Jdx y = 0 := by
-    intro i
-    exact secComp_zero_kernel (I := I) (M := M)
-      r s (u (ns i)).1 α Idx Jdx hy_off.1 hy_off.2
-  have hseq :
-      (fun i => secChartComp (I := I) (M := M)
-        r s (u (ns i)).1 α Idx Jdx y) = fun _ : ℕ => (0 : ℝ) := by
-    funext i
-    exact hzero i
-  rw [hseq] at hy_tendsto
-  exact tendsto_nhds_unique hy_tendsto tendsto_const_nhds
+      secCompLimit (I := I) (M := M) r s k hp u h_cauchy α Idx Jdx x = 0
+  simpa only [Measure.restrict_restrict hC.compl, Set.sdiff_eq, Set.inter_comm] using h'
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem secCompRep_ae

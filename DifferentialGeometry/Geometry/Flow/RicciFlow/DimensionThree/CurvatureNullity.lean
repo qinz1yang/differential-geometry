@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
-open scoped Manifold ContDiff RealInnerProductSpace
+open scoped _root_.Manifold ContDiff RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

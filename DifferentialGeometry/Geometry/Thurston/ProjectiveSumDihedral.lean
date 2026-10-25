@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralChart
 import DifferentialGeometry.Geometry.Thurston.SphericalProductDihedralQuotient
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
 
 set_option autoImplicit false
 
@@ -39,19 +40,9 @@ theorem isLocalDiffeomorphAt_of_eventually_factor {tH : TopologicalSpace H''}
     {f : M → P} (hV : ∀ᶠ y in 𝓝 x, g y ∈ V)
     (hf : ∀ᶠ y in 𝓝 x, ∀ hy : g y ∈ V, f y = Φ ⟨g y, hy⟩) :
     IsLocalDiffeomorphAt I K ∞ f x := by
-  classical
-  have hx : g x ∈ V := hV.self_of_nhds
-  let g' : M → V := fun y => if hy : g y ∈ V then ⟨g y, hy⟩ else ⟨g x, hx⟩
-  have hg'eq : (fun y => (g' y : N)) =ᶠ[𝓝 x] g := by
-    filter_upwards [hV] with y hy
-    simp only [g', dite_eq_left hy]
-  have hcod := DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (V := V)
-    (fun y => (g' y).2) (DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hg'eq hg)
-  have hcomp := hcod.comp K P (hΦ _)
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
-  filter_upwards [hV, hf] with y hy hfy
-  rw [hfy hy]
-  simp only [Function.comp_apply, g', dite_eq_left hy]
+  exact DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_eventually_eq_comp
+    hΦ hg hV hf
+
 
 theorem isLocalDiffeomorphAt_of_invariant {tH : TopologicalSpace H''}
     {K : ModelWithCorners ℝ G H''} {P : Type*} {tP : TopologicalSpace P}
@@ -59,8 +50,8 @@ theorem isLocalDiffeomorphAt_of_invariant {tH : TopologicalSpace H''}
     {f : M → P} {T : M → M} {x : M}
     (hT : IsLocalDiffeomorphAt I I ∞ T x) (hfT : ∀ y, f (T y) = f y)
     (hf : IsLocalDiffeomorphAt I K ∞ f (T x)) : IsLocalDiffeomorphAt I K ∞ f x := by
-  have h := hT.comp K P hf
-  rwa [show f ∘ T = f from funext hfT] at h
+  exact DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_invariant hT hfT hf
+
 
 end LocalDiffeomorph
 

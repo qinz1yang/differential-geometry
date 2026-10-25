@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
+import DifferentialGeometry.Topology.ThreeManifold.CutCapComponents
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
@@ -51,24 +52,20 @@ theorem cap_component_retained_or_discarded (K : ConnectedComponents E.capped.Ca
   let e : ClosedOrientedManifold.OrientedDiffeomorph E.capped
       (ClosedOrientedManifold.sum Q E.discarded) :=
     ⟨E.presentation, E.presentation_preservesOrientation⟩
-  obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe K
-  rcases h : E.presentation x with q | d
+  rcases DifferentialGeometry.Topology.ThreeManifold.component_orientedDiffeomorph_sum_component
+    e K with ⟨q, hq, hd⟩ | ⟨d, hd, hdiff⟩
   · left
-    refine ⟨q, ?_, ?_⟩
-    · exact congrArg ConnectedComponents.mk h
-    · have hc : e.1.continuous.connectedComponentsMap (ConnectedComponents.mk x) =
-          ConnectedComponents.mk (Sum.inl q) := congrArg ConnectedComponents.mk h
-      refine ⟨(e.component (ConnectedComponents.mk x)).trans ?_⟩
-      rw [hc]
-      exact ClosedOrientedManifold.sumComponentInlOrientedDiffeomorph q
+    refine ⟨q, ?_, hd⟩
+    dsimp only [e] at hq
+    change E.presentation.continuous.connectedComponentsMap K =
+      ConnectedComponents.mk (Sum.inl q)
+    exact hq
   · right
-    refine ⟨d, ?_, ?_⟩
-    · exact congrArg ConnectedComponents.mk h
-    · have hc : e.1.continuous.connectedComponentsMap (ConnectedComponents.mk x) =
-          ConnectedComponents.mk (Sum.inr d) := congrArg ConnectedComponents.mk h
-      refine ⟨(e.component (ConnectedComponents.mk x)).trans ?_⟩
-      rw [hc]
-      exact ClosedOrientedManifold.sumComponentInrOrientedDiffeomorph d
+    refine ⟨d, ?_, hdiff⟩
+    dsimp only [e] at hd
+    change E.presentation.continuous.connectedComponentsMap K =
+      ConnectedComponents.mk (Sum.inr d)
+    exact hd
 
 noncomputable def reconstructedComponentEquiv (R : CutCapSumData E) :
     (Σ w : R.Group, {K // K ∈ R.factors w}) ≃

@@ -1,5 +1,6 @@
 import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
+import DifferentialGeometry.Analysis.ODE.Uniqueness.Interval
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -37,24 +38,30 @@ theorem curveShorteningLocalUniqueness_of_short_time
     rw [← hx]
     exact (c.time_slice_contMDiffOn (Icc s T) hc x).continuousOn.mono
       (Icc_subset_Icc le_rfl hLT)
-  let A : Set ℝ := {t | (fun z => c₁ z t) = (fun z => c₂ z t)}
-  have hclosed : IsClosed (A ∩ Icc s L) := by
-    simpa only [A, inter_comm, Set.inter_def, Set.mem_ofPred_eq] using
-      (isClosed_Icc.isClosed_eq (hcont c₁ hc₁.smooth hLt₁) (hcont c₂ hc₂.smooth hLt₂))
-  have hsubset : Icc s L ⊆ A := by
-    apply hclosed.Icc_subset_of_forall_mem_nhdsWithin (funext h₀)
-    rintro u ⟨huA, hu⟩
-    have hrestrict₁ : c₁.IsSolutionOn B.family.metric (Icc u L) :=
-      hc₁.mono_Icc hu.1 hLt₁ hu.2
-    have hrestrict₂ : c₂.IsSolutionOn B.family.metric (Icc u L) :=
-      hc₂.mono_Icc hu.1 hLt₂ hu.2
-    obtain ⟨δ, hδ, hagree⟩ :=
-      hshort u L (has.trans hu.1) hu.2 hLb c₁ c₂ hrestrict₁ hrestrict₂
-        (fun z => congrFun huA z)
-    exact Filter.mem_of_superset
-      (Ioo_mem_nhdsGT (lt_min hu.2 (lt_add_of_pos_right u hδ)))
-      (fun t ht => funext (fun z => hagree z t ⟨ht.1.le, ht.2.le⟩))
+  have hlocal : ∀ t ∈ Icc s L, (fun z => c₁ z t) = (fun z => c₂ z t) →
+      ∃ δ > 0, ∀ τ ∈ Icc t (min L (t + δ)),
+        (fun z => c₁ z τ) = (fun z => c₂ z τ) := by
+    intro t ht hagree
+    rcases eq_or_lt_of_le ht.2 with htL | htLt
+    · refine ⟨1, one_pos, fun τ hτ => ?_⟩
+      have hmin : min L (t + 1) = L := by
+        rw [htL]
+        exact min_eq_left (by linarith)
+      have hτL : τ = L := le_antisymm (by simpa [hmin] using hτ.2) (by simpa [htL] using hτ.1)
+      subst τ
+      simpa [htL] using hagree
+    · have hrestrict₁ : c₁.IsSolutionOn B.family.metric (Icc t L) :=
+        hc₁.mono_Icc ht.1 hLt₁ htLt
+      have hrestrict₂ : c₂.IsSolutionOn B.family.metric (Icc t L) :=
+        hc₂.mono_Icc ht.1 hLt₂ htLt
+      obtain ⟨δ, hδ, hagree'⟩ :=
+        hshort t L (has.trans ht.1) htLt hLb c₁ c₂ hrestrict₁ hrestrict₂
+          (fun z => congrFun hagree z)
+      exact ⟨δ, hδ, fun τ hτ => funext fun z => hagree' z τ hτ⟩
+  have hEq := DifferentialGeometry.Analysis.eqOn_Icc_of_local_forward_eq
+    (u := fun t => fun z => c₁ z t) (v := fun t => fun z => c₂ z t)
+    (hcont c₁ hc₁.smooth hLt₁) (hcont c₂ hc₂.smooth hLt₂) (funext h₀) hlocal
   intro z t ht
-  exact congrFun (hsubset ht) z
+  exact congrFun (hEq ht) z
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 import DifferentialGeometry.Topology.Ehresmann.SlicePlaneG6C
+import DifferentialGeometry.Geometry.Submanifold.ProductChart
 
 set_option autoImplicit false
 
@@ -63,7 +64,8 @@ theorem exists_edgeDiskPlane {Bs : Bases C.toChain}
     have hmem : φ (0, w) ∈ range φ := mem_range_self _
     rw [hr] at hmem
     exact ⟨hmem.1, by rw [mem_preimage, mem_singleton_iff, hf, hf]⟩
-  refine ⟨slicePlane (IF := 𝓡∂ 2) (I := W.model) φ 0 w₀, ?_, ?_, ?_⟩
+  refine ⟨DifferentialGeometry.Geometry.Submanifold.slicePlane
+    (IF := 𝓡∂ 2) (I := W.model) φ 0 w₀, ?_, ?_, ?_⟩
   · rw [finrank_slicePlane hφ]
     exact finrank_euclideanSpace_fin
   · intro v hv

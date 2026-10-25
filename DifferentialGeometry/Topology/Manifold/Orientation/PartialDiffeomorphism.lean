@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+import DifferentialGeometry.Topology.Manifold.Orientation.LocalDiffeomorphism
 
 set_option autoImplicit false
 noncomputable section
@@ -56,23 +57,36 @@ theorem orientation_propagate {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
     Orientation.map (Fin n)
       ((G.isLocalDiffeomorphAt I I ∞ hy).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
       (O.orientation y) = O.orientation (G y) := by
-  have : PreconnectedSpace (⟨G.target, G.open_target⟩ : TopologicalSpace.Opens N) :=
+  have htarget : PreconnectedSpace (⟨G.target, G.open_target⟩ : TopologicalSpace.Opens N) :=
     isPreconnected_iff_preconnectedSpace.mp hconn
   let e := partialDiffeoSubtype G
+  have hsource : PreconnectedSpace (⟨G.source, G.open_source⟩ : TopologicalSpace.Opens N) := by
+    have himg : IsPreconnected
+        (e.symm '' (univ : Set (⟨G.target, G.open_target⟩ : TopologicalSpace.Opens N))) :=
+      IsPreconnected.image (preconnectedSpace_iff_univ.mp htarget)
+        (fun x : (⟨G.target, G.open_target⟩ : TopologicalSpace.Opens N) => e.symm x)
+        (continuousOn_univ.mpr e.symm.contMDiff.continuous)
+    have hrange : Set.range (fun x : (⟨G.target, G.open_target⟩ : TopologicalSpace.Opens N) =>
+        e.symm x) = univ := Set.range_eq_univ.mpr e.symm.surjective
+    rw [Set.image_univ, hrange] at himg
+    exact preconnectedSpace_iff_univ.mpr himg
   have key : ∀ x : (⟨G.source, G.open_source⟩ : TopologicalSpace.Opens N),
-      (e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv =
+      ((e.isLocalDiffeomorph x).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv =
         ((G.isLocalDiffeomorphAt I I ∞ x.2).mfderivToContinuousLinearEquiv (by simp)
           |>.toLinearEquiv : TangentSpace I x ≃ₗ[ℝ] TangentSpace I (e x)) := by
     intro x
     ext v
     exact mfderiv_partialDiffeoSubtype G x v
-  have hP := Diffeomorph.preservesOrientation_of_eq_at e (O.restrictOpen _) (O.restrictOpen _)
-    ⟨y0, hy0⟩ (by
-      rw [key]
-      exact h0)
-  have := hP ⟨y, hy⟩
-  rw [key] at this
-  exact this
+  have h := DifferentialGeometry.Topology.Manifold.orientation_map_eq_of_isPreconnected_source
+    (G := e) e.isLocalDiffeomorph (OM := O.restrictOpen _) (ON := O.restrictOpen _)
+    (x₀ := ⟨y0, hy0⟩) (by
+      rw [key, DifferentialGeometry.ManifoldOrientation.restrictOpen_orientation,
+        DifferentialGeometry.ManifoldOrientation.restrictOpen_orientation]
+      exact h0) ⟨y, hy⟩
+  rw [key] at h
+  rw [DifferentialGeometry.ManifoldOrientation.restrictOpen_orientation,
+    DifferentialGeometry.ManifoldOrientation.restrictOpen_orientation] at h
+  exact h
 
 theorem orientation_of_eventuallyEq_id {n : ℕ} (G : PartialDiffeomorph I I N N ∞)
     (O : ManifoldOrientation I N n) {y0 : N} (hy0 : y0 ∈ G.source)

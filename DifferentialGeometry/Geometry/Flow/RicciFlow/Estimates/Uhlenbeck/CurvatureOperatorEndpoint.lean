@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 private theorem hasDerivAt_of_isOpen {W : Type*} [AddCommGroup W]
     [Module ℝ W] [TopologicalSpace W] [ContinuousSMul ℝ W]

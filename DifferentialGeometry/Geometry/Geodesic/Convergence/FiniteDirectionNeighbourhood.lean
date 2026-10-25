@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
+import DifferentialGeometry.Geometry.Exponential.RayInjectivity
+import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
 set_option autoImplicit false
 
@@ -29,45 +31,7 @@ theorem eq_of_expMap_smul_eq_on_Icc {r : ℕ∞} (hr : 1 ≤ r)
     (h : ∀ s ∈ Icc 0 δ, G.expMap (⟨x, s • u⟩ : TangentBundle I N) =
       G.expMap (⟨x, s • u'⟩ : TangentBundle I N)) :
     u = u' := by
-  obtain ⟨a, rfl⟩ : ∃ a : E, a = u := ⟨u, rfl⟩
-  obtain ⟨a', rfl⟩ : ∃ a' : E, a' = u' := ⟨u', rfl⟩
-  by_contra hne
-  have hd : 0 < ‖a - a'‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
-  set ε := ‖a - a'‖ / 4 with hε
-  have hε0 : 0 < ε := by positivity
-  obtain ⟨W, hW, δ₁, hδ₁, hexp₁⟩ :=
-    ContMDiffRiemannianMetric.exists_nhds_chart_geodesicFlow_expansion G hr
-      (⟨x, a⟩ : TangentBundle I N) hε0
-  obtain ⟨W', hW', δ₂, hδ₂, hexp₂⟩ :=
-    ContMDiffRiemannianMetric.exists_nhds_chart_geodesicFlow_expansion G hr
-      (⟨x, a'⟩ : TangentBundle I N) hε0
-  set s := min δ (min δ₁ δ₂) with hs
-  have hs0 : 0 < s := lt_min hδ (lt_min hδ₁ hδ₂)
-  have hs1 : s ∈ Icc (0 : ℝ) δ₁ := ⟨hs0.le, (min_le_right _ _).trans (min_le_left _ _)⟩
-  have hs2 : s ∈ Icc (0 : ℝ) δ₂ := ⟨hs0.le, (min_le_right _ _).trans (min_le_right _ _)⟩
-  have hsδ : s ∈ Icc (0 : ℝ) δ := ⟨hs0.le, min_le_left _ _⟩
-  obtain ⟨hdom₁, -, hb₁⟩ := hexp₁ _ (mem_of_mem_nhds hW) s hs1
-  obtain ⟨hdom₂, -, hb₂⟩ := hexp₂ _ (mem_of_mem_nhds hW') s hs2
-  have hr₁ : (trivializationAt E (TangentSpace I) x (⟨x, a⟩ : TangentBundle I N)).2 = a :=
-    ContMDiffRiemannianMetric.trivializationAt_mk_self_snd x a
-  have hr₂ : (trivializationAt E (TangentSpace I) x (⟨x, a'⟩ : TangentBundle I N)).2 = a' :=
-    ContMDiffRiemannianMetric.trivializationAt_mk_self_snd x a'
-  have he₁ := (G.expMap_smul_eq_proj_geodesicFlow hr x a s hdom₁).symm
-  have he₂ := (G.expMap_smul_eq_proj_geodesicFlow hr x a' s hdom₂).symm
-  change ‖extChartAt I x (G.geodesicFlow (⟨x, a⟩ : TangentBundle I N) s).proj - extChartAt I x x -
-    s • (trivializationAt E (TangentSpace I) x (⟨x, a⟩ : TangentBundle I N)).2‖ ≤ ε * s at hb₁
-  change ‖extChartAt I x (G.geodesicFlow (⟨x, a'⟩ : TangentBundle I N) s).proj - extChartAt I x x -
-    s • (trivializationAt E (TangentSpace I) x (⟨x, a'⟩ : TangentBundle I N)).2‖ ≤ ε * s at hb₂
-  rw [hr₁, he₁, h s hsδ] at hb₁
-  rw [hr₂, he₂] at hb₂
-  set A := extChartAt I x (G.expMap (⟨x, s • a'⟩ : TangentBundle I N)) with hA
-  have hkey : ‖s • a - s • a'‖ ≤ ε * s + ε * s := by
-    have heq : s • a - s • a' = (A - extChartAt I x x - s • a') - (A - extChartAt I x x - s • a) := by
-      abel
-    rw [heq]
-    exact (norm_sub_le _ _).trans (add_le_add hb₂ hb₁)
-  rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hs0] at hkey
-  nlinarith
+  exact DifferentialGeometry.Geometry.Riemannian.Exponential.expMap_injective_on_ray hr G hδ h
 
 section Shift
 
@@ -75,20 +39,15 @@ variable {W : Type*} [MetricSpace W]
 
 theorem dist_vertical_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (ℓ : ℝ) (x : N) :
     dist x (Φ.symm (WithLp.toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))) = |ℓ| := by
-  have hΦx : Φ x = WithLp.toLp 2 ((Φ x).fst, (Φ x).snd) := rfl
-  rw [← Φ.dist_eq, Φ.apply_symm_apply, hΦx, dist_withLp_two_prod]
-  simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self, Real.dist_eq]
-  rw [show (Φ x).fst - ((Φ x).fst + ℓ) = -ℓ by ring, abs_neg]
-  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero, sq_abs]
-  exact Real.sqrt_sq_eq_abs ℓ
+  rw [← Φ.dist_eq, Φ.apply_symm_apply]
+  exact DifferentialGeometry.Metric.dist_withLp_prod_fst_add_self ℓ (Φ x)
 
 theorem isometry_vertical_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (ℓ : ℝ) :
     Isometry (fun x : N => Φ.symm (WithLp.toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))) := by
   refine Isometry.of_dist_eq fun x y => ?_
-  rw [← Φ.dist_eq, Φ.apply_symm_apply, Φ.apply_symm_apply, dist_withLp_two_prod,
-    ← Φ.dist_eq x y, dist_withLp_two_prod]
-  simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq]
-  rw [show (Φ x).fst + ℓ - ((Φ y).fst + ℓ) = (Φ x).fst - (Φ y).fst by ring]
+  rw [← Φ.dist_eq, Φ.apply_symm_apply, Φ.apply_symm_apply, ← Φ.dist_eq x y]
+  exact (DifferentialGeometry.Metric.isometry_withLp_prod_fst_add (W := W) ℓ).dist_eq
+    (Φ x) (Φ y)
 
 end Shift
 

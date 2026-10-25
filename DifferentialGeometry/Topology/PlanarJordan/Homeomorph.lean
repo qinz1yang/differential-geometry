@@ -1,5 +1,6 @@
 import Mathlib.Topology.Homeomorph.Lemmas
 import DifferentialGeometry.External.Schoenflies.CrosscutCells
+import DifferentialGeometry.Topology.Connected.BoundedComponent
 
 open Set
 
@@ -7,19 +8,8 @@ namespace Schoenflies
 
 theorem image_inside_homeomorph (F : Plane ≃ₜ Plane) (C : Set Plane) :
     F '' inside C = inside (F '' C) := by
-  have hmap (G : Plane ≃ₜ Plane) (A : Set Plane) : MapsTo G (inside A) (inside (G '' A)) := by
-    intro x hx
-    refine ⟨fun hg => hx.1 (G.injective.mem_set_image.mp hg), ?_⟩
-    have he := G.image_connectedComponentIn (show x ∈ Aᶜ from hx.1)
-    rw [G.image_compl] at he
-    rw [← he]
-    exact ((hx.2.isCompact_closure.image G.continuous).isBounded).subset
-      (image_mono subset_closure)
-  apply Subset.antisymm (hmap F C).image_subset
-  intro y hy
-  have hs := hmap F.symm (F '' C) hy
-  simp only [image_image, F.symm_apply_apply, image_id'] at hs
-  exact ⟨F.symm y, hs, F.apply_symm_apply y⟩
+  simpa only [inside] using
+    DifferentialGeometry.Topology.image_boundedComponent_eq_of_homeomorph F C
 
 theorem image_outside_homeomorph (F : Plane ≃ₜ Plane) (C : Set Plane) :
     F '' outside C = outside (F '' C) := by

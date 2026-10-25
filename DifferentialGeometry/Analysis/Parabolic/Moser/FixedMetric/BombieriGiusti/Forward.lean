@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.Moser.BombieriGiusti.Basic
 import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Cylinder
 import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.ForwardIteration
+import DifferentialGeometry.Analysis.Parabolic.Moser.Core.PolynomialCost
 
 set_option autoImplicit false
 
@@ -206,115 +207,49 @@ theorem exists_polynomial_bound_canonicalEarlyBombieriGiustiReverseCost
       canonicalEarlyBombieriGiustiReverseCost (I := I) (M := M)
           n g hdim p₀ A b τ B lower upper k ≤
         C * (k + 1 : ℝ) ^ (n + 2) ^ 2 := by
-  let theta := parabolicMoserDecay n
   let S := max 1 (localizedSobolevConstant (I := I) (M := M) g hdim)
-  let Abar := canonicalEarlyBombieriGiustiStepPolynomialCoefficient
+  let A0 := canonicalEarlyBombieriGiustiStepPolynomialCoefficient
     p₀ A b τ B lower upper
-  let base := ((theta * Real.log S + Real.log Abar) / (1 - theta) +
-    Real.log 16 * (theta / (1 - theta) ^ 2)) / (1 - theta)
-  let C := Real.exp base
-  have htheta : 0 ≤ theta := (parabolicMoserDecay_pos n).le
-  have hdenom : 0 < 1 - theta := sub_pos.mpr (parabolicMoserDecay_lt_one n)
-  have hS : 1 ≤ S := le_max_left _ _
-  have hAbar : 1 ≤ Abar := by
-    exact le_max_left _ _
-  have hbase : 0 ≤ base := by
-    dsimp only [base]
-    exact div_nonneg
-      (add_nonneg
-        (div_nonneg
-          (add_nonneg (mul_nonneg htheta (Real.log_nonneg hS))
-            (Real.log_nonneg hAbar)) hdenom.le)
-        (mul_nonneg (Real.log_nonneg (by norm_num))
-          (div_nonneg htheta (sq_nonneg _))))
-      hdenom.le
-  refine ⟨C, ?_, ?_⟩
-  · exact (Real.one_le_exp_iff).2 hbase
-  · intro k
-    let m : ℝ := k + 1
-    let Ak := canonicalForwardMoserStepEnvelope p₀ A
+  let step : ℕ → ℝ := fun k =>
+    canonicalForwardMoserStepEnvelope p₀ A
       (bombieriGiustiIncreasingLevel b τ k)
       (bombieriGiustiIncreasingLevel b τ (k + 1)) B
       (bombieriGiustiDescendingLevel lower upper (2 * k + 2))
       (bombieriGiustiDescendingLevel lower upper (2 * k + 1))
-    have hm : 0 < m := by positivity
-    have hAk : 1 ≤ Ak := by
+  have hA0 : 1 ≤ A0 := by
+    dsimp only [A0]
+    exact le_max_left _ _
+  have hS : 1 ≤ S := by
+    dsimp only [S]
+    exact le_max_left _ _
+  have hstep : ∀ k, 1 ≤ step k ∧ step k ≤ A0 * (k + 1 : ℝ) ^ 4 := by
+    intro k
+    refine ⟨?_, ?_⟩
+    · dsimp only [step]
       exact le_max_left _ _
-    have hAk_bound : Ak ≤ Abar * m ^ 4 := by
-      simpa only [Ak, Abar, m] using
+    · simpa only [step, A0] using
         canonicalEarlyBombieriGiustiStepEnvelope_le_polynomial
           hp₀ hp₀_one hAb hbτ hB hlowerUpper k
-    have hproduct : 0 < Abar * m ^ 4 :=
-      mul_pos (zero_lt_one.trans_le hAbar) (pow_pos hm 4)
-    have hlog : Real.log Ak ≤ Real.log Abar + 4 * Real.log m := by
-      have hmono := Real.log_le_log (zero_lt_one.trans_le hAk) hAk_bound
-      rw [Real.log_mul (zero_lt_one.trans_le hAbar).ne'
-          (pow_pos hm 4).ne', Real.log_pow] at hmono
-      norm_num at hmono ⊢
-      exact hmono
-    have hdegree : (((n + 2) ^ 2 : ℕ) : ℝ) =
-        4 * (1 - theta)⁻¹ ^ 2 := by
-      calc
-        (((n + 2) ^ 2 : ℕ) : ℝ) = ((n : ℝ) + 2) ^ 2 := by
-          push_cast
-          ring
-        _ = 4 * (1 - parabolicMoserDecay n)⁻¹ ^ 2 :=
-          (four_mul_inv_one_sub_parabolicMoserDecay_sq (n := n)).symm
-        _ = 4 * (1 - theta)⁻¹ ^ 2 := by rfl
-    have hscaled : Real.log Ak * (1 - theta)⁻¹ ^ 2 ≤
-        (Real.log Abar + 4 * Real.log m) * (1 - theta)⁻¹ ^ 2 :=
-      mul_le_mul_of_nonneg_right hlog (sq_nonneg _)
-    have hexponent :
-        canonicalForwardMoserLogCost (I := I) (M := M)
-            n g hdim p₀ A
-              (bombieriGiustiIncreasingLevel b τ k)
-              (bombieriGiustiIncreasingLevel b τ (k + 1)) B
-              (bombieriGiustiDescendingLevel lower upper (2 * k + 2))
-              (bombieriGiustiDescendingLevel lower upper (2 * k + 1)) /
-            (1 - theta) ≤
-          base + (((n + 2) ^ 2 : ℕ) : ℝ) * Real.log m := by
-      unfold canonicalForwardMoserLogCost
-      dsimp only [Ak, S, base, theta]
-      rw [div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv]
-      calc
-        ((theta * Real.log S + Real.log Ak) * (1 - theta)⁻¹ +
-            Real.log 16 * (theta * ((1 - theta) ^ 2)⁻¹)) *
-              (1 - theta)⁻¹ =
-            (theta * Real.log S * (1 - theta)⁻¹ ^ 2 +
-              Real.log 16 * theta * ((1 - theta) ^ 2)⁻¹ *
-                (1 - theta)⁻¹) +
-              Real.log Ak * (1 - theta)⁻¹ ^ 2 := by ring
-        _ ≤ (theta * Real.log S * (1 - theta)⁻¹ ^ 2 +
-              Real.log 16 * theta * ((1 - theta) ^ 2)⁻¹ *
-                (1 - theta)⁻¹) +
-              (Real.log Abar + 4 * Real.log m) *
-                (1 - theta)⁻¹ ^ 2 := by gcongr
-        _ = (((theta * Real.log S + Real.log Abar) * (1 - theta)⁻¹ +
-              Real.log 16 * (theta * ((1 - theta) ^ 2)⁻¹)) *
-                (1 - theta)⁻¹) +
-              (4 * (1 - theta)⁻¹ ^ 2) * Real.log m := by ring
-        _ = base + (((n + 2) ^ 2 : ℕ) : ℝ) * Real.log m := by
-          rw [← hdegree]
-          dsimp only [base]
-          rw [div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv]
-    unfold canonicalEarlyBombieriGiustiReverseCost
-    unfold canonicalForwardMoserReverseCost
-    calc
-      Real.exp
-          (canonicalForwardMoserLogCost (I := I) (M := M)
-            n g hdim p₀ A
-              (bombieriGiustiIncreasingLevel b τ k)
-              (bombieriGiustiIncreasingLevel b τ (k + 1)) B
-              (bombieriGiustiDescendingLevel lower upper (2 * k + 2))
-              (bombieriGiustiDescendingLevel lower upper (2 * k + 1)) /
-            (1 - parabolicMoserDecay n)) ≤
-          Real.exp (base + (((n + 2) ^ 2 : ℕ) : ℝ) * Real.log m) := by
-        exact Real.exp_le_exp.mpr (by simpa only [theta] using hexponent)
-      _ = Real.exp base * Real.exp
-          ((((n + 2) ^ 2 : ℕ) : ℝ) * Real.log m) := Real.exp_add _ _
-      _ = C * m ^ (n + 2) ^ 2 := by
-        rw [Real.exp_nat_mul (Real.log m) ((n + 2) ^ 2), Real.exp_log hm]
-      _ = C * (k + 1 : ℝ) ^ (n + 2) ^ 2 := by rfl
+  have hexp : 4 * ((1 - parabolicMoserDecay n)⁻¹) ^ 2 ≤
+      (((n + 2) ^ 2 : ℕ) : ℝ) := by
+    rw [four_mul_inv_one_sub_parabolicMoserDecay_sq]
+    push_cast
+    ring_nf
+    exact le_rfl
+  obtain ⟨C, hC, hbound⟩ :=
+    exists_polynomial_bound_reverse_cost_of_step_envelope_le
+      (n := n) (A := A0) (S := S) (e := (n + 2) ^ 2)
+      hA0 hS 1 hexp step hstep
+  refine ⟨C, hC, fun k => ?_⟩
+  have hcost : canonicalEarlyBombieriGiustiReverseCost
+        (I := I) (M := M) n g hdim p₀ A b τ B lower upper k =
+      moserStepEnvelopeReverseCost n 1 S step k := by
+    dsimp only [canonicalEarlyBombieriGiustiReverseCost,
+      canonicalForwardMoserReverseCost, canonicalForwardMoserLogCost,
+      moserStepEnvelopeReverseCost, S, step]
+    rw [div_eq_mul_inv, pow_one]
+  rw [hcost]
+  exact hbound k
 
 theorem summable_canonicalEarlyBombieriGiustiThreshold
     (n : ℕ) [NeZero n] (g : SmoothRiemannianMetric I M)

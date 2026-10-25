@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjection
 
 set_option autoImplicit false
 
@@ -302,12 +303,11 @@ theorem bandFn_projTheta_lt_one (q : S2 × ℝ) : bandFn.{u} (projTheta q) < 1 :
 
 def unitS2 (v : E3) : S2 :=
   if hv : v = 0 then ⟨EuclideanSpace.single 0 1, by simp⟩ else
-    ⟨‖v‖⁻¹ • v, by
-      rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
-        inv_mul_cancel₀ (norm_ne_zero_iff.mpr hv)]⟩
+    DifferentialGeometry.Analysis.InnerProductSpace.unitSphereNormalize ⟨v, hv⟩
 
 theorem coe_unitS2 {v : E3} (hv : v ≠ 0) : (unitS2 v : E3) = ‖v‖⁻¹ • v := by
-  simp only [unitS2, hv, ↓reduceDIte]
+  rw [unitS2, dite_eq_right hv,
+    DifferentialGeometry.Analysis.InnerProductSpace.unitSphereNormalize_coe]
 
 theorem unitS2_neg {v : E3} (hv : v ≠ 0) : unitS2 (-v) = -unitS2 v := by
   apply Subtype.ext

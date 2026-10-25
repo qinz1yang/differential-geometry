@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
+import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProof
 
 set_option autoImplicit false
 noncomputable section
@@ -23,9 +24,7 @@ def hyperbolicGeometricStructure
   metric := scaleMetric (1 / 4 : ℝ) (by norm_num) g
   complete := hcomplete.scaleMetric _ (by norm_num)
   atlas := by
-    apply DifferentialGeometry.Geometry.hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature _
-      (hcomplete.scaleMetric _ (by norm_num))
-    apply hasConstantSectionalCurvature.toGC
+    apply has_hyperbolic_atlas_of_curvature_neg_one
     intro p v w hvw
     rw [Geometry.Riemannian.sectionalCurvature_scaleMetric, hcurvature p v w hvw]
     norm_num

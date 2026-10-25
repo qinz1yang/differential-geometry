@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivityStructure
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerTerms
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphPowerDifference
+import DifferentialGeometry.Analysis.Calculus.Composition.VanishingHessian
 
 set_option autoImplicit false
 noncomputable section
@@ -25,29 +26,7 @@ private theorem branch_secondJet_comp_zero
     (hd0 : fderiv ℝ w (f y) = 0) (hdd0 : fderiv ℝ (fderiv ℝ w) (f y) = 0) :
     fderiv ℝ (fun z => w (f z)) y = 0 ∧
       fderiv ℝ (fderiv ℝ (fun z => w (f z))) y = 0 := by
-  have hwd := (hw.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
-  have hfd := hf.differentiableAt (by norm_num)
-  have hfdd := (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
-  have hnear : fderiv ℝ (fun z => w (f z)) =ᶠ[𝓝 y]
-      fun z => (fderiv ℝ w (f z)).comp (fderiv ℝ f z) := by
-    filter_upwards [hf.eventually (by norm_num),
-      hf.continuousAt (hw.eventually (by norm_num))] with z hfz hwz
-    change ContDiffAt ℝ 2 w (f z) at hwz
-    exact fderiv_fun_comp z (hwz.differentiableAt (by norm_num))
-      (hfz.differentiableAt (by norm_num))
-  constructor
-  · rw [fderiv_fun_comp y (hw.differentiableAt (by norm_num)) hfd, hd0]
-    rfl
-  · have hsecond := ((hwd.hasFDerivAt.comp y hfd.hasFDerivAt).clm_comp
-      hfdd.hasFDerivAt).fderiv
-    simp only [Function.comp_def] at hsecond
-    rw [hnear.fderiv_eq, hsecond]
-    apply ContinuousLinearMap.ext
-    intro u
-    apply ContinuousLinearMap.ext
-    intro v
-    simp only [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
-      ContinuousLinearMap.flip_apply, hd0, hdd0, zero_apply, add_zero]
+  exact DifferentialGeometry.Analysis.fderiv_comp_eq_zero_of_vanishing_secondJet hw hf hd0 hdd0
 
 private theorem branch_deck_secondJet_zero
     {H : ℂ → ℝ} (hH : ContDiffAt ℝ 2 H 0)

@@ -16,31 +16,6 @@ variable {n : ℕ} {X : Type*} [TopologicalSpace X] [T2Space X]
   [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) X]
 
 open Classical in
-theorem IsPolyhedralBall.closure_interior {P : Set X}
-    (hP : IsPolyhedralBall (n := n + 1) (n + 1) P) : closure (interior P) = P := by
-  have hclosed := hP.isPolyhedralManifoldWithBoundary.isCompact.isClosed
-  obtain ⟨T, hT⟩ := hP
-  let _ : DecidableEq (EuclideanSpace ℝ (Fin T.ambientDim)) := Classical.decEq _
-  obtain ⟨f, hf⟩ := hT
-  have hint := T.piece.interior_eq_image_openSimplex
-    (⟨f, hf⟩ : IsPLBall (n + 1) T.piece.complex.space) hf
-  have hstdclosed : IsClosed (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) :=
-    (isHPolytope_stdSimplex (Fin (n + 2))).isPolyhedron.isClosed
-  have hclsub : closure (openSimplex (stdVertices n)) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) :=
-    closure_minimal (openSimplex_stdVertices_subset_stdSimplex (n := n)) hstdclosed
-  have hsubcl : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) ⊆ closure (openSimplex (stdVertices n)) := by
-    rw [← convexHull_stdVertices]
-    exact convexHull_subset_closure_openSimplex (by simp [stdVertices])
-  have hcont : ContinuousOn (T.piece.map ∘ f) (closure (openSimplex (stdVertices n))) :=
-    (T.piece.continuousOn.comp hf.isPiecewiseAffineOn.continuousOn hf.bijOn.mapsTo).mono hclsub
-  apply Subset.antisymm (closure_minimal interior_subset hclosed)
-  intro y hy
-  obtain ⟨x, hx, rfl⟩ := T.piece.bijOn.surjOn hy
-  obtain ⟨z, hz, rfl⟩ := hf.bijOn.surjOn hx
-  rw [hint]
-  exact hcont.image_closure ⟨z, hsubcl hz, rfl⟩
-
-open Classical in
 theorem IsPolyhedralManifoldWithBoundary.closure_interior {P : Set X}
     (hP : IsPolyhedralManifoldWithBoundary (n := n + 1) (n + 1) P) :
     closure (interior P) = P := by
@@ -60,7 +35,36 @@ theorem IsPolyhedralManifoldWithBoundary.closure_interior {P : Set X}
   have hQ := T.piece.isPolyhedralBall_image hC hCK
   have hQP : T.piece.map '' C ⊆ P := (image_mono hCK).trans T.piece.bijOn.image_eq.le
   have hxQ : T.piece.map x ∈ T.piece.map '' C := ⟨x, mem_of_mem_nhdsWithin hx hCn, rfl⟩
-  exact closure_mono (interior_mono hQP) (hQ.closure_interior.symm ▸ hxQ)
+  have hQclosure : closure (interior (T.piece.map '' C)) = T.piece.map '' C := by
+    have hclosedQ := hQ.isPolyhedralManifoldWithBoundary.isCompact.isClosed
+    obtain ⟨TQ, hTQ⟩ := hQ
+    let _ : DecidableEq (EuclideanSpace ℝ (Fin TQ.ambientDim)) := Classical.decEq _
+    obtain ⟨f, hf⟩ := hTQ
+    have hint := TQ.piece.interior_eq_image_openSimplex
+      (⟨f, hf⟩ : IsPLBall (n + 1) TQ.piece.complex.space) hf
+    have hstdclosed : IsClosed (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) :=
+      (isHPolytope_stdSimplex (Fin (n + 2))).isPolyhedron.isClosed
+    have hclsub : closure (openSimplex (stdVertices n)) ⊆
+        Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) :=
+      closure_minimal (openSimplex_stdVertices_subset_stdSimplex (n := n)) hstdclosed
+    have hsubcl : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) ⊆
+        closure (openSimplex (stdVertices n)) := by
+      rw [← convexHull_stdVertices]
+      exact convexHull_subset_closure_openSimplex (by simp [stdVertices])
+    have hcont : ContinuousOn (TQ.piece.map ∘ f) (closure (openSimplex (stdVertices n))) :=
+      (TQ.piece.continuousOn.comp hf.isPiecewiseAffineOn.continuousOn hf.bijOn.mapsTo).mono hclsub
+    apply Subset.antisymm (closure_minimal interior_subset hclosedQ)
+    intro z hz
+    obtain ⟨x, hx, rfl⟩ := TQ.piece.bijOn.surjOn hz
+    obtain ⟨w, hw, rfl⟩ := hf.bijOn.surjOn hx
+    rw [hint]
+    exact hcont.image_closure ⟨w, hsubcl hw, rfl⟩
+  exact closure_mono (interior_mono hQP) (hQclosure.symm ▸ hxQ)
+
+open Classical in
+theorem IsPolyhedralBall.closure_interior {P : Set X}
+    (hP : IsPolyhedralBall (n := n + 1) (n + 1) P) : closure (interior P) = P := by
+  exact IsPolyhedralManifoldWithBoundary.closure_interior hP.isPolyhedralManifoldWithBoundary
 
 open Classical in
 theorem PLPieceIn.isClosed_image_sdiff_connectedComponentIn

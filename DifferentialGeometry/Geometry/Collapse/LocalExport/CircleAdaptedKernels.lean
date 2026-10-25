@@ -27,6 +27,8 @@ import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+import DifferentialGeometry.Geometry.Metric.Scaling.Product
+import DifferentialGeometry.Geometry.Metric.Scaling.ScaledDerivativeTests
 
 set_option autoImplicit false
 
@@ -59,6 +61,67 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
+private theorem rescaled_rankTwo_tests_original
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g) {Y : Type*} [MetricSpace Y] {q : M} {y₀ : Y}
+    {β c A : ℝ} (hc : 0 < c) (hA : A ≤ c)
+    (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), y₀)) β) (ηc : M → ℝ²)
+    {ε R : ℝ}
+    (htests :
+      let Ff := F.toFun
+      have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
+      letI := m.rescale c⁻¹ (inv_pos.mpr hc)
+      letI := radialScaledBundle g c⁻¹ (inv_pos.mpr hc)
+      letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+        radialScaledContinuous g c⁻¹ (inv_pos.mpr hc)
+      letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric c⁻¹ (inv_pos.mpr hc)
+      letI : CompleteSpace M := (m.rescale_completeSpace_iff c⁻¹ (inv_pos.mpr hc)).mpr hM
+      let gc : SmoothRiemannianMetric I M := scaleMetric (c⁻¹ ^ 2) (by positivity) g
+      have hn : IsMetricNorm (I := I) (M := M) gc := isMetricNorm_of_riemannianBundle gc
+      ∀ x ∈ ball q 1, ∀ z ∈ ball q R, 1 < dist x z →
+        ∀ w : TangentSpace I x, gc.inner x w w = 1 →
+        intrinsicGeodesic gc hn x w (dist x z) = z →
+        ‖mvfderiv (I := I) ηc x w - (dist x z)⁻¹ •
+          (c⁻¹ • (Ff z).fst - c⁻¹ • (Ff x).fst)‖ < ε)
+    :
+    ∀ x ∈ ball q A, ∀ z ∈ ball q (c * R), c < dist x z →
+      ∀ w : TangentSpace I x, g.inner x w w = 1 →
+      intrinsicGeodesic g hEnorm x w (dist x z) = z →
+      ‖mvfderiv (I := I) ηc x (c • w) -
+        (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < ε := by
+  intro x hx z hz hxz w hw hgeo
+  have hgeoEq := intrinsicGeodesic_radialScaled_eq g hEnorm hc x (c • w)
+  have hs1 := intrinsicGeodesic_smul g hEnorm x (c • w) (c⁻¹ * dist x z)
+  have hs2 := intrinsicGeodesic_smul g hEnorm x w (dist x z)
+  have hx' : c⁻¹ * dist x q < 1 := by
+    have := mem_ball.mp hx
+    rw [inv_mul_lt_iff₀ hc]
+    linarith
+  have hz' : c⁻¹ * dist z q < R := by
+    have := mem_ball.mp hz
+    rw [inv_mul_lt_iff₀ hc]
+    linarith
+  have hxz' : 1 < c⁻¹ * dist x z := by
+    rw [lt_inv_mul_iff₀ hc]
+    linarith
+  have hw' : (scaleMetric (c⁻¹ ^ 2) (by positivity) g).inner x (c • w) (c • w) = 1 := by
+    simp only [scaleMetric_inner, map_smul, smul_apply, smul_eq_mul, hw]
+    field_simp [hc.ne']
+  have hsm : (c⁻¹ * dist x z) • (c • w) = dist x z • w := by
+    rw [smul_smul]
+    congr 1
+    field_simp [hc.ne']
+  have h2 : intrinsicGeodesic g hEnorm x (c • w) (c⁻¹ * dist x z) = z := by
+    rw [← hs1, hsm, hs2, hgeo]
+  have h1 := congrFun hgeoEq (c⁻¹ * dist x z)
+  have h := htests x hx' z hz' hxz' (c • w) hw' (h1.trans h2)
+  have hrhs : (c⁻¹ * dist x z)⁻¹ • (c⁻¹ • (F.toFun z).fst - c⁻¹ • (F.toFun x).fst) =
+      (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst) := by
+    rw [← smul_sub, smul_smul]
+    congr 1
+    field_simp [hc.ne']
+  simpa only [MetricSpace.rescale_dist, hrhs] using h
+
 theorem rescaled_rankTwo_tests (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {Y : Type*} [MetricSpace Y] {q : M} {y₀ : Y}
     {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), y₀)) β) (ηc : M → ℝ²)
@@ -87,46 +150,11 @@ theorem rescaled_rankTwo_tests (g : SmoothRiemannianMetric I M)
       intrinsicGeodesic g hEnorm x w (dist x z) = z →
       ‖mvfderiv (I := I) (fun y => (201 : ℝ) • ηc y) x w -
         (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < ε := by
-  intro x hx z hz hxz w hw hgeo
-  have hgeoEq := intrinsicGeodesic_radialScaled_eq g hEnorm (show (0 : ℝ) < 201 by norm_num) x
-    ((201 : ℝ) • w)
-  have hs1 := intrinsicGeodesic_smul g hEnorm x ((201 : ℝ) • w) ((201 : ℝ)⁻¹ * dist x z)
-  have hs2 := intrinsicGeodesic_smul g hEnorm x w (dist x z)
-  have hd := hder x hx
-  have hdpos : 0 < dist x z := by linarith
-  have hx' : (201 : ℝ)⁻¹ * dist x q < 1 := by
-    have := mem_ball.mp hx
-    rw [inv_mul_lt_iff₀ (by norm_num)]
-    linarith
-  have hz' : (201 : ℝ)⁻¹ * dist z q < R := by
-    have := mem_ball.mp hz
-    rw [inv_mul_lt_iff₀ (by norm_num)]
-    linarith
-  have hxz' : 1 < (201 : ℝ)⁻¹ * dist x z := by
-    rw [lt_inv_mul_iff₀ (by norm_num)]
-    linarith
-  have hw' : (scaleMetric ((201 : ℝ)⁻¹ ^ 2) (by positivity) g).inner x ((201 : ℝ) • w)
-      ((201 : ℝ) • w) = 1 := by
-    simp only [scaleMetric_inner, map_smul, smul_apply, smul_eq_mul, hw]
-    norm_num
-  have hsm : ((201 : ℝ)⁻¹ * dist x z) • ((201 : ℝ) • w) = dist x z • w := by
-    rw [smul_smul]
-    congr 1
-    field_simp
-  have h2 : intrinsicGeodesic g hEnorm x ((201 : ℝ) • w) ((201 : ℝ)⁻¹ * dist x z) = z := by
-    rw [← hs1, hsm, hs2, hgeo]
-  have h1 := congrFun hgeoEq ((201 : ℝ)⁻¹ * dist x z)
-  have h := htests x hx' z hz' hxz' ((201 : ℝ) • w) hw' (h1.trans h2)
-  have heq : mvfderiv (I := I) (fun y => (201 : ℝ) • ηc y) x w -
-      (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst) =
-      mvfderiv (I := I) ηc x ((201 : ℝ) • w) - ((201 : ℝ)⁻¹ * dist x z)⁻¹ •
-        ((201 : ℝ)⁻¹ • (F.toFun z).fst - (201 : ℝ)⁻¹ • (F.toFun x).fst) := by
-    rw [hd, map_smul, smul_apply, ← smul_sub, smul_smul]
-    congr 2
-    field_simp
-  rw [heq]
-  exact h
-
+  have htests' := rescaled_rankTwo_tests_original (I := I) g hEnorm
+    (c := (201 : ℝ)) (A := 200) (by norm_num) (by norm_num) F ηc
+    (ε := ε) (R := R) htests
+  exact rescaled_rankTwo_tests_at_scale (I := I) (c := (201 : ℝ)) (A := 200)
+    g hEnorm (by norm_num) F ηc (ε := ε) (R := R) htests' hder
 end Transport
 
 def circleProductRescale {Y : Type*} [mY : MetricSpace Y]
@@ -161,6 +189,15 @@ def circleProductRescale {Y : Type*} [mY : MetricSpace Y]
     change dist (c • x.fst) (c • y.fst) = _
     rw [dist_smul₀, Real.norm_eq_abs, abs_of_pos hc]
   rw [hfirst, mul_pow, ← mul_add, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc.le]
+  rfl
+
+theorem circleProductRescale_eq_isometryEquiv_rescale_prod
+    {Y : Type*} [mY : MetricSpace Y] (c : ℝ) (hc : 0 < c) :
+    circleProductRescale (Y := Y) c hc =
+      MetricSpace.isometryEquiv_rescale_prod (Y := Y) c hc := by
+  apply DFunLike.coe_injective
+  funext x
+  rw [circleProductRescale, MetricSpace.isometryEquiv_rescale_prod_apply]
   rfl
 
 theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}

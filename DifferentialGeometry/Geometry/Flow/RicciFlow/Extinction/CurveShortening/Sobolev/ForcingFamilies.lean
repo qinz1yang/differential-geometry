@@ -1,6 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
 import DifferentialGeometry.Analysis.Integration.Lp.Injective
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ForcingFamilies
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+
+open private
+  circleFirstJet
+  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
+DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
 open private
   CircleHsPi
@@ -11,10 +17,6 @@ open private
   DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr from
   DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 
-open private
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
 open private
   referenceCircleSolutionFacts

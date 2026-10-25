@@ -5,6 +5,7 @@ Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSeparationScales
 import DifferentialGeometry.Topology.PiecewiseLinear.LensImages
+import DifferentialGeometry.Topology.Metric.SeparationMargins
 
 open Set
 
@@ -93,20 +94,15 @@ theorem exists_section34_separation_margins
         ((hCpLF.subset fun w _ hx => hPCp w hx).sumElim hSnLF))) using 1
     funext i
     rcases i with (w | w | w | w | e) <;> rfl
-  have hcont : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
-  have hinj : InjOn h U := fun x hx y hy hxy =>
-    congrArg Subtype.val (@hh.injective ⟨x, hx⟩ ⟨y, hy⟩ hxy)
-  have hImgLF := locallyFinite_image_of_embedding hh hFU hFLF
-  obtain ⟨r, hr, -, hsep⟩ := exists_separation_scales_of_locallyFinite_on
-    (fun i => (hFC i).image_of_continuousOn (hcont.mono (hFU i)))
-    (fun i => image_mono (hFU i)) hImgLF (fun _ => zero_lt_one)
+  obtain ⟨r, hr, -, hsep⟩ :=
+    DifferentialGeometry.Topology.exists_positive_separation_margins
+      hh (F := F) hFC hFU hFLF
+      (R := fun i j => Disjoint (F i) (F j)) (fun _ _ h => h)
+      (cap := fun _ => 1) (hmargin := fun _ _ => 1) (c := 1)
+      zero_lt_one (fun _ => zero_lt_one) (fun _ _ _ => le_rfl)
   have hdist (i j : J) (hd : Disjoint (F i) (F j)) {x y : M₁}
       (hx : x ∈ F i) (hy : y ∈ F j) : r i + r j < dist (h x) (h y) := by
-    apply hsep i j ?_ (h x) (mem_image_of_mem h hx) (h y) (mem_image_of_mem h hy)
-    refine Set.disjoint_left.mpr ?_
-    rintro z ⟨a, ha, haz⟩ ⟨b, hb, hbz⟩
-    have hab : a = b := hinj (hFU i ha) (hFU j hb) (haz.trans hbz.symm)
-    exact Set.disjoint_left.mp hd ha (hab.symm ▸ hb)
+    exact (hsep i j hd).2 x hx y hy
   let c (w : VertexIndex 𝒦 𝒦') :=
     min (cap w) (min (r (iCp w)) (min (r (iBd w)) (min (r (iK w)) (r (iP w)))))
   have hc : ∀ w, 0 < c w := fun w =>

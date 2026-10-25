@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
+import DifferentialGeometry.Topology.Quotient.SecondCountable
 
 set_option autoImplicit false
 
@@ -233,60 +234,8 @@ theorem sphereCapQuotientMap_isClosedMap : IsClosedMap B.sphereCapQuotientMap :=
   isClosedMap_quotient_mk_of_isClosed_rel B.sphereCapGluing.isClosed_setOf_rel
 
 instance sphereCapQuotientSecondCountable :
-    SecondCountableTopology B.SphereCapQuotient := by
-  classical
-  let basis := countableBasis (SphereCapCut B)
-  let U : Finset basis → Set (SphereCapCut B) := fun b => ⋃ s ∈ b, (s : Set (SphereCapCut B))
-  let V : Finset basis → Set B.SphereCapQuotient := fun b => (B.sphereCapQuotientMap '' (U b)ᶜ)ᶜ
-  have hU : ∀ b, IsOpen (U b) := by
-    intro b
-    exact isOpen_biUnion fun s => Function.const (s ∈ b)
-      (isOpen_of_mem_countableBasis s.property)
-  have hV : ∀ b, IsOpen (V b) := fun b =>
-    (B.sphereCapQuotientMap_isClosedMap (U b)ᶜ (hU b).isClosed_compl).isOpen_compl
-  have hcount : (range V).Countable := Set.countable_range V
-  apply (isTopologicalBasis_of_isOpen_of_nhds ?_ ?_).secondCountableTopology hcount
-  · rintro A ⟨b, rfl⟩
-    exact hV b
-  · intro q A hq hA
-    let K : Set (SphereCapCut B) := B.sphereCapQuotientMap ⁻¹' {q}
-    have hK : IsCompact K :=
-      (isClosed_singleton.preimage B.sphereCapQuotientMap.continuous).isCompact
-    have hx : ∀ x : K, ∃ b : basis, x.val ∈ b.val ∧ b.val ⊆ B.sphereCapQuotientMap ⁻¹' A := by
-      intro x
-      have hpx : B.sphereCapQuotientMap x.val = q := x.property
-      obtain ⟨b, hb, hxb, hbA⟩ := (isBasis_countableBasis (SphereCapCut B)).isOpen_iff.mp
-        (hA.preimage B.sphereCapQuotientMap.continuous) x.val (by
-          change B.sphereCapQuotientMap x.val ∈ A
-          rw [hpx]
-          exact hq)
-      exact ⟨⟨b, hb⟩, hxb, hbA⟩
-    let b : K → basis := fun x => (hx x).choose
-    have hb : ∀ x : K, x.val ∈ (b x).val ∧ (b x).val ⊆ B.sphereCapQuotientMap ⁻¹' A :=
-      fun x => (hx x).choose_spec
-    obtain ⟨s, hs⟩ := hK.elim_finite_subcover (fun x : K => (b x).val)
-      (fun x => isOpen_of_mem_countableBasis (b x).property) (by
-        intro x hxK
-        exact mem_iUnion.mpr ⟨⟨x, hxK⟩, (hb ⟨x, hxK⟩).1⟩)
-    let t : Finset basis := s.image b
-    have hKU : K ⊆ U t := by
-      intro x hxK
-      obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.mp (hs hxK)
-      exact mem_iUnion₂.mpr ⟨b y, Finset.mem_image.mpr ⟨y, hy, rfl⟩, hxy⟩
-    have hUA : U t ⊆ B.sphereCapQuotientMap ⁻¹' A := by
-      intro x hxU
-      obtain ⟨z, hz, hxz⟩ := mem_iUnion₂.mp hxU
-      obtain ⟨y, hy, hyz⟩ := Finset.mem_image.mp hz
-      rw [← hyz] at hxz
-      exact (hb y).2 hxz
-    refine ⟨V t, mem_range_self t, ?_, ?_⟩
-    · rintro ⟨x, hx, hxq⟩
-      exact hx (hKU hxq)
-    · intro y hy
-      obtain ⟨x, rfl⟩ := B.sphereCapQuotientMap_surjective y
-      apply hUA
-      by_contra hx
-      exact hy ⟨x, hx, rfl⟩
+    SecondCountableTopology B.SphereCapQuotient :=
+  secondCountableTopology_quotient_of_isClosed_rel B.sphereCapGluing.isClosed_setOf_rel
 
 end MixedBoundaryCertificate
 

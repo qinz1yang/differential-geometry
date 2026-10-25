@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Set Metric
-open scoped Manifold ContDiff NNReal
+open scoped _root_.Manifold ContDiff NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 

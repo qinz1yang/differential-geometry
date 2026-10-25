@@ -115,95 +115,25 @@ theorem annular_exact_scale_strainer_explicit {σ θ : ℝ} (hσ : 0 < σ) (hσo
       dist q a + dist a p = dist q p ∧ dist q b + dist b z = dist q z ∧
       π - σ < comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
         (lam * dist a b) := by
-  set L : ℝ := σ⁻¹ with hL
-  have hLpos : 0 < L := inv_pos.mpr hσ
-  have hlam20 : 20 * L ≤ lam := by
-    have h := (le_max_left _ _).trans hlam
-    have he : 2 * L / (1 / 10) = 20 * L := by ring
-    rwa [he] at h
-  have hseg' : ∀ x y : X, ∃ c : Icc (0 : ℝ) 1 → X,
-      c ⟨0, by norm_num⟩ = x ∧ c ⟨1, by norm_num⟩ = y ∧
-        ∀ s t, dist (c s) (c t) = dist x y * dist s t := by
-    intro x y
-    obtain ⟨f, _, h0, h1, hd⟩ := hsegments x y
-    exact ⟨f, h0, h1, hd⟩
-  have hδpos := φ.error_pos
   have hδ1 : δ < 1 / 100 := by
     have h := hδ.trans_le (min_le_left _ _)
     linarith
   have hδ2 : δ < (1 - cos θ) / 600 := by
     have h := (hδ.trans_le (min_le_right _ _)).trans_le (min_le_right _ _)
     linarith
-  set D : ℝ := dist p q with hD
-  have hDpos : 0 < D := by linarith
-  obtain ⟨q', hpq', hlow, hhigh⟩ := φ.exists_outward_point_on_annulus H hsegments
-    (a := 1 / 10) (b := 10) (by norm_num) (by norm_num) (by linarith) (by linarith) ⟨hq1, hq2⟩
-  obtain ⟨z, -, hqz, -, hzq', -, -, -⟩ :=
-    exists_equal_radius_endpoints_with_excess_le hseg' q q' q' dist_nonneg hlow hlow
-  have hpz_low : 2 * D - 15 * δ < dist p z := by
-    have h := dist_triangle p z q'
-    linarith
-  have hpz_up : dist p z ≤ 2 * D := by
-    have h := dist_triangle p q z
-    linarith
-  have hpz_nonneg : 0 ≤ dist p z := dist_nonneg
-  have hqp : dist q p = D := dist_comm q p
-  have hangle0 : π - θ < comparisonAngleNegCurvature ((1 / 60) ^ 2) D D (dist p z) := by
-    apply pi_sub_lt_comparisonAngle_equal (by norm_num) hDpos hpz_nonneg hpz_up
-      (by nlinarith) hθ.le
-    rw [div_lt_iff₀ hDpos]
-    have : 4 * (2 * D - dist p z) < 60 * δ := by linarith
-    nlinarith
-  set s : ℝ := L / lam with hs
+  have hlam20 : 20 * σ⁻¹ ≤ lam := by
+    have h := (le_max_left _ _).trans hlam
+    have he : 2 * σ⁻¹ / (1 / 10) = 20 * σ⁻¹ := by ring
+    rwa [he] at h
+  obtain ⟨a, b, z, hqz, hpz, hangle, hqa, hqb, hap, hbz, hc_low, -⟩ :=
+    exists_annular_strainer_endpoints_of_angle hσ hθ (by linarith [pi_pos])
+      hsegments p o H φ hδ1 hδ2 hcomp q hq1 hq2 lam hlam20
   have hlampos : 0 < lam := lt_of_lt_of_le (by positivity) hlam20
-  have hspos : 0 < s := div_pos hLpos hlampos
-  have hs20 : s ≤ 1 / 20 := by
-    rw [hs, div_le_iff₀ hlampos]
-    linarith
-  have hsD : s ≤ D := by linarith
-  obtain ⟨a, b, hqa, hqb, hap, hbz, -, -⟩ :=
-    exists_equal_radius_endpoints_with_excess_le hseg' q p z hspos.le
-      (by rw [hqp]; exact hsD) (by rw [hqz]; exact hsD)
-  have hmem (x : X) (hx : dist x p < 21) : x ∈ ball p 21 := hx
-  have hpB : p ∈ ball p 21 := mem_ball_self (by norm_num)
-  have hqB : q ∈ ball p 21 := hmem q (by rw [hqp]; linarith)
-  have hzB : z ∈ ball p 21 := hmem z (by rw [dist_comm]; linarith)
-  have haB : a ∈ ball p 21 := hmem a (by rw [hap, hqp]; linarith)
-  have hbB : b ∈ ball p 21 := hmem b (by
-    have h := dist_triangle b q p
-    rw [dist_comm b q, hqb, hqp] at h
-    linarith)
-  have hzq : z ≠ q := by
-    intro h
-    rw [h, dist_self] at hqz
-    linarith
-  have haq : a ≠ q := by
-    intro h
-    rw [h, dist_self] at hqa
-    linarith
-  have hκ : (0 : ℝ) ≤ (1 / 60) ^ 2 := by positivity
-  have hsh1 := comparisonAngleNegCurvature_le_of_shortening_left hκ hcomp hqB haB hpB hzB
-    (by rw [hqa]; exact hspos) hzq (by rw [hqa, hap]; ring)
-  have hsh2 := comparisonAngleNegCurvature_le_of_shortening_right hκ hcomp hqB hbB hzB haB
-    (by rw [hqb]; exact hspos) haq (by rw [hqb, hbz]; ring)
-  have hangle_s : π - θ < comparisonAngleNegCurvature ((1 / 60) ^ 2) s s (dist a b) := by
-    have h0 : π - θ < comparisonAngleNegCurvature ((1 / 60) ^ 2) (dist q p) (dist q z)
-        (dist p z) := by rw [hqp, hqz]; exact hangle0
-    have h := (h0.trans_le hsh1).trans_le hsh2
-    rwa [hqa, hqb] at h
-  have hab_up : dist a b ≤ 2 * s := by
-    have h := dist_triangle a q b
-    rw [dist_comm a q, hqa, hqb] at h
-    linarith
-  have hchord := two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature hκ hspos
-    dist_nonneg hab_up hθ.le (by linarith [pi_pos]) hangle_s
-  have hlams : lam * s = L := by
-    rw [hs]
-    field_simp
-  have hc_low : 2 * L * cos (θ / 2) < lam * dist a b := by nlinarith
-  refine ⟨a, b, z, hqz, by linarith, by rw [hqp, hqz]; exact hangle0, hqa, hqb,
-    by rw [hqa, hap]; ring, by rw [hqb, hbz]; ring, ?_⟩
-  rw [hqa, hqb, hlams]
+  refine ⟨a, b, z, hqz, hpz, hangle, hqa, hqb, hap, hbz, ?_⟩
+  rw [hqa, hqb]
+  have harg : lam * (σ⁻¹ / lam) = σ⁻¹ := by
+    field_simp [hlampos.ne']
+  rw [harg]
   exact pi_sub_lt_comparisonAngleNegCurvature_of_annularStrainerSide_lt hσ hσone
     (hθside.trans hc_low)
 

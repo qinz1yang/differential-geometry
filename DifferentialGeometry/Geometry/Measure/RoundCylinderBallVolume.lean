@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 import DifferentialGeometry.Geometry.Metric.CylinderRotation
 import DifferentialGeometry.Geometry.Metric.Product.Completeness
 import DifferentialGeometry.Geometry.Metric.Pullback.Completeness
+import DifferentialGeometry.Geometry.Measure.BallVolume
+import DifferentialGeometry.Geometry.Measure.Isometry
 
 noncomputable section
 
@@ -36,33 +38,78 @@ theorem riemannianVolumeMeasure_roundCylinder_ball_eq
       riemannianVolumeMeasure ((𝓡 n).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ)
         (roundCylinderMetric (E := E) (n := n))
         (riemannianBallOf (roundCylinderMetric (E := E) (n := n)) q r) := by
-  let e := (ℝ ∙ ((p.1 : E) - q.1))ᗮ.reflection
-  let Φ := roundCylinderDiffeomorph (n := n) e (q.2 - p.2)
-  have hΦ : Φ p = q := by
-    rw [roundCylinderDiffeomorph_apply]
+  let I := (𝓡 n).prod 𝓘(ℝ)
+  let M := Metric.sphere (0 : E) 1 × ℝ
+  let g := roundCylinderMetric (E := E) (n := n)
+  let G := (E ≃ₗᵢ[ℝ] E) × Multiplicative ℝ
+  let μ := riemannianVolumeMeasure I M g
+  let smulFun : G → M → M :=
+    fun a x => (sphereDiffeo (n := n) a.1 x.1, a.2.toAdd + x.2)
+  let action : MulAction G M :=
+    { toSMul := ⟨smulFun⟩
+      one_smul := by
+        intro x
+        change smulFun 1 x = x
+        apply Prod.ext
+        · apply Subtype.ext
+          change (sphereDiffeo (n := n) (1 : E ≃ₗᵢ[ℝ] E) x.1 : E) = (x.1 : E)
+          rw [sphereDiffeo_coe]
+          simp
+        · change (0 : ℝ) + x.2 = x.2
+          simp
+      mul_smul := by
+        intro a b x
+        change smulFun (a * b) x = smulFun a (smulFun b x)
+        apply Prod.ext
+        · apply Subtype.ext
+          change (sphereDiffeo (n := n) (a.1 * b.1) x.1 : E) =
+            (sphereDiffeo (n := n) a.1 (sphereDiffeo (n := n) b.1 x.1) : E)
+          simp only [sphereDiffeo_coe, LinearIsometryEquiv.coe_mul, Function.comp_apply]
+        · change (a.2 * b.2).toAdd + x.2 = a.2.toAdd + (b.2.toAdd + x.2)
+          rw [toAdd_mul, add_assoc] }
+  have hiso : ∀ a : G, ∀ y z : M,
+      riemannianEDistOf g (action.smul a y) (action.smul a z) =
+        riemannianEDistOf g y z := by
+    intro a y z
+    let Φ := roundCylinderDiffeomorph (n := n) a.1 a.2.toAdd
+    have hy : action.smul a y = Φ y := by
+      change (sphereDiffeo (n := n) a.1 y.1, a.2.toAdd + y.2) = Φ y
+      rw [roundCylinderDiffeomorph_apply]
+    have hz : action.smul a z = Φ z := by
+      change (sphereDiffeo (n := n) a.1 z.1, a.2.toAdd + z.2) = Φ z
+      rw [roundCylinderDiffeomorph_apply]
+    rw [hy, hz]
+    have h := Diffeomorph.pullbackMetric_edist (I := I) (M := M) g Φ y z
+    rw [pullback_roundCylinderMetric_roundCylinderDiffeomorph] at h
+    exact h.symm
+  have hvol : ∀ a : G, MeasurePreserving (fun y : M => action.smul a y) μ μ := by
+    intro a
+    let Φ := roundCylinderDiffeomorph (n := n) a.1 a.2.toAdd
+    have hfun : (fun y : M => action.smul a y) = ⇑Φ := by
+      funext y
+      change (sphereDiffeo (n := n) a.1 y.1, a.2.toAdd + y.2) = Φ y
+      rw [roundCylinderDiffeomorph_apply]
+    rw [hfun]
+    exact measurePreserving_diffeomorph_of_riemannian_distance_eq g g Φ (fun y z => by
+      have h := Diffeomorph.pullbackMetric_edist (I := I) (M := M) g Φ y z
+      rw [pullback_roundCylinderMetric_roundCylinderDiffeomorph] at h
+      exact h.symm)
+  have htrans : ∀ x y : M, ∃ a : G, action.smul a x = y := by
+    intro x y
+    let e := (ℝ ∙ ((x.1 : E) - y.1))ᗮ.reflection
+    refine ⟨(e, Multiplicative.ofAdd (y.2 - x.2)), ?_⟩
     apply Prod.ext
     · apply Subtype.ext
+      change (sphereDiffeo (n := n) e x.1 : E) = (y.1 : E)
+      rw [sphereDiffeo_coe]
       exact Submodule.reflection_sub
-        ((mem_sphere_zero_iff_norm.mp p.1.property).trans
-          (mem_sphere_zero_iff_norm.mp q.1.property).symm)
-    · dsimp only
+        ((mem_sphere_zero_iff_norm.mp x.1.property).trans
+          (mem_sphere_zero_iff_norm.mp y.1.property).symm)
+    · change (y.2 - x.2) + x.2 = y.2
       ring
-  let g := roundCylinderMetric (E := E) (n := n)
-  have hmetric : Diffeomorph.pullbackMetric g Φ = g :=
-    pullback_roundCylinderMetric_roundCylinderDiffeomorph e _
-  have hpre : Φ.symm ⁻¹' riemannianBallOf g p r = riemannianBallOf g q r := by
-    ext x
-    have hd := Diffeomorph.pullbackMetric_edist g Φ p (Φ.symm x)
-    rw [hmetric, hΦ, Φ.apply_symm_apply] at hd
-    change riemannianEDistOf g p (Φ.symm x) < ENNReal.ofReal r ↔
-      riemannianEDistOf g q x < ENNReal.ofReal r
-    rw [hd]
-  have hμ := riemannianVolumeMeasure_pullback g Φ
-  rw [hmetric] at hμ
-  have hh := congrArg (fun μ => μ (riemannianBallOf g p r)) hμ
-  rw [Measure.map_apply Φ.symm.continuous.measurable (roundCylinder_ball_isOpen p r).measurableSet,
-    hpre] at hh
-  exact hh
+  exact (letI : MulAction G M := action
+    riemannianVolumeMeasure_ball_eq_of_transitive_isometry (I := I) (M := M)
+      (G := G) g hiso hvol htrans p q r)
 
 theorem exists_pos_le_riemannianVolumeMeasure_roundCylinder_ball
     {r : ℝ} (hr : 0 < r) :

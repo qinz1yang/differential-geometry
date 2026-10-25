@@ -1,4 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.FiniteOrder
+import DifferentialGeometry.Analysis.Calculus.ContDiff.PartialDerivative
+import DifferentialGeometry.Topology.MetricSpace.ClosedBallTime
+import DifferentialGeometry.Analysis.ODE.Flow.VariationalEquation
 
 noncomputable section
 
@@ -11,18 +14,6 @@ namespace ODE
 namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-
-section AugmentedVectorFieldDefinition
-
-def augmentedVectorField (f : ℝ → E → E) : ℝ → (E × (E →L[ℝ] E)) → (E × (E →L[ℝ] E)) :=
-  fun t p => (f t p.1, ((fderiv ℝ (f t) p.1).comp p.2))
-
-omit [CompleteSpace E] in
-@[simp]
-lemma augmentedVectorField_apply (f : ℝ → E → E) (t : ℝ) (x : E) (Z : E →L[ℝ] E) :
-    augmentedVectorField f t (x, Z) = (f t x, ((fderiv ℝ (f t) x).comp Z)) := rfl
-
-end AugmentedVectorFieldDefinition
 
 section PartialFDerivSmoothness
 
@@ -42,35 +33,9 @@ lemma partial_fderiv_eq_comp_inr_on_univ
 omit [CompleteSpace E] in
 theorem contDiffOn_partial_fderiv_of_succ
     {k : ℕ∞} (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) (Set.univ : Set (ℝ × E))) :
-    ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) (Set.univ : Set (ℝ × E)) := by
-  have hfderiv_Ck : ContDiffOn ℝ k (fderiv ℝ (uncurry f)) (Set.univ : Set (ℝ × E)) := by
-    have h : ContDiffOn ℝ k (fderiv ℝ (uncurry f)) (Set.univ : Set (ℝ × E)) :=
-      hf_succ.fderiv_of_isOpen isOpen_univ le_rfl
-    exact h
-  set postL : ((ℝ × E) →L[ℝ] E) →L[ℝ] (E →L[ℝ] E) :=
-    (ContinuousLinearMap.compL ℝ E (ℝ × E) E).flip
-      (ContinuousLinearMap.inr ℝ ℝ E) with hpostL_def
-  have hpostL_apply : ∀ R : (ℝ × E) →L[ℝ] E,
-      postL R = R.comp (ContinuousLinearMap.inr ℝ ℝ E) := by
-    intro R
-    rfl
-  have hcomp_Ck : ContDiffOn ℝ k
-      (fun p : ℝ × E => postL (fderiv ℝ (uncurry f) p)) (Set.univ : Set (ℝ × E)) :=
-    hfderiv_Ck.continuousLinearMap_comp postL
-  have heq : ∀ p ∈ (Set.univ : Set (ℝ × E)),
-      fderiv ℝ (f p.1) p.2 = postL (fderiv ℝ (uncurry f) p) := by
-    intro p _
-    have hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)) := by
-      have h1 : (1 : ℕ∞) ≤ k + 1 := by
-        calc (1 : ℕ∞) = 0 + 1 := by simp
-          _ ≤ k + 1 := by gcongr; exact bot_le
-      have h1' : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast h1
-      have := hf_succ.of_le h1'
-      simpa using this
-    have h := partial_fderiv_eq_comp_inr_on_univ hf_C1 p
-    rw [hpostL_apply]
-    exact h
-  exact hcomp_Ck.congr heq
+    ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) (Set.univ : Set (ℝ × E)) :=
+  DifferentialGeometry.Analysis.Calculus.contDiffOn_partialFDeriv_of_succ
+    isOpen_univ hf_succ
 
 omit [CompleteSpace E] in
 lemma partial_fderiv_eq_comp_inr_on_open
@@ -88,33 +53,8 @@ omit [CompleteSpace E] in
 theorem contDiffOn_partial_fderiv_of_succ_local
     {k : ℕ∞} {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)
     (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) Ω) :
-    ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) Ω := by
-  have hfderiv_Ck : ContDiffOn ℝ k (fderiv ℝ (uncurry f)) Ω :=
-    hf_succ.fderiv_of_isOpen hΩ le_rfl
-  set postL : ((ℝ × E) →L[ℝ] E) →L[ℝ] (E →L[ℝ] E) :=
-    (ContinuousLinearMap.compL ℝ E (ℝ × E) E).flip
-      (ContinuousLinearMap.inr ℝ ℝ E) with hpostL_def
-  have hpostL_apply : ∀ R : (ℝ × E) →L[ℝ] E,
-      postL R = R.comp (ContinuousLinearMap.inr ℝ ℝ E) := by
-    intro R
-    rfl
-  have hcomp_Ck : ContDiffOn ℝ k
-      (fun p : ℝ × E => postL (fderiv ℝ (uncurry f) p)) Ω :=
-    hfderiv_Ck.continuousLinearMap_comp postL
-  have heq : ∀ p ∈ Ω,
-      fderiv ℝ (f p.1) p.2 = postL (fderiv ℝ (uncurry f) p) := by
-    intro p hp
-    have hf_C1 : ContDiffOn ℝ 1 (uncurry f) Ω := by
-      have h1 : (1 : ℕ∞) ≤ k + 1 := by
-        calc (1 : ℕ∞) = 0 + 1 := by simp
-          _ ≤ k + 1 := by gcongr; exact bot_le
-      have h1' : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by
-        exact_mod_cast h1
-      exact hf_succ.of_le h1'
-    have h := partial_fderiv_eq_comp_inr_on_open hΩ hf_C1 p hp
-    rw [hpostL_apply]
-    exact h
-  exact hcomp_Ck.congr heq
+    ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) Ω :=
+  DifferentialGeometry.Analysis.Calculus.contDiffOn_partialFDeriv_of_succ hΩ hf_succ
 
 end PartialFDerivSmoothness
 
@@ -127,73 +67,8 @@ theorem augmentedVectorField_uncurry_contDiff
     {k : ℕ∞} (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) (Set.univ : Set (ℝ × E))) :
     ContDiffOn ℝ k (uncurry (augmentedVectorField f))
       (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
-  set proj1 : ℝ × (E × (E →L[ℝ] E)) → ℝ × E := fun q => (q.1, q.2.1) with hproj1_def
-  have hproj1_Ck : ContDiffOn ℝ k proj1 (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
-    refine ContDiffOn.prodMk ?_ ?_
-    · exact contDiff_fst.contDiffOn
-    · exact (contDiff_fst.comp contDiff_snd).contDiffOn
-  have hmaps1 : MapsTo proj1 (Set.univ : Set (ℝ × (E × (E →L[ℝ] E))))
-      (Set.univ : Set (ℝ × E)) := fun _ _ => mem_univ _
-  have hf_Ck : ContDiffOn ℝ k (uncurry f) (Set.univ : Set (ℝ × E)) := by
-    have h_le : ((k : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by
-      have hk_le : (k : ℕ∞) ≤ k + 1 := le_self_add
-      exact_mod_cast hk_le
-    exact hf_succ.of_le h_le
-  have hcomp1 : ContDiffOn ℝ k (uncurry f ∘ proj1)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := hf_Ck.comp hproj1_Ck hmaps1
-  have heq1 : (fun q : ℝ × (E × (E →L[ℝ] E)) => f q.1 q.2.1) = uncurry f ∘ proj1 := by
-    funext q; rfl
-  have hC1 : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) => f q.1 q.2.1)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by rw [heq1]; exact hcomp1
-  have hpartial_Ck := contDiffOn_partial_fderiv_of_succ hf_succ
-  have hA_Ck : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      fderiv ℝ (f q.1) q.2.1) (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
-    have hcomp := hpartial_Ck.comp hproj1_Ck hmaps1
-    have heq : (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) ∘ proj1
-        = (fun q : ℝ × (E × (E →L[ℝ] E)) => fderiv ℝ (f q.1) q.2.1) := by
-      funext q; rfl
-    rw [← heq]; exact hcomp
-  have hZ_Ck : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) => q.2.2)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) :=
-    (contDiff_snd.comp contDiff_snd).contDiffOn
-  have hpair_Ck : ContDiffOn ℝ k
-      (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-        ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E)))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := hA_Ck.prodMk hZ_Ck
-  have hbilin_smooth : ContDiff ℝ (k : ℕ∞)
-      (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) :=
-    (isBoundedBilinearMap_comp (𝕜 := ℝ) (E := E) (F := E) (G := E)).contDiff
-  have hbilin_Ck : ContDiffOn ℝ k
-      (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2)
-      (Set.univ : Set ((E →L[ℝ] E) × (E →L[ℝ] E))) := hbilin_smooth.contDiffOn
-  have hmaps_pair : MapsTo (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E)))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E))))
-      (Set.univ : Set ((E →L[ℝ] E) × (E →L[ℝ] E))) := fun _ _ => mem_univ _
-  have hC2_pre : ContDiffOn ℝ k
-      ((fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) ∘
-       (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-        ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E))))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) :=
-    hbilin_Ck.comp hpair_Ck hmaps_pair
-  have heq2 : ((fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) ∘
-        (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-         ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E))))
-      = (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-          (fderiv ℝ (f q.1) q.2.1).comp q.2.2) := by
-    funext q; rfl
-  have hC2 : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      (fderiv ℝ (f q.1) q.2.1).comp q.2.2)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by rw [heq2] at hC2_pre; exact hC2_pre
-  have hpair_final : ContDiffOn ℝ k
-      (fun q : ℝ × (E × (E →L[ℝ] E)) => (f q.1 q.2.1, (fderiv ℝ (f q.1) q.2.1).comp q.2.2))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := hC1.prodMk hC2
-  have heq_final : (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      (f q.1 q.2.1, (fderiv ℝ (f q.1) q.2.1).comp q.2.2))
-      = uncurry (augmentedVectorField f) := by
-    funext q; rfl
-  rw [heq_final] at hpair_final
-  exact hpair_final
+  have h := contDiffOn_augmentedVectorField (f := f) (k := k) isOpen_univ hf_succ
+  simpa using h
 
 omit [CompleteSpace E] in
 theorem augmentedVectorField_uncurry_continuousOn_of_C1
@@ -857,50 +732,38 @@ theorem exists_uniform_time_containment
     ∃ ρ_c > 0, ∃ T_c > 0, ρ_c ≤ ρ₀ ∧ Icc (t₀ - T_c) (t₀ + T_c) ⊆ Icc tmin tmax ∧
       ∀ x ∈ closedBall x₀ ρ_c, ∀ t ∈ Ioo (t₀ - T_c) (t₀ + T_c),
         Ψ (x, t) ∈ closedBall x₀ ρ_b := by
-  have hcompact : IsCompact (closedBall x₀ ρ₀ ×ˢ Icc tmin tmax) :=
-    (isCompact_closedBall x₀ ρ₀).prod isCompact_Icc
-  have huc : UniformContinuousOn Ψ (closedBall x₀ ρ₀ ×ˢ Icc tmin tmax) :=
-    hcompact.uniformContinuousOn_of_continuous hΨ_cont
-  rw [Metric.uniformContinuousOn_iff] at huc
-  obtain ⟨δ, hδ_pos, hδ⟩ := huc (ρ_b / 2) (by positivity)
-  set ρ_c : ℝ := min ρ₀ (ρ_b / 2) with hρ_c_def
-  have hρ_c_pos : 0 < ρ_c := lt_min hρ₀_pos (by positivity)
-  have hρ_c_le : ρ_c ≤ ρ₀ := min_le_left _ _
-  have hρ_c_le_b : ρ_c ≤ ρ_b / 2 := min_le_right _ _
+  obtain ⟨ρ_c, hρ_c_pos, hρ_c_le, T_c, hT_c_pos, hmaps⟩ :=
+    DifferentialGeometry.Topology.exists_closedBall_time_mapsTo (X := E) (x0 := x₀)
+      (rho0 := ρ₀) (tmin := tmin) (tmax := tmax) (t0 := t₀)
+      hρ₀_pos ht₀ (Psi := Ψ) hΨ_cont hΨ_initial (rho_b := ρ_b) hρ_b_pos
   set d : ℝ := min (t₀ - tmin) (tmax - t₀) with hd_def
   have hd_pos : 0 < d := lt_min (by linarith [ht₀.1]) (by linarith [ht₀.2])
-  set T_c : ℝ := min (δ / 2) (d / 2) with hT_c_def
-  have hT_c_pos : 0 < T_c := lt_min (by linarith) (by linarith)
-  have hT_c_lt_δ : T_c < δ := by
-    calc T_c ≤ δ / 2 := min_le_left _ _
-      _ < δ := by linarith
-  have hsub : Icc (t₀ - T_c) (t₀ + T_c) ⊆ Icc tmin tmax := by
+  set T_c' : ℝ := min T_c d with hT_c'_def
+  have hT_c'_pos : 0 < T_c' := lt_min hT_c_pos hd_pos
+  have hT_c'_le_T : T_c' ≤ T_c := min_le_left _ _
+  have hsub : Icc (t₀ - T_c') (t₀ + T_c') ⊆ Icc tmin tmax := by
     apply Icc_subset_Icc
-    · have hh : d ≤ t₀ - tmin := min_le_left _ _
-      have ht : T_c ≤ d / 2 := min_le_right _ _
+    · have hd_le : d ≤ t₀ - tmin := by
+        rw [hd_def]
+        exact min_le_left _ _
+      have hT_le : T_c' ≤ t₀ - tmin := le_trans (min_le_right _ _) hd_le
       linarith
-    · have hh : d ≤ tmax - t₀ := min_le_right _ _
-      have ht : T_c ≤ d / 2 := min_le_right _ _
+    · have hd_le : d ≤ tmax - t₀ := by
+        rw [hd_def]
+        exact min_le_right _ _
+      have hT_le : T_c' ≤ tmax - t₀ := le_trans (min_le_right _ _) hd_le
       linarith
-  refine ⟨ρ_c, hρ_c_pos, T_c, hT_c_pos, hρ_c_le, hsub, ?_⟩
+  refine ⟨ρ_c, hρ_c_pos, T_c', hT_c'_pos, hρ_c_le, hsub, ?_⟩
   intro x hx t ht
-  have hx₀ : x ∈ closedBall x₀ ρ₀ := closedBall_subset_closedBall hρ_c_le hx
-  have ht_Icc : t ∈ Icc tmin tmax := hsub (Ioo_subset_Icc_self ht)
-  have ht₀_Icc : t₀ ∈ Icc tmin tmax := ⟨le_of_lt ht₀.1, le_of_lt ht₀.2⟩
-  have hmem1 : ((x, t) : E × ℝ) ∈ closedBall x₀ ρ₀ ×ˢ Icc tmin tmax := ⟨hx₀, ht_Icc⟩
-  have hmem2 : ((x, t₀) : E × ℝ) ∈ closedBall x₀ ρ₀ ×ˢ Icc tmin tmax := ⟨hx₀, ht₀_Icc⟩
-  have hdist_xt : dist ((x, t) : E × ℝ) (x, t₀) < δ := by
-    rw [Prod.dist_eq]
-    simp only [dist_self, max_eq_right (dist_nonneg)]
-    rw [Real.dist_eq, abs_lt]
-    exact ⟨by linarith [ht.1, hT_c_lt_δ], by linarith [ht.2, hT_c_lt_δ]⟩
-  have hclose : dist (Ψ (x, t)) (Ψ (x, t₀)) < ρ_b / 2 := hδ _ hmem1 _ hmem2 hdist_xt
-  rw [hΨ_initial x hx₀] at hclose
-  rw [mem_closedBall]
-  have hx_dist : dist x x₀ ≤ ρ_b / 2 := le_trans (mem_closedBall.mp hx) hρ_c_le_b
-  calc dist (Ψ (x, t)) x₀ ≤ dist (Ψ (x, t)) x + dist x x₀ := dist_triangle _ _ _
-    _ ≤ ρ_b / 2 + ρ_b / 2 := add_le_add (le_of_lt hclose) hx_dist
-    _ = ρ_b := by ring
+  have ht1 : t₀ - T_c' < t := ht.1
+  have ht2 : t < t₀ + T_c' := ht.2
+  exact hmaps x hx t (by
+    have ht_abs : |t - t₀| < T_c' := by
+      rw [abs_lt]
+      constructor
+      · linarith
+      · linarith
+    exact lt_of_lt_of_le ht_abs hT_c'_le_T)
 
 end UniformContainment
 

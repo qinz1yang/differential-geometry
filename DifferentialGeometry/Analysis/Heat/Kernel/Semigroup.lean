@@ -14,7 +14,7 @@ open Parabolic.TensorSpectral (eigenvectorSmooth)
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2 (TensorL2)
 open DifferentialGeometry.Analysis.Laplacian (smoothToLp smoothToLp_apply)
-open scoped Manifold ContDiff _root_.InnerProductSpace
+open scoped _root_.Manifold ContDiff _root_.InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

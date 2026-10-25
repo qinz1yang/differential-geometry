@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -153,7 +154,7 @@ theorem circle_centered {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < 
     have hsm : mvfderiv 𝓘(ℝ, E3)
         (fun y => (ρ j / ρ i) • cgpCircleCoord P.toLocalChartFamily j hj y) y w =
         (ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) y w :=
-      mvfderiv_clm_comp hdiff ((ρ j / ρ i) • ContinuousLinearMap.id ℝ ℝ²) w
+      DifferentialGeometry.Analysis.mvfderiv_clm_comp ((ρ j / ρ i) • ContinuousLinearMap.id ℝ ℝ²) hdiff w
     rw [hsm]
     exact (hTC y hy).2 w
   have hc := centered_c1_of_pointwise_derivative g hmetric

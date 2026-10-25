@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.UniformRampFrontier
+import DifferentialGeometry.Topology.Covering.AddCircleLift
 
 noncomputable section
 
@@ -30,55 +31,16 @@ private theorem productCurve_slice_sub_const_of_map_eq_initialRamp (c : ProductC
     have hz : ContDiffOn ℝ ∞ (fun z : ℝ => (z, t)) univ := by fun_prop
     have h := hc.2.comp hz (fun z _ => ⟨mem_univ z, mem_singleton t⟩)
     exact continuousOn_univ.mp h.continuousOn
-  have hcont : Continuous fun x : ℝ => c.y x t - x := hcy.sub continuous_id
-  have hint : ∀ x, ∃ n : ℤ, c.y x t - x = (n : ℝ) := by
+  have hcoe : ∀ x : ℝ, ((c.y x t - x : ℝ) : Surgery.Topology.Circle) = 0 := by
     intro x
-    have hcoe : ((c.y x t - x : ℝ) : Surgery.Topology.Circle) = 0 := by
-      rw [AddCircle.coe_sub, c.lift_eq x t, hmap (x : Surgery.Topology.Circle)]
-      simp
-    obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp hcoe
-    exact ⟨n, by simpa using hn.symm⟩
-  have hconst : ∀ x, c.y x t - x = c.y 0 t - 0 := by
-    intro x
-    obtain ⟨n, hn⟩ := hint x
-    obtain ⟨m, hm⟩ := hint 0
-    have hnm : n = m := by
-      by_contra hne
-      rcases lt_or_gt_of_ne hne with hlt | hgt
-      · have hmem : (c.y x t - x) + 1 / 2 ∈
-            Set.Icc (c.y x t - x) (c.y 0 t - 0) := by
-          refine ⟨by linarith, ?_⟩
-          have h1 : n + 1 ≤ m := by omega
-          have h2 : (n : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast h1
-          rw [hn, hm]
-          linarith
-        obtain ⟨z, _, hz⟩ := isPreconnected_univ.intermediate_value (Set.mem_univ x)
-          (Set.mem_univ 0) hcont.continuousOn hmem
-        obtain ⟨nz, hnz⟩ := hint z
-        have hz' : (nz : ℝ) = (n : ℝ) + 1 / 2 := by
-          rw [← hnz]
-          simpa only [hn] using hz
-        have hcast : ((2 * nz : ℤ) : ℝ) = ((2 * n + 1 : ℤ) : ℝ) := by push_cast; linarith
-        have hzi : 2 * nz = 2 * n + 1 := Int.cast_inj.mp hcast
-        omega
-      · have hmem : (c.y 0 t - 0) + 1 / 2 ∈
-            Set.Icc (c.y 0 t - 0) (c.y x t - x) := by
-          refine ⟨by linarith, ?_⟩
-          have h1 : m + 1 ≤ n := by omega
-          have h2 : (m : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast h1
-          rw [hn, hm]
-          linarith
-        obtain ⟨z, _, hz⟩ := isPreconnected_univ.intermediate_value (Set.mem_univ 0)
-          (Set.mem_univ x) hcont.continuousOn hmem
-        obtain ⟨nz, hnz⟩ := hint z
-        have hz' : (nz : ℝ) = (m : ℝ) + 1 / 2 := by
-          rw [← hnz]
-          simpa only [hm] using hz
-        have hcast : ((2 * nz : ℤ) : ℝ) = ((2 * m + 1 : ℤ) : ℝ) := by push_cast; linarith
-        have hzi : 2 * nz = 2 * m + 1 := Int.cast_inj.mp hcast
-        omega
-    rw [hn, hm, hnm]
-  exact ⟨c.y 0 t, fun x => by linarith [hconst x]⟩
+    rw [AddCircle.coe_sub, c.lift_eq x t, hmap (x : Surgery.Topology.Circle)]
+    simp
+  obtain ⟨k, hk⟩ :=
+    DifferentialGeometry.Topology.sub_eq_const_of_coe_eq hcy continuous_id hcoe
+  exact ⟨k, fun x => by
+    have h := hk x
+    simp only [id_eq] at h
+    linarith⟩
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ Q] [SigmaCompactSpace Q]
   hT2 hCompact hConnected hBoundary in

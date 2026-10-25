@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
+import DifferentialGeometry.Geometry.Connection.Hessian.ConnectionDifference
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -89,59 +91,17 @@ theorem abstractHessian_eq_inner_cov_gradFun_extend [I.Boundaryless]
     g.inner x ((LeviCivita (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x v) w =
       abstractHessian (I := I) g f x v w := by
-  classical
-  set V : Π b : M, TangentSpace I b := FiberBundle.extend E v with hV_def
-  set W : Π b : M, TangentSpace I b := FiberBundle.extend E w with hW_def
-  have hVx : V x = v := by simp [V]
-  have hWx : W x = w := by simp [W]
-  have hV_at : MDiffAt (T% V) x := mdifferentiableAt_extend ..
-  have hW_at : MDiffAt (T% W) x := mdifferentiableAt_extend ..
-  set cov := LeviCivita (I := I) g with hcov
-  set θ : Π b : M, TangentSpace I b →L[ℝ] ℝ := mvfderiv (I := I) f with hθ_def
-  have h_grad_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y
-        (gradFun (I := I) g f y)) :=
-    gradFun_contMDiff_total (I := I) g hf
-  have h_grad_at : MDiffAt (T% (fun b => gradFun (I := I) g f b)) x :=
-    (h_grad_smooth x).mdifferentiableAt (by simp)
-  have hθ_at : MDiffAtCotangent θ x := by
-    have hext_smooth :=
-      cotangentCov_mvfderiv_smooth (I := I) hf
-    exact (hext_smooth x).mdifferentiableAt (by simp)
-  have hpair_W := cotangentCov_dualPairing cov hθ_at hW_at v
-  have h_eq_fn : (fun b : M => mvfderiv (I := I) f b (W b)) =
-      (fun b : M => g.inner b (gradFun (I := I) g f b) (W b)) := by
-    funext b
-    exact (gradFun_metricDual_mvfderiv (I := I) g f b (W b)).symm
-  have hmc :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply h_grad_at hW_at v
-  have hmc' : mvfderiv (I := I) (fun b => g.inner b (gradFun (I := I) g f b) (W b)) x v =
-      g.inner x (cov.toFun (fun b => gradFun (I := I) g f b) x v) (W x) +
-        g.inner x (gradFun (I := I) g f x) (cov.toFun W x v) := by
-    have hext_eq : mvfderiv (I := I)
-        (fun b => g.inner b (gradFun (I := I) g f b) (W b)) x v =
-          (mfderiv I 𝓘(ℝ) (fun b : M => g.inner b (gradFun (I := I) g f b) (W b)) x) v := rfl
-    rw [hext_eq, hmc]
-  have h_lhs_eq : mvfderiv (I := I) (fun b : M => θ b (W b)) x v =
-      mvfderiv (I := I) (fun b : M => g.inner b (gradFun (I := I) g f b) (W b)) x v := by
-    have h_eq : (fun b : M => θ b (W b)) =
-        (fun b : M => g.inner b (gradFun (I := I) g f b) (W b)) := h_eq_fn
-    rw [h_eq]
-  rw [h_lhs_eq] at hpair_W
-  have h_grad_inner :
-      g.inner x (gradFun (I := I) g f x) (cov.toFun W x v) =
-        θ x (cov.toFun W x v) := by
-    rw [gradFun_metricDual_mvfderiv (I := I) g f x (cov.toFun W x v)]
-  have hkey :
-      g.inner x (cov.toFun (fun b => gradFun (I := I) g f b) x v) (W x) =
-        ((cotangentCov cov).toFun θ x v) (W x) := by
-    have hlhs := hmc'
-    rw [h_grad_inner] at hlhs
-    have h := hlhs.symm.trans hpair_W
-    linarith [h]
-  rw [hWx] at hkey
-  rw [hkey]
-  rfl
+  have hbridge :
+      abstractHessian (I := I) g f x =
+        (CovariantDerivative.trivial I M ℝ).hessian
+          (LeviCivita (I := I) g) f x := by
+    rw [CovariantDerivative.hessian_trivial_eq_cotangentCov (I := I)
+      (LeviCivita (I := I) g) (hf.contMDiffAt.of_le (by norm_num))]
+    rfl
+  rw [hbridge]
+  exact (CovariantDerivative.hessian_eq_inner_cov_gradient_of_metricCompatible
+    (I := I) g (LeviCivita (I := I) g) (LeviCivita_isMetricCompatible (I := I) g)
+    hf x v w).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -814,6 +774,20 @@ theorem hessFun_eq_abstract [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+private lemma hessFun_eq_trivial_hessian_of_contMDiff [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M)
+    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
+    (v w : TangentSpace I x) :
+    hessFun (I := I) g f x v w =
+      (CovariantDerivative.trivial I M ℝ).hessian
+        (LeviCivita (I := I) g) f x v w := by
+  rw [hessFun_eq_abstract (I := I) g hf x v w]
+  exact congrArg (fun L => L v w)
+    (CovariantDerivative.hessian_trivial_eq_cotangentCov (I := I)
+      (LeviCivita (I := I) g) (hf.contMDiffAt.of_le (by norm_num))).symm
+
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
 theorem hessFun_eq_cov_grad [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
@@ -973,53 +947,6 @@ theorem hessFun_add_const [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private theorem hessFun_sub_eq_neg_mvfderiv_connectionDifference_of_contMDiff
-    [I.Boundaryless]
-    (g g' : SmoothRiemannianMetric I M)
-    {f : M → Real} (hf : ContMDiff I 𝓘(Real, Real) ∞ f)
-    (x : M) (v w : TangentSpace I x) :
-    hessFun (I := I) g f x v w - hessFun (I := I) g' f x v w =
-      -mvfderiv (I := I) f x
-        (CovariantDerivative.difference
-          (LeviCivita (I := I) g) (LeviCivita (I := I) g') x w v) := by
-  obtain ⟨Y, hY⟩ :=
-    ContMDiffSection.exists_eq_at
-      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x w
-  have htheta : MDiffAtCotangent (mvfderiv (I := I) f) x :=
-    ((cotangentCov_mvfderiv_smooth (I := I) hf) x).mdifferentiableAt (by simp)
-  have hYmd : MDiffAt (T% (fun y : M ↦ Y y)) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hgPair := cotangentCov_dualPairing
-    (LeviCivita (I := I) g) htheta hYmd v
-  have hg'Pair := cotangentCov_dualPairing
-    (LeviCivita (I := I) g') htheta hYmd v
-  have hdiff := IsCovariantDerivativeOn.difference_apply
-    (LeviCivita (I := I) g).isCovariantDerivativeOnUniv
-    (LeviCivita (I := I) g').isCovariantDerivativeOnUniv
-    (x := x) (Set.mem_univ x) (σ := fun y : M ↦ Y y) hYmd
-  have hdiffv := congrArg (fun A => A v) hdiff
-  rw [hessFun_eq_abstract (I := I) g hf x v w,
-    hessFun_eq_abstract (I := I) g' hf x v w]
-  change
-    ((cotangentCov (LeviCivita (I := I) g)).toFun
-          (mvfderiv (I := I) f) x v) w -
-        ((cotangentCov (LeviCivita (I := I) g')).toFun
-          (mvfderiv (I := I) f) x v) w = _
-  rw [← hY]
-  change
-    ((cotangentCov (LeviCivita (I := I) g)).toFun
-          (mvfderiv (I := I) f) x v) (Y x) -
-        ((cotangentCov (LeviCivita (I := I) g')).toFun
-          (mvfderiv (I := I) f) x v) (Y x) = _
-  rw [show CovariantDerivative.difference
-      (LeviCivita (I := I) g) (LeviCivita (I := I) g') x (Y x) v =
-        (LeviCivita (I := I) g).toFun (fun y : M ↦ Y y) x v -
-          (LeviCivita (I := I) g').toFun (fun y : M ↦ Y y) x v from hdiffv]
-  rw [map_sub]
-  linarith
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
 theorem hessFun_sub_eq_neg_mvfderiv_connectionDifference [I.Boundaryless]
     (g g' : SmoothRiemannianMetric I M)
     {f : M → Real} {U : Set M} {x : M}
@@ -1037,11 +964,18 @@ theorem hessFun_sub_eq_neg_mvfderiv_connectionDifference [I.Boundaryless]
     hessFun (I := I) g f x v w - hessFun (I := I) g' f x v w =
         hessFun (I := I) g F x v w - hessFun (I := I) g' F x v w := by
       rw [hg, hg']
+    _ = (CovariantDerivative.trivial I M ℝ).hessian
+          (LeviCivita (I := I) g) F x v w -
+        (CovariantDerivative.trivial I M ℝ).hessian
+          (LeviCivita (I := I) g') F x v w := by
+      rw [hessFun_eq_trivial_hessian_of_contMDiff (I := I) g hF,
+        hessFun_eq_trivial_hessian_of_contMDiff (I := I) g' hF]
     _ = -mvfderiv (I := I) F x
           (CovariantDerivative.difference
             (LeviCivita (I := I) g) (LeviCivita (I := I) g') x w v) :=
-      hessFun_sub_eq_neg_mvfderiv_connectionDifference_of_contMDiff
-        (I := I) g g' hF x v w
+      CovariantDerivative.hessian_sub_eq_neg_mvfderiv_difference
+        (I := I) (LeviCivita (I := I) g) (LeviCivita (I := I) g')
+        (hF.of_le (by norm_num)) x v w
     _ = _ := by
       unfold mvfderiv
       rw [hFf.mfderiv_eq, hFf.eq_of_nhds]

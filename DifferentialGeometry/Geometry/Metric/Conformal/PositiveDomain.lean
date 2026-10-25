@@ -8,9 +8,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle Filter Manifold Set TopologicalSpace DifferentialGeometry
+open Bundle Filter _root_.Manifold Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry
-open scoped Bundle Manifold ContDiff _root_.Topology
+open scoped Bundle _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]

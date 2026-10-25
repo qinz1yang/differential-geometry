@@ -4,11 +4,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Fo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciFlowPdeAtZero
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.SeeleyTimeExtension
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.CenteredInterval
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.MovingMfderivContinuity
 
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
-open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.ODE
@@ -73,7 +76,7 @@ private theorem exists_conjugatingDiffeomorphismFamily
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
         (fun p : ℝ × M => (Φ_fam p.1 : M → M) p.2)
         (Set.Ico (0 : ℝ) T ×ˢ Set.univ) := by
-  set X_DT : ℝ → ∀ x : M, TangentSpace I x :=
+  let X_DT : ℝ → ∀ x : M, TangentSpace I x :=
     fun s x => -(deTurckVF (I := I) (g_DT s) g_bg x)
   have hsmoothX : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X_DT q.1 q.2) : TangentBundle I M))
@@ -81,63 +84,50 @@ private theorem exists_conjugatingDiffeomorphismFamily
     fun q hq => neg_tangent_cmdwa
       (fun s x => (deTurckVF (I := I) (g_DT s) g_bg x : TangentSpace I x))
       (h_smooth q hq)
-  obtain ⟨Φ, hΦ0, hdiffeo, hflow, hΦcont0,
-      hΦbundle0, _hΦorbit, _hΦsection, lo, hi, hlo, hhi, hΦsmooth⟩ :=
-    forward_flow_existence_smooth_neighborhood_of_jointsmooth_field
-      (I := I) X_DT T hT hsmoothX
-  obtain ⟨Φ_fam, hfam0, hfameq, hfamode⟩ :=
-    time_dependent_vf_manifold_integral_flow_family (I := I) X_DT T Φ
-      (fun t ht htT => hdiffeo t ⟨ht, htT⟩)
-      (fun t ht htT x => hflow t ⟨ht, htT⟩ x)
-  have hfun_eqOn : ∀ s ∈ Set.Ico (0 : ℝ) T,
-      (Φ_fam s : M → M) = fun y : M => Φ s y := by
-    intro s hs
-    funext y
-    rcases eq_or_lt_of_le hs.1 with h0 | h0
-    · rw [← h0, hfam0, hΦ0]
-      rfl
-    · exact hfameq s h0 hs.2 y
-  refine ⟨Φ_fam, hfam0, ?_, ?_, ?_, ?_⟩
-  · intro x s hs
-    exact hfamode s hs.1 hs.2 x
+  obtain ⟨Xext, hXext, hXext_eq⟩ :=
+    seeley_time_extend (I := I) X_DT T hT hsmoothX
+  obtain ⟨Φ, hΦ0, hΦsm, hΦsymm, hΦode⟩ :=
+    exists_diffeomorph_flow_on_centered_interval (I := I) Xext hXext 0 T hT
+  have hΦ0' : Φ 0 = _root_.Diffeomorph.refl I M ∞ := by
+    ext x
+    exact hΦ0 x
+  have hSet : Set.Ioo (0 - T) (0 + T) = Set.Ioo (-T) T := by ring_nf
+  have hOpen : IsOpen (Set.Ioo (0 - T) (0 + T) ×ˢ (Set.univ : Set M)) :=
+    isOpen_Ioo.prod isOpen_univ
+  have hOpen' : IsOpen (Set.Ioo (-T) T ×ˢ (Set.univ : Set M)) :=
+    isOpen_Ioo.prod isOpen_univ
+  have hΦsm' : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
+      (fun q : ℝ × M => Φ q.1 q.2) (Set.Ioo (-T) T ×ˢ (Set.univ : Set M)) := by
+    rw [← hSet]
+    exact hΦsm
+  refine ⟨Φ, hΦ0', ?_, ?_, ?_, ?_⟩
+  · intro x t ht
+    have ht' : t ∈ Set.Ioo (0 - T) (0 + T) := by
+      constructor <;> linarith [ht.1, ht.2]
+    have h := hΦode t ht' x
+    have hXeq : Xext t (Φ t x) = X_DT t (Φ t x) :=
+      hXext_eq t ⟨ht.1.le, ht.2.le⟩ (Φ t x)
+    rw [hXeq] at h
+    exact h.hasMFDerivWithinAt
   · intro x
-    have heqOn : Set.EqOn (fun s : ℝ => (Φ_fam s : M → M) x)
-        (fun s : ℝ => Φ s x) (Set.Ico 0 T) := by
-      intro s hs
-      change (Φ_fam s : M → M) x = Φ s x
-      rw [hfun_eqOn s hs]
-    refine (hΦcont0 x).congr_of_eventuallyEq
-      (Filter.eventuallyEq_of_mem (Ico_mem_nhdsGE hT) heqOn) ?_
-    rw [hfun_eqOn 0 ⟨le_rfl, hT⟩]
+    have hmem : (0, x) ∈ Set.Ioo (0 - T) (0 + T) ×ˢ (Set.univ : Set M) := by
+      refine ⟨⟨?_, ?_⟩, Set.mem_univ _⟩ <;> linarith
+    have hcont : ContinuousAt (fun q : ℝ × M => Φ q.1 q.2) (0, x) :=
+      (hΦsm.contMDiffAt (hOpen.mem_nhds hmem)).continuousAt
+    have hpath : ContinuousAt (fun s : ℝ => (s, x)) 0 :=
+      continuousAt_id.prodMk continuousAt_const
+    exact (ContinuousAt.comp (f := fun s : ℝ => (s, x)) hcont hpath).continuousWithinAt
   · intro x v
-    have heqOn : Set.EqOn
-        (fun s : ℝ => (TotalSpace.mk' E ((Φ_fam s : M → M) x)
-          (mfderiv I I (Φ_fam s : M → M) x v) : TangentBundle I M))
-        (fun s : ℝ => (TotalSpace.mk' E (Φ s x)
-          (mfderiv I I (fun y : M => Φ s y) x v) : TangentBundle I M))
-        (Set.Ico 0 T) := by
+    let Φg : M → ℝ → M := fun y s => Φ s y
+    have hΦg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
+        (fun q : ℝ × M => Φg q.2 q.1) (Set.Ioo (-T) T ×ˢ (Set.univ : Set M)) := by
+      simpa only [Φg] using hΦsm'
+    exact (slice_mfderiv_continuousAt_of_jointFlow (I := I) Φg isOpen_Ioo
+      ⟨by linarith, hT⟩ hΦg x v).continuousWithinAt
+  · have hIco : Set.Ico (0 : ℝ) T ⊆ Set.Ioo (-T) T := by
       intro s hs
-      change (TotalSpace.mk' E ((Φ_fam s : M → M) x)
-          (mfderiv I I (Φ_fam s : M → M) x v) : TangentBundle I M) =
-        (TotalSpace.mk' E (Φ s x)
-          (mfderiv I I (fun y : M => Φ s y) x v) : TangentBundle I M)
-      rw [hfun_eqOn s hs]
-    refine (hΦbundle0 x v).congr_of_eventuallyEq
-      (Filter.eventuallyEq_of_mem (Ico_mem_nhdsGE hT) heqOn) ?_
-    change (TotalSpace.mk' E ((Φ_fam 0 : M → M) x)
-        (mfderiv I I (Φ_fam 0 : M → M) x v) : TangentBundle I M) =
-      (TotalSpace.mk' E (Φ 0 x)
-        (mfderiv I I (fun y : M => Φ 0 y) x v) : TangentBundle I M)
-    rw [hfun_eqOn 0 ⟨le_rfl, hT⟩]
-  · have hIco : Set.Ico (0 : ℝ) T ⊆ Set.Ioo lo hi := fun t ht =>
-      ⟨lt_of_lt_of_le hlo ht.1, lt_trans ht.2 hhi⟩
-    have hraw : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-        (fun p : ℝ × M => Φ p.1 p.2) (Set.Ico (0 : ℝ) T ×ˢ Set.univ) :=
-      hΦsmooth.mono (Set.prod_mono hIco (subset_refl _))
-    refine hraw.congr ?_
-    rintro ⟨s, x⟩ ⟨hs, -⟩
-    change (Φ_fam s : M → M) x = Φ s x
-    rw [hfun_eqOn s hs]
+      exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    exact hΦsm'.mono (Set.prod_mono hIco (subset_refl _))
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

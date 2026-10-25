@@ -10,8 +10,8 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Set Manifold Metric Filter
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open Bundle Set _root_.Manifold Metric Filter
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -185,8 +185,8 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Set Manifold Metric Filter
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open Bundle Set _root_.Manifold Metric Filter
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Exponential

@@ -8,10 +8,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
 noncomputable section
 
-open Bundle Manifold Set
+open Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open scoped Manifold ContDiff ENNReal _root_.Topology
+open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
 

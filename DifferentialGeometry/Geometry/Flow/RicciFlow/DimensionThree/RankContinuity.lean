@@ -87,19 +87,31 @@ theorem isClosed_curvatureOperatorImageAt_finrank_le_on_closed_set
     IsClosed ({t : ℝ | Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ≤ k} ∩ K) := by
-  let A : Set ℝ := {t : ℝ | Module.finrank ℝ
+  let r : K → ℕ := fun t => Module.finrank ℝ
     (curvatureOperatorImageAt (S.family.metric t) x
       ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ≤ k} ∩ K
-  apply isClosed_of_closure_subset
-  intro t ht
-  have htK : t ∈ K := hK.closure_subset (closure_mono inter_subset_right ht)
-  have hlow := (curvatureOperatorImageAt_finrank_eventually_ge S hS hdim x (hcar htK)).filter_mono
-    (nhdsWithin_mono t (show A ⊆ D.carrier from fun _ hr => hcar hr.2))
-  have hne : (𝓝[A] t).NeBot := mem_closure_iff_nhdsWithin_neBot.mp ht
-  have hmem : ∀ᶠ r in 𝓝[A] t, r ∈ A := self_mem_nhdsWithin
-  obtain ⟨r, hrank, hrA⟩ := @Filter.Eventually.exists ℝ _ (𝓝[A] t) hne (hlow.and hmem)
-  exact ⟨hrank.trans hrA.1, htK⟩
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+  have hlow : ∀ t : K, ∀ᶠ y in 𝓝 t, r t ≤ r y := by
+    intro t
+    have h := curvatureOperatorImageAt_finrank_eventually_ge S hS hdim x (hcar t.property)
+    have h' : ∀ᶠ y in comap Subtype.val (𝓝[D.carrier] (t : ℝ)), r t ≤ r y :=
+      h.comap Subtype.val
+    rw [nhds_subtype_eq_comap_nhdsWithin]
+    exact h'.filter_mono (comap_mono (nhdsWithin_mono (t : ℝ) hcar))
+  have hclosed : IsClosed {t : K | r t ≤ k} :=
+    DifferentialGeometry.Analysis.isClosed_setOf_finrank_le_of_eventually_ge r hlow k
+  have himage : Subtype.val '' {t : K | r t ≤ k} =
+      {t : ℝ | Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
+        ⟨metricRm04At (S.family.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ≤ k} ∩ K := by
+    ext t
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      exact ⟨hs, s.property⟩
+    · rintro ⟨ht, htK⟩
+      exact ⟨⟨t, htK⟩, ht, rfl⟩
+  rw [← himage]
+  exact hK.isClosedMap_subtype_val _ hclosed
 
 theorem isClosed_curvatureOperatorImageAt_finrank_le_on_Icc
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

@@ -107,7 +107,7 @@ theorem terminalCurvatureRankAt_of_finrank_metricRm04_form (x : F.M)
   rw [terminalCurvatureRankAt_eq_finrank_metricRm04_form (I := I) F x]
   exact h
 
-open Matrix in
+open _root_.Matrix in
 theorem rank_two_posSemidef_with_null_vector_countermodel :
     ∃ A : Matrix (Fin 3) (Fin 3) ℝ, A.PosSemidef ∧ A.rank = 2 ∧
       ∃ v : Fin 3 → ℝ, v ≠ 0 ∧ A.mulVec v ⬝ᵥ v = 0 := by

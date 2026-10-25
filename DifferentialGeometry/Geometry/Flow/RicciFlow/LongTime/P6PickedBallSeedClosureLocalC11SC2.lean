@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Order.P6J10FirstExitCoreCXJD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallSeedClosureC11SC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceScalarLowerP6SB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+import DifferentialGeometry.Topology.Metric.FirstExit
 
 set_option autoImplicit false
 
@@ -278,7 +279,7 @@ theorem ObservedHistory.firstExit_distance_stopped (H : ObservedHistory.{u})
     ∀ s ∈ Icc a t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p q ≤
       riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) :=
-  firstExit_window
+  DifferentialGeometry.Topology.first_exit_window
     (f := fun s => riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p q)
     hat (div_pos (by norm_num) hℓ).le hmargin
     (fun s hs hG => H.edist_le_add_of_slab_ricci e hℓ hs.2 (ha.trans_le hs.1) ht p q

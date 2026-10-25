@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Cont
 import DifferentialGeometry.Geometry.Metric.CurveEnergy
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.CurveEnergy.ActionLowerBound
 
 noncomputable section
 open Set MeasureTheory
@@ -40,16 +41,11 @@ theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_add_constant_of_interior_
       (fun s => g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s)) volume a b := by
     apply IntegrableOn.intervalIntegrable
     simpa only [uIcc_of_le hab.le, lVelocity] using hE
-  have hcoerc := lRegularizedAction_ge_reference_energy_add_constant_of_interior_bounds S T α g a b c C hab.le
-    hmetric hpotential href hLag
-  rw [intervalIntegral.integral_const_mul] at hcoerc
-  change c / 2 * curveEnergy g α a b + C * (b - a) ≤ _ at hcoerc
-  have hd := riemannianEDistOf_toReal_sq_le_curveEnergy g hab.le hα hE
-  have hdist : c * (riemannianEDistOf g (α a) (α b)).toReal ^ 2 / (2 * (b - a)) ≤
-      c / 2 * curveEnergy g α a b := by
-    apply (div_le_iff₀ (by linarith : 0 < 2 * (b - a))).mpr
-    nlinarith [mul_le_mul_of_nonneg_left hd hc]
-  exact (add_le_add hdist le_rfl).trans hcoerc
+  simpa only [lRegularizedAction, lRegularizedLagrangian, lVelocity] using
+    riemannianEDistOf_sq_div_add_integral_le (g := g)
+      (h := fun s => S.base.metric (T - s ^ 2))
+      (V := fun s x => S.scalar (T - s ^ 2) x) (alpha := α)
+      hab hc hα hmetric hpotential href hLag
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -100,7 +96,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
-open scoped ENNReal Manifold ContDiff _root_.Topology
+open scoped ENNReal _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -326,7 +322,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -416,7 +412,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]

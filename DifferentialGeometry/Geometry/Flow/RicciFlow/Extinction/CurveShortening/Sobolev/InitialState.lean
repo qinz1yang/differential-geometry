@@ -7,6 +7,14 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Sim
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PullbackMetric
 import DifferentialGeometry.Geometry.Metric.Retraction
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+
+open private
+  circleDerivativeH1
+  circleFirstJet
+  DifferentialGeometry.Analysis.Parabolic.circleDerivativeH1
+  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
+DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
 open private coordinateMultiplication CircleHs CircleHsPi circleHsPiInclusion shiftedRemainder extendClosedBall extendClosedBall_apply circle_shifted_solution_with_radius_le_of_lipschitz_coefficients circleHsPiCongr circleHsPiCongr_norm exists_continuousOn_bounded_intermediate_representative from
   DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
@@ -146,28 +154,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private def circleDerivativeH1
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    TensorHs g 0 0 (1 + 1) →L[ℝ] TensorHs g 0 0 1 :=
-  (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)).comp
-    ((AddCircle.parameterDerivativeHs g 1).comp
-      (tensorHsCongrL g 0 0 (by norm_num : (1 : ℝ) + 1 = ((1 : ℕ) : ℝ) + 1)))
-
-private def circleFirstJet
-    {ι : Type*}
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι ⊕ ι => TensorHs g 0 0 1) :=
-  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι ⊕ ι => TensorHs g 0 0 1)).symm.toContinuousLinearMap.comp
-    (ContinuousLinearMap.pi fun j => match j with
-      | .inl i =>
-          (tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (by norm_num : (1 : ℝ) ≤ 1 + 1)).comp
-              (PiLp.proj 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) i)
-      | .inr i =>
-          (circleDerivativeH1 g).comp
-            (PiLp.proj 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) i))
 
 private theorem scalarH1PiToContinuous_circleFirstJet
     {ι : Type*} [Fintype ι]

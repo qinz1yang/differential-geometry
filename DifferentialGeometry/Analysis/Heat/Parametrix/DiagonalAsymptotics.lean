@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Heat.Parametrix.KernelComparison
+import DifferentialGeometry.Analysis.Heat.Parametrix.BranchKernelComparison
 
 noncomputable section
 
@@ -123,25 +124,33 @@ theorem heatKernel_diagonal_sub_leading_tendsto_of_finrank_eq_two
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm g)
     (hn : Module.finrank ℝ E = 2) (p : M) :
     Tendsto (fun t => heatKernel g t p p - 1 / (4 * Real.pi * t)) (𝓝[>] 0)
-      (𝓝 (Geometry.Curvature.metricScalarAt g p / (24 * Real.pi))) :=by
-  have hex : ∃ B : ExponentialInverseBranch g hEnorm p, (0 : E) ∈ B.hom.source :=
-    exists_exponentialInverseBranch_zero_mem g hEnorm p
-  obtain ⟨B, hB⟩ := hex
-  obtain ⟨χ, hχ, _, hp, hs, _⟩ := exists_heatParametrix_cutoff_in B hB
-    (isOpen_univ : IsOpen (Set.univ : Set M)) (mem_univ p)
-  have hsupport : tsupport χ ⊆ B.dom ∩ ((normalChartAt g p).source ∩
-      (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
-    fun q hq => (hs hq).1.1
-  have hsmall : ∀ q ∈ tsupport χ, ‖B.inv q‖ < expMapC2Radius g p := by
-    intro q hq
-    simpa only [mem_preimage, Metric.mem_ball, dist_zero_right] using (hs hq).1.2
-  obtain ⟨C, _, hC⟩ := exists_cutoffHeatParametrix_sub_heatKernel_bound_of_finrank_eq_two
-    hn B hχ hsupport hp hsmall 1
-  have hcentre : χ p = 1 := hp.eq_of_nhds
-  refine heatKernel_diagonal_sub_leading_tendsto_of_parametrix_error
-    (g := g) (hEnorm := hEnorm) (p := p) (χ := χ) (C := C) (T := 1)
-    hn B hB hcentre zero_lt_one ?_
-  intro t ht
-  simpa only [abs_sub_comm, mul_comm] using hC t ht p
+      (𝓝 (Geometry.Curvature.metricScalarAt g p / (24 * Real.pi))) := by
+  have _hT2 : T2Space (TangentBundle I M) := inferInstance
+  obtain ⟨_B, _hB⟩ := exists_exponentialInverseBranch_zero_mem g hEnorm p
+  obtain ⟨U, _hU, hpU, C, _hC, hbound⟩ :=
+    exists_heatKernel_diagonal_sub_leading_local_bound (I := I) (M := M) g hn 1 p
+  have hzero :
+      Tendsto
+        (fun t : ℝ =>
+          heatKernel g t p p - 1 / (4 * Real.pi * t) -
+            Geometry.Curvature.metricScalarAt g p / (24 * Real.pi))
+        (𝓝[>] 0) (𝓝 0) := by
+    refine squeeze_zero_norm' (a := fun t : ℝ => C * t) ?_ ?_
+    · filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with t ht
+      have hb := hbound t ⟨ht.1, ht.2.le⟩ p hpU
+      calc
+        ‖heatKernel g t p p - 1 / (4 * Real.pi * t) -
+            Geometry.Curvature.metricScalarAt g p / (24 * Real.pi)‖ =
+            |heatKernel g t p p - 1 / (4 * Real.pi * t) -
+              Geometry.Curvature.metricScalarAt g p / (24 * Real.pi)| :=
+          Real.norm_eq_abs _
+        _ ≤ t * C := hb
+        _ = C * t := by ring
+    · have htend : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) :=
+        tendsto_id.mono_left nhdsWithin_le_nhds
+      simpa only [mul_zero] using htend.const_mul C
+  have h := hzero.add (tendsto_const_nhds
+    (x := Geometry.Curvature.metricScalarAt g p / (24 * Real.pi)))
+  simpa only [sub_add_cancel, zero_add] using h
 
 end DifferentialGeometry.Analysis.HeatEquation

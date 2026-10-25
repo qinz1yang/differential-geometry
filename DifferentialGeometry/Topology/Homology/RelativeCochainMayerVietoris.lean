@@ -736,27 +736,6 @@ theorem integralRelativeMayerVietorisConnecting_comparison (n : ℕ) (A B : Set 
   rw [Iso.inv_hom_id]
   rfl
 
-theorem integralRelativeCohomology_mayerVietoris_exact_inter (n : ℕ) (A B : Set X)
-    (hA : IsOpen A) (hB : IsOpen B) :
-    Function.Exact
-      (HomologicalComplex.homologyMap (integralRelativeCochainInterSum A B) n).hom
-      (integralRelativeMayerVietorisConnecting n A B hA hB) := by
-  let := integralRelativeCochainUnionComparison_quasiIso A B hA hB
-  have hinj : Function.Injective
-      (HomologicalComplex.homologyMap (integralRelativeCochainUnionComparison A B) (n + 1)).hom :=
-    (ModuleCat.mono_iff_injective _).1 inferInstance
-  intro α
-  rw [← (integralTwoSetRelativeCohomology_exact_inter n A B) α]
-  have h := LinearMap.congr_fun (integralRelativeMayerVietorisConnecting_comparison n A B hA hB) α
-  constructor
-  · intro hα
-    erw [LinearMap.comp_apply, hα, map_zero] at h
-    exact h.symm
-  · intro hα
-    apply hinj
-    erw [map_zero, ← hα]
-    exact h
-
 def integralRelativeCochainUnionDifference (A B : Set X) :
     integralRelativeCochains (A ∪ B) ⟶ integralRelativeCochains A ⊞ integralRelativeCochains B :=
   biprod.lift
@@ -774,32 +753,106 @@ theorem integralRelativeCochainUnionComparison_difference (A B : Set X) :
   · rw [Category.assoc, biprod.lift_fst, pullback.lift_fst, biprod.lift_fst]
   · rw [Category.assoc, biprod.lift_snd, Preadditive.comp_neg, pullback.lift_snd, biprod.lift_snd]
 
+theorem integralRelativeCohomology_mayerVietoris_exact (n : ℕ) (A B : Set X)
+    (hA : IsOpen A) (hB : IsOpen B) :
+    Function.Exact
+      (HomologicalComplex.homologyMap (integralRelativeCochainUnionDifference A B) n).hom
+      (HomologicalComplex.homologyMap (integralRelativeCochainInterSum A B) n).hom ∧
+    Function.Exact
+      (HomologicalComplex.homologyMap (integralRelativeCochainInterSum A B) n).hom
+      (integralRelativeMayerVietorisConnecting n A B hA hB) ∧
+    Function.Exact (integralRelativeMayerVietorisConnecting n A B hA hB)
+      (HomologicalComplex.homologyMap (integralRelativeCochainUnionDifference A B) (n + 1)).hom := by
+  have h_biprod :
+      Function.Exact
+        (HomologicalComplex.homologyMap (integralRelativeCochainUnionDifference A B) n).hom
+        (HomologicalComplex.homologyMap (integralRelativeCochainInterSum A B) n).hom := by
+      let := integralRelativeCochainUnionComparison_quasiIso A B hA hB
+      have hsurj : Function.Surjective
+          (HomologicalComplex.homologyMap (integralRelativeCochainUnionComparison A B) n).hom :=
+        (ModuleCat.epi_iff_surjective _).1 inferInstance
+      have hcomp := HomologicalComplex.homologyMap_comp
+        (integralRelativeCochainUnionComparison A B) (integralTwoSetRelativeCochainDifference A B) n
+      rw [integralRelativeCochainUnionComparison_difference] at hcomp
+      intro α
+      rw [(integralTwoSetRelativeCohomology_exact_biprod n A B) α]
+      constructor
+      · rintro ⟨β, hβ⟩
+        obtain ⟨γ, hγ⟩ := hsurj β
+        refine ⟨γ, ?_⟩
+        have h := congrArg (fun g => ModuleCat.Hom.hom g γ) hcomp
+        change _ = (HomologicalComplex.homologyMap (integralTwoSetRelativeCochainDifference A B) n).hom
+          ((HomologicalComplex.homologyMap (integralRelativeCochainUnionComparison A B) n).hom γ) at h
+        rw [hγ] at h
+        exact h.trans hβ
+      · rintro ⟨β, hβ⟩
+        refine ⟨(HomologicalComplex.homologyMap (integralRelativeCochainUnionComparison A B) n).hom β, ?_⟩
+        exact (congrArg (fun g => ModuleCat.Hom.hom g β) hcomp).symm.trans hβ
+  have h_inter :
+      Function.Exact
+        (HomologicalComplex.homologyMap (integralRelativeCochainInterSum A B) n).hom
+        (integralRelativeMayerVietorisConnecting n A B hA hB) := by
+      let := integralRelativeCochainUnionComparison_quasiIso A B hA hB
+      have hinj : Function.Injective
+          (HomologicalComplex.homologyMap (integralRelativeCochainUnionComparison A B) (n + 1)).hom :=
+        (ModuleCat.mono_iff_injective _).1 inferInstance
+      intro α
+      rw [← (integralTwoSetRelativeCohomology_exact_inter n A B) α]
+      have h := LinearMap.congr_fun (integralRelativeMayerVietorisConnecting_comparison n A B hA hB) α
+      constructor
+      · intro hα
+        erw [LinearMap.comp_apply, hα, map_zero] at h
+        exact h.symm
+      · intro hα
+        apply hinj
+        erw [map_zero, ← hα]
+        exact h
+  have h_union :
+      Function.Exact (integralRelativeMayerVietorisConnecting n A B hA hB)
+        (HomologicalComplex.homologyMap (integralRelativeCochainUnionDifference A B) (n + 1)).hom := by
+      let := integralRelativeCochainUnionComparison_quasiIso A B hA hB
+      let q := (HomologicalComplex.homologyMap
+        (integralRelativeCochainUnionComparison A B) (n + 1)).hom
+      have hinj : Function.Injective q := (ModuleCat.mono_iff_injective _).1 inferInstance
+      have hcomp := HomologicalComplex.homologyMap_comp
+        (integralRelativeCochainUnionComparison A B) (integralTwoSetRelativeCochainDifference A B) (n + 1)
+      rw [integralRelativeCochainUnionComparison_difference] at hcomp
+      intro α
+      have heq : (HomologicalComplex.homologyMap
+          (integralRelativeCochainUnionDifference A B) (n + 1)).hom α =
+          (HomologicalComplex.homologyMap
+            (integralTwoSetRelativeCochainDifference A B) (n + 1)).hom (q α) :=
+        congrArg (fun f => ModuleCat.Hom.hom f α) hcomp
+      rw [heq, (integralTwoSetRelativeCohomology_exact_twoSet n A B) (q α)]
+      constructor
+      · rintro ⟨β, hβ⟩
+        refine ⟨β, hinj ?_⟩
+        exact (LinearMap.congr_fun
+          (integralRelativeMayerVietorisConnecting_comparison n A B hA hB) β).trans hβ
+      · rintro ⟨β, rfl⟩
+        exact ⟨β, (LinearMap.congr_fun
+          (integralRelativeMayerVietorisConnecting_comparison n A B hA hB) β).symm⟩
+  exact ⟨h_biprod, h_inter, h_union⟩
+
+theorem integralRelativeCohomology_mayerVietoris_exact_biprod (n : ℕ) (A B : Set X)
+    (hA : IsOpen A) (hB : IsOpen B) :
+    Function.Exact
+      (HomologicalComplex.homologyMap (integralRelativeCochainUnionDifference A B) n).hom
+      (HomologicalComplex.homologyMap (integralRelativeCochainInterSum A B) n).hom :=
+  (integralRelativeCohomology_mayerVietoris_exact n A B hA hB).1
+
+theorem integralRelativeCohomology_mayerVietoris_exact_inter (n : ℕ) (A B : Set X)
+    (hA : IsOpen A) (hB : IsOpen B) :
+    Function.Exact
+      (HomologicalComplex.homologyMap (integralRelativeCochainInterSum A B) n).hom
+      (integralRelativeMayerVietorisConnecting n A B hA hB) :=
+  (integralRelativeCohomology_mayerVietoris_exact n A B hA hB).2.1
+
 theorem integralRelativeCohomology_mayerVietoris_exact_union (n : ℕ) (A B : Set X)
     (hA : IsOpen A) (hB : IsOpen B) :
     Function.Exact (integralRelativeMayerVietorisConnecting n A B hA hB)
-      (HomologicalComplex.homologyMap (integralRelativeCochainUnionDifference A B) (n + 1)).hom := by
-  let := integralRelativeCochainUnionComparison_quasiIso A B hA hB
-  let q := (HomologicalComplex.homologyMap
-    (integralRelativeCochainUnionComparison A B) (n + 1)).hom
-  have hinj : Function.Injective q := (ModuleCat.mono_iff_injective _).1 inferInstance
-  have hcomp := HomologicalComplex.homologyMap_comp
-    (integralRelativeCochainUnionComparison A B) (integralTwoSetRelativeCochainDifference A B) (n + 1)
-  rw [integralRelativeCochainUnionComparison_difference] at hcomp
-  intro α
-  have heq : (HomologicalComplex.homologyMap
-      (integralRelativeCochainUnionDifference A B) (n + 1)).hom α =
-      (HomologicalComplex.homologyMap
-        (integralTwoSetRelativeCochainDifference A B) (n + 1)).hom (q α) :=
-    congrArg (fun f => ModuleCat.Hom.hom f α) hcomp
-  rw [heq, (integralTwoSetRelativeCohomology_exact_twoSet n A B) (q α)]
-  constructor
-  · rintro ⟨β, hβ⟩
-    refine ⟨β, hinj ?_⟩
-    exact (LinearMap.congr_fun
-      (integralRelativeMayerVietorisConnecting_comparison n A B hA hB) β).trans hβ
-  · rintro ⟨β, rfl⟩
-    exact ⟨β, (LinearMap.congr_fun
-      (integralRelativeMayerVietorisConnecting_comparison n A B hA hB) β).symm⟩
+      (HomologicalComplex.homologyMap (integralRelativeCochainUnionDifference A B) (n + 1)).hom :=
+  (integralRelativeCohomology_mayerVietoris_exact n A B hA hB).2.2
 
 end DifferentialGeometry.Topology
 
@@ -844,33 +897,6 @@ theorem integralRelativeMayerVietorisConnecting_natural (n : ℕ) (f : Continuou
   exact hqα.symm.trans ((congrArg
     (HomologicalComplex.homologyMap (integralTwoSetRelativeCochainMap f hfA hfB) (n + 1)).hom hc).trans
       ((LinearMap.congr_fun hd α).trans ha.symm))
-
-theorem integralRelativeCohomology_mayerVietoris_exact_biprod (n : ℕ) (A B : Set X)
-    (hA : IsOpen A) (hB : IsOpen B) :
-    Function.Exact
-      (HomologicalComplex.homologyMap (integralRelativeCochainUnionDifference A B) n).hom
-      (HomologicalComplex.homologyMap (integralRelativeCochainInterSum A B) n).hom := by
-  let := integralRelativeCochainUnionComparison_quasiIso A B hA hB
-  have hsurj : Function.Surjective
-      (HomologicalComplex.homologyMap (integralRelativeCochainUnionComparison A B) n).hom :=
-    (ModuleCat.epi_iff_surjective _).1 inferInstance
-  have hcomp := HomologicalComplex.homologyMap_comp
-    (integralRelativeCochainUnionComparison A B) (integralTwoSetRelativeCochainDifference A B) n
-  rw [integralRelativeCochainUnionComparison_difference] at hcomp
-  intro α
-  rw [(integralTwoSetRelativeCohomology_exact_biprod n A B) α]
-  constructor
-  · rintro ⟨β, hβ⟩
-    obtain ⟨γ, hγ⟩ := hsurj β
-    refine ⟨γ, ?_⟩
-    have h := congrArg (fun g => ModuleCat.Hom.hom g γ) hcomp
-    change _ = (HomologicalComplex.homologyMap (integralTwoSetRelativeCochainDifference A B) n).hom
-      ((HomologicalComplex.homologyMap (integralRelativeCochainUnionComparison A B) n).hom γ) at h
-    rw [hγ] at h
-    exact h.trans hβ
-  · rintro ⟨β, hβ⟩
-    refine ⟨(HomologicalComplex.homologyMap (integralRelativeCochainUnionComparison A B) n).hom β, ?_⟩
-    exact (congrArg (fun g => ModuleCat.Hom.hom g β) hcomp).symm.trans hβ
 
 end DifferentialGeometry.Topology
 

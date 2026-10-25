@@ -149,32 +149,8 @@ theorem cotangentCov_leviCivita_diff
     ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) w -
         ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) w =
       -θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v) := by
-  classical
-  set X : Π b : M, TangentSpace I b := smoothExtensionTangent (I := I) x v with hXdef
-  set Y : Π b : M, TangentSpace I b := smoothExtensionTangent (I := I) x w with hYdef
-  have hX := smoothExtensionTangent_mdiff (I := I) x v x
-  have hY := smoothExtensionTangent_mdiff (I := I) x w x
-  have hXx : X x = v := smoothExtensionTangent_eq (I := I) x v
-  have hYx : Y x = w := smoothExtensionTangent_eq (I := I) x w
-  have h₁ : ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) w =
-      cotangentScalar ((LeviCivita (I := I) g₁).toFun) θ x X Y := by
-    rw [cotangentCov_toFun, cotangentCovFun_apply,
-        show v = X x from hXx.symm, show w = Y x from hYx.symm,
-        cotangentCovAt_apply_of_diff (LeviCivita (I := I) g₁) hθ hX hY]
-  have h₀ : ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) w =
-      cotangentScalar ((LeviCivita (I := I) g₀).toFun) θ x X Y := by
-    rw [cotangentCov_toFun, cotangentCovFun_apply,
-        show v = X x from hXx.symm, show w = Y x from hYx.symm,
-        cotangentCovAt_apply_of_diff (LeviCivita (I := I) g₀) hθ hX hY]
-  rw [h₁, h₀, cotangentScalar_def, cotangentScalar_def]
-  have hconn : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v =
-      (LeviCivita (I := I) g₁).toFun Y x v - (LeviCivita (I := I) g₀).toFun Y x v := by
-    have := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Y) hY v
-    rw [hYx] at this
-    exact this
-  rw [hconn, hXx]
-  rw [map_sub]
-  ring
+  have _ : T2Space M := inferInstance
+  exact cotangentCov_leviCivita_connectionDifference (I := I) (M := M) g₀ g₁ hθ v w
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in

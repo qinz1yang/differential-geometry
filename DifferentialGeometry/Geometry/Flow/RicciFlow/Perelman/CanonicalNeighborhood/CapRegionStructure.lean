@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import DifferentialGeometry.Topology.PuncturedConnected
 import DifferentialGeometry.Geometry.Neck.CapRegionStructure
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 section
 set_option autoImplicit false
@@ -95,30 +96,10 @@ theorem frontier_image_univ_prod_Icc {a b : ℝ} (hab : a ≤ b)
     (hsub : Set.univ ×ˢ Set.Icc a b ⊆ Φ.source)
     (hci : IsClosed (Φ '' (Set.univ ×ˢ Set.Icc a b))) :
     frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) = Φ '' (Set.univ ×ˢ ({a, b} : Set ℝ)) := by
-  have hImage : Φ.toOpenPartialHomeomorph.IsImage (Set.univ ×ˢ Set.Icc a b)
-      (Φ '' (Set.univ ×ˢ Set.Icc a b)) := by
-    apply OpenPartialHomeomorph.IsImage.of_image_eq
-    change Φ '' (Φ.source ∩ (Set.univ ×ˢ Set.Icc a b)) =
-      Φ.target ∩ Φ '' (Set.univ ×ˢ Set.Icc a b)
-    have ht : Φ '' (Set.univ ×ˢ Set.Icc a b) ⊆ Φ.target := by
-      rintro y ⟨x, hx, rfl⟩
-      exact Φ.map_source' (hsub hx)
-    rw [inter_eq_right.mpr hsub, inter_eq_right.mpr ht]
-  have hcs : IsClosed (Set.univ ×ˢ Set.Icc a b : Set Cylinder) :=
-    isClosed_univ.prod isClosed_Icc
-  have hs0 : frontier (Set.univ ×ˢ Set.Icc a b) ⊆ Φ.source :=
-    fun x hx => hsub (hcs.closure_eq ▸ frontier_subset_closure hx)
-  have ht0 : frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) ⊆ Φ '' (Set.univ ×ˢ Set.Icc a b) :=
-    fun y hy => hci.closure_eq ▸ frontier_subset_closure hy
-  have ht : frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) ⊆ Φ.target := by
-    rintro y hy
-    obtain ⟨x, hx, rfl⟩ := ht0 hy
-    exact Φ.map_source' (hsub hx)
-  have h := hImage.frontier.image_eq
-  change Φ '' (Φ.source ∩ frontier (Set.univ ×ˢ Set.Icc a b)) =
-    Φ.target ∩ frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) at h
-  rw [inter_eq_right.mpr hs0, inter_eq_right.mpr ht] at h
-  rw [← h, frontier_univ_prod_eq, frontier_Icc hab]
+  have h := Φ.toOpenPartialHomeomorph.image_frontier_of_subset_source hsub
+    (isClosed_univ.prod isClosed_Icc) hci
+  simpa only [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph, frontier_univ_prod_eq,
+    frontier_Icc hab] using h.symm
 
 section NeckChain
 

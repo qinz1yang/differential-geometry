@@ -2,6 +2,8 @@ import Mathlib.Topology.Connected.LocallyConnected
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingModelCoverage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Connected.CompactFiniteComponents
+import DifferentialGeometry.Topology.Connected.UnboundedComponent
 
 noncomputable section
 
@@ -44,9 +46,10 @@ theorem TerminalLimitMetric.exists_scalar_gt_on_connectedComponent_of_not_isComp
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
       G.lt G.flow G.equation (by simp [ThreeSpace])
-  by_contra! h
-  exact hnoncompact ((L.isCompact_scalar_sublevel_of_time_derivative_bound hq hbound hPhi hpinch A).of_isClosed_subset
-    isClosed_connectedComponent h)
+  exact DifferentialGeometry.Topology.exists_gt_on_connectedComponent_of_not_isCompact_of_isCompact_sublevel
+    (fun y => metricScalarAt L.metric y)
+    (fun B => L.isCompact_scalar_sublevel_of_time_derivative_bound hq hbound hPhi hpinch B)
+    x hnoncompact A
 
 theorem TerminalLimitMetric.exists_scalar_gt_on_connectedComponent_of_not_isCompact
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
@@ -68,20 +71,10 @@ theorem TerminalLimitMetric.finite_components_meeting_scalar_sublevel_of_time_de
       G.lt G.flow G.equation (by simp [ThreeSpace])
   let : LocallyConnectedSpace G.terminalRegularOpen :=
     ChartedSpace.locallyConnectedSpace ThreeSpace G.terminalRegularOpen
-  have hcompact := (L.isCompact_scalar_sublevel_of_time_derivative_bound hq hbound hPhi hpinch A).image
-    ConnectedComponents.continuous_coe
-  have heq : ConnectedComponents.mk '' {x : G.terminalRegularOpen |
-      metricScalarAt L.metric x ≤ A} =
-      {c : ConnectedComponents G.terminalRegularOpen |
-        ∃ x : G.terminalRegularOpen, ConnectedComponents.mk x = c ∧
-          metricScalarAt L.metric x ≤ A} := by
-    ext c
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨x, rfl, hx⟩
-    · rintro ⟨x, hxc, hx⟩
-      exact ⟨x, hx, hxc⟩
-  exact heq ▸ hcompact.finite ⟨inferInstance⟩
+  have h := DifferentialGeometry.Topology.finite_connectedComponents_meeting_of_isCompact
+    (X := G.terminalRegularOpen)
+    (L.isCompact_scalar_sublevel_of_time_derivative_bound hq hbound hPhi hpinch A)
+  simpa only [Set.mem_ofPred_eq, and_comm] using h
 
 theorem TerminalLimitMetric.finite_components_meeting_scalar_sublevel
     (L : G.TerminalLimitMetric) (A : ℝ) :

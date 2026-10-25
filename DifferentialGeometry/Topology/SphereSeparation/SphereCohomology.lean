@@ -36,25 +36,31 @@ omit [Inhabited X] [Inhabited Y] in
 private theorem continuousMap_range_inl_of_default_eq_inl
     (f : C(D, X ⊕ Y)) {x : X} (h : f default = Sum.inl x) :
     Set.range f ⊆ Set.range (Sum.inl : X → X ⊕ Y) := by
-  have hclopen : IsClopen (f ⁻¹' Set.range (Sum.inl : X → X ⊕ Y)) :=
-    isClopen_range_inl.preimage f.continuous
-  have hnonempty : (f ⁻¹' Set.range (Sum.inl : X → X ⊕ Y)).Nonempty :=
-    ⟨default, x, h.symm⟩
-  have hall := hclopen.eq_univ hnonempty
-  rintro _ ⟨d, rfl⟩
-  exact hall.ge (Set.mem_univ d)
+  rcases Sum.isPreconnected_iff.mp (isPreconnected_range f.continuous) with
+    ⟨t, -, ht⟩ | ⟨t, -, ht⟩
+  · rw [ht]
+    exact Set.image_subset_range _ _
+  · exfalso
+    have hx : Sum.inl x ∈ Sum.inr '' t := by
+      rw [← ht]
+      exact ⟨default, h⟩
+    obtain ⟨y, -, hy⟩ := hx
+    exact Sum.inl_ne_inr hy.symm
 
 omit [Inhabited X] [Inhabited Y] in
 private theorem continuousMap_range_inr_of_default_eq_inr
     (f : C(D, X ⊕ Y)) {y : Y} (h : f default = Sum.inr y) :
     Set.range f ⊆ Set.range (Sum.inr : Y → X ⊕ Y) := by
-  have hclopen : IsClopen (f ⁻¹' Set.range (Sum.inr : Y → X ⊕ Y)) :=
-    isClopen_range_inr.preimage f.continuous
-  have hnonempty : (f ⁻¹' Set.range (Sum.inr : Y → X ⊕ Y)).Nonempty :=
-    ⟨default, y, h.symm⟩
-  have hall := hclopen.eq_univ hnonempty
-  rintro _ ⟨d, rfl⟩
-  exact hall.ge (Set.mem_univ d)
+  rcases Sum.isPreconnected_iff.mp (isPreconnected_range f.continuous) with
+    ⟨t, -, ht⟩ | ⟨t, -, ht⟩
+  · exfalso
+    have hy : Sum.inr y ∈ Sum.inl '' t := by
+      rw [← ht]
+      exact ⟨default, h⟩
+    obtain ⟨x, -, hx⟩ := hy
+    exact Sum.inl_ne_inr hx
+  · rw [ht]
+    exact Set.image_subset_range _ _
 
 noncomputable def continuousMapSumEquiv : C(D, X ⊕ Y) ≃ C(D, X) ⊕ C(D, Y) where
   toFun f := match f default with

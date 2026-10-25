@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Fiber
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Pinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Transport
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.FrameChange
 
 set_option autoImplicit false
 
@@ -72,13 +73,31 @@ theorem curvatureOperatorRegionPropagationOn_of_fiberRegion_mem
       (I := I) (M := M) S basisAt iota t x)] at hmat
   have htransfer := curvatureOperatorMatrixAt_pulledTensor_eq_original_moving
     (I := I) (M := M) hT S basisAt iota hiota0 hgram ht x
-  have hmat'' : curvatureOperatorMatrixAt (I := I) x moving
-      ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩ ∈
+  let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
+    ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.base.metric t) x⟩
+  have hmat'' : curvatureOperatorMatrixAt (I := I) x moving A ∈
       hamiltonIveyConvexMatrixRegion K t := by
     rw [← htransfer]
     exact hmat'
-  exact ⟨moving, hmovingOrth, hmat''⟩
+  have hdimt : Module.finrank Real (TangentSpace I x) = 3 := by
+    rw [Module.finrank_eq_card_basis moving, Fintype.card_fin]
+  let alt : Module.Basis (Fin 3) Real (TangentSpace I x) :=
+    Classical.choose (exists_orthonormalBasisAt (I := I) (S.base.metric t) x hdimt)
+  have halt : OrthonormalBasisAt (I := I) (S.base.metric t) x alt :=
+    Classical.choose_spec (exists_orthonormalBasisAt (I := I) (S.base.metric t) x hdimt)
+  have hC : ∀ O : Matrix (Fin 3) (Fin 3) Real,
+      O.transpose * O = 1 → ∀ B : Matrix (Fin 3) (Fin 3) Real,
+        B ∈ hamiltonIveyConvexMatrixRegion K t →
+          O.transpose * B * O ∈ hamiltonIveyConvexMatrixRegion K t := by
+    intro O hO B hB
+    exact (hamiltonIveyConvexMatrixRegion_orthogonal_conj
+      (K := K) (τ := t) hO (mul_eq_one_comm.mp hO)).mp hB
+  have haltmem : curvatureOperatorMatrixAt (I := I) x alt A ∈
+      hamiltonIveyConvexMatrixRegion K t :=
+    (curvatureOperatorMatrixAt_mem_iff_of_orthonormalBasis
+      (I := I) (S.base.metric t) hC hmovingOrth halt A).mp hmat''
+  exact ⟨alt, halt, haltmem⟩
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_initial_mem_fiberHamiltonIveyRegion
@@ -97,9 +116,32 @@ theorem uhlenbeckPulledRm04At_initial_mem_fiberHamiltonIveyRegion
   have hzero : uhlenbeckPulledRm04At S basisAt iota 0 x = S.base.rm04 0 x :=
     uhlenbeckPulledRm04At_zero_eq_rm04 S basisAt iota hiota0 x
   rw [hzero]
-  refine ⟨metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric 0) x, ?_⟩
-  exact curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
-    (I := I) (M := M) S hK (basisAt x) (horth0 x) hinit
+  let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
+    ⟨S.base.rm04 0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.base.metric 0) x⟩
+  have hdim : Module.finrank Real (TangentSpace I x) = 3 := by
+    rw [Module.finrank_eq_card_basis (basisAt x), Fintype.card_fin]
+  let b : Module.Basis (Fin 3) Real (TangentSpace I x) :=
+    Classical.choose (exists_orthonormalBasisAt (I := I) (S.base.metric 0) x hdim)
+  have hb : OrthonormalBasisAt (I := I) (S.base.metric 0) x b :=
+    Classical.choose_spec (exists_orthonormalBasisAt (I := I) (S.base.metric 0) x hdim)
+  have hbregion : curvatureOperatorMatrixAt (I := I) x b A ∈
+      hamiltonIveyConvexMatrixRegion K 0 :=
+    curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
+      (I := I) (M := M) S hK b hb hinit
+  have hC : ∀ O : Matrix (Fin 3) (Fin 3) Real,
+      O.transpose * O = 1 → ∀ B : Matrix (Fin 3) (Fin 3) Real,
+        B ∈ hamiltonIveyConvexMatrixRegion K 0 →
+          O.transpose * B * O ∈ hamiltonIveyConvexMatrixRegion K 0 := by
+    intro O hO B hB
+    exact (hamiltonIveyConvexMatrixRegion_orthogonal_conj
+      (K := K) (τ := 0) hO (mul_eq_one_comm.mp hO)).mp hB
+  refine ⟨metricRm04At_mem_algebraicCurvatureTensorSubmodule
+    (I := I) (S.base.metric 0) x, ?_⟩
+  change curvatureOperatorMatrixAt (I := I) x (basisAt x) A ∈
+    hamiltonIveyConvexMatrixRegion K 0
+  exact (curvatureOperatorMatrixAt_mem_iff_of_orthonormalBasis
+    (I := I) (S.base.metric 0) hC hb (horth0 x) A).mp hbregion
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
   [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in

@@ -11,8 +11,8 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Manifold Set
-open scoped BigOperators ContDiff Manifold _root_.Topology
+open Bundle _root_.Manifold Set
+open scoped BigOperators ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates

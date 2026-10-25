@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PerturbedEvo
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
+import DifferentialGeometry.Analysis.Calculus.Multilinear.AffineSlots
 
 set_option autoImplicit false
 
@@ -19,7 +20,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

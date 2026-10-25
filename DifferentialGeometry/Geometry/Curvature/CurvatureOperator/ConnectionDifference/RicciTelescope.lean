@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open VectorField
+open _root_.VectorField
 open DifferentialGeometry.Integral.Measure
 
 section Ricci

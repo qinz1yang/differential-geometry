@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLocality
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
+import DifferentialGeometry.Geometry.Metric.LocalIsometry
 
 set_option autoImplicit false
 
@@ -113,6 +114,9 @@ theorem infDist_weakEdge_completion_eq
               (inv_pos.mpr (hρ y))) y Δ β σ}) := by
   let mN : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro x hx
+  letI : PseudoMetricSpace (W.pieceInterior ⊤) := (inducedMetricSpace ĝ).toPseudoMetricSpace
+  letI : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
+  letI : MetricSpace W.Carrier := inducedMetricSpace g
   have hρj := hρ j
   have hβi : 0 < β⁻¹ := inv_pos.mpr hβ
   set Rb : ℝ := (600 * Δ + 2 * β⁻¹) * ρ j with hRb
@@ -161,9 +165,57 @@ theorem infDist_weakEdge_completion_eq
       3 * (200 * Δ * ρ j) + β⁻¹ * ρ y ≤
           3 * (200 * Δ * ρ j) + β⁻¹ * (2 * ρ j) := add_le_add le_rfl h4
       _ = Rb := by rw [hRb]; ring
-  have key := infDist_weakEdge_eq_of_ballIsometry (m := inducedMetricSpace g) Subtype.val ρ hρ
-    (fun y => ρ y) (fun y => hρ y) (fun _ => rfl) (by positivity) hβ hdist himage hbud hjA x hx
-  exact key
+  let S' : Set (W.pieceInterior ⊤) := {y : W.pieceInterior ⊤ |
+    @isEdgePoint.{0, 0} _ ((inducedMetricSpace ĝ).rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y)))
+      y Δ β σ}
+  let S : Set W.Carrier := {y : W.Carrier |
+    @isEdgePoint.{0, 0} _ ((inducedMetricSpace g).rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y)))
+      y Δ β σ}
+  have htrans : ∀ y ∈ ball j (3 * (200 * Δ * ρ j)), (y ∈ S' ↔ Subtype.val y ∈ S) := by
+    intro y hy
+    have hb' := hbud y hy
+    have hyRb : y ∈ ball j Rb := by
+      rw [mem_ball] at hy ⊢
+      have hpos : 0 < β⁻¹ * ρ y := mul_pos hβi (hρ y)
+      linarith
+    have hsub : ball y (β⁻¹ * ρ y) ⊆ ball j Rb := fun z hz => by
+      rw [mem_ball] at hz hy ⊢
+      calc dist z j ≤ dist z y + dist y j := dist_triangle _ _ _
+        _ < β⁻¹ * ρ y + 3 * (200 * Δ * ρ j) := add_lt_add hz hy
+        _ ≤ Rb := by linarith
+    have hdist' : ∀ x ∈ ball y (β⁻¹ * ρ y), ∀ z ∈ ball y (β⁻¹ * ρ y),
+        @dist W.Carrier (inducedMetricSpace g).toDist x.val z.val = dist x z :=
+      fun x hx z hz => hdist x (hsub hx) z (hsub hz)
+    have hjRb : j ∈ ball j Rb := by
+      have hposRb : 0 < Rb := by rw [hRb]; positivity
+      exact mem_ball_self hposRb
+    have himage' : Subtype.val '' ball y (β⁻¹ * ρ y) =
+        @ball W.Carrier (inducedMetricSpace g).toPseudoMetricSpace y.val (β⁻¹ * ρ y) := by
+      apply Subset.antisymm
+      · rintro _ ⟨z, hz, rfl⟩
+        rw [mem_ball, hdist z (hsub hz) y hyRb]
+        exact hz
+      · intro w hw
+        have hwj : w ∈ @ball W.Carrier (inducedMetricSpace g).toPseudoMetricSpace (↑j) Rb := by
+          rw [mem_ball] at hw hy ⊢
+          calc @dist W.Carrier (inducedMetricSpace g).toDist w ↑j ≤
+              @dist W.Carrier (inducedMetricSpace g).toDist w ↑y +
+                @dist W.Carrier (inducedMetricSpace g).toDist ↑y ↑j := dist_triangle _ _ _
+            _ = @dist W.Carrier (inducedMetricSpace g).toDist w ↑y + dist y j := by
+              rw [hdist y hyRb j hjRb]
+            _ < β⁻¹ * ρ y + 3 * (200 * Δ * ρ j) := add_lt_add hw hy
+            _ ≤ Rb := by linarith
+        rw [← himage] at hwj
+        obtain ⟨z, hz, rfl⟩ := hwj
+        refine ⟨z, ?_, rfl⟩
+        rw [mem_ball, ← hdist z hz y hyRb]
+        exact hw
+    exact isEdgePoint_rescale_iff_of_ballIsometry (inducedMetricSpace g) (inducedMetricSpace ĝ)
+      Subtype.val rfl (hρ y) (hρ y) rfl (inv_pos.mpr hβ) hdist' himage' le_rfl
+  exact DifferentialGeometry.Geometry.Metric.infDist_eq_of_ball_isometry (M := W.Carrier)
+    (M' := W.pieceInterior ⊤) Subtype.val (fun y => ρ y) (fun y => hρ y.val)
+    (a := 200 * Δ * ρ j) (R := Rb) (β := β) (S := S) (S' := S')
+    (by positivity) hβ hdist himage hbud htrans hjA x hx
 
 end Transport
 

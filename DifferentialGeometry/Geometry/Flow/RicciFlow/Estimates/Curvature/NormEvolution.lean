@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Components
+import DifferentialGeometry.Analysis.Heat.NormSquared
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -217,14 +218,10 @@ theorem rm04NormHeatEquationOn_of_components
     Rm04NormHeatEquationOn
       (D := D) rmNormSq rmNormLap nablaRmNormSq reaction := by
   intro t x
-  have hvalue :
-      rmNormLap (t : Real) x +
-          (-2 * nablaRmNormSq (t : Real) x + reaction (t : Real) x) =
-        2 * roughLapInner (t : Real) x + reaction (t : Real) x := by
-    rw [h_lap (t : Real) x]
-    ring
-  rw [hvalue]
-  exact h_dt t x
+  exact DifferentialGeometry.Analysis.Heat.hasDerivWithinAt_of_laplacian_eq
+    (D := D) (u := rmNormSq) (lap := rmNormLap) (inner := roughLapInner)
+    (next := nablaRmNormSq) (reaction := reaction) (t := (t : Real)) x
+    (h_dt t x) (h_lap (t : Real) x)
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormHeatEquationOn_of_rawDerivative

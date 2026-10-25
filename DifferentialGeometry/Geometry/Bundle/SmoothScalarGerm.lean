@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import DifferentialGeometry.Geometry.Bundle.Frame
 
 noncomputable section
 
@@ -20,27 +21,21 @@ theorem exists_smooth_germ
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) :
     ∃ F : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ F ∧ F =ᶠ[𝓝 x] f := by
   classical
-  obtain ⟨χ, -, hχ⟩ :=
-    (SmoothBumpFunction.nhds_basis_tsupport (I := I) x).mem_iff.mp
-      (hU.mem_nhds hx)
-  refine ⟨fun y => χ y * f y, ?_, ?_⟩
-  · have hχ_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => (χ : M → ℝ) y) :=
-      χ.contMDiff.of_le (by exact_mod_cast le_top)
-    have hU_part : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => χ y * f y) U :=
-      hχ_smooth.contMDiffOn.mul hf
-    have hcompl_part : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-        (fun y => χ y * f y) (tsupport χ)ᶜ := by
-      apply (contMDiffOn_const (c := (0 : ℝ))).congr
-      intro y hy
-      rw [image_eq_zero_of_notMem_tsupport hy, zero_mul]
-    refine contMDiff_of_contMDiffOn_union_of_isOpen hU_part hcompl_part ?_
-      hU (isOpen_compl_iff.mpr (isClosed_tsupport χ))
-    rw [Set.eq_univ_iff_forall]
-    intro y
-    by_cases hy : y ∈ tsupport χ
-    · exact Or.inl (hχ hy)
-    · exact Or.inr hy
-  · filter_upwards [χ.eventuallyEq_one] with y hy
-    rw [hy, Pi.one_apply, one_mul]
+  have hfsec : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
+      (fun y => TotalSpace.mk' ℝ y (f y)) U :=
+    ((trivializationAt ℝ (Bundle.Trivial M ℝ) x).contMDiffOn_section_iff
+      (s := f) hU (fun _ _ => Set.mem_univ _)).mpr hf
+  obtain ⟨s', hs'⟩ :=
+    _root_.exists_contMDiffSection_eqOn_nhd (I := I) (F := ℝ)
+      (V := Bundle.Trivial M ℝ) (n := (⊤ : ℕ∞)) (ι := Unit)
+      (s := fun _ => f) (fun _ => hfsec) hU hx
+  refine ⟨fun y => s' Unit.unit y, ?_, ?_⟩
+  · intro y
+    have h := ((trivializationAt ℝ (Bundle.Trivial M ℝ) y).contMDiffAt_section_iff
+      (s := fun z => s' Unit.unit z)
+      (x₀ := y) (Set.mem_univ y)).mp ((s' Unit.unit).contMDiff y)
+    simpa [Bundle.Trivial] using h
+  · filter_upwards [hs'] with y hy
+    exact hy Unit.unit
 
 end DifferentialGeometry

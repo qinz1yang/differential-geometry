@@ -45,7 +45,8 @@ theorem finiteHorn_arm_subsequence_eq_endRay
     simpa only [C, hend] using
       (tendsto_const_nhds (x := (a.point r : UniformSpace.Completion W)))
   obtain ⟨f, phi, hphi, _hfcont, huniform, hf0, hf1, hfK, hfDist⟩ :=
-    exists_uniform_limit_of_compact_metric_segments hK hlength hlengthT C hCK hCDist hbase hCend
+    _root_.DifferentialGeometry.Topology.exists_uniform_limit_of_compact_lipschitz_segments
+      hK hlength hlengthT C hCK hCDist hbase hCend
   have hfRay := hidentify a r hr hrd i f hf0 hf1 hfK hfDist
   have heq : f = fun s : Icc (0 : ℝ) 1 => if (s : ℝ) = 0 then H.endpoint
       else (a.point (r * s) : UniformSpace.Completion W) := by

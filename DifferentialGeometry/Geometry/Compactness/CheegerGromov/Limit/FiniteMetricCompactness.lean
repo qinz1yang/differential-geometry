@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.ApproximationSequence
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction.FiniteCurvature
+import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
+import DifferentialGeometry.Topology.Metric.PathConnected
 
 set_option autoImplicit false
 noncomputable section
@@ -15,15 +17,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 universe u
-
-private theorem pathConnectedSpace_of_segments {Y : Type*} [MetricSpace Y] (y₀ : Y)
-    (hseg : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
-      f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
-      ∀ s t, dist (f s) (f t) = dist a b * dist s t) :
-    PathConnectedSpace Y := by
-  refine ⟨⟨y₀⟩, fun a b => ?_⟩
-  obtain ⟨f, hf, h0, h1, -⟩ := hseg a b
-  exact ⟨⟨⟨f, hf⟩, h0, h1⟩⟩
 
 theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
@@ -202,7 +195,7 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
   dsimp only
   have hfinite :=
-    exists_finite_metric_limit_of_approximations.{u, 0}
+    exists_smooth_riemannian_limit_of_approximations.{u, 0}
       n K hn hK hr hv A hA
   refine Exists.elim hfinite (fun a hfinite₁ => ?_)
   refine Exists.elim hfinite₁ (fun C hfinite₂ => ?_)
@@ -257,7 +250,8 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
   have hR := happrox₃.2.1
   have hε := happrox₃.2.2.1
   refine Nonempty.elim happrox₃.2.2.2 (fun F => ?_)
-  have hpc : PathConnectedSpace Y := pathConnectedSpace_of_segments q₀ hseg
+  have hpc : PathConnectedSpace Y :=
+    DifferentialGeometry.Topology.pathConnectedSpace_of_forall_exists_distance_segment q₀ hseg
   refine ⟨φ, Y, m, hφ, hYp, hGH.complete_space, hpc, @PathConnectedSpace.connectedSpace Y _ hpc,
     q₀, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, ?_⟩
   exact

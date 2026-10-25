@@ -10,6 +10,7 @@ import DifferentialGeometry.Topology.Manifold.ImmersionRange
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.LabelledCylinders
 import DifferentialGeometry.Topology.Order.AntitoneSteps
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.Combinatorics.FairProcess
 
 set_option autoImplicit false
 noncomputable section
@@ -807,45 +808,51 @@ private theorem NeckFrontierState.exists_scheduled_process_of_transition
       ∃ N : ℕ, ∀ n, N ≤ n →
         OrdinaryNeckMoveAt g eps ι (S n) (S (n + 1)) (selected n) := by
   classical
-  let State := {S : NeckFrontierState g eps ι // P S}
-  let pick (n : ℕ) (S : State) : ι :=
-    if schedule n ∈ S.val.alive then schedule n
-    else (NeckFrontierState.alive_nonempty g eps ι S.val).choose
-  have hpick (n : ℕ) (S : State) : pick n S ∈ S.val.alive := by
-    dsimp only [pick]
-    split
-    · assumption
-    · exact (NeckFrontierState.alive_nonempty g eps ι S.val).choose_spec
-  have hnext (n : ℕ) (S : State) : ∃ T : State, S.val.region ⊆ T.val.region ∧
-      (OrdinaryNeckMoveAt g eps ι S.val T.val (pick n S) ∨
-        (T.val.alive ⊂ S.val.alive ∧ T.val.sphere = S.val.sphere)) := by
-    obtain ⟨T, hsub, hPT, hmove⟩ := step S.val S.property (pick n S) (hpick n S)
-    exact ⟨⟨T, hPT⟩, hsub, hmove⟩
-  choose next hnext using hnext
-  let states : ℕ → State := Nat.rec ⟨S₀, hP₀⟩ (fun n S => next n S)
-  let S : ℕ → NeckFrontierState g eps ι := fun n => (states n).val
-  let selected (n) := pick n (states n)
-  have hS (n : ℕ) : S (n + 1) = (next n (states n)).val := rfl
-  have hmono : Monotone (fun n => (S n).region) := monotone_nat_of_le_succ (by
+  let Q : NeckFrontierState g eps ι → Prop := fun W => P W ∧ S₀.region ⊆ W.region
+  let alive : {W : NeckFrontierState g eps ι // Q W} → Finset ι := fun W => W.val.alive
+  let advance : {W : NeckFrontierState g eps ι // Q W} → ι →
+      {W : NeckFrontierState g eps ι // Q W} → Prop :=
+    fun W i V => OrdinaryNeckMoveAt g eps ι W.val V.val i
+  let delete : {W : NeckFrontierState g eps ι // Q W} →
+      {W : NeckFrontierState g eps ι // Q W} → Prop :=
+    fun W V => V.val.sphere = W.val.sphere ∧ W.val.region ⊆ V.val.region
+  have hstep : ∀ W i, i ∈ alive W →
+      ∃ V, (advance W i V ∨ (delete W V ∧ alive V ⊂ alive W)) ∧
+        (alive V).Nonempty := by
+    intro W i hi
+    obtain ⟨V, hsub, hPV, hmove⟩ := step W.val W.property.1 i hi
+    refine ⟨⟨V, hPV, W.property.2.trans hsub⟩, ?_,
+      NeckFrontierState.alive_nonempty g eps ι V⟩
+    rcases hmove with hm | hd
+    · exact Or.inl hm
+    · exact Or.inr ⟨⟨hd.2, hsub⟩, hd.1⟩
+  have hadvance : ∀ ⦃W i V⦄, advance W i V → alive V = alive W :=
+    fun _ _ _ h => h.1
+  obtain ⟨S, selected, hzero, hanti, hselected, hschedule, hsteps, N, hN⟩ :=
+    FairProcess.exists_scheduled_process alive advance delete ⟨S₀, hP₀, subset_rfl⟩
+      (NeckFrontierState.alive_nonempty g eps ι S₀) hadvance hstep schedule
+  let S' : ℕ → NeckFrontierState g eps ι := fun n => (S n).val
+  have hregion : Monotone (fun n => (S' n).region) := monotone_nat_of_le_succ (by
     intro n
-    rw [hS]
-    exact (hnext n (states n)).1)
-  have hanti : Antitone (fun n => (S n).alive) := antitone_nat_of_succ_le (by
-    intro n
-    rw [hS]
-    rcases (hnext n (states n)).2 with ho | hr
-    · exact ho.1.le
-    · exact hr.1.le)
-  have hsteps (n) : OrdinaryNeckMoveAt g eps ι (S n) (S (n + 1)) (selected n) ∨
-      ((S (n + 1)).alive ⊂ (S n).alive ∧ (S (n + 1)).sphere = (S n).sphere) := by
-    rw [hS]
-    exact (hnext n (states n)).2
-  obtain ⟨N, hN⟩ := hanti.exists_forall_ge_of_or_succ_lt
-    (fun n => (hsteps n).imp_right And.left)
-  refine ⟨S, selected, rfl, hmono, hanti, fun n => (states n).property,
-    fun n => hpick n (states n), ?_, hsteps, N, hN⟩
-  intro n hn
-  exact ite_eq_left hn
+    rcases hsteps n with h | h
+    · rcases h with ⟨_, _, p, nk, P, _, heq, _⟩
+      rw [heq]
+      exact subset_union_left
+    · exact h.1.2)
+  refine ⟨S', selected, ?_, hregion, hanti, ?_, ?_, ?_, ?_, N, ?_⟩
+  · exact congrArg Subtype.val hzero
+  · intro n
+    exact (S n).property.1
+  · intro n
+    exact hselected n
+  · intro n
+    exact hschedule n
+  · intro n
+    rcases hsteps n with h | h
+    · exact Or.inl h
+    · exact Or.inr ⟨h.2, h.1.1⟩
+  · intro n hn
+    exact hN n hn
 
 private theorem NeckFrontierState.exists_scheduled_process
     [PreconnectedSpace M] [NoncompactSpace M]
@@ -909,26 +916,76 @@ private theorem NeckFrontierState.exists_fair_process
         ∀ i ∈ (S N).alive,
           {n | OrdinaryNeckMoveAt g eps ι (S n) (S (n + 1)) i ∧ selected n = i}.Infinite := by
   classical
-  obtain ⟨schedule, _, hfair⟩ := S₀.alive.finite_toSet.countable.exists_sequence_cofinal_fibers
-    (NeckFrontierState.alive_nonempty g eps ι S₀)
-  obtain ⟨S, selected, hzero, hmono, hanti, hselected, hschedule, hsteps, N, hN⟩ :=
-    NeckFrontierState.exists_scheduled_process g eps ι S₀ schedule heps hepsstep allNeck
-  have hstable (n : ℕ) (hn : N ≤ n) : (S n).alive = (S N).alive := by
+  obtain ⟨schedule, _, hscheduleFair⟩ :=
+    S₀.alive.finite_toSet.countable.exists_sequence_cofinal_fibers
+      (NeckFrontierState.alive_nonempty g eps ι S₀)
+  have hfair : ∀ i ∈ S₀.alive, {n | schedule n = i}.Infinite := by
+    intro i hi
+    apply Set.infinite_of_forall_exists_gt
+    intro a
+    obtain ⟨n, hn, hni⟩ := hscheduleFair i hi (a + 1)
+    exact ⟨n, hni, Nat.lt_of_succ_le hn⟩
+  let Q : NeckFrontierState g eps ι → Prop := fun W => S₀.region ⊆ W.region
+  let alive : {W : NeckFrontierState g eps ι // Q W} → Finset ι := fun W => W.val.alive
+  let advance : {W : NeckFrontierState g eps ι // Q W} → ι →
+      {W : NeckFrontierState g eps ι // Q W} → Prop :=
+    fun W i V => OrdinaryNeckMoveAt g eps ι W.val V.val i
+  let delete : {W : NeckFrontierState g eps ι // Q W} →
+      {W : NeckFrontierState g eps ι // Q W} → Prop :=
+    fun W V => V.val.sphere = W.val.sphere ∧ W.val.region ⊆ V.val.region
+  have hstep : ∀ W i, i ∈ alive W →
+      ∃ V, (advance W i V ∨ (delete W V ∧ alive V ⊂ alive W)) ∧
+        (alive V).Nonempty := by
+    intro W i hi
+    obtain ⟨V, hsub, hmove⟩ :=
+      NeckFrontierState.exists_step_at g eps ι W.val i hi heps hepsstep
+        (fun x hx => allNeck x (fun hxint => hx.2 (interior_mono W.property hxint)))
+    refine ⟨⟨V, W.property.trans hsub⟩, ?_,
+      NeckFrontierState.alive_nonempty g eps ι V⟩
+    rcases hmove with hm | hd
+    · exact Or.inl hm
+    · exact Or.inr ⟨⟨hd.2, hsub⟩, hd.1⟩
+  have hadvance : ∀ ⦃W i V⦄, advance W i V → alive V = alive W :=
+    fun _ _ _ h => h.1
+  obtain ⟨S, selected, hzero, hanti, hselected, _, hsteps, N, hN, hfairSel⟩ :=
+    FairProcess.exists_fair_scheduled_process alive advance delete ⟨S₀, subset_rfl⟩
+      (NeckFrontierState.alive_nonempty g eps ι S₀) hadvance hstep schedule hfair
+  let S' : ℕ → NeckFrontierState g eps ι := fun n => (S n).val
+  have hregion : Monotone (fun n => (S' n).region) := monotone_nat_of_le_succ (by
+    intro n
+    rcases hsteps n with h | h
+    · rcases h with ⟨_, _, p, nk, P, _, heq, _⟩
+      rw [heq]
+      exact subset_union_left
+    · exact h.1.2)
+  have hstable (n : ℕ) (hn : N ≤ n) : alive (S n) = alive (S N) := by
     induction n, hn using Nat.le_induction with
     | base => rfl
-    | succ n hn ih => exact (hN n hn).1.trans ih
-  refine ⟨S, selected, hzero, hmono, hanti, hselected, hsteps, N,
-    NeckFrontierState.alive_nonempty g eps ι (S N), hstable, hN, ?_⟩
-  intro i hi
-  apply Set.infinite_of_forall_exists_gt
-  intro a
-  have hi0 : i ∈ S₀.alive := by simpa only [hzero] using hanti (Nat.zero_le N) hi
-  obtain ⟨n, hn, hsi⟩ := hfair i hi0 (max N (a + 1))
-  have hNn : N ≤ n := (le_max_left _ _).trans hn
-  have hin : i ∈ (S n).alive := (hstable n hNn).symm ▸ hi
-  have hselectedi : selected n = i := (hschedule n (hsi.symm ▸ hin)).trans hsi
-  refine ⟨n, ?_, lt_of_lt_of_le (Nat.lt_succ_self a) ((le_max_right _ _).trans hn)⟩
-  exact ⟨hselectedi ▸ hN n hNn, hselectedi⟩
+    | succ n hn ih => exact (hadvance (hN n hn)).trans ih
+  have hneN : (S' N).alive.Nonempty :=
+    NeckFrontierState.alive_nonempty g eps ι (S N)
+  refine ⟨S', selected, ?_, hregion, hanti, ?_, ?_, N, hneN, hstable, ?_, ?_⟩
+  · exact congrArg Subtype.val hzero
+  · intro n
+    exact hselected n
+  · intro n
+    rcases hsteps n with h | h
+    · exact Or.inl h
+    · exact Or.inr ⟨h.2, h.1.1⟩
+  · intro n hn
+    exact hN n hn
+  · intro i hi
+    apply Set.infinite_of_forall_exists_gt
+    intro a
+    obtain ⟨n, hsel, hgt⟩ := (hfairSel i hi).exists_gt (max N a)
+    have hNn : N ≤ n := (le_max_left _ _).trans hgt.le
+    have hAdv : OrdinaryNeckMoveAt g eps ι (S' n) (S' (n + 1)) i := by
+      have h := hN n hNn
+      dsimp only [advance] at h
+      change OrdinaryNeckMoveAt g eps ι (S n).val (S (n + 1)).val i
+      subst i
+      exact h
+    exact ⟨n, ⟨hAdv, hsel⟩, (le_max_right _ _).trans_lt hgt⟩
 
 private theorem NeckFrontierState.exists_fair_ordinary_tail
     [PreconnectedSpace M] [NoncompactSpace M]

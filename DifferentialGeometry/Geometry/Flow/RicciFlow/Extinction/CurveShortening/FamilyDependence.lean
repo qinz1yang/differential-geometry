@@ -10,6 +10,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.S
 import DifferentialGeometry.Analysis.ODE.Continuation
 import DifferentialGeometry.Analysis.ODE.UniformTime
 import DifferentialGeometry.Topology.UniformSpace.CompactConvergence
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+
+open private
+  circleFirstJet
+  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
+DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -651,7 +657,6 @@ open private
   circleHsPiCongr from
 DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 open private
-  circleFirstJet
   ambientSobolev
   firstJetCoordinates from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
@@ -820,9 +825,6 @@ open private
   circleHsPiInclusion
   circleHsPiCongr from
 DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  circleFirstJet from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 open private
   referenceCircleSolutionFacts
   fixedAmbientSobolev
@@ -1151,7 +1153,6 @@ open private
   circleHsPiCongr from
 DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 open private
-  circleFirstJet
   firstJetCoordinates from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 open private

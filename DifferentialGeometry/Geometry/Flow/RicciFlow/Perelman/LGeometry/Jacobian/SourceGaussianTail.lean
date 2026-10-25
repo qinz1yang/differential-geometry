@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.GaussianTail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.SourceGaussian
+import DifferentialGeometry.Geometry.Metric.MetricGaussianTail
 
 set_option autoImplicit false
 
@@ -8,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
-open scoped ContDiff ENNReal Manifold _root_.Topology
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -94,108 +95,37 @@ theorem lSourceGaussian_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
             {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)},
             ENNReal.ofReal (lSourceGaussian S T x Z)
               ∂(modelHaar (E := E))) ≤ eps := by
-  classical
-  by_cases hdim : Module.finrank Real E = 0
-  · let : Subsingleton E := Module.finrank_zero_iff.mp hdim
-    refine ⟨0, le_rfl, ?_⟩
-    intro D S T x
-    have hempty : {Z : E | 0 < Real.sqrt ((S.base.metric T).inner x Z Z)} = ∅ := by
-      ext Z
-      rw [Subsingleton.elim Z 0]
-      change (0 < Real.sqrt ((S.base.metric T).inner x
-        (0 : TangentSpace I x) 0)) ↔ False
-      simp
-    simpa only [hempty, Measure.restrict_empty, lintegral_zero_measure] using heps.le
-  let : NeZero (Module.finrank Real E) := ⟨hdim⟩
-  let : Nonempty (Fin (Module.finrank Real E)) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E))⟩⟩
-  obtain ⟨R, hR, htail⟩ := gaussianPosDef_uniform_tail
-    (n := Fin (Module.finrank Real E)) eps heps
+  obtain ⟨R, hR, htail⟩ :=
+    exists_uniform_tail_gaussian_metric_of_finrank_eq
+      (E := E) (n := Module.finrank Real E) rfl eps heps
   refine ⟨R, hR, ?_⟩
   intro D S T x
-  let A := lSourceGram S T x
-  let e := toEuclidean (E := E)
-  let sE : Set E :=
-    {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)}
-  let sU : Set (EuclideanSpace Real (Fin (Module.finrank Real E))) :=
-    {y | R < Real.sqrt (inner Real y
-      (Matrix.toEuclideanCLM (n := Fin (Module.finrank Real E))
-        (𝕜 := Real) A y))}
-  let G : E → ENNReal :=
-    sE.indicator (fun Z ↦ ENNReal.ofReal (lSourceGaussian S T x Z))
-  have hsE : MeasurableSet sE := by
-    dsimp only [sE]
-    apply measurableSet_lt measurable_const
-    fun_prop
-  have hsU : MeasurableSet sU := by
-    dsimp only [sU]
-    apply measurableSet_lt measurable_const
-    fun_prop
-  have hmem : ∀ y,
-      e.symm y ∈ sE ↔ y ∈ sU := by
-    intro y
-    simp only [sE, sU, Set.mem_ofPred_eq]
-    have hquad := lSourceGram_quadraticForm S T x (e.symm y)
-    simp only [e, ContinuousLinearEquiv.apply_symm_apply] at hquad
-    rw [← hquad]
-  have hpoint : ∀ y,
-      G (e.symm y) =
-        sU.indicator
-          (fun z ↦ ENNReal.ofReal
-            (((Real.pi : Real) ^
-                ((Module.finrank Real E : Real) / 2))⁻¹ *
-              Real.sqrt A.det *
-              Real.exp (-inner Real z
-                (Matrix.toEuclideanCLM
-                  (n := Fin (Module.finrank Real E))
-                  (𝕜 := Real) A z)))) y := by
-    intro y
-    by_cases hy : y ∈ sU
-    · have hEy : e.symm y ∈ sE := (hmem y).2 hy
-      simp only [G, Set.indicator_of_mem hEy, Set.indicator_of_mem hy]
-      rw [lSourceGaussian_eq_metric_norm]
-      have hquad := lSourceGram_quadraticForm S T x (e.symm y)
-      simp only [e, ContinuousLinearEquiv.apply_symm_apply] at hquad
-      rw [← hquad]
-      rfl
-    · have hEy : e.symm y ∉ sE := fun h ↦ hy ((hmem y).1 h)
-      simp only [G, Set.indicator_of_notMem hEy,
-        Set.indicator_of_notMem hy]
+  have hdens : ∀ Z : E, lSourceGaussian S T x Z =
+      ((Real.pi : Real) ^ ((Module.finrank Real E : Real) / 2))⁻¹ *
+        Real.sqrt (Matrix.of fun i k : Fin (Module.finrank Real E) =>
+          (S.base.metric T).inner x
+            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)).det *
+        Real.exp (-(S.base.metric T).inner x Z Z) := by
+    intro Z
+    rw [lSourceGaussian_eq_metric_norm]
+    simp only [lSourceDensity, lSourceGram]
   calc
-    (∫⁻ Z : E in sE, ENNReal.ofReal (lSourceGaussian S T x Z)
-        ∂(modelHaar (E := E))) =
-        ∫⁻ Z : E, G Z ∂(modelHaar (E := E)) := by
-      rw [← lintegral_indicator hsE]
-    _ = ∫⁻ y, G ((toEuclidean (E := E)).symm y)
-          ∂(Measure.map (toEuclidean (E := E)) (modelHaar (E := E))) := by
-      symm
-      calc
-        (∫⁻ y, G ((toEuclidean (E := E)).symm y)
-            ∂(Measure.map (toEuclidean (E := E)) (modelHaar (E := E)))) =
-            ∫⁻ Z, G ((toEuclidean (E := E)).symm
-              (toEuclidean (E := E) Z)) ∂(modelHaar (E := E)) :=
-          (toEuclidean (E := E)).toHomeomorph.measurableEmbedding.lintegral_map _
-        _ = ∫⁻ Z, G Z ∂(modelHaar (E := E)) := by
-          refine lintegral_congr fun Z ↦ ?_
-          rw [ContinuousLinearEquiv.symm_apply_apply]
-    _ = ∫⁻ y, G ((toEuclidean (E := E)).symm y)
-          ∂(volume : Measure
-            (EuclideanSpace Real (Fin (Module.finrank Real E)))) := by
-      rw [map_toEuclidean_modelHaar_eq_volume (E := E)]
-    _ = ∫⁻ y in sU,
+    (∫⁻ Z : E in {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)},
+        ENNReal.ofReal (lSourceGaussian S T x Z)
+          ∂(modelHaar (E := E))) =
+        ∫⁻ Z : E in {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)},
           ENNReal.ofReal
-            (((Real.pi : Real) ^
-                ((Module.finrank Real E : Real) / 2))⁻¹ *
-              Real.sqrt A.det *
-              Real.exp (-inner Real y
-                (Matrix.toEuclideanCLM
-                  (n := Fin (Module.finrank Real E))
-                  (𝕜 := Real) A y))) ∂volume := by
-      rw [← lintegral_indicator hsU]
-      exact lintegral_congr fun y ↦ by
-        simpa only [e] using hpoint y
+            (((Real.pi : Real) ^ ((Module.finrank Real E : Real) / 2))⁻¹ *
+              Real.sqrt (Matrix.of fun i k : Fin (Module.finrank Real E) =>
+                (S.base.metric T).inner x
+                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)).det *
+              Real.exp (-(S.base.metric T).inner x Z Z))
+          ∂(modelHaar (E := E)) := by
+      refine lintegral_congr fun Z => ?_
+      rw [hdens Z]
     _ ≤ eps := by
-      simpa only [sU, Fintype.card_fin] using
-        htail A (lSourceGram_posDef S T x)
+      simpa only [Fintype.card_fin] using htail (S.base.metric T) x
 
 end DifferentialGeometry.RicciFlow.Perelman

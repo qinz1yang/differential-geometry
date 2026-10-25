@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLowerBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
 import DifferentialGeometry.Geometry.Metric.HomModelNorm
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HamiltonIveyComplete
 
 noncomputable section
 open Bundle CovariantDerivative Filter Set
@@ -101,7 +102,6 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
   let : IsContinuousRiemannianBundle F V := by
     obtain ⟨g, hg, hinner⟩ := IsContMDiffRiemannianBundle.exists_contMDiff (IB := I) (n := ∞) (F := F) (E := V)
     exact ⟨g, hg.continuous, hinner⟩
-  have hQcont := hAcont.iInf_rayleighQuotient_bundle.neg.sup (continuousOn_const (c := (0 : ℝ)))
   have hscalar (t : ℝ) (ht : t ∈ Ioc 0 T) (x : M) :
       -3 ≤ t * LinearMap.trace ℝ (V x) (A t x).toLinearMap := by
     rw [htrace t ⟨ht.1.le, ht.2⟩ x]
@@ -112,6 +112,10 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
     rw [hdimE] at h
     norm_num only [Nat.cast_ofNat] at h
     linarith only [h]
+  have hscalarR : ∀ t ∈ Ioc 0 T, ∀ x, -3 ≤ t * S.scalar t x := by
+    intro t ht x
+    rw [← htrace t ⟨ht.1.le, ht.2⟩ x]
+    exact hscalar t ht x
   have hcut (t : ℝ) (ht : t ∈ Ioc 0 T) (x : M) :=
     distance_cutoff_lower_support_with_gradient_ratio S hS (hregular ht) ht.1
       (hcomplete t ⟨ht.1.le, ht.2⟩) O (show (0 : ℝ) < 1 by norm_num) hK
@@ -120,21 +124,17 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
   have hself : χ T O = 1 := by
     simp only [χ, riemannianEDistOf_self, mul_zero]
     exact Analysis.CutoffProfile.evalue_one_of_le (by norm_num)
-  rw [← htrace T ⟨hT.le, le_rfl⟩ O]
-  exact hamilton_ivey_inequality_of_compactly_supported_cutoff
+  exact hamilton_ivey_inequality_of_complete_endomorphism_evolution
     (I := I) (M := M) (F := F) (V := V)
-    (flowG (I := I) S) cov hcov A (fun _ y => (0 : TangentSpace I y))
-    (fun t ht => rfl) hdim
-    (fun t ht x => by simpa only [flowG, map_zero, zero_apply, add_zero] using hPDE t ht x)
-    (fun t ht x => hA t x) χ hL
+    (flowG (I := I) S) S.scalar hT
+    (fun t ht => rfl) hscalarR O χ hL
     (hχcont.mono (Set.prod_mono Set.Subset.rfl (Set.subset_univ L)))
-    (hAcont.trace_bundle.mono (Set.prod_mono Set.Subset.rfl (Set.subset_univ L)))
-    (hQcont.mono (Set.prod_mono Set.Subset.rfl (Set.subset_univ L)))
-    (fun t ht x => Analysis.CutoffProfile.evalue_mem_Icc _) hsupport hscalar hδ hε haerror
+    (fun t ht x => Analysis.CutoffProfile.evalue_mem_Icc _) hsupport hself
+    hδ hε haerror
     (fun t ht x _ => by
       obtain ⟨φ, heq, hle, htime, hspace, hgrad, hP, hG⟩ := hcut t ht x
       exact ⟨φ, hle, heq, htime, hspace, hgrad, hP, hG⟩)
-    ⟨hT, le_rfl⟩ O hself hneg
+    cov hcov A hPDE (fun t ht x => hA t x) hAcont hdim htrace hneg
 
 end Endomorphism
 

@@ -107,4 +107,27 @@ theorem rescale_diam (m : MetricSpace X) (c : ℝ) (hc : 0 < c) (s : Set X)
         (@Metric.dist_le_diam_of_mem X s x y (m.rescale c hc).toPseudoMetricSpace hs' hx hy)
     nlinarith [(le_div_iff₀ hc).mp h]
 
+theorem properSpace_rescale_iff (m : MetricSpace X) (c : ℝ) (hc : 0 < c) :
+    @ProperSpace X (m.rescale c hc).toPseudoMetricSpace ↔ @ProperSpace X m.toPseudoMetricSpace := by
+  constructor
+  · intro h
+    refine @ProperSpace.mk X m.toPseudoMetricSpace (fun x r => ?_)
+    have h1 := @ProperSpace.isCompact_closedBall X (m.rescale c hc).toPseudoMetricSpace h x (c * r)
+    have hball : @Metric.closedBall X (m.rescale c hc).toPseudoMetricSpace x (c * r) =
+        @Metric.closedBall X m.toPseudoMetricSpace x r := by
+      ext y
+      change c * @dist X m.toDist y x ≤ c * r ↔ @dist X m.toDist y x ≤ r
+      exact mul_le_mul_iff_right₀ hc
+    rwa [hball] at h1
+  · intro h
+    refine @ProperSpace.mk X (m.rescale c hc).toPseudoMetricSpace (fun x r => ?_)
+    have h1 := @ProperSpace.isCompact_closedBall X m.toPseudoMetricSpace h x (r / c)
+    have hball : @Metric.closedBall X (m.rescale c hc).toPseudoMetricSpace x r =
+        @Metric.closedBall X m.toPseudoMetricSpace x (r / c) := by
+      ext y
+      change c * @dist X m.toDist y x ≤ r ↔ @dist X m.toDist y x ≤ r / c
+      rw [le_div_iff₀ hc, mul_comm]
+    rw [hball]
+    exact h1
+
 end MetricSpace

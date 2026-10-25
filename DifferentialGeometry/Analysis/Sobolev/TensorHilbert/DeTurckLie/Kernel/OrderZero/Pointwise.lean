@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.OrderZero.ConnectionDifferenceBounds
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Perturbation
 
 open DifferentialGeometry.TensorMetric
   (coframeS exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
@@ -378,31 +379,67 @@ private theorem smoothOrthoFrame_g0Norm_le_of_perturbation
     have h := smoothOrthoFrame_orthonormal_at_center (I := I) g₁ x a' a'
     rw [ite_eq_left rfl] at h
     exact h
-  have hBB_nn : 0 ≤ g₀.inner x Ba Ba :=
-    metric_inner_self_nonneg (I := I) (M := M) g₀ x Ba
-  have hsq : Real.sqrt (g₀.inner x Ba Ba) * Real.sqrt (g₀.inner x Ba Ba) =
-      g₀.inner x Ba Ba := Real.mul_self_sqrt hBB_nn
-  have hpert' : |ccTensorBilinSymm (I := I) g₀ P x Ba Ba| ≤
-      δP * g₀.inner x Ba Ba := by
-    calc |ccTensorBilinSymm (I := I) g₀ P x Ba Ba|
-        ≤ δP * Real.sqrt (g₀.inner x Ba Ba) * Real.sqrt (g₀.inner x Ba Ba) :=
-          hδP_bound x Ba Ba
-      _ = δP * g₀.inner x Ba Ba := by rw [mul_assoc, hsq]
-  have htie' := htie x Ba Ba
-  rw [hg1BB] at htie'
-  have hlow : g₀.inner x Ba Ba - δP * g₀.inner x Ba Ba ≤ 1 := by
-    have h1 := (abs_le.mp hpert').1
-    linarith [htie'.symm]
-  have hBB_le : g₀.inner x Ba Ba ≤ 1 / (1 - δ₁) := by
-    have hδP1 : 1 - δ₁ ≤ 1 - δP := by linarith [hδP_le]
-    have h2 : (1 - δP) * g₀.inner x Ba Ba ≤ 1 := by nlinarith only [hlow]
-    have h3 : (1 - δ₁) * g₀.inner x Ba Ba ≤ (1 - δP) * g₀.inner x Ba Ba :=
-      mul_le_mul_of_nonneg_right hδP1 hBB_nn
-    rw [le_div_iff₀ hcoeff]
-    nlinarith only [h2, h3]
-  calc Real.sqrt (g₀.inner x Ba Ba) ≤ Real.sqrt (1 / (1 - δ₁)) :=
-      Real.sqrt_le_sqrt hBB_le
-    _ = κ := hκ_def.symm
+  let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g₀.toRiemannianMetric.toCore x
+  have hc : ContinuousAt (fun v : TangentSpace I x => cd.inner v v) 0 :=
+    g₀.toRiemannianMetric.continuousAt x
+  have hbounded : Bornology.IsVonNBounded ℝ {v : TangentSpace I x |
+      RCLike.re (cd.inner v v) < 1} :=
+    g₀.toRiemannianMetric.isVonNBounded x
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    cd.toNormedAddCommGroupOfTopology hc hbounded
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbounded
+  have hinner_eq : ∀ v w : TangentSpace I x, (inner ℝ v w : ℝ) = g₀.inner x v w :=
+    fun v w => rfl
+  have hnorm_sq : ∀ v : TangentSpace I x, ‖v‖ ^ 2 = g₀.inner x v v := by
+    intro v
+    have hri : (inner ℝ v v : ℝ) = ‖v‖ ^ 2 := real_inner_self_eq_norm_sq v
+    rw [hinner_eq v v] at hri
+    exact hri.symm
+  have hsqrt : ∀ v : TangentSpace I x, Real.sqrt (g₀.inner x v v) = ‖v‖ := by
+    intro v
+    rw [← hnorm_sq v, Real.sqrt_sq (norm_nonneg v)]
+  have hδ0 : 0 ≤ max δP 0 := le_max_right _ _
+  have hδP_nonneg : 0 ≤ δP := by
+    let i : Fin (Module.finrank ℝ E) := ⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩
+    let v : TangentSpace I x := smoothOrthoFrame (I := I) g₀ x i x
+    have hv : g₀.inner x v v = 1 := by
+      have h := smoothOrthoFrame_orthonormal_at_center (I := I) g₀ x i i
+      rw [ite_eq_left rfl] at h
+      exact h
+    have hb := hδP_bound x v v
+    rw [hv, Real.sqrt_one] at hb
+    nlinarith [abs_nonneg (ccTensorBilinSymm (I := I) g₀ P x v v)]
+  have hδle : max δP 0 ≤ δ₁ := max_le hδP_le (le_trans hδP_nonneg hδP_le)
+  have hδlt : δ₁ < 1 := by linarith
+  have hbound : ∀ v w : TangentSpace I x,
+      |ccTensorBilinSymm (I := I) g₀ P x v w| ≤ max δP 0 * ‖v‖ * ‖w‖ := by
+    intro v w
+    have h := hδP_bound x v w
+    rw [hsqrt v, hsqrt w] at h
+    refine h.trans ?_
+    have hv : 0 ≤ ‖v‖ := norm_nonneg v
+    have hw : 0 ≤ ‖w‖ := norm_nonneg w
+    have hm : δP ≤ max δP 0 := le_max_left _ _
+    nlinarith [mul_nonneg hv hw]
+  have hg1 : ∀ v w : TangentSpace I x,
+      g₁.inner x v w = (inner ℝ v w : ℝ) + ccTensorBilinSymm (I := I) g₀ P x v w := by
+    intro v w
+    rw [htie x v w, hinner_eq v w]
+  have hsymm : ∀ v w : TangentSpace I x,
+      ccTensorBilinSymm (I := I) g₀ P x v w =
+        ccTensorBilinSymm (I := I) g₀ P x w v :=
+    fun v w => ccTensorBilinSymm_symm (I := I) g₀ P x v w
+  have hgen := DifferentialGeometry.norm_le_inv_sqrt_one_sub_of_inner_add_bilin
+    (V := TangentSpace I x) (fun v w => g₁.inner x v w)
+    (fun v w => ccTensorBilinSymm (I := I) g₀ P x v w)
+    hg1 hsymm hδ0 hδle hδlt hbound
+  have hnorm := hgen Ba hg1BB
+  have hright : 1 / Real.sqrt (1 - δ₁) = Real.sqrt (1 / (1 - δ₁)) := by
+    rw [one_div, one_div (1 - δ₁), Real.sqrt_inv]
+  rw [hright] at hnorm
+  rw [hsqrt Ba, hκ_def]
+  exact hnorm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

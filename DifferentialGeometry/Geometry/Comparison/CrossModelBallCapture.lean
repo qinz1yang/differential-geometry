@@ -6,7 +6,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Bundle Set
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup E'] [NormedSpace ℝ E']

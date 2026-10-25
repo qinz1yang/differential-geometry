@@ -16,7 +16,7 @@ open Filter _root_.Topology
 section HCGNormalCoord
 
 open Bundle
-open scoped Manifold ContDiff Bundle
+open scoped _root_.Manifold ContDiff Bundle
 open DifferentialGeometry.Geometry.Riemannian
 
 universe u uE uH

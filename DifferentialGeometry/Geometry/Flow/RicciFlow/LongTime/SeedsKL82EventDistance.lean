@@ -22,25 +22,7 @@ theorem edist_restrict_eq_center
     (x y : U) {ρ : ℝ} (hball : riemannianBallOf g x.val ρ ⊆ U)
     (hy : riemannianEDistOf g x.val y.val < ENNReal.ofReal ρ) :
     riemannianEDistOf (g.restrictOpen U) x y = riemannianEDistOf g x.val y.val := by
-  apply le_antisymm
-  · by_contra hn
-    have hlt := lt_of_not_ge hn
-    obtain ⟨c, hc, hcu⟩ := exists_between (lt_min hlt hy)
-    have hcρ : c < ENNReal.ofReal ρ := hcu.trans_le (min_le_right _ _)
-    have hcfin : c ≠ ⊤ := ne_top_of_lt hcρ
-    have hcr : ENNReal.ofReal c.toReal = c := ENNReal.ofReal_toReal hcfin
-    have hrρ : c.toReal ≤ ρ := by
-      apply (ENNReal.ofReal_le_ofReal_iff ?_).mp
-      · rw [hcr]
-        exact hcρ.le
-      · exact (ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hy)).le
-    have hsub : riemannianBallOf g x.val c.toReal ⊆ U :=
-      (riemannianBallOf_mono _ _ hrρ).trans hball
-    have hh := riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
-      g U x y hsub (by rw [hcr]; exact hc)
-    rw [hcr] at hh
-    exact (not_lt_of_ge (hcu.trans_le (min_le_left _ _)).le) hh
-  · exact riemannianEDistOf_le_restrictOpen g U x y
+  exact riemannianEDistOf_restrictOpen_eq_of_mem_ball g U x y hball hy
 
 theorem terminal_edist_le_output_of_survivor_ball
     (H : ObservedHistory.{u}) (i : Fin H.eventCount) {ρ : ℝ}

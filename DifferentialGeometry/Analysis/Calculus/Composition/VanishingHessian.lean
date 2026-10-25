@@ -2,6 +2,8 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Complex.Basic
 import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
+import Mathlib.Analysis.Calculus.FDeriv.Comp
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
 set_option autoImplicit false
 
@@ -208,5 +210,35 @@ theorem contDiffAt_comp_of_vanishing_hessian
     rw [hcenter.fderiv, norm_zero]
     positivity
   · exact (hball ⟨hw, hw0⟩).2
+
+
+theorem fderiv_comp_eq_zero_of_vanishing_secondJet {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {w : Y → ℝ} {f : X → Y} {y : X}
+    (hw : ContDiffAt ℝ 2 w (f y)) (hf : ContDiffAt ℝ 2 f y)
+    (hd0 : fderiv ℝ w (f y) = 0) (hdd0 : fderiv ℝ (fderiv ℝ w) (f y) = 0) :
+    fderiv ℝ (fun z => w (f z)) y = 0 ∧
+      fderiv ℝ (fderiv ℝ (fun z => w (f z))) y = 0 := by
+  have hwd := (hw.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have hfd := hf.differentiableAt (by norm_num)
+  have hfdd := (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have hnear : fderiv ℝ (fun z => w (f z)) =ᶠ[𝓝 y]
+      fun z => (fderiv ℝ w (f z)).comp (fderiv ℝ f z) := by
+    filter_upwards [hf.eventually (by norm_num),
+      hf.continuousAt (hw.eventually (by norm_num))] with z hfz hwz
+    change ContDiffAt ℝ 2 w (f z) at hwz
+    exact fderiv_fun_comp z (hwz.differentiableAt (by norm_num))
+      (hfz.differentiableAt (by norm_num))
+  constructor
+  · rw [fderiv_fun_comp y (hw.differentiableAt (by norm_num)) hfd, hd0]
+    rfl
+  · have hA : HasFDerivAt (fun z : X => fderiv ℝ w (f z))
+        ((fderiv ℝ (fderiv ℝ w) (f y)).comp (fderiv ℝ f y)) y :=
+      hwd.hasFDerivAt.comp y hfd.hasFDerivAt
+    have hL := hA.clm_comp hfdd.hasFDerivAt
+    have hL0 : fderiv ℝ (fun z : X => (fderiv ℝ w (f z)).comp (fderiv ℝ f z)) y = 0 := by
+      rw [hL.fderiv, hdd0, hd0]
+      simp
+    rw [hnear.fderiv_eq, hL0]
 
 end DifferentialGeometry.Analysis

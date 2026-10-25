@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
+import DifferentialGeometry.Geometry.Bundle.Section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -93,11 +94,6 @@ theorem covApply_covRS_chartBasis_globalSmoothExtension
   let _h_fib : FiberBundle (TensorRSModel r s ℝ E)
       (fun x : M => TensorRSSpace r s I x) :=
     tensorRSBundleFiber r s
-  obtain ⟨χ, hχ_tsupp⟩ :=
-    exists_bump_tsupport_in_goodSet (I := I) α (b₀ := b₀) hb₀
-  have hX_ext_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun y : M => (χ : M → ℝ) y • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k y)) :=
-    bumpedChartBasis_contMDiff (I := I) α (b₀ := b₀) k χ hχ_tsupp
   set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
     (LeviCivita (I := I) g) with hcov_def
   have hT_smooth : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -108,61 +104,58 @@ theorem covApply_covRS_chartBasis_globalSmoothExtension
       (T% (fun y : M => T₀.toSection y)) := by
     rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]
     exact hT_smooth
-  have hSk_on : ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+  have hChart_baseSet : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α k)
+      (trivializationAt E (TangentSpace I) α).baseSet :=
+    DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α k
+  have hGood_sub_baseSet :
+      chartLeviCivitaGoodSet (I := I) α ⊆
+        (trivializationAt E (TangentSpace I) α).baseSet := by
+    intro y hy
+    exact chartLeviCivitaGoodSet_mem_baseSet (I := I) hy
+  have hChart_on_good : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (T% (fun y : M =>
-        covApply cov
-          (fun z : M => (χ : M → ℝ) z • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)
-          T₀.toSection y))
+        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k y))
+      (chartLeviCivitaGoodSet (I := I) α) :=
+    hChart_baseSet.mono hGood_sub_baseSet
+  obtain ⟨Xext, hXext⟩ := _root_.exists_contMDiffSection_eqOn_nhd
+    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) (ι := Unit)
+    (s := fun _ y =>
+      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k y)
+    (fun _ => hChart_on_good) (chartLeviCivitaGoodSet_isOpen (I := I) α) hb₀
+  have hXext_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (T% (fun y : M => Xext Unit.unit y)) :=
+    (Xext Unit.unit).contMDiff
+  have hSk_univ : ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+      (T% (fun y : M =>
+        covApply cov (fun z : M => Xext Unit.unit z) T₀.toSection y))
       Set.univ :=
-    covApply_contMDiffOn (cov := cov) hX_ext_smooth hT_plus
+    covApply_contMDiffOn (cov := cov) hXext_smooth hT_plus
   have hSk_global : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (T% (fun y : M =>
-        covApply cov
-          (fun z : M => (χ : M → ℝ) z • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)
-          T₀.toSection y)) := by
+        covApply cov (fun z : M => Xext Unit.unit z) T₀.toSection y)) := by
     intro y
-    exact (hSk_on y (by trivial)).contMDiffAt (Filter.univ_mem)
-  set S_k_ext : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
+    exact (hSk_univ y (Set.mem_univ y)).contMDiffAt Filter.univ_mem
+  let S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
       fun b : M => TensorRSSpace r s I b⟯ :=
     { toFun := fun y : M =>
-        covApply cov
-          (fun z : M => (χ : M → ℝ) z • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)
-          T₀.toSection y
-      contMDiff_toFun := hSk_global } with hSk_def
-  have hχ_eq_one_nhds : ∀ᶠ y in 𝓝 b₀, (χ : M → ℝ) y = 1 := χ.eventuallyEq_one
-  obtain ⟨V_set, hV_nhds, hχ_one_V⟩ :=
-    Filter.eventually_iff_exists_mem.mp hχ_eq_one_nhds
-  obtain ⟨V_open, hV_sub_V_set, hV_open_isOpen, hb₀_in_V_open⟩ :=
-    mem_nhds_iff.mp hV_nhds
-  set U : Set M :=
-    V_open ∩ chartLeviCivitaGoodSet (I := I) α with hU_def
-  have hU_open : IsOpen U :=
-    hV_open_isOpen.inter (chartLeviCivitaGoodSet_isOpen (I := I) α)
-  have hb₀_U : b₀ ∈ U := ⟨hb₀_in_V_open, hb₀⟩
-  have hU_sub_good : U ⊆ chartLeviCivitaGoodSet (I := I) α := by
-    intro y hy
-    exact hy.2
-  refine ⟨S_k_ext, U, hU_open, hb₀_U, hU_sub_good, ?_⟩
+        covApply cov (fun z : M => Xext Unit.unit z) T₀.toSection y
+      contMDiff_toFun := hSk_global }
+  obtain ⟨W, hW_nhds, hW_eq⟩ := Filter.eventually_iff_exists_mem.mp hXext
+  obtain ⟨V_open, hV_sub_W, hV_open_isOpen, hb₀_in_V_open⟩ :=
+    mem_nhds_iff.mp hW_nhds
+  refine ⟨S, V_open ∩ chartLeviCivitaGoodSet (I := I) α,
+    hV_open_isOpen.inter (chartLeviCivitaGoodSet_isOpen (I := I) α),
+    ⟨hb₀_in_V_open, hb₀⟩, fun y hy => hy.2, ?_⟩
   intro y hyU
-  have hχ_one_y : (χ : M → ℝ) y = 1 := by
-    have hy_V_set : y ∈ V_set := hV_sub_V_set hyU.1
-    exact hχ_one_V y hy_V_set
-  have hS_k_val :
-      (S_k_ext : Π b : M, TensorRSSpace r s I b) y =
-        covApply cov
-          (fun z : M => (χ : M → ℝ) z • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)
-          T₀.toSection y := rfl
-  rw [hS_k_val]
-  change cov.toFun T₀.toSection y
-      ((fun z : M => (χ : M → ℝ) z • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) y)
-    = cov.toFun T₀.toSection y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k y)
-  have hinner :
-      (fun z : M => (χ : M → ℝ) z • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) y
-        = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k y := by
-    change (χ : M → ℝ) y • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k y
-        = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k y
-    rw [hχ_one_y, one_smul]
-  rw [hinner]
+  have hXy : Xext Unit.unit y =
+      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k y :=
+    hW_eq y (hV_sub_W hyU.1) Unit.unit
+  change covApply cov (fun z : M => Xext Unit.unit z) T₀.toSection y =
+    covApply cov
+      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
+      T₀.toSection y
+  simp only [covApply_apply, hXy]
 
 end Connection
 end Geometry

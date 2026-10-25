@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-private theorem orientation_map_trans {A B C : Type*} [AddCommGroup A] [Module ℝ A]
+theorem orientation_map_trans {A B C : Type*} [AddCommGroup A] [Module ℝ A]
     [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C] {n : ℕ}
     (e : A ≃ₗ[ℝ] B) (f : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin n)) :
     Orientation.map (Fin n) (e.trans f) o =

@@ -6,11 +6,13 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+import Mathlib.Topology.Order.MonotoneConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay
 
 set_option autoImplicit false
 noncomputable section
 
-open Set
+open Set Filter
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
@@ -23,17 +25,24 @@ theorem state_delta_compat
     (S : PreparedSpatialChain pBase C P g)
     (m n : ℕ) (hmn : m ≤ n) (t : ℝ) (ht : t ≤ preparedSpatialHorizon m) :
     (S.state n).parameters.delta t = (S.state m).parameters.delta t := by
-  have hclock : Monotone preparedSpatialHorizon := by
-    apply monotone_nat_of_le_succ
+  have hElt : ∀ k : ℕ, preparedSpatialHorizon k < preparedSpatialHorizon (k + 1) := by
     intro k
-    have h := (S.successor k).initial_prefix.1.horizon_le
-    change (S.state k).history.horizon ≤ (S.state (k + 1)).history.horizon at h
-    simpa only [(S.state k).horizon_eq, (S.state (k + 1)).horizon_eq] using
-      h
-  induction n, hmn using Nat.le_induction with
-  | base => rfl
-  | succ n hmn ih =>
-    exact ((S.successor n).parameters_past t (ht.trans (hclock hmn))).1.trans ih
+    cases k with
+    | zero => norm_num [preparedSpatialHorizon]
+    | succ k =>
+      change (3 : ℝ) ^ k < (3 : ℝ) ^ (k + 1)
+      exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self k)
+  have hEge : ∀ k : ℕ, (k : ℝ) ≤ preparedSpatialHorizon (k + 1) := by
+    intro k
+    simpa only [preparedSpatialHorizon] using (nat_lt_three_pow k).le
+  have hpast : ∀ k : ℕ, ∀ u : ℝ, u ≤ preparedSpatialHorizon k →
+      ((S.state (k + 1)).parameters.delta u = (S.state k).parameters.delta u ∧
+      (S.state (k + 1)).parameters.neckRadius u = (S.state k).parameters.neckRadius u ∧
+      (S.state (k + 1)).parameters.protectedRadius u =
+        (S.state k).parameters.protectedRadius u) :=
+    fun k u hu => (S.successor k).parameters_past u hu
+  exact (DifferentialGeometry.RicciFlow.LongTime.chain_compat preparedSpatialHorizon
+    hElt (fun k => (S.state k).parameters) hpast m n hmn t ht).1
 
 private theorem diagonal_delta_antitone
     (S : PreparedSpatialChain pBase C P g) :
@@ -77,23 +86,36 @@ theorem diagonal_delta_tendsto
       (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta
       Filter.atTop (nhds (0 : ℝ)) := by
   let q := CutoffParameters.diagonal (fun n => (S.observation n).parameters)
-  change Filter.Tendsto q.delta Filter.atTop (nhds (0 : ℝ))
-  apply Metric.tendsto_atTop.2
-  intro ε hε
-  obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
-  refine ⟨(3 : ℝ) ^ n, ?_⟩
-  intro t ht
-  have hT : 0 ≤ (3 : ℝ) ^ n := (pow_pos (by norm_num) n).le
-  have ht0 : 0 ≤ t := hT.trans ht
-  have hpositive := q.delta_pos t ht0
-  rw [Real.dist_eq, sub_zero, abs_of_pos hpositive]
-  calc
-    q.delta t ≤ q.delta ((3 : ℝ) ^ n) :=
-      diagonal_delta_antitone S hT ht0 ht
-    _ = S.accuracy n := diagonal_delta_at_three_pow S n
-    _ ≤ 1 / ((n : ℝ) + 2) := S.accuracy_le n
-    _ ≤ 1 / ((n : ℝ) + 1) :=
-      one_div_le_one_div_of_le (by positivity) (by linarith)
-    _ < ε := hn
+  let f : ℝ → ℝ := fun t => q.delta (max 0 t)
+  have hfanti : Antitone f := by
+    intro s t hst
+    exact diagonal_delta_antitone S (mem_Ici.mpr (le_max_left _ _))
+      (mem_Ici.mpr (le_max_left _ _)) (max_le_max le_rfl hst)
+  have hfval : ∀ n : ℕ, f ((3 : ℝ) ^ n) = S.accuracy n := by
+    intro n
+    dsimp only [f]
+    rw [max_eq_right (pow_nonneg (by norm_num) n)]
+    exact diagonal_delta_at_three_pow S n
+  have hden : Filter.Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) Filter.atTop (nhds (0 : ℝ)) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  have hfseq : Filter.Tendsto (fun n : ℕ => f ((3 : ℝ) ^ n)) Filter.atTop (nhds (0 : ℝ)) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hden ?_ ?_
+    · intro n
+      change (0 : ℝ) ≤ f ((3 : ℝ) ^ n)
+      rw [hfval n]
+      exact (S.accuracy_pos n).le
+    · intro n
+      change f ((3 : ℝ) ^ n) ≤ 1 / ((n : ℝ) + 1)
+      rw [hfval n]
+      exact (S.accuracy_le n).trans
+        (one_div_le_one_div_of_le (by positivity) (by linarith))
+  have hf : Filter.Tendsto f Filter.atTop (nhds (0 : ℝ)) :=
+    (tendsto_iff_tendsto_subseq_of_antitone hfanti
+      (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 3))).mpr (by
+        simpa only [Function.comp_def] using hfseq)
+  exact hf.congr' (by
+    filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
+    dsimp only [f]
+    rw [max_eq_right ht])
 
 end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain

@@ -3,6 +3,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Piecewise
 import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
 
 section
 
@@ -17,34 +18,9 @@ theorem tendsto_norm_at_frontier_of_unit_disk_homeomorph
     (e : OpenPartialHomeomorph ℂ ℂ) (htarget : e.target = ball (0 : ℂ) 1)
     {p : ℂ} (hp : p ∈ frontier e.source) :
     Tendsto (fun z => ‖e z‖) (𝓝[e.source] p) (𝓝 (1 : ℝ)) := by
-  have hps : p ∉ e.source := by
-    rw [e.open_source.frontier_eq] at hp
-    exact hp.2
-  apply tendsto_order.mpr
-  constructor
-  · intro a ha
-    have hsub : closedBall (0 : ℂ) a ⊆ e.target := by
-      rw [htarget]
-      exact closedBall_subset_ball ha
-    have hK : IsCompact (e.symm '' closedBall (0 : ℂ) a) :=
-      (isCompact_closedBall (0 : ℂ) a).image_of_continuousOn
-        (e.continuousOn_invFun.mono hsub)
-    have hpK : p ∉ e.symm '' closedBall (0 : ℂ) a := by
-      rintro ⟨w, hw, hpw⟩
-      exact hps (hpw ▸ e.map_target (hsub hw))
-    have hnear : (e.symm '' closedBall (0 : ℂ) a)ᶜ ∈ 𝓝 p :=
-      hK.isClosed.isOpen_compl.mem_nhds hpK
-    filter_upwards [nhdsWithin_le_nhds hnear, self_mem_nhdsWithin] with z hz hzs
-    apply lt_of_not_ge
-    intro hza
-    have hez : e z ∈ closedBall (0 : ℂ) a := by
-      simpa only [mem_closedBall, dist_zero_right] using hza
-    exact hz ⟨e z, hez, e.left_inv hzs⟩
-  · intro a ha
-    filter_upwards [self_mem_nhdsWithin] with z hz
-    have hez := e.map_source hz
-    rw [htarget] at hez
-    exact (mem_ball_zero_iff.mp hez).trans ha
+  simpa only [dist_zero_right] using
+    (_root_.DifferentialGeometry.Topology.tendsto_dist_at_frontier_of_openPartialHomeomorph
+      (E := ℂ) e (c := (0 : ℂ)) (R := (1 : ℝ)) one_pos htarget hp)
 
 theorem tendsto_log_norm_at_frontier_of_unit_disk_homeomorph
     (e : OpenPartialHomeomorph ℂ ℂ) (htarget : e.target = ball (0 : ℂ) 1)

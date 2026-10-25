@@ -6,9 +6,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Tensor.Coordinates
-open Bundle Manifold Set
+open Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold _root_.Topology ContDiff
+open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

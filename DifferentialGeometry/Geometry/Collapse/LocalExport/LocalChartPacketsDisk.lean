@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
+import DifferentialGeometry.Geometry.Metric.NormalizedCenter
 
 set_option autoImplicit false
 
@@ -86,29 +87,25 @@ theorem normalized_volume_and_derivatives_LC87 {X : Type} [mX : MetricSpace X] [
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric' r⁻¹ (inv_pos.mpr hr)
   intro gR
-  have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
   have hmeq : normalizedCenterMetric g r hr = gR := by
     have key : ∀ (c d : ℝ) (hc : 0 < c) (hd : 0 < d), c = d →
         scaleMetric c hc g = scaleMetric d hd g := by
       rintro c d hc hd rfl
       rfl
     exact key _ _ _ _ (inv_pow r 2).symm
-  have hball : ∀ ρ', riemannianBallOf gR p ρ' = ball p ρ' := fun ρ' =>
-    DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm gR hnR p ρ'
-  refine ⟨?_, ?_⟩
-  · rw [hmeq] at hvol0
-    rw [← hball 1]
-    exact (ENNReal.ofReal_le_ofReal hvol0).trans ENNReal.ofReal_toReal_le
-  · intro R hR hRb k hk y hy
-    have hy' : y ∈ riemannianBallOf (normalizedCenterMetric g r hr) p R := by
-      rw [hmeq, hball]
-      exact hy
-    have hRb' : 2 * R + 2 < a := by
-      have : R < b⁻¹ := hRb
-      linarith
-    have hd := hder0 R hR hRb' k hk y hy'
-    rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
-    exact hd
+  have hvol0' : v ≤ (riemannianVolumeMeasure 𝓘(ℝ, E3) X gR (riemannianBallOf gR p 1)).toReal := by
+    rw [hmeq] at hvol0
+    simpa [ballVolume] using hvol0
+  have hder0' : ∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K,
+      ∀ y ∈ riemannianBallOf gR p R, curvatureDerivativeNorm gR k y ≤ Acurv R := by
+    intro R hR hRb k hk y hy
+    rw [hmeq] at hder0
+    exact hder0 R hR (by linarith) k hk y hy
+  have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
+  have hball : ∀ q : X, ∀ s : ℝ, riemannianBallOf gR q s = ball q s := fun q s =>
+    DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm gR hnR q s
+  exact DifferentialGeometry.Geometry.Riemannian.normalized_volume_and_derivatives gR hball
+    Acurv hvol0' hder0'
 
 theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K : ℕ} {Λ : ℝ≥0}
     (Acurv : ℝ → ℝ)

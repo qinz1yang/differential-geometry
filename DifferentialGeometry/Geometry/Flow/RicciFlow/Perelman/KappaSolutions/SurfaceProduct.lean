@@ -9,13 +9,13 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open _root_.Bundle Filter Manifold Set
+open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open scoped _root_.Topology ContDiff Manifold NNReal ENNReal
+open scoped _root_.Topology ContDiff _root_.Manifold NNReal ENNReal
 
 universe u uE uH
 

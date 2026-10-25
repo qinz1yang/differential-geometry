@@ -10,6 +10,7 @@ import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Topology.Manifold.ConnectedComponent
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction
 
 noncomputable section
 
@@ -33,60 +34,34 @@ theorem SpatialNeck.exists_restrict_target
       ∀ x : U, metricScalarAt (g.restrictOpen U) x = metricScalarAt g (x : M) := by
   have hcenter : (nk.center, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ :=
     ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
-  have hp : p ∈ U := nk.center_eq ▸ hcapture (mem_image_of_mem nk.map hcenter)
-  have hne : Nonempty U := ⟨⟨p, hp⟩⟩
-  let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I3 U hne
-  let F := partialDiffeomorphTransMixed nk.map iU.symm
-  have hsource : univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ ⊆ F.source := by
-    intro z hz
-    refine ⟨nk.domain hz, ?_⟩
-    change nk.map z ∈ iU.target
-    rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
-    exact hcapture (mem_image_of_mem nk.map hz)
-  have hmap (z : Cylinder) (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
-      (F z : M) = nk.map z := by
-    change (iU.symm (nk.map z) : M) = nk.map z
-    rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply I3 U hne
-      (hcapture (mem_image_of_mem nk.map hz))]
-  have hder (z : Cylinder) (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
-      mfderiv IC I3 F z = mfderiv IC I3 nk.map z := by
-    have heq : (fun y => (F y : M)) =ᶠ[𝓝 z] (nk.map : Cylinder → M) :=
-      Filter.eventuallyEq_of_mem ((isOpen_univ.prod isOpen_Ioo).mem_nhds hz) hmap
-    exact (mfderiv_subtypeVal_comp F z).symm.trans heq.mfderiv_eq
-  have hscalar : ∀ x : U, metricScalarAt (g.restrictOpen U) x = metricScalarAt g (x : M) := by
-    intro x
+  have hp : p ∈ U := by
+    have hm := hcapture (mem_image_of_mem nk.map hcenter)
+    rwa [nk.center_eq] at hm
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨p, hp⟩
+  let out := nk.restrictOpen (x := ⟨p, hp⟩) hcapture
+  have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨p, hp⟩
+  refine ⟨hp, out, rfl, ?_, ?_, ?_, ?_⟩
+  · intro z hz
+    change (((nk.map.trans i.symm) z : U) : M) = nk.map z
+    rw [PartialDiffeomorph.trans_apply]
+    apply i.right_inv'
+    rw [hitarget]
+    exact hcapture ⟨z, hz, rfl⟩
+  · intro x
+    rfl
+  · change (nk.map.trans i.symm).target = {x : U | (x : M) ∈ nk.map.target}
+    rw [show (nk.map.trans i.symm).target =
+      (nk.map.toPartialEquiv.trans i.toPartialEquiv.symm).target from rfl]
+    rw [PartialEquiv.trans_target]
+    ext x
+    simp only [mem_inter_iff, mem_preimage, mem_ofPred_eq]
+    constructor
+    · rintro ⟨_, hx⟩
+      exact hx
+    · intro hx
+      exact ⟨mem_univ _, hx⟩
+  · intro x
     exact metricScalarAt_restrictOpen g U x
-  have hQ : 0 < metricScalarAt (g.restrictOpen U) ⟨p, hp⟩ := by rw [hscalar]; exact nk.Q_pos
-  let cmp : MetricComparisonOn (fun _ => nk.cylinder.metric 0)
-      (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt (g.restrictOpen U) ⟨p, hp⟩) hQ (g.restrictOpen U))
-      F (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) {0} ⌈eps⁻¹⌉₊ eps := {
-    pullback := nk.comparison.pullback
-    pullback_eq := by
-      intro s z hz v
-      rw [nk.comparison.pullback_eq s z hz v]
-      simp only [scaleMetric_inner, SmoothRiemannianMetric.restrictOpen_inner, hscalar, hder z hz]
-      rw [hmap z hz]
-      rfl
-    jet := nk.comparison.jet
-    jet_zero := nk.comparison.jet_zero
-    jet_succ := nk.comparison.jet_succ
-    equivalence := nk.comparison.equivalence
-    close := nk.comparison.close }
-  refine ⟨hp, {
-    eps_pos := nk.eps_pos
-    eps_small := nk.eps_small
-    Q_pos := hQ
-    cylinder := nk.cylinder
-    map := F
-    center := nk.center
-    center_eq := ?_
-    domain := hsource
-    comparison := cmp }, rfl, hmap, fun _ => rfl, ?_, hscalar⟩
-  · apply Subtype.ext
-    exact (hmap _ hcenter).trans nk.center_eq
-  · ext x
-    change (x ∈ (univ : Set U) ∧ (x : M) ∈ nk.map.target) ↔ (x : M) ∈ nk.map.target
-    simp only [mem_univ, true_and]
 
 theorem SpatialNeck.controlled_range_subset_connectedComponent
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]

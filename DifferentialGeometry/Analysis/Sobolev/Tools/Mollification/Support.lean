@@ -1,12 +1,13 @@
 import Mathlib.Topology.MetricSpace.Thickening
 import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+import DifferentialGeometry.Analysis.Integration.Convolution.Support
 
 noncomputable section
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open MeasureTheory Metric Set
-open scoped Pointwise Convolution
+open scoped Pointwise
 
 variable {d : ℕ}
 
@@ -20,15 +21,14 @@ theorem mollifyEps_nonneg {ε : ℝ} (hε : 0 < ε)
 
 theorem tsupport_mollifyEps_subset_cthickening {ε : ℝ} (hε : 0 < ε) (u : E → ℝ) :
     tsupport (mollifyEps hε u) ⊆ cthickening ε (tsupport u) := by
-  apply closure_minimal _ isClosed_cthickening
-  have hs : Function.support (mollifyEps hε u) ⊆
-      Function.support (mollifierEps hε) + Function.support u :=
-    support_convolution_subset (ContinuousLinearMap.lsmul ℝ ℝ)
-  intro x hx
-  obtain ⟨y, hy, z, hz, rfl⟩ := hs hx
-  apply mem_cthickening_of_dist_le (y + z) z ε (tsupport u) (subset_closure hz)
-  have hyε := mollifierEps_support_subset_closedBall_eps hε hy
-  simpa only [mem_closedBall, dist_eq_norm, add_sub_cancel_right, sub_zero] using hyε
+  have heq : mollifyEps hε u =
+      MeasureTheory.convolution u (mollifierEps hε)
+        (ContinuousLinearMap.lsmul ℝ ℝ) (volume : Measure E) :=
+    funext (mollifyEps_eq_convolution_swap hε u)
+  rw [heq]
+  exact DifferentialGeometry.Analysis.Convolution.tsupport_convolution_subset_cthickening
+    (μ := (volume : Measure E)) (f := u) (g := mollifierEps hε)
+    (mollifierEps_tsupport_subset_closedBall_eps hε)
 
 theorem exists_isCompact_tsupport_mollifyEps_subset
     {u : E → ℝ} (hu : HasCompactSupport u)

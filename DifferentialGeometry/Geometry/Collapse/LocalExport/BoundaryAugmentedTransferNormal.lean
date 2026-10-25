@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferTable
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorBGR
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -91,7 +92,7 @@ theorem augIntProj_blockRestrict_mvfderiv [DecidableEq ι] [DecidableEq κ]
     (v : TangentSpace I x) :
     augIntProjCLM (blockRestrict (s.disjSum Finset.univ) (mvfderiv I F x v)) =
       mvfderiv I (fun y => blockRestrict s (augIntProjCLM (F y))) x v := by
-  have h := mvfderiv_clm_comp hF ((blockRestrict s).comp augIntProjCLM) v
+  have h := DifferentialGeometry.Analysis.mvfderiv_clm_comp ((blockRestrict s).comp augIntProjCLM) hF v
   simp only [ContinuousLinearMap.comp_apply] at h
   rw [h, augIntProj_blockRestrict_disjSum]
 
@@ -102,9 +103,9 @@ theorem mvfderiv_boundaryAugmentedMap_inr (Fint : M → BlockSpace (fun _ : ι =
     (b : κ) (hB : MDifferentiableAt I 𝓘(ℝ, ℝ × ℝ) (Bl b) x) (v : TangentSpace I x) :
     mvfderiv I (boundaryAugmentedMap Fint Bl) x v (Sum.inr b) =
       planeBlockEmbed (mvfderiv I (Bl b) x v) := by
-  have h1 := mvfderiv_clm_comp hF
-    (blockProjCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inr b)) v
-  have h2 := mvfderiv_clm_comp hB planeBlockEmbed v
+  have h1 := DifferentialGeometry.Analysis.mvfderiv_clm_comp
+    (blockProjCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inr b)) hF v
+  have h2 := DifferentialGeometry.Analysis.mvfderiv_clm_comp planeBlockEmbed hB v
   have he : (fun y => blockProjCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inr b)
       (boundaryAugmentedMap Fint Bl y)) = fun y => planeBlockEmbed (Bl b y) :=
     funext fun _ => rfl
@@ -275,7 +276,7 @@ theorem mvfderiv_block_eq_zero_of_notMem {st : Fin 3} {a q : W.pieceInterior ⊤
     mvfderiv W.model (S.packet.toBoundaryCollarPacket.block i) q.val v = 0 := by
   have hev : S.packet.toBoundaryCollarPacket.block i =ᶠ[𝓝 q.val] fun _ => (0 : ℝ × ℝ) :=
     (notMem_tsupport_iff_eventuallyEq).mp (S.notMem_tsupport_block_of_notMem hi hq)
-  rw [mvfderiv_apply, hev.mfderiv_eq, mfderiv_const]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, hev.mfderiv_eq, mfderiv_const]
   rfl
 
 end BoundarySupply
@@ -390,7 +391,7 @@ theorem mvfderiv_smul_block_val (i : Fin S.packet.cusp.count) (R : ℝ)
   have h1 := mvfderiv_comp_val W
     (fun p => (R • ContinuousLinearMap.id ℝ (ℝ × ℝ)) (S.packet.toBoundaryCollarPacket.block i p))
     q hf w
-  have h2 := mvfderiv_clm_comp hB (R • ContinuousLinearMap.id ℝ (ℝ × ℝ))
+  have h2 := DifferentialGeometry.Analysis.mvfderiv_clm_comp (R • ContinuousLinearMap.id ℝ (ℝ × ℝ)) hB
     (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w)
   simp only [smul_apply, ContinuousLinearMap.id_apply] at h1 h2
   exact h1.trans h2

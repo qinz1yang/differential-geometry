@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRegion
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeFrontierRelInt
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHorizontalDisks
+import DifferentialGeometry.Topology.Maps.Frontier
 
 set_option autoImplicit false
 
@@ -34,24 +35,8 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
 theorem frontier_image_openEmbedding {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     {j : α → β} (hj : Topology.IsOpenEmbedding j) {s : Set α} (hs : IsClosed s)
     (hjs : IsClosed (j '' s)) {a : α} : j a ∈ frontier (j '' s) ↔ a ∈ frontier s := by
-  have hint : interior (j '' s) = j '' interior s := by
-    refine Subset.antisymm ?_ (hj.isOpenMap.image_interior_subset s)
-    intro x hx
-    have hxs : x ∈ j '' s := interior_subset hx
-    obtain ⟨a', ha', rfl⟩ := hxs
-    refine ⟨a', ?_, rfl⟩
-    rw [mem_interior]
-    refine ⟨j ⁻¹' interior (j '' s), fun y hy => ?_, isOpen_interior.preimage hj.continuous, hx⟩
-    obtain ⟨y', hy', hyy⟩ := interior_subset hy
-    rw [← hj.injective hyy]
-    exact hy'
-  rw [frontier, frontier, hjs.closure_eq, hs.closure_eq, hint]
-  constructor
-  · rintro ⟨⟨a', ha', haa'⟩, hn⟩
-    rw [hj.injective haa'] at ha'
-    exact ⟨ha', fun hi => hn ⟨a, hi, rfl⟩⟩
-  · rintro ⟨ha, hn⟩
-    exact ⟨⟨a, ha, rfl⟩, fun ⟨a', hi, haa'⟩ => hn (hj.injective haa' ▸ hi)⟩
+  rw [DifferentialGeometry.Topology.frontier_image_eq_image_frontier_of_isOpenEmbedding hj hs hjs]
+  exact ⟨fun h => hj.injective.mem_set_image.mp h, fun h => mem_image_of_mem j h⟩
 
 theorem edgeBaseOpen_le :
     (S.goodCut B hT hεr).edgeBaseOpens ≤ S.chain.toGaf02ChainE.edgeBaseOpens :=

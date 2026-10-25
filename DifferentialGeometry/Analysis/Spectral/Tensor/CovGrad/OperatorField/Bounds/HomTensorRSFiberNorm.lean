@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSC
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
 import DifferentialGeometry.Topology.VectorBundle.HomNorm
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.ContinuousLinearMap
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 
@@ -36,149 +37,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
-
-section GenericHomOpNorm
-
-private lemma exists_one_lt_mul_sq_lt {c L : ℝ} (h : c < L) :
-    ∃ r : ℝ, 1 < r ∧ c * r ^ 2 < L := by
-  have htend : Tendsto (fun r : ℝ => c * r ^ 2) (𝓝 1) (𝓝 c) := by
-    have h1 : Tendsto (fun r : ℝ => c * r ^ 2) (𝓝 1) (𝓝 (c * (1 : ℝ) ^ 2)) :=
-      tendsto_const_nhds.mul ((continuous_pow 2).tendsto 1)
-    simpa using h1
-  have hev : ∀ᶠ r in 𝓝 (1 : ℝ), c * r ^ 2 < L := htend.eventually (Iio_mem_nhds h)
-  have hev2 : ∀ᶠ r in 𝓝[>] (1 : ℝ), c * r ^ 2 < L := hev.filter_mono nhdsWithin_le_nhds
-  rcases (hev2.and self_mem_nhdsWithin).exists with ⟨r, hr2, hr1⟩
-  exact ⟨r, hr1, hr2⟩
-
-private lemma opNorm_comp_comp_le_sq_of_lt
-    {X Y Z W : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    [NormedAddCommGroup W] [NormedSpace ℝ W]
-    (S : Z →L[ℝ] W) (T : Y →L[ℝ] Z) (R : X →L[ℝ] Y)
-    {r : ℝ} (hS : ‖S‖ < r) (hR : ‖R‖ < r) :
-    ‖S.comp (T.comp R)‖ ≤ r ^ 2 * ‖T‖ := by
-  have hr : 0 ≤ r := le_trans (norm_nonneg S) (le_of_lt hS)
-  calc
-    ‖S.comp (T.comp R)‖ ≤ ‖S‖ * ‖T.comp R‖ :=
-      ContinuousLinearMap.opNorm_comp_le _ _
-    _ ≤ ‖S‖ * (‖T‖ * ‖R‖) :=
-      mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg S)
-    _ ≤ r * (‖T‖ * r) :=
-      mul_le_mul (le_of_lt hS)
-        (mul_le_mul_of_nonneg_left (le_of_lt hR) (norm_nonneg T))
-        (mul_nonneg (norm_nonneg T) (norm_nonneg R)) hr
-    _ = r ^ 2 * ‖T‖ := by ring
-
-private lemma continuous_homBundle_opNorm
-    {B : Type*} [TopologicalSpace B]
-    {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
-    {E₁ : B → Type*} [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, NormedAddCommGroup (E₁ x)]
-      [∀ x, InnerProductSpace ℝ (E₁ x)]
-      [FiberBundle F₁ E₁] [VectorBundle ℝ F₁ E₁] [IsContinuousRiemannianBundle F₁ E₁]
-    {E₂ : B → Type*} [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, NormedAddCommGroup (E₂ x)]
-      [∀ x, InnerProductSpace ℝ (E₂ x)]
-      [FiberBundle F₂ E₂] [VectorBundle ℝ F₂ E₂] [IsContinuousRiemannianBundle F₂ E₂]
-    (Ψ : Π x : B, E₁ x →L[ℝ] E₂ x)
-    (hΨ : Continuous (fun x : B => TotalSpace.mk' (F₁ →L[ℝ] F₂)
-      (E := fun z : B => E₁ z →L[ℝ] E₂ z) x (Ψ x))) :
-    Continuous (fun x : B => ‖Ψ x‖) := by
-  rw [continuous_iff_continuousAt]
-  intro x₀
-  have hx₀a : x₀ ∈ (trivializationAt F₁ E₁ x₀).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt' x₀
-  have hx₀c : x₀ ∈ (trivializationAt F₂ E₂ x₀).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt' x₀
-  have hΦcont : ContinuousAt (fun y : B => ContinuousLinearMap.inCoordinates
-      F₁ E₁ F₂ E₂ x₀ y x₀ y (Ψ y)) x₀ := by
-    have hcont := hΨ.continuousAt (x := x₀)
-    rw [continuousAt_hom_bundle] at hcont
-    exact hcont.2
-  set Ψtil : B → (E₁ x₀ →L[ℝ] E₂ x₀) := fun y =>
-    (((trivializationAt F₂ E₂ x₀).symmL ℝ x₀).comp
-        ((trivializationAt F₂ E₂ x₀).continuousLinearMapAt ℝ y)).comp
-      ((Ψ y).comp (((trivializationAt F₁ E₁ x₀).symmL ℝ y).comp
-        ((trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ x₀)))
-    with hΨtil_def
-  have hΨtilcont : ContinuousAt Ψtil x₀ := by
-    rw [hΨtil_def]
-    refine (ContinuousAt.clm_comp (g := fun _ : B => ((trivializationAt F₂ E₂ x₀).symmL ℝ x₀))
-      (f := fun y : B => (((ContinuousLinearMap.inCoordinates F₁ E₁ F₂ E₂ x₀ y x₀ y (Ψ y))).comp
-        ((trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ x₀))) continuousAt_const
-      (ContinuousAt.clm_comp
-        (g := fun y : B => ContinuousLinearMap.inCoordinates F₁ E₁ F₂ E₂ x₀ y x₀ y (Ψ y))
-        (f := fun _ : B => (trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ x₀)
-        hΦcont continuousAt_const)).congr ?_
-    filter_upwards with y
-    rw [ContinuousLinearMap.inCoordinates]
-    simp only [ContinuousLinearMap.comp_assoc]
-  have hnormtil : ContinuousAt (fun y => ‖Ψtil y‖) x₀ := hΨtilcont.norm
-  have hΨtil_x0 : Ψtil x₀ = Ψ x₀ := by
-    rw [hΨtil_def]
-    ext v
-    simp only [ContinuousLinearMap.comp_apply]
-    rw [(trivializationAt F₁ E₁ x₀).symmL_continuousLinearMapAt hx₀a,
-      (trivializationAt F₂ E₂ x₀).symmL_continuousLinearMapAt hx₀c]
-  have hnormtil_lim : Tendsto (fun y => ‖Ψtil y‖) (𝓝 x₀) (𝓝 ‖Ψ x₀‖) := by
-    have h0 : Tendsto (fun y => ‖Ψtil y‖) (𝓝 x₀) (𝓝 ‖Ψtil x₀‖) := hnormtil
-    rwa [hΨtil_x0] at h0
-  have hbasea : ∀ᶠ y in 𝓝 x₀, y ∈ (trivializationAt F₁ E₁ x₀).baseSet :=
-    (trivializationAt F₁ E₁ x₀).open_baseSet.mem_nhds hx₀a
-  have hbasec : ∀ᶠ y in 𝓝 x₀, y ∈ (trivializationAt F₂ E₂ x₀).baseSet :=
-    (trivializationAt F₂ E₂ x₀).open_baseSet.mem_nhds hx₀c
-  have hfwd : ∀ {r : ℝ}, 1 < r → ∀ᶠ y in 𝓝 x₀, ‖Ψtil y‖ ≤ r ^ 2 * ‖Ψ y‖ := by
-    intro r hr
-    have hSc := eventually_norm_symmL_trivializationAt_self_comp_lt F₂ E₂ x₀ hr
-    have hSa' := eventually_norm_symmL_trivializationAt_comp_self_lt F₁ E₁ x₀ hr
-    filter_upwards [hSc, hSa'] with y hyc hya
-    rw [hΨtil_def]
-    exact opNorm_comp_comp_le_sq_of_lt _ _ _ hyc hya
-  have hrev : ∀ {r : ℝ}, 1 < r → ∀ᶠ y in 𝓝 x₀, ‖Ψ y‖ ≤ r ^ 2 * ‖Ψtil y‖ := by
-    intro r hr
-    have hSc' := eventually_norm_symmL_trivializationAt_comp_self_lt F₂ E₂ x₀ hr
-    have hSa := eventually_norm_symmL_trivializationAt_self_comp_lt F₁ E₁ x₀ hr
-    filter_upwards [hSc', hSa, hbasea, hbasec] with y hyc hya hya_mem hyc_mem
-    have hid : Ψ y =
-        (((trivializationAt F₂ E₂ x₀).symmL ℝ y).comp
-            ((trivializationAt F₂ E₂ x₀).continuousLinearMapAt ℝ x₀)).comp
-          ((Ψtil y).comp (((trivializationAt F₁ E₁ x₀).symmL ℝ x₀).comp
-            ((trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ y))) := by
-      rw [hΨtil_def]
-      ext v
-      simp only [ContinuousLinearMap.comp_apply]
-      rw [(trivializationAt F₁ E₁ x₀).continuousLinearMapAt_symmL hx₀a,
-        (trivializationAt F₁ E₁ x₀).symmL_continuousLinearMapAt hya_mem,
-        (trivializationAt F₂ E₂ x₀).continuousLinearMapAt_symmL hx₀c,
-        (trivializationAt F₂ E₂ x₀).symmL_continuousLinearMapAt hyc_mem]
-    rw [hid]
-    exact opNorm_comp_comp_le_sq_of_lt _ _ _ hyc hya
-  change Tendsto (fun y => ‖Ψ y‖) (𝓝 x₀) (𝓝 ‖Ψ x₀‖)
-  rw [tendsto_order]
-  refine ⟨?_, ?_⟩
-  · intro c hc
-    obtain ⟨r, hr1, hrlt⟩ := exists_one_lt_mul_sq_lt hc
-    have hev1 : ∀ᶠ y in 𝓝 x₀, c * r ^ 2 < ‖Ψtil y‖ :=
-      hnormtil_lim.eventually (lt_mem_nhds hrlt)
-    filter_upwards [hev1, hfwd hr1] with y hy1 hy2
-    have hr2pos : (0 : ℝ) < r ^ 2 := by positivity
-    have hchain : c * r ^ 2 < ‖Ψ y‖ * r ^ 2 := by
-      calc c * r ^ 2 < ‖Ψtil y‖ := hy1
-        _ ≤ r ^ 2 * ‖Ψ y‖ := hy2
-        _ = ‖Ψ y‖ * r ^ 2 := by ring
-    exact lt_of_mul_lt_mul_right hchain (le_of_lt hr2pos)
-  · intro c hc
-    obtain ⟨r, hr1, hrlt⟩ := exists_one_lt_mul_sq_lt hc
-    have hlim2 : Tendsto (fun y => r ^ 2 * ‖Ψtil y‖) (𝓝 x₀) (𝓝 (r ^ 2 * ‖Ψ x₀‖)) :=
-      hnormtil_lim.const_mul _
-    have hlt2 : r ^ 2 * ‖Ψ x₀‖ < c := by rw [mul_comm]; exact hrlt
-    have hev1 : ∀ᶠ y in 𝓝 x₀, r ^ 2 * ‖Ψtil y‖ < c :=
-      hlim2.eventually (Iio_mem_nhds hlt2)
-    filter_upwards [hev1, hrev hr1] with y hy1 hy2
-    exact lt_of_le_of_lt hy2 hy1
-
-end GenericHomOpNorm
 
 section FibrewiseBound
 
@@ -234,10 +92,10 @@ theorem continuous_homTensorRS_opNorm
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r a
   let instC : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r c I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r c
-  exact continuous_homBundle_opNorm
+  exact Continuous.hom_bundle_opNorm
     (F₁ := TensorRSModel r a ℝ E) (F₂ := TensorRSModel r c ℝ E)
     (E₁ := fun z : M => TensorRSSpace r a I z) (E₂ := fun z : M => TensorRSSpace r c I z)
-    Ψ hΨ.continuous
+    hΨ.continuous
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
@@ -258,12 +116,10 @@ theorem exists_uniform_homTensorRS_opNorm_sq
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r a
   let instC : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r c I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r c
-  have hcont : Continuous (fun x : M => ‖Ψ x‖) :=
-    continuous_homTensorRS_opNorm (I := I) (M := M) g r a c Ψ hΨ
-  have hcont_sq : Continuous (fun x : M => ‖Ψ x‖ ^ 2) := hcont.pow 2
-  obtain ⟨C₀, hC₀⟩ := (isCompact_range hcont_sq).bddAbove
-  refine ⟨max C₀ 0, le_max_right _ _, fun x => ?_⟩
-  exact le_trans (hC₀ (Set.mem_range_self x)) (le_max_left _ _)
+  obtain ⟨R, hR0, hR⟩ := isCompact_univ.exists_hom_bundle_opNorm_bound
+    (s := Set.univ) (Ψ := Ψ) hΨ.continuous.continuousOn
+  refine ⟨R ^ 2, sq_nonneg _, fun x => ?_⟩
+  exact pow_le_pow_left₀ (norm_nonneg _) (hR x (Set.mem_univ x)) 2
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
@@ -307,12 +163,18 @@ theorem exists_continuous_riemannianFiberNormSq_homTensorRS_section_clm_le
   let instC : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r c I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r c
   obtain ⟨N, hN_cont, hN_nonneg, hN_bound⟩ :=
-    exists_continuous_homTensorRS_opNorm_sq (I := I) (M := M) g r a c Ψ hΨ
-  refine ⟨N, hN_cont, hN_nonneg, fun x v => ?_⟩
-  refine le_trans (homTensorRS_riemannianFiberNormSq_clm_apply_le
-    (I := I) (M := M) g r a c x (Ψ x) v) ?_
-  exact mul_le_mul_of_nonneg_right (hN_bound x)
-    (riemannianFiberNormSq_nonneg (I := I) (M := M) g r a x v)
+    TensorMetric.exists_continuous_riemannianFiberNormSq_clm_le
+      (B := M) (F₁ := TensorRSModel r a ℝ E) (F₂ := TensorRSModel r c ℝ E)
+      (E₁ := fun z : M => TensorRSSpace r a I z)
+      (E₂ := fun z : M => TensorRSSpace r c I z) Ψ hΨ.continuous
+  obtain ⟨N₀, hN₀⟩ := (isCompact_univ : IsCompact (Set.univ : Set M)).bddAbove_image
+    hN_cont.continuousOn
+  refine ⟨fun _ => max N₀ 0, continuous_const, fun _ => le_max_right _ _, fun x v => ?_⟩
+  have hx : N x ≤ max N₀ 0 :=
+    (hN₀ (Set.mem_image_of_mem N (Set.mem_univ x))).trans (le_max_left _ _)
+  rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g r c x (Ψ x v),
+    riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g r a x v]
+  exact (hN_bound x v).trans (mul_le_mul_of_nonneg_right hx (sq_nonneg _))
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
@@ -330,12 +192,14 @@ theorem exists_uniform_riemannianFiberNormSq_homTensorRS_section_clm_le
   let instC : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r c I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r c
   obtain ⟨C, hC_nonneg, hC_bound⟩ :=
-    exists_uniform_homTensorRS_opNorm_sq (I := I) (M := M) g r a c Ψ hΨ
+    TensorMetric.exists_uniform_riemannianFiberNormSq_clm_le_of_compact
+      (B := M) (F₁ := TensorRSModel r a ℝ E) (F₂ := TensorRSModel r c ℝ E)
+      (E₁ := fun z : M => TensorRSSpace r a I z)
+      (E₂ := fun z : M => TensorRSSpace r c I z) Ψ hΨ.continuous
   refine ⟨C, hC_nonneg, fun x v => ?_⟩
-  refine le_trans (homTensorRS_riemannianFiberNormSq_clm_apply_le
-    (I := I) (M := M) g r a c x (Ψ x) v) ?_
-  exact mul_le_mul_of_nonneg_right (hC_bound x)
-    (riemannianFiberNormSq_nonneg (I := I) (M := M) g r a x v)
+  rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g r c x (Ψ x v),
+    riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g r a x v]
+  exact hC_bound x v
 
 end Payoff
 

@@ -9,7 +9,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Matrix
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators _root_.Matrix
 
 private theorem exists_uniform_quadratic_lower_bound
     {Y V : Type*} [TopologicalSpace Y] [NormedAddCommGroup V] [NormedSpace ℝ V]

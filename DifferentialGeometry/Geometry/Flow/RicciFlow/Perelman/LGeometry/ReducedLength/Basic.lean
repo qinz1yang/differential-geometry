@@ -11,8 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Manifold MeasureTheory Set
-open scoped ContDiff Manifold NNReal _root_.Topology
+open Bundle _root_.Manifold MeasureTheory Set
+open scoped ContDiff _root_.Manifold NNReal _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolat
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import DifferentialGeometry.Topology.MetricSpace.GromovProduct
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
 
@@ -64,12 +65,8 @@ theorem gromovProduct_le_dist_geodFromTo (o x y : HUpper n) (hd : x ≠ y) {t : 
 
 theorem abs_gromovProduct_sub_le (o o' x y : HUpper n) :
     |gromovProduct o x y - gromovProduct o' x y| ≤ dist o o' := by
-  have h1 : |dist o x - dist o' x| ≤ dist o o' := abs_dist_sub_le o o' x
-  have h2 : |dist o y - dist o' y| ≤ dist o o' := abs_dist_sub_le o o' y
-  rw [abs_le] at h1 h2
-  unfold gromovProduct
-  rw [abs_le]
-  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+  simpa only [gromovProduct, Metric.gromovProduct] using
+    Metric.abs_gromovProduct_sub_le o o' x y
 
 noncomputable def radial (x : HUpper n) : LorVec n := (tc x.val)⁻¹ • x.val
 

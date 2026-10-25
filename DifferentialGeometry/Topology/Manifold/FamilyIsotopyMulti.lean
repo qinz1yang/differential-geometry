@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 import DifferentialGeometry.Topology.Homeomorph.FamilyIsotopyTransfer
+import DifferentialGeometry.Topology.Manifold.Isotopy.GraphMap
+import DifferentialGeometry.Topology.Manifold.Isotopy.Homeomorph
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
@@ -81,9 +83,9 @@ theorem exists_field_multi [T2Space M] [SigmaCompactSpace M]
   classical
   choose T X hT hST hXsm hXval using fun i =>
     exists_localField hJ (hU i) (hK i) (hKU i) hJcd (hF i) (himm i) (hinj i)
-  let S' : ∀ i, Set (ℝ × M) := fun i => graphMap (F i) '' (Icc c d ×ˢ K i)
+  let S' : ∀ i, Set (ℝ × M) := fun i => DifferentialGeometry.Topology.Manifold.Isotopy.graphMap (F i) '' (Icc c d ×ˢ K i)
   have hS'c : ∀ i, IsCompact (S' i) := fun i => by
-    have hGcont : ContinuousOn (graphMap (F i)) (J ×ˢ U i) :=
+    have hGcont : ContinuousOn (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap (F i)) (J ×ˢ U i) :=
       (contMDiffOn_fst.prodMk (hF i)).continuousOn
     exact (isCompact_Icc.prod (hK i)).image_of_continuousOn
       (hGcont.mono (prod_mono hJcd (hKU i)))
@@ -164,7 +166,7 @@ theorem exists_ambient_homeo_of_smooth_families [T2Space M] [SigmaCompactSpace M
     ∃ Φ : Ys ≃ₜ Yt, ∀ i, ∀ x ∈ K i, Φ (fs i x) = ft i x := by
   obtain ⟨Ψ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ :=
     exists_ambient_isotopy_of_smooth_families hJ hU hK hKU hab hJab hF himm hinj hdisj
-  let ψ : M ≃ₜ M := isotopyHomeo Ψ hsm.continuous hself hcoc s t
+  let ψ : M ≃ₜ M := DifferentialGeometry.Topology.Manifold.Isotopy.isotopyHomeo Ψ hsm.continuous hself hcoc s t
   obtain ⟨ψ', hψ', -⟩ := Topology.Homeomorph.exists_extension_of_isOpenEmbedding hιs hCc ψ (fun x hx => hsupp s t x hx)
   refine ⟨ψ'.trans e, fun i x hx => ?_⟩
   change e (ψ' (fs i x)) = ft i x

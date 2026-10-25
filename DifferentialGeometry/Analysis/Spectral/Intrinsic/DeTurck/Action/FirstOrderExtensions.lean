@@ -24,16 +24,16 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private abbrev metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
+abbrev metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
 
-private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
+abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
 private abbrev metricH1 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
 
-private noncomputable def firstOrderActionCore
+noncomputable def firstOrderActionCore
     (g : SmoothRiemannianMetric I M)
     (C₀ : SmoothCcTensor g 2 2) (C₁ : SmoothCcTensor g 3 2) (σ : ℝ) :
     SmoothCcTensor g 0 2 →ₗ[ℝ]

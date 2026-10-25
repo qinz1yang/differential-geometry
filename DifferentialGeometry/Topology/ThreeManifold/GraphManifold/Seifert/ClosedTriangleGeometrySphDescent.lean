@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Thurston.SphericalScrew
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
+import DifferentialGeometry.Geometry.Thurston.Spherical.HopfDescent
 
 set_option autoImplicit false
 
@@ -97,14 +98,10 @@ theorem eq_of_hopfParam_eq {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
       G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
     {x y : ModelCoordinates} (h : hopfParam x = hopfParam y) : G y = G x := by
-  obtain ⟨h0, h1, m, hm⟩ := (hopfParam_eq_hopfParam_iff x y).1 h
-  have hy : y = x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m) := by
-    ext i
-    fin_cases i
-    · simp [DifferentialGeometry.Geometry.fibreShift, h0]
-    · simp [DifferentialGeometry.Geometry.fibreShift, h1]
-    · simp [DifferentialGeometry.Geometry.fibreShift, hm]
-  rw [hy, hper]
+  obtain ⟨g, hg⟩ := DifferentialGeometry.Geometry.exists_descend_hopfParam G hper
+  rw [← congrFun hg y, ← congrFun hg x]
+  change g (hopfParam y) = g (hopfParam x)
+  rw [h]
 
 theorem periodic_int {G : ModelCoordinates → M}
     (hper : ∀ x : ModelCoordinates, G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi)) = G x)

@@ -2,6 +2,7 @@ import Mathlib
 import DifferentialGeometry.Geometry.Exponential.Flat.TorusDeckSmooth
 import DifferentialGeometry.Geometry.Metric.Quotient
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
 
 set_option autoImplicit false
 noncomputable section
@@ -26,33 +27,8 @@ private theorem modelAtlas_localPull
     [instTZ : TopologicalSpace Z] [instCZ : ChartedSpace L Z] [instMZ : IsManifold A ∞ Z]
     (g : SmoothRiemannianMetric J Y) (h : SmoothRiemannianMetric A Z)
     (hg : ModelAtlas g h) (f : X → Y) (hf : IsLocalDiffeomorph I J ∞ f) :
-    ModelAtlas (localPullMetric g f hf) h := by
-  intro x
-  obtain ⟨Φ, hxΦ, hΦ⟩ := hf x
-  obtain ⟨e, hx, he⟩ := hg (f x)
-  let d := e.trans Φ.symm
-  refine ⟨d, ?_, ?_⟩
-  · change x ∈ Φ.source ∩ Φ ⁻¹' e.target
-    exact ⟨hxΦ, by change Φ x ∈ e.target; rw [← hΦ hxΦ]; exact hx⟩
-  · intro y hy v w
-    have hdy : d y ∈ Φ.source := Φ.symm.map_source hy.2
-    have hfd : f (d y) = e y := by
-      rw [hΦ hdy]
-      exact Φ.right_inv hy.2
-    have hloc : f ∘ d =ᶠ[𝓝 y] e := by
-      filter_upwards [d.open_source.mem_nhds hy] with z hz
-      change f (d z) = e z
-      rw [hΦ (show d z ∈ Φ.source from Φ.symm.map_source hz.2)]
-      exact Φ.right_inv hz.2
-    have hd := d.mdifferentiableAt (by decide) hy
-    have hder (u : TangentSpace A y) :
-        mfderiv I J f (d y) (mfderiv A I d y u) = mfderiv A J e y u := by
-      rw [← mfderiv_comp_apply y (hf.contMDiff.mdifferentiableAt (by decide)) hd]
-      have hh := hloc.mfderiv_eq (I := A) (I' := J)
-      simp only [Function.comp_apply] at hh
-      exact congrArg (fun D => D u) hh
-    rw [localPullMetric_inner, hder, hder, hfd]
-    exact he y hy.1 v w
+    ModelAtlas (localPullMetric g f hf) h :=
+  ModelAtlas.localPullMetric hg f hf
 
 universe u
 
@@ -71,7 +47,7 @@ def torusFlatMetric : SmoothRiemannianMetric addTripleModel T3 :=
 
 theorem torusFlatMetric_atlas (hg : g.model = .euclidean) :
     ModelAtlas (torusFlatMetric P g f hl) euclideanModelMetric :=
-  modelAtlas_localPull g.metric euclideanModelMetric
+  ModelAtlas.localPullMetric
     (by have ha := g.atlas; rw [hg] at ha; exact ha) f hl
 
 def torusFlatDeckDiffeomorph (γ : G ⧸ affineTranslationKernel G) :

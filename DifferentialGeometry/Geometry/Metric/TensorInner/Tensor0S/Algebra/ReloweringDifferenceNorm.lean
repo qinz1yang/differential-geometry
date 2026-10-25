@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
+import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
 
 noncomputable section
 

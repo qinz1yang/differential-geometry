@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
+import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
 
 set_option autoImplicit false
 
@@ -20,19 +21,21 @@ theorem cusp_measure_le_torusArea_mul (Hc : HyperbolicCusp) {S : Set (Topology.T
           (fun q => ENNReal.ofReal (Real.exp (-q.2))) S ≤
       riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric univ * ENNReal.ofReal (b - a) := by
   let : MeasurableSpace Topology.Torus := borel Topology.Torus
+  let : IsFiniteMeasure (riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric) :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := torusModel) (M := Topology.Torus)
+      Hc.torusMetric
   set μ₀ := (riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric).prod
     (volume : Measure ℝ) with hμ₀
   set T : Set (Topology.Torus × ℝ) := univ ×ˢ (Ioo a b ∩ Ici 0) with hT
   have hTm : MeasurableSet T := MeasurableSet.univ.prod (measurableSet_Ioo.inter measurableSet_Ici)
   have hST : S ⊆ T := fun q hq => ⟨mem_univ _, ⟨(hS q hq).2.1, (hS q hq).2.2⟩, (hS q hq).1⟩
+  have hgen : μ₀.withDensity (fun q => ENNReal.ofReal (Real.exp (-q.2))) T ≤ μ₀ T :=
+    MeasureTheory.withDensity_exp_le_prod
+      (mu := riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric)
+      (S := T) hTm fun q hq => hq.2.2
   calc μ₀.withDensity (fun q => ENNReal.ofReal (Real.exp (-q.2))) S
       ≤ μ₀.withDensity (fun q => ENNReal.ofReal (Real.exp (-q.2))) T := measure_mono hST
-    _ = ∫⁻ q in T, ENNReal.ofReal (Real.exp (-q.2)) ∂μ₀ := withDensity_apply _ hTm
-    _ ≤ ∫⁻ _ in T, (1 : ℝ≥0∞) ∂μ₀ := by
-        refine setLIntegral_mono' hTm fun q hq => ?_
-        rw [← ENNReal.ofReal_one]
-        exact ENNReal.ofReal_le_ofReal (Real.exp_le_one_iff.mpr (by linarith [hq.2.2.out]))
-    _ = μ₀ T := by rw [setLIntegral_const, one_mul]
+    _ ≤ μ₀ T := hgen
     _ ≤ riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric univ *
           volume (Ioo a b ∩ Ici 0) := Measure.prod_prod_le _ _
     _ ≤ riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric univ * ENNReal.ofReal (b - a) := by

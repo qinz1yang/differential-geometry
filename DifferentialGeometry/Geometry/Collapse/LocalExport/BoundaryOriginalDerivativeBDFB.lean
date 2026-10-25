@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.Lipschi
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGlobalDerivativeBDFB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -44,13 +45,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 theorem mvfderiv_congr_BDFB {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f f' : M → F}
     {x : M} (h : f =ᶠ[𝓝 x] f') (v : TangentSpace I x) :
     mvfderiv I f x v = mvfderiv I f' x v := by
-  rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv_eq]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv_eq]
   rfl
 
 theorem mvfderiv_eq_zero_of_eventuallyEq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : M → F} {x : M} (h : f =ᶠ[𝓝 x] fun _ => 0) (v : TangentSpace I x) :
     mvfderiv I f x v = 0 := by
-  rw [mvfderiv_congr_BDFB h, mvfderiv_apply, mfderiv_const]
+  rw [mvfderiv_congr_BDFB h, DifferentialGeometry.Analysis.mvfderiv_apply, mfderiv_const]
   rfl
 
 theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -58,7 +59,7 @@ theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
     mvfderiv I (fun y => L (f y)) x v = L (mvfderiv I f x v) := by
   have h := L.hasFDerivAt.hasMFDerivAt.comp x hf.hasMFDerivAt
-  rw [mvfderiv_apply, mvfderiv_apply]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply]
   exact congrArg (fun T => T v) h.mfderiv
 
 theorem mvfderiv_blockSpace_apply {κ : Type*} [Fintype κ]
@@ -70,7 +71,7 @@ theorem mvfderiv_blockSpace_apply {κ : Type*} [Fintype κ]
   have h := pr.hasFDerivAt.hasMFDerivAt.comp x hF.hasMFDerivAt
   have hfun : (pr ∘ F) = fun y => F y i := rfl
   rw [hfun] at h
-  rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv]
   rfl
 
 theorem norm_planeBlockEmbed_sq_le (z : ℝ × ℝ) :

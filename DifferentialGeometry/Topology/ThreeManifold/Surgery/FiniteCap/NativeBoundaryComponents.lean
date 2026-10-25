@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.SetTheory.Cardinal.Finite
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCuttingSpheres
+import DifferentialGeometry.Topology.Manifold.BoundaryComponents
 
 set_option autoImplicit false
 noncomputable section
@@ -54,21 +55,23 @@ def nativeCuttingSphereComponentsEquiv :
     (ι × Bool) ≃ ConnectedComponents (BoundaryManifold IR (cutCore f)) := by
   let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  let β := nativeCuttingSphereMap I hdim hδ f hf hdisj hs
-  apply Equiv.ofBijective (fun b : ι × Bool => ConnectedComponents.mk (β b spherePoint))
-  constructor
-  · intro b c he
-    have hm : β b spherePoint ∈ connectedComponent (β c spherePoint) := ConnectedComponents.coe_eq_coe'.mp he
-    have hc := nativeCuttingSphereMap_connectedComponent I hdim hδ f hf hdisj hs c spherePoint
-    rw [hc] at hm
-    by_contra hbc
-    exact (Set.disjoint_left.mp (nativeCuttingSphereMap_ranges_disjoint I hdim hδ f hf hdisj hs hbc)) ⟨spherePoint, rfl⟩ hm
-  · intro c
-    obtain ⟨p, rfl⟩ := ConnectedComponents.surjective_coe c
-    obtain ⟨b, y, hp⟩ := nativeCuttingSphereMap_cover I hdim hδ f hf hdisj hs p
-    refine ⟨b, ?_⟩
-    apply ConnectedComponents.coe_eq_coe.mpr
-    rw [← hp, nativeCuttingSphereMap_connectedComponent, nativeCuttingSphereMap_connectedComponent]
+  let : ConnectedSpace S2 := isConnected_iff_connectedSpace.mp (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) (0 : E3) (by norm_num : (0 : ℝ) ≤ 1))
+  let U : (ι × Bool) → Set (BoundaryManifold IR (cutCore f)) := fun b => range (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b)
+  have hclopen : ∀ b, IsClopen (U b) := fun b => ⟨(nativeCuttingSphereMap_range_isClosed I hdim hδ f hf hdisj hs b), (nativeCuttingSphereMap_isOpenEmbedding I hdim hδ f hf hdisj hs b).isOpen_range⟩
+  have hUdisj : Pairwise fun b c => Disjoint (U b) (U c) := fun b c hbc => nativeCuttingSphereMap_ranges_disjoint I hdim hδ f hf hdisj hs hbc
+  have hcover : ⋃ b, U b = univ := by
+    ext p
+    constructor
+    · intro _
+      trivial
+    · intro _
+      obtain ⟨b, y, hy⟩ := nativeCuttingSphereMap_cover I hdim hδ f hf hdisj hs p
+      exact mem_iUnion.mpr ⟨b, ⟨y, hy⟩⟩
+  have hconn : ∀ b, IsConnected (U b) := fun b => isConnected_range (nativeCuttingSphereMap_contMDiff I hdim hδ f hf hdisj hs b).continuous
+  let E := DifferentialGeometry.Topology.Manifold.boundaryComponentsEquivOfCollar IR U hclopen hUdisj hcover hconn
+  let g : (ι × Bool) → ConnectedComponents (BoundaryManifold IR (cutCore f)) := fun b => ConnectedComponents.mk (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b spherePoint)
+  have hg : g = E := funext fun b => (DifferentialGeometry.Topology.Manifold.boundaryComponentsEquivOfCollar_apply_mk IR U hclopen hUdisj hcover hconn (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b spherePoint) ⟨spherePoint, rfl⟩).symm
+  exact Equiv.ofBijective g (by simpa [hg] using E.bijective)
 
 theorem nativeCuttingSphereComponentsEquiv_apply (b : ι × Bool) (y : S2) :
     let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
@@ -77,9 +80,30 @@ theorem nativeCuttingSphereComponentsEquiv_apply (b : ι × Bool) (y : S2) :
       ConnectedComponents.mk (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b y) := by
   let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  change ConnectedComponents.mk (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b spherePoint) = _
-  apply ConnectedComponents.coe_eq_coe.mpr
-  rw [nativeCuttingSphereMap_connectedComponent, nativeCuttingSphereMap_connectedComponent]
+  let : ConnectedSpace S2 := isConnected_iff_connectedSpace.mp (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) (0 : E3) (by norm_num : (0 : ℝ) ≤ 1))
+  let U : (ι × Bool) → Set (BoundaryManifold IR (cutCore f)) := fun b => range (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b)
+  have hclopen : ∀ b, IsClopen (U b) := fun b => ⟨(nativeCuttingSphereMap_range_isClosed I hdim hδ f hf hdisj hs b), (nativeCuttingSphereMap_isOpenEmbedding I hdim hδ f hf hdisj hs b).isOpen_range⟩
+  have hUdisj : Pairwise fun b c => Disjoint (U b) (U c) := fun b c hbc => nativeCuttingSphereMap_ranges_disjoint I hdim hδ f hf hdisj hs hbc
+  have hcover : ⋃ b, U b = univ := by
+    ext p
+    constructor
+    · intro _
+      trivial
+    · intro _
+      obtain ⟨b, y, hy⟩ := nativeCuttingSphereMap_cover I hdim hδ f hf hdisj hs p
+      exact mem_iUnion.mpr ⟨b, ⟨y, hy⟩⟩
+  have hconn : ∀ b, IsConnected (U b) := fun b => isConnected_range (nativeCuttingSphereMap_contMDiff I hdim hδ f hf hdisj hs b).continuous
+  let E := DifferentialGeometry.Topology.Manifold.boundaryComponentsEquivOfCollar IR U hclopen hUdisj hcover hconn
+  let g : (ι × Bool) → ConnectedComponents (BoundaryManifold IR (cutCore f)) := fun b => ConnectedComponents.mk (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b spherePoint)
+  have hg : g = E := funext fun b => (DifferentialGeometry.Topology.Manifold.boundaryComponentsEquivOfCollar_apply_mk IR U hclopen hUdisj hcover hconn (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b spherePoint) ⟨spherePoint, rfl⟩).symm
+  have hspec : nativeCuttingSphereComponentsEquiv I hdim hδ f hf hdisj hs b = g b := rfl
+  have hEb : E b = ConnectedComponents.mk (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b spherePoint) :=
+    DifferentialGeometry.Topology.Manifold.boundaryComponentsEquivOfCollar_apply_mk IR U hclopen hUdisj hcover hconn (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b spherePoint) ⟨spherePoint, rfl⟩
+  have hsphere : ConnectedComponents.mk (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b spherePoint) =
+      ConnectedComponents.mk (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b y) := by
+    apply ConnectedComponents.coe_eq_coe.mpr
+    rw [nativeCuttingSphereMap_connectedComponent, nativeCuttingSphereMap_connectedComponent]
+  exact hspec.trans ((congrFun hg b).trans (hEb.trans hsphere))
 
 theorem nativeCuttingSphereComponents_card :
     let : ChartedSpace IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj

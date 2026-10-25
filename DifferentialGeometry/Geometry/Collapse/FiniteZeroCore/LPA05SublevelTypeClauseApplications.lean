@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Compactness
 
 set_option autoImplicit false
 
@@ -23,14 +24,8 @@ local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 theorem isCompact_of_partialDiffeomorph_image {M N : Type*} [TopologicalSpace M]
     [ChartedSpace E3 M] [TopologicalSpace N] [ChartedSpace E3 N]
     (Ψ : PartialDiffeomorph I3 I3 M N ∞) {A : Set M} (hA : A ⊆ Ψ.source)
-    (hK : IsCompact (Ψ '' A)) : IsCompact A := by
-  have htgt : Ψ '' A ⊆ Ψ.target :=
-    Ψ.toPartialEquiv.image_source_eq_target ▸ image_mono hA
-  have hsymm : Ψ.symm '' (Ψ '' A) = A := by
-    rw [← image_comp]
-    exact (image_congr fun y hy => Ψ.toPartialEquiv.left_inv (hA hy)).trans (image_id _)
-  rw [← hsymm]
-  exact hK.image_of_continuousOn (Ψ.symm.contMDiffOn.continuousOn.mono htgt)
+    (hK : IsCompact (Ψ '' A)) : IsCompact A :=
+  DifferentialGeometry.Manifold.PartialDiffeomorph.isCompact_of_image Ψ hA hK
 
 theorem isCompact_of_sublevel_types {M : Type} [TopologicalSpace M] [ChartedSpace E3 M]
     [IsManifold I3 ∞ M] [CompactSpace M] {oM : ManifoldOrientation I3 M 3} {Nc : Type}

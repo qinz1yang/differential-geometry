@@ -40,7 +40,7 @@ private theorem lintegral_exp_neg_mul_halfLine_tail {c : ℝ} (hc : 0 < c) {a : 
     (show Ioi a ⊆ Ici (0 : ℝ) from fun _ hr => ha.trans hr.le)]
   exact lintegral_exp_neg_mul_Ioi hc a
 
-private theorem volume_tail [CompactSpace M] (g : SmoothRiemannianMetric I M) (κ : ℝ)
+theorem volume_tail [CompactSpace M] (g : SmoothRiemannianMetric I M) (κ : ℝ)
     (hκ : 0 < κ) (hn : 0 < (Module.finrank ℝ E : ℝ)) {a : ℝ} (ha : 0 ≤ a) :
     riemannianVolumeMeasure (I := I.prod (𝓡∂ 1)) (M := M × EuclideanHalfSpace 1)
         (g.exponentialWarpedEnd κ) {q : M × EuclideanHalfSpace 1 | a < q.2.val 0} =

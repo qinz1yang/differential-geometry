@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelBoundaryFace
 
 set_option autoImplicit false
 
@@ -25,8 +26,10 @@ instance configurationModelCatalogueEmpty (b : Bool) :
   refine ⟨?_⟩
   rintro ⟨v, F⟩
   cases b
-  · exact noWholeFace standardThreeSphere F
-  · exact noWholeFace sphereTwoTimesCircleLift F
+  · exact (DifferentialGeometry.Topology.ThreeManifold.isEmpty_modelBoundaryFace_of_boundary_eq_empty
+      (wholePiece standardThreeSphere) (wholePiece_boundary standardThreeSphere)).false F
+  · exact (DifferentialGeometry.Topology.ThreeManifold.isEmpty_modelBoundaryFace_of_boundary_eq_empty
+      (wholePiece sphereTwoTimesCircleLift) (wholePiece_boundary sphereTwoTimesCircleLift)).false F
 
 instance configurationRowEndsEmpty (b : Bool) : IsEmpty (configurationRows b).edge.EdgeEnd :=
   ⟨fun e => e.1.elim⟩

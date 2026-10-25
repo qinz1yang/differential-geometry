@@ -26,6 +26,7 @@ import DifferentialGeometry.Topology.Homology.Relative.Basic
 import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Topology.Manifold.Background
 import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
+import DifferentialGeometry.Topology.Homology.SphereGenerator
 
 noncomputable section
 
@@ -677,67 +678,18 @@ section ZsmulGenerator
 variable {A : Type*} [AddCommGroup A] [Module ℤ A]
 
 theorem isUnit_apply_iff_bijective_zsmul (e : A ≃ₗ[ℤ] ℤ) (c : A) :
-    IsUnit (e c) ↔ Function.Bijective (fun z : ℤ => z • c) := by
-  constructor
-  · intro h
-    obtain ⟨u, hu⟩ := h
-    have hfun : (fun z : ℤ => z • c) = fun z : ℤ => e.symm ((z : ℤ) * (u : ℤ)) := by
-      funext z
-      apply e.injective
-      rw [map_zsmul, hu, smul_eq_mul, LinearEquiv.apply_symm_apply]
-    rw [hfun]
-    constructor
-    · intro a b hab
-      have h2 : (a : ℤ) * (u : ℤ) = (b : ℤ) * (u : ℤ) := e.symm.injective hab
-      exact mul_right_cancel₀ (Units.ne_zero u) h2
-    · intro w
-      refine ⟨e w * ((u⁻¹ : ℤˣ) : ℤ), ?_⟩
-      change e.symm ((e w * ((u⁻¹ : ℤˣ) : ℤ)) * (u : ℤ)) = w
-      rw [mul_assoc, Units.inv_mul, mul_one, e.symm_apply_apply]
-  · intro h
-    obtain ⟨k, hk⟩ := h.surjective (e.symm 1)
-    have hk' : k * e c = 1 := by
-      have h := congrArg e hk
-      rw [map_zsmul, LinearEquiv.apply_symm_apply, smul_eq_mul] at h
-      exact h
-    exact isUnit_iff_exists_inv.mpr ⟨k, by rw [mul_comm]; exact hk'⟩
+    IsUnit (e c) ↔ Function.Bijective (fun z : ℤ => z • c) :=
+  (DifferentialGeometry.Topology.isGenerator_iff_exists_isUnit e c).symm.trans
+    (DifferentialGeometry.Topology.bijective_zsmul_iff_forall_exists_zsmul e c).symm
 
 theorem isUnit_apply_iff_exists_surjective_functional (e : A ≃ₗ[ℤ] ℤ) (c : A) :
-    IsUnit (e c) ↔ ∃ φ : A →ₗ[ℤ] ℤ, Function.Surjective φ ∧ φ c = 1 := by
-  constructor
-  · intro h
-    rcases Int.isUnit_iff.mp h with h | h
-    · exact ⟨e.toLinearMap, fun y => ⟨e.symm y, e.apply_symm_apply y⟩, h⟩
-    · refine ⟨-e.toLinearMap, fun y => ⟨e.symm (-y), ?_⟩, ?_⟩
-      · simp only [LinearMap.neg_apply, LinearEquiv.coe_toLinearMap,
-          LinearEquiv.apply_symm_apply, neg_neg]
-      · simp only [LinearMap.neg_apply, LinearEquiv.coe_toLinearMap, h]
-        norm_num
-  · rintro ⟨φ, -, hc⟩
-    have h2 : (e c) • e.symm 1 = c := by
-      rw [← map_zsmul, smul_eq_mul, mul_one, LinearEquiv.symm_apply_apply]
-    have hmul : (e c) * φ (e.symm 1) = 1 := calc
-      (e c) * φ (e.symm 1) = φ ((e c) • e.symm 1) := by rw [map_zsmul, smul_eq_mul]
-      _ = φ c := by rw [h2]
-      _ = 1 := hc
-    exact Int.isUnit_iff.mpr (Int.eq_one_or_neg_one_of_mul_eq_one hmul)
+    IsUnit (e c) ↔ ∃ φ : A →ₗ[ℤ] ℤ, Function.Surjective φ ∧ φ c = 1 :=
+  (DifferentialGeometry.Topology.isGenerator_iff_exists_isUnit e c).symm.trans
+    (DifferentialGeometry.Topology.isGenerator_iff_exists_surjective_functional e c)
 
 theorem isUnit_apply_iff_forall_exists_zsmul (e : A ≃ₗ[ℤ] ℤ) (c : A) :
-    IsUnit (e c) ↔ ∀ a : A, ∃ k : ℤ, a = k • c := by
-  constructor
-  · intro h a
-    obtain ⟨v, hv⟩ := h
-    refine ⟨e a * ((v⁻¹ : ℤˣ) : ℤ), ?_⟩
-    apply e.injective
-    rw [map_zsmul, smul_eq_mul, ← hv, mul_assoc, Units.inv_mul, mul_one]
-  · intro h
-    obtain ⟨k, hk⟩ := h (e.symm 1)
-    have h1 : e c * k = 1 := by
-      have h2 := congrArg e hk
-      rw [map_zsmul, LinearEquiv.apply_symm_apply, smul_eq_mul] at h2
-      rw [mul_comm]
-      exact h2.symm
-    exact Int.isUnit_iff.mpr (Int.eq_one_or_neg_one_of_mul_eq_one h1)
+    IsUnit (e c) ↔ ∀ a : A, ∃ k : ℤ, a = k • c :=
+  (DifferentialGeometry.Topology.isGenerator_iff_exists_isUnit e c).symm
 
 theorem bijective_zsmul_iff_of_linearEquiv {B : Type*} [AddCommGroup B] [Module ℤ B]
     (f : A ≃ₗ[ℤ] B) (c : A) :

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalScalarDifferentialBounds
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.ODE.Comparison
 
 set_option autoImplicit false
 
@@ -22,48 +23,9 @@ theorem le_one_of_time_zero_le_one_of_scale_comparison {R : ℝ → ℝ} {eta : 
     (hpos : ∀ t ≤ 0, 0 < R t)
     (hstep : ∀ t ≤ 0, ∀ s ∈ Set.Icc (t - (2 * eta * R t)⁻¹) t, R s ≤ R t)
     (hzero : R 0 ≤ 1) :
-    ∀ t ≤ 0, R t ≤ 1 := by
-  have hc : 0 < (2 * eta)⁻¹ := inv_pos.mpr (by linarith)
-  set c : ℝ := (2 * eta)⁻¹ with hcdef
-  have hcpos : 0 < c := by rw [hcdef]; exact hc
-  have key : ∀ k : ℕ, ∀ s ∈ Set.Icc (-((k : ℝ) * c)) 0, R s ≤ 1 := by
-    intro k
-    induction k with
-    | zero =>
-        intro s hs
-        have hs0 : s = 0 := le_antisymm hs.2 (by simpa using hs.1)
-        rw [hs0]
-        exact hzero
-    | succ k ih =>
-        intro s hs
-        have hs1 : -(((Nat.succ k : ℕ) : ℝ) * c) ≤ s := hs.1
-        have hcast : (((Nat.succ k : ℕ) : ℝ)) = (k : ℝ) + 1 := by push_cast; ring
-        rw [hcast] at hs1
-        have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
-        have ha : -((k : ℝ) * c) ≤ 0 := by nlinarith
-        rcases le_total (-((k : ℝ) * c)) s with hsa | hsa
-        · exact ih s ⟨hsa, hs.2⟩
-        · have hlow : -((k : ℝ) * c) - c ≤ s := by nlinarith
-          have hRa : R (-((k : ℝ) * c)) ≤ 1 := ih _ ⟨le_refl _, ha⟩
-          have h2 : 2 * eta * R (-((k : ℝ) * c)) ≤ 2 * eta := by
-            have hmul := mul_le_mul_of_nonneg_left hRa (by linarith : (0 : ℝ) ≤ 2 * eta)
-            linarith
-          have h3 : 0 < 2 * eta * R (-((k : ℝ) * c)) := by
-            have hp := hpos _ ha
-            positivity
-          have hlep : c ≤ (2 * eta * R (-((k : ℝ) * c)))⁻¹ := by
-            have h4 : (2 * eta)⁻¹ ≤ (2 * eta * R (-((k : ℝ) * c)))⁻¹ := by
-              simpa only [one_div] using one_div_le_one_div_of_le h3 h2
-            simpa only [hcdef] using h4
-          have hmem : s ∈ Set.Icc (-((k : ℝ) * c) - (2 * eta * R (-((k : ℝ) * c)))⁻¹)
-              (-((k : ℝ) * c)) := ⟨by linarith, hsa⟩
-          exact le_trans (hstep _ ha s hmem) hRa
-  intro t ht
-  obtain ⟨k, hk⟩ := exists_nat_ge (-t / c)
-  have hkt : -((k : ℝ) * c) ≤ t := by
-    have h1 : -t ≤ (k : ℝ) * c := (div_le_iff₀ hcpos).mp hk
-    linarith
-  exact key k t ⟨hkt, ht⟩
+    ∀ t ≤ 0, R t ≤ 1 :=
+  DifferentialGeometry.Analysis.ODE.le_one_of_time_zero_le_one_of_retrograde_scale_comparison
+    heta hpos hstep hzero
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

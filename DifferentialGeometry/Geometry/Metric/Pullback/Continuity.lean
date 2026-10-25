@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
 
 noncomputable section
 open Bundle Set Filter
@@ -11,43 +12,30 @@ variable {V E H M : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-private theorem contMDiffAt_zero_source_mfderiv {f : V → M} {x : V}
-    (hf : ContMDiffAt 𝓘(ℝ, V) I 1 f x) :
-    ContMDiffAt 𝓘(ℝ, V) (I.prod 𝓘(ℝ, V →L[ℝ] E)) 0
-      (fun y => (⟨f y, mfderiv 𝓘(ℝ, V) I f y⟩ :
-        TotalSpace (V →L[ℝ] E)
-          (fun m => Bundle.Trivial M V m →L[ℝ] TangentSpace I m))) x := by
-  rw [contMDiffAt_hom_bundle]
-  refine ⟨hf.of_le (by norm_num), ?_⟩
-  have hd := hf.mfderiv_const (m := 0) (by norm_num)
-  apply hd.congr_of_eventuallyEq
-  filter_upwards [] with y
-  ext v
-  simp [inTangentCoordinates, ContinuousLinearMap.inCoordinates,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.one_def]
-  rfl
-
 theorem continuousOn_pullback_metric_coefficients_of_contMDiffOn_one
     (g : SmoothRiemannianMetric I M)
     {f : V → M} {U : Set V} (hU : IsOpen U)
     (hf : ContMDiffOn 𝓘(ℝ, V) I 1 f U) :
     ContinuousOn (pullbackMetricCoefficients g f) U := by
   suffices h : ContDiffOn ℝ 0 (pullbackMetricCoefficients g f) U from h.continuousOn
-  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro x hx
-  have hfx := (hf x hx).contMDiffAt (hU.mem_nhds hx)
-  have hD := contMDiffAt_zero_source_mfderiv hfx
-  have hG := (g.contMDiff.of_le (by norm_num : (0 : ℕ∞ω) ≤ ∞)).contMDiffAt.comp x
-    (hfx.of_le (by norm_num))
-  have hB := hG.clm_bundle_bilinearComp
-    (U₁ := TangentSpace I) (U₂ := TangentSpace I) (U₃ := Bundle.Trivial M ℝ)
-    (U₄ := Bundle.Trivial M V) (U₅ := Bundle.Trivial M V) hD hD
-  have h := (contMDiffAt_totalSpace.mp hB).2.contDiffAt
-  refine (h.congr_of_eventuallyEq ?_).contDiffWithinAt
-  filter_upwards [] with y
+  have h := DifferentialGeometry.Geometry.contMDiffAt_pullbackMetricCoefficients
+    (I := 𝓘(ℝ, V)) (J := I) (M := V) (N := M) (n := ∞) (s := 1) (m := 0)
+    g (by norm_num) (by norm_num) ((hf x hx).contMDiffAt (hU.mem_nhds hx))
+  rw [contMDiffAt_totalSpace] at h
+  refine (h.2.contDiffAt.congr_of_eventuallyEq ?_).contDiffWithinAt
+  filter_upwards with y
   ext v w
-  simp [hom_trivializationAt_apply, ContinuousLinearMap.inCoordinates,
-    ContinuousLinearMap.comp_apply, Trivialization.continuousLinearMapAt_apply]
+  simp only [hom_trivializationAt_apply, ContinuousLinearMap.inCoordinates,
+    TangentBundle.symmL_model_space, ContinuousLinearMap.comp_apply,
+    Trivialization.continuousLinearMapAt_apply, hom_trivializationAt_baseSet,
+    TangentBundle.trivializationAt_baseSet, chartAt_self_eq, OpenPartialHomeomorph.refl_partialEquiv,
+    PartialEquiv.refl_source, Trivial.fiberBundle_trivializationAt',
+    Trivial.trivialization_baseSet, inter_self, mem_univ,
+    Trivialization.coe_linearMapAt_of_mem, Trivial.continuousLinearMapAt_trivialization,
+    ContinuousLinearMap.id_comp, pullbackMetricCoefficients_apply]
+  change g.inner (f y) (mfderiv 𝓘(ℝ, V) I f y v) (mfderiv 𝓘(ℝ, V) I f y w) =
+    g.inner (f y) (mfderiv 𝓘(ℝ, V) I f y v) (mfderiv 𝓘(ℝ, V) I f y w)
   rfl
 
 end DifferentialGeometry.Geometry

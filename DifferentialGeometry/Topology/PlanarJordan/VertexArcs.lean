@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
+import DifferentialGeometry.Topology.Connected.ArcFrontier
 
 open Set
 
@@ -15,34 +16,37 @@ theorem exists_initial_arc_to_frontier {A U : Set Plane} {p q : Plane}
     (hA : IsArcBetween A p q) (hU : IsOpen U) (hp : p ∈ U) (hq : q ∉ U) :
     ∃ B ⊆ A, ∃ r ∈ frontier U, IsArcBetween B p r ∧ B \ {r} ⊆ U := by
   obtain ⟨f, hf, hi, himage, hzero, hone⟩ := hA
-  obtain ⟨t, ht, _, htU, hbefore⟩ := exists_first_mem hf hU.isClosed_compl
-    one_mem_I (show f 1 ∈ Uᶜ by simpa only [hone, mem_compl_iff] using hq)
-  have htpos : 0 < t := lt_of_le_of_ne ht.1 (by
-    intro heq
-    apply htU
-    simpa only [← heq, hzero] using hp)
-  have hinitial : ∀ s ∈ Ico (0 : ℝ) t, f s ∈ U := by
+  let γ : unitInterval → Plane := fun t => f t
+  have hγc : Continuous γ := hf.comp_continuous continuous_subtype_val (fun t => t.2)
+  have hγi : Function.Injective γ := fun a b hab => Subtype.ext (hi a.2 b.2 hab)
+  have hγ : _root_.Topology.IsEmbedding γ :=
+    (_root_.Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap hγc hγi
+      hγc.isClosedMap).isEmbedding
+  have h0' : γ 0 ∈ U := by simpa [γ, hzero] using hp
+  have h1' : γ 1 ∉ U := by simpa [γ, hone] using hq
+  obtain ⟨t, htfront, htU⟩ := DifferentialGeometry.Topology.exists_initial_subarc_to_frontier
+    hγ hU h0' h1'
+  have htU' : γ t ∉ U := by
+    have hfront := htfront
+    rw [hU.frontier_eq] at hfront
+    exact hfront.2
+  have htne : t ≠ 0 := fun h => htU' (h ▸ h0')
+  have htpos : (0 : ℝ) < t :=
+    lt_of_le_of_ne t.property.1 (fun h => htne (Subtype.ext h.symm))
+  have hbefore : ∀ s : ℝ, s ∈ Ico (0 : ℝ) t → f s ∈ U := by
     intro s hs
-    exact not_not.mp (hbefore s ⟨hs.1, hs.2.le.trans ht.2⟩ hs.2)
-  have hclosure : f t ∈ closure U := by
-    apply ((hf t ht).mono (show Ico (0 : ℝ) t ⊆ Icc 0 1 from
-      fun s hs => ⟨hs.1, hs.2.le.trans ht.2⟩)).mem_closure
-    · rw [closure_Ico htpos.ne]
-      exact ⟨htpos.le, le_rfl⟩
-    · exact hinitial
-  have hfrontier : f t ∈ frontier U := by
-    rw [hU.frontier_eq]
-    exact ⟨hclosure, htU⟩
-  refine ⟨f '' Icc 0 t, ?_, f t, hfrontier, ?_, ?_⟩
+    have hsI : s ∈ Icc (0 : ℝ) 1 := ⟨hs.1, hs.2.le.trans t.property.2⟩
+    have hmem : (⟨s, hsI⟩ : unitInterval) ∈ Icc (0 : unitInterval) t \ {t} :=
+      ⟨⟨hs.1, hs.2.le⟩, fun h => hs.2.ne (congrArg Subtype.val h)⟩
+    simpa [γ] using htU ⟨⟨s, hsI⟩, hmem, rfl⟩
+  refine ⟨f '' Icc (0 : ℝ) t, ?_, f t, htfront, ?_, ?_⟩
   · rw [← himage]
-    exact image_mono (Icc_subset_Icc le_rfl ht.2)
+    exact image_mono (Icc_subset_Icc le_rfl t.property.2)
   · simpa only [uIcc_of_le htpos.le, hzero] using
-      isArcBetween_subarc_of_injOn_I hf hi zero_mem_I ht htpos.ne
+      isArcBetween_subarc_of_injOn_I hf hi zero_mem_I t.property htpos.ne
   · rintro x ⟨⟨s, hs, rfl⟩, hx⟩
-    apply hinitial s
-    refine ⟨hs.1, lt_of_le_of_ne hs.2 ?_⟩
-    rintro rfl
-    exact hx rfl
+    have hsne : s ≠ (t : ℝ) := fun h => hx (by simp [h])
+    exact hbefore s ⟨hs.1, lt_of_le_of_ne hs.2 hsne⟩
 
 end DifferentialGeometry.Topology.PlanarJordan
 

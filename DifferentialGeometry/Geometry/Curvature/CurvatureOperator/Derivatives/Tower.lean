@@ -4,6 +4,10 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Nor
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
 import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
 import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
 
 set_option autoImplicit false
 
@@ -1772,80 +1776,16 @@ theorem curvOpN_cov
         (fun p : M => curvOpNField (I := I) g k Y p) x) (X x) =
       curvOpN (I := I) g (k + 1) x
         (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x)) := by
-  let cov :=
-    DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g
-  have hmc :
-      DifferentialGeometry.Geometry.Connection.IsMetricCompatible
-        (I := I) cov g := by
-    change DifferentialGeometry.Geometry.Connection.IsMetricCompatible
-      (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
-    exact DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
-      (I := I) g
-  have hSharp :
-      MDiffAt
-        (T% (fun p : M =>
-          Tensor0SBundle.cotangentSharp (I := I) g p
-            (curvOpNForm (I := I) g k Y p))) x := by
-    change MDiffAt (T% (fun p : M => curvOpNField (I := I) g k Y p)) x
-    exact
-      (curvOpNField (I := I) g k Y).contMDiff.contMDiffAt.mdifferentiableAt
-        (by simp)
-  have hcov :=
-    Tensor0SBundle.cotangentSharp_cov_eq_sharp_curry_of_mdiffAt
-      (I := I) cov g hmc
-      (curvOpNForm (I := I) g k Y)
-      (curvOpNablaForm (I := I) g k Y)
-      (curvOpNabla_real (I := I) g k Y) X x hSharp
-  change
-    cov
-        (fun p : M =>
-          Tensor0SBundle.cotangentSharp (I := I) g p
-            (curvOpNForm (I := I) g k Y p))
-        x (X x) =
-      curvOpN (I := I) g (k + 1) x
-        (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x))
-  rw [hcov, curvOpN_eq_sharp]
-  congr 1
-  apply ContinuousMultilinearMap.ext
-  intro slots
-  have hslots :
-      Fin.cons (X x) slots =
-        DifferentialGeometry.Geometry.Curvature.vec2
-          (I := I) (X x) (slots 0) := by
-    funext i
-    fin_cases i <;> rfl
-  have hslots_one : slots = fun _ : Fin 1 => slots 0 := by
-    funext i
-    fin_cases i
-    rfl
-  calc
-    (Tensor0SBundle.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
-        (curvOpNablaForm (I := I) g k Y x) (X x)) slots =
-        curvOpNablaForm (I := I) g k Y x (Fin.cons (X x) slots) :=
-      Tensor0SBundle.tensor0S_curry_apply_cons (I := I) 1
-        (curvOpNablaForm (I := I) g k Y x) (X x) slots
-    _ = curvOpNablaForm (I := I) g k Y x
-        (DifferentialGeometry.Geometry.Curvature.vec2
-          (I := I) (X x) (slots 0)) := by
-      rw [hslots]
-    _ = curvCovDeriv (I := I) (M := M) g (k + 1) x
-        (Fin.cons (X x)
-          (Function.update
-            (Fin.snoc (fun i : Fin (k + 3) => Y i x) 0)
-            (Fin.last (k + 3)) (slots 0))) :=
-      curvOpNabla_eval (I := I) g k X Y x hYzero (slots 0)
-    _ = curvCovDeriv (I := I) (M := M) g (k + 1) x
-        (Fin.snoc (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x))
-          (slots 0)) := by
-      rw [RicciFlow.update_snoc_last, Fin.cons_snoc_eq_snoc_cons]
-    _ = DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S
-        (I := I) (curvCovDeriv (I := I) (M := M) g (k + 1) x)
-        (Fin.snoc (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x)) 0)
-        (Fin.last ((k + 1) + 3)) slots := by
-      rw [hslots_one]
-      rw [DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S_apply]
-      rw [RicciFlow.update_snoc_last]
+  classical
+  rw [curvOpN_cov_sum]
+  simp only [hYzero]
+  have hsum : (∑ i : Fin (k + 3),
+      curvOpN (I := I) g k x
+        (Function.update (fun j : Fin (k + 3) => Y j x) i 0)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i _
+    exact curvOpN_zero_at (I := I) g k x _ i (by rw [Function.update_self])
+  rw [hsum, add_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
@@ -2052,3 +1992,72 @@ end FixedMetric
 
 end CheegerGromovCompactness
 end DifferentialGeometry
+
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.CheegerGromovCompactness
+open scoped Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+  [FiniteDimensional Real E] [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
+
+noncomputable def curvatureTowerSlotEquiv :
+    (m : Nat) → Fin (4 + m) ≃ Fin (m + 4)
+  | 0 => Equiv.refl _
+  | m + 1 => frontExtendEquiv (curvatureTowerSlotEquiv m)
+
+omit [SigmaCompactSpace M] in
+theorem curvCovDeriv_eq_domDomCongr_iterCov
+    (g : SmoothRiemannianMetric I M) (m : Nat) (x : M)
+    (v : Fin (m + 4) → TangentSpace I x) :
+    curvCovDeriv (I := I) (M := M) g m x v =
+      (ContinuousMultilinearMap.domDomCongr (curvatureTowerSlotEquiv m)
+        ((iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) m) x)) v := by
+  have h : curvCovDeriv (I := I) (M := M) g m =
+      Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (curvatureTowerSlotEquiv m)
+        (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) m) := by
+    induction m with
+    | zero =>
+        change metricRm04 (I := I) (M := M) g =
+          Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (Equiv.refl _)
+            (metricRm04 (I := I) (M := M) g)
+        exact (Tensor0SField.domDomCongr_refl (∞ : WithTop ℕ∞)
+          (metricRm04 (I := I) (M := M) g)).symm
+    | succ m ih =>
+        calc
+          curvCovDeriv (I := I) (M := M) g (m + 1) =
+              curvCovDerivStep (I := I) g m
+                (curvCovDeriv (I := I) (M := M) g m) :=
+            curvCovDeriv_succ (I := I) (M := M) g m
+          _ = covStep (I := I) g (m + 4)
+                (curvCovDeriv (I := I) (M := M) g m) :=
+            curvStep_eq_covStep (I := I) g m _
+          _ = covStep (I := I) g (m + 4)
+                (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+                  (curvatureTowerSlotEquiv m)
+                  (iterCov (I := I) g 4
+                    (metricRm04 (I := I) (M := M) g) m)) :=
+            congrArg (covStep (I := I) g (m + 4)) (ih (fun _ : Fin (m + 4) => 0))
+          _ = Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+                (frontExtendEquiv (curvatureTowerSlotEquiv m))
+                (covStep (I := I) g (4 + m)
+                  (iterCov (I := I) g 4
+                    (metricRm04 (I := I) (M := M) g) m)) :=
+            covStep_domDomCongr (I := I) g (curvatureTowerSlotEquiv m) _
+          _ = Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+                (curvatureTowerSlotEquiv (m + 1))
+                (iterCov (I := I) g 4
+                  (metricRm04 (I := I) (M := M) g) (m + 1)) :=
+            congrArg (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+              (frontExtendEquiv (curvatureTowerSlotEquiv m)))
+              (iterCov_succ (I := I) g 4
+                (metricRm04 (I := I) (M := M) g) m).symm
+  exact congrArg (fun A => A x v) h
+
+end DifferentialGeometry.Geometry.Curvature

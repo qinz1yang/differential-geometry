@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
 import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
+import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
 
 set_option autoImplicit false
 
@@ -67,46 +68,9 @@ theorem exists_kleinerLott_with_first_coordinate {Xs : Type u} [MetricSpace Xs] 
     (hdY : ∀ t t', dist (φT t) (φT t') = c * dT t t') :
     ∃ f : KleinerLottApprox p₀ (WithLp.toLp 2 ((0 : ℝ), φT (τ p₀))) β,
       ∀ x, (f.toFun x).fst = Φ x := by
-  have hd : ∀ (u u' : ℝ) (t t' : T),
-      dist (WithLp.toLp 2 (u, φT t) : WithLp 2 (ℝ × Y)) (WithLp.toLp 2 (u', φT t')) =
-        Real.sqrt ((u - u') ^ 2 + (c * dT t t') ^ 2) := by
-    intro u u' t t'
-    have h := WithLp.prod_dist_sq_eq_add_sq (WithLp.toLp 2 (u, φT t) : WithLp 2 (ℝ × Y))
-      (WithLp.toLp 2 (u', φT t'))
-    simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sq_abs, hdY] at h
-    rw [← h, Real.sqrt_sq dist_nonneg]
-  have hε : 0 < β / 4 := by positivity
-  have hεR : β / 4 < β⁻¹ + β := by
-    have := inv_pos.mpr hβ
-    linarith
-  let F : Xs → WithLp 2 (ℝ × Y) := fun x => WithLp.toLp 2 (Φ x, φT (τ x))
-  have hbaseF : F p₀ = WithLp.toLp 2 ((0 : ℝ), φT (τ p₀)) := by
-    simp only [F, hbase]
-  let f : PointedBallApprox p₀ (WithLp.toLp 2 ((0 : ℝ), φT (τ p₀))) (β⁻¹ + β) (β / 4) :=
-    PointedBallApprox.ofBilipschitz ⟨ha, ha1⟩ hε hεR herr (fun x => F x.val) hbaseF
-      (fun x x' => by
-        change (1 - a) * dist x.val x'.val ≤ dist (F x.val) (F x'.val) ∧
-          dist (F x.val) (F x'.val) ≤ (1 + a) * dist x.val x'.val
-        simp only [F]
-        rw [hd]
-        exact hdist x.val x'.val x.property x'.property)
-      (fun y hy => by
-        obtain ⟨t, ht⟩ := hφT y.snd
-        have hy' : y = WithLp.toLp 2 (y.fst, φT t) := by
-          rw [ht]
-          rfl
-        rw [hy', hd, sub_zero] at hy
-        obtain ⟨x, hx, hxy⟩ := hcov y.fst t hy
-        refine ⟨⟨x, hx⟩, ?_⟩
-        change dist y (F x) < β / 4
-        rw [hy']
-        simp only [F]
-        rw [hd]
-        exact hxy)
-  refine ⟨f.toKleinerLottWithFirstCoordinate Φ hβ hβ1 (by linarith) (by
-    have := hβ.le
-    linarith), fun x => ?_⟩
-  exact f.toKleinerLottWithFirstCoordinate_fst Φ (fun x => rfl) hβ hβ1 _ _ x
+  obtain ⟨f, hfst, _⟩ := exists_kleinerLott_with_product_coordinates hβ hβ1 ha ha1 herr Φ τ dT
+    hbase hdist hcov φT hφT hdY
+  exact ⟨f, hfst⟩
 
 end PointedBallApprox
 

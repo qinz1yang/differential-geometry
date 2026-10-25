@@ -7,25 +7,6 @@ open Set Metric
 
 namespace DifferentialGeometry.Topology.Planar
 
-private theorem exists_uniform_positive_projection
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {v : ℝ → E} (hv : ContinuousOn v (Icc 0 2))
-    (hne : ∀ x ∈ Icc (0 : ℝ) 2, v x ≠ 0) :
-    ∃ δ > 0, δ ≤ 1 ∧ ∀ x ∈ Icc (0 : ℝ) 1,
-      ∃ L : E →L[ℝ] ℝ, ‖L‖ = 1 ∧
-        ∀ y ∈ Icc x (x + δ), 0 < L (v y) := by
-  obtain ⟨c, hc, d, hd, hproj⟩ :=
-    DifferentialGeometry.Analysis.exists_uniform_positive_functionals hv hne
-  refine ⟨min (d / 2) 1, lt_min (half_pos hd) zero_lt_one, min_le_right _ _, ?_⟩
-  intro x hx
-  obtain ⟨L, hL, hpos⟩ := hproj x ⟨hx.1, by linarith [hx.2]⟩
-  refine ⟨L, hL, ?_⟩
-  intro y hy
-  apply hc.trans (hpos y ?_ ?_)
-  · exact ⟨hx.1.trans hy.1, by linarith [hy.2, hx.2, min_le_right (d / 2) (1 : ℝ)]⟩
-  · rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hy.1)]
-    linarith [hy.2, min_le_left (d / 2) (1 : ℝ)]
-
 private theorem periodic_mesh_succ
     {E : Type*} {γ : ℝ → E} (hperiod : Function.Periodic γ 1)
     (m : ℕ) (i : ZMod (m + 3)) :
@@ -70,7 +51,8 @@ theorem exists_inscribed_prePolygon
   obtain ⟨η, hη, hη1, hchords⟩ :=
     DifferentialGeometry.Analysis.exists_uniform_chord_separation hv hd hne hperiod hinj
   obtain ⟨δ, hδ, hδ1, hprojection⟩ :=
-    exists_uniform_positive_projection hv.continuousOn (fun x _ => hne x)
+    DifferentialGeometry.Analysis.exists_uniform_positive_projection hv.continuousOn
+      (fun x _ => hne x)
   obtain ⟨m, hm⟩ := exists_nat_one_div_lt
     (lt_min hη (lt_min (by positivity : 0 < δ / 3) hε))
   have hN : 0 < (m : ℝ) + 3 := by positivity

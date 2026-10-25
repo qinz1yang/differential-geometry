@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricCompa
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 set_option autoImplicit false
 
@@ -40,52 +41,45 @@ theorem exists_survivorJ (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.
   let iΩ := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel
     E.incoming.terminalRegularOpen ⟨⟨p, hp⟩⟩
   let J := iΩ.symm.trans F
-  have hsymm (x : P.Carrier) (hx : x ∈ E.incoming.terminalRegularOpen) :
-      iΩ.symm x = ⟨x, hx⟩ :=
-    DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply _ _ _ hx
-  have happ (x : P.Carrier) (hx : x ∈ E.incoming.terminalRegularOpen) :
-      J x = F ⟨x, hx⟩ := by
-    change F (iΩ.symm x) = F ⟨x, hx⟩
-    rw [hsymm x hx]
-  have hmem (x : P.Carrier) : x ∈ J.source ↔
-      ∃ hx : x ∈ E.incoming.terminalRegularOpen,
-        (⟨x, hx⟩ : E.incoming.terminalRegularOpen) ∈ F.source := by
-    change (x ∈ iΩ.target ∧ iΩ.symm x ∈ F.source) ↔ _
-    rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
-    constructor
-    · rintro ⟨hx, hxF⟩
-      exact ⟨hx, hsymm x hx ▸ hxF⟩
-    · rintro ⟨hx, hxF⟩
-      exact ⟨hx, (hsymm x hx).symm ▸ hxF⟩
+  obtain ⟨hJsource, hJapply⟩ :=
+    DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_trans ThreeModel
+      E.incoming.terminalRegularOpen ⟨⟨p, hp⟩⟩ F
   have hJsrc : J.source = interior (Subtype.val '' E.old) := by
+    rw [hJsource, hsrc]
     ext x
-    rw [hmem]
     constructor
-    · rintro ⟨hx, hxF⟩
-      rw [hsrc] at hxF
-      exact hxF
+    · rintro ⟨y, hy, rfl⟩
+      exact hy
     · intro hx
-      refine ⟨E.image_old_subset_terminalRegularOpen (interior_subset hx), ?_⟩
-      rw [hsrc]
+      exact ⟨⟨x, E.image_old_subset_terminalRegularOpen (interior_subset hx)⟩, hx, rfl⟩
+  have hxTerminal {x : P.Carrier} (hx : x ∈ J.source) :
+      x ∈ E.incoming.terminalRegularOpen :=
+    E.image_old_subset_terminalRegularOpen (interior_subset (hJsrc ▸ hx))
+  have hxF {x : P.Carrier} (hx : x ∈ J.source) :
+      (⟨x, hxTerminal hx⟩ : E.incoming.terminalRegularOpen) ∈ F.source := by
+    have hx' : x ∈ Subtype.val '' F.source := by
+      rw [← hJsource]
       exact hx
-  refine ⟨J, hJsrc, (happ p hp).trans hFp, ?_, ?_⟩
+    obtain ⟨y, hy, hyx⟩ := hx'
+    have hyx' : y = (⟨x, hxTerminal hx⟩ : E.incoming.terminalRegularOpen) :=
+      Subtype.ext hyx
+    rwa [hyx'] at hy
+  refine ⟨J, hJsrc, (hJapply ⟨p, hp⟩).trans hFp, ?_, ?_⟩
   · intro x hxJ
-    obtain ⟨hx, hxF⟩ := (hmem x).mp hxJ
-    rw [happ x hx]
-    exact hcrossF _ hxF
+    rw [hJapply ⟨x, hxTerminal hxJ⟩]
+    exact hcrossF _ (hxF hxJ)
   · intro x hx hxJ v w
-    obtain ⟨hx', hxF⟩ := (hmem x).mp hxJ
     have hfun : (fun y : E.incoming.terminalRegularOpen => J y) =
         (F : E.incoming.terminalRegularOpen → Q.Carrier) :=
-      funext fun y => happ y.val y.property
+      funext fun y => hJapply y
     have hres := DifferentialGeometry.mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel)
       (J : P.Carrier → Q.Carrier) E.incoming.terminalRegularOpen ⟨x, hx⟩
     rw [hfun] at hres
     have hd : mfderiv ThreeModel ThreeModel (J : P.Carrier → Q.Carrier) x =
         mfderiv ThreeModel ThreeModel (F : E.incoming.terminalRegularOpen → Q.Carrier) ⟨x, hx⟩ :=
       hres.symm
-    rw [hd, happ x hx]
-    exact hmetric ⟨x, hx'⟩ hxF v w
+    rw [hd, hJapply ⟨x, hx⟩]
+    exact hmetric ⟨x, hx⟩ (hxF hxJ) v w
 
 theorem nonempty_footprintData_of_crossing {E : MetricCutCapEvent P Q a s} {p : P.Carrier}
     {q : Q.Carrier} {ηout C1 C2 m : ℝ} {k : ℕ} (hη : ηout < 1 / 11) (hC1 : 1 ≤ C1)

@@ -31,7 +31,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open Set TopologicalSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]

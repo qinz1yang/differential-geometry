@@ -15,8 +15,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-open Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold NNReal _root_.Topology
+open Bundle _root_.Manifold Set TopologicalSpace
+open scoped ContDiff _root_.Manifold NNReal _root_.Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates

@@ -118,8 +118,8 @@ theorem collar_side_eq_of_isPreconnected (hD : NormalSingularCellData D BdM B)
     congrArg Prod.snd (hD.invFunOn_branchCollar_apply hρ hb ht ht0)
   constructor
   · intro hspos
-    exact hvt ▸ pos_of_isPreconnected_of_ne_zero hconn hvc hv0 hsa (hvs.symm ▸ hspos) _ htb
+    exact hvt ▸ hconn.lt_of_ne hvc hv0 ⟨D (ρ (a, s)), hsa, hvs.symm ▸ hspos⟩ htb
   · intro htpos
-    exact hvs ▸ pos_of_isPreconnected_of_ne_zero hconn hvc hv0 htb (hvt.symm ▸ htpos) _ hsa
+    exact hvs ▸ hconn.lt_of_ne hvc hv0 ⟨D (ρ (b, t)), htb, hvt.symm ▸ htpos⟩ hsa
 
 end DifferentialGeometry.Topology.PiecewiseLinear.NormalSingularCellData

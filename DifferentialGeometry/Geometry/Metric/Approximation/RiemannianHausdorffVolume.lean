@@ -4,6 +4,8 @@ import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeas
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.GramMatrix
+import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
 
 set_option autoImplicit false
 

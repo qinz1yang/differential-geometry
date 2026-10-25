@@ -82,6 +82,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetFormula
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.Order.IntermediateValue
 
 open Set
 
@@ -92,36 +93,18 @@ private theorem exists_last_eq_of_continuousOn
     (hcont : ContinuousOn f (Icc a b))
     (haq : f a ≤ q) (hqb : q ≤ f b) :
     ∃ c ∈ Icc a b, f c = q ∧ ∀ s ∈ Icc c b, q ≤ f s := by
-  obtain ⟨c₀, hc₀, hfc₀⟩ := (intermediate_value_Icc hab hcont) ⟨haq, hqb⟩
-  let A : Set ℝ := Icc a b ∩ f ⁻¹' ({q} : Set ℝ)
-  have hAne : A.Nonempty := by
-    refine ⟨c₀, ?_⟩
-    exact ⟨hc₀, Set.mem_singleton_iff.mpr hfc₀⟩
-  have hAcl : IsClosed A := by
-    simpa only [A] using
-      hcont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton
-  have hAcomp : IsCompact A :=
-    IsCompact.of_isClosed_subset isCompact_Icc hAcl inter_subset_left
-  obtain ⟨c, hcA, hmax⟩ := hAcomp.exists_isMaxOn hAne continuousOn_id
-  have hfc : f c = q := Set.mem_singleton_iff.mp hcA.2
-  refine ⟨c, ?_, hfc, ?_⟩
-  · exact hcA.1
-  intro s hs
-  by_contra hnot
-  have hfs : f s < q := lt_of_not_ge hnot
-  have hsub : Icc s b ⊆ Icc a b := by
-    intro x hx
-    exact ⟨le_trans hcA.1.1 (le_trans hs.1 hx.1), hx.2⟩
-  have hqmem : q ∈ Icc (f s) (f b) := ⟨hfs.le, hqb⟩
-  obtain ⟨t, ht, hft⟩ := (intermediate_value_Icc hs.2 (hcont.mono hsub)) hqmem
-  have htA : t ∈ A := by
-    exact ⟨hsub ht, Set.mem_singleton_iff.mpr hft⟩
-  have htc : t ≤ c := isMaxOn_iff.mp hmax t htA
-  have hts : s ≤ t := ht.1
-  have hts' : t ≤ s := htc.trans hs.1
-  have hEq : t = s := le_antisymm hts' hts
-  subst t
-  exact hfs.ne hft
+  rcases lt_or_eq_of_le hqb with hlt | heq
+  · obtain ⟨c, hc, hfc, htail⟩ := hcont.exists_eq_and_forall_gt hab haq hlt
+    refine ⟨c, Ico_subset_Icc_self hc, hfc, ?_⟩
+    intro s hs
+    rcases eq_or_lt_of_le hs.1 with rfl | hcs
+    · rw [hfc]
+    · exact (htail s ⟨hcs, hs.2⟩).le
+  · refine ⟨b, right_mem_Icc.mpr hab, heq.symm, ?_⟩
+    intro s hs
+    have hsb : s = b := le_antisymm hs.2 hs.1
+    subst s
+    exact heq.le
 
 set_option autoImplicit false
 

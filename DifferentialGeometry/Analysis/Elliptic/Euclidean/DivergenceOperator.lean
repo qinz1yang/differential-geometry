@@ -15,24 +15,6 @@ open Parabolic.Euclidean
 variable {d : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin d)
 
-private theorem second_fderiv_nonpos_of_localMax
-    {u : V → ℝ} {x : V} (hu : ContDiffAt ℝ 2 u x) (hm : IsLocalMax u x) (v : V) :
-    fderiv ℝ (fderiv ℝ u) x v v ≤ 0 := by
-  have hh := secondDirectional_nonneg_of_localMin hu.neg hm.neg v
-  have hd := (hu.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
-  have he : fderiv ℝ (fun q => fderiv ℝ u q v) x v = fderiv ℝ (fderiv ℝ u) x v v := by
-    rw [fderiv_clm_apply hd (differentiableAt_const v)]
-    simp
-  have hfn : (fun q => fderiv ℝ (fun y => -u y) q v) =
-      fun q => -(fderiv ℝ u q v) := by
-    funext q
-    rw [fderiv_fun_neg]
-    rfl
-  rw [hfn, fderiv_fun_neg] at hh
-  change 0 ≤ -(fderiv ℝ (fun q => fderiv ℝ u q v) x v) at hh
-  rw [he] at hh
-  linarith
-
 private theorem trace_toEuclideanCLM_comp_riesz
     (A : Matrix (Fin d) (Fin d) ℝ) (B : V →L[ℝ] V →L[ℝ] ℝ) :
     LinearMap.trace ℝ V

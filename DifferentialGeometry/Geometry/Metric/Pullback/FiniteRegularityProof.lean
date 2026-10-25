@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
 
 set_option autoImplicit false
 noncomputable section
@@ -87,38 +88,11 @@ theorem contMDiffAt_finitePullbackInner
     (f : Diffeomorph I J M N s) (hmn : m ≤ n) (hms : m + 1 ≤ s) (x₀ : M) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) m
       (fun x => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ) x (finitePullbackInner g f x)) x₀ := by
-  have hfm : ContMDiff I J m f := f.contMDiff.of_le (le_self_add.trans hms)
-  have hg : ContMDiff I (J.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) m
-      (fun x : M => TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ)
-        (E := fun b : N => TangentSpace J b →L[ℝ] TangentSpace J b →L[ℝ] ℝ)
-        (f x) (g.inner (f x))) :=
-    (g.contMDiff.of_le hmn).comp hfm
-  have hT : ContMDiff I.tangent J.tangent m (tangentMap I J f) :=
-    f.contMDiff.contMDiff_tangentMap hms
-  have hY : ∀ v : E, ContMDiffAt I (J.prod 𝓘(ℝ, F)) m
-      (fun x : M => TotalSpace.mk' F (E := (TangentSpace J : N → Type _)) (f x)
-        (mfderiv I J f x
-          ((trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x v))) x₀ :=
-    fun v => (hT _).comp x₀ (contMDiffAt_tangent_symmL_frame x₀ v)
-  apply contMDiffAt_tangent_clm_section_of_symmL_apply
-    (V₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
-    (φ := fun x : M => finitePullbackInner g f x)
-  intro v
-  apply contMDiffAt_tangent_clm_section_of_symmL_apply
-    (V₂ := fun _ : M => ℝ)
-    (φ := fun x : M => finitePullbackInner g f x
-      ((trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x v))
-  intro w
-  have h_total := ContMDiffAt.clm_bundle_apply₂
-    (E₁ := fun b : N => TangentSpace J b)
-    (E₂ := fun b : N => TangentSpace J b)
-    (E₃ := fun _ : N => ℝ)
-    (b := fun x : M => f x)
-    (ψ := fun x : M => g.inner (f x))
-    (hg x₀) (hY v) (hY w)
-  rw [contMDiffAt_totalSpace] at h_total
-  rw [contMDiffAt_section]
-  exact h_total.2
+  have hE : FiniteDimensional ℝ E := inferInstance
+  have h := DifferentialGeometry.Geometry.contMDiffAt_pullbackMetricCoefficients
+    (I := I) (J := J) (M := M) (N := N) (n := n) (s := s) (m := m)
+    g hmn hms (f.contMDiff.contMDiffAt (x := x₀))
+  simpa [finitePullbackInner, Bundle.ContMDiffRiemannianMetric.pullbackInner] using h
 
 def finitePullbackMetric
     (g : ContMDiffRiemannianMetric J n F (TangentSpace J : N → Type _))
@@ -156,6 +130,22 @@ theorem finitePullbackMetric_inner
     (finitePullbackMetric g f hmn hms).inner x v w =
       g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) :=
   rfl
+
+omit [FiniteDimensional ℝ F] in
+theorem finitePullbackMetric_eq_pullback
+    (g : ContMDiffRiemannianMetric J n F (TangentSpace J : N → Type _))
+    (f : Diffeomorph I J M N s) (hmn : m ≤ n) (hms : m + 1 ≤ s) :
+    finitePullbackMetric g f hmn hms =
+      Bundle.ContMDiffRiemannianMetric.pullback g f f.contMDiff
+        (fun x => by
+          have hs : s ≠ 0 := withTop_ne_zero_of_add_one_le hms
+          rw [← f.mfderivToContinuousLinearEquiv_coe hs]
+          exact (f.mfderivToContinuousLinearEquiv hs x).injective)
+        hmn hms := by
+  apply Bundle.ContMDiffRiemannianMetric.ext_inner
+  intro x v w
+  rw [finitePullbackMetric_inner,
+    Bundle.ContMDiffRiemannianMetric.pullback_inner]
 
 omit [FiniteDimensional ℝ E] in
 theorem contMDiffRiemannianMetric_ext_inner
@@ -240,8 +230,17 @@ theorem exists_pullback_metric_of_finite_diffeomorph_proved
     ∃ h : ContMDiffRiemannianMetric I (r : WithTop ℕ∞)
         E (TangentSpace I : M → Type _),
       ∀ (x : M) (v w : TangentSpace I x),
-        h.inner x v w = g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) :=
-  ⟨finitePullbackMetric g f (by exact_mod_cast hrK) (by exact_mod_cast hrs),
-    fun _ _ _ => rfl⟩
+        h.inner x v w = g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := by
+  let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by simp)
+  let : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by simp)
+  have hs : (s : WithTop ℕ∞) ≠ 0 := by
+    exact_mod_cast Nat.ne_zero_of_lt ((Nat.succ_pos r).trans_le hrs)
+  exact ⟨Bundle.ContMDiffRiemannianMetric.pullback g f f.contMDiff
+      (fun x => by
+        rw [← f.mfderivToContinuousLinearEquiv_coe hs]
+        exact (f.mfderivToContinuousLinearEquiv hs x).injective)
+      (by exact_mod_cast hrK) (by exact_mod_cast hrs),
+    fun x v w => by
+      rw [Bundle.ContMDiffRiemannianMetric.pullback_inner]⟩
 
 end DifferentialGeometry.Geometry

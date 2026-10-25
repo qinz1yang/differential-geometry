@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalDerivative
 import DifferentialGeometry.Topology.Manifold.CylinderCollar.ParametrizedExtension
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.Collar.UniformWidth
 
 set_option autoImplicit false
 noncomputable section
@@ -25,8 +26,8 @@ theorem exists_supported_collar_extension_of_positive_axial_derivative
       (∀ q : SphereCylinder, q.2 ≤ l ∨ u ≤ q.2 → F q = q ∧ F.symm q = q) ∧
       ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
         EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
-  obtain ⟨R, hR, hRband, hRs, hRi, hRside⟩ :=
-    exists_uniform_cylinder_width_of_positive_axial_derivative A hsource
+  obtain ⟨R, hR, hRband, hRs, hRi, hRside, -⟩ :=
+    exists_uniform_vertical_width_of_pos_axial_derivative A hsource
       (fun p => congrArg Prod.snd (hzero p)) hpos l u hl hu
   let U : Set SphereCylinder := univ ×ˢ Ioo (-R) R
   let B := DifferentialGeometry.Topology.PartialDiffeomorph.restrict A U (isOpen_univ.prod isOpen_Ioo)

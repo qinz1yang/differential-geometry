@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.VelocityComposition
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Scaling.Parabolic
 
 noncomputable section
 
@@ -119,33 +120,8 @@ theorem scalar_kinetic_eq_of_parabolic_localPullMetric
           (lVelocity (I := J) (fun s => Phi (beta (q * (s - birth)))) (birth + t / q)) =
       q * (S.scalar t (beta t) + (S.base.metric t).inner (beta t)
         (lVelocity (I := I) beta t) (lVelocity (I := I) beta t)) := by
-  have hclock : q * (birth + t / q - birth) = t := by field_simp; ring
-  have hcomp : MDifferentiableAt 𝓘(ℝ, ℝ) J (Phi ∘ beta) t :=
-    ((hPhi (beta t)).mdifferentiableAt (by simp)).comp t hbeta
-  have htime : HasDerivAt (fun s : ℝ => q * (s - birth)) q (birth + t / q) := by
-    simpa using ((hasDerivAt_id (birth + t / q)).sub_const birth).const_mul q
-  have hcomp' : MDifferentiableAt 𝓘(ℝ, ℝ) J (Phi ∘ beta)
-      (q * (birth + t / q - birth)) := by rw [hclock]; exact hcomp
-  have hvel := lVelocity_comp_of_hasDerivAt
-    (r := fun s : ℝ => q * (s - birth)) (u := birth + t / q) hcomp' htime
-  dsimp only [Function.comp_def] at hvel
-  rw [hclock] at hvel
-  have hpush : lVelocity (I := J) (Phi ∘ beta) t =
-      mfderiv I J Phi (beta t) (lVelocity (I := I) beta t) := by
-    unfold lVelocity
-    rw [mfderiv_comp t ((hPhi (beta t)).mdifferentiableAt (by simp)) hbeta]
-    rfl
-  have hscalar : S.scalar t (beta t) =
-      q⁻¹ * metricScalarAt (gflow (birth + t / q)) (Phi (beta t)) := by
-    change metricScalarAt (S.base.metric t) (beta t) = _
-    rw [hmetric, metricScalarAt_localPull, metricScalarAt_scaleMetric]
-  rw [hvel]
-  change metricScalarAt (gflow (birth + t / q)) (Phi (beta t)) +
-      (gflow (birth + t / q)).inner (Phi (beta t))
-        (q • lVelocity (I := J) (Phi ∘ beta) t) (q • lVelocity (I := J) (Phi ∘ beta) t) = _
-  rw [hpush, hscalar, hmetric]
-  simp only [localPullMetric_inner, scaleMetric_inner, map_smul, smul_apply, smul_eq_mul]
-  field_simp
+  exact DifferentialGeometry.Geometry.Metric.scalar_add_speedSq_eq_of_parabolic_localPullMetric
+    (gM := S.base.metric t) (gN := gflow (birth + t / q)) Phi hPhi hq hmetric beta hbeta
 
 theorem lRegularizedAction_eq_integral_of_parabolic_localPullMetric
     (S : SolutionOn (I := I) (M := M) D) (U : SolutionOn (I := J) (M := N) D')

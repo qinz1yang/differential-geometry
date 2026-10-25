@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.GaussianTail
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
+import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 set_option autoImplicit false
 
@@ -9,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory
-open scoped ContDiff ENNReal Manifold
+open scoped ContDiff ENNReal _root_.Manifold
 
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 open DifferentialGeometry.Integral.Measure
@@ -44,29 +45,26 @@ private theorem metricGram_quadraticForm {H : Type*} [TopologicalSpace H]
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k))
           (toEuclidean Z)) =
       g.inner x Z Z := by
-  classical
-  let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
-  let v := toEuclidean Z
-  have hw : Z = ∑ i, v i • b i := by
-    have hvsum : v = ∑ i, v i • EuclideanSpace.single i (1 : ℝ) := by
-      let e := (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).toBasis
-      simpa [e, EuclideanSpace.basisFun_apply] using (e.sum_repr v).symm
-    calc
-      Z = (toEuclidean (E := E)).symm v := ((toEuclidean (E := E)).symm_apply_apply Z).symm
-      _ = (toEuclidean (E := E)).symm (∑ i, v i • EuclideanSpace.single i (1 : ℝ)) :=
-        congrArg _ hvsum
-      _ = ∑ i, v i • b i := by
-        rw [map_sum]
-        simp only [b, map_smul, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
-  let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner x
-  change inner ℝ v (Matrix.toEuclideanCLM (n := Fin (Module.finrank ℝ E)) (𝕜 := ℝ)
-      (Matrix.of fun i k => B (b i) (b k)) v) = B Z Z
-  rw [Matrix.inner_toEuclideanCLM, hw]
-  simp only [map_sum, map_smul, _root_.sum_apply, _root_.smul_apply,
-    smul_eq_mul, dotProduct, Matrix.mulVec, Matrix.of_apply, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  ring
+  have hgram :
+      (Matrix.of fun i k : Fin (Module.finrank ℝ E) =>
+        g.inner x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) =
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x x := by
+    ext i j
+    simp only [Matrix.of_apply,
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+      DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self,
+      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
+      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+  have hS : (trivializationAt E (TangentSpace I) x).symmL ℝ x Z = Z := by
+    change DifferentialGeometry.Geometry.Connection.trivFromE (I := I) x x Z = Z
+    rw [DifferentialGeometry.Geometry.Connection.trivFromE_self_apply]
+    exact DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply
+      (I := I) x Z
+  rw [hgram, Matrix.inner_toEuclideanCLM]
+  conv_rhs => rw [← hS]
+  exact (DifferentialGeometry.Geometry.Metric.inner_symmL_self_eq_dotProduct_chartGramMatrix
+    (I := I) (M := X) g x Z).symm
 
 theorem exists_uniform_tail_gaussian_metric_of_finrank_eq {n : ℕ}
     (hn : Module.finrank ℝ E = n) (eps : ℝ≥0∞) (heps : 0 < eps) :

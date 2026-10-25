@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.CloudPackets
 import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
 import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -80,7 +81,7 @@ theorem mvfderiv_comp_real {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
     (hG : DifferentiableAt ℝ G (U x)) (w : TangentSpace I x) :
     mvfderiv I (fun y => G (U y)) x w = fderiv ℝ G (U x) (mvfderiv I U x w) := by
   have h := hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt
-  rw [mvfderiv_apply, mvfderiv_apply]
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply]
   change mfderiv I 𝓘(ℝ, F) (G ∘ U) x w = _
   rw [h.mfderiv]
   rfl
@@ -111,7 +112,7 @@ theorem block_c1_sub_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     have hG : DifferentiableAt ℝ (fun u => r • ι (W u)) (U x) :=
       ((r • ι.toContinuousLinearMap).differentiableAt).comp (U x) (hWd (U x))
     have hm := (hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt).congr_of_eventuallyEq heq
-    rw [mvfderiv_apply, hm.mfderiv]
+    rw [DifferentialGeometry.Analysis.mvfderiv_apply, hm.mfderiv]
     change fderiv ℝ (fun u => r • ι (W u)) (U x) (mvfderiv I U x w) = _
     exact fderiv_clm_comp_apply_SGP4 (r • ι.toContinuousLinearMap) (hWd (U x))
       (mvfderiv I U x w)

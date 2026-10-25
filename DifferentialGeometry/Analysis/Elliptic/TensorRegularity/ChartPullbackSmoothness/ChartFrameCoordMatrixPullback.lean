@@ -97,23 +97,6 @@ private lemma partialDeriv_scalarOnE_eq_euclidPartial_pulled
   exact DifferentialGeometry.Analysis.Sobolev.Chart.partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw
     (I := I) (M := M) f α m hy
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
-    [I.Boundaryless]
-    (f : M → ℝ) (α : M) (m : Fin (Module.finrank ℝ E))
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f
-      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) :
-    mvfderiv (I := I) f
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      euclidPartial (E := E) m (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f)
-        y := by
-  exact DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
-    (I := I) (M := M) f α m hy hf
-
 private lemma mvfderiv_pull_eq_euclidPartial_on_target
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -153,7 +136,7 @@ private lemma mvfderiv_pull_eq_euclidPartial_on_target
       (fun b : M =>
         chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b) b :=
     h_coord_at.mdifferentiableAt (by simp)
-  exact mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
+  exact DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
     (I := I) (M := M)
     (chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k) α l hy hf_mdiff
 

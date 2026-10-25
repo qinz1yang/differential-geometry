@@ -39,20 +39,20 @@ private theorem exists_open_original_rank_neighborhood
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun z : S => Q z) aS : ℂ →L[ℝ] E)
     rw [DifferentialGeometry.mfderiv_restrict_open]
     exact hrank
-  have hImm := DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_mfderiv
-    (by decide : (∞ : ℕ∞ω) ≠ 0) hF aS hDF
-  let T : Set S := {z | IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z}
-  have hT : IsOpen T := IsOpen.isImmersionAt
+  let T : Set S := {z | Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z)}
+  have hT : IsOpen T :=
+    DifferentialGeometry.Topology.Manifold.isOpen_setOf_injective_mfderiv hF
   refine ⟨Subtype.val '' T, Metric.isOpen_ball.isOpenMap_subtype_val T hT,
-    ⟨aS, hImm, rfl⟩, ?_, ?_⟩
+    ⟨aS, hDF, rfl⟩, ?_, ?_⟩
   · rintro _ ⟨z, _, rfl⟩
     exact z.property
-  · rintro _ ⟨z, hz, rfl⟩
-    have hd := hz.mfderiv_injective (by decide : (∞ : ℕ∞ω) ≠ 0)
-    change Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun z : S => Q z) z : ℂ →L[ℝ] E) at hd
-    rw [DifferentialGeometry.mfderiv_restrict_open] at hd
-    exact hd
+  · intro z hz
+    obtain ⟨w, hw, heq⟩ := hz
+    have hwinj : Function.Injective
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : S => Q y) w : ℂ →L[ℝ] E) := hw
+    rw [DifferentialGeometry.mfderiv_restrict_open] at hwinj
+    rw [heq] at hwinj
+    exact hwinj
 
 variable [T3Space M]
 

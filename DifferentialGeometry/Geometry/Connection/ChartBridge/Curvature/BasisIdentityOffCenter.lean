@@ -90,25 +90,32 @@ lemma exists_globalSmooth_chartBasisVec_ext_alpha
   classical
   have hopen : IsOpen (chartLeviCivitaGoodSet (I := I) α) :=
     chartLeviCivitaGoodSet_isOpen (I := I) α
-  have hnhds : chartLeviCivitaGoodSet (I := I) α ∈ 𝓝 x := hopen.mem_nhds hx
-  obtain ⟨χ, _, hχ_tsupp⟩ :=
-    (SmoothBumpFunction.nhds_basis_tsupport (I := I) x).mem_iff.mp hnhds
-  have hXext_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun y : M => (χ : M → ℝ) y • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y)) :=
-    bumpedChartBasis_contMDiff (I := I) α (b₀ := x) j χ hχ_tsupp
-  have hχ_eq_one_nhds : ∀ᶠ y in 𝓝 x, (χ : M → ℝ) y = 1 := χ.eventuallyEq_one
-  obtain ⟨V_set, hV_nhds, hχ_one_V⟩ :=
-    Filter.eventually_iff_exists_mem.mp hχ_eq_one_nhds
-  obtain ⟨V_open, hV_sub_V_set, hV_open_isOpen, hx_in_V_open⟩ :=
-    mem_nhds_iff.mp hV_nhds
-  refine ⟨fun y : M => (χ : M → ℝ) y • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y,
-    V_open ∩ chartLeviCivitaGoodSet (I := I) α, hXext_smooth,
+  have hChart_baseSet : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α j)
+      (trivializationAt E (TangentSpace I) α).baseSet :=
+    DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α j
+  have hGood_sub_baseSet :
+      chartLeviCivitaGoodSet (I := I) α ⊆
+        (trivializationAt E (TangentSpace I) α).baseSet := by
+    intro y hy
+    exact chartLeviCivitaGoodSet_mem_baseSet (I := I) hy
+  have hChart_on_good : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (T% (fun y : M =>
+        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y))
+      (chartLeviCivitaGoodSet (I := I) α) :=
+    hChart_baseSet.mono hGood_sub_baseSet
+  obtain ⟨s', hs'⟩ := _root_.exists_contMDiffSection_eqOn_nhd
+    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) (ι := Unit)
+    (s := fun _ y => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y)
+    (fun _ => hChart_on_good) hopen hx
+  obtain ⟨W, hW_nhds, hW_eq⟩ := Filter.eventually_iff_exists_mem.mp hs'
+  obtain ⟨V_open, hV_sub_W, hV_open_isOpen, hx_in_V_open⟩ :=
+    mem_nhds_iff.mp hW_nhds
+  refine ⟨fun y : M => s' Unit.unit y,
+    V_open ∩ chartLeviCivitaGoodSet (I := I) α, (s' Unit.unit).contMDiff,
     hV_open_isOpen.inter hopen, ⟨hx_in_V_open, hx⟩, fun y hy => hy.2, ?_⟩
   intro y hyU
-  have hχ_one_y : (χ : M → ℝ) y = 1 := hχ_one_V y (hV_sub_V_set hyU.1)
-  change (χ : M → ℝ) y • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y =
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y
-  rw [hχ_one_y, one_smul]
+  exact hW_eq y (hV_sub_W hyU.1) Unit.unit
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

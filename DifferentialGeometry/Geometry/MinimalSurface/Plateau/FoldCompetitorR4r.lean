@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeamR4C
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TowerEngine
+import DifferentialGeometry.Geometry.MinimalSurface.ConormalScaling
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +9,7 @@ open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
-open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
+open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate Pointwise
 
 namespace DifferentialGeometry.Geometry
 
@@ -27,6 +28,56 @@ theorem homPD_R12_apply (c : ℝ) (hc : c ≠ 0) (z : ℂ) : (homPD c hc : ℂ �
   homCLE_R12_apply c hc z
 
 theorem homPD_R12_source (c : ℝ) (hc : c ≠ 0) : (homPD c hc).source = univ := rfl
+
+private theorem inv_smul_closedHalfDisk {p R c : ℝ} (hc : 0 < c) :
+    c⁻¹ • closedHalfDisk p R = closedHalfDisk (p / c) (R / c) := by
+  ext z
+  constructor
+  · intro hz
+    rw [Set.mem_smul_set] at hz
+    obtain ⟨y, hy, rfl⟩ := hz
+    constructor
+    · change 0 ≤ (c⁻¹ • y).im
+      have him : (c⁻¹ • y).im = c⁻¹ * y.im := by
+        simp [Complex.real_smul, Complex.mul_im]
+      rw [him]
+      exact mul_nonneg (inv_nonneg.mpr hc.le) hy.1
+    · have hy' := hy.2
+      rw [Metric.mem_closedBall, dist_eq_norm] at hy'
+      rw [Metric.mem_closedBall, dist_eq_norm]
+      have hsub : c⁻¹ • y - ((p / c : ℝ) : ℂ) = c⁻¹ • (y - (p : ℂ)) := by
+        rw [smul_sub]
+        congr 1
+        rw [Complex.real_smul]
+        push_cast
+        ring
+      rw [hsub, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hc)]
+      calc c⁻¹ * ‖y - (p : ℂ)‖ ≤ c⁻¹ * R :=
+            mul_le_mul_of_nonneg_left hy' (inv_nonneg.mpr hc.le)
+        _ = R / c := by field_simp
+  · intro hz
+    refine ⟨c • z, ?_, ?_⟩
+    · constructor
+      · change 0 ≤ (c • z).im
+        have him : (c • z).im = c * z.im := by
+          simp [Complex.real_smul, Complex.mul_im]
+        rw [him]
+        exact mul_nonneg hc.le hz.1
+      · have hz' := hz.2
+        rw [Metric.mem_closedBall, dist_eq_norm] at hz'
+        rw [Metric.mem_closedBall, dist_eq_norm]
+        have hsub : c • z - (p : ℂ) = c • (z - ((p / c : ℝ) : ℂ)) := by
+          rw [smul_sub]
+          congr 1
+          rw [Complex.real_smul]
+          push_cast
+          field_simp [hc.ne']
+        rw [hsub, norm_smul, Real.norm_eq_abs, abs_of_pos hc]
+        calc c * ‖z - ((p / c : ℝ) : ℂ)‖ ≤ c * (R / c) :=
+              mul_le_mul_of_nonneg_left hz' hc.le
+          _ = R := by field_simp
+    · change c⁻¹ • (c • z) = z
+      rw [smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
 
 section Deriv
 
@@ -68,32 +119,8 @@ theorem conormal_formula_smul
     (Real.sqrt (g.inner x (c • T) (c • T)) * tangentTwoJacobian g (c • T) (c • N))⁻¹ •
         (g.inner x (c • T) (c • T) • (c • N) - g.inner x (c • T) (c • N) • (c • T)) =
       (Real.sqrt (g.inner x T T) * tangentTwoJacobian g T N)⁻¹ •
-        (g.inner x T T • N - g.inner x T N • T) := by
-  have hc2 : Real.sqrt (c ^ 2) = c := Real.sqrt_sq hc.le
-  have h1 : g.inner x (c • T) (c • T) = c ^ 2 * g.inner x T T := by
-    simp only [map_smul, smul_apply, smul_eq_mul]; ring
-  have h2 : g.inner x (c • T) (c • N) = c ^ 2 * g.inner x T N := by
-    simp only [map_smul, smul_apply, smul_eq_mul]; ring
-  have h3 : g.inner x (c • N) (c • N) = c ^ 2 * g.inner x N N := by
-    simp only [map_smul, smul_apply, smul_eq_mul]; ring
-  have hJ : tangentTwoJacobian g (c • T) (c • N) = c ^ 2 * tangentTwoJacobian g T N := by
-    unfold tangentTwoJacobian
-    rw [h1, h2, h3]
-    have : c ^ 2 * g.inner x T T * (c ^ 2 * g.inner x N N) - (c ^ 2 * g.inner x T N) ^ 2 =
-        (c ^ 2) ^ 2 * (g.inner x T T * g.inner x N N - g.inner x T N ^ 2) := by ring
-    rw [this, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (sq_nonneg c)]
-  rw [h1, h2, hJ, Real.sqrt_mul (sq_nonneg _), hc2]
-  have hv : (c ^ 2 * g.inner x T T) • c • N - (c ^ 2 * g.inner x T N) • c • T =
-      c ^ 3 • (g.inner x T T • N - g.inner x T N • T) := by
-    simp only [smul_sub, smul_smul]
-    congr 2 <;> ring
-  rw [hv, smul_smul]
-  congr 1
-  have hc0 : c ≠ 0 := hc.ne'
-  have : c * Real.sqrt (g.inner x T T) * (c ^ 2 * tangentTwoJacobian g T N) =
-      c ^ 3 * (Real.sqrt (g.inner x T T) * tangentTwoJacobian g T N) := by ring
-  rw [this, mul_inv]
-  field_simp
+        (g.inner x T T • N - g.inner x T N • T) :=
+  conormal_scaling_formula g x T N hc
 
 theorem inwardConormalWithin_comp_homPD
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H H' : Set ℂ} {c : ℝ} (hc : 0 < c)
@@ -283,22 +310,30 @@ theorem conormal_comp_homPD_one (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F :
       (closedHalfDisk (p / c) (R / c)) ((p / c : ℝ) : ℂ) : E) =
       (inwardConormalWithin g F (closedHalfDisk p R) (p : ℂ) : E) := by
   have hRc : 0 < R / c := div_pos hR hc
-  have hcC : (c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc.ne'
-  have hmapsC : MapsTo (homPD c hc.ne' : ℂ → ℂ) (closedHalfDisk (p / c) (R / c))
-      (closedHalfDisk p R) := fun z hz => by
-    rw [homPD_R12_apply]
-    exact hom_mem_closedHalfDisk hc hz
-  have hp'H : ((p / c : ℝ) : ℂ) ∈ closedHalfDisk (p / c) (R / c) :=
-    ⟨by simp, by simpa using hRc.le⟩
-  have hU := uniqueMDiffOn_closedHalfDisk (p / c) hRc _ hp'H
   have hχp' : (homPD c hc.ne' : ℂ → ℂ) ((p / c : ℝ) : ℂ) = (p : ℂ) := by
     rw [homPD_R12_apply]
     push_cast
-    field_simp
+    field_simp [hc.ne']
+  have hχfun : (homPD c hc.ne' : ℂ → ℂ) = fun w : ℂ => c • w := by
+    funext w
+    rw [homPD_R12_apply, Complex.real_smul]
+  have hscale_pt : c • (((p / c : ℝ) : ℂ)) = (p : ℂ) := by
+    simpa only [hχfun] using hχp'
+  have hp'H : ((p / c : ℝ) : ℂ) ∈ closedHalfDisk (p / c) (R / c) :=
+    ⟨by simp, by simpa using hRc.le⟩
+  have hmem : c • (((p / c : ℝ) : ℂ)) ∈ closedHalfDisk p R := by
+    rw [hscale_pt]
+    exact ⟨by simp, by simpa using hR.le⟩
   have hFd : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F (closedHalfDisk p R)
-      (homPD c hc.ne' ((p / c : ℝ) : ℂ)) := (hF.mdifferentiableOn (by simp)) _ (hmapsC hp'H)
-  exact (inwardConormalWithin_comp_homPD_of_mdiff g hc hFd hmapsC hU).trans
-    (inwardConormalWithin_congr_pt g F (closedHalfDisk p R) hχp')
+      (c • (((p / c : ℝ) : ℂ))) :=
+    (hF.mdifferentiableOn (by simp)) _ hmem
+  have hU : UniqueMDiffWithinAt 𝓘(ℝ, ℂ) (c⁻¹ • closedHalfDisk p R)
+      (((p / c : ℝ) : ℂ)) := by
+    rw [inv_smul_closedHalfDisk hc]
+    exact uniqueMDiffOn_closedHalfDisk (p / c) hRc _ hp'H
+  have hmain := inwardConormalWithin_comp_smul (g := g) hc hFd hU
+  rw [inv_smul_closedHalfDisk hc, hscale_pt, ← hχfun] at hmain
+  exact hmain
 
 theorem fold_ne_zero_comp_homPD (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : C(closedDisk, M)}
     {c : ℝ} (hc : 0 < c) {p R : ℝ} (hR : 0 < R)

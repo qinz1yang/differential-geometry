@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularMinimizerEndpointBarrier
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.SqrtInequalities
 
 set_option autoImplicit false
 
@@ -83,13 +84,9 @@ private theorem cost_budget_le {L t θ θ₀ K Bf B : ℝ} (hK : 0 ≤ K) (hBf :
 private theorem sq_le_tail_gap_mul_sqrt {t θ c : ℝ} (ht : 0 < t) (hθt : θ ≤ t)
     (hct : c ^ 2 * t ≤ θ / 2) :
     (c * Real.sqrt t) ^ 2 ≤ (Real.sqrt t - Real.sqrt (t - θ)) * Real.sqrt t := by
-  have hs := Real.sq_sqrt ht.le
-  have hs' := Real.sq_sqrt (sub_nonneg.mpr hθt)
-  have hamgm : Real.sqrt (t - θ) * Real.sqrt t ≤ t - θ / 2 := by
-    nlinarith [sq_nonneg (Real.sqrt (t - θ) - Real.sqrt t)]
-  have hlhs : (c * Real.sqrt t) ^ 2 = c ^ 2 * t := by rw [mul_pow, hs]
-  rw [hlhs]
-  nlinarith
+  have h := DifferentialGeometry.Analysis.sq_mul_le_sqrt_sub_mul_sqrt
+    (t := t) (theta := θ) (c := c) ht hθt hct
+  simpa [mul_pow, Real.sq_sqrt ht.le] using h
 
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier

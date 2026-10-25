@@ -43,6 +43,19 @@ theorem image_frontier_of_isCompact (P : PartialDiffeomorph I J M N n)
 
 end PartialDiffeomorph
 
+namespace PartialHomeomorph
+
+theorem closure_image_symm {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y]
+    (e : PartialHomeomorph X Y) {A : Set Y} (_hA : IsOpen A)
+    (hcl : closure A ⊆ e.target) (hcpt : IsCompact (closure A)) :
+    closure (e.symm '' A) = e.symm '' closure A := by
+  have hcont : ContinuousOn e.symm (closure A) := e.continuousOn_invFun.mono hcl
+  exact le_antisymm
+    (closure_minimal (image_mono subset_closure) (hcpt.image_of_continuousOn hcont).isClosed)
+    hcont.image_closure
+
+end PartialHomeomorph
+
 end
 
 section

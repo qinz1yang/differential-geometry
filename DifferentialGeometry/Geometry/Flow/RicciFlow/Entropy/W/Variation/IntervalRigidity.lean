@@ -15,7 +15,7 @@ noncomputable section
 open _root_.Bundle Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
 
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 

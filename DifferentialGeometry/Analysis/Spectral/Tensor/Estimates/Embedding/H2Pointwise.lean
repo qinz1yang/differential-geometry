@@ -16,7 +16,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Spectral
 
-open scoped ContDiff Manifold _root_.Topology BigOperators
+open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral

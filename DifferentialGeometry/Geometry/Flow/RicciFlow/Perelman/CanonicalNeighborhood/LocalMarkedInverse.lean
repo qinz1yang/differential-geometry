@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelDistanceTransfer
 import DifferentialGeometry.Topology.Compactness.MapLimits
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.Convergence.DistanceContinuity
 
 section
 
@@ -157,43 +158,9 @@ theorem tendsto_metricDistance_map_of_local_comparison
       z i ∈ riemannianClosedBallOf (g i) (p i) r)
     {D : ℝ} (hdist : Tendsto (fun i => metricDistance (g i) (w i) (z i)) atTop (𝓝 D)) :
     Tendsto (fun i => metricDistance (h i) (F i (w i)) (F i (z i))) atTop (𝓝 D) := by
-  have hlo : Tendsto (fun i => Real.sqrt (1 - eps i)) atTop (𝓝 1) := by
-    have h := Real.continuous_sqrt.continuousAt.tendsto.comp
-      ((tendsto_const_nhds (x := (1 : ℝ))).sub heps)
-    simp only [sub_zero, Real.sqrt_one] at h
-    exact h
-  have hup : Tendsto (fun i => Real.sqrt (1 + eps i)) atTop (𝓝 1) := by
-    have h := Real.continuous_sqrt.continuousAt.tendsto.comp
-      ((tendsto_const_nhds (x := (1 : ℝ))).add heps)
-    simp only [add_zero, Real.sqrt_one] at h
-    exact h
-  have hbounds : ∀ᶠ i in atTop,
-      Real.sqrt (1 - eps i) * metricDistance (g i) (w i) (z i) ≤
-        metricDistance (h i) (F i (w i)) (F i (z i)) ∧
-      metricDistance (h i) (F i (w i)) (F i (z i)) ≤
-        Real.sqrt (1 + eps i) * metricDistance (g i) (w i) (z i) := by
-    filter_upwards [hcmp, hpoints, hnonneg,
-      heps.eventually (eventually_lt_nhds (by norm_num : (0 : ℝ) < 1 / 2))]
-      with i hc hp he hhalf
-    have hm : 1 / 2 < Real.sqrt (1 - eps i) := by
-      have hpos : 0 ≤ 1 - eps i := by linarith
-      have hs := Real.sq_sqrt hpos
-      nlinarith [Real.sqrt_nonneg (1 - eps i)]
-    have hM : Real.sqrt (1 + eps i) < 2 := by
-      have hpos : 0 ≤ 1 + eps i := by linarith
-      have hs := Real.sq_sqrt hpos
-      nlinarith [Real.sqrt_nonneg (1 + eps i)]
-    have hroom : Real.sqrt (1 + eps i) * (3 * r) < Real.sqrt (1 - eps i) * R := by
-      have h1 : Real.sqrt (1 + eps i) * (3 * r) ≤ 2 * (3 * r) :=
-        mul_le_mul_of_nonneg_right hM.le (by positivity)
-      have h2 : R / 2 < Real.sqrt (1 - eps i) * R := by nlinarith
-      linarith
-    exact crossModel_metricDistance_transfer (g i) (h i) (F i) (p i) hR he
-      (by linarith) hr hc.1 hc.2.1 hc.2.2 hroom (w i) hp.1 (z i) hp.2
-  apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
-    (by simpa only [one_mul] using hlo.mul hdist)
-    (by simpa only [one_mul] using hup.mul hdist)
-    (hbounds.mono fun _ h => h.1) (hbounds.mono fun _ h => h.2)
+  simpa only [metricDistance] using
+    DifferentialGeometry.tendsto_metricDistance_map_of_local_comparison
+      (g := g) (h := h) (F := F) p hR hr hsmall eps heps hnonneg hcmp w z hpoints hdist
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

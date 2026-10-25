@@ -9,6 +9,7 @@ import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.CutCap
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Handle.ClosedCellBall
 
 set_option autoImplicit false
 noncomputable section
@@ -36,36 +37,7 @@ noncomputable def closedCellBallDiffeomorph (X : SmoothCutCapTransition P Q D N)
     DifferentialGeometry.Topology.ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ThreeBall := by
   letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := X.ballCharts
   letI : IsManifold (𝓡∂ 3) ∞ ThreeBall := X.ballSmooth
-  let e0 : DifferentialGeometry.Topology.ClosedCell 3 ≃ ThreeBall :=
-    Equiv.subtypeEquivRight (fun x => by simp [Metric.mem_closedBall, dist_eq_norm])
-  have hcont : Continuous (e0 : DifferentialGeometry.Topology.ClosedCell 3 → ThreeBall) :=
-    continuous_subtype_val.subtype_mk _
-  have hcont' : Continuous (e0.symm : ThreeBall → DifferentialGeometry.Topology.ClosedCell 3) :=
-    continuous_subtype_val.subtype_mk _
-  have hto : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞
-      (e0 : DifferentialGeometry.Topology.ClosedCell 3 → ThreeBall) := by
-    intro x
-    refine (ContMDiffAt.iff_comp_isImmersionAt
-      (hφ := X.ball_induced.isImmersion.isImmersionAt (e0 x))).mpr ⟨hcont.continuousAt, ?_⟩
-    have h : (Subtype.val ∘ (e0 : DifferentialGeometry.Topology.ClosedCell 3 → ThreeBall)) =
-        (Subtype.val : DifferentialGeometry.Topology.ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) := by
-      funext y
-      rfl
-    rw [h]
-    exact (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 2).contMDiff.contMDiffAt
-  have hfrom : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞
-      (e0.symm : ThreeBall → DifferentialGeometry.Topology.ClosedCell 3) := by
-    intro y
-    refine (ContMDiffAt.iff_comp_isImmersionAt
-      (hφ := (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion
-        2).isImmersion.isImmersionAt (e0.symm y))).mpr ⟨hcont'.continuousAt, ?_⟩
-    have h : (Subtype.val ∘ (e0.symm : ThreeBall → DifferentialGeometry.Topology.ClosedCell 3)) =
-        (Subtype.val : ThreeBall → EuclideanSpace ℝ (Fin 3)) := by
-      funext z
-      rfl
-    rw [h]
-    exact X.ball_induced.contMDiff.contMDiffAt
-  exact ⟨e0, hto, hfrom⟩
+  exact DifferentialGeometry.Topology.Handle.closedCellDiffeomorphClosedBall 2 X.ball_induced
 
 theorem cap_isSmoothEmbedding_closedCell (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) :
@@ -90,7 +62,8 @@ theorem closedCellBallDiffeomorph_sphereToClosedCell (X : SmoothCutCapTransition
   let thisBall : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := X.ballCharts
   let thisSmooth : IsManifold (𝓡∂ 3) ∞ ThreeBall := X.ballSmooth
   apply Subtype.ext
-  rfl
+  exact DifferentialGeometry.Topology.Handle.closedCellDiffeomorphClosedBall_apply 2 X.ball_induced
+    (DifferentialGeometry.Topology.sphereToClosedCell z)
 
 end SmoothCutCapTransition
 

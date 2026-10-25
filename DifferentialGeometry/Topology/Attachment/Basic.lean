@@ -4,6 +4,8 @@ import Mathlib.Topology.Defs.Induced
 import Mathlib.Topology.Maps.Basic
 import DifferentialGeometry.Topology.Attachment.Defs
 
+open scoped Topology
+
 namespace DifferentialGeometry.Topology
 
 universe u v w t
@@ -148,6 +150,44 @@ theorem pathConnectedSpace_adjunctionSpace {A : Type*} {B : Type*} {X : Type*}
   rw [pathConnectedSpace_iff_univ, ← hcov]
   exact IsPathConnected.union (isPathConnected_range (continuous_adjunctionCell i φ))
     (isPathConnected_range (continuous_adjunctionLower i φ)) hne
+
+theorem isOpen_adjunction_image_union {A : Type v} {B : Type w} {X : Type u}
+    [TopologicalSpace B] [TopologicalSpace X] (i : A → B) (φ : A → X)
+    {U : Set B} {V : Set X} (hU : IsOpen U) (hV : IsOpen V)
+    (h : ∀ a, i a ∈ U ↔ φ a ∈ V) :
+    IsOpen (adjunctionCell i φ '' U ∪ adjunctionLower φ '' V) := by
+  let P : B ⊕ X → Prop := Sum.elim (fun b => b ∈ U) (fun x => x ∈ V)
+  have hP : ∀ a b, adjunctionRel i φ a b → (P a ↔ P b) := by
+    rintro a b ⟨x, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
+    · exact h x
+    · exact (h x).symm
+  let g : AdjunctionSpace i φ → Prop := Quot.lift P (fun a b hab => propext (hP a b hab))
+  have hpre : (adjunctionMk i φ) ⁻¹'
+      (adjunctionCell i φ '' U ∪ adjunctionLower φ '' V) = {s | P s} := by
+    ext s
+    constructor
+    · intro hs
+      rcases hs with ⟨b, hb, hbs⟩ | ⟨x, hx, hxs⟩
+      · have hgb : g (adjunctionCell i φ b) = g (adjunctionMk i φ s) := by rw [hbs]
+        change P (Sum.inl b) = P s at hgb
+        change P s
+        rwa [← hgb]
+      · have hgx : g (adjunctionLower φ x) = g (adjunctionMk i φ s) := by rw [hxs]
+        change P (Sum.inr x) = P s at hgx
+        change P s
+        rwa [← hgx]
+    · intro hs
+      cases s with
+      | inl b => exact Or.inl ⟨b, hs, rfl⟩
+      | inr x => exact Or.inr ⟨x, hs, rfl⟩
+  change IsOpen[TopologicalSpace.coinduced (adjunctionMk i φ) inferInstance]
+    (adjunctionCell i φ '' U ∪ adjunctionLower φ '' V)
+  rw [isOpen_coinduced, hpre]
+  have hset : {s : B ⊕ X | P s} = Sum.inl '' U ∪ Sum.inr '' V := by
+    ext s
+    cases s <;> simp [P]
+  rw [hset]
+  exact (isOpenMap_inl U hU).union (isOpenMap_inr V hV)
 
 end AdjunctionSpace
 

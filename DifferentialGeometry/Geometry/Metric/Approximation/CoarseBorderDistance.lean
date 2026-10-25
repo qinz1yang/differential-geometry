@@ -30,6 +30,44 @@ section Chart
 
 variable {Q : X → WithLp 2 (ℝ × ℝ)} {p : X} {A : Set X} {Δ τ : ℝ}
 
+theorem coarseBorder_snd_sub_infDist_le (hΔ : 0 < Δ)
+    (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
+      |dist (Q x) (Q y) - dist x y| ≤ τ * Δ)
+    (hheight : ∀ x ∈ ball p (200 * Δ), 0 ≤ (Q x).snd)
+    (hpA : p ∈ A)
+    (hborder : ∀ a ∈ A ∩ ball p (190 * Δ), (Q a).snd ≤ τ * Δ)
+    {x : X} (hx : x ∈ ball p (100 * Δ))
+    (hinf : infDist x A ≤ 70 * Δ) :
+    (Q x).snd - infDist x A ≤ 2 * (τ * Δ) := by
+  have hp : p ∈ ball p (200 * Δ) := mem_ball_self (by positivity)
+  have hxp : dist x p < 100 * Δ := hx
+  have hx200 : x ∈ ball p (200 * Δ) := (show dist x p < 200 * Δ by
+    linarith)
+  have hsnd : (Q x).snd ≤ ‖Q x‖ := by
+    have hnorm := hheight x hx200
+    have h := WithLp.prod_norm_sq_eq_of_L2 (Q x)
+    rw [Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs] at h
+    nlinarith [norm_nonneg (Q x), sq_nonneg (Q x).fst]
+  by_contra hlt
+  push Not at hlt
+  have hlt' : infDist x A < min ((Q x).snd - 2 * (τ * Δ)) (infDist x A + Δ) :=
+    lt_min (by linarith) (by linarith)
+  obtain ⟨z, hzA, hz⟩ := (infDist_lt_iff ⟨p, hpA⟩).mp hlt'
+  have hz1 := hz.trans_le (min_le_left _ _)
+  have hz2 := hz.trans_le (min_le_right _ _)
+  have hzp : dist z p < 190 * Δ := by
+    have htri := dist_triangle z x p
+    rw [dist_comm z x] at htri
+    nlinarith
+  have hz200 : z ∈ ball p (200 * Δ) := (show dist z p < 200 * Δ by
+    nlinarith)
+  have hd := (abs_le.mp (hdist x hx200 z hz200)).2
+  have hsnd' : (Q x).snd - (Q z).snd ≤ dist (Q x) (Q z) := by
+    have h := WithLp.dist_snd_le (Q x) (Q z)
+    rw [Real.dist_eq] at h
+    linarith [le_abs_self ((Q x).snd - (Q z).snd)]
+  linarith [hborder z ⟨hzA, hzp⟩]
+
 theorem coarseBorder_abs_infDist_sub_height_le (hΔ : 0 < Δ) (hτ : τ ≤ 1)
     (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -51,29 +89,11 @@ theorem coarseBorder_abs_infDist_sub_height_le (hΔ : 0 < Δ) (hτ : τ ≤ 1)
     linarith
   have hbx := hheight x hx200
   have hτΔ : τ * Δ ≤ Δ := by nlinarith
-  refine abs_le.mpr ⟨?_, ?_⟩
-  · have hsnd : (Q x).snd ≤ ‖Q x‖ := by
-      have h := WithLp.prod_norm_sq_eq_of_L2 (Q x)
-      rw [Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs] at h
-      nlinarith [norm_nonneg (Q x), sq_nonneg (Q x).fst]
-    by_contra hlt
-    push Not at hlt
-    obtain ⟨z, hzA, hz⟩ := (infDist_lt_iff ⟨p, hpA⟩).mp (show infDist x A < (Q x).snd - 2 * (τ * Δ)
-      by linarith)
-    by_cases hz190 : z ∈ ball p (190 * Δ)
-    · have hz200 : z ∈ ball p (200 * Δ) := (show dist z p < 200 * Δ by
-        have : dist z p < 190 * Δ := hz190
-        linarith)
-      have hd := (abs_le.mp (hdist x hx200 z hz200)).2
-      have hsnd' : (Q x).snd - (Q z).snd ≤ dist (Q x) (Q z) := by
-        have h := WithLp.dist_snd_le (Q x) (Q z)
-        rw [Real.dist_eq] at h
-        linarith [le_abs_self ((Q x).snd - (Q z).snd)]
-      linarith [hborder z ⟨hzA, hz190⟩]
-    · have hfar : 190 * Δ ≤ dist z p := not_lt.mp hz190
-      have htri := dist_triangle z x p
-      rw [dist_comm z x] at htri
-      linarith
+  have hx100 : x ∈ ball p (100 * Δ) := (show dist x p < 100 * Δ by linarith)
+  have hinf : infDist x A ≤ 70 * Δ :=
+    (infDist_le_dist_of_mem (x := x) hpA).trans (le_of_lt hx)
+  have hbase := coarseBorder_snd_sub_infDist_le hΔ hdist hheight hpA hborder hx100 hinf
+  refine abs_le.mpr ⟨by linarith, ?_⟩
   · obtain ⟨a, ⟨haA, ha190⟩, hQa⟩ := hbordercover (Q x).fst (by
       have h := abs_fst_le_norm_withLp (Q x)
       linarith)

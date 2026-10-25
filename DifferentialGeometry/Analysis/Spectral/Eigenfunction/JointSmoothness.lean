@@ -35,7 +35,7 @@ lemma norm_iteratedFDeriv_clm_le
     rw [hz]
     positivity
 
-private lemma norm_iteratedFDerivWithin_compFst_le
+lemma norm_iteratedFDerivWithin_compFst_le
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (N : WithTop ℕ∞) (f : ℝ → ℝ) (hf : ContDiff ℝ N f) {a b : ℝ} {B : Set X}
     (hUD : UniqueDiffOn ℝ (Set.Icc a b ×ˢ B)) (hab : a < b)

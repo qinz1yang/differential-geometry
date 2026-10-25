@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartCurve
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Calculus.FDeriv.Smooth
+import DifferentialGeometry.Analysis.ODE.Flow.Gluing
 
 set_option autoImplicit false
 
@@ -257,9 +259,14 @@ theorem lPhaseFlow_comp_eqOn (S : SolutionOn (I := I) (M := M) D)
     {p : ℝ × (E × E)} (hp : p ∈ W₁) {s₁ : ℝ} (hs₁ : s₁ ∈ L₁ ∩ L₂)
     (hq : (s₁, Ψ₁ (p, s₁)) ∈ W₂) :
     EqOn (fun s => Ψ₂ ((s₁, Ψ₁ (p, s₁)), s)) (fun s => Ψ₁ (p, s)) (L₁ ∩ L₂) := by
-  have h := lPhaseState_eqOn S hS T x0 hL₂ hL₂c (hΨ₂d _ hq) hL₁ hL₁c (hΨ₁d p hp) hs₁.2 hs₁.1
-    (hΨ₂0 _ hq)
-  exact fun s hs => h ⟨hs.2, hs.1⟩
+  exact DifferentialGeometry.Analysis.ODE.eqOn_of_localFlow_eq_initial
+    hL₁ hL₁c hL₂ hL₂c
+    (fun p hp s hs => (hΨ₁d p hp s hs).1)
+    (fun q hq s hs => (hΨ₂d q hq s hs).1)
+    (fun q hq s hs => by
+      obtain ⟨_, hreg, hint⟩ := hΨ₂d q hq s hs
+      exact (lPhaseField_smoothAt S hS T x0 hreg hint).of_le (by norm_num))
+    hp hs₁ hq (hΨ₂0 _ hq)
 
 theorem exists_lPhaseFlow_union (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : ℝ) (x0 : M) {W₁ W₂ : Set (ℝ × (E × E))}
@@ -283,48 +290,24 @@ theorem exists_lPhaseFlow_union (S : SolutionOn (I := I) (M := M) D)
           ∀ s ∈ L₁ ∪ L₂,
             HasDerivAt (fun r => Ψ (p, r)) (lPhaseField S T x0 s (Ψ (p, s))) s ∧
               T - s ^ 2 ∈ D.regular ∧ (Ψ (p, s)).1 ∈ interior (extChartAt I x0).target := by
-  classical
-  let W : Set (ℝ × (E × E)) := {p | p ∈ W₁ ∧ (s₁, Ψ₁ (p, s₁)) ∈ W₂}
-  let a : ℝ × (E × E) → ℝ × (E × E) := fun p => (s₁, Ψ₁ (p, s₁))
-  have ha : ContDiffOn ℝ ∞ a W₁ :=
-    contDiffOn_const.prodMk
-      (hΨ₁sm.comp (contDiffOn_id.prodMk contDiffOn_const) fun p hp => ⟨hp, hs₁.1⟩)
-  have hWo : IsOpen W := ha.continuousOn.isOpen_inter_preimage hW₁ hW₂
-  let Ψ : (ℝ × (E × E)) × ℝ → E × E := fun q => if q.2 ∈ L₁ then Ψ₁ q else Ψ₂ (a q.1, q.2)
-  have h1 : ∀ q : (ℝ × (E × E)) × ℝ, q.2 ∈ L₁ → Ψ q = Ψ₁ q := fun q hq => ite_eq_left hq
-  have h2 : ∀ q : (ℝ × (E × E)) × ℝ, q.1 ∈ W → q.2 ∈ L₂ → Ψ q = Ψ₂ (a q.1, q.2) := by
-    intro q hq hq2
-    by_cases h : q.2 ∈ L₁
-    · rw [h1 q h]
-      exact (lPhaseFlow_comp_eqOn S hS T x0 hL₁ hL₁c hL₂ hL₂c hΨ₁d hΨ₂0 hΨ₂d hq.1 hs₁ hq.2
-        ⟨h, hq2⟩).symm
-    · exact ite_eq_right h
-  have hG : ContDiffOn ℝ ∞ (fun q : (ℝ × (E × E)) × ℝ => Ψ₂ (a q.1, q.2)) (W ×ˢ L₂) :=
-    hΨ₂sm.comp ((ha.comp contDiffOn_fst fun q hq => hq.1.1).prodMk contDiffOn_snd)
-      fun q hq => ⟨hq.1.2, hq.2⟩
-  have hA : ContDiffOn ℝ ∞ Ψ (W ×ˢ L₁) :=
-    (hΨ₁sm.mono (prod_mono (fun p hp => hp.1) subset_rfl)).congr fun q hq => h1 q hq.2
-  have hB : ContDiffOn ℝ ∞ Ψ (W ×ˢ L₂) := hG.congr fun q hq => h2 q hq.1 hq.2
-  refine ⟨hWo, Ψ, ?_, ?_⟩
-  · intro q hq
-    rcases hq.2 with h | h
-    · exact ((hA q ⟨hq.1, h⟩).contDiffAt ((hWo.prod hL₁).mem_nhds ⟨hq.1, h⟩)).contDiffWithinAt
-    · exact ((hB q ⟨hq.1, h⟩).contDiffAt ((hWo.prod hL₂).mem_nhds ⟨hq.1, h⟩)).contDiffWithinAt
+  obtain ⟨hWo, Ψ, hΨsm, hΨ⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_localFlow_union hW₁ hW₂ hL₁ hL₁c hL₂ hL₂c
+      hΨ₁sm (fun p hp s hs => (hΨ₁d p hp s hs).1) hΨ₂0 hΨ₂sm
+      (fun q hq s hs => (hΨ₂d q hq s hs).1)
+      (fun q hq s hs => by
+        obtain ⟨_, hreg, hint⟩ := hΨ₂d q hq s hs
+        exact (lPhaseField_smoothAt S hS T x0 hreg hint).of_le (by norm_num))
+      hs₁
+  refine ⟨hWo, Ψ, hΨsm, ?_⟩
   intro p hp₁ hp₂
-  have hp : p ∈ W := ⟨hp₁, hp₂⟩
-  refine ⟨fun s hs => h1 (p, s) hs, fun s hs => h2 (p, s) hp hs, ?_⟩
+  obtain ⟨h1, h2, hd⟩ := hΨ p hp₁ hp₂
+  refine ⟨h1, h2, ?_⟩
   intro s hs
-  rcases hs with h | h
-  · obtain ⟨hd, hreg, hint⟩ := hΨ₁d p hp₁ s h
-    have heq : (fun r => Ψ (p, r)) =ᶠ[𝓝 s] fun r => Ψ₁ (p, r) :=
-      eventuallyEq_of_mem (hL₁.mem_nhds h) fun r hr => h1 (p, r) hr
-    rw [h1 (p, s) h]
-    exact ⟨hd.congr_of_eventuallyEq heq, hreg, hint⟩
-  · obtain ⟨hd, hreg, hint⟩ := hΨ₂d (a p) hp₂ s h
-    have heq : (fun r => Ψ (p, r)) =ᶠ[𝓝 s] fun r => Ψ₂ (a p, r) :=
-      eventuallyEq_of_mem (hL₂.mem_nhds h) fun r hr => h2 (p, r) hp hr
-    rw [h2 (p, s) hp h]
-    exact ⟨hd.congr_of_eventuallyEq heq, hreg, hint⟩
+  rcases hs with hs1 | hs2
+  · obtain ⟨_, hreg, hint⟩ := hΨ₁d p hp₁ s hs1
+    exact ⟨hd s (Or.inl hs1), hreg, by rw [h1 s hs1]; exact hint⟩
+  · obtain ⟨_, hreg, hint⟩ := hΨ₂d _ hp₂ s hs2
+    exact ⟨hd s (Or.inr hs2), hreg, by rw [h2 s hs2]; exact hint⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 theorem contDiffOn_extChartAt_coordChange_prod_fderiv (x0 x1 : M) :
@@ -333,17 +316,20 @@ theorem contDiffOn_extChartAt_coordChange_prod_fderiv (x0 x1 : M) :
       {z | z.1 ∈ (extChartAt I x0).target ∧
         (extChartAt I x0).symm z.1 ∈ (extChartAt I x1).source} := by
   let O : Set E :=
-    {y | y ∈ (extChartAt I x0).target ∧ (extChartAt I x0).symm y ∈ (extChartAt I x1).source}
+    {y | y ∈ (extChartAt I x0).target ∧
+      (extChartAt I x0).symm y ∈ (extChartAt I x1).source}
   have hO : IsOpen O :=
     (continuousOn_extChartAt_symm x0).isOpen_inter_preimage (isOpen_extChartAt_target x0)
       (isOpen_extChartAt_source x1)
   have hφ : ContDiffOn ℝ ∞ (extChartAt I x1 ∘ (extChartAt I x0).symm) O :=
     (contDiffOn_ext_coord_change (I := I) (n := ∞) x1 x0).mono fun y hy => ⟨hy.1, hy.2⟩
-  have hmaps : MapsTo (Prod.fst : E × E → E)
-      {z | z.1 ∈ (extChartAt I x0).target ∧
-        (extChartAt I x0).symm z.1 ∈ (extChartAt I x1).source} O := fun z hz => hz
-  exact (hφ.comp contDiffOn_fst hmaps).prodMk
-    (((hφ.fderiv_of_isOpen hO (by simp)).comp contDiffOn_fst hmaps).clm_apply contDiffOn_snd)
+  have hset : O ×ˢ (Set.univ : Set E) =
+      {z : E × E | z.1 ∈ (extChartAt I x0).target ∧
+        (extChartAt I x0).symm z.1 ∈ (extChartAt I x1).source} := by
+    ext z
+    simp only [O, Set.mem_prod, Set.mem_ofPred_eq, Set.mem_univ, and_true]
+  rw [← hset]
+  exact DifferentialGeometry.Analysis.Calculus.contDiffOn_prod_fderiv hO hφ
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

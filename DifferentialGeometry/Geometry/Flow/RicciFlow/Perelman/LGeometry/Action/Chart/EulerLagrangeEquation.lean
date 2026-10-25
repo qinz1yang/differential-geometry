@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Ch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Christoffel
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
+import DifferentialGeometry.Geometry.Geodesic.PhaseField
 
 set_option autoImplicit false
 
@@ -430,6 +431,10 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
         lChartForceRepresentative (I := I) S T a p u q r ↔
       deriv q r =
         (lPhaseField S T p (a + r) (u.toFun r, q r)).2 := by
+  let Gfam : Real → E → E →L[Real] E := fun z y =>
+    chartGramOp (I := I) S.family p (T - (a + z) ^ 2, y)
+  let F : Real → E × E → E := fun z w =>
+    lChartForceRepresentative (I := I) S T a p u (fun _ => w.2) z
   let mom : Real → E := fun z => chartGramOp (I := I) S.family p
     (T - (a + z) ^ 2, u.toFun z) (q z)
   let G : E →L[Real] E := chartGramOp (I := I) S.family p
@@ -453,6 +458,17 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
     exact (hs.contDiffAt
       ((D.regular_isOpen.prod isOpen_interior).mem_nhds ⟨ht, hy⟩)).differentiableAt
         (by simp)
+  let Afun : Real → E →L[Real] E := fun z =>
+    chartGramOp (I := I) S.family p (T - (a + z) ^ 2, u.toFun z)
+  have hA : DifferentiableAt Real Afun r := by
+    exact DifferentiableAt.comp (x := r)
+      (f := fun z : Real => (T - (a + z) ^ 2, u.toFun z))
+      (g := fun w : Real × E => chartGramOp (I := I) S.family p w) hGram harg
+  let d : E := deriv (fun z => Afun z (q r)) r
+  have hd : d = deriv Afun r (q r) := by
+    dsimp only [d]
+    rw [deriv_clm_apply hA (differentiableAt_const (c := q r))]
+    simp
   have hmom : DifferentiableAt Real mom r := by
     exact (hGram.comp r harg).clm_apply hq
   have hpair (z : E) :
@@ -471,6 +487,22 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
     have hmove := lGramPair_shift (I := I) S hS T a p u.toFun q r
       (deriv q r) z ht hy hu hq.hasDerivAt
     exact hinner.unique hmove
+  have hmomA : deriv mom r = d + G (deriv q r) := by
+    change deriv (fun z => Afun z (q z)) r = d + Afun r (deriv q r)
+    rw [deriv_clm_apply hA hq, hd]
+  have hd_pair (z : E) :
+      inner Real d z =
+        inner Real (G christ) z +
+          inner Real (G (q r))
+            (chartChristoffelContraction (I := I)
+              (S.base.metric (T - (a + r) ^ 2)) p
+              (q r) z (u.toFun r)) +
+          4 * (a + r) * S.ricciAt (T - (a + r) ^ 2) x
+            (vec2 A (trivFromE (I := I) p x z)) := by
+    have hp := hpair z
+    rw [hmomA] at hp
+    simp only [map_add, inner_add_left] at hp
+    linarith
   have hunit : IsUnit G := by
     exact chartGramOp_unit (I := I) hS.smoothMetric
       (J := {T - (a + r) ^ 2})
@@ -480,37 +512,16 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
       (T - (a + r) ^ 2, u.toFun r) (by simp)
   have hinj : Function.Injective G :=
     (ContinuousLinearMap.isUnit_iff_bijective.mp hunit).1
-  change deriv mom r = lChartForceRepresentative (I := I) S T a p u q r ↔ _
-  constructor
-  · intro heuler
-    have hGramEq : G (deriv q r + christ) = G accel := by
-      apply ext_inner_right Real
-      intro z
-      have hp := hpair z
-      rw [heuler, lForcePair (I := I) S hS T a p u q r ht hy z] at hp
-      have ha := lAccelPair (I := I) S hS T (a + r) p ht hy (q r) z
-      change inner Real (G accel) z =
-        2 * (a + r) ^ 2 *
-            chartScalCov (I := I) S p
-              (T - (a + r) ^ 2, u.toFun r) z -
-          4 * (a + r) * S.ricciAt (T - (a + r) ^ 2) x
-            (vec2 A (trivFromE (I := I) p x z)) at ha
-      linarith
-    have hsum : deriv q r + christ = accel := hinj hGramEq
-    have hphase : deriv q r = -christ + accel := by
-      rw [← hsum]
-      abel
-    simpa only [lPhaseField, christ, accel, x, A] using hphase
-  · intro hphase
-    have hphase' : deriv q r = -christ + accel := by
-      simpa only [lPhaseField, christ, accel, x, A] using hphase
-    have hsum : deriv q r + christ = accel := by
-      rw [hphase']
-      abel
-    apply ext_inner_right Real
-    intro z
-    have hp := hpair z
-    rw [hsum] at hp
+  have hgen := DifferentialGeometry.Geometry.Geodesic.momentum_deriv_eq_force_iff_velocity_deriv_eq_phaseField
+    (E := E) Gfam F u.toFun q r
+    (ContinuousLinearMap.isUnit_iff_bijective.mp hunit) hA hq
+  have hFforce : F r (u.toFun r, q r) =
+      lChartForceRepresentative (I := I) S T a p u q r := rfl
+  have hPhase (z : E) :
+      inner Real (G (-christ + accel)) z =
+        inner Real (F r (u.toFun r, q r)) z - inner Real d z := by
+    have hf := lForcePair (I := I) S hS T a p u q r ht hy z
+    have hdp := hd_pair z
     have ha := lAccelPair (I := I) S hS T (a + r) p ht hy (q r) z
     change inner Real (G accel) z =
       2 * (a + r) ^ 2 *
@@ -518,8 +529,38 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
             (T - (a + r) ^ 2, u.toFun r) z -
         4 * (a + r) * S.ricciAt (T - (a + r) ^ 2) x
           (vec2 A (trivFromE (I := I) p x z)) at ha
-    rw [lForcePair (I := I) S hS T a p u q r ht hy z]
+    have hlin : inner Real (G (-christ + accel)) z =
+        inner Real (G accel) z - inner Real (G christ) z := by
+      rw [map_add, map_neg, inner_add_left, inner_neg_left]
+      abel
+    rw [hFforce, hlin, hf, hdp, ha]
     linarith
+  have hphaseG : G (lPhaseField S T p (a + r) (u.toFun r, q r)).2 =
+      F r (u.toFun r, q r) - d := by
+    apply ext_inner_right Real
+    intro z
+    have h := hPhase z
+    simpa only [lPhaseField, christ, accel, x, A, inner_sub_left] using h
+  have hGinv : G (DifferentialGeometry.Geometry.Geodesic.phaseField Gfam F u.toFun q r) =
+      F r (u.toFun r, q r) - d := by
+    let U : E →L[Real] E := ↑hunit.unit
+    let V : E →L[Real] E := ↑(hunit.unit)⁻¹
+    have hUA : U = G := hunit.unit_spec
+    have hVU (y : E) : U (V y) = y := by
+      dsimp only [U, V]
+      rw [← mul_apply_eq_comp, Units.mul_inv, one_apply_eq_self]
+    have hinv : Ring.inverse G = V := by
+      rw [show G = ↑hunit.unit from hunit.unit_spec.symm]
+      exact Ring.inverse_unit hunit.unit
+    change G ((Ring.inverse G) (F r (u.toFun r, q r) - d)) =
+      F r (u.toFun r, q r) - d
+    rw [hinv]
+    exact hVU _
+  have hphaseField : DifferentialGeometry.Geometry.Geodesic.phaseField Gfam F u.toFun q r =
+      (lPhaseField S T p (a + r) (u.toFun r, q r)).2 :=
+    hinj (hGinv.trans hphaseG.symm)
+  rw [hFforce, hphaseField] at hgen
+  simpa only [Gfam, mom] using hgen
 
 end DifferentialGeometry.RicciFlow.Perelman
 

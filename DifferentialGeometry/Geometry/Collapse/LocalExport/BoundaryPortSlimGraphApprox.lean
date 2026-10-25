@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimQ3
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -375,7 +376,7 @@ private theorem own_tag_block_plateau_bounds_SGP4_BAUGP
     have hG : DifferentiableAt ℝ (fun u => r • ι (sgpModelBlock ℓ 1 u)) (U x) :=
       ((r • ι.toContinuousLinearMap).differentiableAt).comp (U x) (hWd (U x))
     have hm := (hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt).congr_of_eventuallyEq heq
-    rw [mvfderiv_apply, hm.mfderiv]
+    rw [DifferentialGeometry.Analysis.mvfderiv_apply, hm.mfderiv]
     change fderiv ℝ (fun u => r • ι (sgpModelBlock ℓ 1 u)) (U x) (mvfderiv I U x w) = _
     exact fderiv_clm_comp_apply_SGP4 (r • ι.toContinuousLinearMap) (hWd (U x))
       (mvfderiv I U x w)

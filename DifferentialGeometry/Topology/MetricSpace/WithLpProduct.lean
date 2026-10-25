@@ -1,0 +1,42 @@
+import Mathlib.Analysis.Normed.Lp.ProdLp
+
+set_option autoImplicit false
+
+namespace DifferentialGeometry.Metric
+
+theorem dist_withLp_prod {W : Type*} [PseudoMetricSpace W]
+    (p q : WithLp 2 (ℝ × W)) :
+    dist p q = Real.sqrt (dist p.fst q.fst ^ 2 + dist p.snd q.snd ^ 2) := by
+  rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
+  norm_num
+
+theorem dist_withLp_prod_sq {W : Type*} [PseudoMetricSpace W]
+    (p q : WithLp 2 (ℝ × W)) :
+    dist p q ^ 2 = dist p.fst q.fst ^ 2 + dist p.snd q.snd ^ 2 := by
+  rw [dist_withLp_prod, Real.sq_sqrt (by positivity)]
+
+theorem dist_withLp_prod_fst_add {W : Type*} [PseudoMetricSpace W] (l : ℝ)
+    (p q : WithLp 2 (ℝ × W)) :
+    dist (WithLp.toLp 2 (p.fst + l, p.snd)) (WithLp.toLp 2 (q.fst + l, q.snd)) =
+      dist p q := by
+  rw [dist_withLp_prod, dist_withLp_prod]
+  simp only [WithLp.toLp_fst, WithLp.toLp_snd]
+  congr 1
+  rw [Real.dist_eq, Real.dist_eq]
+  congr 1
+  ring_nf
+
+theorem dist_withLp_prod_fst_add_self {W : Type*} [PseudoMetricSpace W] (l : ℝ)
+    (p : WithLp 2 (ℝ × W)) :
+    dist p (WithLp.toLp 2 (p.fst + l, p.snd)) = |l| := by
+  rw [dist_withLp_prod]
+  simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self, Real.dist_eq]
+  rw [show p.fst - (p.fst + l) = -l by ring, abs_neg, zero_pow (by norm_num), add_zero,
+    sq_abs]
+  exact Real.sqrt_sq_eq_abs l
+
+theorem isometry_withLp_prod_fst_add {W : Type*} [PseudoMetricSpace W] (l : ℝ) :
+    Isometry (fun p : WithLp 2 (ℝ × W) => WithLp.toLp 2 (p.fst + l, p.snd)) :=
+  Isometry.of_dist_eq fun p q => dist_withLp_prod_fst_add l p q
+
+end DifferentialGeometry.Metric

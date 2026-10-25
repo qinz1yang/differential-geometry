@@ -8,6 +8,7 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Manifold.CylinderImage
 import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
+import DifferentialGeometry.Topology.Connected.ProductShell
 
 open Set
 
@@ -149,15 +150,41 @@ theorem IsToroidalShell.nonempty_homeomorph_interior
 theorem IsToroidalShell.subset_interior_of_separates
     {X B₀ B₁ C : Set (EuclideanSpace ℝ (Fin 3))} (h : IsToroidalShell X B₀ B₁)
     (hC : IsPreconnected C) (hsep : Separates C B₀ B₁) : C ⊆ interior X := by
-  apply hsep.subset_interior_of_disjoint_frontier hC h.isConnected.isPreconnected
-  · obtain ⟨x, hx⟩ := h.isConnected_left.nonempty
-    exact ⟨x, hx, h.left_subset hx⟩
-  · obtain ⟨x, hx⟩ := h.isConnected_right.nonempty
-    exact ⟨x, hx, h.right_subset hx⟩
-  · rw [h.frontier_eq]
-    exact disjoint_left.mpr fun x hx hxB => hxB.elim
-      (fun hx₀ => hsep.left_subset_compl hx₀ hx)
-      (fun hx₁ => hsep.right_subset_compl hx₁ hx)
+  have hfr : frontier X = B₀ ∪ B₁ := h.frontier_eq
+  obtain ⟨φ, hB₀, hB₁⟩ := h
+  let f : TorusModel × unitInterval → EuclideanSpace ℝ (Fin 3) := fun p => (φ p : _)
+  have hslice (i : unitInterval) :
+      (univ ×ˢ ({i} : Set unitInterval)) =
+        {p : TorusModel × unitInterval | (p.2 : ℝ) = (i : ℝ)} := by
+    ext p
+    simp only [mem_prod, mem_univ, mem_singleton_iff, mem_ofPred_eq, true_and]
+    exact ⟨fun h => by rw [h], fun h => Subtype.ext h⟩
+  have hH : f '' (univ ×ˢ ({0} : Set unitInterval)) = B₀ := by
+    rw [hslice 0]
+    simp only [Icc.coe_zero]
+    rw [show f = Subtype.val ∘ φ from rfl, image_comp, ← hB₀]
+  have hK : f '' (univ ×ˢ ({1} : Set unitInterval)) = B₁ := by
+    rw [hslice 1]
+    simp only [Icc.coe_one]
+    rw [show f = Subtype.val ∘ φ from rfl, image_comp, ← hB₁]
+  have hrange : range f = X := by
+    ext x
+    constructor
+    · rintro ⟨p, rfl⟩
+      exact (φ p).2
+    · intro hx
+      obtain ⟨p, hp⟩ := φ.surjective ⟨x, hx⟩
+      exact ⟨p, congrArg Subtype.val hp⟩
+  have hfront : frontier (range f) ⊆
+      f '' (univ ×ˢ ({0} : Set unitInterval)) ∪
+        f '' (univ ×ˢ ({1} : Set unitInterval)) := by
+    rw [hH, hK, hrange, hfr]
+  have hsep' : Separates C (f '' (univ ×ˢ ({0} : Set unitInterval)))
+      (f '' (univ ×ˢ ({1} : Set unitInterval))) := by
+    rwa [hH, hK]
+  have hmain := DifferentialGeometry.Topology.subset_interior_of_separates
+    (Y := TorusModel) (f := f) (Topology.IsEmbedding.subtypeVal.comp φ.isEmbedding) hC hsep' hfront
+  rwa [hrange] at hmain
 
 open Classical in
 theorem IsToroidalShell.exists_connected_separating_surface

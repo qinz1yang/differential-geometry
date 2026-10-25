@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.ChartJets
 
 set_option autoImplicit false
 noncomputable section
@@ -33,44 +34,12 @@ private theorem closed_gram_jets_of_time_bounds
   let K : Set M := (extChartAt I x₀).symm '' C
   have hKc : IsCompact K :=
     hCc.image_of_continuousOn ((continuousOn_extChartAt_symm (I := I) x₀).mono hCtgt)
-  have hKchart : K ⊆ (chartAt H x₀).source := by
-    rintro y ⟨z, hz, rfl⟩
-    rw [← extChartAt_source_eq_chartAt_source (I := I)]
-    exact (extChartAt I x₀).map_target (hCtgt hz)
-  obtain ⟨Cjet, hCjet, hjet⟩ := chartJet_sub_le gRef x₀ hKc hKchart r
   obtain ⟨Lp, hLp, hb⟩ := hlip K hKc r
-  let A := Cjet * ((r + 1 : ℕ) : ℝ) * Lp
-  have hA : 0 ≤ A := by dsimp only [A]; positivity
   have hcOn : ContinuousOn
       (fun p : ℝ × E => iteratedFDeriv ℝ r (chartGramOnE (g p.1) x₀ i j) p.2)
-      (Icc 0 τ ×ˢ C) := by
-    apply continuousOn_prod_of_continuousOn_lipschitzOnWith _ ⟨A, hA⟩
-    · intro t _ z hz
-      have hh := (chartGramOnE_contDiffOn (I := I) (g t) x₀ i j).mono interior_subset
-      exact ((hh.contDiffAt (isOpen_interior.mem_nhds (hCsub hz))).continuousAt_iteratedFDeriv
-        (WithTop.coe_le_coe.2 (le_top : (r : ℕ∞) ≤ (⊤ : ℕ∞)))).continuousWithinAt
-    · intro z hz
-      apply LipschitzOnWith.of_dist_le_mul
-      intro s hs t ht
-      let y : M := (extChartAt I x₀).symm z
-      have hyK : y ∈ K := ⟨z, hz, rfl⟩
-      have hright : extChartAt I x₀ y = z := (extChartAt I x₀).right_inv (hCtgt hz)
-      rw [dist_eq_norm, Real.dist_eq]
-      change ‖iteratedFDeriv ℝ r (chartGramOnE (g s) x₀ i j) z -
-        iteratedFDeriv ℝ r (chartGramOnE (g t) x₀ i j) z‖ ≤ A * |s - t|
-      have hh := hjet (g s) (g t) y hyK i j
-      rw [hright] at hh
-      refine hh.trans ?_
-      calc
-        Cjet * ∑ q ∈ Finset.range (r + 1), metricDerivNorm q (g s) (g t) gRef y
-            ≤ Cjet * ∑ _q ∈ Finset.range (r + 1), Lp * |s - t| := by
-              apply mul_le_mul_of_nonneg_left _ hCjet
-              exact Finset.sum_le_sum (fun q hq => hb s hs t ht q
-                (Nat.lt_succ_iff.mp (Finset.mem_range.mp hq)) y hyK)
-        _ = A * |s - t| := by
-          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-          dsimp only [A]
-          ring
+      (Icc 0 τ ×ˢ C) :=
+    DifferentialGeometry.CheegerGromovCompactness.chartGram_jets_continuousOn_of_metric_time_lipschitz
+      (g := g) (R := gRef) (J := Icc 0 τ) (p := x₀) (r := r) hCc hCtgt hb i j
   have hmem : Icc 0 τ ×ˢ C ∈ 𝓝[Icc 0 τ ×ˢ interior (extChartAt I x₀).target] p₀ := by
     have hnhds : (univ ×ˢ interior C : Set (ℝ × E)) ∈ 𝓝 p₀ :=
       prod_mem_nhds Filter.univ_mem (isOpen_interior.mem_nhds hCint)

@@ -23,7 +23,7 @@ noncomputable def chartMetricQuad (g : ℝ → SmoothRiemannianMetric I M) (p : 
     (mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm z ξ)
 
 omit [FiniteDimensional ℝ E] in
-private theorem lVelocity_extChartAt_symm_comp (p : M) {v : ℝ → E} {s : ℝ}
+theorem lVelocity_extChartAt_symm_comp (p : M) {v : ℝ → E} {s : ℝ}
     (hv : DifferentiableAt ℝ v s) (hs : v s ∈ (extChartAt I p).target) :
     (mfderiv% (fun r => (extChartAt I p).symm (v r)) s) (1 : ℝ) =
       mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm (v s) (deriv v s) := by

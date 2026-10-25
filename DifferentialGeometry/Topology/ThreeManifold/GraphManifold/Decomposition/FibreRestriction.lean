@@ -117,6 +117,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import Mathlib.Topology.Homeomorph.Lemmas
 
 set_option autoImplicit false
 
@@ -627,13 +628,22 @@ private theorem fibrePullbackProjection_fibre_connected (y : B'.Carrier) :
 
 include hinj in
 theorem fibrePullbackConnected : ConnectedSpace (FibrePullbackTotal F B' b) := by
-  have hp := (F.fibrePullbackProjection B' b hinj).continuous.isClosedMap.isQuotientMap
-    (F.fibrePullbackProjection B' b hinj).continuous
+  let f := F.fibrePullbackProjection B' b hinj
+  have hp := f.continuous.isClosedMap.isQuotientMap f.continuous
     (F.fibrePullbackProjection_surjective B' b hinj)
-  apply connectedSpace_iff_univ.mpr
-  simpa only [preimage_univ] using
-    hp.isCoinducing.isConnected_preimage_of_isClosed
-      (F.fibrePullbackProjection_fibre_connected B' b hinj) isClosed_univ isConnected_univ
+  let e := hp.isCoinducing.connectedComponentsHomeomorph
+    (F.fibrePullbackProjection_fibre_connected B' b hinj)
+  have hsub : Subsingleton (ConnectedComponents (FibrePullbackTotal F B' b)) :=
+    ⟨fun x y => e.injective (Subsingleton.elim (e x) (e y))⟩
+  have hcomp : ∀ x : FibrePullbackTotal F B' b, connectedComponent x = univ := by
+    intro x
+    apply eq_univ_of_forall
+    intro y
+    exact ConnectedComponents.coe_eq_coe'.mp
+      (Subsingleton.elim (ConnectedComponents.mk y) (ConnectedComponents.mk x))
+  obtain ⟨y⟩ := (inferInstance : Nonempty B'.Carrier)
+  obtain ⟨x⟩ := (F.fibrePullbackProjection_fibre_connected B' b hinj y).nonempty
+  exact connectedSpace_iff_connectedComponent.mpr ⟨x, hcomp x⟩
 
 section Installed
 

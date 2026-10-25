@@ -13,13 +13,8 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace
 
 omit [CompleteSpace H] in
 private theorem norm_toFunL2_le_of_initial_zero (hT : 0 ≤ T)
-    (u : timeH1 H T) (hu : u.initial = 0) : ‖u.toFunL2‖ ≤ T * ‖u.deriv‖ := by
-  have hb : ∀ t ∈ Icc (0 : ℝ) T, ‖u.toFun t‖ ≤ Real.sqrt T * ‖u.deriv‖ := by
-    intro t ht
-    simpa only [timeH1.trace0_apply, timeH1.timeDeriv_apply, hu, norm_zero, zero_add] using
-      u.norm_toFun_le ht
-  simpa only [timeH1.toFunL2, ← mul_assoc, Real.mul_self_sqrt hT] using
-    norm_ofContinuousOn_le_of_bound u.continuousOn_toFun hb
+    (u : timeH1 H T) (hu : u.initial = 0) : ‖u.toFunL2‖ ≤ T * ‖u.deriv‖ :=
+  timeH1.norm_toFunL2_le_of_initial_eq_zero hT u hu
 
 theorem timeL2.eq_zero_of_coercive_mass_dual
     (hT : 0 ≤ T) (J : V →L[ℝ] H) (hJ : Function.Injective J)

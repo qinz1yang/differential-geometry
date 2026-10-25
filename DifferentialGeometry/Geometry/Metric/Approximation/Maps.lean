@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

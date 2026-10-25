@@ -8,7 +8,7 @@ namespace DifferentialGeometry.Analysis.Spectral
 
 open Parabolic.TensorHeatEquation
 open MetricRealization
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstExitFinalP6M6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GuardWireFinalEdistP6GWF
 import DifferentialGeometry.Analysis.Order.P6J10FirstExitCoreCXJD
+import DifferentialGeometry.Topology.Metric.FirstExit
 
 set_option autoImplicit false
 
@@ -40,7 +41,7 @@ theorem RetainedCoreHistory.firstExit_distance_stopped (K : RetainedCoreHistory.
       riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric t)
           p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) :=
-  firstExit_window
+  DifferentialGeometry.Topology.first_exit_window
     (f := fun s => riemannianEDistOf
       (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s) p q)
     hat (div_pos (by norm_num) hℓ).le hmargin

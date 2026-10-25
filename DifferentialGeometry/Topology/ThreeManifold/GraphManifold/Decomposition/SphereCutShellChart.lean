@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutBallChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPortShrink
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 
 set_option autoImplicit false
 
@@ -255,11 +256,12 @@ theorem image_symm_frontier_closure
     (hcpt : IsCompact (closure A)) :
     closure (φ.symm '' A) = φ.symm '' closure A ∧
       frontier (φ.symm '' A) = φ.symm '' frontier A := by
-  have hcont : ContinuousOn φ.symm (closure A) := φ.contMDiffOn_invFun.continuousOn.mono hcl
+  have hcl' : closure A ⊆ (φ.toOpenPartialHomeomorph.toPartialHomeomorph).target := hcl
+  have hsymm : ((φ.toOpenPartialHomeomorph.toPartialHomeomorph).symm :
+      Q.Carrier → EuclideanSpace ℝ (Fin 3)) = φ.symm := rfl
   have hc : closure (φ.symm '' A) = φ.symm '' closure A := by
-    apply le_antisymm
-    · exact closure_minimal (image_mono subset_closure) (hcpt.image_of_continuousOn hcont).isClosed
-    · exact hcont.image_closure
+    simpa only [hsymm] using PartialHomeomorph.closure_image_symm
+      (φ.toOpenPartialHomeomorph.toPartialHomeomorph) hA hcl' hcpt
   have hAt : A ⊆ φ.target := subset_closure.trans hcl
   have ho : IsOpen (φ.symm '' A) :=
     φ.toOpenPartialHomeomorph.symm.isOpen_image_of_subset_source hA hAt

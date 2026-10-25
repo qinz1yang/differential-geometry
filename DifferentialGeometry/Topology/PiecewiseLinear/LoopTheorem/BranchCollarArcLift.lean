@@ -126,9 +126,9 @@ theorem exists_collar_lift_arc_in_source_sheet (hD : NormalSingularCellData D Bd
     exact hvmem t ht
   · have hmid : (1 / 2 : ℝ) ∈ Ioo 0 1 := by constructor <;> norm_num
     rcases lt_or_gt_of_ne (hne _ hmid) with hneg | hpos
-    · exact Or.inr (neg_of_isPreconnected_of_ne_zero isPreconnected_Ioo
-        (hℓc.snd.mono Ioo_subset_Icc_self) hne hmid hneg)
-    · exact Or.inl (pos_of_isPreconnected_of_ne_zero isPreconnected_Ioo
-        (hℓc.snd.mono Ioo_subset_Icc_self) hne hmid hpos)
+    · exact Or.inr fun t ht => IsPreconnected.gt_of_ne isPreconnected_Ioo
+        (hℓc.snd.mono Ioo_subset_Icc_self) hne ⟨1 / 2, hmid, hneg⟩ ht
+    · exact Or.inl fun t ht => IsPreconnected.lt_of_ne isPreconnected_Ioo
+        (hℓc.snd.mono Ioo_subset_Icc_self) hne ⟨1 / 2, hmid, hpos⟩ ht
 
 end DifferentialGeometry.Topology.PiecewiseLinear.NormalSingularCellData

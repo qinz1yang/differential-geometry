@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Analysis.Calculus.MultilinearBounds
 
 set_option autoImplicit false
 open Set
@@ -12,8 +13,11 @@ variable {M H V : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
 private theorem norm_apply_sub_le {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (A : H →L[ℝ] W) (hA : ‖A‖ ≤ 1) (a b : H) : ‖A a - A b‖ ≤ ‖a - b‖ := by
-  rw [← map_sub]
-  exact (A.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) hA)
+  have h := (ContinuousMultilinearMap.ofSubsingleton ℝ H W () A).norm_apply_sub_le
+    (fun _ => a) (fun _ => b)
+  have h' : ‖A a - A b‖ ≤ ‖A‖ * ‖a - b‖ := by
+    simpa using h
+  exact h'.trans (mul_le_of_le_one_left (norm_nonneg _) hA)
 
 theorem norm_segment_sub_le (x y : H) {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) :
     ‖((1 - τ) • x + τ • y) - x‖ ≤ ‖y - x‖ := by

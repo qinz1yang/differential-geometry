@@ -188,7 +188,7 @@ variable (P : Subgroup (PO (m + 1) 1))
 private local instance : MulAction P (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) P
 
-private theorem isCancelSMul_of_conjugate_lattice
+theorem isCancelSMul_of_conjugate_lattice
     (a : PO (m + 1) 1) (Λ : Submodule ℤ (Horizontal m))
     (hP : Subgroup.map (MulAut.conj a).toMonoidHom P = latticeGroup Λ) :
     IsCancelSMul P (HUpper (m + 1)) := by

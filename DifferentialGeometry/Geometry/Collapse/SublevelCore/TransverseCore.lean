@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
 
 set_option autoImplicit false
 
@@ -99,15 +100,10 @@ theorem frontier_image_subset_image_frontier {N : Type*} [TopologicalSpace N]
     [ChartedSpace H N] (j : PartialDiffeomorph I I N M ∞) {DN : Set N} (hDNc : IsCompact DN)
     (hDNs : DN ⊆ j.source) : frontier ((j : N → M) '' DN) ⊆ (j : N → M) '' frontier DN := by
   intro q hq
-  have hcont : ContinuousOn (j : N → M) j.source := j.contMDiffOn_toFun.continuousOn
-  have hcl : IsClosed ((j : N → M) '' DN) :=
-    (hDNc.image_of_continuousOn (hcont.mono hDNs)).isClosed
-  obtain ⟨x, hx, rfl⟩ := hcl.frontier_subset hq
-  refine ⟨x, ⟨subset_closure hx, fun hxi => hq.2 ?_⟩, rfl⟩
-  have hopen : IsOpen ((j : N → M) '' interior DN) :=
-    j.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_interior
-      (interior_subset.trans hDNs)
-  exact interior_maximal (image_mono interior_subset) hopen ⟨x, hxi, rfl⟩
+  change q ∈ frontier ((j.toOpenPartialHomeomorph : N → M) '' DN) at hq
+  rw [_root_.DifferentialGeometry.Topology.OpenPartialHomeomorph.frontier_image_eq_image_frontier
+    j.toOpenPartialHomeomorph hDNc hDNs] at hq
+  exact image_mono inter_subset_left hq
 
 theorem transverse_core_isotopy {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)

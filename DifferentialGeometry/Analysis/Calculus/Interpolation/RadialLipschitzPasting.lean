@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Affine.Convex
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Analysis.Calculus.Interpolation.LevelLipschitzPasting
 
 noncomputable section
 
@@ -29,24 +30,13 @@ theorem lipschitzOnWith_of_radial_pieces {f : V → Q} {S : Set V} {r : ℝ} {K 
     (hS : Convex ℝ S)
     (hin : LipschitzOnWith K f (S ∩ {z | ‖z‖ ≤ r}))
     (hout : LipschitzOnWith K f (S ∩ {z | r ≤ ‖z‖})) : LipschitzOnWith K f S := by
-  have hcross (x : V) (hxS : x ∈ S) (hx : ‖x‖ ≤ r)
-      (y : V) (hyS : y ∈ S) (hy : r ≤ ‖y‖) :
-      edist (f x) (f y) ≤ (K : ℝ≥0∞) * edist x y := by
-    obtain ⟨z, hz, hzr⟩ := exists_sphere_point_on_segment hx hy
-    have hzS := hS.segment_subset hxS hyS hz
-    calc
-      _ ≤ edist (f x) (f z) + edist (f z) (f y) := edist_triangle _ _ _
-      _ ≤ (K : ℝ≥0∞) * edist x z + (K : ℝ≥0∞) * edist z y := add_le_add
-        (hin ⟨hxS, hx⟩ ⟨hzS, hzr.le⟩)
-        (hout ⟨hzS, hzr.ge⟩ ⟨hyS, hy⟩)
-      _ = _ := by rw [← mul_add, edist_add_edist_of_mem_segment hz]
-  intro x hx y hy
-  by_cases hxr : ‖x‖ ≤ r
-  · by_cases hyr : ‖y‖ ≤ r
-    · exact hin ⟨hx, hxr⟩ ⟨hy, hyr⟩
-    · exact hcross x hx hxr y hy (le_of_not_ge hyr)
-  · by_cases hyr : ‖y‖ ≤ r
-    · simpa only [edist_comm] using hcross y hy hyr x hx (le_of_not_ge hxr)
-    · exact hout ⟨hx, le_of_not_ge hxr⟩ ⟨hy, le_of_not_ge hyr⟩
+  classical
+  have h := lipschitzOnWith_piecewise_of_eqOn_levelSet
+    (f := f) (g := f) (S := S) (a := fun z : V => ‖z‖) (r := r) (K := K) (L := K)
+    hS continuous_norm hin hout (fun _ _ => rfl)
+  have hfun : (({z : V | ‖z‖ ≤ r}).piecewise f f) = f := by
+    funext z
+    by_cases hz : ‖z‖ ≤ r <;> simp [hz]
+  simpa [hfun, max_self] using h
 
 end DifferentialGeometry.Analysis

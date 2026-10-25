@@ -2,14 +2,17 @@ import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Topology.FiberBundle.Separation
+import DifferentialGeometry.Topology.MetricSpace.ClosedBallDensity
 
 set_option autoImplicit false
 
 noncomputable section
 
+open Set
+
 namespace DifferentialGeometry
 
-open scoped Manifold ContDiff ENNReal _root_.Topology Bundle
+open scoped _root_.Manifold ContDiff ENNReal _root_.Topology Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,35 +35,60 @@ theorem closure_riemannianBallOf
   let _ : CompleteSpace M := hg.complete
   have hEnorm : Geometry.Riemannian.IsMetricNorm (I := I) g :=
     fun y v => Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
-  apply Set.Subset.antisymm
-  · apply closure_minimal (t := riemannianClosedBallOf g x r)
-      (fun _ hy => (show Manifold.riemannianEDist I _ _ < ENNReal.ofReal r from hy).le)
-    change IsClosed {y : M | edist x y ≤ ENNReal.ofReal r}
-    exact isClosed_le (continuous_const.edist continuous_id) continuous_const
-  intro y hy
-  have hfin : Manifold.riemannianEDist I x y ≠ ⊤ :=
-    ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy
-  obtain ⟨v, hv, hnorm⟩ := Geometry.Riemannian.Exponential.minExp_of_ne_top
-    g hEnorm x y hfin
-  let γ : ℝ → M := Geometry.Riemannian.Exponential.intrinsicGeodesic g hEnorm x v
-  have hγ : Continuous γ :=
-    Geometry.Riemannian.Exponential.intrinsicGeodesic_continuous g hEnorm x v
-  have hγone : γ 1 = y := hv
-  have hbound : Real.sqrt (g.inner x v v) ≤ r := by
-    rw [hnorm]
-    exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hy).trans_eq
-      (ENNReal.toReal_ofReal hr.le)
-  have hmaps : Set.MapsTo γ (Set.Ico (0 : ℝ) 1) (riemannianBallOf g x r) := by
-    intro t ht
-    have hd := Geometry.Riemannian.Exponential.intrinsicGeodesic_riemannianEDist_le
-      g hEnorm x v ht.1
-    rw [Geometry.Riemannian.Exponential.intrinsicGeodesic_zero, sub_zero] at hd
-    have hlt : Real.sqrt (g.inner x v v) * t < r :=
-      (mul_le_mul_of_nonneg_right hbound ht.1).trans_lt (by nlinarith [ht.2])
-    exact hd.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hlt)
-  rw [← hγone]
-  apply hγ.continuousAt.continuousWithinAt.mem_closure _ hmaps
-  rw [closure_Ico (by norm_num : (0 : ℝ) ≠ 1)]
-  exact ⟨zero_le_one, le_rfl⟩
+  have hseg : ∀ x y : M, edist x y ≠ ⊤ → ∃ γ : Icc (0 : ℝ) 1 → M,
+      Continuous γ ∧ γ 0 = x ∧ γ 1 = y ∧
+      ∀ s t : Icc (0 : ℝ) 1,
+        edist (γ s) (γ t) ≤ edist x y * ENNReal.ofReal (dist s t) := by
+    intro x y hfin
+    obtain ⟨v, hv, hnorm⟩ := Geometry.Riemannian.Exponential.minExp_of_ne_top
+      g hEnorm x y hfin
+    let γ : ℝ → M := Geometry.Riemannian.Exponential.intrinsicGeodesic g hEnorm x v
+    have hγ : Continuous γ :=
+      Geometry.Riemannian.Exponential.intrinsicGeodesic_continuous g hEnorm x v
+    have hγ1 : γ 1 = y := hv
+    refine ⟨fun t => γ t, hγ.comp continuous_subtype_val, ?_, ?_, ?_⟩
+    · exact Geometry.Riemannian.Exponential.intrinsicGeodesic_zero g hEnorm x v
+    · exact hγ1
+    · intro s t
+      have hsq : edist x y = ENNReal.ofReal (Real.sqrt (g.inner x v v)) := by
+        change Manifold.riemannianEDist I x y = ENNReal.ofReal (Real.sqrt (g.inner x v v))
+        rw [hnorm]
+        exact (ENNReal.ofReal_toReal (show Manifold.riemannianEDist I x y ≠ ⊤ from hfin)).symm
+      rcases le_total (s : ℝ) (t : ℝ) with hst | hts
+      · have hle := Geometry.Riemannian.Exponential.intrinsicGeodesic_riemannianEDist_le
+          g hEnorm x v hst
+        have hdist : dist s t = (t : ℝ) - s := by
+          rw [Subtype.dist_eq, Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hst)]
+          ring
+        calc
+          edist (γ s) (γ t) ≤
+              ENNReal.ofReal (Real.sqrt (g.inner x v v) * ((t : ℝ) - s)) := hle
+          _ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) *
+              ENNReal.ofReal ((t : ℝ) - s) :=
+            ENNReal.ofReal_mul (Real.sqrt_nonneg _)
+          _ = edist x y * ENNReal.ofReal (dist s t) := by rw [hsq, hdist]
+      · have hle := Geometry.Riemannian.Exponential.intrinsicGeodesic_riemannianEDist_le
+          g hEnorm x v hts
+        have hdist : dist s t = (s : ℝ) - t := by
+          rw [Subtype.dist_eq, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hts)]
+        calc
+          edist (γ s) (γ t) = edist (γ t) (γ s) := edist_comm _ _
+          _ ≤ ENNReal.ofReal (Real.sqrt (g.inner x v v) * ((s : ℝ) - t)) := hle
+          _ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) *
+              ENNReal.ofReal ((s : ℝ) - t) :=
+            ENNReal.ofReal_mul (Real.sqrt_nonneg _)
+          _ = edist x y * ENNReal.ofReal (dist s t) := by rw [hsq, hdist]
+  have hmain := Metric.closure_eball_eq_closedEBall_of_segments hseg x hr
+  convert hmain using 2
+  · ext y
+    simp only [riemannianBallOf, Metric.eball, riemannianEDistOf, edist_comm]
+    change Manifold.riemannianEDist I x y < ENNReal.ofReal r ↔
+      Manifold.riemannianEDist I x y < ENNReal.ofReal r
+    rfl
+  · ext y
+    simp only [riemannianClosedBallOf, Metric.closedEBall, riemannianEDistOf, edist_comm]
+    change Manifold.riemannianEDist I x y ≤ ENNReal.ofReal r ↔
+      Manifold.riemannianEDist I x y ≤ ENNReal.ofReal r
+    rfl
 
 end DifferentialGeometry

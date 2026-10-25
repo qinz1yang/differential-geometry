@@ -1,4 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+
+open private
+  circleFirstJet
+  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
+DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
 open private
   CircleHsPi
@@ -8,10 +14,6 @@ open private
   circleHsPiCongr
   DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr from
   DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 open private
   referenceCircleSymmetricCoefficientFacts
   DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts from
@@ -31,10 +33,10 @@ open private
   reference_exists_selected_coefficient_family_nat
   DifferentialGeometry.Analysis.Parabolic.reference_exists_selected_coefficient_family_nat from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
-open private
-  compLpL_injective_of_injective
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.compLpL_injective_of_injective from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.LinearTransport
+
+
+
+
 open private
   duhamel_parabolic_equation_of_common_baseline
   DifferentialGeometry.Analysis.Parabolic.QuasiLinear.duhamel_parabolic_equation_of_common_baseline from
@@ -289,7 +291,7 @@ private theorem reference_selected_forcing_successor
         ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
     exact congrArg (fun z => z i) huv
   have heqF (x : X) : forceNext x = forceSelected x := by
-    apply compLpL_injective_of_injective JV hJV
+    apply MeasureTheory.Lp.compLpL_injective hJV
     exact (hforceNext x).trans (hSelected x).symm
   have heqV (x : X) : Vnext x = Vselected x := by
     rw [hVforceNext x, heqF x]

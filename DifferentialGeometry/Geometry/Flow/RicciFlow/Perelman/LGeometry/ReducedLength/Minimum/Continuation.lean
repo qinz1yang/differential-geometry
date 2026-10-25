@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 

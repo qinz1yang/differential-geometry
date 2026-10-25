@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCrossing
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
+import DifferentialGeometry.Topology.Schoenflies.CrosscutSeparation
 
 open Set Topology
 
@@ -72,26 +73,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {D : SingularTwoCell M} {BdM B : Set M}
-
-private theorem disjoint_isPLBall_of_isCrosscut_of_subset_interior
-    {P A Q : Set (EuclideanSpace ℝ (Fin 2))}
-    {p q : EuclideanSpace ℝ (Fin 2)}
-    (h : Schoenflies.IsCrosscut (frontier P) A p q)
-    (hQ : IsPLBall 2 Q) (hQP : Q ⊆ interior P)
-    (hdisjoint : Disjoint A (frontier Q)) : Disjoint A Q := by
-  have hcover : A ⊆ interior Q ∪ Qᶜ := by
-    intro x hxA
-    by_cases hxQ : x ∈ Q
-    · exact Or.inl ((mem_interior_iff_notMem_frontier hxQ).mpr
-        (Set.disjoint_left.mp hdisjoint hxA))
-    · exact Or.inr hxQ
-  have hsplit := IsPreconnected.subset_or_subset isOpen_interior
-    hQ.isPolyhedron.isClosed.isOpen_compl
-    (disjoint_compl_right.mono_left interior_subset) hcover
-    h.arc.isArc.isConnected.isPreconnected
-  rcases hsplit with hAin | hAout
-  · exact (h.left_mem.2 (hQP (interior_subset (hAin h.arc.left_mem)))).elim
-  · exact Set.disjoint_left.mpr fun x hxA hxQ => hAout hxA hxQ
 
 open Classical in
 theorem exists_isCrosscut_of_isPLBall_subset_branchPreimage
@@ -241,9 +222,9 @@ private theorem doublePointPreimage_inter_eq_of_closedBranch_inter_eq
       obtain ⟨p, q, hAcrosscut⟩ := hAcrosscut
       obtain ⟨r, s, hCcrosscut⟩ := hCcrosscut
       have hAQ : Disjoint A Q :=
-        disjoint_isPLBall_of_isCrosscut_of_subset_interior hAcrosscut hQ hQsub hAfrontier
+        Schoenflies.disjoint_isPLBall_of_isCrosscut_of_subset_interior hAcrosscut hQ hQsub hAfrontier
       have hCQ : Disjoint C Q :=
-        disjoint_isPLBall_of_isCrosscut_of_subset_interior hCcrosscut hQ hQsub hCfrontier
+        Schoenflies.disjoint_isPLBall_of_isCrosscut_of_subset_interior hCcrosscut hQ hQsub hCfrontier
       rcases hcover.subset hxd with hxA | hxC
       · exact (Set.disjoint_left.mp hAQ hxA hx.2).elim
       · exact (Set.disjoint_left.mp hCQ hxC hx.2).elim

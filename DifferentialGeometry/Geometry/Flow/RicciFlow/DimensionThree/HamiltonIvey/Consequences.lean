@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Asymptotics.LogarithmicGrowth
 
 set_option autoImplicit false
 
@@ -158,30 +159,58 @@ theorem hamilton_ivey_negative_ratio_tendsto_zero
     -(2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric (time i)) (point i)
       ⟨S.base.rm04 (time i) (point i), metricRm04At_mem_algebraicCurvatureTensorSubmodule
         (I := I) (S.base.metric (time i)) (point i)⟩)
+  let Q : α → Real := fun i => (C⁻¹ + time i - t0) * q i
+  let R : α → Real := fun i => S.scalar (time i) (point i)
+  let Rfac : α → Real := fun i => (C⁻¹ + time i - t0) * R i
   have hq : ∀ i, 0 < q i := fun i => neg_pos.mpr (hneg i)
-  have hlog : Filter.Tendsto (fun i => Real.log ((C⁻¹ + time i - t0) * q i) - 3)
-      l Filter.atTop := by
-    have h1 : Filter.Tendsto (fun i => Real.log ((C⁻¹ + time i - t0) * q i) + (-3))
-        l Filter.atTop :=
-      Filter.tendsto_atTop_add_const_right l (-3)
-        (Real.tendsto_log_atTop.comp (by simpa only [q] using hblowup))
-    simpa only [sub_eq_add_neg] using h1
-  have hratio : Filter.Tendsto (fun i => S.scalar (time i) (point i) / q i)
-      l Filter.atTop := by
-    apply Filter.tendsto_atTop_mono _ hlog
+  have hfacpos : ∀ i, 0 < C⁻¹ + time i - t0 := by
     intro i
-    apply (le_div_iff₀ (hq i)).mpr
+    have hle : C⁻¹ ≤ C⁻¹ + time i - t0 := by linarith only [htime i]
+    exact lt_of_lt_of_le (inv_pos.mpr hC) hle
+  have hQpos : ∀ i, 0 < Q i := fun i => mul_pos (hfacpos i) (hq i)
+  have hQ : Filter.Tendsto Q l Filter.atTop := by
+    simpa only [Q, q] using hblowup
+  have hQlog : Filter.Tendsto (fun i => Real.log (Q i) - 3) l Filter.atTop := by
+    have h1 : Filter.Tendsto (fun i => Real.log (Q i) + (-3)) l Filter.atTop :=
+      Filter.tendsto_atTop_add_const_right l (-3) (Real.tendsto_log_atTop.comp hQ)
+    simpa only [sub_eq_add_neg] using h1
+  have hpinch : ∀ i, q i * (Real.log (Q i) - 3) ≤ R i := by
+    intro i
     have h := hamilton_ivey_pinching_scaled (I := I) S hS (sub_nonneg.mpr (htime i)) hC
       (by simpa only [add_sub_cancel] using hslab i)
       (by simpa only [add_sub_cancel] using hreg i) hdim hinit
       (time i) ⟨htime i, by simp⟩ (point i) (hneg i)
-    rw [mul_comm]
-    exact h
-  constructor
-  · exact (hratio.eventually_gt_atTop 0).mono fun i hi =>
-      (div_pos_iff_of_pos_right (hq i)).mp hi
-  · have hinv : Filter.Tendsto (fun i => (S.scalar (time i) (point i) / q i)⁻¹)
-        l (𝓝 0) := hratio.inv_tendsto_atTop
-    simpa only [inv_div] using hinv
+    simpa only [Q, q, R] using h
+  have hQR : ∀ᶠ i in l, Q i * (Real.log (Q i) - 3) ≤ Rfac i := by
+    filter_upwards with i
+    calc
+      Q i * (Real.log (Q i) - 3) =
+          (C⁻¹ + time i - t0) * (q i * (Real.log (Q i) - 3)) := by
+        dsimp only [Q]
+        ring
+      _ ≤ (C⁻¹ + time i - t0) * R i :=
+        mul_le_mul_of_nonneg_left (hpinch i) (hfacpos i).le
+      _ = Rfac i := rfl
+  have hRQ : Filter.Tendsto (fun i => R i / q i) l Filter.atTop := by
+    apply Filter.tendsto_atTop_mono' l _ hQlog
+    filter_upwards with i
+    rw [le_div_iff₀ (hq i)]
+    exact (mul_comm _ _).trans_le (hpinch i)
+  have hRpos : ∀ᶠ i in l, 0 < R i := by
+    have hpos : ∀ᶠ i in l, 0 < R i / q i := hRQ.eventually_gt_atTop 0
+    filter_upwards [hpos] with i hi
+    have hrw : R i = (R i / q i) * q i := by
+      field_simp [(hq i).ne']
+    rw [hrw]
+    exact mul_pos hi (hq i)
+  have hmain : Filter.Tendsto (fun i => Q i / Rfac i) l (𝓝 0) :=
+    DifferentialGeometry.Analysis.tendsto_div_atTop_of_le_mul_log_sub hQ
+      (Filter.Eventually.of_forall hQpos) hQR
+  have hfinal : Filter.Tendsto (fun i => q i / R i) l (𝓝 0) := by
+    convert hmain using 1
+    ext i
+    dsimp only [Q, Rfac]
+    rw [mul_div_mul_left _ _ (hfacpos i).ne']
+  exact ⟨hRpos, hfinal⟩
 
 end DifferentialGeometry.RicciFlow

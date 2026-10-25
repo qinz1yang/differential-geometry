@@ -4,6 +4,7 @@ import Mathlib.Data.Fintype.Sigma
 import Mathlib.Basic.Finite.Sigma
 import Mathlib.Data.Set.Image
 import Mathlib.Data.Finset.Card
+import DifferentialGeometry.Topology.ThreeManifold.SeamPairing
 
 namespace DifferentialGeometry.Topology
 universe u v w
@@ -28,22 +29,8 @@ structure PairedSides (S : Type u) where
 namespace PairedSides
 variable {S : Type u} (P : PairedSides S)
 
-def sideSetoid : Setoid S where
-  r s t := s = t ∨ P.mate s = t
-  iseqv := {
-    refl := fun _ => Or.inl rfl
-    symm := by
-      intro s t h
-      rcases h with h | h
-      · exact Or.inl h.symm
-      · exact Or.inr (by rw [← h, P.involutive])
-    trans := by
-      intro s t u h k
-      rcases h with h | h
-      · simpa [h] using k
-      · rcases k with k | k
-        · exact Or.inr (h.trans k)
-        · exact Or.inl (by rw [← k, ← h, P.involutive]) }
+def sideSetoid : Setoid S :=
+  DifferentialGeometry.Topology.ThreeManifold.involutionSetoid P.mate P.involutive P.no_fixed
 
 abbrev Seam := Quotient P.sideSetoid
 
@@ -86,18 +73,17 @@ theorem paired_range {T : Type v} {A : Type w}
   · rintro ⟨x, rfl⟩
     exact ⟨φ s x, commute s x⟩
 
-def seamImage {T : Type v} {A : Type w}
+noncomputable def seamImage {T : Type v} {A : Type w}
     (e : S → T → A) (φ : S → T ≃ T)
     (commute : ∀ s x, e (P.mate s) (φ s x) = e s x) : P.Seam → Set A :=
-  Quotient.lift (fun s => Set.range (e s)) (by
-    intro s t h
-    rcases h with h | h
-    · exact congrArg (fun s => Set.range (e s)) h
-    · rw [← h, P.paired_range e φ commute])
+  DifferentialGeometry.Topology.ThreeManifold.involutionQuotientRange
+    P.mate P.involutive P.no_fixed e φ commute
 
 theorem seamImage_side {T : Type v} {A : Type w}
     (e : S → T → A) (φ : S → T ≃ T)
     (commute : ∀ s x, e (P.mate s) (φ s x) = e s x) (s : S) :
-    P.seamImage e φ commute (P.seam s) = Set.range (e s) := rfl
+    P.seamImage e φ commute (P.seam s) = Set.range (e s) :=
+  DifferentialGeometry.Topology.ThreeManifold.involutionQuotientRange_mk
+    P.mate P.involutive P.no_fixed e φ commute s
 end PairedSides
 end DifferentialGeometry.Topology

@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplier
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Nemytskii.QuasilinearSecondOrder
 
 noncomputable section
 open Set
@@ -148,56 +149,64 @@ theorem graphCurveShorteningN_continuous
     Continuous (fun p : Icc (0 : ℝ) τ × GraphState (n := n) g R =>
       graphCurveShorteningN g reaction p.1 p.2) := by
   let P := Icc (0 : ℝ) τ × GraphState (n := n) g R
-  let d1 := fun p : P =>
-    WithLp.toLp 2 (fun i : Fin n =>
-      tensorHsCongrL (g := g) 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
-        (AddCircle.parameterDerivativeHs g 1
-          (tensorHsCongrL (g := g) 0 0
-            (by norm_num : (2 : ℝ) = ((1 : ℕ) : ℝ) + 1) (p.2.1 i))))
-  let q := fun p : P =>
-    WithLp.toLp 2 (fun i : Fin n =>
-      tensorHsCongrL (g := g) 0 0 (by norm_num : ((0 : ℕ) : ℝ) = 0)
-        (AddCircle.parameterSecondDerivativeHs g 0
-          (tensorHsCongrL (g := g) 0 0
-            (by norm_num : (2 : ℝ) = ((0 : ℕ) : ℝ) + 2) (p.2.1 i))))
-  have hd1 : Continuous d1 :=
-    (PiLp.continuous_toLp 2 (fun _ : Fin n => TensorHs g 0 0 1)).comp (by
-      apply continuous_pi
-      intro i
-      exact (tensorHsCongrL (g := g) 0 0
-          (by norm_num : ((1 : ℕ) : ℝ) = 1)).continuous.comp
-        ((AddCircle.parameterDerivativeHs g 1).continuous.comp
-          ((tensorHsCongrL (g := g) 0 0
-            (by norm_num : (2 : ℝ) = ((1 : ℕ) : ℝ) + 1)).continuous.comp
-            ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g 0 0 2) i).comp
-              (continuous_subtype_val.comp continuous_snd)))))
-  have hq : Continuous q :=
-    (PiLp.continuous_toLp 2 (fun _ : Fin n => TensorHs g 0 0 0)).comp (by
-      apply continuous_pi
-      intro i
-      exact (tensorHsCongrL (g := g) 0 0
-          (by norm_num : ((0 : ℕ) : ℝ) = 0)).continuous.comp
-        ((AddCircle.parameterSecondDerivativeHs g 0).continuous.comp
-          ((tensorHsCongrL (g := g) 0 0
-            (by norm_num : (2 : ℝ) = ((0 : ℕ) : ℝ) + 2)).continuous.comp
-            ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g 0 0 2) i).comp
-              (continuous_subtype_val.comp continuous_snd)))))
-  have hcoef : Continuous (fun p : P => graphDiffusionCoefficientContinuous g (d1 p)) :=
-    graphDiffusionCoefficientContinuous_continuous g |>.comp hd1
-  let mulFun : P → GraphCircleHs g (Fin n) 0 := fun p =>
-    WithLp.toLp 2 (fun i : Fin n =>
-      DifferentialGeometry.Analysis.Spectral.scalarH0ContinuousMul g
-        (graphDiffusionCoefficientContinuous g (d1 p)) (q p i))
-  have hmul : Continuous mulFun :=
-    (PiLp.continuous_toLp 2 (fun _ : Fin n => TensorHs g 0 0 0)).comp (by
-      apply continuous_pi
-      intro i
-      exact (((DifferentialGeometry.Analysis.Spectral.scalarH0ContinuousMul g).continuous.comp
-          hcoef).clm_apply
-        ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g 0 0 0) i).comp hq)))
-  have hmap := (continuous_subtype_val.comp continuous_fst).prodMk
-    ((continuous_subtype_val.comp continuous_snd).prodMk hd1)
-  exact hmul.add (hreaction.comp hmap)
+  let d1 : P → GraphCircleHs g (Fin n) 1 := fun p =>
+    vectorHsCongr g (ι := Fin n) (by norm_num : ((1 : ℕ) : ℝ) = 1)
+      (AddCircle.parameterDerivativeHsPi g 1
+        (vectorHsCongr g (ι := Fin n)
+          (by norm_num : (2 : ℝ) = ((1 : ℕ) : ℝ) + 1) p.2.1))
+  let q : P → GraphCircleHs g (Fin n) 0 := fun p =>
+    vectorHsCongr g (ι := Fin n) (by norm_num : ((0 : ℕ) : ℝ) = 0)
+      (AddCircle.parameterSecondDerivativeHsPi g 0
+        (vectorHsCongr g (ι := Fin n)
+          (by norm_num : (2 : ℝ) = ((0 : ℕ) : ℝ) + 2) p.2.1))
+  have hd1 : Continuous d1 := by
+    exact (vectorHsCongr g (ι := Fin n)
+      (by norm_num : ((1 : ℕ) : ℝ) = 1)).continuous.comp
+      ((AddCircle.parameterDerivativeHsPi g 1).continuous.comp
+        ((vectorHsCongr g (ι := Fin n)
+          (by norm_num : (2 : ℝ) = ((1 : ℕ) : ℝ) + 1)).continuous.comp
+          (continuous_subtype_val.comp continuous_snd)))
+  have hq : Continuous q := by
+    exact (vectorHsCongr g (ι := Fin n)
+      (by norm_num : ((0 : ℕ) : ℝ) = 0)).continuous.comp
+      ((AddCircle.parameterSecondDerivativeHsPi g 0).continuous.comp
+        ((vectorHsCongr g (ι := Fin n)
+          (by norm_num : (2 : ℝ) = ((0 : ℕ) : ℝ) + 2)).continuous.comp
+          (continuous_subtype_val.comp continuous_snd)))
+  let mul : C(AddCircle (1 : ℝ), ℝ) →
+      GraphCircleHs g (Fin n) 0 → GraphCircleHs g (Fin n) 0 :=
+    fun coef q => WithLp.toLp 2 (fun i : Fin n =>
+      DifferentialGeometry.Analysis.Spectral.scalarH0ContinuousMul g coef (q i))
+  have hmul : Continuous fun p : C(AddCircle (1 : ℝ), ℝ) ×
+      GraphCircleHs g (Fin n) 0 => mul p.1 p.2 := by
+    dsimp only [mul]
+    exact (PiLp.continuous_toLp 2 (fun _ : Fin n => TensorHs g 0 0 0)).comp
+      (by
+        apply continuous_pi
+        intro i
+        exact (((DifferentialGeometry.Analysis.Spectral.scalarH0ContinuousMul g).continuous.comp
+            continuous_fst).clm_apply
+          ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g 0 0 0) i).comp
+            continuous_snd)))
+  have hmul_apply : ∀ (coef : C(AddCircle (1 : ℝ), ℝ))
+      (q : GraphCircleHs g (Fin n) 0),
+      vectorCoordinateMultiplication (ι := Fin n)
+        (DifferentialGeometry.Analysis.Spectral.scalarH0ContinuousMul g) coef q =
+      mul coef q := by
+    intro coef q
+    rfl
+  have hcont := continuous_quasilinearSecondOrderMap
+    (X := P) (T := AddCircle (1 : ℝ))
+    (H0 := GraphCircleHs g (Fin n) 0)
+    (H1 := GraphCircleHs g (Fin n) 1)
+    (H2 := GraphCircleHs g (Fin n) 2)
+    (c := graphDiffusionCoefficientContinuous g)
+    (graphDiffusionCoefficientContinuous_continuous g)
+    (R := reaction) hreaction (mul := mul) hmul
+    (D := d1) hd1 (Q := q) hq (t := fun p : P => (p.1 : ℝ))
+      (continuous_subtype_val.comp continuous_fst)
+    (u := fun p : P => p.2.1) (continuous_subtype_val.comp continuous_snd)
+  simpa only [graphCurveShorteningN, P, d1, q, hmul_apply] using hcont
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

@@ -16,6 +16,7 @@ import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
 import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
 import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Analysis.ODE.Comparison
 
 set_option autoImplicit false
 
@@ -216,16 +217,20 @@ theorem hamilton_shifted_scalar_monotoneOn
     (htrace : ∀ s ∈ Set.Ioo a b,
       0 ≤ dR s + R s / (s - α)) :
     MonotoneOn (fun s : Real => (s - α) * R s) (Set.Icc a b) := by
-  apply monotoneOn_of_deriv_nonneg (convex_Icc a b) hcont
-    (fun s hs =>
-      (hamilton_shifted_scalar_hasDerivAt (α := α) (t := s)
-        (hderiv s (by simpa [interior_Icc] using hs))).differentiableAt.differentiableWithinAt)
-    (fun s hs => by
-      have hsi : s ∈ Set.Ioo a b := by simpa [interior_Icc] using hs
-      rw [(hamilton_shifted_scalar_hasDerivAt (α := α) (t := s)
-        (hderiv s hsi)).deriv]
-      exact hamilton_shifted_scalar_deriv_nonneg
-        (lt_of_le_of_lt hαa hsi.1) (htrace s hsi))
+  refine DifferentialGeometry.Analysis.ODE.monotoneOn_mul_of_deriv_add_mul_nonneg
+    (P := fun s : Real => s - α) (p := fun s : Real => (s - α)⁻¹) (R := R) (dR := dR)
+    ?_ ?_ hcont hderiv ?_
+  · intro s hs
+    have hsne : s - α ≠ 0 := ne_of_gt (sub_pos.mpr (lt_of_le_of_lt hαa hs.1))
+    have hlin : HasDerivAt (fun s : Real => s - α) 1 s := by
+      simpa using (hasDerivAt_id s).sub_const α
+    have hval : (s - α)⁻¹ * (s - α) = 1 := inv_mul_cancel₀ hsne
+    rw [hval]
+    exact hlin
+  · intro s hs
+    exact sub_pos.mpr (lt_of_le_of_lt hαa hs.1)
+  · intro s hs
+    simpa only [div_eq_inv_mul] using htrace s hs
 
 theorem hamilton_shifted_scalar_two_time
     {R : Real → Real} {α t₁ t₂ : Real}
@@ -241,13 +246,18 @@ theorem monotoneOn_of_hamilton_ancient_scalar_trace
     (hderiv : ∀ s ∈ Set.Ioo a b, HasDerivAt R (dR s) s)
     (htrace : ∀ s ∈ Set.Ioo a b, 0 ≤ dR s) :
     MonotoneOn R (Set.Icc a b) := by
-  apply monotoneOn_of_deriv_nonneg (convex_Icc a b) hcont
-    (fun s hs =>
-      (hderiv s (by simpa [interior_Icc] using hs)).differentiableAt.differentiableWithinAt)
-    (fun s hs => by
-      have hsi : s ∈ Set.Ioo a b := by simpa [interior_Icc] using hs
-      rw [(hderiv s hsi).deriv]
-      exact htrace s hsi)
+  have hmain : MonotoneOn (fun s : Real => 1 * R s) (Set.Icc a b) := by
+    refine DifferentialGeometry.Analysis.ODE.monotoneOn_mul_of_deriv_add_mul_nonneg
+      (P := fun _ : Real => 1) (p := fun _ : Real => 0) (R := R) (dR := dR)
+      ?_ ?_ ?_ hderiv ?_
+    · intro s hs
+      simpa using hasDerivAt_const (x := s) (c := (1 : Real))
+    · intro s hs
+      norm_num
+    · simpa using hcont
+    · intro s hs
+      simpa using htrace s hs
+  simpa only [one_mul] using hmain
 
 theorem hamilton_scalar_two_time_of_monotoneOn
     {R : Real → Real} {t₁ t₂ : Real}

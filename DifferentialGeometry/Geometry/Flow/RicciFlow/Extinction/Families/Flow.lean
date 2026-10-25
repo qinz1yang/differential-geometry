@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedAreaBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SweptAnnulus
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedGlobalFlow
+import DifferentialGeometry.Geometry.Metric.Product.ProjectionLength
+import DifferentialGeometry.Topology.Covering.AddCircleLift
 
 noncomputable section
 
@@ -163,55 +165,10 @@ private theorem productCurve_slice_y_sub_const (c c₀ : ProductCurve Q) (t t₀
     have hz : ContDiffOn ℝ ∞ (fun z : ℝ => (z, t₀)) univ := by fun_prop
     have h := hc₀.2.comp hz (fun z _ => ⟨mem_univ z, mem_singleton t₀⟩)
     exact continuousOn_univ.mp h.continuousOn
-  have hcont : Continuous (fun x : ℝ => c.y x t - c₀.y x t₀) := hcy.sub hc₀y
-  have hint : ∀ x, ∃ n : ℤ, c.y x t - c₀.y x t₀ = (n : ℝ) := by
-    intro x
-    have hcoe : ((c.y x t - c₀.y x t₀ : ℝ) : Surgery.Topology.Circle) = 0 := by
-      rw [AddCircle.coe_sub, c.lift_eq x t, c₀.lift_eq x t₀, hmap (x : Surgery.Topology.Circle),
-        sub_self]
-    obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp hcoe
-    exact ⟨n, by simpa using hn.symm⟩
-  have hconst : ∀ x, c.y x t - c₀.y x t₀ = c.y 0 t - c₀.y 0 t₀ := by
-    intro x
-    obtain ⟨n, hn⟩ := hint x
-    obtain ⟨m, hm⟩ := hint 0
-    have hnm : n = m := by
-      by_contra hne
-      rcases lt_or_gt_of_ne hne with hlt | hgt
-      · have hmem : (c.y x t - c₀.y x t₀) + 1 / 2 ∈
-            Set.Icc (c.y x t - c₀.y x t₀) (c.y 0 t - c₀.y 0 t₀) := by
-          refine ⟨by linarith, ?_⟩
-          have h1 : n + 1 ≤ m := by omega
-          have h2 : (n : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast h1
-          rw [hn, hm]
-          linarith
-        obtain ⟨z, _, hz⟩ := isPreconnected_univ.intermediate_value (Set.mem_univ x)
-          (Set.mem_univ 0) hcont.continuousOn hmem
-        obtain ⟨nz, hnz⟩ := hint z
-        have hz' : (nz : ℝ) = (n : ℝ) + 1 / 2 := by
-          rw [← hnz]
-          simpa only [hn] using hz
-        have hcast : ((2 * nz : ℤ) : ℝ) = ((2 * n + 1 : ℤ) : ℝ) := by push_cast; linarith
-        have hzi : 2 * nz = 2 * n + 1 := Int.cast_inj.mp hcast
-        omega
-      · have hmem : (c.y 0 t - c₀.y 0 t₀) + 1 / 2 ∈
-            Set.Icc (c.y 0 t - c₀.y 0 t₀) (c.y x t - c₀.y x t₀) := by
-          refine ⟨by linarith, ?_⟩
-          have h1 : m + 1 ≤ n := by omega
-          have h2 : (m : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast h1
-          rw [hn, hm]
-          linarith
-        obtain ⟨z, _, hz⟩ := isPreconnected_univ.intermediate_value (Set.mem_univ 0)
-          (Set.mem_univ x) hcont.continuousOn hmem
-        obtain ⟨nz, hnz⟩ := hint z
-        have hz' : (nz : ℝ) = (m : ℝ) + 1 / 2 := by
-          rw [← hnz]
-          simpa only [hm] using hz
-        have hcast : ((2 * nz : ℤ) : ℝ) = ((2 * m + 1 : ℤ) : ℝ) := by push_cast; linarith
-        have hzi : 2 * nz = 2 * m + 1 := Int.cast_inj.mp hcast
-        omega
-    rw [hn, hm, hnm]
-  exact ⟨c.y 0 t - c₀.y 0 t₀, hconst⟩
+  refine DifferentialGeometry.Topology.sub_eq_const_of_coe_eq hcy hc₀y ?_
+  intro x
+  rw [AddCircle.coe_sub, c.lift_eq x t, c₀.lift_eq x t₀, hmap (x : Surgery.Topology.Circle),
+    sub_self]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace Q]
   hT2 hCompact hConnected hBoundary in
@@ -387,25 +344,17 @@ omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_ramp_projected_length (B : RicciBackground (I := I) (M := Q) D a b) :
     RampProjectedLength (I := I) (Q := Q) (D := D) (a := a) (b := b) B := by
   intro lambda hlambda hlambda_one c hsol γ hγ
-  have hlift : Width.loopLift (γ b) = fun t => c.projection.lift t b := by
-    funext t
-    simp only [Width.loopLift]
-    exact hγ (t : Surgery.Topology.Circle)
   have hb : b ∈ Icc a b := ⟨B.lt.le, le_rfl⟩
-  have hspeed_cont : Continuous (fun t => c.speed B.family.metric lambda t b) :=
-    (c.speed_contDiff_of_immersedOn B.family.metric lambda hlambda hsol.smooth hsol.immersed b
-      hb).continuous
-  have hlen : c.length B.family.metric lambda b =
-      ∫ t in Icc (0 : ℝ) 1, c.speed B.family.metric lambda t b := by
-    rw [ProductCurve.length, ProductCurve.integral,
-      intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1),
-      MeasureTheory.integral_Icc_eq_integral_Ioc]
-    simp
-  rw [Width.loopLength_eq_integral_curveSpeed, hlift, hlen]
-  refine MeasureTheory.integral_mono_of_nonneg
-    (Filter.Eventually.of_forall fun t => Real.sqrt_nonneg _)
-    (hspeed_cont.continuousOn.integrableOn_Icc) (Filter.Eventually.of_forall fun t => ?_)
-  exact ProductCurve.projection_speed_le c B.family.metric lambda t b
+  have hbI : ({b} : Set ℝ) ⊆ Icc a b := by
+    intro x hx
+    rw [mem_singleton_iff] at hx
+    subst hx
+    exact hb
+  have hc : c.SmoothOn (I := I) {b} :=
+    ⟨hsol.smooth.1.mono (Set.prod_mono Subset.rfl hbI),
+      hsol.smooth.2.mono (Set.prod_mono Subset.rfl hbI)⟩
+  exact DifferentialGeometry.Geometry.loopLength_projection_le_productCurve_length
+    (B.family.metric b) c lambda b hlambda (γ b) hγ hc
 
 omit hCompact hConnected hBoundary in
 def RampAreaBounds (B : RicciBackground (I := I) (M := Q) D a b) (Ainit : ℝ) : Prop :=

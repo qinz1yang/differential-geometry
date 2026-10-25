@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Basic
+import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 set_option autoImplicit false
 
@@ -8,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Matrix MeasureTheory
-open scoped ContDiff ENNReal Manifold RealInnerProductSpace
+open scoped ContDiff ENNReal _root_.Manifold RealInnerProductSpace
 
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 open DifferentialGeometry.Geometry.Curvature
@@ -58,104 +59,23 @@ theorem lSourceGram_quadraticForm
         (Matrix.toEuclideanCLM (n := Fin (Module.finrank Real E))
           (𝕜 := Real) (lSourceGram S T x) (toEuclidean Z)) =
       (S.base.metric T).inner x Z Z := by
-  classical
-  let v := toEuclidean Z
-  let w : E := ∑ i : Fin (Module.finrank Real E),
-    v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i
-  have hw : w = Z := by
-    have hvsum :
-        v = ∑ i : Fin (Module.finrank Real E),
-          v i • EuclideanSpace.single i (1 : Real) := by
-      let b := (EuclideanSpace.basisFun
-        (Fin (Module.finrank Real E)) Real).toBasis
-      simpa [b, EuclideanSpace.basisFun_apply] using (b.sum_repr v).symm
-    calc
-      w = (toEuclidean (E := E)).symm v := by
-        rw [hvsum]
-        rw [map_sum]
-        simp only [w, map_smul, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
-      _ = Z := by
-        simpa only [v] using (toEuclidean (E := E)).symm_apply_apply Z
-  let g := S.base.metric T
-  calc
-    inner Real v
-        (Matrix.toEuclideanCLM (n := Fin (Module.finrank Real E))
-          (𝕜 := Real) (lSourceGram S T x) v) =
-        ∑ i : Fin (Module.finrank Real E),
-          ∑ j : Fin (Module.finrank Real E),
-            v i * v j *
-              DifferentialGeometry.TensorMetric.modelInnerAt
-                (I := I) (M := M) g x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-      rw [lSourceGram_eq_gramMatrixAt S T x]
-      rw [Matrix.inner_toEuclideanCLM]
-      simp only [dotProduct, Matrix.mulVec,
-        DifferentialGeometry.TensorMetric.gramMatrixAt_apply]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      ring
-    _ = DifferentialGeometry.TensorMetric.modelInnerAt
-        (I := I) (M := M) g x w w := by
-      symm
-      change DifferentialGeometry.TensorMetric.modelInnerAt
-          (I := I) (M := M) g x
-          (∑ i : Fin (Module.finrank Real E),
-            v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-          (∑ j : Fin (Module.finrank Real E),
-            v j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) = _
-      rw [map_sum]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      have hsm1 :
-          DifferentialGeometry.TensorMetric.modelInnerAt
-              (I := I) (M := M) g x
-              (∑ i : Fin (Module.finrank Real E),
-                v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              (v j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-            v j * DifferentialGeometry.TensorMetric.modelInnerAt
-              (I := I) (M := M) g x
-              (∑ i : Fin (Module.finrank Real E),
-                v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-        have h := ContinuousLinearMap.map_smul
-          (DifferentialGeometry.TensorMetric.modelInnerAt
-            (I := I) (M := M) g x
-            (∑ i : Fin (Module.finrank Real E),
-              v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-          (v j) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-        simpa only [smul_eq_mul] using h
-      rw [hsm1]
-      rw [map_sum, _root_.sum_apply]
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      have hsm2 :
-          DifferentialGeometry.TensorMetric.modelInnerAt
-              (I := I) (M := M) g x (v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-            v i * DifferentialGeometry.TensorMetric.modelInnerAt
-              (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-        have h :
-            DifferentialGeometry.TensorMetric.modelInnerAt
-                (I := I) (M := M) g x (v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-              v i • DifferentialGeometry.TensorMetric.modelInnerAt
-                (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) :=
-          ContinuousLinearMap.map_smul
-            (DifferentialGeometry.TensorMetric.modelInnerAt
-              (I := I) (M := M) g x) (v i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-        rw [h, _root_.smul_apply, smul_eq_mul]
-      rw [hsm2]
-      rw [DifferentialGeometry.TensorMetric.modelInnerAt_symm
-        (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)]
-      ring
-    _ = DifferentialGeometry.TensorMetric.modelInnerAt
-        (I := I) (M := M) g x Z Z := by rw [hw]
-    _ = (S.base.metric T).inner x Z Z := by
-      simp only [DifferentialGeometry.TensorMetric.modelInnerAt_apply,
-        g]
-      with_unfolding_all
-        simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply]
+  have hgram : lSourceGram S T x =
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric T) x x := by
+    ext i j
+    simp only [lSourceGram, Matrix.of_apply,
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+      DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self,
+      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
+      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+  have hS : (trivializationAt E (TangentSpace I) x).symmL ℝ x Z = Z := by
+    change DifferentialGeometry.Geometry.Connection.trivFromE (I := I) x x Z = Z
+    rw [DifferentialGeometry.Geometry.Connection.trivFromE_self_apply]
+    exact DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply
+      (I := I) x Z
+  rw [hgram, Matrix.inner_toEuclideanCLM]
+  conv_rhs => rw [← hS]
+  exact (DifferentialGeometry.Geometry.Metric.inner_symmL_self_eq_dotProduct_chartGramMatrix
+    (I := I) (M := M) (S.base.metric T) x Z).symm
 
 noncomputable def lSourceGaussian
     (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (Z : E) : Real :=

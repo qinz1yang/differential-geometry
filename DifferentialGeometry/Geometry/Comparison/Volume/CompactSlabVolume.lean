@@ -37,8 +37,8 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Integral.Measure
-open Bundle Manifold Matrix MeasureTheory Metric Set
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open Bundle _root_.Manifold Matrix MeasureTheory Metric Set
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
 

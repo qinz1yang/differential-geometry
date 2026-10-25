@@ -61,6 +61,71 @@ open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff ENNReal Topology
 
+namespace DifferentialGeometry
+
+section ConnectedComponentFiniteness
+
+variable {E H M : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem riemannianEDistOf_ne_top_of_mem_connectedComponent [T2Space M]
+    (g : SmoothRiemannianMetric I M) (x y : M)
+    (hy : y ∈ connectedComponent x) :
+    riemannianEDistOf g x y ≠ ⊤ := by
+  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
+    ⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩
+  change riemannianEDist I x y ≠ ⊤
+  let S : Set M := {z | riemannianEDist I x z ≠ ⊤}
+  have hxS : x ∈ S := by
+    simp only [S, mem_ofPred_eq, riemannianEDist_self]
+    exact ENNReal.zero_ne_top
+  have hSopen : IsOpen S := by
+    rw [isOpen_iff_mem_nhds]
+    intro z₀ hz₀
+    have hfin : riemannianEDist I x z₀ ≠ ⊤ := hz₀
+    have hloc : ∀ᶠ z in 𝓝 z₀, riemannianEDist I z₀ z < (1 : ℝ≥0∞) :=
+      eventually_riemannianEDist_lt I z₀ one_pos
+    filter_upwards [hloc] with z hz
+    simp only [S, mem_ofPred_eq]
+    have htri : riemannianEDist I x z ≤
+        riemannianEDist I x z₀ + riemannianEDist I z₀ z :=
+      riemannianEDist_triangle
+    have hlt : riemannianEDist I x z < ⊤ :=
+      lt_of_le_of_lt htri (ENNReal.add_lt_top.mpr ⟨lt_of_le_of_ne le_top hfin,
+        lt_of_lt_of_le hz (by norm_num)⟩)
+    exact hlt.ne
+  have hScompl_open : IsOpen Sᶜ := by
+    rw [isOpen_iff_mem_nhds]
+    intro z₀ hz₀
+    have hinf : riemannianEDist I x z₀ = ⊤ := by
+      simpa only [S, Set.mem_compl_iff, mem_ofPred_eq, not_not] using hz₀
+    have hloc : ∀ᶠ z in 𝓝 z₀, riemannianEDist I z₀ z < (1 : ℝ≥0∞) :=
+      eventually_riemannianEDist_lt I z₀ one_pos
+    filter_upwards [hloc] with z hz
+    simp only [S, mem_ofPred_eq, Set.mem_compl_iff, not_not]
+    by_contra hxz
+    have hxz' : riemannianEDist I x z ≠ ⊤ := hxz
+    have htri : riemannianEDist I x z₀ ≤ riemannianEDist I x z + riemannianEDist I z z₀ :=
+      riemannianEDist_triangle
+    have hzz0 : riemannianEDist I z z₀ < ⊤ := by
+      rw [riemannianEDist_comm]
+      exact lt_of_lt_of_le hz (by norm_num)
+    have hfin' : riemannianEDist I x z₀ < ⊤ :=
+      lt_of_le_of_lt htri (ENNReal.add_lt_top.mpr ⟨lt_of_le_of_ne le_top hxz', hzz0⟩)
+    exact hfin'.ne hinf
+  have hSclosed : IsClosed S := isOpen_compl_iff.mp hScompl_open
+  have hSclopen : IsClopen S := ⟨hSclosed, hSopen⟩
+  exact hSclopen.connectedComponent_subset hxS hy
+
+end ConnectedComponentFiniteness
+
+end DifferentialGeometry
+
 namespace DifferentialGeometry.Geometry.Metric
 
 private theorem component_range_subset
@@ -88,6 +153,7 @@ private theorem component_codRestrict_c1
   exact (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff
     (P := ContDiffWithinAtProp 𝓘(ℝ) I 1)
     (fun s => (⟨γ s, hmem s⟩ : U)) univ t).mp (hγ t)
+
 
 section ActualMetricNorm
 

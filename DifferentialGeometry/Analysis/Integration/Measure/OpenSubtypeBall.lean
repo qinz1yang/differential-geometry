@@ -9,8 +9,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Integral.Measure
 
-open Set Manifold
-open scoped Manifold ContDiff ENNReal
+open Set _root_.Manifold
+open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

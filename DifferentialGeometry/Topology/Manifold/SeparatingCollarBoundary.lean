@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
 import DifferentialGeometry.Topology.Manifold.SeparatingCollar
+import DifferentialGeometry.Topology.Collar.BicollarComponents
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
@@ -223,7 +224,8 @@ def negativeBoundaryHomeomorph :
     let _ := h.negativeClosureChartedSpace hsep
     S ≃ₜ (morseModelWithCornersHalfSpace m).boundary (closure h.toTwoSidedCollar.negativeSide) := by
   let _ := h.negativeClosureChartedSpace hsep
-  exact (h.toTwoSidedCollar.negativeFrontierHomeomorph hsep).trans
+  exact (DifferentialGeometry.Topology.Collar.TwoSidedCollar.negativeFrontierHomeomorph
+    h.toTwoSidedCollar hsep).trans
     (frontierBoundaryHomeomorph h.toTwoSidedCollar.negativeSide
       ((morseModelWithCornersHalfSpace m).boundary (closure h.toTwoSidedCollar.negativeSide))
       (fun x => by
@@ -238,7 +240,8 @@ def positiveBoundaryHomeomorph :
     let _ := h.positiveClosureChartedSpace hsep
     S ≃ₜ (morseModelWithCornersHalfSpace m).boundary (closure h.toTwoSidedCollar.positiveSide) := by
   let _ := h.positiveClosureChartedSpace hsep
-  exact (h.toTwoSidedCollar.positiveFrontierHomeomorph hsep).trans
+  exact (DifferentialGeometry.Topology.Collar.TwoSidedCollar.positiveFrontierHomeomorph
+    h.toTwoSidedCollar hsep).trans
     (frontierBoundaryHomeomorph h.toTwoSidedCollar.positiveSide
       ((morseModelWithCornersHalfSpace m).boundary (closure h.toTwoSidedCollar.positiveSide))
       (fun x => by

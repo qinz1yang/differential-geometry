@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticSG
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.IsotopyTransport
 
 set_option autoImplicit false
 noncomputable section
@@ -135,23 +136,15 @@ theorem windowTransport_contMDiffOn
       (fun q : (ℝ × ℝ) × (T.history N).backwardSurvivorDomain Fs Ls hFL => Φ q.1.1 q.1.2 q.2)) :
     ContMDiffOn (𝓡 3) (𝓡 3) ∞ (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
       (range (windowEmbed T N Fs Ls hFL J hJh hst s hs)) := by
-  have : Nonempty ((T.history N).backwardSurvivorDomain Fs Ls hFL) := ⟨w₀⟩
-  obtain ⟨ψ, hψs, -, hψ⟩ := exists_partialDiffeomorph_of_open_embeddings
-    (windowEmbed T N Fs Ls hFL J hJh hst s hs) (id : (T.history N).backwardSurvivorDomain
-      Fs Ls hFL → (T.history N).backwardSurvivorDomain Fs Ls hFL)
-    (windowEmbed_isLocalDiffeomorph T N Fs Ls hFL J hJh hst s hs)
-    (Diffeomorph.refl (𝓡 3) _ ∞).isLocalDiffeomorph
-    (windowEmbed_injective T N Fs Ls hFL J hJh hst s hs) Function.injective_id
-  have hcomp : ContMDiffOn (𝓡 3) (𝓡 3) ∞
-      (fun p => windowEmbed T N Fs Ls hFL J hJh hst t ht (Φ s t (ψ p))) ψ.source :=
-    (windowEmbed_contMDiff T N Fs Ls hFL J hJh hst t ht).comp_contMDiffOn
-      ((isotopy_slice_contMDiff T N Fs Ls hFL Φ s t hsm).comp_contMDiffOn
-        ψ.contMDiffOn_toFun)
-  rw [hψs] at hcomp
-  refine hcomp.congr ?_
-  rintro p ⟨w, rfl⟩
-  rw [windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w, hψ w]
-  rfl
+  have h := DifferentialGeometry.Topology.Manifold.contMDiffOn_transport_of_ambient_isotopy
+    (e_s := windowEmbed T N Fs Ls hFL J hJh hst s hs)
+    (e_t := windowEmbed T N Fs Ls hFL J hJh hst t ht)
+    (he_s := windowEmbed_isOpenEmbedding T N Fs Ls hFL J hJh hst s hs)
+    (hld_s := windowEmbed_isLocalDiffeomorph T N Fs Ls hFL J hJh hst s hs)
+    (hld_t := windowEmbed_isLocalDiffeomorph T N Fs Ls hFL J hJh hst t ht)
+    (Phi := Φ) (hsm := hsm) (w₀ := windowEmbed T N Fs Ls hFL J hJh hst t ht w₀)
+    (s := s) (t := t)
+  simpa [windowTransport] using h
 
 theorem isotopy_slice_injective
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) :
@@ -164,24 +157,30 @@ theorem windowTransport_injOn
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) :
     InjOn (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
       (range (windowEmbed T N Fs Ls hFL J hJh hst s hs)) := by
-  rintro _ ⟨w, rfl⟩ _ ⟨w', rfl⟩ h
-  rw [windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w,
-    windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w'] at h
-  rw [isotopy_slice_injective T N Fs Ls hFL Φ s t hself hcoc
-    (windowEmbed_injective T N Fs Ls hFL J hJh hst t ht h)]
+  have h := DifferentialGeometry.Topology.Manifold.injOn_image_transport_of_ambient_isotopy
+    (e_s := windowEmbed T N Fs Ls hFL J hJh hst s hs)
+    (e_t := windowEmbed T N Fs Ls hFL J hJh hst t ht)
+    (he_s := windowEmbed_isOpenEmbedding T N Fs Ls hFL J hJh hst s hs)
+    (he_t := windowEmbed_isOpenEmbedding T N Fs Ls hFL J hJh hst t ht)
+    (Phi := Φ) (C := univ) (hself := hself) (hcoc := hcoc)
+    (hsupp := fun _ _ _ hy => (hy (mem_univ _)).elim)
+    (w₀ := windowEmbed T N Fs Ls hFL J hJh hst t ht w₀) (s := s) (t := t)
+  simpa [windowTransport] using h.1
 
 theorem windowTransport_image
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) :
     windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ ''
         (range (windowEmbed T N Fs Ls hFL J hJh hst s hs)) =
       range (windowEmbed T N Fs Ls hFL J hJh hst t ht) := by
-  ext q
-  constructor
-  · rintro ⟨_, ⟨w, rfl⟩, rfl⟩
-    exact ⟨Φ s t w, (windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ w).symm⟩
-  · rintro ⟨v, rfl⟩
-    refine ⟨windowEmbed T N Fs Ls hFL J hJh hst s hs (Φ t s v), ⟨_, rfl⟩, ?_⟩
-    rw [windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀, hcoc, hself]
+  have h := DifferentialGeometry.Topology.Manifold.injOn_image_transport_of_ambient_isotopy
+    (e_s := windowEmbed T N Fs Ls hFL J hJh hst s hs)
+    (e_t := windowEmbed T N Fs Ls hFL J hJh hst t ht)
+    (he_s := windowEmbed_isOpenEmbedding T N Fs Ls hFL J hJh hst s hs)
+    (he_t := windowEmbed_isOpenEmbedding T N Fs Ls hFL J hJh hst t ht)
+    (Phi := Φ) (C := univ) (hself := hself) (hcoc := hcoc)
+    (hsupp := fun _ _ _ hy => (hy (mem_univ _)).elim)
+    (w₀ := windowEmbed T N Fs Ls hFL J hJh hst t ht w₀) (s := s) (t := t)
+  simpa [windowTransport] using h.2.1
 
 end Transport
 

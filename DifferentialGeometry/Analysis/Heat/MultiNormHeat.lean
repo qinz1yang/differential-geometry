@@ -23,6 +23,7 @@ import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import DifferentialGeometry.Analysis.TimeInterval
 import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
+import DifferentialGeometry.Analysis.Heat.NormSquared
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -114,34 +115,28 @@ theorem hasDerivWithinAt_compNormSqMulti {r : ℕ}
       (2 * compPairMulti (levelDt (t : Real) x) (level (t : Real) x))
       D.carrier
       (t : Real) := by
-  classical
-  have hsum :
-      HasDerivWithinAt
-        (fun s : Real => ∑ m : Fin r → Idx, (level s x m) ^ 2)
-        (∑ m : Fin r → Idx,
-          2 * level (t : Real) x m * levelDt (t : Real) x m)
-        D.carrier
-        (t : Real) := by
-    refine HasDerivWithinAt.fun_sum ?_
-    intro m _hm
-    have hm := h_dt t x m
-    have hmul := hm.mul hm
-    have hgoal :
-        HasDerivWithinAt (fun s : Real => level s x m * level s x m)
-          (2 * level (t : Real) x m * levelDt (t : Real) x m) D.carrier (t : Real) := by
-      refine hmul.congr_deriv ?_
-      ring
-    simpa [pow_two] using hgoal
-  have hval :
+  have hzero :
       (∑ m : Fin r → Idx,
-          2 * level (t : Real) x m * levelDt (t : Real) x m) =
-        2 * compPairMulti (levelDt (t : Real) x) (level (t : Real) x) := by
-    unfold compPairMulti
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun m _ => ?_
+        (levelDt (t : Real) x m - levelDt (t : Real) x m) *
+          level (t : Real) x m) = 0 := by
+    refine Finset.sum_eq_zero fun m _ => ?_
+    simp
+  have hlap :
+      (fun t x => 2 * compPairMulti (levelDt t x) (level t x)) (t : Real) x =
+        2 * (∑ m : Fin r → Idx, levelDt (t : Real) x m * level (t : Real) x m) +
+          2 * 0 := by
+    change 2 * (∑ m : Fin r → Idx,
+        levelDt (t : Real) x m * level (t : Real) x m) =
+      2 * (∑ m : Fin r → Idx,
+        levelDt (t : Real) x m * level (t : Real) x m) + 2 * 0
     ring
-  rw [hval] at hsum
-  simpa [compNormSqMulti] using hsum
+  simpa only [compPairMulti, hzero, mul_zero, neg_zero, add_zero, sub_zero,
+    zero_add] using
+    (DifferentialGeometry.Analysis.Heat.hasDerivWithinAt_compNormSqMulti_of_components
+      (D := D) (u := level) (du := levelDt) (lu := levelDt)
+      (normLap := fun t x => 2 * compPairMulti (levelDt t x) (level t x))
+      (nextNormSq := fun _ _ => 0) (t := (t : Real)) x
+      (fun m => h_dt t x m) hlap)
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem multiNormHeatEquationOn_of_components {r : ℕ}
@@ -161,55 +156,28 @@ theorem multiNormHeatEquationOn_of_components {r : ℕ}
             multiReactionDown level levelDt levelLap (t : Real) x))
         D.carrier
         (t : Real) := by
-  classical
-  obtain ⟨h_lap_eq, _h_next⟩ := h_lap
   intro t x
-  have hderiv :
-      HasDerivWithinAt
-        (fun s : Real => compNormSqMulti (level s x))
-        (2 * compPairMulti (levelDt (t : Real) x) (level (t : Real) x))
-        D.carrier
-        (t : Real) :=
-    hasDerivWithinAt_compNormSqMulti (D := D) level levelDt h_dt t x
+  have hderiv :=
+    DifferentialGeometry.Analysis.Heat.hasDerivWithinAt_compNormSqMulti_of_components
+      (D := D) (u := level) (du := levelDt) (lu := levelLap)
+      (normLap := normLap) (nextNormSq := nextNormSq) (t := (t : Real)) x
+      (fun m => h_dt t x m)
+      (by simpa only [compPairMulti] using h_lap.1 (t : Real) x)
   have hfun :
       HasDerivWithinAt
         (fun s : Real => normSq s x)
-        (2 * compPairMulti (levelDt (t : Real) x) (level (t : Real) x))
+        (normLap (t : Real) x +
+          (-2 * nextNormSq (t : Real) x +
+            2 * (∑ m : Fin r → Idx,
+              (levelDt (t : Real) x m - levelLap (t : Real) x m) *
+                level (t : Real) x m)))
         D.carrier
         (t : Real) := by
     refine hderiv.congr ?_ ?_
-    · intro s _hs; exact h_normSq s x
+    · intro s _hs
+      exact h_normSq s x
     · exact h_normSq (t : Real) x
-  have hval :
-      normLap (t : Real) x +
-          (-2 * nextNormSq (t : Real) x +
-            multiReactionDown level levelDt levelLap (t : Real) x) =
-        2 * compPairMulti (levelDt (t : Real) x) (level (t : Real) x) := by
-    rw [h_lap_eq (t : Real) x]
-    set N : Real := nextNormSq (t : Real) x with hNdef
-    have hpair :
-        compPairMulti (levelLap (t : Real) x) (level (t : Real) x) +
-            compPairMulti
-              (fun m => levelDt (t : Real) x m - levelLap (t : Real) x m)
-              (level (t : Real) x) =
-          compPairMulti (levelDt (t : Real) x) (level (t : Real) x) := by
-      unfold compPairMulti
-      rw [← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun m _ => ?_
-      ring
-    unfold multiReactionDown
-    have : 2 * compPairMulti (levelLap (t : Real) x) (level (t : Real) x) + 2 * N +
-          (-2 * N +
-            2 * compPairMulti
-              (fun m => levelDt (t : Real) x m - levelLap (t : Real) x m)
-              (level (t : Real) x)) =
-        2 * (compPairMulti (levelLap (t : Real) x) (level (t : Real) x) +
-          compPairMulti
-            (fun m => levelDt (t : Real) x m - levelLap (t : Real) x m)
-            (level (t : Real) x)) := by ring
-    rw [this, hpair]
-  rw [hval]
-  exact hfun
+  simpa only [multiReactionDown, compPairMulti] using hfun
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem multiReactionDown_eq_of_residual {r : ℕ}

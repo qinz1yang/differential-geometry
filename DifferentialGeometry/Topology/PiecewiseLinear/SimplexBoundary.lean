@@ -7,6 +7,7 @@ import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import DifferentialGeometry.Topology.PiecewiseLinear.Cone
 import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
+import DifferentialGeometry.Analysis.Convex.Frontier
 
 open Set Topology
 
@@ -192,36 +193,49 @@ theorem notMem_boundary_of_mem_openSimplex {T : Finset E}
   rw [hzero] at hpos
   exact lt_irrefl _ hpos
 
+private theorem openSegment_mem_openSimplex {T : Finset E}
+    (hT : AffineIndependent ℝ ((↑) : T → E)) {p x : E} (hp : p ∈ openSimplex T)
+    (hx : x ∈ ⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E))
+    {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
+    p + t • (x - p) ∈ openSimplex T := by
+  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+  have hxT : x ∈ convexHull ℝ (T : Set E) := by
+    obtain ⟨v, -, hxv⟩ := mem_iUnion₂.mp hx
+    exact convexHull_mono (Finset.coe_subset.mpr (Finset.erase_subset v T)) hxv
+  have hqT : p + t • (x - p) ∈ convexHull ℝ (T : Set E) := by
+    rw [add_smul_sub_eq_combo]
+    exact (convex_convexHull ℝ _) hpT hxT (by linarith) ht0.le (by ring)
+  refine ⟨weights T (p + t • (x - p)), ?_, sum_weights hqT, sum_weights_smul hqT⟩
+  intro v hv
+  rw [add_smul_sub_eq_combo]
+  rw [weights_combo hT hpT hxT (by linarith) ht0.le (by ring) v hv]
+  have hpv : 0 < weights T p v := (mem_openSimplex_self_iff hT hpT).mp hp v hv
+  have hxv : 0 ≤ weights T x v := weights_nonneg hxT hv
+  nlinarith
+
+private theorem disjoint_boundary_openSimplex {T : Finset E}
+    (hT : AffineIndependent ℝ ((↑) : T → E)) :
+    Disjoint (⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E)) (openSimplex T) := by
+  rw [Set.disjoint_left]
+  intro x hx hxU
+  exact notMem_boundary_of_mem_openSimplex hT hxU hx
+
 theorem not_radial_lt_one_boundary {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
     {p : E} (hp : p ∈ openSimplex T) {x y : E}
     (hx : x ∈ ⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E))
     (hy : y ∈ ⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E)) {t : ℝ} (ht0 : 0 < t)
     (ht1 : t < 1) (hyx : y = p + t • (x - p)) : False := by
-  obtain ⟨v, hv, hyv⟩ := mem_iUnion₂.mp hy
-  obtain ⟨u, hu, hxu⟩ := mem_iUnion₂.mp hx
-  have hxT : x ∈ convexHull ℝ (T : Set E) :=
-    convexHull_mono (Finset.coe_subset.mpr (Finset.erase_subset u T)) hxu
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
-  have hyv0 : weights T y v = 0 :=
-    weights_eq_zero_of_subset_of_notMem hT (Finset.erase_subset v T) hyv hv
-      (Finset.notMem_erase v T)
-  have hpv : 0 < weights T p v := (mem_openSimplex_self_iff hT hpT).mp hp v hv
-  have hxv : 0 ≤ weights T x v := weights_nonneg hxT hv
-  have hcombo := weights_combo hT hpT hxT (by linarith : (0 : ℝ) ≤ 1 - t) ht0.le (by ring) v hv
-  rw [← add_smul_sub_eq_combo, ← hyx, hyv0] at hcombo
-  nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - t) hpv, mul_nonneg ht0.le hxv]
+  have hyU : y ∈ openSimplex T := by
+    rw [hyx]
+    exact openSegment_mem_openSimplex hT hp hx ht0 ht1
+  exact (disjoint_boundary_openSimplex hT).le_bot ⟨hy, hyU⟩ |>.elim
 
 theorem isRadiallyInjective_boundary {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
     {p : E} (hp : p ∈ openSimplex T) :
-    IsRadiallyInjective p (⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E)) := by
-  intro x hx y hy t ht hyx
-  rcases lt_trichotomy t 1 with h | h | h
-  · exact (not_radial_lt_one_boundary hT hp hx hy ht h hyx).elim
-  · rw [hyx, h, one_smul, add_sub_cancel]
-  · have hxy : x = p + t⁻¹ • (y - p) := by
-      rw [hyx, add_sub_cancel_left, smul_smul, inv_mul_cancel₀ ht.ne', one_smul, add_sub_cancel]
-    exact (not_radial_lt_one_boundary hT hp hy hx (inv_pos.mpr ht)
-      (inv_lt_one_of_one_lt₀ h) hxy).elim
+    IsRadiallyInjective p (⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E)) :=
+  DifferentialGeometry.Analysis.Convex.isRadiallyInjective_of_openSegment_subset
+    (disjoint_boundary_openSimplex hT)
+    (fun _x hx _t ht0 ht1 => openSegment_mem_openSimplex hT hp hx ht0 ht1)
 
 theorem notMem_erase_of_mem_openSimplex {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
     {p : E} (hp : p ∈ openSimplex T) {v : E} (hv : v ∈ T) : p ∉ T.erase v := by

@@ -32,6 +32,7 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 
 set_option autoImplicit false
 
@@ -141,16 +142,15 @@ theorem exists_riemann_bound [CompactSpace M] (g : SmoothRiemannianMetric I M) (
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (x : M) (u v w : TangentSpace I x),
       Real.sqrt (g.inner x (riemannOp (LeviCivita g) x u v w) (riemannOp (LeviCivita g) x u v w)) ≤
         K * Real.sqrt (g.inner x u u) * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
-  have hcont : Continuous (fun y : M =>
-      normSq0S (I := I) g y 4 (metricRm04 (I := I) (M := M) g y)) :=
-    Tensor0SBundle.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g)
-  obtain ⟨x1, -, hx1⟩ := isCompact_univ.exists_isMaxOn ⟨x₀, mem_univ _⟩ hcont.continuousOn
-  refine ⟨Real.sqrt (normSq0S (I := I) g x1 4 (metricRm04 (I := I) (M := M) g x1)),
-    Real.sqrt_nonneg _, fun x u v w => ?_⟩
+  obtain ⟨K, -, hKbound⟩ :=
+    exists_bound_curvatureDerivativeNorm_of_compactSpace (I := I) g 0
+  have hK : 0 ≤ K :=
+    (curvatureDerivativeNorm_nonneg g 0 x₀).trans (hKbound 0 le_rfl x₀)
+  refine ⟨K, hK, fun x u v w => ?_⟩
+  have hrm : Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At g x)) ≤ K := by
+    have h := hKbound 0 (le_rfl : 0 ≤ 0) x
+    simpa only [curvatureDerivativeNorm_zero, tensor04FiberNorm, tensor0SFiberNorm] using h
   refine (sqrt_inner_riemannOp_le g x u v w).trans ?_
-  have hle : Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At g x)) ≤
-      Real.sqrt (normSq0S (I := I) g x1 4 (metricRm04 (I := I) (M := M) g x1)) :=
-    Real.sqrt_le_sqrt (hx1 (mem_univ x))
   gcongr
 
 end DifferentialGeometry.RicciFlow.LongTime

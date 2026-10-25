@@ -41,9 +41,13 @@ theorem riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le
       Real.exp_add, Real.sqrt_mul_self (Real.exp_pos _).le]
   set T : Set M := toMeasurable (riemannianVolumeMeasure I M (S.base.metric t)) A with hT
   have hTU : MeasurableSet (T ∩ U) := (measurableSet_toMeasurable _ A).inter hU
-  have hvol := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
-    (I := I) (M := M) (S.base.metric t) (S.base.metric s) (Real.exp_pos (2 * c)) hTU
+  have hrestrict := DifferentialGeometry.Integral.Measure.volumeMeasure_restrict_le
+    (I := I) (M := M) (S.base.metric t) (S.base.metric s)
+    (Q := Real.exp (2 * c)) (Real.exp_pos (2 * c)) hTU
     (fun y hy v => hcomp y hy.2 v)
+  have hvol := Measure.le_iff.mp hrestrict (T ∩ U) hTU
+  simp only [Measure.restrict_apply hTU, Measure.smul_apply, smul_eq_mul,
+    inter_self] at hvol
   rw [hroot] at hvol
   calc
     riemannianVolumeMeasure I M (S.base.metric s) A ≤

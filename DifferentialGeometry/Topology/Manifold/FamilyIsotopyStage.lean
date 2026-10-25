@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 import DifferentialGeometry.Topology.Homeomorph.FamilyIsotopyTransfer
+import DifferentialGeometry.Topology.Manifold.Isotopy.Homeomorph
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
@@ -27,7 +28,7 @@ theorem exists_ambient_homeo_of_smooth_family [T2Space P] [SigmaCompactSpace P]
     ∃ Φ : Ys ≃ₜ Yt, ∀ x ∈ K, Φ (fs x) = ft x := by
   obtain ⟨Ψ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ :=
     exists_ambient_isotopy_of_smooth_family hJ hU hK hKU hab hJab hF himm hinj
-  let ψ : P ≃ₜ P := isotopyHomeo Ψ hsm.continuous hself hcoc s t
+  let ψ : P ≃ₜ P := DifferentialGeometry.Topology.Manifold.Isotopy.isotopyHomeo Ψ hsm.continuous hself hcoc s t
   obtain ⟨ψ', hψ', -⟩ := Topology.Homeomorph.exists_extension_of_isOpenEmbedding hιs hCc ψ (fun x hx => hsupp s t x hx)
   refine ⟨ψ'.trans e, fun x hx => ?_⟩
   change e (ψ' (fs x)) = ft x

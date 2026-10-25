@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceCutoff
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Operator.Laplacian.Comparison
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -16,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff _root_.Topology Bundle BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology Bundle BigOperators
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -56,111 +57,6 @@ theorem nablaRmTimeIntegral_nonneg
     0 ≤ nablaRmTimeIntegral (I := I) S t x :=
   intervalIntegral.integral_nonneg_of_forall ht
     (fun _ => Real.sqrt_nonneg _)
-
-omit [NeZero (Module.finrank Real E)] [IsManifold I 1 M] [SigmaCompactSpace M] in
-private theorem laplacian_le_of_hessian_and_connectionDifference_bound
-    (g₀ g₁ : SmoothRiemannianMetric I M)
-    {rho : M → Real} {U : Set M} {x : M} {Lam Chess Cd : Real}
-    (hU : IsOpen U) (hrho : ContMDiffOn I 𝓘(Real, Real) ∞ rho U) (hx : x ∈ U)
-    (hChess : 0 ≤ Chess) (hCd : 0 ≤ Cd)
-    (hcomp : ∀ v : TangentSpace I x, g₀.inner x v v ≤ Lam * g₁.inner x v v)
-    (hgrad : g₀.inner x (gradientFun (I := I) g₀ rho x)
-      (gradientFun (I := I) g₀ rho x) ≤ 1)
-    (hhess : ∀ v : TangentSpace I x,
-      hessFun (I := I) g₀ rho x v v ≤ Chess * g₀.inner x v v)
-    (hconn : ∀ u w : TangentSpace I x,
-      Real.sqrt (g₀.inner x
-          (CovariantDerivative.difference (LeviCivita (I := I) g₁)
-            (LeviCivita (I := I) g₀) x u w)
-          (CovariantDerivative.difference (LeviCivita (I := I) g₁)
-            (LeviCivita (I := I) g₀) x u w)) ≤
-        Cd * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w)) :
-    laplacian (I := I) (LeviCivita (I := I) g₁) g₁ rho x ≤
-      (Module.finrank Real E : Real) * ((Chess + Cd) * Lam) := by
-  classical
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g₁ x
-  have hinv : MetricInverseInBasis (I := I) g₁ x basis
-      (identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON
-  have hlap :
-      laplacian (I := I) (LeviCivita (I := I) g₁) g₁ rho x =
-        ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
-          hessFun (I := I) g₁ rho x (basis i) (basis i) := by
-    rw [lap_eq_hess_on (I := I) g₁ hU hrho hx,
-      metricTracePair0SAt_eq_sum_basis (I := I) g₁ basis
-        (identityInvMetric
-          (Idx := Fin (Module.finrank Real (TangentSpace I x))))
-        hinv (hessTensorAt (I := I) g₁ rho x)]
-    simp only [hessTensorAt_apply, identityInvMetric, diagonalInvMetric]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [Finset.sum_eq_single i]
-    · simp
-    · intro j _ hji
-      simp [Ne.symm hji]
-    · simp
-  rw [hlap]
-  have hsqrtgrad :
-      Real.sqrt (g₀.inner x (gradientFun (I := I) g₀ rho x)
-        (gradientFun (I := I) g₀ rho x)) ≤ 1 := by
-    have h := Real.sqrt_le_sqrt hgrad
-    rwa [Real.sqrt_one] at h
-  have hdiag : ∀ i : Fin (Module.finrank Real (TangentSpace I x)),
-      hessFun (I := I) g₁ rho x (basis i) (basis i) ≤ (Chess + Cd) * Lam := by
-    intro i
-    let e : TangentSpace I x := basis i
-    let Dv : TangentSpace I x :=
-      (CovariantDerivative.difference (LeviCivita (I := I) g₁)
-        (LeviCivita (I := I) g₀) x e) e
-    have hone : g₁.inner x e e = 1 := by simpa [e] using hON i i
-    have he0 : 0 ≤ g₀.inner x e e :=
-      DifferentialGeometry.metric_inner_self_nonneg
-        (I := I) (M := M) g₀ x e
-    have he_le : g₀.inner x e e ≤ Lam := by
-      have h := hcomp e
-      rw [hone, mul_one] at h
-      exact h
-    have hD : Real.sqrt (g₀.inner x Dv Dv) ≤ Cd * g₀.inner x e e := by
-      have h := hconn e e
-      calc
-        Real.sqrt (g₀.inner x Dv Dv) ≤
-            Cd * Real.sqrt (g₀.inner x e e) * Real.sqrt (g₀.inner x e e) := h
-        _ = Cd * g₀.inner x e e := by
-          rw [mul_assoc, ← pow_two, Real.sq_sqrt he0]
-    have hdf : |mvfderiv (I := I) rho x Dv| ≤ Cd * g₀.inner x e e := by
-      rw [← inner_gradientFun (I := I) g₀ rho x Dv]
-      calc
-        |g₀.inner x (gradientFun (I := I) g₀ rho x) Dv| ≤
-            Real.sqrt (g₀.inner x (gradientFun (I := I) g₀ rho x)
-              (gradientFun (I := I) g₀ rho x)) *
-              Real.sqrt (g₀.inner x Dv Dv) :=
-          DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
-            (I := I) (M := M) g₀ x _ _
-        _ ≤ 1 * (Cd * g₀.inner x e e) :=
-          mul_le_mul hsqrtgrad hD (Real.sqrt_nonneg _) zero_le_one
-        _ = Cd * g₀.inner x e e := one_mul _
-    have hdiff := hessFun_sub_eq_neg_mvfderiv_connectionDifference
-      (I := I) g₁ g₀ hU hrho hx e e
-    change hessFun (I := I) g₁ rho x e e - hessFun (I := I) g₀ rho x e e =
-      -mvfderiv (I := I) rho x Dv at hdiff
-    have hh0 : hessFun (I := I) g₀ rho x e e ≤ Chess * Lam :=
-      (hhess e).trans (mul_le_mul_of_nonneg_left he_le hChess)
-    have hcdlam : Cd * g₀.inner x e e ≤ Cd * Lam :=
-      mul_le_mul_of_nonneg_left he_le hCd
-    change hessFun (I := I) g₁ rho x e e ≤ (Chess + Cd) * Lam
-    have habs := neg_le_abs (mvfderiv (I := I) rho x Dv)
-    nlinarith [hdiff, hh0, hdf, hcdlam, habs]
-  calc
-    ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
-        hessFun (I := I) g₁ rho x (basis i) (basis i) ≤
-      ∑ _i : Fin (Module.finrank Real (TangentSpace I x)),
-        ((Chess + Cd) * Lam) := Finset.sum_le_sum fun i _ => hdiag i
-    _ = (Module.finrank Real E : Real) * ((Chess + Cd) * Lam) := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-        nsmul_eq_mul]
-      rw [show Module.finrank Real (TangentSpace I x) =
-        Module.finrank Real E by rfl]
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialDistanceFlowLaplacianBoundOn_of_solution
@@ -259,8 +155,8 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution
           (gradientFun (I := I) (S.base.metric 0) rho x)
           (gradientFun (I := I) (S.base.metric 0) rho x) ≤ 1 :=
     le_of_eq hgradEq
-  have hcore := laplacian_le_of_hessian_and_connectionDifference_bound
-    (I := I) (S.base.metric 0) (S.base.metric t) hU hrhoOn hxU
+  have hcore := laplacian_le_of_metric_le_of_hessian_le_of_connectionDifference_le
+    (I := I) (S.base.metric 0) (S.base.metric t) hU hxU hrhoOn
     (by positivity) hCd hcomp hgradle hhess' hconn
   have hlapeq :
       laplacianAt (I := I) (flowG (I := I) S) t rho x =

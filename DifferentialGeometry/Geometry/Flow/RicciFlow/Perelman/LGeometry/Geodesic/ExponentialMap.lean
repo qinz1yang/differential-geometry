@@ -17,6 +17,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperat
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.ODE.Flow.Nonautonomous
 
 set_option autoImplicit false
 
@@ -415,101 +416,29 @@ theorem exists_lPhaseFlow
             {p : Real × (E × E) |
               T - p.1 ^ 2 ∈ D.regular ∧
                 p.2.1 ∈ interior (extChartAt I x0).target} := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
-  let Omega : Set (Real × (E × E)) :=
+  let Ω : Set (ℝ × (E × E)) :=
     {p | T - p.1 ^ 2 ∈ D.regular ∧
       p.2.1 ∈ interior (extChartAt I x0).target}
-  let vf : Real × (E × E) → Real × (E × E) := fun p =>
-    ((1 : Real), lPhaseField S T x0 p.1 p.2)
-  let p0 : Real × (E × E) := (0, z0)
-  have hOmegaOpen : IsOpen Omega := by
-    exact (D.regular_isOpen.preimage
+  have hΩ : IsOpen Ω :=
+    (D.regular_isOpen.preimage
       (continuous_const.sub (continuous_fst.pow 2))).inter
         (isOpen_interior.preimage continuous_snd.fst)
-  have hp0 : p0 ∈ Omega := by
-    change T - (0 : Real) ^ 2 ∈ D.regular ∧
-      z0.1 ∈ interior (extChartAt I x0).target
-    exact ⟨by norm_num; exact hT, hz0⟩
-  have hvf : ContDiffOn Real ∞ vf Omega := by
+  have hv : ContDiffOn ℝ ∞ (Function.uncurry (lPhaseField S T x0)) Ω := by
     intro p hp
-    have hphase := lPhaseField_smoothAt S hS T x0 hp.1 hp.2
-    change ContDiffWithinAt Real ∞
-      (fun q : Real × (E × E) =>
-        ((1 : Real), Function.uncurry (lPhaseField S T x0) q)) Omega p
-    exact (contDiffAt_const.prodMk hphase).contDiffWithinAt
-  have hsingleton : ({p0} : Set (Real × (E × E))) ⊆ Omega := by
-    intro p hp
-    have hp_eq : p = p0 := by simpa using hp
-    rw [hp_eq]
-    exact hp0
-  obtain ⟨epsilon, hepsilon, hlocal⟩ :=
-    exists_flow_on hOmegaOpen hvf isCompact_singleton hsingleton
-  obtain ⟨W, hWopen, hp0W, Psi, hPsi0, hPsiSmooth, hPsiDeriv, hPsiMap⟩ :=
-    hlocal p0 (Set.mem_singleton p0)
-  let U : Set (E × E) := (fun z => ((0 : Real), z)) ⁻¹' W
-  let lift : (E × E) × Real → (Real × (E × E)) × Real := fun q =>
-    (((0 : Real), q.1), q.2)
-  let Phi : (E × E) × Real → E × E := fun q => (Psi (lift q)).2
-  have hUopen : IsOpen U :=
-    hWopen.preimage (continuous_const.prodMk continuous_id)
-  have hz0U : z0 ∈ U := by
-    change ((0 : Real), z0) ∈ W
-    exact hp0W
-  refine ⟨epsilon, hepsilon, U, hUopen, hz0U, Phi, ?_, ?_, ?_, ?_⟩
-  · intro z hz
-    have hstart := hPsi0 ((0 : Real), z) hz
-    simpa only [Phi, lift] using congrArg Prod.snd hstart
-  · have hlift : ContDiff Real ∞ lift :=
-      (contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd
-    have hliftMap : MapsTo lift (U ×ˢ Set.Ioo (-epsilon) epsilon)
-        (W ×ˢ Set.Ioo (-epsilon) epsilon) := by
-      rintro ⟨z, s⟩ ⟨hz, hs⟩
-      exact ⟨hz, hs⟩
-    have hcomp := hPsiSmooth.comp hlift.contDiffOn hliftMap
-    simpa only [Phi, lift, Function.comp_apply] using hcomp.snd
+    exact (lPhaseField_smoothAt S hS T x0 hp.1 hp.2).contDiffWithinAt
+  have hKΩ : ∀ z ∈ ({z0} : Set (E × E)), (0, z) ∈ Ω := by
+    rintro z rfl
+    exact ⟨by simpa using hT, hz0⟩
+  obtain ⟨ε, hε, hlocal⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_timeDependentFlow_on hΩ hv
+      isCompact_singleton hKΩ
+  obtain ⟨U, hU, hzU, Φ, hΦ0, hΦsm, hΦd, hΦmem⟩ := hlocal z0 rfl
+  refine ⟨ε, hε, U, hU, hzU, Φ, hΦ0, ?_, ?_, ?_⟩
+  · simpa only [zero_sub, zero_add] using hΦsm
   · intro z hz s hs
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi (((0 : Real), z), r)).1 = r := by
-      apply DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        (fun r => (Psi (((0 : Real), z), r)).1) hzero
-      · intro r hr
-        have hderiv := hPsiDeriv ((0 : Real), z) hz r hr
-        simpa [vf, Function.comp_def] using
-          hasFDerivAt_fst.comp_hasDerivAt r hderiv
-      · have hstart := hPsi0 ((0 : Real), z) hz
-        exact congrArg Prod.fst hstart
-    have hderiv := hPsiDeriv ((0 : Real), z) hz s hs
-    simpa [Phi, lift, vf, htime s hs, Function.comp_def] using
-      hasFDerivAt_snd.comp_hasDerivAt s hderiv
+    exact hΦd z hz s (by simpa only [zero_sub, zero_add] using hs)
   · rintro ⟨z, s⟩ ⟨hz, hs⟩
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi (((0 : Real), z), r)).1 = r := by
-      apply DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        (fun r => (Psi (((0 : Real), z), r)).1) hzero
-      · intro r hr
-        have hderiv := hPsiDeriv ((0 : Real), z) hz r hr
-        simpa [vf, Function.comp_def] using
-          hasFDerivAt_fst.comp_hasDerivAt r hderiv
-      · have hstart := hPsi0 ((0 : Real), z) hz
-        exact congrArg Prod.fst hstart
-    have hzW : ((0 : Real), z) ∈ W := by
-      change ((0 : Real), z) ∈ W at hz
-      exact hz
-    have hinput : ((((0 : Real), z), s) :
-        (Real × (E × E)) × Real) ∈
-        W ×ˢ Set.Ioo (-epsilon) epsilon := ⟨hzW, hs⟩
-    have hmem := hPsiMap hinput
-    change T - (Psi (((0 : Real), z), s)).1 ^ 2 ∈ D.regular ∧
-      (Psi (((0 : Real), z), s)).2.1 ∈
-        interior (extChartAt I x0).target at hmem
-    rw [htime s hs] at hmem
-    change T - s ^ 2 ∈ D.regular ∧
-      (Phi (z, s)).1 ∈ interior (extChartAt I x0).target
-    exact hmem
+    exact hΦmem z hz s (by simpa only [zero_sub, zero_add] using hs)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -535,140 +464,26 @@ theorem exists_lPhaseAt
             {p : Real × (E × E) |
               T - p.1 ^ 2 ∈ D.regular ∧
                 p.2.1 ∈ interior (extChartAt I x0).target} := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
-  let Omega : Set (Real × (E × E)) :=
+  let Ω : Set (ℝ × (E × E)) :=
     {p | T - p.1 ^ 2 ∈ D.regular ∧
       p.2.1 ∈ interior (extChartAt I x0).target}
-  let vf : Real × (E × E) → Real × (E × E) := fun p =>
-    ((1 : Real), lPhaseField S T x0 p.1 p.2)
-  let p0 : Real × (E × E) := (s0, z0)
-  have hOmegaOpen : IsOpen Omega := by
-    exact (D.regular_isOpen.preimage
+  have hΩ : IsOpen Ω :=
+    (D.regular_isOpen.preimage
       (continuous_const.sub (continuous_fst.pow 2))).inter
         (isOpen_interior.preimage continuous_snd.fst)
-  have hp0 : p0 ∈ Omega := by
+  have hv : ContDiffOn ℝ ∞ (Function.uncurry (lPhaseField S T x0)) Ω := by
+    intro p hp
+    exact (lPhaseField_smoothAt S hS T x0 hp.1 hp.2).contDiffWithinAt
+  have hKΩ : ∀ z ∈ ({z0} : Set (E × E)), (s0, z) ∈ Ω := by
+    rintro z rfl
     exact ⟨hT, hz0⟩
-  have hvf : ContDiffOn Real ∞ vf Omega := by
-    intro p hp
-    have hphase := lPhaseField_smoothAt S hS T x0 hp.1 hp.2
-    change ContDiffWithinAt Real ∞
-      (fun q : Real × (E × E) =>
-        ((1 : Real), Function.uncurry (lPhaseField S T x0) q)) Omega p
-    exact (contDiffAt_const.prodMk hphase).contDiffWithinAt
-  have hsingleton : ({p0} : Set (Real × (E × E))) ⊆ Omega := by
-    intro p hp
-    have hp_eq : p = p0 := by simpa using hp
-    rw [hp_eq]
-    exact hp0
-  obtain ⟨epsilon, hepsilon, hlocal⟩ :=
-    exists_flow_on hOmegaOpen hvf isCompact_singleton hsingleton
-  obtain ⟨W, hWopen, hp0W, Psi, hPsi0, hPsiSmooth, hPsiDeriv, hPsiMap⟩ :=
-    hlocal p0 (Set.mem_singleton p0)
-  let U : Set (E × E) := (fun z => (s0, z)) ⁻¹' W
-  let lift : (E × E) × Real → (Real × (E × E)) × Real := fun q =>
-    ((s0, q.1), q.2 - s0)
-  let Phi : (E × E) × Real → E × E := fun q => (Psi (lift q)).2
-  have hUopen : IsOpen U :=
-    hWopen.preimage (continuous_const.prodMk continuous_id)
-  have hz0U : z0 ∈ U := by
-    change (s0, z0) ∈ W
-    exact hp0W
-  refine ⟨epsilon, hepsilon, U, hUopen, hz0U, Phi, ?_, ?_, ?_, ?_⟩
-  · intro z hz
-    have hstart := hPsi0 (s0, z) hz
-    simpa only [Phi, lift, sub_self] using congrArg Prod.snd hstart
-  · have hlift : ContDiff Real ∞ lift :=
-      (contDiff_const.prodMk contDiff_fst).prodMk
-        (contDiff_snd.sub contDiff_const)
-    have hliftMap : MapsTo lift
-        (U ×ˢ Set.Ioo (s0 - epsilon) (s0 + epsilon))
-        (W ×ˢ Set.Ioo (-epsilon) epsilon) := by
-      rintro ⟨z, s⟩ ⟨hz, hs⟩
-      refine ⟨hz, ?_⟩
-      change s - s0 ∈ Set.Ioo (-epsilon) epsilon
-      exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hcomp := hPsiSmooth.comp hlift.contDiffOn hliftMap
-    simpa only [Phi, lift, Function.comp_apply] using hcomp.snd
-  · intro z hz s hs
-    rcases hs with ⟨hslo, hshi⟩
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi ((s0, z), r)).1 = s0 + r := by
-      let phi : Real → Real := fun r => (Psi ((s0, z), r)).1 - s0
-      have hphi : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-          HasDerivAt phi 1 r := by
-        intro r hr
-        have hderiv := hPsiDeriv (s0, z) hz r hr
-        have hfst := hasFDerivAt_fst.comp_hasDerivAt r hderiv
-        simpa [phi, vf, Function.comp_def] using hfst.sub_const s0
-      have hphi0 : phi 0 = 0 := by
-        have hstart := hPsi0 (s0, z) hz
-        simp only [phi]
-        rw [congrArg Prod.fst hstart]
-        ring
-      intro r hr
-      have h := DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        phi hzero hphi hphi0 r hr
-      change (Psi ((s0, z), r)).1 - s0 = r at h
-      linarith
-    have hsrel : s - s0 ∈ Set.Ioo (-epsilon) epsilon :=
-      ⟨by linarith, by linarith⟩
-    have hderiv := hPsiDeriv (s0, z) hz (s - s0) hsrel
-    have hsnd0 : HasDerivAt (fun r => (Psi ((s0, z), r)).2)
-        (lPhaseField S T x0 (Psi ((s0, z), s - s0)).1
-          (Psi ((s0, z), s - s0)).2) (s - s0) := by
-      simpa [vf, Function.comp_def] using
-        hasFDerivAt_snd.comp_hasDerivAt (s - s0) hderiv
-    have hsnd := hsnd0.comp_sub_const s s0
-    have htime_s : (Psi ((s0, z), s - s0)).1 = s := by
-      rw [htime (s - s0) hsrel]
-      ring
-    simpa [Phi, lift, vf, htime_s, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.toSpanSingleton_apply] using hsnd
-  · rintro ⟨z, s⟩ ⟨hz, hs⟩
-    rcases hs with ⟨hslo, hshi⟩
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi ((s0, z), r)).1 = s0 + r := by
-      let phi : Real → Real := fun r => (Psi ((s0, z), r)).1 - s0
-      have hphi : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-          HasDerivAt phi 1 r := by
-        intro r hr
-        have hderiv := hPsiDeriv (s0, z) hz r hr
-        have hfst := hasFDerivAt_fst.comp_hasDerivAt r hderiv
-        simpa [phi, vf, Function.comp_def] using hfst.sub_const s0
-      have hphi0 : phi 0 = 0 := by
-        have hstart := hPsi0 (s0, z) hz
-        simp only [phi]
-        rw [congrArg Prod.fst hstart]
-        ring
-      intro r hr
-      have h := DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        phi hzero hphi hphi0 r hr
-      change (Psi ((s0, z), r)).1 - s0 = r at h
-      linarith
-    have hsrel : s - s0 ∈ Set.Ioo (-epsilon) epsilon :=
-      ⟨by linarith, by linarith⟩
-    have hzW : (s0, z) ∈ W := by
-      change (s0, z) ∈ W at hz
-      exact hz
-    have hinput : (((s0, z), s - s0) :
-        (Real × (E × E)) × Real) ∈
-        W ×ˢ Set.Ioo (-epsilon) epsilon := ⟨hzW, hsrel⟩
-    have hmem := hPsiMap hinput
-    change T - (Psi ((s0, z), s - s0)).1 ^ 2 ∈ D.regular ∧
-      (Psi ((s0, z), s - s0)).2.1 ∈
-        interior (extChartAt I x0).target at hmem
-    have htime_s : (Psi ((s0, z), s - s0)).1 = s := by
-      rw [htime (s - s0) hsrel]
-      ring
-    rw [htime_s] at hmem
-    change T - s ^ 2 ∈ D.regular ∧
-      (Phi (z, s)).1 ∈ interior (extChartAt I x0).target
-    exact hmem
-
+  obtain ⟨ε, hε, hlocal⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_timeDependentFlow_on hΩ hv
+      isCompact_singleton hKΩ
+  obtain ⟨U, hU, hzU, Φ, hΦ0, hΦsm, hΦd, hΦmem⟩ := hlocal z0 rfl
+  refine ⟨ε, hε, U, hU, hzU, Φ, hΦ0, hΦsm, hΦd, ?_⟩
+  rintro ⟨z, s⟩ ⟨hz, hs⟩
+  exact hΦmem z hz s hs
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
@@ -696,131 +511,24 @@ theorem exists_lPhaseComp
               {p : Real × (E × E) |
                 T - p.1 ^ 2 ∈ D.regular ∧
                   p.2.1 ∈ interior (extChartAt I x0).target} := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
-  let Omega : Set (Real × (E × E)) :=
+  let Ω : Set (ℝ × (E × E)) :=
     {p | T - p.1 ^ 2 ∈ D.regular ∧
       p.2.1 ∈ interior (extChartAt I x0).target}
-  let vf : Real × (E × E) → Real × (E × E) := fun p =>
-    ((1 : Real), lPhaseField S T x0 p.1 p.2)
-  have hOmegaOpen : IsOpen Omega := by
-    exact (D.regular_isOpen.preimage
+  have hΩ : IsOpen Ω :=
+    (D.regular_isOpen.preimage
       (continuous_const.sub (continuous_fst.pow 2))).inter
         (isOpen_interior.preimage continuous_snd.fst)
-  have hvf : ContDiffOn Real ∞ vf Omega := by
+  have hv : ContDiffOn ℝ ∞ (Function.uncurry (lPhaseField S T x0)) Ω := by
     intro p hp
-    have hphase := lPhaseField_smoothAt S hS T x0 hp.1 hp.2
-    change ContDiffWithinAt Real ∞
-      (fun q : Real × (E × E) =>
-        ((1 : Real), Function.uncurry (lPhaseField S T x0) q)) Omega p
-    exact (contDiffAt_const.prodMk hphase).contDiffWithinAt
-  have hCOmega : C ⊆ Omega := by
-    simpa only [Omega] using hCreg
-  obtain ⟨epsilon, hepsilon, hlocal⟩ :=
-    exists_flow_on hOmegaOpen hvf hC hCOmega
-  refine ⟨epsilon, hepsilon, ?_⟩
+    exact (lPhaseField_smoothAt S hS T x0 hp.1 hp.2).contDiffWithinAt
+  obtain ⟨ε, hε, hlocal⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_timeDependentFlow_on_compact hΩ hv hC hCreg
+  refine ⟨ε, hε, ?_⟩
   intro p0 hp0
-  obtain ⟨W, hWopen, hp0W, Psi, hPsi0, hPsiSmooth, hPsiDeriv, hPsiMap⟩ :=
-    hlocal p0 hp0
-  let U : Set (E × E) := (fun z => (p0.1, z)) ⁻¹' W
-  let lift : (E × E) × Real → (Real × (E × E)) × Real := fun q =>
-    ((p0.1, q.1), q.2 - p0.1)
-  let Phi : (E × E) × Real → E × E := fun q => (Psi (lift q)).2
-  have hUopen : IsOpen U :=
-    hWopen.preimage (continuous_const.prodMk continuous_id)
-  have hp0U : p0.2 ∈ U := by
-    change (p0.1, p0.2) ∈ W
-    exact hp0W
-  refine ⟨U, hUopen, hp0U, Phi, ?_, ?_, ?_, ?_⟩
-  · intro z hz
-    have hstart := hPsi0 (p0.1, z) hz
-    simpa only [Phi, lift, sub_self] using congrArg Prod.snd hstart
-  · have hlift : ContDiff Real ∞ lift :=
-      (contDiff_const.prodMk contDiff_fst).prodMk
-        (contDiff_snd.sub contDiff_const)
-    have hliftMap : MapsTo lift
-        (U ×ˢ Set.Ioo (p0.1 - epsilon) (p0.1 + epsilon))
-        (W ×ˢ Set.Ioo (-epsilon) epsilon) := by
-      rintro ⟨z, s⟩ ⟨hz, hs⟩
-      exact ⟨hz, ⟨by linarith [hs.1], by linarith [hs.2]⟩⟩
-    have hcomp := hPsiSmooth.comp hlift.contDiffOn hliftMap
-    simpa only [Phi, lift, Function.comp_apply] using hcomp.snd
-  · intro z hz s hs
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi ((p0.1, z), r)).1 = p0.1 + r := by
-      let phi : Real → Real := fun r => (Psi ((p0.1, z), r)).1 - p0.1
-      have hphi : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-          HasDerivAt phi 1 r := by
-        intro r hr
-        have hderiv := hPsiDeriv (p0.1, z) hz r hr
-        have hfst := hasFDerivAt_fst.comp_hasDerivAt r hderiv
-        simpa [phi, vf, Function.comp_def] using hfst.sub_const p0.1
-      have hphi0 : phi 0 = 0 := by
-        have hstart := hPsi0 (p0.1, z) hz
-        simp only [phi]
-        rw [congrArg Prod.fst hstart]
-        ring
-      intro r hr
-      have h := DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        phi hzero hphi hphi0 r hr
-      change (Psi ((p0.1, z), r)).1 - p0.1 = r at h
-      linarith
-    have hsrel : s - p0.1 ∈ Set.Ioo (-epsilon) epsilon :=
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hderiv := hPsiDeriv (p0.1, z) hz (s - p0.1) hsrel
-    have hsnd0 : HasDerivAt (fun r => (Psi ((p0.1, z), r)).2)
-        (lPhaseField S T x0 (Psi ((p0.1, z), s - p0.1)).1
-          (Psi ((p0.1, z), s - p0.1)).2) (s - p0.1) := by
-      simpa [vf, Function.comp_def] using
-        hasFDerivAt_snd.comp_hasDerivAt (s - p0.1) hderiv
-    have hsnd := hsnd0.comp_sub_const s p0.1
-    have htime_s : (Psi ((p0.1, z), s - p0.1)).1 = s := by
-      rw [htime (s - p0.1) hsrel]
-      ring
-    simpa [Phi, lift, vf, htime_s, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.toSpanSingleton_apply] using hsnd
-  · rintro ⟨z, s⟩ ⟨hz, hs⟩
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi ((p0.1, z), r)).1 = p0.1 + r := by
-      let phi : Real → Real := fun r => (Psi ((p0.1, z), r)).1 - p0.1
-      have hphi : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-          HasDerivAt phi 1 r := by
-        intro r hr
-        have hderiv := hPsiDeriv (p0.1, z) hz r hr
-        have hfst := hasFDerivAt_fst.comp_hasDerivAt r hderiv
-        simpa [phi, vf, Function.comp_def] using hfst.sub_const p0.1
-      have hphi0 : phi 0 = 0 := by
-        have hstart := hPsi0 (p0.1, z) hz
-        simp only [phi]
-        rw [congrArg Prod.fst hstart]
-        ring
-      intro r hr
-      have h := DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        phi hzero hphi hphi0 r hr
-      change (Psi ((p0.1, z), r)).1 - p0.1 = r at h
-      linarith
-    have hsrel : s - p0.1 ∈ Set.Ioo (-epsilon) epsilon :=
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hzW : (p0.1, z) ∈ W := by
-      change (p0.1, z) ∈ W at hz
-      exact hz
-    have hinput : (((p0.1, z), s - p0.1) :
-        (Real × (E × E)) × Real) ∈
-        W ×ˢ Set.Ioo (-epsilon) epsilon := ⟨hzW, hsrel⟩
-    have hmem := hPsiMap hinput
-    change T - (Psi ((p0.1, z), s - p0.1)).1 ^ 2 ∈ D.regular ∧
-      (Psi ((p0.1, z), s - p0.1)).2.1 ∈
-        interior (extChartAt I x0).target at hmem
-    have htime_s : (Psi ((p0.1, z), s - p0.1)).1 = s := by
-      rw [htime (s - p0.1) hsrel]
-      ring
-    rw [htime_s] at hmem
-    change T - s ^ 2 ∈ D.regular ∧
-      (Phi (z, s)).1 ∈ interior (extChartAt I x0).target
-    exact hmem
+  obtain ⟨U, hU, hzU, Φ, hΦ0, hΦsm, hΦd, hΦmem⟩ := hlocal p0 hp0
+  refine ⟨U, hU, hzU, Φ, hΦ0, hΦsm, hΦd, ?_⟩
+  rintro ⟨z, s⟩ ⟨hz, hs⟩
+  exact hΦmem z hz s hs
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] in

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
 import DifferentialGeometry.Topology.PiecewiseLinear.BranchCollarPrismLevel
+import DifferentialGeometry.Topology.Connected.Interval
 
 open Set
 
@@ -37,76 +38,9 @@ theorem IsPLSphere.exists_isPLHomeomorphOn_Icc_closure_of_isConnected_of_ssubset
 theorem sdiff_subset_endpoints_of_isConnected_of_closure_eq {J W : Set E} {θ : ℝ → E}
     (hθ : IsPLHomeomorphOn θ (Icc (0 : ℝ) 1) J) (hconn : IsConnected W)
     (hcl : closure W = J) : J \ W ⊆ {θ 0, θ 1} := by
-  classical
-  have hJball : IsPLBall 1 J :=
-    (isPLBall_Icc (by norm_num : (0 : ℝ) < 1)).of_isPLHomeomorphOn hθ
-  have hJclosed : IsClosed J := hJball.isPolyhedron.isCompact.isClosed
-  have hgcont : ContinuousOn (Function.invFunOn θ (Icc (0 : ℝ) 1)) J :=
-    hθ.isPiecewiseAffineOn_invFunOn.continuousOn
-  have hginj : InjOn (Function.invFunOn θ (Icc (0 : ℝ) 1)) J := hθ.symm.bijOn.injOn
-  have hgmem : ∀ x ∈ J, Function.invFunOn θ (Icc (0 : ℝ) 1) x ∈ Icc (0 : ℝ) 1 :=
-    fun x hx => hθ.bijOn.surjOn.mapsTo_invFunOn hx
-  have hg0 : Function.invFunOn θ (Icc (0 : ℝ) 1) (θ 0) = 0 :=
-    hθ.bijOn.invOn_invFunOn.1 ⟨le_rfl, zero_le_one⟩
-  have hg1 : Function.invFunOn θ (Icc (0 : ℝ) 1) (θ 1) = 1 :=
-    hθ.bijOn.invOn_invFunOn.1 ⟨zero_le_one, le_rfl⟩
-  have hθ0J : θ 0 ∈ J := hθ.bijOn.mapsTo ⟨le_rfl, zero_le_one⟩
-  have hθ1J : θ 1 ∈ J := hθ.bijOn.mapsTo ⟨zero_le_one, le_rfl⟩
-  have hWJ : W ⊆ J := hcl ▸ subset_closure
-  rintro z ⟨hzJ, hzW⟩
-  by_contra hcon
-  simp only [mem_insert_iff, mem_singleton_iff, not_or] at hcon
-  obtain ⟨hz0, hz1⟩ := hcon
-  have htmem : Function.invFunOn θ (Icc (0 : ℝ) 1) z ∈ Icc (0 : ℝ) 1 := hgmem z hzJ
-  have ht0 : Function.invFunOn θ (Icc (0 : ℝ) 1) z ≠ 0 := by
-    intro h
-    exact hz0 (hginj hzJ hθ0J (by rw [h, hg0]))
-  have ht1 : Function.invFunOn θ (Icc (0 : ℝ) 1) z ≠ 1 := by
-    intro h
-    exact hz1 (hginj hzJ hθ1J (by rw [h, hg1]))
-  have hWne : ∀ x ∈ W, Function.invFunOn θ (Icc (0 : ℝ) 1) x
-      ≠ Function.invFunOn θ (Icc (0 : ℝ) 1) z := by
-    intro x hx hxt
-    exact hzW (hginj (hWJ hx) hzJ hxt ▸ hx)
-  have himg : IsConnected (Function.invFunOn θ (Icc (0 : ℝ) 1) '' W) :=
-    hconn.image _ (hgcont.mono hWJ)
-  have hdisj : Disjoint (Iio (Function.invFunOn θ (Icc (0 : ℝ) 1) z))
-      (Ioi (Function.invFunOn θ (Icc (0 : ℝ) 1) z)) :=
-    Set.disjoint_left.mpr fun x hx hx' => absurd (lt_trans hx hx') (lt_irrefl x)
-  have hcover : Function.invFunOn θ (Icc (0 : ℝ) 1) '' W
-      ⊆ Iio (Function.invFunOn θ (Icc (0 : ℝ) 1) z)
-        ∪ Ioi (Function.invFunOn θ (Icc (0 : ℝ) 1) z) := by
-    rintro _ ⟨x, hx, rfl⟩
-    rcases lt_or_gt_of_ne (hWne x hx) with h | h
-    · exact Or.inl h
-    · exact Or.inr h
-  rcases himg.isPreconnected.subset_or_subset isOpen_Iio isOpen_Ioi hdisj hcover with hlt | hgt
-  · have hclosedset : IsClosed (J ∩ Function.invFunOn θ (Icc (0 : ℝ) 1) ⁻¹'
-        Iic (Function.invFunOn θ (Icc (0 : ℝ) 1) z)) :=
-      hgcont.preimage_isClosed_of_isClosed hJclosed isClosed_Iic
-    have hWsub : W ⊆ J ∩ Function.invFunOn θ (Icc (0 : ℝ) 1) ⁻¹'
-        Iic (Function.invFunOn θ (Icc (0 : ℝ) 1) z) :=
-      fun x hx => ⟨hWJ hx, mem_preimage.mpr (mem_Iic.mpr (le_of_lt (hlt ⟨x, hx, rfl⟩)))⟩
-    have hsub0 : closure W ⊆ J ∩ Function.invFunOn θ (Icc (0 : ℝ) 1) ⁻¹'
-        Iic (Function.invFunOn θ (Icc (0 : ℝ) 1) z) := closure_minimal hWsub hclosedset
-    have hsub : J ⊆ J ∩ Function.invFunOn θ (Icc (0 : ℝ) 1) ⁻¹'
-        Iic (Function.invFunOn θ (Icc (0 : ℝ) 1) z) := by rwa [hcl] at hsub0
-    have hle := (hsub hθ1J).2
-    rw [mem_preimage, hg1, mem_Iic] at hle
-    exact ht1 (le_antisymm htmem.2 hle)
-  · have hclosedset : IsClosed (J ∩ Function.invFunOn θ (Icc (0 : ℝ) 1) ⁻¹'
-        Ici (Function.invFunOn θ (Icc (0 : ℝ) 1) z)) :=
-      hgcont.preimage_isClosed_of_isClosed hJclosed isClosed_Ici
-    have hWsub : W ⊆ J ∩ Function.invFunOn θ (Icc (0 : ℝ) 1) ⁻¹'
-        Ici (Function.invFunOn θ (Icc (0 : ℝ) 1) z) :=
-      fun x hx => ⟨hWJ hx, mem_preimage.mpr (mem_Ici.mpr (le_of_lt (hgt ⟨x, hx, rfl⟩)))⟩
-    have hsub0 : closure W ⊆ J ∩ Function.invFunOn θ (Icc (0 : ℝ) 1) ⁻¹'
-        Ici (Function.invFunOn θ (Icc (0 : ℝ) 1) z) := closure_minimal hWsub hclosedset
-    have hsub : J ⊆ J ∩ Function.invFunOn θ (Icc (0 : ℝ) 1) ⁻¹'
-        Ici (Function.invFunOn θ (Icc (0 : ℝ) 1) z) := by rwa [hcl] at hsub0
-    have hge := (hsub hθ0J).2
-    rw [mem_preimage, hg0, mem_Ici] at hge
-    exact ht0 (le_antisymm hge htmem.1)
+  exact
+    DifferentialGeometry.Topology.sdiff_subset_endpoints_of_isConnected_of_closure_eq_of_isHomeomorphOn
+      ⟨hθ.homeomorph, fun x => rfl⟩ hconn hcl
 
 end Circle
 

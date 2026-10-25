@@ -18,57 +18,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-private theorem exists_injective_regular_neighborhood
-    {Q : ℂ → M} {N : Set ℂ} (hN : IsOpen N)
-    (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q N)
-    {a : ℂ} (ha : a ∈ N)
-    (hrank : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q a)) :
-    ∃ V : Set ℂ, IsOpen V ∧ a ∈ V ∧ V ⊆ N ∧
-      Set.InjOn Q V ∧ ∀ z ∈ V, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z) := by
-  let S : TopologicalSpace.Opens ℂ := ⟨N, hN⟩
-  let F : S → M := fun z => Q z
-  let aS : S := ⟨a, ha⟩
-  have hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F :=
-    hQ.comp_contMDiff contMDiff_subtype_val (fun z => z.property)
-  have hDF : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F aS) := by
-    change Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun z : S => Q z) aS : ℂ →L[ℝ] E)
-    rw [DifferentialGeometry.mfderiv_restrict_open]
-    exact hrank
-  have hImm := DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_mfderiv
-    (by simp : (∞ : ℕ∞ω) ≠ 0) hF aS hDF
-  have hnormal (z : S) (hz : z ∈ hImm.domChart.source) :
-      (hImm.codChart.extend 𝓘(ℝ, E)) (F z) =
-        hImm.equiv ((hImm.domChart.extend 𝓘(ℝ, ℂ)) z, 0) := by
-    have hz' : z ∈ (hImm.domChart.extend 𝓘(ℝ, ℂ)).source := by
-      rwa [OpenPartialHomeomorph.extend_source]
-    have hh := hImm.writtenInCharts ((hImm.domChart.extend 𝓘(ℝ, ℂ)).map_source hz')
-    simpa only [Function.comp_apply,
-      (hImm.domChart.extend 𝓘(ℝ, ℂ)).left_inv hz'] using hh
-  have hinj : Set.InjOn F hImm.domChart.source := by
-    intro z hz w hw hzw
-    have hh := (hnormal z hz).symm.trans
-      ((congrArg (hImm.codChart.extend 𝓘(ℝ, E)) hzw).trans (hnormal w hw))
-    apply (hImm.domChart.extend 𝓘(ℝ, ℂ)).injOn
-    · rwa [OpenPartialHomeomorph.extend_source]
-    · rwa [OpenPartialHomeomorph.extend_source]
-    · exact congrArg Prod.fst (hImm.equiv.injective hh)
-  let T : Set S := hImm.domChart.source ∩ {z | IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z}
-  have hT : IsOpen T := hImm.domChart.open_source.inter IsOpen.isImmersionAt
-  let V : Set ℂ := Subtype.val '' T
-  have hV : IsOpen V := hN.isOpenMap_subtype_val T hT
-  refine ⟨V, hV, ⟨aS, ⟨hImm.mem_domChart_source, hImm⟩, rfl⟩, ?_, ?_, ?_⟩
-  · rintro _ ⟨z, _, rfl⟩
-    exact z.property
-  · rintro _ ⟨z, hz, rfl⟩ _ ⟨w, hw, rfl⟩ hzw
-    exact congrArg (fun t : S => (t : ℂ)) (hinj hz.1 hw.1 hzw)
-  · rintro _ ⟨z, hz, rfl⟩
-    have hd := hz.2.mfderiv_injective (by simp : (∞ : ℕ∞ω) ≠ 0)
-    change Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun z : S => Q z) z : ℂ →L[ℝ] E) at hd
-    rw [DifferentialGeometry.mfderiv_restrict_open] at hd
-    exact hd
-
 theorem SmoothDiskExtension.exists_singleton_regular_collar [T2Space M]
     {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -85,7 +34,8 @@ theorem SmoothDiskExtension.exists_singleton_regular_collar [T2Space M]
   have hb (x : closedDisk) (hx : ‖(x : ℂ)‖ = 1) : x ∈ S := by
     have hxrank := hrank x (by simpa only [Metric.mem_sphere, dist_zero_right] using hx)
     obtain ⟨V, hV, hxV, _, hQV, hVr⟩ :=
-      exists_injective_regular_neighborhood hN hQN (hDN x.property) hxrank
+      exists_injective_regular_neighborhood hN (hQN.of_le (by simp))
+        (hDN x.property) hxrank
     let U : Set closedDisk := (Subtype.val : closedDisk → ℂ) ⁻¹' V
     have hU : IsOpen U := hV.preimage continuous_subtype_val
     have hqU : Set.InjOn q U := by

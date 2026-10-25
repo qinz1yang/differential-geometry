@@ -1,9 +1,10 @@
 import DifferentialGeometry.Geometry.Curvature.RicciEigenpairUniqueness
 import DifferentialGeometry.Geometry.Curvature.SmoothRoundCylinderLeastRicci
+import DifferentialGeometry.Geometry.Bundle.Section
 
 noncomputable section
-open Set Bundle
-open scoped Manifold ContDiff
+open Set Bundle Filter
+open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
@@ -34,67 +35,73 @@ theorem exists_smooth_least_ricci_field_on_roundCylinder
           (w x - cylinderAxis x) (w x - cylinderAxis x)) ≤ 92354 * ε := by
   classical
   let IC := (𝓡 2).prod 𝓘(ℝ)
-  letI : NontriviallyNormedField ℝ := inferInstance
-  letI : NormedAddCommGroup ℝ := inferInstance
-  letI : NormedSpace ℝ ℝ := inferInstance
-  letI : TopologicalSpace ℝ := inferInstance
-  letI : NormedAddCommGroup (EuclideanSpace ℝ (Fin 2)) := inferInstance
-  letI : NormedSpace ℝ (EuclideanSpace ℝ (Fin 2)) := inferInstance
-  letI : TopologicalSpace (EuclideanSpace ℝ (Fin 2)) := inferInstance
-  letI : NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-  letI : NormedSpace ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-  letI : TopologicalSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-  letI : TopologicalSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) := inferInstance
-  letI : TopologicalSpace (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
-  letI : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ)
-      (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
-  letI : IsManifold ((𝓡 2).prod 𝓘(ℝ)) ∞ (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
-  letI : T2Space (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
-  letI : BoundarylessManifold ((𝓡 2).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
-  letI : ∀ x : Metric.sphere (0 : E) 1 × ℝ, TopologicalSpace (TangentSpace IC x) :=
-    fun x ↦ inferInstance
-  letI : ∀ x : Metric.sphere (0 : E) 1 × ℝ, AddCommGroup (TangentSpace IC x) :=
-    fun x ↦ inferInstance
-  letI : ∀ x : Metric.sphere (0 : E) 1 × ℝ, Module ℝ (TangentSpace IC x) :=
-    fun x ↦ inferInstance
-  letI : FiberBundle (EuclideanSpace ℝ (Fin 2) × ℝ)
-      (TangentSpace IC : Metric.sphere (0 : E) 1 × ℝ → Type _) := inferInstance
-  letI : VectorBundle ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
-      (TangentSpace IC : Metric.sphere (0 : E) 1 × ℝ → Type _) := inferInstance
-  letI : TopologicalSpace (TotalSpace (EuclideanSpace ℝ (Fin 2) × ℝ)
-      (TangentSpace IC : Metric.sphere (0 : E) 1 × ℝ → Type _)) := inferInstance
-  letI : ChartedSpace
-      (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (EuclideanSpace ℝ (Fin 2) × ℝ))
-      (TotalSpace (EuclideanSpace ℝ (Fin 2) × ℝ)
-        (TangentSpace IC : Metric.sphere (0 : E) 1 × ℝ → Type _)) := inferInstance
-  letI : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-  choose a v hv he hmin ha hs hp hd using fun x (hx : x ∈ U) ↦
-    exists_least_ricci_direction_on_roundCylinder g x ε hε (hsmall x hx)
-  let μ := fun x ↦ if hx : x ∈ U then a x hx else 0
-  let w : ∀ x : Metric.sphere (0 : E) 1 × ℝ, TangentSpace IC x :=
-    fun x ↦ if hx : x ∈ U then v x hx else 0
-  have hμeq (x) (hx : x ∈ U) : μ x = a x hx := dite_eq_left hx
-  have hweq (x) (hx : x ∈ U) : w x = v x hx := dite_eq_left hx
-  have hlocal (x) (hx : x ∈ U) :
-      ContMDiffAt IC 𝓘(ℝ) ∞ μ x ∧
-      ContMDiffAt IC IC.tangent ∞
-        (fun y ↦ (⟨y, w y⟩ : TangentBundle IC (Metric.sphere (0 : E) 1 × ℝ))) x := by
-    obtain ⟨V, hVo, hxV, hVU, b, z, hb, hz, hprop⟩ :=
+  let P : ∀ x : Metric.sphere (0 : E) 1 × ℝ,
+      TangentSpace IC x → Prop := fun x w =>
+    ∃ μ : ℝ,
+      g.inner x w w = 1 ∧ ricciSharp g x w = μ • w ∧
+      (∀ z : TangentSpace IC x, g.inner x z z = 1 → μ ≤ ricciTensor g x z z) ∧
+      |μ| ≤ 5772 * ε ∧
+      Module.End.eigenspace (ricciSharp g x).toLinearMap μ = Submodule.span ℝ {w} ∧
+      0 < mvfderiv IC Prod.snd x w ∧
+      Real.sqrt ((roundCylinderMetric (E := E) (n := 2)).inner x
+        (w - cylinderAxis x) (w - cylinderAxis x)) ≤ 92354 * ε
+  have hlocal : ∀ x ∈ U, ∃ W : Set (Metric.sphere (0 : E) 1 × ℝ),
+      IsOpen W ∧ x ∈ W ∧ W ⊆ U ∧
+      ∃ s : ∀ y : Metric.sphere (0 : E) 1 × ℝ, TangentSpace IC y,
+        ContMDiffOn IC IC.tangent ∞
+          (fun y => (⟨y, s y⟩ : TangentBundle IC (Metric.sphere (0 : E) 1 × ℝ))) W ∧
+        ∀ y ∈ W, P y (s y) := by
+    intro x hx
+    obtain ⟨W, hWo, hxW, hWU, μ, w, hμ, hw, hprop⟩ :=
       exists_smooth_least_ricci_direction_on_roundCylinder g hU ε hε hsmall hx
-    have heq (y) (hy : y ∈ V) : μ y = b y ∧ w y = z y := by
-      have hyU := hVU hy
-      rw [hμeq y hyU, hweq y hyU]
-      obtain ⟨hzn, hze, hzm, _, hzs, hzp, _⟩ := hprop y hy
-      exact least_ricci_eigenpair_eq_of_positive_functional g y (mvfderiv IC Prod.snd y).toLinearMap
-        (a y hyU) (b y) (v y hyU) (z y) (hv y hyU) hzn (he y hyU) hze
-        (hmin y hyU) hzm hzs (hp y hyU) hzp
-    refine ⟨?_, ?_⟩
-    · exact (hb.congr (fun y hy ↦ (heq y hy).1)).contMDiffAt (hVo.mem_nhds hxV)
-    · exact (hz.congr (fun y hy ↦ by rw [(heq y hy).2])).contMDiffAt (hVo.mem_nhds hxV)
-  refine ⟨μ, w, (fun x hx ↦ (hlocal x hx).1.contMDiffWithinAt),
-    (fun x hx ↦ (hlocal x hx).2.contMDiffWithinAt), ?_⟩
+    exact ⟨W, hWo, hxW, hWU, w, hw, fun y hy => ⟨μ y, hprop y hy⟩⟩
+  have huniq : ∀ x, x ∈ U → ∀ ⦃v w : TangentSpace IC x⦄,
+      P x v → P x w → v = w := by
+    intro x _hx v w hv hw
+    obtain ⟨μ, hμ⟩ := hv
+    obtain ⟨ν, hν⟩ := hw
+    exact (least_ricci_eigenpair_eq_of_positive_functional g x
+      (mvfderiv IC Prod.snd x).toLinearMap μ ν v w
+      hμ.1 hν.1 hμ.2.1 hν.2.1 hμ.2.2.1 hν.2.2.1
+      hν.2.2.2.2.1 hμ.2.2.2.2.2.1 hν.2.2.2.2.2.1).2
+  obtain ⟨w, hw, hwP⟩ := exists_contMDiffSection_on_open_of_locally_unique
+    (I := IC) (F := EuclideanSpace ℝ (Fin 2) × ℝ)
+    (V := TangentSpace IC) (U := U) (P := P) hlocal huniq
+  let μ : Metric.sphere (0 : E) 1 × ℝ → ℝ := fun x =>
+    if hx : x ∈ U then Classical.choose (hwP x hx) else 0
+  have hμQ : ∀ x (hx : x ∈ U),
+      g.inner x (w x) (w x) = 1 ∧ ricciSharp g x (w x) = μ x • w x ∧
+      (∀ z : TangentSpace IC x, g.inner x z z = 1 → μ x ≤ ricciTensor g x z z) ∧
+      |μ x| ≤ 5772 * ε ∧
+      Module.End.eigenspace (ricciSharp g x).toLinearMap (μ x) = Submodule.span ℝ {w x} ∧
+      0 < mvfderiv IC Prod.snd x (w x) ∧
+      Real.sqrt ((roundCylinderMetric (E := E) (n := 2)).inner x
+        (w x - cylinderAxis x) (w x - cylinderAxis x)) ≤ 92354 * ε := by
+    intro x hx
+    have h := hwP x hx
+    simp only [μ, dite_eq_left hx, P] at h ⊢
+    exact Classical.choose_spec h
+  have hμ : ContMDiffOn IC 𝓘(ℝ) ∞ μ U := by
+    intro x hx
+    obtain ⟨W, hWo, hxW, hWU, μloc, wloc, hμloc, hwloc, hprop⟩ :=
+      exists_smooth_least_ricci_direction_on_roundCylinder g hU ε hε hsmall hx
+    have hw_local : ∀ᶠ y in 𝓝 x, w y = wloc y := by
+      filter_upwards [hWo.mem_nhds hxW] with y hy
+      exact huniq y (hWU hy) (hwP y (hWU hy)) ⟨μloc y, hprop y hy⟩
+    have hμ_local : ∀ᶠ y in 𝓝 x, μ y = μloc y := by
+      filter_upwards [hWo.mem_nhds hxW] with y hy
+      have hyU : y ∈ U := hWU hy
+      have hw_y : w y = wloc y := huniq y hyU (hwP y hyU) ⟨μloc y, hprop y hy⟩
+      have hμ_y := hμQ y hyU
+      have hμl := hprop y hy
+      rw [← hw_y] at hμl
+      exact (least_ricci_eigenpair_eq_of_positive_functional g y
+        (mvfderiv IC Prod.snd y).toLinearMap (μ y) (μloc y) (w y) (w y)
+        hμ_y.1 hμl.1 hμ_y.2.1 hμl.2.1 hμ_y.2.2.1 hμl.2.2.1
+        hμl.2.2.2.2.1 hμ_y.2.2.2.2.2.1 hμl.2.2.2.2.2.1).1
+    exact ((hμloc.contMDiffAt (hWo.mem_nhds hxW)).congr_of_eventuallyEq hμ_local).contMDiffWithinAt
+  refine ⟨μ, w, hμ, hw, ?_⟩
   intro x hx
-  rw [hμeq x hx, hweq x hx]
-  exact ⟨hv x hx, he x hx, hmin x hx, ha x hx, hs x hx, hp x hx, hd x hx⟩
+  exact hμQ x hx
 
 end DifferentialGeometry.Geometry.Curvature

@@ -36,8 +36,8 @@ theorem seqCenterD_dist_eq
       dist (seqCenterD hd P L k gamma) (X.obj (L.φ k)).basepoint := by
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
   have : ProperSpace (X.obj (L.φ k)).M := (P (L.φ k)).proper
-  unfold seqRadius seqCenterD seqCenter OrderedNet.netRadius
-  cases OrderedNet.netCenter (X.obj (L.φ k)).basepoint (hd.lambda D)
+  unfold seqRadius seqCenterD seqCenter Metric.OrderedNet.netRadius
+  cases Metric.OrderedNet.netCenter (X.obj (L.φ k)).basepoint (hd.lambda D)
       (hd.lambda_continuous D) gamma <;> simp
 
 omit [CompleteSpace E] in

@@ -11,8 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set Filter
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open _root_.Bundle Set Filter
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle

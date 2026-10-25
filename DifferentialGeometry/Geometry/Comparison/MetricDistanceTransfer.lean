@@ -5,9 +5,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open Bundle Filter Manifold MeasureTheory Set
+open Bundle Filter _root_.Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Riemannian
-open scoped _root_.Topology Manifold ContDiff ENNReal
+open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
 
 section Maps
 

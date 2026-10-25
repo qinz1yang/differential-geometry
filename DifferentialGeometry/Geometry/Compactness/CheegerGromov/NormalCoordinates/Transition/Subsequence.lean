@@ -13,7 +13,7 @@ open Filter _root_.Topology
 section HCGNormalTransition
 
 open Bundle
-open scoped Manifold ContDiff Bundle
+open scoped _root_.Manifold ContDiff Bundle
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Exponential

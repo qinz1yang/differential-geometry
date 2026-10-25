@@ -11,6 +11,7 @@ import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -241,6 +242,23 @@ theorem metricAlgebraicCurvatureTensorAt_lifted_mem_curvatureOperatorNonnegative
     exact (h n c v w).trans_eq (heval n c v w)
   · intro h n c v w
     exact (h n c v w).trans_eq (heval n c v w).symm
+
+omit [PseudoEMetricSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
+    [ConnectedSpace M] [SecondCountableTopology M] in
+theorem metricRm04_lifted_mem_sectionalNonnegativeCone_iff
+    (g : SmoothRiemannianMetric I M)
+    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    metricRm04At (I := I) (liftedMetric (I := I) g) x' ∈
+        tensor04SectionalNonnegativeCone (I := I) ↔
+      metricRm04At (I := I) g (proj x') ∈
+        tensor04SectionalNonnegativeCone (I := I) := by
+  rw [metricRm04At_mem_tensor04SectionalNonnegativeCone_iff,
+    metricRm04At_mem_tensor04SectionalNonnegativeCone_iff]
+  constructor
+  · intro h v w
+    exact (h v w).trans_eq (metricRm_lifted (I := I) g x' v w w v)
+  · intro h v w
+    exact (h v w).trans_eq (metricRm_lifted (I := I) g x' v w w v).symm
 
 omit [PseudoEMetricSpace M]
   [NeZero (Module.finrank ℝ E)]

@@ -2,6 +2,9 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Algebra.Order.Field.Pi
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
+import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Interval
+import DifferentialGeometry.Geometry.Geodesic.ParallelField
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -28,226 +31,17 @@ namespace PerpendicularFrameConstruction
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+private noncomputable def bilinLinear
+    (B : F →L[ℝ] F →L[ℝ] ℝ) : LinearMap.BilinForm ℝ F :=
+  LinearMap.mk₂ ℝ (fun x y => B x y)
+    (fun x y z => by simp [map_add, add_apply])
+    (fun c x y => by simp [map_smul, smul_apply])
+    (fun x y z => by simp [map_add])
+    (fun c x y => by simp [map_smul])
+
 private noncomputable def bGramSchmidt
     (B : F →L[ℝ] F →L[ℝ] ℝ) {m : ℕ} (v : Fin m → F) (i : Fin m) : F :=
-  let raw : F :=
-    v i - ∑ j : Fin i.val,
-      (B (v i) (bGramSchmidt B v ⟨j.val, lt_trans j.isLt i.isLt⟩)) •
-        bGramSchmidt B v ⟨j.val, lt_trans j.isLt i.isLt⟩
-  (Real.sqrt (B raw raw))⁻¹ • raw
-termination_by i.val
-decreasing_by exact j.isLt
-
-private noncomputable def bGramSchmidtRaw
-    (B : F →L[ℝ] F →L[ℝ] ℝ) {m : ℕ} (v : Fin m → F) (i : Fin m) : F :=
-  v i - ∑ j : Fin i.val,
-    (B (v i) (bGramSchmidt B v ⟨j.val, lt_trans j.isLt i.isLt⟩)) •
-      bGramSchmidt B v ⟨j.val, lt_trans j.isLt i.isLt⟩
-
-private lemma bGramSchmidt_eq
-    (B : F →L[ℝ] F →L[ℝ] ℝ) {m : ℕ} (v : Fin m → F) (i : Fin m) :
-    bGramSchmidt B v i =
-      (Real.sqrt (B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i)))⁻¹ •
-        bGramSchmidtRaw B v i := by
-  unfold bGramSchmidt bGramSchmidtRaw
-  rfl
-
-private lemma B_sum_right
-    (B : F →L[ℝ] F →L[ℝ] ℝ) (x : F)
-    {ι : Type*} (s : Finset ι) (w : ι → F) (c : ι → ℝ) :
-    B x (∑ k ∈ s, c k • w k) = ∑ k ∈ s, c k * B x (w k) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert a s has ih =>
-    rw [Finset.sum_insert has, Finset.sum_insert has, map_add,
-      show (B x) (c a • w a) = c a * B x (w a) from by
-        rw [map_smul, smul_eq_mul], ih]
-
-private lemma bGramSchmidt_self_norm
-    (B : F →L[ℝ] F →L[ℝ] ℝ)
-    (Bpos : ∀ x : F, x ≠ 0 → 0 < B x x)
-    {m : ℕ} (v : Fin m → F) (i : Fin m)
-    (hne : bGramSchmidtRaw B v i ≠ 0) :
-    B (bGramSchmidt B v i) (bGramSchmidt B v i) = 1 := by
-  have hpos : 0 < B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i) := Bpos _ hne
-  have hs_sq : Real.sqrt (B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i)) *
-      Real.sqrt (B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i)) =
-      B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i) :=
-    Real.mul_self_sqrt (le_of_lt hpos)
-  set s : ℝ := Real.sqrt (B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i)) with hs_def
-  have hei_eq : bGramSchmidt B v i = s⁻¹ • bGramSchmidtRaw B v i := by
-    rw [bGramSchmidt_eq B v i, ← hs_def]
-  rw [hei_eq]
-  have hsmul : B (s⁻¹ • bGramSchmidtRaw B v i) (s⁻¹ • bGramSchmidtRaw B v i) =
-      s⁻¹ * (s⁻¹ * B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i)) := by
-    have h1 : B (s⁻¹ • bGramSchmidtRaw B v i) = s⁻¹ • B (bGramSchmidtRaw B v i) := by
-      rw [map_smul]
-    rw [h1, smul_apply, smul_eq_mul]
-    rw [show (B (bGramSchmidtRaw B v i)) (s⁻¹ • bGramSchmidtRaw B v i) =
-        s⁻¹ * B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i) from by
-      rw [map_smul, smul_eq_mul]]
-  rw [hsmul]
-  rw [show s⁻¹ * (s⁻¹ * B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i)) =
-      (s * s)⁻¹ * B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i) from by
-    rw [mul_inv]; ring]
-  rw [hs_sq]; exact inv_mul_cancel₀ (ne_of_gt hpos)
-
-private theorem bGramSchmidt_orth_strong
-    (B : F →L[ℝ] F →L[ℝ] ℝ)
-    (Bsymm : ∀ x y : F, B x y = B y x)
-    (Bpos : ∀ x : F, x ≠ 0 → 0 < B x x)
-    {m : ℕ} (v : Fin m → F) (hLI : LinearIndependent ℝ v) :
-    ∀ k : ℕ, ∀ i : Fin m, i.val ≤ k →
-      bGramSchmidtRaw B v i ≠ 0 ∧
-      (∀ j : Fin m, j.val < i.val →
-        B (bGramSchmidt B v j) (bGramSchmidt B v i) = 0) ∧
-      B (bGramSchmidt B v i) (bGramSchmidt B v i) = 1 := by
-  classical
-  intro k
-  induction k with
-  | zero =>
-    intro i hi_le
-    have hi_val : i.val = 0 := Nat.le_zero.mp hi_le
-    have hempty : IsEmpty (Fin i.val) := by rw [hi_val]; exact Fin.isEmpty
-    have hraw : bGramSchmidtRaw B v i = v i := by
-      unfold bGramSchmidtRaw
-      rw [Finset.sum_eq_zero (fun j _ => hempty.elim j)]
-      simp
-    have hne : bGramSchmidtRaw B v i ≠ 0 := by rw [hraw]; exact hLI.ne_zero i
-    refine ⟨hne, ?_, ?_⟩
-    · intro j hj; rw [hi_val] at hj; omega
-    · exact bGramSchmidt_self_norm B Bpos v i hne
-  | succ k ih =>
-    intro i hi_le
-    by_cases hi_lt : i.val ≤ k
-    · exact ih i hi_lt
-    · have hi_eq : i.val = k + 1 := by omega
-      have ih_below : ∀ j : Fin m, j.val < i.val →
-          bGramSchmidtRaw B v j ≠ 0 ∧
-          (∀ j' : Fin m, j'.val < j.val →
-            B (bGramSchmidt B v j') (bGramSchmidt B v j) = 0) ∧
-          B (bGramSchmidt B v j) (bGramSchmidt B v j) = 1 :=
-        fun j hj => ih j (by omega)
-      have horth_raw : ∀ j : Fin m, j.val < i.val →
-          B (bGramSchmidt B v j) (bGramSchmidtRaw B v i) = 0 := by
-        intro j hj_lt
-        rw [show bGramSchmidtRaw B v i =
-            v i - ∑ j' : Fin i.val,
-              (B (v i) (bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩)) •
-                bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩ from rfl]
-        rw [map_sub]
-        rw [B_sum_right B (bGramSchmidt B v j) (Finset.univ : Finset (Fin i.val))
-            (fun j' => bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩)
-            (fun j' => B (v i)
-              (bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩))]
-        have hsum_eq :
-            ∑ j' ∈ (Finset.univ : Finset (Fin i.val)),
-                B (v i) (bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩) *
-                  B (bGramSchmidt B v j)
-                    (bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩) =
-              B (bGramSchmidt B v j) (v i) := by
-          set j_inFin : Fin i.val := ⟨j.val, hj_lt⟩
-          rw [Finset.sum_eq_single j_inFin]
-          · have hj_eq : (⟨j_inFin.val, lt_trans j_inFin.isLt i.isLt⟩ : Fin m) = j :=
-              Fin.ext rfl
-            rw [hj_eq, (ih_below j hj_lt).2.2, mul_one, Bsymm]
-          · intro j' _ hj'
-            have hj'_neq : j'.val ≠ j.val := fun h => hj' (Fin.ext h)
-            by_cases hcompare : j'.val < j.val
-            · have hzero := (ih_below j hj_lt).2.1
-                ⟨j'.val, lt_trans hcompare j.isLt⟩ hcompare
-              rw [show B (bGramSchmidt B v j)
-                  (bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩) =
-                  B (bGramSchmidt B v ⟨j'.val, lt_trans hcompare j.isLt⟩)
-                    (bGramSchmidt B v j) from by rw [Bsymm]]
-              rw [hzero, mul_zero]
-            · have hcompare' : j.val < j'.val :=
-                lt_of_le_of_ne (Nat.le_of_not_lt hcompare) hj'_neq.symm
-              have hzero := (ih_below ⟨j'.val, lt_trans j'.isLt i.isLt⟩ j'.isLt).2.1
-                j hcompare'
-              rw [hzero, mul_zero]
-          · intro h; exact absurd (Finset.mem_univ j_inFin) h
-        rw [hsum_eq, Bsymm (bGramSchmidt B v j) (v i)]; ring
-      have hraw_ne : bGramSchmidtRaw B v i ≠ 0 := by
-        intro hraw_zero
-        have hv_eq : v i =
-            ∑ j' : Fin i.val,
-              (B (v i) (bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩)) •
-                bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩ := by
-          have h_eq : v i -
-              ∑ j' : Fin i.val,
-                (B (v i) (bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩)) •
-                  bGramSchmidt B v ⟨j'.val, lt_trans j'.isLt i.isLt⟩ = 0 := by
-            simpa [bGramSchmidtRaw] using hraw_zero
-          exact sub_eq_zero.mp h_eq
-        have h_e_in_span : ∀ kk : ℕ, ∀ mm : Fin m, mm.val ≤ kk → mm.val < i.val →
-            bGramSchmidt B v mm ∈
-              Submodule.span ℝ
-                ((fun n : Fin i.val => v ⟨n.val, lt_trans n.isLt i.isLt⟩) '' Set.univ) := by
-          intro kk
-          induction kk with
-          | zero =>
-            intro mm hm_le hm_lt
-            have hm_val : mm.val = 0 := Nat.le_zero.mp hm_le
-            have hempty : IsEmpty (Fin mm.val) := by rw [hm_val]; exact Fin.isEmpty
-            rw [bGramSchmidt_eq B v mm]
-            apply Submodule.smul_mem
-            have hraw_mm : bGramSchmidtRaw B v mm = v mm := by
-              unfold bGramSchmidtRaw
-              rw [Finset.sum_eq_zero (fun j _ => hempty.elim j)]; simp
-            rw [hraw_mm]
-            apply Submodule.subset_span
-            exact ⟨⟨mm.val, hm_lt⟩, Set.mem_univ _, rfl⟩
-          | succ kk ih_kk =>
-            intro mm hm_le hm_lt
-            by_cases hcase : mm.val ≤ kk
-            · exact ih_kk mm hcase hm_lt
-            · rw [bGramSchmidt_eq B v mm]
-              apply Submodule.smul_mem
-              unfold bGramSchmidtRaw
-              apply Submodule.sub_mem
-              · apply Submodule.subset_span
-                exact ⟨⟨mm.val, hm_lt⟩, Set.mem_univ _, rfl⟩
-              · apply Submodule.sum_mem
-                intro j _
-                apply Submodule.smul_mem
-                have hj_in : j.val < i.val := lt_trans j.isLt hm_lt
-                have hj_le : j.val ≤ kk := by have := j.isLt; omega
-                exact ih_kk ⟨j.val, lt_trans j.isLt mm.isLt⟩ hj_le hj_in
-        have hvi_in_span : v i ∈
-            Submodule.span ℝ
-              ((fun n : Fin i.val => v ⟨n.val, lt_trans n.isLt i.isLt⟩) '' Set.univ) := by
-          rw [hv_eq]
-          apply Submodule.sum_mem
-          intro j' _
-          apply Submodule.smul_mem
-          have hj'_le : j'.val ≤ k := by have := j'.isLt; omega
-          exact h_e_in_span k ⟨j'.val, lt_trans j'.isLt i.isLt⟩ hj'_le j'.isLt
-        have hset_eq :
-            ((fun n : Fin i.val => v ⟨n.val, lt_trans n.isLt i.isLt⟩) '' Set.univ) =
-              (v '' {n : Fin m | n.val < i.val}) := by
-          ext x
-          constructor
-          · rintro ⟨n, _, rfl⟩
-            exact ⟨⟨n.val, lt_trans n.isLt i.isLt⟩, n.isLt, rfl⟩
-          · rintro ⟨n, hn, rfl⟩
-            exact ⟨⟨n.val, hn⟩, Set.mem_univ _, rfl⟩
-        rw [hset_eq] at hvi_in_span
-        have hi_notin : i ∉ {n : Fin m | n.val < i.val} := by simp [Set.mem_ofPred_eq]
-        exact hLI.notMem_span_image hi_notin hvi_in_span
-      set s : ℝ := Real.sqrt (B (bGramSchmidtRaw B v i) (bGramSchmidtRaw B v i))
-        with hs_def
-      have hei_eq : bGramSchmidt B v i = s⁻¹ • bGramSchmidtRaw B v i := by
-        rw [bGramSchmidt_eq B v i, ← hs_def]
-      refine ⟨hraw_ne, ?_, ?_⟩
-      · intro j hj_lt
-        rw [hei_eq,
-          show (B (bGramSchmidt B v j)) (s⁻¹ • bGramSchmidtRaw B v i) =
-            s⁻¹ * B (bGramSchmidt B v j) (bGramSchmidtRaw B v i) from by
-          rw [map_smul, smul_eq_mul]]
-        rw [horth_raw j hj_lt, mul_zero]
-      · exact bGramSchmidt_self_norm B Bpos v i hraw_ne
+  GramSchmidt.gramSchmidt (bilinLinear B) v i
 
 private theorem bGramSchmidt_orthonormal
     (B : F →L[ℝ] F →L[ℝ] ℝ)
@@ -255,32 +49,15 @@ private theorem bGramSchmidt_orthonormal
     (Bpos : ∀ x : F, x ≠ 0 → 0 < B x x)
     {m : ℕ} (v : Fin m → F) (hLI : LinearIndependent ℝ v) (i j : Fin m) :
     B (bGramSchmidt B v i) (bGramSchmidt B v j) = if i = j then 1 else 0 := by
-  classical
-  rcases Nat.lt_trichotomy i.val j.val with hlt | heq | hgt
-  · have h := bGramSchmidt_orth_strong B Bsymm Bpos v hLI j.val j (le_refl _)
-    have hne : i ≠ j := fun h_eq => by rw [h_eq] at hlt; omega
-    rw [ite_eq_right hne]; exact h.2.1 i hlt
-  · have hij : i = j := Fin.ext heq
-    rw [ite_eq_left hij, ← hij]
-    exact (bGramSchmidt_orth_strong B Bsymm Bpos v hLI i.val i (le_refl _)).2.2
-  · have h := bGramSchmidt_orth_strong B Bsymm Bpos v hLI i.val i (le_refl _)
-    have hne : i ≠ j := fun h_eq => by rw [h_eq] at hgt; omega
-    rw [ite_eq_right hne, Bsymm]; exact h.2.1 j hgt
+  simpa [bGramSchmidt, bilinLinear] using
+    GramSchmidt.orthonormal (B := bilinLinear B) Bsymm Bpos v hLI i j
 
 private theorem bGramSchmidt_mem
     (B : F →L[ℝ] F →L[ℝ] ℝ) {m : ℕ} (v : Fin m → F)
     (W : Submodule ℝ F) (hv : ∀ k, v k ∈ W) (i : Fin m) :
     bGramSchmidt B v i ∈ W := by
-  classical
-  induction hk : i.val using Nat.strong_induction_on generalizing i with
-  | _ n ih =>
-    subst hk
-    rw [bGramSchmidt_eq B v i]
-    apply Submodule.smul_mem
-    unfold bGramSchmidtRaw
-    refine W.sub_mem (hv i) (Submodule.sum_mem _ ?_)
-    intro j _
-    exact Submodule.smul_mem _ _ (ih j.val j.isLt ⟨j.val, lt_trans j.isLt i.isLt⟩ rfl)
+  simpa [bGramSchmidt] using
+    GramSchmidt.mem_span (B := bilinLinear B) v W hv i
 
 end PerpendicularFrameConstruction
 
@@ -363,164 +140,8 @@ theorem perp_to_velocity_preserved_of_parallel
     (hPerp0 : g.inner (γ 0) (V 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) = 0) :
     ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t) (V t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E) = 0 := by
-  classical
-  set velocity : ℝ → ∀ s, TangentSpace I (γ s) :=
-    fun _ s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E) with hvel_def
-  set f : ℝ → ℝ := fun t => g.inner (γ t) (V t)
-    (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E) with hf_def
-  have hlocal : ∀ t₀ ∈ Set.Icc (0 : ℝ) L, HasDerivAt f 0 t₀ := by
-    intro t₀ ht₀
-    set α : M := γ t₀ with hα_def
-    set Vrep : ℝ → E := chartRepAt (I := I) γ V t₀ with hVrep_def
-    set urep : ℝ → E :=
-      chartRepAt (I := I) γ (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t₀ with hurep_def
-    have hbase_t₀ : γ t₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-      rw [TangentBundle.trivializationAt_baseSet]
-      exact mem_chart_source H (γ t₀)
-    have hbaseSet_open : IsOpen (trivializationAt E (TangentSpace I) α).baseSet :=
-      (trivializationAt E (TangentSpace I) α).open_baseSet
-    have hsrc_open : IsOpen {s : ℝ | γ s ∈ (trivializationAt E (TangentSpace I) α).baseSet} :=
-      hbaseSet_open.preimage hγ.continuous
-    have hsrc_mem : {s : ℝ | γ s ∈ (trivializationAt E (TangentSpace I) α).baseSet} ∈ 𝓝 t₀ :=
-      hsrc_open.mem_nhds hbase_t₀
-    have hVround : ∀ s ∈ {s : ℝ | γ s ∈ (trivializationAt E (TangentSpace I) α).baseSet},
-        (trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (Vrep s) = V s := by
-      intro s hs
-      simpa [hVrep_def, chartRepAt_apply] using
-        (trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt
-          (R := ℝ) hs (V s)
-    have huround : ∀ s ∈ {s : ℝ | γ s ∈ (trivializationAt E (TangentSpace I) α).baseSet},
-        (trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (urep s) =
-          (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E) := by
-      intro s hs
-      simpa [hurep_def, chartRepAt_apply] using
-        (trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt
-          (R := ℝ) hs ((mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E))
-    have hf_eq : f =ᶠ[𝓝 t₀]
-        fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ Vrep urep s := by
-      filter_upwards [hsrc_mem] with s hs
-      have hVs := hVround s hs
-      have hus := huround s hs
-      have : f s = g.inner (γ s)
-          ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (Vrep s))
-          ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (urep s)) := by
-        rw [hf_def]; rw [hVs, hus]
-      rw [this, inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g α (Vrep s) (urep s)]
-      rw [AlongCurve.chartGramAlongCurve_def]
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      have hinv : (extChartAt I α).symm (chartCurve (I := I) α γ s) = γ s := by
-        rw [chartCurve_def]
-        refine (extChartAt I α).left_inv ?_
-        rw [extChartAt_source_eq_chartAt_source (I := I)]
-        rw [TangentBundle.trivializationAt_baseSet] at hs
-        exact hs
-      rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_def, hinv]
-    have hu_hasDerivAt :
-        HasDerivAt (chartCurve (I := I) α γ)
-          (deriv (chartCurve (I := I) α γ) t₀) t₀ := by
-      have hcd : ContDiffAt ℝ ∞ (chartCurve (I := I) α γ) t₀ := by
-        have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
-            ((extChartAt I α) ∘ γ) t₀ := by
-          have hφ : ContMDiffAt I 𝓘(ℝ, E) ∞ (extChartAt I α) (γ t₀) :=
-            contMDiffAt_extChartAt (I := I) (x := α) (n := ∞)
-          exact hφ.comp t₀ (hγ.contMDiffAt)
-        exact contMDiffAt_iff_contDiffAt.mp hmdiff
-      exact (hcd.differentiableAt (by simp)).hasDerivAt
-    have hmem_int : chartCurve (I := I) α γ t₀ ∈ interior (extChartAt I α).target := by
-      have hxsrc : γ t₀ ∈ (extChartAt I α).source := by
-        rw [extChartAt_source]; exact mem_chart_source H (γ t₀)
-      exact
-        Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
-        (I := I) α ((extChartAt I α).map_source hxsrc)
-    have hVrep_hasDerivAt : HasDerivAt Vrep (deriv Vrep t₀) t₀ :=
-      ((hVdiff t₀ ht₀).hasDerivAt)
-    set U : Set ℝ := γ ⁻¹' (chartAt H α).source with hU_def
-    have hU_open : IsOpen U := (chartAt H α).open_source.preimage hγ.continuous
-    have ht₀_U : t₀ ∈ U := by
-      rw [hU_def, Set.mem_preimage]; exact mem_chart_source H (γ t₀)
-    have hU_nhds : U ∈ 𝓝 t₀ := hU_open.mem_nhds ht₀_U
-    have hu_cdiffOn : ContDiffOn ℝ ∞ (chartCurve (I := I) α γ) U := by
-      have h_comp_mdiff :
-          ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ ((extChartAt I α) ∘ γ) U := by
-        have hφ : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α) (chartAt H α).source :=
-          contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)
-        have hγU : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ γ U := hγ.contMDiffOn
-        have hmaps : Set.MapsTo γ U (chartAt H α).source := fun s hs => hs
-        exact hφ.comp hγU hmaps
-      have hfun : (chartCurve (I := I) α γ) = ((extChartAt I α) ∘ γ) := rfl
-      rw [hfun]
-      exact contMDiffOn_iff_contDiffOn.mp h_comp_mdiff
-    have hurep_eqOn : Set.EqOn urep (deriv (chartCurve (I := I) α γ)) U := by
-      intro s hs
-      have hs' : γ s ∈ (chartAt H α).source := hs
-      rw [hurep_def, chartRepAt_apply]
-      rw [MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv
-        (I := I) (M := M) (γ := γ) hγ α (t := s) hs']
-      rfl
-    have hurep_eq : urep =ᶠ[𝓝 t₀] deriv (chartCurve (I := I) α γ) :=
-      hurep_eqOn.eventuallyEq_of_mem hU_nhds
-    have hu_deriv_hasDerivAt :
-        HasDerivAt (deriv (chartCurve (I := I) α γ))
-          (deriv (deriv (chartCurve (I := I) α γ)) t₀) t₀ := by
-      have hderiv_u_cdiffOn :
-          ContDiffOn ℝ ∞ (deriv (chartCurve (I := I) α γ)) U :=
-        hu_cdiffOn.deriv_of_isOpen hU_open (by exact_mod_cast (le_refl (∞ : WithTop ℕ∞)))
-      exact ((hderiv_u_cdiffOn.differentiableOn (by simp) t₀ ht₀_U).differentiableAt
-        hU_nhds).hasDerivAt
-    have hurep_hasDerivAt : HasDerivAt urep (deriv (deriv (chartCurve (I := I) α γ)) t₀) t₀ :=
-      hu_deriv_hasDerivAt.congr_of_eventuallyEq hurep_eq
-    have hgram :=
-      AlongCurve.chartGramAlongCurve_hasDerivAt_covariant (I := I) g α γ Vrep urep
-        (uPrime := fun _ => deriv (chartCurve (I := I) α γ) t₀)
-        (Vprime := fun _ => deriv Vrep t₀)
-        (Wprime := fun _ => deriv (deriv (chartCurve (I := I) α γ)) t₀)
-        hu_hasDerivAt hmem_int hVrep_hasDerivAt hurep_hasDerivAt
-    have hcorrV :
-        deriv Vrep t₀ +
-          chartChristoffelContraction (I := I) g α
-            (deriv (chartCurve (I := I) α γ) t₀) (Vrep t₀)
-            (chartCurve (I := I) α γ t₀) = 0 := by
-      have : chartCovDerivAlong (I := I) g α γ Vrep t₀ = 0 := by
-        rw [hα_def, hVrep_def]
-        exact (covDerivAlong_eq_zero_iff (I := I) g γ V t₀).mp (hVpar t₀ ht₀)
-      rw [chartCovDerivAlong_def] at this
-      exact this
-    have hcorru :
-        deriv (deriv (chartCurve (I := I) α γ)) t₀ +
-          chartChristoffelContraction (I := I) g α
-            (deriv (chartCurve (I := I) α γ) t₀) (urep t₀)
-            (chartCurve (I := I) α γ t₀) = 0 := by
-      have hgeoeq := hgeo.hasGeodesicEquationAt t₀
-      have hvel0 :
-          covDerivAlong (I := I) g γ
-            (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t₀ = 0 :=
-        (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt (I := I) g γ t₀ hγ).mpr hgeoeq
-      have hchart0 : chartCovDerivAlong (I := I) g α γ urep t₀ = 0 := by
-        rw [hα_def, hurep_def]
-        exact (covDerivAlong_eq_zero_iff (I := I) g γ
-          (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t₀).mp hvel0
-      rw [chartCovDerivAlong_def] at hchart0
-      rw [hurep_eq.deriv_eq] at hchart0
-      exact hchart0
-    have hderiv0 : HasDerivAt
-        (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ Vrep urep s) 0 t₀ := by
-      convert hgram using 1
-      simp only [hcorrV, hcorru]
-      simp
-    exact hderiv0.congr_of_eventuallyEq hf_eq
-  have hcont : ContinuousOn f (Set.Icc 0 L) :=
-    fun t ht => ((hlocal t ht).continuousAt).continuousWithinAt
-  have hderivWithin : ∀ x ∈ Set.Ico (0 : ℝ) L, HasDerivWithinAt f 0 (Set.Ici x) x := by
-    intro x hx
-    exact (hlocal x (Set.mem_Icc_of_Ico hx)).hasDerivWithinAt
-  have hconst : ∀ x ∈ Set.Icc (0 : ℝ) L, f x = f 0 :=
-    constant_of_has_deriv_right_zero hcont hderivWithin
-  intro t ht
-  have hft := hconst t ht
-  rw [hf_def] at hft
-  simp only at hft
-  rw [hft]
-  exact hPerp0
+  exact inner_velocity_eq_zero_of_parallel_of_geodesic (I := I) g γ hγ
+    (fun t _ => hgeo t) V hVdiff hVpar hPerp0
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in
@@ -670,107 +291,21 @@ theorem contMDiff_smul_bundleField_perp
 theorem exists_cutoff_one_on_Icc_supported_Ioo {L δ : ℝ} (hδ : 0 < δ) :
     ∃ χ : ℝ → ℝ, ContDiff ℝ (∞ : WithTop ℕ∞) χ ∧ Set.EqOn χ 1 (Set.Icc 0 L) ∧
       tsupport χ ⊆ Set.Ioo (-δ : ℝ) (L + δ) ∧ ∀ x, χ x ∈ Set.Icc (0 : ℝ) 1 := by
-  have hδ2 : (0 : ℝ) < δ / 2 := by linarith
-  have hclosed_t : IsClosed (Set.Icc (0 : ℝ) L) := isClosed_Icc
-  have hclosed_s : IsClosed ((Set.Ioo (-(δ / 2) : ℝ) (L + δ / 2))ᶜ) :=
-    isOpen_Ioo.isClosed_compl
-  have hdisj : Disjoint ((Set.Ioo (-(δ / 2) : ℝ) (L + δ / 2))ᶜ) (Set.Icc 0 L) := by
-    rw [Set.disjoint_compl_left_iff_subset]
-    intro x hx
-    obtain ⟨h1, h2⟩ := hx
-    exact ⟨by linarith, by linarith⟩
-  obtain ⟨f, hf0, hf1, hfIcc⟩ :=
-    exists_contMDiffMap_zero_one_of_isClosed 𝓘(ℝ, ℝ) (n := (⊤ : ℕ∞)) hclosed_s hclosed_t hdisj
-  refine ⟨f, ?_, hf1, ?_, hfIcc⟩
-  · have hcd : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (f : ℝ → ℝ) := by
-      rw [← contMDiff_iff_contDiff]; exact f.contMDiff
-    exact hcd
-  · have hsupp : Function.support (f : ℝ → ℝ) ⊆ Set.Ioo (-(δ / 2) : ℝ) (L + δ / 2) := by
-      intro x hx
-      by_contra hxc
-      exact hx (hf0 hxc)
-    have hclosure : tsupport (f : ℝ → ℝ) ⊆ Set.Icc (-(δ / 2) : ℝ) (L + δ / 2) := by
-      rw [tsupport]
-      exact closure_minimal (hsupp.trans Set.Ioo_subset_Icc_self) isClosed_Icc
-    refine hclosure.trans ?_
-    intro x hx
-    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  exact DifferentialGeometry.Analysis.exists_contDiff_eqOn_one_tsupport_subset_Ioo
+    (a := 0) (b := L) (a' := -δ) (b' := L + δ) (by linarith) (by linarith)
 
 theorem exists_time_window_clip {a b lam : ℝ}
     (ellipticity_pos : 0 < lam) (ha : -lam < a) (hb : b < lam) :
     ∃ tau : ℝ → ℝ, ContDiff ℝ (∞ : WithTop ℕ∞) tau ∧
       Set.EqOn tau id (Set.Icc a b) ∧ ∀ t, |tau t| ≤ lam := by
-  have hclosed_t : IsClosed (Set.Icc a b) := isClosed_Icc
-  have hclosed_s : IsClosed ((Set.Ioo (-lam : ℝ) lam)ᶜ) := isOpen_Ioo.isClosed_compl
-  have hdisj : Disjoint ((Set.Ioo (-lam : ℝ) lam)ᶜ) (Set.Icc a b) := by
-    rw [Set.disjoint_compl_left_iff_subset]
-    intro x hx
-    exact ⟨lt_of_lt_of_le ha hx.1, lt_of_le_of_lt hx.2 hb⟩
-  obtain ⟨χ, hχ0, hχ1, hχIcc⟩ :=
-    exists_contMDiffMap_zero_one_of_isClosed 𝓘(ℝ, ℝ) (n := (⊤ : ℕ∞))
-      hclosed_s hclosed_t hdisj
-  refine ⟨fun t => χ t * t, ?_, ?_, ?_⟩
-  · have hcd : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (χ : ℝ → ℝ) := by
-      rw [← contMDiff_iff_contDiff]
-      exact χ.contMDiff
-    exact hcd.mul contDiff_id
-  · intro t ht
-    change χ t * t = t
-    rw [hχ1 ht]
-    simp
-  · intro t
-    change |χ t * t| ≤ lam
-    by_cases htΩ : t ∈ Set.Ioo (-lam : ℝ) lam
-    · have hχ_abs : |χ t| ≤ 1 := by
-        rw [abs_of_nonneg (hχIcc t).1]
-        exact (hχIcc t).2
-      have ht_abs : |t| ≤ lam := by
-        rw [abs_le]
-        exact ⟨le_of_lt htΩ.1, le_of_lt htΩ.2⟩
-      calc
-        |χ t * t| = |χ t| * |t| := abs_mul _ _
-        _ ≤ 1 * lam :=
-          mul_le_mul hχ_abs ht_abs (abs_nonneg _) (by norm_num)
-        _ = lam := one_mul _
-    · have hχ_zero : χ t = 0 := hχ0 htΩ
-      simpa [hχ_zero] using ellipticity_pos.le
+  exact DifferentialGeometry.Analysis.exists_contDiff_eq_on_id_abs_le
+    (a := a) (b := b) (lam := lam) ellipticity_pos ha hb
 
 theorem exists_time_clip {L lam : ℝ} (hL : 0 ≤ L) (hlam : L < lam) :
     ∃ tau : ℝ → ℝ, ContDiff ℝ (∞ : WithTop ℕ∞) tau ∧
       Set.EqOn tau id (Set.Icc 0 L) ∧ ∀ t, |tau t| ≤ lam := by
-  set delta : ℝ := (lam - L) / 2 with hdelta_def
-  have hdelta_pos : 0 < delta := by rw [hdelta_def]; linarith
-  have ellipticity_pos : 0 < lam := lt_of_le_of_lt hL hlam
-  obtain ⟨chi, hchi_cd, hchi_one, hchi_support, hchi_range⟩ :=
-    exists_cutoff_one_on_Icc_supported_Ioo (L := L) hdelta_pos
-  refine ⟨fun t => chi t * t, hchi_cd.mul contDiff_id, ?_, ?_⟩
-  · intro t ht
-    change chi t * t = t
-    rw [hchi_one ht]
-    simp
-  · intro t
-    change |chi t * t| ≤ lam
-    by_cases htΩ : t ∈ Set.Ioo (-delta : ℝ) (L + delta)
-    · have hchi_abs : |chi t| ≤ 1 := by
-        rw [abs_of_nonneg (hchi_range t).1]
-        exact (hchi_range t).2
-      have hdelta_le : delta ≤ L + delta := by linarith
-      have ht_abs : |t| < L + delta := by
-        rw [abs_lt]
-        exact ⟨lt_of_le_of_lt (neg_le_neg hdelta_le) htΩ.1, htΩ.2⟩
-      exact le_of_lt (by
-      calc
-        |chi t * t| = |chi t| * |t| := abs_mul _ _
-        _ ≤ 1 * (L + delta) :=
-          mul_le_mul hchi_abs (le_of_lt ht_abs) (abs_nonneg _) (by norm_num)
-        _ = L + delta := one_mul _
-        _ < lam := by rw [hdelta_def]; linarith)
-    · have hnot_tsupport : t ∉ tsupport chi := fun h => htΩ (hchi_support h)
-      have hchi_zero : chi t = 0 := by
-        have hnot_support : t ∉ Function.support chi := fun h =>
-          hnot_tsupport (subset_closure h)
-        simpa [Function.support] using hnot_support
-      simpa [hchi_zero] using ellipticity_pos.le
+  exact DifferentialGeometry.Analysis.exists_contDiff_eq_on_id_abs_le
+    (a := 0) (b := L) (lam := lam) (by linarith) (by linarith) hlam
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem perp_to_velocity_preserved_on
@@ -784,162 +319,8 @@ theorem perp_to_velocity_preserved_on
     (hPerp0 : g.inner (γ 0) (V 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) = 0) :
     ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t) (V t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E) = 0 := by
-  classical
-  set f : ℝ → ℝ := fun t => g.inner (γ t) (V t)
-    (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E) with hf_def
-  have hlocal : ∀ t₀ ∈ Set.Icc (0 : ℝ) L, HasDerivAt f 0 t₀ := by
-    intro t₀ ht₀
-    set α : M := γ t₀ with hα_def
-    set Vrep : ℝ → E := chartRepAt (I := I) γ V t₀ with hVrep_def
-    set urep : ℝ → E :=
-      chartRepAt (I := I) γ (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t₀ with hurep_def
-    have hbase_t₀ : γ t₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-      rw [TangentBundle.trivializationAt_baseSet]
-      exact mem_chart_source H (γ t₀)
-    have hbaseSet_open : IsOpen (trivializationAt E (TangentSpace I) α).baseSet :=
-      (trivializationAt E (TangentSpace I) α).open_baseSet
-    have hsrc_open : IsOpen {s : ℝ | γ s ∈ (trivializationAt E (TangentSpace I) α).baseSet} :=
-      hbaseSet_open.preimage hγ.continuous
-    have hsrc_mem : {s : ℝ | γ s ∈ (trivializationAt E (TangentSpace I) α).baseSet} ∈ 𝓝 t₀ :=
-      hsrc_open.mem_nhds hbase_t₀
-    have hVround : ∀ s ∈ {s : ℝ | γ s ∈ (trivializationAt E (TangentSpace I) α).baseSet},
-        (trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (Vrep s) = V s := by
-      intro s hs
-      simpa [hVrep_def, chartRepAt_apply] using
-        (trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt
-          (R := ℝ) hs (V s)
-    have huround : ∀ s ∈ {s : ℝ | γ s ∈ (trivializationAt E (TangentSpace I) α).baseSet},
-        (trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (urep s) =
-          (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E) := by
-      intro s hs
-      simpa [hurep_def, chartRepAt_apply] using
-        (trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt
-          (R := ℝ) hs ((mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E))
-    have hf_eq : f =ᶠ[𝓝 t₀]
-        fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ Vrep urep s := by
-      filter_upwards [hsrc_mem] with s hs
-      have hVs := hVround s hs
-      have hus := huround s hs
-      have : f s = g.inner (γ s)
-          ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (Vrep s))
-          ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ s) (urep s)) := by
-        rw [hf_def]; rw [hVs, hus]
-      rw [this, inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g α (Vrep s) (urep s)]
-      rw [AlongCurve.chartGramAlongCurve_def]
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      have hinv : (extChartAt I α).symm (chartCurve (I := I) α γ s) = γ s := by
-        rw [chartCurve_def]
-        refine (extChartAt I α).left_inv ?_
-        rw [extChartAt_source_eq_chartAt_source (I := I)]
-        rw [TangentBundle.trivializationAt_baseSet] at hs
-        exact hs
-      rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_def, hinv]
-    have hu_hasDerivAt :
-        HasDerivAt (chartCurve (I := I) α γ)
-          (deriv (chartCurve (I := I) α γ) t₀) t₀ := by
-      have hcd : ContDiffAt ℝ ∞ (chartCurve (I := I) α γ) t₀ := by
-        have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
-            ((extChartAt I α) ∘ γ) t₀ := by
-          have hφ : ContMDiffAt I 𝓘(ℝ, E) ∞ (extChartAt I α) (γ t₀) :=
-            contMDiffAt_extChartAt (I := I) (x := α) (n := ∞)
-          exact hφ.comp t₀ (hγ.contMDiffAt)
-        exact contMDiffAt_iff_contDiffAt.mp hmdiff
-      exact (hcd.differentiableAt (by simp)).hasDerivAt
-    have hmem_int : chartCurve (I := I) α γ t₀ ∈ interior (extChartAt I α).target := by
-      have hxsrc : γ t₀ ∈ (extChartAt I α).source := by
-        rw [extChartAt_source]; exact mem_chart_source H (γ t₀)
-      exact
-        Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
-        (I := I) α ((extChartAt I α).map_source hxsrc)
-    have hVrep_hasDerivAt : HasDerivAt Vrep (deriv Vrep t₀) t₀ :=
-      ((hVdiff t₀ ht₀).hasDerivAt)
-    set U : Set ℝ := γ ⁻¹' (chartAt H α).source with hU_def
-    have hU_open : IsOpen U := (chartAt H α).open_source.preimage hγ.continuous
-    have ht₀_U : t₀ ∈ U := by
-      rw [hU_def, Set.mem_preimage]; exact mem_chart_source H (γ t₀)
-    have hU_nhds : U ∈ 𝓝 t₀ := hU_open.mem_nhds ht₀_U
-    have hu_cdiffOn : ContDiffOn ℝ ∞ (chartCurve (I := I) α γ) U := by
-      have h_comp_mdiff :
-          ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ ((extChartAt I α) ∘ γ) U := by
-        have hφ : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α) (chartAt H α).source :=
-          contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)
-        have hγU : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ γ U := hγ.contMDiffOn
-        have hmaps : Set.MapsTo γ U (chartAt H α).source := fun s hs => hs
-        exact hφ.comp hγU hmaps
-      have hfun : (chartCurve (I := I) α γ) = ((extChartAt I α) ∘ γ) := rfl
-      rw [hfun]
-      exact contMDiffOn_iff_contDiffOn.mp h_comp_mdiff
-    have hurep_eqOn : Set.EqOn urep (deriv (chartCurve (I := I) α γ)) U := by
-      intro s hs
-      have hs' : γ s ∈ (chartAt H α).source := hs
-      rw [hurep_def, chartRepAt_apply]
-      rw [MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv
-        (I := I) (M := M) (γ := γ) hγ α (t := s) hs']
-      rfl
-    have hurep_eq : urep =ᶠ[𝓝 t₀] deriv (chartCurve (I := I) α γ) :=
-      hurep_eqOn.eventuallyEq_of_mem hU_nhds
-    have hu_deriv_hasDerivAt :
-        HasDerivAt (deriv (chartCurve (I := I) α γ))
-          (deriv (deriv (chartCurve (I := I) α γ)) t₀) t₀ := by
-      have hderiv_u_cdiffOn :
-          ContDiffOn ℝ ∞ (deriv (chartCurve (I := I) α γ)) U :=
-        hu_cdiffOn.deriv_of_isOpen hU_open (by exact_mod_cast (le_refl (∞ : WithTop ℕ∞)))
-      exact ((hderiv_u_cdiffOn.differentiableOn (by simp) t₀ ht₀_U).differentiableAt
-        hU_nhds).hasDerivAt
-    have hurep_hasDerivAt : HasDerivAt urep (deriv (deriv (chartCurve (I := I) α γ)) t₀) t₀ :=
-      hu_deriv_hasDerivAt.congr_of_eventuallyEq hurep_eq
-    have hgram :=
-      AlongCurve.chartGramAlongCurve_hasDerivAt_covariant (I := I) g α γ Vrep urep
-        (uPrime := fun _ => deriv (chartCurve (I := I) α γ) t₀)
-        (Vprime := fun _ => deriv Vrep t₀)
-        (Wprime := fun _ => deriv (deriv (chartCurve (I := I) α γ)) t₀)
-        hu_hasDerivAt hmem_int hVrep_hasDerivAt hurep_hasDerivAt
-    have hcorrV :
-        deriv Vrep t₀ +
-          chartChristoffelContraction (I := I) g α
-            (deriv (chartCurve (I := I) α γ) t₀) (Vrep t₀)
-            (chartCurve (I := I) α γ t₀) = 0 := by
-      have : chartCovDerivAlong (I := I) g α γ Vrep t₀ = 0 := by
-        rw [hα_def, hVrep_def]
-        exact (covDerivAlong_eq_zero_iff (I := I) g γ V t₀).mp (hVpar t₀ ht₀)
-      rw [chartCovDerivAlong_def] at this
-      exact this
-    have hcorru :
-        deriv (deriv (chartCurve (I := I) α γ)) t₀ +
-          chartChristoffelContraction (I := I) g α
-            (deriv (chartCurve (I := I) α γ) t₀) (urep t₀)
-            (chartCurve (I := I) α γ t₀) = 0 := by
-      have hgeoeq := hgeo.hasGeodesicEquationAt ht₀
-      have hvel0 :
-          covDerivAlong (I := I) g γ
-            (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t₀ = 0 :=
-        (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt (I := I) g γ t₀ hγ).mpr hgeoeq
-      have hchart0 : chartCovDerivAlong (I := I) g α γ urep t₀ = 0 := by
-        rw [hα_def, hurep_def]
-        exact (covDerivAlong_eq_zero_iff (I := I) g γ
-          (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t₀).mp hvel0
-      rw [chartCovDerivAlong_def] at hchart0
-      rw [hurep_eq.deriv_eq] at hchart0
-      exact hchart0
-    have hderiv0 : HasDerivAt
-        (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ Vrep urep s) 0 t₀ := by
-      convert hgram using 1
-      simp only [hcorrV, hcorru]
-      simp
-    exact hderiv0.congr_of_eventuallyEq hf_eq
-  have hcont : ContinuousOn f (Set.Icc 0 L) :=
-    fun t ht => ((hlocal t ht).continuousAt).continuousWithinAt
-  have hderivWithin : ∀ x ∈ Set.Ico (0 : ℝ) L, HasDerivWithinAt f 0 (Set.Ici x) x := by
-    intro x hx
-    exact (hlocal x (Set.mem_Icc_of_Ico hx)).hasDerivWithinAt
-  have hconst : ∀ x ∈ Set.Icc (0 : ℝ) L, f x = f 0 :=
-    constant_of_has_deriv_right_zero hcont hderivWithin
-  intro t ht
-  have hft := hconst t ht
-  rw [hf_def] at hft
-  simp only at hft
-  rw [hft]
-  exact hPerp0
+  exact inner_velocity_eq_zero_of_parallel_of_geodesic (I := I) g γ hγ hgeo
+    V hVdiff hVpar hPerp0
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem velocity_chartRepAt_differentiableAt

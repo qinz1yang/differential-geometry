@@ -3,6 +3,7 @@ import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Topology.Semicontinuity.Basic
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
 
 set_option autoImplicit false
 
@@ -133,59 +134,13 @@ private theorem quad_convex
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (L : E →L[ℝ] E) (hL : L.IsPositive) :
     ConvexOn ℝ univ (fun x ↦ inner ℝ (L x) x) := by
-  refine ⟨convex_univ, ?_⟩
-  intro x _ y _ a b ha hb hab
-  have hxy : 0 ≤ inner ℝ (L (x - y)) (x - y) := hL.inner_nonneg_left (x - y)
-  have hsym : inner ℝ (L x) y = inner ℝ x (L y) :=
-    hL.inner_left_eq_inner_right x y
-  have hid :
-      inner ℝ (L (a • x + b • y)) (a • x + b • y) =
-        a * inner ℝ (L x) x + b * inner ℝ (L y) y -
-          a * b * inner ℝ (L (x - y)) (x - y) := by
-    simp only [map_add, map_sub, map_smul, inner_add_left, inner_add_right,
-      inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
-    rw [hsym, real_inner_comm x (L y)]
-    have hb_eq : b = 1 - a := by linarith
-    rw [hb_eq]
-    ring
-  change inner ℝ (L (a • x + b • y)) (a • x + b • y) ≤
-    a * inner ℝ (L x) x + b * inner ℝ (L y) y
-  rw [hid]
-  have habpos : 0 ≤ a * b * inner ℝ (L (x - y)) (x - y) :=
-    mul_nonneg (mul_nonneg ha hb) hxy
-  linarith
-
-private theorem quad_continuous
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    (L : E →L[ℝ] E) :
-    Continuous (fun x ↦ inner ℝ (L x) x) :=
-  L.continuous.inner continuous_id
+  exact DifferentialGeometry.Analysis.InnerProductSpace.convexOn_quadraticForm L hL
 
 private theorem weak_lsc_of_convex
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : E → ℝ) (hf : ConvexOn ℝ univ f) (hc : Continuous f) :
     LowerSemicontinuous (fun x : WeakSpace ℝ E ↦ f ((toWeakSpace ℝ E).symm x)) := by
-  rw [lowerSemicontinuous_iff_isClosed_preimage]
-  intro r
-  let s : Set E := {x | f x ≤ r}
-  have hsconv : Convex ℝ s := by
-    simpa [s] using hf.convex_le r
-  have hsclosed : IsClosed s := by
-    exact isClosed_le hc continuous_const
-  have himage : IsClosed ((toWeakSpace ℝ E) '' s) := by
-    rw [← closure_eq_iff_isClosed]
-    rw [← hsconv.toWeakSpace_closure ℝ, hsclosed.closure_eq]
-  have heq :
-      (fun x : WeakSpace ℝ E ↦ f ((toWeakSpace ℝ E).symm x)) ⁻¹' Iic r =
-        (toWeakSpace ℝ E) '' s := by
-    ext x
-    constructor
-    · intro hx
-      exact ⟨(toWeakSpace ℝ E).symm x, hx, (toWeakSpace ℝ E).apply_symm_apply x⟩
-    · rintro ⟨y, hy, rfl⟩
-      simpa [s] using hy
-  rw [heq]
-  exact himage
+  exact DifferentialGeometry.Analysis.InnerProductSpace.lowerSemicontinuous_weakSpace hf hc
 
 omit [CompleteSpace X] in
 theorem timeQuad_nonneg
@@ -220,7 +175,7 @@ theorem timeQuad_weak_lsc
         timeQuad A hA C hC ((toWeakSpace ℝ (timeL2 X T)).symm u)) := by
   apply weak_lsc_of_convex
   · exact timeQuad_convex A hA C hC hself hpos
-  · exact quad_continuous (timeOp A hA C hC)
+  · exact DifferentialGeometry.Analysis.InnerProductSpace.continuous_quadraticForm (timeOp A hA C hC)
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

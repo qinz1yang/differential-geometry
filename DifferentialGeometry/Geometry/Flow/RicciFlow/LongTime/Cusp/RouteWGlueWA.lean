@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaHCAT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterImportedMorreyHC2
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Order.FiniteIntervalCountable
 
 set_option autoImplicit false
 noncomputable section
@@ -19,12 +20,8 @@ section Events
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem countable_eventTimes (O : ObservationTower P g) : O.eventTimes.Countable := by
-  have hcov : O.eventTimes ⊆ ⋃ k : ℕ, O.eventTimes ∩ Icc (-(k : ℝ)) k := by
-    intro x hx
-    obtain ⟨k, hk⟩ := exists_nat_ge |x|
-    exact mem_iUnion.2 ⟨k, hx, by linarith [neg_abs_le x], by linarith [le_abs_self x]⟩
-  exact (countable_iUnion fun k => (O.eventTimes_finite_Icc _ _).countable).mono hcov
+theorem countable_eventTimes (O : ObservationTower P g) : O.eventTimes.Countable :=
+  Set.Countable.of_finite_inter_Icc O.eventTimes_finite_Icc
 
 end Events
 

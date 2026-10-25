@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Integration.CurveEnergy
 
 set_option autoImplicit false
 
@@ -99,30 +100,13 @@ theorem lSpeedSq_contOn
     (hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma)
     (hback : MapsTo (fun tau : Real => T - tau) (uIcc a b) D.carrier) :
     ContinuousOn (lSpeedSq S T gamma) (uIcc a b) := by
-  rw [continuousOn_iff_continuous_domRestrict]
-  let P := {tau : Real // tau ∈ uIcc a b}
-  let timeLift : P -> {t : Real // t ∈ D.carrier} :=
-    fun tau => ⟨T - tau.1, hback tau.2⟩
-  let velocityLift : P -> TangentBundle I M :=
-    fun tau => tangentMap 𝓘(Real, Real) I gamma
-      (⟨tau.1, (1 : Real)⟩ : TangentBundle 𝓘(Real, Real) Real)
-  let input : P -> {t : Real // t ∈ D.carrier} × TangentBundle I M :=
-    fun tau => (timeLift tau, velocityLift tau)
-  have htime : Continuous timeLift := by
-    exact ((continuous_const.sub continuous_subtype_val).subtype_mk _)
-  have hvel : Continuous velocityLift := by
-    exact
-      (DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.continuous_tangentMap_unitLift
-        (I := I) (M := M) (n := (1 : WithTop ℕ∞)) (by simp) hgamma).comp
-        continuous_subtype_val
-  have hinput : Continuous input := htime.prodMk hvel
-  have hquad :=
-    metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-      (I := I) (M := M) S.family.metric hG (K := D.carrier) (fun _ ht => ht)
-  have hcomp := hquad.comp hinput
-  apply hcomp.congr
-  intro tau
-  rfl
+  change ContinuousOn (fun s : Real =>
+    (S.family.metric (T - s)).inner (gamma s)
+      ((mfderiv 𝓘(Real, Real) I gamma s : Real →L[Real] TangentSpace I (gamma s)) 1)
+      ((mfderiv 𝓘(Real, Real) I gamma s : Real →L[Real] TangentSpace I (gamma s)) 1))
+    (uIcc a b)
+  exact DifferentialGeometry.Analysis.CurveEnergy.continuousOn_curveSpeedSq
+    (D := D) (g := S.family.metric) hG hgamma hback
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lDensity_contOn
@@ -134,20 +118,15 @@ theorem lDensity_contOn
     (hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma)
     (hback : MapsTo (fun tau : Real => T - tau) (uIcc a b) D.carrier) :
     ContinuousOn (lDensity S T gamma) (uIcc a b) := by
-  have hpair : ContinuousOn (fun tau : Real => (T - tau, gamma tau)) (uIcc a b) :=
-    ((continuous_const.sub continuous_id).prodMk hgamma.continuous).continuousOn
-  have hmaps : MapsTo (fun tau : Real => (T - tau, gamma tau)) (uIcc a b)
-      (D.carrier ×ˢ (univ : Set M)) := by
-    intro tau htau
-    exact ⟨hback htau, mem_univ _⟩
-  have hscalar : ContinuousOn (fun tau : Real => S.scalar (T - tau) (gamma tau))
-      (uIcc a b) := by
-    simpa [Function.comp_def] using hR.comp hpair hmaps
-  have hspeed := lSpeedSq_contOn S T a b gamma hG hgamma hback
-  change ContinuousOn (fun tau : Real =>
-    Real.sqrt tau *
-      (S.scalar (T - tau) (gamma tau) + lSpeedSq S T gamma tau)) (uIcc a b)
-  exact Real.continuous_sqrt.continuousOn.mul (hscalar.add hspeed)
+  change ContinuousOn (fun s : Real => Real.sqrt s *
+    (S.scalar (T - s) (gamma s) +
+      (S.family.metric (T - s)).inner (gamma s)
+        ((mfderiv 𝓘(Real, Real) I gamma s : Real →L[Real] TangentSpace I (gamma s)) 1)
+        ((mfderiv 𝓘(Real, Real) I gamma s : Real →L[Real] TangentSpace I (gamma s)) 1)))
+    (uIcc a b)
+  exact DifferentialGeometry.Analysis.CurveEnergy.continuousOn_sqrt_mul_scalar_add_curveSpeedSq
+    (D := D) (g := S.family.metric) (R := fun t y => S.scalar t y)
+    hG hR hgamma hback
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lDensity_integrable

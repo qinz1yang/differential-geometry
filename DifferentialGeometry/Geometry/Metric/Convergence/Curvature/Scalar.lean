@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open scoped Manifold ContDiff _root_.Topology BigOperators Matrix
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators _root_.Matrix
 
 open CheegerGromovCompactness Geometry.Operator Geometry.Connection Tensor.Coordinates
 open Analysis.Spectral.DeTurckCoefficients
@@ -230,7 +230,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

@@ -14,7 +14,7 @@ open scoped ContDiff ENNReal Manifold Topology
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Manifold MeasureTheory Metric Set
+open Bundle _root_.Manifold MeasureTheory Metric Set
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Geometry.Riemannian.Exponential

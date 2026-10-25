@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
 import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+import DifferentialGeometry.Geometry.Metric.ShortLoopFilling
 
 noncomputable section
 
@@ -58,31 +59,13 @@ theorem rfs_essential_short_family (g : SmoothRiemannianMetric I Q) :
       (∀ (γ : ContractibleRegularLoop (I := I) (Q := Q)) (ell : ℝ),
         0 < ell → ell ≤ sigma → loopLength g γ.1.toContinuousLoop < ell →
           regularLeastArea g γ ≤ K * ell ^ 2) := by
-  classical
-  obtain ⟨sigma, K, hsigma, hK, hfill, hcontract, _⟩ := rfs_short_loop_fillings.{0} g
+  obtain ⟨sigma, K, hsigma, hK, hfill, hlong⟩ :=
+    Geometry.exists_short_loop_filling_and_long_nonconstant_family (I := I) (Q := Q) g
   refine ⟨sigma, K, hsigma, hK, ?_, ?_⟩
-  · intro ξ hξ Γ ell _hell hellsigma
-    by_contra hnone
-    have hshort : ∀ k, loopLength g (Γ.1 k).1.toContinuousLoop < sigma := by
-      intro k
-      exact (lt_of_not_ge (fun hk => hnone ⟨k, hk⟩)).trans_le hellsigma
-    obtain ⟨F, hzero, hone⟩ := hcontract (Sphere 2) Γ.1 hshort
-    let i : C(ContractibleRegularLoop (I := I) (Q := Q), RegularLoop I Q) :=
-      ⟨Subtype.val, continuous_subtype_val⟩
-    let f : C(Sphere 2, Q) := loopEvaluation.comp (regularLoopInclusion.comp (i.comp Γ.1))
-    have hhom : ContinuousMap.Homotopic (contractibleRegularLoopInclusion.comp Γ.1)
-        (constantContractibleLoops.comp f) := by
-      refine ⟨{
-        toFun := fun p => contractibleRegularLoopInclusion (F p)
-        continuous_toFun := contractibleRegularLoopInclusion.continuous.comp F.continuous
-        map_zero_left := ?_
-        map_one_left := ?_ }⟩
-      · intro k
-        exact congrArg contractibleRegularLoopInclusion (hzero k)
-      · intro k
-        have h := congrArg contractibleRegularLoopInclusion (hone k)
-        convert! h using 1
-    exact hξ f (((FreeHomotopyClass.mk_eq_mk_iff _ _).mpr hhom).symm.trans Γ.2)
+  · intro ξ hξ Γ ell hell hellsigma
+    refine hlong ξ ?_ Γ ell hell hellsigma
+    intro f
+    exact hξ f
   · intro γ ell hell hellsigma hshort
     obtain ⟨u, hu⟩ := hfill γ.1.toContinuousLoop (γ.1.isLipschitz g)
       (hshort.trans_le hellsigma)

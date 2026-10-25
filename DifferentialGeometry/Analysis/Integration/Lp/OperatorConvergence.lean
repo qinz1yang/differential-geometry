@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import DifferentialGeometry.Analysis.Integration.Lp.Operator
 
 noncomputable section
 
@@ -20,13 +21,8 @@ theorem MemLp.clm_apply_of_ae_norm_le
     (hA : AEStronglyMeasurable A μ)
     {C : ℝ} (hC : ∀ᵐ t ∂μ, ‖A t‖ ≤ C)
     {v : P → X} (hv : MemLp v p μ) :
-    MemLp (fun t => A t (v t)) p μ := by
-  apply hv.of_le_mul (c := C)
-    ((ContinuousLinearMap.apply ℝ Y).aestronglyMeasurable_comp₂
-      hv.aestronglyMeasurable hA)
-  filter_upwards [hC] with t ht
-  exact (A t).le_opNorm (v t) |>.trans
-    (mul_le_mul_of_nonneg_right ht (norm_nonneg _))
+    MemLp (fun t => A t (v t)) p μ :=
+  hv.clm_apply_of_bound A (fun x => hA.apply_continuousLinearMap x) hC
 
 theorem tendsto_eLpNorm_clm_apply_sub_of_ae_tendsto
     {p : ℝ≥0∞} (hp : p ≠ ∞)

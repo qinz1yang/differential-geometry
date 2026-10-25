@@ -6,6 +6,7 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 import Mathlib.Geometry.Manifold.Metrizable
 import DifferentialGeometry.Topology.Manifold.InverseFunction
+import DifferentialGeometry.Topology.Manifold.Isotopy.GraphMap
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
@@ -17,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def graphMap (F : ℝ × N → M) : ℝ × N → ℝ × M := fun p => (p.1, F p)
 
 theorem isInvertible_of_injective {A : (ℝ × E) →L[ℝ] (ℝ × E)} (h : Function.Injective A) :
     A.IsInvertible := by
@@ -42,9 +41,9 @@ theorem isLocalDiffeomorphAt_graphMap {F : ℝ × N → M} {J : Set ℝ} {U : Se
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F (J ×ˢ U))
     (himm : ∀ t ∈ J, ∀ x ∈ U, Function.Injective (mfderiv I I (fun y => F (t, y)) x))
     {p : ℝ × N} (hp : p ∈ J ×ˢ U) :
-    IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ (graphMap F) p := by
+    IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) p := by
   have hopen : IsOpen (J ×ˢ U) := hJ.prod hU
-  have hG : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ (graphMap F) (J ×ˢ U) :=
+  have hG : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) (J ×ˢ U) :=
     contMDiffOn_fst.prodMk hF
   refine DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
     hopen hp hG ?_
@@ -52,7 +51,7 @@ theorem isLocalDiffeomorphAt_graphMap {F : ℝ × N → M} {J : Set ℝ} {U : Se
     (hF.contMDiffAt (hopen.mem_nhds hp)).mdifferentiableAt (by simp)
   have hfst : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (Prod.fst : ℝ × N → ℝ) p :=
     mdifferentiableAt_fst
-  have hder : mfderiv (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) (graphMap F) p =
+  have hder : mfderiv (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) p =
       (ContinuousLinearMap.fst ℝ ℝ E).prod (mfderiv (𝓘(ℝ, ℝ).prod I) I F p) := by
     have := mfderiv_prodMk hfst hFd
     rw [mfderiv_fst] at this

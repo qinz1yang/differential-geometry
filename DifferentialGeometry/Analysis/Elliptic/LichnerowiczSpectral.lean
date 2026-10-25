@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
 import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.ClosedManifold
+import DifferentialGeometry.Geometry.Curvature.Bochner.Integrated
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

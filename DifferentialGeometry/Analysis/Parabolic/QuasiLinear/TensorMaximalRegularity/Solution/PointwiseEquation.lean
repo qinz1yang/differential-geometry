@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleClassicalDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplication
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Classical
 
 noncomputable section
 
@@ -36,11 +37,42 @@ private theorem ae_spatial_time_derivative
         (C (AddCircle.parameterSecondDerivativeHsPi g 1 (v t)))
         (x : AddCircle (1 : ℝ)) := by
   intro C f
-  have hmem : ∀ᵐ t ∂timeMeasure T, t ∈ Ioo (0 : ℝ) T := by
-    unfold timeMeasure
-    rw [← restrict_Ioo_eq_restrict_Icc]
-    exact ae_restrict_mem measurableSet_Ioo
-  filter_upwards [hlink, u.ae_hasDerivWithinAt_toFun, hmem] with t ht hdt hmem
+  let J : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (g := g) (r := 0) (s := 0)
+        (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 2))
+  let R : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ] (ι → ℝ) :=
+    fun x => (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp
+      ((scalarH1PiToContinuous g).comp C)
+  let S : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ] (ι → ℝ) :=
+    fun x => (R x).comp J
+  have hreg : ∀ᵐ t ∂timeMeasure T, ContDiff ℝ 2 (fun x => S x (v t)) := by
+    filter_upwards with t
+    let V := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (g := g) (r := 0) (s := 0)
+        (by norm_num : ((2 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)) (v t)
+    have hVres : C (J (v t)) = ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+        tensorHsInclusion (g := g) (r := 0) (s := 0)
+          (by norm_num : (1 : ℝ) ≤ ((2 : ℕ) : ℝ) + 1)) V := by
+      apply PiLp.ext
+      intro i
+      apply TensorHs.ext
+      rfl
+    have h := AddCircle.contDiff_two_scalarH1PiToContinuous g V
+    have hfun : (fun x => S x (v t)) = (fun x : ℝ => scalarH1PiToContinuous g
+        (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          (g := g) (r := 0) (s := 0)
+            (by norm_num : (1 : ℝ) ≤ ((2 : ℕ) : ℝ) + 1)) V)
+        (x : AddCircle (1 : ℝ))) := by
+      funext x
+      simp only [S, R, ContinuousLinearMap.comp_apply, hVres]
+      rfl
+    rw [hfun]
+    exact h
+  have hgen := ae_contDiff_two_of_timeH1_of_sobolev_lift
+    (G := ι → ℝ) J f₀ R S (fun _ => rfl) u v hlink hreg
+  filter_upwards [hgen, hlink] with t hgen ht
   have hlo : ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)) (v t) = C (f₀ + u.toFun t) := by
@@ -48,29 +80,10 @@ private theorem ae_spatial_time_derivative
     apply PiLp.ext
     intro i
     exact tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v t i)
-  let V := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-    (g := g) (r := 0) (s := 0)
-      (by norm_num : ((2 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)) (v t)
-  have hV : ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-      (g := g) (r := 0) (s := 0)
-        (by norm_num : (1 : ℝ) ≤ ((2 : ℕ) : ℝ) + 1)) V = C (f₀ + u.toFun t) := by
-    rw [← hlo]
-    apply PiLp.ext
-    intro i
-    exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v t i)).symm
-  constructor
-  · have h := AddCircle.contDiff_two_scalarH1PiToContinuous g V
-    rw [hV] at h
-    exact h
-  · intro x
-    constructor
-    · let L := (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp
-        ((scalarH1PiToContinuous (ι := ι) g).comp C)
-      exact L.hasFDerivAt.comp_hasDerivAt t
-        ((hdt.hasDerivAt (Icc_mem_nhds hmem.1 hmem.2)).const_add f₀)
-    · have h := AddCircle.deriv_deriv_scalarH1PiToContinuous g (v t) x
-      rw [hlo] at h
-      exact h
+  refine ⟨hgen.1, fun x => ⟨hgen.2 x, ?_⟩⟩
+  have h := AddCircle.deriv_deriv_scalarH1PiToContinuous g (v t) x
+  rw [hlo] at h
+  exact h
 
 private theorem scalarH1PiToContinuous_mul_add
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

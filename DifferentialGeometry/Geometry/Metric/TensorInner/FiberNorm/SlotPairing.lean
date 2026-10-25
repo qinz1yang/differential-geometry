@@ -6,16 +6,21 @@ import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.Tensor02
 import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
 
+open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.TensorMetric
-  (fiberNormSqComponent tensorInnerPointwise tensorInnerPointwise_eq_sum_componentS_mul)
+  (coframeS coframeS_apply fiberNormSqComponent riemannianFiberNormSq
+    riemannianFiberNormSq_eq_sum_component_sq_of_basis tensorInnerPointwise
+    tensorInnerPointwise_eq_sum_componentS_mul)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators
+open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
@@ -45,70 +50,95 @@ theorem _root_.DifferentialGeometry.TensorMetric.multilinear_slot_pairing_le
         Wm (Function.update z j (e a)) *
           Wm (Function.update z j (Λ (e a))))
       ≤ κ * ∑ a : Fin (Module.finrank ℝ E),
-          Wm (Function.update z j (e a)) ^ 2 := by
-  classical
-  by_cases hdim : Module.finrank ℝ E = 0
-  · let : IsEmpty (Fin (Module.finrank ℝ E)) :=
-      ⟨fun i => Fin.elim0 (Fin.cast hdim i)⟩
-    simp
-  · let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-    set φ : TangentSpace I x →L[ℝ] ℝ :=
-      (Wm.toContinuousLinearMap z j).comp
-        (ContinuousLinearMap.id ℝ (TangentSpace I x)) with hφ_def
-    have hφ_apply : ∀ u : TangentSpace I x,
-        φ u = Wm (Function.update z j u) := by
-      intro u
-      rw [hφ_def, ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-        ContinuousMultilinearMap.toContinuousLinearMap_apply]
-    set w : TangentSpace I x :=
-      DifferentialGeometry.Geometry.Operator.metricSharp
-        (I := I) g₀ x φ.toLinearMap with hw_def
-    have hw_inner : ∀ u : TangentSpace I x, g₀.inner x w u = φ u := by
-      intro u
-      rw [hw_def]
-      exact DifferentialGeometry.Geometry.Operator.inner_metricSharp
-        (I := I) g₀ x φ.toLinearMap u
-    have hcomp : ∀ a : Fin (Module.finrank ℝ E),
-        Wm (Function.update z j (e a)) = g₀.inner x w (e a) := by
-      intro a
-      rw [hw_inner, hφ_apply]
-    have hcompΛ : ∀ a : Fin (Module.finrank ℝ E),
-        Wm (Function.update z j (Λ (e a))) = g₀.inner x w (Λ (e a)) := by
-      intro a
-      rw [hw_inner, hφ_apply]
-    have hkey : (∑ a : Fin (Module.finrank ℝ E),
+          Wm (Function.update z j (e a)) ^ 2 :=
+  let cd : InnerProductSpace.Core ℝ (TangentSpace I x) :=
+    g₀.toRiemannianMetric.toCore x
+  let hc : ContinuousAt (fun v : TangentSpace I x => cd.inner v v) 0 :=
+    g₀.toRiemannianMetric.continuousAt x
+  let hbnd : Bornology.IsVonNBounded ℝ {v : TangentSpace I x |
+      RCLike.re (cd.inner v v) < 1} :=
+    g₀.toRiemannianMetric.isVonNBounded x
+  let nag : NormedAddCommGroup (TangentSpace I x) :=
+    cd.toNormedAddCommGroupOfTopology hc hbnd
+  letI : NormedAddCommGroup (TangentSpace I x) := nag
+  let ips : InnerProductSpace ℝ (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbnd
+  letI : InnerProductSpace ℝ (TangentSpace I x) := ips
+  by
+    classical
+    have hinner_eq : ∀ u v : TangentSpace I x, (inner ℝ u v : ℝ) = g₀.inner x u v :=
+        fun u v => rfl
+    have hadj' : ∀ a b : TangentSpace I x, ⟪Λ a, b⟫ = ⟪a, Λ b⟫ := by
+      intro a b
+      rw [hinner_eq, hinner_eq]
+      exact hadj a b
+    have hbound' : ∀ v : TangentSpace I x, ⟪Λ v, v⟫ ≤ κ * ⟪v, v⟫ := by
+      intro v
+      rw [hinner_eq, hinner_eq]
+      exact hbound v
+    have hONe : Orthonormal ℝ e := by
+      rw [orthonormal_iff_ite]
+      intro i k
+      rw [hinner_eq (e i) (e k), horth i k]
+    have hli : LinearIndependent ℝ e := by
+      rw [Fintype.linearIndependent_iff]
+      intro c hcsum a
+      have h : g₀.inner x (∑ i : Fin (Module.finrank ℝ E), c i • e i) (e a) = 0 := by
+        simpa using congrArg (fun v => g₀.inner x v (e a)) hcsum
+      have hsum : (∑ i : Fin (Module.finrank ℝ E),
+          c i * g₀.inner x (e i) (e a)) = c a := by
+        rw [Finset.sum_eq_single a]
+        · rw [horth a a, ite_eq_left rfl, mul_one]
+        · intro i _ hia
+          rw [horth i a, ite_eq_right hia, mul_zero]
+        · intro ha
+          exact absurd (Finset.mem_univ a) ha
+      have hcalc : g₀.inner x (∑ i : Fin (Module.finrank ℝ E), c i • e i) (e a) =
+          c a := by
+        calc
+          g₀.inner x (∑ i : Fin (Module.finrank ℝ E), c i • e i) (e a)
+              = ∑ i : Fin (Module.finrank ℝ E),
+                  c i * g₀.inner x (e i) (e a) := by
+                simp [map_sum, map_smul]
+          _ = c a := hsum
+      rw [hcalc] at h
+      exact h
+    have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
+        Module.finrank ℝ (TangentSpace I x) := by
+      rw [Fintype.card_fin]
+      rfl
+    let bse : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
+      basisOfLinearIndependentOfCardEqFinrank' e hli hcard
+    have hbse : ∀ i, bse i = e i := by
+      intro i
+      exact congrFun (coe_basisOfLinearIndependentOfCardEqFinrank' e hli hcard) i
+    have hbse_fun : (⇑bse : Fin (Module.finrank ℝ E) → TangentSpace I x) = e :=
+      funext hbse
+    have hONb : Orthonormal ℝ bse := by
+      rw [hbse_fun]
+      exact hONe
+    let ob : OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
+      bse.toOrthonormalBasis hONb
+    have hob : ∀ i, ob i = e i := by
+      intro i
+      rw [Module.Basis.coe_toOrthonormalBasis bse hONb]
+      exact hbse i
+    have h := tensorInner_slotMap_le Λ hadj' hbound' Wm j ob z
+    have hL : (∑ a : Fin (Module.finrank ℝ E),
+        Wm (Function.update z j (ob a)) *
+          Wm (Function.update z j (Λ (ob a)))) =
+        ∑ a : Fin (Module.finrank ℝ E),
           Wm (Function.update z j (e a)) *
-            Wm (Function.update z j (Λ (e a)))) = g₀.inner x (Λ w) w := by
-      calc
-        (∑ a : Fin (Module.finrank ℝ E),
-            Wm (Function.update z j (e a)) *
-              Wm (Function.update z j (Λ (e a)))) =
-            ∑ a : Fin (Module.finrank ℝ E),
-              g₀.inner x (e a) (Λ w) * g₀.inner x (e a) w := by
-                refine Finset.sum_congr rfl (fun a _ ↦ ?_)
-                rw [hcomp a, hcompΛ a, g₀.symm x w (e a)]
-                have ha : g₀.inner x w (Λ (e a)) = g₀.inner x (Λ w) (e a) := by
-                  rw [g₀.symm x w (Λ (e a)), hadj (e a) w,
-                    g₀.symm x (e a) (Λ w)]
-                rw [ha, g₀.symm x (Λ w) (e a)]
-                ring
-        _ = g₀.inner x (Λ w) w :=
-          parseval_family_inner_mul_sum (I := I) g₀ x e
-            (orthonormal_tangent_expansion (I := I) (M := M) g₀ x e horth) (Λ w) w
-    have hself : (∑ a : Fin (Module.finrank ℝ E),
-          Wm (Function.update z j (e a)) ^ 2) = g₀.inner x w w := by
-      calc
-        (∑ a : Fin (Module.finrank ℝ E),
-            Wm (Function.update z j (e a)) ^ 2) =
-            ∑ a : Fin (Module.finrank ℝ E),
-              g₀.inner x (e a) w * g₀.inner x (e a) w := by
-                refine Finset.sum_congr rfl (fun a _ ↦ ?_)
-                rw [hcomp a, g₀.symm x w (e a), sq]
-        _ = g₀.inner x w w :=
-          parseval_family_inner_mul_sum (I := I) g₀ x e
-            (orthonormal_tangent_expansion (I := I) (M := M) g₀ x e horth) w w
-    rw [hkey, hself]
-    exact hbound w
+            Wm (Function.update z j (Λ (e a))) := by
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      rw [hob a]
+    have hR : (∑ a : Fin (Module.finrank ℝ E),
+        Wm (Function.update z j (ob a)) ^ 2) =
+        ∑ a : Fin (Module.finrank ℝ E),
+          Wm (Function.update z j (e a)) ^ 2 := by
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      rw [hob a]
+    simpa only [hL, hR] using h
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -342,99 +372,93 @@ theorem multilinear_slot0_pairing_self_adjoint
           Bm (Fin.cons (Λ (e a)) (fun k => e (J' k))))
       = ∑ a : Fin (Module.finrank ℝ E),
           Am (Fin.cons (Λ (e a)) (fun k => e (J' k))) *
-            Bm (Fin.cons (e a) (fun k => e (J' k))) := by
-  classical
-  set φA : TangentSpace I x →L[ℝ] ℝ :=
-    (Am.toContinuousLinearMap (Fin.cons (0 : TangentSpace I x) (fun k => e (J' k))) 0).comp
-      (ContinuousLinearMap.id ℝ (TangentSpace I x)) with hφA_def
-  have hφA_apply : ∀ u : TangentSpace I x,
-      φA u = Am (Fin.cons u (fun k => e (J' k))) := by
-    intro u
-    rw [hφA_def, ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-      ContinuousMultilinearMap.toContinuousLinearMap_apply]
-    congr 1
-    funext i
-    refine Fin.cases ?_ (fun j => ?_) i
-    · simp
-    · simp
-  set φB : TangentSpace I x →L[ℝ] ℝ :=
-    (Bm.toContinuousLinearMap (Fin.cons (0 : TangentSpace I x) (fun k => e (J' k))) 0).comp
-      (ContinuousLinearMap.id ℝ (TangentSpace I x)) with hφB_def
-  have hφB_apply : ∀ u : TangentSpace I x,
-      φB u = Bm (Fin.cons u (fun k => e (J' k))) := by
-    intro u
-    rw [hφB_def, ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-      ContinuousMultilinearMap.toContinuousLinearMap_apply]
-    congr 1
-    funext i
-    refine Fin.cases ?_ (fun j => ?_) i
-    · simp
-    · simp
-  set wA : TangentSpace I x :=
-    DifferentialGeometry.Geometry.Operator.metricSharp
-      (I := I) g₀ x φA.toLinearMap with hwA_def
-  set wB : TangentSpace I x :=
-    DifferentialGeometry.Geometry.Operator.metricSharp
-      (I := I) g₀ x φB.toLinearMap with hwB_def
-  have hwA_inner : ∀ u : TangentSpace I x, g₀.inner x wA u = φA u := by
-    intro u
-    rw [hwA_def]
-    exact DifferentialGeometry.Geometry.Operator.inner_metricSharp
-      (I := I) g₀ x φA.toLinearMap u
-  have hwB_inner : ∀ u : TangentSpace I x, g₀.inner x wB u = φB u := by
-    intro u
-    rw [hwB_def]
-    exact DifferentialGeometry.Geometry.Operator.inner_metricSharp
-      (I := I) g₀ x φB.toLinearMap u
-  have hAe : ∀ a : Fin (Module.finrank ℝ E),
-      Am (Fin.cons (e a) (fun k => e (J' k))) = g₀.inner x wA (e a) := by
-    intro a; rw [hwA_inner, hφA_apply]
-  have hAΛe : ∀ a : Fin (Module.finrank ℝ E),
-      Am (Fin.cons (Λ (e a)) (fun k => e (J' k))) = g₀.inner x wA (Λ (e a)) := by
-    intro a; rw [hwA_inner, hφA_apply]
-  have hBe : ∀ a : Fin (Module.finrank ℝ E),
-      Bm (Fin.cons (e a) (fun k => e (J' k))) = g₀.inner x wB (e a) := by
-    intro a; rw [hwB_inner, hφB_apply]
-  have hBΛe : ∀ a : Fin (Module.finrank ℝ E),
-      Bm (Fin.cons (Λ (e a)) (fun k => e (J' k))) = g₀.inner x wB (Λ (e a)) := by
-    intro a; rw [hwB_inner, hφB_apply]
-  have hLHS : (∑ a : Fin (Module.finrank ℝ E),
-        Am (Fin.cons (e a) (fun k => e (J' k))) *
-          Bm (Fin.cons (Λ (e a)) (fun k => e (J' k))))
-      = g₀.inner x (Λ wB) wA := by
-    have hsum_eq : (∑ a : Fin (Module.finrank ℝ E),
-          Am (Fin.cons (e a) (fun k => e (J' k))) *
-            Bm (Fin.cons (Λ (e a)) (fun k => e (J' k))))
-        = ∑ a : Fin (Module.finrank ℝ E),
-            g₀.inner x (e a) (Λ wB) * g₀.inner x (e a) wA := by
+            Bm (Fin.cons (e a) (fun k => e (J' k))) :=
+  let cd : InnerProductSpace.Core ℝ (TangentSpace I x) :=
+    g₀.toRiemannianMetric.toCore x
+  let hc : ContinuousAt (fun v : TangentSpace I x => cd.inner v v) 0 :=
+    g₀.toRiemannianMetric.continuousAt x
+  let hbnd : Bornology.IsVonNBounded ℝ {v : TangentSpace I x |
+      RCLike.re (cd.inner v v) < 1} :=
+    g₀.toRiemannianMetric.isVonNBounded x
+  let nag : NormedAddCommGroup (TangentSpace I x) :=
+    cd.toNormedAddCommGroupOfTopology hc hbnd
+  letI : NormedAddCommGroup (TangentSpace I x) := nag
+  let ips : InnerProductSpace ℝ (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbnd
+  letI : InnerProductSpace ℝ (TangentSpace I x) := ips
+  by
+    classical
+    have hinner_eq : ∀ u v : TangentSpace I x, (inner ℝ u v : ℝ) = g₀.inner x u v :=
+      fun u v => rfl
+    have hadj' : ∀ a b : TangentSpace I x, ⟪Λ a, b⟫ = ⟪a, Λ b⟫ := by
+      intro a b
+      rw [hinner_eq, hinner_eq]
+      exact hadj a b
+    have hONe : Orthonormal ℝ e := by
+      rw [orthonormal_iff_ite]
+      intro i j
+      rw [hinner_eq (e i) (e j), horth i j]
+    have hli : LinearIndependent ℝ e := by
+      rw [Fintype.linearIndependent_iff]
+      intro c hcsum j
+      have h : g₀.inner x (∑ i : Fin (Module.finrank ℝ E), c i • e i) (e j) = 0 := by
+        simpa using congrArg (fun v => g₀.inner x v (e j)) hcsum
+      have hsum : (∑ i : Fin (Module.finrank ℝ E),
+          c i * g₀.inner x (e i) (e j)) = c j := by
+        rw [Finset.sum_eq_single j]
+        · rw [horth j j, ite_eq_left rfl, mul_one]
+        · intro i _ hij
+          rw [horth i j, ite_eq_right hij, mul_zero]
+        · intro hj
+          exact absurd (Finset.mem_univ j) hj
+      have hcalc : g₀.inner x (∑ i : Fin (Module.finrank ℝ E), c i • e i) (e j) =
+          c j := by
+        calc
+          g₀.inner x (∑ i : Fin (Module.finrank ℝ E), c i • e i) (e j)
+              = ∑ i : Fin (Module.finrank ℝ E),
+                  c i * g₀.inner x (e i) (e j) := by
+                simp [map_sum, map_smul]
+          _ = c j := hsum
+      rw [hcalc] at h
+      exact h
+    have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
+        Module.finrank ℝ (TangentSpace I x) := by
+      rw [Fintype.card_fin]
+      rfl
+    let bse : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
+      basisOfLinearIndependentOfCardEqFinrank hli hcard
+    have hbse : ∀ i, bse i = e i := by
+      intro i
+      exact congrFun (coe_basisOfLinearIndependentOfCardEqFinrank hli hcard) i
+    have hbse_fun : (⇑bse : Fin (Module.finrank ℝ E) → TangentSpace I x) = e :=
+      funext hbse
+    have hONb : Orthonormal ℝ bse := by
+      rw [hbse_fun]
+      exact hONe
+    let ob : OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
+      bse.toOrthonormalBasis hONb
+    have hob : ∀ i, ob i = e i := by
+      intro i
+      rw [Module.Basis.coe_toOrthonormalBasis bse hONb]
+      exact hbse i
+    have hob_fun : ob = (fun i => e i) := funext hob
+    let z : Fin (s + 1) → TangentSpace I x :=
+      Fin.cons (0 : TangentSpace I x) (fun k => e (J' k))
+    have h := sum_slotMap_self_adjoint Λ hadj' Am Bm 0 ob z
+    have hL : (∑ a : Fin (Module.finrank ℝ E),
+        Am (Function.update z 0 (Λ (ob a))) * Bm (Function.update z 0 (ob a))) =
+        ∑ a : Fin (Module.finrank ℝ E),
+          Am (Function.update z 0 (Λ (e a))) * Bm (Function.update z 0 (e a)) := by
       refine Finset.sum_congr rfl (fun a _ => ?_)
-      rw [hAe a, hBΛe a]
-      rw [g₀.symm x wA (e a)]
-      have hadj' : g₀.inner x wB (Λ (e a)) = g₀.inner x (Λ wB) (e a) := by
-        rw [g₀.symm x wB (Λ (e a)), hadj (e a) wB, g₀.symm x (e a) (Λ wB)]
-      rw [hadj', g₀.symm x (Λ wB) (e a)]
-      ring
-    rw [hsum_eq, parseval_family_inner_mul_sum (I := I) g₀ x e
-          (orthonormal_tangent_expansion (I := I) (M := M) g₀ x e horth) (Λ wB) wA]
-  have hRHS : (∑ a : Fin (Module.finrank ℝ E),
-        Am (Fin.cons (Λ (e a)) (fun k => e (J' k))) *
-          Bm (Fin.cons (e a) (fun k => e (J' k))))
-      = g₀.inner x (Λ wA) wB := by
-    have hsum_eq : (∑ a : Fin (Module.finrank ℝ E),
-          Am (Fin.cons (Λ (e a)) (fun k => e (J' k))) *
-            Bm (Fin.cons (e a) (fun k => e (J' k))))
-        = ∑ a : Fin (Module.finrank ℝ E),
-            g₀.inner x (e a) (Λ wA) * g₀.inner x (e a) wB := by
+      rw [hob a]
+    have hR : (∑ a : Fin (Module.finrank ℝ E),
+        Am (Function.update z 0 (ob a)) * Bm (Function.update z 0 (Λ (ob a)))) =
+        ∑ a : Fin (Module.finrank ℝ E),
+          Am (Function.update z 0 (e a)) * Bm (Function.update z 0 (Λ (e a))) := by
       refine Finset.sum_congr rfl (fun a _ => ?_)
-      rw [hAΛe a, hBe a]
-      rw [g₀.symm x wB (e a)]
-      have hadj' : g₀.inner x wA (Λ (e a)) = g₀.inner x (Λ wA) (e a) := by
-        rw [g₀.symm x wA (Λ (e a)), hadj (e a) wA, g₀.symm x (e a) (Λ wA)]
-      rw [hadj', g₀.symm x (Λ wA) (e a)]
-    rw [hsum_eq, parseval_family_inner_mul_sum (I := I) g₀ x e
-          (orthonormal_tangent_expansion (I := I) (M := M) g₀ x e horth) (Λ wA) wB]
-  rw [hLHS, hRHS]
-  rw [hadj wB wA, g₀.symm x wB (Λ wA)]
+      rw [hob a]
+    have hcombined := (hL.symm.trans (h.trans hR)).symm
+    simpa [z, Fin.update_cons_zero] using hcombined
 
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -623,6 +647,226 @@ theorem tensorInnerPointwise_slotΛ_self_adjoint
       Finset.sum_congr rfl (fun a _ => mul_comm _ _)
     rw [hkeyL, hkey, hkeyR]
   rw [hkey']
+
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+private theorem fiberComponent_slotInsertEndoFib_eq_card
+    (g₀ : SmoothRiemannianMetric I M) (x : M) (s : ℕ) (k : Fin s)
+    (Λ : TangentSpace I x →L[ℝ] TangentSpace I x)
+    {n : ℕ} (e : Fin n → TangentSpace I x)
+    (horth : ∀ i j : Fin n, g₀.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
+    (K J : Fin s → Fin n) :
+    fiberNormSqComponent (I := I) (M := M) g₀ x s s
+        (show TensorRSSpace s s I x from
+          TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) s k x Λ)) n e K J =
+      g₀.inner x (e (K k)) (Λ (e (J k))) *
+        ∏ l ∈ Finset.univ.erase k, (if K l = J l then (1 : ℝ) else 0) := by
+  have hcomp : fiberNormSqComponent (I := I) (M := M) g₀ x s s
+      (show TensorRSSpace s s I x from
+        TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) s k x Λ)) n e K J =
+      Tensor0SSpace.eval
+        ((slotInsertEndoFib (I := I) (M := M) s k x Λ)
+          (coframeS (I := I) (M := M) g₀ x s e K))
+        (fun l => e (J l)) := by
+    unfold fiberNormSqComponent coframeS
+    rfl
+  rw [hcomp, slotInsertEndoFib_apply_natural]
+  rw [Tensor0SSpace.eval_eq]
+  rw [coframeS_apply]
+  rw [← Finset.prod_erase_mul Finset.univ
+    (fun l => g₀.inner x (e (K l))
+      (Function.update (fun l => e (J l)) k (Λ (e (J k))) l)) (Finset.mem_univ k)]
+  rw [Function.update_self]
+  rw [g₀.symm x (e (K k)) (Λ (e (J k)))]
+  rw [mul_comm]
+  congr 1
+  refine Finset.prod_congr rfl (fun l hl => ?_)
+  have hlk : l ≠ k := Finset.ne_of_mem_erase hl
+  rw [Function.update_of_ne hlk, horth (K l) (J l)]
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+private theorem sum_compSq_slotInsertEndoFib_eq_card
+    (g₀ : SmoothRiemannianMetric I M) (x : M) (s : ℕ) (k : Fin s)
+    (Λ : TangentSpace I x →L[ℝ] TangentSpace I x)
+    {n : ℕ} (e : Fin n → TangentSpace I x)
+    (horth : ∀ i j : Fin n, g₀.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
+    (hpars : ∀ v : TangentSpace I x, ∑ i : Fin n, g₀.inner x (e i) v ^ 2 = g₀.inner x v v)
+    (J : Fin s → Fin n) :
+    (∑ K : Fin s → Fin n,
+        (fiberNormSqComponent (I := I) (M := M) g₀ x s s
+          (show TensorRSSpace s s I x from
+            TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) s k x Λ)) n e K J) ^ 2) =
+      g₀.inner x (Λ (e (J k))) (Λ (e (J k))) := by
+  classical
+  have hcompsq : ∀ K : Fin s → Fin n,
+      (fiberNormSqComponent (I := I) (M := M) g₀ x s s
+        (show TensorRSSpace s s I x from
+          TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) s k x Λ)) n e K J) ^ 2 =
+        (g₀.inner x (e (K k)) (Λ (e (J k)))) ^ 2 *
+          ∏ l ∈ Finset.univ.erase k, (if K l = J l then (1 : ℝ) else 0) := by
+    intro K
+    rw [fiberComponent_slotInsertEndoFib_eq_card (I := I) g₀ x s k Λ e horth K J]
+    rw [mul_pow]
+    congr 1
+    rw [← Finset.prod_pow]
+    refine Finset.prod_congr rfl (fun l _ => ?_)
+    by_cases hkj : K l = J l
+    · simp [hkj]
+    · simp [hkj]
+  rw [Finset.sum_congr rfl (fun K _ => hcompsq K)]
+  set ee := Equiv.funSplitAt k (Fin n) with hee
+  rw [← (Equiv.sum_comp ee.symm
+    (fun K : Fin s → Fin n => (g₀.inner x (e (K k)) (Λ (e (J k)))) ^ 2 *
+      ∏ l ∈ Finset.univ.erase k, (if K l = J l then (1 : ℝ) else 0)))]
+  rw [Fintype.sum_prod_type]
+  have hkval : ∀ (m : Fin n) (ρ : {i : Fin s // i ≠ k} → Fin n), (ee.symm (m, ρ)) k = m := by
+    intro m ρ; rw [hee]; simp [Equiv.funSplitAt, Equiv.piSplitAt]
+  have hinner : ∀ m : Fin n,
+      (∑ ρ : {i : Fin s // i ≠ k} → Fin n,
+        (g₀.inner x (e ((ee.symm (m, ρ)) k)) (Λ (e (J k)))) ^ 2 *
+          ∏ l ∈ Finset.univ.erase k,
+            (if (ee.symm (m, ρ)) l = J l then (1 : ℝ) else 0)) =
+        (g₀.inner x (e m) (Λ (e (J k)))) ^ 2 := by
+    intro m
+    have hcoe : ∀ (ρ : {i : Fin s // i ≠ k} → Fin n) (l : Fin s) (hl : l ≠ k),
+        (ee.symm (m, ρ)) l = ρ ⟨l, hl⟩ := by
+      intro ρ l hl
+      rw [hee]; simp [Equiv.funSplitAt, Equiv.piSplitAt, hl]
+    have hindic : ∀ ρ : {i : Fin s // i ≠ k} → Fin n,
+        (∏ l ∈ Finset.univ.erase k,
+          (if (ee.symm (m, ρ)) l = J l then (1 : ℝ) else 0)) =
+          (if ρ = (fun j : {i : Fin s // i ≠ k} => J j) then (1 : ℝ) else 0) := by
+      intro ρ
+      by_cases hρ : ρ = (fun j : {i : Fin s // i ≠ k} => J j)
+      · rw [ite_eq_left hρ]
+        refine Finset.prod_eq_one (fun l hl => ?_)
+        have hlk : l ≠ k := Finset.ne_of_mem_erase hl
+        rw [hcoe ρ l hlk, hρ, ite_eq_left rfl]
+      · rw [ite_eq_right hρ]
+        obtain ⟨j, hj⟩ : ∃ j : {i : Fin s // i ≠ k}, ρ j ≠ J j := by
+          by_contra hcon
+          exact hρ (funext (fun j => not_not.mp (fun h => hcon ⟨j, h⟩)))
+        refine Finset.prod_eq_zero (i := (j : Fin s))
+          (Finset.mem_erase.mpr ⟨j.2, Finset.mem_univ _⟩) ?_
+        rw [hcoe ρ (j : Fin s) j.2, ite_eq_right hj]
+    rw [Finset.sum_congr rfl (fun ρ _ => by rw [hkval m ρ, hindic ρ] :
+      ∀ ρ ∈ Finset.univ,
+        (g₀.inner x (e ((ee.symm (m, ρ)) k)) (Λ (e (J k)))) ^ 2 *
+          ∏ l ∈ Finset.univ.erase k,
+            (if (ee.symm (m, ρ)) l = J l then (1 : ℝ) else 0) =
+        (g₀.inner x (e m) (Λ (e (J k)))) ^ 2 *
+          (if ρ = (fun j : {i : Fin s // i ≠ k} => J j) then (1 : ℝ) else 0))]
+    rw [← Finset.mul_sum,
+      Finset.sum_ite_eq' Finset.univ (fun j : {i : Fin s // i ≠ k} => J j) (fun _ => (1 : ℝ))]
+    simp
+  rw [Finset.sum_congr rfl (fun m _ => hinner m)]
+  exact hpars (Λ (e (J k)))
+
+private lemma sum_fixed_slot {n s : ℕ} (k : Fin (s + 1)) (f : Fin n → ℝ) :
+    (∑ J : Fin (s + 1) → Fin n, f (J k)) =
+      (n : ℝ) ^ s * ∑ a : Fin n, f a := by
+  classical
+  rw [← (Fin.insertNthEquiv (fun _ : Fin (s + 1) => Fin n) k).sum_comp
+    (fun J : Fin (s + 1) → Fin n => f (J k))]
+  rw [Fintype.sum_prod_type]
+  simp only [Fin.insertNthEquiv_apply, Fin.insertNth_apply_same]
+  have hcard : ∀ a : Fin n,
+      (∑ _j : Fin s → Fin n, f a) = (Fintype.card (Fin s → Fin n) : ℝ) * f a := by
+    intro a
+    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  simp_rw [hcard]
+  rw [← Finset.mul_sum]
+  congr 1
+  rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
+  norm_num
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
+    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+theorem _root_.DifferentialGeometry.Geometry.Metric.riemannianFiberNormSq_slotInsertEndoFib_eq_card_mul_sum_sq_norm
+    (g : SmoothRiemannianMetric I M) (x : M) {s : ℕ} (k : Fin s)
+    (A : TangentSpace I x →L[ℝ] TangentSpace I x)
+    (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
+    (horth : ∀ i j : Fin (Module.finrank ℝ E),
+      g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) :
+    riemannianFiberNormSq (I := I) (M := M) g s s x
+        (show TensorRSSpace s s I x from
+          TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) s k x A)) =
+      (Module.finrank ℝ E : ℝ) ^ (s - 1) *
+        ∑ i : Fin (Module.finrank ℝ E), g.inner x (A (e i)) (A (e i)) := by
+  classical
+  have hli : LinearIndependent ℝ e := by
+    rw [Fintype.linearIndependent_iff]
+    intro c hc j
+    have h : g.inner x (∑ i : Fin (Module.finrank ℝ E), c i • e i) (e j) = 0 := by
+      simpa using congrArg (fun v => g.inner x v (e j)) hc
+    have hsum : (∑ i : Fin (Module.finrank ℝ E),
+        c i * g.inner x (e i) (e j)) = c j := by
+      rw [Finset.sum_eq_single j]
+      · rw [horth j j, ite_eq_left rfl, mul_one]
+      · intro i _ hij
+        rw [horth i j, ite_eq_right hij, mul_zero]
+      · intro hj
+        exact absurd (Finset.mem_univ j) hj
+    have hcalc : g.inner x (∑ i : Fin (Module.finrank ℝ E), c i • e i) (e j) =
+        c j := by
+      calc
+        g.inner x (∑ i : Fin (Module.finrank ℝ E), c i • e i) (e j)
+            = ∑ i : Fin (Module.finrank ℝ E),
+                c i * g.inner x (e i) (e j) := by
+              simp [map_sum, map_smul]
+        _ = c j := hsum
+    rw [hcalc] at h
+    exact h
+  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
+      Module.finrank ℝ (TangentSpace I x) := by
+    rw [Fintype.card_fin]
+    rfl
+  let bse : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
+    basisOfLinearIndependentOfCardEqFinrank' e hli hcard
+  have hbse : ∀ i, bse i = e i := by
+    intro i
+    exact congrFun (coe_basisOfLinearIndependentOfCardEqFinrank' e hli hcard) i
+  have hcoeff : ∀ (v : TangentSpace I x) (j : Fin (Module.finrank ℝ E)),
+      bse.repr v j = g.inner x (e j) v := by
+    intro v j
+    have h := congrArg (fun w => g.inner x (e j) w) (bse.sum_repr v)
+    simpa [hbse, horth, Finset.sum_eq_single j, map_sum, map_smul] using h
+  have hW : ∀ v : TangentSpace I x,
+      (∑ i : Fin (Module.finrank ℝ E), g.inner x (e i) v • e i) = v := by
+    intro v
+    calc
+      (∑ i : Fin (Module.finrank ℝ E), g.inner x (e i) v • e i)
+          = ∑ i : Fin (Module.finrank ℝ E), bse.repr v i • bse i := by
+            refine Finset.sum_congr rfl (fun i _ => ?_)
+            rw [hcoeff v i, hbse i]
+      _ = v := bse.sum_repr v
+  have hpars : ∀ v : TangentSpace I x,
+      ∑ i : Fin (Module.finrank ℝ E), g.inner x (e i) v ^ 2 = g.inner x v v := by
+    intro v
+    simpa only [pow_two] using
+      parseval_family_inner_mul_sum (I := I) g x (fun i => e i) hW v v
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g s s x _
+    e bse rfl hbse horth]
+  rw [Finset.sum_comm]
+  have hsum : ∀ J : Fin s → Fin (Module.finrank ℝ E),
+      (∑ K : Fin s → Fin (Module.finrank ℝ E),
+        (fiberNormSqComponent (I := I) (M := M) g x s s
+          (show TensorRSSpace s s I x from
+            TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) s k x A))
+          (Module.finrank ℝ E) (fun i => e i) K J) ^ 2) =
+        g.inner x (A (e (J k))) (A (e (J k))) := by
+    intro J
+    exact sum_compSq_slotInsertEndoFib_eq_card (I := I) g x s k A
+      (fun i => e i) horth hpars J
+  simp_rw [hsum]
+  cases s with
+  | zero => exact Fin.elim0 k
+  | succ s =>
+      simpa [Nat.succ_sub_one] using
+        sum_fixed_slot (n := Module.finrank ℝ E) (s := s) k
+          (fun i => g.inner x (A (e i)) (A (e i)))
 
 end DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 

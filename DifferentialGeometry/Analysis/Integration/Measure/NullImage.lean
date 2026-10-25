@@ -5,8 +5,8 @@ import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 
 namespace DifferentialGeometry.Integral.Measure
 
-open Manifold Set MeasureTheory
-open scoped Manifold ContDiff ENNReal
+open _root_.Manifold Set MeasureTheory
+open scoped _root_.Manifold ContDiff ENNReal
 
 noncomputable section
 

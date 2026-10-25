@@ -204,161 +204,71 @@ theorem timeCoeff_euler
         2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv +
           ∫ t in Icc (0 : ℝ) T, inner ℝ (F t) (v.toFun t) = 0 := by
   dsimp only
-  let A : ℝ → X →L[ℝ] X := fun t ↦ B t (u.toFun t)
-  let Fc : ℝ → X := fun t ↦ coeffForce (DB t (u.toFun t)) (u.deriv t)
-  let Fp : ℝ → X := fun t ↦ G t (u.toFun t)
-  let F : ℝ → X := fun t ↦ Fc t + Fp t
-  have hFcMeas : AEStronglyMeasurable Fc (timeMeasure T) := by
-    have hp : AEStronglyMeasurable
-        (fun t ↦ (DB t (u.toFun t), u.deriv t)) (timeMeasure T) :=
-      hDBm.prodMk (Lp.aestronglyMeasurable u.deriv)
-    have hc := (coeffForce_cont (X := X)).comp_aestronglyMeasurable hp
-    simpa only [Fc] using hc
-  have hsq : Integrable (fun t ↦ ‖u.deriv t‖ ^ 2) (timeMeasure T) :=
-    (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable u.deriv)).mp
-      (Lp.memLp u.deriv)
-  have hFc : Integrable Fc (timeMeasure T) := by
-    refine Integrable.mono' (hsq.const_mul (D : ℝ)) hFcMeas ?_
-    filter_upwards [hD] with t ht
-    calc
-      ‖Fc t‖ ≤ ‖DB t (u.toFun t)‖ * ‖u.deriv t‖ ^ 2 :=
-        coeffForce_norm _ _
-      _ ≤ (D : ℝ) * ‖u.deriv t‖ ^ 2 := by gcongr
-  have huCont := u.continuousOn_toFun
-  have hFpCont : ContinuousOn Fp (Icc (0 : ℝ) T) := by
-    apply hGcont.continuousOn.comp (continuousOn_id.prodMk huCont)
-    exact Set.mapsTo_univ _ _
-  have hFp : Integrable Fp (timeMeasure T) := by
-    change IntegrableOn Fp (Icc (0 : ℝ) T)
-    exact hFpCont.integrableOn_Icc
-  have hF : Integrable F (timeMeasure T) := hFc.add hFp
-  change IntegrableOn F (Icc (0 : ℝ) T) at hF
-  refine ⟨by simpa only [F, Fc, Fp] using hF, ?_⟩
-  intro v hv0 hvT
-  let r : ℝ := scale v
-  let w : timeH1 X T := r • v
-  have hr : 0 < r := hscale v
-  have hw0 : w.initial = 0 := by
-    simp only [w, timeH1.initial_smul, hv0, smul_zero]
-  have hwT : w.toFun T = 0 := by
-    simp only [w]
-    rw [timeH1.toFun_smul r v ⟨hT.le, le_rfl⟩, hvT, smul_zero]
-  let line : ℝ → timeH1 X T := fun c ↦ u + c • w
-  have hline0 : line 0 = u := by simp only [line, zero_smul, add_zero]
-  have hmaps : univ ⊆ line ⁻¹' sameTimeEnds u := by
-    intro c _
-    constructor
-    · simp only [line, timeH1.initial_add, timeH1.initial_smul, hw0, smul_zero, add_zero]
-    · change (u + c • w).toFun T = u.toFun T
-      rw [timeH1.toFun_add u (c • w) ⟨hT.le, le_rfl⟩,
-        timeH1.toFun_smul c w ⟨hT.le, le_rfl⟩, hwT, smul_zero, add_zero]
-  have hscalar : IsLocalMin (timeCoeffPot B V ∘ line) 0 := by
-    rw [← isLocalMinOn_univ_iff]
-    have hmin' : IsLocalMinOn (timeCoeffPot B V) (sameTimeEnds u) (line 0) := by
-      simpa only [hline0] using hmin
-    exact hmin'.comp_continuousOn hmaps
-      (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
-      (mem_univ (0 : ℝ))
-  have hint : IntervalIntegrable (coeffLineLag B u w 0) volume 0 T := by
-    refine hactInt.congr ?_
-    intro t _
-    simp [coeffLineLag]
-  have hcoeff := (timeCoeff_line_on hT.le B DB u w
-    (by simpa only [w] using hB_on v)
-    (by simpa only [w] using hself_on v)
-    (lineBound v) (by simpa only [w] using hlineMeas v) hint
-    (by simpa only [w] using hdlineMeas v)
-    (by simpa only [w] using hlineDom v) (hlineInt v)).2
-  have hpot := timeNlinPot_line hT.le V G hVcont hGcont hgrad u w
-  have henergy : HasDerivAt (timeCoeffPot B V ∘ line)
-      ((∫ t in (0 : ℝ)..T, coeffLineDeriv B DB u w 0 t) +
-        ∫ t in (0 : ℝ)..T, inner ℝ (Fp t) (w.toFun t)) 0 := by
-    rw [show timeCoeffPot B V ∘ line =
-      ((fun c : ℝ => timeCoeffAction B (u + c • w)) +
-        fun c : ℝ => timeNlinPot V (u + c • w)) by rfl]
-    simpa only [Fp] using hcoeff.add hpot
-  have hzero := hscalar.deriv_eq_zero
-  rw [henergy.deriv] at hzero
-  have hFpPair : IntervalIntegrable (fun t ↦ inner ℝ (Fp t) (w.toFun t))
-      volume 0 T := by
-    have hc : ContinuousOn (fun t ↦ inner ℝ (Fp t) (w.toFun t))
-        (uIcc (0 : ℝ) T) := by
-      simpa only [uIcc_of_le hT.le] using hFpCont.inner w.continuousOn_toFun
-    exact hc.intervalIntegrable
-  have hmomPair : IntervalIntegrable
-      (fun t ↦ 2 * inner ℝ (A t (u.deriv t)) (w.deriv t)) volume 0 T := by
-    have hmomTime : Integrable
-        (fun t ↦ 2 * inner ℝ (A t (u.deriv t)) (w.deriv t))
-        (timeMeasure T) := by
-      refine ((L2.integrable_inner (timeOp A hA C hC u.deriv) w.deriv).const_mul 2).congr ?_
-      filter_upwards [timeOp_apply_ae A hA C hC u.deriv] with t ht
-      rw [ht]
-    rw [intervalIntegrable_iff_integrableOn_Icc_of_le hT.le]
-    change IntegrableOn
-      (fun t ↦ 2 * inner ℝ (A t (u.deriv t)) (w.deriv t)) (Icc (0 : ℝ) T)
-      at hmomTime
-    exact hmomTime
-  have hFcPair : IntervalIntegrable (fun t ↦ inner ℝ (Fc t) (w.toFun t))
-      volume 0 T := by
-    have hd := (timeCoeff_line_on hT.le B DB u w
+  have hline (v : timeH1 X T) :
+      HasDerivAt (fun c : Real ↦ timeCoeffAction B (u + c • (scale v • v)))
+        (∫ t in (0 : Real)..T, coeffLineDeriv B DB u (scale v • v) 0 t) 0 ∧
+      IntervalIntegrable
+        (fun t : Real ↦ coeffLineDeriv B DB u (scale v • v) 0 t) volume 0 T := by
+    let w : timeH1 X T := scale v • v
+    have _hr : 0 < scale v := hscale v
+    have hint : IntervalIntegrable (coeffLineLag B u w 0) volume 0 T := by
+      refine hactInt.congr ?_
+      intro t _
+      simp only [coeffLineLag, w, zero_smul, add_zero]
+    have h := timeCoeff_line_on hT.le B DB u w
       (by simpa only [w] using hB_on v)
       (by simpa only [w] using hself_on v)
       (lineBound v) (by simpa only [w] using hlineMeas v) hint
       (by simpa only [w] using hdlineMeas v)
-      (by simpa only [w] using hlineDom v) (hlineInt v)).1
-    have hsum : IntervalIntegrable
-        (fun t ↦ inner ℝ (Fc t) (w.toFun t) +
-          2 * inner ℝ (A t (u.deriv t)) (w.deriv t)) volume 0 T := by
-      refine hd.congr ?_
-      intro t _
-      simp [coeffLineDeriv, Fc, A]
-    simpa only [add_sub_cancel_right] using hsum.sub hmomPair
-  have hsplit :
-      (∫ t in (0 : ℝ)..T, coeffLineDeriv B DB u w 0 t) =
-        (∫ t in (0 : ℝ)..T, inner ℝ (Fc t) (w.toFun t)) +
-          ∫ t in (0 : ℝ)..T,
-            2 * inner ℝ (A t (u.deriv t)) (w.deriv t) := by
-    rw [← intervalIntegral.integral_add hFcPair hmomPair]
-    apply intervalIntegral.integral_congr
-    intro t _
-    simp only [coeffLineDeriv, Fc, A, zero_smul, add_zero]
-  rw [hsplit] at hzero
-  have hmom :
-      2 * inner ℝ (timeOp A hA C hC u.deriv) w.deriv =
-        ∫ t in (0 : ℝ)..T,
-          2 * inner ℝ (A t (u.deriv t)) (w.deriv t) := by
-    rw [L2.inner_def, intervalIntegral.integral_of_le hT.le,
-      ← integral_Icc_eq_integral_Ioc, ← MeasureTheory.integral_const_mul]
-    apply MeasureTheory.integral_congr_ae
-    filter_upwards [timeOp_apply_ae A hA C hC u.deriv] with t ht
-    rw [ht]
-  have hforceSplit :
-      (∫ t in (0 : ℝ)..T, inner ℝ (F t) (w.toFun t)) =
-        (∫ t in (0 : ℝ)..T, inner ℝ (Fc t) (w.toFun t)) +
-          ∫ t in (0 : ℝ)..T, inner ℝ (Fp t) (w.toFun t) := by
-    rw [← intervalIntegral.integral_add hFcPair hFpPair]
-    apply intervalIntegral.integral_congr
-    intro t _
-    simp only [F, inner_add_left]
-  have hscaled :
-      2 * inner ℝ (timeOp A hA C hC u.deriv) w.deriv +
-        ∫ t in Icc (0 : ℝ) T, inner ℝ (F t) (w.toFun t) = 0 := by
-    rw [hmom, integral_Icc_eq_integral_Ioc,
-      ← intervalIntegral.integral_of_le hT.le, hforceSplit]
-    linarith
-  have hderivScale : w.deriv = r • v.deriv := by
-    simp only [w, timeH1.deriv_smul]
-  have hforceScale :
-      (∫ t in Icc (0 : ℝ) T, inner ℝ (F t) (w.toFun t)) =
-        r * ∫ t in Icc (0 : ℝ) T, inner ℝ (F t) (v.toFun t) := by
-    rw [← MeasureTheory.integral_const_mul]
-    apply MeasureTheory.integral_congr_ae
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-    simp only [w]
-    rw [timeH1.toFun_smul r v ht]
-    simp only [real_inner_smul_right]
-  rw [hderivScale, real_inner_smul_right, hforceScale] at hscaled
-  nlinarith
+      (by simpa only [w] using hlineDom v) (hlineInt v)
+    exact ⟨h.2, h.1⟩
+  have hpot (v : timeH1 X T) :
+      HasDerivAt
+        (fun c : Real ↦ ∫ t in (0 : Real)..T, V t ((u + c • (scale v • v)).toFun t))
+        (∫ t in (0 : Real)..T,
+          inner Real (G t (u.toFun t)) ((scale v • v).toFun t)) 0 :=
+    timeNlinPot_line hT.le V G hVcont hGcont hgrad u (scale v • v)
+  have hmin' : IsLocalMinOn
+      (fun w => timeCoeffAction B w + ∫ t in (0 : Real)..T, V t (w.toFun t))
+      (sameTimeEnds u) u := by
+    change IsLocalMinOn (timeCoeffPot B V) (sameTimeEnds u) u
+    exact hmin
+  have hFint : IntegrableOn
+      (fun t => coeffForce (DB t (u.toFun t)) (u.deriv t) + G t (u.toFun t))
+      (Icc (0 : Real) T) volume := by
+    let Fc : Real → X := fun t ↦ coeffForce (DB t (u.toFun t)) (u.deriv t)
+    let Fp : Real → X := fun t ↦ G t (u.toFun t)
+    have hFcMeas : AEStronglyMeasurable Fc (timeMeasure T) := by
+      have hp : AEStronglyMeasurable
+          (fun t ↦ (DB t (u.toFun t), u.deriv t)) (timeMeasure T) :=
+        hDBm.prodMk (Lp.aestronglyMeasurable u.deriv)
+      have hc := (coeffForce_cont (X := X)).comp_aestronglyMeasurable hp
+      simpa only [Fc] using hc
+    have hsq : Integrable (fun t ↦ ‖u.deriv t‖ ^ 2) (timeMeasure T) :=
+      (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable u.deriv)).mp
+        (Lp.memLp u.deriv)
+    have hFc : Integrable Fc (timeMeasure T) := by
+      refine Integrable.mono' (hsq.const_mul (D : Real)) hFcMeas ?_
+      filter_upwards [hD] with t ht
+      calc
+        ‖Fc t‖ ≤ ‖DB t (u.toFun t)‖ * ‖u.deriv t‖ ^ 2 :=
+          coeffForce_norm _ _
+        _ ≤ (D : Real) * ‖u.deriv t‖ ^ 2 := by gcongr
+    have hFpCont : ContinuousOn Fp (Icc (0 : Real) T) := by
+      apply hGcont.continuousOn.comp (continuousOn_id.prodMk u.continuousOn_toFun)
+      exact Set.mapsTo_univ _ _
+    have hFp : Integrable Fp (timeMeasure T) := by
+      change IntegrableOn Fp (Icc (0 : Real) T)
+      exact hFpCont.integrableOn_Icc
+    have hF := hFc.add hFp
+    change IntegrableOn (fun t => Fc t + Fp t) (Icc (0 : Real) T) volume at hF
+    simpa only [Fc, Fp] using hF
+  constructor
+  · exact hFint
+  · intro v hv0 hvT
+    exact (DifferentialGeometry.Analysis.Calculus.Variations.weak_eulerLagrange_of_isLocalMin_coefficientPotential
+      hT B DB V G u hA C hC hDBm D hD hGcont v hv0 hvT (scale v) (hscale v)
+      (hline v).1 (hline v).2 (hpot v) hmin').2
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

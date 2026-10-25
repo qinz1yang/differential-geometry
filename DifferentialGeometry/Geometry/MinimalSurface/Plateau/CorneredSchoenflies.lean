@@ -207,40 +207,54 @@ theorem exists_arc_reparam {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
     (hγs : ContDiffOn ℝ ∞ γ (Metric.ball t₂ ε₀)) (hγt : γ t₂ = c t₀) :
     ∃ ε > 0, ε ≤ ε₀ ∧ ∃ s : ℝ → ℝ, ContDiffOn ℝ ∞ s (Metric.ball t₂ ε) ∧ s t₂ = t₀ ∧
       ∀ t ∈ Metric.ball t₂ ε, γ t = c (s t) := by
-  obtain ⟨Φ, h0, hΦ⟩ := h.exists_seamTube_partialDiffeomorph ht₀
-  have hleft : ∀ x ∈ Φ.source, Φ.symm (Φ x) = x := fun x hx => Φ.toPartialEquiv.left_inv hx
-  have hΘ0 : seamTube c t₀ 0 = c t₀ := by simpa using seamTube_ofReal c t₀ 0
-  have hΦ0 : Φ 0 = c t₀ := (hΦ h0).symm.trans hΘ0
-  obtain ⟨r₀, hr₀, hr₀s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (Φ.open_source.mem_nhds h0)
-  obtain ⟨κ, hκ, hloc⟩ := h.exists_local_boundary t₀ hr₀
-  have hT : Φ.target ∩ Metric.ball (c t₀) κ ∈ 𝓝 (γ t₂) := by
-    rw [hγt]
-    refine (Φ.open_target.inter Metric.isOpen_ball).mem_nhds ⟨?_, Metric.mem_ball_self hκ⟩
-    rw [← hΦ0]
-    exact Φ.toPartialEquiv.map_source h0
+  obtain ⟨ε, hε, hc, hderiv⟩ := h.exists_contDiffOn_ball ht₀
+  obtain ⟨χ, hsrc, -, hχ0, -, -, -, hfront, R, hR, haxis⟩ :=
+    DifferentialGeometry.Topology.Planar.exists_seam_chart_of_regular_boundary_point_with_axis
+      h.1 h.2.1 h.2.2.1 ⟨ε, hε, hc⟩ (hderiv t₀ (Metric.mem_ball_self hε))
+      (by norm_num : (0 : ℝ) < 1)
+  have h0src : (0 : ℂ) ∈ χ.source := hsrc (Metric.mem_closedBall_self (by norm_num))
+  have himageOpen : IsOpen (χ '' Metric.ball (0 : ℂ) 1) :=
+    χ.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball
+      (fun z hz => hsrc (Metric.ball_subset_closedBall hz))
+  have himageMem : c t₀ ∈ χ '' Metric.ball (0 : ℂ) 1 :=
+    ⟨0, Metric.mem_ball_self (by norm_num), hχ0⟩
+  obtain ⟨κ, hκ, hκsub⟩ := Metric.isOpen_iff.mp himageOpen (c t₀) himageMem
   have hγc : ContinuousAt γ t₂ :=
     (hγs.contDiffAt (Metric.ball_mem_nhds t₂ hε₀)).continuousAt
-  obtain ⟨ε₁, hε₁, hε₁sub⟩ := Metric.mem_nhds_iff.mp (hγc hT)
-  refine ⟨min ε₀ ε₁, lt_min hε₀ hε₁, min_le_left _ _, fun t => t₀ + (Φ.symm (γ t)).re, ?_, ?_, ?_⟩
-  · have hmaps : MapsTo γ (Metric.ball t₂ (min ε₀ ε₁)) Φ.target := fun t ht =>
-      (hε₁sub (Metric.ball_subset_ball (min_le_right _ _) ht)).1
-    have hsymm : ContDiffOn ℝ ∞ (Φ.symm : ℂ → ℂ) Φ.target :=
-      contMDiffOn_iff_contDiffOn.mp Φ.symm.contMDiffOn_toFun
-    have hc := (reCLM.contDiff.comp_contDiffOn
-      (hsymm.comp (hγs.mono (Metric.ball_subset_ball (min_le_left _ _))) hmaps))
-    exact contDiffOn_const.add hc
-  · change t₀ + (Φ.symm (γ t₂)).re = t₀
-    rw [hγt, ← hΦ0, hleft 0 h0, zero_re, add_zero]
+  obtain ⟨ε₁, hε₁, hε₁sub⟩ := Metric.continuousAt_iff.mp hγc κ hκ
+  refine ⟨min ε₀ ε₁, lt_min hε₀ hε₁, min_le_left _ _, fun t => t₀ + R * (χ.symm (γ t)).re,
+    ?_, ?_, ?_⟩
+  · have hmaps : MapsTo γ (Metric.ball t₂ (min ε₀ ε₁)) χ.target := by
+      intro t ht
+      have hdist : dist (γ t) (c t₀) < κ := by
+        simpa only [hγt] using hε₁sub (Metric.ball_subset_ball (min_le_right _ _) ht)
+      obtain ⟨z, hz, hzγ⟩ := hκsub (Metric.mem_ball.mpr hdist)
+      rw [← hzγ]
+      exact χ.toPartialEquiv.map_source (hsrc (Metric.ball_subset_closedBall hz))
+    have hsymm : ContDiffOn ℝ ∞ (χ.symm : ℂ → ℂ) χ.target :=
+      contMDiffOn_iff_contDiffOn.mp χ.symm.contMDiffOn_toFun
+    have hc := hsymm.comp (hγs.mono (Metric.ball_subset_ball (min_le_left _ _))) hmaps
+    exact contDiffOn_const.add (contDiffOn_const.mul (reCLM.contDiff.comp_contDiffOn hc))
+  · change t₀ + R * (χ.toPartialEquiv.symm (γ t₂)).re = t₀
+    rw [hγt, ← hχ0]
+    rw [χ.toPartialEquiv.left_inv h0src]
+    simp
   · intro t ht
-    obtain ⟨hγT, hγκ⟩ := hε₁sub (Metric.ball_subset_ball (min_le_right _ _) ht)
-    obtain ⟨x, hx, hxc⟩ := hloc (γ t) (hγ t) hγκ
-    have hxs : (x : ℂ) ∈ Φ.source := hr₀s (by
-      rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs]
-      exact hx.le)
-    have hΦx : Φ (x : ℂ) = γ t := ((hΦ hxs).symm.trans (seamTube_ofReal c t₀ x)).trans hxc.symm
-    change γ t = c (t₀ + (Φ.symm (γ t)).re)
-    rw [← hΦx, hleft _ hxs, ofReal_re, hΦx]
-    exact hxc
+    have hdist : dist (γ t) (c t₀) < κ := by
+      simpa only [hγt] using hε₁sub (Metric.ball_subset_ball (min_le_right _ _) ht)
+    obtain ⟨z, hz, hzγ⟩ := hκsub (Metric.mem_ball.mpr hdist)
+    have hzclosed : z ∈ Metric.closedBall (0 : ℂ) 1 := Metric.ball_subset_closedBall hz
+    have hzsrc : z ∈ χ.source := hsrc hzclosed
+    have hsymmz : χ.symm (γ t) = z := by
+      rw [← hzγ]
+      exact χ.toPartialEquiv.left_inv hzsrc
+    have hγfront : χ.toPartialEquiv z ∈ frontier Ω := by
+      simpa only [hzγ] using hγ t
+    have hzim : z.im = 0 := (hfront z hzclosed).mp hγfront
+    change γ t = c (t₀ + R * (χ.symm (γ t)).re)
+    rw [hsymmz]
+    calc γ t = χ z := hzγ.symm
+      _ = c (t₀ + R * z.re) := haxis z hzclosed hzim
 
 theorem radial_extension_seam_smooth_open {β : ℂ → ℂ} {t₀ ε : ℝ} (hε : 0 < ε)
     (hβS : MapsTo β (Metric.sphere 0 1) (Metric.sphere 0 1))

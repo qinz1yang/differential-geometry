@@ -60,59 +60,52 @@ theorem exists_lRegularizedFamily_of_lPhaseField_contDiffAt
     {p | p.1 ^ 2 < ρ ∧ p.2.1 ∈ interior (extChartAt I x).target}
   have hΩ : IsOpen Ω := (isOpen_lt (continuous_fst.pow 2) continuous_const).inter
     (isOpen_interior.preimage continuous_snd.fst)
-  let vf : ℝ × (E × E) → ℝ × (E × E) := fun p => ((1 : ℝ), lPhaseField S T x p.1 p.2)
-  have hvf : ContDiffOn ℝ ∞ vf Ω := fun p hp =>
-    (contDiffAt_const.prodMk (hF p.1 p.2 hp.1 hp.2)).contDiffWithinAt
+  have hv : ContDiffOn ℝ ∞ (Function.uncurry (lPhaseField S T x)) Ω := by
+    intro p hp
+    exact (hF p.1 p.2 hp.1 hp.2).contDiffWithinAt
   let seed : E → E × E := fun Z => (extChartAt I x x, (2 : ℝ) • Z)
   have hseed : ContDiff ℝ ∞ seed := contDiff_const.prodMk
     ((contDiff_const : ContDiff ℝ ∞ (fun _ : E => (2 : ℝ))).smul contDiff_id)
   have hx : (extChartAt I x x) ∈ interior (extChartAt I x).target := by
     rw [(isOpen_extChartAt_target (I := I) x).interior_eq]
     exact mem_extChartAt_target (I := I) x
-  let y0 : ℝ × (E × E) := (0, seed Z0)
-  have hy0 : y0 ∈ Ω := by
+  have hKΩ : ∀ z ∈ ({seed Z0} : Set (E × E)), (0, z) ∈ Ω := by
+    rintro z rfl
     refine ⟨?_, hx⟩
     change (0 : ℝ) ^ 2 < ρ
     rw [zero_pow two_ne_zero]
     exact hρ
-  obtain ⟨ε, hε, hlocal⟩ := exists_flow_on hΩ hvf isCompact_singleton
-    (singleton_subset_iff.mpr hy0)
-  obtain ⟨U, hUo, hy0U, Ψ, hΨ0, hΨsm, hΨd, hΨmap⟩ := hlocal y0 (mem_singleton y0)
-  have hzero : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨by linarith, hε⟩
-  have htime : ∀ y ∈ U, ∀ r ∈ Ioo (-ε) ε, (Ψ (y, r)).1 = y.1 + r := by
-    intro y hy
-    let phi : ℝ → ℝ := fun r => (Ψ (y, r)).1 - y.1
-    have hphi : ∀ r ∈ Ioo (-ε) ε, HasDerivAt phi 1 r := by
-      intro r hr
-      have hfst := hasFDerivAt_fst.comp_hasDerivAt r (hΨd y hy r hr)
-      simpa [phi, vf, Function.comp_def] using hfst.sub_const y.1
-    have hphi0 : phi 0 = 0 := by simp only [phi, hΨ0 y hy, sub_self]
-    intro r hr
-    have h := DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-      phi hzero hphi hphi0 r hr
-    simp only [phi] at h
-    linarith
-  let V : Set E := {Z | ((0 : ℝ), seed Z) ∈ U}
-  have hVo : IsOpen V := hUo.preimage (continuous_const.prodMk hseed.continuous)
-  let ph : E × ℝ → E × E := fun p => (Ψ (((0 : ℝ), seed p.1), p.2)).2
+  obtain ⟨ε, hε, hlocal⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_timeDependentFlow_on hΩ hv
+      isCompact_singleton hKΩ
+  obtain ⟨U, hUo, hseedU, Φ, hΦ0, hΦsm, hΦd, hΦmem⟩ := hlocal (seed Z0) rfl
+  let V : Set E := seed ⁻¹' U
+  have hVo : IsOpen V := hUo.preimage hseed.continuous
+  have hZ0V : Z0 ∈ V := hseedU
+  let ph : E × ℝ → E × E := fun q => Φ (seed q.1, q.2)
   have hph : ContDiffOn ℝ ∞ ph (V ×ˢ Ioo (-ε) ε) := by
-    have hin : ContDiff ℝ ∞ (fun p : E × ℝ => ((((0 : ℝ), seed p.1) : ℝ × (E × E)), p.2)) :=
-      (contDiff_const.prodMk (hseed.comp contDiff_fst)).prodMk contDiff_snd
-    exact (hΨsm.comp hin.contDiffOn fun p hp => ⟨hp.1, hp.2⟩).snd
+    have hin : ContDiff ℝ ∞ (fun p : E × ℝ => (seed p.1, p.2)) :=
+      (hseed.comp contDiff_fst).prodMk contDiff_snd
+    have hmaps : Set.MapsTo (fun p : E × ℝ => (seed p.1, p.2))
+        (V ×ˢ Ioo (-ε) ε) (U ×ˢ Ioo (0 - ε) (0 + ε)) := by
+      rintro ⟨Z, s⟩ ⟨hZ, hs⟩
+      refine ⟨hZ, ?_⟩
+      change s ∈ Ioo (0 - ε) (0 + ε)
+      simpa only [zero_sub, zero_add] using hs
+    simpa only [ph, Function.comp_def] using hΦsm.comp hin.contDiffOn hmaps
+  have hzero : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨by linarith, hε⟩
   have hdata : ∀ Z ∈ V, ∀ s ∈ Ioo (-ε) ε,
       HasDerivAt (fun r => ph (Z, r)) (lPhaseField S T x s (ph (Z, s))) s ∧
         T - s ^ 2 ∈ D.regular ∧ (ph (Z, s)).1 ∈ interior (extChartAt I x).target := by
     intro Z hZ s hs
-    have ht : (Ψ (((0 : ℝ), seed Z), s)).1 = s := by
-      rw [htime _ hZ s hs, zero_add]
-    have hmap := hΨmap (show ((((0 : ℝ), seed Z), s) : (ℝ × (E × E)) × ℝ) ∈ U ×ˢ Ioo (-ε) ε
-      from ⟨hZ, hs⟩)
-    rw [show Ψ (((0 : ℝ), seed Z), s) = (s, ph (Z, s)) from Prod.ext ht rfl] at hmap
-    refine ⟨?_, hreg s hmap.1, hmap.2⟩
-    have hsnd := hasFDerivAt_snd.comp_hasDerivAt s (hΨd _ hZ s hs)
-    simpa [ph, vf, ht, Function.comp_def] using hsnd
+    have hs' : s ∈ Ioo (0 - ε) (0 + ε) := by
+      simpa only [zero_sub, zero_add] using hs
+    have hmap := hΦmem (seed Z) hZ s hs'
+    refine ⟨?_, hreg s hmap.1, ?_⟩
+    · simpa only [ph] using hΦd (seed Z) hZ s hs'
+    · simpa only [ph] using hmap.2
   let α : E × ℝ → M := fun p => (extChartAt I x).symm (ph p).1
-  refine ⟨ε, hε, V, hVo, hy0U, α, ?_, ?_⟩
+  refine ⟨ε, hε, V, hVo, hZ0V, α, ?_, ?_⟩
   · have hphMD : ContMDiffOn 𝓘(ℝ, E × ℝ) 𝓘(ℝ, E) ∞ (fun p => (ph p).1)
         (V ×ˢ Ioo (-ε) ε) := hph.fst.contMDiffOn
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at hphMD
@@ -124,8 +117,7 @@ theorem exists_lRegularizedFamily_of_lPhaseField_contDiffAt
   have hgeo : IsLRegularizedGeodesicOn S T (lPhaseCurve (I := I) x z) (Ioo (-ε) ε) :=
     isLRegularizedGeodesicOn_lPhaseCurve S T x isOpen_Ioo fun s hs => hdata Z hZ s hs
   have hz0 : z 0 = seed Z := by
-    change (Ψ (((0 : ℝ), seed Z), 0)).2 = seed Z
-    rw [hΨ0 _ hZ]
+    simpa only [z, ph] using hΦ0 (seed Z) hZ
   have hγ0 : lPhaseCurve (I := I) x z 0 = x := by
     change (extChartAt I x).symm (z 0).1 = x
     rw [hz0]

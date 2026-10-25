@@ -11,8 +11,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Filter Set Bundle Manifold
-open scoped _root_.Topology Manifold ContDiff ENNReal NNReal
+open Filter Set Bundle _root_.Manifold
+open scoped _root_.Topology _root_.Manifold ContDiff ENNReal NNReal
 open DifferentialGeometry.Geometry.Riemannian
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

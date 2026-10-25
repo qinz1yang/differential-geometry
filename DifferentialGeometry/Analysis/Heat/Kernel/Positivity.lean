@@ -8,7 +8,7 @@ namespace DifferentialGeometry.Analysis.HeatEquation
 open MeasureTheory Set
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Laplacian (SmoothScalar smoothToLp)
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

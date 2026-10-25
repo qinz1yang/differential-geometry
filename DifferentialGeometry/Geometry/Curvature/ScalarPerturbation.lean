@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
 import DifferentialGeometry.Geometry.Curvature.ScalarTrace
+import DifferentialGeometry.Analysis.InnerProductSpace.TraceNorm
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators
@@ -21,39 +22,70 @@ theorem abs_scalar_curvature_sub_le_of_ricci_operator_difference
     (hRicci : ∀ v : TangentSpace I x,
       let d := ricciSharp g x v - ricciSharp h x v
       Real.sqrt (gRef.inner x d d) ≤ C * Real.sqrt (gRef.inner x v v)) :
-    |metricScalarAt g x - metricScalarAt h x| ≤ (Module.finrank ℝ E : ℝ) * C := by
+    |metricScalarAt g x - metricScalarAt h x| ≤ (Module.finrank ℝ E : ℝ) * C :=
+  let C₀ := (gRef.toRiemannianMetric).toCore x
+  letI : NormedAddCommGroup (TangentSpace I x) :=
+    C₀.toNormedAddCommGroupOfTopology
+      (gRef.toRiemannianMetric.continuousAt x)
+      (gRef.toRiemannianMetric.isVonNBounded x)
+  letI : InnerProductSpace ℝ (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology C₀
+      (gRef.toRiemannianMetric.continuousAt x)
+      (gRef.toRiemannianMetric.isVonNBounded x)
+  by
   classical
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gRef x
-  have hinv := metricInverseInBasis_of_orthonormal gRef b hb
-  let A := (ricciSharp g x).toLinearMap - (ricciSharp h x).toLinearMap
+  let A : TangentSpace I x →L[ℝ] TangentSpace I x := ricciSharp g x - ricciSharp h x
   have htrace : metricScalarAt g x - metricScalarAt h x =
-      ∑ i, b.repr (A (b i)) i := by
-    rw [metricScalar_eq_trace_ricciSharp, metricScalar_eq_trace_ricciSharp,
-      ← map_sub, LinearMap.trace_eq_matrix_trace ℝ b]
-    simp only [Matrix.trace, Matrix.diag, LinearMap.toMatrix_apply]
+      LinearMap.trace ℝ (TangentSpace I x) A.toLinearMap := by
+    rw [metricScalar_eq_trace_ricciSharp, metricScalar_eq_trace_ricciSharp, ← map_sub]
     rfl
-  rw [htrace]
-  calc
-    _ ≤ ∑ i, |b.repr (A (b i)) i| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _i : Fin (Module.finrank ℝ (TangentSpace I x)), C := by
-      apply Finset.sum_le_sum
-      intro i _
-      have hu : gRef.inner x (b i) (b i) = 1 := by simpa only [ite_true] using hb i i
-      have hrepr : b.repr (A (b i)) i = gRef.inner x (A (b i)) (b i) := by
-        rw [basis_repr_eq_sum_inv_inner gRef x b _ hinv]
-        simp [identityInvMetric, diagonalInvMetric]
-      rw [hrepr]
-      have hcs := DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
-        gRef x (A (b i)) (b i)
-      rw [hu, Real.sqrt_one, mul_one] at hcs
-      apply hcs.trans
-      have h := hRicci (b i)
-      rw [hu, Real.sqrt_one, mul_one] at h
-      exact h
-    _ = _ := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      rfl
-
+  have hinner : ∀ a c : TangentSpace I x, inner ℝ a c = gRef.inner x a c :=
+    fun a c => rfl
+  have hnorm : ∀ a : TangentSpace I x, ‖a‖ = Real.sqrt (gRef.inner x a a) := by
+    intro a
+    rw [norm_eq_sqrt_real_inner, hinner]
+  let M : ℝ := max C 0
+  have hM : 0 ≤ M := le_max_right _ _
+  have hbound : ‖A‖ ≤ M := by
+    apply A.opNorm_le_bound hM
+    intro v
+    calc
+      ‖A v‖ = Real.sqrt (gRef.inner x (A v) (A v)) := hnorm _
+      _ ≤ C * Real.sqrt (gRef.inner x v v) := by
+        simpa only [A, sub_apply] using hRicci v
+      _ ≤ M * ‖v‖ := by
+        rw [hnorm v]
+        exact mul_le_mul_of_nonneg_right (le_max_left C 0) (Real.sqrt_nonneg _)
+  have hmain : |metricScalarAt g x - metricScalarAt h x| ≤
+      (Module.finrank ℝ E : ℝ) * M := by
+    calc
+      _ = |LinearMap.trace ℝ (TangentSpace I x) A.toLinearMap| := by rw [htrace]
+      _ ≤ (Module.finrank ℝ (TangentSpace I x) : ℝ) * ‖A‖ :=
+        DifferentialGeometry.Analysis.InnerProductSpace.abs_trace_le_finrank_mul_opNorm A
+      _ ≤ (Module.finrank ℝ E : ℝ) * M := by
+        rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
+        exact mul_le_mul_of_nonneg_left hbound (Nat.cast_nonneg _)
+  by_cases hn : Module.finrank ℝ E = 0
+  · simpa [hn] using hmain
+  · have hpos : 0 < Module.finrank ℝ E := Nat.pos_of_ne_zero hn
+    have hpos' : 0 < Module.finrank ℝ (TangentSpace I x) := by
+      rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
+      exact hpos
+    let b := Module.finBasis ℝ (TangentSpace I x)
+    let v : TangentSpace I x := b ⟨0, hpos'⟩
+    have hv : v ≠ 0 := b.ne_zero ⟨0, hpos'⟩
+    have hvpos : 0 < Real.sqrt (gRef.inner x v v) :=
+      Real.sqrt_pos.mpr (gRef.pos x v hv)
+    have hC : 0 ≤ C := by
+      have hric := hRicci v
+      have hnn : 0 ≤ Real.sqrt (gRef.inner x
+          (ricciSharp g x v - ricciSharp h x v)
+          (ricciSharp g x v - ricciSharp h x v)) := Real.sqrt_nonneg _
+      have hCP : 0 ≤ C * Real.sqrt (gRef.inner x v v) :=
+        hnn.trans (by simpa only using hric)
+      exact (mul_nonneg_iff_of_pos_right hvpos).mp hCP
+    rw [show M = C by simp only [M, max_eq_left hC]] at hmain
+    exact hmain
 omit [NeZero (Module.finrank ℝ E)] in
 theorem abs_scalar_curvature_sub_le_of_small_metric_derivatives
     (g gRef : SmoothRiemannianMetric I M) (x : M) (ε : ℝ) (hε : ε ≤ 1 / 2)

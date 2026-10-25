@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Metric.Scaling
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
+import DifferentialGeometry.Geometry.Operator.HessianScaling
 
 set_option autoImplicit false
 
@@ -116,7 +117,11 @@ theorem hessFun_scaleMetric
     (f : M → Real) (x : M) :
     hessFun (I := I) (scaleMetric (I := I) c hc g) f x =
       hessFun (I := I) g f x := by
-  ext v w
-  simp only [hessFun_apply, chartHessianTensor_scaleMetric (I := I) c hc g]
+  exact congrFun (hessFun_congr_of_chartChristoffel_eq
+    (I := I) (scaleMetric (I := I) c hc g) g
+    (fun α i j k y => chartChristoffel_scaleMetric (I := I) c hc g α i j k y)
+    f) x
+
+
 
 end DifferentialGeometry.Geometry.Operator

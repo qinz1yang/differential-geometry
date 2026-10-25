@@ -1,5 +1,6 @@
 import Mathlib
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 set_option autoImplicit false
 
@@ -62,32 +63,46 @@ theorem radial_mvfderiv_regular (p : SphereCarrier.{0})
 theorem bandDefiner_regular (a b : ℝ) (ha : -1 < a) (hab : a < b) (hb : b < 1)
     (p : SphereCarrier.{0}) (hp : bandDefiner a b p = 0) :
     mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (bandDefiner a b) p ≠ 0 := by
-  have hd := contMDiff_cliffordHeight.mdifferentiableAt (x := p) (by simp)
-  have hda : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ)
-      (fun x : SphereCarrier.{0} => cliffordHeight x - a) p :=
-    (contMDiff_cliffordHeight.sub contMDiff_const).mdifferentiableAt (by simp)
-  have hdb : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ)
-      (fun x : SphereCarrier.{0} => cliffordHeight x - b) p :=
-    (contMDiff_cliffordHeight.sub contMDiff_const).mdifferentiableAt (by simp)
-  intro hzero
-  have hz : mvfderiv (𝓡 3) (bandDefiner a b) p = 0 := by
-    simp only [mvfderiv, hzero, ContinuousLinearMap.comp_zero]
-  change (cliffordHeight p - a) * (cliffordHeight p - b) = 0 at hp
-  change mvfderiv (𝓡 3)
-    (fun x => (cliffordHeight x - a) * (cliffordHeight x - b)) p = 0 at hz
-  rw [mvfderiv_fun_mul hda hdb] at hz
-  rw [mvfderiv_fun_sub (g := cliffordHeight) (g' := fun _ => a) hd mdifferentiableAt_const,
-    mvfderiv_fun_sub (g := cliffordHeight) (g' := fun _ => b) hd mdifferentiableAt_const] at hz
-  simp only [mvfderiv_const, sub_zero] at hz
-  rcases mul_eq_zero.mp hp with hp | hp
-  · have he : cliffordHeight p = a := sub_eq_zero.mp hp
-    have hreg := radial_mvfderiv_regular p ⟨by linarith, by linarith⟩
-    simp only [he, sub_self, zero_smul, zero_add] at hz
-    exact smul_ne_zero (sub_ne_zero.mpr hab.ne) hreg hz
-  · have he : cliffordHeight p = b := sub_eq_zero.mp hp
-    have hreg := radial_mvfderiv_regular p ⟨by linarith, by linarith⟩
-    simp only [he, sub_self, zero_smul, add_zero] at hz
-    exact smul_ne_zero (sub_ne_zero.mpr hab.ne') hreg hz
+  have hp' : (cliffordHeight p - a) * (cliffordHeight p - b) = 0 := by
+    change (cliffordHeight p - a) * (cliffordHeight p - b) = 0 at hp
+    exact hp
+  have hφ : HasDerivAt (fun t : ℝ => (t - a) * (t - b))
+      (2 * cliffordHeight p - a - b) (cliffordHeight p) := by
+    have h1 : HasDerivAt (fun t : ℝ => t - a) 1 (cliffordHeight p) := by
+      convert (hasDerivAt_id (x := cliffordHeight p)).sub_const a using 1
+      ext x
+      simp
+    have h2 : HasDerivAt (fun t : ℝ => t - b) 1 (cliffordHeight p) := by
+      convert (hasDerivAt_id (x := cliffordHeight p)).sub_const b using 1
+      ext x
+      simp
+    have h := h1.mul h2
+    convert h using 1
+    ring
+  have hc : 2 * cliffordHeight p - a - b ≠ 0 := by
+    rcases mul_eq_zero.mp hp' with h | h
+    · have h1 : cliffordHeight p = a := sub_eq_zero.mp h
+      rw [h1]
+      linarith
+    · have h1 : cliffordHeight p = b := sub_eq_zero.mp h
+      rw [h1]
+      linarith
+  have hreg : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) cliffordHeight p ≠ 0 := by
+    apply radial_height_regular p
+    rcases mul_eq_zero.mp hp' with h | h
+    · have h1 : cliffordHeight p = a := sub_eq_zero.mp h
+      rw [h1]
+      exact ⟨ha, by linarith⟩
+    · have h1 : cliffordHeight p = b := sub_eq_zero.mp h
+      rw [h1]
+      exact ⟨by linarith, hb⟩
+  have h := DifferentialGeometry.mfderiv_comp_ne_zero_of_deriv_ne_zero
+    (I := 𝓡 3) (f := cliffordHeight) (φ := fun t : ℝ => (t - a) * (t - b))
+    (p := p) (c := 2 * cliffordHeight p - a - b) hφ hc hreg
+  have hfun : bandDefiner a b =
+      (fun t : ℝ => (t - a) * (t - b)) ∘ cliffordHeight := rfl
+  rw [hfun]
+  exact h
 
 theorem bandDefiner_nonpos_iff {a b : ℝ} (hab : a ≤ b) {p : SphereCarrier.{0}} :
     bandDefiner a b p ≤ 0 ↔ a ≤ cliffordHeight p ∧ cliffordHeight p ≤ b := by

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 import DifferentialGeometry.Analysis.Calculus.Descent
+import DifferentialGeometry.Analysis.Calculus.PointSelection
 
 set_option autoImplicit false
 noncomputable section
@@ -108,7 +109,7 @@ theorem exists_localized_canonical_time_control_point_selection
     have hsq : q.neckRadius T ^ 2 ≤ q.neckRadius v ^ 2 := by
       nlinarith only [hrad, hrv, hrT]
     exact hlocal.trans ((inv_le_inv₀ (sq_pos_of_pos hrv) (sq_pos_of_pos hrT)).mpr hsq)
-  have hselect := Analysis.Calculus.exists_bad_descent
+  have hselect := DifferentialGeometry.Analysis.exists_bad_point_with_good_backward_cylinder
     (fun v : Icc (0 : ℝ) H.horizon => (v : ℝ))
     (fun v : Icc (0 : ℝ) H.horizon => (H.stageAt v).Carrier)
     aSeed T R Good d L K hL hceiling

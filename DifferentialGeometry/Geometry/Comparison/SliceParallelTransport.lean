@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
 import Mathlib.Algebra.Module.ZLattice.Summable
+import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
 
 set_option autoImplicit false
 noncomputable section
@@ -243,8 +244,9 @@ theorem eq_zero_of_norm_deriv_le_mul_norm {F : Type*} [NormedAddCommGroup F]
     ∀ t ∈ Icc a b, y t = 0 := by
   have hcont : ContinuousOn y (Icc a b) := fun t ht => ((hy t ht).continuousAt).continuousWithinAt
   have hforward : ∀ t ∈ Icc t₁ b, y t = 0 := by
-    refine eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right (K := K) (f' := y')
-      (hcont.mono (Icc_subset_Icc_left ht₁.1)) (fun t ht => ?_) h0 (fun t ht => ?_)
+    refine DifferentialGeometry.Analysis.ODE.eq_zero_of_norm_deriv_le_mul_norm
+      (K := K) (f' := y') (hcont.mono (Icc_subset_Icc_left ht₁.1)) (fun t ht => ?_)
+      h0 (fun t ht => ?_)
     · exact (hy t ⟨le_trans ht₁.1 ht.1, ht.2.le⟩).hasDerivWithinAt
     · exact hbound t ⟨le_trans ht₁.1 ht.1, ht.2.le⟩
   have hbackward : ∀ t ∈ Icc a t₁, y t = 0 := by
@@ -266,8 +268,9 @@ theorem eq_zero_of_norm_deriv_le_mul_norm {F : Type*} [NormedAddCommGroup F]
         ⟨by linarith [hs.2], by linarith [hs.1, ht₁.2]⟩
       simpa [hzdef, hz'def] using hbound (t₁ - s) hmem
     have hz0 : z 0 = 0 := by simpa [hzdef] using h0
-    have hzzero := eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right (K := K) (f' := z')
-      hzcont (fun s hs => (hzderiv s ⟨hs.1, hs.2.le⟩).hasDerivWithinAt) hz0 hzbound
+    have hzzero := DifferentialGeometry.Analysis.ODE.eq_zero_of_norm_deriv_le_mul_norm
+      (K := K) (f' := z') hzcont
+      (fun s hs => (hzderiv s ⟨hs.1, hs.2.le⟩).hasDerivWithinAt) hz0 hzbound
     intro t ht
     have hs : t₁ - t ∈ Icc (0 : ℝ) (t₁ - a) := ⟨by linarith [ht.2], by linarith [ht.1]⟩
     have := hzzero (t₁ - t) hs

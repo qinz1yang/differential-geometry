@@ -137,31 +137,6 @@ theorem hasDerivAt_normSq_abs_deriv_le
       _ <= ‖c t‖ ^ 2 + ‖c'‖ ^ 2 := hyoung
   exact ⟨_, hc.norm_sq, hbnd⟩
 
-theorem norm_le_initial_add_deriv_bound
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
-    (f f' : Real -> F) {a b L : Real}
-    (hf_deriv :
-      forall s : Real, s ∈ Set.uIcc a b -> HasDerivAt f (f' s) s)
-    (hbound :
-      forall s : Real, s ∈ Set.uIcc a b -> ‖f' s‖ <= L) :
-    ‖f b‖ <= L * |b - a| + ‖f a‖ := by
-  have hderivWithin :
-      forall s : Real, s ∈ Set.uIcc a b ->
-        HasDerivWithinAt f (f' s) (Set.uIcc a b) s := by
-    intro s hs
-    exact (hf_deriv s hs).hasDerivWithinAt
-  have hdist :=
-    (convex_uIcc a b).norm_image_sub_le_of_norm_hasDerivWithin_le
-      hderivWithin hbound Set.left_mem_uIcc Set.right_mem_uIcc
-  have hsub : ‖f b - f a‖ <= L * |b - a| := by
-    simpa [Real.norm_eq_abs] using hdist
-  calc
-    ‖f b‖ = ‖(f b - f a) + f a‖ := by rw [sub_add_cancel]
-    _ <= ‖f b - f a‖ + ‖f a‖ := norm_add_le _ _
-    _ <= L * |b - a| + ‖f a‖ := by
-      simpa [add_comm, add_left_comm, add_assoc] using
-        add_le_add_right hsub ‖f a‖
-
 theorem norm_le_initial_add_derivWithin_bound
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
     (f f' : Real -> F) {a b L : Real}
@@ -182,6 +157,17 @@ theorem norm_le_initial_add_derivWithin_bound
     _ <= L * |b - a| + ‖f a‖ := by
       simpa [add_comm, add_left_comm, add_assoc] using
         add_le_add_right hsub ‖f a‖
+
+theorem norm_le_initial_add_deriv_bound
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
+    (f f' : Real -> F) {a b L : Real}
+    (hf_deriv :
+      forall s : Real, s ∈ Set.uIcc a b -> HasDerivAt f (f' s) s)
+    (hbound :
+      forall s : Real, s ∈ Set.uIcc a b -> ‖f' s‖ <= L) :
+    ‖f b‖ <= L * |b - a| + ‖f a‖ := by
+  exact norm_le_initial_add_derivWithin_bound f f'
+    (fun s hs => (hf_deriv s hs).hasDerivWithinAt) hbound
 
 end ScalarLogDerivative
 
@@ -288,37 +274,6 @@ theorem hasDerivWithinAt_componentVec3
 
 variable [Fintype Idx]
 
-theorem componentL2_le_initial_add
-    (A A' : Real -> Idx -> Idx -> Idx -> Real) {a b L : Real}
-    (hderiv :
-      forall s : Real, s ∈ Set.uIcc a b ->
-        forall p : Idx × Idx × Idx,
-          HasDerivAt (fun r : Real => A r p.1 p.2.1 p.2.2)
-            (A' s p.1 p.2.1 p.2.2) s)
-    (hbound :
-      forall s : Real, s ∈ Set.uIcc a b ->
-        Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (A' s)) <= L) :
-    Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (A b)) <=
-      L * |b - a| + Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (A a)) := by
-  have hvecDeriv :
-      forall s : Real, s ∈ Set.uIcc a b ->
-        HasDerivAt (fun r : Real => componentVec3 (A r))
-          (componentVec3 (A' s)) s := by
-    intro s hs
-    exact hasDerivAt_componentVec3 (A := A) (A' := A') (t := s)
-      (hderiv s hs)
-  have hvecBound :
-      forall s : Real, s ∈ Set.uIcc a b ->
-        ‖componentVec3 (A' s)‖ <= L := by
-    intro s hs
-    simpa [norm_componentVec3] using hbound s hs
-  have h :=
-    norm_le_initial_add_deriv_bound
-      (fun s : Real => componentVec3 (A s))
-      (fun s : Real => componentVec3 (A' s))
-      (a := a) (b := b) (L := L) hvecDeriv hvecBound
-  simpa [norm_componentVec3] using h
-
 theorem componentL2_le_initial_add_within
     (A A' : Real -> Idx -> Idx -> Idx -> Real) {a b L : Real}
     (hderiv :
@@ -350,6 +305,21 @@ theorem componentL2_le_initial_add_within
       (a := a) (b := b) (L := L) hvecDeriv hvecBound
   simpa [norm_componentVec3] using h
 
+theorem componentL2_le_initial_add
+    (A A' : Real -> Idx -> Idx -> Idx -> Real) {a b L : Real}
+    (hderiv :
+      forall s : Real, s ∈ Set.uIcc a b ->
+        forall p : Idx × Idx × Idx,
+          HasDerivAt (fun r : Real => A r p.1 p.2.1 p.2.2)
+            (A' s p.1 p.2.1 p.2.2) s)
+    (hbound :
+      forall s : Real, s ∈ Set.uIcc a b ->
+        Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (A' s)) <= L) :
+    Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (A b)) <=
+      L * |b - a| + Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (A a)) := by
+  exact componentL2_le_initial_add_within A A'
+    (fun s hs p => (hderiv s hs p).hasDerivWithinAt) hbound
+
 theorem componentL2_le_initial_add_on_subset
     (A A' : Real -> Idx -> Idx -> Idx -> Real) {S : Set Real} {a b L : Real}
     (hsub : Set.uIcc a b ⊆ S)
@@ -367,35 +337,6 @@ theorem componentL2_le_initial_add_on_subset
     (A := A) (A' := A') (a := a) (b := b) (L := L) ?_ hbound
   intro s hs p
   exact (hderiv s hs p).mono hsub
-
-theorem gammaL2_le_initial_add
-    (Gamma dGamma nablaRic : Real -> Idx -> Idx -> Idx -> Real)
-    {a b R : Real}
-    (hderiv :
-      forall s : Real, s ∈ Set.uIcc a b ->
-        forall p : Idx × Idx × Idx,
-          HasDerivAt
-            (fun r : Real => Gamma r p.1 p.2.1 p.2.2)
-            (dGamma s p.1 p.2.1 p.2.2) s)
-    (hcombo :
-      forall s : Real, s ∈ Set.uIcc a b ->
-        forall i j k : Idx,
-          dGamma s i j k =
-            -nablaRic s i j k - nablaRic s j i k + nablaRic s k i j)
-    (hRic :
-      forall s : Real, s ∈ Set.uIcc a b ->
-        Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (nablaRic s)) <= R) :
-    Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (Gamma b)) <=
-      3 * R * |b - a| +
-        Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (Gamma a)) := by
-  refine componentL2_le_initial_add
-    (A := Gamma) (A' := dGamma) (a := a) (b := b) (L := 3 * R)
-    hderiv ?_
-  intro s hs
-  exact le_trans
-    (DifferentialGeometry.Geometry.Connection.gammaEvolution_l2_le (Idx := Idx) (nablaRic s) (dGamma s)
-      (hcombo s hs))
-    (mul_le_mul_of_nonneg_left (hRic s hs) (by norm_num : (0 : Real) <= 3))
 
 theorem gammaL2_le_initial_add_within
     (Gamma dGamma nablaRic : Real -> Idx -> Idx -> Idx -> Real)
@@ -425,6 +366,29 @@ theorem gammaL2_le_initial_add_within
     (DifferentialGeometry.Geometry.Connection.gammaEvolution_l2_le (Idx := Idx) (nablaRic s) (dGamma s)
       (hcombo s hs))
     (mul_le_mul_of_nonneg_left (hRic s hs) (by norm_num : (0 : Real) <= 3))
+
+theorem gammaL2_le_initial_add
+    (Gamma dGamma nablaRic : Real -> Idx -> Idx -> Idx -> Real)
+    {a b R : Real}
+    (hderiv :
+      forall s : Real, s ∈ Set.uIcc a b ->
+        forall p : Idx × Idx × Idx,
+          HasDerivAt
+            (fun r : Real => Gamma r p.1 p.2.1 p.2.2)
+            (dGamma s p.1 p.2.1 p.2.2) s)
+    (hcombo :
+      forall s : Real, s ∈ Set.uIcc a b ->
+        forall i j k : Idx,
+          dGamma s i j k =
+            -nablaRic s i j k - nablaRic s j i k + nablaRic s k i j)
+    (hRic :
+      forall s : Real, s ∈ Set.uIcc a b ->
+        Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (nablaRic s)) <= R) :
+    Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (Gamma b)) <=
+      3 * R * |b - a| +
+        Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 (Gamma a)) := by
+  exact gammaL2_le_initial_add_within Gamma dGamma nablaRic
+    (fun s hs p => (hderiv s hs p).hasDerivWithinAt) hcombo hRic
 
 theorem gammaL2_le_initial_add_on_subset
     (Gamma dGamma nablaRic : Real -> Idx -> Idx -> Idx -> Real)

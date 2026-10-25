@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.CellFaceRecognition
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactFacePoset
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement
 
 open Set
 
@@ -18,15 +19,13 @@ section Cells
 
 theorem IsPLCellOn.inter_closure_sdiff_of_isPLSphere_two {S Z Zb : Set E3}
     (hS : IsPLSphere 2 S) (hZ : IsPLCellOn 2 Z Zb) (hZS : Z ⊆ S) :
-    Z ∩ closure (S \ Z) = Zb := by
-  obtain ⟨q, hq, rfl⟩ := hZ.exists_isPLHomeomorphOn_stdSimplex
-  exact hS.inter_closure_sdiff_eq_image_stdSimplexBoundary hq hZS
+    Z ∩ closure (S \ Z) = Zb :=
+  IsPLCellOn.inter_closure_sdiff_of_isPLSphere hS hZ hZS
 
 theorem IsPLCellOn.inter_closure_sdiff_of_isPLSphere_one {S Z Zb : Set E3}
     (hS : IsPLSphere 1 S) (hZ : IsPLCellOn 1 Z Zb) (hZS : Z ⊆ S) :
-    Z ∩ closure (S \ Z) = Zb := by
-  obtain ⟨q, hq, rfl⟩ := hZ.exists_isPLHomeomorphOn_stdSimplex
-  exact hS.inter_closure_sdiff_eq_image_stdSimplexBoundary_one hq hZS
+    Z ∩ closure (S \ Z) = Zb :=
+  IsPLCellOn.inter_closure_sdiff_of_isPLSphere hS hZ hZS
 
 theorem IsPLCellOn.subset_closure_sdiff_boundary {d : ℕ} {Z Zb : Set E3}
     (hZ : IsPLCellOn (d + 1) Z Zb) : Z ⊆ closure (Z \ Zb) := by

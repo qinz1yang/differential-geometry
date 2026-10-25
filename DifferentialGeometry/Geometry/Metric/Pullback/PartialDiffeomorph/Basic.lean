@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
 
 set_option autoImplicit false
 
@@ -190,6 +191,40 @@ theorem PartialDiffeomorph.pullbackMetricOn_inner
   rw [PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x v,
     PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x w]
   rfl
+
+omit [T2Space Y] in
+theorem Diffeomorph.pullbackMetric_eq_pullback
+    (g : SmoothRiemannianMetric I Y) (F : X ≃ₘ⟮I, I⟯ Y) :
+    Diffeomorph.pullbackMetric g F =
+      Bundle.ContMDiffRiemannianMetric.pullback g F F.contMDiff
+        (fun x => by
+          have hs : (∞ : WithTop ℕ∞) ≠ 0 := by decide
+          rw [← F.mfderivToContinuousLinearEquiv_coe hs]
+          exact (F.mfderivToContinuousLinearEquiv hs x).injective)
+        le_rfl (by rw [ENat.coe_top_add_one]) := by
+  apply _root_.DifferentialGeometry.SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [Diffeomorph.pullbackMetric_inner,
+    Bundle.ContMDiffRiemannianMetric.pullback_inner]
+
+theorem PartialDiffeomorph.pullbackMetricOn_eq_pullback
+    (Φ : PartialDiffeomorph I I X Y (∞ : WithTop ℕ∞))
+    (U : TopologicalSpace.Opens X) (hU : (U : Set X) ⊆ Φ.source)
+    (g : SmoothRiemannianMetric I Y) :
+    let W : TopologicalSpace.Opens Y :=
+      ⟨(Φ : X → Y) '' (U : Set X), image_opens_isOpen Φ hU⟩
+    let F : Diffeomorph I I U W (∞ : WithTop ℕ∞) :=
+      PartialDiffeomorph.toOpensDiffeo Φ hU
+    PartialDiffeomorph.pullbackMetricOn Φ U hU g =
+      Bundle.ContMDiffRiemannianMetric.pullback (g.restrictOpen W) F F.contMDiff
+        (fun x => by
+          have hs : (∞ : WithTop ℕ∞) ≠ 0 := by decide
+          rw [← F.mfderivToContinuousLinearEquiv_coe hs]
+          exact (F.mfderivToContinuousLinearEquiv hs x).injective)
+        le_rfl (by rw [ENat.coe_top_add_one]) := by
+  dsimp only
+  rw [PartialDiffeomorph.pullbackMetricOn,
+    Diffeomorph.pullbackMetric_eq_pullback]
 
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace H Z] [IsManifold I ∞ Z] [T2Space Z]
 

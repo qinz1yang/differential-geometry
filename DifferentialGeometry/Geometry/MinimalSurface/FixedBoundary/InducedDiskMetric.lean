@@ -30,18 +30,17 @@ private theorem immersion_neighborhood_of_smoothDiskExtension
   let F : S → M := fun z => U z
   have hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F :=
     hUs.comp_contMDiff contMDiff_subtype_val (fun z => z.property)
-  let A : Set S := {z | _root_.Manifold.IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z}
-  have hA : IsOpen A := IsOpen.isImmersionAt
+  let T : Set S := {z | Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z)}
+  have hT : IsOpen T :=
+    DifferentialGeometry.Topology.Manifold.isOpen_setOf_injective_mfderiv hF
   let N : TopologicalSpace.Opens ℂ :=
-    ⟨Subtype.val '' A, S.isOpenEmbedding'.isOpenMap A hA⟩
+    ⟨Subtype.val '' T, S.isOpenEmbedding'.isOpenMap T hT⟩
   have hNs : (N : Set ℂ) ⊆ s := by
     rintro z ⟨w, _, rfl⟩
     exact w.property
   have hDN : Metric.closedBall (0 : ℂ) 1 ⊆ N := by
     intro z hz
     refine ⟨⟨z, hDs hz⟩, ?_, rfl⟩
-    apply DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_mfderiv
-      (by simp) hF
     change Function.Injective
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : S => U y) ⟨z, hDs hz⟩ : ℂ →L[ℝ] E)
     rw [DifferentialGeometry.mfderiv_restrict_open]
@@ -51,15 +50,13 @@ private theorem immersion_neighborhood_of_smoothDiskExtension
   refine ⟨N, hDN, hNU, ?_⟩
   intro z
   obtain ⟨w, hw, heq⟩ := z.property
-  have hwImm : _root_.Manifold.IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F w := hw
-  have hinj := hwImm.mfderiv_injective (by simp)
   change Function.Injective
-    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : S => U y) w : ℂ →L[ℝ] E) at hinj
+    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : S => U y) w : ℂ →L[ℝ] E) at hw
   change Function.Injective
     (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : N => U y) z : ℂ →L[ℝ] E)
-  rw [DifferentialGeometry.mfderiv_restrict_open] at hinj ⊢
-  rw [heq] at hinj
-  exact hinj
+  rw [DifferentialGeometry.mfderiv_restrict_open] at hw ⊢
+  rw [heq] at hw
+  exact hw
 
 theorem SmoothDiskExtension.exists_pullback_metric_neighborhood
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)

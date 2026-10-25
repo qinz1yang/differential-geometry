@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrier
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Compactness
 
 set_option autoImplicit false
 
@@ -66,14 +67,7 @@ theorem isCompact_of_core_cases {Y : Type*} [TopologicalSpace Y] [ChartedSpace E
       simpa only [hu] using isCompact_discCore D T
     · obtain ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, -, hu, -⟩ := h
       simpa only [hu] using isCompact_discCore D T
-  have htgt : {y | u y ≤ T} ⊆ Ψ.target := by
-    rw [← hΨA]
-    exact (Ψ.toPartialEquiv.image_source_eq_target ▸ image_mono hA)
-  have hsymm : Ψ.symm '' {y | u y ≤ T} = A := by
-    rw [← hΨA, ← image_comp]
-    exact (image_congr fun y hy => Ψ.toPartialEquiv.left_inv (hA hy)).trans (image_id _)
-  rw [← hsymm]
-  exact hcore.image_of_continuousOn (Ψ.symm.contMDiffOn.continuousOn.mono htgt)
+  exact DifferentialGeometry.Manifold.PartialDiffeomorph.isCompact_of_image Ψ hA (hΨA ▸ hcore)
 
 theorem selected_sublevels_compact_withCarrier
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :

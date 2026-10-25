@@ -42,6 +42,7 @@ import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Geometry.TensorField.Product.Basis
 import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.ContinuousLinearMap
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
@@ -188,19 +189,11 @@ theorem riemannianFiberNormSq_tensorRS_clm_apply_le
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r₁ s₁
   let instTarget : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r₂ s₂ I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r₂ s₂
-  let instSourceNormed : NormedAddCommGroup (TensorRSSpace r₁ s₁ I x) :=
-    tensorRSRiemannianNormedAddCommGroup (I := I) (M := M) r₁ s₁ x
-  let instTargetNormed : NormedAddCommGroup (TensorRSSpace r₂ s₂ I x) :=
-    tensorRSRiemannianNormedAddCommGroup (I := I) (M := M) r₂ s₂ x
-  let instSourceSpace : NormedSpace ℝ (TensorRSSpace r₁ s₁ I x) := inferInstance
-  let instTargetSpace : NormedSpace ℝ (TensorRSSpace r₂ s₂ I x) := inferInstance
-  refine ⟨‖φ‖ ^ 2, sq_nonneg _, fun v => ?_⟩
+  obtain ⟨Cφ, hCφ, hbound⟩ := TensorMetric.exists_norm_sq_clm_apply_le φ
+  refine ⟨Cφ, hCφ, fun v => ?_⟩
   rw [riemannianFiberNormSq_eq_bundle_norm_sq_gen (I := I) (M := M) g r₂ s₂ x (φ v),
-      riemannianFiberNormSq_eq_bundle_norm_sq_gen (I := I) (M := M) g r₁ s₁ x v]
-  calc
-    ‖φ v‖ ^ 2 ≤ (‖φ‖ * ‖v‖) ^ 2 :=
-      pow_le_pow_left₀ (norm_nonneg _) (φ.le_opNorm v) 2
-    _ = ‖φ‖ ^ 2 * ‖v‖ ^ 2 := by rw [mul_pow]
+    riemannianFiberNormSq_eq_bundle_norm_sq_gen (I := I) (M := M) g r₁ s₁ x v]
+  exact hbound v
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

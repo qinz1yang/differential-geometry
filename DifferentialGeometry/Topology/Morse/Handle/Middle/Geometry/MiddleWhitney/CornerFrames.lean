@@ -30,14 +30,6 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
   {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
-private theorem exists_continuous_kernel_frame : ∀ {d r' s : ℕ} (K : Set (Fin d → ℝ)), IsCompact K → Convex ℝ K →
-    ∀ (B : (Fin d → ℝ) → Matrix (Fin r') (Fin (n - 1)) ℝ), ContinuousOn B K →
-    (∀ y ∈ K, Function.Surjective (B y).mulVec) → s + r' = n - 1 →
-    ∃ F : (Fin d → ℝ) → Fin s → (Fin (n - 1) → ℝ), ContinuousOn F K ∧
-      ∀ y ∈ K, LinearIndependent ℝ (F y) ∧ ∀ i, (B y).mulVec (F y i) = 0 := by
-  intro d r' s K hK hKc B hB hsurj hsN
-  exact DifferentialGeometry.Bundle.exists_continuous_kernel_frame hK hKc B hB hsurj hsN
-
 private theorem linearIndependent_finCons_of_kernel_and_orthogonal : ∀ {N m' r : ℕ} (hN : N = m' + 1) (A : Matrix (Fin r) (Fin (n - 1)) ℝ)
     (x h : Fin (n - 1) → ℝ) (F : Fin m' → Fin (n - 1) → ℝ) (S : Fin N → Fin (n - 1) → ℝ),
     (∀ i : Fin N, S i = if hi : (i : ℕ) = 0 then h else F ⟨(i : ℕ) - 1, by omega⟩) →
@@ -497,7 +489,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
           (AL y).mulVec (c' + ((w 0 - T y 0 ⬝ᵥ c') / (T y 0 ⬝ᵥ T y 0)) • T y 0) j := rfl
       rw [h1, Matrix.mulVec_add, Matrix.mulVec_smul, hALT0 y hy, smul_zero, add_zero, hc']
       rfl
-  obtain ⟨FL, hFLc, hFL⟩ := exists_continuous_kernel_frame (s := (D.chart q hq).k - 1 - 1) KD hKDcpt hKDcvx BL hBLc hBLs
+  obtain ⟨FL, hFLc, hFL⟩ := DifferentialGeometry.Bundle.exists_continuous_kernel_frame (s := (D.chart q hq).k - 1 - 1) (K := KD) hKDcpt hKDcvx BL hBLc hBLs
     (by omega)
   have hFLT : ∀ y ∈ KD, ∀ i, T y 0 ⬝ᵥ FL y i = 0 := by
     intro y hy i
@@ -677,7 +669,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       rfl
   have hKΘcpt : IsCompact KΘ := isCompact_Icc
   have hKΘcvx : Convex ℝ KΘ := convex_Icc _ _
-  obtain ⟨FR, hFRc, hFR⟩ := exists_continuous_kernel_frame (s := n - 1 - ℓ - 1) KΘ hKΘcpt hKΘcvx BR hBRc hBRs (by omega)
+  obtain ⟨FR, hFRc, hFR⟩ := DifferentialGeometry.Bundle.exists_continuous_kernel_frame (s := n - 1 - ℓ - 1) (K := KΘ) hKΘcpt hKΘcvx BR hBRc hBRs (by omega)
   have hBRϑ : ∀ y ∈ KA, BR (ϑ y) = Matrix.of (Fin.cons (hd y) (AR y)) := by
     intro y hy
     simp only [BR, hζϑ y hy]

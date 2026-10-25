@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 set_option autoImplicit false
 
@@ -30,18 +31,11 @@ theorem kl_raw_buffer {X Y : Type*} {iX : MetricSpace X} {iY : MetricSpace Y}
     {p : X} {q : Y} {β δ : ℝ} (f : @KleinerLottApprox X Y iX iY p q β) (hβδ : 3 * β < δ)
     (hβs : β ≤ 1 / 10 ^ 6) : klRawBufferC f δ := by
   have hβ := f.error_pos
-  have hβ1 := f.error_lt_one
   have hβR : (5003 : ℝ) ≤ β⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hβ]
     exact hβs.trans (by norm_num)
-  have hsub : ball p 5000 ⊆ ball p β⁻¹ := _root_.Metric.ball_subset_ball (by linarith)
-  refine ⟨fun x hx x' hx' => (f.distortion x (hsub hx) x' (hsub hx')).trans_lt (by linarith),
-    fun y hy => ?_⟩
-  obtain ⟨x, hx, hxy⟩ := f.coverage_witness y (by linarith)
-  have hrad := (abs_le.mp (f.radial_error x hx)).1
-  have htri : dist (f.toFun x) q ≤ dist (f.toFun x) y + dist y q := dist_triangle _ _ _
-  rw [dist_comm] at hxy
-  exact ⟨x, by linarith, by linarith⟩
+  have hR : (5000 : ℝ) + β ≤ β⁻¹ := by linarith
+  exact DifferentialGeometry.MetricGeometry.KleinerLottApprox.raw_buffer f hβδ hR
 
 section Out
 

@@ -25,16 +25,8 @@ theorem exists_decaying_commonProfile {b : ℕ → ℝ} (hb : ∀ n, 0 < b n) :
     ∃ δ : ℝ → ℝ, (∀ t, 0 < δ t) ∧ Antitone δ ∧ (∀ t, δ t < 1) ∧
       Tendsto δ atTop (𝓝 0) ∧
       ∀ (n : ℕ) (t : ℝ), (n : ℝ) ≤ t → δ t < b n ∧ δ t < b (n + 1) := by
-  let a : ℕ → ℝ := fun n => min (b n) (((n : ℝ) + 1)⁻¹)
-  have ha : ∀ n, 0 < a n := fun n => lt_min (hb n) (by positivity)
-  have hsmall : ∀ ε : ℝ, 0 < ε → ∃ n, a n < ε := by
-    intro ε hε
-    obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
-    exact ⟨n, (min_le_right _ _).trans_lt (by simpa only [one_div] using hn)⟩
-  refine ⟨commonProfile a, commonProfile_pos ha, commonProfile_antitone a,
-    commonProfile_lt_one a, commonProfile_tendsto_zero ha hsmall, ?_⟩
-  intro n t ht
-  obtain ⟨h₀, h₁⟩ := commonProfile_interval_budgets ha n t ht
-  exact ⟨h₀.trans_le (min_le_left _ _), h₁.trans_le (min_le_left _ _)⟩
+  simpa using
+    (exists_antitone_tendsto_zero_lt_budgets 0
+      (b := fun _ : Fin 1 => b) (fun _ n => hb n))
 
 end DifferentialGeometry.RicciFlow.Surgery

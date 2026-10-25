@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
+import DifferentialGeometry.Analysis.ODE.Flow.Nonautonomous
 
 set_option autoImplicit false
 
@@ -63,88 +64,24 @@ theorem exists_lPhaseSolution_at
       z s0 = z0 ∧
         ∀ s ∈ Ioo (s0 - epsilon) (s0 + epsilon),
           HasDerivAt z (lPhaseField S T x0 s (z s)) s := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
-  let vf0 : Real × (E × E) → Real × (E × E) := fun p ↦
-    ((1 : Real), lPhaseField S T x0 p.1 p.2)
-  let vf : (p : Real × (E × E)) →
-      TangentSpace (modelWithCornersSelf Real (Real × (E × E))) p := fun p ↦
-    (tangentSpaceModelContinuousLinearEquiv
-      (I := modelWithCornersSelf Real (Real × (E × E))) p).symm (vf0 p)
-  have hphase : ContDiffAt Real 1
-      (Function.uncurry (lPhaseField S T x0)) (s0, z0) :=
-    (lPhaseField_smoothAt S hS T x0 hT hz).of_le (by norm_num)
-  have hvf : ContDiffAt Real 1 vf0 (s0, z0) :=
-    contDiffAt_const.prodMk hphase
-  have hsection :
-      ContMDiffAt (modelWithCornersSelf Real (Real × (E × E)))
-        ((modelWithCornersSelf Real (Real × (E × E))).prod
-          (modelWithCornersSelf Real (Real × (E × E)))) 1
-        (fun p : Real × (E × E) ↦
-          (⟨p, vf p⟩ : TangentBundle
-            (modelWithCornersSelf Real (Real × (E × E)))
-            (Real × (E × E)))) (s0, z0) := by
-    rw [Bundle.contMDiffAt_section]
-    simpa only [vf, tangentSpaceModelContinuousLinearEquiv_symm_apply,
-      trivializationAt_model_space_apply] using hvf.contMDiffAt
-  obtain ⟨c, hc0, hcurve⟩ :=
-    exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless
-      (v := vf) (x₀ := (s0, z0)) (t₀ := s0) hsection
-  rw [IsMIntegralCurveAt, Filter.eventually_iff_exists_mem] at hcurve
-  obtain ⟨U, hU, hcurveU⟩ := hcurve
-  rw [Metric.mem_nhds_iff] at hU
-  obtain ⟨epsilon, hepsilon, hball⟩ := hU
-  refine ⟨epsilon, hepsilon, fun s ↦ (c s).2, ?_, ?_⟩
-  · change (c s0).2 = z0
-    rw [hc0]
-  · intro s hs
-    have hsU : s ∈ U := by
-      apply hball
-      simpa only [Real.ball_eq_Ioo] using hs
-    let X : Real → ∀ z : E × E,
-        TangentSpace (modelWithCornersSelf Real (E × E)) z := fun r z ↦
-      (tangentSpaceModelContinuousLinearEquiv
-        (I := modelWithCornersSelf Real (E × E)) z).symm
-        (lPhaseField S T x0 r z)
-    have hcurveX : ∀ r ∈ U,
-        HasMFDerivAt (modelWithCornersSelf Real Real)
-          ((modelWithCornersSelf Real Real).prod
-            (modelWithCornersSelf Real (E × E))) c r
-          ((1 : Real →L[Real] Real).smulRight
-            (DifferentialGeometry.Analysis.ODE.autonomizedFlowVF X (c r))) := by
-      intro r hr
-      refine (hcurveU r hr).congr_mfderiv ?_
-      congr 1
-    have hcderiv :
-        HasMFDerivAt (modelWithCornersSelf Real Real)
-          ((modelWithCornersSelf Real Real).prod
-            (modelWithCornersSelf Real (E × E))) c s
-          ((1 : Real →L[Real] Real).smulRight
-            (DifferentialGeometry.Analysis.ODE.autonomizedFlowVF X (c s))) := by
-      exact hcurveX s hsU
-    have hs0 : s0 ∈ Ioo (s0 - epsilon) (s0 + epsilon) := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Ioo (s0 - epsilon) (s0 + epsilon),
-        (c r).1 = r := by
-      apply clock_eq_at (fun r ↦ (c r).1) hs0
-      · intro r hr
-        have hrU : r ∈ U := by
-          apply hball
-          simpa only [Real.ball_eq_Ioo] using hr
-        apply DifferentialGeometry.Analysis.ODE.autonomizedFlow_fst_hasDerivAt
-          (I := modelWithCornersSelf Real (E × E)) X c r
-        exact hcurveX r hrU
-      · rw [hc0]
-    have hsnd :=
-      DifferentialGeometry.Analysis.ODE.autonomizedFlow_snd_hasMFDerivAt
-        (I := modelWithCornersSelf Real (E × E)) X c s hcderiv
-    rw [htime s hs] at hsnd
-    have hsnd' := hasMFDerivAt_iff_hasFDerivAt.mp hsnd
-    change HasFDerivAt (fun s => (c s).2)
-      (ContinuousLinearMap.toSpanSingleton Real
-        (lPhaseField S T x0 s (c s).2)) s
-    refine hsnd'.congr_fderiv ?_
-    rw [ContinuousLinearMap.smulRight_one_eq_toSpanSingleton]
-    congr 1
+  let Ω : Set (ℝ × (E × E)) :=
+    {p | T - p.1 ^ 2 ∈ D.regular ∧
+      p.2.1 ∈ interior (extChartAt I x0).target}
+  have hΩ : IsOpen Ω :=
+    (D.regular_isOpen.preimage
+      (continuous_const.sub (continuous_fst.pow 2))).inter
+        (isOpen_interior.preimage continuous_snd.fst)
+  have hv : ContDiffOn ℝ ∞ (Function.uncurry (lPhaseField S T x0)) Ω := by
+    intro p hp
+    exact (lPhaseField_smoothAt S hS T x0 hp.1 hp.2).contDiffWithinAt
+  have hKΩ : ∀ z ∈ ({z0} : Set (E × E)), (s0, z) ∈ Ω := by
+    rintro z rfl
+    exact ⟨hT, hz⟩
+  obtain ⟨ε, hε, hlocal⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_timeDependentFlow_on hΩ hv
+      isCompact_singleton hKΩ
+  obtain ⟨U, hU, hzU, Φ, hΦ0, hΦsm, hΦd, hΦmem⟩ := hlocal z0 rfl
+  exact ⟨ε, hε, fun s => Φ (z0, s), hΦ0 z0 hzU, fun s hs => hΦd z0 hzU s hs⟩
 
 end DifferentialGeometry.RicciFlow.Perelman
 

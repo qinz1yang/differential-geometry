@@ -962,10 +962,16 @@ theorem ric_bound
             (Tensor0SBundle.normSq0S (I := I) gRef x (2 + N)
               (ricCovTower (I := I) (gSeq i t) gRef N x)) <=
             Cpp * metricCovDerivNorm (I := I) N (gSeq i t) gRef x + Cppp := by
-  obtain ⟨Cpp, Cppp, hCpp, hCppp, hfield⟩ :=
-    ric_tower_const (I := I) hKc hU hKU N hN Bmax hBmax1 Cg KShi hKShi0
-  exact ⟨Cpp, Cppp, hCpp, hCppp,
-    hfield (β := β) (ψ := ψ) (gSeq := gSeq) B hequiv hBmax hBprev hShi⟩
+  have _ : IsCompact K := hKc
+  let coeffs := ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi
+  obtain ⟨hslope, hoffset⟩ :=
+    ricCoeffs_nonneg (Module.finrank ℝ E) N Bmax Cg KShi hBmax1 hKShi0
+  refine ⟨coeffs.slope, coeffs.offset, hslope, hoffset, ?_⟩
+  intro i t ht x hx
+  exact ric_tower_on (I := I) hU gRef (gSeq i t) N hN Bmax hBmax1 Cg KShi hKShi0
+    (metricUniformEquivalentOn_of_le (hequiv i t ht) (hBmax t ht))
+    (fun r h1 hr z hz => hBprev r h1 hr i t ht z hz)
+    (fun s hs z hz => hShi s hs i t ht z hz) x (hKU hx)
 
 noncomputable def nablaRicReal
     (gSeq : Nat → Real → SmoothRiemannianMetric I M)

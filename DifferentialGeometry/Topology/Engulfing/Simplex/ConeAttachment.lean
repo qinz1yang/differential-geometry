@@ -2,6 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.ProdL2
 import DifferentialGeometry.Topology.Engulfing.Simplex.AdjoinSimplex
 import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexMembrane
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+import DifferentialGeometry.Topology.ContinuousMap.Pasting
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -476,7 +477,7 @@ theorem exists_vertex_cone_membrane {M : Type*} [TopologicalSpace M] [PathConnec
     subst x
     change f x₀ = p 0
     exact p.source.symm
-  obtain ⟨G, hG₀, hG₁⟩ := exists_continuousMap_compact_union
+  obtain ⟨G, hG₀, hG₁⟩ := DifferentialGeometry.Topology.exists_continuousMap_union
     ((coneBaseComplex_finite_faces K hK).isCompact_biUnion
       (fun s _ => s.finite_toSet.isCompact_convexHull ℝ))
     ((finite_range (coneVertices v)).isCompact_convexHull ℝ) f₀ H hagree

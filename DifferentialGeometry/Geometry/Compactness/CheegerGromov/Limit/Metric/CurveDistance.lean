@@ -8,8 +8,8 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Filter Set TopologicalSpace Bundle Manifold
-open scoped Manifold ContDiff _root_.Topology NNReal ENNReal
+open Filter Set TopologicalSpace Bundle _root_.Manifold
+open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

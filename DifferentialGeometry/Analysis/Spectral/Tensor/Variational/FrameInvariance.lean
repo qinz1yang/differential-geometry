@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.ContinuousOn
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
+import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
 
 open DifferentialGeometry.TensorMetric
   (gramMatrixAt
@@ -56,56 +57,13 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 private lemma trace_invariance_under_change_of_basis
     {n : ℕ} (T : Matrix (Fin n) (Fin n) ℝ) (hT : IsUnit T)
-    (G : Matrix (Fin n) (Fin n) ℝ) (hG : IsUnit G)
+    (G : Matrix (Fin n) (Fin n) ℝ) (_hG : IsUnit G)
     (B : Matrix (Fin n) (Fin n) ℝ) :
     let G' := Tᵀ * G * T
     let B' := Tᵀ * B * T
     ∑ i : Fin n, ∑ j : Fin n, G'⁻¹ i j * B' i j =
       ∑ i : Fin n, ∑ j : Fin n, G⁻¹ i j * B i j := by
-  classical
-  simp only
-  have hsum_eq : ∀ M N : Matrix (Fin n) (Fin n) ℝ,
-      ∑ i : Fin n, ∑ j : Fin n, M i j * N i j = Matrix.trace (M * Nᵀ) := by
-    intro M N
-    rw [Matrix.trace]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [Matrix.diag_apply, Matrix.mul_apply]
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    simp [Matrix.transpose_apply]
-  rw [hsum_eq, hsum_eq]
-  set G' : Matrix (Fin n) (Fin n) ℝ := Tᵀ * G * T with hG'_def
-  have hG'_inv : G'⁻¹ = T⁻¹ * G⁻¹ * (Tᵀ)⁻¹ := by
-    rw [hG'_def]
-    have hT_unit : IsUnit T := hT
-    have hTT_unit : IsUnit Tᵀ := by
-      rw [Matrix.isUnit_iff_isUnit_det] at hT ⊢
-      simpa [Matrix.det_transpose] using hT
-    have hG_unit : IsUnit G := hG
-    rw [Matrix.mul_inv_rev, Matrix.mul_inv_rev, mul_assoc]
-  rw [hG'_inv]
-  set B' : Matrix (Fin n) (Fin n) ℝ := Tᵀ * B * T with hB'_def
-  have hB'_trans : B'ᵀ = Tᵀ * Bᵀ * T := by
-    rw [hB'_def, Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose,
-      mul_assoc]
-  rw [hB'_trans]
-  have hTT_unit : IsUnit Tᵀ := by
-    rw [Matrix.isUnit_iff_isUnit_det] at hT ⊢
-    simpa [Matrix.det_transpose] using hT
-  have hT_inv_T : (Tᵀ)⁻¹ * Tᵀ = 1 := Matrix.nonsing_inv_mul _
-    (by simpa [Matrix.isUnit_iff_isUnit_det, Matrix.det_transpose] using hT)
-  have hT_T_inv : T * T⁻¹ = 1 := Matrix.mul_nonsing_inv _
-    (by simpa [Matrix.isUnit_iff_isUnit_det] using hT)
-  have hcyc :
-      T⁻¹ * G⁻¹ * (Tᵀ)⁻¹ * (Tᵀ * Bᵀ * T) =
-        T⁻¹ * G⁻¹ * ((Tᵀ)⁻¹ * Tᵀ) * Bᵀ * T := by
-    repeat rw [mul_assoc]
-  rw [hcyc, hT_inv_T, mul_one]
-  have hreassoc : T⁻¹ * G⁻¹ * Bᵀ * T = T⁻¹ * (G⁻¹ * Bᵀ * T) := by
-    rw [mul_assoc T⁻¹ G⁻¹ Bᵀ, mul_assoc T⁻¹ (G⁻¹ * Bᵀ) T]
-  rw [hreassoc, Matrix.trace_mul_comm T⁻¹ (G⁻¹ * Bᵀ * T)]
-  rw [mul_assoc (G⁻¹ * Bᵀ) T T⁻¹, hT_T_inv, mul_one]
+  exact Matrix.sum_inv_mul_eq_sum_inv_mul_of_congruent T G B hT
 
 noncomputable def chartTensorCovDerivPointwiseInner
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ)

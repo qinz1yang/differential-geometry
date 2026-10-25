@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirec
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 
@@ -30,11 +31,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem properSpace_rescale_of_properSpace {X : Type*} (m : MetricSpace X) (c : ℝ) (hc : 0 < c)
     (h : @ProperSpace X m.toPseudoMetricSpace) :
     @ProperSpace X (m.rescale c hc).toPseudoMetricSpace := by
-  refine @ProperSpace.mk X (m.rescale c hc).toPseudoMetricSpace (fun x r => ?_)
-  have h1 := MetricSpace.rescale_closedBall m c hc x (r / c)
-  rw [mul_div_cancel₀ r hc.ne'] at h1
-  rw [h1]
-  exact @isCompact_closedBall X m.toPseudoMetricSpace h x (r / c)
+  exact (_root_.MetricSpace.properSpace_rescale_iff m c hc).mpr h
 
 private theorem sqrt_scale_le_four {a c : ℝ} (hc : 0 ≤ c) (ha : a ≤ 16) :
     Real.sqrt (c ^ 2 * a) ≤ 4 * c := by

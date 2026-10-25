@@ -75,8 +75,8 @@ theorem exists_strictMono_forall_le_cons_of_forall_eventually
   obtain ⟨φ, hφ, h⟩ := exists_strictMono_forall_le_of_forall_eventually hP'
   exact ⟨φ, hφ, fun m => (h 0 m (Nat.zero_le m)).2, fun n m hnm => (h n m hnm).1 n le_rfl⟩
 
-open Bundle Set Manifold Metric
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open Bundle Set _root_.Manifold Metric
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 

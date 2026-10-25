@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 noncomputable section
 
 open Bundle DifferentialGeometry.Tensor0SBundle Set MeasureTheory
-open scoped Manifold ContDiff ENNReal Bundle
+open scoped _root_.Manifold ContDiff ENNReal Bundle
 
 open DifferentialGeometry.Integral.Measure
 

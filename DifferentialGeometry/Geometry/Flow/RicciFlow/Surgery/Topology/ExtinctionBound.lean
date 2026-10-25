@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
 
 set_option autoImplicit false
 
@@ -42,23 +43,9 @@ theorem time_last_le_of_nonemptySliceBounded (H : ObservedHistory.{u}) {B : ℝ}
 theorem mul_le_of_step {N : ℕ} (f : Fin (N + 1) → ℝ) (δ : ℝ)
     (hnonneg : ∀ i : Fin (N + 1), 0 ≤ f i)
     (hstep : ∀ i : Fin N, f i.succ + δ ≤ f i.castSucc) : N * δ ≤ f 0 := by
-  have key : ∀ n : ℕ, ∀ g : Fin (n + 1) → ℝ, (∀ i : Fin (n + 1), 0 ≤ g i) →
-      (∀ i : Fin n, g i.succ + δ ≤ g i.castSucc) → n * δ + g (Fin.last n) ≤ g 0 := by
-    intro n
-    induction n with
-    | zero => intro g _ _; simp
-    | succ n ih =>
-      intro g hg hgs
-      have hih := ih (fun j => g j.castSucc) (fun i => hg i.castSucc) (fun i => hgs i.castSucc)
-      have hlast := hgs (Fin.last n)
-      have hz : (Fin.castSucc (0 : Fin (n + 1)) : Fin (n + 1 + 1)) = 0 := rfl
-      have hl : ((Fin.last n).succ : Fin (n + 1 + 1)) = Fin.last (n + 1) := rfl
-      rw [hz] at hih
-      rw [hl] at hlast
-      have hnat : ((n + 1 : ℕ) : ℝ) * δ = (n : ℝ) * δ + δ := by push_cast; ring
-      rw [hnat]
-      linarith [hg (Fin.last (n + 1)), hih, hlast]
-  linarith [key N f hnonneg hstep, hnonneg (Fin.last N)]
+  have h := DifferentialGeometry.nsmul_le_of_forall_succ_add_le (α := ℝ) (N := N)
+    (f := f) (δ := δ) hnonneg hstep
+  simpa [nsmul_eq_mul] using h
 
 theorem eventCount_mul_le_of_debit (H : ObservedHistory.{u}) {δ : ℝ}
     (vol : Fin (H.eventCount + 1) → ℝ) (hvol : ∀ i, 0 ≤ vol i)

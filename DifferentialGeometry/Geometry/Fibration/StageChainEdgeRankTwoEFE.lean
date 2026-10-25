@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomainEFE
 import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
+import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 
 set_option autoImplicit false
 
@@ -25,20 +26,34 @@ theorem surjective_pair_of_comp {V B : Type*} [AddCommGroup V] [Module ℝ V] [A
     [Module ℝ B] (hB : Module.finrank ℝ B = 1) (L₁ : V →ₗ[ℝ] B) (L₂ : V →ₗ[ℝ] ℝ)
     (u : B →ₗ[ℝ] ℝ) (h : ∀ r s : ℝ, ∃ v, u (L₁ v) = r ∧ L₂ v = s) :
     Function.Surjective (fun v => (L₁ v, L₂ v)) := by
-  obtain ⟨v₀, hv₀, -⟩ := h 1 0
-  have hb₀ : L₁ v₀ ≠ 0 := fun h0 => by
-    rw [h0, map_zero] at hv₀
-    exact zero_ne_one hv₀
-  rintro ⟨b, s⟩
-  obtain ⟨v, hv1, hv2⟩ := h (u b) s
-  refine ⟨v, Prod.ext ?_ hv2⟩
-  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' (L₁ v₀) hb₀).mp hB (L₁ v)
-  obtain ⟨a', ha'⟩ := (finrank_eq_one_iff_of_nonzero' (L₁ v₀) hb₀).mp hB b
-  have h1 : u (L₁ v) = a := by rw [← ha, map_smul, hv₀, smul_eq_mul, mul_one]
-  have h2 : u b = a' := by rw [← ha', map_smul, hv₀, smul_eq_mul, mul_one]
-  have : a = a' := h1.symm.trans (hv1.trans h2)
-  change L₁ v = b
-  rw [← ha, ← ha', this]
+  have hu : u ≠ 0 := by
+    obtain ⟨v, hv, -⟩ := h 1 0
+    intro h0
+    rw [h0] at hv
+    simp only [LinearMap.zero_apply] at hv
+    exact zero_ne_one hv
+  have hu_inj : Function.Injective u := by
+    obtain ⟨b₀, hb₀⟩ : ∃ b, u b ≠ 0 := by
+      by_contra hcon
+      push Not at hcon
+      exact hu (LinearMap.ext hcon)
+    have hb₀' : b₀ ≠ 0 := fun h0 => hb₀ (by rw [h0, map_zero])
+    intro x y hxy
+    obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' b₀ hb₀').mp hB x
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' b₀ hb₀').mp hB y
+    have hx : u x = a * u b₀ := by rw [← ha, map_smul, smul_eq_mul]
+    have hy : u y = c * u b₀ := by rw [← hc, map_smul, smul_eq_mul]
+    have hac : a = c := by
+      have hmul : u b₀ * a = u b₀ * c := by
+        rw [mul_comm (u b₀) a, mul_comm (u b₀) c]
+        rw [← hx, ← hy, hxy]
+      exact (mul_right_inj' hb₀).mp hmul
+    rw [← ha, ← hc, hac]
+  have hsurj : Function.Surjective fun v => (u (L₁ v), L₂ v) := by
+    rintro ⟨r, s⟩
+    obtain ⟨v, hv1, hv2⟩ := h r s
+    exact ⟨v, Prod.ext hv1 hv2⟩
+  exact DifferentialGeometry.Analysis.surjective_prod_of_injective_comp_prod L₁ L₂ u hu_inj hsurj
 
 theorem surjective_of_comp_functional {V B : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup B] [Module ℝ B] (hB : Module.finrank ℝ B = 1) (L : V →ₗ[ℝ] B)
@@ -56,18 +71,8 @@ theorem surjective_of_comp_functional {V B : Type*} [AddCommGroup V] [Module ℝ
 theorem surjective_pair_comp_functional {V B : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup B] [Module ℝ B] (L₁ : V →ₗ[ℝ] B) (L₂ : V →ₗ[ℝ] ℝ)
     (hL : Function.Surjective (fun v => (L₁ v, L₂ v))) (u : B →ₗ[ℝ] ℝ) (hu : u ≠ 0) :
-    Function.Surjective (fun v => (u (L₁ v), L₂ v)) := by
-  obtain ⟨b₀, hb₀⟩ : ∃ b, u b ≠ 0 := by
-    by_contra hcon
-    push Not at hcon
-    exact hu (LinearMap.ext hcon)
-  rintro ⟨r, s⟩
-  obtain ⟨v, hv⟩ := hL ((r / u b₀) • b₀, s)
-  have h2 : L₂ v = s := congrArg Prod.snd hv
-  refine ⟨v, Prod.ext ?_ h2⟩
-  have h1 : L₁ v = (r / u b₀) • b₀ := congrArg Prod.fst hv
-  change u (L₁ v) = r
-  rw [h1, map_smul, smul_eq_mul, div_mul_cancel₀ _ hb₀]
+    Function.Surjective (fun v => (u (L₁ v), L₂ v)) := 
+  DifferentialGeometry.Analysis.surjective_prod_comp_of_surjective_prod L₁ L₂ hL u hu
 
 section Subtype
 
@@ -306,7 +311,7 @@ theorem edge_corner_independence (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   have hpd : MDifferentiableAt 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj x :=
     ((Ĉ.edgeProj_contMDiff A) x).mdifferentiableAt (by simp)
   rw [mfderiv_comp x hφ hpd]
-  exact surjective_pair_comp_functional
+  exact DifferentialGeometry.Analysis.surjective_prod_comp_of_surjective_prod
     (mfderiv 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj x).toLinearMap
     (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) Ĉ.edgeHeight x).toLinearMap hr
     (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ (Ĉ.edgeProj x)).toLinearMap

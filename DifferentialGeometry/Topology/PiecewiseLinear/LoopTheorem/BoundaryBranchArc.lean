@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
 
 open Set Topology
 
@@ -150,62 +152,53 @@ theorem exists_arc_of_isBoundaryBranch (T : NormalSingularSetTriangulation D BdM
         ∀ r ∈ Ioo (0 : ℝ) 1, γ r ∉ BdM := by
   let _ : Finite (T.branchComplex c).faces := (T.branchComplex_faces_finite c).to_subtype
   obtain ⟨g, hg⟩ := T.branchComplex_isPLBall hc
-  have hbd : (boundaryComplex 1 (T.branchComplex c)).space = g '' stdSimplexBoundary 1 := by
-    have h := boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex (n := 0)
-      (T.branchComplex c) hg
-    rwa [simplexBoundary_stdVertices_space] at h
-  set lam : ℝ → (Fin 2 → ℝ) := fun t => ![1 - t, t] with hlam
-  have hlamc : Continuous lam := by
-    rw [hlam]
-    fun_prop
-  have hlami : Function.Injective lam := by
-    intro s t hst
-    have h := congrFun hst 1
-    simpa [hlam] using h
-  have hlamimg : lam '' Icc 0 1 = Convexity.StdSimplex.coordinateSet ℝ (Fin 2) := image_Icc_stdSimplex_two
-  have hlammem : ∀ t ∈ Icc (0 : ℝ) 1, lam t ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 2) := fun t ht =>
-    hlamimg ▸ mem_image_of_mem lam ht
+  obtain ⟨γ₀, hγ₀, hγ₀bd⟩ :=
+    IsPLHomeomorphOn.exists_parametrization_Icc_boundaryComplex
+      (isPLBall_stdSimplex 1) (T.branchComplex c) hg
+  have hγ₀mem : ∀ t ∈ Icc (0 : ℝ) 1,
+      γ₀ t ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 2) :=
+    fun t ht => hγ₀.1.mapsTo ht
+  have hgmem : ∀ t ∈ Icc (0 : ℝ) 1, g (γ₀ t) ∈ (T.branchComplex c).space :=
+    fun t ht => hg.1.mapsTo (hγ₀mem t ht)
   have hsub : (T.branchComplex c).space ⊆ T.piece.piece.complex.space :=
     T.branchComplex_space_subset_piece c
-  refine ⟨fun t => T.piece.piece.map (g (lam t)), ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have h1 : ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 2)) := hg.isPiecewiseAffineOn.continuousOn
-    have h2 := h1.comp hlamc.continuousOn fun t ht => hlammem t ht
-    exact T.piece.piece.continuousOn.comp h2 fun t ht => hsub (hg.bijOn.mapsTo (hlammem t ht))
+  have hbc : (@boundaryComplex (EuclideanSpace ℝ (Fin T.piece.ambientDim)) _ _
+      (Classical.decEq _) 1 (T.branchComplex c)).space =
+      (boundaryComplex 1 (T.branchComplex c)).space :=
+    congrArg Geometry.SimplicialComplex.space
+      (boundaryComplex_congr_decidableEq _ _ 1 _)
+  have hbd : ∀ t ∈ Icc (0 : ℝ) 1,
+      g (γ₀ t) ∈ (boundaryComplex 1 (T.branchComplex c)).space ↔
+        t = 0 ∨ t = 1 := by
+    intro t ht
+    rw [← hbc]
+    exact hγ₀bd t ht
+  let γ : ℝ → M := fun t => T.piece.piece.map (g (γ₀ t))
+  refine ⟨γ, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact T.piece.piece.continuousOn.comp
+      (hg.2.1.continuousOn.comp hγ₀.2.1.continuousOn
+        (fun t ht => hγ₀mem t ht))
+      (fun t ht => hsub (hgmem t ht))
   · intro s hs t ht hst
-    apply hlami
-    apply hg.bijOn.injOn (hlammem s hs) (hlammem t ht)
-    exact T.piece.piece.bijOn.injOn (hsub (hg.bijOn.mapsTo (hlammem s hs)))
-      (hsub (hg.bijOn.mapsTo (hlammem t ht))) hst
-  · change (T.piece.piece.map ∘ g ∘ lam) '' Icc 0 1 = T.piece.piece.map '' _
-    rw [image_comp, image_comp, hlamimg, hg.image_eq]
-  · have hmem : g (lam 0) ∈ (T.branchComplex c).space := hg.bijOn.mapsTo (hlammem 0 ⟨le_rfl,
-      zero_le_one⟩)
-    refine (T.map_mem_boundary_iff_mem_boundaryComplex c hmem).mpr ?_
-    rw [hbd, stdSimplexBoundary_one_eq]
-    exact ⟨lam 0, by simp [hlam], rfl⟩
-  · have hmem : g (lam 1) ∈ (T.branchComplex c).space := hg.bijOn.mapsTo (hlammem 1 ⟨zero_le_one,
-      le_rfl⟩)
-    refine (T.map_mem_boundary_iff_mem_boundaryComplex c hmem).mpr ?_
-    rw [hbd, stdSimplexBoundary_one_eq]
-    exact ⟨lam 1, by simp [hlam], rfl⟩
+    apply hγ₀.1.injOn hs ht
+    apply hg.1.injOn (hγ₀mem s hs) (hγ₀mem t ht)
+    exact T.piece.piece.bijOn.injOn (hsub (hgmem s hs)) (hsub (hgmem t ht)) hst
+  · change (T.piece.piece.map ∘ g ∘ γ₀) '' Icc 0 1 =
+      T.piece.piece.map '' (T.branchComplex c).space
+    rw [image_comp, image_comp, hγ₀.1.image_eq, hg.1.image_eq]
+  · have hmem : g (γ₀ 0) ∈ (T.branchComplex c).space := hgmem 0 (by norm_num)
+    exact (T.map_mem_boundary_iff_mem_boundaryComplex c hmem).mpr
+      ((hbd 0 (by norm_num)).mpr (Or.inl rfl))
+  · have hmem : g (γ₀ 1) ∈ (T.branchComplex c).space := hgmem 1 (by norm_num)
+    exact (T.map_mem_boundary_iff_mem_boundaryComplex c hmem).mpr
+      ((hbd 1 (by norm_num)).mpr (Or.inr rfl))
   · intro r hr hB
-    have hmem : g (lam r) ∈ (T.branchComplex c).space :=
-      hg.bijOn.mapsTo (hlammem r ⟨hr.1.le, hr.2.le⟩)
-    have h := (T.map_mem_boundary_iff_mem_boundaryComplex c hmem).mp hB
-    rw [hbd, stdSimplexBoundary_one_eq] at h
-    obtain ⟨z, hz, hgz⟩ := h
-    have hzmem : z ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 2) := by
-      rcases hz with rfl | rfl
-      · simpa [hlam] using hlammem 0 ⟨le_rfl, zero_le_one⟩
-      · simpa [hlam] using hlammem 1 ⟨zero_le_one, le_rfl⟩
-    have hzr : z = lam r := hg.bijOn.injOn hzmem (hlammem r ⟨hr.1.le, hr.2.le⟩) hgz
-    rcases hz with rfl | rfl
-    · have := congrFun hzr 1
-      simp [hlam] at this
-      linarith [hr.1]
-    · have := congrFun hzr 1
-      simp [hlam] at this
-      linarith [hr.2]
+    have hmem : g (γ₀ r) ∈ (T.branchComplex c).space :=
+      hgmem r ⟨hr.1.le, hr.2.le⟩
+    have hbdmt := (T.map_mem_boundary_iff_mem_boundaryComplex c hmem).mp hB
+    rcases (hbd r ⟨hr.1.le, hr.2.le⟩).mp hbdmt with h | h
+    · exact hr.1.ne' h
+    · exact hr.2.ne h
 
 end NormalSingularSetTriangulation
 

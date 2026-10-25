@@ -42,6 +42,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import DifferentialGeometry.Geometry.Operator.GradientPullback
 import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+import DifferentialGeometry.Analysis.Integration.LocallyIntegrable.QuadraticForm
 
 noncomputable section
 
@@ -112,105 +113,12 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
       ∀ K : Set (ℝ × E), IsCompact K → K ⊆ Ω → ∃ M N : ℝ,
         (∀ᵐ z ∂μ.restrict K, ‖b z‖ ≤ M) ∧
         (∀ᵐ z ∂μ.restrict K, ‖c z‖ ≤ N) := by
-  let d := fun z => π (fderiv ℝ f z)
-  let b := fun z => rho z • ((B z (d z)).comp π)
-  let c := fun z => rho z *
-    ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z)
-  change (∀ v, AEStronglyMeasurable (fun z => b z v) (μ.restrict Ω)) ∧
-    AEStronglyMeasurable c (μ.restrict Ω) ∧
-    ∀ K : Set (ℝ × E), IsCompact K → K ⊆ Ω → ∃ M N : ℝ,
-      (∀ᵐ z ∂μ.restrict K, ‖b z‖ ≤ M) ∧
-      (∀ᵐ z ∂μ.restrict K, ‖c z‖ ≤ N)
-  have hdm : AEStronglyMeasurable d (μ.restrict Ω) :=
-    π.continuous.comp_aestronglyMeasurable (measurable_fderiv ℝ f).aestronglyMeasurable
-  have hrhom : AEStronglyMeasurable rho (μ.restrict Ω) :=
-    hrho.aestronglyMeasurable hΩ.measurableSet
-  have hRm : AEStronglyMeasurable R (μ.restrict Ω) :=
-    hR.aestronglyMeasurable hΩ.measurableSet
-  have hqm : AEStronglyMeasurable q (μ.restrict Ω) :=
-    hq.aestronglyMeasurable hΩ.measurableSet
-  have hBm : AEStronglyMeasurable B (μ.restrict Ω) :=
-    hB.aestronglyMeasurable hΩ.measurableSet
-  have hBdm : AEStronglyMeasurable (fun z => B z (d z)) (μ.restrict Ω) :=
-    (isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E →L[ℝ] ℝ)
-      (F := (E →L[ℝ] ℝ) →L[ℝ] ℝ)).continuous.comp_aestronglyMeasurable
-        (hBm.prodMk hdm)
-  have hQm : AEStronglyMeasurable (fun z => B z (d z) (d z)) (μ.restrict Ω) :=
-    (isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E →L[ℝ] ℝ)
-      (F := ℝ)).continuous.comp_aestronglyMeasurable (hBdm.prodMk hdm)
-  refine ⟨?_, ?_, ?_⟩
-  · intro v
-    exact (hrhom.mul (hBdm.apply_continuousLinearMap (π v))).congr
-      (Eventually.of_forall fun z => by
-        simp only [b, smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul, Pi.mul_apply])
-  · exact hrhom.mul (((hQm.const_mul (1 / 2 : ℝ)).sub (hRm.const_mul (1 / 2 : ℝ))).add hqm)
-  · intro K hK hKΩ
-    obtain ⟨L, hL, hKL, hLΩ⟩ := exists_compact_between hK hΩ hKΩ
-    obtain ⟨C, hLip⟩ := (hf.mono hLΩ).exists_lipschitzOnWith_of_compact hL
-    have hderiv (z : ℝ × E) (hz : z ∈ K) : ‖fderiv ℝ f z‖ ≤ (C : ℝ) :=
-      norm_fderiv_le_of_lipschitzOn ℝ
-        (mem_interior_iff_mem_nhds.mp (hKL hz)) hLip
-    let D : ℝ := ‖π‖ * (C : ℝ)
-    have hD : 0 ≤ D := mul_nonneg (norm_nonneg _) C.coe_nonneg
-    have hd (z : ℝ × E) (hz : z ∈ K) : ‖d z‖ ≤ D :=
-      π.le_opNorm_of_le (hderiv z hz)
-    have hcoeff : ContinuousOn
-        (fun z => ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖) K :=
-      ((((hrho.mono hKΩ).norm.add (hB.mono hKΩ).norm).add
-        (hR.mono hKΩ).norm).add (hq.mono hKΩ).norm)
-    obtain ⟨A₀, hA₀⟩ := hK.exists_bound_of_continuousOn hcoeff
-    let A : ℝ := max A₀ 0
-    have hA : 0 ≤ A := le_max_right _ _
-    have hbounds (z : ℝ × E) (hz : z ∈ K) :
-        ‖rho z‖ ≤ A ∧ ‖B z‖ ≤ A ∧ ‖R z‖ ≤ A ∧ ‖q z‖ ≤ A := by
-      have hsum : ‖‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖‖ ≤ A :=
-        (hA₀ z hz).trans (le_max_left A₀ 0)
-      have hnonneg : 0 ≤ ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖ := by positivity
-      rw [Real.norm_eq_abs, abs_of_nonneg hnonneg] at hsum
-      refine ⟨?_, ?_, ?_, ?_⟩ <;>
-        linarith only [hsum, norm_nonneg (rho z), norm_nonneg (B z),
-          norm_nonneg (R z), norm_nonneg (q z)]
-    have hBd (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z)‖ ≤ A * D := by
-      calc
-        ‖B z (d z)‖ ≤ ‖B z‖ * ‖d z‖ := (B z).le_opNorm (d z)
-        _ ≤ A * D := mul_le_mul (hbounds z hz).2.1 (hd z hz) (norm_nonneg _) hA
-    have hQ (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z) (d z)‖ ≤ A * D * D := by
-      calc
-        ‖B z (d z) (d z)‖ ≤ ‖B z (d z)‖ * ‖d z‖ :=
-          (B z (d z)).le_opNorm (d z)
-        _ ≤ A * D * D := mul_le_mul (hBd z hz) (hd z hz)
-          (norm_nonneg _) (mul_nonneg hA hD)
-    refine ⟨A * (A * D * ‖π‖), A * ((1 / 2 : ℝ) * (A * D * D) +
-      (1 / 2 : ℝ) * A + A), ?_, ?_⟩
-    · filter_upwards [ae_restrict_mem hK.measurableSet] with z hz
-      have hcomp : ‖(B z (d z)).comp π‖ ≤ A * D * ‖π‖ :=
-        ((B z (d z)).opNorm_comp_le π).trans
-          (mul_le_mul_of_nonneg_right (hBd z hz) (norm_nonneg _))
-      change ‖rho z • ((B z (d z)).comp π)‖ ≤ _
-      rw [norm_smul]
-      exact mul_le_mul (hbounds z hz).1 hcomp (norm_nonneg _) hA
-    · filter_upwards [ae_restrict_mem hK.measurableSet] with z hz
-      have hscalar :
-          ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z‖ ≤
-            (1 / 2 : ℝ) * (A * D * D) + (1 / 2 : ℝ) * A + A := by
-        calc
-          ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z‖ ≤
-              ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z‖ + ‖q z‖ :=
-            norm_add_le _ _
-          _ ≤ (‖(1 / 2 : ℝ) * B z (d z) (d z)‖ +
-              ‖(1 / 2 : ℝ) * R z‖) + ‖q z‖ :=
-            add_le_add (norm_sub_le _ _) le_rfl
-          _ = (1 / 2 : ℝ) * ‖B z (d z) (d z)‖ +
-              (1 / 2 : ℝ) * ‖R z‖ + ‖q z‖ := by norm_num [norm_mul]
-          _ ≤ (1 / 2 : ℝ) * (A * D * D) + (1 / 2 : ℝ) * A + A :=
-            add_le_add
-              (add_le_add (mul_le_mul_of_nonneg_left (hQ z hz) (by norm_num))
-                (mul_le_mul_of_nonneg_left (hbounds z hz).2.2.1 (by norm_num)))
-              (hbounds z hz).2.2.2
-      change ‖rho z * ((1 / 2 : ℝ) * B z (d z) (d z) -
-        (1 / 2 : ℝ) * R z + q z)‖ ≤ _
-      rw [norm_mul]
-      exact mul_le_mul (hbounds z hz).1 hscalar (norm_nonneg _) hA
+  dsimp only
+  obtain ⟨hbm, hcm⟩ := aestronglyMeasurable_mul_quadraticForm_fderiv
+    hΩ rho R q B hrho hR hq hB π μ
+  refine ⟨hbm, hcm, ?_⟩
+  intro K hK hKΩ
+  exact exists_boundOn_mul_quadraticForm_fderiv hΩ hf rho R q B hrho hR hq hB π μ hK hKΩ
 
 private theorem integrable_and_integral_weak_log_nonneg_of_smooth_tests
     {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)

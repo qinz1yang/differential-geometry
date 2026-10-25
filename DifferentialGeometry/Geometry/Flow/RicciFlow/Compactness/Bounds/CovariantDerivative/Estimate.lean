@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -11,8 +12,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set Filter
-open scoped Manifold ContDiff _root_.Topology
+open _root_.Bundle Set Filter
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Order.IntervalContinuation
 
 set_option autoImplicit false
 noncomputable section
@@ -47,69 +48,70 @@ theorem canonicalBefore_end_of_continuation_reserved {ε C1 C2 C1s C2s qcan qs �
         G.CanonicalOn ε C1 C2 qcan τmin t₀ η ∧ ReservedOn G ε C1s C2s ν qs t₀ η) :
     G.CanonicalBefore ε C1 C2 qcan τmin s ∧ G.DerivativeBoundBefore Ctime qcan s ∧
       G.GradientBoundBefore Cgrad qcan s ∧ ReservedBefore G ε C1s C2s ν qs s := by
-  set A : Set ℝ := {τ | τ ∈ Icc a s ∧ G.CanonicalBefore ε C1 C2 qcan τmin τ ∧
-    G.DerivativeBoundBefore Ctime qcan τ ∧ G.GradientBoundBefore Cgrad qcan τ ∧
-    ReservedBefore G ε C1s C2s ν qs τ}
-  have hmemA : a ∈ A :=
-    ⟨⟨le_rfl, G.lt.le⟩, G.canonicalBefore_start ε C1 C2 qcan τmin,
-      G.derivativeBoundBefore_start Ctime qcan, G.gradientBoundBefore_start Cgrad qcan,
+  let Q : ℝ → Prop := fun t =>
+    G.CanonicalBefore ε C1 C2 qcan τmin t ∧
+    G.DerivativeBoundBefore Ctime qcan t ∧
+    G.GradientBoundBefore Cgrad qcan t ∧
+    ReservedBefore G ε C1s C2s ν qs t
+  have hQa : Q a :=
+    ⟨G.canonicalBefore_start ε C1 C2 qcan τmin,
+      G.derivativeBoundBefore_start Ctime qcan,
+      G.gradientBoundBefore_start Cgrad qcan,
       reservedBefore_start G ε C1s C2s ν qs⟩
-  have hne : A.Nonempty := ⟨_, hmemA⟩
-  have hbdd : BddAbove A := ⟨s, fun τ hτ => hτ.1.2⟩
-  have hTa : a ≤ sSup A := le_csSup hbdd hmemA
-  have hTs : sSup A ≤ s := csSup_le hne fun τ hτ => hτ.1.2
-  have hcanT : G.CanonicalBefore ε C1 C2 qcan τmin (sSup A) := by
-    intro y t ht hR hτ
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.1 y t ⟨ht.1, htτ⟩ hR hτ
-  have hderT : G.DerivativeBoundBefore Ctime qcan (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.1 y t ⟨ht.1, htτ⟩ hR
-  have hgradT : G.GradientBoundBefore Cgrad qcan (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.2.1 y t ⟨ht.1, htτ⟩ hR
-  have hspatT : ReservedBefore G ε C1s C2s ν qs (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.2.2 y t ⟨ht.1, htτ⟩ hR
-  rcases hTs.lt_or_eq with hlt | heq
-  · exfalso
-    have hNT : N (sSup A) := by
-      rcases hTa.lt_or_eq with hlt' | heq'
-      · exact hN (sSup A) ⟨hlt', hlt⟩ hcanT hderT hgradT hspatT
-      · rw [← heq']
-        exact hNa
-    obtain ⟨η, hη, hder, hgrad, hcan, hspat⟩ :=
-      hcont (sSup A) ⟨hTa, hlt⟩ hcanT hderT hgradT hspatT hNT
-    have hmem : min (sSup A + η) s ∈ A := by
-      refine ⟨⟨le_min (by linarith) G.lt.le, min_le_right _ _⟩, ?_, ?_, ?_, ?_⟩
-      · intro y t ht hR hτ
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hcanT y t ⟨ht.1, htT⟩ hR hτ
-        · exact hcan y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR hτ
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hderT y t ⟨ht.1, htT⟩ hR
-        · exact hder y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hgradT y t ⟨ht.1, htT⟩ hR
-        · exact hgrad y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hspatT y t ⟨ht.1, htT⟩ hR
-        · exact hspat y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-    have hle : min (sSup A + η) s ≤ sSup A := le_csSup hbdd hmem
-    have hgt : sSup A < min (sSup A + η) s := lt_min (by linarith) hlt
-    exact absurd hle (not_le.mpr hgt)
-  · rw [heq] at hcanT hderT hgradT hspatT
-    exact ⟨hcanT, hderT, hgradT, hspatT⟩
+  have hleft : ∀ t ∈ Icc a s, (∀ u, a ≤ u → u < t → Q u) → Q t := by
+    intro t ht hprev
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro y q hq hqcan hτ
+      obtain ⟨v, hqv, hvt⟩ := exists_between hq.2
+      exact (hprev v (hq.1.trans hqv).le hvt).1 y q ⟨hq.1, hqv⟩ hqcan hτ
+    · intro y q hq hqcan
+      obtain ⟨v, hqv, hvt⟩ := exists_between hq.2
+      exact (hprev v (hq.1.trans hqv).le hvt).2.1 y q ⟨hq.1, hqv⟩ hqcan
+    · intro y q hq hqcan
+      obtain ⟨v, hqv, hvt⟩ := exists_between hq.2
+      exact (hprev v (hq.1.trans hqv).le hvt).2.2.1 y q ⟨hq.1, hqv⟩ hqcan
+    · intro y q hq hqcan
+      obtain ⟨v, hqv, hvt⟩ := exists_between hq.2
+      exact (hprev v (hq.1.trans hqv).le hvt).2.2.2 y q ⟨hq.1, hqv⟩ hqcan
+  have hstep : ∀ t ∈ Ico a s, Q t →
+      ∃ η, 0 < η ∧ ∀ r ∈ Icc t (min (t + η) s), Q r := by
+    intro t ht hQt
+    have hNt : N t := by
+      rcases ht.1.eq_or_lt with rfl | hat
+      · exact hNa
+      · exact hN t ⟨hat, ht.2⟩ hQt.1 hQt.2.1 hQt.2.2.1 hQt.2.2.2
+    obtain ⟨η, hη, hder, hgrad, hcan, hres⟩ :=
+      hcont t ht hQt.1 hQt.2.1 hQt.2.2.1 hQt.2.2.2 hNt
+    refine ⟨η, hη, ?_⟩
+    intro r hr
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro y q hq hqcan hτ
+      by_cases hqt : q < t
+      · exact hQt.1 y q ⟨hq.1, hqt⟩ hqcan hτ
+      · exact hcan y q hq.1 (le_of_not_gt hqt)
+          (lt_of_lt_of_le hq.2 (hr.2.trans (min_le_left _ _)))
+          (lt_of_lt_of_le hq.2 (hr.2.trans (min_le_right _ _))) hqcan hτ
+    · intro y q hq hqcan
+      by_cases hqt : q < t
+      · exact hQt.2.1 y q ⟨hq.1, hqt⟩ hqcan
+      · exact hder y q hq.1 (le_of_not_gt hqt)
+          (lt_of_lt_of_le hq.2 (hr.2.trans (min_le_left _ _)))
+          (lt_of_lt_of_le hq.2 (hr.2.trans (min_le_right _ _))) hqcan
+    · intro y q hq hqcan
+      by_cases hqt : q < t
+      · exact hQt.2.2.1 y q ⟨hq.1, hqt⟩ hqcan
+      · exact hgrad y q hq.1 (le_of_not_gt hqt)
+          (lt_of_lt_of_le hq.2 (hr.2.trans (min_le_left _ _)))
+          (lt_of_lt_of_le hq.2 (hr.2.trans (min_le_right _ _))) hqcan
+    · intro y q hq hqcan
+      by_cases hqt : q < t
+      · exact hQt.2.2.2 y q ⟨hq.1, hqt⟩ hqcan
+      · exact hres y q hq.1 (le_of_not_gt hqt)
+          (lt_of_lt_of_le hq.2 (hr.2.trans (min_le_left _ _)))
+          (lt_of_lt_of_le hq.2 (hr.2.trans (min_le_right _ _))) hqcan
+  simpa only [Q] using
+    (Set.forall_mem_Icc_of_local_forward_propagation hQa hleft hstep s
+      ⟨G.lt.le, le_rfl⟩)
 
 theorem reservedContinuation_ballConsumer {ε C1 C2 C1s C2s qcan qs τmin : ℝ}
     {ν : ℝ} {Ctime Cgrad : ℝ≥0} (hν : 0 < ν) (N : ℝ → Prop)

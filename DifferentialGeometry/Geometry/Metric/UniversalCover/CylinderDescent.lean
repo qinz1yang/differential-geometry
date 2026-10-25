@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)

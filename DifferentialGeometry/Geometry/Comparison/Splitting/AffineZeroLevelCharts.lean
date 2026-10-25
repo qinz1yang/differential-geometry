@@ -25,7 +25,7 @@ section Local
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 abbrev affineFunctionKernel (b : M → ℝ) (p : M) : Submodule ℝ E :=
-  (mvfderiv (I := I) b p : E →L[ℝ] ℝ).ker
+  (mvfderiv (I := I) b p).ker
 
 variable [FiniteDimensional ℝ E]
 

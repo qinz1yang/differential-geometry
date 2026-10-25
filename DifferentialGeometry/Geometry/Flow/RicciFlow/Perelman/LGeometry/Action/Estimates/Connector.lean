@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Cont
 import DifferentialGeometry.Geometry.Metric.CurveEnergy.CompactBall
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.CurveEnergy.ActionComparison
 
 noncomputable section
 open Set MeasureTheory Manifold
@@ -31,17 +32,10 @@ theorem lRegularizedAction_le_reference_energy_add_scalar_bound
         Λ * g.inner (α t) (lVelocity α t) (lVelocity α t))
     (hscalar : ∀ t ∈ Ioo a b, S.scalar (T - t ^ 2) (α t) ≤ C) :
     lRegularizedAction S T α a b ≤ Λ / 2 * curveEnergy g α a b + (2 * C / 3) * (b ^ 3 - a ^ 3) := by
-  have hi := (href.const_mul (Λ / 2)).sub hint
-  have hlow := intervalIntegral.integral_ge_of_mul_sq_le hab hi (C := -(2 * C)) (fun t ht => ?_)
-  · rw [intervalIntegral.integral_sub (href.const_mul (Λ / 2)) hint,
-      intervalIntegral.integral_const_mul] at hlow
-    change -(2 * C) / 3 * (b ^ 3 - a ^ 3) ≤
-      Λ / 2 * curveEnergy g α a b - lRegularizedAction S T α a b at hlow
-    linarith
-  have hm := hmetric t ht
-  have hs := mul_le_mul_of_nonneg_left (hscalar t ht) (by positivity : 0 ≤ 2 * t ^ 2)
-  dsimp only [Pi.sub_apply, lRegularizedLagrangian]
-  nlinarith
+  simpa only [lRegularizedAction, lRegularizedLagrangian, lVelocity] using
+    intervalIntegral_energy_add_potential_le (g := g)
+      (h := fun t => S.base.metric (T - t ^ 2))
+      (V := fun t x => S.scalar (T - t ^ 2) x) (alpha := α) hab hmetric hscalar href hint
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

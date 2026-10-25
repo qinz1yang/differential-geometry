@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Geometry.Thurston.Atlas
+import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
+import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 
 set_option autoImplicit false
 noncomputable section
@@ -19,22 +21,14 @@ omit [FiniteDimensional ℝ F] [T2Space N] in
 theorem CoordinateModelAtlas.pullback {g : SmoothRiemannianMetric J N}
     {k : CoordinateModel} (hg : CoordinateModelAtlas g k) (f : M ≃ₘ⟮I, J⟯ N) :
     CoordinateModelAtlas (Diffeomorph.pullbackMetricCross g f) k := by
-  intro x
-  obtain ⟨e, hx, he⟩ := hg (f x)
-  let d := e.trans f.symm.toPartialDiffeomorph
-  refine ⟨d, ⟨Set.mem_univ x, hx⟩, ?_⟩
-  intro y hy v w
-  have hd : MDifferentiableAt (𝓡 3) I d y := d.mdifferentiableAt (by decide) hy
-  have hcomp : (f : M → N) ∘ d = e := by
-    funext z
-    exact f.apply_symm_apply (e z)
-  have hder (u : TangentSpace (𝓡 3) y) :
-      mfderiv I J f (d y) (mfderiv (𝓡 3) I d y u) = mfderiv (𝓡 3) J e y u := by
-    rw [← mfderiv_comp_apply y (f.mdifferentiable (by decide) (d y)) hd, hcomp]
-  rw [Diffeomorph.pullbackMetricCross_inner, hder, hder]
-  change g.inner (f (f.symm (e y))) _ _ = _
-  rw [f.apply_symm_apply]
-  exact he y hy.1 v w
+  have hmodel : ModelAtlas (Diffeomorph.pullbackMetricCross g f) (coordinateModelMetric k) := by
+    refine ModelAtlas.pullback_of_localDiffeomorph
+      ((coordinateModelAtlas_iff_modelAtlas g k (coordinateModelMetric k)
+        (coordinateModelMetric_inner k)).mp hg) f.isLocalDiffeomorph ?_
+    intro x v w
+    exact (Diffeomorph.pullbackMetricCross_inner g f x v w).symm
+  exact (coordinateModelAtlas_iff_modelAtlas (Diffeomorph.pullbackMetricCross g f) k
+    (coordinateModelMetric k) (coordinateModelMetric_inner k)).mpr hmodel
 
 omit [FiniteDimensional ℝ F] in
 theorem HasThurstonAtlas.pullback {g : SmoothRiemannianMetric J N}

@@ -7,7 +7,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong

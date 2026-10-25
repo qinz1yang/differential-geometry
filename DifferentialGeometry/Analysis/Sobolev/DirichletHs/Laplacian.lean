@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Inclusion
+import DifferentialGeometry.Analysis.Spectral.HilbertScale.Diagonal
 
 noncomputable section
 
@@ -23,108 +24,122 @@ private abbrev I_half (n : ℕ) [NeZero n] :
 
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 
+instance dirichletSobolevWeightPositive
+    (g : SmoothRiemannianMetric (I_half n) M) (σ : ℝ) :
+    DifferentialGeometry.Analysis.Spectral.PositiveWeights
+      (fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i σ) :=
+  ⟨fun i => dirichletSobolevWeight_pos i σ⟩
+
 variable {g : SmoothRiemannianMetric (I_half n) M} {σ : ℝ}
 
-private theorem eigenvalue_sq_le
+
+noncomputable def dirichletHsWeightedEquiv
+    (g : SmoothRiemannianMetric (I_half n) M) (σ : ℝ) :
+    DirichletHs g σ ≃ₗᵢ[ℝ]
+      DifferentialGeometry.Analysis.Spectral.WeightedL2
+        (fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i σ) where
+  toFun T :=
+    { coeff := T.coeff
+      weighted_summable := T.weighted_summable }
+  invFun U :=
+    { coeff := U.coeff
+      weighted_summable := U.weighted_summable }
+  map_add' S T := by
+    apply DifferentialGeometry.Analysis.WeightedL2.ext
+    funext i
+    rfl
+  map_smul' c T := by
+    apply DifferentialGeometry.Analysis.WeightedL2.ext
+    funext i
+    rfl
+  left_inv T := by
+    apply DirichletHs.ext
+    rfl
+  right_inv U := by
+    apply DifferentialGeometry.Analysis.WeightedL2.ext
+    rfl
+  norm_map' T := by
+    rw [DirichletHs.norm_eq_sqrt_tsum,
+      DifferentialGeometry.Analysis.WeightedL2.norm_eq_sqrt_tsum]
+    rfl
+
+private theorem laplacianDiagonalBound
     (i : DirichletLaplacianEigenIndex g) :
-    (dirichletLaplacianEigenvalue i) ^ 2 ≤
-      (1 + dirichletLaplacianEigenvalue i) ^ 2 := by
-  have hlam := dirichletLaplacianEigenvalue_nonneg i
-  nlinarith
+    |(-dirichletLaplacianEigenvalue i)| *
+        Real.sqrt (dirichletSobolevWeight i σ /
+          dirichletSobolevWeight i (σ + 2)) ≤ 1 := by
+  have hb : (0 : ℝ) < 1 + dirichletLaplacianEigenvalue i :=
+    lt_of_lt_of_le one_pos (one_le_one_add_dirichletLaplacianEigenvalue i)
+  have hratio : dirichletSobolevWeight i σ /
+      dirichletSobolevWeight i (σ + 2) = (1 + dirichletLaplacianEigenvalue i) ^ (-2 : ℝ) := by
+    unfold dirichletSobolevWeight
+    rw [← Real.rpow_sub hb]
+    congr 1
+    ring
+  rw [abs_neg, abs_of_nonneg (dirichletLaplacianEigenvalue_nonneg i), hratio]
+  have hsqrt : Real.sqrt ((1 + dirichletLaplacianEigenvalue i) ^ (-2 : ℝ)) =
+      (1 + dirichletLaplacianEigenvalue i)⁻¹ := by
+    rw [show (-2 : ℝ) = -(2 : ℝ) by norm_num, Real.rpow_neg hb.le,
+      Real.rpow_two, Real.sqrt_inv, Real.sqrt_sq_eq_abs, abs_of_pos hb]
+  rw [hsqrt, ← div_eq_mul_inv]
+  rw [div_le_one hb]
+  linarith [dirichletLaplacianEigenvalue_nonneg i]
 
-private theorem sobolevWeight_mul_two
-    (i : DirichletLaplacianEigenIndex g) :
-    dirichletSobolevWeight i σ *
-        (1 + dirichletLaplacianEigenvalue i) ^ 2 =
-      dirichletSobolevWeight i (σ + 2) := by
-  have hbase_pos : (0 : ℝ) < 1 + dirichletLaplacianEigenvalue i :=
-    lt_of_lt_of_le one_pos
-      (one_le_one_add_dirichletLaplacianEigenvalue i)
-  rw [dirichletSobolevWeight, dirichletSobolevWeight,
-    ← Real.rpow_natCast (1 + dirichletLaplacianEigenvalue i) 2,
-    ← Real.rpow_add hbase_pos]
-  norm_num
+local instance laplacianWeightPositiveTwo :
+    DifferentialGeometry.Analysis.Spectral.PositiveWeights
+      (fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i (σ + 2)) :=
+  dirichletSobolevWeightPositive g (σ + 2)
 
-private theorem weight_eigenvalue_mul_sq_le
-    (v : DirichletHs g (σ + 2))
-    (i : DirichletLaplacianEigenIndex g) :
-    dirichletSobolevWeight i σ *
-        (-dirichletLaplacianEigenvalue i * v.coeff i) ^ 2 ≤
-      dirichletSobolevWeight i (σ + 2) * (v.coeff i) ^ 2 := by
-  have hw_nonneg : 0 ≤ dirichletSobolevWeight i σ :=
-    dirichletSobolevWeight_nonneg i σ
-  have hsq : (-dirichletLaplacianEigenvalue i * v.coeff i) ^ 2 ≤
-      (1 + dirichletLaplacianEigenvalue i) ^ 2 * (v.coeff i) ^ 2 := by
-    have h := eigenvalue_sq_le i
-    nlinarith [sq_nonneg (v.coeff i), h]
-  calc dirichletSobolevWeight i σ *
-          (-dirichletLaplacianEigenvalue i * v.coeff i) ^ 2
-      ≤ dirichletSobolevWeight i σ *
-          ((1 + dirichletLaplacianEigenvalue i) ^ 2 *
-            (v.coeff i) ^ 2) := mul_le_mul_of_nonneg_left hsq hw_nonneg
-    _ = dirichletSobolevWeight i (σ + 2) * (v.coeff i) ^ 2 := by
-        rw [← mul_assoc, sobolevWeight_mul_two i]
+private noncomputable def laplacianDiagonalCLM
+    (g : SmoothRiemannianMetric (I_half n) M) (σ : ℝ) :
+    DifferentialGeometry.Analysis.Spectral.WeightedL2
+        (fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i (σ + 2)) →L[ℝ]
+      DifferentialGeometry.Analysis.Spectral.WeightedL2
+        (fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i σ) :=
+  DifferentialGeometry.Analysis.Spectral.WeightedL2.diagonal
+    (w := fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i σ)
+    (v := fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i (σ + 2))
+    (fun i => -dirichletLaplacianEigenvalue i) 1 zero_le_one
+    (fun i => laplacianDiagonalBound (g := g) (σ := σ) i)
 
-private theorem laplacianWeightedSummable
-    (v : DirichletHs g (σ + 2)) :
-    Summable (fun i => dirichletSobolevWeight i σ *
-      (-dirichletLaplacianEigenvalue i * v.coeff i) ^ 2) := by
-  refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_)
-    v.weighted_summable
-  · exact mul_nonneg (dirichletSobolevWeight_nonneg i σ) (sq_nonneg _)
-  · exact weight_eigenvalue_mul_sq_le v i
+private theorem laplacianDiagonalCLM_opNorm_le_one :
+    ‖laplacianDiagonalCLM g σ‖ ≤ 1 :=
+  DifferentialGeometry.Analysis.Spectral.WeightedL2.diagonal_opNorm_le
+    (w := fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i σ)
+    (v := fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i (σ + 2))
+    (fun i => -dirichletLaplacianEigenvalue i) 1 zero_le_one
+    (fun i => laplacianDiagonalBound (g := g) (σ := σ) i)
 
-private def laplacianFun (v : DirichletHs g (σ + 2)) :
-    DirichletHs g σ where
-  coeff i := -dirichletLaplacianEigenvalue i * v.coeff i
-  weighted_summable := laplacianWeightedSummable v
-
-private theorem laplacianFun_add
-    (v w : DirichletHs g (σ + 2)) :
-    laplacianFun (v + w) = laplacianFun v + laplacianFun w := by
-  refine DirichletHs.ext (funext (fun i => ?_))
-  simp only [laplacianFun, DirichletHs.add_coeff]
-  ring
-
-private theorem laplacianFun_smul (c : ℝ)
-    (v : DirichletHs g (σ + 2)) :
-    laplacianFun (c • v) = c • laplacianFun v := by
-  refine DirichletHs.ext (funext (fun i => ?_))
-  simp only [laplacianFun, DirichletHs.smul_coeff]
-  ring
-
-private theorem norm_laplacianFun_le
-    (v : DirichletHs g (σ + 2)) :
-    ‖laplacianFun v‖ ≤ ‖v‖ := by
-  have hsq : ‖laplacianFun v‖ ^ 2 ≤ ‖v‖ ^ 2 := by
-    rw [DirichletHs.norm_sq_eq_tsum, DirichletHs.norm_sq_eq_tsum]
-    refine Summable.tsum_le_tsum (fun i => ?_)
-      (laplacianFun v).weighted_summable v.weighted_summable
-    exact weight_eigenvalue_mul_sq_le v i
-  have h := Real.sqrt_le_sqrt hsq
-  rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at h
-
-def dirichletHsLaplacian (g : SmoothRiemannianMetric (I_half n) M)
-    (σ : ℝ) : DirichletHs g (σ + 2) →L[ℝ] DirichletHs g σ :=
-  LinearMap.mkContinuous
-    { toFun := laplacianFun
-      map_add' := laplacianFun_add
-      map_smul' := fun c v => laplacianFun_smul c v }
-    1
-    (fun v => by
-      rw [one_mul]
-      exact norm_laplacianFun_le v)
+noncomputable def dirichletHsLaplacian
+    (g : SmoothRiemannianMetric (I_half n) M) (σ : ℝ) :
+    DirichletHs g (σ + 2) →L[ℝ] DirichletHs g σ :=
+  ((dirichletHsWeightedEquiv g σ).symm.toContinuousLinearEquiv.toContinuousLinearMap).comp
+    ((laplacianDiagonalCLM g σ).comp
+      (dirichletHsWeightedEquiv g (σ + 2)).toContinuousLinearEquiv.toContinuousLinearMap)
 
 @[simp] theorem dirichletHsLaplacian_coeff
     (v : DirichletHs g (σ + 2))
     (i : DirichletLaplacianEigenIndex g) :
     (dirichletHsLaplacian g σ v).coeff i =
-      -dirichletLaplacianEigenvalue i * v.coeff i := rfl
+      -dirichletLaplacianEigenvalue i * v.coeff i := by
+  change (-dirichletLaplacianEigenvalue i) * v.coeff i =
+    -dirichletLaplacianEigenvalue i * v.coeff i
+  rfl
 
 theorem dirichletHsLaplacian_norm_le
     (v : DirichletHs g (σ + 2)) :
-    ‖dirichletHsLaplacian g σ v‖ ≤ ‖v‖ :=
-  norm_laplacianFun_le v
+    ‖dirichletHsLaplacian g σ v‖ ≤ ‖v‖ := by
+  change ‖laplacianDiagonalCLM g σ
+    (dirichletHsWeightedEquiv g (σ + 2) v)‖ ≤ ‖v‖
+  calc
+    ‖laplacianDiagonalCLM g σ
+        (dirichletHsWeightedEquiv g (σ + 2) v)‖
+        ≤ ‖laplacianDiagonalCLM g σ‖ * ‖dirichletHsWeightedEquiv g (σ + 2) v‖ :=
+          (laplacianDiagonalCLM g σ).le_opNorm _
+    _ ≤ 1 * ‖dirichletHsWeightedEquiv g (σ + 2) v‖ :=
+      mul_le_mul_of_nonneg_right laplacianDiagonalCLM_opNorm_le_one (norm_nonneg _)
+    _ = 1 * ‖v‖ := by rw [LinearIsometryEquiv.norm_map]
+    _ = ‖v‖ := one_mul _
 
 theorem dirichletHsLaplacian_opNorm_le_one :
     ‖dirichletHsLaplacian g σ‖ ≤ 1 :=

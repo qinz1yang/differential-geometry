@@ -28,9 +28,7 @@ import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-
-open private exists_compactDomain_of_cylinder_slab from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactDomain
 
 set_option autoImplicit false
 
@@ -113,24 +111,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 theorem SpatialNeck.exists_compactDomain_region (nk : SpatialNeck g eps x) :
     ∃ K : CompactDomain M, K.carrier = nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10) ∧
       x ∈ interior K.carrier ∧
-      frontier K.carrier = nk.map '' (univ ×ˢ ({-10, 10} : Set ℝ)) := by
-  have hsmall : (10 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
-    (by linarith [nk.eps_small])
-  have hsrc : univ ×ˢ Icc (-10 : ℝ) 10 ⊆ nk.map.source := by
-    intro z hz
-    exact nk.domain ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
-  obtain ⟨K, hK⟩ := exists_compactDomain_of_cylinder_slab nk.map
-    (by norm_num : (-10 : ℝ) < 10) hsrc
-  have hU : IsOpen (nk.map '' (univ ×ˢ Ioo (-10 : ℝ) 10)) :=
-    DifferentialGeometry.image_opens_isOpen nk.map
-      (U := ⟨univ ×ˢ Ioo (-10 : ℝ) 10, isOpen_univ.prod isOpen_Ioo⟩)
-      ((prod_mono subset_rfl Ioo_subset_Icc_self).trans hsrc)
-  refine ⟨K, hK, ?_, ?_⟩
-  · rw [hK]
-    apply interior_maximal (image_mono (prod_mono subset_rfl Ioo_subset_Icc_self)) hU
-    exact ⟨(nk.center, 0), ⟨mem_univ _, by norm_num⟩, nk.center_eq⟩
-  · rw [hK]
-    exact frontier_image_univ_prod_Icc (by norm_num) nk.map hsrc (hK ▸ K.compact.isClosed)
+      frontier K.carrier = nk.map '' (univ ×ˢ ({-10, 10} : Set ℝ)) :=
+  DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_compactDomain_eq_image_slab nk
 
 theorem exists_uniform_spatialNeck_canonicalWitness (B K G : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧
@@ -167,7 +149,8 @@ theorem exists_uniform_spatialNeck_canonicalWitness (B K G : ℝ) :
   have hQQ : 1 ≤ Q * Real.sqrt Q := one_le_mul_of_one_le_of_one_le hQ1 hroot1
   have hsmall : (10 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
     (by linarith [nk.eps_small])
-  obtain ⟨dom, hdom, hxdom, hfront⟩ := nk.exists_compactDomain_region
+  obtain ⟨dom, hdom, hxdom, hfront⟩ :=
+    DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_compactDomain_eq_image_slab nk
   have hinner : riemannianBallOf g x (9 / Real.sqrt Q) ⊆ dom.carrier := by
     have hbound : 9 ≤ 10 * Real.sqrt (1 - eps) := by
       have h : (9 / 10 : ℝ) ≤ Real.sqrt (1 - eps) := by

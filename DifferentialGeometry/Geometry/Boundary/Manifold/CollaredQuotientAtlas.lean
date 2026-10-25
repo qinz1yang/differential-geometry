@@ -32,20 +32,16 @@ theorem mem_block_iff [IsManifold I 1 X] {i : ι} {x : X} :
 theorem isOpenEmbedding_quotientMk_of_disjoint_blocks [IsManifold I 1 X] {U : Set X}
     (hU : IsOpen U) (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) :
     IsOpenEmbedding fun x : U => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X) := by
-  have hsupp : ∀ x y, G.toBoundaryGluing.setoid x y → x ≠ y →
-      x ∈ ⋃ i, (G.toBoundaryGluing).block i ∧
-        y ∈ ⋃ i, (G.toBoundaryGluing).block i := by
-    intro x y hxy hne
-    change (G.toBoundaryGluing).rel x y at hxy
+  refine DifferentialGeometry.Topology.isOpenEmbedding_quotientMk_of_disjoint_blocks
+    (S := ⋃ i, (G.toBoundaryGluing).block i)
+    (fun x y hxy hne => ?_) hU ?_
+  · change (G.toBoundaryGluing).rel x y at hxy
     rcases hxy with rfl | ⟨i, hx, hy⟩
     · exact (hne rfl).elim
     · exact ⟨Set.mem_iUnion.mpr ⟨i, hx⟩,
         hy ▸ Set.mem_iUnion.mpr ⟨i, (G.toBoundaryGluing).flip_mem_block hx⟩⟩
-  have hUdisj : Disjoint U (⋃ i, (G.toBoundaryGluing).block i) := by
-    rw [Set.disjoint_iUnion_right]
+  · rw [Set.disjoint_iUnion_right]
     exact hdisj
-  exact DifferentialGeometry.Topology.isOpenEmbedding_quotientMk_of_disjoint_blocks
-    hsupp hU hUdisj
 
 theorem injOn_quotientMk_of_disjoint_blocks [IsManifold I 1 X] {U : Set X}
     (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) :

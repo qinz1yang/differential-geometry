@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.OrderZero.Identities
 import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Perturbation
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Evaluation
 
 open DifferentialGeometry.TensorMetric
   (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
@@ -51,22 +53,47 @@ theorem abs_g1_inner_le_two_sqrt (g₀ g₁ : SmoothRiemannianMetric I M)
     (x : M) (u w : TangentSpace I x) :
     |g₁.inner x u w| ≤
       2 * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w)) := by
-  rw [htie x u w]
-  refine le_trans (abs_add_le _ _) ?_
-  have h1 := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x u w
-  have h2 := hb x u w
-  have hnn : 0 ≤ Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w) :=
-    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  have h2' : |ccTensorBilinSymm (I := I) g₀ P x u w| ≤
-      Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w) :=
-    h2.trans (by
-      calc
-        δs * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w) =
-            δs * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w)) := by ring
-        _ ≤ 1 * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w)) :=
-          mul_le_mul_of_nonneg_right hδs1 hnn
-        _ = Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w) := one_mul _)
-  linarith only [h1, h2']
+  let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g₀.toRiemannianMetric.toCore x
+  have hc : ContinuousAt (fun v : TangentSpace I x => cd.inner v v) 0 :=
+    g₀.toRiemannianMetric.continuousAt x
+  have hbounded : Bornology.IsVonNBounded ℝ {v : TangentSpace I x |
+      RCLike.re (cd.inner v v) < 1} :=
+    g₀.toRiemannianMetric.isVonNBounded x
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    cd.toNormedAddCommGroupOfTopology hc hbounded
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbounded
+  have hinner_eq : ∀ v w : TangentSpace I x, (inner ℝ v w : ℝ) = g₀.inner x v w :=
+    fun v w => rfl
+  have hnorm_sq : ∀ v : TangentSpace I x, ‖v‖ ^ 2 = g₀.inner x v v := by
+    intro v
+    have hri : (inner ℝ v v : ℝ) = ‖v‖ ^ 2 := real_inner_self_eq_norm_sq v
+    rw [hinner_eq v v] at hri
+    exact hri.symm
+  have hsqrt : ∀ v : TangentSpace I x, Real.sqrt (g₀.inner x v v) = ‖v‖ := by
+    intro v
+    rw [← hnorm_sq v, Real.sqrt_sq (norm_nonneg v)]
+  have hδ0 : 0 ≤ max δs 0 := le_max_right _ _
+  have hδle : max δs 0 ≤ 1 := max_le hδs1 zero_le_one
+  have hbound : ∀ v w : TangentSpace I x,
+      |ccTensorBilinSymm (I := I) g₀ P x v w| ≤ max δs 0 * ‖v‖ * ‖w‖ := by
+    intro v w
+    have h := hb x v w
+    rw [hsqrt v, hsqrt w] at h
+    refine h.trans ?_
+    have hv : 0 ≤ ‖v‖ := norm_nonneg v
+    have hw : 0 ≤ ‖w‖ := norm_nonneg w
+    have hm : δs ≤ max δs 0 := le_max_left _ _
+    nlinarith [mul_nonneg hv hw]
+  have hg1 : ∀ v w : TangentSpace I x,
+      g₁.inner x v w = (inner ℝ v w : ℝ) + ccTensorBilinSymm (I := I) g₀ P x v w := by
+    intro v w
+    rw [htie x v w, hinner_eq v w]
+  have htwo := DifferentialGeometry.abs_inner_add_bilin_le_two_mul_norm_mul_norm
+    (V := TangentSpace I x) (fun v w => g₁.inner x v w)
+    (fun v w => ccTensorBilinSymm (I := I) g₀ P x v w)
+    hg1 hδ0 hδle hbound u w
+  simpa [hsqrt u, hsqrt w, mul_assoc] using htwo
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -93,195 +120,17 @@ private theorem abs_tensor12_flat_eval_le_fibreNorm_mul_sqrt_local
       Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W) *
         Real.sqrt (g₀.inner x d d) *
         Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) := by
-  classical
-  obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr, _hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
-  have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  set vec : Fin 2 → TangentSpace I x := ![a, b] with hvec_def
-  set coef : (Fin 1 → Fin n) × (Fin 2 → Fin n) → ℝ :=
-    fun p => g₀.inner x (e (p.1 0)) d * ∏ i : Fin 2, g₀.inner x (e (p.2 i)) (vec i) with hcoef_def
-  set comp : (Fin 1 → Fin n) × (Fin 2 → Fin n) → ℝ :=
-    fun p => fiberNormSqComponent (I := I) (M := M) g₀ x 1 2 W n e p.1 p.2 with hcomp_def
-  have hcompval : ∀ (K : Fin 1 → Fin n) (J : Fin 2 → Fin n),
-      fiberNormSqComponent (I := I) (M := M) g₀ x 1 2 W n e K J =
-        Tensor0SSpace.toModel
-          ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-            (g0FlatCLM (I := I) g₀ x (e (K 0))))
-          (fun i : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J i))) := by
-    intro K J
-    rw [show fiberNormSqComponent (I := I) (M := M) g₀ x 1 2 W n e K J =
-        Tensor0SSpace.toModel
-          ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-            (coframeS (I := I) (M := M) g₀ x 1 e K))
-          (fun i : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J i))) from rfl]
-    rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
-  have hWd : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-        (g0FlatCLM (I := I) g₀ x d) =
-      ∑ k : Fin n, g₀.inner x (e k) d •
-        (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-          (g0FlatCLM (I := I) g₀ x (e k)) := by
-    have hflat : g0FlatCLM (I := I) g₀ x d =
-        ∑ k : Fin n, g₀.inner x (e k) d • g0FlatCLM (I := I) g₀ x (e k) := by
-      conv_lhs => rw [hrepr d]
-      rw [map_sum]
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [map_smul]
-    rw [hflat, map_sum]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [map_smul]
-  have hexp : ∀ i : Fin 2, vec i = ∑ j : Fin n, g₀.inner x (e j) (vec i) • e j :=
-    fun i => hrepr (vec i)
-  have hvalue : Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-          (g0FlatCLM (I := I) g₀ x d))
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) x a,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
-      ∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p * comp p := by
-    change Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-          (g0FlatCLM (I := I) g₀ x d))
-        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (vec i)) =
-        ∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p * comp p
-    rw [hWd]
-    rw [show Tensor0SSpace.toModel
-          (∑ k : Fin n, g₀.inner x (e k) d •
-            (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-              (g0FlatCLM (I := I) g₀ x (e k))) =
-        ∑ k : Fin n, g₀.inner x (e k) d •
-          Tensor0SSpace.toModel
-            ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-              (g0FlatCLM (I := I) g₀ x (e k))) from by
-      rw [← Tensor0SSpace.toModelL_apply, map_sum]
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [map_smul, Tensor0SSpace.toModelL_apply]]
-    rw [sum_apply]
-    have hterm : ∀ k : Fin n,
-        (g₀.inner x (e k) d •
-          Tensor0SSpace.toModel
-            ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-              (g0FlatCLM (I := I) g₀ x (e k))))
-            (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (vec i)) =
-        ∑ J : Fin 2 → Fin n,
-          (g₀.inner x (e k) d * ∏ i : Fin 2, g₀.inner x (e (J i)) (vec i)) *
-            fiberNormSqComponent (I := I) (M := M) g₀ x 1 2 W n e (fun _ => k) J := by
-      intro k
-      rw [smul_apply]
-      set B2 : ContinuousMultilinearMap ℝ (fun _ : Fin 2 => E) ℝ :=
-        Tensor0SSpace.toModel
-          ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
-            (g0FlatCLM (I := I) g₀ x (e k))) with hB2_def
-      set coefJ : (Fin 2 → Fin n) → ℝ :=
-        fun J => ∏ i : Fin 2, g₀.inner x (e (J i)) (vec i) with hcoefJ_def
-      set compJ : (Fin 2 → Fin n) → ℝ :=
-        fun J => B2 (fun i : Fin 2 =>
-          tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J i))) with hcompJ_def
-      have hexp' : ∀ i : Fin 2,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x (vec i) =
-            ∑ j : Fin n, g₀.inner x (e j) (vec i) •
-              tangentSpaceModelContinuousLinearEquiv (I := I) x (e j) := by
-        intro i
-        simpa only [map_sum, map_smul] using
-          congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) x) (hexp i)
-      have hB2val : B2 (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (vec i)) =
-          ∑ J : Fin 2 → Fin n, coefJ J * compJ J := by
-        have hrw : B2 (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (vec i)) =
-            B2 (fun i : Fin 2 => ∑ j : Fin n, g₀.inner x (e j) (vec i) •
-              tangentSpaceModelContinuousLinearEquiv (I := I) x (e j)) := by
-          congr 1
-          funext i
-          exact hexp' i
-        rw [hrw, ContinuousMultilinearMap.map_sum]
-        refine Finset.sum_congr rfl (fun J _ => ?_)
-        rw [hcoefJ_def, hcompJ_def]
-        rw [ContinuousMultilinearMap.map_smul_univ, smul_eq_mul]
-      rw [hB2val, smul_eq_mul, Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun J _ => ?_)
-      rw [hcompJ_def, hcompval (fun _ => k) J, ← hB2_def, hcoefJ_def]
-      ring
-    rw [Finset.sum_congr rfl (fun k _ => hterm k)]
-    rw [show (∑ k : Fin n, ∑ J : Fin 2 → Fin n,
-          (g₀.inner x (e k) d * ∏ i : Fin 2, g₀.inner x (e (J i)) (vec i)) *
-            fiberNormSqComponent (I := I) (M := M) g₀ x 1 2 W n e (fun _ => k) J) =
-        ∑ K : Fin 1 → Fin n, ∑ J : Fin 2 → Fin n,
-          (g₀.inner x (e (K 0)) d * ∏ i : Fin 2, g₀.inner x (e (J i)) (vec i)) *
-            fiberNormSqComponent (I := I) (M := M) g₀ x 1 2 W n e K J from by
-      refine (Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin n)).symm _ _ (fun k => ?_))
-      refine Finset.sum_congr rfl (fun J _ => ?_)
-      have hKeq : (Equiv.funUnique (Fin 1) (Fin n)).symm k = (fun _ : Fin 1 => k) := rfl
-      rw [hKeq]]
-    rw [← Fintype.sum_prod_type']
-  rw [hvalue]
-  have hCS : (∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p * comp p) ^ 2 ≤
-      (∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p ^ 2) *
-        ∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), comp p ^ 2 :=
-    Finset.sum_mul_sq_le_sq_mul_sq Finset.univ coef comp
-  have hdd_nn : 0 ≤ g₀.inner x d d := metric_inner_self_nonneg (I := I) (M := M) g₀ x d
-  have haa_nn : 0 ≤ g₀.inner x a a := metric_inner_self_nonneg (I := I) (M := M) g₀ x a
-  have hbb_nn : 0 ≤ g₀.inner x b b := metric_inner_self_nonneg (I := I) (M := M) g₀ x b
-  have hcoefsq : (∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p ^ 2) =
-      g₀.inner x d d * (g₀.inner x a a * g₀.inner x b b) := by
-    have hpow : ∀ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p ^ 2 =
-        g₀.inner x (e (p.1 0)) d ^ 2 *
-          ∏ i : Fin 2, g₀.inner x (e (p.2 i)) (vec i) ^ 2 := by
-      intro p
-      rw [hcoef_def, mul_pow, ← Finset.prod_pow]
-    rw [Finset.sum_congr rfl (fun p _ => hpow p)]
-    rw [Fintype.sum_prod_type]
-    rw [show (∑ K : Fin 1 → Fin n, ∑ J : Fin 2 → Fin n,
-          g₀.inner x (e (K 0)) d ^ 2 * ∏ i : Fin 2, g₀.inner x (e (J i)) (vec i) ^ 2) =
-        (∑ K : Fin 1 → Fin n, g₀.inner x (e (K 0)) d ^ 2) *
-          ∑ J : Fin 2 → Fin n, ∏ i : Fin 2, g₀.inner x (e (J i)) (vec i) ^ 2 from by
-      rw [Finset.sum_mul_sum]]
-    have hKsum : (∑ K : Fin 1 → Fin n, g₀.inner x (e (K 0)) d ^ 2) = g₀.inner x d d := by
-      rw [← hpars d]
-      rw [show (∑ K : Fin 1 → Fin n, g₀.inner x (e (K 0)) d ^ 2) =
-          ∑ k : Fin n, g₀.inner x (e k) d ^ 2 from by
-        rw [← Equiv.sum_comp (Equiv.funUnique (Fin 1) (Fin n))
-          (fun k : Fin n => g₀.inner x (e k) d ^ 2)]
-        rfl]
-    have hJsum : (∑ J : Fin 2 → Fin n, ∏ i : Fin 2, g₀.inner x (e (J i)) (vec i) ^ 2) =
-        g₀.inner x a a * g₀.inner x b b := by
-      rw [show (∑ J : Fin 2 → Fin n, ∏ i : Fin 2, g₀.inner x (e (J i)) (vec i) ^ 2) =
-          ∑ J ∈ Fintype.piFinset (fun _ : Fin 2 => (Finset.univ : Finset (Fin n))),
-            ∏ i : Fin 2, g₀.inner x (e (J i)) (vec i) ^ 2 from by
-        rw [Fintype.piFinset_univ]]
-      rw [← Finset.prod_univ_sum (fun _ : Fin 2 => (Finset.univ : Finset (Fin n)))
-        (fun i j => g₀.inner x (e j) (vec i) ^ 2)]
-      rw [Fin.prod_univ_two]
-      rw [hpars (vec 0), hpars (vec 1)]
-      have h0 : vec 0 = a := rfl
-      have h1 : vec 1 = b := rfl
-      rw [h0, h1]
-    rw [hKsum, hJsum]
-  have hcompsq : (∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), comp p ^ 2) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W := by
-    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 1 2 x W e bse hnE
-      hbse horth]
-    rw [Fintype.sum_prod_type]
-  have hnorm_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W :=
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 2 x W
-  have habs_sq : (∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p * comp p) ^ 2 ≤
-      riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W *
-        (g₀.inner x d d * (g₀.inner x a a * g₀.inner x b b)) := by
-    calc (∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p * comp p) ^ 2
-        ≤ (∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p ^ 2) *
-            ∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), comp p ^ 2 := hCS
-      _ = (g₀.inner x d d * (g₀.inner x a a * g₀.inner x b b)) *
-            riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W := by
-            rw [hcoefsq, hcompsq]
-      _ = riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W *
-            (g₀.inner x d d * (g₀.inner x a a * g₀.inner x b b)) := by ring
-  rw [← Real.sqrt_sq (abs_nonneg (∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), coef p * comp p)),
-    sq_abs]
-  rw [show Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W) *
-        Real.sqrt (g₀.inner x d d) *
-        Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) =
-      Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W *
-        (g₀.inner x d d * (g₀.inner x a a * g₀.inner x b b))) from ?_]
-  · exact Real.sqrt_le_sqrt habs_sq
-  · rw [Real.sqrt_mul hnorm_nn]
-    rw [Real.sqrt_mul hdd_nn, Real.sqrt_mul haa_nn]
-    ring
+  have h := DifferentialGeometry.abs_tensor_flat_eval_le_fibreNorm_mul_prod_sqrt
+    (I := I) (M := M) g₀ x (r := 1) (s := 2) W
+    (fun _ : Fin 1 => d) ![a, b]
+  rw [DifferentialGeometry.flatTensor_one_eq_g0FlatCLM] at h
+  have hfun : (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (![a, b] j)) =
+      ![tangentSpaceModelContinuousLinearEquiv (I := I) x a,
+        tangentSpaceModelContinuousLinearEquiv (I := I) x b] := by
+    funext j
+    fin_cases j <;> rfl
+  rw [← hfun]
+  simpa [Fin.prod_univ_one, Fin.prod_univ_two, mul_assoc] using h
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
@@ -347,7 +196,7 @@ theorem exists_fixed_connectionDifference_sqrt_bound (g₀ g_bg : SmoothRiemanni
   have hNA_le : NA ≤ NW * Sv * Sw := by
     rcases eq_or_lt_of_le hNA_nn with hNA0 | hNApos
     · rw [← hNA0]
-      positivity
+      exact mul_nonneg (mul_nonneg hNW_nn hSv_nn) hSw_nn
     · have hkey : NA * NA ≤ NA * (NW * Sv * Sw) := by
         rw [show NA * NA = NA ^ 2 from by ring]
         refine le_trans hprim' ?_
@@ -381,8 +230,6 @@ theorem exists_fixed_covDerivConnectionDifference_sqrt_bound
     g₀ 1 3 (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀))
   refine ⟨Real.sqrt K, Real.sqrt_nonneg _, ?_⟩
   intro x v w u
-  let instW : Bundle.RiemannianBundle (fun y : M => Tensor0SBundle.TensorRSSpace 1 3 I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
   set W : Tensor0SBundle.TensorRSSpace 1 3 I x :=
     (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀)).toSection x
     with hW_def
@@ -397,9 +244,24 @@ theorem exists_fixed_covDerivConnectionDifference_sqrt_bound
   have hbridge := covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M)
     g₀ g_bg x v w u
   rw [← hA_def, ← hW_def] at hbridge
-  have hprim := abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt (I := I) (M := M) g₀ x W A v u
-    w
-  rw [hbridge] at hprim
+  let vv : Fin 3 → TangentSpace I x := Fin.cons v (Fin.cons u ![w])
+  have hprim := DifferentialGeometry.abs_tensor_flat_eval_le_fibreNorm_mul_prod_sqrt
+    (I := I) (M := M) g₀ x (r := 1) (s := 3) W (fun _ : Fin 1 => A) vv
+  rw [DifferentialGeometry.flatTensor_one_eq_g0FlatCLM] at hprim
+  have hprodA : (∏ i : Fin 1, Real.sqrt (g₀.inner x A A)) = Real.sqrt (g₀.inner x A A) := by
+    simp
+  have hprodV : (∏ j : Fin 3, Real.sqrt (g₀.inner x (vv j) (vv j))) =
+      Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x u u) *
+        Real.sqrt (g₀.inner x w w) := by
+    simp [Fin.prod_univ_three, vv]
+  rw [hprodA, hprodV] at hprim
+  have hbridgeE : (W (g0FlatCLM (I := I) g₀ x A)).toModel
+      (fun j : Fin 3 => tangentSpaceModelContinuousLinearEquiv (I := I) x (vv j)) =
+      g₀.inner x A A := by
+    convert hbridge using 2
+    funext j
+    rfl
+  rw [hbridgeE] at hprim
   rw [abs_of_nonneg hAA_nn] at hprim
   have hAA_sq : g₀.inner x A A = NA ^ 2 := by rw [hNA_def, Real.sq_sqrt hAA_nn]
   set Sv : ℝ := Real.sqrt (g₀.inner x v v) with hSv_def
@@ -408,22 +270,20 @@ theorem exists_fixed_covDerivConnectionDifference_sqrt_bound
   have hSv_nn : 0 ≤ Sv := Real.sqrt_nonneg _
   have hSw_nn : 0 ≤ Sw := Real.sqrt_nonneg _
   have hSu_nn : 0 ≤ Su := Real.sqrt_nonneg _
-  set NW : ℝ := ‖(W : Tensor0SBundle.TensorRSSpace 1 3 I x)‖ with hNW_def
-  have hNW_nn : 0 ≤ NW := norm_nonneg _
+  set NW : ℝ := Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 1 3 x W) with hNW_def
+  have hNW_nn : 0 ≤ NW := Real.sqrt_nonneg _
   have hWnorm : NW ≤ Real.sqrt K := by
-    have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 3 x W ≤ K := hK x
-    have h1 : NW ^ 2 ≤ K := by
-      rw [hNW_def, ← riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 1 3 x W]
-      exact h2
-    calc NW = Real.sqrt (NW ^ 2) := (Real.sqrt_sq hNW_nn).symm
-      _ ≤ Real.sqrt K := Real.sqrt_le_sqrt h1
+    rw [hNW_def]
+    exact Real.sqrt_le_sqrt (hK x)
   have hprim' : NA ^ 2 ≤ NW * NA * Sv * Su * Sw := by
     rw [← hAA_sq]
-    exact hprim
+    calc
+      g₀.inner x A A ≤ (NW * NA) * (Sv * Su * Sw) := hprim
+      _ = NW * NA * Sv * Su * Sw := by ring
   have hNA_le : NA ≤ NW * Sv * Sw * Su := by
     rcases eq_or_lt_of_le hNA_nn with hNA0 | hNApos
     · rw [← hNA0]
-      positivity
+      exact mul_nonneg (mul_nonneg (mul_nonneg hNW_nn hSv_nn) hSw_nn) hSu_nn
     · have hkey : NA * NA ≤ NA * (NW * Sv * Su * Sw) := by
         rw [show NA * NA = NA ^ 2 from by ring]
         refine le_trans hprim' ?_

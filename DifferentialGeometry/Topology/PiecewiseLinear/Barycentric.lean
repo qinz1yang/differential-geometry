@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import Mathlib.Analysis.Convex.SimplicialComplex.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import DifferentialGeometry.Analysis.Convex.OpenSimplex
 
 open Set
 
@@ -70,20 +71,7 @@ theorem openSimplex_subset_convexHull (s : Finset E) :
 
 theorem exists_openSimplex_of_mem_convexHull {s : Finset E} {x : E}
     (hx : x ∈ convexHull ℝ (s : Set E)) : ∃ t ⊆ s, t.Nonempty ∧ x ∈ openSimplex t := by
-  classical
-  obtain ⟨w, hw₀, hw₁, hwx⟩ := mem_convexHull_iff_exists_weights.mp hx
-  refine ⟨s.filter fun v => 0 < w v, Finset.filter_subset _ _, ?_, w,
-    fun v hv => (Finset.mem_filter.mp hv).2, ?_, ?_⟩
-  · by_contra hne
-    rw [Finset.not_nonempty_iff_eq_empty, Finset.filter_eq_empty_iff] at hne
-    have h0 : ∑ v ∈ s, w v = 0 :=
-      Finset.sum_eq_zero fun v hv => le_antisymm (not_lt.mp (hne hv)) (hw₀ v hv)
-    linarith
-  · rw [← hw₁]
-    exact Finset.sum_filter_of_ne fun v hv hne => lt_of_le_of_ne (hw₀ v hv) (Ne.symm hne)
-  · rw [← hwx]
-    refine Finset.sum_filter_of_ne fun v hv hne => lt_of_le_of_ne (hw₀ v hv) fun h => hne ?_
-    rw [← h, zero_smul]
+  exact DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
 
 theorem subset_convexHull_of_mem_openSimplex {s t u : Finset E}
     (ht : AffineIndependent ℝ ((↑) : t → E)) (hu : u ⊆ t)
@@ -150,12 +138,17 @@ theorem subset_of_mem_openSimplex_of_mem_convexHull {s t₁ t₂ : Finset E}
 
 theorem eq_of_mem_openSimplex_of_mem_openSimplex {s t₁ t₂ : Finset E}
     (hs : AffineIndependent ℝ ((↑) : s → E)) (ht₁ : t₁ ⊆ s) (ht₂ : t₂ ⊆ s) {x : E}
-    (hx₁ : x ∈ openSimplex t₁) (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ :=
-  Finset.Subset.antisymm
-    (subset_of_mem_openSimplex_of_mem_convexHull hs ht₁ ht₂ hx₁
-      (openSimplex_subset_convexHull _ hx₂))
-    (subset_of_mem_openSimplex_of_mem_convexHull hs ht₂ ht₁ hx₂
-      (openSimplex_subset_convexHull _ hx₁))
+    (hx₁ : x ∈ openSimplex t₁) (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ := by
+  have hx : x ∈ convexHull ℝ (s : Set E) :=
+    convexHull_mono (Finset.coe_subset.mpr ht₁) (openSimplex_subset_convexHull t₁ hx₁)
+  obtain ⟨u, -, huniq⟩ :=
+    DifferentialGeometry.Analysis.Convex.existsUnique_openSimplex_of_affineIndependent hs hx
+  exact (huniq t₁ ⟨ht₁, DifferentialGeometry.Analysis.Convex.openSimplex_nonempty
+      hx₁,
+hx₁⟩).trans
+    (huniq t₂ ⟨ht₂, DifferentialGeometry.Analysis.Convex.openSimplex_nonempty
+      hx₂,
+hx₂⟩).symm
 
 theorem exists_face_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E) {x : E}
     (hx : x ∈ K.space) : ∃ t ∈ K.faces, x ∈ openSimplex t := by
@@ -175,12 +168,21 @@ theorem face_subset_of_mem_openSimplex_of_mem_convexHull (K : Geometry.Simplicia
 
 theorem face_eq_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E) {t₁ t₂ : Finset E}
     (h₁ : t₁ ∈ K.faces) (h₂ : t₂ ∈ K.faces) {x : E} (hx₁ : x ∈ openSimplex t₁)
-    (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ :=
-  Finset.Subset.antisymm
-    (face_subset_of_mem_openSimplex_of_mem_convexHull K h₁ h₂ hx₁
-      (openSimplex_subset_convexHull _ hx₂))
-    (face_subset_of_mem_openSimplex_of_mem_convexHull K h₂ h₁ hx₂
-      (openSimplex_subset_convexHull _ hx₁))
+    (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ := by
+  have h₂₁ : t₂ ⊆ t₁ :=
+    face_subset_of_mem_openSimplex_of_mem_convexHull K h₂ h₁ hx₂
+      (openSimplex_subset_convexHull t₁ hx₁)
+  have hx : x ∈ convexHull ℝ (t₁ : Set E) := openSimplex_subset_convexHull t₁ hx₁
+  obtain ⟨u, -, huniq⟩ :=
+    DifferentialGeometry.Analysis.Convex.existsUnique_openSimplex_of_affineIndependent
+      (K.indep h₁) hx
+  exact (huniq t₁ ⟨Finset.Subset.refl t₁,
+      DifferentialGeometry.Analysis.Convex.openSimplex_nonempty
+        hx₁,
+hx₁⟩).trans
+    (huniq t₂ ⟨h₂₁, DifferentialGeometry.Analysis.Convex.openSimplex_nonempty
+      hx₂,
+hx₂⟩).symm
 
 open Classical in
 noncomputable def weights (s : Finset E) (x : E) : E → ℝ :=

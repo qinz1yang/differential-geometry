@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorR
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
 import DifferentialGeometry.Geometry.Metric.BundleContinuity
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalKernel
 
 set_option autoImplicit false
 
@@ -605,62 +606,6 @@ theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
     G cov hcov hT A hAsymm hApos hAcont hAspace X hG hreg hX hGconn
     hevolution ht x v hv
 
-private theorem continuousWithinAt_eq_zero_at_right_endpoint
-    {W : Type*} [TopologicalSpace W] [T1Space W] [Zero W]
-    {f : ℝ → W} {a b : ℝ} (hab : a < b)
-    (hf : ContinuousWithinAt f (Ioo a b) b)
-    (hzero : ∀ t ∈ Ioo a b, f t = 0) : f b = 0 := by
-  let _ : (𝓝[Ioo a b] b).NeBot := right_nhdsWithin_Ioo_neBot hab
-  apply isClosed_singleton.mem_of_tendsto hf.tendsto
-  filter_upwards [self_mem_nhdsWithin] with t ht
-  exact hzero t ht
-
-private theorem curvatureReaction_apply_eq_zero_at_right_endpoint
-    {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
-    {A : ℝ → W →L[ℝ] W} {a b : ℝ} (hab : a < b)
-    (hA : ContinuousWithinAt A (Ioo a b) b) (v : W)
-    (hzero : ∀ t ∈ Ioo a b,
-      (curvatureOperatorReactionEndomorphism3 (A t).toLinearMap).toContinuousLinearMap v = 0) :
-    (curvatureOperatorReactionEndomorphism3 (A b).toLinearMap).toContinuousLinearMap v = 0 := by
-  have hcont :=
-    (curvatureOperatorReactionEndomorphism3_contDiff.continuous.continuousAt.comp_continuousWithinAt
-      hA).clm_apply (continuousWithinAt_const (b := v))
-  exact continuousWithinAt_eq_zero_at_right_endpoint hab hcont hzero
-
-private theorem hasDerivWithinAt_apply_eq_zero_of_left_kernel
-    {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
-    {A : ℝ → W →L[ℝ] W} {A' : W →L[ℝ] W} {a b : ℝ} (hab : a < b)
-    (hA : HasDerivWithinAt A A' (Ioc a b) b) (v : W)
-    (hzero : ∀ t ∈ Ioc a b, A t v = 0) : A' v = 0 := by
-  have hdiff := hA.clm_apply (hasDerivWithinAt_const b (Ioc a b) v)
-  have hconst : HasDerivWithinAt (fun s => A s v) 0 (Ioc a b) b :=
-    (hasDerivWithinAt_const b (Ioc a b) (0 : W)).congr hzero
-      (hzero b ⟨hab, le_rfl⟩)
-  have hout := (hdiff.derivWithin (uniqueDiffOn_Ioc a b b ⟨hab, le_rfl⟩)).symm.trans
-    (hconst.derivWithin (uniqueDiffOn_Ioc a b b ⟨hab, le_rfl⟩))
-  simpa only [map_zero, add_zero] using hout
-
-private theorem inner_add_apply_nonpos_of_sum_apply_eq_zero
-    {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
-    {L B R : W →L[ℝ] W} {v : W}
-    (hzero : (L + B + R) v = 0) (hR : R v = 0) :
-    inner ℝ ((L + B) v) v ≤ 0 := by
-  have heval := congrArg (fun z => inner ℝ z v) hzero
-  simp only [add_apply, hR, inner_add_left, inner_zero_left,
-    add_zero] at heval
-  simpa only [add_apply, inner_add_left] using heval.le
-
-private theorem finrank_ker_eq_of_finrank_range_eq
-    {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
-    (A B : W →L[ℝ] W) (hrange : Module.finrank ℝ A.range = Module.finrank ℝ B.range) :
-    Module.finrank ℝ A.ker = Module.finrank ℝ B.ker := by
-  have hA : Module.finrank ℝ A.range + Module.finrank ℝ A.ker = Module.finrank ℝ W :=
-    A.toLinearMap.finrank_range_add_finrank_ker
-  have hB : Module.finrank ℝ B.range + Module.finrank ℝ B.ker = Module.finrank ℝ W :=
-    B.toLinearMap.finrank_range_add_finrank_ker
-  rw [hrange] at hA
-  exact Nat.add_left_cancel (hA.trans hB.symm)
-
 private theorem finrank_ker_eq_sub_of_finrank_range_eq
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
     (A : W →L[ℝ] W) (q d : ℕ) (hrange : Module.finrank ℝ A.range = q)
@@ -694,65 +639,47 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
       (∀ x, K.fiber x = (A b x).ker) ∧
       IsCovariantlyInvariantSubmoduleFamily (cov b) K.fiber ∧
       ∀ x v, v ∈ K.fiber x → Q x (A b x) v = 0 := by
+  let _ := hAspace
   let _ : ∀ x, FiniteDimensional ℝ (V x) :=
     fun x => VectorBundle.finiteDimensional ℝ F V x
   let c := (a + b) / 2
-  have hc : c ∈ Ioo a b := ⟨by dsimp [c]; linarith, by dsimp [c]; linarith⟩
+  have hc : c ∈ Ioo a b :=
+    ⟨by dsimp [c]; linarith, by dsimp [c]; linarith⟩
+  have hcb : c < b := by dsimp [c]; linarith
   have hb : b ∈ Ioc a b := ⟨hab, le_rfl⟩
-  have hO : Ioo a b ⊆ Ioc a b := fun _ h => ⟨h.1, h.2.le⟩
-  have hpos := fun t (ht : t ∈ Ioo a b) => hApos t (hO ht)
-  have hevol := fun t (ht : t ∈ Ioo a b) x =>
-    (hevolution t (hO ht) x).hasDerivAt (Ioc_mem_nhds ht.1 ht.2)
-  have hrank := fun t (ht : t ∈ Ioo a b) => hrange t (hO ht)
-  have hrigidity := curvatureOperator_kernel_parallel_and_reaction_annihilated_of_constant_rank
-    g cov hcov A hAspace q hrank hpos X hevol
-  have hK (x : M) : ∀ t ∈ Ioo a b, (A t x).ker = (A c x).ker := by
-    intro t ht
-    exact (curvatureOperator_kernel_and_range_eq_of_constant_rank
-      g cov hcov A hAspace q hrank hpos X hevol ht hc).1
-  have hfin (x : M) : Module.finrank ℝ (A c x).ker = Module.finrank ℝ (A b x).ker := by
-    exact finrank_ker_eq_of_finrank_range_eq (A c x) (A b x)
-      ((hrange c (hO hc) x).trans (hrange b hb x).symm)
-  have hcont (x : M) : ContinuousWithinAt (fun t => A t x) (Ioo a b) b :=
-    (hevolution b hb x).continuousWithinAt.mono hO
-  have hKb (x : M) : (A c x).ker = (A b x).ker := by
-    apply Submodule.eq_of_le_of_finrank_eq ?_ (hfin x)
-    intro v hv
-    apply LinearMap.mem_ker.mpr
-    apply continuousWithinAt_eq_zero_at_right_endpoint hab
-      ((hcont x).clm_apply continuousWithinAt_const)
-    intro t ht
-    exact LinearMap.mem_ker.mp ((hK x t ht).symm ▸ hv)
-  have hQ (x : M) (v : V x) (hv : A b x v = 0) : Q x (A b x) v = 0 := by
-    have hvC : v ∈ (A c x).ker := (hKb x).symm ▸ LinearMap.mem_ker.mpr hv
-    apply curvatureReaction_apply_eq_zero_at_right_endpoint hab (hcont x) v
-    intro t ht
-    exact hrigidity.2.1 t ht x v (LinearMap.mem_ker.mp ((hK x t ht).symm ▸ hvC))
-  have hder (x : M) (v : V x) (hv : A b x v = 0) :=
-    hasDerivWithinAt_apply_eq_zero_of_left_kernel hab (hevolution b hb x) v (by
-      have hvC : v ∈ (A c x).ker := (hKb x).symm ▸ LinearMap.mem_ker.mpr hv
-      intro t ht
-      rcases ht.2.eq_or_lt with rfl | htb
-      · exact hv
-      · apply LinearMap.mem_ker.mp
-        rw [hK x t ⟨ht.1, htb⟩]
-        exact hvC)
-  have hparallel : IsCovariantlyInvariantSubmoduleFamily (cov b) (fun x => (A b x).ker) := by
-    apply DifferentialGeometry.Analysis.Elliptic.kernel_isCovariantlyInvariant_of_laplacian_add_drift_nonpos_on_kernel
-      (g b) (cov b) (hcov b) (A b) (hApos b hb) (X b)
-    intro x v hv
-    exact inner_add_apply_nonpos_of_sum_apply_eq_zero (hder x v hv) (hQ x v hv)
-  have hker : ∀ x, Module.finrank ℝ (A b x).ker = Module.finrank ℝ F - q := by
+  have hApos' : ∀ t ∈ Icc c b, ∀ x, (A t x).IsPositive := by
+    intro t ht x
+    exact hApos t ⟨lt_of_lt_of_le hc.1 ht.1, ht.2⟩ x
+  have hevolution' : ∀ x, HasDerivWithinAt (fun t ↦ A t x)
+      (rawBundleEndomorphismConnLap (I := I) (g b) (cov b)
+          (fun y ↦ A b y) x +
+        HomConnectionGen.homBundleCovariantDerivativeGen
+          I M F V F V (cov b) (cov b) (fun y ↦ A b y) x (X b x) +
+        Q x (A b x)) (Iic b) b := by
+    intro x
+    have hmem : Ioc a b ∈ 𝓝[Iic b] b := by
+      rw [← nhdsWithin_Ioc_eq_nhdsLE hab]
+      exact self_mem_nhdsWithin
+    exact (hevolution b hb x).mono_of_mem_nhdsWithin hmem
+  let k := Module.finrank ℝ F - q
+  have hker : ∀ x, Module.finrank ℝ (A b x).ker = k := by
     intro x
     exact finrank_ker_eq_sub_of_finrank_range_eq (A b x) q (Module.finrank ℝ F)
       (hrange b hb x) (VectorBundle.finrank_eq ℝ F V x)
-  obtain ⟨K, -, hKeq⟩ := ContMDiffVectorSubbundle.exists_smooth_kernel
-    (fun x => A b x) (A b).contMDiff (Module.finrank ℝ F - q) hker
-  refine ⟨K, hKeq, ?_, ?_⟩
-  · have heq : K.fiber = fun x => (A b x).ker := funext hKeq
-    rw [heq]
-    exact hparallel
-  · intro x v hv
-    exact hQ x v (LinearMap.mem_ker.mp (hKeq x ▸ hv))
+  have hB : ∀ (x : M) (v : V x), A b x v = 0 →
+      0 ≤ inner ℝ (Q x (A b x) v) v := by
+    intro x v _
+    exact (curvatureOperatorReactionEndomorphism3_isPositive
+      (hApos b hb x).toLinearMap).inner_nonneg_left v
+  obtain ⟨K, -, hK, hinv, -, hinner⟩ :=
+    PositiveSystem.exists_parallel_kernel_at_right_endpoint_of_constant_rank
+      (g b) (cov b) (hcov b) A hcb hApos' (fun x ↦ X b x)
+      (fun x ↦ Q x (A b x)) hB hevolution' k hker
+  refine ⟨K, hK, hinv, ?_⟩
+  intro x v hv
+  have hvker : A b x v = 0 := LinearMap.mem_ker.mp (hK x ▸ hv)
+  have hzero : inner ℝ (Q x (A b x) v) v = 0 := hinner x v hvker
+  exact (curvatureOperatorReactionEndomorphism3_isPositive
+    (hApos b hb x).toLinearMap).inner_apply_self_eq_zero_iff v |>.mp hzero
 
 end DifferentialGeometry.Analysis.Parabolic

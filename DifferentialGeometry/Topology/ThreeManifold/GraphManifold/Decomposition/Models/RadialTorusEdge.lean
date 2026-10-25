@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.P
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusHeight
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 set_option autoImplicit false
 
@@ -31,16 +32,24 @@ theorem edgeCoreDefiner_smooth : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ edgeCoreD
 
 theorem edgeCoreDefiner_regular (p : SphereCarrier.{0}) (hp : edgeCoreDefiner p = 0) :
     mfderiv (𝓡 3) 𝓘(ℝ, ℝ) edgeCoreDefiner p ≠ 0 := by
-  have he : cliffordHeight p = -(3 / 4 : ℝ) := sub_eq_zero.mp hp
-  have hreg := radial_mvfderiv_regular p ⟨by linarith [he], by linarith [he]⟩
-  intro hzero
-  have hz : mvfderiv (𝓡 3) edgeCoreDefiner p = 0 := by
-    simp only [mvfderiv, hzero, ContinuousLinearMap.comp_zero]
-  change mvfderiv (𝓡 3) (fun p => cliffordHeight p - (-(3 / 4 : ℝ))) p = 0 at hz
-  rw [mvfderiv_fun_sub (g := cliffordHeight) (g' := fun _ => -(3 / 4 : ℝ))
-    (contMDiff_cliffordHeight.mdifferentiableAt (by simp)) mdifferentiableAt_const,
-    mvfderiv_const, sub_zero] at hz
-  exact hreg hz
+  have hh : cliffordHeight p = -(3 / 4 : ℝ) := by
+    change cliffordHeight p - (-(3 / 4 : ℝ)) = 0 at hp
+    linarith
+  have hreg : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) cliffordHeight p ≠ 0 :=
+    radial_height_regular p (by
+      rw [hh]
+      constructor <;> norm_num)
+  have hderiv : HasDerivAt (fun t : ℝ => t - (-(3 / 4 : ℝ))) 1 (cliffordHeight p) := by
+    have h := (hasDerivAt_id (x := cliffordHeight p)).sub_const (-(3 / 4) : ℝ)
+    convert h using 1
+    ext x
+    simp
+  have h := DifferentialGeometry.mfderiv_comp_ne_zero_of_deriv_ne_zero
+    (I := 𝓡 3) (f := cliffordHeight) (φ := fun t : ℝ => t - (-(3 / 4 : ℝ)))
+    (p := p) (c := 1) hderiv (by norm_num) hreg
+  have hfun : edgeCoreDefiner = (fun t : ℝ => t - (-(3 / 4 : ℝ))) ∘ cliffordHeight := rfl
+  rw [hfun]
+  exact h
 
 def radialEdgeSet : Set SphereCarrier.{0} := {p | edgeCoreDefiner p ≤ 0}
 

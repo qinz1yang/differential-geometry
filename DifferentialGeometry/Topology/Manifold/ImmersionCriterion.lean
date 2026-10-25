@@ -174,6 +174,25 @@ theorem isImmersionAt_of_injective_mfderiv
     rw [J.right_inv (by rw [J.range_eq_univ]; exact mem_univ _), hIz]
     exact h.writtenInCharts (by simpa using hzt)
 
+theorem isOpen_setOf_injective_mfderiv
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+    {H G M N : Type*} [TopologicalSpace H] [TopologicalSpace G]
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+    [I.Boundaryless] [J.Boundaryless]
+    [IsManifold I ∞ M] [IsManifold J ∞ N]
+    {f : M → N} (hf : ContMDiff I J ∞ f) :
+    IsOpen {x : M | Function.Injective (mfderiv I J f x)} := by
+  have hset : {x : M | Function.Injective (mfderiv I J f x)} =
+      {x : M | IsImmersionAt I J ∞ f x} := by
+    ext x
+    exact ⟨fun hx => isImmersionAt_of_injective_mfderiv (by simp) hf x hx,
+      fun hx => hx.mfderiv_injective (by simp)⟩
+  rw [hset]
+  exact IsOpen.isImmersionAt
+
 theorem isImmersion_of_isImmersionAt
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

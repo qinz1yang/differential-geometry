@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspensio
 import DifferentialGeometry.Topology.Manifold.FamilyIsotopyBasic
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.Isotopy.GraphMap
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
@@ -69,7 +70,7 @@ theorem exists_localField [T2Space M]
     (himm : ∀ t ∈ J, ∀ x ∈ U, Function.Injective (mfderiv I I (fun y => F (t, y)) x))
     (hinj : ∀ t ∈ J, InjOn (fun y => F (t, y)) K) :
     ∃ (T : Set (ℝ × M)) (X : ℝ → ∀ y : M, TangentSpace I y), IsOpen T ∧
-      graphMap F '' (Icc c d ×ˢ K) ⊆ T ∧
+      DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F '' (Icc c d ×ˢ K) ⊆ T ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) I.tangent ∞
         (fun q : ℝ × M => (⟨q.2, X q.1 q.2⟩ : TangentBundle I M)) T ∧
       ∀ s ∈ Icc c d, ∀ x ∈ K,
@@ -86,9 +87,9 @@ theorem exists_localField [T2Space M]
   have hSc : IsCompact S := isCompact_Icc.prod hK
   have hSJU : S ⊆ J ×ˢ U := prod_mono hJcd hKU
   have hloc : IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-      (graphMap F) S := fun p =>
+      (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) S := fun p =>
     isLocalDiffeomorphAt_graphMap hJ hU hF himm (hSJU p.2)
-  have hinjG : InjOn (graphMap F) S := by
+  have hinjG : InjOn (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) S := by
     rintro ⟨t, x⟩ ⟨ht, hx⟩ ⟨t', x'⟩ ⟨ht', hx'⟩ h
     have h1 : t = t' := (Prod.ext_iff.mp h).1
     subst h1
@@ -97,11 +98,11 @@ theorem exists_localField [T2Space M]
   obtain ⟨Φ0, hSΦ0, hΦ0⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hloc hSc hSne hinjG
   let Φ := DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ0 (J ×ˢ U) hopen
-  have hΦapp : ∀ p, Φ p = graphMap F p := fun p => congrFun hΦ0 p
+  have hΦapp : ∀ p, Φ p = DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F p := fun p => congrFun hΦ0 p
   have hΦsrc : Φ.source = Φ0.source ∩ (J ×ˢ U) := rfl
   have hSΦ : S ⊆ Φ.source := fun p hp => by rw [hΦsrc]; exact ⟨hSΦ0 hp, hSJU hp⟩
   have hsrcJU : Φ.source ⊆ J ×ˢ U := fun p hp => by rw [hΦsrc] at hp; exact hp.2
-  have hS'T : graphMap F '' S ⊆ Φ.target := by
+  have hS'T : DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F '' S ⊆ Φ.target := by
     rintro _ ⟨p, hp, rfl⟩
     rw [← hΦapp]
     exact Φ.toPartialEquiv.map_source (hSΦ hp)
@@ -202,8 +203,8 @@ theorem exists_field [T2Space M] [SigmaCompactSpace M]
       ∀ s ∈ Icc c d, ∀ x ∈ K,
         W s (F (s, x)) = mfderiv (𝓘(ℝ, ℝ).prod I) I F (s, x) ((1 : ℝ), (0 : E)) := by
   obtain ⟨T, X, hT, hST, hXsm, hXval⟩ := exists_localField hJ hU hK hKU hJcd hF himm hinj
-  have hS'c : IsCompact (graphMap F '' (Icc c d ×ˢ K)) := by
-    have hGcont : ContinuousOn (graphMap F) (J ×ˢ U) :=
+  have hS'c : IsCompact (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F '' (Icc c d ×ˢ K)) := by
+    have hGcont : ContinuousOn (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) (J ×ˢ U) :=
       (contMDiffOn_fst.prodMk hF).continuousOn
     exact (isCompact_Icc.prod hK).image_of_continuousOn
       (hGcont.mono (prod_mono hJcd hKU))

@@ -5,6 +5,8 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
+import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
+import DifferentialGeometry.Analysis.Integration.Lp.Injective
 
 noncomputable section
 
@@ -203,6 +205,86 @@ theorem LipschitzWith.tendsto_eLpNorm_comp_sub_of_fixed_ae
   simp only [mul_zero] at ht
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds ht
     (Filter.Eventually.of_forall fun _ => zero_le) hbound
+
+end MeasureTheory
+
+end
+
+noncomputable section
+
+open MeasureTheory
+open scoped ENNReal NNReal
+
+namespace ContinuousLinearMap
+
+variable {α E F G : Type*} [MeasurableSpace α]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {μ : Measure α} {p : ℝ≥0∞}
+
+theorem compLpL_comp [Fact (1 ≤ p)] (L' : F →L[ℝ] G) (L : E →L[ℝ] F) :
+    (L'.comp L).compLpL p μ = (L'.compLpL p μ).comp (L.compLpL p μ) := by
+  apply ContinuousLinearMap.ext
+  intro f
+  apply Lp.ext
+  filter_upwards [(L'.comp L).coeFn_compLpL (p := p) (μ := μ) f,
+    L'.coeFn_compLpL (p := p) (μ := μ) (L.compLpL p μ f),
+    L.coeFn_compLpL (p := p) (μ := μ) f] with a h₁ h₂ h₃
+  rw [h₁]
+  simp only [ContinuousLinearMap.comp_apply]
+  rw [h₂, h₃]
+
+theorem compLpL_comp_apply [Fact (1 ≤ p)] (L' : F →L[ℝ] G) (L : E →L[ℝ] F)
+    (f : Lp E p μ) :
+    (L'.comp L).compLpL p μ f = L'.compLpL p μ (L.compLpL p μ f) := by
+  rw [compLpL_comp]
+  rfl
+
+theorem sub_compLpL [Fact (1 ≤ p)] (L₁ L₂ : E →L[ℝ] F) :
+    (L₁ - L₂).compLpL p μ = L₁.compLpL p μ - L₂.compLpL p μ := by
+  apply ContinuousLinearMap.ext
+  intro f
+  apply Lp.ext
+  filter_upwards [(L₁ - L₂).coeFn_compLpL (p := p) (μ := μ) f,
+    L₁.coeFn_compLpL (p := p) (μ := μ) f,
+    L₂.coeFn_compLpL (p := p) (μ := μ) f,
+    Lp.coeFn_sub (L₁.compLpL p μ f) (L₂.compLpL p μ f)] with a h₁ h₂ h₃ h₄
+  rw [h₁]
+  simp only [sub_apply]
+  rw [h₄, Pi.sub_apply, h₂, h₃]
+
+theorem sub_compLpL_apply [Fact (1 ≤ p)] (L₁ L₂ : E →L[ℝ] F)
+    (f : Lp E p μ) :
+    (L₁ - L₂).compLpL p μ f = L₁.compLpL p μ f - L₂.compLpL p μ f := by
+  rw [sub_compLpL]
+  rfl
+
+theorem compLpL_injective [Fact (1 ≤ p)] {L : E →L[ℝ] F}
+    (hL : Function.Injective L) :
+    Function.Injective (L.compLpL p μ) :=
+  MeasureTheory.Lp.compLpL_injective hL
+
+end ContinuousLinearMap
+
+namespace MeasureTheory
+
+namespace LipschitzOnWith
+
+variable {V W X : Type*} [NormedAddCommGroup V] [NormedAddCommGroup W] [MeasurableSpace X]
+
+theorem eLpNorm_comp_sub_le {F : V → W} {K : Set V} {L : ℝ≥0}
+    (hF : LipschitzOnWith L F K) (μ : Measure X) (p : ℝ≥0∞) (u v : X → V)
+    (hu : ∀ᵐ x ∂μ, u x ∈ K) (hv : ∀ᵐ x ∂μ, v x ∈ K)
+    (hm : AEStronglyMeasurable (fun x => F (u x) - F (v x)) μ) :
+    eLpNorm (fun x => F (u x) - F (v x)) p μ ≤
+      (L : ℝ≥0∞) * eLpNorm (fun x => u x - v x) p μ := by
+  rw [← ENNReal.ofReal_coe_nnreal]
+  apply eLpNorm_le_mul_eLpNorm_of_ae_le_mul hm _ p
+  filter_upwards [hu, hv] with x hux hvx
+  simpa only [dist_eq_norm] using hF.dist_le_mul (u x) hux (v x) hvx
+
+end LipschitzOnWith
 
 end MeasureTheory
 
